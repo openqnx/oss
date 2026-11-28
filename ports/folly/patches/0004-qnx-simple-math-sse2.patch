@@ -1,31 +1,43 @@
-Keep SSE2 for LtHash's scalar fallback on QNX x86_64.
+Keep SSE2 for LtHash's scalar fallbacks on QNX x86_64.
 
-MathOperation_Simple.cpp is compiled with -mno-avx -mno-avx2 -mno-sse2 to
-get a plain scalar variant. With x87 arithmetic GCC reports
-__FLT_EVAL_METHOD__ as -1 in C++, a value for which QNX's <math.h> declares
-no double_t or float_t, and libc++'s <cmath> fails ('double_t' has not been
-declared). On QNX the file keeps SSE2 (the x86-64 baseline) and loses only
-AVX: the code is the same scalar code, possibly vectorised by the compiler.
+MathOperation_Simple.cpp, and the *_disable variants of the AVX2 and SSE2
+files, are compiled with -mno-sse2 to get a plain scalar variant. With x87
+arithmetic GCC reports __FLT_EVAL_METHOD__ as -1 in C++, a value for which
+QNX's <math.h> declares no double_t or float_t, and libc++'s <cmath> fails
+('double_t' has not been declared). On QNX these files keep SSE2 (the x86-64
+baseline) and lose only AVX: the code is the same scalar code, possibly
+vectorised by the compiler.
 
 Upstream-Status: QNX-specific
 
 --- a/folly/crypto/detail/CMakeLists.txt
 +++ b/folly/crypto/detail/CMakeLists.txt
-@@ -31,13 +31,16 @@
- )
- 
- # Apply SSE2/AVX2 compile flags on x86
-+# Not -mno-sse2 on QNX: x87 arithmetic makes GCC report __FLT_EVAL_METHOD__
-+# -1 in C++, for which QNX's <math.h> declares no double_t/float_t, and
-+# libc++'s <cmath> then fails to compile.
- if (IS_X86_64_ARCH)
-   target_compile_options(
-     folly_crypto_detail_math_operation_simple_obj
+@@ -57,7 +57,7 @@
      PRIVATE
        -mno-avx
        -mno-avx2
 -      -mno-sse2
-+      $<$<NOT:$<STREQUAL:${CMAKE_SYSTEM_NAME},QNX>>:-mno-sse2>
++      $<$<NOT:$<PLATFORM_ID:QNX>>:-mno-sse2>
    )
  endif ()
  
+@@ -86,7 +86,10 @@
+         -fno-vectorize
+         -fno-slp-vectorize
+     )
+-  else ()
++  elseif (NOT CMAKE_SYSTEM_NAME STREQUAL "QNX")
++    # Not -mno-sse2 on QNX: x87 arithmetic makes GCC report __FLT_EVAL_METHOD__
++    # -1 in C++, for which QNX's <math.h> declares no double_t/float_t, and
++    # libc++'s <cmath> then fails to compile.
+     target_compile_options(
+       folly_crypto_detail_math_operation_simple_obj
+       PRIVATE -mno-sse2
+@@ -131,6 +134,6 @@
+     PRIVATE
+       -mno-avx
+       -mno-avx2
+-      -mno-sse2
++      $<$<NOT:$<PLATFORM_ID:QNX>>:-mno-sse2>
+   )
+ endif ()

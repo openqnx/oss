@@ -20,10 +20,9 @@ for native QNX builds, and an apk package-manager backend (a new feature).
 
 Upstream-Status: QNX-specific (carried in the qnx-ports fork)
 
-diff -ruN a/src/Cleanup.cpp b/src/Cleanup.cpp
 --- a/src/Cleanup.cpp
 +++ b/src/Cleanup.cpp
-@@ -483,7 +483,10 @@
+@@ -505,7 +505,10 @@
  
      if ( apps.isEmpty() )
      {
@@ -35,7 +34,6 @@ diff -ruN a/src/Cleanup.cpp b/src/Cleanup.cpp
  	apps[ "%terminal"    ] = "open -a Terminal.app .";
  	apps[ "%filemanager" ] = "open";
  #else
-diff -ruN a/src/DirReadJob.cpp b/src/DirReadJob.cpp
 --- a/src/DirReadJob.cpp
 +++ b/src/DirReadJob.cpp
 @@ -256,7 +256,11 @@
@@ -51,7 +49,6 @@ diff -ruN a/src/DirReadJob.cpp b/src/DirReadJob.cpp
  
  	    if ( entryName != "."  &&
  		 entryName != ".."   )
-diff -ruN a/src/MountPoints.cpp b/src/MountPoints.cpp
 --- a/src/MountPoints.cpp
 +++ b/src/MountPoints.cpp
 @@ -16,8 +16,16 @@
@@ -247,7 +244,6 @@ diff -ruN a/src/MountPoints.cpp b/src/MountPoints.cpp
  bool MountPoints::checkForBtrfs()
  {
      ensurePopulated();
-diff -ruN a/src/MountPoints.h b/src/MountPoints.h
 --- a/src/MountPoints.h
 +++ b/src/MountPoints.h
 @@ -296,6 +296,16 @@

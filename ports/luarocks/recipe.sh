@@ -8,9 +8,9 @@
 # network uses curl; .tar.gz sources are unpacked with tar and gzip (all in
 # the QNX base system); .rock/.zip archives need zip/unzip. Version as in
 # QNX's own package list.
-VERSION=3.12.2
-TARBALL=https://luarocks.org/releases/luarocks-3.12.2.tar.gz
-SHA256=b0e0c85205841ddd7be485f53d6125766d18a81d226588d2366931e9a1484492
+VERSION=3.13.0
+TARBALL=https://luarocks.org/releases/luarocks-3.13.0.tar.gz
+SHA256=245bf6ec560c042cb8948e3d661189292587c5949104677f1eecddc54dbe7e37
 BUILDSYS=custom
 DEPS=""
 RUNTIME_DEPS="lua5.3"

@@ -1,8 +1,8 @@
 # flex, the fast lexical analyser generator (scanners from .l files), and
 # libfl (its yywrap/main helpers). Version as in QNX's own package list.
-VERSION=2.7.3
-TARBALL=https://github.com/westes/flex/releases/download/v2.7.3/flex-2.7.3.tar.gz
-SHA256=b18bbc3622b2b9ebecd0423f4e110adfad8db51d0c5ada3f26660c7cb7c735ec
+VERSION=2.7.11
+TARBALL=https://github.com/westes/flex/releases/download/v2.7.11/flex-2.7.11.tar.gz
+SHA256=99a3ede5f61b63bef3136c5cae16d0f453e8d887c18ddc9e50bb01a4db561ace
 BUILDSYS=autotools
 # flex calls m4 at run time to expand its skeleton: the m4 port's
 # /usr/local/bin/m4 (QNX itself ships none), not the build machine's path.

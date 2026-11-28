@@ -1,4 +1,4 @@
-VERSION=1.5.7; GIT=https://github.com/facebook/zstd.git; REF=v1.5.7
+VERSION=1.6.0; GIT=https://github.com/facebook/zstd.git; REF=v1.6.0
 SUBDIR=build/cmake
 CMAKE_ARGS_EXTRA=( -DZSTD_BUILD_SHARED=ON -DZSTD_BUILD_STATIC=ON -DZSTD_BUILD_PROGRAMS=OFF
                    -DZSTD_BUILD_TESTS=OFF -DCMAKE_POSITION_INDEPENDENT_CODE=ON )

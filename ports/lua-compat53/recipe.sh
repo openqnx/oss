@@ -9,7 +9,7 @@
 # unconditionally), and the C API shim c-api/compat-5.3.{h,c} (C modules
 # written against the 5.3 API) under include/lua-compat53. Version as in
 # QNX's own package list.
-VERSION=0.14.4; GIT=https://github.com/lunarmodules/lua-compat-5.3.git; REF=v0.14.4
+VERSION=0.15.1; GIT=https://github.com/lunarmodules/lua-compat-5.3.git; REF=v0.15.1
 BUILDSYS=custom
 DEPS="lua5.1 lua5.2 lua5.3"
 RUNTIME_DEPS=""

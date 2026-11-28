@@ -2,9 +2,9 @@
 # for C and C++ libraries (Python, Perl, Tcl, Lua, Java, ... -- every target
 # language module is built into the one swig program). Version as in QNX's
 # own package list.
-VERSION=4.3.1
-TARBALL=https://downloads.sourceforge.net/project/swig/swig/swig-4.3.1/swig-4.3.1.tar.gz
-SHA256=44fc829f70f1e17d635a2b4d69acab38896699ecc24aa023e516e0eabbec61b8
+VERSION=4.5.1
+TARBALL=https://downloads.sourceforge.net/project/swig/swig/swig-4.5.1/swig-4.5.1.tar.gz
+SHA256=7fec50b27deddab5455a9633780b6341eddfb96215a7619e93a76eb27178f653
 # pcre2: %rename("%(regex:...)") and the other regex-based name matching.
 DEPS="pcre2"
 # Autotools, not the CMake build: the release tarball's configure uses its

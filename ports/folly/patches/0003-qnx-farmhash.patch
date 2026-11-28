@@ -12,7 +12,7 @@ Upstream-Status: Pending
 
 --- a/folly/external/farmhash/farmhash.cpp
 +++ b/folly/external/farmhash/farmhash.cpp
-@@ -177,6 +177,14 @@
+@@ -181,6 +181,14 @@
  #define bswap_64(x) bswap64(x)
  #endif
  
@@ -27,7 +27,7 @@ Upstream-Status: Pending
  #else
  
  #undef bswap_32
-@@ -279,6 +287,13 @@
+@@ -283,6 +291,13 @@
  
  // PLATFORM-SPECIFIC FUNCTIONS AND MACROS
  

@@ -2,7 +2,7 @@
 # variants, Adam, CMA-ES, simulated annealing, ...) on Armadillo matrices;
 # mlpack's optimisation layer. Header-only: installs include/ensmallen* and
 # the CMake package (ensmallen::ensmallen, which pulls in Armadillo).
-VERSION=3.11.1; GIT=https://github.com/mlpack/ensmallen.git; REF=3.11.1
+VERSION=3.11.2; GIT=https://github.com/mlpack/ensmallen.git; REF=3.11.2
 # Armadillo is required at configure time (find_package) and by consumers.
 DEPS="armadillo"
 # Header-only, so the package has no NEEDED entries to derive dependencies

@@ -1,0 +1,58 @@
+Make std::is_object true for GCC vector types on QNX.
+
+QNX SDP 8.0's libc++, compiled by GCC 12, has no __is_object builtin and
+falls back to "scalar, array, union or class", which a GCC vector type
+(__m128 on x86_64, float32x4_t on aarch64) is not. is_object<__m128> is then
+false, and with it std::movable and libc++'s iterator_traits<T*> (constrained
+on is_object): a pointer to a vector is no contiguous_iterator. Since 1.25
+pffft.cpp, phase_shifter.hpp and the SSE/NEON mixers build std::span and
+std::ranges algorithms over vectors, which then do not compile ("no match for
+operator=", "no match for call to ranges::transform").
+
+A new header specialises std::is_object as true for the complete types the
+fallback misses (not void, function or reference: the standard definition),
+only for libc++ without the builtin on QNX. CMakeLists.txt force-includes it
+into every C++ file, so all translation units agree.
+
+Upstream-Status: QNX-specific
+
+--- a/CMakeLists.txt
++++ b/CMakeLists.txt
+@@ -71,6 +71,12 @@
+ include(CheckSymbolExists)
+ include(CheckCCompilerFlag)
+ include(CheckCXXCompilerFlag)
++
++# QNX SDP 8.0's libc++ with GCC: std::is_object is false for GCC vector types
++# (common/qnx_is_object.h). Every C++ file sees the fix, so all agree on it.
++if(CMAKE_SYSTEM_NAME STREQUAL "QNX")
++    add_compile_options("$<$<COMPILE_LANGUAGE:CXX>:SHELL:-include ${CMAKE_CURRENT_SOURCE_DIR}/common/qnx_is_object.h>")
++endif()
+ include(CheckCSourceCompiles)
+ include(CheckCXXSourceCompiles)
+ include(CheckCXXSymbolExists)
+--- /dev/null
++++ b/common/qnx_is_object.h
+@@ -0,0 +1,22 @@
++#ifndef QNX_IS_OBJECT_H
++#define QNX_IS_OBJECT_H
++
++/* QNX SDP 8.0's libc++, compiled by GCC, has no __is_object builtin and makes
++ * std::is_object "scalar, array, union or class". GCC vector types (__m128,
++ * float32x4_t) are none of these, so is_object, std::movable and the pointer
++ * iterator_traits are wrong for them, and std::span / std::ranges code over
++ * vectors does not compile. Count every other complete non-void,
++ * non-function, non-reference type as an object, as the standard does.
++ * Force-included into every C++ file (CMakeLists.txt).
++ */
++#include <type_traits>
++
++#if defined(__QNX__) && defined(_LIBCPP_VERSION) && !__has_builtin(__is_object)
++template<typename T>
++    requires(!std::is_scalar<T>::value && !std::is_array<T>::value && !std::is_union<T>::value
++        && !std::is_class<T>::value && !std::is_void<T>::value && !std::is_function<T>::value
++        && !std::is_reference<T>::value && requires { sizeof(T); })
++struct std::is_object<T> : std::true_type { };
++#endif
++
++#endif /* QNX_IS_OBJECT_H */

@@ -11,7 +11,7 @@
 # Built in a copy of the source ($B/tree): the .pro files install the
 # program and the man pages from the source directory (an in-source build).
 # QNX changes from qnx-ports (patches/0001).
-VERSION=2.0; GIT=https://github.com/shundhammer/qdirstat.git; REF=2.0
+VERSION=2.0.1; GIT=https://github.com/shundhammer/qdirstat.git; REF=2.0.1
 DEPS="qt6 zlib gettext"
 BUILDSYS=custom
 # qdirstat-cache-writer (scripts/, Perl) is installed too, with the target's

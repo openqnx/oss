@@ -27,14 +27,14 @@ Upstream-Status: Pending
  FOLLY_ERASE long linux_syscall(
      [[maybe_unused]] long number, [[maybe_unused]] A... a) {
  #if defined(_WIN32) || (defined(__EMSCRIPTEN__) && !defined(syscall)) || \
--    defined(__wasi__) || FOLLY_APPLE_TVOS
-+    defined(__wasi__) || FOLLY_APPLE_TVOS || defined(__QNX__)
+-    defined(__wasi__) || FOLLY_APPLE_TVOS || FOLLY_APPLE_WATCHOS
++    defined(__wasi__) || FOLLY_APPLE_TVOS || FOLLY_APPLE_WATCHOS || defined(__QNX__)
    errno = ENOSYS;
    return -1;
  #else
 --- a/folly/Subprocess.cpp
 +++ b/folly/Subprocess.cpp
-@@ -1211,10 +1211,14 @@
+@@ -1213,10 +1213,14 @@
  #if defined(__linux__)
    constexpr auto k_sys_setresgid = SYS_setresgid;
    constexpr auto k_sys_setresuid = SYS_setresuid;
@@ -49,7 +49,7 @@ Upstream-Status: Pending
  #endif
    if (auto p = idval(args.egid); kIsLinux
            ? p && 0 != linux_syscall(k_sys_setresgid, -1, *p, -1)
-@@ -1226,7 +1230,7 @@
+@@ -1228,7 +1232,7 @@
      }
    }
    if (auto p = idval(args.gid); kIsLinux
@@ -58,7 +58,7 @@ Upstream-Status: Pending
            : p && 0 != ::setgid(*p)) {
      if (auto out = args.gid->errout) {
        *out = errno;
-@@ -1244,7 +1248,7 @@
+@@ -1246,7 +1250,7 @@
      }
    }
    if (auto p = idval(args.uid); kIsLinux
@@ -79,8 +79,8 @@ Upstream-Status: Pending
 +
  namespace folly {
  
- uint64_t getCurrentThreadID() {
-@@ -61,6 +65,10 @@
+ uint64_t detail::get_unique_thread_id_slow() {
+@@ -67,6 +71,10 @@
    return uint64_t(tid);
  #elif defined(__EMSCRIPTEN__)
    return uint64_t(gettid());

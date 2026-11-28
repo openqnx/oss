@@ -20,7 +20,7 @@ Upstream-Status: Pending
 
 --- a/folly/debugging/symbolizer/SignalHandler.cpp
 +++ b/folly/debugging/symbolizer/SignalHandler.cpp
-@@ -203,7 +203,11 @@
+@@ -204,7 +204,11 @@
      // We could use PIDFD_SELF since linux-6.15 (released 2025-05-25), but that
      // causes memory leaks on some kernels (see
      // https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git/commit/?id=a2c1f82618b0b65f1ef615aa9cfdac8122537d69).
@@ -32,7 +32,7 @@ Upstream-Status: Pending
      // pidfd_open introduced in linux-5.3 (released 2019-09-15)
      int const fd = to_narrow(linux_syscall(nr_pidfd_open, tid, 0));
      if (-1 == fd) {
-@@ -444,6 +448,7 @@
+@@ -445,6 +449,7 @@
    }
  }
  
@@ -40,7 +40,7 @@ Upstream-Status: Pending
  const char* sigio_reason(int si_code) {
    switch (si_code) {
      case POLL_IN:
-@@ -463,6 +468,12 @@
+@@ -464,6 +469,12 @@
        return generic_sicode_reason(si_code);
    }
  }

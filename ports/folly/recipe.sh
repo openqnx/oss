@@ -3,7 +3,7 @@
 # coroutines, string formatting and conversion (to/from), dynamic/JSON,
 # synchronization primitives, IOBuf, async I/O on libevent, and more.
 # folly tags a release every week; this is one of them.
-VERSION=2026.10.26.00; GIT=https://github.com/facebook/folly.git; REF=v2026.10.26.00
+VERSION=2026.11.23.00; GIT=https://github.com/facebook/folly.git; REF=v2026.11.23.00
 DEPS="boost fast-float fmt gflags glog libevent openssl zlib zstd lz4 xz bzip2 libsodium"
 # Not snappy: the snappy component is built without RTTI (as upstream builds
 # it) and folly subclasses snappy::Source, whose typeinfo then does not exist

@@ -1,9 +1,9 @@
 # coverage: code coverage measurement for Python (the pure-Python tracer; no C tracer).
 # Pure Python: the published wheel is platform independent, so it is
 # installed as released (see scripts/lib/pywheel.sh).
-VERSION=7.17.4
-TARBALL=https://files.pythonhosted.org/packages/fb/b5/3039295337fcda9dfcaf6d4d294246c4400587d8f4a23b29b001c5cea588/coverage-7.17.4-py3-none-any.whl
-SHA256=0f9547c30aeef70904ede391f4cb43d2ddd0a0d2d8fb4a96c75cc422f64afaac
+VERSION=7.17.5
+TARBALL=https://files.pythonhosted.org/packages/6e/df/233499b340a1ddbd177ef662e3f98d20989b4ebe76e0ab676afc4541a400/coverage-7.17.5-py3-none-any.whl
+SHA256=6365cc9f34508faeaaf59ff82b45f6bbda0c823c731039edabc2bd8e774879a7
 DEPS="python3"
 # Python modules are imported, not linked: what they need is named here.
 RUNTIME_DEPS="python3"

@@ -1,6 +1,6 @@
-VERSION=1.11.0
-TARBALL=https://www.tcpdump.org/release/libpcap-1.11.0.tar.gz
-SHA256=596389bc8560ea027dff9db8aaf6c173d992366d9aef4baf5d7c6d180b4d49ad
+VERSION=1.11.1
+TARBALL=https://www.tcpdump.org/release/libpcap-1.11.1.tar.gz
+SHA256=7985b1d20ff82c1e384115038046e0b15034648c6f45c92e08601d4ee1b369ed
 BUILDSYS=autotools
 # QNX has no SocketCAN/netlink; the BPF-based capture path is the right one.
 CONF_ARGS_EXTRA=( --enable-shared --with-pcap=bpf --disable-dbus

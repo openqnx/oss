@@ -1,8 +1,8 @@
 # armadillo: C++ linear algebra library (matrices, decompositions, solvers,
 # statistics) with a MATLAB-like API, on top of BLAS and LAPACK.
-VERSION=15.6.2
-TARBALL=https://downloads.sourceforge.net/arma/armadillo-15.6.2.tar.xz
-SHA256=63ee9351b54994dff7b4e2094a86ace48cfb41354cb65893a9dab7c8a16382c4
+VERSION=15.8.0
+TARBALL=https://downloads.sourceforge.net/arma/armadillo-15.8.0.tar.xz
+SHA256=84cba6695fa523a7bf9d46bd20d000c4d4f108fbdc15ba45c294d507f5def880
 # BLAS and LAPACK both come from OpenBLAS, which is built with its LAPACK
 # (C_LAPACK): OPENBLAS_PROVIDES_LAPACK makes the libarmadillo wrapper link
 # libopenblas only. Without it CMake also picked up clapack's reference

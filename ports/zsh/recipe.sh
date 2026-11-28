@@ -1,7 +1,7 @@
 # Z shell. Version as in the QNX Everywhere 8.0.4r1 image.
-VERSION=5.9
-TARBALL=https://downloads.sourceforge.net/project/zsh/zsh/5.9/zsh-5.9.tar.xz
-SHA256=9b8d1ecedd5b5e81fbf1918e876752a7dd948e05c1a0dba10ab863842d45acd5
+VERSION=5.9.2
+TARBALL=https://downloads.sourceforge.net/project/zsh/zsh/5.9.2/zsh-5.9.2.tar.xz
+SHA256=36fa734374b44783582cec09bcd67822e2f992c779ec1624ab5596df078d2f81
 # Also linked at run time (found by scripts/gen-dependency-index): libiconv
 DEPS="ncurses pcre2 libiconv"
 BUILDSYS=autotools

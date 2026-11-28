@@ -8,10 +8,9 @@ machine. Keep the definition to the build tree ($<BUILD_INTERFACE:...>).
 
 Upstream-Status: Pending
 
-
 --- a/CMakeLists.txt
 +++ b/CMakeLists.txt
-@@ -321,7 +321,7 @@
+@@ -364,7 +364,7 @@
  if (TARGET folly_testing_test_util)
    target_compile_definitions(
      folly_testing_test_util
@@ -20,7 +19,7 @@ Upstream-Status: Pending
    )
  endif ()
  
-@@ -336,7 +336,7 @@
+@@ -381,7 +381,7 @@
  add_library(Folly::folly_test_util ALIAS folly_test_util)
  target_compile_definitions(
    folly_test_util

@@ -6,7 +6,7 @@
 # in an out-of-tree build, 0003 lets "avahi-daemon --no-drop-root" run
 # without an avahi account (a stock QNX system has none), 0004 stops the
 # client tools aborting on SIGINT/SIGTERM (QNX's POLLIN is two bits).
-VERSION=0.9-rc3; GIT=https://github.com/avahi/avahi.git; REF=v0.9-rc3
+VERSION=0.9-rc5; GIT=https://github.com/avahi/avahi.git; REF=v0.9-rc5
 DEPS="dbus expat libdaemon gobject-introspection"
 BUILDSYS=autotools
 # QNX's network stack is FreeBSD's: interfaces and addresses come from the

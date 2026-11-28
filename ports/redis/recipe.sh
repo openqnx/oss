@@ -4,7 +4,7 @@
 # probabilistic) are separate repositories that scripts/build.sh builds when
 # cloned under modules/, and they need Rust and other toolchains; they are
 # not part of this port. TLS is built in, against the staged OpenSSL.
-VERSION=8.10.3; GIT=https://github.com/redis/redis.git; REF=8.10.3
+VERSION=8.12.0; GIT=https://github.com/redis/redis.git; REF=8.12.0
 DEPS="openssl"
 BUILDSYS=custom
 # The Makefile is used directly from src/ (the top-level one goes through

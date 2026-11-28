@@ -46,7 +46,7 @@ Upstream-Status: QNX-specific
  
 --- a/src/MainWindow.cpp
 +++ b/src/MainWindow.cpp
-@@ -952,10 +952,15 @@
+@@ -988,10 +988,15 @@
  
      if ( currentItem )
      {

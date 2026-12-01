@@ -195,7 +195,20 @@ PASS swaylock
 3. **On the target**: [`test_swaylock`](../../tests/src/) -- a program linked against swaylock the way an application would be -- run on QNX 8.0, each check printing `ok`/`FAIL`:
 
 
-Not run on a target yet: `scripts/verify-on-target -t "<target>" <target> swaylock`.
+Results recorded in [`tests/results/`](../../tests/results/) (`scripts/record-results`, `scripts/verify-on-target`):
+
+| Arch | Target | Installed from | Version | Result | Date | Log |
+|---|---|---|---|---|---|---|
+| aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | swaylock 1.8.6-r0 | ❌ FAIL | 2026-11-25 | [log](../../tests/logs/8.0.6/aarch64le/swaylock-1.8.6-r0.log) |
+| aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | swaylock 1.8.6-r1 | ❌ FAIL | 2026-11-25 | [log](../../tests/logs/8.0.6/aarch64le/swaylock-1.8.6-r1.log) |
+| aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | swaylock 1.8.6-r2 | ✅ PASS | 2026-11-25 | [log](../../tests/logs/8.0.6/aarch64le/swaylock-1.8.6-r2.log) |
+| aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | swaylock 1.8.6-r3 | ✅ PASS | 2026-11-28 | [log](../../tests/logs/8.0.6/aarch64le/swaylock-1.8.6-r3.log) |
+| x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | swaylock 1.8.6-r0 | ❌ FAIL | 2026-11-25 | [log](../../tests/logs/8.0.6/x86_64/swaylock-1.8.6-r0.log) |
+| x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | swaylock 1.8.6-r1 | ❌ FAIL | 2026-11-25 | [log](../../tests/logs/8.0.6/x86_64/swaylock-1.8.6-r1.log) |
+| x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | swaylock 1.8.6-r2 | ✅ PASS | 2026-11-25 | [log](../../tests/logs/8.0.6/x86_64/swaylock-1.8.6-r2.log) |
+| x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | swaylock 1.8.6-r3 | ✅ PASS | 2026-11-27 | [log](../../tests/logs/8.0.6/x86_64/swaylock-1.8.6-r3.log) |
+
+The targets are stock QNX SDP 8.0 QEMU images; [docs/qemu-test-vms.md](../../docs/qemu-test-vms.md) shows how to build the same ones and run the same commands yourself.
 
 ## Versions
 

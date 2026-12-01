@@ -4,8 +4,8 @@ Two kinds, by whether anything else from this repository is needed:
 
 | Kind | Meaning | Components |
 |---|---|---|
-| 🟢 **Standalone** | builds with the QNX SDP alone and runs on a stock QNX image -- port it on its own | **323** |
-| 🔴 **Dependent** | needs other components built first (listed per component, in build order) | **674** |
+| 🟢 **Standalone** | builds with the QNX SDP alone and runs on a stock QNX image -- port it on its own | **324** |
+| 🔴 **Dependent** | needs other components built first (listed per component, in build order) | **676** |
 
 Dependent components split further by what they need at run time (266 run on their own once built). Each component's README (`ports/<name>/README.md`) walks through porting it by hand from the upstream source -- download, QNX patches, configure, build, install, package, test -- with its dependencies first when it has any.
 
@@ -13,9 +13,9 @@ Every component is in exactly one of three classes. The class is computed by `sc
 
 | Class | Build | Run on the target | Components |
 |---|---|---|---|
-| **[Standalone](#standalone)** | QNX SDP only | stock QNX image, nothing else | **323** |
+| **[Standalone](#standalone)** | QNX SDP only | stock QNX image, nothing else | **324** |
 | **[Runtime-standalone](#runtime-standalone)** | needs other components first | on its own | **266** |
-| **[Dependent](#dependent)** | needs other components first | needs other components installed | **408** |
+| **[Dependent](#dependent)** | needs other components first | needs other components installed | **410** |
 
 Libraries that ship with the QNX SDP target (libc, libm, libsocket, libregex, libc++, the eventfd/epoll shims, ...) are part of every QNX 8.0 system and are never counted as dependencies.
 
@@ -25,7 +25,7 @@ Machine-readable: [`ports/dependencies.json`](ports/dependencies.json).
 
 ## Standalone
 
-323 components. Clone the upstream source, apply the patches in `ports/<name>/patches/`, build with the QNX toolchain files -- nothing else from this repository has to be built first, and the result runs on a stock QNX 8.0 target.
+324 components. Clone the upstream source, apply the patches in `ports/<name>/patches/`, build with the QNX toolchain files -- nothing else from this repository has to be built first, and the result runs on a stock QNX 8.0 target.
 
 ✅ = built against an *empty* staging tree by `scripts/verify-standalone`, proving the build cannot have picked anything up from other components.
 
@@ -36,6 +36,7 @@ Machine-readable: [`ports/dependencies.json`](ports/dependencies.json).
 | [`acado`](ports/acado/) | 1.2.2_beta | cmake | – | 0 |
 | [`ada`](ports/ada/) | 4.1.1 | cmake | – | 1 |
 | [`adwaita-fonts`](ports/adwaita-fonts/) | 49.0 | custom | – | 1 |
+| [`aml`](ports/aml/) | 1.0.0 | meson | – | 2 |
 | [`aom`](ports/aom/) | 3.15.3 | cmake | – | 3 |
 | [`apriltag`](ports/apriltag/) | 3.4.5 | cmake | – | 0 |
 | [`asio`](ports/asio/) | 1-39-0 | custom | – | 1 |
@@ -124,7 +125,7 @@ Machine-readable: [`ports/dependencies.json`](ports/dependencies.json).
 | [`gklib`](ports/gklib/) | 5.1.1-git-20230326 | cmake | – | 1 |
 | [`glm`](ports/glm/) | 1.0.3 | cmake | – | 0 |
 | [`gloo`](ports/gloo/) | 0_git20261104 | cmake | – | 0 |
-| [`gmp`](ports/gmp/) | 6.3.0 | autotools | – | 8 |
+| [`gmp`](ports/gmp/) | 6.3.0 | autotools | – | 9 |
 | [`googletest`](ports/googletest/) | 1.18.0 | cmake | – | 0 |
 | [`gperf`](ports/gperf/) | 3.3 | autotools | – | 0 |
 | [`graphite2`](ports/graphite2/) | 1.3.15 | cmake | – | 2 |
@@ -145,7 +146,7 @@ Machine-readable: [`ports/dependencies.json`](ports/dependencies.json).
 | [`iperf2`](ports/iperf2/) | 2.2.2 | autotools | – | 0 |
 | [`iso-codes`](ports/iso-codes/) | 4.17.0 | autotools | – | 1 |
 | [`isotp-c`](ports/isotp-c/) | 1.9.3 | custom | – | 0 |
-| [`jansson`](ports/jansson/) | 2.15.1 | cmake | – | 0 |
+| [`jansson`](ports/jansson/) | 2.15.1 | cmake | – | 1 |
 | [`json-c`](ports/json-c/) | 0.19-20260627 | cmake | – | 0 |
 | [`jsoncpp`](ports/jsoncpp/) | 1.9.8 | cmake | – | 0 |
 | [`kineto`](ports/kineto/) | 0-git-20250214 | cmake | – | 0 |
@@ -161,7 +162,7 @@ Machine-readable: [`ports/dependencies.json`](ports/dependencies.json).
 | [`libde265`](ports/libde265/) | 1.1.3 | cmake | – | 1 |
 | [`libdeflate`](ports/libdeflate/) | 1.27 | cmake | – | 1 |
 | [`libdisplay-info`](ports/libdisplay-info/) | 0.4.0 | meson | – | 0 |
-| [`libdrm-headers`](ports/libdrm-headers/) | 2.4.129 | custom | – | 3 |
+| [`libdrm-headers`](ports/libdrm-headers/) | 2.4.129 | custom | – | 5 |
 | [`libev`](ports/libev/) | 4.33 | autotools | – | 0 |
 | [`libexif`](ports/libexif/) | 0.6.26 | autotools | – | 2 |
 | [`libfdt`](ports/libfdt/) | 1.8.1 | meson | – | 0 |
@@ -170,7 +171,7 @@ Machine-readable: [`ports/dependencies.json`](ports/dependencies.json).
 | [`libhevc`](ports/libhevc/) | 1.8.7 | cmake | – | 0 |
 | [`libiconv`](ports/libiconv/) | 1.19.1 | autotools | – | 27 |
 | [`libinih`](ports/libinih/) | 58 | meson | – | 1 |
-| [`libjpeg-turbo`](ports/libjpeg-turbo/) | 3.2.1 | cmake | – | 25 |
+| [`libjpeg-turbo`](ports/libjpeg-turbo/) | 3.2.1 | cmake | – | 26 |
 | [`libjson`](ports/libjson/) | 0.8-git-20260512 | custom | – | 1 |
 | [`libmd`](ports/libmd/) | 1.3.0 | autotools | – | 1 |
 | [`libmetal`](ports/libmetal/) | 2026.10.0 | cmake | – | 1 |
@@ -205,7 +206,7 @@ Machine-readable: [`ports/dependencies.json`](ports/dependencies.json).
 | [`libxcvt`](ports/libxcvt/) | 0.1.3 | meson | – | 1 |
 | [`libxo`](ports/libxo/) | 2.3.0 | autotools | – | 0 |
 | [`libyaml`](ports/libyaml/) | 0.2.7 | cmake | – | 4 |
-| [`linux-headers-input-codes`](ports/linux-headers-input-codes/) | 6.12 | custom | – | 5 |
+| [`linux-headers-input-codes`](ports/linux-headers-input-codes/) | 6.12 | custom | – | 6 |
 | [`lmbench`](ports/lmbench/) | 3.0-git-20260929 | custom | – | 0 |
 | [`log4cpp`](ports/log4cpp/) | 1.1.6 | autotools | – | 0 |
 | [`lua`](ports/lua/) | 5.4.7 | custom | – | 0 |
@@ -350,7 +351,7 @@ Machine-readable: [`ports/dependencies.json`](ports/dependencies.json).
 | [`zerotier-one`](ports/zerotier-one/) | 1.16.2 | custom | – | 0 |
 | [`zimg`](ports/zimg/) | 3.0.6 | autotools | – | 0 |
 | [`zip`](ports/zip/) | 3.0 | custom | – | 1 |
-| [`zlib`](ports/zlib/) | 1.4 | cmake | – | 102 |
+| [`zlib`](ports/zlib/) | 1.4 | cmake | – | 103 |
 | [`zlib-ng`](ports/zlib-ng/) | 2.3.3 | cmake | – | 0 |
 | [`zserio`](ports/zserio/) | 2.20.0 | cmake | – | 0 |
 | [`zstd`](ports/zstd/) | 1.6.0 | cmake | – | 31 |
@@ -630,7 +631,7 @@ Machine-readable: [`ports/dependencies.json`](ports/dependencies.json).
 
 ## Dependent
 
-408 components. Both the build and the target need other components. *Runtime* is the set of components whose shared libraries these binaries load -- the packages `oss-get` installs with it.
+410 components. Both the build and the target need other components. *Runtime* is the set of components whose shared libraries these binaries load -- the packages `oss-get` installs with it.
 
 | Component | Version | Needs to build | Needs at run time | Run-time closure |
 |---|---|---|---|---|
@@ -870,6 +871,7 @@ Machine-readable: [`ports/dependencies.json`](ports/dependencies.json).
 | [`mpc`](ports/mpc/) | 1.4.1 | gmp mpfr | gmp mpfr | 2 |
 | [`mpfr`](ports/mpfr/) | 4.2.2 | gmp | gmp | 1 |
 | [`nano`](ports/nano/) | 8.7.1 | ncurses zlib file | file ncurses zlib | 6 |
+| [`neatvnc`](ports/neatvnc/) | 1.0.4 | aml pixman zlib libjpeg-turbo gnutls nettle gmp libdrm-headers | aml gmp gnutls libjpeg-turbo nettle pixman zlib | 15 |
 | [`neon`](ports/neon/) | 0.37.1 | openssl expat zlib | expat openssl zlib | 3 |
 | [`neovim`](ports/neovim/) | 0.12.6 | luajit libuv utf8proc tree-sitter unibilium lua-lpeg luv libiconv gettext | gettext libiconv luv tree-sitter unibilium utf8proc | 9 |
 | [`nettle`](ports/nettle/) | 3.10.1 | gmp | gmp | 1 |
@@ -1011,6 +1013,7 @@ Machine-readable: [`ports/dependencies.json`](ports/dependencies.json).
 | [`vsomeip`](ports/vsomeip/) | 3.8.0 | boost | boost | 5 |
 | [`vte`](ports/vte/) | 0.78.7 | gtk3 gtk4 pcre2 fribidi icu glib gnutls lz4 | at-spi2-core cairo fribidi gdk-pixbuf gettext glib gnutls graphene gtk3 gtk4 icu lz4 pango pcre2 | 58 |
 | [`wayland`](ports/wayland/) | 1.26.0 | libffi expat libxml2 | libffi | 1 |
+| [`wayvnc`](ports/wayvnc/) | 0.10.2 | neatvnc aml wayland pixman libxkbcommon jansson libdrm-headers linux-headers-input-codes | aml jansson libxkbcommon neatvnc pixman wayland | 22 |
 | [`webkitgtk`](ports/webkitgtk/) | 2.54.3 | gtk3 glib cairo fontconfig freetype libgcrypt libtasn1 harfbuzz icu libjpeg-turbo libepoxy libxml2 libpng sqlite zlib libwebp libxslt libsoup gstreamer gst-plugins-base hyphen woff2 libx11 wayland wayland-protocols libxkbcommon at-spi2-core gst-plugins-bad lcms2 libavif libjxl libsecret expat | at-spi2-core cairo expat fontconfig freetype gdk-pixbuf gettext glib gst-plugins-base gstreamer gtk3 harfbuzz hyphen icu lcms2 libavif libepoxy libgcrypt libgpg-error libjpeg-turbo libjxl libpng libsecret libsoup libtasn1 libwebp libxml2 libxslt pango sqlite zlib | 72 |
 | [`webrtc-screencast`](ports/webrtc-screencast/) | 1.1 | webrtc wayland wlr-protocols libxkbcommon | libxkbcommon wayland | 6 |
 | [`wget`](ports/wget/) | 1.25.0 | gnutls libidn2 zlib pcre2 libpsl | gnutls libiconv libpsl libunistring nettle pcre2 zlib | 14 |

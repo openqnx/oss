@@ -593,6 +593,33 @@
   "unresolved": [],
   "version": "51.0"
  },
+ "aml": {
+  "build_closure": [],
+  "build_deps": [],
+  "buildsys": "meson",
+  "built": {
+   "aarch64le": true,
+   "x86_64": true
+  },
+  "class": "standalone",
+  "installs": {
+   "bins": [],
+   "files": 6,
+   "headers": 1,
+   "libs": [
+    "usr/local/lib/libaml.so",
+    "usr/local/lib/libaml.so.1",
+    "usr/local/lib/libaml.so.1.0.0"
+   ]
+  },
+  "linked_by_dev_name": [],
+  "runtime_closure": [],
+  "runtime_deps": [],
+  "standalone_verified": {},
+  "undeclared": [],
+  "unresolved": [],
+  "version": "1.0.0"
+ },
  "amqp-cpp": {
   "build_closure": [
    "openssl"
@@ -23981,6 +24008,84 @@
   "undeclared": [],
   "unresolved": [],
   "version": "6.6"
+ },
+ "neatvnc": {
+  "build_closure": [
+   "aml",
+   "brotli",
+   "gettext",
+   "gmp",
+   "gnutls",
+   "libdrm-headers",
+   "libiconv",
+   "libidn2",
+   "libjpeg-turbo",
+   "libpng",
+   "libtasn1",
+   "libunistring",
+   "ncurses",
+   "nettle",
+   "pixman",
+   "zlib",
+   "zstd"
+  ],
+  "build_deps": [
+   "aml",
+   "pixman",
+   "zlib",
+   "libjpeg-turbo",
+   "gnutls",
+   "nettle",
+   "gmp",
+   "libdrm-headers"
+  ],
+  "buildsys": "meson",
+  "built": {
+   "aarch64le": true,
+   "x86_64": true
+  },
+  "class": "dependent",
+  "installs": {
+   "bins": [],
+   "files": 6,
+   "headers": 1,
+   "libs": [
+    "usr/local/lib/libneatvnc.so",
+    "usr/local/lib/libneatvnc.so.1",
+    "usr/local/lib/libneatvnc.so.1.0.4"
+   ]
+  },
+  "linked_by_dev_name": [],
+  "runtime_closure": [
+   "aml",
+   "brotli",
+   "gettext",
+   "gmp",
+   "gnutls",
+   "libiconv",
+   "libidn2",
+   "libjpeg-turbo",
+   "libtasn1",
+   "libunistring",
+   "ncurses",
+   "nettle",
+   "pixman",
+   "zlib",
+   "zstd"
+  ],
+  "runtime_deps": [
+   "aml",
+   "gmp",
+   "gnutls",
+   "libjpeg-turbo",
+   "nettle",
+   "pixman",
+   "zlib"
+  ],
+  "standalone_verified": {},
+  "undeclared": [],
+  "unresolved": [],
+  "version": "1.0.4"
  },
  "neon": {
   "build_closure": [
@@ -49127,6 +49232,104 @@
   "undeclared": [],
   "unresolved": [],
   "version": "1.50"
+ },
+ "wayvnc": {
+  "build_closure": [
+   "aml",
+   "brotli",
+   "bzip2",
+   "expat",
+   "gdbm",
+   "gettext",
+   "gmp",
+   "gnutls",
+   "jansson",
+   "libdrm-headers",
+   "libffi",
+   "libiconv",
+   "libidn2",
+   "libjpeg-turbo",
+   "libpng",
+   "libtasn1",
+   "libunistring",
+   "libxkbcommon",
+   "libxml2",
+   "linux-headers-input-codes",
+   "ncurses",
+   "neatvnc",
+   "nettle",
+   "openssl",
+   "pixman",
+   "python3",
+   "readline",
+   "sqlite",
+   "wayland",
+   "xz",
+   "zlib",
+   "zstd"
+  ],
+  "build_deps": [
+   "neatvnc",
+   "aml",
+   "wayland",
+   "pixman",
+   "libxkbcommon",
+   "jansson",
+   "libdrm-headers",
+   "linux-headers-input-codes"
+  ],
+  "buildsys": "meson",
+  "built": {
+   "aarch64le": true,
+   "x86_64": true
+  },
+  "class": "dependent",
+  "installs": {
+   "bins": [
+    "usr/local/bin/wayvnc",
+    "usr/local/bin/wayvncctl"
+   ],
+   "files": 2,
+   "headers": 0,
+   "libs": []
+  },
+  "linked_by_dev_name": [],
+  "runtime_closure": [
+   "aml",
+   "brotli",
+   "gettext",
+   "gmp",
+   "gnutls",
+   "jansson",
+   "libffi",
+   "libiconv",
+   "libidn2",
+   "libjpeg-turbo",
+   "libtasn1",
+   "libunistring",
+   "libxkbcommon",
+   "libxml2",
+   "ncurses",
+   "neatvnc",
+   "nettle",
+   "pixman",
+   "wayland",
+   "xz",
+   "zlib",
+   "zstd"
+  ],
+  "runtime_deps": [
+   "aml",
+   "jansson",
+   "libxkbcommon",
+   "neatvnc",
+   "pixman",
+   "wayland"
+  ],
+  "standalone_verified": {},
+  "undeclared": [],
+  "unresolved": [],
+  "version": "0.10.2"
  },
  "webkitgtk": {
   "build_closure": [

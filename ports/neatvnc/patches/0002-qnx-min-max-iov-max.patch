@@ -1,0 +1,45 @@
+QNX: MIN(), MAX() and IOV_MAX
+
+The sources take MIN() and MAX() from <sys/param.h> and IOV_MAX from
+<limits.h>. QNX's <sys/param.h> does not define the two macros, and its
+<limits.h> leaves IOV_MAX undefined. include/qnx-compat.h supplies them
+(IOV_MAX as _XOPEN_IOV_MAX, the count every system accepts) and is included
+ahead of every source file on QNX only.
+
+Upstream-Status: QNX-specific
+
+--- a/meson.build
++++ b/meson.build
+@@ -21,6 +21,10 @@
+ 	'-Wno-format-truncation',
+ ]
+ 
++if host_system == 'qnx'
++	c_args += ['-include', meson.current_source_dir() / 'include/qnx-compat.h']
++endif
++
+ if buildtype != 'debug' and buildtype != 'debugoptimized'
+ 	c_args += '-DNDEBUG'
+ endif
+--- /dev/null
++++ b/include/qnx-compat.h
+@@ -0,0 +1,19 @@
++/* QNX: what the sources expect from <sys/param.h> and <limits.h> on Linux
++ * and the BSDs. Included ahead of every source file (meson.build). */
++#pragma once
++
++#include <limits.h>
++#include <sys/param.h>
++
++#ifndef MIN
++#define MIN(a, b) ((a) < (b) ? (a) : (b))
++#endif
++#ifndef MAX
++#define MAX(a, b) ((a) > (b) ? (a) : (b))
++#endif
++
++/* <limits.h> leaves IOV_MAX undefined (the limit is a run-time value there);
++ * _XOPEN_IOV_MAX (16) is the count every system accepts. */
++#ifndef IOV_MAX
++#define IOV_MAX _XOPEN_IOV_MAX
++#endif

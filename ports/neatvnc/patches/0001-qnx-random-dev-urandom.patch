@@ -1,0 +1,64 @@
+crypto: read /dev/urandom on QNX
+
+QNX has neither getrandom() nor arc4random_buf(), so the configure step
+stopped with "No random generator available" as soon as the nettle-based
+authentication was enabled. On QNX crypto_random() now reads /dev/urandom,
+which the system's random service provides.
+
+Upstream-Status: QNX-specific
+
+--- a/meson.build
++++ b/meson.build
+@@ -168,6 +168,13 @@
+ 	have_random = true
+ endif
+ 
++# QNX has neither getrandom() nor arc4random_buf(); its random service
++# provides /dev/urandom.
++if not have_random and host_system == 'qnx'
++	config.set('HAVE_DEV_URANDOM', true)
++	have_random = true
++endif
++
+ 
+ if nettle.found() and hogweed.found() and gmp.found()
+ 	enable_websocket = true
+--- a/src/crypto/random.c
++++ b/src/crypto/random.c
+@@ -26,6 +26,12 @@
+ #include "neatvnc.h"
+ #elif defined(HAVE_ARC4RANDOM)
+ #include <stdlib.h>
++#elif defined(HAVE_DEV_URANDOM)
++#include <errno.h>
++#include <fcntl.h>
++#include <string.h>
++#include <unistd.h>
++#include "neatvnc.h"
+ #endif
+ 
+ 
+@@ -45,6 +51,23 @@
+ 	}
+ #elif defined(HAVE_ARC4RANDOM)
+ 	arc4random_buf(dst, len);
++#elif defined(HAVE_DEV_URANDOM)
++	int fd = open("/dev/urandom", O_RDONLY | O_CLOEXEC);
++	if (fd < 0)
++		nvnc_log(NVNC_LOG_PANIC, "cannot open /dev/urandom: %s",
++			strerror(errno));
++	while (len) {
++		ssize_t nr = read(fd, dst, len);
++		if (nr <= 0) {
++			if (nr < 0 && errno == EINTR)
++				continue;
++			nvnc_log(NVNC_LOG_PANIC, "reading /dev/urandom failed: %s",
++				nr < 0 ? strerror(errno) : "end of file");
++		}
++		dst += nr;
++		len -= nr;
++	}
++	close(fd);
+ #else
+ #error No random generator available
+ #endif

@@ -1,0 +1,37 @@
+QNX: MIN() and MAX()
+
+QNX's <sys/param.h> does not define MIN() and MAX(), which the sources
+expect from it; the link failed with an undefined reference to MIN.
+qnx/qnx-compat.h defines them and is included ahead of every source file on
+QNX only.
+
+Upstream-Status: QNX-specific
+
+--- a/meson.build
++++ b/meson.build
+@@ -41,6 +41,10 @@
+ 	c_args += '-DNDEBUG'
+ endif
+ 
++if host_system == 'qnx'
++	c_args += ['-include', meson.current_source_dir() / 'qnx/qnx-compat.h']
++endif
++
+ add_project_arguments(c_args, language: 'c')
+ 
+ cc = meson.get_compiler('c')
+--- /dev/null
++++ b/qnx/qnx-compat.h
+@@ -0,0 +1,12 @@
++/* QNX: <sys/param.h> has no MIN()/MAX() there. Included ahead of every
++ * source file (meson.build). */
++#pragma once
++
++#include <sys/param.h>
++
++#ifndef MIN
++#define MIN(a, b) ((a) < (b) ? (a) : (b))
++#endif
++#ifndef MAX
++#define MAX(a, b) ((a) > (b) ? (a) : (b))
++#endif

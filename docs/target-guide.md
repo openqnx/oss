@@ -125,11 +125,11 @@ unpack it under `/data/oss`, or `test_suites/8.0/<arch>/bin/test_<test>`).
 ## Standalone and dependent
 
 
-**323 standalone** components build with the QNX SDP alone and run on a vanilla image with nothing else: `apk add <name>` installs one package. **674 dependent** components need others: apk installs those first by itself (the *needs at run time* column); to build one yourself, build its *build* dependencies first (`ports/<name>/README.md` lists them in order).
+**324 standalone** components build with the QNX SDP alone and run on a vanilla image with nothing else: `apk add <name>` installs one package. **676 dependent** components need others: apk installs those first by itself (the *needs at run time* column); to build one yourself, build its *build* dependencies first (`ports/<name>/README.md` lists them in order).
 
 Verified: `x86✅` / `a64✅` passed on x86_64 / aarch64 (QEMU) with the version in `dists/`, `ᵛ` on a vanilla image installed with apk; details per component in its README's *How it was verified*.
 
-### Standalone (323)
+### Standalone (324)
 
 | Component | What it is | Version | Install | Test package | Verified |
 |---|---|---|---|---|---|
@@ -138,6 +138,7 @@ Verified: `x86✅` / `a64✅` passed on x86_64 / aarch64 (QEMU) with the version
 | [`acado`](../ports/acado/) | ACADO Toolkit: optimal control, MPC/MHE and embedded solver code generation | 1.2.2_beta | `apk add acado` | `qnx-test-acado` | x86✅ᵛ a64✅ᵛ |
 | [`ada`](../ports/ada/) | Fast WHATWG-compliant URL parser library for C++ | 4.1.1 | `apk add ada` | `qnx-test-ada` | x86✅ᵛ a64✅ᵛ |
 | [`adwaita-fonts`](../ports/adwaita-fonts/) | Adwaita Sans and Adwaita Mono, the GNOME fonts | 49.0 | `apk add adwaita-fonts` | `qnx-test-adwaita-fonts` | x86✅ᵛ a64✅ᵛ |
+| [`aml`](../ports/aml/) | Event loop library for C: fd handlers, timers, signals, thread pool | 1.0.0 | `apk add aml` | `qnx-test-aml` | x86✅ᵛ a64✅ᵛ |
 | [`aom`](../ports/aom/) | AV1 video codec library from the Alliance for Open Media | 3.15.3 | `apk add aom` | `qnx-test-aom` | x86✅ᵛ a64✅ᵛ |
 | [`apriltag`](../ports/apriltag/) | AprilTag visual fiducial detection library (tag families 36h11, 25h9, 16h5, Standard, Circle) | 3.4.5 | `apk add apriltag` | `qnx-test-apriltag` | x86✅ᵛ a64✅ᵛ |
 | [`asio`](../ports/asio/) | Header-only C++ library for asynchronous network and low-level I/O | 1-39-0 | `apk add asio` | `qnx-test-asio` | – |
@@ -457,7 +458,7 @@ Verified: `x86✅` / `a64✅` passed on x86_64 / aarch64 (QEMU) with the version
 | [`zserio`](../ports/zserio/) | C++ runtime library of zserio, a serialization framework for binary data | 2.20.0 | `apk add zserio` | `qnx-test-zserio` | x86✅ᵛ a64✅ᵛ |
 | [`zstd`](../ports/zstd/) | Fast real-time lossless compression library (Zstandard) | 1.6.0 | `apk add zstd` | `qnx-test-zstd` | x86✅ᵛ a64✅ᵛ |
 
-### Dependent (674)
+### Dependent (676)
 
 | Component | What it is | Version | Install | Needs at run time | Needs to build | Test package | Verified |
 |---|---|---|---|---|---|---|---|
@@ -729,6 +730,7 @@ Verified: `x86✅` / `a64✅` passed on x86_64 / aarch64 (QEMU) with the version
 | [`mythes`](../ports/mythes/) | MyThes thesaurus library (OpenOffice/LibreOffice thesaurus format) | 1.2.4 | `apk add mythes` | – | hunspell | `qnx-test-mythes` | x86✅ᵛ a64✅ᵛ |
 | [`nano`](../ports/nano/) | GNU nano, a small and simple terminal text editor | 8.7.1 | `apk add nano` | file ncurses zlib | ncurses zlib file | `qnx-test-nano` | x86✅ᵛ a64✅ᵛ |
 | [`native-toolchain`](../ports/native-toolchain/) | cc, c++, gcc and g++ on the target: clang set up for QNX programs | 1.0 | `apk add native-toolchain` | – | llvm binutils pkgconf make | `qnx-test-native-toolchain` | x86✅ᵛ a64✅ᵛ |
+| [`neatvnc`](../ports/neatvnc/) | VNC server library: Tight, ZRLE, JPEG, TLS, WebSocket | 1.0.4 | `apk add neatvnc` | aml gmp gnutls libjpeg-turbo nettle pixman zlib | aml pixman zlib libjpeg-turbo gnutls nettle gmp libdrm-headers | `qnx-test-neatvnc` | x86✅ᵛ a64✅ᵛ |
 | [`neon`](../ports/neon/) | HTTP and WebDAV client library, with a C interface | 0.37.1 | `apk add neon` | expat openssl zlib | openssl expat zlib | `qnx-test-neon` | x86✅ᵛ a64✅ᵛ |
 | [`neovim`](../ports/neovim/) | Vim-based extensible text editor | 0.12.6 | `apk add neovim` | gettext libiconv luv tree-sitter unibilium utf8proc | luajit libuv utf8proc tree-sitter unibilium lua-lpeg luv libiconv gettext | `qnx-test-neovim` | x86✅ᵛ a64✅ᵛ |
 | [`nettle`](../ports/nettle/) | Low-level cryptographic library | 3.10.1 | `apk add nettle` | gmp | gmp | `qnx-test-nettle` | x86✅ᵛ a64✅ᵛ |
@@ -1098,6 +1100,7 @@ Verified: `x86✅` / `a64✅` passed on x86_64 / aarch64 (QEMU) with the version
 | [`vte`](../ports/vte/) | Virtual terminal widget library for GTK | 0.78.7 | `apk add vte` | at-spi2-core cairo fribidi gdk-pixbuf gettext glib gnutls graphene gtk3 gtk4 icu lz4 pango pcre2 | gtk3 gtk4 pcre2 fribidi icu glib gnutls lz4 | `qnx-test-vte` | x86✅ᵛ a64✅ᵛ |
 | [`wayland`](../ports/wayland/) | Wayland display protocol client and server libraries | 1.26.0 | `apk add wayland` | libffi | libffi expat libxml2 | `qnx-test-wayland` | x86✅ᵛ a64✅ᵛ |
 | [`wayland-protocols`](../ports/wayland-protocols/) | Extension protocol definitions for Wayland (XML files) | 1.50 | `apk add wayland-protocols` | – | wayland | `qnx-test-wayland-protocols` | x86✅ᵛ a64✅ᵛ |
+| [`wayvnc`](../ports/wayvnc/) | VNC server for wlroots-based Wayland compositors (labwc, sway) | 0.10.2 | `apk add wayvnc` | aml jansson libxkbcommon neatvnc pixman wayland | neatvnc aml wayland pixman libxkbcommon jansson libdrm-headers linux-headers-input-codes | `qnx-test-wayvnc` | x86✅ᵛ a64✅ᵛ |
 | [`webkitgtk`](../ports/webkitgtk/) | WebKitGTK web content engine for GTK applications | 2.54.3 | `apk add webkitgtk` | at-spi2-core cairo expat fontconfig freetype gdk-pixbuf gettext glib gst-plugins-base gstreamer gtk3 harfbuzz hyphen icu lcms2 libavif libepoxy libgcrypt libgpg-error libjpeg-turbo libjxl libpng libsecret libsoup libtasn1 libwebp libxml2 libxslt pango sqlite zlib | gtk3 glib cairo fontconfig freetype libgcrypt libtasn1 harfbuzz icu libjpeg-turbo libepoxy libxml2 libpng sqlite zlib libwebp libxslt libsoup gstreamer gst-plugins-base hyphen woff2 libx11 wayland wayland-protocols libxkbcommon at-spi2-core gst-plugins-bad lcms2 libavif libjxl libsecret expat | `qnx-test-webkitgtk` | x86✅ᵛ a64✅ᵛ |
 | [`webrtc-screencast`](../ports/webrtc-screencast/) | Watch the desktop in a web browser over WebRTC (view only) | 1.1 | `apk add webrtc-screencast` | libxkbcommon wayland | webrtc wayland wlr-protocols libxkbcommon | `qnx-test-webrtc-screencast` | x86✅ᵛ a64✅ᵛ |
 | [`wget`](../ports/wget/) | GNU Wget, non-interactive HTTP, HTTPS and FTP downloader | 1.25.0 | `apk add wget` | gnutls libiconv libpsl libunistring nettle pcre2 zlib | gnutls libidn2 zlib pcre2 libpsl | `qnx-test-cli-tools` | x86✅ᵛ a64✅ᵛ |

@@ -1,0 +1,56 @@
+Wait for signals with pselect() on QNX: sigsuspend() can miss a SIGCHLD.
+
+On QNX 8.0 a script with nested command substitutions hangs most of the
+time (fib() via $(fib ...): 6 of 10 runs for fib 6, 10 of 10 for fib 10;
+even echo $(echo $(echo $(echo x))) now and then). The hung shell sits in
+sigsuspend() in waitforpid(): its child has already been reaped by the
+SIGCHLD handler, and no signal is pending. A small C program doing the same
+(block SIGCHLD, fork, read the pipe to EOF, then the kill(pid, 0) /
+sigsuspend() loop) hangs the same way, while waiting with waitpid() or by
+polling does not, so this is QNX's sigsuspend() not returning after the
+handler ran, not zsh's logic.
+
+signal_suspend() now waits through pselect() with the same signal mask and
+a 10 ms timeout on QNX. Both callers (waitforpid, zwaitjob) loop and check
+their condition again after it returns, so a lost wakeup costs at most one
+timeout instead of a hang.
+
+Upstream-Status: QNX-specific
+
+--- a/Src/signals.c
++++ b/Src/signals.c
+@@ -29,6 +29,10 @@
+ 
+ #include "zsh.mdh"
+ #include "signals.pro"
++
++#ifdef __QNXNTO__
++#include <sys/select.h>
++#endif
+  
+ /* Array describing the state of each signal: an element contains *
+  * 0 for the default action or some ZSIG_* flags ored together.   *
+@@ -228,7 +232,23 @@
+ 	  (sigtrapped[SIGINT] & ~ZSIG_IGNORED)))
+ 	sigaddset(&set, SIGINT);
+ 
++#ifdef __QNXNTO__
++    /*
++     * QNX 8.0: a SIGCHLD that arrives while it is blocked during a read
++     * from a pipe (command substitution) is handled once sigsuspend()
++     * unblocks it -- the child is reaped -- but sigsuspend() then does not
++     * always return, and the shell waits forever (nested $(...) hang
++     * most of the time). Wait with the same mask through pselect() with
++     * a 10 ms timeout instead: every caller loops and checks its
++     * condition again, so a wakeup that is lost only costs one timeout.
++     */
++    {
++	struct timespec ts = { 0, 10000000 };
++	ret = pselect(0, NULL, NULL, NULL, &ts, &set);
++    }
++#else
+     ret = sigsuspend(&set);
++#endif
+ 
+     return ret;
+ }

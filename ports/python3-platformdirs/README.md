@@ -1,4 +1,4 @@
-# python3-platformdirs 4.14.8
+# python3-platformdirs 4.14.9
 
 > The platform's user and site data/config/cache directories
 
@@ -6,8 +6,8 @@
 
 | | |
 |---|---|
-| Upstream | https://files.pythonhosted.org/packages/5b/be/373cc7341f53bfd3acba3e5db62433fd960a45fcf73ad64a5f4d27e74910/platformdirs-4.14.8-py3-none-any.whl |
-| SHA-256 | `1e34af590de4d978631b751eb2202f2fee4497537a17c1720b12fcf57b331392` |
+| Upstream | https://files.pythonhosted.org/packages/3b/e7/fc53dfd2f9469cce9be9c58385bdcdb5087e790c135c9dadd4cc8401bb3d/platformdirs-4.14.9-py3-none-any.whl |
+| SHA-256 | `d0d3a23e7ff282cfa94b77f5a22b81030dcb68ba0430f90c74f4bd8d090782ea` |
 | Build system | custom (see recipe) |
 | QNX patches | 0 |
 | Build dependencies | [`python3`](../python3/) |
@@ -79,10 +79,10 @@ source ./env.sh aarch64le              # or x86_64; once per shell
 ### 2. Get the upstream source
 
 ```bash
-URL=https://files.pythonhosted.org/packages/5b/be/373cc7341f53bfd3acba3e5db62433fd960a45fcf73ad64a5f4d27e74910/platformdirs-4.14.8-py3-none-any.whl
+URL=https://files.pythonhosted.org/packages/3b/e7/fc53dfd2f9469cce9be9c58385bdcdb5087e790c135c9dadd4cc8401bb3d/platformdirs-4.14.9-py3-none-any.whl
 mkdir -p dist src/python3-platformdirs
 curl -fL -o dist/$(basename $URL) $URL
-echo "1e34af590de4d978631b751eb2202f2fee4497537a17c1720b12fcf57b331392  dist/$(basename $URL)" | sha256sum -c -
+echo "d0d3a23e7ff282cfa94b77f5a22b81030dcb68ba0430f90c74f4bd8d090782ea  dist/$(basename $URL)" | sha256sum -c -
 tar xf dist/$(basename $URL) -C src/python3-platformdirs --strip-components=1
 ```
 
@@ -209,7 +209,7 @@ The targets are stock QNX SDP 8.0 QEMU images; [docs/qemu-test-vms.md](../../doc
 
 ## Versions
 
-This recipe builds **4.14.8**. Kept from earlier: `4.14.3` ([recipe and patches](versions/4.14.3/)). Every version stays available: packages in `dists/8.0/<arch>/` (`apk add python3-platformdirs=<version>`), sources in `ported/python3-platformdirs/<version>/`, results per version in `tests/results/`. Newer upstream releases: `scripts/check-updates python3-platformdirs`; port one with `scripts/port-update python3-platformdirs`.
+This recipe builds **4.14.9**. Kept from earlier: `4.14.3` ([recipe and patches](versions/4.14.3/)), `4.14.8` ([recipe and patches](versions/4.14.8/)). Every version stays available: packages in `dists/8.0/<arch>/` (`apk add python3-platformdirs=<version>`), sources in `ported/python3-platformdirs/<version>/`, results per version in `tests/results/`. Newer upstream releases: `scripts/check-updates python3-platformdirs`; port one with `scripts/port-update python3-platformdirs`.
 
 <details><summary>recipe.sh</summary>
 
@@ -217,9 +217,9 @@ This recipe builds **4.14.8**. Kept from earlier: `4.14.3` ([recipe and patches]
 # platformdirs: the platform's user and site data/config/cache directories.
 # Pure Python: the published wheel is platform independent, so it is
 # installed as released (see scripts/lib/pywheel.sh).
-VERSION=4.14.8
-TARBALL=https://files.pythonhosted.org/packages/5b/be/373cc7341f53bfd3acba3e5db62433fd960a45fcf73ad64a5f4d27e74910/platformdirs-4.14.8-py3-none-any.whl
-SHA256=1e34af590de4d978631b751eb2202f2fee4497537a17c1720b12fcf57b331392
+VERSION=4.14.9
+TARBALL=https://files.pythonhosted.org/packages/3b/e7/fc53dfd2f9469cce9be9c58385bdcdb5087e790c135c9dadd4cc8401bb3d/platformdirs-4.14.9-py3-none-any.whl
+SHA256=d0d3a23e7ff282cfa94b77f5a22b81030dcb68ba0430f90c74f4bd8d090782ea
 DEPS="python3"
 # Python modules are imported, not linked: what they need is named here.
 RUNTIME_DEPS="python3"

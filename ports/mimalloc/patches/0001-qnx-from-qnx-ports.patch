@@ -17,7 +17,7 @@ Upstream-Status: Inappropriate [QNX's port, kept as QNX published it]
          || (defined(__GNUC__) && (__GNUC__ >= 11) && defined(__riscv))     /* gcc 10.3+, issue #1497 */ \
 --- a/src/alloc/alloc-override.c
 +++ b/src/alloc/alloc-override.c
-@@ -414,7 +414,11 @@
+@@ -446,7 +446,11 @@
  #endif
  
  // no forwarding here due to aliasing/name mangling issues

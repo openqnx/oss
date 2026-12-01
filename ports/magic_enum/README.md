@@ -1,4 +1,4 @@
-# magic_enum 0.9.8
+# magic_enum 0.10.0
 
 > Header-only C++17 library for static reflection of enums
 
@@ -6,7 +6,7 @@
 
 | | |
 |---|---|
-| Upstream | https://github.com/Neargye/magic_enum.git (tag `v0.9.8`) |
+| Upstream | https://github.com/Neargye/magic_enum.git (tag `v0.10.0`) |
 | Build system | CMake |
 | QNX patches | 0 |
 | Build dependencies | none |
@@ -72,7 +72,7 @@ No other component has to be built first.
 ### 2. Get the upstream source
 
 ```bash
-git clone --depth 1 -b v0.9.8 --recurse-submodules --shallow-submodules \
+git clone --depth 1 -b v0.10.0 --recurse-submodules --shallow-submodules \
     https://github.com/Neargye/magic_enum.git src/magic_enum
 ```
 
@@ -97,7 +97,7 @@ Or all of steps 2–4 at once: `./scripts/qnxbuild -a $QNX_ARCH magic_enum`.
 
 ### 5. What it installs
 
-13 files under `/usr/local`, 9 headers.
+16 files under `/usr/local`, 10 headers.
 
 The complete list is `stage/<arch>/.manifest/magic_enum` after a build.
 
@@ -174,12 +174,12 @@ The targets are stock QNX SDP 8.0 QEMU images; [docs/qemu-test-vms.md](../../doc
 
 ## Versions
 
-This recipe builds **0.9.8**. Kept from earlier: `0.9.6` ([recipe and patches](versions/0.9.6/)). Every version stays available: packages in `dists/8.0/<arch>/` (`apk add magic_enum=<version>`), sources in `ported/magic_enum/<version>/`, results per version in `tests/results/`. Newer upstream releases: `scripts/check-updates magic_enum`; port one with `scripts/port-update magic_enum`.
+This recipe builds **0.10.0**. Kept from earlier: `0.9.6` ([recipe and patches](versions/0.9.6/)), `0.9.8` ([recipe and patches](versions/0.9.8/)). Every version stays available: packages in `dists/8.0/<arch>/` (`apk add magic_enum=<version>`), sources in `ported/magic_enum/<version>/`, results per version in `tests/results/`. Newer upstream releases: `scripts/check-updates magic_enum`; port one with `scripts/port-update magic_enum`.
 
 <details><summary>recipe.sh</summary>
 
 ```bash
-VERSION=0.9.8; GIT=https://github.com/Neargye/magic_enum.git; REF=v0.9.8
+VERSION=0.10.0; GIT=https://github.com/Neargye/magic_enum.git; REF=v0.10.0
 CMAKE_ARGS_EXTRA=( -DMAGIC_ENUM_OPT_BUILD_EXAMPLES=OFF -DMAGIC_ENUM_OPT_BUILD_TESTS=OFF )
 ```
 </details>

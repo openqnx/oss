@@ -1,4 +1,4 @@
-# ensmallen 3.11.1
+# ensmallen 3.11.2
 
 > Header-only C++ numerical optimisation library on Armadillo
 
@@ -6,7 +6,7 @@
 
 | | |
 |---|---|
-| Upstream | https://github.com/mlpack/ensmallen.git (tag `3.11.1`) |
+| Upstream | https://github.com/mlpack/ensmallen.git (tag `3.11.2`) |
 | Build system | CMake |
 | QNX patches | 0 |
 | Build dependencies | [`armadillo`](../armadillo/) |
@@ -78,7 +78,7 @@ source ./env.sh aarch64le              # or x86_64; once per shell
 ### 2. Get the upstream source
 
 ```bash
-git clone --depth 1 -b 3.11.1 --recurse-submodules --shallow-submodules \
+git clone --depth 1 -b 3.11.2 --recurse-submodules --shallow-submodules \
     https://github.com/mlpack/ensmallen.git src/ensmallen
 ```
 
@@ -189,7 +189,7 @@ The targets are stock QNX SDP 8.0 QEMU images; [docs/qemu-test-vms.md](../../doc
 
 ## Versions
 
-This recipe builds **3.11.1**. Every version stays available: packages in `dists/8.0/<arch>/` (`apk add ensmallen=<version>`), sources in `ported/ensmallen/<version>/`, results per version in `tests/results/`. Newer upstream releases: `scripts/check-updates ensmallen`; port one with `scripts/port-update ensmallen`.
+This recipe builds **3.11.2**. Kept from earlier: `3.11.1` ([recipe and patches](versions/3.11.1/)). Every version stays available: packages in `dists/8.0/<arch>/` (`apk add ensmallen=<version>`), sources in `ported/ensmallen/<version>/`, results per version in `tests/results/`. Newer upstream releases: `scripts/check-updates ensmallen`; port one with `scripts/port-update ensmallen`.
 
 <details><summary>recipe.sh</summary>
 
@@ -198,7 +198,7 @@ This recipe builds **3.11.1**. Every version stays available: packages in `dists
 # variants, Adam, CMA-ES, simulated annealing, ...) on Armadillo matrices;
 # mlpack's optimisation layer. Header-only: installs include/ensmallen* and
 # the CMake package (ensmallen::ensmallen, which pulls in Armadillo).
-VERSION=3.11.1; GIT=https://github.com/mlpack/ensmallen.git; REF=3.11.1
+VERSION=3.11.2; GIT=https://github.com/mlpack/ensmallen.git; REF=3.11.2
 # Armadillo is required at configure time (find_package) and by consumers.
 DEPS="armadillo"
 # Header-only, so the package has no NEEDED entries to derive dependencies

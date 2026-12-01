@@ -1,4 +1,4 @@
-# python3-argcomplete 3.7.2
+# python3-argcomplete 3.8.0
 
 > Bash tab completion for argparse
 
@@ -6,8 +6,8 @@
 
 | | |
 |---|---|
-| Upstream | https://files.pythonhosted.org/packages/46/bd/551ee6af426af84ca33e02622be722925c196608e9127d731ef17c47f06e/argcomplete-3.7.2-py3-none-any.whl |
-| SHA-256 | `6029205678bdd9c1c728a155f5f9ecf5812393f969eef58807641a2bc2aa5b19` |
+| Upstream | https://files.pythonhosted.org/packages/bb/4e/13adf25ba197e8b9abf9d99836e5346560b6467d9aa9cace98dddabd5450/argcomplete-3.8.0-py3-none-any.whl |
+| SHA-256 | `1fcc7b143e22a22b04629773a40751fb78976bc9cc0912f1fef6c70b51b48ef9` |
 | Build system | custom (see recipe) |
 | QNX patches | 0 |
 | Build dependencies | [`python3`](../python3/) |
@@ -79,10 +79,10 @@ source ./env.sh aarch64le              # or x86_64; once per shell
 ### 2. Get the upstream source
 
 ```bash
-URL=https://files.pythonhosted.org/packages/46/bd/551ee6af426af84ca33e02622be722925c196608e9127d731ef17c47f06e/argcomplete-3.7.2-py3-none-any.whl
+URL=https://files.pythonhosted.org/packages/bb/4e/13adf25ba197e8b9abf9d99836e5346560b6467d9aa9cace98dddabd5450/argcomplete-3.8.0-py3-none-any.whl
 mkdir -p dist src/python3-argcomplete
 curl -fL -o dist/$(basename $URL) $URL
-echo "6029205678bdd9c1c728a155f5f9ecf5812393f969eef58807641a2bc2aa5b19  dist/$(basename $URL)" | sha256sum -c -
+echo "1fcc7b143e22a22b04629773a40751fb78976bc9cc0912f1fef6c70b51b48ef9  dist/$(basename $URL)" | sha256sum -c -
 tar xf dist/$(basename $URL) -C src/python3-argcomplete --strip-components=1
 ```
 
@@ -247,7 +247,7 @@ The targets are stock QNX SDP 8.0 QEMU images; [docs/qemu-test-vms.md](../../doc
 
 ## Versions
 
-This recipe builds **3.7.2**. Every version stays available: packages in `dists/8.0/<arch>/` (`apk add python3-argcomplete=<version>`), sources in `ported/python3-argcomplete/<version>/`, results per version in `tests/results/`. Newer upstream releases: `scripts/check-updates python3-argcomplete`; port one with `scripts/port-update python3-argcomplete`.
+This recipe builds **3.8.0**. Kept from earlier: `3.7.2` ([recipe and patches](versions/3.7.2/)). Every version stays available: packages in `dists/8.0/<arch>/` (`apk add python3-argcomplete=<version>`), sources in `ported/python3-argcomplete/<version>/`, results per version in `tests/results/`. Newer upstream releases: `scripts/check-updates python3-argcomplete`; port one with `scripts/port-update python3-argcomplete`.
 
 <details><summary>recipe.sh</summary>
 
@@ -255,9 +255,9 @@ This recipe builds **3.7.2**. Every version stays available: packages in `dists/
 # argcomplete: bash tab completion for argparse.
 # Pure Python: the published wheel is platform independent, so it is
 # installed as released (see scripts/lib/pywheel.sh).
-VERSION=3.7.2
-TARBALL=https://files.pythonhosted.org/packages/46/bd/551ee6af426af84ca33e02622be722925c196608e9127d731ef17c47f06e/argcomplete-3.7.2-py3-none-any.whl
-SHA256=6029205678bdd9c1c728a155f5f9ecf5812393f969eef58807641a2bc2aa5b19
+VERSION=3.8.0
+TARBALL=https://files.pythonhosted.org/packages/bb/4e/13adf25ba197e8b9abf9d99836e5346560b6467d9aa9cace98dddabd5450/argcomplete-3.8.0-py3-none-any.whl
+SHA256=1fcc7b143e22a22b04629773a40751fb78976bc9cc0912f1fef6c70b51b48ef9
 DEPS="python3"
 # Python modules are imported, not linked: what they need is named here.
 RUNTIME_DEPS="python3"

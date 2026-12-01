@@ -1,4 +1,4 @@
-# qdirstat 2.0
+# qdirstat 2.0.1
 
 > Qt-based directory statistics: disk usage with a treemap
 
@@ -6,7 +6,7 @@
 
 | | |
 |---|---|
-| Upstream | https://github.com/shundhammer/qdirstat.git (tag `2.0`) |
+| Upstream | https://github.com/shundhammer/qdirstat.git (tag `2.0.1`) |
 | Build system | custom (see recipe) |
 | QNX patches | 2 |
 | Build dependencies | [`qt6`](../qt6/) [`zlib`](../zlib/) [`gettext`](../gettext/) |
@@ -81,7 +81,7 @@ source ./env.sh aarch64le              # or x86_64; once per shell
 ### 2. Get the upstream source
 
 ```bash
-git clone --depth 1 -b 2.0 --recurse-submodules --shallow-submodules \
+git clone --depth 1 -b 2.0.1 --recurse-submodules --shallow-submodules \
     https://github.com/shundhammer/qdirstat.git src/qdirstat
 ```
 
@@ -261,7 +261,7 @@ The targets are stock QNX SDP 8.0 QEMU images; [docs/qemu-test-vms.md](../../doc
 
 ## Versions
 
-This recipe builds **2.0**. Every version stays available: packages in `dists/8.0/<arch>/` (`apk add qdirstat=<version>`), sources in `ported/qdirstat/<version>/`, results per version in `tests/results/`. Newer upstream releases: `scripts/check-updates qdirstat`; port one with `scripts/port-update qdirstat`.
+This recipe builds **2.0.1**. Kept from earlier: `2.0` ([recipe and patches](versions/2.0/)). Every version stays available: packages in `dists/8.0/<arch>/` (`apk add qdirstat=<version>`), sources in `ported/qdirstat/<version>/`, results per version in `tests/results/`. Newer upstream releases: `scripts/check-updates qdirstat`; port one with `scripts/port-update qdirstat`.
 
 <details><summary>recipe.sh</summary>
 
@@ -279,7 +279,7 @@ This recipe builds **2.0**. Every version stays available: packages in `dists/8.
 # Built in a copy of the source ($B/tree): the .pro files install the
 # program and the man pages from the source directory (an in-source build).
 # QNX changes from qnx-ports (patches/0001).
-VERSION=2.0; GIT=https://github.com/shundhammer/qdirstat.git; REF=2.0
+VERSION=2.0.1; GIT=https://github.com/shundhammer/qdirstat.git; REF=2.0.1
 DEPS="qt6 zlib gettext"
 BUILDSYS=custom
 # qdirstat-cache-writer (scripts/, Perl) is installed too, with the target's

@@ -1,4 +1,4 @@
-# libtool 2.5.4
+# libtool 2.6.2
 
 > GNU libltdl, a portable dynamic module loading library
 
@@ -6,8 +6,8 @@
 
 | | |
 |---|---|
-| Upstream | https://ftp.gnu.org/gnu/libtool/libtool-2.5.4.tar.gz |
-| SHA-256 | `da8ebb2ce4dcf46b90098daf962cffa68f4b4f62ea60f798d0ef12929ede6adf` |
+| Upstream | https://ftp.gnu.org/gnu/libtool/libtool-2.6.2.tar.gz |
+| SHA-256 | `24adb3aa9ae035c70faba344af57d73215eb89281045af6c7ccd307751f8b0bf` |
 | Build system | GNU Autotools |
 | QNX patches | 0 |
 | Build dependencies | none |
@@ -73,10 +73,10 @@ No other component has to be built first.
 ### 2. Get the upstream source
 
 ```bash
-URL=https://ftp.gnu.org/gnu/libtool/libtool-2.5.4.tar.gz
+URL=https://ftp.gnu.org/gnu/libtool/libtool-2.6.2.tar.gz
 mkdir -p dist src/libtool
 curl -fL -o dist/$(basename $URL) $URL
-echo "da8ebb2ce4dcf46b90098daf962cffa68f4b4f62ea60f798d0ef12929ede6adf  dist/$(basename $URL)" | sha256sum -c -
+echo "24adb3aa9ae035c70faba344af57d73215eb89281045af6c7ccd307751f8b0bf  dist/$(basename $URL)" | sha256sum -c -
 tar xf dist/$(basename $URL) -C src/libtool --strip-components=1
 ```
 
@@ -118,7 +118,7 @@ Or all of steps 2–4 at once: `./scripts/qnxbuild -a $QNX_ARCH libtool`.
 ```
 /usr/local/lib/libltdl.so
 /usr/local/lib/libltdl.so.7
-/usr/local/lib/libltdl.so.7.3.3
+/usr/local/lib/libltdl.so.7.3.6
 ```
 
 The complete list is `stage/<arch>/.manifest/libtool` after a build.
@@ -206,13 +206,14 @@ The targets are stock QNX SDP 8.0 QEMU images; [docs/qemu-test-vms.md](../../doc
 
 ## Versions
 
-This recipe builds **2.5.4**. Every version stays available: packages in `dists/8.0/<arch>/` (`apk add libtool=<version>`), sources in `ported/libtool/<version>/`, results per version in `tests/results/`. Newer upstream releases: `scripts/check-updates libtool`; port one with `scripts/port-update libtool`.
+This recipe builds **2.6.2**. Kept from earlier: `2.5.4` ([recipe and patches](versions/2.5.4/)). Every version stays available: packages in `dists/8.0/<arch>/` (`apk add libtool=<version>`), sources in `ported/libtool/<version>/`, results per version in `tests/results/`. Newer upstream releases: `scripts/check-updates libtool`; port one with `scripts/port-update libtool`.
 
 <details><summary>recipe.sh</summary>
 
 ```bash
-VERSION=2.5.4; TARBALL=https://ftp.gnu.org/gnu/libtool/libtool-2.5.4.tar.gz
-SHA256=da8ebb2ce4dcf46b90098daf962cffa68f4b4f62ea60f798d0ef12929ede6adf
+VERSION=2.6.2
+TARBALL=https://ftp.gnu.org/gnu/libtool/libtool-2.6.2.tar.gz
+SHA256=24adb3aa9ae035c70faba344af57d73215eb89281045af6c7ccd307751f8b0bf
 BUILDSYS=autotools
 # Only libltdl is useful on the target; the m4 macros and the wrapper script are
 # build-machine tools and already present on this host.

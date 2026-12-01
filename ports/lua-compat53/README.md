@@ -1,4 +1,4 @@
-# lua-compat53 0.14.4
+# lua-compat53 0.15.1
 
 > Lua 5.3-style standard library functions for Lua 5.1, 5.2 and LuaJIT
 
@@ -6,7 +6,7 @@
 
 | | |
 |---|---|
-| Upstream | https://github.com/lunarmodules/lua-compat-5.3.git (tag `v0.14.4`) |
+| Upstream | https://github.com/lunarmodules/lua-compat-5.3.git (tag `v0.15.1`) |
 | Build system | custom (see recipe) |
 | QNX patches | 0 |
 | Build dependencies | [`lua5.1`](../lua5.1/) [`lua5.2`](../lua5.2/) [`lua5.3`](../lua5.3/) |
@@ -76,7 +76,7 @@ source ./env.sh aarch64le              # or x86_64; once per shell
 ### 2. Get the upstream source
 
 ```bash
-git clone --depth 1 -b v0.14.4 --recurse-submodules --shallow-submodules \
+git clone --depth 1 -b v0.15.1 --recurse-submodules --shallow-submodules \
     https://github.com/lunarmodules/lua-compat-5.3.git src/lua-compat53
 ```
 
@@ -206,7 +206,7 @@ The targets are stock QNX SDP 8.0 QEMU images; [docs/qemu-test-vms.md](../../doc
 
 ## Versions
 
-This recipe builds **0.14.4**. Every version stays available: packages in `dists/8.0/<arch>/` (`apk add lua-compat53=<version>`), sources in `ported/lua-compat53/<version>/`, results per version in `tests/results/`. Newer upstream releases: `scripts/check-updates lua-compat53`; port one with `scripts/port-update lua-compat53`.
+This recipe builds **0.15.1**. Kept from earlier: `0.14.4` ([recipe and patches](versions/0.14.4/)). Every version stays available: packages in `dists/8.0/<arch>/` (`apk add lua-compat53=<version>`), sources in `ported/lua-compat53/<version>/`, results per version in `tests/results/`. Newer upstream releases: `scripts/check-updates lua-compat53`; port one with `scripts/port-update lua-compat53`.
 
 <details><summary>recipe.sh</summary>
 
@@ -222,7 +222,7 @@ This recipe builds **0.14.4**. Every version stays available: packages in `dists
 # unconditionally), and the C API shim c-api/compat-5.3.{h,c} (C modules
 # written against the 5.3 API) under include/lua-compat53. Version as in
 # QNX's own package list.
-VERSION=0.14.4; GIT=https://github.com/lunarmodules/lua-compat-5.3.git; REF=v0.14.4
+VERSION=0.15.1; GIT=https://github.com/lunarmodules/lua-compat-5.3.git; REF=v0.15.1
 BUILDSYS=custom
 DEPS="lua5.1 lua5.2 lua5.3"
 RUNTIME_DEPS=""

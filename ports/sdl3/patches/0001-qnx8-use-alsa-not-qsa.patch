@@ -17,9 +17,9 @@ Upstream-Status: QNX-specific
 
 --- a/CMakeLists.txt
 +++ b/CMakeLists.txt
-@@ -1562,7 +1562,14 @@
-         set(SDL_AUDIO_DRIVER_NETBSD 1)
-         sdl_glob_sources("${SDL3_SOURCE_DIR}/src/audio/netbsd/*.c")
+@@ -1810,7 +1810,14 @@
+           "${SDL3_SOURCE_DIR}/src/audio/netbsd/*.h"
+         )
          set(HAVE_SDL_AUDIO TRUE)
 -    elseif(QNX)
 +    elseif(QNX AND QNX_USE_QSA_AUDIO)
@@ -31,5 +31,5 @@ Upstream-Status: QNX-specific
 +        # QNX 8.  Set QNX_USE_QSA_AUDIO=ON to build the old backend on an
 +        # older QNX.
          set(SDL_AUDIO_DRIVER_QNX 1)
-         sdl_glob_sources("${SDL3_SOURCE_DIR}/src/audio/qnx/*.c")
-         sdl_link_dependency(asound LIBS asound)
+         sdl_glob_sources(
+           "${SDL3_SOURCE_DIR}/src/audio/qnx/*.c"

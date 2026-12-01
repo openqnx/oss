@@ -1,4 +1,4 @@
-# woff2 1.0.2
+# woff2 1.0.3
 
 > Library and tools for WOFF2 font compression and decompression
 
@@ -6,7 +6,7 @@
 
 | | |
 |---|---|
-| Upstream | https://github.com/google/woff2.git (tag `v1.0.2`) |
+| Upstream | https://github.com/google/woff2.git (tag `v1.0.3`) |
 | Build system | CMake |
 | QNX patches | 0 |
 | Build dependencies | [`brotli`](../brotli/) |
@@ -76,7 +76,7 @@ source ./env.sh aarch64le              # or x86_64; once per shell
 ### 2. Get the upstream source
 
 ```bash
-git clone --depth 1 -b v1.0.2 --recurse-submodules --shallow-submodules \
+git clone --depth 1 -b v1.0.3 --recurse-submodules --shallow-submodules \
     https://github.com/google/woff2.git src/woff2
 ```
 
@@ -105,11 +105,11 @@ Or all of steps 2–4 at once: `./scripts/qnxbuild -a $QNX_ARCH woff2`.
 
 ```
 /usr/local/lib/libwoff2common.so
-/usr/local/lib/libwoff2common.so.1.0.2
+/usr/local/lib/libwoff2common.so.1.0.3
 /usr/local/lib/libwoff2dec.so
-/usr/local/lib/libwoff2dec.so.1.0.2
+/usr/local/lib/libwoff2dec.so.1.0.3
 /usr/local/lib/libwoff2enc.so
-/usr/local/lib/libwoff2enc.so.1.0.2
+/usr/local/lib/libwoff2enc.so.1.0.3
 ```
 
 The complete list is `stage/<arch>/.manifest/woff2` after a build.
@@ -190,12 +190,12 @@ The targets are stock QNX SDP 8.0 QEMU images; [docs/qemu-test-vms.md](../../doc
 
 ## Versions
 
-This recipe builds **1.0.2**. Every version stays available: packages in `dists/8.0/<arch>/` (`apk add woff2=<version>`), sources in `ported/woff2/<version>/`, results per version in `tests/results/`. Newer upstream releases: `scripts/check-updates woff2`; port one with `scripts/port-update woff2`.
+This recipe builds **1.0.3**. Kept from earlier: `1.0.2` ([recipe and patches](versions/1.0.2/)). Every version stays available: packages in `dists/8.0/<arch>/` (`apk add woff2=<version>`), sources in `ported/woff2/<version>/`, results per version in `tests/results/`. Newer upstream releases: `scripts/check-updates woff2`; port one with `scripts/port-update woff2`.
 
 <details><summary>recipe.sh</summary>
 
 ```bash
-VERSION=1.0.2; GIT=https://github.com/google/woff2.git; REF=v1.0.2
+VERSION=1.0.3; GIT=https://github.com/google/woff2.git; REF=v1.0.3
 DEPS="brotli"
 BUILDSYS=cmake
 CMAKE_ARGS_EXTRA=( -DBUILD_SHARED_LIBS=ON -DCANONICAL_PREFIXES=ON )

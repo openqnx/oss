@@ -9,9 +9,9 @@
 # its @INC (just that module). The encoding maps (share/*.enc) go to
 # auto/share/dist/XML-Parser in the site arch directory, where
 # File::ShareDir (run time) finds them.
-VERSION=2.59
-TARBALL=https://cpan.metacpan.org/authors/id/T/TO/TODDR/XML-Parser-2.59.tar.gz
-SHA256=a358fd7c49f5e27717a644a9102bd21dc7fc25a415983279c59b1580e2b62a58
+VERSION=2.61
+TARBALL=https://cpan.metacpan.org/authors/id/T/TO/TODDR/XML-Parser-2.61.tar.gz
+SHA256=d9ff14ec95b1437c28e98767a5999d294f5e37f07447b72c0932d30ab1e74311
 DEPS="perl expat perl-file-sharedir-install"
 RUNTIME_DEPS="perl perl-file-sharedir"
 BUILDSYS=custom

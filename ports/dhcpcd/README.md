@@ -1,4 +1,4 @@
-# dhcpcd 10.5.2
+# dhcpcd 10.5.3
 
 > DHCP, DHCPv6 and IPv4LL (ZeroConf) client
 
@@ -6,8 +6,8 @@
 
 | | |
 |---|---|
-| Upstream | https://github.com/NetworkConfiguration/dhcpcd/releases/download/v10.5.2/dhcpcd-10.5.2.tar.xz |
-| SHA-256 | `3e476657fdb6eeb38b277da3a48d0ac0113ecce5858ebdcddff2b629faed52b4` |
+| Upstream | https://github.com/NetworkConfiguration/dhcpcd/releases/download/v10.5.3/dhcpcd-10.5.3.tar.xz |
+| SHA-256 | `d6ed68a8ab4abe8759c5ec35545d2b3e4abbb9bf3c184d2c7a88eb4cac887fe1` |
 | Build system | custom (see recipe) |
 | QNX patches | 5 |
 | Build dependencies | none |
@@ -73,10 +73,10 @@ No other component has to be built first.
 ### 2. Get the upstream source
 
 ```bash
-URL=https://github.com/NetworkConfiguration/dhcpcd/releases/download/v10.5.2/dhcpcd-10.5.2.tar.xz
+URL=https://github.com/NetworkConfiguration/dhcpcd/releases/download/v10.5.3/dhcpcd-10.5.3.tar.xz
 mkdir -p dist src/dhcpcd
 curl -fL -o dist/$(basename $URL) $URL
-echo "3e476657fdb6eeb38b277da3a48d0ac0113ecce5858ebdcddff2b629faed52b4  dist/$(basename $URL)" | sha256sum -c -
+echo "d6ed68a8ab4abe8759c5ec35545d2b3e4abbb9bf3c184d2c7a88eb4cac887fe1  dist/$(basename $URL)" | sha256sum -c -
 tar xf dist/$(basename $URL) -C src/dhcpcd --strip-components=1
 ```
 
@@ -249,14 +249,14 @@ The targets are stock QNX SDP 8.0 QEMU images; [docs/qemu-test-vms.md](../../doc
 
 ## Versions
 
-This recipe builds **10.5.2**. Every version stays available: packages in `dists/8.0/<arch>/` (`apk add dhcpcd=<version>`), sources in `ported/dhcpcd/<version>/`, results per version in `tests/results/`. Newer upstream releases: `scripts/check-updates dhcpcd`; port one with `scripts/port-update dhcpcd`.
+This recipe builds **10.5.3**. Kept from earlier: `10.5.2` ([recipe and patches](versions/10.5.2/)). Every version stays available: packages in `dists/8.0/<arch>/` (`apk add dhcpcd=<version>`), sources in `ported/dhcpcd/<version>/`, results per version in `tests/results/`. Newer upstream releases: `scripts/check-updates dhcpcd`; port one with `scripts/port-update dhcpcd`.
 
 <details><summary>recipe.sh</summary>
 
 ```bash
-VERSION=10.5.2
-TARBALL=https://github.com/NetworkConfiguration/dhcpcd/releases/download/v10.5.2/dhcpcd-10.5.2.tar.xz
-SHA256=3e476657fdb6eeb38b277da3a48d0ac0113ecce5858ebdcddff2b629faed52b4
+VERSION=10.5.3
+TARBALL=https://github.com/NetworkConfiguration/dhcpcd/releases/download/v10.5.3/dhcpcd-10.5.3.tar.xz
+SHA256=d6ed68a8ab4abe8759c5ec35545d2b3e4abbb9bf3c184d2c7a88eb4cac887fe1
 BUILDSYS=custom
 # dhcpcd's configure is hand-written (not autoconf) and builds in its source
 # directory, so the tree is copied into the build directory first.

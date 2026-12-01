@@ -1,0 +1,48 @@
+Collect the result in a temporary file on QNX (no open_memstream()).
+
+QNX 8's C library has no open_memstream(). slurp formats the selection into
+a memory stream and prints it at the very end, after the surfaces are gone.
+On QNX the text goes to an anonymous temporary file (tmpfile()) and is read
+back into the same buffer before the stream is closed.
+
+Upstream-Status: QNX-specific
+
+--- a/main.c
++++ b/main.c
+@@ -875,7 +875,18 @@
+ 
+ 	char *result_str = 0;
+ 	size_t length;
++#ifdef __QNXNTO__
++	/* QNX has no open_memstream(): collect the result in an anonymous
++	 * temporary file and read it back before it is printed */
++	FILE *stream = tmpfile();
++	if (stream == NULL) {
++		fprintf(stderr, "failed to create a temporary file\n");
++		return EXIT_FAILURE;
++	}
++	(void)length;
++#else
+ 	FILE *stream = open_memstream(&result_str, &length);
++#endif
+ 
+ 	struct slurp_state state = {
+ 		.colors = {
+@@ -1081,6 +1092,17 @@
+ 		status = EXIT_FAILURE;
+ 	} else {
+ 		print_formatted_result(stream, &state, format);
++#ifdef __QNXNTO__
++		long n = ftell(stream);
++		if (n > 0 && (result_str = calloc(1, (size_t)n + 1)) != NULL) {
++			rewind(stream);
++			if (fread(result_str, 1, (size_t)n, stream) != (size_t)n) {
++				free(result_str);
++				result_str = NULL;
++				status = EXIT_FAILURE;
++			}
++		}
++#endif
+ 		fclose(stream);
+ 	}
+ 

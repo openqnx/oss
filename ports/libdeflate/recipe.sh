@@ -1,2 +1,2 @@
-VERSION=1.26; GIT=https://github.com/ebiggers/libdeflate.git; REF=v1.26
+VERSION=1.27; GIT=https://github.com/ebiggers/libdeflate.git; REF=v1.27
 CMAKE_ARGS_EXTRA=( -DLIBDEFLATE_BUILD_GZIP=ON -DLIBDEFLATE_BUILD_STATIC_LIB=OFF )

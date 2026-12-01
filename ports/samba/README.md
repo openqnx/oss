@@ -1,4 +1,4 @@
-# samba 4.25.1
+# samba 4.25.2
 
 > SMB/CIFS file sharing: client tools, libsmbclient and the smbd/nmbd server
 
@@ -6,8 +6,8 @@
 
 | | |
 |---|---|
-| Upstream | https://download.samba.org/pub/samba/stable/samba-4.25.1.tar.gz |
-| SHA-256 | `7f367545bca69aa96897628f82f0f04d4b66b3bcb36cb978b9bb952c4b4c428d` |
+| Upstream | https://download.samba.org/pub/samba/stable/samba-4.25.2.tar.gz |
+| SHA-256 | `d9b01dace5cadbc39f103eec4def471edce9af6c84f5ade95ecf47ddf0509f26` |
 | Build system | custom (see recipe) |
 | QNX patches | 7 |
 | Build dependencies | [`gnutls`](../gnutls/) [`tdb`](../tdb/) [`libiconv`](../libiconv/) [`icu`](../icu/) [`zlib`](../zlib/) [`libxcrypt`](../libxcrypt/) |
@@ -82,10 +82,10 @@ source ./env.sh aarch64le              # or x86_64; once per shell
 ### 2. Get the upstream source
 
 ```bash
-URL=https://download.samba.org/pub/samba/stable/samba-4.25.1.tar.gz
+URL=https://download.samba.org/pub/samba/stable/samba-4.25.2.tar.gz
 mkdir -p dist src/samba
 curl -fL -o dist/$(basename $URL) $URL
-echo "7f367545bca69aa96897628f82f0f04d4b66b3bcb36cb978b9bb952c4b4c428d  dist/$(basename $URL)" | sha256sum -c -
+echo "d9b01dace5cadbc39f103eec4def471edce9af6c84f5ade95ecf47ddf0509f26  dist/$(basename $URL)" | sha256sum -c -
 tar xf dist/$(basename $URL) -C src/samba --strip-components=1
 ```
 
@@ -333,7 +333,7 @@ The targets are stock QNX SDP 8.0 QEMU images; [docs/qemu-test-vms.md](../../doc
 
 ## Versions
 
-This recipe builds **4.25.1**. Every version stays available: packages in `dists/8.0/<arch>/` (`apk add samba=<version>`), sources in `ported/samba/<version>/`, results per version in `tests/results/`. Newer upstream releases: `scripts/check-updates samba`; port one with `scripts/port-update samba`.
+This recipe builds **4.25.2**. Kept from earlier: `4.25.1` ([recipe and patches](versions/4.25.1/)). Every version stays available: packages in `dists/8.0/<arch>/` (`apk add samba=<version>`), sources in `ported/samba/<version>/`, results per version in `tests/results/`. Newer upstream releases: `scripts/check-updates samba`; port one with `scripts/port-update samba`.
 
 <details><summary>recipe.sh</summary>
 
@@ -345,9 +345,9 @@ This recipe builds **4.25.1**. Every version stays available: packages in `dists
 # controller, AD membership (ads), winbind, LDAP, PAM, ACL/quota support,
 # printing (CUPS) and the Python bindings -- each needs a Linux facility,
 # a library not ported here or a desktop/directory service.
-VERSION=4.25.1
-TARBALL=https://download.samba.org/pub/samba/stable/samba-4.25.1.tar.gz
-SHA256=7f367545bca69aa96897628f82f0f04d4b66b3bcb36cb978b9bb952c4b4c428d
+VERSION=4.25.2
+TARBALL=https://download.samba.org/pub/samba/stable/samba-4.25.2.tar.gz
+SHA256=d9b01dace5cadbc39f103eec4def471edce9af6c84f5ade95ecf47ddf0509f26
 DEPS="gnutls tdb libiconv icu zlib libxcrypt"
 BUILDSYS=custom
 # The build machine needs what a native Samba configure needs (gcc, perl,

@@ -923,12 +923,12 @@
   "class": "dependent",
   "installs": {
    "bins": [],
-   "files": 659,
-   "headers": 651,
+   "files": 664,
+   "headers": 656,
    "libs": [
     "usr/local/lib/libarmadillo.so",
     "usr/local/lib/libarmadillo.so.15",
-    "usr/local/lib/libarmadillo.so.15.6.2"
+    "usr/local/lib/libarmadillo.so.15.8.0"
    ]
   },
   "linked_by_dev_name": [],
@@ -941,7 +941,7 @@
   "standalone_verified": {},
   "undeclared": [],
   "unresolved": [],
-  "version": "15.6.2"
+  "version": "15.8.0"
  },
  "asciidoc": {
   "build_closure": [
@@ -1324,7 +1324,7 @@
   "standalone_verified": {},
   "undeclared": [],
   "unresolved": [],
-  "version": "0.9-rc3"
+  "version": "0.9-rc5"
  },
  "avro-cpp": {
   "build_closure": [
@@ -3262,7 +3262,7 @@
   "standalone_verified": {},
   "undeclared": [],
   "unresolved": [],
-  "version": "4.14.3"
+  "version": "4.14.4"
  },
  "cereal": {
   "build_closure": [],
@@ -4257,7 +4257,7 @@
   "standalone_verified": {},
   "undeclared": [],
   "unresolved": [],
-  "version": "3.3.1"
+  "version": "3.3.2"
  },
  "datefudge": {
   "build_closure": [],
@@ -4573,7 +4573,7 @@
   "standalone_verified": {},
   "undeclared": [],
   "unresolved": [],
-  "version": "10.5.2"
+  "version": "10.5.3"
  },
  "dlt-daemon": {
   "build_closure": [
@@ -5392,7 +5392,7 @@
   "standalone_verified": {},
   "undeclared": [],
   "unresolved": [],
-  "version": "3.11.1"
+  "version": "3.11.2"
  },
  "epiphany": {
   "build_closure": [
@@ -6182,7 +6182,7 @@
   "standalone_verified": {},
   "undeclared": [],
   "unresolved": [],
-  "version": "8.3.3"
+  "version": "8.4.0"
  },
  "fastcdr": {
   "build_closure": [],
@@ -6195,12 +6195,12 @@
   "class": "standalone",
   "installs": {
    "bins": [],
-   "files": 28,
-   "headers": 20,
+   "files": 29,
+   "headers": 21,
    "libs": [
     "usr/local/lib/libfastcdr.so",
     "usr/local/lib/libfastcdr.so.2",
-    "usr/local/lib/libfastcdr.so.2.2.6"
+    "usr/local/lib/libfastcdr.so.2.5.0"
    ]
   },
   "linked_by_dev_name": [],
@@ -6209,7 +6209,7 @@
   "standalone_verified": {},
   "undeclared": [],
   "unresolved": [],
-  "version": "2.2.6"
+  "version": "2.5.0"
  },
  "fastdds": {
   "build_closure": [
@@ -6908,11 +6908,12 @@
     "usr/local/bin/flex",
     "usr/local/bin/flex++"
    ],
-   "files": 16,
+   "files": 17,
    "headers": 1,
    "libs": [
     "usr/local/lib/libfl.so",
-    "usr/local/lib/libfl.so.2"
+    "usr/local/lib/libfl.so.2",
+    "usr/local/lib/libfl.so.2.0.0"
    ]
   },
   "linked_by_dev_name": [],
@@ -6921,7 +6922,7 @@
   "standalone_verified": {},
   "undeclared": [],
   "unresolved": [],
-  "version": "2.7.3"
+  "version": "2.7.13"
  },
  "flutter-counter-example": {
   "build_closure": [
@@ -7116,29 +7117,29 @@
   "class": "dependent",
   "installs": {
    "bins": [],
-   "files": 1050,
-   "headers": 1026,
+   "files": 1068,
+   "headers": 1044,
    "libs": [
     "usr/local/lib/libfolly.so",
-    "usr/local/lib/libfolly.so.2026.10.26.00",
+    "usr/local/lib/libfolly.so.2026.11.23.00",
     "usr/local/lib/libfolly_benchmark_util.so",
-    "usr/local/lib/libfolly_benchmark_util.so.2026.10.26.00",
+    "usr/local/lib/libfolly_benchmark_util.so.2026.11.23.00",
     "usr/local/lib/libfolly_crypto_detail_math_operation_avx2_disable.so",
-    "usr/local/lib/libfolly_crypto_detail_math_operation_avx2_disable.so.2026.10.26.00",
+    "usr/local/lib/libfolly_crypto_detail_math_operation_avx2_disable.so.2026.11.23.00",
     "usr/local/lib/libfolly_crypto_detail_math_operation_sse2_disable.so",
-    "usr/local/lib/libfolly_crypto_detail_math_operation_sse2_disable.so.2026.10.26.00",
+    "usr/local/lib/libfolly_crypto_detail_math_operation_sse2_disable.so.2026.11.23.00",
     "usr/local/lib/libfolly_crypto_lt_hash_avx2.so",
-    "usr/local/lib/libfolly_crypto_lt_hash_avx2.so.2026.10.26.00",
+    "usr/local/lib/libfolly_crypto_lt_hash_avx2.so.2026.11.23.00",
     "usr/local/lib/libfolly_crypto_lt_hash_sse2.so",
-    "usr/local/lib/libfolly_crypto_lt_hash_sse2.so.2026.10.26.00",
+    "usr/local/lib/libfolly_crypto_lt_hash_sse2.so.2026.11.23.00",
     "usr/local/lib/libfolly_memcpy-use.so",
-    "usr/local/lib/libfolly_memcpy-use.so.2026.10.26.00",
+    "usr/local/lib/libfolly_memcpy-use.so.2026.11.23.00",
     "usr/local/lib/libfolly_memset-use.so",
-    "usr/local/lib/libfolly_memset-use.so.2026.10.26.00",
+    "usr/local/lib/libfolly_memset-use.so.2026.11.23.00",
     "usr/local/lib/libfolly_test_util.so",
-    "usr/local/lib/libfolly_test_util.so.2026.10.26.00",
+    "usr/local/lib/libfolly_test_util.so.2026.11.23.00",
     "usr/local/lib/libfollybenchmark.so",
-    "usr/local/lib/libfollybenchmark.so.2026.10.26.00"
+    "usr/local/lib/libfollybenchmark.so.2026.11.23.00"
    ]
   },
   "linked_by_dev_name": [],
@@ -7174,7 +7175,7 @@
   "standalone_verified": {},
   "undeclared": [],
   "unresolved": [],
-  "version": "2026.10.26.00"
+  "version": "2026.11.23.00"
  },
  "font-cantarell": {
   "build_closure": [],
@@ -10994,6 +10995,71 @@
   "unresolved": [],
   "version": "3.12"
  },
+ "grim": {
+  "build_closure": [
+   "bzip2",
+   "expat",
+   "gdbm",
+   "gettext",
+   "libffi",
+   "libiconv",
+   "libjpeg-turbo",
+   "libpng",
+   "libunistring",
+   "libxml2",
+   "ncurses",
+   "openssl",
+   "pixman",
+   "python3",
+   "readline",
+   "sqlite",
+   "wayland",
+   "wayland-protocols",
+   "xz",
+   "zlib",
+   "zstd"
+  ],
+  "build_deps": [
+   "wayland",
+   "wayland-protocols",
+   "pixman",
+   "libpng",
+   "libjpeg-turbo"
+  ],
+  "buildsys": "meson",
+  "built": {
+   "aarch64le": true,
+   "x86_64": true
+  },
+  "class": "dependent",
+  "installs": {
+   "bins": [
+    "usr/local/bin/grim"
+   ],
+   "files": 1,
+   "headers": 0,
+   "libs": []
+  },
+  "linked_by_dev_name": [],
+  "runtime_closure": [
+   "libffi",
+   "libjpeg-turbo",
+   "libpng",
+   "pixman",
+   "wayland",
+   "zlib"
+  ],
+  "runtime_deps": [
+   "libjpeg-turbo",
+   "libpng",
+   "pixman",
+   "wayland"
+  ],
+  "standalone_verified": {},
+  "undeclared": [],
+  "unresolved": [],
+  "version": "1.5.0"
+ },
  "groff": {
   "build_closure": [
    "libiconv"
@@ -11089,78 +11155,78 @@
   "class": "dependent",
   "installs": {
    "bins": [],
-   "files": 379,
-   "headers": 297,
+   "files": 380,
+   "headers": 298,
    "libs": [
     "usr/local/lib/libaddress_sorting.so",
-    "usr/local/lib/libaddress_sorting.so.58",
-    "usr/local/lib/libaddress_sorting.so.58.0.0",
+    "usr/local/lib/libaddress_sorting.so.59",
+    "usr/local/lib/libaddress_sorting.so.59.0.0",
     "usr/local/lib/libgpr.so",
-    "usr/local/lib/libgpr.so.58",
-    "usr/local/lib/libgpr.so.58.0.0",
+    "usr/local/lib/libgpr.so.59",
+    "usr/local/lib/libgpr.so.59.0.0",
     "usr/local/lib/libgrpc++.so",
-    "usr/local/lib/libgrpc++.so.1.85",
-    "usr/local/lib/libgrpc++.so.1.85.4",
+    "usr/local/lib/libgrpc++.so.1.86",
+    "usr/local/lib/libgrpc++.so.1.86.0",
     "usr/local/lib/libgrpc++_alts.so",
-    "usr/local/lib/libgrpc++_alts.so.1.85",
-    "usr/local/lib/libgrpc++_alts.so.1.85.4",
+    "usr/local/lib/libgrpc++_alts.so.1.86",
+    "usr/local/lib/libgrpc++_alts.so.1.86.0",
     "usr/local/lib/libgrpc++_error_details.so",
-    "usr/local/lib/libgrpc++_error_details.so.1.85",
-    "usr/local/lib/libgrpc++_error_details.so.1.85.4",
+    "usr/local/lib/libgrpc++_error_details.so.1.86",
+    "usr/local/lib/libgrpc++_error_details.so.1.86.0",
     "usr/local/lib/libgrpc++_unsecure.so",
-    "usr/local/lib/libgrpc++_unsecure.so.1.85",
-    "usr/local/lib/libgrpc++_unsecure.so.1.85.4",
+    "usr/local/lib/libgrpc++_unsecure.so.1.86",
+    "usr/local/lib/libgrpc++_unsecure.so.1.86.0",
     "usr/local/lib/libgrpc.so",
-    "usr/local/lib/libgrpc.so.58",
-    "usr/local/lib/libgrpc.so.58.0.0",
+    "usr/local/lib/libgrpc.so.59",
+    "usr/local/lib/libgrpc.so.59.0.0",
     "usr/local/lib/libgrpc_authorization_provider.so",
-    "usr/local/lib/libgrpc_authorization_provider.so.1.85",
-    "usr/local/lib/libgrpc_authorization_provider.so.1.85.4",
+    "usr/local/lib/libgrpc_authorization_provider.so.1.86",
+    "usr/local/lib/libgrpc_authorization_provider.so.1.86.0",
     "usr/local/lib/libgrpc_plugin_support.so",
-    "usr/local/lib/libgrpc_plugin_support.so.1.85",
-    "usr/local/lib/libgrpc_plugin_support.so.1.85.4",
+    "usr/local/lib/libgrpc_plugin_support.so.1.86",
+    "usr/local/lib/libgrpc_plugin_support.so.1.86.0",
     "usr/local/lib/libgrpc_unsecure.so",
-    "usr/local/lib/libgrpc_unsecure.so.58",
-    "usr/local/lib/libgrpc_unsecure.so.58.0.0",
+    "usr/local/lib/libgrpc_unsecure.so.59",
+    "usr/local/lib/libgrpc_unsecure.so.59.0.0",
     "usr/local/lib/libupb_base_lib.so",
-    "usr/local/lib/libupb_base_lib.so.58",
-    "usr/local/lib/libupb_base_lib.so.58.0.0",
+    "usr/local/lib/libupb_base_lib.so.59",
+    "usr/local/lib/libupb_base_lib.so.59.0.0",
     "usr/local/lib/libupb_descriptor_lib.so",
-    "usr/local/lib/libupb_descriptor_lib.so.58",
-    "usr/local/lib/libupb_descriptor_lib.so.58.0.0",
+    "usr/local/lib/libupb_descriptor_lib.so.59",
+    "usr/local/lib/libupb_descriptor_lib.so.59.0.0",
     "usr/local/lib/libupb_hash_lib.so",
-    "usr/local/lib/libupb_hash_lib.so.58",
-    "usr/local/lib/libupb_hash_lib.so.58.0.0",
+    "usr/local/lib/libupb_hash_lib.so.59",
+    "usr/local/lib/libupb_hash_lib.so.59.0.0",
     "usr/local/lib/libupb_json_lib.so",
-    "usr/local/lib/libupb_json_lib.so.58",
-    "usr/local/lib/libupb_json_lib.so.58.0.0",
+    "usr/local/lib/libupb_json_lib.so.59",
+    "usr/local/lib/libupb_json_lib.so.59.0.0",
     "usr/local/lib/libupb_lex_lib.so",
-    "usr/local/lib/libupb_lex_lib.so.58",
-    "usr/local/lib/libupb_lex_lib.so.58.0.0",
+    "usr/local/lib/libupb_lex_lib.so.59",
+    "usr/local/lib/libupb_lex_lib.so.59.0.0",
     "usr/local/lib/libupb_mem_lib.so",
-    "usr/local/lib/libupb_mem_lib.so.58",
-    "usr/local/lib/libupb_mem_lib.so.58.0.0",
+    "usr/local/lib/libupb_mem_lib.so.59",
+    "usr/local/lib/libupb_mem_lib.so.59.0.0",
     "usr/local/lib/libupb_message_lib.so",
-    "usr/local/lib/libupb_message_lib.so.58",
-    "usr/local/lib/libupb_message_lib.so.58.0.0",
+    "usr/local/lib/libupb_message_lib.so.59",
+    "usr/local/lib/libupb_message_lib.so.59.0.0",
     "usr/local/lib/libupb_mini_descriptor_lib.so",
-    "usr/local/lib/libupb_mini_descriptor_lib.so.58",
-    "usr/local/lib/libupb_mini_descriptor_lib.so.58.0.0",
+    "usr/local/lib/libupb_mini_descriptor_lib.so.59",
+    "usr/local/lib/libupb_mini_descriptor_lib.so.59.0.0",
     "usr/local/lib/libupb_mini_table_lib.so",
-    "usr/local/lib/libupb_mini_table_lib.so.58",
-    "usr/local/lib/libupb_mini_table_lib.so.58.0.0",
+    "usr/local/lib/libupb_mini_table_lib.so.59",
+    "usr/local/lib/libupb_mini_table_lib.so.59.0.0",
     "usr/local/lib/libupb_reflection_lib.so",
-    "usr/local/lib/libupb_reflection_lib.so.58",
-    "usr/local/lib/libupb_reflection_lib.so.58.0.0",
+    "usr/local/lib/libupb_reflection_lib.so.59",
+    "usr/local/lib/libupb_reflection_lib.so.59.0.0",
     "usr/local/lib/libupb_textformat_lib.so",
-    "usr/local/lib/libupb_textformat_lib.so.58",
-    "usr/local/lib/libupb_textformat_lib.so.58.0.0",
+    "usr/local/lib/libupb_textformat_lib.so.59",
+    "usr/local/lib/libupb_textformat_lib.so.59.0.0",
     "usr/local/lib/libupb_wire_lib.so",
-    "usr/local/lib/libupb_wire_lib.so.58",
-    "usr/local/lib/libupb_wire_lib.so.58.0.0",
+    "usr/local/lib/libupb_wire_lib.so.59",
+    "usr/local/lib/libupb_wire_lib.so.59.0.0",
     "usr/local/lib/libutf8_range_lib.so",
-    "usr/local/lib/libutf8_range_lib.so.58",
-    "usr/local/lib/libutf8_range_lib.so.58.0.0"
+    "usr/local/lib/libutf8_range_lib.so.59",
+    "usr/local/lib/libutf8_range_lib.so.59.0.0"
    ]
   },
   "linked_by_dev_name": [],
@@ -11183,7 +11249,7 @@
   "standalone_verified": {},
   "undeclared": [],
   "unresolved": [],
-  "version": "1.85.4"
+  "version": "1.86.0"
  },
  "gsettings-desktop-schemas": {
   "build_closure": [
@@ -13348,6 +13414,45 @@
   "unresolved": [],
   "version": "0.18"
  },
+ "hidapi": {
+  "build_closure": [
+   "libusb"
+  ],
+  "build_deps": [
+   "libusb"
+  ],
+  "buildsys": "cmake",
+  "built": {
+   "aarch64le": true,
+   "x86_64": true
+  },
+  "class": "dependent",
+  "installs": {
+   "bins": [],
+   "files": 11,
+   "headers": 2,
+   "libs": [
+    "usr/local/lib/libhidapi-libusb.so",
+    "usr/local/lib/libhidapi-libusb.so.0",
+    "usr/local/lib/libhidapi-libusb.so.0.16.0"
+   ]
+  },
+  "linked_by_dev_name": [],
+  "runtime_closure": [
+   "libiconv",
+   "libusb"
+  ],
+  "runtime_deps": [
+   "libiconv",
+   "libusb"
+  ],
+  "standalone_verified": {},
+  "undeclared": [
+   "libiconv"
+  ],
+  "unresolved": [],
+  "version": "0.16.0"
+ },
  "highway": {
   "build_closure": [],
   "build_deps": [],
@@ -14274,6 +14379,60 @@
   "undeclared": [],
   "unresolved": [],
   "version": "1.9.8"
+ },
+ "kanshi": {
+  "build_closure": [
+   "bzip2",
+   "expat",
+   "gdbm",
+   "gettext",
+   "libffi",
+   "libiconv",
+   "libscfg",
+   "libunistring",
+   "libxml2",
+   "ncurses",
+   "openssl",
+   "python3",
+   "readline",
+   "sqlite",
+   "wayland",
+   "xz",
+   "zlib",
+   "zstd"
+  ],
+  "build_deps": [
+   "wayland",
+   "libscfg"
+  ],
+  "buildsys": "meson",
+  "built": {
+   "aarch64le": true,
+   "x86_64": true
+  },
+  "class": "dependent",
+  "installs": {
+   "bins": [
+    "usr/local/bin/kanshi"
+   ],
+   "files": 1,
+   "headers": 0,
+   "libs": []
+  },
+  "linked_by_dev_name": [],
+  "runtime_closure": [
+   "libffi",
+   "libscfg",
+   "wayland"
+  ],
+  "runtime_deps": [
+   "libscfg",
+   "wayland"
+  ],
+  "standalone_verified": {},
+  "undeclared": [],
+  "unresolved": [],
+  "version": "1.9.0"
  },
  "kineto": {
   "build_closure": [],
@@ -15431,7 +15590,7 @@
    "libs": [
     "usr/local/lib/libcoap-3.so",
     "usr/local/lib/libcoap-3.so.3",
-    "usr/local/lib/libcoap-3.so.3.2.0"
+    "usr/local/lib/libcoap-3.so.3.2.1"
    ]
   },
   "linked_by_dev_name": [],
@@ -15444,7 +15603,7 @@
   "standalone_verified": {},
   "undeclared": [],
   "unresolved": [],
-  "version": "4.3.5"
+  "version": "4.3.5a"
  },
  "libconfig": {
   "build_closure": [],
@@ -15886,7 +16045,7 @@
   "standalone_verified": {},
   "undeclared": [],
   "unresolved": [],
-  "version": "1.26"
+  "version": "1.27"
  },
  "libdisplay-info": {
   "build_closure": [],
@@ -16161,7 +16320,7 @@
    "libs": [
     "usr/local/lib/libffi.so",
     "usr/local/lib/libffi.so.8",
-    "usr/local/lib/libffi.so.8.5.1"
+    "usr/local/lib/libffi.so.8.5.2"
    ]
   },
   "linked_by_dev_name": [],
@@ -16170,7 +16329,7 @@
   "standalone_verified": {},
   "undeclared": [],
   "unresolved": [],
-  "version": "3.8.1"
+  "version": "3.8.2"
  },
  "libfyaml": {
   "build_closure": [],
@@ -16318,7 +16477,7 @@
    "libs": [
     "usr/local/lib/libgme.so",
     "usr/local/lib/libgme.so.0",
-    "usr/local/lib/libgme.so.0.6.5"
+    "usr/local/lib/libgme.so.0.6.6"
    ]
   },
   "linked_by_dev_name": [],
@@ -16331,7 +16490,7 @@
   "standalone_verified": {},
   "undeclared": [],
   "unresolved": [],
-  "version": "0.6.5"
+  "version": "0.6.6"
  },
  "libgpg-error": {
   "build_closure": [
@@ -16446,7 +16605,7 @@
   "standalone_verified": {},
   "undeclared": [],
   "unresolved": [],
-  "version": "1.14.60"
+  "version": "1.14.61"
  },
  "libhandy": {
   "build_closure": [
@@ -17406,7 +17565,7 @@
    "libs": [
     "usr/local/lib/libpcap.so",
     "usr/local/lib/libpcap.so.1",
-    "usr/local/lib/libpcap.so.1.11.0"
+    "usr/local/lib/libpcap.so.1.11.1"
    ]
   },
   "linked_by_dev_name": [],
@@ -17415,7 +17574,7 @@
   "standalone_verified": {},
   "undeclared": [],
   "unresolved": [],
-  "version": "1.11.0"
+  "version": "1.11.1"
  },
  "libpipeline": {
   "build_closure": [],
@@ -18101,6 +18260,33 @@
   "unresolved": [],
   "version": "3.6.6"
  },
+ "libscfg": {
+  "build_closure": [],
+  "build_deps": [],
+  "buildsys": "meson",
+  "built": {
+   "aarch64le": true,
+   "x86_64": true
+  },
+  "class": "standalone",
+  "installs": {
+   "bins": [],
+   "files": 6,
+   "headers": 1,
+   "libs": [
+    "usr/local/lib/libscfg.so",
+    "usr/local/lib/libscfg.so.0.2.0",
+    "usr/local/lib/libscfg.so.2"
+   ]
+  },
+  "linked_by_dev_name": [],
+  "runtime_closure": [],
+  "runtime_deps": [],
+  "standalone_verified": {},
+  "undeclared": [],
+  "unresolved": [],
+  "version": "0.2.0"
+ },
  "libsecret": {
   "build_closure": [
    "bzip2",
@@ -18744,7 +18930,7 @@
    "libs": [
     "usr/local/lib/libltdl.so",
     "usr/local/lib/libltdl.so.7",
-    "usr/local/lib/libltdl.so.7.3.3"
+    "usr/local/lib/libltdl.so.7.3.6"
    ]
   },
   "linked_by_dev_name": [],
@@ -18753,7 +18939,7 @@
   "standalone_verified": {},
   "undeclared": [],
   "unresolved": [],
-  "version": "2.5.4"
+  "version": "2.6.2"
  },
  "libunibreak": {
   "build_closure": [],
@@ -21066,7 +21252,7 @@
   "standalone_verified": {},
   "undeclared": [],
   "unresolved": [],
-  "version": "0.2.6"
+  "version": "0.2.7"
  },
  "libyuv": {
   "build_closure": [
@@ -21750,7 +21936,7 @@
   "standalone_verified": {},
   "undeclared": [],
   "unresolved": [],
-  "version": "0.14.4"
+  "version": "0.15.1"
  },
  "lua-lpeg": {
   "build_closure": [
@@ -21923,7 +22109,7 @@
   "standalone_verified": {},
   "undeclared": [],
   "unresolved": [],
-  "version": "3.12.2"
+  "version": "3.13.0"
  },
  "luv": {
   "build_closure": [
@@ -22168,8 +22354,8 @@
   "class": "standalone",
   "installs": {
    "bins": [],
-   "files": 13,
-   "headers": 9,
+   "files": 16,
+   "headers": 10,
    "libs": []
   },
   "linked_by_dev_name": [],
@@ -22178,7 +22364,7 @@
   "standalone_verified": {},
   "undeclared": [],
   "unresolved": [],
-  "version": "0.9.8"
+  "version": "0.10.0"
  },
  "make": {
   "build_closure": [],
@@ -22780,8 +22966,8 @@
   "class": "standalone",
   "installs": {
    "bins": [],
-   "files": 13,
-   "headers": 4,
+   "files": 14,
+   "headers": 5,
    "libs": [
     "usr/local/lib/libmimalloc.so",
     "usr/local/lib/libmimalloc.so.3",
@@ -22794,7 +22980,7 @@
   "standalone_verified": {},
   "undeclared": [],
   "unresolved": [],
-  "version": "3.7.0"
+  "version": "3.7.2"
  },
  "minicom": {
   "build_closure": [
@@ -23741,7 +23927,7 @@
    "libs": [
     "usr/local/lib/libncnn.so",
     "usr/local/lib/libncnn.so.1",
-    "usr/local/lib/libncnn.so.1.0.20261125"
+    "usr/local/lib/libncnn.so.1.0.20261201"
    ]
   },
   "linked_by_dev_name": [],
@@ -23750,7 +23936,7 @@
   "standalone_verified": {},
   "undeclared": [],
   "unresolved": [],
-  "version": "20260526"
+  "version": "20261020"
  },
  "ncurses": {
   "build_closure": [],
@@ -24055,7 +24241,7 @@
   "standalone_verified": {},
   "undeclared": [],
   "unresolved": [],
-  "version": "1.31.9"
+  "version": "1.31.10"
  },
  "ninja": {
   "build_closure": [],
@@ -24945,12 +25131,12 @@
    "bins": [
     "usr/local/bin/openal-info"
    ],
-   "files": 24,
-   "headers": 6,
+   "files": 23,
+   "headers": 5,
    "libs": [
     "usr/local/lib/libopenal.so",
     "usr/local/lib/libopenal.so.1",
-    "usr/local/lib/libopenal.so.1.24.1"
+    "usr/local/lib/libopenal.so.1.25.2"
    ]
   },
   "linked_by_dev_name": [],
@@ -24959,7 +25145,7 @@
   "standalone_verified": {},
   "undeclared": [],
   "unresolved": [],
-  "version": "1.24.1"
+  "version": "1.25.2"
  },
  "openblas": {
   "build_closure": [],
@@ -25173,23 +25359,23 @@
    "libs": [
     "usr/local/lib/libIex-3_5.so",
     "usr/local/lib/libIex-3_5.so.34",
-    "usr/local/lib/libIex-3_5.so.34.3.5.4",
+    "usr/local/lib/libIex-3_5.so.34.3.5.5",
     "usr/local/lib/libIex.so",
     "usr/local/lib/libIlmThread-3_5.so",
     "usr/local/lib/libIlmThread-3_5.so.34",
-    "usr/local/lib/libIlmThread-3_5.so.34.3.5.4",
+    "usr/local/lib/libIlmThread-3_5.so.34.3.5.5",
     "usr/local/lib/libIlmThread.so",
     "usr/local/lib/libOpenEXR-3_5.so",
     "usr/local/lib/libOpenEXR-3_5.so.34",
-    "usr/local/lib/libOpenEXR-3_5.so.34.3.5.4",
+    "usr/local/lib/libOpenEXR-3_5.so.34.3.5.5",
     "usr/local/lib/libOpenEXR.so",
     "usr/local/lib/libOpenEXRCore-3_5.so",
     "usr/local/lib/libOpenEXRCore-3_5.so.34",
-    "usr/local/lib/libOpenEXRCore-3_5.so.34.3.5.4",
+    "usr/local/lib/libOpenEXRCore-3_5.so.34.3.5.5",
     "usr/local/lib/libOpenEXRCore.so",
     "usr/local/lib/libOpenEXRUtil-3_5.so",
     "usr/local/lib/libOpenEXRUtil-3_5.so.34",
-    "usr/local/lib/libOpenEXRUtil-3_5.so.34.3.5.4",
+    "usr/local/lib/libOpenEXRUtil-3_5.so.34.3.5.5",
     "usr/local/lib/libOpenEXRUtil.so"
    ]
   },
@@ -25214,7 +25400,7 @@
   "standalone_verified": {},
   "undeclared": [],
   "unresolved": [],
-  "version": "3.5.4"
+  "version": "3.5.5"
  },
  "openh264": {
   "build_closure": [],
@@ -28630,7 +28816,7 @@
   "standalone_verified": {},
   "undeclared": [],
   "unresolved": [],
-  "version": "2.59"
+  "version": "2.61"
  },
  "perl-xml-simple": {
   "build_closure": [
@@ -30013,7 +30199,7 @@
   "standalone_verified": {},
   "undeclared": [],
   "unresolved": [],
-  "version": "3.7.2"
+  "version": "3.8.0"
  },
  "python3-argparse-addons": {
   "build_closure": [
@@ -30311,7 +30497,7 @@
   "standalone_verified": {},
   "undeclared": [],
   "unresolved": [],
-  "version": "1.44.9"
+  "version": "1.44.16"
  },
  "python3-botocore": {
   "build_closure": [
@@ -30349,7 +30535,7 @@
   "class": "runtime-standalone",
   "installs": {
    "bins": [],
-   "files": 2061,
+   "files": 2091,
    "headers": 0,
    "libs": []
   },
@@ -30359,7 +30545,7 @@
   "standalone_verified": {},
   "undeclared": [],
   "unresolved": [],
-  "version": "1.44.9"
+  "version": "1.44.16"
  },
  "python3-bracex": {
   "build_closure": [
@@ -32422,7 +32608,7 @@
   "standalone_verified": {},
   "undeclared": [],
   "unresolved": [],
-  "version": "7.17.4"
+  "version": "7.18.0"
  },
  "python3-cparser": {
   "build_closure": [
@@ -33022,7 +33208,7 @@
   "class": "runtime-standalone",
   "installs": {
    "bins": [],
-   "files": 29,
+   "files": 76,
    "headers": 0,
    "libs": []
   },
@@ -33032,7 +33218,7 @@
   "standalone_verified": {},
   "undeclared": [],
   "unresolved": [],
-  "version": "4.2.12"
+  "version": "4.3.2"
  },
  "python3-flake8": {
   "build_closure": [
@@ -33662,7 +33848,7 @@
   "class": "runtime-standalone",
   "installs": {
    "bins": [],
-   "files": 362,
+   "files": 370,
    "headers": 0,
    "libs": []
   },
@@ -33672,7 +33858,7 @@
   "standalone_verified": {},
   "undeclared": [],
   "unresolved": [],
-  "version": "4.68.0"
+  "version": "4.69.1"
  },
  "python3-fs": {
   "build_closure": [
@@ -35256,7 +35442,7 @@
   "standalone_verified": {},
   "undeclared": [],
   "unresolved": [],
-  "version": "4.14.8"
+  "version": "4.14.9"
  },
  "python3-pluggy": {
   "build_closure": [
@@ -37496,7 +37682,7 @@
   "standalone_verified": {},
   "undeclared": [],
   "unresolved": [],
-  "version": "0.29"
+  "version": "0.30"
  },
  "python3-virtualenv": {
   "build_closure": [
@@ -37949,7 +38135,7 @@
   "standalone_verified": {},
   "undeclared": [],
   "unresolved": [],
-  "version": "2.0"
+  "version": "2.0.1"
  },
  "qhull": {
   "build_closure": [],
@@ -42757,7 +42943,7 @@
   "standalone_verified": {},
   "undeclared": [],
   "unresolved": [],
-  "version": "8.10.3"
+  "version": "8.12.0"
  },
  "restbed": {
   "build_closure": [
@@ -44546,7 +44732,7 @@
     "usr/local/lib/libndr-standard.so.0.0.1",
     "usr/local/lib/libndr.so",
     "usr/local/lib/libndr.so.6",
-    "usr/local/lib/libndr.so.6.1.0",
+    "usr/local/lib/libndr.so.6.2.0",
     "usr/local/lib/libnetapi.so",
     "usr/local/lib/libnetapi.so.1",
     "usr/local/lib/libnetapi.so.1.0.0",
@@ -44601,7 +44787,7 @@
   "standalone_verified": {},
   "undeclared": [],
   "unresolved": [],
-  "version": "4.25.1"
+  "version": "4.25.2"
  },
  "sassc": {
   "build_closure": [
@@ -45104,7 +45290,7 @@
    "libs": [
     "usr/local/lib/libSDL3.so",
     "usr/local/lib/libSDL3.so.0",
-    "usr/local/lib/libSDL3.so.0.4.20"
+    "usr/local/lib/libSDL3.so.0.4.22"
    ]
   },
   "linked_by_dev_name": [],
@@ -45138,7 +45324,7 @@
   "standalone_verified": {},
   "undeclared": [],
   "unresolved": [],
-  "version": "3.4.20"
+  "version": "3.4.22"
  },
  "sentencepiece": {
   "build_closure": [
@@ -45397,8 +45583,8 @@
    "headers": 44,
    "libs": [
     "usr/local/lib/libsimdutf.so",
-    "usr/local/lib/libsimdutf.so.38",
-    "usr/local/lib/libsimdutf.so.38.0.0"
+    "usr/local/lib/libsimdutf.so.39",
+    "usr/local/lib/libsimdutf.so.39.0.0"
    ]
   },
   "linked_by_dev_name": [],
@@ -45407,7 +45593,7 @@
   "standalone_verified": {},
   "undeclared": [],
   "unresolved": [],
-  "version": "9.4.0"
+  "version": "9.5.1"
  },
  "skalibs": {
   "build_closure": [],
@@ -45462,6 +45648,107 @@
   "undeclared": [],
   "unresolved": [],
   "version": "3.9.0"
+ },
+ "slurp": {
+  "build_closure": [
+   "brotli",
+   "bzip2",
+   "cairo",
+   "expat",
+   "fontconfig",
+   "freetype",
+   "gdbm",
+   "gettext",
+   "glib",
+   "libffi",
+   "libiconv",
+   "libpng",
+   "libunistring",
+   "libx11",
+   "libxau",
+   "libxcb",
+   "libxdmcp",
+   "libxext",
+   "libxkbcommon",
+   "libxml2",
+   "libxrender",
+   "lzo",
+   "ncurses",
+   "openssl",
+   "pcre2",
+   "pixman",
+   "pthread-stubs",
+   "python3",
+   "readline",
+   "sqlite",
+   "wayland",
+   "wayland-protocols",
+   "xcb-proto",
+   "xorgproto",
+   "xtrans",
+   "xz",
+   "zlib",
+   "zstd"
+  ],
+  "build_deps": [
+   "wayland",
+   "wayland-protocols",
+   "cairo",
+   "libxkbcommon"
+  ],
+  "buildsys": "meson",
+  "built": {
+   "aarch64le": true,
+   "x86_64": true
+  },
+  "class": "dependent",
+  "installs": {
+   "bins": [
+    "usr/local/bin/slurp"
+   ],
+   "files": 1,
+   "headers": 0,
+   "libs": []
+  },
+  "linked_by_dev_name": [],
+  "runtime_closure": [
+   "brotli",
+   "bzip2",
+   "cairo",
+   "expat",
+   "fontconfig",
+   "freetype",
+   "gettext",
+   "glib",
+   "libffi",
+   "libiconv",
+   "libpng",
+   "libunistring",
+   "libx11",
+   "libxau",
+   "libxcb",
+   "libxdmcp",
+   "libxext",
+   "libxkbcommon",
+   "libxml2",
+   "libxrender",
+   "lzo",
+   "ncurses",
+   "pcre2",
+   "pixman",
+   "wayland",
+   "xz",
+   "zlib"
+  ],
+  "runtime_deps": [
+   "cairo",
+   "libxkbcommon",
+   "wayland"
+  ],
+  "standalone_verified": {},
+  "undeclared": [],
+  "unresolved": [],
+  "version": "1.5.0"
  },
  "snappy": {
   "build_closure": [],
@@ -46407,7 +46694,7 @@
    "bins": [
     "usr/local/bin/swig"
    ],
-   "files": 837,
+   "files": 840,
    "headers": 0,
    "libs": []
   },
@@ -46421,7 +46708,7 @@
   "standalone_verified": {},
   "undeclared": [],
   "unresolved": [],
-  "version": "4.3.1"
+  "version": "4.5.1"
  },
  "sysbench": {
   "build_closure": [
@@ -48213,7 +48500,7 @@
   "standalone_verified": {},
   "undeclared": [],
   "unresolved": [],
-  "version": "9.2.0"
+  "version": "9.2.1"
  },
  "vcstool": {
   "build_closure": [
@@ -48395,7 +48682,7 @@
    "zlib"
   ],
   "unresolved": [],
-  "version": "9.2.1382"
+  "version": "9.2.1439"
  },
  "virtualgl": {
   "build_closure": [
@@ -49303,6 +49590,59 @@
   "unresolved": [],
   "version": "0_git20260728"
  },
+ "wl-clipboard": {
+  "build_closure": [
+   "bzip2",
+   "expat",
+   "gdbm",
+   "gettext",
+   "libffi",
+   "libiconv",
+   "libunistring",
+   "libxml2",
+   "ncurses",
+   "openssl",
+   "python3",
+   "readline",
+   "sqlite",
+   "wayland",
+   "wayland-protocols",
+   "xz",
+   "zlib",
+   "zstd"
+  ],
+  "build_deps": [
+   "wayland",
+   "wayland-protocols"
+  ],
+  "buildsys": "meson",
+  "built": {
+   "aarch64le": true,
+   "x86_64": true
+  },
+  "class": "dependent",
+  "installs": {
+   "bins": [
+    "usr/local/bin/wl-copy",
+    "usr/local/bin/wl-paste"
+   ],
+   "files": 11,
+   "headers": 0,
+   "libs": []
+  },
+  "linked_by_dev_name": [],
+  "runtime_closure": [
+   "libffi",
+   "wayland"
+  ],
+  "runtime_deps": [
+   "wayland"
+  ],
+  "standalone_verified": {},
+  "undeclared": [],
+  "unresolved": [],
+  "version": "2.3.0"
+ },
  "wlr-protocols": {
   "build_closure": [],
   "build_deps": [],
@@ -49325,6 +49665,56 @@
   "undeclared": [],
   "unresolved": [],
   "version": "0-git-20250702"
+ },
+ "wlr-randr": {
+  "build_closure": [
+   "bzip2",
+   "expat",
+   "gdbm",
+   "gettext",
+   "libffi",
+   "libiconv",
+   "libunistring",
+   "libxml2",
+   "ncurses",
+   "openssl",
+   "python3",
+   "readline",
+   "sqlite",
+   "wayland",
+   "xz",
+   "zlib",
+   "zstd"
+  ],
+  "build_deps": [
+   "wayland"
+  ],
+  "buildsys": "meson",
+  "built": {
+   "aarch64le": true,
+   "x86_64": true
+  },
+  "class": "dependent",
+  "installs": {
+   "bins": [
+    "usr/local/bin/wlr-randr"
+   ],
+   "files": 1,
+   "headers": 0,
+   "libs": []
+  },
+  "linked_by_dev_name": [],
+  "runtime_closure": [
+   "libffi",
+   "wayland"
+  ],
+  "runtime_deps": [
+   "wayland"
+  ],
+  "standalone_verified": {},
+  "undeclared": [],
+  "unresolved": [],
+  "version": "0.5.0"
  },
  "wlroots": {
   "build_closure": [
@@ -49417,11 +49807,11 @@
    "headers": 3,
    "libs": [
     "usr/local/lib/libwoff2common.so",
-    "usr/local/lib/libwoff2common.so.1.0.2",
+    "usr/local/lib/libwoff2common.so.1.0.3",
     "usr/local/lib/libwoff2dec.so",
-    "usr/local/lib/libwoff2dec.so.1.0.2",
+    "usr/local/lib/libwoff2dec.so.1.0.3",
     "usr/local/lib/libwoff2enc.so",
-    "usr/local/lib/libwoff2enc.so.1.0.2"
+    "usr/local/lib/libwoff2enc.so.1.0.3"
    ]
   },
   "linked_by_dev_name": [],
@@ -49434,7 +49824,7 @@
   "standalone_verified": {},
   "undeclared": [],
   "unresolved": [],
-  "version": "1.0.2"
+  "version": "1.0.3"
  },
  "wolfssl": {
   "build_closure": [],
@@ -52639,7 +53029,7 @@
    "bins": [
     "usr/local/bin/yt-dlp"
    ],
-   "files": 1058,
+   "files": 1057,
    "headers": 0,
    "libs": []
   },
@@ -52649,7 +53039,7 @@
   "standalone_verified": {},
   "undeclared": [],
   "unresolved": [],
-  "version": "2026.10.26"
+  "version": "2026.11.23"
  },
  "yubico-c-client": {
   "build_closure": [
@@ -52992,9 +53382,9 @@
   "installs": {
    "bins": [
     "usr/local/bin/zsh",
-    "usr/local/bin/zsh-5.9"
+    "usr/local/bin/zsh-5.9.2"
    ],
-   "files": 1279,
+   "files": 1311,
    "headers": 0,
    "libs": []
   },
@@ -53010,7 +53400,7 @@
   "standalone_verified": {},
   "undeclared": [],
   "unresolved": [],
-  "version": "5.9"
+  "version": "5.9.2"
  },
  "zstd": {
   "build_closure": [],
@@ -53023,12 +53413,12 @@
   "class": "standalone",
   "installs": {
    "bins": [],
-   "files": 12,
+   "files": 15,
    "headers": 3,
    "libs": [
     "usr/local/lib/libzstd.so",
     "usr/local/lib/libzstd.so.1",
-    "usr/local/lib/libzstd.so.1.5.7"
+    "usr/local/lib/libzstd.so.1.6.0"
    ]
   },
   "linked_by_dev_name": [],
@@ -53037,6 +53427,6 @@
   "standalone_verified": {},
   "undeclared": [],
   "unresolved": [],
-  "version": "1.5.7"
+  "version": "1.6.0"
  }
 }

@@ -1,4 +1,4 @@
-# python3-coverage 7.17.4
+# python3-coverage 7.18.0
 
 > Code coverage measurement for Python
 
@@ -6,8 +6,8 @@
 
 | | |
 |---|---|
-| Upstream | https://files.pythonhosted.org/packages/fb/b5/3039295337fcda9dfcaf6d4d294246c4400587d8f4a23b29b001c5cea588/coverage-7.17.4-py3-none-any.whl |
-| SHA-256 | `0f9547c30aeef70904ede391f4cb43d2ddd0a0d2d8fb4a96c75cc422f64afaac` |
+| Upstream | https://files.pythonhosted.org/packages/17/f6/f3064179ce394e3013e95d0c04b9c479893b0ae59cba2a3da35e82618065/coverage-7.18.0-py3-none-any.whl |
+| SHA-256 | `b4f867fe47373534b6caed43cbe3882a0f14766aa272e448a1cfc78595538185` |
 | Build system | custom (see recipe) |
 | QNX patches | 0 |
 | Build dependencies | [`python3`](../python3/) |
@@ -79,10 +79,10 @@ source ./env.sh aarch64le              # or x86_64; once per shell
 ### 2. Get the upstream source
 
 ```bash
-URL=https://files.pythonhosted.org/packages/fb/b5/3039295337fcda9dfcaf6d4d294246c4400587d8f4a23b29b001c5cea588/coverage-7.17.4-py3-none-any.whl
+URL=https://files.pythonhosted.org/packages/17/f6/f3064179ce394e3013e95d0c04b9c479893b0ae59cba2a3da35e82618065/coverage-7.18.0-py3-none-any.whl
 mkdir -p dist src/python3-coverage
 curl -fL -o dist/$(basename $URL) $URL
-echo "0f9547c30aeef70904ede391f4cb43d2ddd0a0d2d8fb4a96c75cc422f64afaac  dist/$(basename $URL)" | sha256sum -c -
+echo "b4f867fe47373534b6caed43cbe3882a0f14766aa272e448a1cfc78595538185  dist/$(basename $URL)" | sha256sum -c -
 tar xf dist/$(basename $URL) -C src/python3-coverage --strip-components=1
 ```
 
@@ -225,7 +225,7 @@ The targets are stock QNX SDP 8.0 QEMU images; [docs/qemu-test-vms.md](../../doc
 
 ## Versions
 
-This recipe builds **7.17.4**. Kept from earlier: `7.17.0` ([recipe and patches](versions/7.17.0/)). Every version stays available: packages in `dists/8.0/<arch>/` (`apk add python3-coverage=<version>`), sources in `ported/python3-coverage/<version>/`, results per version in `tests/results/`. Newer upstream releases: `scripts/check-updates python3-coverage`; port one with `scripts/port-update python3-coverage`.
+This recipe builds **7.18.0**. Kept from earlier: `7.17.0` ([recipe and patches](versions/7.17.0/)), `7.17.4` ([recipe and patches](versions/7.17.4/)), `7.17.5` ([recipe and patches](versions/7.17.5/)). Every version stays available: packages in `dists/8.0/<arch>/` (`apk add python3-coverage=<version>`), sources in `ported/python3-coverage/<version>/`, results per version in `tests/results/`. Newer upstream releases: `scripts/check-updates python3-coverage`; port one with `scripts/port-update python3-coverage`.
 
 <details><summary>recipe.sh</summary>
 
@@ -233,9 +233,9 @@ This recipe builds **7.17.4**. Kept from earlier: `7.17.0` ([recipe and patches]
 # coverage: code coverage measurement for Python (the pure-Python tracer; no C tracer).
 # Pure Python: the published wheel is platform independent, so it is
 # installed as released (see scripts/lib/pywheel.sh).
-VERSION=7.17.4
-TARBALL=https://files.pythonhosted.org/packages/fb/b5/3039295337fcda9dfcaf6d4d294246c4400587d8f4a23b29b001c5cea588/coverage-7.17.4-py3-none-any.whl
-SHA256=0f9547c30aeef70904ede391f4cb43d2ddd0a0d2d8fb4a96c75cc422f64afaac
+VERSION=7.18.0
+TARBALL=https://files.pythonhosted.org/packages/17/f6/f3064179ce394e3013e95d0c04b9c479893b0ae59cba2a3da35e82618065/coverage-7.18.0-py3-none-any.whl
+SHA256=b4f867fe47373534b6caed43cbe3882a0f14766aa272e448a1cfc78595538185
 DEPS="python3"
 # Python modules are imported, not linked: what they need is named here.
 RUNTIME_DEPS="python3"

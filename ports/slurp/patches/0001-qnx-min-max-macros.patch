@@ -1,0 +1,21 @@
+Undefine the min()/max() macros of the QNX headers before main.c defines its own.
+
+On QNX the system headers define min() and max() as macros, so the static
+functions of the same names in main.c do not compile ("expected identifier
+or '(' before 'int'"). Drop the macros before the functions are defined.
+
+Upstream-Status: QNX-specific
+
+--- a/main.c
++++ b/main.c
+@@ -43,6 +43,10 @@
+ 	return box->width * box->height;
+ }
+ 
++/* QNX: <sys/param.h> (pulled in by the system headers) defines min() and max() as macros */
++#undef max
++#undef min
++
+ static int max(int a, int b) {
+ 	return (a > b) ? a : b;
+ }

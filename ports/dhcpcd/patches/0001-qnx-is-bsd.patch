@@ -13,7 +13,7 @@ Upstream-Status: QNX-specific
 
 --- a/configure
 +++ b/configure
-@@ -511,7 +511,10 @@
+@@ -513,7 +513,10 @@
  	echo "PGP=		gpg2" >>$CONFIG_MK
  	;;
  qnx*)

@@ -1,4 +1,4 @@
-# ccache 4.14.3
+# ccache 4.14.4
 
 > Compiler cache: speeds up recompilation by caching object files keyed on a hash of the input
 
@@ -6,8 +6,8 @@
 
 | | |
 |---|---|
-| Upstream | https://github.com/ccache/ccache/releases/download/v4.14.3/ccache-4.14.3.tar.xz |
-| SHA-256 | `e1999132cf7dbce48de7d946b767f3e26ea09adcb5daa4a7103a8fa09ee0637d` |
+| Upstream | https://github.com/ccache/ccache/releases/download/v4.14.4/ccache-4.14.4.tar.xz |
+| SHA-256 | `0f07db5da857f9aec867069799f643c8c44f11318521bfcaeb5633159f57310b` |
 | Build system | CMake |
 | QNX patches | 1 |
 | Build dependencies | [`zstd`](../zstd/) [`xxhash`](../xxhash/) |
@@ -74,10 +74,10 @@ source ./env.sh aarch64le              # or x86_64; once per shell
 ### 2. Get the upstream source
 
 ```bash
-URL=https://github.com/ccache/ccache/releases/download/v4.14.3/ccache-4.14.3.tar.xz
+URL=https://github.com/ccache/ccache/releases/download/v4.14.4/ccache-4.14.4.tar.xz
 mkdir -p dist src/ccache
 curl -fL -o dist/$(basename $URL) $URL
-echo "e1999132cf7dbce48de7d946b767f3e26ea09adcb5daa4a7103a8fa09ee0637d  dist/$(basename $URL)" | sha256sum -c -
+echo "0f07db5da857f9aec867069799f643c8c44f11318521bfcaeb5633159f57310b  dist/$(basename $URL)" | sha256sum -c -
 tar xf dist/$(basename $URL) -C src/ccache --strip-components=1
 ```
 
@@ -208,7 +208,7 @@ The targets are stock QNX SDP 8.0 QEMU images; [docs/qemu-test-vms.md](../../doc
 
 ## Versions
 
-This recipe builds **4.14.3**. Kept from earlier: `4.12.1` ([recipe and patches](versions/4.12.1/)). Every version stays available: packages in `dists/8.0/<arch>/` (`apk add ccache=<version>`), sources in `ported/ccache/<version>/`, results per version in `tests/results/`. Newer upstream releases: `scripts/check-updates ccache`; port one with `scripts/port-update ccache`.
+This recipe builds **4.14.4**. Kept from earlier: `4.12.1` ([recipe and patches](versions/4.12.1/)), `4.14.3` ([recipe and patches](versions/4.14.3/)). Every version stays available: packages in `dists/8.0/<arch>/` (`apk add ccache=<version>`), sources in `ported/ccache/<version>/`, results per version in `tests/results/`. Newer upstream releases: `scripts/check-updates ccache`; port one with `scripts/port-update ccache`.
 
 <details><summary>recipe.sh</summary>
 
@@ -216,9 +216,9 @@ This recipe builds **4.14.3**. Kept from earlier: `4.12.1` ([recipe and patches]
 # ccache, the compiler cache: it hashes a compilation's preprocessed input
 # and options and serves the object file from its cache on a repeat.
 # Version as in QNX's own package list.
-VERSION=4.14.3
-TARBALL=https://github.com/ccache/ccache/releases/download/v4.14.3/ccache-4.14.3.tar.xz
-SHA256=e1999132cf7dbce48de7d946b767f3e26ea09adcb5daa4a7103a8fa09ee0637d
+VERSION=4.14.4
+TARBALL=https://github.com/ccache/ccache/releases/download/v4.14.4/ccache-4.14.4.tar.xz
+SHA256=0f07db5da857f9aec867069799f643c8c44f11318521bfcaeb5633159f57310b
 # zstd: ccache compresses its cache entries with it; xxhash: its fast
 # checksums (ccache bundles no copy of it). fmt, tl-expected, blake3 and
 # nonstd-span are the copies bundled in src/third_party (DEP_*=BUNDLED: not

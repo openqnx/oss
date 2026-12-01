@@ -1,4 +1,4 @@
-# openal-soft 1.24.1
+# openal-soft 1.25.2
 
 > Cross-platform 3D audio library implementing the OpenAL API
 
@@ -6,9 +6,9 @@
 
 | | |
 |---|---|
-| Upstream | https://github.com/kcat/openal-soft.git (tag `1.24.1`) |
+| Upstream | https://github.com/kcat/openal-soft.git (tag `1.25.2`) |
 | Build system | CMake |
-| QNX patches | 1 |
+| QNX patches | 2 |
 | Build dependencies | none |
 | Run-time dependencies | none (QNX SDP only) |
 | Targets | QNX SDP 8.0 — `aarch64le`, `x86_64` |
@@ -72,16 +72,17 @@ No other component has to be built first.
 ### 2. Get the upstream source
 
 ```bash
-git clone --depth 1 -b 1.24.1 --recurse-submodules --shallow-submodules \
+git clone --depth 1 -b 1.25.2 --recurse-submodules --shallow-submodules \
     https://github.com/kcat/openal-soft.git src/openal-soft
 ```
 
 ### 3. Apply the QNX patches
 
-1 patch(es), each a separate file in [`patches/`](patches/), applied in order:
+2 patch(es), each a separate file in [`patches/`](patches/), applied in order:
 
 ```bash
 patch -p1 -d src/openal-soft < ports/openal-soft/patches/0001-qnx-current-path-nothrow.patch
+patch -p1 -d src/openal-soft < ports/openal-soft/patches/0002-qnx-libcxx-is-object-vector-types.patch
 ```
 
 **[`0001-qnx-current-path-nothrow.patch`](patches/0001-qnx-current-path-nothrow.patch)** — QNX: do not abort when the working directory cannot be queried.
@@ -93,6 +94,24 @@ patch -p1 -d src/openal-soft < ports/openal-soft/patches/0001-qnx-current-path-n
 > Use the error_code overload; an unknown cwd just means no app-local files.
 
 Touches: `core/helpers.cpp`
+
+**[`0002-qnx-libcxx-is-object-vector-types.patch`](patches/0002-qnx-libcxx-is-object-vector-types.patch)** — Make std::is_object true for GCC vector types on QNX.
+
+> QNX SDP 8.0's libc++, compiled by GCC 12, has no __is_object builtin and
+> falls back to "scalar, array, union or class", which a GCC vector type
+> (__m128 on x86_64, float32x4_t on aarch64) is not. is_object<__m128> is then
+> false, and with it std::movable and libc++'s iterator_traits<T*> (constrained
+> on is_object): a pointer to a vector is no contiguous_iterator. Since 1.25
+> pffft.cpp, phase_shifter.hpp and the SSE/NEON mixers build std::span and
+> std::ranges algorithms over vectors, which then do not compile ("no match for
+> operator=", "no match for call to ranges::transform").
+>
+> A new header specialises std::is_object as true for the complete types the
+> fallback misses (not void, function or reference: the standard definition),
+> only for libc++ without the builtin on QNX. CMakeLists.txt force-includes it
+> into every C++ file, so all translation units agree.
+
+Touches: `CMakeLists.txt`, `common/qnx_is_object.h` · Upstream status: QNX-specific
 
 ### 4. Configure, build and install into the staging tree
 
@@ -122,12 +141,12 @@ Or all of steps 2–4 at once: `./scripts/qnxbuild -a $QNX_ARCH openal-soft`.
 
 ### 5. What it installs
 
-24 files under `/usr/local`: 3 shared-library entries, 1 programs, 6 headers.
+23 files under `/usr/local`: 3 shared-library entries, 1 programs, 5 headers.
 
 ```
 /usr/local/lib/libopenal.so
 /usr/local/lib/libopenal.so.1
-/usr/local/lib/libopenal.so.1.24.1
+/usr/local/lib/libopenal.so.1.25.2
 /usr/local/bin/openal-info
 ```
 
@@ -225,12 +244,12 @@ The targets are stock QNX SDP 8.0 QEMU images; [docs/qemu-test-vms.md](../../doc
 
 ## Versions
 
-This recipe builds **1.24.1**. Every version stays available: packages in `dists/8.0/<arch>/` (`apk add openal-soft=<version>`), sources in `ported/openal-soft/<version>/`, results per version in `tests/results/`. Newer upstream releases: `scripts/check-updates openal-soft`; port one with `scripts/port-update openal-soft`.
+This recipe builds **1.25.2**. Kept from earlier: `1.24.1` ([recipe and patches](versions/1.24.1/)). Every version stays available: packages in `dists/8.0/<arch>/` (`apk add openal-soft=<version>`), sources in `ported/openal-soft/<version>/`, results per version in `tests/results/`. Newer upstream releases: `scripts/check-updates openal-soft`; port one with `scripts/port-update openal-soft`.
 
 <details><summary>recipe.sh</summary>
 
 ```bash
-VERSION=1.24.1; GIT=https://github.com/kcat/openal-soft.git; REF=1.24.1
+VERSION=1.25.2; GIT=https://github.com/kcat/openal-soft.git; REF=1.25.2
 CMAKE_ARGS_EXTRA=( -DALSOFT_EXAMPLES=OFF -DALSOFT_UTILS=ON -DALSOFT_TESTS=OFF -DALSOFT_NO_CONFIG_UTIL=ON
                    -DALSOFT_BACKEND_PIPEWIRE=OFF -DALSOFT_BACKEND_PULSEAUDIO=OFF -DALSOFT_BACKEND_ALSA=OFF
                    -DALSOFT_BACKEND_OSS=OFF -DALSOFT_BACKEND_JACK=OFF -DALSOFT_BACKEND_PORTAUDIO=OFF

@@ -1,4 +1,4 @@
-# yt-dlp 2026.10.26
+# yt-dlp 2026.11.23
 
 > Download or stream video and audio from YouTube and other sites
 
@@ -6,8 +6,8 @@
 
 | | |
 |---|---|
-| Upstream | https://files.pythonhosted.org/packages/7f/3d/16ea7d5638cf585991f2c5705e8083688dde633d32d0871f2404e0f4d827/yt_dlp-2026.10.26-py3-none-any.whl |
-| SHA-256 | `a05c5b5d8562f7e8a62f5334348b406af4930d56d3a65f8021d14af0e22339ae` |
+| Upstream | https://files.pythonhosted.org/packages/30/1e/f4bf64ca733135e609696c6df77a6c22c6d4909b6e293e4563ae51ea335c/yt_dlp-2026.11.23-py3-none-any.whl |
+| SHA-256 | `e9188e0c559905f7ee05acc1ba0b6fb3f310e7565bf6dea5f62b5300e0775e35` |
 | Build system | custom (see recipe) |
 | QNX patches | 0 |
 | Build dependencies | [`python3`](../python3/) |
@@ -49,10 +49,10 @@ source ./env.sh aarch64le              # or x86_64; once per shell
 ### 2. Get the upstream source
 
 ```bash
-URL=https://files.pythonhosted.org/packages/7f/3d/16ea7d5638cf585991f2c5705e8083688dde633d32d0871f2404e0f4d827/yt_dlp-2026.10.26-py3-none-any.whl
+URL=https://files.pythonhosted.org/packages/30/1e/f4bf64ca733135e609696c6df77a6c22c6d4909b6e293e4563ae51ea335c/yt_dlp-2026.11.23-py3-none-any.whl
 mkdir -p dist src/yt-dlp
 curl -fL -o dist/$(basename $URL) $URL
-echo "a05c5b5d8562f7e8a62f5334348b406af4930d56d3a65f8021d14af0e22339ae  dist/$(basename $URL)" | sha256sum -c -
+echo "e9188e0c559905f7ee05acc1ba0b6fb3f310e7565bf6dea5f62b5300e0775e35  dist/$(basename $URL)" | sha256sum -c -
 tar xf dist/$(basename $URL) -C src/yt-dlp --strip-components=1
 ```
 
@@ -85,7 +85,7 @@ Or all of steps 2–4 at once: `./scripts/qnxbuild -a $QNX_ARCH yt-dlp`.
 
 ### 5. What it installs
 
-1058 files under `/usr/local`, 1 programs.
+1057 files under `/usr/local`, 1 programs.
 
 ```
 /usr/local/bin/yt-dlp
@@ -154,7 +154,7 @@ Not run on a target yet: `scripts/verify-on-target -t "<target>" <target> yt-dlp
 
 ## Versions
 
-This recipe builds **2026.10.26**. Every version stays available: packages in `dists/8.0/<arch>/` (`apk add yt-dlp=<version>`), sources in `ported/yt-dlp/<version>/`, results per version in `tests/results/`. Newer upstream releases: `scripts/check-updates yt-dlp`; port one with `scripts/port-update yt-dlp`.
+This recipe builds **2026.11.23**. Kept from earlier: `2026.10.26` ([recipe and patches](versions/2026.10.26/)). Every version stays available: packages in `dists/8.0/<arch>/` (`apk add yt-dlp=<version>`), sources in `ported/yt-dlp/<version>/`, results per version in `tests/results/`. Newer upstream releases: `scripts/check-updates yt-dlp`; port one with `scripts/port-update yt-dlp`.
 
 <details><summary>recipe.sh</summary>
 
@@ -167,9 +167,9 @@ This recipe builds **2026.10.26**. Every version stays available: packages in `d
 # video and audio streams and converts formats when it is installed.
 # It plays nothing itself: hand its stream URL to a player (parole, vlc).
 # No DRM: sites protected by Widevine (Netflix and the like) are not supported.
-VERSION=2026.10.26
-TARBALL=https://files.pythonhosted.org/packages/7f/3d/16ea7d5638cf585991f2c5705e8083688dde633d32d0871f2404e0f4d827/yt_dlp-2026.10.26-py3-none-any.whl
-SHA256=a05c5b5d8562f7e8a62f5334348b406af4930d56d3a65f8021d14af0e22339ae
+VERSION=2026.11.23
+TARBALL=https://files.pythonhosted.org/packages/30/1e/f4bf64ca733135e609696c6df77a6c22c6d4909b6e293e4563ae51ea335c/yt_dlp-2026.11.23-py3-none-any.whl
+SHA256=e9188e0c559905f7ee05acc1ba0b6fb3f310e7565bf6dea5f62b5300e0775e35
 DEPS="python3"
 # Python modules are imported, not linked: what they need is named here.
 RUNTIME_DEPS="python3"

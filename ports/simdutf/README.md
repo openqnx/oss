@@ -1,4 +1,4 @@
-# simdutf 9.4.0
+# simdutf 9.5.1
 
 > Fast SIMD Unicode validation and transcoding library
 
@@ -6,7 +6,7 @@
 
 | | |
 |---|---|
-| Upstream | https://github.com/simdutf/simdutf.git (tag `v9.4.0`) |
+| Upstream | https://github.com/simdutf/simdutf.git (tag `v9.5.1`) |
 | Build system | CMake |
 | QNX patches | 0 |
 | Build dependencies | none |
@@ -72,7 +72,7 @@ No other component has to be built first.
 ### 2. Get the upstream source
 
 ```bash
-git clone --depth 1 -b v9.4.0 --recurse-submodules --shallow-submodules \
+git clone --depth 1 -b v9.5.1 --recurse-submodules --shallow-submodules \
     https://github.com/simdutf/simdutf.git src/simdutf
 ```
 
@@ -103,8 +103,8 @@ Or all of steps 2–4 at once: `./scripts/qnxbuild -a $QNX_ARCH simdutf`.
 
 ```
 /usr/local/lib/libsimdutf.so
-/usr/local/lib/libsimdutf.so.38
-/usr/local/lib/libsimdutf.so.38.0.0
+/usr/local/lib/libsimdutf.so.39
+/usr/local/lib/libsimdutf.so.39.0.0
 ```
 
 The complete list is `stage/<arch>/.manifest/simdutf` after a build.
@@ -187,12 +187,12 @@ The targets are stock QNX SDP 8.0 QEMU images; [docs/qemu-test-vms.md](../../doc
 
 ## Versions
 
-This recipe builds **9.4.0**. Kept from earlier: `6.4.2` ([recipe and patches](versions/6.4.2/)). Every version stays available: packages in `dists/8.0/<arch>/` (`apk add simdutf=<version>`), sources in `ported/simdutf/<version>/`, results per version in `tests/results/`. Newer upstream releases: `scripts/check-updates simdutf`; port one with `scripts/port-update simdutf`.
+This recipe builds **9.5.1**. Kept from earlier: `6.4.2` ([recipe and patches](versions/6.4.2/)), `9.4.0` ([recipe and patches](versions/9.4.0/)), `9.5.0` ([recipe and patches](versions/9.5.0/)). Every version stays available: packages in `dists/8.0/<arch>/` (`apk add simdutf=<version>`), sources in `ported/simdutf/<version>/`, results per version in `tests/results/`. Newer upstream releases: `scripts/check-updates simdutf`; port one with `scripts/port-update simdutf`.
 
 <details><summary>recipe.sh</summary>
 
 ```bash
-VERSION=9.4.0; GIT=https://github.com/simdutf/simdutf.git; REF=v9.4.0
+VERSION=9.5.1; GIT=https://github.com/simdutf/simdutf.git; REF=v9.5.1
 BUILDSYS=cmake
 CMAKE_ARGS_EXTRA=( -DBUILD_SHARED_LIBS=ON -DSIMDUTF_TESTS=OFF -DSIMDUTF_BENCHMARKS=OFF
                    -DSIMDUTF_TOOLS=OFF )

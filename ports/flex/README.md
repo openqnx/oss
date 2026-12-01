@@ -1,4 +1,4 @@
-# flex 2.7.3
+# flex 2.7.13
 
 > Fast lexical analyser generator (flex) and its libfl
 
@@ -6,8 +6,8 @@
 
 | | |
 |---|---|
-| Upstream | https://github.com/westes/flex/releases/download/v2.7.3/flex-2.7.3.tar.gz |
-| SHA-256 | `b18bbc3622b2b9ebecd0423f4e110adfad8db51d0c5ada3f26660c7cb7c735ec` |
+| Upstream | https://github.com/westes/flex/releases/download/v2.7.13/flex-2.7.13.tar.gz |
+| SHA-256 | `f4bf0b01ab663e38051c66b84418138ed6b8b1f84262d655703f710cc0bfa549` |
 | Build system | GNU Autotools |
 | QNX patches | 0 |
 | Build dependencies | none |
@@ -73,10 +73,10 @@ No other component has to be built first.
 ### 2. Get the upstream source
 
 ```bash
-URL=https://github.com/westes/flex/releases/download/v2.7.3/flex-2.7.3.tar.gz
+URL=https://github.com/westes/flex/releases/download/v2.7.13/flex-2.7.13.tar.gz
 mkdir -p dist src/flex
 curl -fL -o dist/$(basename $URL) $URL
-echo "b18bbc3622b2b9ebecd0423f4e110adfad8db51d0c5ada3f26660c7cb7c735ec  dist/$(basename $URL)" | sha256sum -c -
+echo "f4bf0b01ab663e38051c66b84418138ed6b8b1f84262d655703f710cc0bfa549  dist/$(basename $URL)" | sha256sum -c -
 tar xf dist/$(basename $URL) -C src/flex --strip-components=1
 ```
 
@@ -108,11 +108,12 @@ Or all of steps 2–4 at once: `./scripts/qnxbuild -a $QNX_ARCH flex`.
 
 ### 5. What it installs
 
-16 files under `/usr/local`: 2 shared-library entries, 2 programs, 1 headers.
+17 files under `/usr/local`: 3 shared-library entries, 2 programs, 1 headers.
 
 ```
 /usr/local/lib/libfl.so
 /usr/local/lib/libfl.so.2
+/usr/local/lib/libfl.so.2.0.0
 /usr/local/bin/flex
 /usr/local/bin/flex++
 ```
@@ -187,16 +188,16 @@ The targets are stock QNX SDP 8.0 QEMU images; [docs/qemu-test-vms.md](../../doc
 
 ## Versions
 
-This recipe builds **2.7.3**. Kept from earlier: `2.6.4` ([recipe and patches](versions/2.6.4/)). Every version stays available: packages in `dists/8.0/<arch>/` (`apk add flex=<version>`), sources in `ported/flex/<version>/`, results per version in `tests/results/`. Newer upstream releases: `scripts/check-updates flex`; port one with `scripts/port-update flex`.
+This recipe builds **2.7.13**. Kept from earlier: `2.6.4` ([recipe and patches](versions/2.6.4/)), `2.7.11` ([recipe and patches](versions/2.7.11/)), `2.7.3` ([recipe and patches](versions/2.7.3/)). Every version stays available: packages in `dists/8.0/<arch>/` (`apk add flex=<version>`), sources in `ported/flex/<version>/`, results per version in `tests/results/`. Newer upstream releases: `scripts/check-updates flex`; port one with `scripts/port-update flex`.
 
 <details><summary>recipe.sh</summary>
 
 ```bash
 # flex, the fast lexical analyser generator (scanners from .l files), and
 # libfl (its yywrap/main helpers). Version as in QNX's own package list.
-VERSION=2.7.3
-TARBALL=https://github.com/westes/flex/releases/download/v2.7.3/flex-2.7.3.tar.gz
-SHA256=b18bbc3622b2b9ebecd0423f4e110adfad8db51d0c5ada3f26660c7cb7c735ec
+VERSION=2.7.13
+TARBALL=https://github.com/westes/flex/releases/download/v2.7.13/flex-2.7.13.tar.gz
+SHA256=f4bf0b01ab663e38051c66b84418138ed6b8b1f84262d655703f710cc0bfa549
 BUILDSYS=autotools
 # flex calls m4 at run time to expand its skeleton: the m4 port's
 # /usr/local/bin/m4 (QNX itself ships none), not the build machine's path.

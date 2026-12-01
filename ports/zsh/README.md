@@ -1,4 +1,4 @@
-# zsh 5.9
+# zsh 5.9.2
 
 > Z shell
 
@@ -6,10 +6,10 @@
 
 | | |
 |---|---|
-| Upstream | https://downloads.sourceforge.net/project/zsh/zsh/5.9/zsh-5.9.tar.xz |
-| SHA-256 | `9b8d1ecedd5b5e81fbf1918e876752a7dd948e05c1a0dba10ab863842d45acd5` |
+| Upstream | https://downloads.sourceforge.net/project/zsh/zsh/5.9.2/zsh-5.9.2.tar.xz |
+| SHA-256 | `36fa734374b44783582cec09bcd67822e2f992c779ec1624ab5596df078d2f81` |
 | Build system | GNU Autotools |
-| QNX patches | 2 |
+| QNX patches | 3 |
 | Build dependencies | [`ncurses`](../ncurses/) [`pcre2`](../pcre2/) [`libiconv`](../libiconv/) |
 | Run-time dependencies | [`libiconv`](../libiconv/) [`ncurses`](../ncurses/) |
 | Targets | QNX SDP 8.0 — `aarch64le`, `x86_64` |
@@ -82,20 +82,21 @@ source ./env.sh aarch64le              # or x86_64; once per shell
 ### 2. Get the upstream source
 
 ```bash
-URL=https://downloads.sourceforge.net/project/zsh/zsh/5.9/zsh-5.9.tar.xz
+URL=https://downloads.sourceforge.net/project/zsh/zsh/5.9.2/zsh-5.9.2.tar.xz
 mkdir -p dist src/zsh
 curl -fL -o dist/$(basename $URL) $URL
-echo "9b8d1ecedd5b5e81fbf1918e876752a7dd948e05c1a0dba10ab863842d45acd5  dist/$(basename $URL)" | sha256sum -c -
+echo "36fa734374b44783582cec09bcd67822e2f992c779ec1624ab5596df078d2f81  dist/$(basename $URL)" | sha256sum -c -
 tar xf dist/$(basename $URL) -C src/zsh --strip-components=1
 ```
 
 ### 3. Apply the QNX patches
 
-2 patch(es), each a separate file in [`patches/`](patches/), applied in order:
+3 patch(es), each a separate file in [`patches/`](patches/), applied in order:
 
 ```bash
 patch -p1 -d src/zsh < ports/zsh/patches/0001-aports-CODESET.patch
 patch -p1 -d src/zsh < ports/zsh/patches/0002-aports-configure-shared.patch
+patch -p1 -d src/zsh < ports/zsh/patches/0003-qnx-signal-suspend-pselect.patch
 ```
 
 **[`0001-aports-CODESET.patch`](patches/0001-aports-CODESET.patch)** — QNX change from QNX's aports (extra/zsh/CODESET.patch).
@@ -110,7 +111,26 @@ Touches: `zsh-5.9/Src/Modules/langinfo.c` · Upstream status: QNX-specific
 > Taken from qnx-ports/aports extra/zsh -- the APKBUILD the QNX Everywhere 8.0.4r1
 > image's package is built from.
 
-Touches: `a/configure.ac` · Upstream status: QNX-specific
+Touches: `configure.ac` · Upstream status: QNX-specific
+
+**[`0003-qnx-signal-suspend-pselect.patch`](patches/0003-qnx-signal-suspend-pselect.patch)** — Wait for signals with pselect() on QNX: sigsuspend() can miss a SIGCHLD.
+
+> On QNX 8.0 a script with nested command substitutions hangs most of the
+> time (fib() via $(fib ...): 6 of 10 runs for fib 6, 10 of 10 for fib 10;
+> even echo $(echo $(echo $(echo x))) now and then). The hung shell sits in
+> sigsuspend() in waitforpid(): its child has already been reaped by the
+> SIGCHLD handler, and no signal is pending. A small C program doing the same
+> (block SIGCHLD, fork, read the pipe to EOF, then the kill(pid, 0) /
+> sigsuspend() loop) hangs the same way, while waiting with waitpid() or by
+> polling does not, so this is QNX's sigsuspend() not returning after the
+> handler ran, not zsh's logic.
+>
+> signal_suspend() now waits through pselect() with the same signal mask and
+> a 10 ms timeout on QNX. Both callers (waitforpid, zwaitjob) loop and check
+> their condition again after it returns, so a lost wakeup costs at most one
+> timeout instead of a hang.
+
+Touches: `Src/signals.c` · Upstream status: QNX-specific
 
 ### 4. Configure, build and install into the staging tree
 
@@ -140,11 +160,11 @@ Or all of steps 2–4 at once: `./scripts/qnxbuild -a $QNX_ARCH zsh`.
 
 ### 5. What it installs
 
-1279 files under `/usr/local`, 2 programs.
+1311 files under `/usr/local`, 2 programs.
 
 ```
 /usr/local/bin/zsh
-/usr/local/bin/zsh-5.9
+/usr/local/bin/zsh-5.9.2
 ```
 
 The complete list is `stage/<arch>/.manifest/zsh` after a build.
@@ -219,15 +239,15 @@ The targets are stock QNX SDP 8.0 QEMU images; [docs/qemu-test-vms.md](../../doc
 
 ## Versions
 
-This recipe builds **5.9**. Every version stays available: packages in `dists/8.0/<arch>/` (`apk add zsh=<version>`), sources in `ported/zsh/<version>/`, results per version in `tests/results/`. Newer upstream releases: `scripts/check-updates zsh`; port one with `scripts/port-update zsh`.
+This recipe builds **5.9.2**. Kept from earlier: `5.9` ([recipe and patches](versions/5.9/)). Every version stays available: packages in `dists/8.0/<arch>/` (`apk add zsh=<version>`), sources in `ported/zsh/<version>/`, results per version in `tests/results/`. Newer upstream releases: `scripts/check-updates zsh`; port one with `scripts/port-update zsh`.
 
 <details><summary>recipe.sh</summary>
 
 ```bash
 # Z shell. Version as in the QNX Everywhere 8.0.4r1 image.
-VERSION=5.9
-TARBALL=https://downloads.sourceforge.net/project/zsh/zsh/5.9/zsh-5.9.tar.xz
-SHA256=9b8d1ecedd5b5e81fbf1918e876752a7dd948e05c1a0dba10ab863842d45acd5
+VERSION=5.9.2
+TARBALL=https://downloads.sourceforge.net/project/zsh/zsh/5.9.2/zsh-5.9.2.tar.xz
+SHA256=36fa734374b44783582cec09bcd67822e2f992c779ec1624ab5596df078d2f81
 # Also linked at run time (found by scripts/gen-dependency-index): libiconv
 DEPS="ncurses pcre2 libiconv"
 BUILDSYS=autotools

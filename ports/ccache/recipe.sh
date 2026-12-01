@@ -1,9 +1,9 @@
 # ccache, the compiler cache: it hashes a compilation's preprocessed input
 # and options and serves the object file from its cache on a repeat.
 # Version as in QNX's own package list.
-VERSION=4.14.3
-TARBALL=https://github.com/ccache/ccache/releases/download/v4.14.3/ccache-4.14.3.tar.xz
-SHA256=e1999132cf7dbce48de7d946b767f3e26ea09adcb5daa4a7103a8fa09ee0637d
+VERSION=4.14.4
+TARBALL=https://github.com/ccache/ccache/releases/download/v4.14.4/ccache-4.14.4.tar.xz
+SHA256=0f07db5da857f9aec867069799f643c8c44f11318521bfcaeb5633159f57310b
 # zstd: ccache compresses its cache entries with it; xxhash: its fast
 # checksums (ccache bundles no copy of it). fmt, tl-expected, blake3 and
 # nonstd-span are the copies bundled in src/third_party (DEP_*=BUNDLED: not

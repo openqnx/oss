@@ -1,4 +1,4 @@
-# valkey 9.2.0
+# valkey 9.2.1
 
 > High-performance key/value data store forked from Redis (server, client, benchmark)
 
@@ -6,7 +6,7 @@
 
 | | |
 |---|---|
-| Upstream | https://github.com/valkey-io/valkey.git (tag `9.2.0`) |
+| Upstream | https://github.com/valkey-io/valkey.git (tag `9.2.1`) |
 | Build system | custom (see recipe) |
 | QNX patches | 9 |
 | Build dependencies | [`openssl`](../openssl/) |
@@ -73,7 +73,7 @@ source ./env.sh aarch64le              # or x86_64; once per shell
 ### 2. Get the upstream source
 
 ```bash
-git clone --depth 1 -b 9.2.0 --recurse-submodules --shallow-submodules \
+git clone --depth 1 -b 9.2.1 --recurse-submodules --shallow-submodules \
     https://github.com/valkey-io/valkey.git src/valkey
 ```
 
@@ -334,7 +334,7 @@ The targets are stock QNX SDP 8.0 QEMU images; [docs/qemu-test-vms.md](../../doc
 
 ## Versions
 
-This recipe builds **9.2.0**. Kept from earlier: `9.1.3` ([recipe and patches](versions/9.1.3/)). Every version stays available: packages in `dists/8.0/<arch>/` (`apk add valkey=<version>`), sources in `ported/valkey/<version>/`, results per version in `tests/results/`. Newer upstream releases: `scripts/check-updates valkey`; port one with `scripts/port-update valkey`.
+This recipe builds **9.2.1**. Kept from earlier: `9.1.3` ([recipe and patches](versions/9.1.3/)), `9.2.0` ([recipe and patches](versions/9.2.0/)). Every version stays available: packages in `dists/8.0/<arch>/` (`apk add valkey=<version>`), sources in `ported/valkey/<version>/`, results per version in `tests/results/`. Newer upstream releases: `scripts/check-updates valkey`; port one with `scripts/port-update valkey`.
 
 <details><summary>recipe.sh</summary>
 
@@ -342,7 +342,7 @@ This recipe builds **9.2.0**. Kept from earlier: `9.1.3` ([recipe and patches](v
 # Valkey: the open source key/value data store forked from Redis 7.2
 # (valkey-server, valkey-sentinel) with its command-line client, benchmark
 # and RDB/AOF checkers. TLS is built in, against the staged OpenSSL.
-VERSION=9.2.0; GIT=https://github.com/valkey-io/valkey.git; REF=9.2.0
+VERSION=9.2.1; GIT=https://github.com/valkey-io/valkey.git; REF=9.2.1
 DEPS="openssl"
 BUILDSYS=custom
 # Built like ports/redis (the same Makefile lineage). Notes on the variables:

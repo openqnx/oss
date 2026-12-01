@@ -1,0 +1,53 @@
+Build the exec command string without open_memstream() on QNX.
+
+QNX 8's C library has no open_memstream(). config.c used it to build the
+command line of an "exec" directive (the parameters joined by spaces, with
+spaces, tabs, backslashes and quotes escaped). On QNX the same string is
+written into a buffer sized for the worst case (every character escaped).
+
+Upstream-Status: QNX-specific
+
+--- a/config.c
++++ b/config.c
+@@ -259,6 +259,33 @@
+ 	// backwards-compatible manner. Here's an attempt at maximizing backwards
+ 	// compatibility by re-escaping the characters that libscfg has unescaped,
+ 	// so that sh(1) can re-unescape these.
++#ifdef __QNXNTO__
++	// QNX has no open_memstream(): every character takes at most two bytes
++	// (a backslash and itself), plus one space between parameters.
++	size_t str_size = 1;
++	for (size_t i = 0; i < dir->params_len; i++) {
++		str_size += 2 * strlen(dir->params[i]) + 1;
++	}
++	char *str = malloc(str_size);
++	if (str == NULL) {
++		return NULL;
++	}
++	size_t n = 0;
++	for (size_t i = 0; i < dir->params_len; i++) {
++		const char *param = dir->params[i];
++		if (i > 0) {
++			str[n++] = ' ';
++		}
++		for (size_t j = 0; param[j] != '\0'; j++) {
++			char ch = param[j];
++			if (ch == ' ' || ch == '\t' || ch == '\\' || ch == '\'' || ch == '"') {
++				str[n++] = '\\';
++			}
++			str[n++] = ch;
++		}
++	}
++	str[n] = '\0';
++#else
+ 	char *str = NULL;
+ 	size_t str_size = 0;
+ 	FILE *f = open_memstream(&str, &str_size);
+@@ -276,6 +303,7 @@
+ 		}
+ 	}
+ 	fclose(f);
++#endif
+ 
+ 	struct kanshi_profile_command *command = calloc(1, sizeof(*command));
+ 	command->command = str;

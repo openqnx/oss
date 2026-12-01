@@ -1,4 +1,4 @@
-# vim 9.2.1382
+# vim 9.2.1439
 
 > Vi IMproved, a highly configurable text editor
 
@@ -6,7 +6,7 @@
 
 | | |
 |---|---|
-| Upstream | https://github.com/vim/vim.git (tag `v9.2.1382`) |
+| Upstream | https://github.com/vim/vim.git (tag `v9.2.1439`) |
 | Build system | GNU Autotools |
 | QNX patches | 0 |
 | Build dependencies | [`ncurses`](../ncurses/) [`libiconv`](../libiconv/) [`libsodium`](../libsodium/) |
@@ -76,7 +76,7 @@ source ./env.sh aarch64le              # or x86_64; once per shell
 ### 2. Get the upstream source
 
 ```bash
-git clone --depth 1 -b v9.2.1382 --recurse-submodules --shallow-submodules \
+git clone --depth 1 -b v9.2.1439 --recurse-submodules --shallow-submodules \
     https://github.com/vim/vim.git src/vim
 ```
 
@@ -201,12 +201,12 @@ The targets are stock QNX SDP 8.0 QEMU images; [docs/qemu-test-vms.md](../../doc
 
 ## Versions
 
-This recipe builds **9.2.1382**. Kept from earlier: `9.1.0900` ([recipe and patches](versions/9.1.0900/)). Every version stays available: packages in `dists/8.0/<arch>/` (`apk add vim=<version>`), sources in `ported/vim/<version>/`, results per version in `tests/results/`. Newer upstream releases: `scripts/check-updates vim`; port one with `scripts/port-update vim`.
+This recipe builds **9.2.1439**. Kept from earlier: `9.1.0900` ([recipe and patches](versions/9.1.0900/)), `9.2.1382` ([recipe and patches](versions/9.2.1382/)), `9.2.1421` ([recipe and patches](versions/9.2.1421/)). Every version stays available: packages in `dists/8.0/<arch>/` (`apk add vim=<version>`), sources in `ported/vim/<version>/`, results per version in `tests/results/`. Newer upstream releases: `scripts/check-updates vim`; port one with `scripts/port-update vim`.
 
 <details><summary>recipe.sh</summary>
 
 ```bash
-VERSION=9.2.1382; GIT=https://github.com/vim/vim.git; REF=v9.2.1382
+VERSION=9.2.1439; GIT=https://github.com/vim/vim.git; REF=v9.2.1439
 # Also linked at run time (found by scripts/gen-dependency-index): libiconv libsodium
 DEPS="ncurses libiconv libsodium"
 BUILDSYS=autotools

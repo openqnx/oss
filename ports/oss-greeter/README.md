@@ -153,7 +153,14 @@ PASS oss-greeter
 3. **On the target**: [`test_oss_greeter`](../../tests/src/) -- a program linked against oss-greeter the way an application would be -- run on QNX 8.0, each check printing `ok`/`FAIL`:
 
 
-Not run on a target yet: `scripts/verify-on-target -t "<target>" <target> oss-greeter`.
+Results recorded in [`tests/results/`](../../tests/results/) (`scripts/record-results`, `scripts/verify-on-target`):
+
+| Arch | Target | Installed from | Version | Result | Date | Log |
+|---|---|---|---|---|---|---|
+| aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | oss-greeter 1.0-r0 | ✅ PASS | 2026-11-27 | [log](../../tests/logs/8.0.6/aarch64le/oss-greeter-1.0-r0.log) |
+| x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | oss-greeter 1.0-r0 | ✅ PASS | 2026-11-27 | [log](../../tests/logs/8.0.6/x86_64/oss-greeter-1.0-r0.log) |
+
+The targets are stock QNX SDP 8.0 QEMU images; [docs/qemu-test-vms.md](../../docs/qemu-test-vms.md) shows how to build the same ones and run the same commands yourself.
 
 ## Versions
 

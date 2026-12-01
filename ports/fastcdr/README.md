@@ -1,4 +1,4 @@
-# fastcdr 2.2.6
+# fastcdr 2.5.0
 
 > eProsima Fast CDR, C++ serialization library for the CDR format
 
@@ -6,7 +6,7 @@
 
 | | |
 |---|---|
-| Upstream | https://github.com/eProsima/Fast-CDR.git (tag `v2.2.6`) |
+| Upstream | https://github.com/eProsima/Fast-CDR.git (tag `v2.5.0`) |
 | Build system | CMake |
 | QNX patches | 0 |
 | Build dependencies | none |
@@ -72,7 +72,7 @@ No other component has to be built first.
 ### 2. Get the upstream source
 
 ```bash
-git clone --depth 1 -b v2.2.6 --recurse-submodules --shallow-submodules \
+git clone --depth 1 -b v2.5.0 --recurse-submodules --shallow-submodules \
     https://github.com/eProsima/Fast-CDR.git src/fastcdr
 ```
 
@@ -97,12 +97,12 @@ Or all of steps 2–4 at once: `./scripts/qnxbuild -a $QNX_ARCH fastcdr`.
 
 ### 5. What it installs
 
-28 files under `/usr/local`: 3 shared-library entries, 20 headers.
+29 files under `/usr/local`: 3 shared-library entries, 21 headers.
 
 ```
 /usr/local/lib/libfastcdr.so
 /usr/local/lib/libfastcdr.so.2
-/usr/local/lib/libfastcdr.so.2.2.6
+/usr/local/lib/libfastcdr.so.2.5.0
 ```
 
 The complete list is `stage/<arch>/.manifest/fastcdr` after a build.
@@ -174,19 +174,27 @@ Results recorded in [`tests/results/`](../../tests/results/) (`scripts/record-re
 |---|---|---|---|---|---|---|
 | aarch64le | QEMU aarch64 virt (mkqnximage image + SDP runtime libraries) | bundle | – | ✅ PASS | 2026-10-30 | – |
 | aarch64le | QEMU aarch64le, vanilla mkqnximage image | apk:local-dists | fastcdr 2.2.6-r0 | ✅ PASS | 2026-11-01 | [log](../../tests/logs/aarch64le/fastcdr-2.2.6-r0.log) |
+| aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | fastcdr 2.4.0-r0 | ✅ PASS | 2026-11-22 | [log](../../tests/logs/8.0.6/aarch64le/fastcdr-2.4.0-r0.log) |
+| aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | fastcdr 2.2.6-r0 | ✅ PASS | 2026-11-24 | [log](../../tests/logs/8.0.6/aarch64le/fastcdr-2.2.6-r0.log) |
+| aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | fastcdr 2.2.6-r1 | ✅ PASS | 2026-11-27 | [log](../../tests/logs/8.0.6/aarch64le/fastcdr-2.2.6-r1.log) |
+| aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | fastcdr 2.5.0-r0 | ✅ PASS | 2026-11-29 | [log](../../tests/logs/8.0.6/aarch64le/fastcdr-2.5.0-r0.log) |
 | x86_64 | QEMU x86_64 (mkqnximage image + SDP runtime libraries) | bundle | – | ✅ PASS | 2026-10-30 | – |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image | apk:local-dists | fastcdr 2.2.6-r0 | ✅ PASS | 2026-11-01 | [log](../../tests/logs/x86_64/fastcdr-2.2.6-r0.log) |
+| x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | fastcdr 2.4.0-r0 | ❌ FAIL | 2026-11-23 | [log](../../tests/logs/8.0.6/x86_64/fastcdr-2.4.0-r0.log) |
+| x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | fastcdr 2.2.6-r0 | ✅ PASS | 2026-11-24 | [log](../../tests/logs/8.0.6/x86_64/fastcdr-2.2.6-r0.log) |
+| x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | fastcdr 2.2.6-r1 | ✅ PASS | 2026-11-27 | [log](../../tests/logs/8.0.6/x86_64/fastcdr-2.2.6-r1.log) |
+| x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | fastcdr 2.5.0-r0 | ✅ PASS | 2026-11-29 | [log](../../tests/logs/8.0.6/x86_64/fastcdr-2.5.0-r0.log) |
 
 The targets are stock QNX SDP 8.0 QEMU images; [docs/qemu-test-vms.md](../../docs/qemu-test-vms.md) shows how to build the same ones and run the same commands yourself.
 
 ## Versions
 
-This recipe builds **2.2.6**. Every version stays available: packages in `dists/8.0/<arch>/` (`apk add fastcdr=<version>`), sources in `ported/fastcdr/<version>/`, results per version in `tests/results/`. Newer upstream releases: `scripts/check-updates fastcdr`; port one with `scripts/port-update fastcdr`.
+This recipe builds **2.5.0**. Kept from earlier: `2.2.6` ([recipe and patches](versions/2.2.6/)). Every version stays available: packages in `dists/8.0/<arch>/` (`apk add fastcdr=<version>`), sources in `ported/fastcdr/<version>/`, results per version in `tests/results/`. Newer upstream releases: `scripts/check-updates fastcdr`; port one with `scripts/port-update fastcdr`.
 
 <details><summary>recipe.sh</summary>
 
 ```bash
-VERSION=2.2.6; GIT=https://github.com/eProsima/Fast-CDR.git; REF=v2.2.6
+VERSION=2.5.0; GIT=https://github.com/eProsima/Fast-CDR.git; REF=v2.5.0
 CMAKE_ARGS_EXTRA=( -DBUILD_SHARED_LIBS=ON -DCMAKE_POSITION_INDEPENDENT_CODE=ON )
 ```
 </details>

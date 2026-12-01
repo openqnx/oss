@@ -1,4 +1,4 @@
-# luarocks 3.12.2
+# luarocks 3.13.0
 
 > LuaRocks, the package manager for Lua modules (rocks)
 
@@ -6,8 +6,8 @@
 
 | | |
 |---|---|
-| Upstream | https://luarocks.org/releases/luarocks-3.12.2.tar.gz |
-| SHA-256 | `b0e0c85205841ddd7be485f53d6125766d18a81d226588d2366931e9a1484492` |
+| Upstream | https://luarocks.org/releases/luarocks-3.13.0.tar.gz |
+| SHA-256 | `245bf6ec560c042cb8948e3d661189292587c5949104677f1eecddc54dbe7e37` |
 | Build system | custom (see recipe) |
 | QNX patches | 0 |
 | Build dependencies | none |
@@ -70,10 +70,10 @@ No other component has to be built first.
 ### 2. Get the upstream source
 
 ```bash
-URL=https://luarocks.org/releases/luarocks-3.12.2.tar.gz
+URL=https://luarocks.org/releases/luarocks-3.13.0.tar.gz
 mkdir -p dist src/luarocks
 curl -fL -o dist/$(basename $URL) $URL
-echo "b0e0c85205841ddd7be485f53d6125766d18a81d226588d2366931e9a1484492  dist/$(basename $URL)" | sha256sum -c -
+echo "245bf6ec560c042cb8948e3d661189292587c5949104677f1eecddc54dbe7e37  dist/$(basename $URL)" | sha256sum -c -
 tar xf dist/$(basename $URL) -C src/luarocks --strip-components=1
 ```
 
@@ -200,13 +200,19 @@ Results recorded in [`tests/results/`](../../tests/results/) (`scripts/record-re
 | Arch | Target | Installed from | Version | Result | Date | Log |
 |---|---|---|---|---|---|---|
 | aarch64le | QEMU aarch64le, vanilla mkqnximage image | apk:local-dists | luarocks 3.12.2-r0 | ✅ PASS | 2026-11-05 | [log](../../tests/logs/aarch64le/luarocks-3.12.2-r0.log) |
+| aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | luarocks 3.12.2-r0 | ✅ PASS | 2026-11-24 | [log](../../tests/logs/8.0.6/aarch64le/luarocks-3.12.2-r0.log) |
+| aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | luarocks 3.12.2-r1 | ✅ PASS | 2026-11-27 | [log](../../tests/logs/8.0.6/aarch64le/luarocks-3.12.2-r1.log) |
+| aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | luarocks 3.13.0-r0 | ✅ PASS | 2026-11-29 | [log](../../tests/logs/8.0.6/aarch64le/luarocks-3.13.0-r0.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image | apk:local-dists | luarocks 3.12.2-r0 | ✅ PASS | 2026-11-04 | [log](../../tests/logs/x86_64/luarocks-3.12.2-r0.log) |
+| x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | luarocks 3.12.2-r0 | ✅ PASS | 2026-11-24 | [log](../../tests/logs/8.0.6/x86_64/luarocks-3.12.2-r0.log) |
+| x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | luarocks 3.12.2-r1 | ✅ PASS | 2026-11-27 | [log](../../tests/logs/8.0.6/x86_64/luarocks-3.12.2-r1.log) |
+| x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | luarocks 3.13.0-r0 | ✅ PASS | 2026-11-29 | [log](../../tests/logs/8.0.6/x86_64/luarocks-3.13.0-r0.log) |
 
 The targets are stock QNX SDP 8.0 QEMU images; [docs/qemu-test-vms.md](../../docs/qemu-test-vms.md) shows how to build the same ones and run the same commands yourself.
 
 ## Versions
 
-This recipe builds **3.12.2**. Every version stays available: packages in `dists/8.0/<arch>/` (`apk add luarocks=<version>`), sources in `ported/luarocks/<version>/`, results per version in `tests/results/`. Newer upstream releases: `scripts/check-updates luarocks`; port one with `scripts/port-update luarocks`.
+This recipe builds **3.13.0**. Kept from earlier: `3.12.2` ([recipe and patches](versions/3.12.2/)). Every version stays available: packages in `dists/8.0/<arch>/` (`apk add luarocks=<version>`), sources in `ported/luarocks/<version>/`, results per version in `tests/results/`. Newer upstream releases: `scripts/check-updates luarocks`; port one with `scripts/port-update luarocks`.
 
 <details><summary>recipe.sh</summary>
 
@@ -221,9 +227,9 @@ This recipe builds **3.12.2**. Every version stays available: packages in `dists
 # network uses curl; .tar.gz sources are unpacked with tar and gzip (all in
 # the QNX base system); .rock/.zip archives need zip/unzip. Version as in
 # QNX's own package list.
-VERSION=3.12.2
-TARBALL=https://luarocks.org/releases/luarocks-3.12.2.tar.gz
-SHA256=b0e0c85205841ddd7be485f53d6125766d18a81d226588d2366931e9a1484492
+VERSION=3.13.0
+TARBALL=https://luarocks.org/releases/luarocks-3.13.0.tar.gz
+SHA256=245bf6ec560c042cb8948e3d661189292587c5949104677f1eecddc54dbe7e37
 BUILDSYS=custom
 DEPS=""
 RUNTIME_DEPS="lua5.3"

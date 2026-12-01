@@ -1,0 +1,31 @@
+build: use only the DRM format header on QNX
+
+Without GPU-side screencopy the only thing used from libdrm is
+<libdrm/drm_fourcc.h>, the pixel format codes. On QNX the header comes from
+the libdrm-headers component and no libdrm library is looked up or linked.
+
+Upstream-Status: QNX-specific
+
+--- a/meson.build
++++ b/meson.build
+@@ -51,7 +51,13 @@
+ 
+ pixman = dependency('pixman-1')
+ gbm = dependency('gbm', required: get_option('screencopy-dmabuf'))
+-drm = dependency('libdrm')
++if host_system == 'qnx'
++	# Only drm_fourcc.h (pixel format codes) is used without GPU-side
++	# screencopy; no libdrm library is linked.
++	drm = declare_dependency(include_directories: include_directories('qnx'))
++else
++	drm = dependency('libdrm')
++endif
+ xkbcommon = dependency('xkbcommon', version: '>=1.0.0')
+ wayland_client = dependency('wayland-client')
+ jansson = dependency('jansson')
+--- /dev/null
++++ b/qnx/libdrm/drm_fourcc.h
+@@ -0,0 +1,3 @@
++/* QNX: the sources include <libdrm/drm_fourcc.h>; the current DRM format
++ * codes are in the libdrm-headers component (include/libdrm-uapi). */
++#include <libdrm-uapi/drm_fourcc.h>

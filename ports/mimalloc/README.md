@@ -1,4 +1,4 @@
-# mimalloc 3.7.0
+# mimalloc 3.7.2
 
 > Compact general-purpose memory allocator from Microsoft
 
@@ -6,7 +6,7 @@
 
 | | |
 |---|---|
-| Upstream | https://github.com/microsoft/mimalloc.git (tag `v3.7.0`) |
+| Upstream | https://github.com/microsoft/mimalloc.git (tag `v3.7.2`) |
 | Build system | CMake |
 | QNX patches | 1 |
 | Build dependencies | none |
@@ -72,7 +72,7 @@ No other component has to be built first.
 ### 2. Get the upstream source
 
 ```bash
-git clone --depth 1 -b v3.7.0 --recurse-submodules --shallow-submodules \
+git clone --depth 1 -b v3.7.2 --recurse-submodules --shallow-submodules \
     https://github.com/microsoft/mimalloc.git src/mimalloc
 ```
 
@@ -101,7 +101,8 @@ cmake -S src/mimalloc -B build/$QNX_ARCH/mimalloc -G Ninja \
       -DCMAKE_POLICY_VERSION_MINIMUM=3.5 -DBUILD_TESTING=OFF \
       -DMI_BUILD_TESTS=OFF \
       -DMI_BUILD_OBJECT=OFF \
-      -DMI_OVERRIDE=OFF
+      -DMI_OVERRIDE=OFF \
+      -DMI_BIG_ENDIAN_EXITCODE=1
 cmake --build build/$QNX_ARCH/mimalloc -j$(nproc)
 DESTDIR=$STAGE cmake --install build/$QNX_ARCH/mimalloc
 ```
@@ -109,12 +110,13 @@ DESTDIR=$STAGE cmake --install build/$QNX_ARCH/mimalloc
 Why the configuration looks like this (from [`recipe.sh`](recipe.sh)):
 
 - mimalloc: Microsoft's compact general-purpose allocator (link it, or preload it to replace malloc), with QNX's changes (patches/0001, from github.com/qnx-ports/mimalloc).
+- check_big_endian() runs a program, which cannot be done when cross-compiling: both targets are little endian, where that program exits with 1.
 
 Or all of steps 2–4 at once: `./scripts/qnxbuild -a $QNX_ARCH mimalloc`.
 
 ### 5. What it installs
 
-13 files under `/usr/local`: 3 shared-library entries, 4 headers.
+14 files under `/usr/local`: 3 shared-library entries, 5 headers.
 
 ```
 /usr/local/lib/libmimalloc.so
@@ -180,7 +182,7 @@ PASS mimalloc
 2. **Staging audits** (`scripts/check-all`) over what it installs: every undefined symbol resolvable, no library taken from the SDP where this tree builds one, development links present, no duplicate files, no host binaries or build paths, no private copies of libc, every DT_NEEDED a plain soname.
 3. **On the target**: [`test_mimalloc`](../../tests/src/) -- a program linked against mimalloc the way an application would be -- run on QNX 8.0, each check printing `ok`/`FAIL`:
 
-   - mimalloc 3.7.0
+   - mimalloc 3.7.2
    - mi_malloc 1 B .. 4 MB, usable size, written, freed
    - mi_malloc_aligned(4096)
    - mi_heap_new
@@ -192,13 +194,23 @@ Results recorded in [`tests/results/`](../../tests/results/) (`scripts/record-re
 | Arch | Target | Installed from | Version | Result | Date | Log |
 |---|---|---|---|---|---|---|
 | aarch64le | QEMU aarch64le, vanilla mkqnximage image | apk:local-dists | mimalloc 3.1.5-r0 | ✅ PASS | 2026-11-01 | [log](../../tests/logs/aarch64le/mimalloc-3.1.5-r0.log) |
+| aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | mimalloc 3.1.5-r0 | ✅ PASS | 2026-11-21 | [log](../../tests/logs/8.0.6/aarch64le/mimalloc-3.1.5-r0.log) |
+| aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | mimalloc 3.7.0-r0 | ✅ PASS | 2026-11-24 | [log](../../tests/logs/8.0.6/aarch64le/mimalloc-3.7.0-r0.log) |
+| aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | mimalloc 3.7.0-r1 | ✅ PASS | 2026-11-27 | [log](../../tests/logs/8.0.6/aarch64le/mimalloc-3.7.0-r1.log) |
+| aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | mimalloc 3.7.1-r0 | ✅ PASS | 2026-11-29 | [log](../../tests/logs/8.0.6/aarch64le/mimalloc-3.7.1-r0.log) |
+| aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | mimalloc 3.7.2-r0 | ✅ PASS | 2026-12-01 | [log](../../tests/logs/8.0.6/aarch64le/mimalloc-3.7.2-r0.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image | apk:local-dists | mimalloc 3.1.5-r0 | ✅ PASS | 2026-11-01 | [log](../../tests/logs/x86_64/mimalloc-3.1.5-r0.log) |
+| x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | mimalloc 3.1.5-r0 | ✅ PASS | 2026-11-21 | [log](../../tests/logs/8.0.6/x86_64/mimalloc-3.1.5-r0.log) |
+| x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | mimalloc 3.7.0-r0 | ✅ PASS | 2026-11-24 | [log](../../tests/logs/8.0.6/x86_64/mimalloc-3.7.0-r0.log) |
+| x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | mimalloc 3.7.0-r1 | ✅ PASS | 2026-11-27 | [log](../../tests/logs/8.0.6/x86_64/mimalloc-3.7.0-r1.log) |
+| x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | mimalloc 3.7.1-r0 | ✅ PASS | 2026-11-29 | [log](../../tests/logs/8.0.6/x86_64/mimalloc-3.7.1-r0.log) |
+| x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | mimalloc 3.7.2-r0 | ✅ PASS | 2026-12-01 | [log](../../tests/logs/8.0.6/x86_64/mimalloc-3.7.2-r0.log) |
 
 The targets are stock QNX SDP 8.0 QEMU images; [docs/qemu-test-vms.md](../../docs/qemu-test-vms.md) shows how to build the same ones and run the same commands yourself.
 
 ## Versions
 
-This recipe builds **3.7.0**. Kept from earlier: `3.1.5` ([recipe and patches](versions/3.1.5/)). Every version stays available: packages in `dists/8.0/<arch>/` (`apk add mimalloc=<version>`), sources in `ported/mimalloc/<version>/`, results per version in `tests/results/`. Newer upstream releases: `scripts/check-updates mimalloc`; port one with `scripts/port-update mimalloc`.
+This recipe builds **3.7.2**. Kept from earlier: `3.1.5` ([recipe and patches](versions/3.1.5/)), `3.7.0` ([recipe and patches](versions/3.7.0/)), `3.7.1` ([recipe and patches](versions/3.7.1/)). Every version stays available: packages in `dists/8.0/<arch>/` (`apk add mimalloc=<version>`), sources in `ported/mimalloc/<version>/`, results per version in `tests/results/`. Newer upstream releases: `scripts/check-updates mimalloc`; port one with `scripts/port-update mimalloc`.
 
 <details><summary>recipe.sh</summary>
 
@@ -206,10 +218,12 @@ This recipe builds **3.7.0**. Kept from earlier: `3.1.5` ([recipe and patches](v
 # mimalloc: Microsoft's compact general-purpose allocator (link it, or preload
 # it to replace malloc), with QNX's changes (patches/0001, from
 # github.com/qnx-ports/mimalloc).
-VERSION=3.7.0; GIT=https://github.com/microsoft/mimalloc.git; REF=v3.7.0
+VERSION=3.7.2; GIT=https://github.com/microsoft/mimalloc.git; REF=v3.7.2
 DEPS=""
 BUILDSYS=cmake
-CMAKE_ARGS_EXTRA=( -DMI_BUILD_TESTS=OFF -DMI_BUILD_OBJECT=OFF -DMI_OVERRIDE=OFF )
+# check_big_endian() runs a program, which cannot be done when cross-compiling:
+# both targets are little endian, where that program exits with 1.
+CMAKE_ARGS_EXTRA=( -DMI_BUILD_TESTS=OFF -DMI_BUILD_OBJECT=OFF -DMI_OVERRIDE=OFF -DMI_BIG_ENDIAN_EXITCODE=1 )
 ```
 </details>
 

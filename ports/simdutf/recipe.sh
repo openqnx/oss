@@ -1,4 +1,4 @@
-VERSION=9.5.0; GIT=https://github.com/simdutf/simdutf.git; REF=v9.5.0
+VERSION=9.5.1; GIT=https://github.com/simdutf/simdutf.git; REF=v9.5.1
 BUILDSYS=cmake
 CMAKE_ARGS_EXTRA=( -DBUILD_SHARED_LIBS=ON -DSIMDUTF_TESTS=OFF -DSIMDUTF_BENCHMARKS=OFF
                    -DSIMDUTF_TOOLS=OFF )

@@ -1,4 +1,4 @@
-# ncnn 20260526
+# ncnn 20261020
 
 > Neural network inference framework for mobile and embedded devices
 
@@ -6,7 +6,7 @@
 
 | | |
 |---|---|
-| Upstream | https://github.com/Tencent/ncnn.git (tag `20260526`) |
+| Upstream | https://github.com/Tencent/ncnn.git (tag `20261020`) |
 | Build system | CMake |
 | QNX patches | 0 |
 | Build dependencies | none |
@@ -72,7 +72,7 @@ No other component has to be built first.
 ### 2. Get the upstream source
 
 ```bash
-git clone --depth 1 -b 20260526 --recurse-submodules --shallow-submodules \
+git clone --depth 1 -b 20261020 --recurse-submodules --shallow-submodules \
     https://github.com/Tencent/ncnn.git src/ncnn
 ```
 
@@ -113,7 +113,7 @@ Or all of steps 2–4 at once: `./scripts/qnxbuild -a $QNX_ARCH ncnn`.
 ```
 /usr/local/lib/libncnn.so
 /usr/local/lib/libncnn.so.1
-/usr/local/lib/libncnn.so.1.0.20261125
+/usr/local/lib/libncnn.so.1.0.20261201
 ```
 
 The complete list is `stage/<arch>/.manifest/ncnn` after a build.
@@ -185,13 +185,19 @@ Results recorded in [`tests/results/`](../../tests/results/) (`scripts/record-re
 | Arch | Target | Installed from | Version | Result | Date | Log |
 |---|---|---|---|---|---|---|
 | aarch64le | QEMU aarch64le, vanilla mkqnximage image | apk:local-dists | ncnn 20260526-r0 | ✅ PASS | 2026-11-01 | [log](../../tests/logs/aarch64le/ncnn-20260526-r0.log) |
+| aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | ncnn 20260526-r0 | ✅ PASS | 2026-11-24 | [log](../../tests/logs/8.0.6/aarch64le/ncnn-20260526-r0.log) |
+| aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | ncnn 20260526-r1 | ✅ PASS | 2026-11-27 | [log](../../tests/logs/8.0.6/aarch64le/ncnn-20260526-r1.log) |
+| aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | ncnn 20261020-r0 | ✅ PASS | 2026-12-01 | [log](../../tests/logs/8.0.6/aarch64le/ncnn-20261020-r0.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image | apk:local-dists | ncnn 20260526-r0 | ✅ PASS | 2026-11-01 | [log](../../tests/logs/x86_64/ncnn-20260526-r0.log) |
+| x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | ncnn 20260526-r0 | ✅ PASS | 2026-11-24 | [log](../../tests/logs/8.0.6/x86_64/ncnn-20260526-r0.log) |
+| x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | ncnn 20260526-r1 | ✅ PASS | 2026-11-27 | [log](../../tests/logs/8.0.6/x86_64/ncnn-20260526-r1.log) |
+| x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | ncnn 20261020-r0 | ✅ PASS | 2026-12-01 | [log](../../tests/logs/8.0.6/x86_64/ncnn-20261020-r0.log) |
 
 The targets are stock QNX SDP 8.0 QEMU images; [docs/qemu-test-vms.md](../../docs/qemu-test-vms.md) shows how to build the same ones and run the same commands yourself.
 
 ## Versions
 
-This recipe builds **20260526**. Every version stays available: packages in `dists/8.0/<arch>/` (`apk add ncnn=<version>`), sources in `ported/ncnn/<version>/`, results per version in `tests/results/`. Newer upstream releases: `scripts/check-updates ncnn`; port one with `scripts/port-update ncnn`.
+This recipe builds **20261020**. Kept from earlier: `20260526` ([recipe and patches](versions/20260526/)). Every version stays available: packages in `dists/8.0/<arch>/` (`apk add ncnn=<version>`), sources in `ported/ncnn/<version>/`, results per version in `tests/results/`. Newer upstream releases: `scripts/check-updates ncnn`; port one with `scripts/port-update ncnn`.
 
 <details><summary>recipe.sh</summary>
 
@@ -199,7 +205,7 @@ This recipe builds **20260526**. Every version stays available: packages in `dis
 # ncnn: Tencent's neural-network inference framework, tuned for CPUs (x86 SSE/AVX,
 # Arm NEON), as a shared library and benchncnn. Threads through its own pool:
 # QNX's GCC has no OpenMP runtime. No Vulkan (not in the SDP).
-VERSION=20260526; GIT=https://github.com/Tencent/ncnn.git; REF=20260526
+VERSION=20261020; GIT=https://github.com/Tencent/ncnn.git; REF=20261020
 DEPS=""
 BUILDSYS=cmake
 CMAKE_ARGS_EXTRA=( -DNCNN_SHARED_LIB=ON -DNCNN_VULKAN=OFF -DNCNN_OPENMP=OFF -DNCNN_BUILD_TOOLS=OFF -DNCNN_BUILD_EXAMPLES=OFF -DNCNN_BUILD_BENCHMARK=ON -DNCNN_BUILD_TESTS=OFF -DNCNN_PYTHON=OFF -DNCNN_SIMPLEOCV=ON )

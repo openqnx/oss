@@ -1,4 +1,4 @@
-# ensmallen 3.11.1
+# ensmallen 3.11.2
 
 > Header-only C++ numerical optimisation library on Armadillo
 
@@ -6,7 +6,7 @@
 
 | | |
 |---|---|
-| Upstream | https://github.com/mlpack/ensmallen.git (tag `3.11.1`) |
+| Upstream | https://github.com/mlpack/ensmallen.git (tag `3.11.2`) |
 | Build system | CMake |
 | QNX patches | 0 |
 | Build dependencies | [`armadillo`](../armadillo/) |
@@ -78,7 +78,7 @@ source ./env.sh aarch64le              # or x86_64; once per shell
 ### 2. Get the upstream source
 
 ```bash
-git clone --depth 1 -b 3.11.1 --recurse-submodules --shallow-submodules \
+git clone --depth 1 -b 3.11.2 --recurse-submodules --shallow-submodules \
     https://github.com/mlpack/ensmallen.git src/ensmallen
 ```
 
@@ -182,14 +182,20 @@ Results recorded in [`tests/results/`](../../tests/results/) (`scripts/record-re
 | Arch | Target | Installed from | Version | Result | Date | Log |
 |---|---|---|---|---|---|---|
 | aarch64le | QEMU aarch64le, vanilla mkqnximage image | apk:local-dists | ensmallen 3.11.1-r1 | ✅ PASS | 2026-11-10 | [log](../../tests/logs/aarch64le/ensmallen-3.11.1-r1.log) |
+| aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | ensmallen 3.11.1-r0 | ✅ PASS | 2026-11-21 | [log](../../tests/logs/8.0.6/aarch64le/ensmallen-3.11.1-r0.log) |
+| aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | ensmallen 3.11.1-r1 | ✅ PASS | 2026-11-27 | [log](../../tests/logs/8.0.6/aarch64le/ensmallen-3.11.1-r1.log) |
+| aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | ensmallen 3.11.2-r0 | ✅ PASS | 2026-11-29 | [log](../../tests/logs/8.0.6/aarch64le/ensmallen-3.11.2-r0.log) |
 | x86_64 | QEMU aarch64le, vanilla mkqnximage image | apk:local-dists | ensmallen 3.11.1-r1 | ❌ FAIL | 2026-11-05 | [log](../../tests/logs/x86_64/ensmallen-3.11.1-r1.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image | apk:local-dists | ensmallen 3.11.1-r1 | ✅ PASS | 2026-11-04 | [log](../../tests/logs/x86_64/ensmallen-3.11.1-r1.log) |
+| x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | ensmallen 3.11.1-r0 | ✅ PASS | 2026-11-21 | [log](../../tests/logs/8.0.6/x86_64/ensmallen-3.11.1-r0.log) |
+| x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | ensmallen 3.11.1-r1 | ✅ PASS | 2026-11-27 | [log](../../tests/logs/8.0.6/x86_64/ensmallen-3.11.1-r1.log) |
+| x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | ensmallen 3.11.2-r0 | ✅ PASS | 2026-11-29 | [log](../../tests/logs/8.0.6/x86_64/ensmallen-3.11.2-r0.log) |
 
 The targets are stock QNX SDP 8.0 QEMU images; [docs/qemu-test-vms.md](../../docs/qemu-test-vms.md) shows how to build the same ones and run the same commands yourself.
 
 ## Versions
 
-This recipe builds **3.11.1**. Every version stays available: packages in `dists/8.0/<arch>/` (`apk add ensmallen=<version>`), sources in `ported/ensmallen/<version>/`, results per version in `tests/results/`. Newer upstream releases: `scripts/check-updates ensmallen`; port one with `scripts/port-update ensmallen`.
+This recipe builds **3.11.2**. Kept from earlier: `3.11.1` ([recipe and patches](versions/3.11.1/)). Every version stays available: packages in `dists/8.0/<arch>/` (`apk add ensmallen=<version>`), sources in `ported/ensmallen/<version>/`, results per version in `tests/results/`. Newer upstream releases: `scripts/check-updates ensmallen`; port one with `scripts/port-update ensmallen`.
 
 <details><summary>recipe.sh</summary>
 
@@ -198,7 +204,7 @@ This recipe builds **3.11.1**. Every version stays available: packages in `dists
 # variants, Adam, CMA-ES, simulated annealing, ...) on Armadillo matrices;
 # mlpack's optimisation layer. Header-only: installs include/ensmallen* and
 # the CMake package (ensmallen::ensmallen, which pulls in Armadillo).
-VERSION=3.11.1; GIT=https://github.com/mlpack/ensmallen.git; REF=3.11.1
+VERSION=3.11.2; GIT=https://github.com/mlpack/ensmallen.git; REF=3.11.2
 # Armadillo is required at configure time (find_package) and by consumers.
 DEPS="armadillo"
 # Header-only, so the package has no NEEDED entries to derive dependencies

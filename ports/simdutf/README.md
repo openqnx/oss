@@ -1,4 +1,4 @@
-# simdutf 9.4.0
+# simdutf 9.5.1
 
 > Fast SIMD Unicode validation and transcoding library
 
@@ -6,7 +6,7 @@
 
 | | |
 |---|---|
-| Upstream | https://github.com/simdutf/simdutf.git (tag `v9.4.0`) |
+| Upstream | https://github.com/simdutf/simdutf.git (tag `v9.5.1`) |
 | Build system | CMake |
 | QNX patches | 0 |
 | Build dependencies | none |
@@ -72,7 +72,7 @@ No other component has to be built first.
 ### 2. Get the upstream source
 
 ```bash
-git clone --depth 1 -b v9.4.0 --recurse-submodules --shallow-submodules \
+git clone --depth 1 -b v9.5.1 --recurse-submodules --shallow-submodules \
     https://github.com/simdutf/simdutf.git src/simdutf
 ```
 
@@ -103,8 +103,8 @@ Or all of steps 2–4 at once: `./scripts/qnxbuild -a $QNX_ARCH simdutf`.
 
 ```
 /usr/local/lib/libsimdutf.so
-/usr/local/lib/libsimdutf.so.38
-/usr/local/lib/libsimdutf.so.38.0.0
+/usr/local/lib/libsimdutf.so.39
+/usr/local/lib/libsimdutf.so.39.0.0
 ```
 
 The complete list is `stage/<arch>/.manifest/simdutf` after a build.
@@ -180,19 +180,29 @@ Results recorded in [`tests/results/`](../../tests/results/) (`scripts/record-re
 |---|---|---|---|---|---|---|
 | aarch64le | QEMU aarch64 virt (mkqnximage image + SDP runtime libraries) | bundle | – | ✅ PASS | 2026-10-30 | – |
 | aarch64le | QEMU aarch64le, vanilla mkqnximage image | apk:local-dists | simdutf 6.4.2-r0 | ✅ PASS | 2026-11-01 | [log](../../tests/logs/aarch64le/simdutf-6.4.2-r0.log) |
+| aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | simdutf 6.4.2-r0 | ✅ PASS | 2026-11-21 | [log](../../tests/logs/8.0.6/aarch64le/simdutf-6.4.2-r0.log) |
+| aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | simdutf 9.4.0-r0 | ✅ PASS | 2026-11-25 | [log](../../tests/logs/8.0.6/aarch64le/simdutf-9.4.0-r0.log) |
+| aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | simdutf 9.4.0-r1 | ✅ PASS | 2026-11-28 | [log](../../tests/logs/8.0.6/aarch64le/simdutf-9.4.0-r1.log) |
+| aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | simdutf 9.5.0-r0 | ✅ PASS | 2026-11-29 | [log](../../tests/logs/8.0.6/aarch64le/simdutf-9.5.0-r0.log) |
+| aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | simdutf 9.5.1-r0 | ✅ PASS | 2026-12-01 | [log](../../tests/logs/8.0.6/aarch64le/simdutf-9.5.1-r0.log) |
 | x86_64 | QEMU x86_64 (mkqnximage image + SDP runtime libraries) | bundle | – | ✅ PASS | 2026-10-30 | – |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image | apk:local-dists | simdutf 6.4.2-r0 | ✅ PASS | 2026-11-01 | [log](../../tests/logs/x86_64/simdutf-6.4.2-r0.log) |
+| x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | simdutf 6.4.2-r0 | ✅ PASS | 2026-11-21 | [log](../../tests/logs/8.0.6/x86_64/simdutf-6.4.2-r0.log) |
+| x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | simdutf 9.4.0-r0 | ✅ PASS | 2026-11-24 | [log](../../tests/logs/8.0.6/x86_64/simdutf-9.4.0-r0.log) |
+| x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | simdutf 9.4.0-r1 | ✅ PASS | 2026-11-27 | [log](../../tests/logs/8.0.6/x86_64/simdutf-9.4.0-r1.log) |
+| x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | simdutf 9.5.0-r0 | ✅ PASS | 2026-11-29 | [log](../../tests/logs/8.0.6/x86_64/simdutf-9.5.0-r0.log) |
+| x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | simdutf 9.5.1-r0 | ✅ PASS | 2026-12-01 | [log](../../tests/logs/8.0.6/x86_64/simdutf-9.5.1-r0.log) |
 
 The targets are stock QNX SDP 8.0 QEMU images; [docs/qemu-test-vms.md](../../docs/qemu-test-vms.md) shows how to build the same ones and run the same commands yourself.
 
 ## Versions
 
-This recipe builds **9.4.0**. Kept from earlier: `6.4.2` ([recipe and patches](versions/6.4.2/)). Every version stays available: packages in `dists/8.0/<arch>/` (`apk add simdutf=<version>`), sources in `ported/simdutf/<version>/`, results per version in `tests/results/`. Newer upstream releases: `scripts/check-updates simdutf`; port one with `scripts/port-update simdutf`.
+This recipe builds **9.5.1**. Kept from earlier: `6.4.2` ([recipe and patches](versions/6.4.2/)), `9.4.0` ([recipe and patches](versions/9.4.0/)), `9.5.0` ([recipe and patches](versions/9.5.0/)). Every version stays available: packages in `dists/8.0/<arch>/` (`apk add simdutf=<version>`), sources in `ported/simdutf/<version>/`, results per version in `tests/results/`. Newer upstream releases: `scripts/check-updates simdutf`; port one with `scripts/port-update simdutf`.
 
 <details><summary>recipe.sh</summary>
 
 ```bash
-VERSION=9.4.0; GIT=https://github.com/simdutf/simdutf.git; REF=v9.4.0
+VERSION=9.5.1; GIT=https://github.com/simdutf/simdutf.git; REF=v9.5.1
 BUILDSYS=cmake
 CMAKE_ARGS_EXTRA=( -DBUILD_SHARED_LIBS=ON -DSIMDUTF_TESTS=OFF -DSIMDUTF_BENCHMARKS=OFF
                    -DSIMDUTF_TOOLS=OFF )

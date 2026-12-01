@@ -1,4 +1,4 @@
-# avahi 0.9-rc3
+# avahi 0.9-rc5
 
 > Multicast/unicast DNS-SD framework (mDNS daemon, client library and tools)
 
@@ -6,7 +6,7 @@
 
 | | |
 |---|---|
-| Upstream | https://github.com/avahi/avahi.git (tag `v0.9-rc3`) |
+| Upstream | https://github.com/avahi/avahi.git (tag `v0.9-rc5`) |
 | Build system | GNU Autotools |
 | QNX patches | 4 |
 | Build dependencies | [`dbus`](../dbus/) [`expat`](../expat/) [`libdaemon`](../libdaemon/) [`gobject-introspection`](../gobject-introspection/) |
@@ -81,7 +81,7 @@ source ./env.sh aarch64le              # or x86_64; once per shell
 ### 2. Get the upstream source
 
 ```bash
-git clone --depth 1 -b v0.9-rc3 --recurse-submodules --shallow-submodules \
+git clone --depth 1 -b v0.9-rc5 --recurse-submodules --shallow-submodules \
     https://github.com/avahi/avahi.git src/avahi
 ```
 
@@ -252,13 +252,21 @@ Results recorded in [`tests/results/`](../../tests/results/) (`scripts/record-re
 | Arch | Target | Installed from | Version | Result | Date | Log |
 |---|---|---|---|---|---|---|
 | aarch64le | QEMU aarch64le, vanilla mkqnximage image | apk:local-dists | avahi 0.9_rc3-r0 | ✅ PASS | 2026-11-01 | [log](../../tests/logs/aarch64le/avahi-0.9_rc3-r0.log) |
+| aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | avahi 0.9_rc3-r0 | ✅ PASS | 2026-11-21 | [log](../../tests/logs/8.0.6/aarch64le/avahi-0.9_rc3-r0.log) |
+| aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | avahi 0.9_rc3-r1 | ✅ PASS | 2026-11-25 | [log](../../tests/logs/8.0.6/aarch64le/avahi-0.9_rc3-r1.log) |
+| aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | avahi 0.9_rc3-r2 | ✅ PASS | 2026-11-27 | [log](../../tests/logs/8.0.6/aarch64le/avahi-0.9_rc3-r2.log) |
+| aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | avahi 0.9_rc5-r0 | ✅ PASS | 2026-11-29 | [log](../../tests/logs/8.0.6/aarch64le/avahi-0.9_rc5-r0.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image | apk:local-dists | avahi 0.9_rc3-r0 | ✅ PASS | 2026-11-01 | [log](../../tests/logs/x86_64/avahi-0.9_rc3-r0.log) |
+| x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | avahi 0.9_rc3-r0 | ✅ PASS | 2026-11-21 | [log](../../tests/logs/8.0.6/x86_64/avahi-0.9_rc3-r0.log) |
+| x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | avahi 0.9_rc3-r1 | ✅ PASS | 2026-11-25 | [log](../../tests/logs/8.0.6/x86_64/avahi-0.9_rc3-r1.log) |
+| x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | avahi 0.9_rc3-r2 | ✅ PASS | 2026-11-27 | [log](../../tests/logs/8.0.6/x86_64/avahi-0.9_rc3-r2.log) |
+| x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | avahi 0.9_rc5-r0 | ✅ PASS | 2026-11-29 | [log](../../tests/logs/8.0.6/x86_64/avahi-0.9_rc5-r0.log) |
 
 The targets are stock QNX SDP 8.0 QEMU images; [docs/qemu-test-vms.md](../../docs/qemu-test-vms.md) shows how to build the same ones and run the same commands yourself.
 
 ## Versions
 
-This recipe builds **0.9-rc3**. Every version stays available: packages in `dists/8.0/<arch>/` (`apk add avahi=<version>`), sources in `ported/avahi/<version>/`, results per version in `tests/results/`. Newer upstream releases: `scripts/check-updates avahi`; port one with `scripts/port-update avahi`.
+This recipe builds **0.9-rc5**. Kept from earlier: `0.9-rc3` ([recipe and patches](versions/0.9-rc3/)). Every version stays available: packages in `dists/8.0/<arch>/` (`apk add avahi=<version>`), sources in `ported/avahi/<version>/`, results per version in `tests/results/`. Newer upstream releases: `scripts/check-updates avahi`; port one with `scripts/port-update avahi`.
 
 <details><summary>recipe.sh</summary>
 
@@ -271,7 +279,7 @@ This recipe builds **0.9-rc3**. Every version stays available: packages in `dist
 # in an out-of-tree build, 0003 lets "avahi-daemon --no-drop-root" run
 # without an avahi account (a stock QNX system has none), 0004 stops the
 # client tools aborting on SIGINT/SIGTERM (QNX's POLLIN is two bits).
-VERSION=0.9-rc3; GIT=https://github.com/avahi/avahi.git; REF=v0.9-rc3
+VERSION=0.9-rc5; GIT=https://github.com/avahi/avahi.git; REF=v0.9-rc5
 DEPS="dbus expat libdaemon gobject-introspection"
 BUILDSYS=autotools
 # QNX's network stack is FreeBSD's: interfaces and addresses come from the

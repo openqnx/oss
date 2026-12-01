@@ -1,0 +1,38 @@
+Do not build the unit test on QNX (it needs fmemopen() and open_memstream()).
+
+The library builds as it is. Its unit test (test.c) feeds the parser through
+fmemopen() and collects the formatter's output through open_memstream();
+QNX 8's C library has neither, so the test program does not compile. It is
+not built when the host system is QNX; parsing and formatting are checked by
+this port's own test on the target instead.
+
+Upstream-Status: QNX-specific
+
+--- a/meson.build
++++ b/meson.build
+@@ -53,13 +53,16 @@
+ 	description: 'Configuration file format library',
+ )
+ 
+-test_exe = executable(
+-	'scfg_test',
+-	files('test.c'),
+-	dependencies: scfg,
+-	build_by_default: false,
+-)
++# QNX has neither fmemopen() nor open_memstream(), which only test.c uses
++if host_machine.system() != 'qnx'
++	test_exe = executable(
++		'scfg_test',
++		files('test.c'),
++		dependencies: scfg,
++		build_by_default: false,
++	)
+ 
+-foreach test_case : ['parse', 'format']
+-	test(test_case, test_exe, args: [test_case])
+-endforeach
++	foreach test_case : ['parse', 'format']
++		test(test_case, test_exe, args: [test_case])
++	endforeach
++endif

@@ -5,9 +5,9 @@
 # controller, AD membership (ads), winbind, LDAP, PAM, ACL/quota support,
 # printing (CUPS) and the Python bindings -- each needs a Linux facility,
 # a library not ported here or a desktop/directory service.
-VERSION=4.25.1
-TARBALL=https://download.samba.org/pub/samba/stable/samba-4.25.1.tar.gz
-SHA256=7f367545bca69aa96897628f82f0f04d4b66b3bcb36cb978b9bb952c4b4c428d
+VERSION=4.25.2
+TARBALL=https://download.samba.org/pub/samba/stable/samba-4.25.2.tar.gz
+SHA256=d9b01dace5cadbc39f103eec4def471edce9af6c84f5ade95ecf47ddf0509f26
 DEPS="gnutls tdb libiconv icu zlib libxcrypt"
 BUILDSYS=custom
 # The build machine needs what a native Samba configure needs (gcc, perl,

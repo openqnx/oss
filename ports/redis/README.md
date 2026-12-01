@@ -1,4 +1,4 @@
-# redis 8.10.3
+# redis 8.12.0
 
 > Advanced key-value store (server and command-line client)
 
@@ -6,7 +6,7 @@
 
 | | |
 |---|---|
-| Upstream | https://github.com/redis/redis.git (tag `8.10.3`) |
+| Upstream | https://github.com/redis/redis.git (tag `8.12.0`) |
 | Build system | custom (see recipe) |
 | QNX patches | 5 |
 | Build dependencies | [`openssl`](../openssl/) |
@@ -73,7 +73,7 @@ source ./env.sh aarch64le              # or x86_64; once per shell
 ### 2. Get the upstream source
 
 ```bash
-git clone --depth 1 -b 8.10.3 --recurse-submodules --shallow-submodules \
+git clone --depth 1 -b 8.12.0 --recurse-submodules --shallow-submodules \
     https://github.com/redis/redis.git src/redis
 ```
 
@@ -259,7 +259,7 @@ PASS redis
    - Lua cjson library
    - PUBLISH reaches one subscriber
    - the subscriber receives the message
-   - INFO server: redis_version 8.10.3
+   - INFO server: redis_version 8.12.0
    - redis-cli SET prints OK
    - the key redis-cli set is there
    - redis-cli formats a list reply
@@ -275,13 +275,19 @@ Results recorded in [`tests/results/`](../../tests/results/) (`scripts/record-re
 | Arch | Target | Installed from | Version | Result | Date | Log |
 |---|---|---|---|---|---|---|
 | aarch64le | QEMU aarch64le, vanilla mkqnximage image | apk:local-dists | redis 8.10.3-r1 | ✅ PASS | 2026-11-01 | [log](../../tests/logs/aarch64le/redis-8.10.3-r1.log) |
+| aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | redis 8.10.3-r0 | ✅ PASS | 2026-11-25 | [log](../../tests/logs/8.0.6/aarch64le/redis-8.10.3-r0.log) |
+| aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | redis 8.10.3-r1 | ✅ PASS | 2026-11-28 | [log](../../tests/logs/8.0.6/aarch64le/redis-8.10.3-r1.log) |
+| aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | redis 8.12.0-r0 | ✅ PASS | 2026-11-29 | [log](../../tests/logs/8.0.6/aarch64le/redis-8.12.0-r0.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image | apk:local-dists | redis 8.10.3-r1 | ✅ PASS | 2026-11-01 | [log](../../tests/logs/x86_64/redis-8.10.3-r1.log) |
+| x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | redis 8.10.3-r0 | ✅ PASS | 2026-11-24 | [log](../../tests/logs/8.0.6/x86_64/redis-8.10.3-r0.log) |
+| x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | redis 8.10.3-r1 | ✅ PASS | 2026-11-27 | [log](../../tests/logs/8.0.6/x86_64/redis-8.10.3-r1.log) |
+| x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | redis 8.12.0-r0 | ✅ PASS | 2026-11-29 | [log](../../tests/logs/8.0.6/x86_64/redis-8.12.0-r0.log) |
 
 The targets are stock QNX SDP 8.0 QEMU images; [docs/qemu-test-vms.md](../../docs/qemu-test-vms.md) shows how to build the same ones and run the same commands yourself.
 
 ## Versions
 
-This recipe builds **8.10.3**. Every version stays available: packages in `dists/8.0/<arch>/` (`apk add redis=<version>`), sources in `ported/redis/<version>/`, results per version in `tests/results/`. Newer upstream releases: `scripts/check-updates redis`; port one with `scripts/port-update redis`.
+This recipe builds **8.12.0**. Kept from earlier: `8.10.3` ([recipe and patches](versions/8.10.3/)). Every version stays available: packages in `dists/8.0/<arch>/` (`apk add redis=<version>`), sources in `ported/redis/<version>/`, results per version in `tests/results/`. Newer upstream releases: `scripts/check-updates redis`; port one with `scripts/port-update redis`.
 
 <details><summary>recipe.sh</summary>
 
@@ -292,7 +298,7 @@ This recipe builds **8.10.3**. Every version stays available: packages in `dists
 # probabilistic) are separate repositories that scripts/build.sh builds when
 # cloned under modules/, and they need Rust and other toolchains; they are
 # not part of this port. TLS is built in, against the staged OpenSSL.
-VERSION=8.10.3; GIT=https://github.com/redis/redis.git; REF=8.10.3
+VERSION=8.12.0; GIT=https://github.com/redis/redis.git; REF=8.12.0
 DEPS="openssl"
 BUILDSYS=custom
 # The Makefile is used directly from src/ (the top-level one goes through

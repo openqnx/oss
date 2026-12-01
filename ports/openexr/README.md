@@ -1,4 +1,4 @@
-# openexr 3.5.4
+# openexr 3.5.5
 
 > High dynamic-range (HDR) image file format library and tools
 
@@ -6,7 +6,7 @@
 
 | | |
 |---|---|
-| Upstream | https://github.com/AcademySoftwareFoundation/openexr.git (tag `v3.5.4`) |
+| Upstream | https://github.com/AcademySoftwareFoundation/openexr.git (tag `v3.5.5`) |
 | Build system | CMake |
 | QNX patches | 1 |
 | Build dependencies | [`imath`](../imath/) [`libdeflate`](../libdeflate/) [`openjph`](../openjph/) |
@@ -81,7 +81,7 @@ source ./env.sh aarch64le              # or x86_64; once per shell
 ### 2. Get the upstream source
 
 ```bash
-git clone --depth 1 -b v3.5.4 --recurse-submodules --shallow-submodules \
+git clone --depth 1 -b v3.5.5 --recurse-submodules --shallow-submodules \
     https://github.com/AcademySoftwareFoundation/openexr.git src/openexr
 ```
 
@@ -139,19 +139,19 @@ Or all of steps 2–4 at once: `./scripts/qnxbuild -a $QNX_ARCH openexr`.
 ```
 /usr/local/lib/libIex-3_5.so
 /usr/local/lib/libIex-3_5.so.34
-/usr/local/lib/libIex-3_5.so.34.3.5.4
+/usr/local/lib/libIex-3_5.so.34.3.5.5
 /usr/local/lib/libIex.so
 /usr/local/lib/libIlmThread-3_5.so
 /usr/local/lib/libIlmThread-3_5.so.34
-/usr/local/lib/libIlmThread-3_5.so.34.3.5.4
+/usr/local/lib/libIlmThread-3_5.so.34.3.5.5
 /usr/local/lib/libIlmThread.so
 /usr/local/lib/libOpenEXR-3_5.so
 /usr/local/lib/libOpenEXR-3_5.so.34
-/usr/local/lib/libOpenEXR-3_5.so.34.3.5.4
+/usr/local/lib/libOpenEXR-3_5.so.34.3.5.5
 /usr/local/lib/libOpenEXR.so
 /usr/local/lib/libOpenEXRCore-3_5.so
 /usr/local/lib/libOpenEXRCore-3_5.so.34
-/usr/local/lib/libOpenEXRCore-3_5.so.34.3.5.4
+/usr/local/lib/libOpenEXRCore-3_5.so.34.3.5.5
 /usr/local/lib/libOpenEXRCore.so
 ...
 ```
@@ -229,14 +229,28 @@ Results recorded in [`tests/results/`](../../tests/results/) (`scripts/record-re
 |---|---|---|---|---|---|---|
 | aarch64le | QEMU aarch64le, vanilla mkqnximage image | apk:local-dists | openexr 3.4.1-r0 | ✅ PASS | 2026-11-05 | [log](../../tests/logs/aarch64le/openexr-3.4.1-r0.log) |
 | aarch64le | QEMU aarch64le, vanilla mkqnximage image | apk:local-dists | openjph 0.24.1-r0 | ✅ PASS | 2026-11-05 | [log](../../tests/logs/aarch64le/openjph-0.24.1-r0.log) |
+| aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | openexr 3.4.1-r0 | ✅ PASS | 2026-11-21 | [log](../../tests/logs/8.0.6/aarch64le/openexr-3.4.1-r0.log) |
+| aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | openjph 0.24.1-r0 | ✅ PASS | 2026-11-21 | [log](../../tests/logs/8.0.6/aarch64le/openjph-0.24.1-r0.log) |
+| aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | openexr 3.5.4-r0 | ✅ PASS | 2026-11-24 | [log](../../tests/logs/8.0.6/aarch64le/openexr-3.5.4-r0.log) |
+| aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | openjph 0.33.0-r0 | ✅ PASS | 2026-11-24 | [log](../../tests/logs/8.0.6/aarch64le/openjph-0.33.0-r0.log) |
+| aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | openexr 3.5.4-r1 | ✅ PASS | 2026-11-27 | [log](../../tests/logs/8.0.6/aarch64le/openexr-3.5.4-r1.log) |
+| aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | openjph 0.33.0-r1 | ✅ PASS | 2026-11-27 | [log](../../tests/logs/8.0.6/aarch64le/openjph-0.33.0-r1.log) |
+| aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | openexr 3.5.5-r0 | ✅ PASS | 2026-11-29 | [log](../../tests/logs/8.0.6/aarch64le/openexr-3.5.5-r0.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image | apk:local-dists | openexr 3.4.1-r0 | ✅ PASS | 2026-11-04 | [log](../../tests/logs/x86_64/openexr-3.4.1-r0.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image | apk:local-dists | openjph 0.24.1-r0 | ✅ PASS | 2026-11-04 | [log](../../tests/logs/x86_64/openjph-0.24.1-r0.log) |
+| x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | openexr 3.4.1-r0 | ✅ PASS | 2026-11-21 | [log](../../tests/logs/8.0.6/x86_64/openexr-3.4.1-r0.log) |
+| x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | openjph 0.24.1-r0 | ✅ PASS | 2026-11-21 | [log](../../tests/logs/8.0.6/x86_64/openjph-0.24.1-r0.log) |
+| x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | openexr 3.5.4-r0 | ✅ PASS | 2026-11-24 | [log](../../tests/logs/8.0.6/x86_64/openexr-3.5.4-r0.log) |
+| x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | openjph 0.33.0-r0 | ✅ PASS | 2026-11-24 | [log](../../tests/logs/8.0.6/x86_64/openjph-0.33.0-r0.log) |
+| x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | openexr 3.5.4-r1 | ✅ PASS | 2026-11-27 | [log](../../tests/logs/8.0.6/x86_64/openexr-3.5.4-r1.log) |
+| x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | openjph 0.33.0-r1 | ✅ PASS | 2026-11-27 | [log](../../tests/logs/8.0.6/x86_64/openjph-0.33.0-r1.log) |
+| x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | openexr 3.5.5-r0 | ✅ PASS | 2026-11-29 | [log](../../tests/logs/8.0.6/x86_64/openexr-3.5.5-r0.log) |
 
 The targets are stock QNX SDP 8.0 QEMU images; [docs/qemu-test-vms.md](../../docs/qemu-test-vms.md) shows how to build the same ones and run the same commands yourself.
 
 ## Versions
 
-This recipe builds **3.5.4**. Kept from earlier: `3.4.1` ([recipe and patches](versions/3.4.1/)). Every version stays available: packages in `dists/8.0/<arch>/` (`apk add openexr=<version>`), sources in `ported/openexr/<version>/`, results per version in `tests/results/`. Newer upstream releases: `scripts/check-updates openexr`; port one with `scripts/port-update openexr`.
+This recipe builds **3.5.5**. Kept from earlier: `3.4.1` ([recipe and patches](versions/3.4.1/)), `3.5.4` ([recipe and patches](versions/3.5.4/)). Every version stays available: packages in `dists/8.0/<arch>/` (`apk add openexr=<version>`), sources in `ported/openexr/<version>/`, results per version in `tests/results/`. Newer upstream releases: `scripts/check-updates openexr`; port one with `scripts/port-update openexr`.
 
 <details><summary>recipe.sh</summary>
 
@@ -244,7 +258,7 @@ This recipe builds **3.5.4**. Kept from earlier: `3.4.1` ([recipe and patches](v
 # openexr: the OpenEXR high-dynamic-range image file format (ILM/ASWF) -- the
 # C core library, the C++ IlmImf/OpenEXR library, IlmThread and Iex, and the
 # exr* tools (exrinfo, exrheader, exrmaketiled, exrenvmap, exrstdattr ...).
-VERSION=3.5.4; GIT=https://github.com/AcademySoftwareFoundation/openexr.git; REF=v3.5.4
+VERSION=3.5.5; GIT=https://github.com/AcademySoftwareFoundation/openexr.git; REF=v3.5.5
 DEPS="imath libdeflate openjph"
 BUILDSYS=cmake
 # Built against the staged Imath, libdeflate and OpenJPH (HTJ2K compression):

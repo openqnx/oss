@@ -1,4 +1,4 @@
-# folly 2026.10.26.00
+# folly 2026.11.23.00
 
 > Open-source C++ library developed and used at Facebook
 
@@ -6,7 +6,7 @@
 
 | | |
 |---|---|
-| Upstream | https://github.com/facebook/folly.git (tag `v2026.10.26.00`) |
+| Upstream | https://github.com/facebook/folly.git (tag `v2026.11.23.00`) |
 | Build system | CMake |
 | QNX patches | 6 |
 | Build dependencies | [`boost`](../boost/) [`fast-float`](../fast-float/) [`fmt`](../fmt/) [`gflags`](../gflags/) [`glog`](../glog/) [`libevent`](../libevent/) [`openssl`](../openssl/) [`zlib`](../zlib/) [`zstd`](../zstd/) [`lz4`](../lz4/) [`xz`](../xz/) [`bzip2`](../bzip2/) [`libsodium`](../libsodium/) |
@@ -81,7 +81,7 @@ source ./env.sh aarch64le              # or x86_64; once per shell
 ### 2. Get the upstream source
 
 ```bash
-git clone --depth 1 -b v2026.10.26.00 --recurse-submodules --shallow-submodules \
+git clone --depth 1 -b v2026.11.23.00 --recurse-submodules --shallow-submodules \
     https://github.com/facebook/folly.git src/folly
 ```
 
@@ -144,14 +144,15 @@ Touches: `folly/debugging/symbolizer/SignalHandler.cpp`, `folly/net/NetOps.cpp`,
 
 Touches: `folly/external/farmhash/farmhash.cpp` · Upstream status: Pending
 
-**[`0004-qnx-simple-math-sse2.patch`](patches/0004-qnx-simple-math-sse2.patch)** — Keep SSE2 for LtHash's scalar fallback on QNX x86_64.
+**[`0004-qnx-simple-math-sse2.patch`](patches/0004-qnx-simple-math-sse2.patch)** — Keep SSE2 for LtHash's scalar fallbacks on QNX x86_64.
 
-> MathOperation_Simple.cpp is compiled with -mno-avx -mno-avx2 -mno-sse2 to
-> get a plain scalar variant. With x87 arithmetic GCC reports
-> __FLT_EVAL_METHOD__ as -1 in C++, a value for which QNX's <math.h> declares
-> no double_t or float_t, and libc++'s <cmath> fails ('double_t' has not been
-> declared). On QNX the file keeps SSE2 (the x86-64 baseline) and loses only
-> AVX: the code is the same scalar code, possibly vectorised by the compiler.
+> MathOperation_Simple.cpp, and the *_disable variants of the AVX2 and SSE2
+> files, are compiled with -mno-sse2 to get a plain scalar variant. With x87
+> arithmetic GCC reports __FLT_EVAL_METHOD__ as -1 in C++, a value for which
+> QNX's <math.h> declares no double_t or float_t, and libc++'s <cmath> fails
+> ('double_t' has not been declared). On QNX these files keep SSE2 (the x86-64
+> baseline) and lose only AVX: the code is the same scalar code, possibly
+> vectorised by the compiler.
 
 Touches: `folly/crypto/detail/CMakeLists.txt` · Upstream status: QNX-specific
 
@@ -223,25 +224,25 @@ Or all of steps 2–4 at once: `./scripts/qnxbuild -a $QNX_ARCH folly`.
 
 ### 5. What it installs
 
-1050 files under `/usr/local`: 20 shared-library entries, 1026 headers.
+1068 files under `/usr/local`: 20 shared-library entries, 1044 headers.
 
 ```
 /usr/local/lib/libfolly.so
-/usr/local/lib/libfolly.so.2026.10.26.00
+/usr/local/lib/libfolly.so.2026.11.23.00
 /usr/local/lib/libfolly_benchmark_util.so
-/usr/local/lib/libfolly_benchmark_util.so.2026.10.26.00
+/usr/local/lib/libfolly_benchmark_util.so.2026.11.23.00
 /usr/local/lib/libfolly_crypto_detail_math_operation_avx2_disable.so
-/usr/local/lib/libfolly_crypto_detail_math_operation_avx2_disable.so.2026.10.26.00
+/usr/local/lib/libfolly_crypto_detail_math_operation_avx2_disable.so.2026.11.23.00
 /usr/local/lib/libfolly_crypto_detail_math_operation_sse2_disable.so
-/usr/local/lib/libfolly_crypto_detail_math_operation_sse2_disable.so.2026.10.26.00
+/usr/local/lib/libfolly_crypto_detail_math_operation_sse2_disable.so.2026.11.23.00
 /usr/local/lib/libfolly_crypto_lt_hash_avx2.so
-/usr/local/lib/libfolly_crypto_lt_hash_avx2.so.2026.10.26.00
+/usr/local/lib/libfolly_crypto_lt_hash_avx2.so.2026.11.23.00
 /usr/local/lib/libfolly_crypto_lt_hash_sse2.so
-/usr/local/lib/libfolly_crypto_lt_hash_sse2.so.2026.10.26.00
+/usr/local/lib/libfolly_crypto_lt_hash_sse2.so.2026.11.23.00
 /usr/local/lib/libfolly_memcpy-use.so
-/usr/local/lib/libfolly_memcpy-use.so.2026.10.26.00
+/usr/local/lib/libfolly_memcpy-use.so.2026.11.23.00
 /usr/local/lib/libfolly_memset-use.so
-/usr/local/lib/libfolly_memset-use.so.2026.10.26.00
+/usr/local/lib/libfolly_memset-use.so.2026.11.23.00
 ...
 ```
 
@@ -335,13 +336,23 @@ Results recorded in [`tests/results/`](../../tests/results/) (`scripts/record-re
 | Arch | Target | Installed from | Version | Result | Date | Log |
 |---|---|---|---|---|---|---|
 | aarch64le | QEMU aarch64le, vanilla mkqnximage image | apk:local-dists | folly 2026.10.26.00-r1 | ✅ PASS | 2026-11-01 | [log](../../tests/logs/aarch64le/folly-2026.10.26.00-r1.log) |
+| aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | folly 2026.10.26.00-r0 | ✅ PASS | 2026-11-21 | [log](../../tests/logs/8.0.6/aarch64le/folly-2026.10.26.00-r0.log) |
+| aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | folly 2026.10.26.00-r1 | ❌ FAIL | 2026-11-24 | [log](../../tests/logs/8.0.6/aarch64le/folly-2026.10.26.00-r1.log) |
+| aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | folly 2026.10.26.00-r2 | ✅ PASS | 2026-11-25 | [log](../../tests/logs/8.0.6/aarch64le/folly-2026.10.26.00-r2.log) |
+| aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | folly 2026.10.26.00-r3 | ✅ PASS | 2026-11-27 | [log](../../tests/logs/8.0.6/aarch64le/folly-2026.10.26.00-r3.log) |
+| aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | folly 2026.11.23.00-r0 | ✅ PASS | 2026-11-29 | [log](../../tests/logs/8.0.6/aarch64le/folly-2026.11.23.00-r0.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image | apk:local-dists | folly 2026.10.26.00-r1 | ✅ PASS | 2026-11-01 | [log](../../tests/logs/x86_64/folly-2026.10.26.00-r1.log) |
+| x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | folly 2026.10.26.00-r0 | ✅ PASS | 2026-11-21 | [log](../../tests/logs/8.0.6/x86_64/folly-2026.10.26.00-r0.log) |
+| x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | folly 2026.10.26.00-r1 | ❌ FAIL | 2026-11-24 | [log](../../tests/logs/8.0.6/x86_64/folly-2026.10.26.00-r1.log) |
+| x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | folly 2026.10.26.00-r2 | ✅ PASS | 2026-11-24 | [log](../../tests/logs/8.0.6/x86_64/folly-2026.10.26.00-r2.log) |
+| x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | folly 2026.10.26.00-r3 | ✅ PASS | 2026-11-27 | [log](../../tests/logs/8.0.6/x86_64/folly-2026.10.26.00-r3.log) |
+| x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | folly 2026.11.23.00-r0 | ✅ PASS | 2026-11-29 | [log](../../tests/logs/8.0.6/x86_64/folly-2026.11.23.00-r0.log) |
 
 The targets are stock QNX SDP 8.0 QEMU images; [docs/qemu-test-vms.md](../../docs/qemu-test-vms.md) shows how to build the same ones and run the same commands yourself.
 
 ## Versions
 
-This recipe builds **2026.10.26.00**. Every version stays available: packages in `dists/8.0/<arch>/` (`apk add folly=<version>`), sources in `ported/folly/<version>/`, results per version in `tests/results/`. Newer upstream releases: `scripts/check-updates folly`; port one with `scripts/port-update folly`.
+This recipe builds **2026.11.23.00**. Kept from earlier: `2026.10.26.00` ([recipe and patches](versions/2026.10.26.00/)). Every version stays available: packages in `dists/8.0/<arch>/` (`apk add folly=<version>`), sources in `ported/folly/<version>/`, results per version in `tests/results/`. Newer upstream releases: `scripts/check-updates folly`; port one with `scripts/port-update folly`.
 
 <details><summary>recipe.sh</summary>
 
@@ -351,7 +362,7 @@ This recipe builds **2026.10.26.00**. Every version stays available: packages in
 # coroutines, string formatting and conversion (to/from), dynamic/JSON,
 # synchronization primitives, IOBuf, async I/O on libevent, and more.
 # folly tags a release every week; this is one of them.
-VERSION=2026.10.26.00; GIT=https://github.com/facebook/folly.git; REF=v2026.10.26.00
+VERSION=2026.11.23.00; GIT=https://github.com/facebook/folly.git; REF=v2026.11.23.00
 DEPS="boost fast-float fmt gflags glog libevent openssl zlib zstd lz4 xz bzip2 libsodium"
 # Not snappy: the snappy component is built without RTTI (as upstream builds
 # it) and folly subclasses snappy::Source, whose typeinfo then does not exist

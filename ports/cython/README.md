@@ -1,4 +1,4 @@
-# cython 3.3.1
+# cython 3.3.2
 
 > Cython: compiles Python and Cython code to C extension modules
 
@@ -6,8 +6,8 @@
 
 | | |
 |---|---|
-| Upstream | https://files.pythonhosted.org/packages/99/ca/18e324972e5cac914816fdd7bb03e19a455b90039c277a538f7781b50c85/cython-3.3.1.tar.gz |
-| SHA-256 | `e0e45989e821bef6aa9ae15c7d583ab5e055f7406c4b3624e49e06d24e90375a` |
+| Upstream | https://files.pythonhosted.org/packages/98/de/dff7f5fcfd06a947b16bbd66568e3e8f291cd9a17c35fd04b43b5a7ad3bf/cython-3.3.2.tar.gz |
+| SHA-256 | `e789d9fd939b74fb8c572fc2b689e3b14bd141ba95243693a546064c8179a1d3` |
 | Build system | custom (see recipe) |
 | QNX patches | 0 |
 | Build dependencies | [`python3`](../python3/) |
@@ -79,10 +79,10 @@ source ./env.sh aarch64le              # or x86_64; once per shell
 ### 2. Get the upstream source
 
 ```bash
-URL=https://files.pythonhosted.org/packages/99/ca/18e324972e5cac914816fdd7bb03e19a455b90039c277a538f7781b50c85/cython-3.3.1.tar.gz
+URL=https://files.pythonhosted.org/packages/98/de/dff7f5fcfd06a947b16bbd66568e3e8f291cd9a17c35fd04b43b5a7ad3bf/cython-3.3.2.tar.gz
 mkdir -p dist src/cython
 curl -fL -o dist/$(basename $URL) $URL
-echo "e0e45989e821bef6aa9ae15c7d583ab5e055f7406c4b3624e49e06d24e90375a  dist/$(basename $URL)" | sha256sum -c -
+echo "e789d9fd939b74fb8c572fc2b689e3b14bd141ba95243693a546064c8179a1d3  dist/$(basename $URL)" | sha256sum -c -
 tar xf dist/$(basename $URL) -C src/cython --strip-components=1
 ```
 
@@ -198,13 +198,19 @@ Results recorded in [`tests/results/`](../../tests/results/) (`scripts/record-re
 | Arch | Target | Installed from | Version | Result | Date | Log |
 |---|---|---|---|---|---|---|
 | aarch64le | QEMU aarch64le, vanilla mkqnximage image | apk:local-dists | cython 3.3.1-r0 | ✅ PASS | 2026-11-10 | [log](../../tests/logs/aarch64le/cython-3.3.1-r0.log) |
+| aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | cython 3.3.1-r0 | ✅ PASS | 2026-11-24 | [log](../../tests/logs/8.0.6/aarch64le/cython-3.3.1-r0.log) |
+| aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | cython 3.3.1-r1 | ✅ PASS | 2026-11-27 | [log](../../tests/logs/8.0.6/aarch64le/cython-3.3.1-r1.log) |
+| aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | cython 3.3.2-r0 | ✅ PASS | 2026-11-29 | [log](../../tests/logs/8.0.6/aarch64le/cython-3.3.2-r0.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image | apk:local-dists | cython 3.3.1-r0 | ✅ PASS | 2026-11-04 | [log](../../tests/logs/x86_64/cython-3.3.1-r0.log) |
+| x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | cython 3.3.1-r0 | ✅ PASS | 2026-11-24 | [log](../../tests/logs/8.0.6/x86_64/cython-3.3.1-r0.log) |
+| x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | cython 3.3.1-r1 | ✅ PASS | 2026-11-27 | [log](../../tests/logs/8.0.6/x86_64/cython-3.3.1-r1.log) |
+| x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | cython 3.3.2-r0 | ✅ PASS | 2026-11-29 | [log](../../tests/logs/8.0.6/x86_64/cython-3.3.2-r0.log) |
 
 The targets are stock QNX SDP 8.0 QEMU images; [docs/qemu-test-vms.md](../../docs/qemu-test-vms.md) shows how to build the same ones and run the same commands yourself.
 
 ## Versions
 
-This recipe builds **3.3.1**. Every version stays available: packages in `dists/8.0/<arch>/` (`apk add cython=<version>`), sources in `ported/cython/<version>/`, results per version in `tests/results/`. Newer upstream releases: `scripts/check-updates cython`; port one with `scripts/port-update cython`.
+This recipe builds **3.3.2**. Kept from earlier: `3.3.1` ([recipe and patches](versions/3.3.1/)). Every version stays available: packages in `dists/8.0/<arch>/` (`apk add cython=<version>`), sources in `ported/cython/<version>/`, results per version in `tests/results/`. Newer upstream releases: `scripts/check-updates cython`; port one with `scripts/port-update cython`.
 
 <details><summary>recipe.sh</summary>
 
@@ -214,9 +220,9 @@ This recipe builds **3.3.1**. Every version stays available: packages in `dists/
 # parser and code generator, Cython.Runtime.refnanny, ...), cross compiled
 # for the target's python3 (scripts/lib/pywheel.sh); the cython, cythonize
 # and cygdb commands are written as launchers.
-VERSION=3.3.1
-TARBALL=https://files.pythonhosted.org/packages/99/ca/18e324972e5cac914816fdd7bb03e19a455b90039c277a538f7781b50c85/cython-3.3.1.tar.gz
-SHA256=e0e45989e821bef6aa9ae15c7d583ab5e055f7406c4b3624e49e06d24e90375a
+VERSION=3.3.2
+TARBALL=https://files.pythonhosted.org/packages/98/de/dff7f5fcfd06a947b16bbd66568e3e8f291cd9a17c35fd04b43b5a7ad3bf/cython-3.3.2.tar.gz
+SHA256=e789d9fd939b74fb8c572fc2b689e3b14bd141ba95243693a546064c8179a1d3
 DEPS="python3"
 RUNTIME_DEPS="python3"
 BUILDSYS=custom

@@ -1,6 +1,6 @@
-VERSION=10.5.2
-TARBALL=https://github.com/NetworkConfiguration/dhcpcd/releases/download/v10.5.2/dhcpcd-10.5.2.tar.xz
-SHA256=3e476657fdb6eeb38b277da3a48d0ac0113ecce5858ebdcddff2b629faed52b4
+VERSION=10.5.3
+TARBALL=https://github.com/NetworkConfiguration/dhcpcd/releases/download/v10.5.3/dhcpcd-10.5.3.tar.xz
+SHA256=d6ed68a8ab4abe8759c5ec35545d2b3e4abbb9bf3c184d2c7a88eb4cac887fe1
 BUILDSYS=custom
 # dhcpcd's configure is hand-written (not autoconf) and builds in its source
 # directory, so the tree is copied into the build directory first.

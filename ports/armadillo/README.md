@@ -1,4 +1,4 @@
-# armadillo 15.6.2
+# armadillo 15.8.0
 
 > C++ linear algebra library with a MATLAB-like API (on OpenBLAS)
 
@@ -6,8 +6,8 @@
 
 | | |
 |---|---|
-| Upstream | https://downloads.sourceforge.net/arma/armadillo-15.6.2.tar.xz |
-| SHA-256 | `63ee9351b54994dff7b4e2094a86ace48cfb41354cb65893a9dab7c8a16382c4` |
+| Upstream | https://downloads.sourceforge.net/arma/armadillo-15.8.0.tar.xz |
+| SHA-256 | `84cba6695fa523a7bf9d46bd20d000c4d4f108fbdc15ba45c294d507f5def880` |
 | Build system | CMake |
 | QNX patches | 0 |
 | Build dependencies | [`openblas`](../openblas/) |
@@ -77,10 +77,10 @@ source ./env.sh aarch64le              # or x86_64; once per shell
 ### 2. Get the upstream source
 
 ```bash
-URL=https://downloads.sourceforge.net/arma/armadillo-15.6.2.tar.xz
+URL=https://downloads.sourceforge.net/arma/armadillo-15.8.0.tar.xz
 mkdir -p dist src/armadillo
 curl -fL -o dist/$(basename $URL) $URL
-echo "63ee9351b54994dff7b4e2094a86ace48cfb41354cb65893a9dab7c8a16382c4  dist/$(basename $URL)" | sha256sum -c -
+echo "84cba6695fa523a7bf9d46bd20d000c4d4f108fbdc15ba45c294d507f5def880  dist/$(basename $URL)" | sha256sum -c -
 tar xf dist/$(basename $URL) -C src/armadillo --strip-components=1
 ```
 
@@ -111,12 +111,12 @@ Or all of steps 2–4 at once: `./scripts/qnxbuild -a $QNX_ARCH armadillo`.
 
 ### 5. What it installs
 
-659 files under `/usr/local`: 3 shared-library entries, 651 headers.
+664 files under `/usr/local`: 3 shared-library entries, 656 headers.
 
 ```
 /usr/local/lib/libarmadillo.so
 /usr/local/lib/libarmadillo.so.15
-/usr/local/lib/libarmadillo.so.15.6.2
+/usr/local/lib/libarmadillo.so.15.8.0
 ```
 
 The complete list is `stage/<arch>/.manifest/armadillo` after a build.
@@ -198,22 +198,28 @@ Results recorded in [`tests/results/`](../../tests/results/) (`scripts/record-re
 | Arch | Target | Installed from | Version | Result | Date | Log |
 |---|---|---|---|---|---|---|
 | aarch64le | QEMU aarch64le, vanilla mkqnximage image | apk:local-dists | armadillo 15.6.2-r0 | ✅ PASS | 2026-11-05 | [log](../../tests/logs/aarch64le/armadillo-15.6.2-r0.log) |
+| aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | armadillo 15.6.2-r0 | ✅ PASS | 2026-11-24 | [log](../../tests/logs/8.0.6/aarch64le/armadillo-15.6.2-r0.log) |
+| aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | armadillo 15.6.2-r1 | ✅ PASS | 2026-11-27 | [log](../../tests/logs/8.0.6/aarch64le/armadillo-15.6.2-r1.log) |
+| aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | armadillo 15.8.0-r0 | ✅ PASS | 2026-11-29 | [log](../../tests/logs/8.0.6/aarch64le/armadillo-15.8.0-r0.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image | apk:local-dists | armadillo 15.6.2-r0 | ✅ PASS | 2026-11-04 | [log](../../tests/logs/x86_64/armadillo-15.6.2-r0.log) |
+| x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | armadillo 15.6.2-r0 | ✅ PASS | 2026-11-24 | [log](../../tests/logs/8.0.6/x86_64/armadillo-15.6.2-r0.log) |
+| x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | armadillo 15.6.2-r1 | ✅ PASS | 2026-11-27 | [log](../../tests/logs/8.0.6/x86_64/armadillo-15.6.2-r1.log) |
+| x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | armadillo 15.8.0-r0 | ✅ PASS | 2026-11-29 | [log](../../tests/logs/8.0.6/x86_64/armadillo-15.8.0-r0.log) |
 
 The targets are stock QNX SDP 8.0 QEMU images; [docs/qemu-test-vms.md](../../docs/qemu-test-vms.md) shows how to build the same ones and run the same commands yourself.
 
 ## Versions
 
-This recipe builds **15.6.2**. Every version stays available: packages in `dists/8.0/<arch>/` (`apk add armadillo=<version>`), sources in `ported/armadillo/<version>/`, results per version in `tests/results/`. Newer upstream releases: `scripts/check-updates armadillo`; port one with `scripts/port-update armadillo`.
+This recipe builds **15.8.0**. Kept from earlier: `15.6.2` ([recipe and patches](versions/15.6.2/)). Every version stays available: packages in `dists/8.0/<arch>/` (`apk add armadillo=<version>`), sources in `ported/armadillo/<version>/`, results per version in `tests/results/`. Newer upstream releases: `scripts/check-updates armadillo`; port one with `scripts/port-update armadillo`.
 
 <details><summary>recipe.sh</summary>
 
 ```bash
 # armadillo: C++ linear algebra library (matrices, decompositions, solvers,
 # statistics) with a MATLAB-like API, on top of BLAS and LAPACK.
-VERSION=15.6.2
-TARBALL=https://downloads.sourceforge.net/arma/armadillo-15.6.2.tar.xz
-SHA256=63ee9351b54994dff7b4e2094a86ace48cfb41354cb65893a9dab7c8a16382c4
+VERSION=15.8.0
+TARBALL=https://downloads.sourceforge.net/arma/armadillo-15.8.0.tar.xz
+SHA256=84cba6695fa523a7bf9d46bd20d000c4d4f108fbdc15ba45c294d507f5def880
 # BLAS and LAPACK both come from OpenBLAS, which is built with its LAPACK
 # (C_LAPACK): OPENBLAS_PROVIDES_LAPACK makes the libarmadillo wrapper link
 # libopenblas only. Without it CMake also picked up clapack's reference

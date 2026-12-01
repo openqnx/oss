@@ -1,4 +1,4 @@
-# perl-xml-parser 2.59
+# perl-xml-parser 2.61
 
 > XML::Parser, the Perl interface to the Expat XML parser (XS)
 
@@ -6,8 +6,8 @@
 
 | | |
 |---|---|
-| Upstream | https://cpan.metacpan.org/authors/id/T/TO/TODDR/XML-Parser-2.59.tar.gz |
-| SHA-256 | `a358fd7c49f5e27717a644a9102bd21dc7fc25a415983279c59b1580e2b62a58` |
+| Upstream | https://cpan.metacpan.org/authors/id/T/TO/TODDR/XML-Parser-2.61.tar.gz |
+| SHA-256 | `d9ff14ec95b1437c28e98767a5999d294f5e37f07447b72c0932d30ab1e74311` |
 | Build system | custom (see recipe) |
 | QNX patches | 0 |
 | Build dependencies | [`perl`](../perl/) [`expat`](../expat/) [`perl-file-sharedir-install`](../perl-file-sharedir-install/) |
@@ -82,10 +82,10 @@ source ./env.sh aarch64le              # or x86_64; once per shell
 ### 2. Get the upstream source
 
 ```bash
-URL=https://cpan.metacpan.org/authors/id/T/TO/TODDR/XML-Parser-2.59.tar.gz
+URL=https://cpan.metacpan.org/authors/id/T/TO/TODDR/XML-Parser-2.61.tar.gz
 mkdir -p dist src/perl-xml-parser
 curl -fL -o dist/$(basename $URL) $URL
-echo "a358fd7c49f5e27717a644a9102bd21dc7fc25a415983279c59b1580e2b62a58  dist/$(basename $URL)" | sha256sum -c -
+echo "d9ff14ec95b1437c28e98767a5999d294f5e37f07447b72c0932d30ab1e74311  dist/$(basename $URL)" | sha256sum -c -
 tar xf dist/$(basename $URL) -C src/perl-xml-parser --strip-components=1
 ```
 
@@ -195,16 +195,36 @@ Results recorded in [`tests/results/`](../../tests/results/) (`scripts/record-re
 | aarch64le | QEMU aarch64le, vanilla mkqnximage image | apk:local-dists | perl-file-sharedir 1.118-r0 | ✅ PASS | 2026-11-05 | [log](../../tests/logs/aarch64le/perl-file-sharedir-1.118-r0.log) |
 | aarch64le | QEMU aarch64le, vanilla mkqnximage image | apk:local-dists | perl-xml-parser 2.59-r0 | ✅ PASS | 2026-11-05 | [log](../../tests/logs/aarch64le/perl-xml-parser-2.59-r0.log) |
 | aarch64le | QEMU aarch64le, vanilla mkqnximage image | apk:local-dists | perl-xml-simple 2.25-r0 | ✅ PASS | 2026-11-05 | [log](../../tests/logs/aarch64le/perl-xml-simple-2.25-r0.log) |
+| aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | perl-class-inspector 1.36-r0 | ✅ PASS | 2026-11-21 | [log](../../tests/logs/8.0.6/aarch64le/perl-class-inspector-1.36-r0.log) |
+| aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | perl-class-inspector 1.37_git-r0 | ✅ PASS | 2026-11-24 | [log](../../tests/logs/8.0.6/aarch64le/perl-class-inspector-1.37_git-r0.log) |
+| aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | perl-file-sharedir 1.118-r0 | ✅ PASS | 2026-11-25 | [log](../../tests/logs/8.0.6/aarch64le/perl-file-sharedir-1.118-r0.log) |
+| aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | perl-xml-parser 2.59-r0 | ✅ PASS | 2026-11-25 | [log](../../tests/logs/8.0.6/aarch64le/perl-xml-parser-2.59-r0.log) |
+| aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | perl-xml-simple 2.25-r0 | ✅ PASS | 2026-11-25 | [log](../../tests/logs/8.0.6/aarch64le/perl-xml-simple-2.25-r0.log) |
+| aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | perl-class-inspector 1.37_git-r1 | ✅ PASS | 2026-11-27 | [log](../../tests/logs/8.0.6/aarch64le/perl-class-inspector-1.37_git-r1.log) |
+| aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | perl-file-sharedir 1.118-r1 | ✅ PASS | 2026-11-27 | [log](../../tests/logs/8.0.6/aarch64le/perl-file-sharedir-1.118-r1.log) |
+| aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | perl-xml-parser 2.59-r1 | ✅ PASS | 2026-11-27 | [log](../../tests/logs/8.0.6/aarch64le/perl-xml-parser-2.59-r1.log) |
+| aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | perl-xml-simple 2.25-r1 | ✅ PASS | 2026-11-27 | [log](../../tests/logs/8.0.6/aarch64le/perl-xml-simple-2.25-r1.log) |
+| aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | perl-xml-parser 2.61-r0 | ✅ PASS | 2026-12-01 | [log](../../tests/logs/8.0.6/aarch64le/perl-xml-parser-2.61-r0.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image | apk:local-dists | perl-xml-simple 2.25-r0 | ✅ PASS | 2026-11-04 | [log](../../tests/logs/x86_64/perl-xml-simple-2.25-r0.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image | apk:local-dists | perl-class-inspector 1.36-r0 | ✅ PASS | 2026-11-05 | [log](../../tests/logs/x86_64/perl-class-inspector-1.36-r0.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image | apk:local-dists | perl-file-sharedir 1.118-r0 | ✅ PASS | 2026-11-05 | [log](../../tests/logs/x86_64/perl-file-sharedir-1.118-r0.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image | apk:local-dists | perl-xml-parser 2.59-r0 | ✅ PASS | 2026-11-05 | [log](../../tests/logs/x86_64/perl-xml-parser-2.59-r0.log) |
+| x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | perl-class-inspector 1.36-r0 | ✅ PASS | 2026-11-21 | [log](../../tests/logs/8.0.6/x86_64/perl-class-inspector-1.36-r0.log) |
+| x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | perl-class-inspector 1.37_git-r0 | ✅ PASS | 2026-11-24 | [log](../../tests/logs/8.0.6/x86_64/perl-class-inspector-1.37_git-r0.log) |
+| x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | perl-file-sharedir 1.118-r0 | ✅ PASS | 2026-11-24 | [log](../../tests/logs/8.0.6/x86_64/perl-file-sharedir-1.118-r0.log) |
+| x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | perl-xml-parser 2.59-r0 | ✅ PASS | 2026-11-24 | [log](../../tests/logs/8.0.6/x86_64/perl-xml-parser-2.59-r0.log) |
+| x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | perl-xml-simple 2.25-r0 | ✅ PASS | 2026-11-24 | [log](../../tests/logs/8.0.6/x86_64/perl-xml-simple-2.25-r0.log) |
+| x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | perl-class-inspector 1.37_git-r1 | ✅ PASS | 2026-11-27 | [log](../../tests/logs/8.0.6/x86_64/perl-class-inspector-1.37_git-r1.log) |
+| x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | perl-file-sharedir 1.118-r1 | ✅ PASS | 2026-11-27 | [log](../../tests/logs/8.0.6/x86_64/perl-file-sharedir-1.118-r1.log) |
+| x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | perl-xml-parser 2.59-r1 | ✅ PASS | 2026-11-27 | [log](../../tests/logs/8.0.6/x86_64/perl-xml-parser-2.59-r1.log) |
+| x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | perl-xml-simple 2.25-r1 | ✅ PASS | 2026-11-27 | [log](../../tests/logs/8.0.6/x86_64/perl-xml-simple-2.25-r1.log) |
+| x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | perl-xml-parser 2.61-r0 | ✅ PASS | 2026-12-01 | [log](../../tests/logs/8.0.6/x86_64/perl-xml-parser-2.61-r0.log) |
 
 The targets are stock QNX SDP 8.0 QEMU images; [docs/qemu-test-vms.md](../../docs/qemu-test-vms.md) shows how to build the same ones and run the same commands yourself.
 
 ## Versions
 
-This recipe builds **2.59**. Every version stays available: packages in `dists/8.0/<arch>/` (`apk add perl-xml-parser=<version>`), sources in `ported/perl-xml-parser/<version>/`, results per version in `tests/results/`. Newer upstream releases: `scripts/check-updates perl-xml-parser`; port one with `scripts/port-update perl-xml-parser`.
+This recipe builds **2.61**. Kept from earlier: `2.59` ([recipe and patches](versions/2.59/)). Every version stays available: packages in `dists/8.0/<arch>/` (`apk add perl-xml-parser=<version>`), sources in `ported/perl-xml-parser/<version>/`, results per version in `tests/results/`. Newer upstream releases: `scripts/check-updates perl-xml-parser`; port one with `scripts/port-update perl-xml-parser`.
 
 <details><summary>recipe.sh</summary>
 
@@ -220,9 +240,9 @@ This recipe builds **2.59**. Every version stays available: packages in `dists/8
 # its @INC (just that module). The encoding maps (share/*.enc) go to
 # auto/share/dist/XML-Parser in the site arch directory, where
 # File::ShareDir (run time) finds them.
-VERSION=2.59
-TARBALL=https://cpan.metacpan.org/authors/id/T/TO/TODDR/XML-Parser-2.59.tar.gz
-SHA256=a358fd7c49f5e27717a644a9102bd21dc7fc25a415983279c59b1580e2b62a58
+VERSION=2.61
+TARBALL=https://cpan.metacpan.org/authors/id/T/TO/TODDR/XML-Parser-2.61.tar.gz
+SHA256=d9ff14ec95b1437c28e98767a5999d294f5e37f07447b72c0932d30ab1e74311
 DEPS="perl expat perl-file-sharedir-install"
 RUNTIME_DEPS="perl perl-file-sharedir"
 BUILDSYS=custom

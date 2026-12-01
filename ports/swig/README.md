@@ -1,4 +1,4 @@
-# swig 4.3.1
+# swig 4.5.1
 
 > Simplified Wrapper and Interface Generator: C/C++ bindings for Python, Perl, Lua, Tcl and more
 
@@ -6,8 +6,8 @@
 
 | | |
 |---|---|
-| Upstream | https://downloads.sourceforge.net/project/swig/swig/swig-4.3.1/swig-4.3.1.tar.gz |
-| SHA-256 | `44fc829f70f1e17d635a2b4d69acab38896699ecc24aa023e516e0eabbec61b8` |
+| Upstream | https://downloads.sourceforge.net/project/swig/swig/swig-4.5.1/swig-4.5.1.tar.gz |
+| SHA-256 | `7fec50b27deddab5455a9633780b6341eddfb96215a7619e93a76eb27178f653` |
 | Build system | GNU Autotools |
 | QNX patches | 0 |
 | Build dependencies | [`pcre2`](../pcre2/) |
@@ -79,10 +79,10 @@ source ./env.sh aarch64le              # or x86_64; once per shell
 ### 2. Get the upstream source
 
 ```bash
-URL=https://downloads.sourceforge.net/project/swig/swig/swig-4.3.1/swig-4.3.1.tar.gz
+URL=https://downloads.sourceforge.net/project/swig/swig/swig-4.5.1/swig-4.5.1.tar.gz
 mkdir -p dist src/swig
 curl -fL -o dist/$(basename $URL) $URL
-echo "44fc829f70f1e17d635a2b4d69acab38896699ecc24aa023e516e0eabbec61b8  dist/$(basename $URL)" | sha256sum -c -
+echo "7fec50b27deddab5455a9633780b6341eddfb96215a7619e93a76eb27178f653  dist/$(basename $URL)" | sha256sum -c -
 tar xf dist/$(basename $URL) -C src/swig --strip-components=1
 ```
 
@@ -122,7 +122,7 @@ Or all of steps 2–4 at once: `./scripts/qnxbuild -a $QNX_ARCH swig`.
 
 ### 5. What it installs
 
-837 files under `/usr/local`, 1 programs.
+840 files under `/usr/local`, 1 programs.
 
 ```
 /usr/local/bin/swig
@@ -192,13 +192,19 @@ Results recorded in [`tests/results/`](../../tests/results/) (`scripts/record-re
 | Arch | Target | Installed from | Version | Result | Date | Log |
 |---|---|---|---|---|---|---|
 | aarch64le | QEMU aarch64le, vanilla mkqnximage image | apk:local-dists | swig 4.3.1-r0 | ✅ PASS | 2026-11-05 | [log](../../tests/logs/aarch64le/swig-4.3.1-r0.log) |
+| aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | swig 4.3.1-r0 | ✅ PASS | 2026-11-25 | [log](../../tests/logs/8.0.6/aarch64le/swig-4.3.1-r0.log) |
+| aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | swig 4.3.1-r1 | ✅ PASS | 2026-11-28 | [log](../../tests/logs/8.0.6/aarch64le/swig-4.3.1-r1.log) |
+| aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | swig 4.5.1-r0 | ✅ PASS | 2026-11-29 | [log](../../tests/logs/8.0.6/aarch64le/swig-4.5.1-r0.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image | apk:local-dists | swig 4.3.1-r0 | ✅ PASS | 2026-11-04 | [log](../../tests/logs/x86_64/swig-4.3.1-r0.log) |
+| x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | swig 4.3.1-r0 | ✅ PASS | 2026-11-24 | [log](../../tests/logs/8.0.6/x86_64/swig-4.3.1-r0.log) |
+| x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | swig 4.3.1-r1 | ✅ PASS | 2026-11-27 | [log](../../tests/logs/8.0.6/x86_64/swig-4.3.1-r1.log) |
+| x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | swig 4.5.1-r0 | ✅ PASS | 2026-11-29 | [log](../../tests/logs/8.0.6/x86_64/swig-4.5.1-r0.log) |
 
 The targets are stock QNX SDP 8.0 QEMU images; [docs/qemu-test-vms.md](../../docs/qemu-test-vms.md) shows how to build the same ones and run the same commands yourself.
 
 ## Versions
 
-This recipe builds **4.3.1**. Every version stays available: packages in `dists/8.0/<arch>/` (`apk add swig=<version>`), sources in `ported/swig/<version>/`, results per version in `tests/results/`. Newer upstream releases: `scripts/check-updates swig`; port one with `scripts/port-update swig`.
+This recipe builds **4.5.1**. Kept from earlier: `4.3.1` ([recipe and patches](versions/4.3.1/)). Every version stays available: packages in `dists/8.0/<arch>/` (`apk add swig=<version>`), sources in `ported/swig/<version>/`, results per version in `tests/results/`. Newer upstream releases: `scripts/check-updates swig`; port one with `scripts/port-update swig`.
 
 <details><summary>recipe.sh</summary>
 
@@ -207,9 +213,9 @@ This recipe builds **4.3.1**. Every version stays available: packages in `dists/
 # for C and C++ libraries (Python, Perl, Tcl, Lua, Java, ... -- every target
 # language module is built into the one swig program). Version as in QNX's
 # own package list.
-VERSION=4.3.1
-TARBALL=https://downloads.sourceforge.net/project/swig/swig/swig-4.3.1/swig-4.3.1.tar.gz
-SHA256=44fc829f70f1e17d635a2b4d69acab38896699ecc24aa023e516e0eabbec61b8
+VERSION=4.5.1
+TARBALL=https://downloads.sourceforge.net/project/swig/swig/swig-4.5.1/swig-4.5.1.tar.gz
+SHA256=7fec50b27deddab5455a9633780b6341eddfb96215a7619e93a76eb27178f653
 # pcre2: %rename("%(regex:...)") and the other regex-based name matching.
 DEPS="pcre2"
 # Autotools, not the CMake build: the release tarball's configure uses its

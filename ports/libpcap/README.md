@@ -1,4 +1,4 @@
-# libpcap 1.11.0
+# libpcap 1.11.1
 
 > Portable network traffic capture library
 
@@ -6,8 +6,8 @@
 
 | | |
 |---|---|
-| Upstream | https://www.tcpdump.org/release/libpcap-1.11.0.tar.gz |
-| SHA-256 | `596389bc8560ea027dff9db8aaf6c173d992366d9aef4baf5d7c6d180b4d49ad` |
+| Upstream | https://www.tcpdump.org/release/libpcap-1.11.1.tar.gz |
+| SHA-256 | `7985b1d20ff82c1e384115038046e0b15034648c6f45c92e08601d4ee1b369ed` |
 | Build system | GNU Autotools |
 | QNX patches | 1 |
 | Build dependencies | none |
@@ -73,10 +73,10 @@ No other component has to be built first.
 ### 2. Get the upstream source
 
 ```bash
-URL=https://www.tcpdump.org/release/libpcap-1.11.0.tar.gz
+URL=https://www.tcpdump.org/release/libpcap-1.11.1.tar.gz
 mkdir -p dist src/libpcap
 curl -fL -o dist/$(basename $URL) $URL
-echo "596389bc8560ea027dff9db8aaf6c173d992366d9aef4baf5d7c6d180b4d49ad  dist/$(basename $URL)" | sha256sum -c -
+echo "7985b1d20ff82c1e384115038046e0b15034648c6f45c92e08601d4ee1b369ed  dist/$(basename $URL)" | sha256sum -c -
 tar xf dist/$(basename $URL) -C src/libpcap --strip-components=1
 ```
 
@@ -126,7 +126,7 @@ Or all of steps 2–4 at once: `./scripts/qnxbuild -a $QNX_ARCH libpcap`.
 ```
 /usr/local/lib/libpcap.so
 /usr/local/lib/libpcap.so.1
-/usr/local/lib/libpcap.so.1.11.0
+/usr/local/lib/libpcap.so.1.11.1
 /usr/local/bin/pcap-config
 ```
 
@@ -198,22 +198,30 @@ Results recorded in [`tests/results/`](../../tests/results/) (`scripts/record-re
 | aarch64le | QEMU aarch64 virt (mkqnximage image + SDP runtime libraries) | bundle | – | ✅ PASS | 2026-10-30 | – |
 | aarch64le | QEMU aarch64le, vanilla mkqnximage image | apk:local-dists | libpcap 1.10.5-r0 | ✅ PASS | 2026-11-01 | [log](../../tests/logs/aarch64le/libpcap-1.10.5-r0.log) |
 | aarch64le | QEMU aarch64le, vanilla mkqnximage image | apk:local-dists | libpcap 1.10.5-r1 | ✅ PASS | 2026-11-12 | [log](../../tests/logs/aarch64le/libpcap-1.10.5-r1.log) |
+| aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | libpcap 1.10.5-r0 | ✅ PASS | 2026-11-21 | [log](../../tests/logs/8.0.6/aarch64le/libpcap-1.10.5-r0.log) |
+| aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | libpcap 1.11.0-r0 | ✅ PASS | 2026-11-24 | [log](../../tests/logs/8.0.6/aarch64le/libpcap-1.11.0-r0.log) |
+| aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | libpcap 1.11.0-r1 | ✅ PASS | 2026-11-27 | [log](../../tests/logs/8.0.6/aarch64le/libpcap-1.11.0-r1.log) |
+| aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | libpcap 1.11.1-r0 | ✅ PASS | 2026-11-29 | [log](../../tests/logs/8.0.6/aarch64le/libpcap-1.11.1-r0.log) |
 | x86_64 | QEMU x86_64 (mkqnximage image + SDP runtime libraries) | bundle | – | ✅ PASS | 2026-10-30 | – |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image | apk:local-dists | libpcap 1.10.5-r0 | ✅ PASS | 2026-11-01 | [log](../../tests/logs/x86_64/libpcap-1.10.5-r0.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image | apk:local-dists | libpcap 1.10.5-r1 | ✅ PASS | 2026-11-12 | [log](../../tests/logs/x86_64/libpcap-1.10.5-r1.log) |
+| x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | libpcap 1.10.5-r0 | ✅ PASS | 2026-11-21 | [log](../../tests/logs/8.0.6/x86_64/libpcap-1.10.5-r0.log) |
+| x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | libpcap 1.11.0-r0 | ✅ PASS | 2026-11-24 | [log](../../tests/logs/8.0.6/x86_64/libpcap-1.11.0-r0.log) |
+| x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | libpcap 1.11.0-r1 | ✅ PASS | 2026-11-27 | [log](../../tests/logs/8.0.6/x86_64/libpcap-1.11.0-r1.log) |
+| x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | libpcap 1.11.1-r0 | ✅ PASS | 2026-11-29 | [log](../../tests/logs/8.0.6/x86_64/libpcap-1.11.1-r0.log) |
 
 The targets are stock QNX SDP 8.0 QEMU images; [docs/qemu-test-vms.md](../../docs/qemu-test-vms.md) shows how to build the same ones and run the same commands yourself.
 
 ## Versions
 
-This recipe builds **1.11.0**. Kept from earlier: `1.10.5` ([recipe and patches](versions/1.10.5/)). Every version stays available: packages in `dists/8.0/<arch>/` (`apk add libpcap=<version>`), sources in `ported/libpcap/<version>/`, results per version in `tests/results/`. Newer upstream releases: `scripts/check-updates libpcap`; port one with `scripts/port-update libpcap`.
+This recipe builds **1.11.1**. Kept from earlier: `1.10.5` ([recipe and patches](versions/1.10.5/)), `1.11.0` ([recipe and patches](versions/1.11.0/)). Every version stays available: packages in `dists/8.0/<arch>/` (`apk add libpcap=<version>`), sources in `ported/libpcap/<version>/`, results per version in `tests/results/`. Newer upstream releases: `scripts/check-updates libpcap`; port one with `scripts/port-update libpcap`.
 
 <details><summary>recipe.sh</summary>
 
 ```bash
-VERSION=1.11.0
-TARBALL=https://www.tcpdump.org/release/libpcap-1.11.0.tar.gz
-SHA256=596389bc8560ea027dff9db8aaf6c173d992366d9aef4baf5d7c6d180b4d49ad
+VERSION=1.11.1
+TARBALL=https://www.tcpdump.org/release/libpcap-1.11.1.tar.gz
+SHA256=7985b1d20ff82c1e384115038046e0b15034648c6f45c92e08601d4ee1b369ed
 BUILDSYS=autotools
 # QNX has no SocketCAN/netlink; the BPF-based capture path is the right one.
 CONF_ARGS_EXTRA=( --enable-shared --with-pcap=bpf --disable-dbus

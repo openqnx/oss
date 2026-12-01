@@ -1,4 +1,4 @@
-# zstd 1.5.7
+# zstd 1.6.0
 
 > Fast real-time lossless compression library (Zstandard)
 
@@ -6,7 +6,7 @@
 
 | | |
 |---|---|
-| Upstream | https://github.com/facebook/zstd.git (tag `v1.5.7`) |
+| Upstream | https://github.com/facebook/zstd.git (tag `v1.6.0`) |
 | Build system | CMake |
 | QNX patches | 0 |
 | Build dependencies | none |
@@ -72,7 +72,7 @@ No other component has to be built first.
 ### 2. Get the upstream source
 
 ```bash
-git clone --depth 1 -b v1.5.7 --recurse-submodules --shallow-submodules \
+git clone --depth 1 -b v1.6.0 --recurse-submodules --shallow-submodules \
     https://github.com/facebook/zstd.git src/zstd
 ```
 
@@ -102,12 +102,12 @@ Or all of steps 2–4 at once: `./scripts/qnxbuild -a $QNX_ARCH zstd`.
 
 ### 5. What it installs
 
-12 files under `/usr/local`: 3 shared-library entries, 3 headers.
+15 files under `/usr/local`: 3 shared-library entries, 3 headers.
 
 ```
 /usr/local/lib/libzstd.so
 /usr/local/lib/libzstd.so.1
-/usr/local/lib/libzstd.so.1.5.7
+/usr/local/lib/libzstd.so.1.6.0
 ```
 
 The complete list is `stage/<arch>/.manifest/zstd` after a build.
@@ -183,20 +183,28 @@ Results recorded in [`tests/results/`](../../tests/results/) (`scripts/record-re
 | aarch64le | QEMU aarch64 virt, vanilla mkqnximage image | apk:github | – | ✅ PASS | 2026-10-30 | – |
 | aarch64le | QEMU aarch64 virt, vanilla mkqnximage image | apk:local-dists | zstd 1.5.6-r0 | ✅ PASS | 2026-10-30 | [log](../../tests/logs/aarch64le/zstd-1.5.6-r0.log) |
 | aarch64le | QEMU aarch64le, vanilla mkqnximage image | apk:local-dists | zstd 1.5.6-r0 | ✅ PASS | 2026-11-01 | [log](../../tests/logs/aarch64le/zstd-1.5.6-r0.log) |
+| aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | zstd 1.5.6-r0 | ✅ PASS | 2026-11-21 | [log](../../tests/logs/8.0.6/aarch64le/zstd-1.5.6-r0.log) |
+| aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | zstd 1.5.7-r0 | ✅ PASS | 2026-11-25 | [log](../../tests/logs/8.0.6/aarch64le/zstd-1.5.7-r0.log) |
+| aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | zstd 1.5.7-r1 | ✅ PASS | 2026-11-28 | [log](../../tests/logs/8.0.6/aarch64le/zstd-1.5.7-r1.log) |
+| aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | zstd 1.6.0-r0 | ✅ PASS | 2026-11-29 | [log](../../tests/logs/8.0.6/aarch64le/zstd-1.6.0-r0.log) |
 | x86_64 | QEMU x86_64 (mkqnximage image + SDP runtime libraries) | bundle | – | ✅ PASS | 2026-10-30 | – |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image | apk:github | – | ✅ PASS | 2026-10-30 | – |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image | apk:local-dists | zstd 1.5.6-r0 | ✅ PASS | 2026-11-01 | [log](../../tests/logs/x86_64/zstd-1.5.6-r0.log) |
+| x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | zstd 1.5.6-r0 | ✅ PASS | 2026-11-21 | [log](../../tests/logs/8.0.6/x86_64/zstd-1.5.6-r0.log) |
+| x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | zstd 1.5.7-r0 | ✅ PASS | 2026-11-24 | [log](../../tests/logs/8.0.6/x86_64/zstd-1.5.7-r0.log) |
+| x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | zstd 1.5.7-r1 | ✅ PASS | 2026-11-27 | [log](../../tests/logs/8.0.6/x86_64/zstd-1.5.7-r1.log) |
+| x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | zstd 1.6.0-r0 | ✅ PASS | 2026-11-29 | [log](../../tests/logs/8.0.6/x86_64/zstd-1.6.0-r0.log) |
 
 The targets are stock QNX SDP 8.0 QEMU images; [docs/qemu-test-vms.md](../../docs/qemu-test-vms.md) shows how to build the same ones and run the same commands yourself.
 
 ## Versions
 
-This recipe builds **1.5.7**. Kept from earlier: `1.5.6` ([recipe and patches](versions/1.5.6/)). Every version stays available: packages in `dists/8.0/<arch>/` (`apk add zstd=<version>`), sources in `ported/zstd/<version>/`, results per version in `tests/results/`. Newer upstream releases: `scripts/check-updates zstd`; port one with `scripts/port-update zstd`.
+This recipe builds **1.6.0**. Kept from earlier: `1.5.6` ([recipe and patches](versions/1.5.6/)), `1.5.7` ([recipe and patches](versions/1.5.7/)). Every version stays available: packages in `dists/8.0/<arch>/` (`apk add zstd=<version>`), sources in `ported/zstd/<version>/`, results per version in `tests/results/`. Newer upstream releases: `scripts/check-updates zstd`; port one with `scripts/port-update zstd`.
 
 <details><summary>recipe.sh</summary>
 
 ```bash
-VERSION=1.5.7; GIT=https://github.com/facebook/zstd.git; REF=v1.5.7
+VERSION=1.6.0; GIT=https://github.com/facebook/zstd.git; REF=v1.6.0
 SUBDIR=build/cmake
 CMAKE_ARGS_EXTRA=( -DZSTD_BUILD_SHARED=ON -DZSTD_BUILD_STATIC=ON -DZSTD_BUILD_PROGRAMS=OFF
                    -DZSTD_BUILD_TESTS=OFF -DCMAKE_POSITION_INDEPENDENT_CODE=ON )

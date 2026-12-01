@@ -221,9 +221,13 @@ Results recorded in [`tests/results/`](../../tests/results/) (`scripts/record-re
 | aarch64le | QEMU aarch64le, vanilla mkqnximage image | apk:local-dists | qnx-socketcan 1.0-r0 | ❌ FAIL | 2026-11-11 | [log](../../tests/logs/aarch64le/qnx-socketcan-1.0-r0.log) |
 | aarch64le | QEMU aarch64le, vanilla mkqnximage image | apk:local-dists | qnx-socketcan 1.0-r1 | ❌ FAIL | 2026-11-11 | [log](../../tests/logs/aarch64le/qnx-socketcan-1.0-r1.log) |
 | aarch64le | QEMU aarch64le, vanilla mkqnximage image | apk:local-dists | qnx-socketcan 1.0-r2 | ✅ PASS | 2026-11-11 | [log](../../tests/logs/aarch64le/qnx-socketcan-1.0-r2.log) |
+| aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | qnx-socketcan 1.0-r0 | ✅ PASS | 2026-11-25 | [log](../../tests/logs/8.0.6/aarch64le/qnx-socketcan-1.0-r0.log) |
+| aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | qnx-socketcan 1.0-r1 | ✅ PASS | 2026-11-28 | [log](../../tests/logs/8.0.6/aarch64le/qnx-socketcan-1.0-r1.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image | apk:local-dists | qnx-socketcan 1.0-r0 | ❌ FAIL | 2026-11-11 | [log](../../tests/logs/x86_64/qnx-socketcan-1.0-r0.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image | apk:local-dists | qnx-socketcan 1.0-r1 | ❌ FAIL | 2026-11-11 | [log](../../tests/logs/x86_64/qnx-socketcan-1.0-r1.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image | apk:local-dists | qnx-socketcan 1.0-r2 | ✅ PASS | 2026-11-11 | [log](../../tests/logs/x86_64/qnx-socketcan-1.0-r2.log) |
+| x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | qnx-socketcan 1.0-r0 | ✅ PASS | 2026-11-24 | [log](../../tests/logs/8.0.6/x86_64/qnx-socketcan-1.0-r0.log) |
+| x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | qnx-socketcan 1.0-r1 | ✅ PASS | 2026-11-27 | [log](../../tests/logs/8.0.6/x86_64/qnx-socketcan-1.0-r1.log) |
 
 The targets are stock QNX SDP 8.0 QEMU images; [docs/qemu-test-vms.md](../../docs/qemu-test-vms.md) shows how to build the same ones and run the same commands yourself.
 

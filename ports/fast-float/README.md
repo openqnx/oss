@@ -1,4 +1,4 @@
-# fast-float 8.3.3
+# fast-float 8.4.0
 
 > Fast and exact implementation of from_chars for numbers
 
@@ -6,7 +6,7 @@
 
 | | |
 |---|---|
-| Upstream | https://github.com/fastfloat/fast_float.git (tag `v8.3.3`) |
+| Upstream | https://github.com/fastfloat/fast_float.git (tag `v8.4.0`) |
 | Build system | CMake |
 | QNX patches | 0 |
 | Build dependencies | none |
@@ -69,7 +69,7 @@ No other component has to be built first.
 ### 2. Get the upstream source
 
 ```bash
-git clone --depth 1 -b v8.3.3 --recurse-submodules --shallow-submodules \
+git clone --depth 1 -b v8.4.0 --recurse-submodules --shallow-submodules \
     https://github.com/fastfloat/fast_float.git src/fast-float
 ```
 
@@ -178,11 +178,24 @@ PASS fast-float
    - base 8: 777 = 511
    - 1e23 and 2^56 as the compiler rounds them
 
-Not run on a target yet: `scripts/verify-on-target -t "<target>" <target> fast-float`.
+Results recorded in [`tests/results/`](../../tests/results/) (`scripts/record-results`, `scripts/verify-on-target`):
+
+| Arch | Target | Installed from | Version | Result | Date | Log |
+|---|---|---|---|---|---|---|
+| aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | fast-float 8.0.2-r0 | ✅ PASS | 2026-11-21 | [log](../../tests/logs/8.0.6/aarch64le/fast-float-8.0.2-r0.log) |
+| aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | fast-float 8.3.3-r0 | ✅ PASS | 2026-11-22 | [log](../../tests/logs/8.0.6/aarch64le/fast-float-8.3.3-r0.log) |
+| aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | fast-float 8.3.3-r1 | ✅ PASS | 2026-11-27 | [log](../../tests/logs/8.0.6/aarch64le/fast-float-8.3.3-r1.log) |
+| aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | fast-float 8.4.0-r0 | ✅ PASS | 2026-11-29 | [log](../../tests/logs/8.0.6/aarch64le/fast-float-8.4.0-r0.log) |
+| x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | fast-float 8.0.2-r0 | ✅ PASS | 2026-11-21 | [log](../../tests/logs/8.0.6/x86_64/fast-float-8.0.2-r0.log) |
+| x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | fast-float 8.3.3-r0 | ✅ PASS | 2026-11-22 | [log](../../tests/logs/8.0.6/x86_64/fast-float-8.3.3-r0.log) |
+| x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | fast-float 8.3.3-r1 | ✅ PASS | 2026-11-27 | [log](../../tests/logs/8.0.6/x86_64/fast-float-8.3.3-r1.log) |
+| x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | fast-float 8.4.0-r0 | ✅ PASS | 2026-11-29 | [log](../../tests/logs/8.0.6/x86_64/fast-float-8.4.0-r0.log) |
+
+The targets are stock QNX SDP 8.0 QEMU images; [docs/qemu-test-vms.md](../../docs/qemu-test-vms.md) shows how to build the same ones and run the same commands yourself.
 
 ## Versions
 
-This recipe builds **8.3.3**. Kept from earlier: `8.0.2` ([recipe and patches](versions/8.0.2/)). Every version stays available: packages in `dists/8.0/<arch>/` (`apk add fast-float=<version>`), sources in `ported/fast-float/<version>/`, results per version in `tests/results/`. Newer upstream releases: `scripts/check-updates fast-float`; port one with `scripts/port-update fast-float`.
+This recipe builds **8.4.0**. Kept from earlier: `8.0.2` ([recipe and patches](versions/8.0.2/)), `8.3.3` ([recipe and patches](versions/8.3.3/)). Every version stays available: packages in `dists/8.0/<arch>/` (`apk add fast-float=<version>`), sources in `ported/fast-float/<version>/`, results per version in `tests/results/`. Newer upstream releases: `scripts/check-updates fast-float`; port one with `scripts/port-update fast-float`.
 
 <details><summary>recipe.sh</summary>
 
@@ -190,7 +203,7 @@ This recipe builds **8.3.3**. Kept from earlier: `8.0.2` ([recipe and patches](v
 # fast_float: header-only C++ implementation of from_chars for floating-point
 # and integer types, several times faster than strtod (Eisel-Lemire
 # algorithm). Build dependency of folly.
-VERSION=8.3.3; GIT=https://github.com/fastfloat/fast_float.git; REF=v8.3.3
+VERSION=8.4.0; GIT=https://github.com/fastfloat/fast_float.git; REF=v8.4.0
 CMAKE_ARGS_EXTRA=( -DFASTFLOAT_TEST=OFF -DFASTFLOAT_INSTALL=ON )
 ```
 </details>

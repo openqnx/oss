@@ -1,4 +1,4 @@
-# libyaml 0.2.6
+# libyaml 0.2.7
 
 > C library for parsing and emitting YAML
 
@@ -6,7 +6,7 @@
 
 | | |
 |---|---|
-| Upstream | https://github.com/yaml/libyaml.git (tag `0.2.6`) |
+| Upstream | https://github.com/yaml/libyaml.git (tag `0.2.7`) |
 | Build system | CMake |
 | QNX patches | 0 |
 | Build dependencies | none |
@@ -72,7 +72,7 @@ No other component has to be built first.
 ### 2. Get the upstream source
 
 ```bash
-git clone --depth 1 -b 0.2.6 --recurse-submodules --shallow-submodules \
+git clone --depth 1 -b 0.2.7 --recurse-submodules --shallow-submodules \
     https://github.com/yaml/libyaml.git src/libyaml
 ```
 
@@ -172,19 +172,27 @@ Results recorded in [`tests/results/`](../../tests/results/) (`scripts/record-re
 |---|---|---|---|---|---|---|
 | aarch64le | QEMU aarch64 virt (mkqnximage image + SDP runtime libraries) | bundle | – | ✅ PASS | 2026-10-30 | – |
 | aarch64le | QEMU aarch64le, vanilla mkqnximage image | apk:local-dists | libyaml 0.2.5-r0 | ✅ PASS | 2026-11-01 | [log](../../tests/logs/aarch64le/libyaml-0.2.5-r0.log) |
+| aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | libyaml 0.2.5-r0 | ✅ PASS | 2026-11-21 | [log](../../tests/logs/8.0.6/aarch64le/libyaml-0.2.5-r0.log) |
+| aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | libyaml 0.2.6-r0 | ✅ PASS | 2026-11-24 | [log](../../tests/logs/8.0.6/aarch64le/libyaml-0.2.6-r0.log) |
+| aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | libyaml 0.2.6-r1 | ✅ PASS | 2026-11-27 | [log](../../tests/logs/8.0.6/aarch64le/libyaml-0.2.6-r1.log) |
+| aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | libyaml 0.2.7-r0 | ✅ PASS | 2026-11-29 | [log](../../tests/logs/8.0.6/aarch64le/libyaml-0.2.7-r0.log) |
 | x86_64 | QEMU x86_64 (mkqnximage image + SDP runtime libraries) | bundle | – | ✅ PASS | 2026-10-30 | – |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image | apk:local-dists | libyaml 0.2.5-r0 | ✅ PASS | 2026-11-01 | [log](../../tests/logs/x86_64/libyaml-0.2.5-r0.log) |
+| x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | libyaml 0.2.5-r0 | ✅ PASS | 2026-11-21 | [log](../../tests/logs/8.0.6/x86_64/libyaml-0.2.5-r0.log) |
+| x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | libyaml 0.2.6-r0 | ✅ PASS | 2026-11-24 | [log](../../tests/logs/8.0.6/x86_64/libyaml-0.2.6-r0.log) |
+| x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | libyaml 0.2.6-r1 | ✅ PASS | 2026-11-27 | [log](../../tests/logs/8.0.6/x86_64/libyaml-0.2.6-r1.log) |
+| x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | libyaml 0.2.7-r0 | ✅ PASS | 2026-11-29 | [log](../../tests/logs/8.0.6/x86_64/libyaml-0.2.7-r0.log) |
 
 The targets are stock QNX SDP 8.0 QEMU images; [docs/qemu-test-vms.md](../../docs/qemu-test-vms.md) shows how to build the same ones and run the same commands yourself.
 
 ## Versions
 
-This recipe builds **0.2.6**. Kept from earlier: `0.2.5` ([recipe and patches](versions/0.2.5/)). Every version stays available: packages in `dists/8.0/<arch>/` (`apk add libyaml=<version>`), sources in `ported/libyaml/<version>/`, results per version in `tests/results/`. Newer upstream releases: `scripts/check-updates libyaml`; port one with `scripts/port-update libyaml`.
+This recipe builds **0.2.7**. Kept from earlier: `0.2.5` ([recipe and patches](versions/0.2.5/)), `0.2.6` ([recipe and patches](versions/0.2.6/)). Every version stays available: packages in `dists/8.0/<arch>/` (`apk add libyaml=<version>`), sources in `ported/libyaml/<version>/`, results per version in `tests/results/`. Newer upstream releases: `scripts/check-updates libyaml`; port one with `scripts/port-update libyaml`.
 
 <details><summary>recipe.sh</summary>
 
 ```bash
-VERSION=0.2.6; GIT=https://github.com/yaml/libyaml.git; REF=0.2.6
+VERSION=0.2.7; GIT=https://github.com/yaml/libyaml.git; REF=0.2.7
 CMAKE_ARGS_EXTRA=( -DBUILD_SHARED_LIBS=ON -DINSTALL_CMAKE_DIR=lib/cmake/yaml )
 ```
 </details>

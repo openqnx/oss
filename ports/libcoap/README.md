@@ -1,4 +1,4 @@
-# libcoap 4.3.5
+# libcoap 4.3.5a
 
 > C implementation of the Constrained Application Protocol (CoAP)
 
@@ -6,7 +6,7 @@
 
 | | |
 |---|---|
-| Upstream | https://github.com/obgm/libcoap.git (tag `v4.3.5`) |
+| Upstream | https://github.com/obgm/libcoap.git (tag `v4.3.5a`) |
 | Build system | CMake |
 | QNX patches | 1 |
 | Build dependencies | [`openssl`](../openssl/) |
@@ -76,7 +76,7 @@ source ./env.sh aarch64le              # or x86_64; once per shell
 ### 2. Get the upstream source
 
 ```bash
-git clone --depth 1 -b v4.3.5 --recurse-submodules --shallow-submodules \
+git clone --depth 1 -b v4.3.5a --recurse-submodules --shallow-submodules \
     https://github.com/obgm/libcoap.git src/libcoap
 ```
 
@@ -122,7 +122,7 @@ Or all of steps 2–4 at once: `./scripts/qnxbuild -a $QNX_ARCH libcoap`.
 ```
 /usr/local/lib/libcoap-3.so
 /usr/local/lib/libcoap-3.so.3
-/usr/local/lib/libcoap-3.so.3.2.0
+/usr/local/lib/libcoap-3.so.3.2.1
 /usr/local/bin/coap-client
 /usr/local/bin/coap-rd
 /usr/local/bin/coap-server
@@ -200,19 +200,25 @@ Results recorded in [`tests/results/`](../../tests/results/) (`scripts/record-re
 |---|---|---|---|---|---|---|
 | aarch64le | QEMU aarch64 virt (mkqnximage image + SDP runtime libraries) | bundle | – | ✅ PASS | 2026-10-30 | – |
 | aarch64le | QEMU aarch64le, vanilla mkqnximage image | apk:local-dists | libcoap 4.3.5-r0 | ✅ PASS | 2026-11-01 | [log](../../tests/logs/aarch64le/libcoap-4.3.5-r0.log) |
+| aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | libcoap 4.3.5-r0 | ✅ PASS | 2026-11-24 | [log](../../tests/logs/8.0.6/aarch64le/libcoap-4.3.5-r0.log) |
+| aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | libcoap 4.3.5-r1 | ✅ PASS | 2026-11-27 | [log](../../tests/logs/8.0.6/aarch64le/libcoap-4.3.5-r1.log) |
+| aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | libcoap 4.3.5a-r0 | ✅ PASS | 2026-11-29 | [log](../../tests/logs/8.0.6/aarch64le/libcoap-4.3.5a-r0.log) |
 | x86_64 | QEMU x86_64 (mkqnximage image + SDP runtime libraries) | bundle | – | ✅ PASS | 2026-10-30 | – |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image | apk:local-dists | libcoap 4.3.5-r0 | ✅ PASS | 2026-11-01 | [log](../../tests/logs/x86_64/libcoap-4.3.5-r0.log) |
+| x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | libcoap 4.3.5-r0 | ✅ PASS | 2026-11-24 | [log](../../tests/logs/8.0.6/x86_64/libcoap-4.3.5-r0.log) |
+| x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | libcoap 4.3.5-r1 | ✅ PASS | 2026-11-27 | [log](../../tests/logs/8.0.6/x86_64/libcoap-4.3.5-r1.log) |
+| x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | libcoap 4.3.5a-r0 | ✅ PASS | 2026-11-29 | [log](../../tests/logs/8.0.6/x86_64/libcoap-4.3.5a-r0.log) |
 
 The targets are stock QNX SDP 8.0 QEMU images; [docs/qemu-test-vms.md](../../docs/qemu-test-vms.md) shows how to build the same ones and run the same commands yourself.
 
 ## Versions
 
-This recipe builds **4.3.5**. Every version stays available: packages in `dists/8.0/<arch>/` (`apk add libcoap=<version>`), sources in `ported/libcoap/<version>/`, results per version in `tests/results/`. Newer upstream releases: `scripts/check-updates libcoap`; port one with `scripts/port-update libcoap`.
+This recipe builds **4.3.5a**. Kept from earlier: `4.3.5` ([recipe and patches](versions/4.3.5/)). Every version stays available: packages in `dists/8.0/<arch>/` (`apk add libcoap=<version>`), sources in `ported/libcoap/<version>/`, results per version in `tests/results/`. Newer upstream releases: `scripts/check-updates libcoap`; port one with `scripts/port-update libcoap`.
 
 <details><summary>recipe.sh</summary>
 
 ```bash
-VERSION=4.3.5; GIT=https://github.com/obgm/libcoap.git; REF=v4.3.5
+VERSION=4.3.5a; GIT=https://github.com/obgm/libcoap.git; REF=v4.3.5a
 DEPS="openssl"
 CMAKE_ARGS_EXTRA=( -DBUILD_SHARED_LIBS=ON -DENABLE_DTLS=ON -DDTLS_BACKEND=openssl -DENABLE_DOCS=OFF
                    -DENABLE_EXAMPLES=ON -DENABLE_TESTS=OFF )

@@ -1,0 +1,25 @@
+makedev() with two arguments on QNX.
+
+QNX's makedev() takes three arguments (node, major, minor); cpio calls it
+with two, as on Linux, and did not compile. Define the two-argument form for
+node 0 in cpio's own header.
+
+Upstream-Status: QNX-specific
+
+--- a/src/extern.h
++++ b/src/extern.h
+@@ -21,6 +21,14 @@
+ #include "quote.h"
+ #include "inttostr.h"
+ 
++#ifdef __QNXNTO__
++/* QNX's makedev() takes three arguments (node, major, minor); cpio calls it
++   with major and minor. Same value as QNX's macro for node 0. */
++# include <sys/types.h>
++# undef makedev
++# define makedev(maj, min) ((dev_t) (((maj) << 10) | (min)))
++#endif
++
+ enum archive_format
+ {
+   arf_unknown, arf_binary, arf_oldascii, arf_newascii, arf_crcascii,

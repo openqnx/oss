@@ -1,0 +1,32 @@
+numfmt: copy the strings nl_langinfo() returns.
+
+numfmt keeps the pointer nl_langinfo (RADIXCHAR) returns and then asks for
+THOUSEP. QNX's nl_langinfo() answers in one static buffer, so the decimal
+point became the empty string while its length stayed 1: every number given
+as an argument was "invalid number" (numbers read from standard input
+happened to pass). Keep copies of both strings.
+
+Upstream-Status: QNX-specific
+
+--- a/src/numfmt.c
++++ b/src/numfmt.c
+@@ -1549,11 +1549,19 @@
+   decimal_point = nl_langinfo (RADIXCHAR);
+   if (decimal_point == NULL || strlen (decimal_point) == 0)
+     decimal_point = ".";
++#ifdef __QNXNTO__
++  /* QNX's nl_langinfo() answers in one static buffer: the next call
++     (THOUSEP below) replaces the text this pointer shows.  Keep a copy.  */
++  decimal_point = xstrdup (decimal_point);
++#endif
+   decimal_point_length = strlen (decimal_point);
+ 
+   thousands_sep = nl_langinfo (THOUSEP);
+   if (thousands_sep == NULL)
+     thousands_sep = "";
++#ifdef __QNXNTO__
++  thousands_sep = xstrdup (thousands_sep);
++#endif
+   thousands_sep_length = strlen (thousands_sep);
+ 
+   atexit (close_stdout);

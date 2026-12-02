@@ -54,10 +54,10 @@ The repositories the target uses (`/data/oss/etc/apk/repositories`, one per
 line):
 
 ```
-https://github.com/openqnx/oss/releases/download/apk-8.0-<arch>/APKINDEX.tar.gz         packages 0-9, a-l
-https://github.com/openqnx/oss/releases/download/apk-8.0-<arch>-m-z/APKINDEX.tar.gz     packages m-z
-https://github.com/openqnx/oss/releases/download/tests-8.0-<arch>/APKINDEX.tar.gz       port tests 0-9, a-l
-https://github.com/openqnx/oss/releases/download/tests-8.0-<arch>-m-z/APKINDEX.tar.gz   port tests m-z
+https://github.com/openqnx/oss/releases/download/apk-8.0.6-<arch>/APKINDEX.tar.gz         packages 0-9, a-l
+https://github.com/openqnx/oss/releases/download/apk-8.0.6-<arch>-m-z/APKINDEX.tar.gz     packages m-z
+https://github.com/openqnx/oss/releases/download/tests-8.0.6-<arch>/APKINDEX.tar.gz       port tests 0-9, a-l
+https://github.com/openqnx/oss/releases/download/tests-8.0.6-<arch>-m-z/APKINDEX.tar.gz   port tests m-z
 ```
 
 with `<arch>` `x86_64` or `aarch64`. The packages and the port tests are each
@@ -68,22 +68,12 @@ reads all of them as one repository, dependencies across them included. `apk-set
 `dists/8.0` tree (`scripts/serve-dists`) writes that one repository instead:
 the local layout is not split.
 
-**Targets set up before the split** (November 2026) have only the first and
-third lines and do not see new packages (or tests) named m-z. Add the other two
-and update:
-
-```sh
-echo https://github.com/openqnx/oss/releases/download/apk-8.0-<arch>-m-z/APKINDEX.tar.gz \
-  >> /data/oss/etc/apk/repositories
-echo https://github.com/openqnx/oss/releases/download/tests-8.0-<arch>-m-z/APKINDEX.tar.gz \
-  >> /data/oss/etc/apk/repositories
-apk update
-```
-
-or run `apk-setup` again (it rewrites the file). oss-get's new default reads
-both releases; an `oss-get.conf` that sets `OSS_REPO` needs the
-`packages-8.0-@ARCH@-m-z` release added to it. Use one package manager per root:
-`apk-setup` refuses a root that `oss-get` already installed packages into.
+**Targets set up before December 2026** read releases named `apk-8.0-<arch>`
+and `tests-8.0-<arch>`, which no longer exist: run `apk-setup` again (it
+rewrites `/data/oss/etc/apk/repositories`). oss-get's default reads the
+8.0.6 releases; an `oss-get.conf` that sets `OSS_REPO` to the old ones needs
+that line removed. Use one package manager per root: `apk-setup` refuses a
+root that `oss-get` already installed packages into.
 
 Tested on x86_64 and aarch64le mkqnximage VMs against a local stand-in for
 GitHub (HTTPS, a 302 redirect to another host, flat release assets, signed
@@ -130,7 +120,7 @@ export SSL_CERT_FILE=/data/cacert.pem # first time only, see above
 
 | Setting | Default | |
 |---|---|---|
-| `OSS_REPO` | `https://github.com/openqnx/oss/releases/download/packages-8.0-@ARCH@ https://github.com/openqnx/oss/releases/download/packages-8.0-@ARCH@-m-z` | one or more repositories, space-separated; `@ARCH@` becomes `aarch64` or `x86_64`; without it `/<arch>` is appended. `update` merges their `INDEX` files (the first repository that lists a name wins), `install` downloads each package from the repository that listed it |
+| `OSS_REPO` | `https://github.com/openqnx/oss/releases/download/packages-8.0.6-@ARCH@ https://github.com/openqnx/oss/releases/download/packages-8.0.6-@ARCH@-m-z` | one or more repositories, space-separated; `@ARCH@` becomes `aarch64` or `x86_64`; without it `/<arch>` is appended. `update` merges their `INDEX` files (the first repository that lists a name wins), `install` downloads each package from the repository that listed it |
 | `OSS_ROOT` | `/data/oss` | where packages are unpacked |
 | `OSS_ARCH` | from `uname -m` | override the detected architecture |
 
@@ -203,8 +193,8 @@ files installed another way.
 | B-1. oss-get | `oss-get install <pkg>` (dependencies first; `<pkg>=<version>` for one version) | `oss-get remove <pkg>`: deletes the files listed in `/data/oss/var/lib/oss-get/<pkg>.list` at install; the dependencies stay, and it refuses a package another installed one needs (`-f` to force) |
 | B-2. by hand | download from the package's release, check the SHA-256, save the file list, unpack (below) | delete exactly the files in that list (below) |
 
-By hand, with `<release>` `packages-8.0-<arch>` (names 0-9, a-l) or
-`packages-8.0-<arch>-m-z` (m-z), and `<file>`, `<sha256>` and the
+By hand, with `<release>` `packages-8.0.6-<arch>` (names 0-9, a-l) or
+`packages-8.0.6-<arch>-m-z` (m-z), and `<file>`, `<sha256>` and the
 dependencies (install them first, the same way) from the release's `INDEX`
 (`name|version|depends|file|sha256|...`):
 
@@ -390,12 +380,12 @@ architecture gets six releases:
 
 | Release | Assets | Read by |
 |---|---|---|
-| `packages-8.0-<arch>` | `<pkg>-<ver>.tar.gz` named 0-9, a-l, `INDEX` | `oss-get` (its default `OSS_REPO`) |
-| `packages-8.0-<arch>-m-z` | `<pkg>-<ver>.tar.gz` named m-z, `INDEX` | `oss-get` (its default `OSS_REPO`) |
-| `apk-8.0-<arch>` | `<pkg>-<ver>.apk` named 0-9, a-l, `APKINDEX.tar.gz`, the public key | `apk` (`.../apk-8.0-<arch>/APKINDEX.tar.gz`) |
-| `apk-8.0-<arch>-m-z` | `<pkg>-<ver>.apk` named m-z, `APKINDEX.tar.gz`, the public key | `apk` (`.../apk-8.0-<arch>-m-z/APKINDEX.tar.gz`) |
-| `tests-8.0-<arch>` | the port tests `qnx-test-<name>`, `<name>` 0-9, a-l (`.apk`, `.tar.gz`, both indexes) | `apk`, as a third repository |
-| `tests-8.0-<arch>-m-z` | the port tests `qnx-test-<name>`, `<name>` m-z, and `qnx-port-tests` (`.apk`, `.tar.gz`, both indexes) | `apk`, as a fourth repository |
+| `packages-8.0.6-<arch>` | `<pkg>-<ver>.tar.gz` named 0-9, a-l, `INDEX` | `oss-get` (its default `OSS_REPO`) |
+| `packages-8.0.6-<arch>-m-z` | `<pkg>-<ver>.tar.gz` named m-z, `INDEX` | `oss-get` (its default `OSS_REPO`) |
+| `apk-8.0.6-<arch>` | `<pkg>-<ver>.apk` named 0-9, a-l, `APKINDEX.tar.gz`, the public key | `apk` (`.../apk-8.0.6-<arch>/APKINDEX.tar.gz`) |
+| `apk-8.0.6-<arch>-m-z` | `<pkg>-<ver>.apk` named m-z, `APKINDEX.tar.gz`, the public key | `apk` (`.../apk-8.0.6-<arch>-m-z/APKINDEX.tar.gz`) |
+| `tests-8.0.6-<arch>` | the port tests `qnx-test-<name>`, `<name>` 0-9, a-l (`.apk`, `.tar.gz`, both indexes) | `apk`, as a third repository |
+| `tests-8.0.6-<arch>-m-z` | the port tests `qnx-test-<name>`, `<name>` m-z, and `qnx-port-tests` (`.apk`, `.tar.gz`, both indexes) | `apk`, as a fourth repository |
 
 Each release is a complete repository with its own signed index, listing
 exactly its own files. The split rule lives in one place,

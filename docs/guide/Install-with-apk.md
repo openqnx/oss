@@ -11,13 +11,13 @@ first letter belongs to.
 
 ```sh
 qnx# mkdir -p /data/boot/root && cd /data/boot
-qnx# curl -fsSL -o INDEX     $GH_RELEASES/packages-8.0-$ARCH/INDEX       # names 0-9, a-l
-qnx# curl -fsSL -o INDEX-m-z $GH_RELEASES/packages-8.0-$ARCH-m-z/INDEX   # names m-z
+qnx# curl -fsSL -o INDEX     $GH_RELEASES/packages-8.0.6-$ARCH/INDEX       # names 0-9, a-l
+qnx# curl -fsSL -o INDEX-m-z $GH_RELEASES/packages-8.0.6-$ARCH-m-z/INDEX   # names m-z
 qnx# for PKG in zlib zstd openssl ca-certificates apk-tools; do
        case $PKG in [0-9a-l]*) SHARD= ;; *) SHARD=-m-z ;; esac
        PKG_FILE=$(grep -m1 "^$PKG|" INDEX$SHARD | cut -d'|' -f4)
        PKG_SHA256=$(grep -m1 "^$PKG|" INDEX$SHARD | cut -d'|' -f5)
-       curl -fsSLO $GH_RELEASES/packages-8.0-$ARCH$SHARD/$PKG_FILE
+       curl -fsSLO $GH_RELEASES/packages-8.0.6-$ARCH$SHARD/$PKG_FILE
        [ "$(openssl dgst -sha256 $PKG_FILE | sed 's/.*= *//')" = "$PKG_SHA256" ] && echo "ok  $PKG_FILE" || echo "BAD $PKG_FILE"
        gzip -dc $PKG_FILE | (cd /data/boot/root && tar -xf -)
      done
@@ -30,10 +30,10 @@ Every line must say `ok`.
 
 ```sh
 qnx# mkdir -p /data/oss/etc/apk/keys
-qnx# echo "$GH_RELEASES/apk-8.0-$ARCH/APKINDEX.tar.gz"       >  /data/oss/etc/apk/repositories
-qnx# echo "$GH_RELEASES/apk-8.0-$ARCH-m-z/APKINDEX.tar.gz"   >> /data/oss/etc/apk/repositories
-qnx# echo "$GH_RELEASES/tests-8.0-$ARCH/APKINDEX.tar.gz"     >> /data/oss/etc/apk/repositories
-qnx# echo "$GH_RELEASES/tests-8.0-$ARCH-m-z/APKINDEX.tar.gz" >> /data/oss/etc/apk/repositories
+qnx# echo "$GH_RELEASES/apk-8.0.6-$ARCH/APKINDEX.tar.gz"       >  /data/oss/etc/apk/repositories
+qnx# echo "$GH_RELEASES/apk-8.0.6-$ARCH-m-z/APKINDEX.tar.gz"   >> /data/oss/etc/apk/repositories
+qnx# echo "$GH_RELEASES/tests-8.0.6-$ARCH/APKINDEX.tar.gz"     >> /data/oss/etc/apk/repositories
+qnx# echo "$GH_RELEASES/tests-8.0.6-$ARCH-m-z/APKINDEX.tar.gz" >> /data/oss/etc/apk/repositories
 qnx# curl -fsSL -o /data/oss/etc/apk/keys/openqnx-oss-20261029.rsa.pub \
        https://raw.githubusercontent.com/openqnx/oss/main/keys/openqnx-oss-20261029.rsa.pub
 qnx# BOOT_APK=/data/boot/root/usr/local
@@ -73,7 +73,7 @@ Make the image with the large `/data` ([Base QEMU images](Base-QEMU-Images), sec
 
 ```sh
 qnx# mkdir -p /data/oss/dl && cd /data/oss/dl
-qnx# curl -fsSL $GH_RELEASES/packages-8.0-$ARCH/INDEX $GH_RELEASES/packages-8.0-$ARCH-m-z/INDEX \
+qnx# curl -fsSL $GH_RELEASES/packages-8.0.6-$ARCH/INDEX $GH_RELEASES/packages-8.0.6-$ARCH-m-z/INDEX \
        | grep -v '^#' | cut -d'|' -f1 | sort -u \
        | grep -vxE 'sdl2-compat(-dev)?' > all-names.txt     # sdl2-compat cannot be installed with sdl2
 qnx# wc -l all-names.txt

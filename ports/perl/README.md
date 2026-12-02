@@ -35,12 +35,12 @@ apk add perl perl-dev
 apk del perl perl-dev
 ```
 
-By hand (B-2), from the release `packages-8.0-<arch>-m-z`; take `<file>` and `<sha256>` from the package's page (or its release's `INDEX`: `name|version|depends|file|sha256|...`), and install its dependencies first, the same way:
+By hand (B-2), from the release `packages-8.0.6-<arch>-m-z`; take `<file>` and `<sha256>` from the package's page (or its release's `INDEX`: `name|version|depends|file|sha256|...`), and install its dependencies first, the same way:
 
 ```sh
 GH=https://github.com/openqnx/oss/releases/download
 mkdir -p /data/oss/dl /data/oss/var/lib/manual && cd /data/oss/dl
-curl -fsSLO $GH/packages-8.0-<arch>-m-z/<file>
+curl -fsSLO $GH/packages-8.0.6-<arch>-m-z/<file>
 [ "$(openssl dgst -sha256 <file> | sed 's/.*= *//')" = <sha256> ] && echo OK || echo BAD
 gzip -dc <file> | tar -tf - | grep -v '/$' > /data/oss/var/lib/manual/perl.list
 gzip -dc <file> | (cd /data/oss && tar -xf -) && rm <file>

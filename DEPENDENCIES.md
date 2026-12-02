@@ -4,8 +4,8 @@ Two kinds, by whether anything else from this repository is needed:
 
 | Kind | Meaning | Components |
 |---|---|---|
-| 🟢 **Standalone** | builds with the QNX SDP alone and runs on a stock QNX image -- port it on its own | **325** |
-| 🔴 **Dependent** | needs other components built first (listed per component, in build order) | **676** |
+| 🟢 **Standalone** | builds with the QNX SDP alone and runs on a stock QNX image -- port it on its own | **333** |
+| 🔴 **Dependent** | needs other components built first (listed per component, in build order) | **677** |
 
 Dependent components split further by what they need at run time (266 run on their own once built). Each component's README (`ports/<name>/README.md`) walks through porting it by hand from the upstream source -- download, QNX patches, configure, build, install, package, test -- with its dependencies first when it has any.
 
@@ -13,9 +13,9 @@ Every component is in exactly one of three classes. The class is computed by `sc
 
 | Class | Build | Run on the target | Components |
 |---|---|---|---|
-| **[Standalone](#standalone)** | QNX SDP only | stock QNX image, nothing else | **325** |
+| **[Standalone](#standalone)** | QNX SDP only | stock QNX image, nothing else | **333** |
 | **[Runtime-standalone](#runtime-standalone)** | needs other components first | on its own | **266** |
-| **[Dependent](#dependent)** | needs other components first | needs other components installed | **410** |
+| **[Dependent](#dependent)** | needs other components first | needs other components installed | **411** |
 
 Libraries that ship with the QNX SDP target (libc, libm, libsocket, libregex, libc++, the eventfd/epoll shims, ...) are part of every QNX 8.0 system and are never counted as dependencies.
 
@@ -25,7 +25,7 @@ Machine-readable: [`ports/dependencies.json`](ports/dependencies.json).
 
 ## Standalone
 
-325 components. Clone the upstream source, apply the patches in `ports/<name>/patches/`, build with the QNX toolchain files -- nothing else from this repository has to be built first, and the result runs on a stock QNX 8.0 target.
+333 components. Clone the upstream source, apply the patches in `ports/<name>/patches/`, build with the QNX toolchain files -- nothing else from this repository has to be built first, and the result runs on a stock QNX 8.0 target.
 
 ✅ = built against an *empty* staging tree by `scripts/verify-standalone`, proving the build cannot have picked anything up from other components.
 
@@ -67,6 +67,7 @@ Machine-readable: [`ports/dependencies.json`](ports/dependencies.json).
 | [`cli11`](ports/cli11/) | 2.7.2 | cmake | – | 0 |
 | [`compiler-rt`](ports/compiler-rt/) | 22.1.8 | cmake | – | 0 |
 | [`console_bridge`](ports/console_bridge/) | 1.0.2 | cmake | – | 3 |
+| [`cpio`](ports/cpio/) | 2.15 | autotools | – | 0 |
 | [`cpuinfo`](ports/cpuinfo/) | 0-git-20240417 | cmake | – | 2 |
 | [`csmith`](ports/csmith/) | 2.3.0 | cmake | – | 0 |
 | [`cunit`](ports/cunit/) | 2.1-3 | custom | – | 0 |
@@ -76,6 +77,7 @@ Machine-readable: [`ports/dependencies.json`](ports/dependencies.json).
 | [`dav1d`](ports/dav1d/) | 1.5.5 | meson | – | 3 |
 | [`davici`](ports/davici/) | 1.7 | autotools | – | 0 |
 | [`dhcpcd`](ports/dhcpcd/) | 10.5.3 | custom | – | 0 |
+| [`diffutils`](ports/diffutils/) | 3.12 | autotools | – | 0 |
 | [`dnsmasq`](ports/dnsmasq/) | 2.93test4 | custom | – | 0 |
 | [`dnssec-root`](ports/dnssec-root/) | 20241105 | custom | – | 0 |
 | [`docbook-xml`](ports/docbook-xml/) | 4.5 | custom | – | 0 |
@@ -96,6 +98,7 @@ Machine-readable: [`ports/dependencies.json`](ports/dependencies.json).
 | [`fdk-aac`](ports/fdk-aac/) | 3.0.0 | cmake | – | 1 |
 | [`fft2d`](ports/fft2d/) | 2006.12.28 | custom | – | 0 |
 | [`fftw`](ports/fftw/) | 3.3.10 | autotools | – | 0 |
+| [`findutils`](ports/findutils/) | 4.11.0 | autotools | – | 0 |
 | [`flatbuffers`](ports/flatbuffers/) | 24.3.25 | cmake | – | 0 |
 | [`flex`](ports/flex/) | 2.7.13 | autotools | – | 0 |
 | [`flutter-engine`](ports/flutter-engine/) | 3.50.1 | custom | – | 3 |
@@ -125,12 +128,13 @@ Machine-readable: [`ports/dependencies.json`](ports/dependencies.json).
 | [`gklib`](ports/gklib/) | 5.1.1-git-20230326 | cmake | – | 1 |
 | [`glm`](ports/glm/) | 1.0.3 | cmake | – | 0 |
 | [`gloo`](ports/gloo/) | 0_git20261104 | cmake | – | 0 |
-| [`gmp`](ports/gmp/) | 6.3.0 | autotools | – | 9 |
+| [`gmp`](ports/gmp/) | 6.3.0 | autotools | – | 10 |
 | [`googletest`](ports/googletest/) | 1.18.0 | cmake | – | 0 |
 | [`gperf`](ports/gperf/) | 3.3 | autotools | – | 0 |
 | [`graphite2`](ports/graphite2/) | 1.3.15 | cmake | – | 2 |
 | [`gsm`](ports/gsm/) | 1.0.24 | custom | – | 0 |
 | [`gumbo-parser`](ports/gumbo-parser/) | 0.14.1 | meson | – | 1 |
+| [`gzip`](ports/gzip/) | 1.15 | autotools | – | 0 |
 | [`hailort`](ports/hailort/) | 4.14.0 | cmake | – | 0 |
 | [`help2man`](ports/help2man/) | 1.49.3 | autotools | – | 0 |
 | [`hicolor-icon-theme`](ports/hicolor-icon-theme/) | 0.18 | meson | – | 3 |
@@ -169,7 +173,7 @@ Machine-readable: [`ports/dependencies.json`](ports/dependencies.json).
 | [`libffi`](ports/libffi/) | 3.8.2 | autotools | – | 9 |
 | [`libfyaml`](ports/libfyaml/) | 0.9.6 | cmake | – | 1 |
 | [`libhevc`](ports/libhevc/) | 1.8.7 | cmake | – | 0 |
-| [`libiconv`](ports/libiconv/) | 1.19.1 | autotools | – | 27 |
+| [`libiconv`](ports/libiconv/) | 1.19.1 | autotools | – | 28 |
 | [`libinih`](ports/libinih/) | 58 | meson | – | 1 |
 | [`libjpeg-turbo`](ports/libjpeg-turbo/) | 3.2.1 | cmake | – | 26 |
 | [`libjson`](ports/libjson/) | 0.8-git-20260512 | custom | – | 1 |
@@ -286,6 +290,7 @@ Machine-readable: [`ports/dependencies.json`](ports/dependencies.json).
 | [`ruckig`](ports/ruckig/) | 0.19.4 | cmake | – | 1 |
 | [`rust`](ports/rust/) | 1.90.0 | custom | – | 3 |
 | [`scdoc`](ports/scdoc/) | 1.11.3 | custom | – | 0 |
+| [`sed`](ports/sed/) | 4.10 | autotools | – | 0 |
 | [`silkit`](ports/silkit/) | 5.0.8 | cmake | – | 1 |
 | [`simdjson`](ports/simdjson/) | 3.11.3 | cmake | – | 1 |
 | [`simdutf`](ports/simdutf/) | 9.5.1 | cmake | – | 1 |
@@ -301,6 +306,7 @@ Machine-readable: [`ports/dependencies.json`](ports/dependencies.json).
 | [`svt-av1`](ports/svt-av1/) | 2.3.0 | cmake | – | 1 |
 | [`tdb`](ports/tdb/) | 1.4.15 | custom | – | 1 |
 | [`tensorflow-lite`](ports/tensorflow-lite/) | 2.16.1 | custom | – | 0 |
+| [`time`](ports/time/) | 1.10 | autotools | – | 0 |
 | [`tinyxml`](ports/tinyxml/) | 2.6.2 | custom | – | 0 |
 | [`tinyxml2`](ports/tinyxml2/) | 11.0.0 | cmake | – | 7 |
 | [`tl-expected`](ports/tl-expected/) | 1.3.1 | cmake | – | 2 |
@@ -325,6 +331,7 @@ Machine-readable: [`ports/dependencies.json`](ports/dependencies.json).
 | [`tzdata`](ports/tzdata/) | 2026f | custom | – | 2 |
 | [`unibilium`](ports/unibilium/) | 2.1.4 | cmake | – | 2 |
 | [`unifdef`](ports/unifdef/) | 2.12 | custom | – | 0 |
+| [`unzip`](ports/unzip/) | 6.0 | custom | – | 0 |
 | [`urdfdom_headers`](ports/urdfdom_headers/) | 1.1.2 | cmake | – | 2 |
 | [`uriparser`](ports/uriparser/) | 1.0.3 | cmake | – | 0 |
 | [`utf8proc`](ports/utf8proc/) | 2.12.0 | cmake | – | 4 |
@@ -332,6 +339,7 @@ Machine-readable: [`ports/dependencies.json`](ports/dependencies.json).
 | [`uvgrtp`](ports/uvgrtp/) | 4.0.2 | cmake | – | 0 |
 | [`vidstab`](ports/vidstab/) | 1.1.2 | cmake | – | 0 |
 | [`webrtc`](ports/webrtc/) | m132-afaf497 | custom | – | 1 |
+| [`which`](ports/which/) | 2.26 | autotools | – | 0 |
 | [`whisper.cpp`](ports/whisper.cpp/) | 0_git20260728 | cmake | – | 0 |
 | [`wlr-protocols`](ports/wlr-protocols/) | 0-git-20250702 | custom | – | 1 |
 | [`wolfssl`](ports/wolfssl/) | 5.7.6 | cmake | – | 0 |
@@ -632,7 +640,7 @@ Machine-readable: [`ports/dependencies.json`](ports/dependencies.json).
 
 ## Dependent
 
-410 components. Both the build and the target need other components. *Runtime* is the set of components whose shared libraries these binaries load -- the packages `oss-get` installs with it.
+411 components. Both the build and the target need other components. *Runtime* is the set of components whose shared libraries these binaries load -- the packages `oss-get` installs with it.
 
 | Component | Version | Needs to build | Needs at run time | Run-time closure |
 |---|---|---|---|---|
@@ -676,6 +684,7 @@ Machine-readable: [`ports/dependencies.json`](ports/dependencies.json).
 | [`civetweb`](ports/civetweb/) | 1.16 | openssl | openssl | 1 |
 | [`clinfo`](ports/clinfo/) | 3.1.26.09.26 | opencl-headers opencl-icd-loader | opencl-icd-loader | 1 |
 | [`cmake`](ports/cmake/) | 4.5.1 | openssl zlib curl libuv | curl libiconv libuv openssl zlib | 9 |
+| [`coreutils`](ports/coreutils/) | 9.12 | gmp libiconv | gmp libiconv | 2 |
 | [`cups`](ports/cups/) | 2.4.20 | openssl zlib avahi libiconv libxcrypt | avahi libiconv libxcrypt openssl zlib | 8 |
 | [`cups-filters`](ports/cups-filters/) | 1.28.17 | cups poppler qpdf fontconfig freetype lcms2 libjpeg-turbo libpng libtiff zlib glib libexif | avahi cups fontconfig gettext glib lcms2 libexif libiconv libjpeg-turbo libpng libtiff libxcrypt openssl poppler qpdf zlib | 42 |
 | [`curl`](ports/curl/) | 8.23.0 | openssl zlib nghttp2 c-ares brotli zstd | brotli c-ares nghttp2 openssl zlib zstd | 6 |

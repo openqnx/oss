@@ -11,19 +11,19 @@ current: it is the hand-over, not a history (that is `git log`).
   and port tests (`test_suites/8.0/<arch>`); full suites 210/210 on both architectures.
 - Checked on vanilla mkqnximage QEMU images (x86_64 and aarch64le) through apk,
   from local `dists/` and from the GitHub releases (`tests/results/<arch>.tsv`).
-- Published: `main` on github.com/openqnx/oss; releases `packages-8.0-<arch>`,
-  `apk-8.0-<arch>`, `tests-8.0-<arch>` hold the verified packages
+- Published: `main` on github.com/openqnx/oss; releases `packages-8.0.6-<arch>`,
+  `apk-8.0.6-<arch>`, `tests-8.0.6-<arch>` hold the verified packages
   (`scripts/publish-github-release --verified --upload`).
 - **Releases split by package name** (2026-11, published): `packages-8.0-aarch64` needed 1025 assets, GitHub allows 1000
   per release, and every version is kept. The apk and packages releases now
   hold the names 0-9, a-l (the old tag names, so existing URLs keep working
-  for that half) and m-z in new `-m-z` releases (`apk-8.0-<arch>-m-z`,
-  `packages-8.0-<arch>-m-z`), each a complete repository with its own signed
+  for that half) and m-z in new `-m-z` releases (`apk-8.0.6-<arch>-m-z`,
+  `packages-8.0.6-<arch>-m-z`), each a complete repository with its own signed
   index. Rule: `scripts/lib/shards.py`. apk-setup writes four repository
   lines, oss-get merges several INDEX files.
 - **Tests release split too** (2026-11-02, published):
-  `tests-8.0-aarch64` needed 1175 assets. `tests-8.0-<arch>` (the old tag)
-  now holds `qnx-test-<name>` with `<name>` 0-9, a-l, `tests-8.0-<arch>-m-z`
+  `tests-8.0-aarch64` needed 1175 assets. `tests-8.0.6-<arch>`
+  now holds `qnx-test-<name>` with `<name>` 0-9, a-l, `tests-8.0.6-<arch>-m-z`
   the m-z ones and the runner `qnx-port-tests` (sorted as `port-tests`, in
   that shard only), each with its own `APKINDEX.tar.gz` and `INDEX`.
   Staged with `--verified`: aarch64 apk/packages a-l 720/719, m-z 549/548,

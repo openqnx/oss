@@ -31,16 +31,16 @@ Each package's page gives the exact file, URL, SHA-256 and dependencies per arch
 ```sh
 # on the QNX target, as root
 apk add lz4 lz4-dev
-apk add qnx-test-lz4 && /usr/local/bin/qnx-port-tests/test_lz4    # its on-target test, from tests-8.0-<arch>
+apk add qnx-test-lz4 && /usr/local/bin/qnx-port-tests/test_lz4    # its on-target test, from tests-8.0.6-<arch>
 apk del lz4 lz4-dev qnx-test-lz4
 ```
 
-By hand (B-2), from the release `packages-8.0-<arch>`; take `<file>` and `<sha256>` from the package's page (or its release's `INDEX`: `name|version|depends|file|sha256|...`), and install its dependencies first, the same way:
+By hand (B-2), from the release `packages-8.0.6-<arch>`; take `<file>` and `<sha256>` from the package's page (or its release's `INDEX`: `name|version|depends|file|sha256|...`), and install its dependencies first, the same way:
 
 ```sh
 GH=https://github.com/openqnx/oss/releases/download
 mkdir -p /data/oss/dl /data/oss/var/lib/manual && cd /data/oss/dl
-curl -fsSLO $GH/packages-8.0-<arch>/<file>
+curl -fsSLO $GH/packages-8.0.6-<arch>/<file>
 [ "$(openssl dgst -sha256 <file> | sed 's/.*= *//')" = <sha256> ] && echo OK || echo BAD
 gzip -dc <file> | tar -tf - | grep -v '/$' > /data/oss/var/lib/manual/lz4.list
 gzip -dc <file> | (cd /data/oss && tar -xf -) && rm <file>
@@ -146,7 +146,7 @@ QNX has no `ld.so.conf`; make the libraries findable with `. /data/oss/etc/oss-e
 
 ### Test
 
-[`test_lz4`](../../tests/src/) links lz4 the way an application would and checks its core API on the target. It is a package of its own, `qnx-test-lz4`, in the tests repository (`test_suites/8.0/<arch>/`, `scripts/qnxpkg --tests`; on GitHub the release `tests-8.0-<arch>`), which apk-setup adds next to the package repository:
+[`test_lz4`](../../tests/src/) links lz4 the way an application would and checks its core API on the target. It is a package of its own, `qnx-test-lz4`, in the tests repository (`test_suites/8.0/<arch>/`, `scripts/qnxpkg --tests`; on GitHub the release `tests-8.0.6-<arch>`), which apk-setup adds next to the package repository:
 
 ```sh
 # on the target

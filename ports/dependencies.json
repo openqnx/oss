@@ -21824,6 +21824,38 @@
   "unresolved": [],
   "version": "3.0-git-20260929"
  },
+ "lmdb": {
+  "build_closure": [],
+  "build_deps": [],
+  "buildsys": "custom",
+  "built": {
+   "aarch64le": true,
+   "x86_64": true
+  },
+  "class": "standalone",
+  "installs": {
+   "bins": [
+    "usr/local/bin/mdb_copy",
+    "usr/local/bin/mdb_dump",
+    "usr/local/bin/mdb_load",
+    "usr/local/bin/mdb_stat"
+   ],
+   "files": 14,
+   "headers": 1,
+   "libs": [
+    "usr/local/lib/liblmdb.so",
+    "usr/local/lib/liblmdb.so.0",
+    "usr/local/lib/liblmdb.so.0.0.0"
+   ]
+  },
+  "linked_by_dev_name": [],
+  "runtime_closure": [],
+  "runtime_deps": [],
+  "standalone_verified": {},
+  "undeclared": [],
+  "unresolved": [],
+  "version": "0.9.36"
+ },
  "log4cpp": {
   "build_closure": [],
   "build_deps": [],

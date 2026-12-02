@@ -4,7 +4,7 @@ Two kinds, by whether anything else from this repository is needed:
 
 | Kind | Meaning | Components |
 |---|---|---|
-| 🟢 **Standalone** | builds with the QNX SDP alone and runs on a stock QNX image -- port it on its own | **324** |
+| 🟢 **Standalone** | builds with the QNX SDP alone and runs on a stock QNX image -- port it on its own | **325** |
 | 🔴 **Dependent** | needs other components built first (listed per component, in build order) | **676** |
 
 Dependent components split further by what they need at run time (266 run on their own once built). Each component's README (`ports/<name>/README.md`) walks through porting it by hand from the upstream source -- download, QNX patches, configure, build, install, package, test -- with its dependencies first when it has any.
@@ -13,7 +13,7 @@ Every component is in exactly one of three classes. The class is computed by `sc
 
 | Class | Build | Run on the target | Components |
 |---|---|---|---|
-| **[Standalone](#standalone)** | QNX SDP only | stock QNX image, nothing else | **324** |
+| **[Standalone](#standalone)** | QNX SDP only | stock QNX image, nothing else | **325** |
 | **[Runtime-standalone](#runtime-standalone)** | needs other components first | on its own | **266** |
 | **[Dependent](#dependent)** | needs other components first | needs other components installed | **410** |
 
@@ -25,7 +25,7 @@ Machine-readable: [`ports/dependencies.json`](ports/dependencies.json).
 
 ## Standalone
 
-324 components. Clone the upstream source, apply the patches in `ports/<name>/patches/`, build with the QNX toolchain files -- nothing else from this repository has to be built first, and the result runs on a stock QNX 8.0 target.
+325 components. Clone the upstream source, apply the patches in `ports/<name>/patches/`, build with the QNX toolchain files -- nothing else from this repository has to be built first, and the result runs on a stock QNX 8.0 target.
 
 ✅ = built against an *empty* staging tree by `scripts/verify-standalone`, proving the build cannot have picked anything up from other components.
 
@@ -208,6 +208,7 @@ Machine-readable: [`ports/dependencies.json`](ports/dependencies.json).
 | [`libyaml`](ports/libyaml/) | 0.2.7 | cmake | – | 4 |
 | [`linux-headers-input-codes`](ports/linux-headers-input-codes/) | 6.12 | custom | – | 6 |
 | [`lmbench`](ports/lmbench/) | 3.0-git-20260929 | custom | – | 0 |
+| [`lmdb`](ports/lmdb/) | 0.9.36 | custom | – | 0 |
 | [`log4cpp`](ports/log4cpp/) | 1.1.6 | autotools | – | 0 |
 | [`lua`](ports/lua/) | 5.4.7 | custom | – | 0 |
 | [`lua5.1`](ports/lua5.1/) | 5.1.5 | custom | – | 1 |

@@ -1,10 +1,10 @@
 # Component index
 
-1001 components. **1000** build for both `aarch64le` and `x86_64` from upstream source, carrying 660 QNX patches between them.
+1002 components. **1001** build for both `aarch64le` and `x86_64` from upstream source, carrying 663 QNX patches between them.
 
 | Class | | Components |
 |---|---|---|
-| 🟢 **standalone** | builds with the QNX SDP only, runs on a stock target | **324** |
+| 🟢 **standalone** | builds with the QNX SDP only, runs on a stock target | **325** |
 | 🟡 **build-deps only** | needs other components to build, runs on its own | **266** |
 | 🔴 **dependent** | needs other components to build and to run | **410** |
 | 📋 **planned** | recorded for porting, not ported yet | **0** |
@@ -437,6 +437,7 @@ Click a component for its source URL, its patches, the exact build commands and 
 | [lldpd](ports/lldpd/README.md) | Implementation of IEEE 802.1ab (LLDP) | 1.0.23 | autotools | github.com | 8 | 🔴 dependent | 1 | ✅ | ✅ |
 | [llvm](ports/llvm/README.md) | LLVM compiler infrastructure with the Clang compiler and LLD linker | 22.1.8 | custom | github.com | 1 | 🔴 dependent | 3 | ✅ | ✅ |
 | [lmbench](ports/lmbench/README.md) | Suite of micro-benchmarks for operating system and hardware performance | 3.0-git-20260929 | custom | github.com | 5 | 🟢 standalone | — | ✅ | ✅ |
+| [lmdb](ports/lmdb/README.md) | Lightning Memory-Mapped Database: embedded transactional key-value store | 0.9.36 | custom | github.com | 3 | 🟢 standalone | — | ✅ | ✅ |
 | [log4cpp](ports/log4cpp/README.md) | C++ logging library modelled on log4j | 1.1.6 | autotools | downloads.sourceforge.net | — | 🟢 standalone | — | ✅ | ✅ |
 | [log4cxx](ports/log4cxx/README.md) | C++ logging framework modeled after Apache log4j | 1.8.0 | cmake | github.com | — | 🔴 dependent | 4 | ✅ | ✅ |
 | [lua-compat53](ports/lua-compat53/README.md) | Lua 5.3-style standard library functions for Lua 5.1, 5.2 and LuaJIT | 0.15.1 | custom | github.com | — | 🟡 build-deps only | — | ✅ | ✅ |

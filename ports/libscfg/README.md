@@ -16,7 +16,40 @@
 
 ## Install and remove on a target
 
-Not published as a package yet: build it as below, then `scripts/qnxpkg` makes `libscfg` and `libscfg-dev`, which install and remove like every other package ([INSTALL.md](../../INSTALL.md), [docs/packages.md](../../docs/packages.md)).
+No build needed: prebuilt packages for `x86_64` and `aarch64`, installed under `/data/oss` (with `/usr/local` linked to `/data/oss/usr/local`; [INSTALL.md](../../INSTALL.md) step 1 prepares a target). Packages: `libscfg` (programs, shared libraries, run-time data) and `libscfg-dev` (headers, pkg-config/CMake files, static libraries; needs `libscfg`).
+
+Each package's page gives the exact file, URL, SHA-256 and dependencies per architecture: [`libscfg`](https://openqnx.github.io/oss/package/x86_64/libscfg.html) ([aarch64](https://openqnx.github.io/oss/package/aarch64/libscfg.html)) · [`libscfg-dev`](https://openqnx.github.io/oss/package/x86_64/libscfg-dev.html) ([aarch64](https://openqnx.github.io/oss/package/aarch64/libscfg-dev.html)).
+
+| Method | Install | Remove |
+|---|---|---|
+| **A.** [apk](../../INSTALL.md#2a-install-with-apk) | `apk add libscfg` (dependencies come along); one version: `apk add libscfg=<version>` | `apk del libscfg` (also removes dependencies nothing else needs) |
+| **B-1.** [oss-get](../../target/oss-get) | `oss-get update && oss-get install libscfg` (dependencies first) | `oss-get remove libscfg` (its files only: the dependencies stay) |
+| **B-2.** by hand | download, check, save the file list, unpack (below) | delete the listed files (below) |
+
+`libscfg-dev` the same way, by its own name (`apk add libscfg-dev`, `oss-get install libscfg-dev`, by hand with its own file and list `libscfg-dev.list`); remove it before `libscfg`, which it needs.
+
+```sh
+# on the QNX target, as root
+apk add libscfg libscfg-dev
+apk add qnx-test-libscfg && /usr/local/bin/qnx-port-tests/test_libscfg    # its on-target test, from tests-8.0-<arch>
+apk del libscfg libscfg-dev qnx-test-libscfg
+```
+
+By hand (B-2), from the release `packages-8.0-<arch>`; take `<file>` and `<sha256>` from the package's page (or its release's `INDEX`: `name|version|depends|file|sha256|...`), and install its dependencies first, the same way:
+
+```sh
+GH=https://github.com/openqnx/oss/releases/download
+mkdir -p /data/oss/dl /data/oss/var/lib/manual && cd /data/oss/dl
+curl -fsSLO $GH/packages-8.0-<arch>/<file>
+[ "$(openssl dgst -sha256 <file> | sed 's/.*= *//')" = <sha256> ] && echo OK || echo BAD
+gzip -dc <file> | tar -tf - | grep -v '/$' > /data/oss/var/lib/manual/libscfg.list
+gzip -dc <file> | (cd /data/oss && tar -xf -) && rm <file>
+# remove: exactly the files it installed
+cd /data/oss && while read -r f; do rm -f "$f"; done < var/lib/manual/libscfg.list
+rm var/lib/manual/libscfg.list
+```
+
+With B-1 and B-2 the dependencies stay installed after a remove: remove them too only if no other installed package needs them (`oss-get remove` refuses one that is still needed). Use one method per `/data/oss`: apk and oss-get do not know about files unpacked by hand. Then `. /data/oss/etc/oss-env.sh` (apk) or `eval $(oss-get env)` sets `PATH` and `LD_LIBRARY_PATH`; [docs/packages.md](../../docs/packages.md) has the details, and your own build can be served from `dists/` ([`scripts/serve-dists`](../../scripts/serve-dists)).
 
 ## Build it from upstream
 

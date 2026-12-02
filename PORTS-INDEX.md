@@ -1,12 +1,12 @@
 # Component index
 
-1002 components. **1001** build for both `aarch64le` and `x86_64` from upstream source, carrying 663 QNX patches between them.
+1011 components. **1010** build for both `aarch64le` and `x86_64` from upstream source, carrying 671 QNX patches between them.
 
 | Class | | Components |
 |---|---|---|
-| 🟢 **standalone** | builds with the QNX SDP only, runs on a stock target | **325** |
+| 🟢 **standalone** | builds with the QNX SDP only, runs on a stock target | **333** |
 | 🟡 **build-deps only** | needs other components to build, runs on its own | **266** |
-| 🔴 **dependent** | needs other components to build and to run | **410** |
+| 🔴 **dependent** | needs other components to build and to run | **411** |
 | 📋 **planned** | recorded for porting, not ported yet | **0** |
 | ⛔ **blocked** | tried; cannot be built for QNX as things stand (the recipe says why) | **1** |
 
@@ -99,6 +99,8 @@ Click a component for its source URL, its patches, the exact build commands and 
 | [compiler-rt](ports/compiler-rt/README.md) | LLVM compiler runtime: builtins and profiling libraries | 22.1.8 | cmake | github.com | — | 🟢 standalone | — | ✅ | ✅ |
 | [computelibrary](ports/computelibrary/README.md) | Arm Compute Library of optimized NEON/SVE kernels for Arm CPUs | 53.3.2 | cmake | github.com | 2 | 🟡 build-deps only | — | ✅ | n/a |
 | [console_bridge](ports/console_bridge/README.md) | ROS-independent C++ logging library mirroring rosconsole calls | 1.0.2 | cmake | github.com | — | 🟢 standalone | — | ✅ | ✅ |
+| [coreutils](ports/coreutils/README.md) | GNU coreutils: ls, cp, sort, date and the other basic file, text and shell tools | 9.12 | autotools | ftp.gnu.org | 4 | 🔴 dependent | 2 | ✅ | ✅ |
+| [cpio](ports/cpio/README.md) | GNU cpio: copies files into and out of cpio and tar archives | 2.15 | autotools | ftp.gnu.org | 1 | 🟢 standalone | — | ✅ | ✅ |
 | [cppzmq](ports/cppzmq/README.md) | Header-only C++ binding for the ZeroMQ messaging library | 4.11.0 | cmake | github.com | — | 🟡 build-deps only | — | ✅ | ✅ |
 | [cpuinfo](ports/cpuinfo/README.md) | C library for detecting CPU features relevant to performance tuning | 0-git-20240417 | cmake | github.com | 2 | 🟢 standalone | — | ✅ | ✅ |
 | [csmith](ports/csmith/README.md) | Random generator of C programs for testing compilers | 2.3.0 | cmake | github.com | — | 🟢 standalone | — | ✅ | ✅ |
@@ -117,6 +119,7 @@ Click a component for its source URL, its patches, the exact build commands and 
 | [dconf](ports/dconf/README.md) | GSettings storage backend: dconf database, D-Bus service, GIO module and the dconf tool | 51.0 | meson | download.gnome.org | 1 | 🔴 dependent | 1 | ✅ | ✅ |
 | [desktop-file-utils](ports/desktop-file-utils/README.md) | Command line utilities for validating and installing .desktop files | 0.29 | meson | gitlab.freedesktop.org | — | 🔴 dependent | 2 | ✅ | ✅ |
 | [dhcpcd](ports/dhcpcd/README.md) | DHCP, DHCPv6 and IPv4LL (ZeroConf) client | 10.5.3 | custom | github.com | 5 | 🟢 standalone | — | ✅ | ✅ |
+| [diffutils](ports/diffutils/README.md) | GNU diffutils: diff, cmp, diff3 and sdiff | 3.12 | autotools | ftp.gnu.org | 1 | 🟢 standalone | — | ✅ | ✅ |
 | [dlt-daemon](ports/dlt-daemon/README.md) | COVESA Diagnostic Log and Trace (DLT) daemon, library and tools | 3.0.0 | cmake | github.com | 3 | 🔴 dependent | 1 | ✅ | ✅ |
 | [dnsmasq](ports/dnsmasq/README.md) | Lightweight DNS forwarder and DHCP server | 2.93test4 | custom | thekelleys.org.uk | 1 | 🟢 standalone | — | ✅ | ✅ |
 | [dnssec-root](ports/dnssec-root/README.md) | DNSSEC root zone trust anchors (the root KSKs) from IANA | 20241105 | custom | data.iana.org | — | 🟢 standalone | — | ✅ | ✅ |
@@ -158,6 +161,7 @@ Click a component for its source URL, its patches, the exact build commands and 
 | [fft2d](ports/fft2d/README.md) | General purpose 1D/2D/3D FFT, DCT and DST package (Ooura) | 2006.12.28 | custom | www.kurims.kyoto-u.ac.jp | — | 🟢 standalone | — | ✅ | ✅ |
 | [fftw](ports/fftw/README.md) | Discrete Fourier transform (FFT) library, double and single precision | 3.3.10 | autotools | www.fftw.org | — | 🟢 standalone | — | ✅ | ✅ |
 | [file](ports/file/README.md) | File type identification tool and libmagic library | 5.48 | autotools | astron.com | — | 🔴 dependent | 4 | ✅ | ✅ |
+| [findutils](ports/findutils/README.md) | GNU findutils: find, xargs, locate and updatedb | 4.11.0 | autotools | ftp.gnu.org | 1 | 🟢 standalone | — | ✅ | ✅ |
 | [fio](ports/fio/README.md) | Flexible I/O tester: storage benchmark and data verification with job files | 3.43 | custom | github.com | 1 | 🔴 dependent | 1 | ✅ | ✅ |
 | [flac](ports/flac/README.md) | Free Lossless Audio Codec library and tools | 1.5.0 | cmake | github.com | — | 🔴 dependent | 1 | ✅ | ✅ |
 | [flann](ports/flann/README.md) | Fast Library for Approximate Nearest Neighbors search | 1.9.2 | cmake | github.com | — | 🔴 dependent | 1 | ✅ | ✅ |
@@ -250,6 +254,7 @@ Click a component for its source URL, its patches, the exact build commands and 
 | [gtsam](ports/gtsam/README.md) | Georgia Tech Smoothing and Mapping library for robotics and SLAM | 4.3.0 | cmake | github.com | 1 | 🔴 dependent | 1 | ✅ | ✅ |
 | [gumbo-parser](ports/gumbo-parser/README.md) | HTML5 parsing library in pure C99 | 0.14.1 | meson | codeberg.org | — | 🟢 standalone | — | ✅ | ✅ |
 | [gyp](ports/gyp/README.md) | GYP meta-build system: generates Makefiles and Ninja files from .gyp files | 0.22.4 | custom | files.pythonhosted.org | — | 🟡 build-deps only | — | ✅ | ✅ |
+| [gzip](ports/gzip/README.md) | GNU gzip: gzip, gunzip, zcat and the z* helper scripts | 1.15 | autotools | ftp.gnu.org | — | 🟢 standalone | — | ✅ | ✅ |
 | [hailort](ports/hailort/README.md) | Light-weight, high-performance inference framework for Hailo devices | 4.14.0 | cmake | github.com | 2 | 🟢 standalone | — | ✅ | ✅ |
 | [harfbuzz](ports/harfbuzz/README.md) | OpenType text shaping engine | 10.1.0 | meson | github.com | — | 🔴 dependent | 4 | ✅ | ✅ |
 | [hdf5](ports/hdf5/README.md) | HDF5 library and tools for self-describing binary files of large numerical data (C, C++ and high-level APIs) | 1.14.6 | cmake | github.com | 1 | 🔴 dependent | 2 | ✅ | ✅ |
@@ -863,6 +868,7 @@ Click a component for its source URL, its patches, the exact build commands and 
 | [sdl2-ttf](ports/sdl2-ttf/README.md) | TrueType font rendering library for SDL2 using FreeType and HarfBuzz | 2.24.0 | cmake | github.com | — | 🔴 dependent | 3 | ✅ | ✅ |
 | [sdl2](ports/sdl2/README.md) | Simple DirectMedia Layer 2, cross-platform multimedia and input library | 2.32.10 | cmake | github.com | 2 | 🔴 dependent | 1 | ✅ | ✅ |
 | [sdl3](ports/sdl3/README.md) | Simple DirectMedia Layer 3, cross-platform multimedia and input library | 3.4.22 | cmake | github.com | 1 | 🔴 dependent | 10 | ✅ | ✅ |
+| [sed](ports/sed/README.md) | GNU sed, the stream editor | 4.10 | autotools | ftp.gnu.org | — | 🟢 standalone | — | ✅ | ✅ |
 | [sentencepiece](ports/sentencepiece/README.md) | Unsupervised text tokenizer for neural network-based text generation | 0.2.1 | cmake | github.com | 1 | 🔴 dependent | 2 | ✅ | ✅ |
 | [shaderc](ports/shaderc/README.md) | Tools and libraries for Vulkan shader compilation (glslc, libshaderc) | 2026.4 | cmake | github.com | 1 | 🔴 dependent | 2 | ✅ | ✅ |
 | [shared-mime-info](ports/shared-mime-info/README.md) | Freedesktop.org shared MIME type database and update-mime-database | 2.4 | meson | gitlab.freedesktop.org | — | 🔴 dependent | 2 | ✅ | ✅ |
@@ -907,6 +913,7 @@ Click a component for its source URL, its patches, the exact build commands and 
 | [tftp-hpa](ports/tftp-hpa/README.md) | TFTP client and server | 7.2 | custom | git.kernel.org | 2 | 🔴 dependent | 2 | ✅ | ✅ |
 | [thorvg](ports/thorvg/README.md) | Lightweight library for rendering vector graphics, SVG and Lottie | 1.1.4 | meson | github.com | — | 🔴 dependent | 2 | ✅ | ✅ |
 | [thunar](ports/thunar/README.md) | Thunar, the Xfce file manager, and its extension library | 4.20.10 | autotools | archive.xfce.org | — | 🔴 dependent | 20 | ✅ | ✅ |
+| [time](ports/time/README.md) | GNU time: runs a program and reports the resources it used | 1.10 | autotools | ftp.gnu.org | — | 🟢 standalone | — | ✅ | ✅ |
 | [tinyxml](ports/tinyxml/README.md) | Simple, small, C++ XML parser (the original TinyXML) | 2.6.2 | custom | downloads.sourceforge.net | 2 | 🟢 standalone | — | ✅ | ✅ |
 | [tinyxml2](ports/tinyxml2/README.md) | Small C++ XML parser | 11.0.0 | cmake | github.com | — | 🟢 standalone | — | ✅ | ✅ |
 | [tl-expected](ports/tl-expected/README.md) | Header-only C++ implementation of std::expected with monadic extensions | 1.3.1 | cmake | github.com | — | 🟢 standalone | — | ✅ | ✅ |
@@ -934,6 +941,7 @@ Click a component for its source URL, its patches, the exact build commands and 
 | [unbound](ports/unbound/README.md) | Validating, recursive and caching DNS resolver and library | 1.26.2 | autotools | github.com | — | 🔴 dependent | 2 | ✅ | ✅ |
 | [unibilium](ports/unibilium/README.md) | Basic terminfo library for reading terminfo files and format strings | 2.1.4 | cmake | github.com | — | 🟢 standalone | — | ✅ | ✅ |
 | [unifdef](ports/unifdef/README.md) | Removes preprocessor conditionals from C/C++ source for given symbols | 2.12 | custom | dotat.at | — | 🟢 standalone | — | ✅ | ✅ |
+| [unzip](ports/unzip/README.md) | Info-ZIP UnZip: lists, tests and extracts .zip archives (unzip, zipinfo, funzip, unzipsfx, zipgrep) | 6.0 | custom | downloads.sourceforge.net | 1 | 🟢 standalone | — | ✅ | ✅ |
 | [up-core-api](ports/up-core-api/README.md) | uProtocol data model and core service APIs (protobuf, compiled for C++) | 1.6.0-alpha.7 | cmake | github.com | 1 | 🔴 dependent | 2 | ✅ | ✅ |
 | [up-cpp](ports/up-cpp/README.md) | Eclipse uProtocol C++ library: data model and communication APIs | 1.0.1 | cmake | github.com | 1 | 🔴 dependent | 3 | ✅ | ✅ |
 | [up-transport-zenoh-cpp](ports/up-transport-zenoh-cpp/README.md) | uProtocol transport over Eclipse Zenoh for up-cpp (zenoh-cpp on zenoh-c) | 1.0.0-git-20250319 | cmake | github.com | 1 | 🔴 dependent | 7 | ✅ | ✅ |
@@ -960,6 +968,7 @@ Click a component for its source URL, its patches, the exact build commands and 
 | [webrtc](ports/webrtc/README.md) | WebRTC native C++ library for real-time audio, video and data | m132-afaf497 | custom | webrtc.googlesource.com | — | 🟢 standalone | — | ✅ | ✅ |
 | [weston](ports/weston/README.md) | Weston, the reference Wayland compositor | 13.0.3 | — | gitlab.freedesktop.org | — | ⛔ blocked | — | — | — |
 | [wget](ports/wget/README.md) | GNU Wget, non-interactive HTTP, HTTPS and FTP downloader | 1.25.0 | autotools | ftp.gnu.org | — | 🔴 dependent | 7 | ✅ | ✅ |
+| [which](ports/which/README.md) | GNU which: shows the full path of commands | 2.26 | autotools | ftp.gnu.org | — | 🟢 standalone | — | ✅ | ✅ |
 | [whisper.cpp](ports/whisper.cpp/README.md) | OpenAI Whisper speech recognition inference in C/C++ | 0_git20260728 | cmake | github.com | 1 | 🟢 standalone | — | ✅ | ✅ |
 | [wl-clipboard](ports/wl-clipboard/README.md) | Command-line copy and paste for Wayland (wl-copy, wl-paste) | 2.3.0 | meson | github.com | — | 🔴 dependent | 1 | ✅ | ✅ |
 | [wlr-protocols](ports/wlr-protocols/README.md) | Wayland protocol extensions from wlroots (XML files) | 0-git-20250702 | custom | gitlab.freedesktop.org | — | 🟢 standalone | — | ✅ | ✅ |

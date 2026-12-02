@@ -18,8 +18,8 @@
 #   OSS_REPO   where the packages are: one repository or several, separated
 #              by spaces. "@ARCH@" in each is replaced with aarch64 or x86_64;
 #              without it, /<arch> is appended. Default: the two openqnx/oss
-#              GitHub releases for this architecture, packages-8.0-@ARCH@
-#              (names 0-9, a-l) and packages-8.0-@ARCH@-m-z (m-z). Any web
+#              GitHub releases for this architecture, packages-8.0.6-@ARCH@
+#              (names 0-9, a-l) and packages-8.0.6-@ARCH@-m-z (m-z). Any web
 #              server or local directory laid out like dists/8.0/ works.
 #              "update" merges their INDEX files (where two list the same
 #              package, the first repository named wins); "install" downloads
@@ -38,9 +38,9 @@ OSS_ROOT=${OSS_ROOT:-/data/oss}
 CONF=${OSS_CONF:-$OSS_ROOT/etc/oss-get.conf}
 [ -f "$CONF" ] && . "$CONF"
 GHD=https://github.com/openqnx/oss/releases/download
-# The SDP release the packages were built against: 8.0, or 8.0.6 for a target
-# made with SDP 8.0.6 (OSS_SDP=8.0.6, here or in oss-get.conf).
-OSS_SDP=${OSS_SDP:-8.0}
+# The SDP release the packages were built against (the releases published are
+# the 8.0.6 ones); OSS_SDP, here or in oss-get.conf, names another.
+OSS_SDP=${OSS_SDP:-8.0.6}
 OSS_REPO=${OSS_REPO:-$GHD/packages-$OSS_SDP-@ARCH@ $GHD/packages-$OSS_SDP-@ARCH@-m-z}
 
 case "$(uname -m)" in

@@ -1,0 +1,35 @@
+Open directories with O_DIRECTORY on QNX (diff -r).
+
+diff opens a file named on the command line with O_RDONLY and, when it
+turns out to be a directory, reads it with fdopendir() and opens its entries
+with openat() on that descriptor. QNX refuses both on a descriptor that was
+not opened with O_DIRECTORY (ENOTDIR): "diff: DIR: Not a directory" for
+every diff -r. Open a directory again with O_DIRECTORY once fstat() shows
+what it is.
+
+Upstream-Status: QNX-specific
+
+--- a/src/diff.c
++++ b/src/diff.c
+@@ -1533,6 +1533,21 @@
+ 	  else
+ 	    {
+ 	      err = 0;
++#ifdef __QNXNTO__
++	      /* QNX: fdopendir() and openat() refuse a descriptor that was
++		 not opened with O_DIRECTORY (ENOTDIR).  Open a directory
++		 again that way.  */
++	      if (0 <= fd && S_ISDIR (cmp.file[f].stat.st_mode))
++		{
++		  int dfd = openat (parentdesc, nm,
++				    O_RDONLY | O_DIRECTORY | oflags);
++		  if (0 <= dfd)
++		    {
++		      close (fd);
++		      fd = dfd;
++		    }
++		}
++#endif
+ 	      off_t size = stat_size (&cmp.file[f].stat);
+ 
+ 	      if (0 <= size && fd == STDIN_FILENO)

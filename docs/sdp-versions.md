@@ -8,8 +8,12 @@ test results.
 
 | SDP | workspace | packages | releases on GitHub |
 |---|---|---|---|
-| 8.0 (the SDP the ports were first made on) | the main checkout | `dists/8.0/<arch>/` | `apk-8.0-<arch>`, `packages-8.0-<arch>`, `tests-8.0-<arch>` |
+| 8.0 (the SDP the ports were first made on) | the main checkout | `dists/8.0/<arch>/` | none at present (the names would be `apk-8.0-<arch>`, `packages-8.0-<arch>`, `tests-8.0-<arch>`) |
 | 8.0.6 | a second checkout next to it | `dists/8.0.6/<arch>/` | `apk-8.0.6-<arch>`, `packages-8.0.6-<arch>`, `tests-8.0.6-<arch>` |
+
+The releases on GitHub are the SDP 8.0.6 ones, and they are what the
+install instructions, the component pages and the target scripts
+(`target/apk-setup`, `target/oss-get`: `OSS_SDP`, default 8.0.6) name.
 
 ## A workspace for another SDP
 

@@ -146,6 +146,10 @@ compiler-rt
 compiler-rt-dev
 console_bridge
 console_bridge-dev
+coreutils
+coreutils-dev
+cpio
+cpio-dev
 cppzmq-dev
 cpuinfo
 cpuinfo-dev
@@ -179,6 +183,8 @@ desktop-file-utils
 desktop-file-utils-dev
 dhcpcd
 dhcpcd-dev
+diffutils
+diffutils-dev
 dlt-daemon
 dlt-daemon-dev
 dnsmasq
@@ -252,6 +258,8 @@ fftw
 fftw-dev
 file
 file-dev
+findutils
+findutils-dev
 fio
 fio-dev
 flac
@@ -416,6 +424,8 @@ gtsam-dev
 gumbo-parser
 gumbo-parser-dev
 gyp
+gzip
+gzip-dev
 hailort
 hailort-dev
 harfbuzz
@@ -1374,6 +1384,8 @@ sdl2-ttf
 sdl2-ttf-dev
 sdl3
 sdl3-dev
+sed
+sed-dev
 sentencepiece
 sentencepiece-dev
 shaderc
@@ -1452,6 +1464,8 @@ thorvg
 thorvg-dev
 thunar
 thunar-dev
+time
+time-dev
 tinyxml
 tinyxml-dev
 tinyxml2
@@ -1488,6 +1502,8 @@ unibilium
 unibilium-dev
 unifdef
 unifdef-dev
+unzip
+unzip-dev
 up-core-api
 up-core-api-dev
 up-cpp
@@ -1533,6 +1549,8 @@ webrtc-dev
 webrtc-screencast
 wget
 wget-dev
+which
+which-dev
 whisper.cpp
 wl-clipboard
 wl-clipboard-dev

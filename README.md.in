@@ -2,7 +2,7 @@
 
 ![ported](https://img.shields.io/badge/open_source_ported-@TOTAL@-blue)
 ![verified](https://img.shields.io/badge/verified_on_QNX_targets-@VERIFIED@-brightgreen)
-![SDP](https://img.shields.io/badge/QNX_SDP-8.0-informational)
+![SDP](https://img.shields.io/badge/QNX_SDP-8.0.6-informational)
 ![arch](https://img.shields.io/badge/arch-x86__64_%7C_aarch64le-informational)
 
 **@TOTAL@ open source projects ported to QNX SDP 8.0, for x86_64 and aarch64le.

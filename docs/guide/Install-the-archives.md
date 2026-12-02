@@ -1,6 +1,6 @@
 # Install the archives (no apk)
 
-Every package is also a plain `.tar.gz` in the `packages-8.0-<ARCH>` releases. To install one, check
+Every package is also a plain `.tar.gz` in the `packages-8.0.6-<ARCH>` releases. To install one, check
 its SHA-256 from the release's `INDEX`, then unpack it under `/data/oss`. Without apk you install
 the dependencies yourself, and a saved file list lets you remove exactly what you installed. Do the
 [base image](Base-QEMU-Images) steps first, including section 5.
@@ -36,15 +36,15 @@ qnx# cd /data/oss && for LIST_FILE in var/lib/manual/*.list; do
 
 ```sh
 qnx# mkdir -p /data/oss/dl /data/oss/var/lib/manual && cd /data/oss/dl
-qnx# curl -fsSL -o INDEX     $GH_RELEASES/packages-8.0-$ARCH/INDEX       # names 0-9, a-l
-qnx# curl -fsSL -o INDEX-m-z $GH_RELEASES/packages-8.0-$ARCH-m-z/INDEX   # names m-z
+qnx# curl -fsSL -o INDEX     $GH_RELEASES/packages-8.0.6-$ARCH/INDEX       # names 0-9, a-l
+qnx# curl -fsSL -o INDEX-m-z $GH_RELEASES/packages-8.0.6-$ARCH-m-z/INDEX   # names m-z
 qnx# grep -m1 '^curl|' INDEX | cut -d'|' -f3       # its dependencies: install them first, the same way
 ```
 
-The five steps for one package (curl: its name starts with c, so `INDEX` and `packages-8.0-$ARCH`):
+The five steps for one package (curl: its name starts with c, so `INDEX` and `packages-8.0.6-$ARCH`):
 
 ```sh
-qnx# PKG=curl; INDEX_FILE=INDEX; RELEASE=packages-8.0-$ARCH   # m-z name: INDEX-m-z, packages-8.0-$ARCH-m-z
+qnx# PKG=curl; INDEX_FILE=INDEX; RELEASE=packages-8.0.6-$ARCH   # m-z name: INDEX-m-z, packages-8.0.6-$ARCH-m-z
 qnx# PKG_FILE=$(grep -m1 "^$PKG|" $INDEX_FILE | cut -d'|' -f4)
 qnx# PKG_SHA256=$(grep -m1 "^$PKG|" $INDEX_FILE | cut -d'|' -f5)
 qnx# curl -fsSLO $GH_RELEASES/$RELEASE/$PKG_FILE                           # 1. download
@@ -74,8 +74,8 @@ qnx# update-mime-database /usr/local/share/mime
 
 ## 4. Run a package's test
 
-The tests are archives too, in `tests-8.0-<ARCH>` (`qnx-test-<name>`, 0-9/a-l) and
-`tests-8.0-<ARCH>-m-z` (m-z, and the runner `qnx-port-tests`). Install `qnx-port-tests` and
+The tests are archives too, in `tests-8.0.6-<ARCH>` (`qnx-test-<name>`, 0-9/a-l) and
+`tests-8.0.6-<ARCH>-m-z` (m-z, and the runner `qnx-port-tests`). Install `qnx-port-tests` and
 `qnx-test-curl` with the five steps, using those releases' `INDEX`. Then:
 
 ```sh

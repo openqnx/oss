@@ -32,16 +32,16 @@ Each package's page gives the exact file, URL, SHA-256 and dependencies per arch
 ```sh
 # on the QNX target, as root
 apk add npth npth-dev
-apk add qnx-test-npth && /usr/local/bin/qnx-port-tests/test_npth    # its on-target test, from tests-8.0-<arch>-m-z
+apk add qnx-test-npth && /usr/local/bin/qnx-port-tests/test_npth    # its on-target test, from tests-8.0.6-<arch>-m-z
 apk del npth npth-dev qnx-test-npth
 ```
 
-By hand (B-2), from the release `packages-8.0-<arch>-m-z`; take `<file>` and `<sha256>` from the package's page (or its release's `INDEX`: `name|version|depends|file|sha256|...`), and install its dependencies first, the same way:
+By hand (B-2), from the release `packages-8.0.6-<arch>-m-z`; take `<file>` and `<sha256>` from the package's page (or its release's `INDEX`: `name|version|depends|file|sha256|...`), and install its dependencies first, the same way:
 
 ```sh
 GH=https://github.com/openqnx/oss/releases/download
 mkdir -p /data/oss/dl /data/oss/var/lib/manual && cd /data/oss/dl
-curl -fsSLO $GH/packages-8.0-<arch>-m-z/<file>
+curl -fsSLO $GH/packages-8.0.6-<arch>-m-z/<file>
 [ "$(openssl dgst -sha256 <file> | sed 's/.*= *//')" = <sha256> ] && echo OK || echo BAD
 gzip -dc <file> | tar -tf - | grep -v '/$' > /data/oss/var/lib/manual/npth.list
 gzip -dc <file> | (cd /data/oss && tar -xf -) && rm <file>
@@ -150,7 +150,7 @@ QNX has no `ld.so.conf`; make the libraries findable with `. /data/oss/etc/oss-e
 
 ### Test
 
-[`test_npth`](../../tests/src/) links npth the way an application would and checks its core API on the target. It is a package of its own, `qnx-test-npth`, in the tests repository (`test_suites/8.0/<arch>/`, `scripts/qnxpkg --tests`; on GitHub the release `tests-8.0-<arch>-m-z`), which apk-setup adds next to the package repository:
+[`test_npth`](../../tests/src/) links npth the way an application would and checks its core API on the target. It is a package of its own, `qnx-test-npth`, in the tests repository (`test_suites/8.0/<arch>/`, `scripts/qnxpkg --tests`; on GitHub the release `tests-8.0.6-<arch>-m-z`), which apk-setup adds next to the package repository:
 
 ```sh
 # on the target

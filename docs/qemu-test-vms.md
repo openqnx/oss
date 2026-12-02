@@ -182,9 +182,9 @@ apk update
 
 `apk-setup` explains in its header what it does; in short: it fetches
 `apk-tools` (and `openssl zlib zstd ca-certificates`) from the
-`packages-8.0-<arch>` and `packages-8.0-<arch>-m-z` releases, points apk at
-the `apk-8.0-<arch>`, `apk-8.0-<arch>-m-z`, `tests-8.0-<arch>` and
-`tests-8.0-<arch>-m-z` releases (four lines in
+`packages-8.0.6-<arch>` and `packages-8.0.6-<arch>-m-z` releases, points apk at
+the `apk-8.0.6-<arch>`, `apk-8.0.6-<arch>-m-z`, `tests-8.0.6-<arch>` and
+`tests-8.0.6-<arch>-m-z` releases (four lines in
 `/data/oss/etc/apk/repositories`) with the signing key, lets apk install itself into
 `/data/oss`, and links `/usr/local` to `/data/oss/usr/local`.
 

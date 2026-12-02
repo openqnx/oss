@@ -3761,6 +3761,167 @@
   "unresolved": [],
   "version": "1.0.2"
  },
+ "coreutils": {
+  "build_closure": [
+   "gmp",
+   "libiconv"
+  ],
+  "build_deps": [
+   "gmp",
+   "libiconv"
+  ],
+  "buildsys": "autotools",
+  "built": {
+   "aarch64le": true,
+   "x86_64": true
+  },
+  "class": "dependent",
+  "installs": {
+   "bins": [
+    "usr/local/bin/[",
+    "usr/local/bin/b2sum",
+    "usr/local/bin/base32",
+    "usr/local/bin/base64",
+    "usr/local/bin/basename",
+    "usr/local/bin/basenc",
+    "usr/local/bin/cat",
+    "usr/local/bin/chgrp",
+    "usr/local/bin/chmod",
+    "usr/local/bin/chown",
+    "usr/local/bin/chroot",
+    "usr/local/bin/cksum",
+    "usr/local/bin/comm",
+    "usr/local/bin/cp",
+    "usr/local/bin/csplit",
+    "usr/local/bin/cut",
+    "usr/local/bin/date",
+    "usr/local/bin/dd",
+    "usr/local/bin/df",
+    "usr/local/bin/dir",
+    "usr/local/bin/dircolors",
+    "usr/local/bin/dirname",
+    "usr/local/bin/du",
+    "usr/local/bin/echo",
+    "usr/local/bin/env",
+    "usr/local/bin/expand",
+    "usr/local/bin/expr",
+    "usr/local/bin/factor",
+    "usr/local/bin/false",
+    "usr/local/bin/fmt",
+    "usr/local/bin/fold",
+    "usr/local/bin/groups",
+    "usr/local/bin/head",
+    "usr/local/bin/id",
+    "usr/local/bin/install",
+    "usr/local/bin/join",
+    "usr/local/bin/link",
+    "usr/local/bin/ln",
+    "usr/local/bin/logname",
+    "usr/local/bin/ls",
+    "usr/local/bin/md5sum",
+    "usr/local/bin/mkdir",
+    "usr/local/bin/mkfifo",
+    "usr/local/bin/mknod",
+    "usr/local/bin/mktemp",
+    "usr/local/bin/mv",
+    "usr/local/bin/nice",
+    "usr/local/bin/nl",
+    "usr/local/bin/nohup",
+    "usr/local/bin/nproc",
+    "usr/local/bin/numfmt",
+    "usr/local/bin/od",
+    "usr/local/bin/paste",
+    "usr/local/bin/pathchk",
+    "usr/local/bin/pr",
+    "usr/local/bin/printenv",
+    "usr/local/bin/printf",
+    "usr/local/bin/ptx",
+    "usr/local/bin/pwd",
+    "usr/local/bin/readlink",
+    "usr/local/bin/realpath",
+    "usr/local/bin/rm",
+    "usr/local/bin/rmdir",
+    "usr/local/bin/seq",
+    "usr/local/bin/sha1sum",
+    "usr/local/bin/sha224sum",
+    "usr/local/bin/sha256sum",
+    "usr/local/bin/sha384sum",
+    "usr/local/bin/sha512sum",
+    "usr/local/bin/shred",
+    "usr/local/bin/shuf",
+    "usr/local/bin/sleep",
+    "usr/local/bin/sort",
+    "usr/local/bin/split",
+    "usr/local/bin/stat",
+    "usr/local/bin/stdbuf",
+    "usr/local/bin/stty",
+    "usr/local/bin/sum",
+    "usr/local/bin/sync",
+    "usr/local/bin/tac",
+    "usr/local/bin/tail",
+    "usr/local/bin/tee",
+    "usr/local/bin/test",
+    "usr/local/bin/timeout",
+    "usr/local/bin/touch",
+    "usr/local/bin/tr",
+    "usr/local/bin/true",
+    "usr/local/bin/truncate",
+    "usr/local/bin/tsort",
+    "usr/local/bin/tty",
+    "usr/local/bin/uname",
+    "usr/local/bin/unexpand",
+    "usr/local/bin/uniq",
+    "usr/local/bin/unlink",
+    "usr/local/bin/users",
+    "usr/local/bin/vdir",
+    "usr/local/bin/wc",
+    "usr/local/bin/who",
+    "usr/local/bin/whoami",
+    "usr/local/bin/yes"
+   ],
+   "files": 201,
+   "headers": 0,
+   "libs": []
+  },
+  "linked_by_dev_name": [],
+  "runtime_closure": [
+   "gmp",
+   "libiconv"
+  ],
+  "runtime_deps": [
+   "gmp",
+   "libiconv"
+  ],
+  "standalone_verified": {},
+  "undeclared": [],
+  "unresolved": [],
+  "version": "9.12"
+ },
+ "cpio": {
+  "build_closure": [],
+  "build_deps": [],
+  "buildsys": "autotools",
+  "built": {
+   "aarch64le": true,
+   "x86_64": true
+  },
+  "class": "standalone",
+  "installs": {
+   "bins": [
+    "usr/local/bin/cpio"
+   ],
+   "files": 3,
+   "headers": 0,
+   "libs": []
+  },
+  "linked_by_dev_name": [],
+  "runtime_closure": [],
+  "runtime_deps": [],
+  "standalone_verified": {},
+  "undeclared": [],
+  "unresolved": [],
+  "version": "2.15"
+ },
  "cppzmq": {
   "build_closure": [
    "libsodium",
@@ -4601,6 +4762,34 @@
   "undeclared": [],
   "unresolved": [],
   "version": "10.5.3"
+ },
+ "diffutils": {
+  "build_closure": [],
+  "build_deps": [],
+  "buildsys": "autotools",
+  "built": {
+   "aarch64le": true,
+   "x86_64": true
+  },
+  "class": "standalone",
+  "installs": {
+   "bins": [
+    "usr/local/bin/cmp",
+    "usr/local/bin/diff",
+    "usr/local/bin/diff3",
+    "usr/local/bin/sdiff"
+   ],
+   "files": 9,
+   "headers": 0,
+   "libs": []
+  },
+  "linked_by_dev_name": [],
+  "runtime_closure": [],
+  "runtime_deps": [],
+  "standalone_verified": {},
+  "undeclared": [],
+  "unresolved": [],
+  "version": "3.12"
  },
  "dlt-daemon": {
   "build_closure": [
@@ -6773,6 +6962,34 @@
   "undeclared": [],
   "unresolved": [],
   "version": "5.48"
+ },
+ "findutils": {
+  "build_closure": [],
+  "build_deps": [],
+  "buildsys": "autotools",
+  "built": {
+   "aarch64le": true,
+   "x86_64": true
+  },
+  "class": "standalone",
+  "installs": {
+   "bins": [
+    "usr/local/bin/find",
+    "usr/local/bin/locate",
+    "usr/local/bin/updatedb",
+    "usr/local/bin/xargs"
+   ],
+   "files": 12,
+   "headers": 0,
+   "libs": []
+  },
+  "linked_by_dev_name": [],
+  "runtime_closure": [],
+  "runtime_deps": [],
+  "standalone_verified": {},
+  "undeclared": [],
+  "unresolved": [],
+  "version": "4.11.0"
  },
  "fio": {
   "build_closure": [
@@ -13212,6 +13429,44 @@
   "undeclared": [],
   "unresolved": [],
   "version": "0.22.4"
+ },
+ "gzip": {
+  "build_closure": [],
+  "build_deps": [],
+  "buildsys": "autotools",
+  "built": {
+   "aarch64le": true,
+   "x86_64": true
+  },
+  "class": "standalone",
+  "installs": {
+   "bins": [
+    "usr/local/bin/gunzip",
+    "usr/local/bin/gzexe",
+    "usr/local/bin/gzip",
+    "usr/local/bin/uncompress",
+    "usr/local/bin/zcat",
+    "usr/local/bin/zcmp",
+    "usr/local/bin/zdiff",
+    "usr/local/bin/zegrep",
+    "usr/local/bin/zfgrep",
+    "usr/local/bin/zforce",
+    "usr/local/bin/zgrep",
+    "usr/local/bin/zless",
+    "usr/local/bin/zmore",
+    "usr/local/bin/znew"
+   ],
+   "files": 26,
+   "headers": 0,
+   "libs": []
+  },
+  "linked_by_dev_name": [],
+  "runtime_closure": [],
+  "runtime_deps": [],
+  "standalone_verified": {},
+  "undeclared": [],
+  "unresolved": [],
+  "version": "1.15"
  },
  "hailort": {
   "build_closure": [],
@@ -45463,6 +45718,31 @@
   "unresolved": [],
   "version": "3.4.22"
  },
+ "sed": {
+  "build_closure": [],
+  "build_deps": [],
+  "buildsys": "autotools",
+  "built": {
+   "aarch64le": true,
+   "x86_64": true
+  },
+  "class": "standalone",
+  "installs": {
+   "bins": [
+    "usr/local/bin/sed"
+   ],
+   "files": 3,
+   "headers": 0,
+   "libs": []
+  },
+  "linked_by_dev_name": [],
+  "runtime_closure": [],
+  "runtime_deps": [],
+  "standalone_verified": {},
+  "undeclared": [],
+  "unresolved": [],
+  "version": "4.10"
+ },
  "sentencepiece": {
   "build_closure": [
    "abseil",
@@ -47397,6 +47677,31 @@
   "unresolved": [],
   "version": "4.20.10"
  },
+ "time": {
+  "build_closure": [],
+  "build_deps": [],
+  "buildsys": "autotools",
+  "built": {
+   "aarch64le": true,
+   "x86_64": true
+  },
+  "class": "standalone",
+  "installs": {
+   "bins": [
+    "usr/local/bin/time"
+   ],
+   "files": 2,
+   "headers": 0,
+   "libs": []
+  },
+  "linked_by_dev_name": [],
+  "runtime_closure": [],
+  "runtime_deps": [],
+  "standalone_verified": {},
+  "undeclared": [],
+  "unresolved": [],
+  "version": "1.10"
+ },
  "tinyxml": {
   "build_closure": [],
   "build_deps": [],
@@ -48216,6 +48521,35 @@
   "undeclared": [],
   "unresolved": [],
   "version": "2.12"
+ },
+ "unzip": {
+  "build_closure": [],
+  "build_deps": [],
+  "buildsys": "custom",
+  "built": {
+   "aarch64le": true,
+   "x86_64": true
+  },
+  "class": "standalone",
+  "installs": {
+   "bins": [
+    "usr/local/bin/funzip",
+    "usr/local/bin/unzip",
+    "usr/local/bin/unzipsfx",
+    "usr/local/bin/zipgrep",
+    "usr/local/bin/zipinfo"
+   ],
+   "files": 10,
+   "headers": 0,
+   "libs": []
+  },
+  "linked_by_dev_name": [],
+  "runtime_closure": [],
+  "runtime_deps": [],
+  "standalone_verified": {},
+  "undeclared": [],
+  "unresolved": [],
+  "version": "6.0"
  },
  "up-core-api": {
   "build_closure": [
@@ -49798,6 +50132,31 @@
   "undeclared": [],
   "unresolved": [],
   "version": "1.25.0"
+ },
+ "which": {
+  "build_closure": [],
+  "build_deps": [],
+  "buildsys": "autotools",
+  "built": {
+   "aarch64le": true,
+   "x86_64": true
+  },
+  "class": "standalone",
+  "installs": {
+   "bins": [
+    "usr/local/bin/which"
+   ],
+   "files": 3,
+   "headers": 0,
+   "libs": []
+  },
+  "linked_by_dev_name": [],
+  "runtime_closure": [],
+  "runtime_deps": [],
+  "standalone_verified": {},
+  "undeclared": [],
+  "unresolved": [],
+  "version": "2.26"
  },
  "whisper.cpp": {
   "build_closure": [],

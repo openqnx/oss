@@ -1,16 +1,16 @@
-# Getting started: install a package on QNX 8.0 and test it
+# Getting started: install a package on QNX 8.0 and try it
 
 Three steps, and a fourth to undo them, shown with two representative components:
 **zstd** (standalone: needs nothing else) and **curl** (dependent: needs six
 other packages). Every other package works the same way; its page on the
-[package site](https://openqnx.github.io/oss/) names its dependencies, its
-test and the recorded run to compare with.
+[package site](https://openqnx.github.io/oss/) names its dependencies and
+its files.
 
 | Step | What | Section |
 |---|---|---|
 | 1 | A QNX 8.0 target: a stock QEMU image from your SDP | [1](#1-prepare-a-target) |
 | 2 | Install: **A** with `apk`, or **B** by downloading the package archive | [2A](#2a-install-with-apk) / [2B](#2b-install-by-downloading-the-archive) |
-| 3 | Run the package's test, compare with the recorded log | [3](#3-test-it) |
+| 3 | Run the installed programs | [3](#3-try-it) |
 | 4 | Remove: **A** `apk del`, **B** `oss-get remove` or the file list saved at install | [4](#4-remove) |
 
 `host$` is your Linux machine, `qnx#` a root shell on the target.
@@ -110,7 +110,6 @@ signature:
 qnx# apk add zstd                                         # standalone
 qnx# apk add curl                                         # dependent: brotli c-ares nghttp2 openssl zlib zstd come along
 qnx# apk info -L curl                                     # what it installed
-qnx# apk del curl                                         # remove again (step 4)
 ```
 
 ## 2B. Install by downloading the archive
@@ -145,7 +144,7 @@ indexes, `oss-get install curl` installs the dependencies first.)
 Use one method per
 `/data/oss`: apk does not know about files unpacked by hand.
 
-## 3. Test it
+## 3. Try it
 
 Use the installed programs:
 
@@ -153,7 +152,7 @@ Use the installed programs:
 qnx# curl --version                                       # the ported curl: its TLS library and protocols
 qnx# SSL_CERT_FILE=/usr/local/ssl/cert.pem \
        curl -fsSL -o /dev/null -w '%{http_code}\n' https://github.com/   # 200
-qnx# apk info -L zstd                                     # the files of a package (2A)
+qnx# apk info -L zstd                                     # the files of a package
 ```
 
 ## 4. Remove
@@ -198,12 +197,12 @@ Packages without a saved list are skipped; for zstd alone:
 package (headers, pkg-config/CMake files, static libraries) is removed the
 same way, before the package it belongs to.
 
-## Which package, which test
+## Which package
 
 - [Package site](https://openqnx.github.io/oss/): every package with its
-  install and remove commands (apk, oss-get, by hand), dependencies, test and recorded log.
+  install and remove commands (apk, oss-get, by hand), dependencies and test result.
 - [docs/target-guide.md](docs/target-guide.md): all components by kind
-  (standalone first, then dependent), with their test packages.
+  (standalone first, then dependent).
 - To build a component yourself from upstream instead: `ports/<name>/README.md`.
 
 | Problem | Fix |

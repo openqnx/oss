@@ -44,7 +44,6 @@ GitHub allows 1000 files per release, so each kind is split by the first letter 
 |---|---|---|
 | apk repository | `apk-8.0.6-<ARCH>` | `apk-8.0.6-<ARCH>-m-z` |
 | `.tar.gz` + `INDEX` | `packages-8.0.6-<ARCH>` | `packages-8.0.6-<ARCH>-m-z` |
-| on-target tests (`qnx-test-<name>`) | `tests-8.0.6-<ARCH>` | `tests-8.0.6-<ARCH>-m-z` (with the runner `qnx-port-tests`) |
 
 Each component is a package `<name>` (programs, libraries, data) and usually `<name>-dev` (headers,
 pkg-config/CMake files, static libraries). Every version stays published. One `INDEX` line is

@@ -50,9 +50,7 @@
 #   APK_TESTS_REPO  the port tests' repositories (apk add qnx-test-<name>),
 #              separated by spaces like APK_REPO: .../test_suites/8.0 next to
 #              a .../dists/8.0 repository (what scripts/serve-dists serves);
-#              for the GitHub default the two releases tests-8.0.6-@ARCH@
-#              (qnx-test-<name> with <name> 0-9, a-l) and tests-8.0.6-@ARCH@-m-z
-#              (m-z, and the runner qnx-port-tests); none otherwise.
+#              none otherwise (the GitHub releases hold no port tests).
 #   APK_KEY    public key: a file on the target or a URL. Its file name must be
 #              the one the repository was signed with.
 #   OSS_REPO   where oss-get bootstraps apk-tools from (oss-get's default: the
@@ -101,7 +99,7 @@ REPO=$(echo "$APK_REPO" | sed "s/@ARCH@/$ARCH/g")
 FIRST=$(for r in $APK_REPO; do echo "$r"; break; done)
 if [ -z "$APK_TESTS_REPO" ]; then
   case "$FIRST" in
-    $GH/releases/download/apk-*) APK_TESTS_REPO="$GH/releases/download/tests-$OSS_SDP-@ARCH@/APKINDEX.tar.gz $GH/releases/download/tests-$OSS_SDP-@ARCH@-m-z/APKINDEX.tar.gz" ;;
+    $GH/releases/download/apk-*) APK_TESTS_REPO=none ;;
     *APKINDEX.tar.gz) APK_TESTS_REPO=none ;;
     */dists/8.[0-9]*) APK_TESTS_REPO=${APK_REPO%/}; _v=${APK_TESTS_REPO##*/}; APK_TESTS_REPO=${APK_TESTS_REPO%/dists/*}/test_suites/$_v ;;
     *) APK_TESTS_REPO=none ;;

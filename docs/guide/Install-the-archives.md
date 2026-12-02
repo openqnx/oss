@@ -72,12 +72,8 @@ qnx# glib-compile-schemas /usr/local/share/glib-2.0/schemas
 qnx# update-mime-database /usr/local/share/mime
 ```
 
-## 4. Run a package's test
-
-The tests are archives too, in `tests-8.0.6-<ARCH>` (`qnx-test-<name>`, 0-9/a-l) and
-`tests-8.0.6-<ARCH>-m-z` (m-z, and the runner `qnx-port-tests`). Install `qnx-port-tests` and
-`qnx-test-curl` with the five steps, using those releases' `INDEX`. Then:
+## 4. Try a package
 
 ```sh
-qnx# QNX_PORT_TESTS_VERBOSE=1 /usr/local/bin/qnx-port-tests/run-on-target.sh test_curl
+qnx# curl --version
 ```

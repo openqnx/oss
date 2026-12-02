@@ -85,8 +85,6 @@ qnx# for p in zlib zstd openssl ca-certificates apk-tools; do
 qnx# mkdir -p /data/oss/etc/apk/keys
 qnx# echo "$GH/apk-8.0.6-$A/APKINDEX.tar.gz"     >  /data/oss/etc/apk/repositories   # 0-9, a-l
 qnx# echo "$GH/apk-8.0.6-$A-m-z/APKINDEX.tar.gz" >> /data/oss/etc/apk/repositories   # m-z
-qnx# echo "$GH/tests-8.0.6-$A/APKINDEX.tar.gz"     >> /data/oss/etc/apk/repositories   # tests 0-9, a-l
-qnx# echo "$GH/tests-8.0.6-$A-m-z/APKINDEX.tar.gz" >> /data/oss/etc/apk/repositories   # tests m-z
 qnx# curl -fsSL -o /data/oss/etc/apk/keys/openqnx-oss-20261029.rsa.pub \
        https://raw.githubusercontent.com/openqnx/oss/main/keys/openqnx-oss-20261029.rsa.pub
 qnx# LD_LIBRARY_PATH=root/usr/local/lib:$LD_LIBRARY_PATH \
@@ -96,25 +94,23 @@ qnx# alias apk='apk --root /data/oss --force-no-chroot'; export SSL_CERT_FILE=/u
 ```
 
 (`target/apk-setup` in this repository does the same in one command.) apk
-reads the four repositories as one: a package in one may depend on packages
-in another. The port tests are split the same way, by the name after
-`qnx-test-` (`qnx-test-curl` in `tests-8.0.6-$A`, `qnx-test-zstd` and the runner
-`qnx-port-tests` in `tests-8.0.6-$A-m-z`).
+reads the two repositories as one: a package in one may depend on packages
+in the other.
 
-A target set up before December 2026 reads releases named `apk-8.0-$A`,
-`tests-8.0-$A` (or `packages-8.0-$A` for oss-get), which no longer exist: run
-`target/apk-setup` again (it rewrites `/data/oss/etc/apk/repositories`), and
+A target set up before 3 December 2026 reads releases named `apk-8.0-$A`
+(or `packages-8.0-$A` for oss-get) or the `tests-*` releases, which no
+longer exist: run `target/apk-setup` again (it rewrites `/data/oss/etc/apk/repositories`), and
 take an `OSS_REPO` line that names the old releases out of
 `/data/oss/etc/oss-get.conf`.
 
-Then install the samples. apk fetches the dependencies, checks every
-signature, and installs the test packages from the tests repository:
+Then install the samples. apk fetches the dependencies and checks every
+signature:
 
 ```sh
-qnx# apk add zstd qnx-test-zstd qnx-port-tests            # standalone
-qnx# apk add curl qnx-test-curl                           # dependent: brotli c-ares nghttp2 openssl zlib zstd come along
+qnx# apk add zstd                                         # standalone
+qnx# apk add curl                                         # dependent: brotli c-ares nghttp2 openssl zlib zstd come along
 qnx# apk info -L curl                                     # what it installed
-qnx# apk del curl qnx-test-curl                           # remove again (step 4)
+qnx# apk del curl                                         # remove again (step 4)
 ```
 
 ## 2B. Install by downloading the archive
@@ -146,45 +142,19 @@ qnx# curl --version                                       # the ported curl
 
 (`target/oss-get` does this for you, file lists included: `oss-get update` merges both
 indexes, `oss-get install curl` installs the dependencies first.)
-The tests come the same way from the `tests-8.0.6-$A` (0-9, a-l) and `tests-8.0.6-$A-m-z`
-(m-z) releases, each with its own `INDEX`, split by the name after `qnx-test-`:
-`qnx-test-curl` from `tests-8.0.6-$A`, `qnx-port-tests` (the runner, sorted as
-`port-tests`) from `tests-8.0.6-$A-m-z`. Use one method per
+Use one method per
 `/data/oss`: apk does not know about files unpacked by hand.
 
 ## 3. Test it
 
-Each component's test is a program that uses it and checks known answers.
-Run it through the runner, exactly as the recorded results were made:
+Use the installed programs:
 
 ```sh
-qnx# QNX_PORT_TESTS_VERBOSE=1 /usr/local/bin/qnx-port-tests/run-on-target.sh test_zstd
-     == zstd ==
-       ok   version >= 1.5
-       ok   allocate work buffers
-       ok   compress succeeds
-       ok   output is smaller than input
-       ok   decompressed size matches
-       ok   round trip is byte-identical
-     PASS zstd
-PASS test_zstd
---------------------------------------------
-passed: 1   failed: 0
+qnx# curl --version                                       # the ported curl: its TLS library and protocols
+qnx# SSL_CERT_FILE=/usr/local/ssl/cert.pem \
+       curl -fsSL -o /dev/null -w '%{http_code}\n' https://github.com/   # 200
+qnx# apk info -L zstd                                     # the files of a package (2A)
 ```
-
-```sh
-qnx# QNX_PORT_TESTS_VERBOSE=1 /usr/local/bin/qnx-port-tests/run-on-target.sh test_curl
-```
-
-checks TLS support, URL parsing and a real HTTP transfer over the loopback.
-
-Compare with the recorded run, which is in
-`tests/logs/<arch>/<name>-<version>.log` (`<arch>`: `x86_64` or `aarch64le`)
-and on the package's page of the site, e.g.
-[zstd](tests/logs/x86_64/zstd-1.5.6-r0.log) and
-[curl](tests/logs/x86_64/curl-8.11.1-r0.log). These must match: every `ok`
-check name, `PASS`, `passed: 1 failed: 0`. These may differ: times,
-addresses and package counts in `info` lines and apk's output.
 
 ## 4. Remove
 
@@ -196,8 +166,8 @@ package, with its exact file and SHA-256.
 you added yourself, like `zstd` above, stays until you `apk del` it):
 
 ```sh
-qnx# apk del curl qnx-test-curl                           # brotli c-ares nghttp2 openssl zlib go with it
-qnx# apk del zstd qnx-test-zstd qnx-port-tests
+qnx# apk del curl                                         # brotli c-ares nghttp2 openssl zlib go with it
+qnx# apk del zstd
 ```
 
 **B-1. oss-get** deletes the files it listed when it installed the package.
@@ -215,7 +185,7 @@ qnx# oss-get installed                                    # what is left
 still needs:
 
 ```sh
-qnx# cd /data/oss && for p in qnx-test-curl qnx-test-zstd qnx-port-tests \
+qnx# cd /data/oss && for p in \
                                  curl brotli c-ares nghttp2 openssl zlib zstd; do
        [ -f var/lib/manual/$p.list ] || continue
        while read -r f; do rm -f "$f"; done < var/lib/manual/$p.list
@@ -224,7 +194,7 @@ qnx# cd /data/oss && for p in qnx-test-curl qnx-test-zstd qnx-port-tests \
 ```
 
 Packages without a saved list are skipped; for zstd alone:
-`for p in qnx-test-zstd qnx-port-tests zstd`. Empty directories stay. A `-dev`
+`for p in zstd`. Empty directories stay. A `-dev`
 package (headers, pkg-config/CMake files, static libraries) is removed the
 same way, before the package it belongs to.
 

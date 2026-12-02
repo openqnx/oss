@@ -32,8 +32,6 @@ Every line must say `ok`.
 qnx# mkdir -p /data/oss/etc/apk/keys
 qnx# echo "$GH_RELEASES/apk-8.0.6-$ARCH/APKINDEX.tar.gz"       >  /data/oss/etc/apk/repositories
 qnx# echo "$GH_RELEASES/apk-8.0.6-$ARCH-m-z/APKINDEX.tar.gz"   >> /data/oss/etc/apk/repositories
-qnx# echo "$GH_RELEASES/tests-8.0.6-$ARCH/APKINDEX.tar.gz"     >> /data/oss/etc/apk/repositories
-qnx# echo "$GH_RELEASES/tests-8.0.6-$ARCH-m-z/APKINDEX.tar.gz" >> /data/oss/etc/apk/repositories
 qnx# curl -fsSL -o /data/oss/etc/apk/keys/openqnx-oss-20261029.rsa.pub \
        https://raw.githubusercontent.com/openqnx/oss/main/keys/openqnx-oss-20261029.rsa.pub
 qnx# BOOT_APK=/data/boot/root/usr/local
@@ -84,15 +82,13 @@ qnx# apk info | wc -l
 
 If it is interrupted, run the same `apk add` again. Remove everything: `apk del $(cat all-names.txt)`.
 
-## 6. Run a package's test
+## 6. Try a package
 
 ```sh
-qnx# apk add qnx-test-curl qnx-port-tests
-qnx# QNX_PORT_TESTS_VERBOSE=1 /usr/local/bin/qnx-port-tests/run-on-target.sh test_curl
+qnx# curl --version
+qnx# SSL_CERT_FILE=/usr/local/ssl/cert.pem \
+       curl -fsSL -o /dev/null -w '%{http_code}\n' https://github.com/      # 200
 ```
-
-Every check says `ok`, and the run ends with `PASS test_curl` and `passed: 1   failed: 0`. The package
-site shows the same test's recorded log for comparison.
 
 ## 7. Graphical programs (image with `--graphics=yes`)
 

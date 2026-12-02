@@ -1,0 +1,199 @@
+Write the data file through a writable mapping on QNX: write() does not show in an existing mapping.
+
+LMDB reads through a read-only MAP_SHARED mapping of the data file and, by
+default, writes with pwrite()/writev(), relying on one page cache behind
+both. On QNX a write() to a file does not appear in a mapping of it that
+already exists: after the first commit a read transaction found none of the
+keys, and later operations crashed on the stale pages. Mappings of one file
+do share their pages, within a process and between processes.
+
+So, without MDB_WRITEMAP, keep a second, writable mapping of the data file
+and store pages and meta pages through it (mdb_qnx_pwrite), msync() it where
+upstream syncs the descriptor. The read-only mapping, and with it the
+protection against stray writes and nested transactions, stay as upstream
+has them. Unless MDB_FIXEDMAP is set, the meta pages of a new environment
+are written before anything is mapped, with pwrite() as before.
+
+Upstream-Status: QNX-specific
+
+--- a/libraries/liblmdb/mdb.c
++++ b/libraries/liblmdb/mdb.c
+@@ -1312,6 +1312,10 @@
+ 	HANDLE		me_fd;		/**< The main data file */
+ 	HANDLE		me_lfd;		/**< The lock file */
+ 	HANDLE		me_mfd;		/**< For writing and syncing the meta pages */
++#ifdef __QNXNTO__
++	char		*me_qwmap;	/**< QNX: writable view of the data file, see mdb_qnx_pwrite() */
++	size_t		me_qwmapsize;	/**< QNX: size of me_qwmap */
++#endif
+ 	/** Failed to update the meta page. Probably an I/O error. */
+ #define	MDB_FATAL_ERROR	0x80000000U
+ 	/** Some fields are initialized. */
+@@ -2595,6 +2599,11 @@
+ 				rc = ErrCode();
+ #endif
+ 		} else {
++#ifdef __QNXNTO__
++			if (env->me_qwmap && msync(env->me_qwmap, env->me_qwmapsize, MS_SYNC))
++				rc = ErrCode();
++			else
++#endif
+ #ifdef BROKEN_FDATASYNC
+ 			if (env->me_flags & MDB_FSYNCONLY) {
+ 				if (fsync(env->me_fd))
+@@ -3376,6 +3385,51 @@
+ 	return rc;
+ }
+ 
++#ifdef __QNXNTO__
++/** QNX: write to the data file.
++ * A write() to a file does not show in a MAP_SHARED mapping of it that
++ * already exists (there is no page cache shared by the two), so what
++ * pwrite() stored would never be seen through the read-only #me_map.
++ * Mappings of one file do share their pages, in one process and between
++ * processes. So write through a second, writable view of the file.
++ * Before the file is mapped (the meta pages of a new environment) and in
++ * #MDB_WRITEMAP mode there is no such view: use pwrite().
++ * @param[in] sync nonzero to write the range to disk before returning.
++ */
++static ssize_t
++mdb_qnx_pwrite(MDB_env *env, HANDLE fd, const void *buf, size_t len, off_t off, int sync)
++{
++	if (!env->me_qwmap)
++		return pwrite(fd, buf, len, off);
++	if (off < 0 || (size_t)off > env->me_qwmapsize || len > env->me_qwmapsize - (size_t)off) {
++		errno = ENOSPC;
++		return -1;
++	}
++	memcpy(env->me_qwmap + off, buf, len);
++	if (sync) {
++		size_t r = (size_t)off & (env->me_os_psize - 1);
++		if (msync(env->me_qwmap + off - r, len + r, MS_SYNC))
++			return -1;
++	}
++	return (ssize_t)len;
++}
++
++static ssize_t
++mdb_qnx_pwritev(MDB_env *env, const struct iovec *iov, int n, off_t off)
++{
++	ssize_t total = 0;
++	int i;
++	for (i = 0; i < n; i++) {
++		ssize_t w = mdb_qnx_pwrite(env, env->me_fd, iov[i].iov_base, iov[i].iov_len, off, 0);
++		if (w < 0)
++			return -1;
++		off += w;
++		total += w;
++	}
++	return total;
++}
++#endif
++
+ /** Flush (some) dirty pages to the map, after clearing their dirty flag.
+  * @param[in] txn the transaction that's being committed
+  * @param[in] keep number of initial pages in dirty_list to keep dirty.
+@@ -3467,6 +3521,12 @@
+ 		if (pos!=next_pos || n==MDB_COMMIT_PAGES || wsize+size>MAX_WRITE) {
+ 			if (n) {
+ retry_write:
++#ifdef __QNXNTO__
++				if (env->me_qwmap) {
++					wres = mdb_qnx_pwritev(env, iov, n, wpos);
++					goto bad_write;
++				}
++#endif
+ 				/* Write previous page(s) */
+ 				if (n == 1) {
+ 					while (wsize > MAX_WRITE) {
+@@ -3881,6 +3941,9 @@
+ 	rc = WriteFile(fd, ptr, size, &len, &ov);	} while(0)
+ #else
+ 	int len;
++#ifdef __QNXNTO__
++#define pwrite(fd, ptr, size, pos)	mdb_qnx_pwrite(env, fd, ptr, size, pos, 0)
++#endif
+ #define DO_PWRITE(rc, fd, ptr, size, len, pos)	do { \
+ 	len = pwrite(fd, ptr, size, pos);	\
+ 	if (len == -1 && ErrCode() == EINTR) continue; \
+@@ -3911,6 +3974,9 @@
+ 		rc = MDB_SUCCESS;
+ 	else
+ 		rc = ENOSPC;
++#ifdef __QNXNTO__
++#undef pwrite
++#endif
+ 	free(p);
+ 	return rc;
+ }
+@@ -4009,8 +4075,13 @@
+ 	}
+ #else
+ retry_write:
++#ifdef __QNXNTO__
++	/* me_mfd is the descriptor that syncs: ask for the same of the view */
++	rc = mdb_qnx_pwrite(env, mfd, ptr, len, off, mfd == env->me_mfd);
++#else
+ 	rc = pwrite(mfd, ptr, len, off);
+ #endif
++#endif
+ 	if (rc != len) {
+ 		rc = rc < 0 ? ErrCode() : EIO;
+ #ifndef _WIN32
+@@ -4029,7 +4100,11 @@
+ 		ov.Offset = off;
+ 		WriteFile(env->me_fd, ptr, len, NULL, &ov);
+ #else
++#ifdef __QNXNTO__
++		r2 = mdb_qnx_pwrite(env, env->me_fd, ptr, len, off, 0);
++#else
+ 		r2 = pwrite(env->me_fd, ptr, len, off);
++#endif
+ 		(void)r2;	/* Silence warnings. We don't care about pwrite's return value */
+ #endif
+ fail:
+@@ -4182,6 +4257,18 @@
+ 		env->me_map = NULL;
+ 		return ErrCode();
+ 	}
++#ifdef __QNXNTO__
++	/* The view that mdb_qnx_pwrite() writes through. */
++	if (!(flags & (MDB_WRITEMAP|MDB_RDONLY))) {
++		env->me_qwmap = mmap(NULL, env->me_mapsize, PROT_READ|PROT_WRITE,
++			MAP_SHARED, env->me_fd, 0);
++		if (env->me_qwmap == MAP_FAILED) {
++			env->me_qwmap = NULL;
++			return ErrCode();
++		}
++		env->me_qwmapsize = env->me_mapsize;
++	}
++#endif
+ 
+ 	if (flags & MDB_NORDAHEAD) {
+ 		/* Turn off readahead. It's harmful when the DB is larger than RAM. */
+@@ -4232,6 +4319,12 @@
+ 				size = minsize;
+ 		}
+ 		munmap(env->me_map, env->me_mapsize);
++#ifdef __QNXNTO__
++		if (env->me_qwmap) {
++			munmap(env->me_qwmap, env->me_qwmapsize);
++			env->me_qwmap = NULL;
++		}
++#endif
+ 		env->me_mapsize = size;
+ 		old = (env->me_flags & MDB_FIXEDMAP) ? env->me_map : NULL;
+ 		rc = mdb_env_map(env, old);
+@@ -5253,6 +5346,12 @@
+ 	if (env->me_map) {
+ 		munmap(env->me_map, env->me_mapsize);
+ 	}
++#ifdef __QNXNTO__
++	if (env->me_qwmap) {
++		munmap(env->me_qwmap, env->me_qwmapsize);
++		env->me_qwmap = NULL;
++	}
++#endif
+ 	if (env->me_mfd != INVALID_HANDLE_VALUE)
+ 		(void) close(env->me_mfd);
+ 	if (env->me_fd != INVALID_HANDLE_VALUE)

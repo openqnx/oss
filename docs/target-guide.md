@@ -125,11 +125,11 @@ unpack it under `/data/oss`, or `test_suites/8.0/<arch>/bin/test_<test>`).
 ## Standalone and dependent
 
 
-**324 standalone** components build with the QNX SDP alone and run on a vanilla image with nothing else: `apk add <name>` installs one package. **676 dependent** components need others: apk installs those first by itself (the *needs at run time* column); to build one yourself, build its *build* dependencies first (`ports/<name>/README.md` lists them in order).
+**325 standalone** components build with the QNX SDP alone and run on a vanilla image with nothing else: `apk add <name>` installs one package. **676 dependent** components need others: apk installs those first by itself (the *needs at run time* column); to build one yourself, build its *build* dependencies first (`ports/<name>/README.md` lists them in order).
 
 Verified: `x86✅` / `a64✅` passed on x86_64 / aarch64 (QEMU) with the version in `dists/`, `ᵛ` on a vanilla image installed with apk; details per component in its README's *How it was verified*.
 
-### Standalone (324)
+### Standalone (325)
 
 | Component | What it is | Version | Install | Test package | Verified |
 |---|---|---|---|---|---|
@@ -310,6 +310,7 @@ Verified: `x86✅` / `a64✅` passed on x86_64 / aarch64 (QEMU) with the version
 | [`libyaml`](../ports/libyaml/) | C library for parsing and emitting YAML | 0.2.7 | `apk add libyaml` | `qnx-test-libyaml` | x86✅ᵛ a64✅ᵛ |
 | [`linux-headers-input-codes`](../ports/linux-headers-input-codes/) | Linux input event codes header (input-event-codes.h), header only | 6.12 | `apk add linux-headers-input-codes` | `qnx-test-linux-headers-input-codes` | x86✅ᵛ a64✅ᵛ |
 | [`lmbench`](../ports/lmbench/) | Suite of micro-benchmarks for operating system and hardware performance | 3.0-git-20260929 | `apk add lmbench` | `qnx-test-lmbench` | – |
+| [`lmdb`](../ports/lmdb/) | Lightning Memory-Mapped Database: embedded transactional key-value store | 0.9.36 | `apk add lmdb` | `qnx-test-lmdb` | x86✅ᵛ a64✅ᵛ |
 | [`log4cpp`](../ports/log4cpp/) | C++ logging library modelled on log4j | 1.1.6 | `apk add log4cpp` | `qnx-test-log4cpp` | x86✅ᵛ a64✅ᵛ |
 | [`lua`](../ports/lua/) | Lua 5.4 scripting language interpreter and library | 5.4.7 | `apk add lua` | `qnx-test-lua` | x86✅ᵛ a64✅ᵛ |
 | [`lua5.1`](../ports/lua5.1/) | Lua 5.1 scripting language interpreter and library | 5.1.5 | `apk add lua5.1` | `qnx-test-lua5-1` | x86✅ᵛ a64✅ᵛ |

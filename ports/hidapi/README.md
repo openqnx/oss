@@ -16,7 +16,40 @@
 
 ## Install and remove on a target
 
-Not published as a package yet: build it as below, then `scripts/qnxpkg` makes `hidapi` and `hidapi-dev`, which install and remove like every other package ([INSTALL.md](../../INSTALL.md), [docs/packages.md](../../docs/packages.md)).
+No build needed: prebuilt packages for `x86_64` and `aarch64`, installed under `/data/oss` (with `/usr/local` linked to `/data/oss/usr/local`; [INSTALL.md](../../INSTALL.md) step 1 prepares a target). Packages: `hidapi` (programs, shared libraries, run-time data) and `hidapi-dev` (headers, pkg-config/CMake files, static libraries; needs `hidapi`).
+
+Each package's page gives the exact file, URL, SHA-256 and dependencies per architecture: [`hidapi`](https://openqnx.github.io/oss/package/x86_64/hidapi.html) ([aarch64](https://openqnx.github.io/oss/package/aarch64/hidapi.html)) · [`hidapi-dev`](https://openqnx.github.io/oss/package/x86_64/hidapi-dev.html) ([aarch64](https://openqnx.github.io/oss/package/aarch64/hidapi-dev.html)).
+
+| Method | Install | Remove |
+|---|---|---|
+| **A.** [apk](../../INSTALL.md#2a-install-with-apk) | `apk add hidapi` (dependencies come along); one version: `apk add hidapi=<version>` | `apk del hidapi` (also removes dependencies nothing else needs) |
+| **B-1.** [oss-get](../../target/oss-get) | `oss-get update && oss-get install hidapi` (dependencies first) | `oss-get remove hidapi` (its files only: the dependencies stay) |
+| **B-2.** by hand | download, check, save the file list, unpack (below) | delete the listed files (below) |
+
+`hidapi-dev` the same way, by its own name (`apk add hidapi-dev`, `oss-get install hidapi-dev`, by hand with its own file and list `hidapi-dev.list`); remove it before `hidapi`, which it needs.
+
+```sh
+# on the QNX target, as root
+apk add hidapi hidapi-dev
+apk add qnx-test-hidapi && /usr/local/bin/qnx-port-tests/test_hidapi    # its on-target test, from tests-8.0-<arch>
+apk del hidapi hidapi-dev qnx-test-hidapi
+```
+
+By hand (B-2), from the release `packages-8.0-<arch>`; take `<file>` and `<sha256>` from the package's page (or its release's `INDEX`: `name|version|depends|file|sha256|...`), and install its dependencies first, the same way:
+
+```sh
+GH=https://github.com/openqnx/oss/releases/download
+mkdir -p /data/oss/dl /data/oss/var/lib/manual && cd /data/oss/dl
+curl -fsSLO $GH/packages-8.0-<arch>/<file>
+[ "$(openssl dgst -sha256 <file> | sed 's/.*= *//')" = <sha256> ] && echo OK || echo BAD
+gzip -dc <file> | tar -tf - | grep -v '/$' > /data/oss/var/lib/manual/hidapi.list
+gzip -dc <file> | (cd /data/oss && tar -xf -) && rm <file>
+# remove: exactly the files it installed
+cd /data/oss && while read -r f; do rm -f "$f"; done < var/lib/manual/hidapi.list
+rm var/lib/manual/hidapi.list
+```
+
+With B-1 and B-2 the dependencies stay installed after a remove: remove them too only if no other installed package needs them (`oss-get remove` refuses one that is still needed). Use one method per `/data/oss`: apk and oss-get do not know about files unpacked by hand. Then `. /data/oss/etc/oss-env.sh` (apk) or `eval $(oss-get env)` sets `PATH` and `LD_LIBRARY_PATH`; [docs/packages.md](../../docs/packages.md) has the details, and your own build can be served from `dists/` ([`scripts/serve-dists`](../../scripts/serve-dists)).
 
 ## Build it from upstream
 

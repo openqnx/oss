@@ -17,9 +17,9 @@
 
 ## Install and remove on a target
 
-No build needed: prebuilt packages for `x86_64` and `aarch64`, installed under `/data/oss` (with `/usr/local` linked to `/data/oss/usr/local`; [INSTALL.md](../../INSTALL.md) step 1 prepares a target). Package: `rsync`.
+No build needed: prebuilt packages for `x86_64` and `aarch64`, installed under `/data/oss` (with `/usr/local` linked to `/data/oss/usr/local`; [INSTALL.md](../../INSTALL.md) step 1 prepares a target). Packages: `rsync` (programs, shared libraries, run-time data) and `rsync-dev` (headers, pkg-config/CMake files, static libraries; needs `rsync`).
 
-Each package's page gives the exact file, URL, SHA-256 and dependencies per architecture: [`rsync`](https://openqnx.github.io/oss/package/x86_64/rsync.html) ([aarch64](https://openqnx.github.io/oss/package/aarch64/rsync.html)).
+Each package's page gives the exact file, URL, SHA-256 and dependencies per architecture: [`rsync`](https://openqnx.github.io/oss/package/x86_64/rsync.html) ([aarch64](https://openqnx.github.io/oss/package/aarch64/rsync.html)) · [`rsync-dev`](https://openqnx.github.io/oss/package/x86_64/rsync-dev.html) ([aarch64](https://openqnx.github.io/oss/package/aarch64/rsync-dev.html)).
 
 | Method | Install | Remove |
 |---|---|---|
@@ -27,10 +27,13 @@ Each package's page gives the exact file, URL, SHA-256 and dependencies per arch
 | **B-1.** [oss-get](../../target/oss-get) | `oss-get update && oss-get install rsync` (dependencies first) | `oss-get remove rsync` (its files only: the dependencies stay) |
 | **B-2.** by hand | download, check, save the file list, unpack (below) | delete the listed files (below) |
 
+`rsync-dev` the same way, by its own name (`apk add rsync-dev`, `oss-get install rsync-dev`, by hand with its own file and list `rsync-dev.list`); remove it before `rsync`, which it needs.
+
 ```sh
 # on the QNX target, as root
+apk add rsync rsync-dev
 apk add qnx-test-rsync && /usr/local/bin/qnx-port-tests/test_rsync    # its on-target test, from tests-8.0-<arch>-m-z
-apk del rsync qnx-test-rsync
+apk del rsync rsync-dev qnx-test-rsync
 ```
 
 By hand (B-2), from the release `packages-8.0-<arch>-m-z`; take `<file>` and `<sha256>` from the package's page (or its release's `INDEX`: `name|version|depends|file|sha256|...`), and install its dependencies first, the same way:

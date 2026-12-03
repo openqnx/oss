@@ -26574,6 +26574,7 @@
    "ncurses",
    "nettle",
    "openssl",
+   "oss-network-plugin",
    "pango",
    "pcre2",
    "pixman",
@@ -26588,6 +26589,7 @@
    "wayland-protocols",
    "wlroots",
    "xcb-proto",
+   "xfce4-alsa-plugin",
    "xfce4-appfinder",
    "xfce4-panel",
    "xfce4-session",
@@ -26613,7 +26615,9 @@
    "adwaita-icon-theme",
    "hicolor-icon-theme",
    "lxde-icon-theme",
-   "font-dejavu"
+   "font-dejavu",
+   "oss-network-plugin",
+   "xfce4-alsa-plugin"
   ],
   "buildsys": "custom",
   "built": {

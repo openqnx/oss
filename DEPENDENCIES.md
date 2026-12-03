@@ -409,7 +409,7 @@ Machine-readable: [`ports/dependencies.json`](ports/dependencies.json).
 | [`opencl-icd-loader`](ports/opencl-icd-loader/) | 2026.05.29 | opencl-headers | 1 |
 | [`openjpeg`](ports/openjpeg/) | 2.5.4 | zlib libpng libtiff lcms2 | 13 |
 | [`orocos-kdl`](ports/orocos-kdl/) | 1.5.4 | eigen | 1 |
-| [`oss-desktop`](ports/oss-desktop/) | 1.1 | labwc swaybg xfce4-panel xfce4-session xfce4-settings xfce4-terminal thunar xfce4-appfinder dbus adwaita-icon-theme hicolor-icon-theme lxde-icon-theme font-dejavu | 96 |
+| [`oss-desktop`](ports/oss-desktop/) | 1.1 | labwc swaybg xfce4-panel xfce4-session xfce4-settings xfce4-terminal thunar xfce4-appfinder dbus adwaita-icon-theme hicolor-icon-theme lxde-icon-theme font-dejavu oss-network-plugin xfce4-alsa-plugin | 98 |
 | [`pcre2`](ports/pcre2/) | 10.49 | zlib bzip2 | 2 |
 | [`perl-b-cow`](ports/perl-b-cow/) | 0.007 | perl | 2 |
 | [`perl-class-inspector`](ports/perl-class-inspector/) | 1.37_01 | perl | 2 |

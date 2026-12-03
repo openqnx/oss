@@ -10,9 +10,12 @@
 # This component is only the session: a start script, oss-desktop, labwc's
 # configuration and the Xfce defaults (files/); the programs are the
 # components below. An image that boots into it: scripts/make-ported-image --desktop.
+# The panel of the session (share/oss-desktop/xdg/xfce4/panel/default.xml) has
+# the network and the volume plugin: without their packages xfce4-panel opens a
+# "Plugin ... could not be loaded" dialog at every start.
 VERSION=1.1
-DEPS="labwc swaybg xfce4-panel xfce4-session xfce4-settings xfce4-terminal thunar xfce4-appfinder dbus adwaita-icon-theme hicolor-icon-theme lxde-icon-theme font-dejavu"
-RUNTIME_DEPS="labwc swaybg xfce4-panel xfce4-session xfce4-settings xfce4-terminal thunar xfce4-appfinder dbus adwaita-icon-theme hicolor-icon-theme lxde-icon-theme font-dejavu"
+DEPS="labwc swaybg xfce4-panel xfce4-session xfce4-settings xfce4-terminal thunar xfce4-appfinder dbus adwaita-icon-theme hicolor-icon-theme lxde-icon-theme font-dejavu oss-network-plugin xfce4-alsa-plugin"
+RUNTIME_DEPS="labwc swaybg xfce4-panel xfce4-session xfce4-settings xfce4-terminal thunar xfce4-appfinder dbus adwaita-icon-theme hicolor-icon-theme lxde-icon-theme font-dejavu oss-network-plugin xfce4-alsa-plugin"
 BUILDSYS=custom
 do_fetch() { mkdir -p "$SRCROOT" && cp -a "$RECIPE_DIR/oss-desktop/files/." "$SRCROOT/"; }
 do_build() { :; }

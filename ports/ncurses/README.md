@@ -9,7 +9,7 @@
 | Upstream | https://ftp.gnu.org/gnu/ncurses/ncurses-6.6.tar.gz |
 | SHA-256 | `355b4cbbed880b0381a04c46617b7656e362585d52e9cf84a67e2009b749ff11` |
 | Build system | GNU Autotools |
-| QNX patches | 1 |
+| QNX patches | 2 |
 | Build dependencies | none |
 | Run-time dependencies | none (QNX SDP only) |
 | Targets | QNX SDP 8.0 — `aarch64le`, `x86_64` |
@@ -82,10 +82,11 @@ tar xf dist/$(basename $URL) -C src/ncurses --strip-components=1
 
 ### 3. Apply the QNX patches
 
-1 patch(es), each a separate file in [`patches/`](patches/), applied in order:
+2 patch(es), each a separate file in [`patches/`](patches/), applied in order:
 
 ```bash
 patch -p1 -d src/ncurses < ports/ncurses/patches/0001-qnx-shared-library-soname.patch
+patch -p1 -d src/ncurses < ports/ncurses/patches/0002-qnx-c++-binding-includes-string-h.patch
 ```
 
 **[`0001-qnx-shared-library-soname.patch`](patches/0001-qnx-shared-library-soname.patch)** — Give QNX shared libraries an soname.
@@ -101,6 +102,17 @@ patch -p1 -d src/ncurses < ports/ncurses/patches/0001-qnx-shared-library-soname.
 > configure keeps it.
 
 Touches: `configure`, `aclocal.m4` · Upstream status: Pending
+
+**[`0002-qnx-c++-binding-includes-string-h.patch`](patches/0002-qnx-c++-binding-includes-string-h.patch)** — Include <stdlib.h> and <string.h> in the C++ binding on QNX too.
+
+> The C++ sources call ::strlen and ::strcpy, but skip the two headers when
+> _QNX_SOURCE (internal.h) or __EXT_QNX (cursesf.h) is defined. With QNX 8 that
+> only works where some other header happens to pull <string.h> in: g++ with
+> libstdc++ does, clang++ with libc++ does not ("no member named 'strlen' in
+> the global namespace"), so the binding did not build with clang on the
+> target. Both are ISO C headers that QNX 8 has.
+
+Touches: `c++/cursesf.h`, `c++/internal.h`
 
 ### 4. Configure, build and install into the staging tree
 
@@ -245,14 +257,14 @@ Results recorded in [`tests/results/`](../../tests/results/) (`scripts/record-re
 | aarch64le | QEMU aarch64le, vanilla mkqnximage image | apk:local-dists | ncurses 6.5-r2 | ✅ PASS | 2026-11-01 | [log](../../tests/logs/aarch64le/ncurses-6.5-r2.log) |
 | aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | ncurses 6.5-r0 | ✅ PASS | 2026-11-21 | [log](../../tests/logs/8.0.6/aarch64le/ncurses-6.5-r0.log) |
 | aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | ncurses 6.6-r0 | ✅ PASS | 2026-11-24 | [log](../../tests/logs/8.0.6/aarch64le/ncurses-6.6-r0.log) |
-| aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | ncurses 6.6-r1 | ✅ PASS | 2026-11-27 | [log](../../tests/logs/8.0.6/aarch64le/ncurses-6.6-r1.log) |
+| aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | ncurses 6.6-r1 | ✅ PASS | 2026-12-03 | [log](../../tests/logs/8.0.6/aarch64le/ncurses-6.6-r1.log) |
 | x86_64 | QEMU x86_64 (mkqnximage image + SDP runtime libraries) | bundle | – | ✅ PASS | 2026-10-30 | – |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image | apk:local-dists | ncurses 6.5-r0 | ✅ PASS | 2026-10-30 | – |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image | apk:local-dists | ncurses 6.5-r1 | ✅ PASS | 2026-10-31 | [log](../../tests/logs/x86_64/ncurses-6.5-r1.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image | apk:local-dists | ncurses 6.5-r2 | ✅ PASS | 2026-11-01 | [log](../../tests/logs/x86_64/ncurses-6.5-r2.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | ncurses 6.5-r0 | ✅ PASS | 2026-11-21 | [log](../../tests/logs/8.0.6/x86_64/ncurses-6.5-r0.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | ncurses 6.6-r0 | ✅ PASS | 2026-11-24 | [log](../../tests/logs/8.0.6/x86_64/ncurses-6.6-r0.log) |
-| x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | ncurses 6.6-r1 | ✅ PASS | 2026-11-27 | [log](../../tests/logs/8.0.6/x86_64/ncurses-6.6-r1.log) |
+| x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | ncurses 6.6-r1 | ✅ PASS | 2026-12-03 | [log](../../tests/logs/8.0.6/x86_64/ncurses-6.6-r1.log) |
 
 The targets are stock QNX SDP 8.0 QEMU images; [docs/qemu-test-vms.md](../../docs/qemu-test-vms.md) shows how to build the same ones and run the same commands yourself.
 

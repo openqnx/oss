@@ -1,0 +1,34 @@
+Include <stdlib.h> and <string.h> in the C++ binding on QNX too.
+
+The C++ sources call ::strlen and ::strcpy, but skip the two headers when
+_QNX_SOURCE (internal.h) or __EXT_QNX (cursesf.h) is defined. With QNX 8 that
+only works where some other header happens to pull <string.h> in: g++ with
+libstdc++ does, clang++ with libc++ does not ("no member named 'strlen' in
+the global namespace"), so the binding did not build with clang on the
+target. Both are ISO C headers that QNX 8 has.
+
+--- a/c++/cursesf.h
++++ b/c++/cursesf.h
+@@ -40,9 +40,7 @@
+ 
+ #include <cursesp.h>
+ 
+-#ifndef __EXT_QNX
+ #include <string.h>
+-#endif
+ 
+ extern "C" {
+ #  include <form.h>
+--- a/c++/internal.h
++++ b/c++/internal.h
+@@ -54,10 +54,8 @@
+ #undef KEY_EVENT
+ #endif
+ 
+-#ifndef _QNX_SOURCE
+ #include <stdlib.h>
+ #include <string.h>
+-#endif
+ 
+ #ifndef CTRL
+ #define CTRL(x) ((x) & 0x1f)

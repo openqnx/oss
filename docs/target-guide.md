@@ -125,11 +125,11 @@ unpack it under `/data/oss`, or `test_suites/8.0/<arch>/bin/test_<test>`).
 ## Standalone and dependent
 
 
-**344 standalone** components build with the QNX SDP alone and run on a vanilla image with nothing else: `apk add <name>` installs one package. **686 dependent** components need others: apk installs those first by itself (the *needs at run time* column); to build one yourself, build its *build* dependencies first (`ports/<name>/README.md` lists them in order).
+**350 standalone** components build with the QNX SDP alone and run on a vanilla image with nothing else: `apk add <name>` installs one package. **691 dependent** components need others: apk installs those first by itself (the *needs at run time* column); to build one yourself, build its *build* dependencies first (`ports/<name>/README.md` lists them in order).
 
 Verified: `x86✅` / `a64✅` passed on x86_64 / aarch64 (QEMU) with the version in `dists/`, `ᵛ` on a vanilla image installed with apk; details per component in its README's *How it was verified*.
 
-### Standalone (344)
+### Standalone (350)
 
 | Component | What it is | Version | Install | Test package | Verified |
 |---|---|---|---|---|---|
@@ -213,7 +213,10 @@ Verified: `x86✅` / `a64✅` passed on x86_64 / aarch64 (QEMU) with the version
 | [`font-inter`](../ports/font-inter/) | Inter, a sans-serif font family for user interfaces | 4.1 | `apk add font-inter` | `qnx-test-font-inter` | x86✅ᵛ a64✅ᵛ |
 | [`font-liberation`](../ports/font-liberation/) | Liberation fonts, metric-compatible with Arial, Times New Roman, Courier | 2.1.5 | `apk add font-liberation` | `qnx-test-font-liberation` | x86✅ᵛ a64✅ᵛ |
 | [`font-noto-emoji`](../ports/font-noto-emoji/) | Noto Color Emoji font | 2.051 | `apk add font-noto-emoji` | `qnx-test-font-noto-emoji` | x86✅ᵛ a64✅ᵛ |
+| [`font-noto-sans`](../ports/font-noto-sans/) | Noto Sans fonts for Latin, Greek and Cyrillic | 2.015 | `apk add font-noto-sans` | `qnx-test-font-noto-sans` | x86✅ᵛ a64✅ᵛ |
 | [`font-noto-sans-cjk`](../ports/font-noto-sans-cjk/) | Noto Sans CJK fonts for Chinese, Japanese and Korean | 2.004 | `apk add font-noto-sans-cjk` | `qnx-test-font-noto-sans-cjk` | x86✅ᵛ a64✅ᵛ |
+| [`font-noto-sans-mono`](../ports/font-noto-sans-mono/) | Noto Sans Mono, a monospaced font for Latin, Greek and Cyrillic | 2.014 | `apk add font-noto-sans-mono` | `qnx-test-font-noto-sans-mono` | x86✅ᵛ a64✅ᵛ |
+| [`font-noto-serif`](../ports/font-noto-serif/) | Noto Serif fonts for Latin, Greek and Cyrillic | 2.015 | `apk add font-noto-serif` | `qnx-test-font-noto-serif` | x86✅ᵛ a64✅ᵛ |
 | [`font-noto-serif-cjk`](../ports/font-noto-serif-cjk/) | Noto Serif CJK fonts for Chinese, Japanese and Korean | 2.003 | `apk add font-noto-serif-cjk` | `qnx-test-font-noto-serif-cjk` | x86✅ᵛ a64✅ᵛ |
 | [`font-util`](../ports/font-util/) | X.Org font utilities and autoconf macros for building font packages | 1.4.2 | `apk add font-util` | `qnx-test-font-util` | x86✅ᵛ a64✅ᵛ |
 | [`foonathan_memory`](../ports/foonathan_memory/) | C++ memory allocator library improving on the STL allocator model | 0.7-4 | `apk add foonathan_memory` | `qnx-test-foonathan-memory` | x86✅ a64✅ |
@@ -258,6 +261,7 @@ Verified: `x86✅` / `a64✅` passed on x86_64 / aarch64 (QEMU) with the version
 | [`json-c`](../ports/json-c/) | JSON implementation in C | 0.19-20260627 | `apk add json-c` | `qnx-test-json-c` | x86✅ a64✅ |
 | [`jsoncpp`](../ports/jsoncpp/) | C++ library for reading and writing JSON | 1.9.8 | `apk add jsoncpp` | `qnx-test-jsoncpp` | x86✅ᵛ a64✅ᵛ |
 | [`kineto`](../ports/kineto/) | PyTorch profiler library (libkineto) for CPU performance tracing | 0-git-20250214 | `apk add kineto` | `qnx-test-kineto` | – |
+| [`kleidiai`](../ports/kleidiai/) | Arm micro-kernels for AI workloads (matrix multiplication, packing) | 1.9.0 | `apk add kleidiai` | `qnx-test-kleidiai` | a64✅ᵛ |
 | [`lely-core`](../ports/lely-core/) | Lely C/C++ libraries for CANopen, CAN, event loop and I/O | 2.3.5 | `apk add lely-core` | `qnx-test-lely-core` | x86✅ᵛ a64✅ᵛ |
 | [`libaec`](../ports/libaec/) | Adaptive Entropy Coding library for lossless compression, SZIP compatible | 1.1.8 | `apk add libaec` | `qnx-test-libaec` | x86✅ᵛ a64✅ᵛ |
 | [`libasyncns`](../ports/libasyncns/) | Asynchronous name service query library | 0.8 | `apk add libasyncns` | `qnx-test-libasyncns` | x86✅ᵛ a64✅ᵛ |
@@ -304,6 +308,7 @@ Verified: `x86✅` / `a64✅` passed on x86_64 / aarch64 (QEMU) with the version
 | [`libtasn1`](../ports/libtasn1/) | GNU library for ASN.1 and DER manipulation | 4.21.0 | `apk add libtasn1` | `qnx-test-libtasn1` | x86✅ᵛ a64✅ᵛ |
 | [`libtommath`](../ports/libtommath/) | Multiple-precision integer library written in portable C | 1.3.0 | `apk add libtommath` | `qnx-test-libtommath` | x86✅ᵛ a64✅ᵛ |
 | [`libtool`](../ports/libtool/) | GNU libltdl, a portable dynamic module loading library | 2.6.2 | `apk add libtool` | `qnx-test-libtool` | x86✅ᵛ a64✅ᵛ |
+| [`libucontext`](../ports/libucontext/) | User-space context switching: getcontext, makecontext, swapcontext | 1.5.2 | `apk add libucontext` | `qnx-test-libucontext` | x86✅ᵛ a64✅ᵛ |
 | [`libunibreak`](../ports/libunibreak/) | Implementation of Unicode line, word and grapheme breaking algorithms | 8.0.1 | `apk add libunibreak` | `qnx-test-libunibreak` | x86✅ᵛ a64✅ᵛ |
 | [`libunwind`](../ports/libunwind/) | Library for determining and unwinding the call chain of a program | 1.8.3 | `apk add libunwind` | `qnx-test-libunwind` | x86✅ᵛ a64✅ᵛ |
 | [`libusb`](../ports/libusb/) | C library for accessing USB devices from user space | 1.0.30 | `apk add libusb` | `qnx-test-libusb` | x86✅ᵛ a64✅ᵛ |
@@ -358,6 +363,7 @@ Verified: `x86✅` / `a64✅` passed on x86_64 / aarch64 (QEMU) with the version
 | [`nsync`](../ports/nsync/) | C library of synchronization primitives (locks, condition variables) | 1.30.0 | `apk add nsync` | `qnx-test-nsync` | x86✅ᵛ a64✅ᵛ |
 | [`ntttcp-for-linux`](../ports/ntttcp-for-linux/) | Multi-threaded Linux network throughput benchmark (NTTTCP for Linux) | 1.4.0-git-20230613 | `apk add ntttcp-for-linux` | `qnx-test-ntttcp-for-linux` | – |
 | [`octomap`](../ports/octomap/) | Probabilistic 3D mapping framework based on octrees | 1.10.1 | `apk add octomap` | `qnx-test-octomap` | x86✅ᵛ a64✅ᵛ |
+| [`ode`](../ports/ode/) | Open Dynamics Engine: rigid-body physics and collision detection | 0.16.6 | `apk add ode` | `qnx-test-ode` | x86✅ᵛ a64✅ᵛ |
 | [`onednn`](../ports/onednn/) | oneAPI Deep Neural Network Library | 3.14.2 | `apk add onednn` | `qnx-test-onednn` | x86✅ᵛ a64✅ᵛ |
 | [`onetbb`](../ports/onetbb/) | oneAPI Threading Building Blocks, C++ library for parallel programming | 2022.0.0 | `apk add onetbb` | `qnx-test-onetbb` | x86✅ᵛ a64✅ᵛ |
 | [`oniguruma`](../ports/oniguruma/) | Regular expression library | 6.9.10 | `apk add oniguruma` | `qnx-test-oniguruma` | x86✅ᵛ a64✅ᵛ |
@@ -478,7 +484,7 @@ Verified: `x86✅` / `a64✅` passed on x86_64 / aarch64 (QEMU) with the version
 | [`zserio`](../ports/zserio/) | C++ runtime library of zserio, a serialization framework for binary data | 2.20.0 | `apk add zserio` | `qnx-test-zserio` | x86✅ᵛ a64✅ᵛ |
 | [`zstd`](../ports/zstd/) | Fast real-time lossless compression library (Zstandard) | 1.6.0 | `apk add zstd` | `qnx-test-zstd` | x86✅ᵛ a64✅ᵛ |
 
-### Dependent (686)
+### Dependent (691)
 
 | Component | What it is | Version | Install | Needs at run time | Needs to build | Test package | Verified |
 |---|---|---|---|---|---|---|---|
@@ -859,6 +865,7 @@ Verified: `x86✅` / `a64✅` passed on x86_64 / aarch64 (QEMU) with the version
 | [`piper`](../ports/piper/) | Piper neural text to speech: libpiper (C API) and the piper_exe program, on ONNX Runtime and espeak-ng | 1.8.0 | `apk add piper` | espeak-ng onnxruntime | espeak-ng onnxruntime | `qnx-test-piper` | x86✅ᵛ a64✅ᵛ |
 | [`pistache`](../ports/pistache/) | C++ REST framework for HTTP servers and clients | 0.4.26 | `apk add pistache` | libevent openssl | libevent rapidjson openssl | `qnx-test-pistache` | x86✅ᵛ a64✅ᵛ |
 | [`pixman`](../ports/pixman/) | Low-level pixel manipulation library (compositing, rasterization) | 0.46.4 | `apk add pixman` | – | libpng | `qnx-test-pixman` | x86✅ᵛ a64✅ᵛ |
+| [`pnpm`](../ports/pnpm/) | Fast, disk space efficient Node.js package manager | 10.34.9 | `apk add pnpm` | – | nodejs | `qnx-test-pnpm` | x86✅ᵛ a64✅ᵛ |
 | [`pocl`](../ports/pocl/) | Portable Computing Language: OpenCL 3.0 on the CPU, kernels compiled at run time with Clang/LLVM | 7.2 | `apk add pocl` | llvm opencl-icd-loader zlib zstd | llvm zlib zstd opencl-headers opencl-icd-loader | `qnx-test-pocl` | x86✅ᵛ a64✅ᵛ |
 | [`poco`](../ports/poco/) | Cross-platform C++ libraries for network-based applications | 1.15.4 | `apk add poco` | expat openssl pcre2 utf8proc zlib | openssl zlib pcre2 utf8proc expat | `qnx-test-poco` | x86✅ᵛ a64✅ᵛ |
 | [`poppler`](../ports/poppler/) | PDF rendering library and command line tools | 26.11.0 | `apk add poppler` | brotli cairo fontconfig freetype gettext glib harfbuzz lcms2 libiconv libjpeg-turbo libpng libtiff openjpeg zlib | freetype fontconfig cairo glib libjpeg-turbo libpng libtiff openjpeg lcms2 zlib harfbuzz | `qnx-test-poppler` | x86✅ᵛ a64✅ᵛ |
@@ -959,6 +966,7 @@ Verified: `x86✅` / `a64✅` passed on x86_64 / aarch64 (QEMU) with the version
 | [`python3-jmespath`](../ports/python3-jmespath/) | JSON Matching Expressions | 1.1.0 | `apk add python3-jmespath` | – | python3 | `qnx-test-python3-boto3` | x86✅ᵛ a64✅ᵛ |
 | [`python3-kiwisolver`](../ports/python3-kiwisolver/) | Fast implementation of the Cassowary constraint solver | 1.5.1 | `apk add python3-kiwisolver` | – | python3 | `qnx-test-python3-matplotlib` | x86✅ᵛ a64✅ᵛ |
 | [`python3-lark`](../ports/python3-lark/) | A parsing toolkit (Earley and LALR(1) parsers from EBNF grammars) | 1.3.1 | `apk add python3-lark` | – | python3 | `qnx-test-python3-pylibs` | x86✅ᵛ a64✅ᵛ |
+| [`python3-looseversion`](../ports/python3-looseversion/) | distutils' LooseVersion, packaged on its own | 1.3.0 | `apk add python3-looseversion` | – | python3 | `qnx-test-python3-looseversion` | x86✅ᵛ a64✅ᵛ |
 | [`python3-lxml`](../ports/python3-lxml/) | Pythonic XML processing library combining libxml2/libxslt with ElementTree | 6.1.3 | `apk add python3-lxml` | libxml2 libxslt zlib | python3 libxml2 libxslt zlib | `qnx-test-python3-lxml` | x86✅ᵛ a64✅ᵛ |
 | [`python3-markupsafe`](../ports/python3-markupsafe/) | MarkupSafe: HTML/XML-safe strings for Python, with its C speedups (Jinja2's escaping) | 3.0.4 | `apk add python3-markupsafe` | – | python3 | `qnx-test-python3-jinja2` | x86✅ᵛ a64✅ᵛ |
 | [`python3-matplotlib`](../ports/python3-matplotlib/) | Comprehensive library for static and animated visualizations in Python | 3.11.2 | `apk add python3-matplotlib` | freetype libraqm python3 qhull | numpy freetype libraqm qhull python3-contourpy python3-cycler python3-fonttools python3-kiwisolver python3-packaging python3-pillow python3-pyparsing python3-dateutil | `qnx-test-python3-matplotlib` | x86✅ᵛ a64✅ᵛ |
@@ -972,6 +980,7 @@ Verified: `x86✅` / `a64✅` passed on x86_64 / aarch64 (QEMU) with the version
 | [`python3-opt-einsum`](../ports/python3-opt-einsum/) | Optimised tensor contraction order for einsum expressions | 3.4.0 | `apk add python3-opt-einsum` | – | python3 | `qnx-test-python3-pylibs-b` | x86✅ᵛ a64✅ᵛ |
 | [`python3-packaging`](../ports/python3-packaging/) | Core utilities for Python packages: versions, specifiers, markers | 25.0 | `apk add python3-packaging` | – | python3 | `qnx-test-python3-packaging` | x86✅ᵛ a64✅ᵛ |
 | [`python3-pathspec`](../ports/python3-pathspec/) | Gitignore-style path pattern matching | 1.1.1 | `apk add python3-pathspec` | – | python3 | `qnx-test-python3-pylibs` | x86✅ᵛ a64✅ᵛ |
+| [`python3-pathvalidate`](../ports/python3-pathvalidate/) | Validate and sanitize file names and paths | 3.3.1 | `apk add python3-pathvalidate` | – | python3 | `qnx-test-python3-pathvalidate` | x86✅ᵛ a64✅ᵛ |
 | [`python3-pexpect`](../ports/python3-pexpect/) | Drives interactive child programs through a pseudo terminal | 4.9.0 | `apk add python3-pexpect` | – | python3 python3-ptyprocess | `qnx-test-python3-pexpect` | x86✅ᵛ a64✅ᵛ |
 | [`python3-pillow`](../ports/python3-pillow/) | Python Imaging Library (fork): image processing and file formats | 13.0.0 | `apk add python3-pillow` | freetype lcms2 libjpeg-turbo libraqm libtiff libwebp openjpeg zlib | python3 zlib libjpeg-turbo freetype libtiff libwebp lcms2 openjpeg libraqm | `qnx-test-python3-pillow` | x86✅ᵛ a64✅ᵛ |
 | [`python3-pint`](../ports/python3-pint/) | Physical quantities for Python: units, conversions, dimensional analysis | 0.26.2 | `apk add python3-pint` | – | python3 python3-flexcache python3-flexparser python3-platformdirs python3-typing-extensions | `qnx-test-python3-canapps` | x86✅ᵛ a64✅ᵛ |
@@ -991,6 +1000,7 @@ Verified: `x86✅` / `a64✅` passed on x86_64 / aarch64 (QEMU) with the version
 | [`python3-pyparsing`](../ports/python3-pyparsing/) | Classes and methods to define and execute parsing grammars | 3.3.3 | `apk add python3-pyparsing` | – | python3 | `qnx-test-python3-colcon-common-extensions` | x86✅ᵛ a64✅ᵛ |
 | [`python3-pyproject-hooks`](../ports/python3-pyproject-hooks/) | Calls PEP 517 build backend hooks | 1.3.3 | `apk add python3-pyproject-hooks` | – | python3 | `qnx-test-python3-pybuild` | x86✅ᵛ a64✅ᵛ |
 | [`python3-pyproject-metadata`](../ports/python3-pyproject-metadata/) | PEP 621 metadata from pyproject.toml | 0.12.1 | `apk add python3-pyproject-metadata` | – | python3 python3-packaging | `qnx-test-python3-pybuild` | x86✅ᵛ a64✅ᵛ |
+| [`python3-pyqt-builder`](../ports/python3-pyqt-builder/) | The PEP 517 build system for PyQt and other sip bindings | 1.21.0 | `apk add python3-pyqt-builder` | – | python3 python3-packaging python3-sip | `qnx-test-python3-pyqt-builder` | x86✅ᵛ a64✅ᵛ |
 | [`python3-pyserial`](../ports/python3-pyserial/) | Python serial port extension | 3.5 | `apk add python3-pyserial` | – | python3 | `qnx-test-python3-canlibs` | x86✅ᵛ a64✅ᵛ |
 | [`python3-pytest`](../ports/python3-pytest/) | Python testing framework | 9.2.0 | `apk add python3-pytest` | – | python3 python3-iniconfig python3-packaging python3-pluggy python3-pygments | `qnx-test-pymods` | x86✅ᵛ a64✅ᵛ |
 | [`python3-pytest-cov`](../ports/python3-pytest-cov/) | pytest plugin for measuring code coverage | 7.1.0 | `apk add python3-pytest-cov` | – | python3 python3-pytest python3-coverage python3-pluggy | `qnx-test-pymods` | x86✅ᵛ a64✅ᵛ |
@@ -1010,6 +1020,7 @@ Verified: `x86✅` / `a64✅` passed on x86_64 / aarch64 (QEMU) with the version
 | [`python3-scipy`](../ports/python3-scipy/) | Scientific computing for Python: linear algebra, optimisation, FFT, signal processing, statistics | 1.18.1 | `apk add python3-scipy` | openblas python3 | numpy openblas pythran pybind11 | `qnx-test-python3-scipy` | x86✅ᵛ a64✅ᵛ |
 | [`python3-setuptools`](../ports/python3-setuptools/) | Python library and tools for building and distributing packages | 80.8.0 | `apk add python3-setuptools` | – | python3 | `qnx-test-python3-setuptools` | x86✅ᵛ a64✅ᵛ |
 | [`python3-setuptools_scm`](../ports/python3-setuptools_scm/) | Package versions from git/hg metadata | 9.2.2 | `apk add python3-setuptools_scm` | – | python3 python3-packaging python3-setuptools | `qnx-test-python3-pybuild` | x86✅ᵛ a64✅ᵛ |
+| [`python3-sip`](../ports/python3-sip/) | Generate Python bindings for C and C++ libraries | 6.17.3 | `apk add python3-sip` | – | python3 python3-packaging python3-setuptools | `qnx-test-python3-sip` | x86✅ᵛ a64✅ᵛ |
 | [`python3-six`](../ports/python3-six/) | Python 2 and 3 compatibility library | 1.17.0 | `apk add python3-six` | – | python3 | `qnx-test-python3-six` | x86✅ᵛ a64✅ᵛ |
 | [`python3-sniffio`](../ports/python3-sniffio/) | Detects which async library a Python program is running under | 1.3.1 | `apk add python3-sniffio` | – | python3 | `qnx-test-pymods` | x86✅ᵛ a64✅ᵛ |
 | [`python3-snowballstemmer`](../ports/python3-snowballstemmer/) | Snowball stemming algorithms in pure Python | 3.1.1 | `apk add python3-snowballstemmer` | – | python3 | `qnx-test-python3-flake8` | x86✅ᵛ a64✅ᵛ |

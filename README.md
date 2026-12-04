@@ -1,12 +1,12 @@
 # QNX OSS — open source for QNX SDP 8.0
 
-![ported](https://img.shields.io/badge/open_source_ported-1030-blue)
-![verified](https://img.shields.io/badge/verified_on_QNX_targets-1030-brightgreen)
+![ported](https://img.shields.io/badge/open_source_ported-1041-blue)
+![verified](https://img.shields.io/badge/verified_on_QNX_targets-1041-brightgreen)
 ![SDP](https://img.shields.io/badge/QNX_SDP-8.0.6-informational)
 ![arch](https://img.shields.io/badge/arch-x86__64_%7C_aarch64le-informational)
 
-**1030 open source projects ported to QNX SDP 8.0, for x86_64 and aarch64le.
-1030 of them are verified by running them on QNX targets and install with `apk`
+**1041 open source projects ported to QNX SDP 8.0, for x86_64 and aarch64le.
+1041 of them are verified by running them on QNX targets and install with `apk`
 from this repository's releases.** From zlib and curl to Python, Qt 6, GTK,
 a Wayland desktop, ROS 2, PyTorch, MAME and VLC.
 
@@ -56,7 +56,7 @@ with its files, dependencies and test log: **<https://openqnx.github.io/oss/>**.
 > QNX. QNX is a trademark of BlackBerry Limited. Each component keeps its own license
 > (on its package page).
 
-Build files, QNX patches and step-by-step guides for **1030 open source
+Build files, QNX patches and step-by-step guides for **1041 open source
 components**, cross-built from their upstream source for **QNX SDP 8.0** on
 **aarch64le** and **x86_64**, and the same components as prebuilt packages
 a QNX target can download and install directly. The numbers are counted from
@@ -101,13 +101,13 @@ How this set compares with QNX's: [docs/upstream-comparison.md](docs/upstream-co
 
 | | |
 |---|---|
-| Components | **1030** (1030 build for every architecture they support -- both, but for a few aarch64-only ones) |
-| Verified on QNX targets | **1030** -- installed with apk and tested on both architectures; these are the packages in the releases |
-| 🟢 Standalone | **344** — QNX SDP only, at build time and at run time |
-| 🟡 Build-deps only | **267** — need other components to build, run on their own |
+| Components | **1041** (1041 build for every architecture they support -- both, but for a few aarch64-only ones) |
+| Verified on QNX targets | **1041** -- installed with apk and tested on both architectures; these are the packages in the releases |
+| 🟢 Standalone | **350** — QNX SDP only, at build time and at run time |
+| 🟡 Build-deps only | **272** — need other components to build, run on their own |
 | 🔴 Dependent | **419** — need other components to build and to run |
-| QNX patches | **1168**, one file per change, each with its reason |
-| On-target tests | **259** test programs |
+| QNX patches | **1171**, one file per change, each with its reason |
+| On-target tests | **262** test programs |
 | Packages | runtime + `-dev` per component, `.tar.gz` and APK v2 |
 
 **→ [Component index](PORTS-INDEX.md)** · **[Dependencies](DEPENDENCIES.md)** ·

@@ -58,6 +58,19 @@ current: it is the hand-over, not a history (that is `git log`).
 
 ## In progress / next
 
+- **oss.qnx.com list, first batch** (2026-12-04): the projects QNX's package site
+  (oss.qnx.com) has and this repository lacked, easy ones first: libucontext 1.5.2,
+  kleidiai 1.9.0 (aarch64le only), ode 0.16.6 (3 patches), python3-sip 6.17.3,
+  python3-pyqt-builder 1.21.0, python3-looseversion 1.3.0, python3-pathvalidate 3.3.1,
+  pnpm 10.34.9, font-noto-sans/-serif 2.015, font-noto-sans-mono 2.014. Verified on
+  QEMU x86_64 and QEMU aarch64. Next: openrc, mender, clazy, python3-tflite-runtime;
+  then openjdk25, bazel6, mediapipe, jax; updates vte 0.82.2, rust 1.99.1, libinih r63.
+  Known issue found on the way: node on QNX aborts ("Failed to reserve virtual memory
+  for CodeRange") when several worker threads start at once; one worker works. pnpm's
+  launcher defaults PNPM_MAX_WORKERS to 1; the nodejs port itself is not fixed yet.
+  Also: npm's bin/npm links to npm-cli.js, whose "#!/usr/bin/env node" does not run on
+  a QNX image without /usr/bin/env (its test runs node directly) -- to check.
+
 0. **QNX-list gap** (2026-11-04/05, `reports/gap/qnx-oss-gap.tsv`, local): what QNX's
    package lists have and this repository lacked. Batches run in parallel by agents
    (`lab/agents/PORT-AGENT-RULES.txt`), each a run-level group `tests/run-level/gN-*`.

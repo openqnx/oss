@@ -4,17 +4,17 @@ Two kinds, by whether anything else from this repository is needed:
 
 | Kind | Meaning | Components |
 |---|---|---|
-| 🟢 **Standalone** | builds with the QNX SDP alone and runs on a stock QNX image -- port it on its own | **344** |
-| 🔴 **Dependent** | needs other components built first (listed per component, in build order) | **686** |
+| 🟢 **Standalone** | builds with the QNX SDP alone and runs on a stock QNX image -- port it on its own | **350** |
+| 🔴 **Dependent** | needs other components built first (listed per component, in build order) | **691** |
 
-Dependent components split further by what they need at run time (267 run on their own once built). Each component's README (`ports/<name>/README.md`) walks through porting it by hand from the upstream source -- download, QNX patches, configure, build, install, package, test -- with its dependencies first when it has any.
+Dependent components split further by what they need at run time (272 run on their own once built). Each component's README (`ports/<name>/README.md`) walks through porting it by hand from the upstream source -- download, QNX patches, configure, build, install, package, test -- with its dependencies first when it has any.
 
 Every component is in exactly one of three classes. The class is computed by `scripts/gen-dependency-index` from the recipes *and* from the binaries the build installed (their `DT_NEEDED` entries), so it describes what actually happens on the target, not only what the recipe declares.
 
 | Class | Build | Run on the target | Components |
 |---|---|---|---|
-| **[Standalone](#standalone)** | QNX SDP only | stock QNX image, nothing else | **344** |
-| **[Runtime-standalone](#runtime-standalone)** | needs other components first | on its own | **267** |
+| **[Standalone](#standalone)** | QNX SDP only | stock QNX image, nothing else | **350** |
+| **[Runtime-standalone](#runtime-standalone)** | needs other components first | on its own | **272** |
 | **[Dependent](#dependent)** | needs other components first | needs other components installed | **419** |
 
 Libraries that ship with the QNX SDP target (libc, libm, libsocket, libregex, libc++, the eventfd/epoll shims, ...) are part of every QNX 8.0 system and are never counted as dependencies.
@@ -25,7 +25,7 @@ Machine-readable: [`ports/dependencies.json`](ports/dependencies.json).
 
 ## Standalone
 
-344 components. Clone the upstream source, apply the patches in `ports/<name>/patches/`, build with the QNX toolchain files -- nothing else from this repository has to be built first, and the result runs on a stock QNX 8.0 target.
+350 components. Clone the upstream source, apply the patches in `ports/<name>/patches/`, build with the QNX toolchain files -- nothing else from this repository has to be built first, and the result runs on a stock QNX 8.0 target.
 
 ✅ = built against an *empty* staging tree by `scripts/verify-standalone`, proving the build cannot have picked anything up from other components.
 
@@ -111,7 +111,10 @@ Machine-readable: [`ports/dependencies.json`](ports/dependencies.json).
 | [`font-inter`](ports/font-inter/) | 4.1 | custom | – | 1 |
 | [`font-liberation`](ports/font-liberation/) | 2.1.5 | custom | – | 1 |
 | [`font-noto-emoji`](ports/font-noto-emoji/) | 2.051 | custom | – | 1 |
+| [`font-noto-sans`](ports/font-noto-sans/) | 2.015 | custom | – | 0 |
 | [`font-noto-sans-cjk`](ports/font-noto-sans-cjk/) | 2.004 | custom | – | 1 |
+| [`font-noto-sans-mono`](ports/font-noto-sans-mono/) | 2.014 | custom | – | 0 |
+| [`font-noto-serif`](ports/font-noto-serif/) | 2.015 | custom | – | 0 |
 | [`font-noto-serif-cjk`](ports/font-noto-serif-cjk/) | 2.003 | custom | – | 0 |
 | [`font-util`](ports/font-util/) | 1.4.2 | autotools | – | 1 |
 | [`foonathan_memory`](ports/foonathan_memory/) | 0.7-4 | cmake | – | 1 |
@@ -156,6 +159,7 @@ Machine-readable: [`ports/dependencies.json`](ports/dependencies.json).
 | [`json-c`](ports/json-c/) | 0.19-20260627 | cmake | – | 0 |
 | [`jsoncpp`](ports/jsoncpp/) | 1.9.8 | cmake | – | 0 |
 | [`kineto`](ports/kineto/) | 0-git-20250214 | cmake | – | 0 |
+| [`kleidiai`](ports/kleidiai/) | 1.9.0 | cmake | – | 0 |
 | [`lely-core`](ports/lely-core/) | 2.3.5 | autotools | – | 0 |
 | [`libaec`](ports/libaec/) | 1.1.8 | cmake | – | 1 |
 | [`libasyncns`](ports/libasyncns/) | 0.8 | autotools | – | 0 |
@@ -202,6 +206,7 @@ Machine-readable: [`ports/dependencies.json`](ports/dependencies.json).
 | [`libtasn1`](ports/libtasn1/) | 4.21.0 | autotools | – | 3 |
 | [`libtommath`](ports/libtommath/) | 1.3.0 | cmake | – | 1 |
 | [`libtool`](ports/libtool/) | 2.6.2 | autotools | – | 1 |
+| [`libucontext`](ports/libucontext/) | 1.5.2 | meson | – | 0 |
 | [`libunibreak`](ports/libunibreak/) | 8.0.1 | autotools | – | 0 |
 | [`libunwind`](ports/libunwind/) | 1.8.3 | autotools | – | 0 |
 | [`libusb`](ports/libusb/) | 1.0.30 | autotools | – | 4 |
@@ -256,6 +261,7 @@ Machine-readable: [`ports/dependencies.json`](ports/dependencies.json).
 | [`nsync`](ports/nsync/) | 1.30.0 | cmake | – | 0 |
 | [`ntttcp-for-linux`](ports/ntttcp-for-linux/) | 1.4.0-git-20230613 | cmake | – | 0 |
 | [`octomap`](ports/octomap/) | 1.10.1 | cmake | – | 2 |
+| [`ode`](ports/ode/) | 0.16.6 | cmake | – | 0 |
 | [`onednn`](ports/onednn/) | 3.14.2 | cmake | – | 0 |
 | [`onetbb`](ports/onetbb/) | 2022.0.0 | cmake | – | 1 |
 | [`oniguruma`](ports/oniguruma/) | 6.9.10 | cmake | – | 1 |
@@ -378,7 +384,7 @@ Machine-readable: [`ports/dependencies.json`](ports/dependencies.json).
 
 ## Runtime-standalone
 
-267 components. They need other components at *build* time -- header-only libraries (Eigen, nlohmann_json, ...), static archives, or generators -- but what they install loads nothing from this tree. Build the listed chain first (`qnxbuild` does it); deploy the component alone.
+272 components. They need other components at *build* time -- header-only libraries (Eigen, nlohmann_json, ...), static archives, or generators -- but what they install loads nothing from this tree. Build the listed chain first (`qnxbuild` does it); deploy the component alone.
 
 | Component | Version | Needs to build | Full build chain |
 |---|---|---|---|
@@ -478,6 +484,7 @@ Machine-readable: [`ports/dependencies.json`](ports/dependencies.json).
 | [`perl-www-robotrules`](ports/perl-www-robotrules/) | 6.03 | perl | 2 |
 | [`perl-xml-simple`](ports/perl-xml-simple/) | 2.25 | perl | 2 |
 | [`pixman`](ports/pixman/) | 0.46.4 | libpng | 2 |
+| [`pnpm`](ports/pnpm/) | 10.34.9 | nodejs | 13 |
 | [`psutil`](ports/psutil/) | 7.2.2 | python3 | 15 |
 | [`pthreadpool`](ports/pthreadpool/) | 0-git-20250207 | fxdiv | 1 |
 | [`python3-absl-py`](ports/python3-absl-py/) | 2.5.1 | python3 | 15 |
@@ -565,6 +572,7 @@ Machine-readable: [`ports/dependencies.json`](ports/dependencies.json).
 | [`python3-jmespath`](ports/python3-jmespath/) | 1.1.0 | python3 | 15 |
 | [`python3-kiwisolver`](ports/python3-kiwisolver/) | 1.5.1 | python3 | 15 |
 | [`python3-lark`](ports/python3-lark/) | 1.3.1 | python3 | 15 |
+| [`python3-looseversion`](ports/python3-looseversion/) | 1.3.0 | python3 | 15 |
 | [`python3-markupsafe`](ports/python3-markupsafe/) | 3.0.4 | python3 | 15 |
 | [`python3-mccabe`](ports/python3-mccabe/) | 0.7.0 | python3 | 15 |
 | [`python3-meson-python`](ports/python3-meson-python/) | 0.22.1 | python3 meson python3-packaging python3-pyproject-metadata | 18 |
@@ -576,6 +584,7 @@ Machine-readable: [`ports/dependencies.json`](ports/dependencies.json).
 | [`python3-opt-einsum`](ports/python3-opt-einsum/) | 3.4.0 | python3 | 15 |
 | [`python3-packaging`](ports/python3-packaging/) | 25.0 | python3 | 15 |
 | [`python3-pathspec`](ports/python3-pathspec/) | 1.1.1 | python3 | 15 |
+| [`python3-pathvalidate`](ports/python3-pathvalidate/) | 3.3.1 | python3 | 15 |
 | [`python3-pexpect`](ports/python3-pexpect/) | 4.9.0 | python3 python3-ptyprocess | 16 |
 | [`python3-pint`](ports/python3-pint/) | 0.26.2 | python3 python3-flexcache python3-flexparser python3-platformdirs python3-typing-extensions | 19 |
 | [`python3-pip`](ports/python3-pip/) | 25.1.1 | python3 | 15 |
@@ -594,6 +603,7 @@ Machine-readable: [`ports/dependencies.json`](ports/dependencies.json).
 | [`python3-pyparsing`](ports/python3-pyparsing/) | 3.3.3 | python3 | 15 |
 | [`python3-pyproject-hooks`](ports/python3-pyproject-hooks/) | 1.3.3 | python3 | 15 |
 | [`python3-pyproject-metadata`](ports/python3-pyproject-metadata/) | 0.12.1 | python3 python3-packaging | 16 |
+| [`python3-pyqt-builder`](ports/python3-pyqt-builder/) | 1.21.0 | python3 python3-packaging python3-sip | 18 |
 | [`python3-pyserial`](ports/python3-pyserial/) | 3.5 | python3 | 15 |
 | [`python3-pytest`](ports/python3-pytest/) | 9.2.0 | python3 python3-iniconfig python3-packaging python3-pluggy python3-pygments | 19 |
 | [`python3-pytest-cov`](ports/python3-pytest-cov/) | 7.1.0 | python3 python3-pytest python3-coverage python3-pluggy | 21 |
@@ -612,6 +622,7 @@ Machine-readable: [`ports/dependencies.json`](ports/dependencies.json).
 | [`python3-scikit-build-core`](ports/python3-scikit-build-core/) | 1.1.2 | python3 python3-packaging python3-pathspec | 17 |
 | [`python3-setuptools`](ports/python3-setuptools/) | 80.8.0 | python3 | 15 |
 | [`python3-setuptools_scm`](ports/python3-setuptools_scm/) | 9.2.2 | python3 python3-packaging python3-setuptools | 17 |
+| [`python3-sip`](ports/python3-sip/) | 6.17.3 | python3 python3-packaging python3-setuptools | 17 |
 | [`python3-six`](ports/python3-six/) | 1.17.0 | python3 | 15 |
 | [`python3-sniffio`](ports/python3-sniffio/) | 1.3.1 | python3 | 15 |
 | [`python3-snowballstemmer`](ports/python3-snowballstemmer/) | 3.1.1 | python3 | 15 |

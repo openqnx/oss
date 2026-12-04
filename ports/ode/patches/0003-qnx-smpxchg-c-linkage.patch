@@ -1,0 +1,18 @@
+On aarch64le libode.so is left with an undefined C++ symbol _smp_cmpxchg(unsigned int volatile*, unsigned int, unsigned int) and nothing links against it. The bundled 'ou' library includes the SDP's <aarch64/smpxchg.h>, which declares _smp_cmpxchg and _smp_xchg (C functions exported by libc) without extern "C". (x86_64's header defines them inline, so it builds there.) The include is wrapped in extern "C".
+
+Upstream-Status: QNX-specific
+
+--- a/ou/include/ou/atomic.h
++++ b/ou/include/ou/atomic.h
+@@ -618,7 +618,11 @@
+ 
+ 
+ #include <atomic.h>
++// The SDP's aarch64 smpxchg.h declares _smp_cmpxchg/_smp_xchg (C functions in
++// libc) without extern "C": in C++ they would be looked up by mangled names.
++extern "C" {
+ #include _NTO_CPU_HDR_(smpxchg.h)
++}
+ 
+ 
+ BEGIN_NAMESPACE_OU();

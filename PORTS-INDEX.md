@@ -1,11 +1,11 @@
 # Component index
 
-1031 components. **1030** build for both `aarch64le` and `x86_64` from upstream source, carrying 681 QNX patches between them.
+1042 components. **1041** build for both `aarch64le` and `x86_64` from upstream source, carrying 684 QNX patches between them.
 
 | Class | | Components |
 |---|---|---|
-| 🟢 **standalone** | builds with the QNX SDP only, runs on a stock target | **344** |
-| 🟡 **build-deps only** | needs other components to build, runs on its own | **267** |
+| 🟢 **standalone** | builds with the QNX SDP only, runs on a stock target | **350** |
+| 🟡 **build-deps only** | needs other components to build, runs on its own | **272** |
 | 🔴 **dependent** | needs other components to build and to run | **419** |
 | 📋 **planned** | recorded for porting, not ported yet | **0** |
 | ⛔ **blocked** | tried; cannot be built for QNX as things stand (the recipe says why) | **1** |
@@ -181,7 +181,10 @@ Click a component for its source URL, its patches, the exact build commands and 
 | [font-liberation](ports/font-liberation/README.md) | Liberation fonts, metric-compatible with Arial, Times New Roman, Courier | 2.1.5 | custom | github.com | — | 🟢 standalone | — | ✅ | ✅ |
 | [font-noto-emoji](ports/font-noto-emoji/README.md) | Noto Color Emoji font | 2.051 | custom | github.com | — | 🟢 standalone | — | ✅ | ✅ |
 | [font-noto-sans-cjk](ports/font-noto-sans-cjk/README.md) | Noto Sans CJK fonts for Chinese, Japanese and Korean | 2.004 | custom | github.com | — | 🟢 standalone | — | ✅ | ✅ |
+| [font-noto-sans-mono](ports/font-noto-sans-mono/README.md) | Noto Sans Mono, a monospaced font for Latin, Greek and Cyrillic | 2.014 | custom | github.com | — | 🟢 standalone | — | ✅ | ✅ |
+| [font-noto-sans](ports/font-noto-sans/README.md) | Noto Sans fonts for Latin, Greek and Cyrillic | 2.015 | custom | github.com | — | 🟢 standalone | — | ✅ | ✅ |
 | [font-noto-serif-cjk](ports/font-noto-serif-cjk/README.md) | Noto Serif CJK fonts for Chinese, Japanese and Korean | 2.003 | custom | github.com | — | 🟢 standalone | — | ✅ | ✅ |
+| [font-noto-serif](ports/font-noto-serif/README.md) | Noto Serif fonts for Latin, Greek and Cyrillic | 2.015 | custom | github.com | — | 🟢 standalone | — | ✅ | ✅ |
 | [font-util](ports/font-util/README.md) | X.Org font utilities and autoconf macros for building font packages | 1.4.2 | autotools | www.x.org | — | 🟢 standalone | — | ✅ | ✅ |
 | [fontconfig](ports/fontconfig/README.md) | Library for font configuration, discovery and customization | 2.18.4 | meson | gitlab.freedesktop.org | 1 | 🔴 dependent | 3 | ✅ | ✅ |
 | [fontenc](ports/fontenc/README.md) | X.Org font encoding library | 1.1.8 | autotools | gitlab.freedesktop.org | 1 | 🔴 dependent | 1 | ✅ | ✅ |
@@ -292,6 +295,7 @@ Click a component for its source URL, its patches, the exact build commands and 
 | [kanshi](ports/kanshi/README.md) | Applies output profiles on hotplug in wlroots Wayland compositors | 1.9.0 | meson | gitlab.freedesktop.org | 1 | 🔴 dependent | 2 | ✅ | ✅ |
 | [kineto](ports/kineto/README.md) | PyTorch profiler library (libkineto) for CPU performance tracing | 0-git-20250214 | cmake | github.com | 1 | 🟢 standalone | — | ✅ | ✅ |
 | [kiss-icp](ports/kiss-icp/README.md) | KISS-ICP LiDAR odometry C++ core: point-to-point ICP with adaptive threshold on a voxel hash map | 1.3.0 | cmake | github.com | 1 | 🟡 build-deps only | — | ✅ | ✅ |
+| [kleidiai](ports/kleidiai/README.md) | Arm micro-kernels for AI workloads (matrix multiplication, packing) | 1.9.0 | cmake | github.com | — | 🟢 standalone | — | ✅ | n/a |
 | [labwc](ports/labwc/README.md) | Stacking Wayland compositor (window manager) based on wlroots | 0.20.3 | meson | github.com | 2 | 🔴 dependent | 10 | ✅ | ✅ |
 | [lame](ports/lame/README.md) | LAME MP3 audio encoder and library | 4.0 | autotools | downloads.sourceforge.net | — | 🔴 dependent | 1 | ✅ | ✅ |
 | [lanelet2](ports/lanelet2/README.md) | Lanelet2 HD map framework for automated driving: maps, OSM I/O, projection, traffic rules, routing | 1.2.3 | custom | custom | — | 🔴 dependent | 3 | ✅ | ✅ |
@@ -393,6 +397,7 @@ Click a component for its source URL, its patches, the exact build commands and 
 | [libtomcrypt](ports/libtomcrypt/README.md) | Public-domain modular cryptographic toolkit written in C | 1.18.2 | custom | github.com | — | 🔴 dependent | 1 | ✅ | ✅ |
 | [libtommath](ports/libtommath/README.md) | Multiple-precision integer library written in portable C | 1.3.0 | cmake | github.com | — | 🟢 standalone | — | ✅ | ✅ |
 | [libtool](ports/libtool/README.md) | GNU libltdl, a portable dynamic module loading library | 2.6.2 | autotools | ftp.gnu.org | — | 🟢 standalone | — | ✅ | ✅ |
+| [libucontext](ports/libucontext/README.md) | User-space context switching: getcontext, makecontext, swapcontext | 1.5.2 | meson | github.com | — | 🟢 standalone | — | ✅ | ✅ |
 | [libunibreak](ports/libunibreak/README.md) | Implementation of Unicode line, word and grapheme breaking algorithms | 8.0.1 | autotools | github.com | — | 🟢 standalone | — | ✅ | ✅ |
 | [libunistring](ports/libunistring/README.md) | GNU library for manipulating Unicode strings | 1.5 | autotools | ftp.gnu.org | — | 🔴 dependent | 1 | ✅ | ✅ |
 | [libunwind](ports/libunwind/README.md) | Library for determining and unwinding the call chain of a program | 1.8.3 | autotools | github.com | — | 🟢 standalone | — | ✅ | ✅ |
@@ -530,6 +535,7 @@ Click a component for its source URL, its patches, the exact build commands and 
 | [numpy](ports/numpy/README.md) | Fundamental package for array computing in Python | 2.5.5 | custom | github.com | 1 | 🔴 dependent | 2 | ✅ | ✅ |
 | [nuspell](ports/nuspell/README.md) | Nuspell spell checking library and program for Hunspell dictionaries | 5.1.9 | cmake | github.com | 1 | 🔴 dependent | 1 | ✅ | ✅ |
 | [octomap](ports/octomap/README.md) | Probabilistic 3D mapping framework based on octrees | 1.10.1 | cmake | github.com | — | 🟢 standalone | — | ✅ | ✅ |
+| [ode](ports/ode/README.md) | Open Dynamics Engine: rigid-body physics and collision detection | 0.16.6 | cmake | bitbucket.org | 3 | 🟢 standalone | — | ✅ | ✅ |
 | [ompl](ports/ompl/README.md) | Open Motion Planning Library: sampling-based motion planners (RRT, PRM, KPIECE, BIT*) | 1.7.0 | cmake | github.com | — | 🔴 dependent | 1 | ✅ | ✅ |
 | [onednn](ports/onednn/README.md) | oneAPI Deep Neural Network Library | 3.14.2 | cmake | github.com | 2 | 🟢 standalone | — | ✅ | ✅ |
 | [onetbb](ports/onetbb/README.md) | oneAPI Threading Building Blocks, C++ library for parallel programming | 2022.0.0 | cmake | github.com | — | 🟢 standalone | — | ✅ | ✅ |
@@ -642,6 +648,7 @@ Click a component for its source URL, its patches, the exact build commands and 
 | [pistache](ports/pistache/README.md) | C++ REST framework for HTTP servers and clients | 0.4.26 | meson | github.com | 1 | 🔴 dependent | 2 | ✅ | ✅ |
 | [pixman](ports/pixman/README.md) | Low-level pixel manipulation library (compositing, rasterization) | 0.46.4 | meson | gitlab.freedesktop.org | — | 🟡 build-deps only | — | ✅ | ✅ |
 | [pkgconf](ports/pkgconf/README.md) | Tool and library for managing compiler and linker flags (pkg-config) | 2.3.0 | meson | distfiles.ariadne.space | — | 🟢 standalone | — | ✅ | ✅ |
+| [pnpm](ports/pnpm/README.md) | Fast, disk space efficient Node.js package manager | 10.34.9 | custom | registry.npmjs.org | — | 🟡 build-deps only | — | ✅ | ✅ |
 | [pocl](ports/pocl/README.md) | Portable Computing Language: OpenCL 3.0 on the CPU, kernels compiled at run time with Clang/LLVM | 7.2 | custom | github.com | 6 | 🔴 dependent | 4 | ✅ | ✅ |
 | [poco](ports/poco/README.md) | Cross-platform C++ libraries for network-based applications | 1.15.4 | cmake | github.com | — | 🔴 dependent | 5 | ✅ | ✅ |
 | [poppler](ports/poppler/README.md) | PDF rendering library and command line tools | 26.11.0 | cmake | gitlab.freedesktop.org | — | 🔴 dependent | 14 | ✅ | ✅ |
@@ -750,6 +757,7 @@ Click a component for its source URL, its patches, the exact build commands and 
 | [python3-jmespath](ports/python3-jmespath/README.md) | JSON Matching Expressions | 1.1.0 | custom | files.pythonhosted.org | — | 🟡 build-deps only | — | ✅ | ✅ |
 | [python3-kiwisolver](ports/python3-kiwisolver/README.md) | Fast implementation of the Cassowary constraint solver | 1.5.1 | custom | files.pythonhosted.org | — | 🟡 build-deps only | — | ✅ | ✅ |
 | [python3-lark](ports/python3-lark/README.md) | A parsing toolkit (Earley and LALR(1) parsers from EBNF grammars) | 1.3.1 | custom | files.pythonhosted.org | — | 🟡 build-deps only | — | ✅ | ✅ |
+| [python3-looseversion](ports/python3-looseversion/README.md) | distutils' LooseVersion, packaged on its own | 1.3.0 | custom | files.pythonhosted.org | — | 🟡 build-deps only | — | ✅ | ✅ |
 | [python3-lxml](ports/python3-lxml/README.md) | Pythonic XML processing library combining libxml2/libxslt with ElementTree | 6.1.3 | custom | files.pythonhosted.org | — | 🔴 dependent | 3 | ✅ | ✅ |
 | [python3-markupsafe](ports/python3-markupsafe/README.md) | MarkupSafe: HTML/XML-safe strings for Python, with its C speedups (Jinja2's escaping) | 3.0.4 | custom | files.pythonhosted.org | — | 🟡 build-deps only | — | ✅ | ✅ |
 | [python3-matplotlib](ports/python3-matplotlib/README.md) | Comprehensive library for static and animated visualizations in Python | 3.11.2 | custom | files.pythonhosted.org | — | 🔴 dependent | 4 | ✅ | ✅ |
@@ -763,6 +771,7 @@ Click a component for its source URL, its patches, the exact build commands and 
 | [python3-opt-einsum](ports/python3-opt-einsum/README.md) | Optimised tensor contraction order for einsum expressions | 3.4.0 | custom | files.pythonhosted.org | — | 🟡 build-deps only | — | ✅ | ✅ |
 | [python3-packaging](ports/python3-packaging/README.md) | Core utilities for Python packages: versions, specifiers, markers | 25.0 | custom | files.pythonhosted.org | — | 🟡 build-deps only | — | ✅ | ✅ |
 | [python3-pathspec](ports/python3-pathspec/README.md) | Gitignore-style path pattern matching | 1.1.1 | custom | files.pythonhosted.org | — | 🟡 build-deps only | — | ✅ | ✅ |
+| [python3-pathvalidate](ports/python3-pathvalidate/README.md) | Validate and sanitize file names and paths | 3.3.1 | custom | files.pythonhosted.org | — | 🟡 build-deps only | — | ✅ | ✅ |
 | [python3-pexpect](ports/python3-pexpect/README.md) | Drives interactive child programs through a pseudo terminal | 4.9.0 | custom | files.pythonhosted.org | — | 🟡 build-deps only | — | ✅ | ✅ |
 | [python3-pillow](ports/python3-pillow/README.md) | Python Imaging Library (fork): image processing and file formats | 13.0.0 | custom | files.pythonhosted.org | — | 🔴 dependent | 8 | ✅ | ✅ |
 | [python3-pint](ports/python3-pint/README.md) | Physical quantities for Python: units, conversions, dimensional analysis | 0.26.2 | custom | files.pythonhosted.org | — | 🟡 build-deps only | — | ✅ | ✅ |
@@ -782,6 +791,7 @@ Click a component for its source URL, its patches, the exact build commands and 
 | [python3-pyparsing](ports/python3-pyparsing/README.md) | Classes and methods to define and execute parsing grammars | 3.3.3 | custom | files.pythonhosted.org | — | 🟡 build-deps only | — | ✅ | ✅ |
 | [python3-pyproject-hooks](ports/python3-pyproject-hooks/README.md) | Calls PEP 517 build backend hooks | 1.3.3 | custom | files.pythonhosted.org | — | 🟡 build-deps only | — | ✅ | ✅ |
 | [python3-pyproject-metadata](ports/python3-pyproject-metadata/README.md) | PEP 621 metadata from pyproject.toml | 0.12.1 | custom | files.pythonhosted.org | — | 🟡 build-deps only | — | ✅ | ✅ |
+| [python3-pyqt-builder](ports/python3-pyqt-builder/README.md) | The PEP 517 build system for PyQt and other sip bindings | 1.21.0 | custom | files.pythonhosted.org | — | 🟡 build-deps only | — | ✅ | ✅ |
 | [python3-pyserial](ports/python3-pyserial/README.md) | Python serial port extension | 3.5 | custom | files.pythonhosted.org | 1 | 🟡 build-deps only | — | ✅ | ✅ |
 | [python3-pytest-cov](ports/python3-pytest-cov/README.md) | pytest plugin for measuring code coverage | 7.1.0 | custom | files.pythonhosted.org | — | 🟡 build-deps only | — | ✅ | ✅ |
 | [python3-pytest-mock](ports/python3-pytest-mock/README.md) | The mocker fixture for pytest | 3.17.0 | custom | files.pythonhosted.org | — | 🟡 build-deps only | — | ✅ | ✅ |
@@ -801,6 +811,7 @@ Click a component for its source URL, its patches, the exact build commands and 
 | [python3-scipy](ports/python3-scipy/README.md) | Scientific computing for Python: linear algebra, optimisation, FFT, signal processing, statistics | 1.18.1 | custom | files.pythonhosted.org | — | 🔴 dependent | 2 | ✅ | ✅ |
 | [python3-setuptools](ports/python3-setuptools/README.md) | Python library and tools for building and distributing packages | 80.8.0 | custom | files.pythonhosted.org | — | 🟡 build-deps only | — | ✅ | ✅ |
 | [python3-setuptools_scm](ports/python3-setuptools_scm/README.md) | Package versions from git/hg metadata | 9.2.2 | custom | files.pythonhosted.org | — | 🟡 build-deps only | — | ✅ | ✅ |
+| [python3-sip](ports/python3-sip/README.md) | Generate Python bindings for C and C++ libraries | 6.17.3 | custom | files.pythonhosted.org | — | 🟡 build-deps only | — | ✅ | ✅ |
 | [python3-six](ports/python3-six/README.md) | Python 2 and 3 compatibility library | 1.17.0 | custom | files.pythonhosted.org | — | 🟡 build-deps only | — | ✅ | ✅ |
 | [python3-sniffio](ports/python3-sniffio/README.md) | Detects which async library a Python program is running under | 1.3.1 | custom | files.pythonhosted.org | — | 🟡 build-deps only | — | ✅ | ✅ |
 | [python3-snowballstemmer](ports/python3-snowballstemmer/README.md) | Snowball stemming algorithms in pure Python | 3.1.1 | custom | files.pythonhosted.org | — | 🟡 build-deps only | — | ✅ | ✅ |

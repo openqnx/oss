@@ -1,0 +1,15 @@
+ODE stops with '#error Need some help identifying the platform!' on QNX: its config header knows Linux, macOS, FreeBSD and Windows only. QNX is a POSIX system like the BSD branch, and nothing else in the library tests these macros, so it only needs its own branch.
+
+Upstream-Status: QNX-specific
+
+--- a/config.h.cmake.in
++++ b/config.h.cmake.in
+@@ -73,6 +73,8 @@
+ #define ODE_PLATFORM_OSX
+ #elif defined(__FreeBSD__)
+ #define ODE_PLATFORM_FREEBSD
++#elif defined(__QNX__)
++#define ODE_PLATFORM_QNX
+ #else
+ #error "Need some help identifying the platform!"
+ #endif

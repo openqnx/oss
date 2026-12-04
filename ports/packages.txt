@@ -287,7 +287,10 @@ font-inconsolata
 font-inter
 font-liberation
 font-noto-emoji
+font-noto-sans
 font-noto-sans-cjk
+font-noto-sans-mono
+font-noto-serif
 font-noto-serif-cjk
 font-util
 font-util-dev
@@ -689,6 +692,8 @@ libtommath
 libtommath-dev
 libtool
 libtool-dev
+libucontext
+libucontext-dev
 libunibreak
 libunibreak-dev
 libunistring
@@ -944,6 +949,8 @@ nuspell
 nuspell-dev
 octomap
 octomap-dev
+ode
+ode-dev
 ompl
 ompl-dev
 onednn
@@ -1108,6 +1115,7 @@ pixman
 pixman-dev
 pkgconf
 pkgconf-dev
+pnpm
 pocl
 pocl-dev
 poco
@@ -1232,6 +1240,7 @@ python3-jinja2
 python3-jmespath
 python3-kiwisolver
 python3-lark
+python3-looseversion
 python3-lxml
 python3-markupsafe
 python3-matplotlib
@@ -1245,6 +1254,7 @@ python3-obd
 python3-opt-einsum
 python3-packaging
 python3-pathspec
+python3-pathvalidate
 python3-pexpect
 python3-pillow
 python3-pint
@@ -1264,6 +1274,7 @@ python3-pygments
 python3-pyparsing
 python3-pyproject-hooks
 python3-pyproject-metadata
+python3-pyqt-builder
 python3-pyserial
 python3-pytest
 python3-pytest-cov
@@ -1283,6 +1294,7 @@ python3-scikit-build-core
 python3-scipy
 python3-setuptools
 python3-setuptools_scm
+python3-sip
 python3-six
 python3-sniffio
 python3-snowballstemmer

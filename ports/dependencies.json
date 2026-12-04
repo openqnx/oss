@@ -7607,6 +7607,29 @@
   "unresolved": [],
   "version": "2.051"
  },
+ "font-noto-sans": {
+  "build_closure": [],
+  "build_deps": [],
+  "buildsys": "custom",
+  "built": {
+   "aarch64le": true,
+   "x86_64": true
+  },
+  "class": "standalone",
+  "installs": {
+   "bins": [],
+   "files": 72,
+   "headers": 0,
+   "libs": []
+  },
+  "linked_by_dev_name": [],
+  "runtime_closure": [],
+  "runtime_deps": [],
+  "standalone_verified": {},
+  "undeclared": [],
+  "unresolved": [],
+  "version": "2.015"
+ },
  "font-noto-sans-cjk": {
   "build_closure": [],
   "build_deps": [],
@@ -7629,6 +7652,52 @@
   "undeclared": [],
   "unresolved": [],
   "version": "2.004"
+ },
+ "font-noto-sans-mono": {
+  "build_closure": [],
+  "build_deps": [],
+  "buildsys": "custom",
+  "built": {
+   "aarch64le": true,
+   "x86_64": true
+  },
+  "class": "standalone",
+  "installs": {
+   "bins": [],
+   "files": 36,
+   "headers": 0,
+   "libs": []
+  },
+  "linked_by_dev_name": [],
+  "runtime_closure": [],
+  "runtime_deps": [],
+  "standalone_verified": {},
+  "undeclared": [],
+  "unresolved": [],
+  "version": "2.014"
+ },
+ "font-noto-serif": {
+  "build_closure": [],
+  "build_deps": [],
+  "buildsys": "custom",
+  "built": {
+   "aarch64le": true,
+   "x86_64": true
+  },
+  "class": "standalone",
+  "installs": {
+   "bins": [],
+   "files": 72,
+   "headers": 0,
+   "libs": []
+  },
+  "linked_by_dev_name": [],
+  "runtime_closure": [],
+  "runtime_deps": [],
+  "standalone_verified": {},
+  "undeclared": [],
+  "unresolved": [],
+  "version": "2.015"
  },
  "font-noto-serif-cjk": {
   "build_closure": [],
@@ -14829,6 +14898,31 @@
   "unresolved": [],
   "version": "1.3.0"
  },
+ "kleidiai": {
+  "build_closure": [],
+  "build_deps": [],
+  "buildsys": "cmake",
+  "built": {
+   "aarch64le": true,
+   "x86_64": false
+  },
+  "class": "standalone",
+  "installs": {
+   "bins": [],
+   "files": 130,
+   "headers": 125,
+   "libs": [
+    "usr/local/lib/libkleidiai.so"
+   ]
+  },
+  "linked_by_dev_name": [],
+  "runtime_closure": [],
+  "runtime_deps": [],
+  "standalone_verified": {},
+  "undeclared": [],
+  "unresolved": [],
+  "version": "1.9.0"
+ },
  "labwc": {
   "build_closure": [
    "brotli",
@@ -19566,6 +19660,32 @@
   "undeclared": [],
   "unresolved": [],
   "version": "2.6.2"
+ },
+ "libucontext": {
+  "build_closure": [],
+  "build_deps": [],
+  "buildsys": "meson",
+  "built": {
+   "aarch64le": true,
+   "x86_64": true
+  },
+  "class": "standalone",
+  "installs": {
+   "bins": [],
+   "files": 6,
+   "headers": 2,
+   "libs": [
+    "usr/local/lib/libucontext.so",
+    "usr/local/lib/libucontext.so.1"
+   ]
+  },
+  "linked_by_dev_name": [],
+  "runtime_closure": [],
+  "runtime_deps": [],
+  "standalone_verified": {},
+  "undeclared": [],
+  "unresolved": [],
+  "version": "1.5.2"
  },
  "libunibreak": {
   "build_closure": [],
@@ -25692,6 +25812,35 @@
   "unresolved": [],
   "version": "1.10.1"
  },
+ "ode": {
+  "build_closure": [],
+  "build_deps": [],
+  "buildsys": "cmake",
+  "built": {
+   "aarch64le": true,
+   "x86_64": true
+  },
+  "class": "standalone",
+  "installs": {
+   "bins": [
+    "usr/local/bin/ode-config"
+   ],
+   "files": 37,
+   "headers": 28,
+   "libs": [
+    "usr/local/lib/libode.so",
+    "usr/local/lib/libode.so.8",
+    "usr/local/lib/libode.so.8.2.0"
+   ]
+  },
+  "linked_by_dev_name": [],
+  "runtime_closure": [],
+  "runtime_deps": [],
+  "standalone_verified": {},
+  "undeclared": [],
+  "unresolved": [],
+  "version": "0.16.6"
+ },
  "ompl": {
   "build_closure": [
    "boost",
@@ -31274,6 +31423,48 @@
   "unresolved": [],
   "version": "2.3.0"
  },
+ "pnpm": {
+  "build_closure": [
+   "ada",
+   "brotli",
+   "c-ares",
+   "icu",
+   "libuv",
+   "nghttp2",
+   "nodejs",
+   "openssl",
+   "simdjson",
+   "simdutf",
+   "sqlite",
+   "zlib",
+   "zstd"
+  ],
+  "build_deps": [
+   "nodejs"
+  ],
+  "buildsys": "custom",
+  "built": {
+   "aarch64le": true,
+   "x86_64": true
+  },
+  "class": "runtime-standalone",
+  "installs": {
+   "bins": [
+    "usr/local/bin/pnpm",
+    "usr/local/bin/pnpx"
+   ],
+   "files": 1064,
+   "headers": 0,
+   "libs": []
+  },
+  "linked_by_dev_name": [],
+  "runtime_closure": [],
+  "runtime_deps": [],
+  "standalone_verified": {},
+  "undeclared": [],
+  "unresolved": [],
+  "version": "10.34.9"
+ },
  "pocl": {
   "build_closure": [
    "bzip2",
@@ -36782,6 +36973,47 @@
   "unresolved": [],
   "version": "1.3.1"
  },
+ "python3-looseversion": {
+  "build_closure": [
+   "bzip2",
+   "expat",
+   "gdbm",
+   "gettext",
+   "libffi",
+   "libiconv",
+   "libunistring",
+   "ncurses",
+   "openssl",
+   "python3",
+   "readline",
+   "sqlite",
+   "xz",
+   "zlib",
+   "zstd"
+  ],
+  "build_deps": [
+   "python3"
+  ],
+  "buildsys": "custom",
+  "built": {
+   "aarch64le": true,
+   "x86_64": true
+  },
+  "class": "runtime-standalone",
+  "installs": {
+   "bins": [],
+   "files": 7,
+   "headers": 0,
+   "libs": []
+  },
+  "linked_by_dev_name": [],
+  "runtime_closure": [],
+  "runtime_deps": [],
+  "standalone_verified": {},
+  "undeclared": [],
+  "unresolved": [],
+  "version": "1.3.0"
+ },
  "python3-lxml": {
   "build_closure": [
    "bzip2",
@@ -37415,6 +37647,47 @@
   "undeclared": [],
   "unresolved": [],
   "version": "1.1.1"
+ },
+ "python3-pathvalidate": {
+  "build_closure": [
+   "bzip2",
+   "expat",
+   "gdbm",
+   "gettext",
+   "libffi",
+   "libiconv",
+   "libunistring",
+   "ncurses",
+   "openssl",
+   "python3",
+   "readline",
+   "sqlite",
+   "xz",
+   "zlib",
+   "zstd"
+  ],
+  "build_deps": [
+   "python3"
+  ],
+  "buildsys": "custom",
+  "built": {
+   "aarch64le": true,
+   "x86_64": true
+  },
+  "class": "runtime-standalone",
+  "installs": {
+   "bins": [],
+   "files": 20,
+   "headers": 0,
+   "libs": []
+  },
+  "linked_by_dev_name": [],
+  "runtime_closure": [],
+  "runtime_deps": [],
+  "standalone_verified": {},
+  "undeclared": [],
+  "unresolved": [],
+  "version": "3.3.1"
  },
  "python3-pexpect": {
   "build_closure": [
@@ -38297,6 +38570,55 @@
   "undeclared": [],
   "unresolved": [],
   "version": "0.12.1"
+ },
+ "python3-pyqt-builder": {
+  "build_closure": [
+   "bzip2",
+   "expat",
+   "gdbm",
+   "gettext",
+   "libffi",
+   "libiconv",
+   "libunistring",
+   "ncurses",
+   "openssl",
+   "python3",
+   "python3-packaging",
+   "python3-setuptools",
+   "python3-sip",
+   "readline",
+   "sqlite",
+   "xz",
+   "zlib",
+   "zstd"
+  ],
+  "build_deps": [
+   "python3",
+   "python3-packaging",
+   "python3-sip"
+  ],
+  "buildsys": "custom",
+  "built": {
+   "aarch64le": true,
+   "x86_64": true
+  },
+  "class": "runtime-standalone",
+  "installs": {
+   "bins": [
+    "usr/local/bin/pyqt-bundle",
+    "usr/local/bin/pyqt-qt-wheel"
+   ],
+   "files": 79,
+   "headers": 0,
+   "libs": []
+  },
+  "linked_by_dev_name": [],
+  "runtime_closure": [],
+  "runtime_deps": [],
+  "standalone_verified": {},
+  "undeclared": [],
+  "unresolved": [],
+  "version": "1.21.0"
  },
  "python3-pyserial": {
   "build_closure": [
@@ -39217,6 +39539,58 @@
   "undeclared": [],
   "unresolved": [],
   "version": "9.2.2"
+ },
+ "python3-sip": {
+  "build_closure": [
+   "bzip2",
+   "expat",
+   "gdbm",
+   "gettext",
+   "libffi",
+   "libiconv",
+   "libunistring",
+   "ncurses",
+   "openssl",
+   "python3",
+   "python3-packaging",
+   "python3-setuptools",
+   "readline",
+   "sqlite",
+   "xz",
+   "zlib",
+   "zstd"
+  ],
+  "build_deps": [
+   "python3",
+   "python3-packaging",
+   "python3-setuptools"
+  ],
+  "buildsys": "custom",
+  "built": {
+   "aarch64le": true,
+   "x86_64": true
+  },
+  "class": "runtime-standalone",
+  "installs": {
+   "bins": [
+    "usr/local/bin/sip-build",
+    "usr/local/bin/sip-distinfo",
+    "usr/local/bin/sip-install",
+    "usr/local/bin/sip-module",
+    "usr/local/bin/sip-sdist",
+    "usr/local/bin/sip-wheel"
+   ],
+   "files": 679,
+   "headers": 0,
+   "libs": []
+  },
+  "linked_by_dev_name": [],
+  "runtime_closure": [],
+  "runtime_deps": [],
+  "standalone_verified": {},
+  "undeclared": [],
+  "unresolved": [],
+  "version": "6.17.3"
  },
  "python3-six": {
   "build_closure": [

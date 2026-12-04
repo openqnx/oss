@@ -1,0 +1,23 @@
+ODE's bundled 'ou' library redefines offsetof on QNX as pointer arithmetic on the address 8, a workaround for an old QNX compiler warning. With the SDP 8.0 libc++ that is no constant expression, and <string>/<vector> fail to compile ('reinterpret_cast ... is not a constant expression'). The SDP's own offsetof is __builtin_offsetof, so the redefinition is dropped.
+
+Upstream-Status: QNX-specific
+
+--- a/ou/include/ou/macros.h
++++ b/ou/include/ou/macros.h
+@@ -34,14 +34,8 @@
+ //////////////////////////////////////////////////////////////////////////
+ // offsetof macro redefinition for QNX (to avoid compiler warning)
+ 
+-#if _OU_TARGET_OS == _OU_TARGET_OS_QNX
+-
+-
+-#undef offsetof
+-#define offsetof(s, m) ((size_t)&(((s *)8)->m) - (size_t)8)
+-
+-
+-#endif // #if _OU_TARGET_OS == _OU_TARGET_OS_QNX
++// (QNX: the SDP's <stddef.h> uses __builtin_offsetof, which C++ needs as a
++// constant expression; the old pointer-arithmetic replacement is not one.)
+ 
+ 
+ //////////////////////////////////////////////////////////////////////////

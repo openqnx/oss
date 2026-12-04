@@ -1,6 +1,6 @@
-# oss-desktop 1.1
+# oss-desktop 2.0
 
-> Desktop session with labwc, Xfce panel, terminal and file manager
+> Complete desktop for QNX: session, applications, developer tools (meta package)
 
 **🟡 Runtime-standalone** — Needs other components **to build** (listed below), but what it installs runs on the target **on its own**.
 
@@ -9,10 +9,10 @@
 | Upstream | see recipe.sh |
 | Build system | custom (see recipe) |
 | QNX patches | 0 |
-| Build dependencies | [`labwc`](../labwc/) [`swaybg`](../swaybg/) [`xfce4-panel`](../xfce4-panel/) [`xfce4-session`](../xfce4-session/) [`xfce4-settings`](../xfce4-settings/) [`xfce4-terminal`](../xfce4-terminal/) [`thunar`](../thunar/) [`xfce4-appfinder`](../xfce4-appfinder/) [`dbus`](../dbus/) [`adwaita-icon-theme`](../adwaita-icon-theme/) [`hicolor-icon-theme`](../hicolor-icon-theme/) [`lxde-icon-theme`](../lxde-icon-theme/) [`font-dejavu`](../font-dejavu/) [`oss-network-plugin`](../oss-network-plugin/) [`xfce4-alsa-plugin`](../xfce4-alsa-plugin/) |
+| Build dependencies | [`oss-desktop-core`](../oss-desktop-core/) [`oss-desktop-theme`](../oss-desktop-theme/) [`oss-desktop-preferences`](../oss-desktop-preferences/) [`oss-desktop-utilities`](../oss-desktop-utilities/) [`oss-desktop-applications`](../oss-desktop-applications/) [`oss-desktop-developer`](../oss-desktop-developer/) [`oss-desktop-graphics`](../oss-desktop-graphics/) [`oss-desktop-extras`](../oss-desktop-extras/) [`oss-desktop-flutter`](../oss-desktop-flutter/) |
 | Run-time dependencies | none (QNX SDP only) |
 | Targets | QNX SDP 8.0 — `aarch64le`, `x86_64` |
-| On-target test | [`test_labwc`](../../tests/src/) |
+| On-target test | [`test_oss_desktop`](../../tests/src/) |
 
 ## Install and remove on a target
 
@@ -28,8 +28,8 @@ Each package's page gives the exact file, URL, SHA-256 and dependencies per arch
 
 ```sh
 # on the QNX target, as root
-apk add qnx-test-labwc && /usr/local/bin/qnx-port-tests/test_labwc    # its on-target test, from tests-8.0.6-<arch>
-apk del oss-desktop qnx-test-labwc
+apk add qnx-test-oss-desktop && /usr/local/bin/qnx-port-tests/test_oss_desktop    # its on-target test, from tests-8.0.6-<arch>-m-z
+apk del oss-desktop qnx-test-oss-desktop
 ```
 
 By hand (B-2), from the release `packages-8.0.6-<arch>-m-z`; take `<file>` and `<sha256>` from the package's page (or its release's `INDEX`: `name|version|depends|file|sha256|...`), and install its dependencies first, the same way:
@@ -64,15 +64,15 @@ source ./env.sh aarch64le              # or x86_64; once per shell
 
 `env.sh` sets up the cross compiler (`qcc`/`q++`), the staging tree `stage/<arch>/usr/local` (= `/usr/local` on the target), pkg-config, and the CMake/Meson toolchain files.
 
-**Build the dependencies first** (98 component(s)), or let `qnxbuild` do it:
+**Build the dependencies first** (292 component(s)), or let `qnxbuild` do it:
 
 ```bash
-./scripts/qnxbuild labwc swaybg xfce4-panel xfce4-session xfce4-settings xfce4-terminal thunar xfce4-appfinder dbus adwaita-icon-theme hicolor-icon-theme lxde-icon-theme font-dejavu oss-network-plugin xfce4-alsa-plugin
+./scripts/qnxbuild oss-desktop-core oss-desktop-theme oss-desktop-preferences oss-desktop-utilities oss-desktop-applications oss-desktop-developer oss-desktop-graphics oss-desktop-extras oss-desktop-flutter
 ```
 
-<details><summary>Full build chain (98)</summary>
+<details><summary>Full build chain (292)</summary>
 
-[`adwaita-icon-theme`](../adwaita-icon-theme/) [`at-spi2-core`](../at-spi2-core/) [`brotli`](../brotli/) [`bzip2`](../bzip2/) [`cairo`](../cairo/) [`dbus`](../dbus/) [`exo`](../exo/) [`expat`](../expat/) [`font-dejavu`](../font-dejavu/) [`fontconfig`](../fontconfig/) [`freetype`](../freetype/) [`fribidi`](../fribidi/) [`garcon`](../garcon/) [`gdbm`](../gdbm/) [`gdk-pixbuf`](../gdk-pixbuf/) [`gettext`](../gettext/) [`giflib`](../giflib/) [`glib`](../glib/) [`gmp`](../gmp/) [`gnutls`](../gnutls/) [`graphene`](../graphene/) [`graphite2`](../graphite2/) [`gtk-layer-shell`](../gtk-layer-shell/) [`gtk3`](../gtk3/) [`gtk4`](../gtk4/) [`harfbuzz`](../harfbuzz/) [`hicolor-icon-theme`](../hicolor-icon-theme/) [`icu`](../icu/) [`labwc`](../labwc/) [`lcms2`](../lcms2/) [`libdrm-headers`](../libdrm-headers/) [`libepoxy`](../libepoxy/) [`libexif`](../libexif/) [`libffi`](../libffi/) [`libiconv`](../libiconv/) [`libidn2`](../libidn2/) [`libjpeg-turbo`](../libjpeg-turbo/) [`libnotify`](../libnotify/) [`libpng`](../libpng/) [`libsfdo`](../libsfdo/) [`libtasn1`](../libtasn1/) [`libtiff`](../libtiff/) [`libunistring`](../libunistring/) [`libwebp`](../libwebp/) [`libx11`](../libx11/) [`libxau`](../libxau/) [`libxcb`](../libxcb/) [`libxcomposite`](../libxcomposite/) [`libxcursor`](../libxcursor/) [`libxdamage`](../libxdamage/) [`libxdmcp`](../libxdmcp/) [`libxext`](../libxext/) [`libxfce4ui`](../libxfce4ui/) [`libxfce4util`](../libxfce4util/) [`libxfce4windowing`](../libxfce4windowing/) [`libxfixes`](../libxfixes/) [`libxft`](../libxft/) [`libxi`](../libxi/) [`libxinerama`](../libxinerama/) [`libxkbcommon`](../libxkbcommon/) [`libxml2`](../libxml2/) [`libxrandr`](../libxrandr/) [`libxrender`](../libxrender/) [`libxtst`](../libxtst/) [`linux-headers-input-codes`](../linux-headers-input-codes/) [`lxde-icon-theme`](../lxde-icon-theme/) [`lz4`](../lz4/) [`lzo`](../lzo/) [`ncurses`](../ncurses/) [`nettle`](../nettle/) [`openssl`](../openssl/) [`oss-network-plugin`](../oss-network-plugin/) [`pango`](../pango/) [`pcre2`](../pcre2/) [`pixman`](../pixman/) [`pthread-stubs`](../pthread-stubs/) [`python3`](../python3/) [`readline`](../readline/) [`sqlite`](../sqlite/) [`swaybg`](../swaybg/) [`thunar`](../thunar/) [`vte`](../vte/) [`wayland`](../wayland/) [`wayland-protocols`](../wayland-protocols/) [`wlroots`](../wlroots/) [`xcb-proto`](../xcb-proto/) [`xfce4-alsa-plugin`](../xfce4-alsa-plugin/) [`xfce4-appfinder`](../xfce4-appfinder/) [`xfce4-panel`](../xfce4-panel/) [`xfce4-session`](../xfce4-session/) [`xfce4-settings`](../xfce4-settings/) [`xfce4-terminal`](../xfce4-terminal/) [`xfconf`](../xfconf/) [`xorgproto`](../xorgproto/) [`xtrans`](../xtrans/) [`xz`](../xz/) [`zlib`](../zlib/) [`zstd`](../zstd/)
+[`7zip`](../7zip/) [`abiword`](../abiword/) [`ada`](../ada/) [`adwaita-fonts`](../adwaita-fonts/) [`adwaita-icon-theme`](../adwaita-icon-theme/) [`aom`](../aom/) [`aspell`](../aspell/) [`at-spi2-core`](../at-spi2-core/) [`avahi`](../avahi/) [`binutils`](../binutils/) [`boost`](../boost/) [`brotli`](../brotli/) [`bzip2`](../bzip2/) [`c-ares`](../c-ares/) [`cairo`](../cairo/) [`chrony`](../chrony/) [`cmake`](../cmake/) [`cups`](../cups/) [`cups-filters`](../cups-filters/) [`curl`](../curl/) [`dav1d`](../dav1d/) [`dbus`](../dbus/) [`dbus-glib`](../dbus-glib/) [`dconf`](../dconf/) [`desktop-file-utils`](../desktop-file-utils/) [`enchant`](../enchant/) [`epiphany`](../epiphany/) [`evince`](../evince/) [`exiv2`](../exiv2/) [`exo`](../exo/) [`expat`](../expat/) [`fdk-aac`](../fdk-aac/) [`ffmpeg`](../ffmpeg/) [`ffmpegthumbnailer`](../ffmpegthumbnailer/) [`file`](../file/) [`flac`](../flac/) [`flutter-counter-example`](../flutter-counter-example/) [`flutter-engine`](../flutter-engine/) [`flutter-hmi-demo`](../flutter-hmi-demo/) [`font-cantarell`](../font-cantarell/) [`font-dejavu`](../font-dejavu/) [`font-hack`](../font-hack/) [`font-inconsolata`](../font-inconsolata/) [`font-inter`](../font-inter/) [`font-liberation`](../font-liberation/) [`font-noto-emoji`](../font-noto-emoji/) [`font-noto-sans-cjk`](../font-noto-sans-cjk/) [`font-util`](../font-util/) [`fontconfig`](../fontconfig/) [`fontenc`](../fontenc/) [`freetype`](../freetype/) [`fribidi`](../fribidi/) [`garcon`](../garcon/) [`gcr`](../gcr/) [`gdb`](../gdb/) [`gdbm`](../gdbm/) [`gdk-pixbuf`](../gdk-pixbuf/) [`geany`](../geany/) [`geany-plugins`](../geany-plugins/) [`gettext`](../gettext/) [`giflib`](../giflib/) [`git`](../git/) [`glib`](../glib/) [`glib-networking`](../glib-networking/) [`gmp`](../gmp/) [`gnome-keyring`](../gnome-keyring/) [`gnumeric`](../gnumeric/) [`gnutls`](../gnutls/) [`gobject-introspection`](../gobject-introspection/) [`goffice`](../goffice/) [`graphene`](../graphene/) [`graphite2`](../graphite2/) [`gsettings-desktop-schemas`](../gsettings-desktop-schemas/) [`gst-libav`](../gst-libav/) [`gst-plugins-bad`](../gst-plugins-bad/) [`gst-plugins-base`](../gst-plugins-base/) [`gst-plugins-good`](../gst-plugins-good/) [`gst-plugins-ugly`](../gst-plugins-ugly/) [`gstreamer`](../gstreamer/) [`gthumb`](../gthumb/) [`gtk-layer-shell`](../gtk-layer-shell/) [`gtk-vnc`](../gtk-vnc/) [`gtk3`](../gtk3/) [`gtk4`](../gtk4/) [`gtksourceview4`](../gtksourceview4/) [`harfbuzz`](../harfbuzz/) [`hicolor-icon-theme`](../hicolor-icon-theme/) [`highway`](../highway/) [`htop`](../htop/) [`hyphen`](../hyphen/) [`icu`](../icu/) [`intltool`](../intltool/) [`ippusbxd`](../ippusbxd/) [`iso-codes`](../iso-codes/) [`json-glib`](../json-glib/) [`labwc`](../labwc/) [`lame`](../lame/) [`lcms2`](../lcms2/) [`libarchive`](../libarchive/) [`libavif`](../libavif/) [`libdaemon`](../libdaemon/) [`libdazzle`](../libdazzle/) [`libdrm-headers`](../libdrm-headers/) [`libepoxy`](../libepoxy/) [`libexif`](../libexif/) [`libffi`](../libffi/) [`libgcrypt`](../libgcrypt/) [`libgpg-error`](../libgpg-error/) [`libgsf`](../libgsf/) [`libhandy`](../libhandy/) [`libice`](../libice/) [`libiconv`](../libiconv/) [`libidn2`](../libidn2/) [`libinih`](../libinih/) [`libjpeg-turbo`](../libjpeg-turbo/) [`libjxl`](../libjxl/) [`libmd`](../libmd/) [`libnotify`](../libnotify/) [`libogg`](../libogg/) [`libpaper`](../libpaper/) [`libpng`](../libpng/) [`libportal`](../libportal/) [`libproxy`](../libproxy/) [`libpsl`](../libpsl/) [`librsvg`](../librsvg/) [`libsecret`](../libsecret/) [`libsfdo`](../libsfdo/) [`libsm`](../libsm/) [`libsoup`](../libsoup/) [`libtasn1`](../libtasn1/) [`libtheora`](../libtheora/) [`libtiff`](../libtiff/) [`libunistring`](../libunistring/) [`libusb`](../libusb/) [`libuv`](../libuv/) [`libvorbis`](../libvorbis/) [`libvpx`](../libvpx/) [`libwebp`](../libwebp/) [`libx11`](../libx11/) [`libxau`](../libxau/) [`libxcb`](../libxcb/) [`libxcomposite`](../libxcomposite/) [`libxcrypt`](../libxcrypt/) [`libxcursor`](../libxcursor/) [`libxcvt`](../libxcvt/) [`libxdamage`](../libxdamage/) [`libxdmcp`](../libxdmcp/) [`libxext`](../libxext/) [`libxfce4ui`](../libxfce4ui/) [`libxfce4util`](../libxfce4util/) [`libxfce4windowing`](../libxfce4windowing/) [`libxfixes`](../libxfixes/) [`libxfont2`](../libxfont2/) [`libxft`](../libxft/) [`libxi`](../libxi/) [`libxinerama`](../libxinerama/) [`libxkbcommon`](../libxkbcommon/) [`libxkbfile`](../libxkbfile/) [`libxml2`](../libxml2/) [`libxmu`](../libxmu/) [`libxrandr`](../libxrandr/) [`libxrender`](../libxrender/) [`libxshmfence`](../libxshmfence/) [`libxslt`](../libxslt/) [`libxt`](../libxt/) [`libxtst`](../libxtst/) [`libyaml`](../libyaml/) [`libyuv`](../libyuv/) [`linux-headers-input-codes`](../linux-headers-input-codes/) [`llvm`](../llvm/) [`lxde-icon-theme`](../lxde-icon-theme/) [`lz4`](../lz4/) [`lzo`](../lzo/) [`make`](../make/) [`mate-calc`](../mate-calc/) [`mesa`](../mesa/) [`meson`](../meson/) [`mousepad`](../mousepad/) [`mpc`](../mpc/) [`mpfr`](../mpfr/) [`mpg123`](../mpg123/) [`msgpack-c`](../msgpack-c/) [`nano`](../nano/) [`native-toolchain`](../native-toolchain/) [`ncurses`](../ncurses/) [`nettle`](../nettle/) [`nghttp2`](../nghttp2/) [`ninja`](../ninja/) [`nodejs`](../nodejs/) [`npm`](../npm/) [`numpy`](../numpy/) [`openblas`](../openblas/) [`openh264`](../openh264/) [`openjpeg`](../openjpeg/) [`openpam`](../openpam/) [`openssh`](../openssh/) [`openssl`](../openssl/) [`opus`](../opus/) [`opusfile`](../opusfile/) [`orc`](../orc/) [`oss-desktop-applications`](../oss-desktop-applications/) [`oss-desktop-core`](../oss-desktop-core/) [`oss-desktop-developer`](../oss-desktop-developer/) [`oss-desktop-extras`](../oss-desktop-extras/) [`oss-desktop-flutter`](../oss-desktop-flutter/) [`oss-desktop-graphics`](../oss-desktop-graphics/) [`oss-desktop-preferences`](../oss-desktop-preferences/) [`oss-desktop-theme`](../oss-desktop-theme/) [`oss-desktop-utilities`](../oss-desktop-utilities/) [`oss-greeter`](../oss-greeter/) [`oss-network-plugin`](../oss-network-plugin/) [`oss-software`](../oss-software/) [`p11-kit`](../p11-kit/) [`pango`](../pango/) [`parole`](../parole/) [`pcre2`](../pcre2/) [`perl`](../perl/) [`perl-error`](../perl-error/) [`pixman`](../pixman/) [`pkgconf`](../pkgconf/) [`poppler`](../poppler/) [`pthread-stubs`](../pthread-stubs/) [`pygame`](../pygame/) [`python3`](../python3/) [`python3-distlib`](../python3-distlib/) [`python3-filelock`](../python3-filelock/) [`python3-packaging`](../python3-packaging/) [`python3-pip`](../python3-pip/) [`python3-platformdirs`](../python3-platformdirs/) [`python3-setuptools`](../python3-setuptools/) [`python3-virtualenv`](../python3-virtualenv/) [`python3-wheel`](../python3-wheel/) [`qnx-flutter-wayland`](../qnx-flutter-wayland/) [`qpdf`](../qpdf/) [`readline`](../readline/) [`rust`](../rust/) [`sdl2`](../sdl2/) [`sdl2-image`](../sdl2-image/) [`sdl2-mixer`](../sdl2-mixer/) [`sdl2-ttf`](../sdl2-ttf/) [`shared-mime-info`](../shared-mime-info/) [`simdjson`](../simdjson/) [`simdutf`](../simdutf/) [`sqlite`](../sqlite/) [`sudo`](../sudo/) [`svt-av1`](../svt-av1/) [`swaybg`](../swaybg/) [`swayidle`](../swayidle/) [`swaylock`](../swaylock/) [`taglib`](../taglib/) [`thunar`](../thunar/) [`tumbler`](../tumbler/) [`tzdata`](../tzdata/) [`vte`](../vte/) [`wayland`](../wayland/) [`wayland-protocols`](../wayland-protocols/) [`webkitgtk`](../webkitgtk/) [`webrtc`](../webrtc/) [`webrtc-screencast`](../webrtc-screencast/) [`wlr-protocols`](../wlr-protocols/) [`wlroots`](../wlroots/) [`woff2`](../woff2/) [`wv`](../wv/) [`x264`](../x264/) [`x265`](../x265/) [`xarchiver`](../xarchiver/) [`xcb-proto`](../xcb-proto/) [`xdg-user-dirs`](../xdg-user-dirs/) [`xdg-utils`](../xdg-utils/) [`xfce4-alsa-plugin`](../xfce4-alsa-plugin/) [`xfce4-appfinder`](../xfce4-appfinder/) [`xfce4-cpugraph-plugin`](../xfce4-cpugraph-plugin/) [`xfce4-genmon-plugin`](../xfce4-genmon-plugin/) [`xfce4-notifyd`](../xfce4-notifyd/) [`xfce4-panel`](../xfce4-panel/) [`xfce4-screenshooter`](../xfce4-screenshooter/) [`xfce4-session`](../xfce4-session/) [`xfce4-settings`](../xfce4-settings/) [`xfce4-taskmanager`](../xfce4-taskmanager/) [`xfce4-terminal`](../xfce4-terminal/) [`xfconf`](../xfconf/) [`xfdesktop`](../xfdesktop/) [`xkbcomp`](../xkbcomp/) [`xkeyboard-config`](../xkeyboard-config/) [`xorgproto`](../xorgproto/) [`xtrans`](../xtrans/) [`xwayland`](../xwayland/) [`xxhash`](../xxhash/) [`xz`](../xz/) [`zip`](../zip/) [`zlib`](../zlib/) [`zstd`](../zstd/)
 </details>
 
 ### 2. Get the upstream source
@@ -101,28 +101,22 @@ do_build() { :; }
 
 ```bash
 do_install() {
-  install -Dm755 "$S/bin/oss-desktop" "$STAGE$PREFIX/bin/oss-desktop"
-  install -Dm755 "$S/bin/oss-desktop-menu" "$STAGE$PREFIX/bin/oss-desktop-menu"
-  install -d "$STAGE$PREFIX/share/oss-desktop" && cp -a "$S/share/oss-desktop/." "$STAGE$PREFIX/share/oss-desktop/" && \
-  install -Dm644 "$S/share/glib-2.0/schemas/50_oss-desktop.gschema.override" \
-                 "$STAGE$PREFIX/share/glib-2.0/schemas/50_oss-desktop.gschema.override"
+  install -d "$STAGE$PREFIX/share/oss-desktop"
+  { cat "$S/share/oss-desktop/oss-desktop.list.in"; printf '%s\n' $RUNTIME_DEPS; } > "$STAGE$PREFIX/share/oss-desktop/oss-desktop.list"
+  chmod 644 "$STAGE$PREFIX/share/oss-desktop/oss-desktop.list"
 }
 ```
 
 Why the configuration looks like this (from [`recipe.sh`](recipe.sh)):
 
-- oss-desktop: a desktop session on QNX Screen from the ported components, in the way of QNX Everywhere's Developer Desktop -- labwc (window manager, on wlroots' QNX Screen backend), swaybg (background colour) and the Xfce session (xfce4-session: settings daemon, the panel, Thunar, and xfdesktop -- the wallpaper and desktop icons -- when installed): one panel at the top with the Applications menu, launchers (terminal, files, web browser), the clock and the log out / restart / shut down buttons. The root menu (right click on the background) lists every installed application and runs the port test suite in a terminal. This component is only the session: a start script, oss-desktop, labwc's configuration and the Xfce defaults (files/); the programs are the components below. An image that boots into it: scripts/make-ported-image --desktop. The panel of the session (share/oss-desktop/xdg/xfce4/panel/default.xml) has the network and the volume plugin: without their packages xfce4-panel opens a "Plugin ... could not be loaded" dialog at every start.
+- oss-desktop: the whole desktop with one command, "apk add oss-desktop" (until 1.0 this meta package was qnx-desktop, and oss-desktop was the session alone: that is oss-desktop-core now) -- a session like Raspberry Pi OS' on QNX Screen, from the ported components. Like rpd-wayland-all there, it is only the sum of the groups below, each a meta package of its own that can be installed alone (a board short of space takes oss-desktop-core and oss-desktop-theme: the session and its look): oss-desktop-core          the session: labwc, Xfce panel/session/settings, Thunar, terminal, D-Bus; the boot entry oss-desktop-start oss-desktop-theme         icon themes, fonts (CJK, emoji) oss-desktop-preferences   printing, service discovery, time oss-desktop-utilities     editor, image viewer, calculator, archives oss-desktop-applications  web browser, media players oss-desktop-developer     compiler, CMake, Python, Git, GDB, Node.js oss-desktop-graphics      GStreamer plugin sets, FFmpeg, Mesa oss-desktop-extras        desktop in a browser, VNC viewer, SSH, sudo oss-desktop-flutter       Flutter engine, Wayland embedder, sample applications What QNX itself must provide (Screen with the board's graphics support, input, network, a writable /data) is not a package: the board image carries it. To add when written (not in ports/ yet): oss-desktop-pi            board tools: vcgencmd/pinctrl counterparts, a configuration tool, panel temperature/voltage
+- The package must hold a file to exist (qnxpkg writes no package for an empty file list): the member list, share/oss-desktop/oss-desktop.list -- the header from files/ and one member per line, written from RUNTIME_DEPS so that the list on the target is what the package depends on.
 
 Or all of steps 2–4 at once: `./scripts/qnxbuild -a $QNX_ARCH oss-desktop`.
 
 ### 5. What it installs
 
-12 files under `/usr/local`, 2 programs.
-
-```
-/usr/local/bin/oss-desktop
-/usr/local/bin/oss-desktop-menu
-```
+1 files under `/usr/local`.
 
 The complete list is `stage/<arch>/.manifest/oss-desktop` after a build.
 
@@ -160,12 +154,12 @@ QNX has no `ld.so.conf`; make the libraries findable with `. /data/oss/etc/oss-e
 
 ### Test
 
-[`test_labwc`](../../tests/src/) links oss-desktop the way an application would and checks its core API on the target. It is a package of its own, `qnx-test-labwc`, in the tests repository (`test_suites/8.0/<arch>/`, `scripts/qnxpkg --tests`; on GitHub the release `tests-8.0.6-<arch>`), which apk-setup adds next to the package repository:
+[`test_oss_desktop`](../../tests/src/) links oss-desktop the way an application would and checks its core API on the target. It is a package of its own, `qnx-test-oss-desktop`, in the tests repository (`test_suites/8.0/<arch>/`, `scripts/qnxpkg --tests`; on GitHub the release `tests-8.0.6-<arch>-m-z`), which apk-setup adds next to the package repository:
 
 ```sh
 # on the target
-apk add qnx-test-labwc
-/usr/local/bin/qnx-port-tests/test_labwc
+apk add qnx-test-oss-desktop
+/usr/local/bin/qnx-port-tests/test_oss_desktop
 ```
 
 ```
@@ -174,85 +168,87 @@ apk add qnx-test-labwc
 PASS oss-desktop
 ```
 
-`apk add qnx-port-tests` adds `run-on-target.sh`, which runs every installed test. Without apk: `./tests/build-tests.sh $QNX_ARCH`, copy `stage/$QNX_ARCH/usr/local/bin/qnx-port-tests/test_labwc` over and run it with `LD_LIBRARY_PATH=/usr/local/lib`; `./tests/make-bundle.sh && ./tests/deploy-and-run.sh <arch> <target>` runs every test at once.
+`apk add qnx-port-tests` adds `run-on-target.sh`, which runs every installed test. Without apk: `./tests/build-tests.sh $QNX_ARCH`, copy `stage/$QNX_ARCH/usr/local/bin/qnx-port-tests/test_oss_desktop` over and run it with `LD_LIBRARY_PATH=/usr/local/lib`; `./tests/make-bundle.sh && ./tests/deploy-and-run.sh <arch> <target>` runs every test at once.
 
 ## How it was verified
 
 1. **Built** from the original source with the patches above for `aarch64le`, `x86_64`, by `scripts/qnxbuild` from a clean build directory.
 2. **Staging audits** (`scripts/check-all`) over what it installs: every undefined symbol resolvable, no library taken from the SDP where this tree builds one, development links present, no duplicate files, no host binaries or build paths, no private copies of libc, every DT_NEEDED a plain soname.
-3. **On the target**: [`test_labwc`](../../tests/src/) -- a program linked against oss-desktop the way an application would be -- run on QNX 8.0, each check printing `ok`/`FAIL`:
+3. **On the target**: [`test_oss_desktop`](../../tests/src/) -- a program linked against oss-desktop the way an application would be -- run on QNX 8.0, each check printing `ok`/`FAIL`:
 
-   - XDG_RUNTIME_DIR
-   - labwc started
-   - labwc's Wayland socket wayland-0 appeared
-   - client connected to labwc
-   - swaybg running on labwc (background layer surface)
-   - labwc still running after its clients
-   - labwc exits on SIGTERM
 
 Results recorded in [`tests/results/`](../../tests/results/) (`scripts/record-results`, `scripts/verify-on-target`):
 
 | Arch | Target | Installed from | Version | Result | Date | Log |
 |---|---|---|---|---|---|---|
-| aarch64le | QEMU aarch64le, vanilla mkqnximage image | apk:local-dists | labwc 0.20.2-r1 | ✅ PASS | 2026-11-01 | [log](../../tests/logs/aarch64le/labwc-0.20.2-r1.log) |
-| aarch64le | QEMU aarch64le, vanilla mkqnximage image | apk:local-dists | oss-desktop 1.0-r0 | ✅ PASS | 2026-11-01 | [log](../../tests/logs/aarch64le/oss-desktop-1.0-r0.log) |
-| aarch64le | QEMU aarch64le, vanilla mkqnximage image | apk:local-dists | swaybg 1.2.2-r1 | ✅ PASS | 2026-11-01 | [log](../../tests/logs/aarch64le/swaybg-1.2.2-r1.log) |
-| aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | labwc 0.20.2-r0 | ✅ PASS | 2026-11-21 | [log](../../tests/logs/8.0.6/aarch64le/labwc-0.20.2-r0.log) |
-| aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | labwc 0.20.3-r0 | ✅ PASS | 2026-11-24 | [log](../../tests/logs/8.0.6/aarch64le/labwc-0.20.3-r0.log) |
-| aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | oss-desktop 1.1-r0 | ✅ PASS | 2026-11-24 | [log](../../tests/logs/8.0.6/aarch64le/oss-desktop-1.1-r0.log) |
-| aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | swaybg 1.2.2-r0 | ✅ PASS | 2026-11-25 | [log](../../tests/logs/8.0.6/aarch64le/swaybg-1.2.2-r0.log) |
-| aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | labwc 0.20.3-r1 | ✅ PASS | 2026-11-27 | [log](../../tests/logs/8.0.6/aarch64le/labwc-0.20.3-r1.log) |
-| aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | oss-desktop 1.1-r1 | ✅ PASS | 2026-11-27 | [log](../../tests/logs/8.0.6/aarch64le/oss-desktop-1.1-r1.log) |
-| aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | swaybg 1.2.2-r1 | ✅ PASS | 2026-11-28 | [log](../../tests/logs/8.0.6/aarch64le/swaybg-1.2.2-r1.log) |
-| aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | oss-desktop 1.1-r2 | ✅ PASS | 2026-12-03 | [log](../../tests/logs/8.0.6/aarch64le/oss-desktop-1.1-r2.log) |
-| x86_64 | QEMU x86_64, vanilla mkqnximage image | apk:local-dists | labwc 0.20.2-r1 | ✅ PASS | 2026-11-01 | [log](../../tests/logs/x86_64/labwc-0.20.2-r1.log) |
-| x86_64 | QEMU x86_64, vanilla mkqnximage image | apk:local-dists | oss-desktop 1.0-r0 | ✅ PASS | 2026-11-01 | [log](../../tests/logs/x86_64/oss-desktop-1.0-r0.log) |
-| x86_64 | QEMU x86_64, vanilla mkqnximage image | apk:local-dists | swaybg 1.2.2-r1 | ✅ PASS | 2026-11-01 | [log](../../tests/logs/x86_64/swaybg-1.2.2-r1.log) |
-| x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | labwc 0.20.2-r0 | ✅ PASS | 2026-11-21 | [log](../../tests/logs/8.0.6/x86_64/labwc-0.20.2-r0.log) |
-| x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | labwc 0.20.3-r0 | ✅ PASS | 2026-11-24 | [log](../../tests/logs/8.0.6/x86_64/labwc-0.20.3-r0.log) |
-| x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | oss-desktop 1.1-r0 | ✅ PASS | 2026-11-24 | [log](../../tests/logs/8.0.6/x86_64/oss-desktop-1.1-r0.log) |
-| x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | swaybg 1.2.2-r0 | ✅ PASS | 2026-11-24 | [log](../../tests/logs/8.0.6/x86_64/swaybg-1.2.2-r0.log) |
-| x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | labwc 0.20.3-r1 | ✅ PASS | 2026-11-27 | [log](../../tests/logs/8.0.6/x86_64/labwc-0.20.3-r1.log) |
-| x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | oss-desktop 1.1-r1 | ✅ PASS | 2026-11-27 | [log](../../tests/logs/8.0.6/x86_64/oss-desktop-1.1-r1.log) |
-| x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | swaybg 1.2.2-r1 | ✅ PASS | 2026-11-27 | [log](../../tests/logs/8.0.6/x86_64/swaybg-1.2.2-r1.log) |
-| x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | oss-desktop 1.1-r2 | ✅ PASS | 2026-12-03 | [log](../../tests/logs/8.0.6/x86_64/oss-desktop-1.1-r2.log) |
+| aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | oss-desktop 2.0-r0 | ✅ PASS | 2026-12-04 | [log](../../tests/logs/8.0.6/aarch64le/oss-desktop-2.0-r0.log) |
+| aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | oss-desktop-applications 2.0-r0 | ✅ PASS | 2026-12-04 | [log](../../tests/logs/8.0.6/aarch64le/oss-desktop-applications-2.0-r0.log) |
+| aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | oss-desktop-core 2.0-r0 | ✅ PASS | 2026-12-04 | [log](../../tests/logs/8.0.6/aarch64le/oss-desktop-core-2.0-r0.log) |
+| aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | oss-desktop-developer 2.0-r0 | ✅ PASS | 2026-12-04 | [log](../../tests/logs/8.0.6/aarch64le/oss-desktop-developer-2.0-r0.log) |
+| aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | oss-desktop-extras 2.0-r0 | ✅ PASS | 2026-12-04 | [log](../../tests/logs/8.0.6/aarch64le/oss-desktop-extras-2.0-r0.log) |
+| aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | oss-desktop-flutter 2.0-r0 | ✅ PASS | 2026-12-04 | [log](../../tests/logs/8.0.6/aarch64le/oss-desktop-flutter-2.0-r0.log) |
+| aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | oss-desktop-graphics 2.0-r0 | ✅ PASS | 2026-12-04 | [log](../../tests/logs/8.0.6/aarch64le/oss-desktop-graphics-2.0-r0.log) |
+| aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | oss-desktop-preferences 2.0-r0 | ✅ PASS | 2026-12-04 | [log](../../tests/logs/8.0.6/aarch64le/oss-desktop-preferences-2.0-r0.log) |
+| aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | oss-desktop-theme 2.0-r0 | ✅ PASS | 2026-12-04 | [log](../../tests/logs/8.0.6/aarch64le/oss-desktop-theme-2.0-r0.log) |
+| aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | oss-desktop-utilities 2.0-r0 | ✅ PASS | 2026-12-04 | [log](../../tests/logs/8.0.6/aarch64le/oss-desktop-utilities-2.0-r0.log) |
+| x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | oss-desktop 2.0-r0 | ✅ PASS | 2026-12-04 | [log](../../tests/logs/8.0.6/x86_64/oss-desktop-2.0-r0.log) |
+| x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | oss-desktop-applications 2.0-r0 | ✅ PASS | 2026-12-04 | [log](../../tests/logs/8.0.6/x86_64/oss-desktop-applications-2.0-r0.log) |
+| x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | oss-desktop-core 2.0-r0 | ✅ PASS | 2026-12-04 | [log](../../tests/logs/8.0.6/x86_64/oss-desktop-core-2.0-r0.log) |
+| x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | oss-desktop-developer 2.0-r0 | ✅ PASS | 2026-12-04 | [log](../../tests/logs/8.0.6/x86_64/oss-desktop-developer-2.0-r0.log) |
+| x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | oss-desktop-extras 2.0-r0 | ✅ PASS | 2026-12-04 | [log](../../tests/logs/8.0.6/x86_64/oss-desktop-extras-2.0-r0.log) |
+| x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | oss-desktop-flutter 2.0-r0 | ✅ PASS | 2026-12-04 | [log](../../tests/logs/8.0.6/x86_64/oss-desktop-flutter-2.0-r0.log) |
+| x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | oss-desktop-graphics 2.0-r0 | ✅ PASS | 2026-12-04 | [log](../../tests/logs/8.0.6/x86_64/oss-desktop-graphics-2.0-r0.log) |
+| x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | oss-desktop-preferences 2.0-r0 | ✅ PASS | 2026-12-04 | [log](../../tests/logs/8.0.6/x86_64/oss-desktop-preferences-2.0-r0.log) |
+| x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | oss-desktop-theme 2.0-r0 | ✅ PASS | 2026-12-04 | [log](../../tests/logs/8.0.6/x86_64/oss-desktop-theme-2.0-r0.log) |
+| x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | oss-desktop-utilities 2.0-r0 | ✅ PASS | 2026-12-04 | [log](../../tests/logs/8.0.6/x86_64/oss-desktop-utilities-2.0-r0.log) |
 
 The targets are stock QNX SDP 8.0 QEMU images; [docs/qemu-test-vms.md](../../docs/qemu-test-vms.md) shows how to build the same ones and run the same commands yourself.
 
 ## Versions
 
-This recipe builds **1.1**. Every version stays available: packages in `dists/8.0/<arch>/` (`apk add oss-desktop=<version>`), sources in `ported/oss-desktop/<version>/`, results per version in `tests/results/`. Newer upstream releases: `scripts/check-updates oss-desktop`; port one with `scripts/port-update oss-desktop`.
+This recipe builds **2.0**. Every version stays available: packages in `dists/8.0/<arch>/` (`apk add oss-desktop=<version>`), sources in `ported/oss-desktop/<version>/`, results per version in `tests/results/`. Newer upstream releases: `scripts/check-updates oss-desktop`; port one with `scripts/port-update oss-desktop`.
 
 <details><summary>recipe.sh</summary>
 
 ```bash
-# oss-desktop: a desktop session on QNX Screen from the ported components, in
-# the way of QNX Everywhere's Developer Desktop -- labwc (window manager, on
-# wlroots' QNX Screen backend), swaybg (background colour) and the Xfce
-# session (xfce4-session: settings daemon, the panel, Thunar, and xfdesktop --
-# the wallpaper and desktop icons -- when installed): one panel at the top
-# with the Applications menu, launchers (terminal, files, web browser), the
-# clock and the log out / restart / shut down buttons. The root menu (right
-# click on the background) lists every installed application and runs the
-# port test suite in a terminal.
-# This component is only the session: a start script, oss-desktop, labwc's
-# configuration and the Xfce defaults (files/); the programs are the
-# components below. An image that boots into it: scripts/make-ported-image --desktop.
-# The panel of the session (share/oss-desktop/xdg/xfce4/panel/default.xml) has
-# the network and the volume plugin: without their packages xfce4-panel opens a
-# "Plugin ... could not be loaded" dialog at every start.
-VERSION=1.1
-DEPS="labwc swaybg xfce4-panel xfce4-session xfce4-settings xfce4-terminal thunar xfce4-appfinder dbus adwaita-icon-theme hicolor-icon-theme lxde-icon-theme font-dejavu oss-network-plugin xfce4-alsa-plugin"
-RUNTIME_DEPS="labwc swaybg xfce4-panel xfce4-session xfce4-settings xfce4-terminal thunar xfce4-appfinder dbus adwaita-icon-theme hicolor-icon-theme lxde-icon-theme font-dejavu oss-network-plugin xfce4-alsa-plugin"
+# oss-desktop: the whole desktop with one command, "apk add oss-desktop" (until
+# 1.0 this meta package was qnx-desktop, and oss-desktop was the session alone:
+# that is oss-desktop-core now) --
+# a session like Raspberry Pi OS' on QNX Screen, from the ported components.
+# Like rpd-wayland-all there, it is only the sum of the groups below, each a
+# meta package of its own that can be installed alone (a board short of space
+# takes oss-desktop-core and oss-desktop-theme: the session and its look):
+#   oss-desktop-core          the session: labwc, Xfce panel/session/settings,
+#                             Thunar, terminal, D-Bus; the boot entry
+#                             oss-desktop-start
+#   oss-desktop-theme         icon themes, fonts (CJK, emoji)
+#   oss-desktop-preferences   printing, service discovery, time
+#   oss-desktop-utilities     editor, image viewer, calculator, archives
+#   oss-desktop-applications  web browser, media players
+#   oss-desktop-developer     compiler, CMake, Python, Git, GDB, Node.js
+#   oss-desktop-graphics      GStreamer plugin sets, FFmpeg, Mesa
+#   oss-desktop-extras        desktop in a browser, VNC viewer, SSH, sudo
+#   oss-desktop-flutter       Flutter engine, Wayland embedder, sample applications
+# What QNX itself must provide (Screen with the board's graphics support,
+# input, network, a writable /data) is not a package: the board image carries it.
+#
+# To add when written (not in ports/ yet):
+#   oss-desktop-pi            board tools: vcgencmd/pinctrl counterparts, a
+#                             configuration tool, panel temperature/voltage
+VERSION=2.0
+DEPS="oss-desktop-core oss-desktop-theme oss-desktop-preferences oss-desktop-utilities oss-desktop-applications oss-desktop-developer oss-desktop-graphics oss-desktop-extras oss-desktop-flutter"
+RUNTIME_DEPS="oss-desktop-core oss-desktop-theme oss-desktop-preferences oss-desktop-utilities oss-desktop-applications oss-desktop-developer oss-desktop-graphics oss-desktop-extras oss-desktop-flutter"
 BUILDSYS=custom
 do_fetch() { mkdir -p "$SRCROOT" && cp -a "$RECIPE_DIR/oss-desktop/files/." "$SRCROOT/"; }
 do_build() { :; }
+# The package must hold a file to exist (qnxpkg writes no package for an empty
+# file list): the member list, share/oss-desktop/oss-desktop.list -- the header
+# from files/ and one member per line, written from RUNTIME_DEPS so that the
+# list on the target is what the package depends on.
 do_install() {
-  install -Dm755 "$S/bin/oss-desktop" "$STAGE$PREFIX/bin/oss-desktop"
-  install -Dm755 "$S/bin/oss-desktop-menu" "$STAGE$PREFIX/bin/oss-desktop-menu"
-  install -d "$STAGE$PREFIX/share/oss-desktop" && cp -a "$S/share/oss-desktop/." "$STAGE$PREFIX/share/oss-desktop/" && \
-  install -Dm644 "$S/share/glib-2.0/schemas/50_oss-desktop.gschema.override" \
-                 "$STAGE$PREFIX/share/glib-2.0/schemas/50_oss-desktop.gschema.override"
+  install -d "$STAGE$PREFIX/share/oss-desktop"
+  { cat "$S/share/oss-desktop/oss-desktop.list.in"; printf '%s\n' $RUNTIME_DEPS; } > "$STAGE$PREFIX/share/oss-desktop/oss-desktop.list"
+  chmod 644 "$STAGE$PREFIX/share/oss-desktop/oss-desktop.list"
 }
 ```
 </details>

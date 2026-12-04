@@ -115,7 +115,7 @@ do_install() {
 
 Why the configuration looks like this (from [`recipe.sh`](recipe.sh)):
 
-- oss-greeter: the log-in screen of the QNX desktop -- the place of Ubuntu's GDM or Raspberry Pi OS' greeter. Written for this tree (files/), C and GTK 3 on gtk-layer-shell. qnx-desktop-start (qnx-desktop-core) shows it when qnx-desktop.conf has DESKTOP_GREETER=yes; by default the session still logs in by itself. Each round: libexec/oss-greeter/oss-greeter-session starts, as root, a labwc of its own on QNX Screen that runs only the greeter (no menu, no key or mouse binding: share/oss-greeter/labwc) and ends with it. The greeter lists root and the ordinary users of /etc/passwd, checks the password through PAM and writes its answer -- "login <user>", "reboot" or "poweroff" -- to /data/oss/var/run/oss-greeter/result (a directory only root can read); qnx-desktop-start then starts that user's session and shows the greeter again after Log Out. PAM: OpenPAM's policy etc/pam.d/oss-greeter (found in /usr/local/etc/pam.d) names QNX's own module by its path, /system/lib/dll/pam/pam_qnx.so, for the four facilities -- as swaylock's. pam_qnx.so links OpenPAM's libpam.so.2 from /usr/local/lib: the session script sets LD_LIBRARY_PATH (oss-env.sh).
+- oss-greeter: the log-in screen of the QNX desktop -- the place of Ubuntu's GDM or Raspberry Pi OS' greeter. Written for this tree (files/), C and GTK 3 on gtk-layer-shell. oss-desktop-start (oss-desktop-core) shows it when oss-desktop.conf has DESKTOP_GREETER=yes; by default the session still logs in by itself. Each round: libexec/oss-greeter/oss-greeter-session starts, as root, a labwc of its own on QNX Screen that runs only the greeter (no menu, no key or mouse binding: share/oss-greeter/labwc) and ends with it. The greeter lists root and the ordinary users of /etc/passwd, checks the password through PAM and writes its answer -- "login <user>", "reboot" or "poweroff" -- to /data/oss/var/run/oss-greeter/result (a directory only root can read); oss-desktop-start then starts that user's session and shows the greeter again after Log Out. PAM: OpenPAM's policy etc/pam.d/oss-greeter (found in /usr/local/etc/pam.d) names QNX's own module by its path, /system/lib/dll/pam/pam_qnx.so, for the four facilities -- as swaylock's. pam_qnx.so links OpenPAM's libpam.so.2 from /usr/local/lib: the session script sets LD_LIBRARY_PATH (oss-env.sh).
 - labwc runs it; the background is an SVG (librsvg's pixbuf loader).
 
 Or all of steps 2–4 at once: `./scripts/qnxbuild -a $QNX_ARCH oss-greeter`.
@@ -203,7 +203,7 @@ This recipe builds **1.0**. Every version stays available: packages in `dists/8.
 # GDM or Raspberry Pi OS' greeter. Written for this tree (files/), C and
 # GTK 3 on gtk-layer-shell.
 #
-# qnx-desktop-start (qnx-desktop-core) shows it when qnx-desktop.conf has
+# oss-desktop-start (oss-desktop-core) shows it when oss-desktop.conf has
 # DESKTOP_GREETER=yes; by default the session still logs in by itself. Each
 # round: libexec/oss-greeter/oss-greeter-session starts, as root, a labwc of
 # its own on QNX Screen that runs only the greeter (no menu, no key or mouse
@@ -211,7 +211,7 @@ This recipe builds **1.0**. Every version stays available: packages in `dists/8.
 # and the ordinary users of /etc/passwd, checks the password through PAM and
 # writes its answer -- "login <user>", "reboot" or "poweroff" -- to
 # /data/oss/var/run/oss-greeter/result (a directory only root can read);
-# qnx-desktop-start then starts that user's session and shows the greeter
+# oss-desktop-start then starts that user's session and shows the greeter
 # again after Log Out.
 # PAM: OpenPAM's policy etc/pam.d/oss-greeter (found in /usr/local/etc/pam.d)
 # names QNX's own module by its path, /system/lib/dll/pam/pam_qnx.so, for the

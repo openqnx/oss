@@ -1,12 +1,12 @@
 /* oss-greeter -- the log-in screen of the QNX desktop (oss-desktop).
  *
  * A full-screen GTK 3 window on the layer-shell overlay of a labwc that runs
- * nothing else (qnx-desktop-start starts it as root, with DESKTOP_GREETER=yes
- * in qnx-desktop.conf). It lists the users (root and the ordinary accounts of
+ * nothing else (oss-desktop-start starts it as root, with DESKTOP_GREETER=yes
+ * in oss-desktop.conf). It lists the users (root and the ordinary accounts of
  * /etc/passwd), asks for a password and checks it through PAM (policy
  * "oss-greeter", OpenPAM: /usr/local/etc/pam.d/oss-greeter). It starts no
  * session itself: it writes its answer to a file only root can read and
- * exits, and qnx-desktop-start acts on it --
+ * exits, and oss-desktop-start acts on it --
  *     login <user>      start that user's session
  *     reboot | poweroff  restart or shut down the system
  * A wrong password says so and asks again; nothing else gets past it.

@@ -983,6 +983,15 @@ orocos-kdl-dev
 osqp
 osqp-dev
 oss-desktop
+oss-desktop-applications
+oss-desktop-core
+oss-desktop-developer
+oss-desktop-extras
+oss-desktop-flutter
+oss-desktop-graphics
+oss-desktop-preferences
+oss-desktop-theme
+oss-desktop-utilities
 oss-greeter
 oss-network-plugin
 oss-software

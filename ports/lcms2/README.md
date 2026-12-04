@@ -1,4 +1,4 @@
-# lcms2 2.16
+# lcms2 2.17
 
 > Little CMS, small-footprint ICC color management engine
 
@@ -6,7 +6,7 @@
 
 | | |
 |---|---|
-| Upstream | https://github.com/mm2/Little-CMS.git (tag `lcms2.16`) |
+| Upstream | https://github.com/mm2/Little-CMS.git (tag `lcms2.17`) |
 | Build system | Meson |
 | QNX patches | 0 |
 | Build dependencies | [`zlib`](../zlib/) |
@@ -76,7 +76,7 @@ source ./env.sh aarch64le              # or x86_64; once per shell
 ### 2. Get the upstream source
 
 ```bash
-git clone --depth 1 -b lcms2.16 --recurse-submodules --shallow-submodules \
+git clone --depth 1 -b lcms2.17 --recurse-submodules --shallow-submodules \
     https://github.com/mm2/Little-CMS.git src/lcms2
 ```
 
@@ -107,7 +107,7 @@ Or all of steps 2–4 at once: `./scripts/qnxbuild -a $QNX_ARCH lcms2`.
 ```
 /usr/local/lib/liblcms2.so
 /usr/local/lib/liblcms2.so.2
-/usr/local/lib/liblcms2.so.2.0.16
+/usr/local/lib/liblcms2.so.2.0.17
 ```
 
 The complete list is `stage/<arch>/.manifest/lcms2` after a build.
@@ -184,21 +184,23 @@ Results recorded in [`tests/results/`](../../tests/results/) (`scripts/record-re
 | aarch64le | QEMU aarch64le, vanilla mkqnximage image | apk:local-dists | lcms2 2.16-r0 | ✅ PASS | 2026-11-01 | [log](../../tests/logs/aarch64le/lcms2-2.16-r0.log) |
 | aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | lcms2 2.16-r0 | ✅ PASS | 2026-11-24 | [log](../../tests/logs/8.0.6/aarch64le/lcms2-2.16-r0.log) |
 | aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | lcms2 2.16-r1 | ✅ PASS | 2026-11-27 | [log](../../tests/logs/8.0.6/aarch64le/lcms2-2.16-r1.log) |
+| aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | lcms2 2.17-r0 | ✅ PASS | 2026-12-04 | [log](../../tests/logs/8.0.6/aarch64le/lcms2-2.17-r0.log) |
 | x86_64 | QEMU x86_64 (mkqnximage image + SDP runtime libraries) | bundle | – | ✅ PASS | 2026-10-30 | – |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image | apk:local-dists | lcms2 2.16-r0 | ✅ PASS | 2026-11-01 | [log](../../tests/logs/x86_64/lcms2-2.16-r0.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | lcms2 2.16-r0 | ✅ PASS | 2026-11-24 | [log](../../tests/logs/8.0.6/x86_64/lcms2-2.16-r0.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | lcms2 2.16-r1 | ✅ PASS | 2026-11-27 | [log](../../tests/logs/8.0.6/x86_64/lcms2-2.16-r1.log) |
+| x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | lcms2 2.17-r0 | ✅ PASS | 2026-12-04 | [log](../../tests/logs/8.0.6/x86_64/lcms2-2.17-r0.log) |
 
 The targets are stock QNX SDP 8.0 QEMU images; [docs/qemu-test-vms.md](../../docs/qemu-test-vms.md) shows how to build the same ones and run the same commands yourself.
 
 ## Versions
 
-This recipe builds **2.16**. Every version stays available: packages in `dists/8.0/<arch>/` (`apk add lcms2=<version>`), sources in `ported/lcms2/<version>/`, results per version in `tests/results/`. Newer upstream releases: `scripts/check-updates lcms2`; port one with `scripts/port-update lcms2`.
+This recipe builds **2.17**. Kept from earlier: `2.16` ([recipe and patches](versions/2.16/)). Every version stays available: packages in `dists/8.0/<arch>/` (`apk add lcms2=<version>`), sources in `ported/lcms2/<version>/`, results per version in `tests/results/`. Newer upstream releases: `scripts/check-updates lcms2`; port one with `scripts/port-update lcms2`.
 
 <details><summary>recipe.sh</summary>
 
 ```bash
-VERSION=2.16; GIT=https://github.com/mm2/Little-CMS.git; REF=lcms2.16
+VERSION=2.17; GIT=https://github.com/mm2/Little-CMS.git; REF=lcms2.17
 DEPS="zlib"
 BUILDSYS=meson
 MESON_ARGS_EXTRA=( -Dutils=false -Djpeg=disabled -Dtiff=disabled )

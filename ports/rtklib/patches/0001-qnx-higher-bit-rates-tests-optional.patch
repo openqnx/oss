@@ -1,0 +1,38 @@
+QNX: bit rates above 115200; unit tests only with BUILD_TESTING
+
+QNX's <termios.h> names bit rates up to B115200 only; a speed_t there is the rate
+itself, so the three higher ones the serial table uses are given as numbers.
+The unit tests are built only with BUILD_TESTING: they were always built, and link
+a Fortran run-time library when one is found.
+
+Upstream-Status: QNX-specific
+
+--- a/CMakeLists.txt
++++ b/CMakeLists.txt
+@@ -48,7 +48,9 @@
+ endif()
+ 
+ # tests
+-add_subdirectory(test)
++if(BUILD_TESTING)
++    add_subdirectory(test)
++endif()
+ 
+ #CPACK: General Settings
+ set(CPACK_GENERATOR "TBZ2" "RPM" "DEB")
+--- a/src/stream.c
++++ b/src/stream.c
+@@ -358,6 +358,13 @@
+     COMMTIMEOUTS co={MAXDWORD,0,0,0,0}; /* non-block-read */
+     char dcb[64]="";
+ #else
++#if defined(__QNXNTO__) && !defined(B230400)
++    /* QNX: a speed_t is the bit rate itself (B115200 is 115200); <termios.h> names
++       the rates up to 115200 only */
++#define B230400 230400L
++#define B460800 460800L
++#define B921600 921600L
++#endif
+ #ifdef __APPLE__
+     /* MacOS doesn't support higher baudrates (>230400B) */
+     const int br[]={

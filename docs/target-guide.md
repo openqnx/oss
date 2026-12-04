@@ -125,11 +125,11 @@ unpack it under `/data/oss`, or `test_suites/8.0/<arch>/bin/test_<test>`).
 ## Standalone and dependent
 
 
-**333 standalone** components build with the QNX SDP alone and run on a vanilla image with nothing else: `apk add <name>` installs one package. **677 dependent** components need others: apk installs those first by itself (the *needs at run time* column); to build one yourself, build its *build* dependencies first (`ports/<name>/README.md` lists them in order).
+**344 standalone** components build with the QNX SDP alone and run on a vanilla image with nothing else: `apk add <name>` installs one package. **686 dependent** components need others: apk installs those first by itself (the *needs at run time* column); to build one yourself, build its *build* dependencies first (`ports/<name>/README.md` lists them in order).
 
 Verified: `x86✅` / `a64✅` passed on x86_64 / aarch64 (QEMU) with the version in `dists/`, `ᵛ` on a vanilla image installed with apk; details per component in its README's *How it was verified*.
 
-### Standalone (333)
+### Standalone (344)
 
 | Component | What it is | Version | Install | Test package | Verified |
 |---|---|---|---|---|---|
@@ -169,6 +169,7 @@ Verified: `x86✅` / `a64✅` passed on x86_64 / aarch64 (QEMU) with the version
 | [`cli11`](../ports/cli11/) | Header-only command line parser for C++11 and later | 2.7.2 | `apk add cli11` | `qnx-test-cli11` | x86✅ᵛ a64✅ᵛ |
 | [`compiler-rt`](../ports/compiler-rt/) | LLVM compiler runtime: builtins and profiling libraries | 22.1.8 | `apk add compiler-rt` | `qnx-test-compiler-rt` | x86✅ᵛ a64✅ᵛ |
 | [`console_bridge`](../ports/console_bridge/) | ROS-independent C++ logging library mirroring rosconsole calls | 1.0.2 | `apk add console_bridge` | `qnx-test-console-bridge` | x86✅ᵛ a64✅ᵛ |
+| [`coolprop`](../ports/coolprop/) | – | 8.1.0 | `apk add coolprop` | `qnx-test-coolprop` | x86✅ᵛ a64✅ᵛ |
 | [`cpio`](../ports/cpio/) | GNU cpio: copies files into and out of cpio and tar archives | 2.15 | `apk add cpio` | `qnx-test-cpio` | x86✅ᵛ a64✅ᵛ |
 | [`cpuinfo`](../ports/cpuinfo/) | C library for detecting CPU features relevant to performance tuning | 0-git-20240417 | `apk add cpuinfo` | `qnx-test-cpuinfo` | – |
 | [`csmith`](../ports/csmith/) | Random generator of C programs for testing compilers | 2.3.0 | `apk add csmith` | `qnx-test-csmith` | x86✅ᵛ a64✅ᵛ |
@@ -225,6 +226,7 @@ Verified: `x86✅` / `a64✅` passed on x86_64 / aarch64 (QEMU) with the version
 | [`gemmlowp`](../ports/gemmlowp/) | Small self-contained low-precision (8-bit) GEMM library | 0-git-20231103 | `apk add gemmlowp` | `qnx-test-gemmlowp` | – |
 | [`geographiclib`](../ports/geographiclib/) | Small C++ library for geodesic and other geographic conversions | 2.7 | `apk add geographiclib` | `qnx-test-geographiclib` | x86✅ᵛ a64✅ᵛ |
 | [`geoip`](../ports/geoip/) | Legacy MaxMind GeoIP library: look up countries and cities by IP address | 1.6.12 | `apk add geoip` | `qnx-test-geoip` | x86✅ᵛ a64✅ᵛ |
+| [`geos`](../ports/geos/) | – | 3.15.1 | `apk add geos` | `qnx-test-geos` | x86✅ᵛ a64✅ᵛ |
 | [`gflags`](../ports/gflags/) | C++ library for command line flags processing | 2.3.1 | `apk add gflags` | `qnx-test-gflags` | x86✅ᵛ a64✅ᵛ |
 | [`giflib`](../ports/giflib/) | Library and tools for reading and writing GIF images | 6.1.3 | `apk add giflib` | `qnx-test-giflib` | x86✅ᵛ a64✅ᵛ |
 | [`gklib`](../ports/gklib/) | Helper routines library used by METIS and related software | 5.1.1-git-20230326 | `apk add gklib` | `qnx-test-gklib` | – |
@@ -250,7 +252,7 @@ Verified: `x86✅` / `a64✅` passed on x86_64 / aarch64 (QEMU) with the version
 | [`imath`](../ports/imath/) | C++ library of 2D/3D vector, matrix and half-float math for computer graphics | 3.2.3 | `apk add imath` | `qnx-test-imath` | x86✅ᵛ a64✅ᵛ |
 | [`intltool`](../ports/intltool/) | Translation tools for non-C files: intltool-merge, -extract, -update, intltoolize | 0.51.0 | `apk add intltool` | `qnx-test-intltool` | x86✅ᵛ a64✅ᵛ |
 | [`iperf2`](../ports/iperf2/) | Tool for measuring network bandwidth, TCP and UDP performance (iperf 2) | 2.2.2 | `apk add iperf2` | `qnx-test-iperf2` | x86✅ᵛ a64✅ᵛ |
-| [`iso-codes`](../ports/iso-codes/) | Lists of ISO country, language, script and currency codes with translations | 4.17.0 | `apk add iso-codes` | `qnx-test-iso-codes` | x86✅ᵛ a64✅ᵛ |
+| [`iso-codes`](../ports/iso-codes/) | Lists of ISO country, language, script and currency codes with translations | 4.18.0 | `apk add iso-codes` | `qnx-test-iso-codes` | x86✅ᵛ a64✅ᵛ |
 | [`isotp-c`](../ports/isotp-c/) | ISO 15765-2 (ISO-TP) transport protocol for CAN in C: segmentation, flow control, CAN FD | 1.9.3 | `apk add isotp-c` | `qnx-test-isotp-c` | x86✅ᵛ a64✅ᵛ |
 | [`jansson`](../ports/jansson/) | C library for encoding, decoding and manipulating JSON data | 2.15.1 | `apk add jansson` | `qnx-test-jansson` | x86✅ᵛ a64✅ᵛ |
 | [`json-c`](../ports/json-c/) | JSON implementation in C | 0.19-20260627 | `apk add json-c` | `qnx-test-json-c` | x86✅ a64✅ |
@@ -283,10 +285,12 @@ Verified: `x86✅` / `a64✅` passed on x86_64 / aarch64 (QEMU) with the version
 | [`libmetal`](../ports/libmetal/) | Abstraction library for device access, interrupts and shared memory | 2026.10.0 | `apk add libmetal` | `qnx-test-libmetal` | x86✅ᵛ a64✅ᵛ |
 | [`libmicrohttpd`](../ports/libmicrohttpd/) | GNU C library for embedding an HTTP server | 1.0.11 | `apk add libmicrohttpd` | `qnx-test-libmicrohttpd` | x86✅ᵛ a64✅ᵛ |
 | [`libmodbus`](../ports/libmodbus/) | Library for communicating with Modbus devices over serial or TCP | 3.2.0 | `apk add libmodbus` | `qnx-test-libmodbus` | x86✅ᵛ a64✅ᵛ |
+| [`libnfc`](../ports/libnfc/) | – | 1.8.0 | `apk add libnfc` | `qnx-test-libnfc` | x86✅ᵛ a64✅ᵛ |
 | [`libogg`](../ports/libogg/) | Library for the Ogg multimedia bitstream container format | 1.3.6 | `apk add libogg` | `qnx-test-libogg` | x86✅ᵛ a64✅ᵛ |
 | [`libpaper`](../ports/libpaper/) | Paper size library and the paper command | 2.3.0 | `apk add libpaper` | `qnx-test-libpaper` | x86✅ᵛ a64✅ᵛ |
 | [`libpcap`](../ports/libpcap/) | Portable network traffic capture library | 1.11.1 | `apk add libpcap` | `qnx-test-libpcap` | x86✅ᵛ a64✅ᵛ |
 | [`libpipeline`](../ports/libpipeline/) | C library for setting up and running pipelines of processes | 1.5.8 | `apk add libpipeline` | `qnx-test-libpipeline` | x86✅ᵛ a64✅ᵛ |
+| [`libplist`](../ports/libplist/) | – | 2.8.1 | `apk add libplist` | `qnx-test-libplist` | x86✅ᵛ a64✅ᵛ |
 | [`libretro-2048`](../ports/libretro-2048/) | 2048 puzzle game as a libretro core for RetroArch | 0-git-20241227 | `apk add libretro-2048` | `qnx-test-libretro-2048` | – |
 | [`libretro-fake08`](../ports/libretro-fake08/) | fake-08 PICO-8 emulator as a libretro core for RetroArch | 0-git-20260613 | `apk add libretro-fake08` | `qnx-test-libretro-fake08` | – |
 | [`libretro-mrboom`](../ports/libretro-mrboom/) | Mr.Boom, an 8-player Bomberman clone, as a libretro core | 0-git-20260625 | `apk add libretro-mrboom` | `qnx-test-libretro-mrboom` | – |
@@ -329,6 +333,7 @@ Verified: `x86✅` / `a64✅` passed on x86_64 / aarch64 (QEMU) with the version
 | [`magic_enum`](../ports/magic_enum/) | Header-only C++17 library for static reflection of enums | 0.10.0 | `apk add magic_enum` | `qnx-test-magic-enum` | x86✅ᵛ a64✅ᵛ |
 | [`make`](../ports/make/) | GNU make build automation tool | 4.4.1 | `apk add make` | `qnx-test-make` | x86✅ᵛ a64✅ᵛ |
 | [`mate-common`](../ports/mate-common/) | Autoconf macros and bootstrap scripts for MATE desktop modules | 1.28.0 | `apk add mate-common` | `qnx-test-mate-common` | x86✅ᵛ a64✅ᵛ |
+| [`mavlink`](../ports/mavlink/) | – | 0_git20261204 | `apk add mavlink` | `qnx-test-mavlink` | x86✅ᵛ a64✅ᵛ |
 | [`mbedtls`](../ports/mbedtls/) | Small C library for cryptography, X.509 and TLS/DTLS | 3.6.2 | `apk add mbedtls` | `qnx-test-mbedtls` | x86✅ᵛ a64✅ᵛ |
 | [`md4c`](../ports/md4c/) | CommonMark Markdown parser in C, with Markdown-to-HTML library and md2html | 0.6.0 | `apk add md4c` | `qnx-test-md4c` | x86✅ᵛ a64✅ᵛ |
 | [`mimalloc`](../ports/mimalloc/) | Compact general-purpose memory allocator from Microsoft | 3.7.2 | `apk add mimalloc` | `qnx-test-mimalloc` | x86✅ᵛ a64✅ᵛ |
@@ -379,6 +384,8 @@ Verified: `x86✅` / `a64✅` passed on x86_64 / aarch64 (QEMU) with the version
 | [`pkgconf`](../ports/pkgconf/) | Tool and library for managing compiler and linker flags (pkg-config) | 2.3.0 | `apk add pkgconf` | `qnx-test-pkgconf` | x86✅ᵛ a64✅ᵛ |
 | [`portaudio`](../ports/portaudio/) | Portable cross-platform library for real-time audio input and output | 19.7.0 | `apk add portaudio` | `qnx-test-portaudio` | x86✅ᵛ a64✅ᵛ |
 | [`protobuf-c`](../ports/protobuf-c/) | Protocol Buffers implementation in C (runtime library) | 1.5.2 | `apk add protobuf-c` | `qnx-test-protobuf-c` | x86✅ᵛ a64✅ᵛ |
+| [`protozero`](../ports/protozero/) | – | 1.8.2 | `apk add protozero` | `qnx-test-protozero` | x86✅ᵛ a64✅ᵛ |
+| [`psychrolib`](../ports/psychrolib/) | – | 2.5.0 | `apk add psychrolib` | `qnx-test-psychrolib` | x86✅ᵛ a64✅ᵛ |
 | [`pthread-stubs`](../ports/pthread-stubs/) | pkg-config file for pthread symbols needed by X libraries | 0.5 | `apk add pthread-stubs` | `qnx-test-pthread-stubs` | x86✅ᵛ a64✅ᵛ |
 | [`ptpd`](../ports/ptpd/) | Precision Time Protocol (IEEE 1588) daemon | 2.3.1 | `apk add ptpd` | `qnx-test-ptpd` | x86✅ᵛ a64✅ᵛ |
 | [`publicsuffix-list`](../ports/publicsuffix-list/) | Public Suffix List: the cross-vendor database of public domain suffixes | 20261031 | `apk add publicsuffix-list` | `qnx-test-publicsuffix-list` | x86✅ᵛ a64✅ᵛ |
@@ -389,6 +396,7 @@ Verified: `x86✅` / `a64✅` passed on x86_64 / aarch64 (QEMU) with the version
 | [`quickjs-ng`](../ports/quickjs-ng/) | Small and embeddable JavaScript engine | 0.18.0 | `apk add quickjs-ng` | `qnx-test-quickjs` | x86✅ᵛ a64✅ᵛ |
 | [`rapidjson`](../ports/rapidjson/) | Header-only fast JSON parser and generator for C++ (SAX and DOM APIs) | 1.1.0-24b5e7a | `apk add rapidjson` | `qnx-test-rapidjson` | x86✅ a64✅ |
 | [`rhash`](../ports/rhash/) | Hash sum and magnet link tool (rhash) and the LibRHash library: CRC32, MD5, SHA-1/2/3, BLAKE2/3, TTH, BTIH and more | 1.4.6 | `apk add rhash` | `qnx-test-rhash` | x86✅ᵛ a64✅ᵛ |
+| [`rtklib`](../ports/rtklib/) | – | 2.5.1 | `apk add rtklib` | `qnx-test-rtklib` | x86✅ᵛ a64✅ᵛ |
 | [`ruckig`](../ports/ruckig/) | Ruckig: time-optimal, jerk-limited online trajectory generation for robots | 0.19.4 | `apk add ruckig` | `qnx-test-ruckig` | x86✅ᵛ a64✅ᵛ |
 | [`rust`](../ports/rust/) | Rust cross toolchain: rustc and cargo for the host, std for the targets | 1.90.0 | `apk add rust` | `qnx-test-rust` | x86✅ᵛ a64✅ᵛ |
 | [`scdoc`](../ports/scdoc/) | Man page generator: scdoc markup to roff | 1.11.3 | `apk add scdoc` | `qnx-test-scdoc` | x86✅ᵛ a64✅ᵛ |
@@ -399,6 +407,7 @@ Verified: `x86✅` / `a64✅` passed on x86_64 / aarch64 (QEMU) with the version
 | [`skalibs`](../ports/skalibs/) | Set of general-purpose C programming libraries for skarnet.org software | 2.16.0.0 | `apk add skalibs` | `qnx-test-skalibs` | x86✅ᵛ a64✅ᵛ |
 | [`sleef`](../ports/sleef/) | SIMD library of vectorized elementary math functions and DFT | 3.9.0 | `apk add sleef` | `qnx-test-sleef` | x86✅ᵛ a64✅ᵛ |
 | [`snappy`](../ports/snappy/) | Fast compression and decompression library | 1.3.1 | `apk add snappy` | `qnx-test-snappy` | x86✅ᵛ a64✅ᵛ |
+| [`soapysdr`](../ports/soapysdr/) | – | soapy-sdr-0.9.0 | `apk add soapysdr` | `qnx-test-soapysdr` | – |
 | [`soxr`](../ports/soxr/) | SoX Resampler, high quality one-dimensional sample-rate conversion library | 0.1.3 | `apk add soxr` | `qnx-test-soxr` | x86✅ᵛ a64✅ᵛ |
 | [`speexdsp`](../ports/speexdsp/) | Speech processing DSP library for the Speex codec | 1.2.1 | `apk add speexdsp` | `qnx-test-speexdsp` | x86✅ᵛ a64✅ᵛ |
 | [`spirv-headers`](../ports/spirv-headers/) | Machine-readable headers and grammar files for the SPIR-V registry | 1.4.321.0 | `apk add spirv-headers` | `qnx-test-spirv-headers` | x86✅ᵛ a64✅ᵛ |
@@ -406,6 +415,7 @@ Verified: `x86✅` / `a64✅` passed on x86_64 / aarch64 (QEMU) with the version
 | [`stable-diffusion.cpp`](../ports/stable-diffusion.cpp/) | Stable Diffusion and FLUX image generation inference in C/C++ | 0_git20260601 | `apk add stable-diffusion.cpp` | `qnx-test-sdcpp` | x86✅ᵛ a64✅ᵛ |
 | [`stringencoders`](../ports/stringencoders/) | Fast C string encoders and decoders (base64, base85, URL, JSON, ...) | 3.10.3-git-20180306 | `apk add stringencoders` | `qnx-test-stringencoders` | – |
 | [`svt-av1`](../ports/svt-av1/) | Scalable Video Technology AV1 encoder library and tool | 2.3.0 | `apk add svt-av1` | `qnx-test-svt-av1` | x86✅ᵛ a64✅ᵛ |
+| [`tahu`](../ports/tahu/) | – | 1.0.23 | `apk add tahu` | `qnx-test-tahu` | x86✅ᵛ a64✅ᵛ |
 | [`tdb`](../ports/tdb/) | Samba's trivial database: a small multi-process key/value store | 1.4.15 | `apk add tdb` | `qnx-test-tdb` | x86✅ᵛ a64✅ᵛ |
 | [`tensorflow-lite`](../ports/tensorflow-lite/) | TensorFlow Lite C/C++ runtime for machine learning inference | 2.16.1 | `apk add tensorflow-lite` | `qnx-test-tflite` | x86✅ᵛ a64✅ᵛ |
 | [`time`](../ports/time/) | GNU time: runs a program and reports the resources it used | 1.10 | `apk add time` | `qnx-test-time` | x86✅ᵛ a64✅ᵛ |
@@ -440,6 +450,7 @@ Verified: `x86✅` / `a64✅` passed on x86_64 / aarch64 (QEMU) with the version
 | [`util-macros`](../ports/util-macros/) | X.Org autoconf macros (xorg-macros.m4) | 1.20.2 | `apk add util-macros` | `qnx-test-util-macros` | x86✅ᵛ a64✅ᵛ |
 | [`uvgrtp`](../ports/uvgrtp/) | Open-source RTP library written in C++ (Ultra Video Group) | 4.0.2 | `apk add uvgrtp` | `qnx-test-uvgrtp` | x86✅ᵛ a64✅ᵛ |
 | [`vidstab`](../ports/vidstab/) | Video stabilization library for FFmpeg and Transcode | 1.1.2 | `apk add vidstab` | `qnx-test-vidstab` | x86✅ᵛ a64✅ᵛ |
+| [`wakaama`](../ports/wakaama/) | – | 20260526 | `apk add wakaama` | `qnx-test-wakaama` | x86✅ᵛ a64✅ᵛ |
 | [`webrtc`](../ports/webrtc/) | WebRTC native C++ library for real-time audio, video and data | m132-afaf497 | `apk add webrtc` | `qnx-test-webrtc` | – |
 | [`which`](../ports/which/) | GNU which: shows the full path of commands | 2.26 | `apk add which` | `qnx-test-which` | x86✅ᵛ a64✅ᵛ |
 | [`whisper.cpp`](../ports/whisper.cpp/) | OpenAI Whisper speech recognition inference in C/C++ | 0_git20260728 | `apk add whisper.cpp` | `qnx-test-whisper` | x86✅ᵛ a64✅ᵛ |
@@ -467,7 +478,7 @@ Verified: `x86✅` / `a64✅` passed on x86_64 / aarch64 (QEMU) with the version
 | [`zserio`](../ports/zserio/) | C++ runtime library of zserio, a serialization framework for binary data | 2.20.0 | `apk add zserio` | `qnx-test-zserio` | x86✅ᵛ a64✅ᵛ |
 | [`zstd`](../ports/zstd/) | Fast real-time lossless compression library (Zstandard) | 1.6.0 | `apk add zstd` | `qnx-test-zstd` | x86✅ᵛ a64✅ᵛ |
 
-### Dependent (677)
+### Dependent (686)
 
 | Component | What it is | Version | Install | Needs at run time | Needs to build | Test package | Verified |
 |---|---|---|---|---|---|---|---|
@@ -498,7 +509,7 @@ Verified: `x86✅` / `a64✅` passed on x86_64 / aarch64 (QEMU) with the version
 | [`aws-checksums`](../ports/aws-checksums/) | Hardware-accelerated CRC32 and CRC32C checksum library for the AWS SDK | 0.2.10 | `apk add aws-checksums` | aws-c-common | aws-c-common | `qnx-test-aws-checksums` | x86✅ᵛ a64✅ᵛ |
 | [`aws-crt-cpp`](../ports/aws-crt-cpp/) | C++ wrapper around the AWS Common Runtime (aws-c-*) libraries | 0.38.5 | `apk add aws-crt-cpp` | aws-c-auth aws-c-cal aws-c-common aws-c-compression aws-c-event-stream aws-c-http aws-c-io aws-c-mqtt aws-c-s3 aws-c-sdkutils aws-checksums openssl s2n-tls | aws-c-auth aws-c-mqtt aws-c-event-stream aws-c-s3 | `qnx-test-aws-crt-cpp` | x86✅ᵛ a64✅ᵛ |
 | [`azure-iot-sdk-c`](../ports/azure-iot-sdk-c/) | C SDK for connecting devices to Azure IoT Hub and Device Provisioning | LTS_08_2024 | `apk add azure-iot-sdk-c` | curl openssl | openssl curl | `qnx-test-azure-iot-sdk-c` | – |
-| [`bash`](../ports/bash/) | GNU Bourne Again shell | 5.3 | `apk add bash` | libiconv ncurses readline | ncurses readline libiconv | `qnx-test-bash` | x86✅ᵛ a64✅ᵛ |
+| [`bash`](../ports/bash/) | GNU Bourne Again shell | 5.3.9 | `apk add bash` | libiconv ncurses readline | ncurses readline libiconv | `qnx-test-bash` | x86✅ᵛ a64✅ᵛ |
 | [`bc`](../ports/bc/) | GNU bc, an arbitrary-precision calculator language | 1.08.2 | `apk add bc` | ncurses readline | readline | `qnx-test-bc` | x86✅ᵛ a64✅ᵛ |
 | [`binutils`](../ports/binutils/) | GNU binary tools: assembler, linker, objdump, readelf and others | 2.47 | `apk add binutils` | msgpack-c zlib zstd | zlib zstd msgpack-c | `qnx-test-binutils` | x86✅ᵛ a64✅ᵛ |
 | [`boost`](../ports/boost/) | Boost peer-reviewed portable C++ source libraries | 1.86.0 | `apk add boost` | bzip2 libiconv xz zlib | zlib bzip2 xz | `qnx-test-boost` | x86✅ᵛ a64✅ᵛ |
@@ -601,7 +612,7 @@ Verified: `x86✅` / `a64✅` passed on x86_64 / aarch64 (QEMU) with the version
 | [`gthumb`](../ports/gthumb/) | Image viewer and organizer for GNOME | 3.12.12 | `apk add gthumb` | cairo exiv2 gdk-pixbuf gettext glib gtk3 lcms2 libjpeg-turbo libpng libtiff libwebp pango zlib | glib gtk3 gdk-pixbuf libjpeg-turbo libpng libtiff libwebp lcms2 exiv2 libsecret json-glib | `qnx-test-gthumb` | x86✅ᵛ a64✅ᵛ |
 | [`gtk-layer-shell`](../ports/gtk-layer-shell/) | Library for using the Wayland layer shell protocol with GTK 3 | 0.10.1 | `apk add gtk-layer-shell` | glib gtk3 wayland | glib gtk3 wayland wayland-protocols | `qnx-test-gtk-layer-shell` | x86✅ᵛ a64✅ᵛ |
 | [`gtk-vnc`](../ports/gtk-vnc/) | VNC client library and GTK 3 widget, with the gvncviewer viewer | 1.6.0 | `apk add gtk-vnc` | cairo gdk-pixbuf gettext glib gmp gnutls gtk3 libx11 zlib | glib gtk3 gdk-pixbuf cairo gnutls libgcrypt zlib libx11 | `qnx-test-gtk-vnc` | x86✅ᵛ a64✅ᵛ |
-| [`gtk3`](../ports/gtk3/) | GTK 3 multi-platform toolkit for graphical user interfaces | 3.24.43 | `apk add gtk3` | at-spi2-core cairo fontconfig fribidi gdk-pixbuf gettext glib harfbuzz libepoxy libx11 libxcomposite libxcursor libxdamage libxext libxfixes libxi libxinerama libxkbcommon libxrandr pango wayland | glib cairo pango gdk-pixbuf at-spi2-core libepoxy wayland wayland-protocols libxkbcommon fribidi harfbuzz fontconfig libx11 libxext libxi libxrandr libxcursor libxfixes libxcomposite libxdamage libxinerama | `qnx-test-gtk3` | x86✅ᵛ a64✅ᵛ |
+| [`gtk3`](../ports/gtk3/) | GTK 3 multi-platform toolkit for graphical user interfaces | 3.24.52 | `apk add gtk3` | at-spi2-core cairo fontconfig fribidi gdk-pixbuf gettext glib harfbuzz libepoxy libx11 libxcomposite libxcursor libxdamage libxext libxfixes libxi libxinerama libxkbcommon libxrandr pango wayland | glib cairo pango gdk-pixbuf at-spi2-core libepoxy wayland wayland-protocols libxkbcommon fribidi harfbuzz fontconfig libx11 libxext libxi libxrandr libxcursor libxfixes libxcomposite libxdamage libxinerama | `qnx-test-gtk3` | x86✅ᵛ a64✅ᵛ |
 | [`gtk4`](../ports/gtk4/) | GTK 4 multi-platform toolkit for graphical user interfaces | 4.16.13 | `apk add gtk4` | cairo fontconfig fribidi gdk-pixbuf gettext glib graphene harfbuzz libepoxy libjpeg-turbo libpng libtiff libxkbcommon pango wayland | glib graphene cairo pango gdk-pixbuf harfbuzz fribidi libepoxy wayland wayland-protocols libxkbcommon libpng libjpeg-turbo libtiff | `qnx-test-gtk4` | x86✅ᵛ a64✅ᵛ |
 | [`gtksourceview4`](../ports/gtksourceview4/) | GTK 3 source-code editing widget: syntax highlighting, line numbers, search and undo (GtkSourceView 4) | 4.8.4 | `apk add gtksourceview4` | at-spi2-core cairo fribidi gdk-pixbuf gettext glib gtk3 libxml2 pango | glib gtk3 libxml2 fribidi pango | `qnx-test-gtksourceview4` | x86✅ᵛ a64✅ᵛ |
 | [`gtsam`](../ports/gtsam/) | Georgia Tech Smoothing and Mapping library for robotics and SLAM | 4.3.0 | `apk add gtsam` | boost | boost eigen | `qnx-test-gtsam` | x86✅ᵛ a64✅ᵛ |
@@ -626,8 +637,8 @@ Verified: `x86✅` / `a64✅` passed on x86_64 / aarch64 (QEMU) with the version
 | [`lame`](../ports/lame/) | LAME MP3 audio encoder and library | 4.0 | `apk add lame` | mpg123 | mpg123 | `qnx-test-lame` | x86✅ᵛ a64✅ᵛ |
 | [`lanelet2`](../ports/lanelet2/) | Lanelet2 HD map framework for automated driving: maps, OSM I/O, projection, traffic rules, routing | 1.2.3 | `apk add lanelet2` | boost geographiclib pugixml | ros2 boost eigen geographiclib pugixml | `qnx-test-lanelet2` | x86✅ᵛ a64✅ᵛ |
 | [`lcm`](../ports/lcm/) | Lightweight Communications and Marshalling: message passing for real time | 1.5.3 | `apk add lcm` | glib | glib | `qnx-test-lcm` | x86✅ᵛ a64✅ᵛ |
-| [`lcms2`](../ports/lcms2/) | Little CMS, small-footprint ICC color management engine | 2.16 | `apk add lcms2` | – | zlib | `qnx-test-lcms2` | x86✅ᵛ a64✅ᵛ |
-| [`less`](../ports/less/) | Terminal pager for viewing text files one screen at a time | 668 | `apk add less` | ncurses | ncurses | `qnx-test-less` | x86✅ᵛ a64✅ᵛ |
+| [`lcms2`](../ports/lcms2/) | Little CMS, small-footprint ICC color management engine | 2.17 | `apk add lcms2` | – | zlib | `qnx-test-lcms2` | x86✅ᵛ a64✅ᵛ |
+| [`less`](../ports/less/) | Terminal pager for viewing text files one screen at a time | 691 | `apk add less` | ncurses | ncurses | `qnx-test-less` | x86✅ᵛ a64✅ᵛ |
 | [`leveldb`](../ports/leveldb/) | Fast ordered key-value storage library from Google | 1.23 | `apk add leveldb` | snappy | snappy | `qnx-test-leveldb` | x86✅ᵛ a64✅ᵛ |
 | [`libadwaita`](../ports/libadwaita/) | Building blocks for modern GNOME applications | 1.6.10 | `apk add libadwaita` | appstream fribidi gettext glib graphene gtk4 pango | glib gtk4 fribidi appstream | `qnx-test-libadwaita` | x86✅ᵛ a64✅ᵛ |
 | [`libarchive`](../ports/libarchive/) | Library and tools (bsdtar, bsdcpio) for reading and writing archives | 3.8.11 | `apk add libarchive` | bzip2 expat lz4 openssl xz zlib zstd | zlib bzip2 xz zstd openssl libxml2 expat lz4 | `qnx-test-libarchive` | x86✅ᵛ a64✅ᵛ |
@@ -649,18 +660,22 @@ Verified: `x86✅` / `a64✅` passed on x86_64 / aarch64 (QEMU) with the version
 | [`libgpg-error`](../ports/libgpg-error/) | Common error values and runtime library for GnuPG components | 1.61 | `apk add libgpg-error` | gettext | gettext | `qnx-test-libgpg-error` | x86✅ᵛ a64✅ᵛ |
 | [`libgsf`](../ports/libgsf/) | Library for reading and writing structured files (MS OLE, Zip) | 1.14.61 | `apk add libgsf` | bzip2 gettext glib libxml2 zlib | glib libxml2 zlib bzip2 | `qnx-test-libgsf` | x86✅ᵛ a64✅ᵛ |
 | [`libhandy`](../ports/libhandy/) | GTK 3 widgets for adaptive and mobile user interfaces | 1.8.3 | `apk add libhandy` | at-spi2-core cairo fribidi gdk-pixbuf gettext glib gtk3 pango | glib gtk3 | `qnx-test-libhandy` | x86✅ᵛ a64✅ᵛ |
+| [`libhangul`](../ports/libhangul/) | – | 0.2.0 | `apk add libhangul` | libiconv | libiconv | `qnx-test-libhangul` | x86✅ᵛ a64✅ᵛ |
 | [`libheif`](../ports/libheif/) | HEIF and AVIF image file format decoder and encoder | 1.23.7 | `apk add libheif` | aom dav1d libde265 libjpeg-turbo libpng libtiff libwebp openh264 openjpeg openjph x264 x265 zlib | libde265 x265 aom dav1d openh264 libjpeg-turbo openjpeg openjph libwebp libpng libtiff zlib | `qnx-test-libheif` | x86✅ᵛ a64✅ᵛ |
 | [`libice`](../ports/libice/) | X Inter-Client Exchange (ICE) protocol library | 1.1.2 | `apk add libice` | – | xorgproto xtrans | `qnx-test-xorg-libs` | x86✅ᵛ a64✅ᵛ |
 | [`libidn2`](../ports/libidn2/) | Library for internationalized domain names (IDNA2008, Punycode, TR46) | 2.3.8 | `apk add libidn2` | gettext libiconv libunistring | libunistring gettext | `qnx-test-libidn2` | x86✅ᵛ a64✅ᵛ |
 | [`libjxl`](../ports/libjxl/) | JPEG XL image format reference library and tools | 0.13.0 | `apk add libjxl` | brotli highway lcms2 | brotli highway lcms2 libpng giflib libjpeg-turbo | `qnx-test-libjxl` | x86✅ᵛ a64✅ᵛ |
 | [`libksba`](../ports/libksba/) | Library to access X.509 certificates and CMS data | 1.9.1 | `apk add libksba` | libgpg-error | libgpg-error | `qnx-test-libksba` | x86✅ᵛ a64✅ᵛ |
+| [`libmtp`](../ports/libmtp/) | – | 1.1.23 | `apk add libmtp` | libgcrypt libiconv libusb | libusb libgcrypt libiconv | `qnx-test-libmtp` | x86✅ᵛ a64✅ᵛ |
 | [`libnotify`](../ports/libnotify/) | Library for sending desktop notifications | 0.8.9 | `apk add libnotify` | gdk-pixbuf glib | glib gdk-pixbuf | `qnx-test-libnotify` | x86✅ᵛ a64✅ᵛ |
+| [`libosmium`](../ports/libosmium/) | – | 2.23.1 | `apk add libosmium` | – | protozero expat zlib bzip2 lz4 boost | `qnx-test-libosmium` | x86✅ᵛ a64✅ᵛ |
 | [`libpanel`](../ports/libpanel/) | Dock/panel library for GTK 4 | 1.10.4 | `apk add libpanel` | cairo gettext glib graphene gtk4 libadwaita | glib gtk4 libadwaita | `qnx-test-libpanel` | x86✅ᵛ a64✅ᵛ |
 | [`libpng`](../ports/libpng/) | C library for reading and writing PNG images | 1.6.59 | `apk add libpng` | zlib | zlib | `qnx-test-libpng` | x86✅ᵛ a64✅ᵛ |
 | [`libportal`](../ports/libportal/) | GIO-style client library for XDG desktop portals | 0.11.0 | `apk add libportal` | glib gtk3 | glib gtk3 | `qnx-test-libportal` | x86✅ᵛ a64✅ᵛ |
 | [`libproxy`](../ports/libproxy/) | Library for automatic proxy configuration management | 0.5.12 | `apk add libproxy` | curl glib | glib curl | `qnx-test-libproxy` | x86✅ᵛ a64✅ᵛ |
 | [`libpsl`](../ports/libpsl/) | C library for handling the Public Suffix List | 0.23.3 | `apk add libpsl` | libiconv libidn2 libunistring | libidn2 libunistring libiconv | `qnx-test-libpsl` | x86✅ᵛ a64✅ᵛ |
 | [`libraqm`](../ports/libraqm/) | Library for complex text layout (bidirectional text, shaping) | 0.11.0 | `apk add libraqm` | freetype fribidi harfbuzz | freetype harfbuzz fribidi | `qnx-test-libraqm` | x86✅ᵛ a64✅ᵛ |
+| [`librdkafka`](../ports/librdkafka/) | – | 2.16.0 | `apk add librdkafka` | curl lz4 openssl zlib zstd | openssl zlib zstd lz4 curl | `qnx-test-librdkafka` | x86✅ᵛ a64✅ᵛ |
 | [`librsvg`](../ports/librsvg/) | SVG rendering library (Rust) with rsvg-convert and the gdk-pixbuf SVG loader | 2.60.3 | `apk add librsvg` | cairo gdk-pixbuf glib libxml2 pango | rust glib cairo pango freetype harfbuzz libxml2 gdk-pixbuf | `qnx-test-librsvg` | x86✅ᵛ a64✅ᵛ |
 | [`libsecret`](../ports/libsecret/) | GObject library for storing and retrieving secrets via Secret Service | 0.21.8.2 | `apk add libsecret` | glib libgcrypt | glib libgcrypt | `qnx-test-libsecret` | x86✅ᵛ a64✅ᵛ |
 | [`libsm`](../ports/libsm/) | X Session Management library | 1.2.6 | `apk add libsm` | libice | libice xorgproto xtrans | `qnx-test-xorg-libs` | x86✅ᵛ a64✅ᵛ |
@@ -697,6 +712,7 @@ Verified: `x86✅` / `a64✅` passed on x86_64 / aarch64 (QEMU) with the version
 | [`libxinerama`](../ports/libxinerama/) | Xinerama extension client library for multi-monitor X displays | 1.1.6 | `apk add libxinerama` | libx11 libxext | libx11 libxext xorgproto | `qnx-test-libxinerama` | x86✅ᵛ a64✅ᵛ |
 | [`libxkbcommon`](../ports/libxkbcommon/) | Keyboard keymap compiler and support library (XKB) | 1.8.1 | `apk add libxkbcommon` | libxml2 | libxml2 | `qnx-test-libxkbcommon` | x86✅ᵛ a64✅ᵛ |
 | [`libxkbfile`](../ports/libxkbfile/) | Library for reading, writing and compiling XKB keyboard descriptions | 1.2.0 | `apk add libxkbfile` | libx11 | libx11 xorgproto | `qnx-test-xorg-libs` | x86✅ᵛ a64✅ᵛ |
+| [`libxlsxwriter`](../ports/libxlsxwriter/) | – | 1.2.5 | `apk add libxlsxwriter` | – | zlib | `qnx-test-libxlsxwriter` | x86✅ᵛ a64✅ᵛ |
 | [`libxml2`](../ports/libxml2/) | XML parser and toolkit library in C | 2.13.5 | `apk add libxml2` | xz zlib | zlib xz python3 | `qnx-test-libxml2` | x86✅ᵛ a64✅ᵛ |
 | [`libxml2-utils`](../ports/libxml2-utils/) | xmllint and xmlcatalog, the command-line tools of libxml2 | 2.13.5 | `apk add libxml2-utils` | libxml2 | libxml2 zlib xz | `qnx-test-libxml2-utils` | x86✅ᵛ a64✅ᵛ |
 | [`libxmlb`](../ports/libxmlb/) | Library to help create and query binary XML blobs | 0.3.30 | `apk add libxmlb` | glib xz zstd | glib xz zstd | `qnx-test-libxmlb` | x86✅ᵛ a64✅ᵛ |
@@ -712,6 +728,7 @@ Verified: `x86✅` / `a64✅` passed on x86_64 / aarch64 (QEMU) with the version
 | [`libzip`](../ports/libzip/) | C library for reading, creating and modifying zip archives | 1.12.1 | `apk add libzip` | bzip2 openssl xz zlib zstd | zlib bzip2 xz zstd openssl | `qnx-test-libzip` | x86✅ᵛ a64✅ᵛ |
 | [`libzmq`](../ports/libzmq/) | ZeroMQ lightweight messaging library | 4.3.5 | `apk add libzmq` | libsodium | libsodium | `qnx-test-libzmq` | x86✅ᵛ a64✅ᵛ |
 | [`lighttpd`](../ports/lighttpd/) | Lightweight, flexible web server | 1.4.85 | `apk add lighttpd` | libxcrypt openssl pcre2 zlib | openssl pcre2 zlib | `qnx-test-lighttpd` | x86✅ᵛ a64✅ᵛ |
+| [`liquid-dsp`](../ports/liquid-dsp/) | – | 1.8.4 | `apk add liquid-dsp` | fftw | fftw | `qnx-test-liquid-dsp` | x86✅ᵛ a64✅ᵛ |
 | [`litehtml`](../ports/litehtml/) | Fast and lightweight HTML/CSS rendering engine | 0.10 | `apk add litehtml` | gumbo-parser | gumbo-parser | `qnx-test-litehtml` | x86✅ᵛ a64✅ᵛ |
 | [`llama.cpp`](../ports/llama.cpp/) | LLM inference in C/C++ | 0_b9006 | `apk add llama.cpp` | openssl | – | `qnx-test-llama-cpp` | – |
 | [`lldpd`](../ports/lldpd/) | Implementation of IEEE 802.1ab (LLDP) | 1.0.23 | `apk add lldpd` | libevent | libevent | `qnx-test-lldpd` | x86✅ᵛ a64✅ᵛ |
@@ -740,10 +757,11 @@ Verified: `x86✅` / `a64✅` passed on x86_64 / aarch64 (QEMU) with the version
 | [`mythes`](../ports/mythes/) | MyThes thesaurus library (OpenOffice/LibreOffice thesaurus format) | 1.2.4 | `apk add mythes` | – | hunspell | `qnx-test-mythes` | x86✅ᵛ a64✅ᵛ |
 | [`nano`](../ports/nano/) | GNU nano, a small and simple terminal text editor | 8.7.1 | `apk add nano` | file ncurses zlib | ncurses zlib file | `qnx-test-nano` | x86✅ᵛ a64✅ᵛ |
 | [`native-toolchain`](../ports/native-toolchain/) | cc, c++, gcc and g++ on the target: clang set up for QNX programs | 1.0 | `apk add native-toolchain` | – | llvm binutils pkgconf make | `qnx-test-native-toolchain` | x86✅ᵛ a64✅ᵛ |
+| [`nats-c`](../ports/nats-c/) | – | 3.15.0 | `apk add nats-c` | openssl | – | `qnx-test-nats-c` | x86✅ᵛ a64✅ᵛ |
 | [`neatvnc`](../ports/neatvnc/) | VNC server library: Tight, ZRLE, JPEG, TLS, WebSocket | 1.0.4 | `apk add neatvnc` | aml gmp gnutls libjpeg-turbo nettle pixman zlib | aml pixman zlib libjpeg-turbo gnutls nettle gmp libdrm-headers | `qnx-test-neatvnc` | x86✅ᵛ a64✅ᵛ |
 | [`neon`](../ports/neon/) | HTTP and WebDAV client library, with a C interface | 0.37.1 | `apk add neon` | expat openssl zlib | openssl expat zlib | `qnx-test-neon` | x86✅ᵛ a64✅ᵛ |
 | [`neovim`](../ports/neovim/) | Vim-based extensible text editor | 0.12.6 | `apk add neovim` | gettext libiconv luv tree-sitter unibilium utf8proc | luajit libuv utf8proc tree-sitter unibilium lua-lpeg luv libiconv gettext | `qnx-test-neovim` | x86✅ᵛ a64✅ᵛ |
-| [`nettle`](../ports/nettle/) | Low-level cryptographic library | 3.10.1 | `apk add nettle` | gmp | gmp | `qnx-test-nettle` | x86✅ᵛ a64✅ᵛ |
+| [`nettle`](../ports/nettle/) | Low-level cryptographic library | 3.10.2 | `apk add nettle` | gmp | gmp | `qnx-test-nettle` | x86✅ᵛ a64✅ᵛ |
 | [`nghttp2`](../ports/nghttp2/) | HTTP/2 protocol implementation library in C | 1.71.0 | `apk add nghttp2` | – | zlib openssl | `qnx-test-nghttp2` | x86✅ᵛ a64✅ᵛ |
 | [`nginx`](../ports/nginx/) | HTTP web server, reverse proxy, load balancer and TCP/UDP/mail proxy | 1.31.10 | `apk add nginx` | libxcrypt openssl pcre2 zlib | openssl pcre2 zlib libxcrypt | `qnx-test-nginx` | x86✅ᵛ a64✅ᵛ |
 | [`nodejs`](../ports/nodejs/) | Node.js cross-platform JavaScript runtime environment | 24.14.1 | `apk add nodejs` | ada brotli c-ares icu libuv nghttp2 openssl simdjson simdutf sqlite zlib zstd | libuv ada brotli zlib openssl c-ares nghttp2 simdjson simdutf sqlite zstd icu | `qnx-test-nodejs` | x86✅ᵛ a64✅ᵛ |
@@ -768,7 +786,16 @@ Verified: `x86✅` / `a64✅` passed on x86_64 / aarch64 (QEMU) with the version
 | [`openttd`](../ports/openttd/) | OpenTTD, an open source simulation game based on Transport Tycoon Deluxe | 15.3 | `apk add openttd` | curl freetype libpng lzo sdl2 xz zlib | sdl2 zlib xz libpng freetype fontconfig curl lzo | – | x86✅ᵛ a64✅ᵛ |
 | [`opusfile`](../ports/opusfile/) | High-level library for decoding and seeking in Ogg Opus files | 0.12 | `apk add opusfile` | libogg openssl opus | opus libogg openssl | `qnx-test-opusfile` | x86✅ᵛ a64✅ᵛ |
 | [`orocos-kdl`](../ports/orocos-kdl/) | Orocos Kinematics and Dynamics Library for robot kinematic chains | 1.5.4 | `apk add orocos-kdl` | – | eigen | `qnx-test-orocos-kdl` | x86✅ᵛ a64✅ᵛ |
-| [`oss-desktop`](../ports/oss-desktop/) | Desktop session with labwc, Xfce panel, terminal and file manager | 1.1 | `apk add oss-desktop` | – | labwc swaybg xfce4-panel xfce4-session xfce4-settings xfce4-terminal thunar xfce4-appfinder dbus adwaita-icon-theme hicolor-icon-theme lxde-icon-theme font-dejavu | `qnx-test-labwc` | x86✅ᵛ a64✅ᵛ |
+| [`oss-desktop`](../ports/oss-desktop/) | Complete desktop for QNX: session, applications, developer tools (meta package) | 2.0 | `apk add oss-desktop` | – | oss-desktop-core oss-desktop-theme oss-desktop-preferences oss-desktop-utilities oss-desktop-applications oss-desktop-developer oss-desktop-graphics oss-desktop-extras oss-desktop-flutter | `qnx-test-oss-desktop` | x86✅ᵛ a64✅ᵛ |
+| [`oss-desktop-applications`](../ports/oss-desktop-applications/) | Desktop applications: web browser, media players, IDE plugins | 2.0 | `apk add oss-desktop-applications` | – | epiphany parole geany-plugins abiword gnumeric | `qnx-test-oss-desktop` | x86✅ᵛ a64✅ᵛ |
+| [`oss-desktop-core`](../ports/oss-desktop-core/) | Desktop session set: labwc, Xfce panel/session/settings, file manager, terminal, D-Bus | 2.0 | `apk add oss-desktop-core` | – | oss-greeter labwc swaybg xfce4-panel oss-network-plugin xfce4-alsa-plugin xfce4-session xfce4-settings xfce4-terminal thunar xfce4-appfinder xfconf garcon exo tumbler dbus libnotify xwayland xkeyboard-config xdg-utils shared-mime-info desktop-file-utils gsettings-desktop-schemas glib-networking gnome-keyring dconf xfce4-notifyd xfdesktop swayidle swaylock tzdata librsvg adwaita-icon-theme hicolor-icon-theme lxde-icon-theme font-dejavu | `qnx-test-oss-desktop` | x86✅ᵛ a64✅ᵛ |
+| [`oss-desktop-developer`](../ports/oss-desktop-developer/) | Developer tools on the target: compiler, CMake, Python, Git, GDB, Node.js | 2.0 | `apk add oss-desktop-developer` | – | native-toolchain cmake ninja meson python3 python3-pip python3-setuptools python3-wheel python3-virtualenv numpy pygame git gdb nodejs npm | `qnx-test-oss-desktop` | x86✅ᵛ a64✅ᵛ |
+| [`oss-desktop-extras`](../ports/oss-desktop-extras/) | Desktop extras: remote view of the desktop, VNC viewer, SSH, sudo | 2.0 | `apk add oss-desktop-extras` | – | webrtc-screencast gtk-vnc openssh sudo | `qnx-test-oss-desktop` | x86✅ᵛ a64✅ᵛ |
+| [`oss-desktop-flutter`](../ports/oss-desktop-flutter/) | Desktop Flutter set: Flutter engine, the Wayland embedder for QNX, two sample applications | 2.0 | `apk add oss-desktop-flutter` | – | flutter-engine qnx-flutter-wayland flutter-counter-example flutter-hmi-demo | `qnx-test-oss-desktop` | x86✅ᵛ a64✅ᵛ |
+| [`oss-desktop-graphics`](../ports/oss-desktop-graphics/) | Media and graphics stack: GStreamer plugin sets, FFmpeg, Mesa | 2.0 | `apk add oss-desktop-graphics` | – | gstreamer gst-plugins-base gst-plugins-good gst-plugins-bad gst-plugins-ugly gst-libav ffmpeg mesa | `qnx-test-oss-desktop` | x86✅ᵛ a64✅ᵛ |
+| [`oss-desktop-preferences`](../ports/oss-desktop-preferences/) | Desktop services and settings: printing, service discovery, time | 2.0 | `apk add oss-desktop-preferences` | – | cups cups-filters ippusbxd avahi chrony tzdata libpaper | `qnx-test-oss-desktop` | x86✅ᵛ a64✅ᵛ |
+| [`oss-desktop-theme`](../ports/oss-desktop-theme/) | Desktop look: icon themes and fonts, with CJK and emoji | 2.0 | `apk add oss-desktop-theme` | – | adwaita-icon-theme hicolor-icon-theme lxde-icon-theme adwaita-fonts font-dejavu font-liberation font-cantarell font-inter font-hack font-inconsolata font-noto-sans-cjk font-noto-emoji fontconfig | `qnx-test-oss-desktop` | x86✅ᵛ a64✅ᵛ |
+| [`oss-desktop-utilities`](../ports/oss-desktop-utilities/) | Desktop utilities: text editor, image viewer, calculator, archives, task monitor | 2.0 | `apk add oss-desktop-utilities` | – | geany gthumb mate-calc htop ffmpegthumbnailer 7zip zip nano evince xdg-user-dirs xfce4-genmon-plugin xfce4-cpugraph-plugin xarchiver mousepad xfce4-taskmanager xfce4-screenshooter oss-software | `qnx-test-oss-desktop` | x86✅ᵛ a64✅ᵛ |
 | [`oss-greeter`](../ports/oss-greeter/) | Log-in screen for the QNX desktop (users, password through PAM, restart, shut down) | 1.0 | `apk add oss-greeter` | at-spi2-core cairo gdk-pixbuf gettext glib gtk-layer-shell gtk3 harfbuzz openpam pango zlib | gtk3 gtk-layer-shell openpam | `qnx-test-oss-greeter` | x86✅ᵛ a64✅ᵛ |
 | [`oss-network-plugin`](../ports/oss-network-plugin/) | Xfce panel plugin "Network": connection state, addresses, gateway, DNS, DHCP renewal | 1.0 | `apk add oss-network-plugin` | at-spi2-core cairo gdk-pixbuf gettext glib gtk3 harfbuzz libxfce4util pango xfce4-panel zlib | gtk3 glib xfce4-panel | `qnx-test-oss-network-plugin` | x86✅ᵛ a64✅ᵛ |
 | [`oss-software`](../ports/oss-software/) | Add or Remove Software: a GTK 3 front end to apk (browse, install, remove, update) | 1.0 | `apk add oss-software` | at-spi2-core cairo gdk-pixbuf gettext glib gtk3 harfbuzz json-glib pango zlib | gtk3 glib json-glib | `qnx-test-oss-software` | x86✅ᵛ a64✅ᵛ |
@@ -836,6 +863,7 @@ Verified: `x86✅` / `a64✅` passed on x86_64 / aarch64 (QEMU) with the version
 | [`poco`](../ports/poco/) | Cross-platform C++ libraries for network-based applications | 1.15.4 | `apk add poco` | expat openssl pcre2 utf8proc zlib | openssl zlib pcre2 utf8proc expat | `qnx-test-poco` | x86✅ᵛ a64✅ᵛ |
 | [`poppler`](../ports/poppler/) | PDF rendering library and command line tools | 26.11.0 | `apk add poppler` | brotli cairo fontconfig freetype gettext glib harfbuzz lcms2 libiconv libjpeg-turbo libpng libtiff openjpeg zlib | freetype fontconfig cairo glib libjpeg-turbo libpng libtiff openjpeg lcms2 zlib harfbuzz | `qnx-test-poppler` | x86✅ᵛ a64✅ᵛ |
 | [`pqiv`](../ports/pqiv/) | Minimal command line image viewer based on GTK 3 | 2.13.3 | `apk add pqiv` | at-spi2-core cairo gdk-pixbuf gettext glib gtk3 harfbuzz libx11 pango zlib | glib gtk3 gdk-pixbuf cairo | `qnx-test-pqiv` | x86✅ᵛ a64✅ᵛ |
+| [`proj`](../ports/proj/) | – | 9.9.0 | `apk add proj` | curl libtiff sqlite | sqlite libtiff curl | `qnx-test-proj` | x86✅ᵛ a64✅ᵛ |
 | [`protobuf`](../ports/protobuf/) | Google's Protocol Buffers data serialization library and compiler | 29.3 | `apk add protobuf` | abseil zlib | zlib abseil | `qnx-test-protobuf` | x86✅ᵛ a64✅ᵛ |
 | [`psutil`](../ports/psutil/) | Cross-platform process and system utilities module for Python | 7.2.2 | `apk add psutil` | – | python3 | `qnx-test-psutil` | x86✅ᵛ a64✅ᵛ |
 | [`pthreadpool`](../ports/pthreadpool/) | Portable thread pool library in C | 0-git-20250207 | `apk add pthreadpool` | – | fxdiv | `qnx-test-pthreadpool` | – |
@@ -1006,15 +1034,6 @@ Verified: `x86✅` / `a64✅` passed on x86_64 / aarch64 (QEMU) with the version
 | [`pythran`](../ports/pythran/) | Ahead-of-time compiler of Python/numpy kernels to C++ extension modules | 0.19.0 | `apk add pythran` | – | python3 python3-ply python3-setuptools python3-gast python3-beniget numpy | `qnx-test-python3-buildtools` | x86✅ᵛ a64✅ᵛ |
 | [`pytorch`](../ports/pytorch/) | PyTorch tensor computation and deep learning library | 2.3.1 | `apk add pytorch` | abseil openblas protobuf | python3 protobuf openblas | `qnx-test-torch` | x86✅ᵛ a64✅ᵛ |
 | [`qdirstat`](../ports/qdirstat/) | Qt-based directory statistics: disk usage with a treemap | 2.0.1 | `apk add qdirstat` | gettext qt6 zlib | qt6 zlib gettext | `qnx-test-qdirstat` | x86✅ᵛ a64✅ᵛ |
-| [`qnx-desktop`](../ports/qnx-desktop/) | Complete desktop for QNX: session, applications, developer tools (meta package) | 1.0 | `apk add qnx-desktop` | – | qnx-desktop-core qnx-desktop-theme qnx-desktop-preferences qnx-desktop-utilities qnx-desktop-applications qnx-desktop-developer qnx-desktop-graphics qnx-desktop-extras | `qnx-test-qnx-desktop` | x86✅ᵛ a64✅ᵛ |
-| [`qnx-desktop-applications`](../ports/qnx-desktop-applications/) | Desktop applications: web browser, media players, IDE plugins | 1.0 | `apk add qnx-desktop-applications` | – | epiphany parole geany-plugins abiword gnumeric | `qnx-test-qnx-desktop` | x86✅ᵛ a64✅ᵛ |
-| [`qnx-desktop-core`](../ports/qnx-desktop-core/) | Desktop session set: labwc, Xfce panel/session/settings, file manager, terminal, D-Bus | 1.0 | `apk add qnx-desktop-core` | – | oss-desktop oss-greeter labwc swaybg xfce4-panel oss-network-plugin xfce4-alsa-plugin xfce4-session xfce4-settings xfce4-terminal thunar xfce4-appfinder xfconf garcon exo tumbler dbus libnotify xwayland xkeyboard-config xdg-utils shared-mime-info desktop-file-utils gsettings-desktop-schemas glib-networking gnome-keyring dconf xfce4-notifyd xfdesktop swayidle swaylock tzdata librsvg | `qnx-test-qnx-desktop` | x86✅ᵛ a64✅ᵛ |
-| [`qnx-desktop-developer`](../ports/qnx-desktop-developer/) | Developer tools on the target: compiler, CMake, Python, Git, GDB, Node.js | 1.0 | `apk add qnx-desktop-developer` | – | native-toolchain cmake ninja meson python3 python3-pip python3-setuptools python3-wheel python3-virtualenv numpy pygame git gdb nodejs npm | `qnx-test-qnx-desktop` | x86✅ᵛ a64✅ᵛ |
-| [`qnx-desktop-extras`](../ports/qnx-desktop-extras/) | Desktop extras: remote view of the desktop, VNC viewer, SSH, sudo | 1.0 | `apk add qnx-desktop-extras` | – | webrtc-screencast gtk-vnc openssh sudo | `qnx-test-qnx-desktop` | x86✅ᵛ a64✅ᵛ |
-| [`qnx-desktop-graphics`](../ports/qnx-desktop-graphics/) | Media and graphics stack: GStreamer plugin sets, FFmpeg, Mesa | 1.0 | `apk add qnx-desktop-graphics` | – | gstreamer gst-plugins-base gst-plugins-good gst-plugins-bad gst-plugins-ugly gst-libav ffmpeg mesa | `qnx-test-qnx-desktop` | x86✅ᵛ a64✅ᵛ |
-| [`qnx-desktop-preferences`](../ports/qnx-desktop-preferences/) | Desktop services and settings: printing, service discovery, time | 1.0 | `apk add qnx-desktop-preferences` | – | cups cups-filters ippusbxd avahi chrony tzdata libpaper | `qnx-test-qnx-desktop` | x86✅ᵛ a64✅ᵛ |
-| [`qnx-desktop-theme`](../ports/qnx-desktop-theme/) | Desktop look: icon themes and fonts, with CJK and emoji | 1.0 | `apk add qnx-desktop-theme` | – | adwaita-icon-theme hicolor-icon-theme lxde-icon-theme adwaita-fonts font-dejavu font-liberation font-cantarell font-inter font-hack font-inconsolata font-noto-sans-cjk font-noto-emoji fontconfig | `qnx-test-qnx-desktop` | x86✅ᵛ a64✅ᵛ |
-| [`qnx-desktop-utilities`](../ports/qnx-desktop-utilities/) | Desktop utilities: text editor, image viewer, calculator, archives, task monitor | 1.0 | `apk add qnx-desktop-utilities` | – | geany gthumb mate-calc htop ffmpegthumbnailer 7zip zip nano evince xdg-user-dirs xfce4-genmon-plugin xfce4-cpugraph-plugin xarchiver mousepad xfce4-taskmanager xfce4-screenshooter oss-software | `qnx-test-qnx-desktop` | x86✅ᵛ a64✅ᵛ |
 | [`qnx-flutter-wayland`](../ports/qnx-flutter-wayland/) | A small Flutter embedder for QNX: Flutter apps in a Wayland window | 0.1 | `apk add qnx-flutter-wayland` | flutter-engine wayland | flutter-engine wayland wayland-protocols | `qnx-test-qnx-flutter-wayland` | x86✅ᵛ a64✅ᵛ |
 | [`qpdf`](../ports/qpdf/) | PDF Transformation System | 11.10.1 | `apk add qpdf` | libjpeg-turbo openssl zlib | zlib libjpeg-turbo openssl | `qnx-test-qpdf` | x86✅ᵛ a64✅ᵛ |
 | [`qt6`](../ports/qt6/) | Qt 6 cross-platform application and UI framework | 6.8.1 | `apk add qt6` | brotli double-conversion ffmpeg fontconfig freetype glib gst-plugins-bad gst-plugins-base gstreamer harfbuzz icu libjpeg-turbo libpng libtiff libwebp libxkbcommon openssl pcre2 zlib zstd | zlib libpng libjpeg-turbo freetype harfbuzz pcre2 openssl icu double-conversion ffmpeg fontconfig gstreamer gst-plugins-base gst-plugins-bad libtiff libwebp zstd wayland libxkbcommon | `qnx-test-qt6-languageserver` | x86✅ᵛ a64✅ᵛ |
@@ -1035,9 +1054,10 @@ Verified: `x86✅` / `a64✅` passed on x86_64 / aarch64 (QEMU) with the version
 | [`qt6-wayland`](../ports/qt6-wayland/) | Qt 6 Wayland: the wayland platform plugin, so Qt programs run on Wayland compositors (labwc) | 6.8.1 | `apk add qt6-wayland` | libxkbcommon qt6 wayland | qt6 wayland | `qnx-test-qt6-wayland` | x86✅ᵛ a64✅ᵛ |
 | [`qt6-webchannel`](../ports/qt6-webchannel/) | Qt 6 WebChannel: expose QObjects to JavaScript clients (web pages, QML) over a transport | 6.8.1 | `apk add qt6-webchannel` | qt6 | qt6 | `qnx-test-qt6-webchannel` | x86✅ᵛ a64✅ᵛ |
 | [`quake3`](../ports/quake3/) | ioquake3, the maintained open-source Quake III Arena engine | 1.36-git-20261012 | `apk add quake3` | sdl2 | sdl2 | `qnx-test-quake3` | – |
+| [`rabbitmq-c`](../ports/rabbitmq-c/) | – | 0.18.1 | `apk add rabbitmq-c` | openssl | – | `qnx-test-rabbitmq-c` | x86✅ᵛ a64✅ᵛ |
 | [`raylib`](../ports/raylib/) | Simple and easy-to-use library to enjoy videogames programming | 6.2 | `apk add raylib` | sdl2 | sdl2 | `qnx-test-raylib` | x86✅ᵛ a64✅ᵛ |
 | [`re2`](../ports/re2/) | Fast, safe, thread-friendly regular expression library | 2024-07-02 | `apk add re2` | abseil | abseil | `qnx-test-re2` | x86✅ a64✅ |
-| [`readline`](../ports/readline/) | GNU Readline library for command line editing and history | 8.3 | `apk add readline` | – | ncurses | `qnx-test-readline` | x86✅ᵛ a64✅ᵛ |
+| [`readline`](../ports/readline/) | GNU Readline library for command line editing and history | 8.3.001 | `apk add readline` | ncurses | ncurses | `qnx-test-readline` | x86✅ᵛ a64✅ᵛ |
 | [`redis`](../ports/redis/) | Advanced key-value store (server and command-line client) | 8.12.0 | `apk add redis` | openssl | openssl | `qnx-test-redis` | x86✅ᵛ a64✅ᵛ |
 | [`restbed`](../ports/restbed/) | C++ framework for building HTTP and HTTPS client and server applications | 5.0.0 | `apk add restbed` | openssl | openssl asio | `qnx-test-restbed` | x86✅ᵛ a64✅ᵛ |
 | [`retroarch`](../ports/retroarch/) | RetroArch, the libretro frontend for emulators and games | 1.15-git-20230408 | `apk add retroarch` | fontconfig freetype fribidi libass libxkbcommon openssl zlib | sdl2 freetype zlib fontconfig fribidi libass openssl | `qnx-test-retroarch` | – |

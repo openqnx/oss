@@ -1,4 +1,4 @@
-# nettle 3.10.1
+# nettle 3.10.2
 
 > Low-level cryptographic library
 
@@ -6,8 +6,8 @@
 
 | | |
 |---|---|
-| Upstream | https://ftp.gnu.org/gnu/nettle/nettle-3.10.1.tar.gz |
-| SHA-256 | `b0fcdd7fc0cdea6e80dcf1dd85ba794af0d5b4a57e26397eee3bc193272d9132` |
+| Upstream | https://ftp.gnu.org/gnu/nettle/nettle-3.10.2.tar.gz |
+| SHA-256 | `fe9ff51cb1f2abb5e65a6b8c10a92da0ab5ab6eaf26e7fc2b675c45f1fb519b5` |
 | Build system | GNU Autotools |
 | QNX patches | 0 |
 | Build dependencies | [`gmp`](../gmp/) |
@@ -77,10 +77,10 @@ source ./env.sh aarch64le              # or x86_64; once per shell
 ### 2. Get the upstream source
 
 ```bash
-URL=https://ftp.gnu.org/gnu/nettle/nettle-3.10.1.tar.gz
+URL=https://ftp.gnu.org/gnu/nettle/nettle-3.10.2.tar.gz
 mkdir -p dist src/nettle
 curl -fL -o dist/$(basename $URL) $URL
-echo "b0fcdd7fc0cdea6e80dcf1dd85ba794af0d5b4a57e26397eee3bc193272d9132  dist/$(basename $URL)" | sha256sum -c -
+echo "fe9ff51cb1f2abb5e65a6b8c10a92da0ab5ab6eaf26e7fc2b675c45f1fb519b5  dist/$(basename $URL)" | sha256sum -c -
 tar xf dist/$(basename $URL) -C src/nettle --strip-components=1
 ```
 
@@ -118,10 +118,10 @@ Or all of steps 2–4 at once: `./scripts/qnxbuild -a $QNX_ARCH nettle`.
 ```
 /usr/local/lib/libhogweed.so
 /usr/local/lib/libhogweed.so.6
-/usr/local/lib/libhogweed.so.6.10
+/usr/local/lib/libhogweed.so.6.11
 /usr/local/lib/libnettle.so
 /usr/local/lib/libnettle.so.8
-/usr/local/lib/libnettle.so.8.10
+/usr/local/lib/libnettle.so.8.11
 /usr/local/bin/nettle-hash
 /usr/local/bin/nettle-lfib-stream
 /usr/local/bin/nettle-pbkdf2
@@ -200,23 +200,25 @@ Results recorded in [`tests/results/`](../../tests/results/) (`scripts/record-re
 | aarch64le | QEMU aarch64le, vanilla mkqnximage image | apk:local-dists | nettle 3.10.1-r0 | ✅ PASS | 2026-11-01 | [log](../../tests/logs/aarch64le/nettle-3.10.1-r0.log) |
 | aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | nettle 3.10.1-r0 | ✅ PASS | 2026-11-24 | [log](../../tests/logs/8.0.6/aarch64le/nettle-3.10.1-r0.log) |
 | aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | nettle 3.10.1-r1 | ✅ PASS | 2026-11-27 | [log](../../tests/logs/8.0.6/aarch64le/nettle-3.10.1-r1.log) |
+| aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | nettle 3.10.2-r0 | ✅ PASS | 2026-12-04 | [log](../../tests/logs/8.0.6/aarch64le/nettle-3.10.2-r0.log) |
 | x86_64 | QEMU x86_64 (mkqnximage image + SDP runtime libraries) | bundle | – | ✅ PASS | 2026-10-30 | – |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image | apk:local-dists | nettle 3.10.1-r0 | ✅ PASS | 2026-11-01 | [log](../../tests/logs/x86_64/nettle-3.10.1-r0.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | nettle 3.10.1-r0 | ✅ PASS | 2026-11-24 | [log](../../tests/logs/8.0.6/x86_64/nettle-3.10.1-r0.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | nettle 3.10.1-r1 | ✅ PASS | 2026-11-27 | [log](../../tests/logs/8.0.6/x86_64/nettle-3.10.1-r1.log) |
+| x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | nettle 3.10.2-r0 | ✅ PASS | 2026-12-04 | [log](../../tests/logs/8.0.6/x86_64/nettle-3.10.2-r0.log) |
 
 The targets are stock QNX SDP 8.0 QEMU images; [docs/qemu-test-vms.md](../../docs/qemu-test-vms.md) shows how to build the same ones and run the same commands yourself.
 
 ## Versions
 
-This recipe builds **3.10.1**. Every version stays available: packages in `dists/8.0/<arch>/` (`apk add nettle=<version>`), sources in `ported/nettle/<version>/`, results per version in `tests/results/`. Newer upstream releases: `scripts/check-updates nettle`; port one with `scripts/port-update nettle`.
+This recipe builds **3.10.2**. Kept from earlier: `3.10.1` ([recipe and patches](versions/3.10.1/)). Every version stays available: packages in `dists/8.0/<arch>/` (`apk add nettle=<version>`), sources in `ported/nettle/<version>/`, results per version in `tests/results/`. Newer upstream releases: `scripts/check-updates nettle`; port one with `scripts/port-update nettle`.
 
 <details><summary>recipe.sh</summary>
 
 ```bash
-VERSION=3.10.1
-TARBALL=https://ftp.gnu.org/gnu/nettle/nettle-3.10.1.tar.gz
-SHA256=b0fcdd7fc0cdea6e80dcf1dd85ba794af0d5b4a57e26397eee3bc193272d9132
+VERSION=3.10.2
+TARBALL=https://ftp.gnu.org/gnu/nettle/nettle-3.10.2.tar.gz
+SHA256=fe9ff51cb1f2abb5e65a6b8c10a92da0ab5ab6eaf26e7fc2b675c45f1fb519b5
 BUILDSYS=autotools
 DEPS="gmp"
 CONF_ARGS_EXTRA=( --enable-shared --disable-static --disable-documentation

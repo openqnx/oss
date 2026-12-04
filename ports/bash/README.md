@@ -1,4 +1,4 @@
-# bash 5.3
+# bash 5.3.9
 
 > GNU Bourne Again shell
 
@@ -9,7 +9,7 @@
 | Upstream | https://ftp.gnu.org/gnu/bash/bash-5.3.tar.gz |
 | SHA-256 | `0d5cd86965f869a26cf64f4b71be7b96f90a3ba8b3d74e27e8e9d9d5550f31ba` |
 | Build system | GNU Autotools |
-| QNX patches | 1 |
+| QNX patches | 2 |
 | Build dependencies | [`ncurses`](../ncurses/) [`readline`](../readline/) [`libiconv`](../libiconv/) |
 | Run-time dependencies | [`libiconv`](../libiconv/) [`ncurses`](../ncurses/) [`readline`](../readline/) |
 | Targets | QNX SDP 8.0 — `aarch64le`, `x86_64` |
@@ -86,11 +86,16 @@ tar xf dist/$(basename $URL) -C src/bash --strip-components=1
 
 ### 3. Apply the QNX patches
 
-1 patch(es), each a separate file in [`patches/`](patches/), applied in order:
+2 patch(es), each a separate file in [`patches/`](patches/), applied in order:
 
 ```bash
+patch -p1 -d src/bash < ports/bash/patches/0000-gnu-official-patches.patch
 patch -p1 -d src/bash < ports/bash/patches/0001-qnx8-drop-qnx4-watcom-flags.patch
 ```
+
+**[`0000-gnu-official-patches.patch`](patches/0000-gnu-official-patches.patch)** — GNU's official patches bash53-001 to bash53-009 (https://ftp.gnu.org/gnu/bash/bash-5.3-patches/), applied in order; patchlevel.h is now 9.
+
+Touches: `builtins/evalfile.c`, `jobs.c`, `lib/glob/smatch.c`, `lib/readline/input.c`, `lib/readline/isearch.c`, `lib/sh/anonfile.c` … · Upstream status: Backport
 
 **[`0001-qnx8-drop-qnx4-watcom-flags.patch`](patches/0001-qnx8-drop-qnx4-watcom-flags.patch)** — Do not apply the QNX 4 (Watcom) compiler flags to QNX Neutrino.
 
@@ -123,6 +128,7 @@ cd -
 
 Why the configuration looks like this (from [`recipe.sh`](recipe.sh)):
 
+- 5.3.9 = the 5.3 release tarball + GNU's official patches (patches/0000-gnu-official-patches.patch)
 - Also linked at run time (found by scripts/gen-dependency-index): libiconv
 - regcomp/regexec live in libregex on QNX: without it configure finds no regexec and [[ string =~ regex ]] is compiled out ("conditional binary operator expected").
 
@@ -205,22 +211,25 @@ Results recorded in [`tests/results/`](../../tests/results/) (`scripts/record-re
 | aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | bash 5.2.37-r0 | ✅ PASS | 2026-11-21 | [log](../../tests/logs/8.0.6/aarch64le/bash-5.2.37-r0.log) |
 | aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | bash 5.3-r0 | ✅ PASS | 2026-11-24 | [log](../../tests/logs/8.0.6/aarch64le/bash-5.3-r0.log) |
 | aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | bash 5.3-r1 | ✅ PASS | 2026-11-27 | [log](../../tests/logs/8.0.6/aarch64le/bash-5.3-r1.log) |
+| aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | bash 5.3.9-r0 | ✅ PASS | 2026-12-04 | [log](../../tests/logs/8.0.6/aarch64le/bash-5.3.9-r0.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image | apk:local-dists | bash 5.2.37-r0 | ✅ PASS | 2026-10-31 | [log](../../tests/logs/x86_64/bash-5.2.37-r0.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image | apk:local-dists | bash 5.2.37-r2 | ✅ PASS | 2026-11-01 | [log](../../tests/logs/x86_64/bash-5.2.37-r2.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | bash 5.2.37-r0 | ✅ PASS | 2026-11-21 | [log](../../tests/logs/8.0.6/x86_64/bash-5.2.37-r0.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | bash 5.3-r0 | ✅ PASS | 2026-11-24 | [log](../../tests/logs/8.0.6/x86_64/bash-5.3-r0.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | bash 5.3-r1 | ✅ PASS | 2026-11-27 | [log](../../tests/logs/8.0.6/x86_64/bash-5.3-r1.log) |
+| x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | bash 5.3.9-r0 | ✅ PASS | 2026-12-04 | [log](../../tests/logs/8.0.6/x86_64/bash-5.3.9-r0.log) |
 
 The targets are stock QNX SDP 8.0 QEMU images; [docs/qemu-test-vms.md](../../docs/qemu-test-vms.md) shows how to build the same ones and run the same commands yourself.
 
 ## Versions
 
-This recipe builds **5.3**. Kept from earlier: `5.2.37` ([recipe and patches](versions/5.2.37/)). Every version stays available: packages in `dists/8.0/<arch>/` (`apk add bash=<version>`), sources in `ported/bash/<version>/`, results per version in `tests/results/`. Newer upstream releases: `scripts/check-updates bash`; port one with `scripts/port-update bash`.
+This recipe builds **5.3.9**. Kept from earlier: `5.2.37` ([recipe and patches](versions/5.2.37/)), `5.3` ([recipe and patches](versions/5.3/)). Every version stays available: packages in `dists/8.0/<arch>/` (`apk add bash=<version>`), sources in `ported/bash/<version>/`, results per version in `tests/results/`. Newer upstream releases: `scripts/check-updates bash`; port one with `scripts/port-update bash`.
 
 <details><summary>recipe.sh</summary>
 
 ```bash
-VERSION=5.3
+VERSION=5.3.9
+# 5.3.9 = the 5.3 release tarball + GNU's official patches (patches/0000-gnu-official-patches.patch)
 TARBALL=https://ftp.gnu.org/gnu/bash/bash-5.3.tar.gz
 SHA256=0d5cd86965f869a26cf64f4b71be7b96f90a3ba8b3d74e27e8e9d9d5550f31ba
 # Also linked at run time (found by scripts/gen-dependency-index): libiconv

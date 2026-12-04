@@ -1,4 +1,4 @@
-# less 668
+# less 691
 
 > Terminal pager for viewing text files one screen at a time
 
@@ -6,10 +6,10 @@
 
 | | |
 |---|---|
-| Upstream | https://www.greenwoodsoftware.com/less/less-668.tar.gz |
-| SHA-256 | `2819f55564d86d542abbecafd82ff61e819a3eec967faa36cd3e68f1596a44b8` |
+| Upstream | https://www.greenwoodsoftware.com/less/less-691.tar.gz |
+| SHA-256 | `88b480eda1bb4f92009f7968b23189eaf1329211f5a3515869e133d286154d25` |
 | Build system | GNU Autotools |
-| QNX patches | 0 |
+| QNX patches | 1 |
 | Build dependencies | [`ncurses`](../ncurses/) |
 | Run-time dependencies | [`ncurses`](../ncurses/) |
 | Targets | QNX SDP 8.0 — `aarch64le`, `x86_64` |
@@ -77,16 +77,24 @@ source ./env.sh aarch64le              # or x86_64; once per shell
 ### 2. Get the upstream source
 
 ```bash
-URL=https://www.greenwoodsoftware.com/less/less-668.tar.gz
+URL=https://www.greenwoodsoftware.com/less/less-691.tar.gz
 mkdir -p dist src/less
 curl -fL -o dist/$(basename $URL) $URL
-echo "2819f55564d86d542abbecafd82ff61e819a3eec967faa36cd3e68f1596a44b8  dist/$(basename $URL)" | sha256sum -c -
+echo "88b480eda1bb4f92009f7968b23189eaf1329211f5a3515869e133d286154d25  dist/$(basename $URL)" | sha256sum -c -
 tar xf dist/$(basename $URL) -C src/less --strip-components=1
 ```
 
 ### 3. Apply the QNX patches
 
-None — the upstream source builds for QNX unmodified; everything QNX-specific is in the configuration below and in the shared toolchain files.
+1 patch(es), each a separate file in [`patches/`](patches/), applied in order:
+
+```bash
+patch -p1 -d src/less < ports/less/patches/0001-setupterm-unknown-term.patch
+```
+
+**[`0001-setupterm-unknown-term.patch`](patches/0001-setupterm-unknown-term.patch)** — less 691 calls setupterm() with a NULL error pointer, so with an unknown TERM (a script run over ssh without a terminal) ncurses prints "I need something more specific" and exits, even when the output is not a terminal and less would only copy its input. Ask for the error instead; less then treats the terminal as hard copy, as it did before.
+
+Touches: `screen.c` · Upstream status: Pending (not QNX-specific: any system with an unknown TERM)
 
 ### 4. Configure, build and install into the staging tree
 
@@ -184,23 +192,27 @@ Results recorded in [`tests/results/`](../../tests/results/) (`scripts/record-re
 | aarch64le | QEMU aarch64le, vanilla mkqnximage image | apk:local-dists | less 668-r0 | ✅ PASS | 2026-11-01 | [log](../../tests/logs/aarch64le/less-668-r0.log) |
 | aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | less 668-r0 | ✅ PASS | 2026-11-24 | [log](../../tests/logs/8.0.6/aarch64le/less-668-r0.log) |
 | aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | less 668-r1 | ✅ PASS | 2026-12-03 | [log](../../tests/logs/8.0.6/aarch64le/less-668-r1.log) |
+| aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | less 691-r0 | ✅ PASS | 2026-12-04 | [log](../../tests/logs/8.0.6/aarch64le/less-691-r0.log) |
+| aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | less 691-r1 | ✅ PASS | 2026-12-04 | [log](../../tests/logs/8.0.6/aarch64le/less-691-r1.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image | apk:local-dists | less 668-r0 | ✅ PASS | 2026-10-31 | [log](../../tests/logs/x86_64/less-668-r0.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image | apk:local-dists | less 668-r0 | ✅ PASS | 2026-11-01 | [log](../../tests/logs/x86_64/less-668-r0.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | less 668-r0 | ✅ PASS | 2026-11-24 | [log](../../tests/logs/8.0.6/x86_64/less-668-r0.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | less 668-r1 | ✅ PASS | 2026-12-03 | [log](../../tests/logs/8.0.6/x86_64/less-668-r1.log) |
+| x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | less 691-r0 | ✅ PASS | 2026-12-04 | [log](../../tests/logs/8.0.6/x86_64/less-691-r0.log) |
+| x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | less 691-r1 | ✅ PASS | 2026-12-04 | [log](../../tests/logs/8.0.6/x86_64/less-691-r1.log) |
 
 The targets are stock QNX SDP 8.0 QEMU images; [docs/qemu-test-vms.md](../../docs/qemu-test-vms.md) shows how to build the same ones and run the same commands yourself.
 
 ## Versions
 
-This recipe builds **668**. Every version stays available: packages in `dists/8.0/<arch>/` (`apk add less=<version>`), sources in `ported/less/<version>/`, results per version in `tests/results/`. Newer upstream releases: `scripts/check-updates less`; port one with `scripts/port-update less`.
+This recipe builds **691**. Kept from earlier: `668` ([recipe and patches](versions/668/)). Every version stays available: packages in `dists/8.0/<arch>/` (`apk add less=<version>`), sources in `ported/less/<version>/`, results per version in `tests/results/`. Newer upstream releases: `scripts/check-updates less`; port one with `scripts/port-update less`.
 
 <details><summary>recipe.sh</summary>
 
 ```bash
-VERSION=668
-TARBALL=https://www.greenwoodsoftware.com/less/less-668.tar.gz
-SHA256=2819f55564d86d542abbecafd82ff61e819a3eec967faa36cd3e68f1596a44b8
+VERSION=691
+TARBALL=https://www.greenwoodsoftware.com/less/less-691.tar.gz
+SHA256=88b480eda1bb4f92009f7968b23189eaf1329211f5a3515869e133d286154d25
 DEPS="ncurses"
 BUILDSYS=autotools
 CONF_ARGS_EXTRA=( --with-regex=posix )

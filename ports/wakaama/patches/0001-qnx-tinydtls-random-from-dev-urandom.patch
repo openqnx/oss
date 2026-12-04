@@ -1,0 +1,42 @@
+tinydtls on QNX: random bytes from /dev/urandom
+
+tinydtls: the check for getrandom() succeeds in the QNX build, but QNX has no
+<sys/random.h> ("sys/random.h: No such file or directory"). On QNX the bytes are
+read from /dev/urandom for every request; the other fallback (rand() seeded once)
+is not used for DTLS keys.
+
+Upstream-Status: QNX-specific
+
+--- a/transport/tinydtls/third_party/tinydtls/platform-specific/dtls_prng_posix.c
++++ b/transport/tinydtls/third_party/tinydtls/platform-specific/dtls_prng_posix.c
+@@ -22,6 +22,11 @@
+ #include "dtls_prng.h"
+ #include "dtls_debug.h"
+ 
++/* QNX: the configure check finds getrandom(), but there is no <sys/random.h>
++ * and no declaration of it; the random bytes are read from /dev/urandom. */
++#if defined(__QNXNTO__)
++#undef HAVE_GETRANDOM
++#endif
+ #ifdef HAVE_GETRANDOM
+ #include <sys/random.h>
+ #endif /* HAVE_GETRANDOM */
+@@ -37,6 +42,18 @@
+ dtls_prng(unsigned char *buf, size_t len) {
+ #ifdef HAVE_GETRANDOM
+   return getrandom(buf, len, 0);
++#elif defined(__QNXNTO__)
++  FILE *urandom = fopen("/dev/urandom", "rb");
++  size_t got = 0;
++  if (urandom) {
++    got = fread(buf, 1, len, urandom);
++    fclose(urandom);
++  }
++  if (got != len) {
++    dtls_emerg("cannot read %u random bytes from /dev/urandom\n", (unsigned)len);
++    return 0;
++  }
++  return (int)len;
+ #else /* !HAVE_GETRANDOM */
+   size_t klen = len;
+   while (len--)

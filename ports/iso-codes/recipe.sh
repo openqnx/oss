@@ -1,6 +1,6 @@
 # ISO country, language and currency code lists (data; needed by Epiphany).
-VERSION=4.17.0
-TARBALL=https://salsa.debian.org/iso-codes-team/iso-codes/-/archive/v4.17.0/iso-codes-v4.17.0.tar.gz
-SHA256=dd5ca13db77ec6dd1cc25f5c0184290a870ec1fed245d8e39a04ff34f59076c3
+VERSION=4.18.0
+TARBALL=https://salsa.debian.org/iso-codes-team/iso-codes/-/archive/v4.18.0/iso-codes-v4.18.0.tar.gz
+SHA256=511f67bf4b51aa77f17c45adbff533242b50f1e370fe49a5706b6341902fac87
 BUILDSYS=autotools
 CONF_ARGS_EXTRA=( )

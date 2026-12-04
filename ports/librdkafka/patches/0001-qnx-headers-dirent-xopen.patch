@@ -1,0 +1,92 @@
+QNX: IOV_MAX, byte order, <sys/socket.h>, dirent without d_type, _XOPEN_SOURCE
+
+QNX has no IOV_MAX in <limits.h> (the limit is UIO_MAXIOV in <sys/uio.h>) and no
+<endian.h>: the byte-order functions (htobe64, be64toh, htole16, ...) are declared
+in <net/netbyte.h>, used in rdendian.h and snappy_compat.h. Without the cases rd.h
+stops at "IOV_MAX not defined" and the two headers at "endian.h: No such file or
+directory". rdaddr.h needs <sys/socket.h> for AF_INET, as on the BSDs it already
+names. struct dirent has no d_type on QNX: the directory check uses stat(), as the
+Solaris case does. rdkafka_broker.c defined _XOPEN_SOURCE without a value, which
+QNX's <sys/platform.h> rejects ("This version of XOPEN_SOURCE is not supported");
+it is left alone there, as for AIX and Solaris.
+
+Upstream-Status: QNX-specific
+
+--- a/src/rd.h
++++ b/src/rd.h
+@@ -219,6 +219,10 @@
+ #elif defined(_WIN32) || defined(__GNU__)
+ /* There is no IOV_MAX on MSVC or GNU but it is used internally in librdkafka */
+ #define IOV_MAX 1024
++#elif defined(__QNXNTO__)
++/* QNX names the limit UIO_MAXIOV (<sys/uio.h>) */
++#include <sys/uio.h>
++#define IOV_MAX UIO_MAXIOV
+ #else
+ #error "IOV_MAX not defined"
+ #endif
+--- a/src/rdaddr.h
++++ b/src/rdaddr.h
+@@ -39,7 +39,7 @@
+ #include <ws2ipdef.h>
+ #endif
+ 
+-#if defined(__FreeBSD__) || defined(_AIX) || defined(__OpenBSD__)
++#if defined(__FreeBSD__) || defined(_AIX) || defined(__OpenBSD__) || defined(__QNXNTO__)
+ #include <sys/socket.h>
+ #endif
+ 
+--- a/src/rdendian.h
++++ b/src/rdendian.h
+@@ -42,6 +42,9 @@
+ 
+ #ifdef __FreeBSD__
+ #include <sys/endian.h>
++#elif defined __QNXNTO__
++/* QNX: htobe64(), be64toh(), ... are in <net/netbyte.h> */
++#include <net/netbyte.h>
+ #elif defined __GLIBC__
+ #include <endian.h>
+ #ifndef be64toh
+--- a/src/rdkafka.c
++++ b/src/rdkafka.c
+@@ -7146,7 +7146,7 @@
+ #else
+         DIR *dir;
+         struct dirent *d;
+-#if defined(__sun)
++#if defined(__sun) || defined(__QNXNTO__)
+         struct stat st;
+         int ret = 0;
+ #endif
+@@ -7160,7 +7160,7 @@
+                 if (!strcmp(d->d_name, ".") || !strcmp(d->d_name, ".."))
+                         continue;
+ 
+-#if defined(__sun)
++#if defined(__sun) || defined(__QNXNTO__)
+                 ret = stat(d->d_name, &st);
+                 if (ret != 0) {
+                         return rd_true;  // Can't be accessed
+--- a/src/rdkafka_broker.c
++++ b/src/rdkafka_broker.c
+@@ -38,7 +38,7 @@
+  * src/rd.h defines _POSIX_SOURCE to be 200809L, which corresponds to XPG7,
+  * which itself is not compatible with _XOPEN_SOURCE on that platform.
+  */
+-#if !defined(_AIX) && !defined(__sun)
++#if !defined(_AIX) && !defined(__sun) && !defined(__QNXNTO__)
+ #define _XOPEN_SOURCE
+ #endif
+ #include <signal.h>
+--- a/src/snappy_compat.h
++++ b/src/snappy_compat.h
+@@ -49,6 +49,8 @@
+ #endif
+ 
+ 
++#elif defined(__QNXNTO__)
++#  include <net/netbyte.h>
+ #elif !defined(__WIN32__) && !defined(_MSC_VER) && !defined(__sun) && !defined(_AIX)
+ #  include <endian.h>
+ #endif

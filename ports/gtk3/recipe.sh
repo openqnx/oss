@@ -1,4 +1,4 @@
-VERSION=3.24.43; GIT=https://gitlab.gnome.org/GNOME/gtk.git; REF=3.24.43
+VERSION=3.24.52; GIT=https://gitlab.gnome.org/GNOME/gtk.git; REF=3.24.52
 DEPS="glib cairo pango gdk-pixbuf at-spi2-core libepoxy wayland wayland-protocols libxkbcommon fribidi harfbuzz fontconfig libx11 libxext libxi libxrandr libxcursor libxfixes libxcomposite libxdamage libxinerama"
 BUILDSYS=meson
 MESON_ARGS_EXTRA=(

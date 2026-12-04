@@ -1,0 +1,23 @@
+less 691 calls setupterm() with a NULL error pointer, so with an unknown TERM (a script run over ssh without a terminal) ncurses prints "I need something more specific" and exits, even when the output is not a terminal and less would only copy its input. Ask for the error instead; less then treats the terminal as hard copy, as it did before.
+
+Upstream-Status: Pending (not QNX-specific: any system with an unknown TERM)
+
+--- a/screen.c
++++ b/screen.c
+@@ -1418,8 +1418,14 @@
+ 		term = DEFAULT_TERM;
+ 	hardcopy = 0;
+ #if USE_TERMINFO
+-	if (setupterm(term, -1, NULL) != OK)
+-		hardcopy = 1;
++	{
++		/* With a NULL error pointer, setupterm() prints "I need something
++		 * more specific" and exits when TERM is unknown -- even when the
++		 * output is not a terminal and less only copies its input. */
++		int setupterm_err;
++		if (setupterm(term, -1, &setupterm_err) != OK)
++			hardcopy = 1;
++	}
+ #else
+ 	if (tgetent(termbuf, term) != TGETENT_OK)
+ 		hardcopy = 1;

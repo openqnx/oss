@@ -309,6 +309,18 @@ static void seat_caps(void* data, struct wl_seat* seat, uint32_t caps) {
   if ((caps & WL_SEAT_CAPABILITY_POINTER) && g.pointer == NULL) {
     g.pointer = wl_seat_get_pointer(seat);
     wl_pointer_add_listener(g.pointer, &pointer_listener, NULL);
+  } else if (!(caps & WL_SEAT_CAPABILITY_POINTER) && g.pointer != NULL) {
+    // The seat lost its last pointer device (a remote-desktop server removes
+    // its virtual pointer when a viewer leaves, and adds a new one for the
+    // next viewer). The compositor sends nothing more to this wl_pointer:
+    // end the Flutter pointer and take a new wl_pointer when one is back.
+    if (g.pointer_added) {
+      if (g.buttons) { g.buttons = 0; send_pointer(kUp); }
+      send_pointer(kRemove);
+      g.pointer_added = false;
+    }
+    wl_pointer_release(g.pointer);
+    g.pointer = NULL;
   }
 }
 static void seat_name(void* data, struct wl_seat* seat, const char* name) {

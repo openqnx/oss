@@ -1,0 +1,13 @@
+#!/usr/bin/python3
+# host-sqlite3 <database> -- the part of the sqlite3 shell PROJ's build uses: run the
+# SQL read from standard input against <database>, on the BUILD machine. (find_program
+# found the QNX sqlite3 in the staging tree, which cannot run here, and this machine
+# has no sqlite3 program; Python's sqlite3 module is the same SQLite library.)
+import sqlite3, sys
+con = sqlite3.connect(sys.argv[1])
+try:
+    con.executescript(sys.stdin.read())
+    con.commit()
+except sqlite3.Error as e:
+    sys.stderr.write("host-sqlite3: %s\n" % e)
+    sys.exit(1)

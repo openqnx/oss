@@ -146,6 +146,8 @@ compiler-rt
 compiler-rt-dev
 console_bridge
 console_bridge-dev
+coolprop
+coolprop-dev
 coreutils
 coreutils-dev
 cpio
@@ -331,6 +333,8 @@ geographiclib
 geographiclib-dev
 geoip
 geoip-dev
+geos
+geos-dev
 gettext
 gettext-dev
 gflags
@@ -580,6 +584,8 @@ libgsf
 libgsf-dev
 libhandy
 libhandy-dev
+libhangul
+libhangul-dev
 libheif
 libheif-dev
 libhevc
@@ -607,10 +613,15 @@ libmicrohttpd
 libmicrohttpd-dev
 libmodbus
 libmodbus-dev
+libmtp
+libmtp-dev
+libnfc
+libnfc-dev
 libnotify
 libnotify-dev
 libogg
 libogg-dev
+libosmium-dev
 libpanel
 libpanel-dev
 libpaper
@@ -619,6 +630,8 @@ libpcap
 libpcap-dev
 libpipeline
 libpipeline-dev
+libplist
+libplist-dev
 libpng
 libpng-dev
 libportal
@@ -629,6 +642,8 @@ libpsl
 libpsl-dev
 libraqm
 libraqm-dev
+librdkafka
+librdkafka-dev
 libretro-2048
 libretro-fake08
 libretro-mrboom
@@ -742,6 +757,7 @@ libxkbcommon
 libxkbcommon-dev
 libxkbfile
 libxkbfile-dev
+libxlsxwriter-dev
 libxml2
 libxml2-dev
 libxml2-utils
@@ -776,6 +792,8 @@ libzmq-dev
 lighttpd
 lighttpd-dev
 linux-headers-input-codes-dev
+liquid-dsp
+liquid-dsp-dev
 litehtml
 litehtml-dev
 llama.cpp
@@ -830,6 +848,7 @@ mate-calc
 mate-calc-dev
 mate-common
 mate-common-dev
+mavlink-dev
 mbedtls
 mbedtls-dev
 mcap-cpp-dev
@@ -880,6 +899,8 @@ nanosvg-dev
 nasm
 nasm-dev
 native-toolchain
+nats-c
+nats-c-dev
 ncnn
 ncnn-dev
 ncurses
@@ -1097,11 +1118,16 @@ portaudio
 portaudio-dev
 pqiv
 pqiv-dev
+proj
+proj-dev
 protobuf
 protobuf-c
 protobuf-c-dev
 protobuf-dev
+protozero-dev
 psutil
+psychrolib
+psychrolib-dev
 pthread-stubs-dev
 pthreadpool
 pthreadpool-dev
@@ -1334,6 +1360,8 @@ qt6-webchannel-dev
 quake3
 quickjs-ng
 quickjs-ng-dev
+rabbitmq-c
+rabbitmq-c-dev
 rapidjson-dev
 raylib
 raylib-dev
@@ -1363,6 +1391,7 @@ ros2-rviz
 ros2-rviz-dev
 rsync
 rsync-dev
+rtklib
 rtl-sdr
 rtl-sdr-dev
 ruby
@@ -1415,6 +1444,8 @@ sleef-dev
 slurp
 snappy
 snappy-dev
+soapysdr
+soapysdr-dev
 socat
 socat-dev
 soem
@@ -1455,6 +1486,8 @@ swig
 sysbench
 taglib
 taglib-dev
+tahu
+tahu-dev
 tar
 tar-dev
 tcl
@@ -1546,6 +1579,8 @@ vsomeip
 vsomeip-dev
 vte
 vte-dev
+wakaama
+wakaama-dev
 wayland
 wayland-dev
 wayland-protocols

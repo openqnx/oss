@@ -1,0 +1,20 @@
+QNX serial device names
+
+The table of serial device names has no entry for QNX and the build stops at
+"Can't determine serial string for your system". QNX's serial devices are
+/dev/ser<N> and, for USB serial adapters, /dev/serusb<N>.
+
+Upstream-Status: QNX-specific
+
+--- a/libnfc/buses/uart.c
++++ b/libnfc/buses/uart.c
+@@ -81,6 +81,9 @@
+ const char *serial_ports_device_radix[] = { "tty0", "ttyC", "ttyS", "ttyU", "ttyY", NULL };
+ #  elif defined (__linux__) || defined (__CYGWIN__)
+ const char *serial_ports_device_radix[] = { "ttyUSB", "ttyS", "ttyACM", "ttyAMA", "ttyO", NULL };
++#  elif defined (__QNXNTO__)
++/* QNX: /dev/ser1 ... (devc-ser*), /dev/serusb1 ... (USB serial adapters) */
++const char *serial_ports_device_radix[] = { "serusb", "ser", NULL };
+ #  else
+ #    error "Can't determine serial string for your system"
+ #  endif

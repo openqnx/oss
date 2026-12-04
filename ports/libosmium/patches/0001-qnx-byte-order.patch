@@ -1,0 +1,15 @@
+QNX has no <endian.h>. Both QNX targets (x86_64, aarch64le) are little endian, so take the branch that defines __BYTE_ORDER as little endian, as on Windows and macOS.
+
+Upstream-Status: QNX-specific
+
+--- a/include/osmium/util/endian.hpp
++++ b/include/osmium/util/endian.hpp
+@@ -37,7 +37,7 @@
+ // https://stackoverflow.com/questions/6449468/can-i-safely-assume-that-windows-installations-will-always-be-little-endian
+ #if defined(__FreeBSD__) || defined(__DragonFly__)
+ # include <sys/endian.h>
+-#elif !defined(_WIN32) && !defined(__APPLE__)
++#elif !defined(_WIN32) && !defined(__APPLE__) && !defined(__QNX__)
+ # include <endian.h>
+ #else
+ # define __LITTLE_ENDIAN 1234

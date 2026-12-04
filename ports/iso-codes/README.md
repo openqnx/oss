@@ -1,4 +1,4 @@
-# iso-codes 4.17.0
+# iso-codes 4.18.0
 
 > Lists of ISO country, language, script and currency codes with translations
 
@@ -6,8 +6,8 @@
 
 | | |
 |---|---|
-| Upstream | https://salsa.debian.org/iso-codes-team/iso-codes/-/archive/v4.17.0/iso-codes-v4.17.0.tar.gz |
-| SHA-256 | `dd5ca13db77ec6dd1cc25f5c0184290a870ec1fed245d8e39a04ff34f59076c3` |
+| Upstream | https://salsa.debian.org/iso-codes-team/iso-codes/-/archive/v4.18.0/iso-codes-v4.18.0.tar.gz |
+| SHA-256 | `511f67bf4b51aa77f17c45adbff533242b50f1e370fe49a5706b6341902fac87` |
 | Build system | GNU Autotools |
 | QNX patches | 0 |
 | Build dependencies | none |
@@ -73,10 +73,10 @@ No other component has to be built first.
 ### 2. Get the upstream source
 
 ```bash
-URL=https://salsa.debian.org/iso-codes-team/iso-codes/-/archive/v4.17.0/iso-codes-v4.17.0.tar.gz
+URL=https://salsa.debian.org/iso-codes-team/iso-codes/-/archive/v4.18.0/iso-codes-v4.18.0.tar.gz
 mkdir -p dist src/iso-codes
 curl -fL -o dist/$(basename $URL) $URL
-echo "dd5ca13db77ec6dd1cc25f5c0184290a870ec1fed245d8e39a04ff34f59076c3  dist/$(basename $URL)" | sha256sum -c -
+echo "511f67bf4b51aa77f17c45adbff533242b50f1e370fe49a5706b6341902fac87  dist/$(basename $URL)" | sha256sum -c -
 tar xf dist/$(basename $URL) -C src/iso-codes --strip-components=1
 ```
 
@@ -108,7 +108,7 @@ Or all of steps 2–4 at once: `./scripts/qnxbuild -a $QNX_ARCH iso-codes`.
 
 ### 5. What it installs
 
-1161 files under `/usr/local`.
+1164 files under `/usr/local`.
 
 The complete list is `stage/<arch>/.manifest/iso-codes` after a build.
 
@@ -190,24 +190,26 @@ Results recorded in [`tests/results/`](../../tests/results/) (`scripts/record-re
 | aarch64le | QEMU aarch64le, vanilla mkqnximage image | apk:local-dists | iso-codes 4.17.0-r0 | ✅ PASS | 2026-11-01 | [log](../../tests/logs/aarch64le/iso-codes-4.17.0-r0.log) |
 | aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | iso-codes 4.17.0-r0 | ✅ PASS | 2026-11-24 | [log](../../tests/logs/8.0.6/aarch64le/iso-codes-4.17.0-r0.log) |
 | aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | iso-codes 4.17.0-r1 | ✅ PASS | 2026-11-27 | [log](../../tests/logs/8.0.6/aarch64le/iso-codes-4.17.0-r1.log) |
+| aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | iso-codes 4.18.0-r0 | ✅ PASS | 2026-12-04 | [log](../../tests/logs/8.0.6/aarch64le/iso-codes-4.18.0-r0.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image | apk:local-dists | iso-codes 4.17.0-r0 | ✅ PASS | 2026-10-31 | [log](../../tests/logs/x86_64/iso-codes-4.17.0-r0.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image | apk:local-dists | iso-codes 4.17.0-r0 | ✅ PASS | 2026-11-01 | [log](../../tests/logs/x86_64/iso-codes-4.17.0-r0.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | iso-codes 4.17.0-r0 | ✅ PASS | 2026-11-24 | [log](../../tests/logs/8.0.6/x86_64/iso-codes-4.17.0-r0.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | iso-codes 4.17.0-r1 | ✅ PASS | 2026-11-27 | [log](../../tests/logs/8.0.6/x86_64/iso-codes-4.17.0-r1.log) |
+| x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | iso-codes 4.18.0-r0 | ✅ PASS | 2026-12-04 | [log](../../tests/logs/8.0.6/x86_64/iso-codes-4.18.0-r0.log) |
 
 The targets are stock QNX SDP 8.0 QEMU images; [docs/qemu-test-vms.md](../../docs/qemu-test-vms.md) shows how to build the same ones and run the same commands yourself.
 
 ## Versions
 
-This recipe builds **4.17.0**. Every version stays available: packages in `dists/8.0/<arch>/` (`apk add iso-codes=<version>`), sources in `ported/iso-codes/<version>/`, results per version in `tests/results/`. Newer upstream releases: `scripts/check-updates iso-codes`; port one with `scripts/port-update iso-codes`.
+This recipe builds **4.18.0**. Kept from earlier: `4.17.0` ([recipe and patches](versions/4.17.0/)). Every version stays available: packages in `dists/8.0/<arch>/` (`apk add iso-codes=<version>`), sources in `ported/iso-codes/<version>/`, results per version in `tests/results/`. Newer upstream releases: `scripts/check-updates iso-codes`; port one with `scripts/port-update iso-codes`.
 
 <details><summary>recipe.sh</summary>
 
 ```bash
 # ISO country, language and currency code lists (data; needed by Epiphany).
-VERSION=4.17.0
-TARBALL=https://salsa.debian.org/iso-codes-team/iso-codes/-/archive/v4.17.0/iso-codes-v4.17.0.tar.gz
-SHA256=dd5ca13db77ec6dd1cc25f5c0184290a870ec1fed245d8e39a04ff34f59076c3
+VERSION=4.18.0
+TARBALL=https://salsa.debian.org/iso-codes-team/iso-codes/-/archive/v4.18.0/iso-codes-v4.18.0.tar.gz
+SHA256=511f67bf4b51aa77f17c45adbff533242b50f1e370fe49a5706b6341902fac87
 BUILDSYS=autotools
 CONF_ARGS_EXTRA=( )
 ```

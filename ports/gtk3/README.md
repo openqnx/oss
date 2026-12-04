@@ -1,4 +1,4 @@
-# gtk3 3.24.43
+# gtk3 3.24.52
 
 > GTK 3 multi-platform toolkit for graphical user interfaces
 
@@ -6,7 +6,7 @@
 
 | | |
 |---|---|
-| Upstream | https://gitlab.gnome.org/GNOME/gtk.git (tag `3.24.43`) |
+| Upstream | https://gitlab.gnome.org/GNOME/gtk.git (tag `3.24.52`) |
 | Build system | Meson |
 | QNX patches | 1 |
 | Build dependencies | [`glib`](../glib/) [`cairo`](../cairo/) [`pango`](../pango/) [`gdk-pixbuf`](../gdk-pixbuf/) [`at-spi2-core`](../at-spi2-core/) [`libepoxy`](../libepoxy/) [`wayland`](../wayland/) [`wayland-protocols`](../wayland-protocols/) [`libxkbcommon`](../libxkbcommon/) [`fribidi`](../fribidi/) [`harfbuzz`](../harfbuzz/) [`fontconfig`](../fontconfig/) [`libx11`](../libx11/) [`libxext`](../libxext/) [`libxi`](../libxi/) [`libxrandr`](../libxrandr/) [`libxcursor`](../libxcursor/) [`libxfixes`](../libxfixes/) [`libxcomposite`](../libxcomposite/) [`libxdamage`](../libxdamage/) [`libxinerama`](../libxinerama/) |
@@ -81,7 +81,7 @@ source ./env.sh aarch64le              # or x86_64; once per shell
 ### 2. Get the upstream source
 
 ```bash
-git clone --depth 1 -b 3.24.43 --recurse-submodules --shallow-submodules \
+git clone --depth 1 -b 3.24.52 --recurse-submodules --shallow-submodules \
     https://gitlab.gnome.org/GNOME/gtk.git src/gtk3
 ```
 
@@ -214,10 +214,10 @@ Or all of steps 2–4 at once: `./scripts/qnxbuild -a $QNX_ARCH gtk3`.
 /usr/local/lib/libgailutil-3.so.0.0.0
 /usr/local/lib/libgdk-3.so
 /usr/local/lib/libgdk-3.so.0
-/usr/local/lib/libgdk-3.so.0.2411.32
+/usr/local/lib/libgdk-3.so.0.2420.32
 /usr/local/lib/libgtk-3.so
 /usr/local/lib/libgtk-3.so.0
-/usr/local/lib/libgtk-3.so.0.2411.32
+/usr/local/lib/libgtk-3.so.0.2420.32
 /usr/local/bin/broadwayd
 /usr/local/bin/gtk-builder-tool
 /usr/local/bin/gtk-encode-symbolic-svg
@@ -316,22 +316,24 @@ Results recorded in [`tests/results/`](../../tests/results/) (`scripts/record-re
 | aarch64le | QEMU aarch64le, vanilla mkqnximage image | apk:local-dists | gtk3 3.24.43-r1 | ✅ PASS | 2026-11-01 | [log](../../tests/logs/aarch64le/gtk3-3.24.43-r1.log) |
 | aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | gtk3 3.24.43-r0 | ✅ PASS | 2026-11-24 | [log](../../tests/logs/8.0.6/aarch64le/gtk3-3.24.43-r0.log) |
 | aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | gtk3 3.24.43-r1 | ✅ PASS | 2026-11-27 | [log](../../tests/logs/8.0.6/aarch64le/gtk3-3.24.43-r1.log) |
+| aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | gtk3 3.24.52-r0 | ✅ PASS | 2026-12-04 | [log](../../tests/logs/8.0.6/aarch64le/gtk3-3.24.52-r0.log) |
 | x86_64 | QEMU x86_64 (mkqnximage image + SDP runtime libraries) | bundle | – | ✅ PASS | 2026-10-30 | – |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image | apk:local-dists | gtk3 3.24.43-r0 | ✅ PASS | 2026-10-31 | [log](../../tests/logs/x86_64/gtk3-3.24.43-r0.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image | apk:local-dists | gtk3 3.24.43-r1 | ✅ PASS | 2026-11-01 | [log](../../tests/logs/x86_64/gtk3-3.24.43-r1.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | gtk3 3.24.43-r0 | ✅ PASS | 2026-11-24 | [log](../../tests/logs/8.0.6/x86_64/gtk3-3.24.43-r0.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | gtk3 3.24.43-r1 | ✅ PASS | 2026-11-27 | [log](../../tests/logs/8.0.6/x86_64/gtk3-3.24.43-r1.log) |
+| x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | gtk3 3.24.52-r0 | ✅ PASS | 2026-12-04 | [log](../../tests/logs/8.0.6/x86_64/gtk3-3.24.52-r0.log) |
 
 The targets are stock QNX SDP 8.0 QEMU images; [docs/qemu-test-vms.md](../../docs/qemu-test-vms.md) shows how to build the same ones and run the same commands yourself.
 
 ## Versions
 
-This recipe builds **3.24.43**. Every version stays available: packages in `dists/8.0/<arch>/` (`apk add gtk3=<version>`), sources in `ported/gtk3/<version>/`, results per version in `tests/results/`. Newer upstream releases: `scripts/check-updates gtk3`; port one with `scripts/port-update gtk3`.
+This recipe builds **3.24.52**. Kept from earlier: `3.24.43` ([recipe and patches](versions/3.24.43/)). Every version stays available: packages in `dists/8.0/<arch>/` (`apk add gtk3=<version>`), sources in `ported/gtk3/<version>/`, results per version in `tests/results/`. Newer upstream releases: `scripts/check-updates gtk3`; port one with `scripts/port-update gtk3`.
 
 <details><summary>recipe.sh</summary>
 
 ```bash
-VERSION=3.24.43; GIT=https://gitlab.gnome.org/GNOME/gtk.git; REF=3.24.43
+VERSION=3.24.52; GIT=https://gitlab.gnome.org/GNOME/gtk.git; REF=3.24.52
 DEPS="glib cairo pango gdk-pixbuf at-spi2-core libepoxy wayland wayland-protocols libxkbcommon fribidi harfbuzz fontconfig libx11 libxext libxi libxrandr libxcursor libxfixes libxcomposite libxdamage libxinerama"
 BUILDSYS=meson
 MESON_ARGS_EXTRA=(

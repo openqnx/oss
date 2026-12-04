@@ -1,17 +1,17 @@
-# readline 8.3
+# readline 8.3.001
 
 > GNU Readline library for command line editing and history
 
-**🟡 Runtime-standalone** — Needs other components **to build** (listed below), but what it installs runs on the target **on its own**.
+**🔴 Dependent** — Needs other components **to build and at run time**. `oss-get` installs the run-time ones with it.
 
 | | |
 |---|---|
 | Upstream | https://ftp.gnu.org/gnu/readline/readline-8.3.tar.gz |
 | SHA-256 | `fe5383204467828cd495ee8d1d3c037a7eba1389c22bc6a041f627976f9061cc` |
 | Build system | GNU Autotools |
-| QNX patches | 2 |
+| QNX patches | 3 |
 | Build dependencies | [`ncurses`](../ncurses/) |
-| Run-time dependencies | none (QNX SDP only) |
+| Run-time dependencies | [`ncurses`](../ncurses/) |
 | Targets | QNX SDP 8.0 — `aarch64le`, `x86_64` |
 | On-target test | [`test_readline`](../../tests/src/) |
 
@@ -86,12 +86,17 @@ tar xf dist/$(basename $URL) -C src/readline --strip-components=1
 
 ### 3. Apply the QNX patches
 
-2 patch(es), each a separate file in [`patches/`](patches/), applied in order:
+3 patch(es), each a separate file in [`patches/`](patches/), applied in order:
 
 ```bash
+patch -p1 -d src/readline < ports/readline/patches/0000-gnu-official-patches.patch
 patch -p1 -d src/readline < ports/readline/patches/0001-qnx-shlib-install-symlinks.patch
 patch -p1 -d src/readline < ports/readline/patches/0002-qnx-shobj-conf.patch
 ```
+
+**[`0000-gnu-official-patches.patch`](patches/0000-gnu-official-patches.patch)** — GNU's official patch readline83-001 (https://ftp.gnu.org/gnu/readline/readline-8.3-patches/).
+
+Touches: `input.c`, `patchlevel` · Upstream status: Backport
 
 **[`0001-qnx-shlib-install-symlinks.patch`](patches/0001-qnx-shlib-install-symlinks.patch)** — Install the shared-library symlinks on QNX.
 
@@ -126,11 +131,17 @@ LDFLAGS="-L$STAGE/usr/local/lib -Wl,-rpath-link,$STAGE/usr/local/lib \
 $OLDPWD/src/readline/configure --host=$QNX_TRIPLE --prefix=/usr/local \
     --enable-shared \
     --disable-static \
-    --with-curses
+    --with-curses \
+    --with-shared-termcap-library
 make -j$(nproc)
 make DESTDIR=$STAGE install
 cd -
 ```
+
+Why the configuration looks like this (from [`recipe.sh`](recipe.sh)):
+
+- 8.3.001 = the 8.3 release tarball + GNU's official patches (patches/0000-gnu-official-patches.patch)
+- --with-shared-termcap-library: libreadline.so records libncursesw as needed, so programs that link only -lreadline (libimobiledevice's tools) find tgetent and friends.
 
 Or all of steps 2–4 at once: `./scripts/qnxbuild -a $QNX_ARCH readline`.
 
@@ -227,27 +238,32 @@ Results recorded in [`tests/results/`](../../tests/results/) (`scripts/record-re
 | aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | readline 8.2-r0 | ✅ PASS | 2026-11-21 | [log](../../tests/logs/8.0.6/aarch64le/readline-8.2-r0.log) |
 | aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | readline 8.3-r0 | ✅ PASS | 2026-11-25 | [log](../../tests/logs/8.0.6/aarch64le/readline-8.3-r0.log) |
 | aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | readline 8.3-r1 | ✅ PASS | 2026-12-03 | [log](../../tests/logs/8.0.6/aarch64le/readline-8.3-r1.log) |
+| aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | readline 8.3.001-r0 | ✅ PASS | 2026-12-04 | [log](../../tests/logs/8.0.6/aarch64le/readline-8.3.001-r0.log) |
 | x86_64 | QEMU x86_64 (mkqnximage image + SDP runtime libraries) | bundle | – | ✅ PASS | 2026-10-30 | – |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image | apk:local-dists | readline 8.2-r0 | ✅ PASS | 2026-11-01 | [log](../../tests/logs/x86_64/readline-8.2-r0.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | readline 8.2-r0 | ✅ PASS | 2026-11-21 | [log](../../tests/logs/8.0.6/x86_64/readline-8.2-r0.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | readline 8.3-r0 | ✅ PASS | 2026-11-24 | [log](../../tests/logs/8.0.6/x86_64/readline-8.3-r0.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | readline 8.3-r1 | ✅ PASS | 2026-12-03 | [log](../../tests/logs/8.0.6/x86_64/readline-8.3-r1.log) |
+| x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | readline 8.3.001-r0 | ✅ PASS | 2026-12-04 | [log](../../tests/logs/8.0.6/x86_64/readline-8.3.001-r0.log) |
 
 The targets are stock QNX SDP 8.0 QEMU images; [docs/qemu-test-vms.md](../../docs/qemu-test-vms.md) shows how to build the same ones and run the same commands yourself.
 
 ## Versions
 
-This recipe builds **8.3**. Kept from earlier: `8.2` ([recipe and patches](versions/8.2/)). Every version stays available: packages in `dists/8.0/<arch>/` (`apk add readline=<version>`), sources in `ported/readline/<version>/`, results per version in `tests/results/`. Newer upstream releases: `scripts/check-updates readline`; port one with `scripts/port-update readline`.
+This recipe builds **8.3.001**. Kept from earlier: `8.2` ([recipe and patches](versions/8.2/)), `8.3` ([recipe and patches](versions/8.3/)). Every version stays available: packages in `dists/8.0/<arch>/` (`apk add readline=<version>`), sources in `ported/readline/<version>/`, results per version in `tests/results/`. Newer upstream releases: `scripts/check-updates readline`; port one with `scripts/port-update readline`.
 
 <details><summary>recipe.sh</summary>
 
 ```bash
-VERSION=8.3
+VERSION=8.3.001
+# 8.3.001 = the 8.3 release tarball + GNU's official patches (patches/0000-gnu-official-patches.patch)
 TARBALL=https://ftp.gnu.org/gnu/readline/readline-8.3.tar.gz
 SHA256=fe5383204467828cd495ee8d1d3c037a7eba1389c22bc6a041f627976f9061cc
 BUILDSYS=autotools
 DEPS="ncurses"
-CONF_ARGS_EXTRA=( --enable-shared --disable-static --with-curses )
+# --with-shared-termcap-library: libreadline.so records libncursesw as needed, so programs that
+# link only -lreadline (libimobiledevice's tools) find tgetent and friends.
+CONF_ARGS_EXTRA=( --enable-shared --disable-static --with-curses --with-shared-termcap-library )
 ```
 </details>
 

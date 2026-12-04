@@ -8,7 +8,7 @@ Upstream-Status: QNX-specific
 
 --- a/gdk/wayland/gdkdevice-wayland.c
 +++ b/gdk/wayland/gdkdevice-wayland.c
-@@ -44,6 +44,17 @@
+@@ -44,6 +44,19 @@
  #include <dev/evdev/input.h>
  #elif defined(HAVE_LINUX_INPUT_H)
  #include <linux/input.h>
@@ -21,6 +21,8 @@ Upstream-Status: QNX-specific
 +#define BTN_LEFT    0x110
 +#define BTN_RIGHT   0x111
 +#define BTN_MIDDLE  0x112
++#define BTN_FORWARD 0x115
++#define BTN_BACK    0x116
 +#define BTN_STYLUS  0x14b
 +#define BTN_STYLUS2 0x14c
  #endif

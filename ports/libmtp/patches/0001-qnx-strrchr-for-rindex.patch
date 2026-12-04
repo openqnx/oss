@@ -1,0 +1,18 @@
+Use strrchr() instead of rindex()
+
+QNX's C library has no rindex() (the linker stops at "undefined reference to
+'rindex'" in the example programs). strrchr() is the ISO C function that does the same.
+
+Upstream-Status: QNX-specific
+
+--- a/examples/pathutils.c
++++ b/examples/pathutils.c
+@@ -135,7 +135,7 @@
+ #ifdef __WIN32__
+   ptype = strrchr(filename, '.');
+ #else
+-  ptype = rindex(filename,'.');
++  ptype = strrchr(filename,'.');
+ #endif
+   // This accounts for the case with a filename without any "." (period).
+   if (!ptype) {

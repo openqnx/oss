@@ -1,10 +1,10 @@
 # Component index
 
-1042 components. **1041** build for both `aarch64le` and `x86_64` from upstream source, carrying 684 QNX patches between them.
+1043 components. **1042** build for both `aarch64le` and `x86_64` from upstream source, carrying 685 QNX patches between them.
 
 | Class | | Components |
 |---|---|---|
-| 🟢 **standalone** | builds with the QNX SDP only, runs on a stock target | **350** |
+| 🟢 **standalone** | builds with the QNX SDP only, runs on a stock target | **351** |
 | 🟡 **build-deps only** | needs other components to build, runs on its own | **272** |
 | 🔴 **dependent** | needs other components to build and to run | **419** |
 | 📋 **planned** | recorded for porting, not ported yet | **0** |
@@ -555,6 +555,7 @@ Click a component for its source URL, its patches, the exact build commands and 
 | [openjph](ports/openjph/README.md) | HTJ2K (High-Throughput JPEG 2000) encoder and decoder library | 0.33.0 | cmake | github.com | — | 🔴 dependent | 1 | ✅ | ✅ |
 | [openmp](ports/openmp/README.md) | LLVM OpenMP runtime library (libomp) | 22.1.8 | cmake | github.com | — | 🟢 standalone | — | ✅ | ✅ |
 | [openpam](ports/openpam/README.md) | BSD-licensed implementation of the Pluggable Authentication Modules API | 20250531 | autotools | git.des.dev | — | 🟢 standalone | — | ✅ | ✅ |
+| [openrc](ports/openrc/README.md) | Dependency-based service manager (rc-service, rc-update, rc-status, start-stop-daemon) | 0.64.4 | meson | github.com | 1 | 🟢 standalone | — | ✅ | ✅ |
 | [openresolv](ports/openresolv/README.md) | resolvconf: manages resolv.conf from several DNS information sources | 3.17.4 | custom | github.com | — | 🟢 standalone | — | ✅ | ✅ |
 | [openssh](ports/openssh/README.md) | OpenSSH client and server for secure remote login and file transfer | 10.6p2 | autotools | cdn.openbsd.org | 2 | 🔴 dependent | 4 | ✅ | ✅ |
 | [openssl](ports/openssl/README.md) | Toolkit and libraries for TLS, DTLS, QUIC and general cryptography | 3.5.1 | custom | github.com | — | 🟢 standalone | — | ✅ | ✅ |

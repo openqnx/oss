@@ -125,11 +125,11 @@ unpack it under `/data/oss`, or `test_suites/8.0/<arch>/bin/test_<test>`).
 ## Standalone and dependent
 
 
-**350 standalone** components build with the QNX SDP alone and run on a vanilla image with nothing else: `apk add <name>` installs one package. **691 dependent** components need others: apk installs those first by itself (the *needs at run time* column); to build one yourself, build its *build* dependencies first (`ports/<name>/README.md` lists them in order).
+**351 standalone** components build with the QNX SDP alone and run on a vanilla image with nothing else: `apk add <name>` installs one package. **691 dependent** components need others: apk installs those first by itself (the *needs at run time* column); to build one yourself, build its *build* dependencies first (`ports/<name>/README.md` lists them in order).
 
 Verified: `x86✅` / `a64✅` passed on x86_64 / aarch64 (QEMU) with the version in `dists/`, `ᵛ` on a vanilla image installed with apk; details per component in its README's *How it was verified*.
 
-### Standalone (350)
+### Standalone (351)
 
 | Component | What it is | Version | Install | Test package | Verified |
 |---|---|---|---|---|---|
@@ -373,6 +373,7 @@ Verified: `x86✅` / `a64✅` passed on x86_64 / aarch64 (QEMU) with the version
 | [`openh264`](../ports/openh264/) | H.264 video encoding and decoding library for real-time use | 2.7.0 | `apk add openh264` | `qnx-test-openh264` | x86✅ᵛ a64✅ᵛ |
 | [`openmp`](../ports/openmp/) | LLVM OpenMP runtime library (libomp) | 22.1.8 | `apk add openmp` | `qnx-test-openmp` | x86✅ᵛ a64✅ᵛ |
 | [`openpam`](../ports/openpam/) | BSD-licensed implementation of the Pluggable Authentication Modules API | 20250531 | `apk add openpam` | `qnx-test-openpam` | x86✅ᵛ a64✅ᵛ |
+| [`openrc`](../ports/openrc/) | Dependency-based service manager (rc-service, rc-update, rc-status, start-stop-daemon) | 0.64.4 | `apk add openrc` | `qnx-test-openrc` | x86✅ᵛ a64✅ᵛ |
 | [`openresolv`](../ports/openresolv/) | resolvconf: manages resolv.conf from several DNS information sources | 3.17.4 | `apk add openresolv` | `qnx-test-openresolv` | x86✅ᵛ a64✅ᵛ |
 | [`openssl`](../ports/openssl/) | Toolkit and libraries for TLS, DTLS, QUIC and general cryptography | 3.5.1 | `apk add openssl` | `qnx-test-openssl` | x86✅ᵛ a64✅ᵛ |
 | [`openttd-opengfx`](../ports/openttd-opengfx/) | OpenGFX, the free base graphics set for OpenTTD | 8.0 | `apk add openttd-opengfx` | `qnx-test-openttd-sets` | x86✅ᵛ a64✅ᵛ |

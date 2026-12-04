@@ -63,7 +63,11 @@ current: it is the hand-over, not a history (that is `git log`).
   kleidiai 1.9.0 (aarch64le only), ode 0.16.6 (3 patches), python3-sip 6.17.3,
   python3-pyqt-builder 1.21.0, python3-looseversion 1.3.0, python3-pathvalidate 3.3.1,
   pnpm 10.34.9, font-noto-sans/-serif 2.015, font-noto-sans-mono 2.014. Verified on
-  QEMU x86_64 and QEMU aarch64. Next: openrc, mender, clazy, python3-tflite-runtime;
+  QEMU x86_64 and QEMU aarch64. Second batch: openrc 0.64.4 (2026-12-05; QNX's own
+  port carried over, plus what running services on a QNX image needed: state in
+  /var/run/openrc, QNX's command directories in its PATH, LD_LIBRARY_PATH kept,
+  symlinks made in the real directory behind /usr/local and /var, sh's stop alias
+  dropped). Next: mender, clazy, python3-tflite-runtime;
   then openjdk25, bazel6, mediapipe, jax; updates vte 0.82.2, rust 1.99.1, libinih r63.
   Known issue found on the way: node on QNX aborts ("Failed to reserve virtual memory
   for CodeRange") when several worker threads start at once; one worker works. pnpm's

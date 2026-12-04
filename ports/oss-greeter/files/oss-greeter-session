@@ -1,8 +1,8 @@
 #!/bin/sh
 # oss-greeter-session -- the log-in screen: a labwc of its own on QNX Screen
 # that runs only oss-greeter and ends with it (-S). Run as root by
-# qnx-desktop-start (DESKTOP_GREETER=yes); oss-greeter writes its answer to
-# /data/oss/var/run/oss-greeter/result, which qnx-desktop-start reads.
+# oss-desktop-start (DESKTOP_GREETER=yes); oss-greeter writes its answer to
+# /data/oss/var/run/oss-greeter/result, which oss-desktop-start reads.
 #   oss-greeter-session [--headless] [oss-greeter options]
 unset ENV FONTCONFIG_FILE
 P=$(cd "$(dirname "$0")/../.." && pwd)

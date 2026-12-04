@@ -987,6 +987,8 @@ openmp
 openmp-dev
 openpam
 openpam-dev
+openrc
+openrc-dev
 openresolv
 openresolv-dev
 openssh

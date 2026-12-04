@@ -26591,6 +26591,43 @@
   "unresolved": [],
   "version": "20250531"
  },
+ "openrc": {
+  "build_closure": [],
+  "build_deps": [],
+  "buildsys": "meson",
+  "built": {
+   "aarch64le": true,
+   "x86_64": true
+  },
+  "class": "standalone",
+  "installs": {
+   "bins": [
+    "usr/local/bin/rc-environ",
+    "usr/local/bin/rc-status",
+    "usr/local/sbin/openrc",
+    "usr/local/sbin/openrc-run",
+    "usr/local/sbin/rc-service",
+    "usr/local/sbin/rc-update",
+    "usr/local/sbin/start-stop-daemon",
+    "usr/local/sbin/supervise-daemon"
+   ],
+   "files": 206,
+   "headers": 2,
+   "libs": [
+    "usr/local/lib/libeinfo.so",
+    "usr/local/lib/libeinfo.so.1",
+    "usr/local/lib/librc.so",
+    "usr/local/lib/librc.so.1"
+   ]
+  },
+  "linked_by_dev_name": [],
+  "runtime_closure": [],
+  "runtime_deps": [],
+  "standalone_verified": {},
+  "undeclared": [],
+  "unresolved": [],
+  "version": "0.64.4"
+ },
  "openresolv": {
   "build_closure": [],
   "build_deps": [],

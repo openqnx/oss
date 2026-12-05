@@ -1,5 +1,5 @@
 From aa7f46da32b0aed422ed3e2fd787dc4571f9c506 Mon Sep 17 00:00:00 2001
-From: Yongxin Dai <yodai@qnx.com>
+From: Yongxin Dai <email withheld>
 Date: Thu, 20 Mar 2025 16:13:17 -0400
 Subject: [QNX LOCAL PATCH] make webrtc_perf_tests run with debug build
 

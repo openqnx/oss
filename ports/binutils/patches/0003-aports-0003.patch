@@ -9,7 +9,7 @@ file the release tarball already contains (QNX's git tree did not).
 Upstream-Status: QNX-specific
 
 From 5644a914273a9f9ce5617c5461587f671506ed05 Mon Sep 17 00:00:00 2001
-From: Shivam Saxena <shisaxena@blackberry.com>
+From: Shivam Saxena <email withheld>
 Date: Wed, 4 Sep 2024 11:08:44 -0400
 Subject: [PATCH] gas: add qnx patches for assembler
 

@@ -1,5 +1,5 @@
 From e4bc42bf9e5aeb276283fa0bee4240ee250a0f80 Mon Sep 17 00:00:00 2001
-From: Yongxin Dai <yodai@blackberry.com>
+From: Yongxin Dai <email withheld>
 Date: Tue, 18 Feb 2025 14:59:09 -0500
 Subject: [PATCH] exclusive fix for SDP7.1: filter out undefined TCP flags
 

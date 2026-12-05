@@ -1,5 +1,5 @@
 From 6dce4ab6fcabff8af5d5b3feaab213ef1f20eb4b Mon Sep 17 00:00:00 2001
-From: Jai Moraes <jmoraes@blackberry.com>
+From: Jai Moraes <email withheld>
 Date: Tue, 26 Nov 2024 15:26:13 -0500
 Subject: [PATCH] ADDED: From GL, support for corss compiling for QNX.
  Generation of test .sh scripts for automating binaries. MODIFIED: Added

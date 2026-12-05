@@ -1,5 +1,5 @@
 From 19783c90f74c771070baf221fda802265e02014c Mon Sep 17 00:00:00 2001
-From: Jianyan Li <jianyli@blackberry.com>
+From: Jianyan Li <email withheld>
 Date: Wed, 17 Apr 2024 15:42:01 -0400
 Subject: [PATCH] Disable GetSignalHandlerStackConsumption for qnx < 800
 

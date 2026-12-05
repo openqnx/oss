@@ -6,7 +6,7 @@ image's package is built from.
 Upstream-Status: QNX-specific
 
 From 39e570976c3480963d498ad78817deb845e76d69 Mon Sep 17 00:00:00 2001
-From: Yongxin Dai <yodai@qnx.com>
+From: Yongxin Dai <email withheld>
 Date: Fri, 14 Nov 2025 11:29:18 -0500
 Subject: [PATCH 2/2] fix missing function getrandom
 

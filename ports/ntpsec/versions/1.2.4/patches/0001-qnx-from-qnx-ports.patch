@@ -1,5 +1,5 @@
 From 4d808451b5a8327f0a53d6b307d4490f801ed9b1 Mon Sep 17 00:00:00 2001
-From: hyarasi <hyarasi@qnx.com>
+From: hyarasi <email withheld>
 Date: Wed, 3 Jun 2026 15:19:31 +0530
 Subject: [PATCH 1/6] Add qnx-support
 
@@ -533,7 +533,7 @@ index fe926b35fe..03f1b942ee 100644
  
 
 From 0210905ae182980bf97ca931c581553143d44d91 Mon Sep 17 00:00:00 2001
-From: hyarasi <hyarasi@qnx.com>
+From: hyarasi <email withheld>
 Date: Tue, 30 Jun 2026 11:16:33 +0530
 Subject: [PATCH 2/6] Updating required changes
 
@@ -609,7 +609,7 @@ index 03f1b942ee..fe788b2036 100644
      for (s, h, r) in structures:
 
 From f36d51b9560191afa0bedb2587a590af2090f88f Mon Sep 17 00:00:00 2001
-From: hyarasi <hyarasi@qnx.com>
+From: hyarasi <email withheld>
 Date: Thu, 9 Jul 2026 11:49:29 +0530
 Subject: [PATCH 3/6] Adding qnx macros in support
 
@@ -886,7 +886,7 @@ index 2388d48ab5..9ffb42255c 100644
  	RUN_TEST_CASE(statestr, StatusToA);
 
 From 105a51441a8f689d98df417e6fe50899b97ba0ef Mon Sep 17 00:00:00 2001
-From: hyarasi <hyarasi@qnx.com>
+From: hyarasi <email withheld>
 Date: Mon, 13 Jul 2026 16:03:08 +0530
 Subject: [PATCH 4/6] Removing unwanted macro conditions
 
@@ -1226,7 +1226,7 @@ index 9ffb42255c..825326c5ac 100644
  	RUN_TEST_CASE(statestr, StatusToA);
 
 From f5e99c7039e2e975afab93dbf178893f5c27d5f9 Mon Sep 17 00:00:00 2001
-From: hyarasi <hyarasi@qnx.com>
+From: hyarasi <email withheld>
 Date: Tue, 14 Jul 2026 14:33:35 +0530
 Subject: [PATCH 5/6] Cleared unwanted macros
 
@@ -1376,7 +1376,7 @@ index fe788b2036..ec0193ba97 100644
          ctx.define("HAVE_PPSAPI", 1, comment="Enable the PPS API")
 
 From 6a2fa2738412bf1f821fdd84e07a8f4c87b5c8ab Mon Sep 17 00:00:00 2001
-From: hyarasi13 <hyarasi@qnx.com>
+From: hyarasi13 <email withheld>
 Date: Tue, 14 Jul 2026 15:07:37 +0530
 Subject: [PATCH 6/6] Update wscript
 

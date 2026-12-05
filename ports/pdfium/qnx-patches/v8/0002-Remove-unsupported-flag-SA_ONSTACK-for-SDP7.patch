@@ -1,5 +1,5 @@
 From 28f002b8e875ffa36566a65f436182001666441a Mon Sep 17 00:00:00 2001
-From: Yongxin Dai <yodai@qnx.com>
+From: Yongxin Dai <email withheld>
 Date: Fri, 27 Jun 2025 08:40:59 -0400
 Subject: [PATCH] Remove unsupported flag SA_ONSTACK for SDP7
 

@@ -1,4 +1,4 @@
-From: Darcy Phipps <dphipps@qnx.com>
+From: Darcy Phipps <email withheld>
 Date: Thu, 13 Mar 2025 14:27:01 -0400
 Subject: [PATCH 15/60] Disable contrib/amf for QNX builds
 

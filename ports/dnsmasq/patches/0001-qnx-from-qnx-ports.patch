@@ -1,5 +1,5 @@
 From e8b7dfbfa9dc45d90bbee00970b0ce5ba3cbe4e1 Mon Sep 17 00:00:00 2001
-From: nnarayanamurthy <nnarayanamurthy@blackberry.com>
+From: nnarayanamurthy <email withheld>
 Date: Fri, 20 Feb 2026 11:28:23 +0530
 Subject: [PATCH 1/2] Port dnsmasq for QNX 8.0
 
@@ -63,7 +63,7 @@ index 254bacd5..0de973e5 100644
    struct iovec dhcp_packet;
 
 From 54dc09186eda564ad5321afa45dd3af395fc126f Mon Sep 17 00:00:00 2001
-From: nnarayanamurthy <nnarayanamurthy@blackberry.com>
+From: nnarayanamurthy <email withheld>
 Date: Tue, 28 Jul 2026 15:04:37 +0530
 Subject: [PATCH 2/2] Dnsmasq: Adding BSD_NETWORK flags in config and updating
  bpf interface

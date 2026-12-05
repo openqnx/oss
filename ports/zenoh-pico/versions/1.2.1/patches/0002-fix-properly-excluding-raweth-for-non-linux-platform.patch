@@ -1,5 +1,5 @@
 From a579d755f681698e36936a5cc7f0bf515d188ae7 Mon Sep 17 00:00:00 2001
-From: Pavlo Kleymonov <pkleymonov@blackberry.com>
+From: Pavlo Kleymonov <email withheld>
 Date: Mon, 30 Jun 2025 13:38:13 +0200
 Subject: [PATCH 2/2] fix properly excluding raweth for non-linux platforms
 

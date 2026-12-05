@@ -6,7 +6,7 @@ image's package is built from.
 Upstream-Status: QNX-specific
 
 From 76de4752d66e2044473c4ec834d74ee316da8d58 Mon Sep 17 00:00:00 2001
-From: Felix Xing <fxing@qnx.com>
+From: Felix Xing <email withheld>
 Date: Tue, 16 Dec 2025 15:48:20 -0500
 Subject: [PATCH] qnx-gdb changes
 

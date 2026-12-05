@@ -1,9 +1,9 @@
 From c9ae055f25e53ba7383051c57e42be5dcbce0155 Mon Sep 17 00:00:00 2001
-From: Felix Xing <fxing@qnx.com>
+From: Felix Xing <email withheld>
 Date: Fri, 17 Oct 2025 10:59:41 -0400
 Subject: [PATCH 01/10] qnx: add llvm target support
 
-Co-authored-by: Leo Shen <yishen@qnx.com>
+Co-authored-by: Leo Shen <email withheld>
 Upstream-Status: QNX-specific (from qnx-ports)
 
 ---
@@ -187,11 +187,11 @@ index a4f9dd42c0fecf..55e5e1a835f9f1 100644
  
 
 From 970e8282558a34f89f244c541eba783a0d0b30ca Mon Sep 17 00:00:00 2001
-From: Felix Xing <fxing@qnx.com>
+From: Felix Xing <email withheld>
 Date: Fri, 17 Oct 2025 10:59:58 -0400
 Subject: [PATCH 02/10] qnx/clang: add os target support
 
-Co-authored-by: Leo Shen <yishen@qnx.com>
+Co-authored-by: Leo Shen <email withheld>
 ---
  clang/lib/Basic/Targets.cpp         |   5 +
  clang/lib/Basic/Targets/OSTargets.h |  33 ++++
@@ -623,11 +623,11 @@ index 00000000000000..0cfe7135f2bce4
 \ No newline at end of file
 
 From d6b6bf2cd4541f0c510012ec1c216960788278b7 Mon Sep 17 00:00:00 2001
-From: Felix Xing <fxing@qnx.com>
+From: Felix Xing <email withheld>
 Date: Fri, 17 Oct 2025 11:00:13 -0400
 Subject: [PATCH 03/10] qnx/compiler-rt: add qnx os support
 
-Co-authored-by: Leo Shen <yishen@qnx.com>
+Co-authored-by: Leo Shen <email withheld>
 ---
  compiler-rt/cmake/config-ix.cmake                     |  2 +-
  compiler-rt/lib/orc/endianness.h                      |  8 ++++++++
@@ -725,11 +725,11 @@ index a9d9df813764b3..91449362855a5a 100644
                     MADV_DONTNEED);
 
 From 958b8bdca2f34b8e18e55855a503d1f1ccd9399b Mon Sep 17 00:00:00 2001
-From: Felix Xing <fxing@qnx.com>
+From: Felix Xing <email withheld>
 Date: Fri, 17 Oct 2025 11:00:28 -0400
 Subject: [PATCH 04/10] qnx/libunwind: add qnx target support
 
-Co-authored-by: Leo Shen <yishen@qnx.com>
+Co-authored-by: Leo Shen <email withheld>
 ---
  libunwind/src/AddressSpace.hpp | 22 +++++++++++++++++++++-
  libunwind/src/config.h         |  2 +-
@@ -799,11 +799,11 @@ index f017403fa2234f..30299e71be3601 100644
    do {                                                                         \
 
 From 1175d0511353751c30d99ac0b1869750793d9235 Mon Sep 17 00:00:00 2001
-From: Felix Xing <fxing@qnx.com>
+From: Felix Xing <email withheld>
 Date: Fri, 17 Oct 2025 11:00:42 -0400
 Subject: [PATCH 05/10] qnx/libcxx: add qnx os target support
 
-Co-authored-by: Leo Shen <yishen@qnx.com>
+Co-authored-by: Leo Shen <email withheld>
 ---
  libcxx/include/__config                       | 11 ++++++++---
  libcxx/include/__cxx03/__config               | 11 ++++++++---
@@ -1038,11 +1038,11 @@ index 402a52c741012d..2b96ccfe766180 100644
    _LIBCXXABI_FUNC_VIS int __cxa_thread_atexit(Dtor dtor, void* obj, void* dso_symbol) throw() {
 
 From b4315a32adab54dbff3f3ac3fce51d61a431b732 Mon Sep 17 00:00:00 2001
-From: Felix Xing <fxing@qnx.com>
+From: Felix Xing <email withheld>
 Date: Tue, 21 Oct 2025 13:43:43 -0400
 Subject: [PATCH 06/10] qnx/openmp: add qnx target support
 
-Co-authored-by: Leo Shen <yishen@qnx.com>
+Co-authored-by: Leo Shen <email withheld>
 ---
  openmp/runtime/src/kmp.h                |  4 ++
  openmp/runtime/src/kmp_config.h.cmake   |  2 +-
@@ -1494,7 +1494,7 @@ index f9862b07b1ed78..83d13897e58839 100644
  MergeInputSection *createCommentSection(Ctx &);
 
 From cfe79fe0980e568074862aaf8bf4ea4fb5d5ff19 Mon Sep 17 00:00:00 2001
-From: Aaron Bassett <abassett@qnx.com>
+From: Aaron Bassett <email withheld>
 Date: Thu, 13 Aug 2026 16:03:51 -0400
 Subject: [PATCH 08/10] qnx/llvm: fix cmdline to cmdname
 
@@ -1543,7 +1543,7 @@ index 973b3f5535cb44..71ba53488bf780 100644
  using namespace llvm::object;
 
 From a67e0276b2035e51a698e7c82058ef6e223dad5f Mon Sep 17 00:00:00 2001
-From: Aaron Bassett <abassett@qnx.com>
+From: Aaron Bassett <email withheld>
 Date: Wed, 26 Aug 2026 11:59:17 -0400
 Subject: [PATCH 10/10] qnx: lld mmap-files-output by default
 

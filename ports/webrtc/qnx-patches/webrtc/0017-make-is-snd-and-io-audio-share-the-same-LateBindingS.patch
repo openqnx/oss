@@ -1,5 +1,5 @@
 From 86bccbfd31358d0215ab12deb5a63df4ef5c7449 Mon Sep 17 00:00:00 2001
-From: Yongxin Dai <yodai@blackberry.com>
+From: Yongxin Dai <email withheld>
 Date: Mon, 3 Mar 2025 09:20:54 -0500
 Subject: [PATCH] make is-snd and io-audio share the same
  LateBindingSymbolTable

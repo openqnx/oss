@@ -1,5 +1,5 @@
 From d9a27fa825be9d8eb50b448095f921e442e2d922 Mon Sep 17 00:00:00 2001
-From: Abdulfatah Ahmoda <abahmoda@qnx.com>
+From: Abdulfatah Ahmoda <email withheld>
 Date: Tue, 10 Mar 2026 04:36:45 +0000
 Subject: [PATCH] add sys/param.h in places to look for endianness
 

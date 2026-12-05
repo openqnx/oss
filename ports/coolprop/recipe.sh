@@ -10,4 +10,4 @@ DEPS=""
 # directory is named for the assembler itself.
 BUILDSYS=cmake
 CMAKE_ARGS_EXTRA=( -DBUILD_TESTING=OFF -DCOOLPROP_SHARED_LIBRARY=ON -DCOOLPROP_USE_CCACHE=OFF
-                   "-DCMAKE_CXX_FLAGS=-std=gnu++17 -isystem $STAGE$PREFIX/include -Wa,-I$SRC_DIR/coolprop/dev" )
+                   "-DCMAKE_CXX_FLAGS=-std=gnu++17 -isystem $STAGE$PREFIX/include -Wa,-I$SRC_DIR/coolprop/dev $QNX_PREFIX_MAP_FLAGS" )

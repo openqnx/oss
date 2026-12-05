@@ -1,5 +1,5 @@
 From 420dfe423f2767b212eb306ef40e23119667535a Mon Sep 17 00:00:00 2001
-From: Deep Chordia <dchordia@blackberry.com>
+From: Deep Chordia <email withheld>
 Date: Thu, 2 Jan 2025 13:21:03 +0530
 Subject: [PATCH 1/6] Synchronize libm linkage
 
@@ -72,7 +72,7 @@ index 1551cef..659d542 100644
  
 
 From 18e3a85164e0131a43105938a96871ecf8f7cd81 Mon Sep 17 00:00:00 2001
-From: Deep Chordia <dchordia@blackberry.com>
+From: Deep Chordia <email withheld>
 Date: Thu, 2 Jan 2025 14:56:58 +0530
 Subject: [PATCH 2/6] Add OPENBLAS_INSTALL_TESTS CMake Option
 
@@ -191,7 +191,7 @@ index 659d542..ceb33aa 100644
 +endif()
 
 From 09f99cdf2e9885da848060bc11b5fbad4bf1f854 Mon Sep 17 00:00:00 2001
-From: Deep Chordia <dchordia@blackberry.com>
+From: Deep Chordia <email withheld>
 Date: Thu, 2 Jan 2025 16:24:40 +0530
 Subject: [PATCH 3/6] Do not include stdatomic.h for C++ before 23
 
@@ -221,7 +221,7 @@ index 336cb29..3ce7a31 100644
  #include <stdio.h>
 
 From 2ac98ea3ef3e025c71f4a81c82e67d2f410fbd26 Mon Sep 17 00:00:00 2001
-From: Deep Chordia <dchordia@blackberry.com>
+From: Deep Chordia <email withheld>
 Date: Thu, 2 Jan 2025 16:46:01 +0530
 Subject: [PATCH 4/6] Add QNX Support
 
@@ -338,7 +338,7 @@ index ceb33aa..3e9ed29 100644
    ${OpenBLAS_utest_src}
 
 From 1abfbe3dc9ae18d68cfd2ee3fba5445e19984fc9 Mon Sep 17 00:00:00 2001
-From: Ethan Leir <eleir@blackberry.com>
+From: Ethan Leir <email withheld>
 Date: Fri, 20 Feb 2026 13:34:58 -0500
 Subject: [PATCH 5/6] Get number of CPUs on an SMP system.
 
@@ -380,7 +380,7 @@ index e25dfba..64ec058 100644
  int get_num_procs(void) {
 
 From ab29f43d8c59cee173a018b2a4e5659bdb7e3df5 Mon Sep 17 00:00:00 2001
-From: Ethan Leir <eleir@blackberry.com>
+From: Ethan Leir <email withheld>
 Date: Fri, 20 Feb 2026 14:48:09 -0500
 Subject: [PATCH 6/6] Add get_num_procs to the other compile path.
 

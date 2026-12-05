@@ -12,8 +12,8 @@ cpu        = 'aarch64'
 endian     = 'little'
 
 [built-in options]
-c_args     = ['-D_QNX_SOURCE', '-I' + qnx_target_dir + '/usr/include', '-I' + stage_dir + '/usr/local/include']
-cpp_args   = ['-D_QNX_SOURCE', '-I' + qnx_target_dir + '/usr/include', '-I' + stage_dir + '/usr/local/include']
+c_args     = ['-ffile-prefix-map=@WS@=/oss', '-ffile-prefix-map=@QNX_SDP_ROOT@=/qnx-sdp', '-D_QNX_SOURCE', '-I' + qnx_target_dir + '/usr/include', '-I' + stage_dir + '/usr/local/include']
+cpp_args   = ['-ffile-prefix-map=@WS@=/oss', '-ffile-prefix-map=@QNX_SDP_ROOT@=/qnx-sdp', '-D_QNX_SOURCE', '-I' + qnx_target_dir + '/usr/include', '-I' + stage_dir + '/usr/local/include']
 # -shared-libgcc: meson wraps its link tests in --start-group/--end-group, and
 # QNX's libm.so references __multc3, a hidden symbol in the *static* libgcc.a.
 # ld refuses that with "final link failed: bad value", so every meson probe

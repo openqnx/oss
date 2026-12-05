@@ -1,5 +1,5 @@
 From 58df413037fc3253410bd4d47a85b517a269c167 Mon Sep 17 00:00:00 2001
-From: Yongxin Dai <yodai@blackberry.com>
+From: Yongxin Dai <email withheld>
 Date: Wed, 19 Feb 2025 20:39:19 -0500
 Subject: [QNX LOCAL PATCH] exclusive Fix for SDP7.1: avoid ambiguous class
  name

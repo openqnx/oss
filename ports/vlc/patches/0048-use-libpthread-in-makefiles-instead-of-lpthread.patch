@@ -1,4 +1,4 @@
-From: Darcy Phipps <dphipps@qnx.com>
+From: Darcy Phipps <email withheld>
 Date: Wed, 12 Mar 2025 09:44:21 -0400
 Subject: [PATCH 48/60] Use $(LIBPTHREAD) in makefiles instead of -lpthread
 

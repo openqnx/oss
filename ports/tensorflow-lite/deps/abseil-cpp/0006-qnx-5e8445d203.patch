@@ -1,5 +1,5 @@
 From 5e8445d203a993b6e1bba54b7b2c9e0b9eea0a85 Mon Sep 17 00:00:00 2001
-From: James Choi <chachoi@blackberry.com>
+From: James Choi <email withheld>
 Date: Tue, 3 Sep 2024 15:35:33 -0400
 Subject: [PATCH] Remove qnx folder
 
@@ -89,7 +89,7 @@ index a5d483ff5ab..00000000000
 -
 -### Clone repository
 -
--    git clone git@gitlab.rim.net:qnx/osr/abseil-cpp
+-    git clone git@<internal-gitlab>:qnx/osr/abseil-cpp
 -
 -### Checkout corresponding SDP branch
 -
@@ -546,7 +546,7 @@ index e33b030af79..00000000000
 -    - scp ~/abseil-cpp/qnx/build/nto-x86_64/build/lib/lib* root<target-ip-address>:/system/lib
 -
 ----
--Tests results are provided on the wiki: https://wikis.rim.net/display/OSG/QNX+Open+Source+Group
+-Tests results are provided on the wiki: <internal-wiki>
 \ No newline at end of file
 diff --git a/qnx/test/qnxtests.sh b/qnx/test/qnxtests.sh
 deleted file mode 100755

@@ -1,5 +1,5 @@
 From ad420bdd747ef62d0eb4b5d96a2a96fb39b58f43 Mon Sep 17 00:00:00 2001
-From: Yongxin Dai <yodai@qnx.com>
+From: Yongxin Dai <email withheld>
 Date: Tue, 25 Mar 2025 14:56:57 -0400
 Subject: [PATCH] make io-snd and io-audio share the same pcm preferences
  implementatio

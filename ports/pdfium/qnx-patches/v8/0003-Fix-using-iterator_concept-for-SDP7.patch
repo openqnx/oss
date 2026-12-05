@@ -1,5 +1,5 @@
 From 546f0783eb4d64964a3055b98cb4fe795e7bdb27 Mon Sep 17 00:00:00 2001
-From: Yongxin Dai <yodai@qnx.com>
+From: Yongxin Dai <email withheld>
 Date: Wed, 2 Jul 2025 15:45:18 -0400
 Subject: [PATCH] Fix 'using iterator_concept' for SDP7
 

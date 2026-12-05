@@ -51,7 +51,7 @@ which mkqnximage qcc            # both found
 sudo apt install qemu-system-x86 qemu-system-arm qemu-utils libvirt-daemon-system bridge-utils
 sudo usermod -aG kvm,libvirt $USER       # then log out and in again
 virsh net-start default 2>/dev/null; virsh net-autostart default
-ip addr show virbr0                       # 192.168.122.1/24
+ip addr show virbr0                       # <bridge-ip>/24
 # QEMU's bridge helper may attach VMs to virbr0:
 echo "allow virbr0" | sudo tee /etc/qemu/bridge.conf
 sudo chmod u+s /usr/lib/qemu/qemu-bridge-helper

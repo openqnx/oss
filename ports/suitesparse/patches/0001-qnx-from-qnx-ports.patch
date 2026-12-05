@@ -1,5 +1,5 @@
 From c8ad3d7c4dcddbd22bfe573a8a08a9ef3c5859ef Mon Sep 17 00:00:00 2001
-From: hyarasi <hyarasi@qnx.com>
+From: hyarasi <email withheld>
 Date: Fri, 31 Oct 2025 15:53:33 +0530
 Subject: [PATCH] Add QNX Support
 
@@ -8,7 +8,7 @@ Upstream-Status: QNX-specific (carried in the qnx-ports fork)
 
 Folded commits (same patch):
 
-  From: felixlionardo <flionardo@blackberry.com>
+  From: felixlionardo <email withheld>
   Date: Wed, 18 Mar 2026 11:07:23 -0400
   Subject: [PATCH 3/3] APK test fix
 

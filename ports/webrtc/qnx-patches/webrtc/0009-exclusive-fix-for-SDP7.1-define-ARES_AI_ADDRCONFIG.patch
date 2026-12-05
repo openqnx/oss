@@ -1,5 +1,5 @@
 From 526a3286ca4e6029a67eb63a46f6416b753f815f Mon Sep 17 00:00:00 2001
-From: Yongxin Dai <yodai@blackberry.com>
+From: Yongxin Dai <email withheld>
 Date: Tue, 18 Feb 2025 14:56:42 -0500
 Subject: [PATCH] exclusive fix for SDP7.1: define ARES_AI_ADDRCONFIG
 

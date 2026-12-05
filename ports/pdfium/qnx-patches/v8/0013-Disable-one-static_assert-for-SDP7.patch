@@ -1,5 +1,5 @@
 From f247edcbc0706902f2cc92e1bc1bed8efc01688e Mon Sep 17 00:00:00 2001
-From: Yongxin Dai <yodai@qnx.com>
+From: Yongxin Dai <email withheld>
 Date: Tue, 8 Jul 2025 15:46:50 -0400
 Subject: [PATCH] Disable one static_assert for SDP7
 

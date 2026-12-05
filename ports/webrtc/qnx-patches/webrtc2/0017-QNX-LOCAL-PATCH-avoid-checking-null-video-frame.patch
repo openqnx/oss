@@ -1,5 +1,5 @@
 From 30ef51498eb76cf0bd5b35a7d7eac1ca19257f1e Mon Sep 17 00:00:00 2001
-From: Yongxin Dai <yodai@qnx.com>
+From: Yongxin Dai <email withheld>
 Date: Thu, 20 Mar 2025 12:44:27 -0400
 Subject: [QNX LOCAL PATCH] avoid checking null video frame
 

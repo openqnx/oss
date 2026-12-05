@@ -1,5 +1,5 @@
 From 2f4b707c44afcdc0311462999fdeb66420abe8c1 Mon Sep 17 00:00:00 2001
-From: Yongxin Dai <yodai@qnx.com>
+From: Yongxin Dai <email withheld>
 Date: Tue, 18 Mar 2025 08:56:54 -0400
 Subject: [PATCH] implement DetectNumberOfCores() for QNX
 

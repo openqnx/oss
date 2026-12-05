@@ -470096,7 +470096,7 @@ index 56b138d9118ce..9a40dcec84afd 100644
  		memnew_placement(v->_data._aabb, AABB);
 
 From d0afd1535b588836f4ce5aa36b02f0afd5bc6de5 Mon Sep 17 00:00:00 2001
-From: felixlionardo <flionardo@blackberry.com>
+From: felixlionardo <email withheld>
 Date: Thu, 23 Oct 2025 15:46:35 -0400
 Subject: [PATCH 33/49] Add QNX 8.0 and x86_64 build support
 
@@ -470153,7 +470153,7 @@ index 57cb99962e654..575e65198aeb4 100644
  struct ip_mreqn
 
 From 82bbed33e000e77e7e28f87ddbdfa0d4a95564ec Mon Sep 17 00:00:00 2001
-From: felixlionardo <flionardo@blackberry.com>
+From: felixlionardo <email withheld>
 Date: Thu, 23 Oct 2025 16:35:46 -0400
 Subject: [PATCH 34/49] Add dynamic display size detection for QNX
 
@@ -470288,7 +470288,7 @@ index 1bfb5a3833657..f2cc288f23412 100755
  	virtual ~GLManagerEGL_Screen();
 
 From 7e98d7fbcf21176c2508251559a54ec5023c85c6 Mon Sep 17 00:00:00 2001
-From: felixlionardo <flionardo@blackberry.com>
+From: felixlionardo <email withheld>
 Date: Fri, 24 Oct 2025 15:32:15 -0400
 Subject: [PATCH 35/49] add dynamic display format detection and dynamic EGL
  config selection
@@ -470559,7 +470559,7 @@ index f2cc288f23412..acc7c03e89ee5 100755
  public:
 
 From 496474d311451c5f4aa22f00fe0f1e6c53dc7d9e Mon Sep 17 00:00:00 2001
-From: felixlionardo <flionardo@blackberry.com>
+From: felixlionardo <email withheld>
 Date: Thu, 30 Oct 2025 12:42:39 -0400
 Subject: [PATCH 36/49] Add basic mouse support for QNX
 
@@ -470866,7 +470866,7 @@ index acc7c03e89ee5..4487ce6a6b40f 100755
  	GLManagerEGL_Screen();
 
 From ce789df820696ce7a2526cf4fc214536a61f3a84 Mon Sep 17 00:00:00 2001
-From: felixlionardo <flionardo@blackberry.com>
+From: felixlionardo <email withheld>
 Date: Fri, 7 Nov 2025 14:24:08 -0500
 Subject: [PATCH 37/49] Add keyboard support for QNX
 
@@ -471585,7 +471585,7 @@ index 0000000000000..96e88fa146bca
 +
 
 From 8670b868116900be9fb602fbc52f197480d0c690 Mon Sep 17 00:00:00 2001
-From: felixlionardo <flionardo@blackberry.com>
+From: felixlionardo <email withheld>
 Date: Fri, 21 Nov 2025 10:41:55 -0500
 Subject: [PATCH 38/49] Add ALSA support and fix GLSL invariant issue on QNX
 
@@ -471794,7 +471794,7 @@ index a4b887b9102f8..dd1da45acecf5 100755
  		}
 
 From b601d35073fa9c414860b0297ec615d8240b35be Mon Sep 17 00:00:00 2001
-From: felixlionardo <flionardo@blackberry.com>
+From: felixlionardo <email withheld>
 Date: Tue, 2 Dec 2025 17:10:19 -0500
 Subject: [PATCH 39/49] only link sounds library if building with sound
 
@@ -471831,7 +471831,7 @@ index 597b2aca621f7..d576ffe57d984 100644
          if env["execinfo"]:
 
 From cb3c8fa663609f4161cdb04b213a2f6f4aa8d805 Mon Sep 17 00:00:00 2001
-From: felixlionardo <flionardo@blackberry.com>
+From: felixlionardo <email withheld>
 Date: Wed, 3 Dec 2025 12:17:28 -0500
 Subject: [PATCH 40/49] use SCREEN_APPLICATION_CONTEXT in context creation
 
@@ -471854,7 +471854,7 @@ index dd1da45acecf5..fb58a06f0b7bb 100755
          ERR_PRINT("GL EGL screen_create_context() FAILED");
 
 From 208f99becf10e2ffddbcb94ce3baa71f885d88e2 Mon Sep 17 00:00:00 2001
-From: felixlionardo <flionardo@blackberry.com>
+From: felixlionardo <email withheld>
 Date: Thu, 4 Dec 2025 21:37:37 -0500
 Subject: [PATCH 41/49] Implement proper exit code on QNX
 
@@ -471955,7 +471955,7 @@ index fb58a06f0b7bb..bc39475644171 100755
  	}
 
 From 650bed9662eebf885249fe557801211448f3724d Mon Sep 17 00:00:00 2001
-From: felixlionardo <flionardo@blackberry.com>
+From: felixlionardo <email withheld>
 Date: Mon, 15 Dec 2025 13:58:51 -0500
 Subject: [PATCH 42/49] Use snd_pcm_drain before closing audio and add cursor
  skeleton function
@@ -472031,7 +472031,7 @@ index 4d8b366858099..cff9178e067c7 100755
  
 
 From 9a2e387f3fbe321b6e8cfa4b23b5444048541473 Mon Sep 17 00:00:00 2001
-From: felixlionardo <flionardo@blackberry.com>
+From: felixlionardo <email withheld>
 Date: Thu, 18 Dec 2025 13:39:43 -0500
 Subject: [PATCH 43/49] dont release EGL context before terminating display
 
@@ -472065,7 +472065,7 @@ index bc39475644171..996e2be90dd28 100755
  		eglTerminate(displays[i].egl_display);
 
 From 05962e96ae64830a99409dbfa13d5d1fdf3f47a5 Mon Sep 17 00:00:00 2001
-From: felixlionardo <flionardo@blackberry.com>
+From: felixlionardo <email withheld>
 Date: Mon, 13 Apr 2026 14:09:16 -0400
 Subject: [PATCH 44/49] fix wayland build on QNX
 
@@ -472132,7 +472132,7 @@ index 19cd41cbb250a..3c06de3e3730b 100644
      return __secure_getenv(name);
 
 From c4168c4707f7d57d12d06db8f1f1041503f87a5d Mon Sep 17 00:00:00 2001
-From: felixlionardo <flionardo@blackberry.com>
+From: felixlionardo <email withheld>
 Date: Tue, 14 Apr 2026 15:30:19 -0400
 Subject: [PATCH 45/49] fix build with clang
 
@@ -472235,7 +472235,7 @@ index d576ffe57d984..d687353c548ee 100644
          if not env["use_sowrap"]:
 
 From 64a179eb169a09c3f48a035e8eca2cd33344df65 Mon Sep 17 00:00:00 2001
-From: felixlionardo <flionardo@blackberry.com>
+From: felixlionardo <email withheld>
 Date: Tue, 14 Apr 2026 17:02:09 -0400
 Subject: [PATCH 46/49] fix wayland build with sound enabled
 
@@ -472272,7 +472272,7 @@ index e9054620548e5..8e5d8e95ec1c0 100644
          if not env["use_sowrap"]:
 
 From 1add4b2b152015a500592ec3f0bedfc0b3e7ba0a Mon Sep 17 00:00:00 2001
-From: felixlionardo <flionardo@blackberry.com>
+From: felixlionardo <email withheld>
 Date: Fri, 17 Apr 2026 11:17:40 -0400
 Subject: [PATCH 47/49] fix segfault on wayland backend
 
@@ -472323,7 +472323,7 @@ index c88d6c17cd2e6..2385dcd267b07 100644
          display = eglGetDisplay(EGL_DEFAULT_DISPLAY);
 
 From 228e66d6c42228863873d5b77ee6ead5e02754c7 Mon Sep 17 00:00:00 2001
-From: felixlionardo <flionardo@blackberry.com>
+From: felixlionardo <email withheld>
 Date: Fri, 17 Apr 2026 11:21:34 -0400
 Subject: [PATCH 48/49] removed accidentally commited files
 
@@ -472335,7 +472335,7 @@ Subject: [PATCH 48/49] removed accidentally commited files
  delete mode 100644 libdecor-dev-0.2.4-r0.apk
 
 From ba76ea7562d186371a487d819d96038b54597cd6 Mon Sep 17 00:00:00 2001
-From: felixlionardo <flionardo@blackberry.com>
+From: felixlionardo <email withheld>
 Date: Tue, 21 Apr 2026 12:57:17 -0400
 Subject: [PATCH 49/49] wayland scancode keyboard fix
 

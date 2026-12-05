@@ -1,5 +1,5 @@
 From 2e7a847de4af8bcdff165daa111da35f2d701ccb Mon Sep 17 00:00:00 2001
-From: Ethan Leir <eleir@blackberry.com>
+From: Ethan Leir <email withheld>
 Date: Mon, 10 Nov 2025 16:11:16 -0500
 Subject: [PATCH 1/5] Port mame to QNX 8.0
 
@@ -1872,7 +1872,7 @@ index ef90478e59e94..7c2ce84599990 100644
  		return std::make_pair(nullptr, false);
 
 From c0c8aa3f127ae408e3b85ab0245cf1fa4bd48c1c Mon Sep 17 00:00:00 2001
-From: Ethan Leir <eleir@blackberry.com>
+From: Ethan Leir <email withheld>
 Date: Tue, 18 Nov 2025 17:14:44 -0500
 Subject: [PATCH 2/5] Fix bgfx initialization issues.
 
@@ -1916,7 +1916,7 @@ index 59be82238d0fa..3303753364c7c 100644
  	 *
 
 From 1c8f413df66b0819822bccee9908db69b5fa1d93 Mon Sep 17 00:00:00 2001
-From: Ethan Leir <eleir@blackberry.com>
+From: Ethan Leir <email withheld>
 Date: Fri, 28 Nov 2025 13:59:18 -0500
 Subject: [PATCH 3/5] Fix drawbgfx.cpp and add error msgs.
 
@@ -1974,7 +1974,7 @@ index cbaa4fed4f2dd..b24d6e7b83839 100644
  			return -1;
 
 From 2a22f8fbaa6ccb262e4f2ff003052d3cca4d1813 Mon Sep 17 00:00:00 2001
-From: Ethan Leir <eleir@blackberry.com>
+From: Ethan Leir <email withheld>
 Date: Sat, 29 Nov 2025 16:27:41 -0500
 Subject: [PATCH 4/5] Fix bugs.
 
@@ -2011,7 +2011,7 @@ index 1cfa9b1f1834a..9929da11e5892 100644
  	// TODO: portable applications are supposed to use -1 for anonymous mappings - detect whatever requires 0 specifically
 
 From df1fe099203b7a25d5d891eb13d18f983d26ea1b Mon Sep 17 00:00:00 2001
-From: Ethan Leir <eleir@blackberry.com>
+From: Ethan Leir <email withheld>
 Date: Sat, 13 Dec 2025 10:17:09 -0500
 Subject: [PATCH 5/5] SDL video init/deinit fix
 

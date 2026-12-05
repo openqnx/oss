@@ -1,5 +1,5 @@
 From b965930cd1fbc64743237b84e8626fdf353c4c26 Mon Sep 17 00:00:00 2001
-From: Yongxin Dai <yodai@blackberry.com>
+From: Yongxin Dai <email withheld>
 Date: Wed, 8 May 2024 15:36:40 -0400
 Subject: [PATCH] declare rtc_qnx_use_io_snd
 

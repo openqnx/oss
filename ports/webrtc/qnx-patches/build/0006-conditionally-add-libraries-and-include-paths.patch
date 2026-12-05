@@ -1,5 +1,5 @@
 From f0737d206a365042bb0ebeee985aa1f3808c3509 Mon Sep 17 00:00:00 2001
-From: Yongxin Dai <yodai@qnx.com>
+From: Yongxin Dai <email withheld>
 Date: Mon, 19 May 2025 21:56:01 -0400
 Subject: [PATCH] conditionally add libraries and include paths
 

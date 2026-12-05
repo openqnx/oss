@@ -1,5 +1,5 @@
 From 510b8d5b8d390334fc39e05a7407ae48ea2ba301 Mon Sep 17 00:00:00 2001
-From: Yongxin Dai <yodai@qnx.com>
+From: Yongxin Dai <email withheld>
 Date: Tue, 8 Jul 2025 20:32:22 -0400
 Subject: [PATCH] Fix tuple construction issues for SDP7
 

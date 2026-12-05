@@ -7,7 +7,7 @@ the qnx-redir global QNX's compositors provide.
 Upstream-Status: Inappropriate [QNX's port, kept as QNX published it]
 
 From 5f4c032a3cd8652d3cef652ca83bb12d79d13570 Mon Sep 17 00:00:00 2001
-From: jscaff <jscaffidi@qnx.com>
+From: jscaff <email withheld>
 Date: Mon, 5 Oct 2026 19:19:13 +0000
 Subject: [PATCH] initial draft port
 

@@ -1,5 +1,5 @@
 From 5275c862fdcedab54352f2c951e072aaf6323726 Mon Sep 17 00:00:00 2001
-From: James Choi <chachoi@qnx.com>
+From: James Choi <email withheld>
 Date: Fri, 26 Sep 2025 18:33:34 +0000
 Subject: [PATCH 1/4] Port RPi image processing algorithms to QNX
 
@@ -2503,7 +2503,7 @@ index a5e424615..8ecc41da4 100644
  
 
 From ceea862aee56df0a7accbf7372cfc993d0a97e4e Mon Sep 17 00:00:00 2001
-From: James Choi <chachoi@qnx.com>
+From: James Choi <email withheld>
 Date: Wed, 1 Oct 2025 16:59:54 +0000
 Subject: [PATCH 2/4] Port RPi auto whitebalance algorithm to QNX
 
@@ -2859,7 +2859,7 @@ index 780929ce6..540647efe 100644
      // Get the int32_t gainCode from agcStatus.analogueGain floating point
 
 From 01349740edc01115ec5315bd842c3915f2611c42 Mon Sep 17 00:00:00 2001
-From: James Choi <chachoi@qnx.com>
+From: James Choi <email withheld>
 Date: Tue, 7 Apr 2026 12:21:15 -0400
 Subject: [PATCH 3/4] Fix statistics ptr being used after delete
 
@@ -3158,7 +3158,7 @@ index 540647efe..d5a29c056 100644
  
 
 From 6716c1242303fbeb7070c0d8580aee362375dfb8 Mon Sep 17 00:00:00 2001
-From: James Choi <chachoi@blackberry.com>
+From: James Choi <email withheld>
 Date: Thu, 9 Apr 2026 13:29:14 -0700
 Subject: [PATCH 4/4] Remove qnx folder
 

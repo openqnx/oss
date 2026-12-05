@@ -94,7 +94,7 @@ patch -p1 -d src/suitesparse < ports/suitesparse/patches/0001-qnx-from-qnx-ports
 >
 > Folded commits (same patch):
 >
->   From: felixlionardo <flionardo@blackberry.com>
+>   From: felixlionardo <email withheld>
 >   Date: Wed, 18 Mar 2026 11:07:23 -0400
 >   Subject: [PATCH 3/3] APK test fix
 >

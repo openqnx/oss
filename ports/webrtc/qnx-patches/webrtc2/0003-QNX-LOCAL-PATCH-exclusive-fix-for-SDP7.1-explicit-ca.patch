@@ -1,5 +1,5 @@
 From 40ad04e42d25cc5fdce9aa6f9e39f6f46510203a Mon Sep 17 00:00:00 2001
-From: Yongxin Dai <yodai@blackberry.com>
+From: Yongxin Dai <email withheld>
 Date: Tue, 18 Feb 2025 13:53:33 -0500
 Subject: [QNX LOCAL PATCH] exclusive fix for SDP7.1: explicit call to a
  Constructor

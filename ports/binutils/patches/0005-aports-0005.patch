@@ -10,7 +10,7 @@ now.
 Upstream-Status: QNX-specific
 
 From 015cc055174836f70a7f46fc138018b25646b84a Mon Sep 17 00:00:00 2001
-From: Shivam Saxena <shisaxena@blackberry.com>
+From: Shivam Saxena <email withheld>
 Date: Wed, 4 Sep 2024 11:12:38 -0400
 Subject: [PATCH] ld: adding qnx testsuite
 

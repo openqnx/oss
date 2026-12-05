@@ -555,7 +555,7 @@ index 681a88f3c2..6f217eafdf 100644
  export GOFLAGS="-buildmode=pie -modcacherw -trimpath -buildvcs=false"
 
 From c11f5a68f026f7f51d2c5025d6f4c0b3d1595a2f Mon Sep 17 00:00:00 2001
-From: Aaron Bassett <abassett@qnx.com>
+From: Aaron Bassett <email withheld>
 Date: Mon, 10 Aug 2026 04:19:08 +0000
 Subject: [PATCH 4/6] fix symlink/python3 autodepends
 
@@ -584,7 +584,7 @@ index 3bf8798567..ad6874bb0d 100644
  
 
 From 6a2894ae2fbe14a567b7953d545e53e69c8481ab Mon Sep 17 00:00:00 2001
-From: jscaff <jscaffidi@qnx.com>
+From: jscaff <email withheld>
 Date: Thu, 10 Sep 2026 14:14:50 +0000
 Subject: [PATCH 5/6] fix ub
 
@@ -613,7 +613,7 @@ index ac55c54a6e..64f477e3f6 100644
  
 
 From 9e8151a4ebb4f3d30f5cda7be728bc8636bd080e Mon Sep 17 00:00:00 2001
-From: jscaff <jscaffidi@qnx.com>
+From: jscaff <email withheld>
 Date: Tue, 29 Sep 2026 13:12:07 +0000
 Subject: [PATCH 6/6] fix pkginfo provides having double prefixes
 

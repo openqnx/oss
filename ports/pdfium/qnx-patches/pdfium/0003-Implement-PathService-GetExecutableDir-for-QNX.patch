@@ -1,5 +1,5 @@
 From 6d884ffd88a9c687ad9ce98b451f9f5a484457c9 Mon Sep 17 00:00:00 2001
-From: Yongxin Dai <yodai@qnx.com>
+From: Yongxin Dai <email withheld>
 Date: Sun, 22 Jun 2025 22:49:22 -0400
 Subject: [PATCH] Implement PathService::GetExecutableDir for QNX
 

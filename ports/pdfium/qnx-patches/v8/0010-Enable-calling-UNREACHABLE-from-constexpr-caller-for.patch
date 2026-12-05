@@ -1,5 +1,5 @@
 From 575f5ca2d92c64c5250374c01f05c5eaca8f30b6 Mon Sep 17 00:00:00 2001
-From: Yongxin Dai <yodai@qnx.com>
+From: Yongxin Dai <email withheld>
 Date: Tue, 8 Jul 2025 10:46:03 -0400
 Subject: [PATCH] Enable calling UNREACHABLE() from constexpr caller for SDP7
 

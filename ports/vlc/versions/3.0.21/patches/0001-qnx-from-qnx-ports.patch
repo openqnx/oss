@@ -377,7 +377,7 @@ index 10950d06a49..daa656646e4 100644
          }
 
 From 9d95068aab37b39db84e2c3f5da30aa8a9b6552b Mon Sep 17 00:00:00 2001
-From: Darcy Phipps <dphipps@qnx.com>
+From: Darcy Phipps <email withheld>
 Date: Tue, 11 Mar 2025 08:55:41 -0400
 Subject: [PATCH 10/60] Update contrib's bootstrap and build process to support
  QNX.
@@ -569,7 +569,7 @@ index 2a7776caa1b..2941b136217 100644
  endif
 
 From 809d6c1815d73645e0e40417d605a7eec48d6d93 Mon Sep 17 00:00:00 2001
-From: Darcy Phipps <dphipps@qnx.com>
+From: Darcy Phipps <email withheld>
 Date: Tue, 11 Mar 2025 09:01:47 -0400
 Subject: [PATCH 11/60] Apply pkg_static to SDL_images's .pc file
 
@@ -599,7 +599,7 @@ index 59c694b680a..a748d209e53 100644
  	touch $@
 
 From 5fe79a3e4abac567ed15151b29b8f12323cde937 Mon Sep 17 00:00:00 2001
-From: Darcy Phipps <dphipps@qnx.com>
+From: Darcy Phipps <email withheld>
 Date: Tue, 11 Mar 2025 09:06:39 -0400
 Subject: [PATCH 12/60] Get contrib/aom working on QNX
 
@@ -662,7 +662,7 @@ index 7600eae23bd..f92ada9d7ed 100644
  	rm -rf $(PREFIX)/include/aom
 
 From 80bd3203d02208fb52e3a27076ac763d022d507c Mon Sep 17 00:00:00 2001
-From: Darcy Phipps <dphipps@qnx.com>
+From: Darcy Phipps <email withheld>
 Date: Tue, 11 Mar 2025 11:20:06 -0400
 Subject: [PATCH 13/60] Get contrib/asdcplib working on QNX
 
@@ -845,7 +845,7 @@ index cc0026ebe01..f1fa68ee78b 100644
  DEPS_asdcplib = nettle $(DEPS_nettle)
 
 From 102f59de65e7ec034d9078d1bebdff9a7626f3aa Mon Sep 17 00:00:00 2001
-From: Darcy Phipps <dphipps@qnx.com>
+From: Darcy Phipps <email withheld>
 Date: Tue, 11 Mar 2025 11:25:10 -0400
 Subject: [PATCH 14/60] Disable contrib/bluray library for QNX builds
 
@@ -999,7 +999,7 @@ index 22d686d876f..2a5f0da7518 100644
  
 
 From df1adab06a900e7de3a02c788d52cf3fa59ea473 Mon Sep 17 00:00:00 2001
-From: Darcy Phipps <dphipps@qnx.com>
+From: Darcy Phipps <email withheld>
 Date: Thu, 13 Mar 2025 14:27:01 -0400
 Subject: [PATCH 15/60] Disable contrib/amf for QNX builds
 
@@ -1028,7 +1028,7 @@ index 23d48cd5abc..e0b43e1d2d7 100644
  	rm -rf "$@" "$(@:.tar.xz=.githash)"
 
 From cb79a8cd5cf2d95ab1878fdf978df9e2ee81217a Mon Sep 17 00:00:00 2001
-From: Darcy Phipps <dphipps@qnx.com>
+From: Darcy Phipps <email withheld>
 Date: Tue, 11 Mar 2025 11:34:30 -0400
 Subject: [PATCH 16/60] Get contrib/dvdnav working on QNX
 
@@ -1073,7 +1073,7 @@ index 445f94ca07d..4bc459abd2f 100644
  
 
 From 88a6a1da60d5ef6c3288134ed572b89e22a113f2 Mon Sep 17 00:00:00 2001
-From: Darcy Phipps <dphipps@qnx.com>
+From: Darcy Phipps <email withheld>
 Date: Tue, 11 Mar 2025 11:36:11 -0400
 Subject: [PATCH 17/60] Get contrib/ebml working on QNX
 
@@ -1117,7 +1117,7 @@ index f7ee74701a4..f0cf86ef5b3 100644
  .ebml: ebml toolchain.cmake
 
 From ac3cbb585c7da5efa890e6e83c7c30913a82cd7f Mon Sep 17 00:00:00 2001
-From: Darcy Phipps <dphipps@qnx.com>
+From: Darcy Phipps <email withheld>
 Date: Tue, 11 Mar 2025 11:40:31 -0400
 Subject: [PATCH 18/60] Get contrib/ffmpeg building for QNX
 
@@ -1276,7 +1276,7 @@ index d0b72a5e4e5..ab79fec0e8a 100644
  	$(APPLY) $(SRC)/ffmpeg/libav_gsm.patch
 
 From 2559f3db0a2b640e0d6714638fa8e02d2fec1d39 Mon Sep 17 00:00:00 2001
-From: Darcy Phipps <dphipps@qnx.com>
+From: Darcy Phipps <email withheld>
 Date: Tue, 11 Mar 2025 11:44:43 -0400
 Subject: [PATCH 19/60] Get contrib/fribidi building on QNX
 
@@ -1334,7 +1334,7 @@ index 881b3c2aa47..2d32f0a612d 100644
  # FIXME: DEPS_fribidi = iconv $(DEPS_iconv)
 
 From 40e746f6ba7675ea4f1fa12d6e88a86563112547 Mon Sep 17 00:00:00 2001
-From: Darcy Phipps <dphipps@qnx.com>
+From: Darcy Phipps <email withheld>
 Date: Thu, 13 Mar 2025 14:35:47 -0400
 Subject: [PATCH 20/60] Get contrib/gcrypt working on QNX
 
@@ -1365,7 +1365,7 @@ index 7319fc046ca..5d395894446 100644
  	# Reconfiguring this requires a git repo to be available, to
 
 From 27bd3b441502369e4e4240ab0abdc1e882311872 Mon Sep 17 00:00:00 2001
-From: Darcy Phipps <dphipps@qnx.com>
+From: Darcy Phipps <email withheld>
 Date: Tue, 11 Mar 2025 12:14:31 -0400
 Subject: [PATCH 21/60] Get contrib/gettext building for QNX
 
@@ -1414,7 +1414,7 @@ index 151da2bcb06..a916d7029ff 100644
  DEPS_gettext = iconv $(DEPS_iconv) libxml2 $(DEPS_libxml2)
 
 From 08230ac3f89addcc74340ddc2144bb048e06fe97 Mon Sep 17 00:00:00 2001
-From: Darcy Phipps <dphipps@qnx.com>
+From: Darcy Phipps <email withheld>
 Date: Tue, 11 Mar 2025 12:17:08 -0400
 Subject: [PATCH 22/60] Get contrib/gme working on QNX
 
@@ -1457,7 +1457,7 @@ index c68f7ba3733..c6f6de769fc 100644
  	$(call pkg_static,"gme/libgme.pc.in")
 
 From 521ef2661a05906483d76b7a7a91c49d2dbbf4f3 Mon Sep 17 00:00:00 2001
-From: Darcy Phipps <dphipps@qnx.com>
+From: Darcy Phipps <email withheld>
 Date: Tue, 11 Mar 2025 12:19:11 -0400
 Subject: [PATCH 23/60] Get contrib/gnutls working for QNX builds
 
@@ -1499,7 +1499,7 @@ index c6eeeccbd4e..a1015ab377b 100644
  	touch $@
 
 From d3d1e4a83f99693eb9e96f88655e0fe990523efe Mon Sep 17 00:00:00 2001
-From: Darcy Phipps <dphipps@qnx.com>
+From: Darcy Phipps <email withheld>
 Date: Tue, 11 Mar 2025 13:13:05 -0400
 Subject: [PATCH 24/60] Get contrib/gpg-error building with QNX
 
@@ -1624,7 +1624,7 @@ index 6a3e874fb78..adc43828fb0 100644
  	$(RECONF)
 
 From cba52f4422667734572be0a6170a555212d35bd4 Mon Sep 17 00:00:00 2001
-From: Darcy Phipps <dphipps@qnx.com>
+From: Darcy Phipps <email withheld>
 Date: Tue, 11 Mar 2025 13:55:35 -0400
 Subject: [PATCH 25/60] Get contrib/chromaprint working for QNX
 
@@ -1694,7 +1694,7 @@ index 5ceab7292a9..65a3ef11ab4 100644
  	touch $@
 
 From 8317895dce90da2873990e3fb269fc25c1061e3e Mon Sep 17 00:00:00 2001
-From: Darcy Phipps <dphipps@qnx.com>
+From: Darcy Phipps <email withheld>
 Date: Tue, 11 Mar 2025 14:03:30 -0400
 Subject: [PATCH 26/60] Get contrib/libarchive building with QNX8
 
@@ -1796,7 +1796,7 @@ index 9e094257da3..22fd6fb920a 100644
  	$(MOVE)
 
 From 5d6217999a5533585f41bebe1ed0ccb80afd8761 Mon Sep 17 00:00:00 2001
-From: Darcy Phipps <dphipps@qnx.com>
+From: Darcy Phipps <email withheld>
 Date: Thu, 13 Mar 2025 14:28:49 -0400
 Subject: [PATCH 27/60] Get contrib/libass building for QNX
 
@@ -1852,7 +1852,7 @@ index 10ab7417d1c..30620b3952e 100644
  DEPS_ass = freetype2 $(DEPS_freetype2) fribidi $(DEPS_fribidi) iconv $(DEPS_iconv) harfbuzz $(DEPS_harfbuzz)
 
 From 1e11bc97657773036b7b7362f8638548ecf79f6b Mon Sep 17 00:00:00 2001
-From: Darcy Phipps <dphipps@qnx.com>
+From: Darcy Phipps <email withheld>
 Date: Tue, 11 Mar 2025 14:04:58 -0400
 Subject: [PATCH 28/60] Get contrib/matroska working for QNX
 
@@ -1897,7 +1897,7 @@ index 6ffb7f822c1..986b17f7c7f 100644
  
 
 From 15d26c3c7f45b6fbb4270cdb113b487d58e4ce1c Mon Sep 17 00:00:00 2001
-From: Darcy Phipps <dphipps@qnx.com>
+From: Darcy Phipps <email withheld>
 Date: Tue, 11 Mar 2025 14:32:09 -0400
 Subject: [PATCH 29/60] Get contrib/microdns building on QNX
 
@@ -1978,7 +1978,7 @@ index cd0fe830cab..77d73bdf92c 100644
  .microdns: microdns crossfile.meson
 
 From 1ab8c9e7d7b5912dbcd2483d942d9f2556834eb9 Mon Sep 17 00:00:00 2001
-From: Darcy Phipps <dphipps@qnx.com>
+From: Darcy Phipps <email withheld>
 Date: Tue, 11 Mar 2025 14:45:41 -0400
 Subject: [PATCH 30/60] Get contrib/modplug building against qnx
 
@@ -2046,7 +2046,7 @@ index c8371c9270b..cc9131c82a2 100644
  	$(MOVE)
 
 From 1ace4ceb65e663302c44ebef72a335be08e2beb7 Mon Sep 17 00:00:00 2001
-From: Darcy Phipps <dphipps@qnx.com>
+From: Darcy Phipps <email withheld>
 Date: Tue, 11 Mar 2025 14:48:10 -0400
 Subject: [PATCH 31/60] Get contrib/mpcdec building on QNX
 
@@ -2098,7 +2098,7 @@ index cf513dc47ed..f76cc0e1927 100644
  		-e 's,^add_subdirectory(mpcgain),,g' \
 
 From 04c49addfd2242ff4fbf58766546c0d10143f61d Mon Sep 17 00:00:00 2001
-From: Darcy Phipps <dphipps@qnx.com>
+From: Darcy Phipps <email withheld>
 Date: Tue, 11 Mar 2025 14:50:13 -0400
 Subject: [PATCH 32/60] Get contrib/nfs building on QNX
 
@@ -2190,7 +2190,7 @@ index de7f253788e..9b42f7538e7 100644
  .nfs: nfs
 
 From 07aed31495befeedb6b9d46c8040aadf9147dfb6 Mon Sep 17 00:00:00 2001
-From: Darcy Phipps <dphipps@qnx.com>
+From: Darcy Phipps <email withheld>
 Date: Tue, 11 Mar 2025 14:54:36 -0400
 Subject: [PATCH 33/60] Get contrib/orc building on QNX
 
@@ -2240,7 +2240,7 @@ index 5ac4bde97e0..93acfa2e529 100644
  	touch $@
 
 From be0aecfa8b9707edfde0400d2eed9c19a2c27b94 Mon Sep 17 00:00:00 2001
-From: Darcy Phipps <dphipps@qnx.com>
+From: Darcy Phipps <email withheld>
 Date: Tue, 11 Mar 2025 14:56:21 -0400
 Subject: [PATCH 34/60] Get contrib/protobuf building on 64bit QNX targets
 
@@ -2290,7 +2290,7 @@ index 1c6c553cb37..baaa0b64bc7 100644
  .protobuf: protobuf
 
 From c689fe025e6dbd3c6660b3f177a9e303fa2bc426 Mon Sep 17 00:00:00 2001
-From: Darcy Phipps <dphipps@qnx.com>
+From: Darcy Phipps <email withheld>
 Date: Tue, 11 Mar 2025 15:09:49 -0400
 Subject: [PATCH 35/60] Get contrib/qt working on QNX8
 
@@ -2474,7 +2474,7 @@ index a4b214b4c50..06d7cbda2b5 100644
  	touch $@
 
 From a31311babcfa26e4fc429aaa26545ba3435cf93c Mon Sep 17 00:00:00 2001
-From: Darcy Phipps <dphipps@qnx.com>
+From: Darcy Phipps <email withheld>
 Date: Tue, 11 Mar 2025 15:22:27 -0400
 Subject: [PATCH 36/60] Get contrib/lua building on QNX
 
@@ -2499,7 +2499,7 @@ index e942a18c247..48b58937021 100644
  PKGS += lua luac
 
 From ef3229bfcd425768de2517c7175c563203558fdc Mon Sep 17 00:00:00 2001
-From: Darcy Phipps <dphipps@qnx.com>
+From: Darcy Phipps <email withheld>
 Date: Tue, 11 Mar 2025 15:23:14 -0400
 Subject: [PATCH 37/60] Get contrib/mpcdec building on QNX
 
@@ -2539,7 +2539,7 @@ index 5714f9cd39c..5e29828ce0b 100644
  	touch $@
 
 From 77eb24a75fee4f017dbc7ca2e5869154a9c29b8a Mon Sep 17 00:00:00 2001
-From: Darcy Phipps <dphipps@qnx.com>
+From: Darcy Phipps <email withheld>
 Date: Tue, 11 Mar 2025 15:25:11 -0400
 Subject: [PATCH 38/60] Get contrib/sidplay2 building on QNX
 
@@ -2592,7 +2592,7 @@ index 2f8504dcf6c..e05a8760adb 100644
  .sidplay2: sidplay-libs
 
 From 084c8dd34fb2389f8d75e9c59149562382658ef6 Mon Sep 17 00:00:00 2001
-From: Darcy Phipps <dphipps@qnx.com>
+From: Darcy Phipps <email withheld>
 Date: Tue, 11 Mar 2025 15:26:49 -0400
 Subject: [PATCH 39/60] Get contrib/shout building on QNX
 
@@ -2949,7 +2949,7 @@ index bb19abf5186..eca97b68a59 100644
  	$(MOVE)
 
 From 06265db76f789ceaffec994a2c315d7d67181d60 Mon Sep 17 00:00:00 2001
-From: Darcy Phipps <dphipps@qnx.com>
+From: Darcy Phipps <email withheld>
 Date: Tue, 11 Mar 2025 15:37:03 -0400
 Subject: [PATCH 40/60] Get contrib/srt working on QNX8
 
@@ -3100,7 +3100,7 @@ index 53bd9252566..b8e690847cb 100644
  	touch $@
 
 From 8690b6a90c90039512b3cc6d50c1652a184de2d7 Mon Sep 17 00:00:00 2001
-From: Darcy Phipps <dphipps@qnx.com>
+From: Darcy Phipps <email withheld>
 Date: Tue, 11 Mar 2025 15:45:13 -0400
 Subject: [PATCH 41/60] Get contrib/taglib working on QNX8
 
@@ -3169,7 +3169,7 @@ index a5872c1a197..96c451c2e69 100644
  .taglib: taglib toolchain.cmake
 
 From a086751b4c8b42eed082f2d4400e65768aa78aab Mon Sep 17 00:00:00 2001
-From: Darcy Phipps <dphipps@qnx.com>
+From: Darcy Phipps <email withheld>
 Date: Tue, 11 Mar 2025 15:47:00 -0400
 Subject: [PATCH 42/60] Get contrib/upnp building on QNX
 
@@ -3197,7 +3197,7 @@ index 54202e106f3..8b3b75481af 100644
  endif
 
 From fcb29cc68f1007227f66bdb800e25ecd8a5e7f8f Mon Sep 17 00:00:00 2001
-From: Darcy Phipps <dphipps@qnx.com>
+From: Darcy Phipps <email withheld>
 Date: Wed, 12 Mar 2025 08:34:52 -0400
 Subject: [PATCH 43/60] Get contrib/vpx working on QNX
 
@@ -3235,7 +3235,7 @@ index 263ce7d1f03..fef579df6af 100644
  	$(call pkg_static,"vpx.pc")
 
 From 6c85c5fc16cd231205da9ee31552d0e4243ee2e7 Mon Sep 17 00:00:00 2001
-From: Darcy Phipps <dphipps@qnx.com>
+From: Darcy Phipps <email withheld>
 Date: Wed, 12 Mar 2025 08:48:17 -0400
 Subject: [PATCH 44/60] Get contrib/x264 working on QNX
 
@@ -3314,7 +3314,7 @@ index 2b62ea93430..874c9c4bcac 100644
  x262: x262-git.tar.gz .sum-x262
 
 From cb63e6325fe08dbcb938cbc86bb3051812987e78 Mon Sep 17 00:00:00 2001
-From: Darcy Phipps <dphipps@qnx.com>
+From: Darcy Phipps <email withheld>
 Date: Wed, 12 Mar 2025 08:51:45 -0400
 Subject: [PATCH 45/60] Get contrib/x265 working on QNX
 
@@ -3458,7 +3458,7 @@ index 5c6920b5fe9..30de7121b87 100644
  	touch $@
 
 From abf8f82064061c7e360f6e146e0bf4dff8e19918 Mon Sep 17 00:00:00 2001
-From: Darcy Phipps <dphipps@qnx.com>
+From: Darcy Phipps <email withheld>
 Date: Wed, 12 Mar 2025 08:59:26 -0400
 Subject: [PATCH 46/60] Get contrib/zvbi building on QNX8
 
@@ -3595,7 +3595,7 @@ index 623c6b9ae5c..96f1064d3b3 100644
  DEPS_zvbi = png $(DEPS_png) iconv $(DEPS_iconv)
 
 From 3551ec2268645be5b6d88c241ce32c0a9b072c67 Mon Sep 17 00:00:00 2001
-From: Darcy Phipps <dphipps@qnx.com>
+From: Darcy Phipps <email withheld>
 Date: Wed, 12 Mar 2025 09:40:28 -0400
 Subject: [PATCH 47/60] Cleanup use of AM_CPPFLAGS
 
@@ -4130,7 +4130,7 @@ index 8ee6e0568ec..fdf43792c44 100644
   * Module descriptor
 
 From ea20f531aba4d9f416723f9a7ff007f78b3afad4 Mon Sep 17 00:00:00 2001
-From: Darcy Phipps <dphipps@qnx.com>
+From: Darcy Phipps <email withheld>
 Date: Wed, 12 Mar 2025 09:44:21 -0400
 Subject: [PATCH 48/60] Use $(LIBPTHREAD) in makefiles instead of -lpthread
 
@@ -4184,7 +4184,7 @@ index 8f2cea4c671..d0c7421ec18 100644
  
 
 From b2277101dfeb7b8a3fa53bde726f28930021e062 Mon Sep 17 00:00:00 2001
-From: Darcy Phipps <dphipps@qnx.com>
+From: Darcy Phipps <email withheld>
 Date: Wed, 12 Mar 2025 09:49:40 -0400
 Subject: [PATCH 49/60] Support Qt builds w/o clipboard support
 
@@ -4273,7 +4273,7 @@ index 8895879c636..a9de4f85483 100644
  }
 
 From 5d4093460093e94bac02a5593980eaf07b924249 Mon Sep 17 00:00:00 2001
-From: Darcy Phipps <dphipps@qnx.com>
+From: Darcy Phipps <email withheld>
 Date: Wed, 12 Mar 2025 09:56:04 -0400
 Subject: [PATCH 50/60] Fix NULL-pointer segfault's when running in debug mode
 
@@ -4335,7 +4335,7 @@ index 838ebe85911..9356912be0b 100644
      p_demux->out            = out;
 
 From 20043207d529f927e8ac170e003e754f56d7515d Mon Sep 17 00:00:00 2001
-From: Darcy Phipps <dphipps@qnx.com>
+From: Darcy Phipps <email withheld>
 Date: Wed, 12 Mar 2025 10:01:41 -0400
 Subject: [PATCH 51/60] Replacement for strerror_l
 
@@ -4401,7 +4401,7 @@ index 861cb4cc506..8c96101150b 100644
  #endif
 
 From 85ace7fe97c427b1db19e61610c9e2ddb4f60560 Mon Sep 17 00:00:00 2001
-From: Darcy Phipps <dphipps@qnx.com>
+From: Darcy Phipps <email withheld>
 Date: Wed, 12 Mar 2025 10:05:33 -0400
 Subject: [PATCH 52/60] Fix assert when --enable-debug is on and newlocale
  isn't available
@@ -4511,7 +4511,7 @@ index db510046019..b1639b6f9b1 100644
  
 
 From 41f6b7f83c637ae553f937f37ec92e3cb2f1e88a Mon Sep 17 00:00:00 2001
-From: Darcy Phipps <dphipps@qnx.com>
+From: Darcy Phipps <email withheld>
 Date: Wed, 12 Mar 2025 10:17:11 -0400
 Subject: [PATCH 53/60] Fix build when hand-written assembler doesn't use GOT
 
@@ -4603,7 +4603,7 @@ index b86bdc362ba..c6586c6e138 100644
  
 
 From 3ff4eb82a16e5617a19cff2701107c36d13acb97 Mon Sep 17 00:00:00 2001
-From: Darcy Phipps <dphipps@qnx.com>
+From: Darcy Phipps <email withheld>
 Date: Wed, 12 Mar 2025 10:22:55 -0400
 Subject: [PATCH 54/60] Fix build break when using libass on QNX
 
@@ -4628,7 +4628,7 @@ index 24305b06a3b..5810dd193cc 100644
          AC_MSG_WARN([${LIBASS_PKG_ERRORS}.])
 
 From c2be3996420f2985b12c7456146a96265fb7a730 Mon Sep 17 00:00:00 2001
-From: Darcy Phipps <dphipps@qnx.com>
+From: Darcy Phipps <email withheld>
 Date: Wed, 12 Mar 2025 10:41:00 -0400
 Subject: [PATCH 55/60] Add VLC_LIB_PATH
 
@@ -4656,7 +4656,7 @@ index 31f4a175301..d4e9c1f37f6 100644
  
 
 From 2a60918b46cbc728ee9c057befea91bdad8d602e Mon Sep 17 00:00:00 2001
-From: Darcy Phipps <dphipps@qnx.com>
+From: Darcy Phipps <email withheld>
 Date: Wed, 12 Mar 2025 11:37:16 -0400
 Subject: [PATCH 56/60] QNX support
 
@@ -4969,7 +4969,7 @@ index d55ee092a58..40e515ac86e 100644
       return -1;
 
 From a7c78dc53dce06112419e740be88971d820e84ac Mon Sep 17 00:00:00 2001
-From: Darcy Phipps <dphipps@qnx.com>
+From: Darcy Phipps <email withheld>
 Date: Wed, 12 Mar 2025 12:51:30 -0400
 Subject: [PATCH 57/60] Audio playback locks up on QNX
 
@@ -5036,7 +5036,7 @@ index 40e515ac86e..b18fcd8d85b 100644
      VLC_THREAD_ASSERT ("saving cancellation");
 
 From 28c64e8066e37861d405077c3c12af427019a962 Mon Sep 17 00:00:00 2001
-From: Darcy Phipps <dphipps@qnx.com>
+From: Darcy Phipps <email withheld>
 Date: Mon, 17 Mar 2025 09:14:03 -0400
 Subject: [PATCH 58/60] Plug VLC's build into QNX recursive build
 
@@ -5486,7 +5486,7 @@ index 00000000000..8af7f16c84c
 +
 
 From 62f337f4046e55037995af260433dcbd1d203a2e Mon Sep 17 00:00:00 2001
-From: Darcy Phipps <dphipps@qnx.com>
+From: Darcy Phipps <email withheld>
 Date: Tue, 18 Mar 2025 15:21:46 -0400
 Subject: [PATCH 59/60] Fix missing dependencies making QT plugin
 
@@ -5547,7 +5547,7 @@ index 1858b4681a1..ad7e2289f59 100644
      VLC_CFG_ARGS += --enable-alsa
 
 From 924155c4a4c3a9dfed0b457199fb46a9197936c4 Mon Sep 17 00:00:00 2001
-From: Darcy Phipps <dphipps@qnx.com>
+From: Darcy Phipps <email withheld>
 Date: Fri, 2 May 2025 14:47:03 -0400
 Subject: [PATCH 60/60] Fix broken build
 

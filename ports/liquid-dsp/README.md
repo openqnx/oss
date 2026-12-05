@@ -93,7 +93,8 @@ cmake -S src/liquid-dsp -B build/$QNX_ARCH/liquid-dsp -G Ninja \
       -DFIND_SIMD=OFF \
       -DBUILD_EXAMPLES=OFF \
       -DBUILD_AUTOTESTS=OFF \
-      -DBUILD_BENCHMARKS=OFF
+      -DBUILD_BENCHMARKS=OFF \
+      -DENABLE_TIMESTAMPS=OFF
 cmake --build build/$QNX_ARCH/liquid-dsp -j$(nproc)
 DESTDIR=$STAGE cmake --install build/$QNX_ARCH/liquid-dsp
 ```
@@ -101,7 +102,7 @@ DESTDIR=$STAGE cmake --install build/$QNX_ARCH/liquid-dsp
 Why the configuration looks like this (from [`recipe.sh`](recipe.sh)):
 
 - liquid-dsp: <what it is, in one line>. Ported by request; see ports/liquid-dsp/README.md. <why it is built the way it is: options, what is left out and why>
-- The SIMD variants (SSE/AVX, NEON) are found upstream by compiling and RUNNING test programs, which a cross build cannot do: the search is off and the portable C code is built. The examples, the autotest and the benchmark programs are not built.
+- The SIMD variants (SSE/AVX, NEON) are found upstream by compiling and RUNNING test programs, which a cross build cannot do: the search is off and the portable C code is built. The examples, the autotest and the benchmark programs are not built. ENABLE_TIMESTAMPS (on upstream) compiles the build machine's host name and the build time into the library: off, so the build is reproducible and names no machine.
 
 Or all of steps 2–4 at once: `./scripts/qnxbuild -a $QNX_ARCH liquid-dsp`.
 
@@ -183,7 +184,9 @@ Results recorded in [`tests/results/`](../../tests/results/) (`scripts/record-re
 | Arch | Target | Installed from | Version | Result | Date | Log |
 |---|---|---|---|---|---|---|
 | aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | liquid-dsp 1.8.4-r0 | ✅ PASS | 2026-12-04 | [log](../../tests/logs/8.0.6/aarch64le/liquid-dsp-1.8.4-r0.log) |
+| aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | liquid-dsp 1.8.4-r1 | ✅ PASS | 2026-12-05 | [log](../../tests/logs/8.0.6/aarch64le/liquid-dsp-1.8.4-r1.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | liquid-dsp 1.8.4-r0 | ✅ PASS | 2026-12-04 | [log](../../tests/logs/8.0.6/x86_64/liquid-dsp-1.8.4-r0.log) |
+| x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | liquid-dsp 1.8.4-r1 | ✅ PASS | 2026-12-05 | [log](../../tests/logs/8.0.6/x86_64/liquid-dsp-1.8.4-r1.log) |
 
 The targets are stock QNX SDP 8.0 QEMU images; [docs/qemu-test-vms.md](../../docs/qemu-test-vms.md) shows how to build the same ones and run the same commands yourself.
 
@@ -200,9 +203,11 @@ VERSION=1.8.4; GIT=https://github.com/jgaeddert/liquid-dsp.git; REF=v1.8.4
 # The SIMD variants (SSE/AVX, NEON) are found upstream by compiling and RUNNING test
 # programs, which a cross build cannot do: the search is off and the portable C code
 # is built. The examples, the autotest and the benchmark programs are not built.
+# ENABLE_TIMESTAMPS (on upstream) compiles the build machine's host name and the build
+# time into the library: off, so the build is reproducible and names no machine.
 DEPS="fftw"
 BUILDSYS=cmake
-CMAKE_ARGS_EXTRA=( -DBUILD_TESTING=OFF -DFIND_SIMD=OFF -DBUILD_EXAMPLES=OFF -DBUILD_AUTOTESTS=OFF -DBUILD_BENCHMARKS=OFF )
+CMAKE_ARGS_EXTRA=( -DBUILD_TESTING=OFF -DFIND_SIMD=OFF -DBUILD_EXAMPLES=OFF -DBUILD_AUTOTESTS=OFF -DBUILD_BENCHMARKS=OFF -DENABLE_TIMESTAMPS=OFF )
 ```
 </details>
 

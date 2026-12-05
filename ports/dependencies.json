@@ -12534,7 +12534,7 @@
    "bins": [
     "usr/local/bin/gthumb"
    ],
-   "files": 1201,
+   "files": 446,
    "headers": 118,
    "libs": []
   },
@@ -26902,10 +26902,13 @@
    "curl",
    "freetype",
    "libiconv",
+   "libogg",
    "libpng",
    "lzo",
    "nghttp2",
    "openssl",
+   "opus",
+   "opusfile",
    "sdl2",
    "xz",
    "zlib",
@@ -26914,14 +26917,21 @@
   "runtime_deps": [
    "curl",
    "freetype",
+   "libogg",
    "libpng",
    "lzo",
+   "opus",
+   "opusfile",
    "sdl2",
    "xz",
    "zlib"
   ],
   "standalone_verified": {},
-  "undeclared": [],
+  "undeclared": [
+   "libogg",
+   "opus",
+   "opusfile"
+  ],
   "unresolved": [],
   "version": "15.3"
  },

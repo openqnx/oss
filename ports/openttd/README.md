@@ -10,7 +10,7 @@
 | Build system | custom (see recipe) |
 | QNX patches | 2 |
 | Build dependencies | [`sdl2`](../sdl2/) [`zlib`](../zlib/) [`xz`](../xz/) [`libpng`](../libpng/) [`freetype`](../freetype/) [`fontconfig`](../fontconfig/) [`curl`](../curl/) [`lzo`](../lzo/) |
-| Run-time dependencies | [`curl`](../curl/) [`freetype`](../freetype/) [`libpng`](../libpng/) [`lzo`](../lzo/) [`sdl2`](../sdl2/) [`xz`](../xz/) [`zlib`](../zlib/) |
+| Run-time dependencies | [`curl`](../curl/) [`freetype`](../freetype/) [`libogg`](../libogg/) [`libpng`](../libpng/) [`lzo`](../lzo/) [`opus`](../opus/) [`opusfile`](../opusfile/) [`sdl2`](../sdl2/) [`xz`](../xz/) [`zlib`](../zlib/) |
 | Targets | QNX SDP 8.0 — `aarch64le`, `x86_64` |
 | On-target test | none (no run-time code) |
 
@@ -214,9 +214,11 @@ Results recorded in [`tests/results/`](../../tests/results/) (`scripts/record-re
 | aarch64le | QEMU aarch64le, vanilla mkqnximage image | apk:local-dists | openttd 15.0_git20250501-r0 | ✅ PASS | 2026-11-01 | [log](../../tests/logs/aarch64le/openttd-15.0_git20250501-r0.log) |
 | aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | openttd 15.0_git20250501-r0 | ✅ PASS | 2026-11-21 | [log](../../tests/logs/8.0.6/aarch64le/openttd-15.0_git20250501-r0.log) |
 | aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | openttd 15.3-r0 | ✅ PASS | 2026-11-25 | [log](../../tests/logs/8.0.6/aarch64le/openttd-15.3-r0.log) |
+| aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | openttd 15.3-r2 | ✅ PASS | 2026-12-05 | [log](../../tests/logs/8.0.6/aarch64le/openttd-15.3-r2.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image | apk:local-dists | openttd 15.0_git20250501-r0 | ✅ PASS | 2026-11-01 | [log](../../tests/logs/x86_64/openttd-15.0_git20250501-r0.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | openttd 15.0_git20250501-r0 | ✅ PASS | 2026-11-21 | [log](../../tests/logs/8.0.6/x86_64/openttd-15.0_git20250501-r0.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | openttd 15.3-r0 | ✅ PASS | 2026-11-24 | [log](../../tests/logs/8.0.6/x86_64/openttd-15.3-r0.log) |
+| x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | openttd 15.3-r2 | ✅ PASS | 2026-12-05 | [log](../../tests/logs/8.0.6/x86_64/openttd-15.3-r2.log) |
 
 The targets are stock QNX SDP 8.0 QEMU images; [docs/qemu-test-vms.md](../../docs/qemu-test-vms.md) shows how to build the same ones and run the same commands yourself.
 

@@ -1,4 +1,4 @@
-From: Darcy Phipps <dphipps@qnx.com>
+From: Darcy Phipps <email withheld>
 Date: Wed, 12 Mar 2025 10:17:11 -0400
 Subject: [PATCH 53/60] Fix build when hand-written assembler doesn't use GOT
 

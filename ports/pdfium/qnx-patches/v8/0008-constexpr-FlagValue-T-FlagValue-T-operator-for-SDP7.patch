@@ -1,5 +1,5 @@
 From fd20dda6a9b0b3ee70c699ade50c04706279eca1 Mon Sep 17 00:00:00 2001
-From: Yongxin Dai <yodai@qnx.com>
+From: Yongxin Dai <email withheld>
 Date: Mon, 7 Jul 2025 20:48:50 -0400
 Subject: [PATCH] constexpr FlagValue<T>& FlagValue<T>::operator= for SDP7
 

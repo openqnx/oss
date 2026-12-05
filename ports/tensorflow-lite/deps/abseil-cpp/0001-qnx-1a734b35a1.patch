@@ -1,5 +1,5 @@
 From 1a734b35a18e942e17b51faa028dab1a54ba88c8 Mon Sep 17 00:00:00 2001
-From: Avril Chen <avchen@blackberry.com>
+From: Avril Chen <email withheld>
 Date: Fri, 23 Feb 2024 15:09:11 +0000
 Subject: [PATCH] QNXOSG-166: Port abseil-cpp for QNX 8.0
 
@@ -220,7 +220,7 @@ index 00000000000..a5d483ff5ab
 +
 +### Clone repository
 +
-+    git clone git@gitlab.rim.net:qnx/osr/abseil-cpp
++    git clone git@<internal-gitlab>:qnx/osr/abseil-cpp
 +
 +### Checkout corresponding SDP branch
 +
@@ -681,7 +681,7 @@ index 00000000000..e33b030af79
 +    - scp ~/abseil-cpp/qnx/build/nto-x86_64/build/lib/lib* root<target-ip-address>:/system/lib
 +
 +---
-+Tests results are provided on the wiki: https://wikis.rim.net/display/OSG/QNX+Open+Source+Group
++Tests results are provided on the wiki: <internal-wiki>
 \ No newline at end of file
 diff --git a/qnx/test/qnxtests.sh b/qnx/test/qnxtests.sh
 new file mode 100755

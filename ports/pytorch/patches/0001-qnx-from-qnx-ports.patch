@@ -1,5 +1,5 @@
 From 2a76c891f1c9679ada94b7e426126a1c62fa7a0c Mon Sep 17 00:00:00 2001
-From: eleir <eleir@blackberry.com>
+From: eleir <email withheld>
 Date: Mon, 17 Jun 2024 16:36:10 -0400
 Subject: [PATCH 01/10] Readded obvious QNX SDP 7.1 commits.
 
@@ -287,7 +287,7 @@ index d960b287e20fb..4a676acce2f24 100644
  #define thp_bswap16(x) bswap_16(x)
 
 From 86253cb2c147b6643eee3fb26c688eba45f629c6 Mon Sep 17 00:00:00 2001
-From: eleir <eleir@blackberry.com>
+From: eleir <email withheld>
 Date: Tue, 18 Jun 2024 09:14:14 -0400
 Subject: [PATCH 02/10] Readded removed files that seem necessary for a build.
 
@@ -412,7 +412,7 @@ index 0000000000000..1c87fdc409d80
 +qnx_patch ./third_party/kineto kineto.patch
 
 From 420c0946a80ec14d497d7c1457b7186579742f54 Mon Sep 17 00:00:00 2001
-From: eleir <eleir@blackberry.com>
+From: eleir <email withheld>
 Date: Thu, 11 Jul 2024 15:07:06 -0400
 Subject: [PATCH 03/10] Largely working with some linker failures.
 
@@ -936,7 +936,7 @@ index 5ab3232f6a448..b83fc7528f932 100644
  
 
 From e87f19ef67b873aaaeb0dfb90677b1536d4768d5 Mon Sep 17 00:00:00 2001
-From: eleir <eleir@blackberry.com>
+From: eleir <email withheld>
 Date: Fri, 2 Aug 2024 15:45:37 -0400
 Subject: [PATCH 04/10] Some last so that the binary can find all the ops.
 
@@ -987,7 +987,7 @@ index ffd185deec668..9d86c3ab35434 100755
  CMAKE_ARGS+=("-DCMAKE_SYSTEM_PROCESSOR=aarch64")
 
 From 8a9fa1ad3a2719221bfa262c1c023b55973fd6f5 Mon Sep 17 00:00:00 2001
-From: eleir <eleir@blackberry.com>
+From: eleir <email withheld>
 Date: Wed, 14 Aug 2024 14:40:47 -0400
 Subject: [PATCH 05/10] Fixed whitespace issues and a conditional macro.
 
@@ -1051,7 +1051,7 @@ index 1fc42376567fc..2df57bfeb56a0 100644
  
 
 From b21907e7f83f29215aa5498e29b2cce26a4f2128 Mon Sep 17 00:00:00 2001
-From: eleir <eleir@blackberry.com>
+From: eleir <email withheld>
 Date: Fri, 16 Aug 2024 09:29:53 -0400
 Subject: [PATCH 06/10] Fixing issues in the full jit interpreter testing
  build.
@@ -1096,7 +1096,7 @@ index f931ab2e89abd..d43309b409c4b 100644
    ${CMAKE_CURRENT_SOURCE_DIR}/cuda_atomic_ops_test.cu
 
 From fd49c72c8e9d3ba2371ead33bececafa2684f68e Mon Sep 17 00:00:00 2001
-From: eleir <eleir@blackberry.com>
+From: eleir <email withheld>
 Date: Mon, 19 Aug 2024 14:32:38 -0400
 Subject: [PATCH 07/10] Added patch.
 
@@ -1724,7 +1724,7 @@ index 0000000000000..0050ccaa5c2ec
 + #define thp_bswap16(x) bswap_16(x)
 
 From 64b674f6966e5c11ccf354d5cad98b5379944103 Mon Sep 17 00:00:00 2001
-From: eleir <eleir@blackberry.com>
+From: eleir <email withheld>
 Date: Thu, 29 Aug 2024 16:15:35 -0400
 Subject: [PATCH 08/10] Fixed pytorch build failures.
 
@@ -1750,7 +1750,7 @@ index a6b6f0f7d1db0..eb6bc16270a49 100644
  if(USE_CUDA)
 
 From 7ccae70f64ac55d9b47f7fd9725bbc7a67fe8eab Mon Sep 17 00:00:00 2001
-From: eleir <eleir@blackberry.com>
+From: eleir <email withheld>
 Date: Fri, 1 Nov 2024 09:25:59 -0400
 Subject: [PATCH 09/10] Removed temporary comment. Updated patch.
 
@@ -1830,7 +1830,7 @@ index 0050ccaa5c2ec..00a4a4e2f2048 100644
  --- a/tools/setup_helpers/env.py
 
 From 7751689cef3e5bd8e460540115d1bce755657c04 Mon Sep 17 00:00:00 2001
-From: James Choi <chachoi@blackberry.com>
+From: James Choi <email withheld>
 Date: Wed, 27 Aug 2025 16:34:25 -0700
 Subject: [PATCH 10/10] Add fp16 compile flag for QNX
 

@@ -1,5 +1,5 @@
 From eb55f97e22c161134ddae4b2558aa740b32141fc Mon Sep 17 00:00:00 2001
-From: eleir <eleir@blackberry.com>
+From: eleir <email withheld>
 Date: Fri, 30 Aug 2024 15:02:00 -0400
 Subject: [PATCH] Fixed issue with deathtests that explicitly write to stderr.
 

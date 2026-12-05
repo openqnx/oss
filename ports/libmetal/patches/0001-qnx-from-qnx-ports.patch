@@ -1,5 +1,5 @@
 From 3e2223af62372ff1d6df96797f2af8bcdb48811c Mon Sep 17 00:00:00 2001
-From: Deep Chordia <dchordia@blackberry.com>
+From: Deep Chordia <email withheld>
 Date: Wed, 23 Jul 2025 17:32:47 +0530
 Subject: [PATCH] Add QNX support
 
@@ -23,7 +23,7 @@ sleep
 time
 system and misc utilities
 
-Signed-off-by: Deep Chordia <dchordia@blackberry.com>
+Signed-off-by: Deep Chordia <email withheld>
 ---
  lib/CMakeLists.txt                  |   7 +-
  lib/system/qnx/CMakeLists.txt       |  21 +++

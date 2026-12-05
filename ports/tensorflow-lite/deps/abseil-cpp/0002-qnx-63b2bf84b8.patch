@@ -1,5 +1,5 @@
 From 63b2bf84b866ad3e3ea1194d4bbcdbb79796751a Mon Sep 17 00:00:00 2001
-From: Peter Cai <xicai@blackberry.com>
+From: Peter Cai <email withheld>
 Date: Tue, 6 Feb 2024 15:39:33 -0500
 Subject: [PATCH] QNXOSG-324: Enable dependency discovery config files
 

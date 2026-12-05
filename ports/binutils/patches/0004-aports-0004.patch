@@ -19,7 +19,7 @@ the shell as a command "static") is dropped; nto.em declares stub_file.
 Upstream-Status: QNX-specific
 
 From 0f373d0bb946629863b9e4e58e1880a0654843c9 Mon Sep 17 00:00:00 2001
-From: Shivam Saxena <shisaxena@blackberry.com>
+From: Shivam Saxena <email withheld>
 Date: Wed, 4 Sep 2024 11:11:53 -0400
 Subject: [PATCH] ld: adding qnx patches
 

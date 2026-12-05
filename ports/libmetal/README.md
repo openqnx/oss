@@ -104,7 +104,7 @@ patch -p1 -d src/libmetal < ports/libmetal/patches/0003-qnx-init-irq-declaration
 > time
 > system and misc utilities
 >
-> Signed-off-by: Deep Chordia <dchordia@blackberry.com>
+> Signed-off-by: Deep Chordia <email withheld>
 > ---
 >  lib/CMakeLists.txt                  |   7 +-
 >  lib/system/qnx/CMakeLists.txt       |  21 +++

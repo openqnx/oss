@@ -1,5 +1,5 @@
 From ac20728ae28736e97010bf4964bdc51f444d9099 Mon Sep 17 00:00:00 2001
-From: Marcin Sochacki <msochacki@qnx.com>
+From: Marcin Sochacki <email withheld>
 Date: Tue, 1 Sep 2026 18:12:58 +0200
 Subject: [PATCH 6/6] treat ENOENT as a stale-socket signal in the
  control-socket retry loop

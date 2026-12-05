@@ -1,5 +1,5 @@
 From d40674521995c3eb3ee370b2a3ecfb8c32beb889 Mon Sep 17 00:00:00 2001
-From: eleir <eleir@blackberry.com>
+From: eleir <email withheld>
 Date: Fri, 29 Nov 2024 15:14:31 -0500
 Subject: [PATCH 1/2] Port METIS minus tests.
 
@@ -70,7 +70,7 @@ index 0000000..12027b6
 +endif()
 
 From e6671fd8ef813ccded773fd63dcc2612bdb20a7b Mon Sep 17 00:00:00 2001
-From: eleir <eleir@blackberry.com>
+From: eleir <email withheld>
 Date: Fri, 20 Dec 2024 16:16:10 -0500
 Subject: [PATCH 2/2] Added QNX cond around regex lib.
 

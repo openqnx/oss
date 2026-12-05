@@ -1,5 +1,5 @@
 From a77a8b98e4716e33a2d429c6368ca736e7d46408 Mon Sep 17 00:00:00 2001
-From: Marcin Sochacki <msochacki@qnx.com>
+From: Marcin Sochacki <email withheld>
 Date: Tue, 1 Sep 2026 17:58:16 +0200
 Subject: [PATCH 3/6] proxy getifaddrs() through the privileged monitor
 

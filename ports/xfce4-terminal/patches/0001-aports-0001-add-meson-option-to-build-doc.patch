@@ -6,7 +6,7 @@ image's package is built from.
 Upstream-Status: QNX-specific
 
 From 44aa8968d4da1d31feff20730805b587a3adca60 Mon Sep 17 00:00:00 2001
-From: felixlionardo <flionardo@blackberry.com>
+From: felixlionardo <email withheld>
 Date: Fri, 19 Sep 2025 10:31:31 -0400
 Subject: [PATCH] add meson option to build doc
 

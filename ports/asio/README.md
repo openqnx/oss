@@ -169,7 +169,7 @@ PASS asio
    - steady_timer 50 ms
    - 100 handlers posted from another thread ran
    - no exception
-   - make_address(192.168.1.10)
+   - make_address(192.0.2.10)
    - make_address(::1) is v6 loopback
    - make_address rejects 300.1.1.1
 

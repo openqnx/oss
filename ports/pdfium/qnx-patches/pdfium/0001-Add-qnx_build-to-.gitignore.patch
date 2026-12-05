@@ -1,5 +1,5 @@
 From 5612553faa4d9fdab8793c59810f35fc9cef76e2 Mon Sep 17 00:00:00 2001
-From: Yongxin Dai <yodai@qnx.com>
+From: Yongxin Dai <email withheld>
 Date: Mon, 23 Jun 2025 15:49:33 -0400
 Subject: [PATCH] Add '/qnx_build' to .gitignore
 

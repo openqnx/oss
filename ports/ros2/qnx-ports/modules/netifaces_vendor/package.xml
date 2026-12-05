@@ -8,7 +8,7 @@
   <description>
     Wrapper around netifaces, it provides a fixed CMake module and an ExternalProject build of it.
   </description>
-  <maintainer email="asobhy@blackberry.com">Ahmed Sobhy</maintainer>
+  <maintainer email="withheld@example.invalid">Ahmed Sobhy</maintainer>
   <license>MIT License</license>
   <license>MIT License</license>  <!-- netifaces is MIT -->
   <url type="website">https://alastairs-place.net/projects/netifaces/</url>

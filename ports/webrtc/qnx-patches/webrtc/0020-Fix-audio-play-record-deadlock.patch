@@ -1,5 +1,5 @@
 From b9af651fafbb37486dab0f153588fc0b4c1087a9 Mon Sep 17 00:00:00 2001
-From: Yongxin Dai <yodai@qnx.com>
+From: Yongxin Dai <email withheld>
 Date: Fri, 23 May 2025 14:43:59 -0400
 Subject: [PATCH] Fix audio play/record deadlock
 

@@ -1,5 +1,5 @@
 From 66b6806a9ae2bcc0439018dc3cab13adf5cb47bb Mon Sep 17 00:00:00 2001
-From: Jai Moraes <jmoraes@blackberry.com>
+From: Jai Moraes <email withheld>
 Date: Fri, 28 Feb 2025 15:22:59 -0500
 Subject: [PATCH 1/6] QNX related changes to commandline and filesystem utils
 
@@ -90,7 +90,7 @@ index 94be3a58bd..085c77685e 100644
  namespace Utils
 
 From c1f7ae3cd84ae7f703b07a8fcc21d3a544e4d0f4 Mon Sep 17 00:00:00 2001
-From: Jai Moraes <jmoraes@blackberry.com>
+From: Jai Moraes <email withheld>
 Date: Wed, 12 Mar 2025 16:34:20 -0400
 Subject: [PATCH 2/6] CMake QNX Update - pushed for testing
 
@@ -115,7 +115,7 @@ index 64f34b1334..c859245eb0 100644
  find_package(SDL2 REQUIRED)
 
 From 9ba7efb64a6ea8cdddf1b5c9d55cd2b94aa83ef4 Mon Sep 17 00:00:00 2001
-From: Jai Moraes <jmoraes@blackberry.com>
+From: Jai Moraes <email withheld>
 Date: Thu, 13 Mar 2025 10:19:18 -0400
 Subject: [PATCH 3/6] Push for testing - temporary fixes combined with other
  work.
@@ -312,7 +312,7 @@ index e12a3b6418..61688f0064 100644
  		vertices[0] = { { _x     ,_y      }, { 0.0f, 0.0f }, color };
 
 From a44b69d8d7ba0dd151db3a7f9384ea9a49f21c37 Mon Sep 17 00:00:00 2001
-From: Jai Moraes <jmoraes@blackberry.com>
+From: Jai Moraes <email withheld>
 Date: Fri, 14 Mar 2025 14:48:13 -0400
 Subject: [PATCH 4/6] Working
 
@@ -749,7 +749,7 @@ index 45abb22b9e..3e70bc9f90 100644
  
 
 From 4f4962a91e94ba4a81f413e124ef6bd569c20f96 Mon Sep 17 00:00:00 2001
-From: Jai Moraes <jmoraes@blackberry.com>
+From: Jai Moraes <email withheld>
 Date: Thu, 20 Mar 2025 10:52:40 -0400
 Subject: [PATCH 5/6] color fixed on theme side; now can use default
  convertColor
@@ -801,7 +801,7 @@ index 3e70bc9f90..4192e4d0ac 100644
  
 
 From 68675d5dc0a1026cc71bd8403fc8a636e3d2cffc Mon Sep 17 00:00:00 2001
-From: Jai Moraes <jmoraes@blackberry.com>
+From: Jai Moraes <email withheld>
 Date: Thu, 20 Mar 2025 14:59:44 -0400
 Subject: [PATCH 6/6] Removing console spamming debugs
 

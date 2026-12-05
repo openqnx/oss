@@ -1,5 +1,5 @@
 From 4cba3a3a6ec56d872d23c995011e4a1a7c0f2e9f Mon Sep 17 00:00:00 2001
-From: Marcin Sochacki <msochacki@qnx.com>
+From: Marcin Sochacki <email withheld>
 Date: Tue, 1 Sep 2026 17:56:49 +0200
 Subject: [PATCH 2/6] open the ioctl socket before the privsep chroot
 

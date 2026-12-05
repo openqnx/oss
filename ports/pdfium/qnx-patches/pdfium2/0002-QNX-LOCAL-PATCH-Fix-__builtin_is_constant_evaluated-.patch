@@ -1,5 +1,5 @@
 From 9ec20402be1ad92ffabf1d7fe413f13583db8330 Mon Sep 17 00:00:00 2001
-From: Yongxin Dai <yodai@qnx.com>
+From: Yongxin Dai <email withheld>
 Date: Fri, 27 Jun 2025 10:45:07 -0400
 Subject: [QNX LOCAL PATCH] Fix __builtin_is_constant_evaluated() for SDP7
 

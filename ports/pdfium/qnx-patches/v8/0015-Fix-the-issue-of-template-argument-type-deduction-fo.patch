@@ -1,5 +1,5 @@
 From 2158c58d45c2111ceb8e7b5c83eed3a7575cbf6a Mon Sep 17 00:00:00 2001
-From: Yongxin Dai <yodai@qnx.com>
+From: Yongxin Dai <email withheld>
 Date: Wed, 9 Jul 2025 08:50:08 -0400
 Subject: [PATCH] Fix the issue of template argument type deduction for SDP7
 

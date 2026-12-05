@@ -1,4 +1,4 @@
-From: Darcy Phipps <dphipps@qnx.com>
+From: Darcy Phipps <email withheld>
 Date: Wed, 12 Mar 2025 10:05:33 -0400
 Subject: [PATCH 52/60] Fix assert when --enable-debug is on and newlocale
  isn't available

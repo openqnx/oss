@@ -1,5 +1,5 @@
 From 028df704e28d6a0548660f4e4be52c0f0f94fae1 Mon Sep 17 00:00:00 2001
-From: Yongxin Dai <yodai@qnx.com>
+From: Yongxin Dai <email withheld>
 Date: Tue, 8 Jul 2025 08:02:10 -0400
 Subject: [PATCH] constxpr operator T() for SDP7
 

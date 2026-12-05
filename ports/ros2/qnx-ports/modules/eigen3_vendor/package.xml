@@ -8,7 +8,7 @@
   <description>
     Wrapper around eigen3, it provides a fixed CMake module and an ExternalProject build of it.
   </description>
-  <maintainer email="asobhy@blackberry.com">Ahmed Sobhy</maintainer>
+  <maintainer email="withheld@example.invalid">Ahmed Sobhy</maintainer>
   <license>Mozilla Public License 2.0</license>  <!-- the contents of this package are MPL2-licensed -->
   <license>Mozilla Public License 2.0</license>
   <url type="website">http://eigen.tuxfamily.org/index.php?title=Main_Page</url>

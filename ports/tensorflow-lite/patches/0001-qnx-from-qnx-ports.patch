@@ -1,5 +1,5 @@
 From 53bf95f518661cbe1dbc2862ec4dde334ba610b0 Mon Sep 17 00:00:00 2001
-From: Jianyan Li <jianyli@blackberry.com>
+From: Jianyan Li <email withheld>
 Date: Tue, 7 May 2024 10:00:23 -0400
 Subject: [PATCH 1/8] Add qnx port
 
@@ -201,7 +201,7 @@ index 20221df8d37c91..157afac7805e37 100644
        std::string ext = lastdot != std::string::npos ? filename.substr(lastdot)
 
 From e0a7fcfce10aa65bcbd9c32d3377509f0d5b7946 Mon Sep 17 00:00:00 2001
-From: Jianyan Li <jianyli@blackberry.com>
+From: Jianyan Li <email withheld>
 Date: Thu, 23 May 2024 12:21:11 -0400
 Subject: [PATCH 2/8] Make patches QNX-only
 
@@ -262,7 +262,7 @@ index edbcd39809c831..54dbf49924b615 100644
  if(NOT eigen_POPULATED)
 
 From 7fab691518d2a739420e0074142fe716b8edb7e9 Mon Sep 17 00:00:00 2001
-From: Jianyan Li <jianyli@blackberry.com>
+From: Jianyan Li <email withheld>
 Date: Fri, 24 May 2024 15:55:27 -0400
 Subject: [PATCH 3/8] Fix including directories in GetSortedFileNames() result
  bug
@@ -318,7 +318,7 @@ index 157afac7805e37..541948bbcb6455 100644
                                                       : std::string();
 
 From 0deb27aa2652b2699ad23d834f744ba96a495ad6 Mon Sep 17 00:00:00 2001
-From: Jianyan Li <jianyli@blackberry.com>
+From: Jianyan Li <email withheld>
 Date: Thu, 6 Jun 2024 13:43:59 -0400
 Subject: [PATCH 4/8] Find NEON_2_SSE only if building for x86
 
@@ -342,7 +342,7 @@ index e49f635648ad90..8253adc421cf80 100644
  find_dependency(gemmlowp)
 
 From a052b2711e796ce427cb04590c275893d8e54128 Mon Sep 17 00:00:00 2001
-From: Ethan Leir <eleir@blackberry.com>
+From: Ethan Leir <email withheld>
 Date: Mon, 9 Sep 2024 14:43:26 +0000
 Subject: [PATCH 5/8] Modified py package script for qnx support.
 
@@ -528,7 +528,7 @@ index 3815751d063246..d9c2e63c119520 100755
        ${PYTHON} setup.py bdist --plat-name=${WHEEL_PLATFORM_NAME} \
 
 From 46cace26c9ea9cbac8d6999ed372ad8f251b1f92 Mon Sep 17 00:00:00 2001
-From: eleir <eleir@blackberry.com>
+From: eleir <email withheld>
 Date: Mon, 16 Sep 2024 14:51:04 -0400
 Subject: [PATCH 6/8] Fix issue with numpy being needed but unused in build.
 
@@ -559,7 +559,7 @@ index d9c2e63c119520..158a97472a7a9e 100755
  if [ ! -z "${CI_BUILD_HOME}" ] && [ `pwd` = "/workspace" ]; then
 
 From b8d75a1354d4914bb0ee14998e2d449eef5d5329 Mon Sep 17 00:00:00 2001
-From: eleir <eleir@blackberry.com>
+From: eleir <email withheld>
 Date: Fri, 20 Sep 2024 09:01:24 -0400
 Subject: [PATCH 7/8] Added tflite XNNPACK dependency w/ kernel tests.
 
@@ -646,7 +646,7 @@ index dbc832812f4f17..fa7f2d262f0d1e 100644
  if(NOT xnnpack_POPULATED)
 
 From 951ad6f8d5da9ee95e66e9b052cb215f6f47555b Mon Sep 17 00:00:00 2001
-From: Ethan Leir <eleir@blackberry.com>
+From: Ethan Leir <email withheld>
 Date: Fri, 27 Feb 2026 08:12:35 -0500
 Subject: [PATCH 8/8] Only change install path when crosscompiling.
 

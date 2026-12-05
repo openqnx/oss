@@ -1,5 +1,5 @@
 From 37f18bdb1552910da950b96f4768cf05ac792d3a Mon Sep 17 00:00:00 2001
-From: nnarayanamurthy <nnarayanamurthy@blackberry.com>
+From: nnarayanamurthy <email withheld>
 Date: Thu, 5 Jun 2025 12:25:40 +0530
 Subject: [PATCH] ntttcp: QNX build support for till CI-b483afe
 

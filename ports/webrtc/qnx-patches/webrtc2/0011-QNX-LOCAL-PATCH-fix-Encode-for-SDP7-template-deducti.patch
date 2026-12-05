@@ -1,5 +1,5 @@
 From d46e57c3fcc538069099560248902285192cf786 Mon Sep 17 00:00:00 2001
-From: Yongxin Dai <yodai@blackberry.com>
+From: Yongxin Dai <email withheld>
 Date: Wed, 19 Feb 2025 11:11:04 -0500
 Subject: [QNX LOCAL PATCH] fix Encode for SDP7: template deduction issue
 

@@ -1,5 +1,5 @@
 From bebc64812854d3f6573d08ea505f0d4f5c64763e Mon Sep 17 00:00:00 2001
-From: Deep Chordia <dchordia@blackberry.com>
+From: Deep Chordia <email withheld>
 Date: Tue, 25 Aug 2026 10:53:46 +0530
 Subject: [PATCH 1/2] Add QNX Support
 
@@ -37,7 +37,7 @@ index b302a0488d6..a42f54d705c 100644
    # Set common properties
 
 From da3500fb09f92bcdcf42d1a3a9350e339f3791d5 Mon Sep 17 00:00:00 2001
-From: Deep Chordia <dchordia@blackberry.com>
+From: Deep Chordia <email withheld>
 Date: Mon, 31 Aug 2026 10:02:11 +0530
 Subject: [PATCH 2/2] Fix linking order
 

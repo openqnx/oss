@@ -10,7 +10,7 @@ entry that upstream merged it into.
 Upstream-Status: QNX-specific
 
 From 9eb011fdd38e51441ffdd495f1eb704cd977bdf2 Mon Sep 17 00:00:00 2001
-From: Shivam Saxena <shisaxena@blackberry.com>
+From: Shivam Saxena <email withheld>
 Date: Wed, 4 Sep 2024 11:05:04 -0400
 Subject: [PATCH] bfd: adding qnx bfd patches for binutils
 

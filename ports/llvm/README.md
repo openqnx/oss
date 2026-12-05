@@ -95,7 +95,7 @@ patch -p1 -d src/llvm < ports/llvm/patches/0001-qnx-from-qnx-ports.patch
 
 **[`0001-qnx-from-qnx-ports.patch`](patches/0001-qnx-from-qnx-ports.patch)** — qnx: add llvm target support
 
-> Co-authored-by: Leo Shen <yishen@qnx.com>
+> Co-authored-by: Leo Shen <email withheld>
 >
 > ---
 >  llvm/cmake/modules/GetHostTriple.cmake  |  6 ++++++

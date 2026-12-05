@@ -1,5 +1,5 @@
 From 23e88e260d2d90e88ee03fd6e9d8e42265dcba8d Mon Sep 17 00:00:00 2001
-From: Aaron Bassett <abassett@qnx.com>
+From: Aaron Bassett <email withheld>
 Date: Wed, 4 Mar 2026 17:00:40 +0000
 Subject: [PATCH] qnx support; add x86_64 support for qnx
 

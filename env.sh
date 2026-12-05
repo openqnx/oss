@@ -54,6 +54,14 @@ export WS="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 # this repository, and the package reports our commit as its version
 # (epiphany "Web 7567bf6+", sysbench "1.1.0-7567bf6").
 export GIT_CEILING_DIRECTORIES="$WS"
+# Compilers record source paths in what they build (__FILE__ in assert
+# messages and logging, debug info): without this the packages carry this
+# machine's directory layout. Mapped to neutral names: the workspace to /oss,
+# the SDP to /qnx-sdp. Used by the cmake toolchain files, the meson cross
+# files (generated below) and qnxbuild's autotools flags; scripts/check-pkg-paths
+# finds what still slips through (2026-12-05).
+export QNX_PREFIX_MAP_FLAGS="-ffile-prefix-map=$WS=/oss -ffile-prefix-map=$(readlink -f "$QNX_SDP_ROOT")=/qnx-sdp"
+[ "$(readlink -f "$QNX_SDP_ROOT")" = "$QNX_SDP_ROOT" ] || QNX_PREFIX_MAP_FLAGS="$QNX_PREFIX_MAP_FLAGS -ffile-prefix-map=$QNX_SDP_ROOT=/qnx-sdp"
 [ -f "$WS/env.sh" ] || { echo "ERROR: env.sh could not locate its workspace (WS=$WS)"; return 1; }
 export SRC_DIR="${QNX_OSS_SRC_DIR:-$WS/src}"
 export BUILD_DIR="${QNX_OSS_BUILD_DIR:-$WS/build}"

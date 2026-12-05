@@ -147,7 +147,7 @@ index 5a7eea0fd0..af7f2126c6 100644
          run: |
 
 From c8ad3d7c4dcddbd22bfe573a8a08a9ef3c5859ef Mon Sep 17 00:00:00 2001
-From: hyarasi <hyarasi@qnx.com>
+From: hyarasi <email withheld>
 Date: Fri, 31 Oct 2025 15:53:33 +0530
 Subject: [PATCH 2/3] Add QNX Support
 
@@ -4351,7 +4351,7 @@ index c2f513cb57..5705cdf04f 100644
 \ No newline at end of file
 
 From 61c287e938e84f15b891fd66875dfe8d77849ea7 Mon Sep 17 00:00:00 2001
-From: felixlionardo <flionardo@blackberry.com>
+From: felixlionardo <email withheld>
 Date: Wed, 18 Mar 2026 11:07:23 -0400
 Subject: [PATCH 3/3] APK test fix
 

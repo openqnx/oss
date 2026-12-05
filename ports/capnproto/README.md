@@ -100,11 +100,11 @@ patch -p1 -d src/capnproto < ports/capnproto/patches/0001-qnx-from-qnx-ports.pat
 >
 > Folded commits (same patch):
 >
->   From: Deep Chordia <dchordia@blackberry.com>
+>   From: Deep Chordia <email withheld>
 >   Date: Thu, 24 Oct 2024 16:42:51 +0530
 >   Subject: [PATCH 2/3] Port for QNX
 >
->   From: Deep Chordia <dchordia@blackberry.com>
+>   From: Deep Chordia <email withheld>
 >   Date: Thu, 24 Oct 2024 18:54:34 +0530
 >   Subject: [PATCH 3/3] Rectify syntax error
 

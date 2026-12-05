@@ -1,5 +1,5 @@
 From b6abcce3f9e5b808b9d322b17280855127f0d484 Mon Sep 17 00:00:00 2001
-From: Cris Sinnott <csinnott@qnx.com>
+From: Cris Sinnott <email withheld>
 Date: Wed, 5 Aug 2026 21:12:13 +0000
 Subject: [PATCH] tests: recognize QNX in aligned-alloc feature-test guard
 

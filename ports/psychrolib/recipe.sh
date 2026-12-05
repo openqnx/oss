@@ -9,7 +9,7 @@ BUILDSYS=custom
 do_build() {
   mkdir -p "$B" && cd "$B" || return 1
   local CC="$QNX_HOST/usr/bin/qcc -V$QCC_TARGET"
-  $CC -O2 -fPIC -D_QNX_SOURCE -c "$S/src/c/psychrolib.c" -o psychrolib.o || return 1
+  $CC -O2 -fPIC -D_QNX_SOURCE $QNX_PREFIX_MAP_FLAGS -c "$S/src/c/psychrolib.c" -o psychrolib.o || return 1
   $CC -shared -Wl,-soname,libpsychrolib.so.2 -o libpsychrolib.so.$VERSION psychrolib.o -lm || return 1
   ln -sfn libpsychrolib.so.$VERSION libpsychrolib.so.2 && ln -sfn libpsychrolib.so.2 libpsychrolib.so
 }

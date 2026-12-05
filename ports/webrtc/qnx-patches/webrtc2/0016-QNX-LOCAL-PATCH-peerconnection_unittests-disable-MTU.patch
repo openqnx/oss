@@ -1,5 +1,5 @@
 From 39f9b01d25eaaa3e28dcfa9d38c4c98a0671bd81 Mon Sep 17 00:00:00 2001
-From: Yongxin Dai <yodai@qnx.com>
+From: Yongxin Dai <email withheld>
 Date: Wed, 19 Mar 2025 12:28:53 -0400
 Subject: [QNX LOCAL PATCH] peerconnection_unittests: disable MTU test
 

@@ -18,8 +18,8 @@ install instructions, the component pages and the target scripts
 ## A workspace for another SDP
 
 ```bash
-git worktree add -b sdp-8.0.6 ../oss-806 main     # same repository, second checkout
-cd ../oss-806
+git worktree add -b sdp-8.0.6 ../oss-sdp806 main     # same repository, second checkout
+cd ../oss-sdp806
 cat > .sdp <<EOT
 root=$HOME/qnx806
 version=8.0.6

@@ -31,7 +31,7 @@ variables (set them as the pages show):
 | `SDP_DIR` | `~/qnx800` | QNX SDP 8.0 install path |
 | `SSH_KEY` | `~/.ssh/qnx-target` | SSH key for the target (public key `$SSH_KEY.pub`) |
 | `TARGET_NAME` | `qnx-x86`, `qnx-a64` | the target's host name (different per VM) |
-| `TARGET_IP` | `192.168.122.50` | the target's IP (`mkqnximage --getip`) |
+| `TARGET_IP` | `<target-ip>` | the target's IP (`mkqnximage --getip`) |
 | `SDP_ARCH` | `x86_64`, `aarch64le` | the SDP's architecture name (run-time library paths) |
 | `ARCH` | `x86_64`, `aarch64` | the package architecture name (in release names) |
 | `GH_RELEASES` | `https://github.com/openqnx/oss/releases/download` | GitHub releases address |

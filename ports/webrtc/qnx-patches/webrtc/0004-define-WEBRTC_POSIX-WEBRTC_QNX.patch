@@ -1,5 +1,5 @@
 From 77c66dac86bcb0a21a0fe6a4ea2ea576043d6c27 Mon Sep 17 00:00:00 2001
-From: Yongxin Dai <yodai@qnx.com>
+From: Yongxin Dai <email withheld>
 Date: Thu, 22 May 2025 08:57:19 -0400
 Subject: [PATCH] define WEBRTC_POSIX WEBRTC_QNX
 

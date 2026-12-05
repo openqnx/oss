@@ -1,5 +1,5 @@
 From d4954fb61f7ea23cb53aca254b90d99aff48e378 Mon Sep 17 00:00:00 2001
-From: Pavlo Kleymonov <pkleymonov@blackberry.com>
+From: Pavlo Kleymonov <email withheld>
 Date: Thu, 5 Mar 2026 21:43:48 +0100
 Subject: [PATCH] add support for QNX 7.1/8.0 with recv-mmsg/send-mmsg
 

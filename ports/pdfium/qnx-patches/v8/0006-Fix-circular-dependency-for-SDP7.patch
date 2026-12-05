@@ -1,5 +1,5 @@
 From 24548ce1592f670f3658dd0ef56bc25aa5e8dd65 Mon Sep 17 00:00:00 2001
-From: Yongxin Dai <yodai@qnx.com>
+From: Yongxin Dai <email withheld>
 Date: Mon, 7 Jul 2025 18:51:03 -0400
 Subject: [PATCH] Fix circular dependency for SDP7
 

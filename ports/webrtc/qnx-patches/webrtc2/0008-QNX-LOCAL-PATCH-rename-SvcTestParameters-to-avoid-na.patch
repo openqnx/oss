@@ -1,5 +1,5 @@
 From 33f7c7beb9ac40d39e21481664d1e0c161a600ca Mon Sep 17 00:00:00 2001
-From: Yongxin Dai <yodai@blackberry.com>
+From: Yongxin Dai <email withheld>
 Date: Mon, 10 Feb 2025 15:17:20 -0500
 Subject: [QNX LOCAL PATCH] rename SvcTestParameters to avoid name collision
 

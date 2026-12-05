@@ -51,8 +51,10 @@ set(CMAKE_STRIP   "${QNX_HOST}/usr/bin/ntoaarch64-strip"   CACHE FILEPATH "strip
 # sources against whichever abseil headers happened to be installed --
 # "IsNegative is not a member of numbers_internal". -isystem directories are
 # searched after every -I, so the project always sees its own copy first.
-set(CMAKE_C_FLAGS_INIT   "-isystem ${QNX_STAGE}${QNX_PREFIX}/include")
-set(CMAKE_CXX_FLAGS_INIT "-std=gnu++17 -isystem ${QNX_STAGE}${QNX_PREFIX}/include")
+# $ENV{QNX_PREFIX_MAP_FLAGS} (env.sh): build paths mapped to neutral names in
+# what the compiler records (__FILE__, debug info).
+set(CMAKE_C_FLAGS_INIT   "-isystem ${QNX_STAGE}${QNX_PREFIX}/include $ENV{QNX_PREFIX_MAP_FLAGS}")
+set(CMAKE_CXX_FLAGS_INIT "-std=gnu++17 -isystem ${QNX_STAGE}${QNX_PREFIX}/include $ENV{QNX_PREFIX_MAP_FLAGS}")
 
 set(CMAKE_C_STANDARD_LIBRARIES_INIT   "-lsocket -lm -leventfd -lepoll -lsignalfd -ltimerfd -lfsnotify")
 set(CMAKE_CXX_STANDARD_LIBRARIES_INIT "-lsocket -lm -leventfd -lepoll -lsignalfd -ltimerfd -lfsnotify")

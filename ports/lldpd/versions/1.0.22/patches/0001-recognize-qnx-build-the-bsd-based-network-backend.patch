@@ -1,5 +1,5 @@
 From 9c1458ec9d914dafdc00403ceda68aa87b4a3611 Mon Sep 17 00:00:00 2001
-From: Marcin Sochacki <msochacki@qnx.com>
+From: Marcin Sochacki <email withheld>
 Date: Tue, 1 Sep 2026 17:55:15 +0200
 Subject: [PATCH 1/6] recognize QNX, build the BSD-based network backend
 

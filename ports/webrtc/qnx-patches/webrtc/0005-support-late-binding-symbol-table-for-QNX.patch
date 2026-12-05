@@ -1,5 +1,5 @@
 From 33e163c121e5320810183eb3ce95e2a6f353edbb Mon Sep 17 00:00:00 2001
-From: Yongxin Dai <yodai@blackberry.com>
+From: Yongxin Dai <email withheld>
 Date: Fri, 14 Apr 2023 15:39:19 -0400
 Subject: [PATCH] support late binding symbol table for QNX
 

@@ -1,5 +1,5 @@
 From 99845371fd9268b25cddaeeacba869aa71a686bb Mon Sep 17 00:00:00 2001
-From: Jai Moraes <jmoraes@blackberry.com>
+From: Jai Moraes <email withheld>
 Date: Fri, 24 Jan 2025 16:56:32 -0500
 Subject: [PATCH 01/16] updated drivers
 
@@ -2728,7 +2728,7 @@ index c7ac14110baf..a4d15b2947b7 100644
  fi
 
 From 449703e936f9410a85eca44d8299635a285402f3 Mon Sep 17 00:00:00 2001
-From: Jai Moraes <jmoraes@blackberry.com>
+From: Jai Moraes <email withheld>
 Date: Mon, 27 Jan 2025 16:15:20 -0500
 Subject: [PATCH 02/16] Vulkan, Socket working; GLES, Wayland missing.
  Compiles, runs, fails to fully initialize gfx
@@ -2788,7 +2788,7 @@ index 3548f91ee109..9fe8c6162947 100644
  add_define MAKEFILE DATA_DIR "$SHARE_DIR"
 
 From 56730f7d783254ed84a0f519cdf0164e3f8f397b Mon Sep 17 00:00:00 2001
-From: Jai Moraes <jmoraes@blackberry.com>
+From: Jai Moraes <email withheld>
 Date: Thu, 6 Feb 2025 09:25:57 -0500
 Subject: [PATCH 03/16] QNX Vulkan Update
 
@@ -3487,7 +3487,7 @@ index 9fe8c6162947..386b967b2072 100644
  if [ "$HAVE_EGL" = 'yes' ]; then
 
 From d67b0f02774e12431311348671b62f2b3ff5e1a9 Mon Sep 17 00:00:00 2001
-From: Jai Moraes <jmoraes@blackberry.com>
+From: Jai Moraes <email withheld>
 Date: Fri, 7 Feb 2025 16:30:10 -0500
 Subject: [PATCH 04/16] Friday Backup: Initializes, does not write to screen.
  Inpt broken.
@@ -4299,7 +4299,7 @@ index e750cda26730..7210de4aace8 100644
     p_content->flags |= CONTENT_ST_FLAG_PENDING_SUBSYSTEM_INIT;
 
 From 5a6185140e62cbc43dcc25a656e7963f3a990df4 Mon Sep 17 00:00:00 2001
-From: Jai Moraes <jmoraes@blackberry.com>
+From: Jai Moraes <email withheld>
 Date: Tue, 11 Feb 2025 09:41:49 -0500
 Subject: [PATCH 05/16] Working (small window)
 
@@ -5258,7 +5258,7 @@ index 7210de4aace8..c4bfdc518566 100644
     p_content->flags |= CONTENT_ST_FLAG_PENDING_SUBSYSTEM_INIT;
 
 From d9d30e6f90cdf40d2fbf78e2bfd53bf9f28048c4 Mon Sep 17 00:00:00 2001
-From: Jai Moraes <jmoraes@blackberry.com>
+From: Jai Moraes <email withheld>
 Date: Thu, 13 Feb 2025 16:38:04 -0500
 Subject: [PATCH 06/16] WORKING ON QNX
 
@@ -5602,7 +5602,7 @@ index 6c44f6c4d435..b886bdfb0cd5 100644
     if (video.fullscreen)
 
 From 28871a00a7584422aec8c2583a2ccfc678761f4c Mon Sep 17 00:00:00 2001
-From: Jai Moraes <jmoraes@blackberry.com>
+From: Jai Moraes <email withheld>
 Date: Tue, 18 Feb 2025 11:27:44 -0500
 Subject: [PATCH 07/16] Working
 
@@ -5952,7 +5952,7 @@ index fc091ec7a9cc..8e8370b89c87 100644
 \ No newline at end of file
 
 From a41d00b4edd6d0225c95f21236edae50682b0194 Mon Sep 17 00:00:00 2001
-From: Jai Moraes <jmoraes@blackberry.com>
+From: Jai Moraes <email withheld>
 Date: Thu, 20 Feb 2025 17:21:38 -0500
 Subject: [PATCH 08/16] added README updates
 
@@ -5981,7 +5981,7 @@ index 70e9d4455072..c0b643ec4aae 100644
  [![Crowdin](https://badges.crowdin.net/retroarch/localized.svg)](https://crowdin.com/project/retroarch)
 
 From 8cb921f0396445617863a997556a48f351b1ece7 Mon Sep 17 00:00:00 2001
-From: Jai Moraes <jmoraes@blackberry.com>
+From: Jai Moraes <email withheld>
 Date: Wed, 26 Feb 2025 09:34:45 -0500
 Subject: [PATCH 09/16] Fixed issue when host has SDL installed
 
@@ -6008,7 +6008,7 @@ index 386b967b2072..90d7463207fc 100644
  check_val '' JACK -ljack '' jack 0.120.1 '' false
 
 From 0f31bc16f8a51f5bb84f29971eccbf2c34c4dd90 Mon Sep 17 00:00:00 2001
-From: Jai Moraes <jmoraes@blackberry.com>
+From: Jai Moraes <email withheld>
 Date: Mon, 24 Mar 2025 17:33:54 -0400
 Subject: [PATCH 10/16] Controller Support
 
@@ -6247,7 +6247,7 @@ index 485bcec96846..149fa06e46d3 100644
          | (1 << RETRO_DEVICE_POINTER)
 
 From 35a1c48f6c35a2ebf3ceb79b20d5dc30d1003f0e Mon Sep 17 00:00:00 2001
-From: Jai Moraes <jmoraes@blackberry.com>
+From: Jai Moraes <email withheld>
 Date: Thu, 10 Apr 2025 10:09:09 -0400
 Subject: [PATCH 11/16] joypad button input
 
@@ -6419,7 +6419,7 @@ index 9b80dc2c7372..417a0d18bc9e 100644
        return 0;
 
 From be5e96b51c7512374ae1cb95b246bc450bc943da Mon Sep 17 00:00:00 2001
-From: Jai Moraes <jmoraes@blackberry.com>
+From: Jai Moraes <email withheld>
 Date: Thu, 10 Apr 2025 13:03:43 -0400
 Subject: [PATCH 12/16] Push for full stack fresh installation test
 
@@ -6517,7 +6517,7 @@ index 417a0d18bc9e..588e43e7f438 100644
        return 0;
 
 From 5fda031fd6a22e67ecf33c2e225d23ee2526806e Mon Sep 17 00:00:00 2001
-From: Ethan Leir <eleir@blackberry.com>
+From: Ethan Leir <email withheld>
 Date: Tue, 7 Oct 2025 14:02:02 -0400
 Subject: [PATCH 13/16] Code cleanup.
 
@@ -8256,7 +8256,7 @@ index 322cd6bbab2e..d9b063d0e057 100644
 +};
 
 From cf5ee4560a394aae793cc14fedecfe01560fca76 Mon Sep 17 00:00:00 2001
-From: Ethan Leir <eleir@blackberry.com>
+From: Ethan Leir <email withheld>
 Date: Tue, 4 Nov 2025 15:11:07 -0500
 Subject: [PATCH 14/16] Remove debug code.
 
@@ -8581,7 +8581,7 @@ index b886bdfb0cd5..6c44f6c4d435 100644
     if (video.fullscreen)
 
 From d435484fb51ba32256663754b23375e1e2c5d665 Mon Sep 17 00:00:00 2001
-From: Ethan Leir <eleir@blackberry.com>
+From: Ethan Leir <email withheld>
 Date: Tue, 4 Nov 2025 16:44:28 -0500
 Subject: [PATCH 15/16] Code cleanup.
 
@@ -14098,7 +14098,7 @@ index 8e8370b89c87..b4c7be8c8c1d 100644
 +static uint64_t qnx_input_get_capabilities(void *data);
 
 From 3373c119acae0c54a6cce8516d2acac47e16d989 Mon Sep 17 00:00:00 2001
-From: Ethan Leir <eleir@blackberry.com>
+From: Ethan Leir <email withheld>
 Date: Tue, 11 Nov 2025 14:07:25 -0500
 Subject: [PATCH 16/16] Fix RetroArch build.
 

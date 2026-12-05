@@ -1,5 +1,5 @@
 From 686d44cef719143a61c7507ae47c29dcedb17c2d Mon Sep 17 00:00:00 2001
-From: Marcin Sochacki <msochacki@qnx.com>
+From: Marcin Sochacki <email withheld>
 Date: Tue, 1 Sep 2026 17:59:21 +0200
 Subject: [PATCH 4/6] open the route socket before the privsep chroot
 

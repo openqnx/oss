@@ -1,0 +1,23 @@
+Keep stderr unbuffered after freopen() for --logfile: QNX's freopen() makes it fully buffered, so log lines reached the file only at exit.
+
+With --logfile, usbmuxd reopens stderr on the log file with freopen() and
+writes every log line to stderr. glibc keeps stderr unbuffered across
+freopen(); QNX's freopen() gives the stream a full buffer, so nothing reached
+the log file while the daemon ran (not "Initialization complete", not a
+fatal error) until it exited. stderr is set unbuffered again after freopen(),
+which is what the logging expects.
+
+Upstream-Status: QNX-specific
+
+--- a/src/main.c
++++ b/src/main.c
+@@ -514,6 +514,9 @@
+ 			if (!freopen(optarg, "a", stderr)) {
+ 				usbmuxd_log(LL_FATAL, "ERROR: fdreopen: %s", strerror(errno));
+ 			} else {
++				/* stderr stays unbuffered: QNX's freopen() makes it fully
++				 * buffered, and the log would only appear at exit. */
++				setvbuf(stderr, NULL, _IONBF, 0);
+ 				use_logfile = 1;
+ 			}
+ 			break;

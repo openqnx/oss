@@ -46,6 +46,10 @@ VERSION=25.0.2+10
 TARBALL=https://github.com/openjdk/jdk25u/archive/refs/tags/jdk-25.0.2+10.tar.gz
 SHA256=9b3164cedf78d7a76a59499d7a6833145c7e0269ec7b664bfe5ee03ced2f449e
 DEPS="zlib libjpeg-turbo giflib libpng lcms2 freetype fontconfig cups java-common java-cacerts"
+# The trust store (lib/security/cacerts links to java-cacerts' keystore) and
+# the java links in bin (java-common) are files, not libraries: no DT_NEEDED
+# names them, so the package states them.
+RUNTIME_DEPS="java-common java-cacerts"
 BUILDSYS=custom
 JH=$PREFIX/lib/jvm/java-25-openjdk
 do_configure() {

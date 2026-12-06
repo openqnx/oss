@@ -6,7 +6,7 @@
 |---|---|
 | Upstream | https://github.com/ArtifexSoftware/mupdf.git (tag `1.28.7`) |
 | Build system | custom (see recipe) |
-| QNX patches | 2 |
+| QNX patches | 3 |
 | Build dependencies | none |
 | Run-time dependencies | none (QNX SDP only) |
 | Targets | QNX SDP 8.0 — `aarch64le`, `x86_64` |
@@ -76,11 +76,12 @@ git clone --depth 1 -b 1.28.7 --recurse-submodules --shallow-submodules \
 
 ### 3. Apply the QNX patches
 
-2 patch(es), each a separate file in [`patches/`](patches/), applied in order:
+3 patch(es), each a separate file in [`patches/`](patches/), applied in order:
 
 ```bash
 patch -p1 -d src/mupdf < ports/mupdf/patches/0001-pipe-overridable.patch
 patch -p1 -d src/mupdf < ports/mupdf/patches/0002-qnx-random-seed.patch
+patch -p1 -d src/mupdf < ports/mupdf/patches/0003-qnx-setjmp-single-eval.patch
 ```
 
 **[`0001-pipe-overridable.patch`](patches/0001-pipe-overridable.patch)** — Make -pipe overridable (PIPE=). QNX qcc passes -pipe on to cc1, which refuses it, so the recipe builds with PIPE= (no -pipe).
@@ -90,6 +91,24 @@ Touches: `Makerules` · Upstream status: QNX-specific
 **[`0002-qnx-random-seed.patch`](patches/0002-qnx-random-seed.patch)** — QNX has neither getentropy() nor getrandom(), so the random seed is read from /dev/urandom (falling back to mupdf's own time-based seed if that fails).
 
 Touches: `source/fitz/random.c` · Upstream status: QNX-specific
+
+**[`0003-qnx-setjmp-single-eval.patch`](patches/0003-qnx-setjmp-single-eval.patch)** — Use _setjmp/_longjmp on QNX: its sigsetjmp/setjmp macros evaluate the buffer argument twice, so fz_try and mujs' js_try pushed two levels per try.
+
+> QNX's <setjmp.h> defines sigsetjmp(env, msk) as
+> "(__sigjmp_prolog((env), (msk)), _setjmp(env))" and setjmp(env) as
+> sigsetjmp(env, 1): the buffer argument is evaluated twice. mupdf's fz_try
+> passes *fz_push_try(ctx), so every fz_try pushed two levels of the exception
+> stack and popped one; after about 128 try blocks every command that renders
+> (mutool draw) stopped with "exception stack overflow!" and crashed. mujs'
+> js_try(J) passes js_savetry(J) the same way, so mutool run aborted. The
+> out-of-line sigsetjmp() in libc is no way out: it is a C function that calls
+> _setjmp and returns, so the saved frame is gone when longjmp comes back.
+>
+> On QNX fz_setjmp/fz_longjmp, js_try/js_trypc and js_throw's longjmp use the
+> POSIX _setjmp/_longjmp pair, which takes the buffer once and saves no signal
+> mask -- what mupdf asks for with sigsetjmp(BUF, 0) on other Unix systems.
+
+Touches: `include/mupdf/fitz/system.h`, `thirdparty/mujs/jsi.h`, `thirdparty/mujs/jsrun.c`, `thirdparty/mujs/mujs.h` · Upstream status: QNX-specific
 
 ### 4. Configure, build and install into the staging tree
 
@@ -181,7 +200,16 @@ PASS mupdf
 3. **On the target**: [`test_mupdf`](../../tests/src/) -- a program linked against mupdf the way an application would be -- run on QNX 8.0, each check printing `ok`/`FAIL`:
 
 
-Not run on a target yet: `scripts/verify-on-target -t "<target>" <target> mupdf`.
+Results recorded in [`tests/results/`](../../tests/results/) (`scripts/record-results`, `scripts/verify-on-target`):
+
+| Arch | Target | Installed from | Version | Result | Date | Log |
+|---|---|---|---|---|---|---|
+| aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | mupdf 1.28.7-r0 | ❌ FAIL | 2026-12-07 | [log](../../tests/logs/8.0.6/aarch64le/mupdf-1.28.7-r0.log) |
+| aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | mupdf 1.28.7-r1 | ✅ PASS | 2026-12-07 | [log](../../tests/logs/8.0.6/aarch64le/mupdf-1.28.7-r1.log) |
+| x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | mupdf 1.28.7-r0 | ❌ FAIL | 2026-12-07 | [log](../../tests/logs/8.0.6/x86_64/mupdf-1.28.7-r0.log) |
+| x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | mupdf 1.28.7-r1 | ✅ PASS | 2026-12-07 | [log](../../tests/logs/8.0.6/x86_64/mupdf-1.28.7-r1.log) |
+
+The targets are stock QNX SDP 8.0 QEMU images; [docs/qemu-test-vms.md](../../docs/qemu-test-vms.md) shows how to build the same ones and run the same commands yourself.
 
 ## Versions
 

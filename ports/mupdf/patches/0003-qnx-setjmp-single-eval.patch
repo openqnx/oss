@@ -1,0 +1,87 @@
+Use _setjmp/_longjmp on QNX: its sigsetjmp/setjmp macros evaluate the buffer argument twice, so fz_try and mujs' js_try pushed two levels per try.
+
+QNX's <setjmp.h> defines sigsetjmp(env, msk) as
+"(__sigjmp_prolog((env), (msk)), _setjmp(env))" and setjmp(env) as
+sigsetjmp(env, 1): the buffer argument is evaluated twice. mupdf's fz_try
+passes *fz_push_try(ctx), so every fz_try pushed two levels of the exception
+stack and popped one; after about 128 try blocks every command that renders
+(mutool draw) stopped with "exception stack overflow!" and crashed. mujs'
+js_try(J) passes js_savetry(J) the same way, so mutool run aborted. The
+out-of-line sigsetjmp() in libc is no way out: it is a C function that calls
+_setjmp and returns, so the saved frame is gone when longjmp comes back.
+
+On QNX fz_setjmp/fz_longjmp, js_try/js_trypc and js_throw's longjmp use the
+POSIX _setjmp/_longjmp pair, which takes the buffer once and saves no signal
+mask -- what mupdf asks for with sigsetjmp(BUF, 0) on other Unix systems.
+
+Upstream-Status: QNX-specific
+
+--- a/include/mupdf/fitz/system.h
++++ b/include/mupdf/fitz/system.h
+@@ -150,7 +150,16 @@
+ 	variants. This makes a large speed difference on MacOSX (and
+ 	probably other platforms too.
+ */
+-#if HAVE_SIGSETJMP
++#if defined(__QNX__)
++/* QNX's sigsetjmp() and setjmp() are macros that evaluate their buffer
++ * argument twice, which calls fz_push_try() twice in fz_try (and its
++ * out-of-line sigsetjmp() returns before the jump target is used). The
++ * POSIX _setjmp/_longjmp pair saves no signal mask -- what mupdf wants --
++ * and takes the buffer once. */
++#define fz_setjmp(BUF) _setjmp(BUF)
++#define fz_longjmp(BUF,VAL) _longjmp(BUF,VAL)
++typedef jmp_buf fz_jmp_buf;
++#elif HAVE_SIGSETJMP
+ #define fz_setjmp(BUF) sigsetjmp(BUF, 0)
+ #define fz_longjmp(BUF,VAL) siglongjmp(BUF, VAL)
+ typedef sigjmp_buf fz_jmp_buf;
+--- a/thirdparty/mujs/jsi.h
++++ b/thirdparty/mujs/jsi.h
+@@ -184,8 +184,13 @@
+ 
+ void *js_savetrypc(js_State *J, js_Instruction *pc);
+ 
++#if defined(__QNX__)
++#define js_trypc(J, PC) \
++	_setjmp(js_savetrypc(J, PC))
++#else
+ #define js_trypc(J, PC) \
+ 	setjmp(js_savetrypc(J, PC))
++#endif
+ 
+ /* String buffer */
+ 
+--- a/thirdparty/mujs/jsrun.c
++++ b/thirdparty/mujs/jsrun.c
+@@ -1475,7 +1475,11 @@
+ 		J->bot = J->trybuf[J->trytop].bot;
+ 		J->strict = J->trybuf[J->trytop].strict;
+ 		js_pushvalue(J, v);
++#if defined(__QNX__)
++		_longjmp(J->trybuf[J->trytop].buf, 1);
++#else
+ 		longjmp(J->trybuf[J->trytop].buf, 1);
++#endif
+ 	}
+ 	if (J->panic)
+ 		J->panic(J);
+--- a/thirdparty/mujs/mujs.h
++++ b/thirdparty/mujs/mujs.h
+@@ -69,8 +69,16 @@
+ 
+ void *js_savetry(js_State *J); /* returns a jmp_buf */
+ 
++#if defined(__QNX__)
++/* QNX's setjmp() is a macro that evaluates its argument twice: js_savetry()
++ * would push two try levels. _setjmp() takes it once (paired with _longjmp()
++ * in js_throw). */
++#define js_try(J) \
++	_setjmp(js_savetry(J))
++#else
+ #define js_try(J) \
+ 	setjmp(js_savetry(J))
++#endif
+ 
+ void js_endtry(js_State *J);
+ 

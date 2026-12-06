@@ -1,0 +1,17 @@
+Start the clazy wrapper with #!/bin/sh: QNX has no /usr/bin/env, so the installed wrapper could not be run.
+
+The clazy wrapper starts with "#!/usr/bin/env sh". QNX images keep env in
+/system/bin (or /proc/boot) and have no /usr/bin/env, so running the
+installed clazy failed with "No such file or directory" before the script
+began. The wrapper is POSIX sh: #!/bin/sh, which every QNX image has.
+
+Upstream-Status: QNX-specific
+
+--- a/clazy.cmake
++++ b/clazy.cmake
+@@ -1,4 +1,4 @@
+-#!/usr/bin/env sh
++#!/bin/sh
+ 
+ libdir=$(cd "$(dirname "${0}")/@BIN_RELATIVE_LIBDIR@" && pwd -P)
+ sharedir=$(cd "$(dirname "${0}")/@BIN_RELATIVE_SHAREDIR@" && pwd -P)

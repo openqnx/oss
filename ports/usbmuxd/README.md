@@ -6,7 +6,7 @@
 |---|---|
 | Upstream | https://github.com/libimobiledevice/usbmuxd.git (tag `1.1.1`) |
 | Build system | GNU Autotools |
-| QNX patches | 1 |
+| QNX patches | 3 |
 | Build dependencies | [`libusb`](../libusb/) [`libplist`](../libplist/) [`libimobiledevice-glue`](../libimobiledevice-glue/) [`libimobiledevice`](../libimobiledevice/) |
 | Run-time dependencies | [`libimobiledevice`](../libimobiledevice/) [`libplist`](../libplist/) [`libusb`](../libusb/) |
 | Targets | QNX SDP 8.0 — `aarch64le`, `x86_64` |
@@ -85,15 +85,40 @@ git clone --depth 1 -b 1.1.1 --recurse-submodules --shallow-submodules \
 
 ### 3. Apply the QNX patches
 
-1 patch(es), each a separate file in [`patches/`](patches/), applied in order:
+3 patch(es), each a separate file in [`patches/`](patches/), applied in order:
 
 ```bash
 patch -p1 -d src/usbmuxd < ports/usbmuxd/patches/0001-libplist-format-names.patch
+patch -p1 -d src/usbmuxd < ports/usbmuxd/patches/0002-qnx-config-dir-parents.patch
+patch -p1 -d src/usbmuxd < ports/usbmuxd/patches/0003-qnx-logfile-unbuffered.patch
 ```
 
 **[`0001-libplist-format-names.patch`](patches/0001-libplist-format-names.patch)** — libplist 2.3 and later declare plist_format_t with PLIST_FORMAT_XML and PLIST_FORMAT_BINARY, which usbmuxd 1.1.1 (2020) declares itself; rename usbmuxd's own enumeration (upstream did the same after 1.1.1).
 
 Touches: `src/conf.c`, `src/utils.c`, `src/utils.h` · Upstream status: QNX-specific
+
+**[`0002-qnx-config-dir-parents.patch`](patches/0002-qnx-config-dir-parents.patch)** — Create the configuration directory with its parents: a QNX image has no /var/lib, so mkdir("/var/lib/lockdown") failed and the daemon stopped.
+
+> usbmuxd creates its configuration directory (/var/lib/lockdown, where
+> libimobiledevice keeps pairing records) with a single mkdir(), and stops
+> with "Failed to create required directory" when that fails. Linux systems
+> always have /var/lib; a QNX image has none (/var is /data/var there), so the
+> daemon never started. The directory is now made with its missing parents,
+> as mkdir -p does. (conf.c's own mkdir_with_parents() is not used: it makes
+> the parents but then returns without making the directory itself.)
+
+Touches: `src/main.c` · Upstream status: QNX-specific
+
+**[`0003-qnx-logfile-unbuffered.patch`](patches/0003-qnx-logfile-unbuffered.patch)** — Keep stderr unbuffered after freopen() for --logfile: QNX's freopen() makes it fully buffered, so log lines reached the file only at exit.
+
+> With --logfile, usbmuxd reopens stderr on the log file with freopen() and
+> writes every log line to stderr. glibc keeps stderr unbuffered across
+> freopen(); QNX's freopen() gives the stream a full buffer, so nothing reached
+> the log file while the daemon ran (not "Initialization complete", not a
+> fatal error) until it exited. stderr is set unbuffered again after freopen(),
+> which is what the logging expects.
+
+Touches: `src/main.c` · Upstream status: QNX-specific
 
 ### 4. Configure, build and install into the staging tree
 
@@ -191,7 +216,16 @@ PASS usbmuxd
 3. **On the target**: [`test_usbmuxd`](../../tests/src/) -- a program linked against usbmuxd the way an application would be -- run on QNX 8.0, each check printing `ok`/`FAIL`:
 
 
-Not run on a target yet: `scripts/verify-on-target -t "<target>" <target> usbmuxd`.
+Results recorded in [`tests/results/`](../../tests/results/) (`scripts/record-results`, `scripts/verify-on-target`):
+
+| Arch | Target | Installed from | Version | Result | Date | Log |
+|---|---|---|---|---|---|---|
+| aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | usbmuxd 1.1.1-r0 | ❌ FAIL | 2026-12-07 | [log](../../tests/logs/8.0.6/aarch64le/usbmuxd-1.1.1-r0.log) |
+| aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | usbmuxd 1.1.1-r1 | ✅ PASS | 2026-12-07 | [log](../../tests/logs/8.0.6/aarch64le/usbmuxd-1.1.1-r1.log) |
+| x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | usbmuxd 1.1.1-r0 | ❌ FAIL | 2026-12-07 | [log](../../tests/logs/8.0.6/x86_64/usbmuxd-1.1.1-r0.log) |
+| x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | usbmuxd 1.1.1-r1 | ✅ PASS | 2026-12-07 | [log](../../tests/logs/8.0.6/x86_64/usbmuxd-1.1.1-r1.log) |
+
+The targets are stock QNX SDP 8.0 QEMU images; [docs/qemu-test-vms.md](../../docs/qemu-test-vms.md) shows how to build the same ones and run the same commands yourself.
 
 ## Versions
 

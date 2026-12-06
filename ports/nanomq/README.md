@@ -6,7 +6,7 @@
 |---|---|
 | Upstream | https://github.com/nanomq/nanomq.git (tag `0.25.7`) |
 | Build system | CMake |
-| QNX patches | 1 |
+| QNX patches | 2 |
 | Build dependencies | none |
 | Run-time dependencies | none (QNX SDP only) |
 | Targets | QNX SDP 8.0 — `aarch64le`, `x86_64` |
@@ -73,15 +73,26 @@ git clone --depth 1 -b 0.25.7 --recurse-submodules --shallow-submodules \
 
 ### 3. Apply the QNX patches
 
-1 patch(es), each a separate file in [`patches/`](patches/), applied in order:
+2 patch(es), each a separate file in [`patches/`](patches/), applied in order:
 
 ```bash
 patch -p1 -d src/nanomq < ports/nanomq/patches/0001-qnx-no-ptrace-header.patch
+patch -p1 -d src/nanomq < ports/nanomq/patches/0002-qnx-printf-null-conf-path.patch
 ```
 
 **[`0001-qnx-no-ptrace-header.patch`](patches/0001-qnx-no-ptrace-header.patch)** — QNX has no <sys/ptrace.h> (it debugs through procfs); the header is only used by check_trace(), which is compiled out unless DEBUG_TRACE is set, as on Zephyr.
 
 Touches: `nanomq/nanomq.c` · Upstream status: QNX-specific
+
+**[`0002-qnx-printf-null-conf-path.patch`](patches/0002-qnx-printf-null-conf-path.patch)** — Do not pass a NULL configuration path to printf %s: glibc prints (null), QNX's printf crashes, so nanomq start died with SIGSEGV.
+
+> read_env_conf() always prints the configuration path it took from the
+> environment, also when NANOMQ_CONF_PATH is not set and the path is NULL.
+> glibc prints "(null)" for a NULL %s argument; QNX's printf dereferences it,
+> so "nanomq start" crashed (SIGSEGV in strlen) before the broker started.
+> A NULL path is printed as "(null)", as on Linux.
+
+Touches: `nng/src/supplemental/nanolib/env.c` · Upstream status: QNX-specific
 
 ### 4. Configure, build and install into the staging tree
 
@@ -174,7 +185,16 @@ PASS nanomq
 3. **On the target**: [`test_nanomq`](../../tests/src/) -- a program linked against nanomq the way an application would be -- run on QNX 8.0, each check printing `ok`/`FAIL`:
 
 
-Not run on a target yet: `scripts/verify-on-target -t "<target>" <target> nanomq`.
+Results recorded in [`tests/results/`](../../tests/results/) (`scripts/record-results`, `scripts/verify-on-target`):
+
+| Arch | Target | Installed from | Version | Result | Date | Log |
+|---|---|---|---|---|---|---|
+| aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | nanomq 0.25.7-r0 | ❌ FAIL | 2026-12-07 | [log](../../tests/logs/8.0.6/aarch64le/nanomq-0.25.7-r0.log) |
+| aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | nanomq 0.25.7-r1 | ✅ PASS | 2026-12-07 | [log](../../tests/logs/8.0.6/aarch64le/nanomq-0.25.7-r1.log) |
+| x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | nanomq 0.25.7-r0 | ❌ FAIL | 2026-12-07 | [log](../../tests/logs/8.0.6/x86_64/nanomq-0.25.7-r0.log) |
+| x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | nanomq 0.25.7-r1 | ✅ PASS | 2026-12-07 | [log](../../tests/logs/8.0.6/x86_64/nanomq-0.25.7-r1.log) |
+
+The targets are stock QNX SDP 8.0 QEMU images; [docs/qemu-test-vms.md](../../docs/qemu-test-vms.md) shows how to build the same ones and run the same commands yourself.
 
 ## Versions
 

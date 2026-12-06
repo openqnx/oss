@@ -1,6 +1,6 @@
 # Component index
 
-1076 components. **1075** build for both `aarch64le` and `x86_64` from upstream source, carrying 707 QNX patches between them.
+1076 components. **1075** build for both `aarch64le` and `x86_64` from upstream source, carrying 712 QNX patches between them.
 
 | Class | | Components |
 |---|---|---|
@@ -95,7 +95,7 @@ Click a component for its source URL, its patches, the exact build commands and 
 | [civetweb](ports/civetweb/README.md) | Embeddable C/C++ web server with optional Lua and WebSocket support | 1.16 | cmake | github.com | 1 | 🔴 dependent | 1 | ✅ | ✅ |
 | [cjson](ports/cjson/README.md) | Lightweight JSON parser in ANSI C | 1.7.19 | cmake | github.com | 1 | 🟢 standalone | — | ✅ | ✅ |
 | [clapack](ports/clapack/README.md) | LAPACK linear algebra routines translated to C with f2c | 3.2.1 | cmake | github.com | 1 | 🟢 standalone | — | ✅ | ✅ |
-| [clazy](ports/clazy/README.md) | Static analyzer for Qt/C++ code: a clang plugin and clazy-standalone | 1.17.1 | custom | invent.kde.org | 1 | 🔴 dependent | 1 | ✅ | ✅ |
+| [clazy](ports/clazy/README.md) | Static analyzer for Qt/C++ code: a clang plugin and clazy-standalone | 1.17.1 | custom | invent.kde.org | 2 | 🔴 dependent | 1 | ✅ | ✅ |
 | [cli11](ports/cli11/README.md) | Header-only command line parser for C++11 and later | 2.7.2 | cmake | github.com | — | 🟢 standalone | — | ✅ | ✅ |
 | [clinfo](ports/clinfo/README.md) | Prints all properties of the available OpenCL platforms and devices (text, raw or JSON) | 3.1.26.09.26 | custom | github.com | — | 🔴 dependent | 1 | ✅ | ✅ |
 | [cmake](ports/cmake/README.md) | Cross-platform build system generator | 4.5.1 | cmake | gitlab.kitware.com | — | 🔴 dependent | 5 | ✅ | ✅ |
@@ -523,12 +523,12 @@ Click a component for its source URL, its patches, the exact build commands and 
 | [mpg123](ports/mpg123/README.md) | MPEG audio (MP3) decoder library and signal synthesis library | 1.33.7 | autotools | www.mpg123.de | — | 🟢 standalone | — | ✅ | ✅ |
 | [msgpack-c](ports/msgpack-c/README.md) | MessagePack binary object serialization library for C | 6.1.0 | cmake | github.com | — | 🟢 standalone | — | ✅ | ✅ |
 | [mujoco](ports/mujoco/README.md) | MuJoCo physics engine for multi-joint dynamics with contact | 3.10.0 | cmake | github.com | 2 | 🟢 standalone | — | ✅ | ✅ |
-| [mupdf](ports/mupdf/README.md) | — | 1.28.7 | custom | github.com | 2 | 🟢 standalone | — | ✅ | ✅ |
+| [mupdf](ports/mupdf/README.md) | — | 1.28.7 | custom | github.com | 3 | 🟢 standalone | — | ✅ | ✅ |
 | [muslflt](ports/muslflt/README.md) | musl's libm and float conversion routines as a separate library | 1.0-git-20240802 | custom | github.com | 1 | 🟢 standalone | — | ✅ | ✅ |
 | [mythes](ports/mythes/README.md) | MyThes thesaurus library (OpenOffice/LibreOffice thesaurus format) | 1.2.4 | autotools | downloads.sourceforge.net | — | 🟡 build-deps only | — | ✅ | ✅ |
 | [nano](ports/nano/README.md) | GNU nano, a small and simple terminal text editor | 8.7.1 | autotools | www.nano-editor.org | — | 🔴 dependent | 3 | ✅ | ✅ |
 | [nanoflann](ports/nanoflann/README.md) | Header-only C++ KD-tree library for nearest-neighbour search | 2.0.2 | cmake | github.com | — | 🟢 standalone | — | ✅ | ✅ |
-| [nanomq](ports/nanomq/README.md) | — | 0.25.7 | cmake | github.com | 1 | 🟢 standalone | — | ✅ | ✅ |
+| [nanomq](ports/nanomq/README.md) | — | 0.25.7 | cmake | github.com | 2 | 🟢 standalone | — | ✅ | ✅ |
 | [nanomsg](ports/nanomsg/README.md) | Socket library that provides several common communication patterns | 1.3.0 | cmake | github.com | — | 🟢 standalone | — | ✅ | ✅ |
 | [nanosvg](ports/nanosvg/README.md) | Header-only SVG parser and rasterizer | 0-git-20260709 | cmake | github.com | — | 🟢 standalone | — | ✅ | ✅ |
 | [nasm](ports/nasm/README.md) | Netwide Assembler: x86 and x86-64 assembler and disassembler (ndisasm) | 2.16.03 | custom | www.nasm.us | — | 🟢 standalone | — | ✅ | ✅ |
@@ -1010,7 +1010,7 @@ Click a component for its source URL, its patches, the exact build commands and 
 | [urdfdom](ports/urdfdom/README.md) | Unified Robot Description Format (URDF) parser | 4.0.3 | cmake | github.com | — | 🔴 dependent | 2 | ✅ | ✅ |
 | [urdfdom_headers](ports/urdfdom_headers/README.md) | Header-only C++ data structures for the Unified Robot Description Format | 1.1.2 | cmake | github.com | — | 🟢 standalone | — | ✅ | ✅ |
 | [uriparser](ports/uriparser/README.md) | Strictly RFC 3986 compliant URI parsing and handling library | 1.0.3 | cmake | github.com | — | 🟢 standalone | — | ✅ | ✅ |
-| [usbmuxd](ports/usbmuxd/README.md) | — | 1.1.1 | autotools | github.com | 1 | 🔴 dependent | 3 | ✅ | ✅ |
+| [usbmuxd](ports/usbmuxd/README.md) | — | 1.1.1 | autotools | github.com | 3 | 🔴 dependent | 3 | ✅ | ✅ |
 | [utf8proc](ports/utf8proc/README.md) | C library for Unicode normalization, case-folding and UTF-8 processing | 2.12.0 | cmake | github.com | — | 🟢 standalone | — | ✅ | ✅ |
 | [util-macros](ports/util-macros/README.md) | X.Org autoconf macros (xorg-macros.m4) | 1.20.2 | autotools | www.x.org | — | 🟢 standalone | — | ✅ | ✅ |
 | [uvgrtp](ports/uvgrtp/README.md) | Open-source RTP library written in C++ (Ultra Video Group) | 4.0.2 | cmake | github.com | 1 | 🟢 standalone | — | ✅ | ✅ |

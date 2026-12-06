@@ -8,7 +8,7 @@
 |---|---|
 | Upstream | https://invent.kde.org/sdk/clazy.git (tag `v1.17.1`) |
 | Build system | custom (see recipe) |
-| QNX patches | 1 |
+| QNX patches | 2 |
 | Build dependencies | [`llvm`](../llvm/) |
 | Run-time dependencies | [`llvm`](../llvm/) |
 | Targets | QNX SDP 8.0 — `aarch64le`, `x86_64` |
@@ -87,10 +87,11 @@ git clone --depth 1 -b v1.17.1 --recurse-submodules --shallow-submodules \
 
 ### 3. Apply the QNX patches
 
-1 patch(es), each a separate file in [`patches/`](patches/), applied in order:
+2 patch(es), each a separate file in [`patches/`](patches/), applied in order:
 
 ```bash
 patch -p1 -d src/clazy < ports/clazy/patches/0001-wrapper-no-readlink.patch
+patch -p1 -d src/clazy < ports/clazy/patches/0002-wrapper-bin-sh.patch
 ```
 
 **[`0001-wrapper-no-readlink.patch`](patches/0001-wrapper-no-readlink.patch)** — Resolve the wrapper's lib and share directories with cd and pwd -P, not the build machine's readlink -f.
@@ -101,6 +102,15 @@ patch -p1 -d src/clazy < ports/clazy/patches/0001-wrapper-no-readlink.patch
 > have a readlink there, or one with GNU's -f, and then the wrapper finds no
 > ClazyPlugin.so. "cd <dir> && pwd -P" gives the same physical path with
 > POSIX sh alone, on every system.
+
+Touches: `clazy.cmake` · Upstream status: QNX-specific
+
+**[`0002-wrapper-bin-sh.patch`](patches/0002-wrapper-bin-sh.patch)** — Start the clazy wrapper with #!/bin/sh: QNX has no /usr/bin/env, so the installed wrapper could not be run.
+
+> The clazy wrapper starts with "#!/usr/bin/env sh". QNX images keep env in
+> /system/bin (or /proc/boot) and have no /usr/bin/env, so running the
+> installed clazy failed with "No such file or directory" before the script
+> began. The wrapper is POSIX sh: #!/bin/sh, which every QNX image has.
 
 Touches: `clazy.cmake` · Upstream status: QNX-specific
 
@@ -225,7 +235,16 @@ PASS clazy
 3. **On the target**: [`test_clazy`](../../tests/src/) -- a program linked against clazy the way an application would be -- run on QNX 8.0, each check printing `ok`/`FAIL`:
 
 
-Not run on a target yet: `scripts/verify-on-target -t "<target>" <target> clazy`.
+Results recorded in [`tests/results/`](../../tests/results/) (`scripts/record-results`, `scripts/verify-on-target`):
+
+| Arch | Target | Installed from | Version | Result | Date | Log |
+|---|---|---|---|---|---|---|
+| aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | clazy 1.17.1-r0 | ❌ FAIL | 2026-12-07 | [log](../../tests/logs/8.0.6/aarch64le/clazy-1.17.1-r0.log) |
+| aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | clazy 1.17.1-r1 | ✅ PASS | 2026-12-07 | [log](../../tests/logs/8.0.6/aarch64le/clazy-1.17.1-r1.log) |
+| x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | clazy 1.17.1-r0 | ❌ FAIL | 2026-12-07 | [log](../../tests/logs/8.0.6/x86_64/clazy-1.17.1-r0.log) |
+| x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | clazy 1.17.1-r1 | ✅ PASS | 2026-12-07 | [log](../../tests/logs/8.0.6/x86_64/clazy-1.17.1-r1.log) |
+
+The targets are stock QNX SDP 8.0 QEMU images; [docs/qemu-test-vms.md](../../docs/qemu-test-vms.md) shows how to build the same ones and run the same commands yourself.
 
 ## Versions
 

@@ -5,7 +5,8 @@
 # options QNX's own sort and find lack (sort -V, find -L):
 #   - lib/jvm/forced-jvm, made by the user, wins; otherwise the newest
 #     lib/jvm/java-<N>-* that has bin/java (by its number N);
-#   - links in bin that point into ../lib/jvm/ and no longer resolve are removed;
+#   - links in bin that point into ../lib/jvm/ and no longer resolve are removed
+#     (except bin/java, the package's own link);
 #   - every program in default-jvm/bin gets a link in bin.
 # Links are replaced with rm and ln -s, not ln -sfn: -n is not POSIX and
 # without it ln -sf puts the new link inside the directory the old one names.
@@ -40,7 +41,10 @@ if [ -d "$J" ]; then
 fi
 
 # Dangling links into ../lib/jvm/: a Java that was removed or replaced.
+# Not bin/java: java-common's own file, which dangles until a Java is
+# installed (removing it would take a file away from its package).
 for l in "$P"/bin/* "$P"/bin/.[!.]*; do
+  [ "$l" = "$P/bin/java" ] && continue
   [ -L "$l" ] && [ ! -e "$l" ] || continue
   case "$(target "$l")" in ../lib/jvm/*) rm -f "$l" ;; esac
 done

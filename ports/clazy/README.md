@@ -1,0 +1,306 @@
+# clazy 1.17.1
+
+> Static analyzer for Qt/C++ code: a clang plugin and clazy-standalone
+
+**🔴 Dependent** — Needs other components **to build and at run time**. `oss-get` installs the run-time ones with it.
+
+| | |
+|---|---|
+| Upstream | https://invent.kde.org/sdk/clazy.git (tag `v1.17.1`) |
+| Build system | custom (see recipe) |
+| QNX patches | 2 |
+| Build dependencies | [`llvm`](../llvm/) |
+| Run-time dependencies | [`llvm`](../llvm/) |
+| Targets | QNX SDP 8.0 — `aarch64le`, `x86_64` |
+| On-target test | [`test_clazy`](../../tests/src/) |
+
+## Install and remove on a target
+
+No build needed: prebuilt packages for `x86_64` and `aarch64`, installed under `/data/oss` (with `/usr/local` linked to `/data/oss/usr/local`; [INSTALL.md](../../INSTALL.md) step 1 prepares a target). Packages: `clazy` (programs, shared libraries, run-time data) and `clazy-dev` (headers, pkg-config/CMake files, static libraries; needs `clazy`).
+
+Each package's page gives the exact file, URL, SHA-256 and dependencies per architecture: [`clazy`](https://openqnx.github.io/oss/package/x86_64/clazy.html) ([aarch64](https://openqnx.github.io/oss/package/aarch64/clazy.html)) · [`clazy-dev`](https://openqnx.github.io/oss/package/x86_64/clazy-dev.html) ([aarch64](https://openqnx.github.io/oss/package/aarch64/clazy-dev.html)).
+
+| Method | Install | Remove |
+|---|---|---|
+| **A.** [apk](../../INSTALL.md#2a-install-with-apk) | `apk add clazy` (dependencies come along); one version: `apk add clazy=<version>` | `apk del clazy` (also removes dependencies nothing else needs) |
+| **B-1.** [oss-get](../../target/oss-get) | `oss-get update && oss-get install clazy` (dependencies first) | `oss-get remove clazy` (its files only: the dependencies stay) |
+| **B-2.** by hand | download, check, save the file list, unpack (below) | delete the listed files (below) |
+
+`clazy-dev` the same way, by its own name (`apk add clazy-dev`, `oss-get install clazy-dev`, by hand with its own file and list `clazy-dev.list`); remove it before `clazy`, which it needs.
+
+```sh
+# on the QNX target, as root
+apk add clazy clazy-dev
+apk add qnx-test-clazy && /usr/local/bin/qnx-port-tests/test_clazy    # its on-target test, from tests-8.0.6-<arch>
+apk del clazy clazy-dev qnx-test-clazy
+```
+
+By hand (B-2), from the release `packages-8.0.6-<arch>`; take `<file>` and `<sha256>` from the package's page (or its release's `INDEX`: `name|version|depends|file|sha256|...`), and install its dependencies first, the same way:
+
+```sh
+GH=https://github.com/openqnx/oss/releases/download
+mkdir -p /data/oss/dl /data/oss/var/lib/manual && cd /data/oss/dl
+curl -fsSLO $GH/packages-8.0.6-<arch>/<file>
+[ "$(openssl dgst -sha256 <file> | sed 's/.*= *//')" = <sha256> ] && echo OK || echo BAD
+gzip -dc <file> | tar -tf - | grep -v '/$' > /data/oss/var/lib/manual/clazy.list
+gzip -dc <file> | (cd /data/oss && tar -xf -) && rm <file>
+# remove: exactly the files it installed
+cd /data/oss && while read -r f; do rm -f "$f"; done < var/lib/manual/clazy.list
+rm var/lib/manual/clazy.list
+```
+
+With B-1 and B-2 the dependencies stay installed after a remove: remove them too only if no other installed package needs them (`oss-get remove` refuses one that is still needed). Use one method per `/data/oss`: apk and oss-get do not know about files unpacked by hand. Then `. /data/oss/etc/oss-env.sh` (apk) or `eval $(oss-get env)` sets `PATH` and `LD_LIBRARY_PATH`; [docs/packages.md](../../docs/packages.md) has the details, and your own build can be served from `dists/` ([`scripts/serve-dists`](../../scripts/serve-dists)).
+
+## Build it from upstream
+
+Every step below can be run by hand. `./scripts/qnxbuild clazy` performs exactly the same steps (2–5) in one command.
+
+### 1. Build environment
+
+A Linux host with QNX SDP 8.0 installed and licensed — or the container in [`docker/`](../../docs/build-environment.md), which needs only the SDP mounted. Then, from the repository root:
+
+```bash
+export QNX_SDP_ROOT=$HOME/qnx800      # your SDP 8.0 installation
+./scripts/build-host-tools.sh          # once per machine
+source ./env.sh aarch64le              # or x86_64; once per shell
+```
+
+`env.sh` sets up the cross compiler (`qcc`/`q++`), the staging tree `stage/<arch>/usr/local` (= `/usr/local` on the target), pkg-config, and the CMake/Meson toolchain files.
+
+**Build the dependencies first** (17 component(s)), or let `qnxbuild` do it:
+
+```bash
+./scripts/qnxbuild llvm
+```
+
+<details><summary>Full build chain (17)</summary>
+
+[`bzip2`](../bzip2/) [`expat`](../expat/) [`gdbm`](../gdbm/) [`gettext`](../gettext/) [`libffi`](../libffi/) [`libiconv`](../libiconv/) [`libunistring`](../libunistring/) [`libxml2`](../libxml2/) [`llvm`](../llvm/) [`ncurses`](../ncurses/) [`openssl`](../openssl/) [`python3`](../python3/) [`readline`](../readline/) [`sqlite`](../sqlite/) [`xz`](../xz/) [`zlib`](../zlib/) [`zstd`](../zstd/)
+</details>
+
+### 2. Get the upstream source
+
+```bash
+git clone --depth 1 -b v1.17.1 --recurse-submodules --shallow-submodules \
+    https://invent.kde.org/sdk/clazy.git src/clazy
+```
+
+### 3. Apply the QNX patches
+
+2 patch(es), each a separate file in [`patches/`](patches/), applied in order:
+
+```bash
+patch -p1 -d src/clazy < ports/clazy/patches/0001-wrapper-no-readlink.patch
+patch -p1 -d src/clazy < ports/clazy/patches/0002-wrapper-bin-sh.patch
+```
+
+**[`0001-wrapper-no-readlink.patch`](patches/0001-wrapper-no-readlink.patch)** — Resolve the wrapper's lib and share directories with cd and pwd -P, not the build machine's readlink -f.
+
+> The clazy wrapper script resolved its lib and share directories with
+> "<build machine's readlink> -f", the absolute path CMake found when
+> configuring (/usr/bin/readlink on the build machine). A QNX target need not
+> have a readlink there, or one with GNU's -f, and then the wrapper finds no
+> ClazyPlugin.so. "cd <dir> && pwd -P" gives the same physical path with
+> POSIX sh alone, on every system.
+
+Touches: `clazy.cmake` · Upstream status: QNX-specific
+
+**[`0002-wrapper-bin-sh.patch`](patches/0002-wrapper-bin-sh.patch)** — Start the clazy wrapper with #!/bin/sh: QNX has no /usr/bin/env, so the installed wrapper could not be run.
+
+> The clazy wrapper starts with "#!/usr/bin/env sh". QNX images keep env in
+> /system/bin (or /proc/boot) and have no /usr/bin/env, so running the
+> installed clazy failed with "No such file or directory" before the script
+> began. The wrapper is POSIX sh: #!/bin/sh, which every QNX image has.
+
+Touches: `clazy.cmake` · Upstream status: QNX-specific
+
+### 4. Configure, build and install into the staging tree
+
+This component uses its own build steps (`do_configure`, `do_build`, `do_install`), run with `S` = the source tree, `B` = the build directory:
+
+```bash
+S=src/clazy; B=build/$QNX_ARCH/clazy; mkdir -p $B
+```
+
+```bash
+do_configure() {
+  local L="$STAGE_SYSROOT$PREFIX" lv
+  lv=$(sed -n 's/^set(LLVM_PACKAGE_VERSION \(.*\))/\1/p' "$L/lib/cmake/llvm/LLVMConfigVersion.cmake" "$L/lib/cmake/llvm/LLVMConfig.cmake" | head -1)
+  [ -n "$lv" ] || { echo "no LLVM version in $L/lib/cmake/llvm"; return 1; }
+  cat > "$B/llvm-config" <<EOF
+#!/bin/sh
+# Stand-in for the staged (QNX) llvm-config, for clazy's FindLLVM.
+for a in "\$@"; do case "\$a" in
+  --version) echo "$lv" ;;
+  --includedir) echo "$L/include" ;;
+  --libdir) echo "$L/lib" ;;
+  --cppflags) echo "-I$L/include -D_GNU_SOURCE -D__STDC_CONSTANT_MACROS -D__STDC_FORMAT_MACROS -D__STDC_LIMIT_MACROS" ;;
+  --ldflags) echo "-L$L/lib" ;;
+  --libs) echo "-lLLVM" ;;
+  --libfiles) echo "$L/lib/libLLVM.so" ;;
+  --system-libs) echo "" ;;
+  --prefix) echo "$L" ;;
+  --bindir) echo "$L/bin" ;;
+esac; done
+EOF
+  chmod +x "$B/llvm-config"
+  cmake -S "$S" -B "$B" -G Ninja -DCMAKE_TOOLCHAIN_FILE="$TOOLCHAIN_DIR/qnx-$QNX_ARCH.cmake" \
+    -DCMAKE_BUILD_TYPE=Release -DCMAKE_INSTALL_PREFIX="$PREFIX" \
+    -DCMAKE_CXX_FLAGS="$QNX_PREFIX_MAP_FLAGS" \
+    -DLLVM_CONFIG_EXECUTABLE="$B/llvm-config" -DCLAZY_BUILD_CLANG_TIDY=OFF
+}
+```
+
+```bash
+do_build() { cmake --build "$B" -j"$(nproc)"; }
+```
+
+```bash
+do_install() { DESTDIR="$STAGE" cmake --install "$B"; }
+```
+
+Why the configuration looks like this (from [`recipe.sh`](recipe.sh)):
+
+- clazy: KDE's static analyzer for Qt and C++ code -- ClazyPlugin.so, which the ported clang loads (the "clazy" wrapper runs clang++ with it), and clazy-standalone, a clang tool that runs the checks on a source file or a compile_commands.json. Built against the llvm component (LLVM/Clang 22, linked to its shared libclang-cpp and libLLVM). QNX's package list names clazy 1.16; 1.16.x supports LLVM 19 to 21 only ("Make project compile with LLVM22" is in 1.17), and the llvm component is 22.1.8, so the 1.17.1 release is used. clazy's FindLLVM asks llvm-config (a QNX program here, which cannot run on the build machine) where LLVM is. A stand-in llvm-config written into the build directory answers for the staged LLVM: its version, include and library directories, and libLLVM.so as the library to link (LLVM is built with LLVM_LINK_LLVM_DYLIB). The clang-tidy plugin is not built: clang-tidy (clang-tools-extra) is not part of the llvm component.
+- !/bin/sh Stand-in for the staged (QNX) llvm-config, for clazy's FindLLVM.
+
+Or all of steps 2–4 at once: `./scripts/qnxbuild -a $QNX_ARCH clazy`.
+
+### 5. What it installs
+
+104 files under `/usr/local`: 1 shared-library entries, 2 programs.
+
+```
+/usr/local/lib/ClazyPlugin.so
+/usr/local/bin/clazy
+/usr/local/bin/clazy-standalone
+```
+
+The complete list is `stage/<arch>/.manifest/clazy` after a build.
+
+### 6. Package it for the target
+
+```bash
+./scripts/qnxpkg -a $QNX_ARCH --key keys/private/<key>.rsa clazy
+ls dists/8.0/*/ | grep '^clazy-'
+```
+
+This writes `clazy-<ver>-r0.tar.gz` (run time) and `clazy-dev-<ver>-r0.tar.gz` (headers, pkg-config, CMake files, static libraries), the matching `.apk` files, and updates the repository index. The run-time dependencies recorded in the package are computed from the binaries.
+
+## Run it on a target
+
+Serve your build from `dists/` and install it with apk:
+
+```bash
+./scripts/serve-dists &                                  # on the build host: http://<host>:8000
+./scripts/target-bootstrap <target> -r http://<host>:8000  # once per target
+```
+```sh
+# on the target
+. /data/oss/etc/oss-env.sh
+apk update && apk add clazy
+```
+
+or copy the tarball and unpack it yourself:
+
+```bash
+scp dists/8.0/aarch64/clazy-*-r0.tar.gz root@<target>:/data/
+ssh root@<target> 'mkdir -p /data/oss && cd /data/oss && tar xzf /data/clazy-*-r0.tar.gz'
+```
+
+QNX has no `ld.so.conf`; make the libraries findable with `. /data/oss/etc/oss-env.sh` (apk) or `eval $(oss-get env)`.
+
+### Test
+
+[`test_clazy`](../../tests/src/) links clazy the way an application would and checks its core API on the target. It is a package of its own, `qnx-test-clazy`, in the tests repository (`test_suites/8.0/<arch>/`, `scripts/qnxpkg --tests`; on GitHub the release `tests-8.0.6-<arch>`), which apk-setup adds next to the package repository:
+
+```sh
+# on the target
+apk add qnx-test-clazy
+/usr/local/bin/qnx-port-tests/test_clazy
+```
+
+```
+== clazy ==
+  ok   ...
+PASS clazy
+```
+
+`apk add qnx-port-tests` adds `run-on-target.sh`, which runs every installed test. Without apk: `./tests/build-tests.sh $QNX_ARCH`, copy `stage/$QNX_ARCH/usr/local/bin/qnx-port-tests/test_clazy` over and run it with `LD_LIBRARY_PATH=/usr/local/lib`; `./tests/make-bundle.sh && ./tests/deploy-and-run.sh <arch> <target>` runs every test at once.
+
+## How it was verified
+
+1. **Built** from the original source with the patches above for `aarch64le`, `x86_64`, by `scripts/qnxbuild` from a clean build directory.
+2. **Staging audits** (`scripts/check-all`) over what it installs: every undefined symbol resolvable, no library taken from the SDP where this tree builds one, development links present, no duplicate files, no host binaries or build paths, no private copies of libc, every DT_NEEDED a plain soname.
+3. **On the target**: [`test_clazy`](../../tests/src/) -- a program linked against clazy the way an application would be -- run on QNX 8.0, each check printing `ok`/`FAIL`:
+
+
+Results recorded in [`tests/results/`](../../tests/results/) (`scripts/record-results`, `scripts/verify-on-target`):
+
+| Arch | Target | Installed from | Version | Result | Date | Log |
+|---|---|---|---|---|---|---|
+| aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | clazy 1.17.1-r0 | ❌ FAIL | 2026-12-07 | [log](../../tests/logs/8.0.6/aarch64le/clazy-1.17.1-r0.log) |
+| aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | clazy 1.17.1-r1 | ✅ PASS | 2026-12-07 | [log](../../tests/logs/8.0.6/aarch64le/clazy-1.17.1-r1.log) |
+| x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | clazy 1.17.1-r0 | ❌ FAIL | 2026-12-07 | [log](../../tests/logs/8.0.6/x86_64/clazy-1.17.1-r0.log) |
+| x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | clazy 1.17.1-r1 | ✅ PASS | 2026-12-07 | [log](../../tests/logs/8.0.6/x86_64/clazy-1.17.1-r1.log) |
+
+The targets are stock QNX SDP 8.0 QEMU images; [docs/qemu-test-vms.md](../../docs/qemu-test-vms.md) shows how to build the same ones and run the same commands yourself.
+
+## Versions
+
+This recipe builds **1.17.1**. Every version stays available: packages in `dists/8.0/<arch>/` (`apk add clazy=<version>`), sources in `ported/clazy/<version>/`, results per version in `tests/results/`. Newer upstream releases: `scripts/check-updates clazy`; port one with `scripts/port-update clazy`.
+
+<details><summary>recipe.sh</summary>
+
+```bash
+VERSION=1.17.1; GIT=https://invent.kde.org/sdk/clazy.git; REF=v1.17.1
+# clazy: KDE's static analyzer for Qt and C++ code -- ClazyPlugin.so, which
+# the ported clang loads (the "clazy" wrapper runs clang++ with it), and
+# clazy-standalone, a clang tool that runs the checks on a source file or a
+# compile_commands.json. Built against the llvm component (LLVM/Clang 22,
+# linked to its shared libclang-cpp and libLLVM).
+# QNX's package list names clazy 1.16; 1.16.x supports LLVM 19 to 21 only
+# ("Make project compile with LLVM22" is in 1.17), and the llvm component is
+# 22.1.8, so the 1.17.1 release is used.
+# clazy's FindLLVM asks llvm-config (a QNX program here, which cannot run on
+# the build machine) where LLVM is. A stand-in llvm-config written into the
+# build directory answers for the staged LLVM: its version, include and
+# library directories, and libLLVM.so as the library to link (LLVM is built
+# with LLVM_LINK_LLVM_DYLIB).
+# The clang-tidy plugin is not built: clang-tidy (clang-tools-extra) is not
+# part of the llvm component.
+DEPS="llvm"
+BUILDSYS=custom
+do_configure() {
+  local L="$STAGE_SYSROOT$PREFIX" lv
+  lv=$(sed -n 's/^set(LLVM_PACKAGE_VERSION \(.*\))/\1/p' "$L/lib/cmake/llvm/LLVMConfigVersion.cmake" "$L/lib/cmake/llvm/LLVMConfig.cmake" | head -1)
+  [ -n "$lv" ] || { echo "no LLVM version in $L/lib/cmake/llvm"; return 1; }
+  cat > "$B/llvm-config" <<EOF
+#!/bin/sh
+# Stand-in for the staged (QNX) llvm-config, for clazy's FindLLVM.
+for a in "\$@"; do case "\$a" in
+  --version) echo "$lv" ;;
+  --includedir) echo "$L/include" ;;
+  --libdir) echo "$L/lib" ;;
+  --cppflags) echo "-I$L/include -D_GNU_SOURCE -D__STDC_CONSTANT_MACROS -D__STDC_FORMAT_MACROS -D__STDC_LIMIT_MACROS" ;;
+  --ldflags) echo "-L$L/lib" ;;
+  --libs) echo "-lLLVM" ;;
+  --libfiles) echo "$L/lib/libLLVM.so" ;;
+  --system-libs) echo "" ;;
+  --prefix) echo "$L" ;;
+  --bindir) echo "$L/bin" ;;
+esac; done
+EOF
+  chmod +x "$B/llvm-config"
+  cmake -S "$S" -B "$B" -G Ninja -DCMAKE_TOOLCHAIN_FILE="$TOOLCHAIN_DIR/qnx-$QNX_ARCH.cmake" \
+    -DCMAKE_BUILD_TYPE=Release -DCMAKE_INSTALL_PREFIX="$PREFIX" \
+    -DCMAKE_CXX_FLAGS="$QNX_PREFIX_MAP_FLAGS" \
+    -DLLVM_CONFIG_EXECUTABLE="$B/llvm-config" -DCLAZY_BUILD_CLANG_TIDY=OFF
+}
+do_build() { cmake --build "$B" -j"$(nproc)"; }
+do_install() { DESTDIR="$STAGE" cmake --install "$B"; }
+```
+</details>
+
+---
+<sub>Generated by <code>scripts/gen-port-docs</code> from <code>recipe.sh</code>, <code>patches/</code> and the build manifest. Edit those, not this file.</sub>

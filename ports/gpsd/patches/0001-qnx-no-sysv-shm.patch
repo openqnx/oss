@@ -1,0 +1,46 @@
+QNX has no System V shared memory (no <sys/ipc.h>, <sys/shm.h>, shmget()), which gpsd uses only for the NTP SHM refclock segments it shares with ntpd/chrony; libgps (ntpshmread.c) and gpsd include it unconditionally. On QNX ntpshm.h supplies stand-ins that fail with ENOSYS, which the callers already handle, so everything else builds and runs. (The SHM export of fixes to clients is switched off in the recipe: shm_export=no.)
+
+Upstream-Status: QNX-specific
+
+--- a/include/ntpshm.h
++++ b/include/ntpshm.h
+@@ -9,8 +9,39 @@
+ #include <stdbool.h>
+ #include <time.h>
+ #include <sys/time.h>
++#ifdef __QNX__
++/* QNX has no System V shared memory, so there are no NTP SHM segments for
++ * ntpd/chrony to share. These stand-ins fail with ENOSYS, a failure the
++ * callers already handle: gpsd logs that it cannot get the NTP SHM
++ * segments and runs on without that time source; ntpshmmon finds none. */
++#include <errno.h>
++#include <stddef.h>
++#include <sys/types.h>
++#ifndef IPC_CREAT
++#define IPC_CREAT 01000
++#endif
++static inline int shmget(key_t key, size_t size, int flags)
++{
++    (void)key; (void)size; (void)flags;
++    errno = ENOSYS;
++    return -1;
++}
++static inline void *shmat(int id, const void *addr, int flags)
++{
++    (void)id; (void)addr; (void)flags;
++    errno = ENOSYS;
++    return (void *)-1;
++}
++static inline int shmdt(const void *addr)
++{
++    (void)addr;
++    errno = ENOSYS;
++    return -1;
++}
++#else
+ #include <sys/ipc.h>
+ #include <sys/shm.h>
++#endif
+ 
+ #define NTPD_BASE       0x4e545030      // "NTP0"
+ 

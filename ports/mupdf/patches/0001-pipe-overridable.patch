@@ -1,0 +1,69 @@
+Make -pipe overridable (PIPE=). QNX qcc passes -pipe on to cc1, which refuses it, so the recipe builds with PIPE= (no -pipe).
+
+Upstream-Status: QNX-specific
+
+--- a/Makerules
++++ b/Makerules
+@@ -1,5 +1,8 @@
+ # Configuration for the Makefile
+ 
++# -pipe is a gcc driver option; some cross compiler drivers (QNX qcc) hand it to cc1, which refuses it.
++PIPE ?= -pipe
++
+ # We use $OS from environment if set.
+ ifeq ($(OS),)
+   OS := $(shell uname)
+@@ -152,34 +155,34 @@
+ endif
+ 
+ ifeq ($(build),debug)
+-  CFLAGS += -pipe -g
++  CFLAGS += $(PIPE) -g
+   LDFLAGS += -g
+ else ifeq ($(build),release)
+-  CFLAGS += -pipe -O2 -DNDEBUG
++  CFLAGS += $(PIPE) -O2 -DNDEBUG
+   LDFLAGS += $(LDREMOVEUNREACH) -Wl,-s
+ else ifeq ($(build),small)
+-  CFLAGS += -pipe -Os -DNDEBUG
++  CFLAGS += $(PIPE) -Os -DNDEBUG
+   LDFLAGS += $(LDREMOVEUNREACH) -Wl,-s
+ else ifeq ($(build),valgrind)
+-  CFLAGS += -pipe -O2 -DNDEBUG -DPACIFY_VALGRIND
++  CFLAGS += $(PIPE) -O2 -DNDEBUG -DPACIFY_VALGRIND
+   LDFLAGS += $(LDREMOVEUNREACH) -Wl,-s
+ else ifeq ($(build),sanitize)
+-  CFLAGS += -pipe -g $(SANITIZE_FLAGS)
++  CFLAGS += $(PIPE) -g $(SANITIZE_FLAGS)
+   LDFLAGS += -g $(SANITIZE_FLAGS)
+ else ifeq ($(build),sanitize-release)
+-  CFLAGS += -pipe -O2 -DNDEBUG $(SANITIZE_FLAGS)
++  CFLAGS += $(PIPE) -O2 -DNDEBUG $(SANITIZE_FLAGS)
+   LDFLAGS += $(LDREMOVEUNREACH) -Wl,-s $(SANITIZE_FLAGS)
+ else ifeq ($(build),profile)
+-  CFLAGS += -pipe -O2 -DNDEBUG -pg
++  CFLAGS += $(PIPE) -O2 -DNDEBUG -pg
+   LDFLAGS += -pg
+ else ifeq ($(build),coverage)
+-  CFLAGS += -pipe -g -pg -fprofile-arcs -ftest-coverage
++  CFLAGS += $(PIPE) -g -pg -fprofile-arcs -ftest-coverage
+   LIBS += -lgcov
+ else ifeq ($(build),native)
+-  CFLAGS += -pipe -O2 -DNDEBUG -march=native
++  CFLAGS += $(PIPE) -O2 -DNDEBUG -march=native
+   LDFLAGS += $(LDREMOVEUNREACH) -Wl,-s
+ else ifeq ($(findstring memento,$(build)),memento)
+-  CFLAGS += -pipe -g -DMEMENTO -DMEMENTO_MUPDF_HACKS
++  CFLAGS += $(PIPE) -g -DMEMENTO -DMEMENTO_MUPDF_HACKS
+   LDFLAGS += -g -rdynamic
+   ifeq ($(build),memento-squeeze)
+     CFLAGS += -DMEMENTO_SQUEEZEBUILD
+@@ -193,7 +196,7 @@
+     endif
+   endif
+ else ifeq ($(build),gperf)
+-  CFLAGS += -pipe -O2 -DNDEBUG -DGPERF
++  CFLAGS += $(PIPE) -O2 -DNDEBUG -DGPERF
+   LIBS += -lprofiler
+ else
+   $(error unknown build setting: '$(build)')

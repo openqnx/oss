@@ -1,0 +1,33 @@
+QNX has neither getentropy() nor getrandom(), so the random seed is read from /dev/urandom (falling back to mupdf's own time-based seed if that fails).
+
+Upstream-Status: QNX-specific
+
+--- a/source/fitz/random.c
++++ b/source/fitz/random.c
+@@ -43,6 +43,9 @@
+ #else
+ #include <unistd.h> // for getentropy()
+ #endif
++#ifdef __QNX__
++#include <fcntl.h> // for open() of /dev/urandom
++#endif
+ 
+ #endif
+ 
+@@ -109,6 +112,16 @@
+ 			getentropy_fallback(entropy, sizeof entropy);
+ 		}
+ 
++		#elif defined(__QNX__)
++		{
++			// QNX has neither getentropy() nor getrandom(): read the random device.
++			int fd = open("/dev/urandom", O_RDONLY);
++			if (fd < 0 || read(fd, entropy, sizeof entropy) != (ssize_t)sizeof entropy)
++				getentropy_fallback(entropy, sizeof entropy);
++			if (fd >= 0)
++				close(fd);
++		}
++
+ 		#elif defined(__ANDROID__) && (__ANDROID_API__ < 28)
+ 		{
+ 			// Android before 9.0 does not have getentropy(), but does have

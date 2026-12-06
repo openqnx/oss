@@ -1,0 +1,15 @@
+QNX has no <sys/ptrace.h> (it debugs through procfs); the header is only used by check_trace(), which is compiled out unless DEBUG_TRACE is set, as on Zephyr.
+
+Upstream-Status: QNX-specific
+
+--- a/nanomq/nanomq.c
++++ b/nanomq/nanomq.c
+@@ -22,7 +22,7 @@
+ #include <errno.h>
+ #include <signal.h>
+ #include <netinet/in.h>
+-#ifndef __ZEPHYR__ // no ptrace there; check_trace() is compiled out
++#if !defined(__ZEPHYR__) && !defined(__QNX__) // no ptrace there; check_trace() is compiled out
+ #include <sys/ptrace.h>
+ #endif
+ #include <sys/socket.h>

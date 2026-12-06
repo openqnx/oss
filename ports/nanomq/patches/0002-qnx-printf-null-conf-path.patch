@@ -1,0 +1,20 @@
+Do not pass a NULL configuration path to printf %s: glibc prints (null), QNX's printf crashes, so nanomq start died with SIGSEGV.
+
+read_env_conf() always prints the configuration path it took from the
+environment, also when NANOMQ_CONF_PATH is not set and the path is NULL.
+glibc prints "(null)" for a NULL %s argument; QNX's printf dereferences it,
+so "nanomq start" crashed (SIGSEGV in strlen) before the broker started.
+A NULL path is printed as "(null)", as on Linux.
+
+Upstream-Status: QNX-specific
+
+--- a/nng/src/supplemental/nanolib/env.c
++++ b/nng/src/supplemental/nanolib/env.c
+@@ -279,5 +279,6 @@
+ #endif
+ 
+ 	set_string_var(&config->conf_file, NANOMQ_CONF_PATH);
+-	printf("Set new conf path from env: %s\n", config->conf_file);
++	printf("Set new conf path from env: %s\n",
++	    config->conf_file != NULL ? config->conf_file : "(null)");
+ }

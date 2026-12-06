@@ -1,0 +1,23 @@
+Build libjawt with HEADLESS on QNX too, as on Linux, in a headless JDK.
+
+OpenJDK builds libjawt in a headless JDK too, and defines HEADLESS for it so
+that jawt.c leaves out the AWT drawing-surface calls -- but only when the
+target is Linux. QNX's own port always builds the X11 JDK, so its patches
+never met this: a headless build for QNX compiled jawt.c with the AWT calls
+and the link failed (undefined awt_GetDrawingSurface, awt_Lock ...), since
+only libawt_headless is there to link with. QNX is headless here exactly as
+Linux is, so it gets the same definition.
+
+Upstream-Status: QNX-specific
+
+--- a/make/modules/java.desktop/lib/AwtLibraries.gmk
++++ b/make/modules/java.desktop/lib/AwtLibraries.gmk
+@@ -411,7 +411,7 @@
+   LIBJAWT_EXCLUDE_SRC_PATTERNS := /unix/
+ endif
+ 
+-ifeq ($(call isTargetOs, linux)+$(ENABLE_HEADLESS_ONLY), true+true)
++ifeq ($(call isTargetOs, linux qnx)+$(ENABLE_HEADLESS_ONLY), true+true)
+   LIBJAWT_CFLAGS += -DHEADLESS
+ endif
+ 

@@ -1,0 +1,104 @@
+Build the agent for QNX with the system Fast CDR/spdlog and without Fast DDS: (1) the POSIX ("Linux") UDP/TCP/serial/pseudo-terminal transports are chosen for Linux, Android and Darwin only -- QNX takes them too; (2) Root.cpp includes a Fast DDS header even when the Fast DDS middleware is off, which pulled the staged Fast DDS 2.x headers and their undefined fastrtps::Time_t into the library -- include it only with UAGENT_FAST_PROFILE; (3) the system spdlog uses fmt 11, which no longer formats types through operator<< on its own -- the endpoint and TransportAddress types the log lines print get fmt::ostream_formatter specializations; (4) QNX termios has no CRTSCTS (it is IHFLOW | OHFLOW) and no B230400 and up (its speed_t is the rate itself, so the custom-rate branch gives those), and MultiSerialAgentLinux.hpp needs <sys/select.h> for fd_set.
+
+Upstream-Status: QNX-specific
+
+--- a/CMakeLists.txt
++++ b/CMakeLists.txt
+@@ -160,7 +160,7 @@
+ # Sources
+ ###############################################################################
+ # Check platform.
+-if(CMAKE_SYSTEM_NAME STREQUAL "Linux" OR CMAKE_SYSTEM_NAME STREQUAL "Android" OR CMAKE_SYSTEM_NAME STREQUAL "Darwin")
++if(CMAKE_SYSTEM_NAME STREQUAL "Linux" OR CMAKE_SYSTEM_NAME STREQUAL "Android" OR CMAKE_SYSTEM_NAME STREQUAL "Darwin" OR CMAKE_SYSTEM_NAME STREQUAL "QNX")
+     set(TRANSPORT_SRCS
+         src/cpp/transport/udp/UDPv4AgentLinux.cpp
+         src/cpp/transport/udp/UDPv6AgentLinux.cpp
+--- a/include/uxr/agent/logger/Logger.hpp
++++ b/include/uxr/agent/logger/Logger.hpp
+@@ -24,6 +24,22 @@
+ #include <spdlog/fmt/ostr.h>
+ #include <spdlog/fmt/bin_to_hex.h>
+ #include <spdlog/sinks/stdout_sinks.h>
++#if defined(FMT_VERSION) && FMT_VERSION >= 100000
++/* fmt 10 and later no longer format a type through its operator<< on its
++ * own: name the endpoints the log lines print as ostream-formatted. */
++namespace eprosima { namespace uxr {
++class IPv4EndPoint; class IPv6EndPoint; class CanEndPoint;
++class SerialEndPoint; class MultiSerialEndPoint; class CustomEndPoint;
++} }
++namespace dds { namespace xrce { class TransportAddress; } }
++template<> struct fmt::formatter<dds::xrce::TransportAddress> : fmt::ostream_formatter {};
++template<> struct fmt::formatter<eprosima::uxr::IPv4EndPoint> : fmt::ostream_formatter {};
++template<> struct fmt::formatter<eprosima::uxr::IPv6EndPoint> : fmt::ostream_formatter {};
++template<> struct fmt::formatter<eprosima::uxr::CanEndPoint> : fmt::ostream_formatter {};
++template<> struct fmt::formatter<eprosima::uxr::SerialEndPoint> : fmt::ostream_formatter {};
++template<> struct fmt::formatter<eprosima::uxr::MultiSerialEndPoint> : fmt::ostream_formatter {};
++template<> struct fmt::formatter<eprosima::uxr::CustomEndPoint> : fmt::ostream_formatter {};
++#endif
+ #endif // ifdef UAGENT_LOGGER_PROFILE
+ 
+ #ifdef _WIN32
+--- a/include/uxr/agent/transport/serial/MultiSerialAgentLinux.hpp
++++ b/include/uxr/agent/transport/serial/MultiSerialAgentLinux.hpp
+@@ -23,6 +23,7 @@
+ #include <cstdint>
+ #include <cstddef>
+ #include <sys/poll.h>
++#include <sys/select.h>
+ 
+ #include <mutex>
+ #include <condition_variable>
+--- a/include/uxr/agent/transport/serial/baud_rate_table_linux.h
++++ b/include/uxr/agent/transport/serial/baud_rate_table_linux.h
+@@ -97,11 +97,15 @@
+     {
+         rv = B115200;
+     }
++#ifndef __QNX__
++    /* QNX's speed_t is the rate itself and it names nothing above 115200:
++     * the custom-rate branch below gives those rates there. */
+     else if (0 == strcmp(baudrate_str, "230400"))
+     {
+         rv = B230400;
+     }
+-#ifndef __APPLE__
++#endif // __QNX__
++#if !defined(__APPLE__) && !defined(__QNX__)
+     else if (0 == strcmp(baudrate_str, "460800"))
+     {
+         rv = B460800;
+@@ -150,7 +154,7 @@
+     {
+         rv = B4000000;
+     }
+-#endif // __APPLE__
++#endif // __APPLE__, __QNX__
+     else
+     {
+         speed_t custom_baud_rate = (speed_t)atoi(baudrate_str);
+--- a/include/uxr/agent/utils/ArgumentParser.hpp
++++ b/include/uxr/agent/utils/ArgumentParser.hpp
+@@ -53,6 +53,11 @@
+ #define DEFAULT_DISCOVERY_PORT  7400
+ #define DEFAULT_BAUDRATE_LEVEL  "115200"
+ 
++#if defined(__QNX__) && !defined(CRTSCTS)
++/* QNX spells RTS/CTS hardware flow control as its two halves */
++#define CRTSCTS (IHFLOW | OHFLOW)
++#endif
++
+ namespace eprosima {
+ namespace uxr {
+ namespace agent {
+--- a/src/cpp/Root.cpp
++++ b/src/cpp/Root.cpp
+@@ -17,7 +17,9 @@
+ #include <uxr/agent/utils/Conversion.hpp>
+ #include <uxr/agent/logger/Logger.hpp>
+ 
++#ifdef UAGENT_FAST_PROFILE
+ #include <fastdds/dds/domain/DomainParticipantFactory.hpp>
++#endif // ifdef UAGENT_FAST_PROFILE
+ 
+ #include <memory>
+ #include <chrono>

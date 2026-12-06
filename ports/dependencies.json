@@ -516,6 +516,35 @@
   "unresolved": [],
   "version": "1.2.2_beta"
  },
+ "acados": {
+  "build_closure": [],
+  "build_deps": [],
+  "buildsys": "cmake",
+  "built": {
+   "aarch64le": true,
+   "x86_64": true
+  },
+  "class": "standalone",
+  "installs": {
+   "bins": [],
+   "files": 241,
+   "headers": 226,
+   "libs": [
+    "usr/local/lib/libacados.so",
+    "usr/local/lib/libblasfeo.so",
+    "usr/local/lib/libblasfeo.so.0",
+    "usr/local/lib/libblasfeo.so.0.1.4.3",
+    "usr/local/lib/libhpipm.so"
+   ]
+  },
+  "linked_by_dev_name": [],
+  "runtime_closure": [],
+  "runtime_deps": [],
+  "standalone_verified": {},
+  "undeclared": [],
+  "unresolved": [],
+  "version": "0.6.1"
+ },
  "ada": {
   "build_closure": [],
   "build_deps": [],
@@ -2006,6 +2035,81 @@
   "undeclared": [],
   "unresolved": [],
   "version": "LTS_08_2024"
+ },
+ "bacnet-stack": {
+  "build_closure": [],
+  "build_deps": [],
+  "buildsys": "cmake",
+  "built": {
+   "aarch64le": true,
+   "x86_64": true
+  },
+  "class": "standalone",
+  "installs": {
+   "bins": [
+    "usr/local/bin/bacabort",
+    "usr/local/bin/bacackalarm",
+    "usr/local/bin/bacale",
+    "usr/local/bin/bacapdu",
+    "usr/local/bin/bacarf",
+    "usr/local/bin/bacawf",
+    "usr/local/bin/bacbasic",
+    "usr/local/bin/bacco",
+    "usr/local/bin/bacdcc",
+    "usr/local/bin/bacdiscover",
+    "usr/local/bin/bacdo",
+    "usr/local/bin/bacepics",
+    "usr/local/bin/bacerror",
+    "usr/local/bin/bacevent",
+    "usr/local/bin/bacgateway",
+    "usr/local/bin/bacgateway2",
+    "usr/local/bin/bacge",
+    "usr/local/bin/baciam",
+    "usr/local/bin/baciamr",
+    "usr/local/bin/bacinitr",
+    "usr/local/bin/bacmini",
+    "usr/local/bin/bacnni",
+    "usr/local/bin/bacpoll",
+    "usr/local/bin/bacpt",
+    "usr/local/bin/bacrbdt",
+    "usr/local/bin/bacrd",
+    "usr/local/bin/bacrfdt",
+    "usr/local/bin/bacrle",
+    "usr/local/bin/bacrp",
+    "usr/local/bin/bacrpm",
+    "usr/local/bin/bacrr",
+    "usr/local/bin/bacscov",
+    "usr/local/bin/bacserv",
+    "usr/local/bin/bacts",
+    "usr/local/bin/bacucov",
+    "usr/local/bin/bacuevent",
+    "usr/local/bin/bacupt",
+    "usr/local/bin/bacwg",
+    "usr/local/bin/bacwh",
+    "usr/local/bin/bacwhoami",
+    "usr/local/bin/bacwi",
+    "usr/local/bin/bacwinn",
+    "usr/local/bin/bacwir",
+    "usr/local/bin/bacwp",
+    "usr/local/bin/bacwpm",
+    "usr/local/bin/bacyouare",
+    "usr/local/bin/dmbrcap",
+    "usr/local/bin/modbusgw",
+    "usr/local/bin/router-ipv6"
+   ],
+   "files": 328,
+   "headers": 274,
+   "libs": [
+    "usr/local/lib/libbacnet-stack.so"
+   ]
+  },
+  "linked_by_dev_name": [],
+  "runtime_closure": [],
+  "runtime_deps": [],
+  "standalone_verified": {},
+  "undeclared": [],
+  "unresolved": [],
+  "version": "1.7.0"
  },
  "bash": {
   "build_closure": [
@@ -3564,6 +3668,62 @@
   "undeclared": [],
   "unresolved": [],
   "version": "3.2.1"
+ },
+ "clazy": {
+  "build_closure": [
+   "bzip2",
+   "expat",
+   "gdbm",
+   "gettext",
+   "libffi",
+   "libiconv",
+   "libunistring",
+   "libxml2",
+   "llvm",
+   "ncurses",
+   "openssl",
+   "python3",
+   "readline",
+   "sqlite",
+   "xz",
+   "zlib",
+   "zstd"
+  ],
+  "build_deps": [
+   "llvm"
+  ],
+  "buildsys": "custom",
+  "built": {
+   "aarch64le": true,
+   "x86_64": true
+  },
+  "class": "dependent",
+  "installs": {
+   "bins": [
+    "usr/local/bin/clazy",
+    "usr/local/bin/clazy-standalone"
+   ],
+   "files": 104,
+   "headers": 0,
+   "libs": [
+    "usr/local/lib/ClazyPlugin.so"
+   ]
+  },
+  "linked_by_dev_name": [],
+  "runtime_closure": [
+   "libxml2",
+   "llvm",
+   "xz",
+   "zlib",
+   "zstd"
+  ],
+  "runtime_deps": [
+   "llvm"
+  ],
+  "standalone_verified": {},
+  "undeclared": [],
+  "unresolved": [],
+  "version": "1.17.1"
  },
  "cli11": {
   "build_closure": [],
@@ -7193,6 +7353,47 @@
   "unresolved": [],
   "version": "2.7.13"
  },
+ "fluent-bit": {
+  "build_closure": [
+   "c-ares",
+   "openssl"
+  ],
+  "build_deps": [
+   "openssl",
+   "c-ares"
+  ],
+  "buildsys": "cmake",
+  "built": {
+   "aarch64le": true,
+   "x86_64": true
+  },
+  "class": "dependent",
+  "installs": {
+   "bins": [
+    "usr/local/bin/fluent-bit"
+   ],
+   "files": 215,
+   "headers": 210,
+   "libs": []
+  },
+  "linked_by_dev_name": [],
+  "runtime_closure": [
+   "c-ares",
+   "libyaml",
+   "openssl"
+  ],
+  "runtime_deps": [
+   "c-ares",
+   "libyaml",
+   "openssl"
+  ],
+  "standalone_verified": {},
+  "undeclared": [
+   "libyaml"
+  ],
+  "unresolved": [],
+  "version": "5.2.1"
+ },
  "flutter-counter-example": {
   "build_closure": [
    "bzip2",
@@ -8016,6 +8217,158 @@
   "unresolved": [],
   "version": "3.18.0"
  },
+ "freerdp": {
+  "build_closure": [
+   "bzip2",
+   "dav1d",
+   "ffmpeg",
+   "gettext",
+   "jansson",
+   "lame",
+   "libiconv",
+   "libjpeg-turbo",
+   "libogg",
+   "libtheora",
+   "libunistring",
+   "libvorbis",
+   "libvpx",
+   "libx11",
+   "libxau",
+   "libxcb",
+   "libxcursor",
+   "libxdmcp",
+   "libxext",
+   "libxfixes",
+   "libxi",
+   "libxinerama",
+   "libxkbfile",
+   "libxrandr",
+   "libxrender",
+   "mpg123",
+   "ncurses",
+   "openh264",
+   "openssl",
+   "opus",
+   "pthread-stubs",
+   "x264",
+   "x265",
+   "xcb-proto",
+   "xorgproto",
+   "xtrans",
+   "xz",
+   "zlib"
+  ],
+  "build_deps": [
+   "openssl",
+   "zlib",
+   "ffmpeg",
+   "jansson",
+   "libjpeg-turbo",
+   "libx11",
+   "libxext",
+   "libxkbfile",
+   "libxcursor",
+   "libxinerama",
+   "libxi",
+   "libxrender",
+   "libxrandr",
+   "libxfixes"
+  ],
+  "buildsys": "cmake",
+  "built": {
+   "aarch64le": true,
+   "x86_64": true
+  },
+  "class": "dependent",
+  "installs": {
+   "bins": [
+    "usr/local/bin/winpr-hash",
+    "usr/local/bin/winpr-makecert",
+    "usr/local/bin/xfreerdp"
+   ],
+   "files": 310,
+   "headers": 275,
+   "libs": [
+    "usr/local/lib/libfreerdp-client3.so",
+    "usr/local/lib/libfreerdp-client3.so.3",
+    "usr/local/lib/libfreerdp-client3.so.3.34.1",
+    "usr/local/lib/libfreerdp3.so",
+    "usr/local/lib/libfreerdp3.so.3",
+    "usr/local/lib/libfreerdp3.so.3.34.1",
+    "usr/local/lib/libwinpr-tools3.so",
+    "usr/local/lib/libwinpr-tools3.so.3",
+    "usr/local/lib/libwinpr-tools3.so.3.34.1",
+    "usr/local/lib/libwinpr3.so",
+    "usr/local/lib/libwinpr3.so.3",
+    "usr/local/lib/libwinpr3.so.3.34.1"
+   ]
+  },
+  "linked_by_dev_name": [],
+  "runtime_closure": [
+   "bzip2",
+   "dav1d",
+   "ffmpeg",
+   "icu",
+   "jansson",
+   "lame",
+   "libice",
+   "libiconv",
+   "libogg",
+   "libsm",
+   "libtheora",
+   "libvorbis",
+   "libvpx",
+   "libx11",
+   "libxau",
+   "libxcb",
+   "libxcursor",
+   "libxdmcp",
+   "libxext",
+   "libxfixes",
+   "libxi",
+   "libxinerama",
+   "libxkbfile",
+   "libxrandr",
+   "libxrender",
+   "mpg123",
+   "openh264",
+   "openssl",
+   "opus",
+   "uriparser",
+   "x264",
+   "x265",
+   "xz",
+   "zlib"
+  ],
+  "runtime_deps": [
+   "ffmpeg",
+   "icu",
+   "jansson",
+   "libice",
+   "libsm",
+   "libx11",
+   "libxcursor",
+   "libxext",
+   "libxfixes",
+   "libxi",
+   "libxinerama",
+   "libxkbfile",
+   "libxrandr",
+   "libxrender",
+   "openssl",
+   "uriparser",
+   "zlib"
+  ],
+  "standalone_verified": {},
+  "undeclared": [
+   "icu",
+   "libice",
+   "libsm",
+   "uriparser"
+  ],
+  "unresolved": [],
+  "version": "3.34.1"
+ },
  "freetype": {
   "build_closure": [
    "brotli",
@@ -8197,6 +8550,142 @@
   "undeclared": [],
   "unresolved": [],
   "version": "0-git-20200417"
+ },
+ "g2o": {
+  "build_closure": [
+   "eigen",
+   "fmt",
+   "gklib",
+   "metis",
+   "openblas",
+   "spdlog",
+   "suitesparse"
+  ],
+  "build_deps": [
+   "eigen",
+   "fmt",
+   "spdlog",
+   "suitesparse",
+   "openblas",
+   "metis"
+  ],
+  "buildsys": "cmake",
+  "built": {
+   "aarch64le": true,
+   "x86_64": true
+  },
+  "class": "dependent",
+  "installs": {
+   "bins": [
+    "usr/local/bin/g2o",
+    "usr/local/bin/g2o_incremental",
+    "usr/local/bin/g2o_online",
+    "usr/local/bin/g2o_simulator2d",
+    "usr/local/bin/g2o_simulator3d"
+   ],
+   "files": 347,
+   "headers": 260,
+   "libs": [
+    "usr/local/lib/libg2o_cli.so",
+    "usr/local/lib/libg2o_cli.so.0.1",
+    "usr/local/lib/libg2o_cli.so.0.1.0",
+    "usr/local/lib/libg2o_core.so",
+    "usr/local/lib/libg2o_core.so.0.1",
+    "usr/local/lib/libg2o_core.so.0.1.0",
+    "usr/local/lib/libg2o_csparse_extension.so",
+    "usr/local/lib/libg2o_csparse_extension.so.0.1",
+    "usr/local/lib/libg2o_csparse_extension.so.0.1.0",
+    "usr/local/lib/libg2o_hierarchical.so",
+    "usr/local/lib/libg2o_hierarchical.so.0.1",
+    "usr/local/lib/libg2o_hierarchical.so.0.1.0",
+    "usr/local/lib/libg2o_incremental.so",
+    "usr/local/lib/libg2o_incremental.so.0.1",
+    "usr/local/lib/libg2o_incremental.so.0.1.0",
+    "usr/local/lib/libg2o_interactive.so",
+    "usr/local/lib/libg2o_interactive.so.0.1",
+    "usr/local/lib/libg2o_interactive.so.0.1.0",
+    "usr/local/lib/libg2o_interface.so",
+    "usr/local/lib/libg2o_interface.so.0.1",
+    "usr/local/lib/libg2o_interface.so.0.1.0",
+    "usr/local/lib/libg2o_parser.so",
+    "usr/local/lib/libg2o_parser.so.0.1",
+    "usr/local/lib/libg2o_parser.so.0.1.0",
+    "usr/local/lib/libg2o_simulator.so",
+    "usr/local/lib/libg2o_simulator.so.0.1",
+    "usr/local/lib/libg2o_simulator.so.0.1.0",
+    "usr/local/lib/libg2o_solver_cholmod.so",
+    "usr/local/lib/libg2o_solver_cholmod.so.0.1",
+    "usr/local/lib/libg2o_solver_cholmod.so.0.1.0",
+    "usr/local/lib/libg2o_solver_csparse.so",
+    "usr/local/lib/libg2o_solver_csparse.so.0.1",
+    "usr/local/lib/libg2o_solver_csparse.so.0.1.0",
+    "usr/local/lib/libg2o_solver_dense.so",
+    "usr/local/lib/libg2o_solver_dense.so.0.1",
+    "usr/local/lib/libg2o_solver_dense.so.0.1.0",
+    "usr/local/lib/libg2o_solver_eigen.so",
+    "usr/local/lib/libg2o_solver_eigen.so.0.1",
+    "usr/local/lib/libg2o_solver_eigen.so.0.1.0",
+    "usr/local/lib/libg2o_solver_pcg.so",
+    "usr/local/lib/libg2o_solver_pcg.so.0.1",
+    "usr/local/lib/libg2o_solver_pcg.so.0.1.0",
+    "usr/local/lib/libg2o_solver_slam2d_linear.so",
+    "usr/local/lib/libg2o_solver_slam2d_linear.so.0.1",
+    "usr/local/lib/libg2o_solver_slam2d_linear.so.0.1.0",
+    "usr/local/lib/libg2o_solver_structure_only.so",
+    "usr/local/lib/libg2o_solver_structure_only.so.0.1",
+    "usr/local/lib/libg2o_solver_structure_only.so.0.1.0",
+    "usr/local/lib/libg2o_stuff.so",
+    "usr/local/lib/libg2o_stuff.so.0.1",
+    "usr/local/lib/libg2o_stuff.so.0.1.0",
+    "usr/local/lib/libg2o_types_data.so",
+    "usr/local/lib/libg2o_types_data.so.0.1",
+    "usr/local/lib/libg2o_types_data.so.0.1.0",
+    "usr/local/lib/libg2o_types_icp.so",
+    "usr/local/lib/libg2o_types_icp.so.0.1",
+    "usr/local/lib/libg2o_types_icp.so.0.1.0",
+    "usr/local/lib/libg2o_types_sba.so",
+    "usr/local/lib/libg2o_types_sba.so.0.1",
+    "usr/local/lib/libg2o_types_sba.so.0.1.0",
+    "usr/local/lib/libg2o_types_sclam2d.so",
+    "usr/local/lib/libg2o_types_sclam2d.so.0.1",
+    "usr/local/lib/libg2o_types_sclam2d.so.0.1.0",
+    "usr/local/lib/libg2o_types_sim3.so",
+    "usr/local/lib/libg2o_types_sim3.so.0.1",
+    "usr/local/lib/libg2o_types_sim3.so.0.1.0",
+    "usr/local/lib/libg2o_types_slam2d.so",
+    "usr/local/lib/libg2o_types_slam2d.so.0.1",
+    "usr/local/lib/libg2o_types_slam2d.so.0.1.0",
+    "usr/local/lib/libg2o_types_slam2d_addons.so",
+    "usr/local/lib/libg2o_types_slam2d_addons.so.0.1",
+    "usr/local/lib/libg2o_types_slam2d_addons.so.0.1.0",
+    "usr/local/lib/libg2o_types_slam3d.so",
+    "usr/local/lib/libg2o_types_slam3d.so.0.1",
+    "usr/local/lib/libg2o_types_slam3d.so.0.1.0",
+    "usr/local/lib/libg2o_types_slam3d_addons.so",
+    "usr/local/lib/libg2o_types_slam3d_addons.so.0.1",
+    "usr/local/lib/libg2o_types_slam3d_addons.so.0.1.0"
+   ]
+  },
+  "linked_by_dev_name": [],
+  "runtime_closure": [
+   "fmt",
+   "gklib",
+   "metis",
+   "openblas",
+   "spdlog",
+   "suitesparse"
+  ],
+  "runtime_deps": [
+   "fmt",
+   "metis",
+   "openblas",
+   "spdlog",
+   "suitesparse"
+  ],
+  "standalone_verified": {},
+  "undeclared": [],
+  "unresolved": [],
+  "version": "20241228_git"
  },
  "g3log": {
   "build_closure": [],
@@ -10374,7 +10863,6 @@
    "libgpg-error",
    "libiconv",
    "libksba",
-   "ncurses",
    "npth",
    "readline",
    "sqlite",
@@ -10912,6 +11400,59 @@
   "undeclared": [],
   "unresolved": [],
   "version": "2.3.1"
+ },
+ "gpsd": {
+  "build_closure": [
+   "ncurses"
+  ],
+  "build_deps": [
+   "ncurses"
+  ],
+  "buildsys": "custom",
+  "built": {
+   "aarch64le": true,
+   "x86_64": true
+  },
+  "class": "dependent",
+  "installs": {
+   "bins": [
+    "usr/local/bin/cgps",
+    "usr/local/bin/gps2udp",
+    "usr/local/bin/gpsctl",
+    "usr/local/bin/gpsdebuginfo",
+    "usr/local/bin/gpsdecode",
+    "usr/local/bin/gpsmon",
+    "usr/local/bin/gpspipe",
+    "usr/local/bin/gpsrinex",
+    "usr/local/bin/gpssnmp",
+    "usr/local/bin/gpxlogger",
+    "usr/local/bin/lcdgps",
+    "usr/local/bin/ntpshmmon",
+    "usr/local/sbin/gpsd",
+    "usr/local/sbin/gpsdctl"
+   ],
+   "files": 34,
+   "headers": 2,
+   "libs": [
+    "usr/local/lib/libgps.so",
+    "usr/local/lib/libgps.so.33",
+    "usr/local/lib/libgps.so.33.0.0",
+    "usr/local/lib/libgpsdpacket.so",
+    "usr/local/lib/libgpsdpacket.so.33",
+    "usr/local/lib/libgpsdpacket.so.33.0.0"
+   ]
+  },
+  "linked_by_dev_name": [],
+  "runtime_closure": [
+   "ncurses"
+  ],
+  "runtime_deps": [
+   "ncurses"
+  ],
+  "standalone_verified": {},
+  "undeclared": [],
+  "unresolved": [],
+  "version": "3.28"
  },
  "graphene": {
   "build_closure": [
@@ -11484,7 +12025,7 @@
     "usr/local/bin/tfmtodit",
     "usr/local/bin/troff"
    ],
-   "files": 644,
+   "files": 700,
    "headers": 0,
    "libs": []
   },
@@ -13594,6 +14135,55 @@
   "unresolved": [],
   "version": "1.15"
  },
+ "hackrf": {
+  "build_closure": [
+   "fftw",
+   "libusb"
+  ],
+  "build_deps": [
+   "libusb",
+   "fftw"
+  ],
+  "buildsys": "cmake",
+  "built": {
+   "aarch64le": true,
+   "x86_64": true
+  },
+  "class": "dependent",
+  "installs": {
+   "bins": [
+    "usr/local/bin/hackrf_biast",
+    "usr/local/bin/hackrf_clock",
+    "usr/local/bin/hackrf_cpldjtag",
+    "usr/local/bin/hackrf_debug",
+    "usr/local/bin/hackrf_info",
+    "usr/local/bin/hackrf_operacake",
+    "usr/local/bin/hackrf_spiflash",
+    "usr/local/bin/hackrf_sweep",
+    "usr/local/bin/hackrf_transfer"
+   ],
+   "files": 20,
+   "headers": 1,
+   "libs": [
+    "usr/local/lib/libhackrf.so",
+    "usr/local/lib/libhackrf.so.0",
+    "usr/local/lib/libhackrf.so.0.9.2"
+   ]
+  },
+  "linked_by_dev_name": [],
+  "runtime_closure": [
+   "fftw",
+   "libusb"
+  ],
+  "runtime_deps": [
+   "fftw",
+   "libusb"
+  ],
+  "standalone_verified": {},
+  "undeclared": [],
+  "unresolved": [],
+  "version": "2026.01.3"
+ },
  "hailort": {
   "build_closure": [],
   "build_deps": [],
@@ -14608,6 +15198,59 @@
   "undeclared": [],
   "unresolved": [],
   "version": "2.15.1"
+ },
+ "java-cacerts": {
+  "build_closure": [
+   "ca-certificates"
+  ],
+  "build_deps": [
+   "ca-certificates"
+  ],
+  "buildsys": "custom",
+  "built": {
+   "aarch64le": true,
+   "x86_64": true
+  },
+  "class": "runtime-standalone",
+  "installs": {
+   "bins": [],
+   "files": 1,
+   "headers": 0,
+   "libs": []
+  },
+  "linked_by_dev_name": [],
+  "runtime_closure": [],
+  "runtime_deps": [],
+  "standalone_verified": {},
+  "undeclared": [],
+  "unresolved": [],
+  "version": "1.1"
+ },
+ "java-common": {
+  "build_closure": [],
+  "build_deps": [],
+  "buildsys": "custom",
+  "built": {
+   "aarch64le": true,
+   "x86_64": true
+  },
+  "class": "standalone",
+  "installs": {
+   "bins": [
+    "usr/local/bin/java",
+    "usr/local/sbin/java-common-update"
+   ],
+   "files": 3,
+   "headers": 0,
+   "libs": []
+  },
+  "linked_by_dev_name": [],
+  "runtime_closure": [],
+  "runtime_deps": [],
+  "standalone_verified": {},
+  "undeclared": [],
+  "unresolved": [],
+  "version": "1.0"
  },
  "javascriptcore": {
   "build_closure": [
@@ -16604,6 +17247,48 @@
   "unresolved": [],
   "version": "1.5.10"
  },
+ "libetpan": {
+  "build_closure": [
+   "libiconv",
+   "openssl",
+   "zlib"
+  ],
+  "build_deps": [
+   "openssl",
+   "zlib",
+   "libiconv"
+  ],
+  "buildsys": "autotools",
+  "built": {
+   "aarch64le": true,
+   "x86_64": true
+  },
+  "class": "dependent",
+  "installs": {
+   "bins": [],
+   "files": 119,
+   "headers": 116,
+   "libs": [
+    "usr/local/lib/libetpan.so",
+    "usr/local/lib/libetpan.so.27"
+   ]
+  },
+  "linked_by_dev_name": [],
+  "runtime_closure": [
+   "libiconv",
+   "openssl",
+   "zlib"
+  ],
+  "runtime_deps": [
+   "libiconv",
+   "openssl",
+   "zlib"
+  ],
+  "standalone_verified": {},
+  "undeclared": [],
+  "unresolved": [],
+  "version": "2.0.1"
+ },
  "libev": {
   "build_closure": [],
   "build_deps": [],
@@ -17345,6 +18030,54 @@
   "unresolved": [],
   "version": "1.8.7"
  },
+ "libical": {
+  "build_closure": [],
+  "build_deps": [],
+  "buildsys": "cmake",
+  "built": {
+   "aarch64le": true,
+   "x86_64": true
+  },
+  "class": "dependent",
+  "installs": {
+   "bins": [],
+   "files": 588,
+   "headers": 72,
+   "libs": [
+    "usr/local/lib/libical.so",
+    "usr/local/lib/libical.so.4.0",
+    "usr/local/lib/libical.so.4.0.8",
+    "usr/local/lib/libical_cxx.so",
+    "usr/local/lib/libical_cxx.so.4.0",
+    "usr/local/lib/libical_cxx.so.4.0.8",
+    "usr/local/lib/libicalss.so",
+    "usr/local/lib/libicalss.so.4.0",
+    "usr/local/lib/libicalss.so.4.0.8",
+    "usr/local/lib/libicalss_cxx.so",
+    "usr/local/lib/libicalss_cxx.so.4.0",
+    "usr/local/lib/libicalss_cxx.so.4.0.8",
+    "usr/local/lib/libicalvcal.so",
+    "usr/local/lib/libicalvcal.so.4.0",
+    "usr/local/lib/libicalvcal.so.4.0.8",
+    "usr/local/lib/libicalvcard.so",
+    "usr/local/lib/libicalvcard.so.4.0",
+    "usr/local/lib/libicalvcard.so.4.0.8"
+   ]
+  },
+  "linked_by_dev_name": [],
+  "runtime_closure": [
+   "icu"
+  ],
+  "runtime_deps": [
+   "icu"
+  ],
+  "standalone_verified": {},
+  "undeclared": [
+   "icu"
+  ],
+  "unresolved": [],
+  "version": "4.0.8"
+ },
  "libice": {
   "build_closure": [
    "xorgproto",
@@ -17454,6 +18187,131 @@
   "undeclared": [],
   "unresolved": [],
   "version": "2.3.8"
+ },
+ "libimobiledevice": {
+  "build_closure": [
+   "brotli",
+   "c-ares",
+   "curl",
+   "libimobiledevice-glue",
+   "libplist",
+   "libtatsu",
+   "libusbmuxd",
+   "ncurses",
+   "nghttp2",
+   "openssl",
+   "readline",
+   "zlib",
+   "zstd"
+  ],
+  "build_deps": [
+   "readline",
+   "ncurses",
+   "libplist",
+   "libimobiledevice-glue",
+   "libusbmuxd",
+   "libtatsu",
+   "openssl"
+  ],
+  "buildsys": "autotools",
+  "built": {
+   "aarch64le": true,
+   "x86_64": true
+  },
+  "class": "dependent",
+  "installs": {
+   "bins": [
+    "usr/local/bin/afcclient",
+    "usr/local/bin/idevice_id",
+    "usr/local/bin/idevicebackup",
+    "usr/local/bin/idevicebackup2",
+    "usr/local/bin/idevicebtlogger",
+    "usr/local/bin/idevicecrashreport",
+    "usr/local/bin/idevicedate",
+    "usr/local/bin/idevicedebug",
+    "usr/local/bin/idevicedebugserverproxy",
+    "usr/local/bin/idevicedevmodectl",
+    "usr/local/bin/idevicediagnostics",
+    "usr/local/bin/ideviceenterrecovery",
+    "usr/local/bin/ideviceimagemounter",
+    "usr/local/bin/ideviceinfo",
+    "usr/local/bin/idevicename",
+    "usr/local/bin/idevicenotificationproxy",
+    "usr/local/bin/idevicepair",
+    "usr/local/bin/ideviceprovision",
+    "usr/local/bin/idevicescreenshot",
+    "usr/local/bin/idevicesetlocation",
+    "usr/local/bin/idevicesyslog"
+   ],
+   "files": 73,
+   "headers": 28,
+   "libs": [
+    "usr/local/lib/libimobiledevice-1.0.so",
+    "usr/local/lib/libimobiledevice-1.0.so.7"
+   ]
+  },
+  "linked_by_dev_name": [],
+  "runtime_closure": [
+   "brotli",
+   "c-ares",
+   "curl",
+   "libimobiledevice-glue",
+   "libplist",
+   "libtatsu",
+   "libusbmuxd",
+   "ncurses",
+   "nghttp2",
+   "openssl",
+   "readline",
+   "zlib",
+   "zstd"
+  ],
+  "runtime_deps": [
+   "libimobiledevice-glue",
+   "libplist",
+   "libtatsu",
+   "libusbmuxd",
+   "openssl",
+   "readline"
+  ],
+  "standalone_verified": {},
+  "undeclared": [],
+  "unresolved": [],
+  "version": "1.4.0"
+ },
+ "libimobiledevice-glue": {
+  "build_closure": [
+   "libplist"
+  ],
+  "build_deps": [
+   "libplist"
+  ],
+  "buildsys": "autotools",
+  "built": {
+   "aarch64le": true,
+   "x86_64": true
+  },
+  "class": "dependent",
+  "installs": {
+   "bins": [],
+   "files": 14,
+   "headers": 11,
+   "libs": [
+    "usr/local/lib/libimobiledevice-glue-1.0.so",
+    "usr/local/lib/libimobiledevice-glue-1.0.so.3"
+   ]
+  },
+  "linked_by_dev_name": [],
+  "runtime_closure": [
+   "libplist"
+  ],
+  "runtime_deps": [
+   "libplist"
+  ],
+  "standalone_verified": {},
+  "undeclared": [],
+  "unresolved": [],
+  "version": "1.3.3"
  },
  "libinih": {
   "build_closure": [],
@@ -18804,6 +19662,52 @@
   "unresolved": [],
   "version": "0-git-20221110"
  },
+ "librevenge": {
+  "build_closure": [
+   "boost",
+   "bzip2",
+   "gettext",
+   "libiconv",
+   "libunistring",
+   "ncurses",
+   "xz",
+   "zlib"
+  ],
+  "build_deps": [
+   "boost",
+   "zlib"
+  ],
+  "buildsys": "autotools",
+  "built": {
+   "aarch64le": true,
+   "x86_64": true
+  },
+  "class": "dependent",
+  "installs": {
+   "bins": [],
+   "files": 40,
+   "headers": 31,
+   "libs": [
+    "usr/local/lib/librevenge-0.0.so",
+    "usr/local/lib/librevenge-0.0.so.0",
+    "usr/local/lib/librevenge-generators-0.0.so",
+    "usr/local/lib/librevenge-generators-0.0.so.0",
+    "usr/local/lib/librevenge-stream-0.0.so",
+    "usr/local/lib/librevenge-stream-0.0.so.0"
+   ]
+  },
+  "linked_by_dev_name": [],
+  "runtime_closure": [
+   "zlib"
+  ],
+  "runtime_deps": [
+   "zlib"
+  ],
+  "standalone_verified": {},
+  "undeclared": [],
+  "unresolved": [],
+  "version": "0.0.5"
+ },
  "librsvg": {
   "build_closure": [
    "brotli",
@@ -19096,6 +20000,161 @@
   "undeclared": [],
   "unresolved": [],
   "version": "0.1.4"
+ },
+ "libshumate": {
+  "build_closure": [
+   "brotli",
+   "bzip2",
+   "cairo",
+   "expat",
+   "fontconfig",
+   "freetype",
+   "fribidi",
+   "gdbm",
+   "gdk-pixbuf",
+   "gettext",
+   "giflib",
+   "glib",
+   "graphene",
+   "graphite2",
+   "gtk4",
+   "harfbuzz",
+   "icu",
+   "json-glib",
+   "libepoxy",
+   "libffi",
+   "libiconv",
+   "libidn2",
+   "libjpeg-turbo",
+   "libpng",
+   "libpsl",
+   "libsoup",
+   "libtiff",
+   "libunistring",
+   "libwebp",
+   "libx11",
+   "libxau",
+   "libxcb",
+   "libxdmcp",
+   "libxext",
+   "libxft",
+   "libxkbcommon",
+   "libxml2",
+   "libxrender",
+   "lzo",
+   "ncurses",
+   "nghttp2",
+   "openssl",
+   "pango",
+   "pcre2",
+   "pixman",
+   "protobuf-c",
+   "pthread-stubs",
+   "python3",
+   "readline",
+   "sqlite",
+   "wayland",
+   "wayland-protocols",
+   "xcb-proto",
+   "xorgproto",
+   "xtrans",
+   "xz",
+   "zlib",
+   "zstd"
+  ],
+  "build_deps": [
+   "glib",
+   "cairo",
+   "sqlite",
+   "gtk4",
+   "libsoup",
+   "json-glib",
+   "protobuf-c"
+  ],
+  "buildsys": "meson",
+  "built": {
+   "aarch64le": true,
+   "x86_64": true
+  },
+  "class": "dependent",
+  "installs": {
+   "bins": [],
+   "files": 94,
+   "headers": 34,
+   "libs": [
+    "usr/local/lib/libshumate-1.0.so",
+    "usr/local/lib/libshumate-1.0.so.1",
+    "usr/local/lib/libshumate-1.0.so.1.0"
+   ]
+  },
+  "linked_by_dev_name": [],
+  "runtime_closure": [
+   "brotli",
+   "bzip2",
+   "cairo",
+   "expat",
+   "fontconfig",
+   "freetype",
+   "fribidi",
+   "gdk-pixbuf",
+   "gettext",
+   "glib",
+   "graphene",
+   "graphite2",
+   "gtk4",
+   "harfbuzz",
+   "icu",
+   "json-glib",
+   "libepoxy",
+   "libffi",
+   "libiconv",
+   "libidn2",
+   "libjpeg-turbo",
+   "libpng",
+   "libpsl",
+   "libsoup",
+   "libtiff",
+   "libunistring",
+   "libwebp",
+   "libx11",
+   "libxau",
+   "libxcb",
+   "libxdmcp",
+   "libxext",
+   "libxft",
+   "libxkbcommon",
+   "libxml2",
+   "libxrender",
+   "lzo",
+   "ncurses",
+   "nghttp2",
+   "pango",
+   "pcre2",
+   "pixman",
+   "protobuf-c",
+   "sqlite",
+   "wayland",
+   "xz",
+   "zlib",
+   "zstd"
+  ],
+  "runtime_deps": [
+   "cairo",
+   "gdk-pixbuf",
+   "gettext",
+   "glib",
+   "graphene",
+   "gtk4",
+   "json-glib",
+   "libsoup",
+   "pango",
+   "protobuf-c",
+   "sqlite"
+  ],
+  "standalone_verified": {},
+  "undeclared": [],
+  "unresolved": [],
+  "version": "1.7.1"
  },
  "libsm": {
   "build_closure": [
@@ -19399,6 +20458,56 @@
   "undeclared": [],
   "unresolved": [],
   "version": "4.21.0"
+ },
+ "libtatsu": {
+  "build_closure": [
+   "brotli",
+   "c-ares",
+   "curl",
+   "libplist",
+   "nghttp2",
+   "openssl",
+   "zlib",
+   "zstd"
+  ],
+  "build_deps": [
+   "libplist",
+   "curl"
+  ],
+  "buildsys": "autotools",
+  "built": {
+   "aarch64le": true,
+   "x86_64": true
+  },
+  "class": "dependent",
+  "installs": {
+   "bins": [],
+   "files": 5,
+   "headers": 2,
+   "libs": [
+    "usr/local/lib/libtatsu.so",
+    "usr/local/lib/libtatsu.so.1"
+   ]
+  },
+  "linked_by_dev_name": [],
+  "runtime_closure": [
+   "brotli",
+   "c-ares",
+   "curl",
+   "libplist",
+   "nghttp2",
+   "openssl",
+   "zlib",
+   "zstd"
+  ],
+  "runtime_deps": [
+   "curl",
+   "libplist"
+  ],
+  "standalone_verified": {},
+  "undeclared": [],
+  "unresolved": [],
+  "version": "1.1.1"
  },
  "libtermkey": {
   "build_closure": [
@@ -19795,6 +20904,47 @@
   "unresolved": [],
   "version": "1.0.30"
  },
+ "libusbmuxd": {
+  "build_closure": [
+   "libimobiledevice-glue",
+   "libplist"
+  ],
+  "build_deps": [
+   "libplist",
+   "libimobiledevice-glue"
+  ],
+  "buildsys": "autotools",
+  "built": {
+   "aarch64le": true,
+   "x86_64": true
+  },
+  "class": "dependent",
+  "installs": {
+   "bins": [
+    "usr/local/bin/inetcat",
+    "usr/local/bin/iproxy"
+   ],
+   "files": 9,
+   "headers": 2,
+   "libs": [
+    "usr/local/lib/libusbmuxd-2.0.so",
+    "usr/local/lib/libusbmuxd-2.0.so.7"
+   ]
+  },
+  "linked_by_dev_name": [],
+  "runtime_closure": [
+   "libimobiledevice-glue",
+   "libplist"
+  ],
+  "runtime_deps": [
+   "libimobiledevice-glue",
+   "libplist"
+  ],
+  "standalone_verified": {},
+  "undeclared": [],
+  "unresolved": [],
+  "version": "2.1.1"
+ },
  "libutempter": {
   "build_closure": [],
   "build_deps": [],
@@ -20178,6 +21328,53 @@
   "undeclared": [],
   "unresolved": [],
   "version": "4.3.5"
+ },
+ "libwpd": {
+  "build_closure": [
+   "boost",
+   "bzip2",
+   "gettext",
+   "libiconv",
+   "librevenge",
+   "libunistring",
+   "ncurses",
+   "xz",
+   "zlib"
+  ],
+  "build_deps": [
+   "librevenge"
+  ],
+  "buildsys": "autotools",
+  "built": {
+   "aarch64le": true,
+   "x86_64": true
+  },
+  "class": "dependent",
+  "installs": {
+   "bins": [
+    "usr/local/bin/wpd2html",
+    "usr/local/bin/wpd2raw",
+    "usr/local/bin/wpd2text"
+   ],
+   "files": 8,
+   "headers": 2,
+   "libs": [
+    "usr/local/lib/libwpd-0.10.so",
+    "usr/local/lib/libwpd-0.10.so.10"
+   ]
+  },
+  "linked_by_dev_name": [],
+  "runtime_closure": [
+   "librevenge",
+   "zlib"
+  ],
+  "runtime_deps": [
+   "librevenge"
+  ],
+  "standalone_verified": {},
+  "undeclared": [],
+  "unresolved": [],
+  "version": "0.10.3"
  },
  "libx11": {
   "build_closure": [
@@ -23666,6 +24863,79 @@
   "unresolved": [],
   "version": "0.6.0"
  },
+ "mender": {
+  "build_closure": [
+   "boost",
+   "bzip2",
+   "dbus",
+   "expat",
+   "gdbm",
+   "gettext",
+   "libarchive",
+   "libffi",
+   "libiconv",
+   "libunistring",
+   "libxml2",
+   "lmdb",
+   "lz4",
+   "ncurses",
+   "openssl",
+   "python3",
+   "readline",
+   "sqlite",
+   "xz",
+   "zlib",
+   "zstd"
+  ],
+  "build_deps": [
+   "boost",
+   "dbus",
+   "libarchive",
+   "lmdb",
+   "openssl"
+  ],
+  "buildsys": "cmake",
+  "built": {
+   "aarch64le": true,
+   "x86_64": true
+  },
+  "class": "dependent",
+  "installs": {
+   "bins": [
+    "usr/local/bin/mender-auth",
+    "usr/local/bin/mender-update"
+   ],
+   "files": 19,
+   "headers": 0,
+   "libs": []
+  },
+  "linked_by_dev_name": [],
+  "runtime_closure": [
+   "boost",
+   "bzip2",
+   "dbus",
+   "expat",
+   "libarchive",
+   "libiconv",
+   "lmdb",
+   "lz4",
+   "openssl",
+   "xz",
+   "zlib",
+   "zstd"
+  ],
+  "runtime_deps": [
+   "boost",
+   "dbus",
+   "libarchive",
+   "lmdb",
+   "openssl"
+  ],
+  "standalone_verified": {},
+  "undeclared": [],
+  "unresolved": [],
+  "version": "5.2.1"
+ },
  "mesa": {
   "build_closure": [
    "bzip2",
@@ -23817,6 +25087,50 @@
   "undeclared": [],
   "unresolved": [],
   "version": "5.2.1"
+ },
+ "micro-xrce-dds-agent": {
+  "build_closure": [
+   "fastcdr",
+   "fmt",
+   "spdlog"
+  ],
+  "build_deps": [
+   "fastcdr",
+   "spdlog"
+  ],
+  "buildsys": "cmake",
+  "built": {
+   "aarch64le": true,
+   "x86_64": true
+  },
+  "class": "dependent",
+  "installs": {
+   "bins": [
+    "usr/local/bin/MicroXRCEAgent"
+   ],
+   "files": 93,
+   "headers": 84,
+   "libs": [
+    "usr/local/lib/libmicroxrcedds_agent.so",
+    "usr/local/lib/libmicroxrcedds_agent.so.3.0",
+    "usr/local/lib/libmicroxrcedds_agent.so.3.0.2"
+   ]
+  },
+  "linked_by_dev_name": [],
+  "runtime_closure": [
+   "fastcdr",
+   "fmt",
+   "spdlog"
+  ],
+  "runtime_deps": [
+   "fastcdr",
+   "fmt",
+   "spdlog"
+  ],
+  "standalone_verified": {},
+  "undeclared": [],
+  "unresolved": [],
+  "version": "3.0.2"
  },
  "mimalloc": {
   "build_closure": [],
@@ -24505,6 +25819,31 @@
   "unresolved": [],
   "version": "3.10.0"
  },
+ "mupdf": {
+  "build_closure": [],
+  "build_deps": [],
+  "buildsys": "custom",
+  "built": {
+   "aarch64le": true,
+   "x86_64": true
+  },
+  "class": "standalone",
+  "installs": {
+   "bins": [
+    "usr/local/bin/mutool"
+   ],
+   "files": 115,
+   "headers": 82,
+   "libs": []
+  },
+  "linked_by_dev_name": [],
+  "runtime_closure": [],
+  "runtime_deps": [],
+  "standalone_verified": {},
+  "undeclared": [],
+  "unresolved": [],
+  "version": "1.28.7"
+ },
  "muslflt": {
   "build_closure": [],
   "build_deps": [],
@@ -24637,6 +25976,32 @@
   "undeclared": [],
   "unresolved": [],
   "version": "2.0.2"
+ },
+ "nanomq": {
+  "build_closure": [],
+  "build_deps": [],
+  "buildsys": "cmake",
+  "built": {
+   "aarch64le": true,
+   "x86_64": true
+  },
+  "class": "standalone",
+  "installs": {
+   "bins": [
+    "usr/local/bin/nanomq",
+    "usr/local/bin/nanomq_cli"
+   ],
+   "files": 11,
+   "headers": 0,
+   "libs": []
+  },
+  "linked_by_dev_name": [],
+  "runtime_closure": [],
+  "runtime_deps": [],
+  "standalone_verified": {},
+  "undeclared": [],
+  "unresolved": [],
+  "version": "0.25.7"
  },
  "nanomsg": {
   "build_closure": [],
@@ -25264,6 +26629,33 @@
   "undeclared": [],
   "unresolved": [],
   "version": "3.12.0"
+ },
+ "nlopt": {
+  "build_closure": [],
+  "build_deps": [],
+  "buildsys": "cmake",
+  "built": {
+   "aarch64le": true,
+   "x86_64": true
+  },
+  "class": "standalone",
+  "installs": {
+   "bins": [],
+   "files": 13,
+   "headers": 2,
+   "libs": [
+    "usr/local/lib/libnlopt.so",
+    "usr/local/lib/libnlopt.so.1",
+    "usr/local/lib/libnlopt.so.1.1.0"
+   ]
+  },
+  "linked_by_dev_name": [],
+  "runtime_closure": [],
+  "runtime_deps": [],
+  "standalone_verified": {},
+  "undeclared": [],
+  "unresolved": [],
+  "version": "2.11.0"
  },
  "nng": {
   "build_closure": [],
@@ -26432,6 +27824,89 @@
   "unresolved": [],
   "version": "2.7.0"
  },
+ "openjdk25": {
+  "build_closure": [
+   "avahi",
+   "brotli",
+   "bzip2",
+   "ca-certificates",
+   "cups",
+   "dbus",
+   "expat",
+   "fontconfig",
+   "freetype",
+   "gdbm",
+   "gettext",
+   "giflib",
+   "glib",
+   "gobject-introspection",
+   "java-cacerts",
+   "java-common",
+   "lcms2",
+   "libdaemon",
+   "libffi",
+   "libiconv",
+   "libjpeg-turbo",
+   "libpng",
+   "libunistring",
+   "libxcrypt",
+   "ncurses",
+   "openssl",
+   "pcre2",
+   "python3",
+   "readline",
+   "sqlite",
+   "xz",
+   "zlib",
+   "zstd"
+  ],
+  "build_deps": [
+   "zlib",
+   "libjpeg-turbo",
+   "giflib",
+   "libpng",
+   "lcms2",
+   "freetype",
+   "fontconfig",
+   "cups",
+   "java-common",
+   "java-cacerts"
+  ],
+  "buildsys": "custom",
+  "built": {
+   "aarch64le": true,
+   "x86_64": true
+  },
+  "class": "dependent",
+  "installs": {
+   "bins": [],
+   "files": 494,
+   "headers": 0,
+   "libs": []
+  },
+  "linked_by_dev_name": [],
+  "runtime_closure": [
+   "brotli",
+   "bzip2",
+   "freetype",
+   "lcms2",
+   "libiconv",
+   "libjpeg-turbo",
+   "libpng",
+   "zlib"
+  ],
+  "runtime_deps": [
+   "freetype",
+   "lcms2",
+   "libiconv",
+   "libjpeg-turbo",
+   "zlib"
+  ],
+  "standalone_verified": {},
+  "undeclared": [],
+  "unresolved": [],
+  "version": "25.0.2+10"
+ },
  "openjpeg": {
   "build_closure": [
    "gettext",
@@ -27132,6 +28607,68 @@
   "undeclared": [],
   "unresolved": [],
   "version": "1.5.4"
+ },
+ "osmium-tool": {
+  "build_closure": [
+   "boost",
+   "bzip2",
+   "expat",
+   "gettext",
+   "libiconv",
+   "libosmium",
+   "libunistring",
+   "lz4",
+   "ncurses",
+   "nlohmann_json",
+   "protozero",
+   "xz",
+   "zlib"
+  ],
+  "build_deps": [
+   "libosmium",
+   "protozero",
+   "boost",
+   "zlib",
+   "bzip2",
+   "expat",
+   "lz4",
+   "nlohmann_json"
+  ],
+  "buildsys": "cmake",
+  "built": {
+   "aarch64le": true,
+   "x86_64": true
+  },
+  "class": "dependent",
+  "installs": {
+   "bins": [
+    "usr/local/bin/osmium"
+   ],
+   "files": 1,
+   "headers": 0,
+   "libs": []
+  },
+  "linked_by_dev_name": [],
+  "runtime_closure": [
+   "boost",
+   "bzip2",
+   "expat",
+   "libiconv",
+   "lz4",
+   "xz",
+   "zlib"
+  ],
+  "runtime_deps": [
+   "boost",
+   "bzip2",
+   "expat",
+   "lz4",
+   "zlib"
+  ],
+  "standalone_verified": {},
+  "undeclared": [],
+  "unresolved": [],
+  "version": "1.19.1"
  },
  "osqp": {
   "build_closure": [],
@@ -33608,6 +35145,47 @@
   "unresolved": [],
   "version": "26.2.1"
  },
+ "python3-certifi": {
+  "build_closure": [
+   "bzip2",
+   "expat",
+   "gdbm",
+   "gettext",
+   "libffi",
+   "libiconv",
+   "libunistring",
+   "ncurses",
+   "openssl",
+   "python3",
+   "readline",
+   "sqlite",
+   "xz",
+   "zlib",
+   "zstd"
+  ],
+  "build_deps": [
+   "python3"
+  ],
+  "buildsys": "custom",
+  "built": {
+   "aarch64le": true,
+   "x86_64": true
+  },
+  "class": "runtime-standalone",
+  "installs": {
+   "bins": [],
+   "files": 12,
+   "headers": 0,
+   "libs": []
+  },
+  "linked_by_dev_name": [],
+  "runtime_closure": [],
+  "runtime_deps": [],
+  "standalone_verified": {},
+  "undeclared": [],
+  "unresolved": [],
+  "version": "2026.11.20"
+ },
  "python3-cffi": {
   "build_closure": [
    "bzip2",
@@ -33655,6 +35233,49 @@
   "undeclared": [],
   "unresolved": [],
   "version": "2.1.1"
+ },
+ "python3-charset-normalizer": {
+  "build_closure": [
+   "bzip2",
+   "expat",
+   "gdbm",
+   "gettext",
+   "libffi",
+   "libiconv",
+   "libunistring",
+   "ncurses",
+   "openssl",
+   "python3",
+   "readline",
+   "sqlite",
+   "xz",
+   "zlib",
+   "zstd"
+  ],
+  "build_deps": [
+   "python3"
+  ],
+  "buildsys": "custom",
+  "built": {
+   "aarch64le": true,
+   "x86_64": true
+  },
+  "class": "runtime-standalone",
+  "installs": {
+   "bins": [
+    "usr/local/bin/normalizer"
+   ],
+   "files": 20,
+   "headers": 0,
+   "libs": []
+  },
+  "linked_by_dev_name": [],
+  "runtime_closure": [],
+  "runtime_deps": [],
+  "standalone_verified": {},
+  "undeclared": [],
+  "unresolved": [],
+  "version": "3.5.3"
  },
  "python3-click": {
   "build_closure": [
@@ -39173,6 +40794,47 @@
   "unresolved": [],
   "version": "6.0.4"
  },
+ "python3-requests": {
+  "build_closure": [
+   "bzip2",
+   "expat",
+   "gdbm",
+   "gettext",
+   "libffi",
+   "libiconv",
+   "libunistring",
+   "ncurses",
+   "openssl",
+   "python3",
+   "readline",
+   "sqlite",
+   "xz",
+   "zlib",
+   "zstd"
+  ],
+  "build_deps": [
+   "python3"
+  ],
+  "buildsys": "custom",
+  "built": {
+   "aarch64le": true,
+   "x86_64": true
+  },
+  "class": "runtime-standalone",
+  "installs": {
+   "bins": [],
+   "files": 26,
+   "headers": 0,
+   "libs": []
+  },
+  "linked_by_dev_name": [],
+  "runtime_closure": [],
+  "runtime_deps": [],
+  "standalone_verified": {},
+  "undeclared": [],
+  "unresolved": [],
+  "version": "2.34.2"
+ },
  "python3-rosdistro": {
   "build_closure": [
    "bzip2",
@@ -39889,6 +41551,70 @@
   "undeclared": [],
   "unresolved": [],
   "version": "0.26.2"
+ },
+ "python3-tflite-runtime": {
+  "build_closure": [
+   "bzip2",
+   "expat",
+   "gdbm",
+   "gettext",
+   "libffi",
+   "libiconv",
+   "libunistring",
+   "ncurses",
+   "numpy",
+   "openblas",
+   "openssl",
+   "pybind11",
+   "python3",
+   "readline",
+   "sqlite",
+   "xz",
+   "zlib",
+   "zstd"
+  ],
+  "build_deps": [
+   "python3",
+   "numpy",
+   "pybind11"
+  ],
+  "buildsys": "custom",
+  "built": {
+   "aarch64le": true,
+   "x86_64": true
+  },
+  "class": "dependent",
+  "installs": {
+   "bins": [],
+   "files": 9,
+   "headers": 0,
+   "libs": []
+  },
+  "linked_by_dev_name": [],
+  "runtime_closure": [
+   "bzip2",
+   "expat",
+   "gdbm",
+   "gettext",
+   "libffi",
+   "libiconv",
+   "libunistring",
+   "ncurses",
+   "openssl",
+   "python3",
+   "readline",
+   "sqlite",
+   "xz",
+   "zlib",
+   "zstd"
+  ],
+  "runtime_deps": [
+   "python3"
+  ],
+  "standalone_verified": {},
+  "undeclared": [],
+  "unresolved": [],
+  "version": "2.16.1"
  },
  "python3-time-machine": {
   "build_closure": [
@@ -40970,6 +42696,71 @@
   "undeclared": [],
   "unresolved": [],
   "version": "11.10.1"
+ },
+ "qpid-proton": {
+  "build_closure": [
+   "libuv",
+   "openssl"
+  ],
+  "build_deps": [
+   "libuv",
+   "openssl"
+  ],
+  "buildsys": "cmake",
+  "built": {
+   "aarch64le": true,
+   "x86_64": true
+  },
+  "class": "dependent",
+  "installs": {
+   "bins": [],
+   "files": 239,
+   "headers": 111,
+   "libs": [
+    "usr/local/lib/libqpid-proton-core.so",
+    "usr/local/lib/libqpid-proton-core.so.10",
+    "usr/local/lib/libqpid-proton-core.so.10.16.0",
+    "usr/local/lib/libqpid-proton-cpp.so",
+    "usr/local/lib/libqpid-proton-cpp.so.12",
+    "usr/local/lib/libqpid-proton-cpp.so.12.14.0",
+    "usr/local/lib/libqpid-proton-proactor.so",
+    "usr/local/lib/libqpid-proton-proactor.so.1",
+    "usr/local/lib/libqpid-proton-proactor.so.1.11.0",
+    "usr/local/lib/libqpid-proton.so",
+    "usr/local/lib/libqpid-proton.so.11",
+    "usr/local/lib/libqpid-proton.so.11.19.0"
+   ]
+  },
+  "linked_by_dev_name": [],
+  "runtime_closure": [
+   "abseil",
+   "brotli",
+   "c-ares",
+   "curl",
+   "grpc",
+   "jsoncpp",
+   "libuv",
+   "nghttp2",
+   "openssl",
+   "opentelemetry-cpp",
+   "protobuf",
+   "re2",
+   "zlib",
+   "zstd"
+  ],
+  "runtime_deps": [
+   "jsoncpp",
+   "libuv",
+   "openssl",
+   "opentelemetry-cpp"
+  ],
+  "standalone_verified": {},
+  "undeclared": [
+   "jsoncpp",
+   "opentelemetry-cpp"
+  ],
+  "unresolved": [],
+  "version": "0.41.1"
  },
  "qt6": {
   "build_closure": [
@@ -49855,6 +51646,72 @@
   "unresolved": [],
   "version": "1.0.3"
  },
+ "usbmuxd": {
+  "build_closure": [
+   "brotli",
+   "c-ares",
+   "curl",
+   "libimobiledevice",
+   "libimobiledevice-glue",
+   "libplist",
+   "libtatsu",
+   "libusb",
+   "libusbmuxd",
+   "ncurses",
+   "nghttp2",
+   "openssl",
+   "readline",
+   "zlib",
+   "zstd"
+  ],
+  "build_deps": [
+   "libusb",
+   "libplist",
+   "libimobiledevice-glue",
+   "libimobiledevice"
+  ],
+  "buildsys": "autotools",
+  "built": {
+   "aarch64le": true,
+   "x86_64": true
+  },
+  "class": "dependent",
+  "installs": {
+   "bins": [
+    "usr/local/sbin/usbmuxd"
+   ],
+   "files": 2,
+   "headers": 0,
+   "libs": []
+  },
+  "linked_by_dev_name": [],
+  "runtime_closure": [
+   "brotli",
+   "c-ares",
+   "curl",
+   "libimobiledevice",
+   "libimobiledevice-glue",
+   "libplist",
+   "libtatsu",
+   "libusb",
+   "libusbmuxd",
+   "ncurses",
+   "nghttp2",
+   "openssl",
+   "readline",
+   "zlib",
+   "zstd"
+  ],
+  "runtime_deps": [
+   "libimobiledevice",
+   "libplist",
+   "libusb"
+  ],
+  "standalone_verified": {},
+  "undeclared": [],
+  "unresolved": [],
+  "version": "1.1.1"
+ },
  "utf8proc": {
   "build_closure": [],
   "build_deps": [],
@@ -49931,6 +51788,129 @@
   "undeclared": [],
   "unresolved": [],
   "version": "4.0.2"
+ },
+ "uxplay": {
+  "build_closure": [
+   "avahi",
+   "bzip2",
+   "dbus",
+   "expat",
+   "gdbm",
+   "gettext",
+   "glib",
+   "gobject-introspection",
+   "gst-plugins-base",
+   "gstreamer",
+   "libdaemon",
+   "libffi",
+   "libice",
+   "libiconv",
+   "libogg",
+   "libplist",
+   "libsm",
+   "libtheora",
+   "libunistring",
+   "libvorbis",
+   "libx11",
+   "libxau",
+   "libxcb",
+   "libxdmcp",
+   "libxext",
+   "libxml2",
+   "ncurses",
+   "openssl",
+   "opus",
+   "orc",
+   "pcre2",
+   "pthread-stubs",
+   "python3",
+   "readline",
+   "sqlite",
+   "xcb-proto",
+   "xorgproto",
+   "xtrans",
+   "xz",
+   "zlib",
+   "zstd"
+  ],
+  "build_deps": [
+   "openssl",
+   "libplist",
+   "gstreamer",
+   "gst-plugins-base",
+   "avahi",
+   "dbus",
+   "libx11",
+   "libxext",
+   "libsm",
+   "libice"
+  ],
+  "buildsys": "cmake",
+  "built": {
+   "aarch64le": true,
+   "x86_64": true
+  },
+  "class": "dependent",
+  "installs": {
+   "bins": [
+    "usr/local/bin/uxplay",
+    "usr/local/bin/uxplay-beacon.py",
+    "usr/local/bin/uxplay_beacon_module_BleuIO.py",
+    "usr/local/bin/uxplay_beacon_module_BlueZ.py",
+    "usr/local/bin/uxplay_beacon_module_HCI.py"
+   ],
+   "files": 13,
+   "headers": 0,
+   "libs": []
+  },
+  "linked_by_dev_name": [],
+  "runtime_closure": [
+   "avahi",
+   "dbus",
+   "expat",
+   "gettext",
+   "glib",
+   "gst-plugins-base",
+   "gstreamer",
+   "libdaemon",
+   "libffi",
+   "libice",
+   "libiconv",
+   "libogg",
+   "libplist",
+   "libsm",
+   "libtheora",
+   "libunistring",
+   "libvorbis",
+   "libx11",
+   "libxau",
+   "libxcb",
+   "libxdmcp",
+   "libxext",
+   "ncurses",
+   "openssl",
+   "opus",
+   "pcre2",
+   "zlib"
+  ],
+  "runtime_deps": [
+   "avahi",
+   "dbus",
+   "gettext",
+   "glib",
+   "gst-plugins-base",
+   "gstreamer",
+   "libice",
+   "libplist",
+   "libsm",
+   "libx11",
+   "libxext",
+   "openssl"
+  ],
+  "standalone_verified": {},
+  "undeclared": [],
+  "unresolved": [],
+  "version": "1.73.7"
  },
  "vala": {
   "build_closure": [

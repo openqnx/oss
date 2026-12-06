@@ -1,0 +1,40 @@
+QNX: the default configuration directory and the data directory (update modules, identity and inventory scripts) under the install prefix -- <prefix>/etc/mender and <prefix>/share/mender -- instead of /etc/mender and /usr/share/mender: a QNX image's root file system is read-only, and the package installs its modules under the prefix. The data store stays /var/lib/mender (writable). Only when CMAKE_SYSTEM_NAME is QNX.
+
+Upstream-Status: QNX-specific
+
+--- a/CMakeLists.txt
++++ b/CMakeLists.txt
+@@ -6,6 +6,11 @@
+ 
+ project(mender)
+ 
++# QNX: default paths under the install prefix (src/client_shared/conf.hpp).
++if(CMAKE_SYSTEM_NAME STREQUAL "QNX")
++  add_compile_definitions(MENDER_INSTALL_PREFIX="${CMAKE_INSTALL_PREFIX}")
++endif()
++
+ if(NOT "${MENDER_NO_BUILD}" STREQUAL "1")
+   include(main.cmake)
+ endif()
+--- a/src/client_shared/conf.hpp
++++ b/src/client_shared/conf.hpp
+@@ -142,9 +142,19 @@
+ };
+ 
+ struct DefaultPathsType {
++#ifdef MENDER_INSTALL_PREFIX
++	// QNX: the root file system is read-only and the package lives under its
++	// install prefix: configuration in <prefix>/etc/mender, modules, identity
++	// and inventory scripts in <prefix>/share/mender (the data store stays in
++	// /var/lib/mender, which is writable).
++	string path_conf_dir = path::Join(MENDER_INSTALL_PREFIX "/etc", "mender");
++	string conf_file = path::Join(path_conf_dir, "mender.conf");
++	string path_data_dir = path::Join(MENDER_INSTALL_PREFIX "/share", "mender");
++#else
+ 	string path_conf_dir = path::Join("/etc", "mender");
+ 	string conf_file = path::Join(path_conf_dir, "mender.conf");
+ 	string path_data_dir = path::Join("/usr/share", "mender");
++#endif
+ 	string data_store = path::Join("/var/lib", "mender");
+ 	string fallback_conf_file = path::Join(data_store, "mender.conf");
+ };

@@ -7,7 +7,7 @@ BUILDSYS=custom
 # may refuse a pip install outside one), in the source tree.
 # Left out: Python modules and the Python clients (gpsfake, xgps, ...; the
 # target's Python is another build), Qt bindings, D-Bus export, BlueZ and
-# libusb device discovery, systemd socket activation and the Raspberry Pi
+# libusb device discovery, systemd socket activation and the GPIO
 # HAT pin magic (Linux only). No shared-memory export: QNX has no System V
 # shared memory (sys/shm.h); clients get the fixes over the socket.
 # Man pages need asciidoctor.

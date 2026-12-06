@@ -115,7 +115,7 @@ Why the configuration looks like this (from [`recipe.sh`](recipe.sh)):
 
 - gpsd: GPS service daemon -- reads GPS/GNSS receivers on serial ports and serves the fixes to clients over TCP (libgps, gpspipe, gpsdecode, cgps ...). Ported by request; see ports/gpsd/README.md.
 - ncurses: the full-screen clients cgps and gpsmon.
-- gpsd builds with SCons, in a venv of its own (the build machine's Python may refuse a pip install outside one), in the source tree. Left out: Python modules and the Python clients (gpsfake, xgps, ...; the target's Python is another build), Qt bindings, D-Bus export, BlueZ and libusb device discovery, systemd socket activation and the Raspberry Pi HAT pin magic (Linux only). No shared-memory export: QNX has no System V shared memory (sys/shm.h); clients get the fixes over the socket. Man pages need asciidoctor. target_platform=qnx: no Linux- or BSD-only build flags; the tools come from the environment (CC, CXX, AR, SHLINK), as for any cross build.
+- gpsd builds with SCons, in a venv of its own (the build machine's Python may refuse a pip install outside one), in the source tree. Left out: Python modules and the Python clients (gpsfake, xgps, ...; the target's Python is another build), Qt bindings, D-Bus export, BlueZ and libusb device discovery, systemd socket activation and the GPIO HAT pin magic (Linux only). No shared-memory export: QNX has no System V shared memory (sys/shm.h); clients get the fixes over the socket. Man pages need asciidoctor. target_platform=qnx: no Linux- or BSD-only build flags; the tools come from the environment (CC, CXX, AR, SHLINK), as for any cross build.
 
 Or all of steps 2–4 at once: `./scripts/qnxbuild -a $QNX_ARCH gpsd`.
 
@@ -237,7 +237,7 @@ BUILDSYS=custom
 # may refuse a pip install outside one), in the source tree.
 # Left out: Python modules and the Python clients (gpsfake, xgps, ...; the
 # target's Python is another build), Qt bindings, D-Bus export, BlueZ and
-# libusb device discovery, systemd socket activation and the Raspberry Pi
+# libusb device discovery, systemd socket activation and the GPIO
 # HAT pin magic (Linux only). No shared-memory export: QNX has no System V
 # shared memory (sys/shm.h); clients get the fixes over the socket.
 # Man pages need asciidoctor.

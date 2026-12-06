@@ -1,0 +1,45 @@
+The BSD port's headers are macOS/FreeBSD-shaped: bacport.h includes libdispatch (used only by the MS/TP port, which QNX does not build) and the kernel-side <net/route.h>, <net/if_var.h> and <netinet/in_var.h>, which QNX does not provide or cannot compile standalone; bip-init.c includes <net/route.h> (for the routing-socket sysctl that finds the default interface) before anything declares struct sockaddr. On QNX skip the unused headers and include <sys/socket.h> first.
+
+Upstream-Status: QNX-specific
+
+--- a/ports/bsd/bacport.h
++++ b/ports/bsd/bacport.h
+@@ -50,19 +50,27 @@
+ #endif
+ 
+ #include <pthread.h>
++#ifndef __QNX__ /* libdispatch: only the MS/TP port uses it */
+ #include <dispatch/dispatch.h>
++#endif
+ 
+ #define ENUMS
+ #include <sys/socket.h>
++#ifndef __QNX__ /* kernel-side headers there, not used by the port */
+ #include <net/route.h>
++#endif
+ #include <net/if.h>
++#ifndef __QNX__
+ #include <net/if_var.h>
++#endif
+ #include <net/if_arp.h>
+ #include <net/if_dl.h>
+ #include <ifaddrs.h>
+ #include <net/ethernet.h> /* the L2 protocols */
+ #include <netinet/in.h>
++#ifndef __QNX__
+ #include <netinet/in_var.h>
++#endif
+ #include <arpa/inet.h>
+ #include <sys/un.h>
+ #include <sys/ioctl.h>
+--- a/ports/bsd/bip-init.c
++++ b/ports/bsd/bip-init.c
+@@ -8,6 +8,8 @@
+ #include <stdint.h> /* for standard integer types uint8_t etc. */
+ #include <stdbool.h> /* for the standard bool type. */
+ #include <ifaddrs.h>
++#include <sys/types.h>
++#include <sys/socket.h> /* struct sockaddr, before <net/route.h> (QNX) */
+ #include <sys/sysctl.h>
+ #include <net/route.h>
+ #include <net/if_dl.h>

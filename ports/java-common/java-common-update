@@ -1,0 +1,57 @@
+#!/bin/sh
+# java-common-update [<root>]: point lib/jvm/default-jvm at the Java to use and
+# link its programs into bin. QNX's java-common.trigger (qnx-ports/aports,
+# extra/java-common), on this tree's prefix (/usr/local) and without the GNU
+# options QNX's own sort and find lack (sort -V, find -L):
+#   - lib/jvm/forced-jvm, made by the user, wins; otherwise the newest
+#     lib/jvm/java-<N>-* that has bin/java (by its number N);
+#   - links in bin that point into ../lib/jvm/ and no longer resolve are removed;
+#   - every program in default-jvm/bin gets a link in bin.
+# Links are replaced with rm and ln -s, not ln -sfn: -n is not POSIX and
+# without it ln -sf puts the new link inside the directory the old one names.
+# <root> is the install root that holds usr/local (the apk trigger passes it);
+# without one, the root this script is installed in, as a physical path: QNX
+# makes no symbolic link through /usr/local when that is itself a link.
+if [ -n "$1" ]; then R=$1
+else R=$(cd "$(dirname "$0")/../../.." && pwd -P) || exit 1
+fi
+P=$R/usr/local
+J=$P/lib/jvm
+mkdir -p "$P/bin" || exit 1
+
+target() { # the target of the link $1 (readlink is not in every QNX image)
+  if command -v readlink >/dev/null 2>&1; then readlink "$1"
+  else ls -ld "$1" | sed 's/.* -> //'; fi
+}
+
+if [ -d "$J" ]; then
+  cd "$J" || exit 1
+  if [ -x forced-jvm/bin/java ]; then
+    rm -f default-jvm; ln -s forced-jvm default-jvm
+  else
+    best= bestn=-1
+    for d in java-*; do
+      [ -x "$d/bin/java" ] || continue
+      n=${d#java-}; n=${n%%[!0-9]*}
+      [ -n "$n" ] && [ "$n" -gt "$bestn" ] && { best=$d; bestn=$n; }
+    done
+    [ -n "$best" ] && { rm -f default-jvm; ln -s "$best" default-jvm; }
+  fi
+fi
+
+# Dangling links into ../lib/jvm/: a Java that was removed or replaced.
+for l in "$P"/bin/* "$P"/bin/.[!.]*; do
+  [ -L "$l" ] && [ ! -e "$l" ] || continue
+  case "$(target "$l")" in ../lib/jvm/*) rm -f "$l" ;; esac
+done
+
+# The programs of the Java in use (not the java-multicall.sh helper of QNX's
+# own package layout, should one be there).
+[ -d "$J/default-jvm/bin" ] || exit 0
+cd "$P/bin" || exit 1
+for f in ../lib/jvm/default-jvm/bin/*; do
+  [ -e "$f" ] || continue
+  case "${f##*/}" in java-multicall.sh) continue ;; esac
+  rm -f "${f##*/}"; ln -s "$f" "${f##*/}"
+done
+exit 0

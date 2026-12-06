@@ -115,7 +115,7 @@ Or all of steps 2–4 at once: `./scripts/qnxbuild -a $QNX_ARCH groff`.
 
 ### 5. What it installs
 
-644 files under `/usr/local`, 38 programs.
+700 files under `/usr/local`, 38 programs.
 
 ```
 /usr/local/bin/addftinfo

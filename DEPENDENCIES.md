@@ -4,18 +4,18 @@ Two kinds, by whether anything else from this repository is needed:
 
 | Kind | Meaning | Components |
 |---|---|---|
-| 🟢 **Standalone** | builds with the QNX SDP alone and runs on a stock QNX image -- port it on its own | **351** |
-| 🔴 **Dependent** | needs other components built first (listed per component, in build order) | **691** |
+| 🟢 **Standalone** | builds with the QNX SDP alone and runs on a stock QNX image -- port it on its own | **357** |
+| 🔴 **Dependent** | needs other components built first (listed per component, in build order) | **718** |
 
-Dependent components split further by what they need at run time (272 run on their own once built). Each component's README (`ports/<name>/README.md`) walks through porting it by hand from the upstream source -- download, QNX patches, configure, build, install, package, test -- with its dependencies first when it has any.
+Dependent components split further by what they need at run time (276 run on their own once built). Each component's README (`ports/<name>/README.md`) walks through porting it by hand from the upstream source -- download, QNX patches, configure, build, install, package, test -- with its dependencies first when it has any.
 
 Every component is in exactly one of three classes. The class is computed by `scripts/gen-dependency-index` from the recipes *and* from the binaries the build installed (their `DT_NEEDED` entries), so it describes what actually happens on the target, not only what the recipe declares.
 
 | Class | Build | Run on the target | Components |
 |---|---|---|---|
-| **[Standalone](#standalone)** | QNX SDP only | stock QNX image, nothing else | **351** |
-| **[Runtime-standalone](#runtime-standalone)** | needs other components first | on its own | **272** |
-| **[Dependent](#dependent)** | needs other components first | needs other components installed | **419** |
+| **[Standalone](#standalone)** | QNX SDP only | stock QNX image, nothing else | **357** |
+| **[Runtime-standalone](#runtime-standalone)** | needs other components first | on its own | **276** |
+| **[Dependent](#dependent)** | needs other components first | needs other components installed | **442** |
 
 Libraries that ship with the QNX SDP target (libc, libm, libsocket, libregex, libc++, the eventfd/epoll shims, ...) are part of every QNX 8.0 system and are never counted as dependencies.
 
@@ -25,7 +25,7 @@ Machine-readable: [`ports/dependencies.json`](ports/dependencies.json).
 
 ## Standalone
 
-351 components. Clone the upstream source, apply the patches in `ports/<name>/patches/`, build with the QNX toolchain files -- nothing else from this repository has to be built first, and the result runs on a stock QNX 8.0 target.
+357 components. Clone the upstream source, apply the patches in `ports/<name>/patches/`, build with the QNX toolchain files -- nothing else from this repository has to be built first, and the result runs on a stock QNX 8.0 target.
 
 ✅ = built against an *empty* staging tree by `scripts/verify-standalone`, proving the build cannot have picked anything up from other components.
 
@@ -34,6 +34,7 @@ Machine-readable: [`ports/dependencies.json`](ports/dependencies.json).
 | [`7zip`](ports/7zip/) | 26.06 | custom | – | 1 |
 | [`abseil`](ports/abseil/) | 20260817.0 | cmake | – | 7 |
 | [`acado`](ports/acado/) | 1.2.2_beta | cmake | – | 0 |
+| [`acados`](ports/acados/) | 0.6.1 | cmake | – | 0 |
 | [`ada`](ports/ada/) | 4.1.1 | cmake | – | 1 |
 | [`adwaita-fonts`](ports/adwaita-fonts/) | 49.0 | custom | – | 1 |
 | [`aml`](ports/aml/) | 1.0.0 | meson | – | 2 |
@@ -43,6 +44,7 @@ Machine-readable: [`ports/dependencies.json`](ports/dependencies.json).
 | [`autoconf`](ports/autoconf/) | 2.73 | autotools | – | 0 |
 | [`automake`](ports/automake/) | 1.20 | autotools | – | 0 |
 | [`aws-c-common`](ports/aws-c-common/) | 0.12.6 | cmake | – | 5 |
+| [`bacnet-stack`](ports/bacnet-stack/) | 1.7.0 | cmake | – | 0 |
 | [`bash-completion`](ports/bash-completion/) | 2.18.0 | autotools | – | 1 |
 | [`benchmark`](ports/benchmark/) | 1.10.0 | cmake | – | 1 |
 | [`bison`](ports/bison/) | 3.8.2 | autotools | – | 0 |
@@ -51,9 +53,9 @@ Machine-readable: [`ports/dependencies.json`](ports/dependencies.json).
 | [`btop`](ports/btop/) | 1.4.8 | cmake | – | 0 |
 | [`bullet3`](ports/bullet3/) | 3.25 | cmake | – | 1 |
 | [`busybox`](ports/busybox/) | 1.38.0 | custom | – | 0 |
-| [`bzip2`](ports/bzip2/) | 1.0.8 | custom | – | 17 |
-| [`c-ares`](ports/c-ares/) | 1.34.9 | cmake | – | 4 |
-| [`ca-certificates`](ports/ca-certificates/) | 20261020 | custom | – | 0 |
+| [`bzip2`](ports/bzip2/) | 1.0.8 | custom | – | 18 |
+| [`c-ares`](ports/c-ares/) | 1.34.9 | cmake | – | 5 |
+| [`ca-certificates`](ports/ca-certificates/) | 20261020 | custom | – | 1 |
 | [`capicxx-core-runtime`](ports/capicxx-core-runtime/) | 3.2.4 | cmake | – | 1 |
 | [`capstone`](ports/capstone/) | 5.0.9 | cmake | – | 0 |
 | [`casadi`](ports/casadi/) | 3.8.2 | cmake | – | 0 |
@@ -87,23 +89,23 @@ Machine-readable: [`ports/dependencies.json`](ports/dependencies.json).
 | [`double-conversion`](ports/double-conversion/) | 3.4.0 | cmake | – | 1 |
 | [`duktape`](ports/duktape/) | 2.7.0 | custom | – | 0 |
 | [`ed`](ports/ed/) | 1.22.6 | autotools | – | 0 |
-| [`eigen`](ports/eigen/) | 3.4.0 | cmake | – | 16 |
+| [`eigen`](ports/eigen/) | 3.4.0 | cmake | – | 17 |
 | [`encodings`](ports/encodings/) | 1.1.0 | autotools | – | 0 |
 | [`espeak-ng`](ports/espeak-ng/) | 1.52.0 | cmake | – | 1 |
-| [`expat`](ports/expat/) | 2.6.4 | cmake | – | 20 |
+| [`expat`](ports/expat/) | 2.6.4 | cmake | – | 21 |
 | [`fakeroot`](ports/fakeroot/) | 1.37.1.1 | autotools | – | 0 |
 | [`farmhash`](ports/farmhash/) | 1.1-git-20190513 | autotools | – | 0 |
 | [`fast-float`](ports/fast-float/) | 8.4.0 | cmake | – | 1 |
-| [`fastcdr`](ports/fastcdr/) | 2.5.0 | cmake | – | 2 |
+| [`fastcdr`](ports/fastcdr/) | 2.5.0 | cmake | – | 3 |
 | [`fastfetch`](ports/fastfetch/) | 2.66.1 | cmake | – | 0 |
 | [`fdk-aac`](ports/fdk-aac/) | 3.0.0 | cmake | – | 1 |
 | [`fft2d`](ports/fft2d/) | 2006.12.28 | custom | – | 0 |
-| [`fftw`](ports/fftw/) | 3.3.10 | autotools | – | 1 |
+| [`fftw`](ports/fftw/) | 3.3.10 | autotools | – | 2 |
 | [`findutils`](ports/findutils/) | 4.11.0 | autotools | – | 0 |
 | [`flatbuffers`](ports/flatbuffers/) | 24.3.25 | cmake | – | 0 |
 | [`flex`](ports/flex/) | 2.7.13 | autotools | – | 0 |
 | [`flutter-engine`](ports/flutter-engine/) | 3.50.1 | custom | – | 4 |
-| [`fmt`](ports/fmt/) | 11.2.0 | cmake | – | 5 |
+| [`fmt`](ports/fmt/) | 11.2.0 | cmake | – | 6 |
 | [`font-cantarell`](ports/font-cantarell/) | 0.303.1 | custom | – | 1 |
 | [`font-dejavu`](ports/font-dejavu/) | 2.37 | custom | – | 2 |
 | [`font-hack`](ports/font-hack/) | 3.003 | custom | – | 1 |
@@ -129,7 +131,7 @@ Machine-readable: [`ports/dependencies.json`](ports/dependencies.json).
 | [`geoip`](ports/geoip/) | 1.6.12 | autotools | – | 0 |
 | [`geos`](ports/geos/) | 3.15.1 | cmake | – | 0 |
 | [`gflags`](ports/gflags/) | 2.3.1 | cmake | – | 4 |
-| [`giflib`](ports/giflib/) | 6.1.3 | custom | – | 2 |
+| [`giflib`](ports/giflib/) | 6.1.3 | custom | – | 3 |
 | [`gklib`](ports/gklib/) | 5.1.1-git-20230326 | cmake | – | 1 |
 | [`glm`](ports/glm/) | 1.0.3 | cmake | – | 0 |
 | [`gloo`](ports/gloo/) | 0_git20261104 | cmake | – | 0 |
@@ -155,7 +157,8 @@ Machine-readable: [`ports/dependencies.json`](ports/dependencies.json).
 | [`iperf2`](ports/iperf2/) | 2.2.2 | autotools | – | 0 |
 | [`iso-codes`](ports/iso-codes/) | 4.18.0 | autotools | – | 1 |
 | [`isotp-c`](ports/isotp-c/) | 1.9.3 | custom | – | 0 |
-| [`jansson`](ports/jansson/) | 2.15.1 | cmake | – | 1 |
+| [`jansson`](ports/jansson/) | 2.15.1 | cmake | – | 2 |
+| [`java-common`](ports/java-common/) | 1.0 | custom | – | 1 |
 | [`json-c`](ports/json-c/) | 0.19-20260627 | cmake | – | 0 |
 | [`jsoncpp`](ports/jsoncpp/) | 1.9.8 | cmake | – | 0 |
 | [`kineto`](ports/kineto/) | 0-git-20250214 | cmake | – | 0 |
@@ -179,9 +182,9 @@ Machine-readable: [`ports/dependencies.json`](ports/dependencies.json).
 | [`libffi`](ports/libffi/) | 3.8.2 | autotools | – | 9 |
 | [`libfyaml`](ports/libfyaml/) | 0.9.6 | cmake | – | 1 |
 | [`libhevc`](ports/libhevc/) | 1.8.7 | cmake | – | 0 |
-| [`libiconv`](ports/libiconv/) | 1.19.1 | autotools | – | 30 |
+| [`libiconv`](ports/libiconv/) | 1.19.1 | autotools | – | 31 |
 | [`libinih`](ports/libinih/) | 58 | meson | – | 1 |
-| [`libjpeg-turbo`](ports/libjpeg-turbo/) | 3.2.1 | cmake | – | 26 |
+| [`libjpeg-turbo`](ports/libjpeg-turbo/) | 3.2.1 | cmake | – | 28 |
 | [`libjson`](ports/libjson/) | 0.8-git-20260512 | custom | – | 1 |
 | [`libmd`](ports/libmd/) | 1.3.0 | autotools | – | 1 |
 | [`libmetal`](ports/libmetal/) | 2026.10.0 | cmake | – | 1 |
@@ -192,7 +195,7 @@ Machine-readable: [`ports/dependencies.json`](ports/dependencies.json).
 | [`libpaper`](ports/libpaper/) | 2.3.0 | autotools | – | 1 |
 | [`libpcap`](ports/libpcap/) | 1.11.1 | autotools | – | 2 |
 | [`libpipeline`](ports/libpipeline/) | 1.5.8 | autotools | – | 1 |
-| [`libplist`](ports/libplist/) | 2.8.1 | autotools | – | 0 |
+| [`libplist`](ports/libplist/) | 2.8.1 | autotools | – | 6 |
 | [`libretro-2048`](ports/libretro-2048/) | 0-git-20241227 | custom | – | 1 |
 | [`libretro-fake08`](ports/libretro-fake08/) | 0-git-20260613 | custom | – | 1 |
 | [`libretro-mrboom`](ports/libretro-mrboom/) | 0-git-20260625 | custom | – | 1 |
@@ -209,10 +212,10 @@ Machine-readable: [`ports/dependencies.json`](ports/dependencies.json).
 | [`libucontext`](ports/libucontext/) | 1.5.2 | meson | – | 0 |
 | [`libunibreak`](ports/libunibreak/) | 8.0.1 | autotools | – | 0 |
 | [`libunwind`](ports/libunwind/) | 1.8.3 | autotools | – | 0 |
-| [`libusb`](ports/libusb/) | 1.0.30 | autotools | – | 4 |
+| [`libusb`](ports/libusb/) | 1.0.30 | autotools | – | 6 |
 | [`libutempter`](ports/libutempter/) | 1.2.3 | custom | – | 0 |
 | [`libuuid`](ports/libuuid/) | 2.42.4 | autotools | – | 2 |
-| [`libuv`](ports/libuv/) | 1.53.0 | cmake | – | 4 |
+| [`libuv`](ports/libuv/) | 1.53.0 | cmake | – | 5 |
 | [`libvpx`](ports/libvpx/) | 1.17.0 | custom | – | 2 |
 | [`libvterm`](ports/libvterm/) | 0.3.3 | custom | – | 0 |
 | [`libxcrypt`](ports/libxcrypt/) | 4.5.2 | autotools | – | 10 |
@@ -221,7 +224,7 @@ Machine-readable: [`ports/dependencies.json`](ports/dependencies.json).
 | [`libyaml`](ports/libyaml/) | 0.2.7 | cmake | – | 4 |
 | [`linux-headers-input-codes`](ports/linux-headers-input-codes/) | 6.12 | custom | – | 6 |
 | [`lmbench`](ports/lmbench/) | 3.0-git-20260929 | custom | – | 0 |
-| [`lmdb`](ports/lmdb/) | 0.9.36 | custom | – | 0 |
+| [`lmdb`](ports/lmdb/) | 0.9.36 | custom | – | 1 |
 | [`log4cpp`](ports/log4cpp/) | 1.1.6 | autotools | – | 0 |
 | [`lua`](ports/lua/) | 5.4.7 | custom | – | 0 |
 | [`lua5.1`](ports/lua5.1/) | 5.1.5 | custom | – | 1 |
@@ -230,7 +233,7 @@ Machine-readable: [`ports/dependencies.json`](ports/dependencies.json).
 | [`luajit`](ports/luajit/) | 2.1.c6ffc141 | custom | – | 4 |
 | [`luarocks`](ports/luarocks/) | 3.13.0 | custom | – | 0 |
 | [`lxde-icon-theme`](ports/lxde-icon-theme/) | 0.5.2 | autotools | – | 2 |
-| [`lz4`](ports/lz4/) | 1.11.1 | cmake | – | 13 |
+| [`lz4`](ports/lz4/) | 1.11.1 | cmake | – | 14 |
 | [`lzip`](ports/lzip/) | 1.26 | autotools | – | 0 |
 | [`lzo`](ports/lzo/) | 2.10 | autotools | – | 3 |
 | [`magic_enum`](ports/magic_enum/) | 0.10.0 | cmake | – | 0 |
@@ -245,16 +248,19 @@ Machine-readable: [`ports/dependencies.json`](ports/dependencies.json).
 | [`mpg123`](ports/mpg123/) | 1.33.7 | autotools | – | 1 |
 | [`msgpack-c`](ports/msgpack-c/) | 6.1.0 | cmake | – | 1 |
 | [`mujoco`](ports/mujoco/) | 3.10.0 | cmake | – | 0 |
+| [`mupdf`](ports/mupdf/) | 1.28.7 | custom | – | 0 |
 | [`muslflt`](ports/muslflt/) | 1.0-git-20240802 | custom | – | 0 |
 | [`nanoflann`](ports/nanoflann/) | 2.0.2 | cmake | – | 1 |
+| [`nanomq`](ports/nanomq/) | 0.25.7 | cmake | – | 0 |
 | [`nanomsg`](ports/nanomsg/) | 1.3.0 | cmake | – | 0 |
 | [`nanosvg`](ports/nanosvg/) | 0-git-20260709 | cmake | – | 1 |
 | [`nasm`](ports/nasm/) | 2.16.03 | custom | – | 0 |
 | [`ncnn`](ports/ncnn/) | 20261020 | cmake | – | 0 |
-| [`ncurses`](ports/ncurses/) | 6.6 | autotools | – | 25 |
+| [`ncurses`](ports/ncurses/) | 6.6 | autotools | – | 27 |
 | [`netmap`](ports/netmap/) | 14.0-git-20261027 | custom | – | 0 |
 | [`ninja`](ports/ninja/) | 1.13.1 | cmake | – | 1 |
-| [`nlohmann_json`](ports/nlohmann_json/) | 3.12.0 | cmake | – | 2 |
+| [`nlohmann_json`](ports/nlohmann_json/) | 3.12.0 | cmake | – | 3 |
+| [`nlopt`](ports/nlopt/) | 2.11.0 | cmake | – | 0 |
 | [`nng`](ports/nng/) | 1.9.0 | cmake | – | 0 |
 | [`npth`](ports/npth/) | 1.8 | autotools | – | 1 |
 | [`nspr`](ports/nspr/) | 4.39 | autotools | – | 1 |
@@ -266,14 +272,14 @@ Machine-readable: [`ports/dependencies.json`](ports/dependencies.json).
 | [`onetbb`](ports/onetbb/) | 2022.0.0 | cmake | – | 1 |
 | [`oniguruma`](ports/oniguruma/) | 6.9.10 | cmake | – | 1 |
 | [`openal-soft`](ports/openal-soft/) | 1.25.2 | cmake | – | 0 |
-| [`openblas`](ports/openblas/) | 0.3.34 | cmake | – | 5 |
+| [`openblas`](ports/openblas/) | 0.3.34 | cmake | – | 6 |
 | [`opencl-headers`](ports/opencl-headers/) | 2026.05.29 | cmake | – | 4 |
 | [`openh264`](ports/openh264/) | 2.7.0 | meson | – | 3 |
 | [`openmp`](ports/openmp/) | 22.1.8 | cmake | – | 0 |
 | [`openpam`](ports/openpam/) | 20250531 | autotools | – | 2 |
 | [`openrc`](ports/openrc/) | 0.64.4 | meson | – | 0 |
 | [`openresolv`](ports/openresolv/) | 3.17.4 | custom | – | 0 |
-| [`openssl`](ports/openssl/) | 3.5.1 | custom | – | 62 |
+| [`openssl`](ports/openssl/) | 3.5.1 | custom | – | 69 |
 | [`openttd-opengfx`](ports/openttd-opengfx/) | 8.0 | custom | – | 0 |
 | [`openttd-openmsx`](ports/openttd-openmsx/) | 0.4.2 | custom | – | 0 |
 | [`openttd-opensfx`](ports/openttd-opensfx/) | 1.0.3 | custom | – | 0 |
@@ -288,14 +294,14 @@ Machine-readable: [`ports/dependencies.json`](ports/dependencies.json).
 | [`piper-voice-en-us-joe`](ports/piper-voice-en-us-joe/) | 1.0.0 | custom | – | 0 |
 | [`pkgconf`](ports/pkgconf/) | 2.3.0 | meson | – | 1 |
 | [`portaudio`](ports/portaudio/) | 19.7.0 | cmake | – | 1 |
-| [`protobuf-c`](ports/protobuf-c/) | 1.5.2 | cmake | – | 0 |
-| [`protozero`](ports/protozero/) | 1.8.2 | cmake | – | 1 |
+| [`protobuf-c`](ports/protobuf-c/) | 1.5.2 | cmake | – | 1 |
+| [`protozero`](ports/protozero/) | 1.8.2 | cmake | – | 2 |
 | [`psychrolib`](ports/psychrolib/) | 2.5.0 | custom | – | 0 |
 | [`pthread-stubs`](ports/pthread-stubs/) | 0.5 | autotools | – | 1 |
 | [`ptpd`](ports/ptpd/) | 2.3.1 | autotools | – | 0 |
 | [`publicsuffix-list`](ports/publicsuffix-list/) | 20261031 | custom | – | 0 |
 | [`pugixml`](ports/pugixml/) | 1.16 | cmake | – | 2 |
-| [`pybind11`](ports/pybind11/) | 3.1.0 | cmake | – | 1 |
+| [`pybind11`](ports/pybind11/) | 3.1.0 | cmake | – | 2 |
 | [`qhull`](ports/qhull/) | 8.0.2 | cmake | – | 2 |
 | [`qnx-socketcan`](ports/qnx-socketcan/) | 1.0 | custom | – | 4 |
 | [`quickjs-ng`](ports/quickjs-ng/) | 0.18.0 | cmake | – | 0 |
@@ -378,14 +384,14 @@ Machine-readable: [`ports/dependencies.json`](ports/dependencies.json).
 | [`zerotier-one`](ports/zerotier-one/) | 1.16.2 | custom | – | 0 |
 | [`zimg`](ports/zimg/) | 3.0.6 | autotools | – | 0 |
 | [`zip`](ports/zip/) | 3.0 | custom | – | 1 |
-| [`zlib`](ports/zlib/) | 1.4 | cmake | – | 106 |
+| [`zlib`](ports/zlib/) | 1.4 | cmake | – | 111 |
 | [`zlib-ng`](ports/zlib-ng/) | 2.3.3 | cmake | – | 0 |
 | [`zserio`](ports/zserio/) | 2.20.0 | cmake | – | 0 |
 | [`zstd`](ports/zstd/) | 1.6.0 | cmake | – | 32 |
 
 ## Runtime-standalone
 
-272 components. They need other components at *build* time -- header-only libraries (Eigen, nlohmann_json, ...), static archives, or generators -- but what they install loads nothing from this tree. Build the listed chain first (`qnxbuild` does it); deploy the component alone.
+276 components. They need other components at *build* time -- header-only libraries (Eigen, nlohmann_json, ...), static archives, or generators -- but what they install loads nothing from this tree. Build the listed chain first (`qnxbuild` does it); deploy the component alone.
 
 | Component | Version | Needs to build | Full build chain |
 |---|---|---|---|
@@ -407,6 +413,7 @@ Machine-readable: [`ports/dependencies.json`](ports/dependencies.json).
 | [`gyp`](ports/gyp/) | 0.22.4 | python3 python3-packaging python3-setuptools | 17 |
 | [`icon-naming-utils`](ports/icon-naming-utils/) | 0.8.90 | perl-xml-simple | 3 |
 | [`itstool`](ports/itstool/) | 2.0.7 | python3 libxml2 | 16 |
+| [`java-cacerts`](ports/java-cacerts/) | 1.1 | ca-certificates | 1 |
 | [`kiss-icp`](ports/kiss-icp/) | 1.3.0 | eigen sophus onetbb tsl-robin-map | 4 |
 | [`lcms2`](ports/lcms2/) | 2.17 | zlib | 1 |
 | [`libepoxy`](ports/libepoxy/) | 1.5.10 | libx11 | 8 |
@@ -509,6 +516,8 @@ Machine-readable: [`ports/dependencies.json`](ports/dependencies.json).
 | [`python3-cantools`](ports/python3-cantools/) | 45.2.0 | python3 python3-bitstruct python3-can python3-textparser python3-argparse-addons python3-crccheck | 24 |
 | [`python3-catkin-pkg`](ports/python3-catkin-pkg/) | 1.1.1 | python3 python3-dateutil python3-docutils python3-packaging python3-pyparsing | 20 |
 | [`python3-cattrs`](ports/python3-cattrs/) | 26.2.1 | python3 python3-attrs python3-typing-extensions | 17 |
+| [`python3-certifi`](ports/python3-certifi/) | 2026.11.20 | python3 | 15 |
+| [`python3-charset-normalizer`](ports/python3-charset-normalizer/) | 3.5.3 | python3 | 15 |
 | [`python3-click`](ports/python3-click/) | 8.5.1 | python3 | 15 |
 | [`python3-colcon-argcomplete`](ports/python3-colcon-argcomplete/) | 0.3.3 | python3 python3-argcomplete python3-colcon-core | 29 |
 | [`python3-colcon-bash`](ports/python3-colcon-bash/) | 0.5.0 | python3 python3-colcon-core | 28 |
@@ -616,6 +625,7 @@ Machine-readable: [`ports/dependencies.json`](ports/dependencies.json).
 | [`python3-pytokens`](ports/python3-pytokens/) | 0.4.1 | python3 | 15 |
 | [`python3-pytz`](ports/python3-pytz/) | 2026.6 | python3 | 15 |
 | [`python3-pyyaml`](ports/python3-pyyaml/) | 6.0.4 | python3 | 15 |
+| [`python3-requests`](ports/python3-requests/) | 2.34.2 | python3 | 15 |
 | [`python3-rosdistro`](ports/python3-rosdistro/) | 1.1.0 | python3 python3-packaging python3-pyyaml python3-setuptools python3-catkin-pkg python3-rospkg | 25 |
 | [`python3-rospkg`](ports/python3-rospkg/) | 1.6.3 | python3 python3-catkin-pkg python3-pyyaml python3-distro | 23 |
 | [`python3-s3transfer`](ports/python3-s3transfer/) | 0.19.3 | python3 python3-botocore | 20 |
@@ -664,7 +674,7 @@ Machine-readable: [`ports/dependencies.json`](ports/dependencies.json).
 
 ## Dependent
 
-419 components. Both the build and the target need other components. *Runtime* is the set of components whose shared libraries these binaries load -- the packages `oss-get` installs with it.
+442 components. Both the build and the target need other components. *Runtime* is the set of components whose shared libraries these binaries load -- the packages `oss-get` installs with it.
 
 | Component | Version | Needs to build | Needs at run time | Run-time closure |
 |---|---|---|---|---|
@@ -706,6 +716,7 @@ Machine-readable: [`ports/dependencies.json`](ports/dependencies.json).
 | [`ccache`](ports/ccache/) | 4.14.4 | zstd xxhash | xxhash zstd | 2 |
 | [`ceres-solver`](ports/ceres-solver/) | 2.2.0 | eigen glog gflags | gflags glog | 2 |
 | [`civetweb`](ports/civetweb/) | 1.16 | openssl | openssl | 1 |
+| [`clazy`](ports/clazy/) | 1.17.1 | llvm | llvm | 5 |
 | [`clinfo`](ports/clinfo/) | 3.1.26.09.26 | opencl-headers opencl-icd-loader | opencl-icd-loader | 1 |
 | [`cmake`](ports/cmake/) | 4.5.1 | openssl zlib curl libuv | curl libiconv libuv openssl zlib | 9 |
 | [`coreutils`](ports/coreutils/) | 9.12 | gmp libiconv | gmp libiconv | 2 |
@@ -739,12 +750,15 @@ Machine-readable: [`ports/dependencies.json`](ports/dependencies.json).
 | [`fio`](ports/fio/) | 3.43 | zlib | zlib | 1 |
 | [`flac`](ports/flac/) | 1.5.0 | libogg | libogg | 1 |
 | [`flann`](ports/flann/) | 1.9.2 | lz4 | lz4 | 1 |
+| [`fluent-bit`](ports/fluent-bit/) | 5.2.1 | openssl c-ares | c-ares libyaml openssl | 3 |
 | [`folly`](ports/folly/) | 2026.11.23.00 | boost fast-float fmt gflags glog libevent openssl zlib zstd lz4 xz bzip2 libsodium | boost bzip2 fmt gflags glog libevent libsodium lz4 openssl xz zlib zstd | 13 |
 | [`fontconfig`](ports/fontconfig/) | 2.18.4 | freetype expat | expat freetype gettext | 10 |
 | [`fontenc`](ports/fontenc/) | 1.1.8 | xorgproto zlib | zlib | 1 |
 | [`foot`](ports/foot/) | 1.28.0 | pixman wayland wayland-protocols libxkbcommon fontconfig utf8proc tllist fcft ncurses linux-headers-input-codes | fcft fontconfig libxkbcommon pixman utf8proc wayland | 24 |
+| [`freerdp`](ports/freerdp/) | 3.34.1 | openssl zlib ffmpeg jansson libjpeg-turbo libx11 libxext libxkbfile libxcursor libxinerama libxi libxrender libxrandr libxfixes | ffmpeg icu jansson libice libsm libx11 libxcursor libxext libxfixes libxi libxinerama libxkbfile libxrandr libxrender openssl uriparser zlib | 34 |
 | [`freetype`](ports/freetype/) | 2-15-0 | zlib bzip2 libpng brotli | brotli bzip2 libpng zlib | 4 |
 | [`frei0r-plugins`](ports/frei0r-plugins/) | 3.7.1 | cairo opencv freetype | cairo opencv | 24 |
+| [`g2o`](ports/g2o/) | 20241228_git | eigen fmt spdlog suitesparse openblas metis | fmt metis openblas spdlog suitesparse | 6 |
 | [`garcon`](ports/garcon/) | 4.20.0 | glib gtk3 libxfce4util libxfce4ui | at-spi2-core cairo gdk-pixbuf gettext glib gtk3 harfbuzz libxfce4ui libxfce4util pango zlib | 50 |
 | [`gawk`](ports/gawk/) | 5.4.2 | readline ncurses | ncurses readline | 2 |
 | [`gcr`](ports/gcr/) | 3.41.2 | glib libgcrypt p11-kit libsecret gtk3 | cairo gdk-pixbuf gettext glib gtk3 libgcrypt p11-kit pango | 50 |
@@ -761,12 +775,13 @@ Machine-readable: [`ports/dependencies.json`](ports/dependencies.json).
 | [`glslang`](ports/glslang/) | 1.4.321.0 | spirv-tools spirv-headers | spirv-tools | 1 |
 | [`gnome-keyring`](ports/gnome-keyring/) | 51.1 | glib gcr libgcrypt libgpg-error p11-kit | gcr gettext glib libgcrypt | 51 |
 | [`gnumeric`](ports/gnumeric/) | 1.12.62 | glib gtk3 goffice libgsf libxml2 pango cairo zlib intltool gettext | at-spi2-core cairo fribidi gdk-pixbuf gettext glib goffice gtk3 harfbuzz libgsf libxml2 pango zlib | 51 |
-| [`gnupg`](ports/gnupg/) | 2.5.24 | libgpg-error libgcrypt libassuan libksba npth gnutls sqlite zlib bzip2 readline libiconv | bzip2 gnutls libassuan libgcrypt libgpg-error libiconv libksba ncurses npth readline sqlite zlib | 20 |
+| [`gnupg`](ports/gnupg/) | 2.5.24 | libgpg-error libgcrypt libassuan libksba npth gnutls sqlite zlib bzip2 readline libiconv | bzip2 gnutls libassuan libgcrypt libgpg-error libiconv libksba npth readline sqlite zlib | 20 |
 | [`gnutls`](ports/gnutls/) | 3.8.14 | nettle gmp libtasn1 libunistring libidn2 zlib brotli zstd | brotli gmp libidn2 libtasn1 libunistring nettle zlib zstd | 11 |
 | [`gobject-introspection`](ports/gobject-introspection/) | 1.86.0 | glib libffi python3 | glib libffi | 8 |
 | [`godot`](ports/godot/) | 4.4.1 | freetype harfbuzz graphite2 libogg libtheora libpng libvorbis libwebp opus pcre2 zlib zstd brotli libxkbcommon | brotli bzip2 freetype gettext glib graphite2 harfbuzz libiconv libogg libpng libtheora libvorbis libwebp libxkbcommon pcre2 zlib zstd | 23 |
 | [`goffice`](ports/goffice/) | 0.10.62 | glib libgsf libxml2 pango cairo gdk-pixbuf libxslt gtk3 librsvg intltool gettext | at-spi2-core cairo gdk-pixbuf gettext glib gtk3 harfbuzz libgsf librsvg libxml2 libxslt pango zlib | 50 |
 | [`gpgme`](ports/gpgme/) | 2.3.1 | libgpg-error libassuan | libassuan libgpg-error | 6 |
+| [`gpsd`](ports/gpsd/) | 3.28 | ncurses | ncurses | 1 |
 | [`graphene`](ports/graphene/) | 1.10.8 | glib | glib | 8 |
 | [`graphicsmagick`](ports/graphicsmagick/) | 1.3.46 | libpng libjpeg-turbo libtiff libwebp libjxl freetype libxml2 zlib bzip2 xz zstd lcms2 libzip | bzip2 freetype lcms2 libheif libjpeg-turbo libjxl libpng libtiff libwebp libxml2 libzip xz zlib zstd | 25 |
 | [`graphviz`](ports/graphviz/) | 16.1.2 | gd cairo pango expat zlib libtool freetype fontconfig libwebp poppler glib libx11 libxrender | cairo expat gd gettext glib harfbuzz libtool libwebp libx11 libxrender pango poppler zlib | 48 |
@@ -787,6 +802,7 @@ Machine-readable: [`ports/dependencies.json`](ports/dependencies.json).
 | [`gtk4`](ports/gtk4/) | 4.16.13 | glib graphene cairo pango gdk-pixbuf harfbuzz fribidi libepoxy wayland wayland-protocols libxkbcommon libpng libjpeg-turbo libtiff | cairo fontconfig fribidi gdk-pixbuf gettext glib graphene harfbuzz libepoxy libjpeg-turbo libpng libtiff libxkbcommon pango wayland | 40 |
 | [`gtksourceview4`](ports/gtksourceview4/) | 4.8.4 | glib gtk3 libxml2 fribidi pango | at-spi2-core cairo fribidi gdk-pixbuf gettext glib gtk3 libxml2 pango | 47 |
 | [`gtsam`](ports/gtsam/) | 4.3.0 | boost eigen | boost | 5 |
+| [`hackrf`](ports/hackrf/) | 2026.01.3 | libusb fftw | fftw libusb | 2 |
 | [`harfbuzz`](ports/harfbuzz/) | 10.1.0 | freetype glib icu graphite2 | freetype glib graphite2 icu | 14 |
 | [`hdf5`](ports/hdf5/) | 1.14.6 | zlib libaec | libaec zlib | 2 |
 | [`hidapi`](ports/hidapi/) | 0.16.0 | libusb | libiconv libusb | 2 |
@@ -818,6 +834,7 @@ Machine-readable: [`ports/dependencies.json`](ports/dependencies.json).
 | [`libdazzle`](ports/libdazzle/) | 3.44.0 | glib gtk3 | cairo gdk-pixbuf gettext glib gtk3 pango | 47 |
 | [`libdecor`](ports/libdecor/) | 0.2.5 | wayland wayland-protocols cairo pango dbus gtk3 linux-headers-input-codes | cairo dbus glib gtk3 pango wayland | 47 |
 | [`libedit`](ports/libedit/) | 20240808-3.1 | ncurses | ncurses | 1 |
+| [`libetpan`](ports/libetpan/) | 2.0.1 | openssl zlib libiconv | libiconv openssl zlib | 3 |
 | [`libevent`](ports/libevent/) | 2.1.12 | openssl | openssl | 1 |
 | [`libgcrypt`](ports/libgcrypt/) | 1.12.4 | libgpg-error | libgpg-error | 5 |
 | [`libgit2`](ports/libgit2/) | 1.9.7 | openssl zlib pcre2 | openssl pcre2 zlib | 3 |
@@ -827,7 +844,10 @@ Machine-readable: [`ports/dependencies.json`](ports/dependencies.json).
 | [`libhandy`](ports/libhandy/) | 1.8.3 | glib gtk3 | at-spi2-core cairo fribidi gdk-pixbuf gettext glib gtk3 pango | 47 |
 | [`libhangul`](ports/libhangul/) | 0.2.0 | libiconv | libiconv | 1 |
 | [`libheif`](ports/libheif/) | 1.23.7 | libde265 x265 aom dav1d openh264 libjpeg-turbo openjpeg openjph libwebp libpng libtiff zlib | aom dav1d libde265 libjpeg-turbo libpng libtiff libwebp openh264 openjpeg openjph x264 x265 zlib | 15 |
+| [`libical`](ports/libical/) | 4.0.8 | – | icu | 1 |
 | [`libidn2`](ports/libidn2/) | 2.3.8 | libunistring gettext | gettext libiconv libunistring | 4 |
+| [`libimobiledevice`](ports/libimobiledevice/) | 1.4.0 | readline ncurses libplist libimobiledevice-glue libusbmuxd libtatsu openssl | libimobiledevice-glue libplist libtatsu libusbmuxd openssl readline | 13 |
+| [`libimobiledevice-glue`](ports/libimobiledevice-glue/) | 1.3.3 | libplist | libplist | 1 |
 | [`libjxl`](ports/libjxl/) | 0.13.0 | brotli highway lcms2 libpng giflib libjpeg-turbo | brotli highway lcms2 | 3 |
 | [`libksba`](ports/libksba/) | 1.9.1 | libgpg-error | libgpg-error | 5 |
 | [`libmtp`](ports/libmtp/) | 1.1.23 | libusb libgcrypt libiconv | libgcrypt libiconv libusb | 7 |
@@ -839,23 +859,28 @@ Machine-readable: [`ports/dependencies.json`](ports/dependencies.json).
 | [`libpsl`](ports/libpsl/) | 0.23.3 | libidn2 libunistring libiconv | libiconv libidn2 libunistring | 5 |
 | [`libraqm`](ports/libraqm/) | 0.11.0 | freetype harfbuzz fribidi | freetype fribidi harfbuzz | 16 |
 | [`librdkafka`](ports/librdkafka/) | 2.16.0 | openssl zlib zstd lz4 curl | curl lz4 openssl zlib zstd | 8 |
+| [`librevenge`](ports/librevenge/) | 0.0.5 | boost zlib | zlib | 1 |
 | [`librsvg`](ports/librsvg/) | 2.60.3 | rust glib cairo pango freetype harfbuzz libxml2 gdk-pixbuf | cairo gdk-pixbuf glib libxml2 pango | 33 |
 | [`libsecret`](ports/libsecret/) | 0.21.8.2 | glib libgcrypt | glib libgcrypt | 10 |
+| [`libshumate`](ports/libshumate/) | 1.7.1 | glib cairo sqlite gtk4 libsoup json-glib protobuf-c | cairo gdk-pixbuf gettext glib graphene gtk4 json-glib libsoup pango protobuf-c sqlite | 48 |
 | [`libsm`](ports/libsm/) | 1.2.6 | libice xorgproto xtrans | libice | 1 |
 | [`libsndfile`](ports/libsndfile/) | 1.2.2 | libogg libvorbis flac opus | flac libogg libvorbis opus | 4 |
 | [`libsoup`](ports/libsoup/) | 3.8.1 | glib libxml2 sqlite nghttp2 libpsl brotli zstd | brotli gettext glib libpsl nghttp2 sqlite zlib zstd | 14 |
 | [`libssh`](ports/libssh/) | 0.11.5 | openssl zlib | openssl zlib | 2 |
 | [`libssh2`](ports/libssh2/) | 1.11.1 | openssl zlib | openssl zlib | 2 |
+| [`libtatsu`](ports/libtatsu/) | 1.1.1 | libplist curl | curl libplist | 8 |
 | [`libtermkey`](ports/libtermkey/) | 0.22 | unibilium | unibilium | 1 |
 | [`libthai`](ports/libthai/) | 0.1.30 | libdatrie | libdatrie | 2 |
 | [`libtheora`](ports/libtheora/) | 1.2.0 | libogg libvorbis | libogg | 1 |
 | [`libtiff`](ports/libtiff/) | 4.7.2 | zlib xz zstd libjpeg-turbo libwebp | libjpeg-turbo libwebp xz zlib zstd | 5 |
 | [`libtomcrypt`](ports/libtomcrypt/) | 1.18.2 | libtommath | libtommath | 1 |
 | [`libunistring`](ports/libunistring/) | 1.5 | – | libiconv | 1 |
+| [`libusbmuxd`](ports/libusbmuxd/) | 2.1.1 | libplist libimobiledevice-glue | libimobiledevice-glue libplist | 2 |
 | [`libvalkey`](ports/libvalkey/) | 0.5.0 | openssl | openssl | 1 |
 | [`libvncserver`](ports/libvncserver/) | 0.9.15 | zlib lzo libjpeg-turbo libpng gnutls openssl sdl2 | gnutls libjpeg-turbo libpng lzo openssl sdl2 zlib | 17 |
 | [`libvorbis`](ports/libvorbis/) | 1.3.7 | libogg | libogg | 1 |
 | [`libwebsockets`](ports/libwebsockets/) | 4.3.5 | openssl zlib | openssl | 1 |
+| [`libwpd`](ports/libwpd/) | 0.10.3 | librevenge | librevenge | 2 |
 | [`libx11`](ports/libx11/) | 1.8.14 | libxcb xorgproto xtrans | libxcb | 3 |
 | [`libxcb`](ports/libxcb/) | 1.17.0 | xcb-proto libxau libxdmcp xtrans pthread-stubs | libxau libxdmcp | 2 |
 | [`libxcomposite`](ports/libxcomposite/) | 0.4.7 | libx11 libxfixes xorgproto | libx11 | 4 |
@@ -898,8 +923,10 @@ Machine-readable: [`ports/dependencies.json`](ports/dependencies.json).
 | [`mame`](ports/mame/) | 0.281 | sdl2 sdl2-ttf fontconfig freetype zlib | fontconfig sdl2 sdl2-ttf zlib | 19 |
 | [`man-db`](ports/man-db/) | 2.13.3 | libpipeline gdbm groff libiconv zlib | gdbm libiconv libpipeline zlib | 4 |
 | [`mate-calc`](ports/mate-calc/) | 1.28.0 | glib gtk3 libxml2 gmp mpfr mpc | at-spi2-core cairo gdk-pixbuf gettext glib gmp gtk3 harfbuzz libxml2 mpc mpfr pango zlib | 50 |
+| [`mender`](ports/mender/) | 5.2.1 | boost dbus libarchive lmdb openssl | boost dbus libarchive lmdb openssl | 12 |
 | [`mesa`](ports/mesa/) | 26.3.1 | llvm wayland wayland-protocols zlib zstd expat | expat llvm spirv-tools wayland zlib zstd | 9 |
 | [`metis`](ports/metis/) | 5.2.1 | gklib | gklib | 1 |
+| [`micro-xrce-dds-agent`](ports/micro-xrce-dds-agent/) | 3.0.2 | fastcdr spdlog | fastcdr fmt spdlog | 3 |
 | [`minicom`](ports/minicom/) | 2.11.1 | ncurses libiconv | libiconv ncurses | 2 |
 | [`mkfontscale`](ports/mkfontscale/) | 1.2.4 | freetype fontenc zlib | fontenc freetype zlib | 6 |
 | [`mlpack`](ports/mlpack/) | 4.8.0 | armadillo ensmallen cereal | armadillo | 2 |
@@ -927,11 +954,13 @@ Machine-readable: [`ports/dependencies.json`](ports/dependencies.json).
 | [`open62541`](ports/open62541/) | 1.5.10 | openssl | openssl | 1 |
 | [`opencv`](ports/opencv/) | 4.10.0 | zlib eigen | zlib | 1 |
 | [`openexr`](ports/openexr/) | 3.5.5 | imath libdeflate openjph | imath libdeflate openjph zstd | 9 |
+| [`openjdk25`](ports/openjdk25/) | 25.0.2+10 | zlib libjpeg-turbo giflib libpng lcms2 freetype fontconfig cups java-common java-cacerts | freetype lcms2 libiconv libjpeg-turbo zlib | 8 |
 | [`openjph`](ports/openjph/) | 0.33.0 | libtiff | libtiff | 6 |
 | [`openssh`](ports/openssh/) | 10.6p2 | openssl zlib libxcrypt | libmd libxcrypt openssl zlib | 4 |
 | [`opentelemetry-cpp`](ports/opentelemetry-cpp/) | 1.30.0 | protobuf grpc abseil curl nlohmann_json zlib openssl c-ares re2 | abseil c-ares curl grpc openssl protobuf re2 zlib | 11 |
 | [`openttd`](ports/openttd/) | 15.3 | sdl2 zlib xz libpng freetype fontconfig curl lzo | curl freetype libogg libpng lzo opus opusfile sdl2 xz zlib | 17 |
 | [`opusfile`](ports/opusfile/) | 0.12 | opus libogg openssl | libogg openssl opus | 3 |
+| [`osmium-tool`](ports/osmium-tool/) | 1.19.1 | libosmium protozero boost zlib bzip2 expat lz4 nlohmann_json | boost bzip2 expat lz4 zlib | 7 |
 | [`oss-greeter`](ports/oss-greeter/) | 1.0 | gtk3 gtk-layer-shell openpam | at-spi2-core cairo gdk-pixbuf gettext glib gtk-layer-shell gtk3 harfbuzz openpam pango zlib | 49 |
 | [`oss-network-plugin`](ports/oss-network-plugin/) | 1.0 | gtk3 glib xfce4-panel | at-spi2-core cairo gdk-pixbuf gettext glib gtk3 harfbuzz libxfce4util pango xfce4-panel zlib | 55 |
 | [`oss-software`](ports/oss-software/) | 1.0 | gtk3 glib json-glib | at-spi2-core cairo gdk-pixbuf gettext glib gtk3 harfbuzz json-glib pango zlib | 48 |
@@ -966,11 +995,13 @@ Machine-readable: [`ports/dependencies.json`](ports/dependencies.json).
 | [`python3-matplotlib`](ports/python3-matplotlib/) | 3.11.2 | numpy freetype libraqm qhull python3-contourpy python3-cycler python3-fonttools python3-kiwisolver python3-packaging python3-pillow python3-pyparsing python3-dateutil | freetype libraqm python3 qhull | 26 |
 | [`python3-pillow`](ports/python3-pillow/) | 13.0.0 | python3 zlib libjpeg-turbo freetype libtiff libwebp lcms2 openjpeg libraqm | freetype lcms2 libjpeg-turbo libraqm libtiff libwebp openjpeg zlib | 24 |
 | [`python3-scipy`](ports/python3-scipy/) | 1.18.1 | numpy openblas pythran pybind11 | openblas python3 | 16 |
+| [`python3-tflite-runtime`](ports/python3-tflite-runtime/) | 2.16.1 | python3 numpy pybind11 | python3 | 15 |
 | [`python3-zstandard`](ports/python3-zstandard/) | 0.25.0 | python3 zstd | zstd | 1 |
 | [`pytorch`](ports/pytorch/) | 2.3.1 | python3 protobuf openblas | abseil openblas protobuf | 4 |
 | [`qdirstat`](ports/qdirstat/) | 2.0.1 | qt6 zlib gettext | gettext qt6 zlib | 58 |
 | [`qnx-flutter-wayland`](ports/qnx-flutter-wayland/) | 0.1 | flutter-engine wayland wayland-protocols | flutter-engine wayland | 3 |
 | [`qpdf`](ports/qpdf/) | 11.10.1 | zlib libjpeg-turbo openssl | libjpeg-turbo openssl zlib | 3 |
+| [`qpid-proton`](ports/qpid-proton/) | 0.41.1 | libuv openssl | jsoncpp libuv openssl opentelemetry-cpp | 14 |
 | [`qt6`](ports/qt6/) | 6.8.1 | zlib libpng libjpeg-turbo freetype harfbuzz pcre2 openssl icu double-conversion ffmpeg fontconfig gstreamer gst-plugins-base gst-plugins-bad libtiff libwebp zstd wayland libxkbcommon | brotli double-conversion ffmpeg fontconfig freetype glib gst-plugins-bad gst-plugins-base gstreamer harfbuzz icu libjpeg-turbo libpng libtiff libwebp libxkbcommon openssl pcre2 zlib zstd | 57 |
 | [`qt6-3d`](ports/qt6-3d/) | 6.8.1 | qt6 | libxkbcommon qt6 | 58 |
 | [`qt6-datavis3d`](ports/qt6-datavis3d/) | 6.8.1 | qt6 | qt6 | 58 |
@@ -1047,6 +1078,8 @@ Machine-readable: [`ports/dependencies.json`](ports/dependencies.json).
 | [`up-cpp`](ports/up-cpp/) | 1.0.1 | protobuf up-core-api | abseil protobuf up-core-api | 4 |
 | [`up-transport-zenoh-cpp`](ports/up-transport-zenoh-cpp/) | 1.0.0-git-20250319 | zenoh-cpp zenoh-c up-cpp up-core-api protobuf spdlog | abseil fmt protobuf spdlog up-core-api up-cpp zenoh-c | 8 |
 | [`urdfdom`](ports/urdfdom/) | 4.0.3 | urdfdom_headers console_bridge tinyxml2 | console_bridge tinyxml2 | 2 |
+| [`usbmuxd`](ports/usbmuxd/) | 1.1.1 | libusb libplist libimobiledevice-glue libimobiledevice | libimobiledevice libplist libusb | 15 |
+| [`uxplay`](ports/uxplay/) | 1.73.7 | openssl libplist gstreamer gst-plugins-base avahi dbus libx11 libxext libsm libice | avahi dbus gettext glib gst-plugins-base gstreamer libice libplist libsm libx11 libxext openssl | 27 |
 | [`vala`](ports/vala/) | 0.56.19 | glib gettext | gettext glib | 8 |
 | [`valkey`](ports/valkey/) | 9.2.1 | openssl | openssl | 1 |
 | [`vim`](ports/vim/) | 9.2.1439 | ncurses libiconv libsodium | cairo gettext glib harfbuzz libiconv libsodium ncurses pango pixman wayland zlib | 31 |
@@ -1096,11 +1129,14 @@ Machine-readable: [`ports/dependencies.json`](ports/dependencies.json).
 | [`cmake`](ports/cmake/) | libiconv | – | – |
 | [`enca`](ports/enca/) | libiconv | – | – |
 | [`exiv2`](ports/exiv2/) | libiconv | – | – |
+| [`fluent-bit`](ports/fluent-bit/) | libyaml | – | – |
 | [`fontconfig`](ports/fontconfig/) | gettext | – | – |
+| [`freerdp`](ports/freerdp/) | icu libice libsm uriparser | – | – |
 | [`graphicsmagick`](ports/graphicsmagick/) | libheif | – | – |
 | [`hidapi`](ports/hidapi/) | libiconv | – | – |
 | [`libdatrie`](ports/libdatrie/) | libiconv | – | – |
 | [`libheif`](ports/libheif/) | x264 | – | – |
+| [`libical`](ports/libical/) | icu | – | – |
 | [`libunistring`](ports/libunistring/) | libiconv | – | – |
 | [`lighttpd`](ports/lighttpd/) | libxcrypt | – | – |
 | [`llama.cpp`](ports/llama.cpp/) | openssl | – | – |
@@ -1111,6 +1147,7 @@ Machine-readable: [`ports/dependencies.json`](ports/dependencies.json).
 | [`onnxruntime`](ports/onnxruntime/) | libiconv | – | – |
 | [`openssh`](ports/openssh/) | libmd | – | – |
 | [`openttd`](ports/openttd/) | libogg opus opusfile | – | – |
+| [`qpid-proton`](ports/qpid-proton/) | jsoncpp opentelemetry-cpp | – | – |
 | [`rabbitmq-c`](ports/rabbitmq-c/) | openssl | – | – |
 | [`retroarch`](ports/retroarch/) | libxkbcommon | – | – |
 | [`ros2-jazzy-control`](ports/ros2-jazzy-control/) | orocos-kdl | libaction_msgs__rosidl_generator_c.so libaction_msgs__rosidl_typesupport_c.so libaction_msgs__rosidl_typesupport_cpp.so libaction_msgs__rosidl_typesupport_fastrtps_c.so libaction_msgs__rosidl_typesupport_introspection_c.so libament_index_cpp.so libbuiltin_interfaces__rosidl_generator_c.so libbuiltin_interfaces__rosidl_generator_py.so libbuiltin_interfaces__rosidl_typesupport_c.so libbuiltin_interfaces__rosidl_typesupport_fastrtps_c.so libbuiltin_interfaces__rosidl_typesupport_fastrtps_cpp.so libbuiltin_interfaces__rosidl_typesupport_introspection_c.so libbuiltin_interfaces__rosidl_typesupport_introspection_cpp.so libclass_loader.so libdiagnostic_msgs__rosidl_typesupport_cpp.so libgeometry_msgs__rosidl_generator_c.so libgeometry_msgs__rosidl_generator_py.so libgeometry_msgs__rosidl_typesupport_c.so libgeometry_msgs__rosidl_typesupport_cpp.so libgeometry_msgs__rosidl_typesupport_fastrtps_c.so libgeometry_msgs__rosidl_typesupport_fastrtps_cpp.so libgeometry_msgs__rosidl_typesupport_introspection_c.so libgeometry_msgs__rosidl_typesupport_introspection_cpp.so libkdl_parser.so liblibstatistics_collector.so liblifecycle_msgs__rosidl_generator_c.so liblifecycle_msgs__rosidl_generator_py.so liblifecycle_msgs__rosidl_typesupport_c.so liblifecycle_msgs__rosidl_typesupport_fastrtps_c.so liblifecycle_msgs__rosidl_typesupport_fastrtps_cpp.so liblifecycle_msgs__rosidl_typesupport_introspection_c.so liblifecycle_msgs__rosidl_typesupport_introspection_cpp.so libnav_msgs__rosidl_typesupport_cpp.so librcl.so librcl_action.so librcl_interfaces__rosidl_typesupport_cpp.so librclcpp.so librclcpp_action.so librclcpp_lifecycle.so librcpputils.so librcutils.so librmw.so librosidl_dynamic_typesupport.so librosidl_runtime_c.so librosidl_typesupport_c.so librosidl_typesupport_cpp.so librosidl_typesupport_fastrtps_c.so librosidl_typesupport_fastrtps_cpp.so librosidl_typesupport_introspection_c.so librosidl_typesupport_introspection_cpp.so libsensor_msgs__rosidl_generator_c.so libsensor_msgs__rosidl_generator_py.so libsensor_msgs__rosidl_typesupport_c.so libsensor_msgs__rosidl_typesupport_cpp.so libsensor_msgs__rosidl_typesupport_fastrtps_c.so libsensor_msgs__rosidl_typesupport_fastrtps_cpp.so libsensor_msgs__rosidl_typesupport_introspection_c.so libsensor_msgs__rosidl_typesupport_introspection_cpp.so libservice_msgs__rosidl_generator_c.so libservice_msgs__rosidl_generator_py.so libservice_msgs__rosidl_typesupport_c.so libservice_msgs__rosidl_typesupport_fastrtps_c.so libservice_msgs__rosidl_typesupport_fastrtps_cpp.so libservice_msgs__rosidl_typesupport_introspection_c.so libservice_msgs__rosidl_typesupport_introspection_cpp.so libstatistics_msgs__rosidl_typesupport_cpp.so libstd_msgs__rosidl_generator_c.so libstd_msgs__rosidl_generator_py.so libstd_msgs__rosidl_typesupport_c.so libstd_msgs__rosidl_typesupport_cpp.so libstd_msgs__rosidl_typesupport_fastrtps_c.so libstd_msgs__rosidl_typesupport_fastrtps_cpp.so libstd_msgs__rosidl_typesupport_introspection_c.so libstd_msgs__rosidl_typesupport_introspection_cpp.so libstd_srvs__rosidl_typesupport_cpp.so libtf2.so libtf2_eigen_kdl.so libtf2_msgs__rosidl_typesupport_cpp.so libtf2_ros.so libtrajectory_msgs__rosidl_generator_c.so libtrajectory_msgs__rosidl_generator_py.so libtrajectory_msgs__rosidl_typesupport_c.so libtrajectory_msgs__rosidl_typesupport_cpp.so libtrajectory_msgs__rosidl_typesupport_fastrtps_c.so libtrajectory_msgs__rosidl_typesupport_fastrtps_cpp.so libtrajectory_msgs__rosidl_typesupport_introspection_c.so libtrajectory_msgs__rosidl_typesupport_introspection_cpp.so libunique_identifier_msgs__rosidl_generator_c.so libunique_identifier_msgs__rosidl_generator_py.so libunique_identifier_msgs__rosidl_typesupport_c.so libunique_identifier_msgs__rosidl_typesupport_fastrtps_c.so libunique_identifier_msgs__rosidl_typesupport_fastrtps_cpp.so libunique_identifier_msgs__rosidl_typesupport_introspection_c.so libunique_identifier_msgs__rosidl_typesupport_introspection_cpp.so liburdf.so | – |

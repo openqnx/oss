@@ -1,0 +1,23 @@
+Resolve the wrapper's lib and share directories with cd and pwd -P, not the build machine's readlink -f.
+
+The clazy wrapper script resolved its lib and share directories with
+"<build machine's readlink> -f", the absolute path CMake found when
+configuring (/usr/bin/readlink on the build machine). A QNX target need not
+have a readlink there, or one with GNU's -f, and then the wrapper finds no
+ClazyPlugin.so. "cd <dir> && pwd -P" gives the same physical path with
+POSIX sh alone, on every system.
+
+Upstream-Status: QNX-specific
+
+--- a/clazy.cmake
++++ b/clazy.cmake
+@@ -1,7 +1,7 @@
+ #!/usr/bin/env sh
+ 
+-libdir=$("@READLINK_CMD@" -f "$(dirname ${0})/@BIN_RELATIVE_LIBDIR@")
+-sharedir=$("@READLINK_CMD@" -f "$(dirname ${0})/@BIN_RELATIVE_SHAREDIR@")
++libdir=$(cd "$(dirname "${0}")/@BIN_RELATIVE_LIBDIR@" && pwd -P)
++sharedir=$(cd "$(dirname "${0}")/@BIN_RELATIVE_SHAREDIR@" && pwd -P)
+ 
+ HELP() {
+   echo "Usage: `basename $0` [options] [clang++-options]"

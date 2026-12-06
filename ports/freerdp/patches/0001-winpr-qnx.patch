@@ -1,0 +1,106 @@
+WinPR (FreeRDP's portability layer) on QNX: (1) GetCurrentThreadId() static-asserts that pthread_t is pointer-sized, which QNX's int pthread_t is not -- QNX's pthread_t is already the thread id; (2) the tick counter picks clock_gettime() only when _POSIX_C_SOURCE is defined and otherwise Linux's sysinfo()/<sys/sysinfo.h> -- QNX has clock_gettime(CLOCK_MONOTONIC) and no sysinfo; (3) no CRTSCTS in QNX termios (hardware flow control is IHFLOW | OHFLOW); (4) the System V TCGETA/TCSETA* requests QNX's <sys/ioctl.h> defines use struct termio, which QNX does not declare -- undefine them in the serial port code; (5) the time-zone scan reads dirent d_type, which QNX's struct dirent lacks -- ask lstat() instead.
+
+Upstream-Status: QNX-specific
+
+--- a/winpr/libwinpr/comm/comm.c
++++ b/winpr/libwinpr/comm/comm.c
+@@ -55,6 +55,15 @@
+ 
+ #include "comm.h"
+ 
++#ifdef __QNX__
++/* QNX's <sys/ioctl.h> defines the System V TCGETA/TCSETA* requests in terms
++ * of struct termio, which QNX does not declare; they are unusable there. */
++#undef TCGETA
++#undef TCSETA
++#undef TCSETAW
++#undef TCSETAF
++#endif
++
+ static wLog* sLog = nullptr;
+ 
+ struct comm_device
+--- a/winpr/libwinpr/comm/comm_serial_sys.c
++++ b/winpr/libwinpr/comm/comm_serial_sys.c
+@@ -28,6 +28,11 @@
+ #include <unistd.h>
+ 
+ #include "comm_serial_sys.h"
++
++#if defined(__QNX__) && !defined(CRTSCTS)
++/* QNX spells RTS/CTS hardware flow control as its two halves */
++#define CRTSCTS (IHFLOW | OHFLOW)
++#endif
+ #include "comm.h"
+ 
+ #include <winpr/crt.h>
+--- a/winpr/libwinpr/sysinfo/sysinfo.c
++++ b/winpr/libwinpr/sysinfo/sysinfo.c
+@@ -48,7 +48,7 @@
+ #endif
+ 
+ #if !defined(_WIN32)
+-#if (defined(_POSIX_C_SOURCE) && (_POSIX_C_SOURCE >= 199309L)) || defined(__EMSCRIPTEN__)
++#if (defined(_POSIX_C_SOURCE) && (_POSIX_C_SOURCE >= 199309L)) || defined(__EMSCRIPTEN__) || defined(__QNX__)
+ #include <time.h>
+ #elif !defined(__APPLE__)
+ #include <sys/time.h>
+@@ -995,7 +995,7 @@
+ UINT64 winpr_GetTickCount64NS(void)
+ {
+ 	UINT64 ticks = 0;
+-#if (defined(_POSIX_C_SOURCE) && (_POSIX_C_SOURCE >= 199309L)) || defined(__EMSCRIPTEN__)
++#if (defined(_POSIX_C_SOURCE) && (_POSIX_C_SOURCE >= 199309L)) || defined(__EMSCRIPTEN__) || defined(__QNX__)
+ 	struct timespec ts = WINPR_C_ARRAY_INIT;
+ 
+ 	if (clock_gettime(CLOCK_ID, &ts) == 0)
+--- a/winpr/libwinpr/thread/thread.c
++++ b/winpr/libwinpr/thread/thread.c
+@@ -931,6 +931,9 @@
+ 	return WINPR_CXX_COMPAT_CAST(DWORD, getthrid());
+ #elif defined(__linux__)
+ 	return WINPR_CXX_COMPAT_CAST(DWORD, syscall(SYS_gettid));
++#elif defined(__QNX__)
++	/* pthread_t is the (int) thread id, unique within the process */
++	return WINPR_CXX_COMPAT_CAST(DWORD, pthread_self());
+ #else
+ 	pthread_t tid = pthread_self();
+ 	/* Since pthread_t can be 64-bits on some systems, take just the    */
+--- a/winpr/libwinpr/timezone/TimeZoneIanaAbbrevMap.c
++++ b/winpr/libwinpr/timezone/TimeZoneIanaAbbrevMap.c
+@@ -116,6 +116,26 @@
+ 	return path;
+ }
+ 
++#if defined(__QNX__)
++/* QNX's struct dirent has no d_type: ask lstat() for the entry type */
++#include <sys/stat.h>
++#define DT_DIR S_IFDIR
++#define DT_LNK S_IFLNK
++#define DT_REG S_IFREG
++static int dirent_type(const char* dir, const struct dirent* dp)
++{
++	struct stat st = WINPR_C_ARRAY_INIT;
++	char* p = nullptr;
++	size_t plen = 0;
++	winpr_asprintf(&p, &plen, "%s/%s", dir, dp->d_name);
++	const int rc = p ? lstat(p, &st) : -1;
++	free(p);
++	return (rc == 0) ? (int)(st.st_mode & S_IFMT) : -1;
++}
++#else
++#define dirent_type(dir, dp) ((dp)->d_type)
++#endif
++
+ static void iterate_subdir_recursive(const char* base, const char* bname, const char* name)
+ {
+ 	char* path = topath(base, bname, name);
+@@ -129,7 +149,7 @@
+ 		// NOLINTNEXTLINE(concurrency-mt-unsafe)
+ 		while ((dp = readdir(d)) != nullptr)
+ 		{
+-			switch (dp->d_type)
++			switch (dirent_type(path, dp))
+ 			{
+ 				case DT_DIR:
+ 				{

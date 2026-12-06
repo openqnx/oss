@@ -1,0 +1,19 @@
+QNX has no <endian.h>; the 64-bit byte swaps come from <gulliver.h> (ENDIAN_BE64), part of libc's headers.
+
+Upstream-Status: QNX-specific
+
+--- a/lib/byteutils.c
++++ b/lib/byteutils.c
+@@ -36,7 +36,11 @@
+ #endif
+ #else
+ #  ifndef htonll
+-#   ifdef SYS_ENDIAN_H
++#   if defined(__QNX__)
++#    include <gulliver.h>
++#    define htobe64(x) ENDIAN_BE64(x)
++#    define be64toh(x) ENDIAN_BE64(x)
++#   elif defined(SYS_ENDIAN_H)
+ #    include <sys/endian.h>
+ #   else
+ #    include <endian.h>

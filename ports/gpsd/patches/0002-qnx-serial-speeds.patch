@@ -1,0 +1,31 @@
+QNX's <termios.h> has no B230400 (its speed_t is the baud rate itself and it names nothing above B115200) and no CRTSCTS (RTS/CTS flow control is IHFLOW | OHFLOW). The speed table now uses B230400 only where it exists and on QNX lists 230400, 460800 and 921600 as plain rates; CRTSCTS falls back to IHFLOW | OHFLOW on QNX instead of 0, so gpsd really turns hardware flow control off.
+
+Upstream-Status: QNX-specific
+
+--- a/gpsd/serial.c
++++ b/gpsd/serial.c
+@@ -41,6 +41,9 @@
+ #ifndef CRTSCTS
+ #  ifdef CNEW_RTSCTS
+ #    define CRTSCTS CNEW_RTSCTS
++#  elif defined(__QNX__)
++     // QNX spells RTS/CTS hardware flow control as its two halves
++#    define CRTSCTS (IHFLOW | OHFLOW)
+ #  else
+ #    define CRTSCTS 0
+ #  endif  // CNEW_RTSCTS
+@@ -409,7 +412,14 @@
+     {B38400, 38400},
+     {B57600, 57600},
+     {B115200, 115200},
++#ifdef B230400
+     {B230400, 230400},
++#elif defined(__QNX__)
++    // QNX's speed_t is the rate itself, and it names nothing above 115200
++    {230400, 230400},
++    {460800, 460800},
++    {921600, 921600},
++#endif
+ #ifdef B460800
+         {B460800, 460800},
+ #endif

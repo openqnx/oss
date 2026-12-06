@@ -11,7 +11,7 @@
 | Build system | GNU Autotools |
 | QNX patches | 2 |
 | Build dependencies | [`libgpg-error`](../libgpg-error/) [`libgcrypt`](../libgcrypt/) [`libassuan`](../libassuan/) [`libksba`](../libksba/) [`npth`](../npth/) [`gnutls`](../gnutls/) [`sqlite`](../sqlite/) [`zlib`](../zlib/) [`bzip2`](../bzip2/) [`readline`](../readline/) [`libiconv`](../libiconv/) |
-| Run-time dependencies | [`bzip2`](../bzip2/) [`gnutls`](../gnutls/) [`libassuan`](../libassuan/) [`libgcrypt`](../libgcrypt/) [`libgpg-error`](../libgpg-error/) [`libiconv`](../libiconv/) [`libksba`](../libksba/) [`ncurses`](../ncurses/) [`npth`](../npth/) [`readline`](../readline/) [`sqlite`](../sqlite/) [`zlib`](../zlib/) |
+| Run-time dependencies | [`bzip2`](../bzip2/) [`gnutls`](../gnutls/) [`libassuan`](../libassuan/) [`libgcrypt`](../libgcrypt/) [`libgpg-error`](../libgpg-error/) [`libiconv`](../libiconv/) [`libksba`](../libksba/) [`npth`](../npth/) [`readline`](../readline/) [`sqlite`](../sqlite/) [`zlib`](../zlib/) |
 | Targets | QNX SDP 8.0 — `aarch64le`, `x86_64` |
 | On-target test | [`test_gnupg`](../../tests/src/) |
 

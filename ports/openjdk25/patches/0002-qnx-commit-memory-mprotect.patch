@@ -1,0 +1,58 @@
+QNX's own port of OpenJDK 25 (qnx-ports/jdk25u, tag qnx-jdk-25.0.2+10_p1), its second commit ("temp fix for weird bazel crash"): os::pd_commit_memory on QNX commits a reserved range by mprotect() alone, for data as for code, instead of mapping it again with mmap(MAP_FIXED). QNX's kernel backs the range already when HotSpot reserves it, so a second fixed mapping over it is not needed, and QNX found the JVM crashing under Bazel's heavy heap use with it; the change is kept as QNX ships it (the package the qnx-ports bazel6 runs on).
+
+Upstream-Status: QNX-specific (from qnx-ports)
+
+From 7f9f8f6b35c22200c6723285cab4ade7eb08d89c Mon Sep 17 00:00:00 2001
+From: Aaron Bassett <email withheld>
+Date: Sun, 26 Apr 2026 10:30:02 +0000
+Subject: [PATCH] qnx: temp fix for weird bazel crash
+
+---
+diff --git a/src/hotspot/os/qnx/os_qnx.cpp b/src/hotspot/os/qnx/os_qnx.cpp
+index 16aab6a1334..ffb1f4b9071 100644
+--- a/src/hotspot/os/qnx/os_qnx.cpp
++++ b/src/hotspot/os/qnx/os_qnx.cpp
+@@ -1255,33 +1255,19 @@ static void warn_fail_commit_memory(char* addr, size_t size, bool exec,
+            os::errno_name(err), err);
+ }
+ 
+-// NOTE: Qnx kernel does not really reserve the pages for us.
+-//       All it does is to check if there are enough free pages
+-//       left at the time of mmap(). This could be a potential
+-//       problem.
++// NOTE: QNX kernel always maps memory but we can't just no-op this so
++// we just use memprotect
+ bool os::pd_commit_memory(char* addr, size_t size, bool exec) {
+   int prot = exec ? PROT_READ|PROT_WRITE|PROT_EXEC : PROT_READ|PROT_WRITE;
+-  if (exec) {
+-    // Do not replace MAP_JIT mappings, see JDK-8234930
+-    if (::mprotect(addr, size, prot) == 0) {
+-      return true;
+-    } else {
+-      ErrnoPreserver ep;
+-      log_trace(os, map)("mprotect failed: " RANGEFMT " errno=(%s)",
+-                         RANGEFMTARGS(addr, size),
+-                         os::strerror(ep.saved_errno()));
+-    }
++
++    Events::log_memprotect(nullptr, "Protecting memory [" INTPTR_FORMAT "," INTPTR_FORMAT "] with protection modes %x", p2i(addr), p2i(addr+size), prot);
++  if (::mprotect(addr, size, prot) == 0) {
++    return true;
+   } else {
+-    uintptr_t res = (uintptr_t) ::mmap(addr, size, prot,
+-                                       MAP_PRIVATE|MAP_FIXED|MAP_ANONYMOUS, -1, 0);
+-    if (res != (uintptr_t) MAP_FAILED) {
+-      return true;
+-    } else {
+-      ErrnoPreserver ep;
+-      log_trace(os, map)("mmap failed: " RANGEFMT " errno=(%s)",
+-                         RANGEFMTARGS(addr, size),
+-                         os::strerror(ep.saved_errno()));
+-    }
++    ErrnoPreserver ep;
++    log_trace(os, map)("mprotect failed: " RANGEFMT " errno=(%s)",
++                       RANGEFMTARGS(addr, size),
++                       os::strerror(ep.saved_errno()));
+   }
+ 
+   // Warn about any commit errors we see in non-product builds just

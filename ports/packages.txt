@@ -6,6 +6,8 @@ abseil-dev
 abuild
 acado
 acado-dev
+acados
+acados-dev
 ada
 ada-dev
 adwaita-fonts
@@ -71,6 +73,8 @@ aws-crt-cpp
 aws-crt-cpp-dev
 azure-iot-sdk-c
 azure-iot-sdk-c-dev
+bacnet-stack
+bacnet-stack-dev
 bash
 bash-completion
 bash-completion-dev
@@ -137,6 +141,8 @@ cjson
 cjson-dev
 clapack
 clapack-dev
+clazy
+clazy-dev
 cli11-dev
 clinfo
 clinfo-dev
@@ -272,6 +278,8 @@ flatbuffers
 flatbuffers-dev
 flex
 flex-dev
+fluent-bit
+fluent-bit-dev
 flutter-counter-example
 flutter-engine
 flutter-engine-dev
@@ -304,6 +312,8 @@ foot
 fp16-dev
 freeimage
 freeimage-dev
+freerdp
+freerdp-dev
 freetype
 freetype-dev
 frei0r-plugins
@@ -311,6 +321,8 @@ frei0r-plugins-dev
 fribidi
 fribidi-dev
 fxdiv-dev
+g2o
+g2o-dev
 g3log
 g3log-dev
 garcon
@@ -383,6 +395,8 @@ gperf
 gperf-dev
 gpgme
 gpgme-dev
+gpsd
+gpsd-dev
 graphene
 graphene-dev
 graphicsmagick
@@ -433,6 +447,8 @@ gumbo-parser-dev
 gyp
 gzip
 gzip-dev
+hackrf
+hackrf-dev
 hailort
 hailort-dev
 harfbuzz
@@ -487,6 +503,8 @@ itstool
 itstool-dev
 jansson
 jansson-dev
+java-cacerts
+java-common
 javascriptcore
 javascriptcore-dev
 jq
@@ -563,6 +581,8 @@ libedit
 libedit-dev
 libepoxy
 libepoxy-dev
+libetpan
+libetpan-dev
 libev
 libev-dev
 libevent
@@ -593,12 +613,18 @@ libheif
 libheif-dev
 libhevc
 libhevc-dev
+libical
+libical-dev
 libice
 libice-dev
 libiconv
 libiconv-dev
 libidn2
 libidn2-dev
+libimobiledevice
+libimobiledevice-dev
+libimobiledevice-glue
+libimobiledevice-glue-dev
 libinih
 libinih-dev
 libjpeg-turbo
@@ -652,6 +678,8 @@ libretro-fake08
 libretro-mrboom
 libretro-retro8
 libretro-samples
+librevenge
+librevenge-dev
 librsvg
 librsvg-dev
 libsamplerate
@@ -664,6 +692,8 @@ libsecret
 libsecret-dev
 libsfdo
 libsfdo-dev
+libshumate
+libshumate-dev
 libsm
 libsm-dev
 libsndfile
@@ -678,6 +708,8 @@ libssh2
 libssh2-dev
 libtasn1
 libtasn1-dev
+libtatsu
+libtatsu-dev
 libtermkey
 libtermkey-dev
 libthai
@@ -702,6 +734,8 @@ libunwind
 libunwind-dev
 libusb
 libusb-dev
+libusbmuxd
+libusbmuxd-dev
 libutempter
 libutempter-dev
 libuuid
@@ -722,6 +756,8 @@ libwebp
 libwebp-dev
 libwebsockets
 libwebsockets-dev
+libwpd
+libwpd-dev
 libx11
 libx11-dev
 libxau
@@ -859,10 +895,14 @@ mbedtls-dev
 mcap-cpp-dev
 md4c
 md4c-dev
+mender
+mender-dev
 mesa
 meson
 metis
 metis-dev
+micro-xrce-dds-agent
+micro-xrce-dds-agent-dev
 mimalloc
 mimalloc-dev
 minicom
@@ -891,6 +931,8 @@ msgpack-c
 msgpack-c-dev
 mujoco
 mujoco-dev
+mupdf
+mupdf-dev
 muslflt
 muslflt-dev
 mythes
@@ -898,6 +940,7 @@ mythes-dev
 nano
 nano-dev
 nanoflann-dev
+nanomq
 nanomsg
 nanomsg-dev
 nanosvg-dev
@@ -926,6 +969,8 @@ nginx
 nginx-dev
 ninja
 nlohmann_json-dev
+nlopt
+nlopt-dev
 nng
 nng-dev
 nodejs
@@ -979,6 +1024,7 @@ openexr
 openexr-dev
 openh264
 openh264-dev
+openjdk25
 openjpeg
 openjpeg-dev
 openjph
@@ -1010,6 +1056,7 @@ orc
 orc-dev
 orocos-kdl
 orocos-kdl-dev
+osmium-tool
 osqp
 osqp-dev
 oss-desktop
@@ -1172,7 +1219,9 @@ python3-canmatrix
 python3-cantools
 python3-catkin-pkg
 python3-cattrs
+python3-certifi
 python3-cffi
+python3-charset-normalizer
 python3-click
 python3-colcon-argcomplete
 python3-colcon-bash
@@ -1288,6 +1337,7 @@ python3-pytest-xdist
 python3-pytokens
 python3-pytz
 python3-pyyaml
+python3-requests
 python3-rosdistro
 python3-rospkg
 python3-s3transfer
@@ -1303,6 +1353,7 @@ python3-snowballstemmer
 python3-sortedcontainers
 python3-sounddevice
 python3-textparser
+python3-tflite-runtime
 python3-time-machine
 python3-tomli
 python3-tornado
@@ -1339,6 +1390,8 @@ qnx-socketcan
 qnx-socketcan-dev
 qpdf
 qpdf-dev
+qpid-proton
+qpid-proton-dev
 qt6
 qt6-3d
 qt6-3d-dev
@@ -1571,12 +1624,16 @@ urdfdom-dev
 urdfdom_headers-dev
 uriparser
 uriparser-dev
+usbmuxd
+usbmuxd-dev
 utf8proc
 utf8proc-dev
 util-macros
 util-macros-dev
 uvgrtp
 uvgrtp-dev
+uxplay
+uxplay-dev
 vala
 vala-dev
 valkey

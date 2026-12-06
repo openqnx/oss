@@ -1,0 +1,16 @@
+G2O_SRC_DIR (the source directory, used only by the unit tests) was written into the installed g2o/config.h, which put a build-machine path into the package. Leave it undefined.
+
+Upstream-Status: QNX-specific
+
+--- a/CMakeLists.txt
++++ b/CMakeLists.txt
+@@ -501,7 +501,8 @@
+ set(G2O_TARGETS_EXPORT_NAME "${PROJECT_NAME}Targets")
+ set(G2O_CONFIG_INSTALL_DIR "lib/cmake/${PROJECT_NAME}")
+ set(G2O_NAMESPACE "${PROJECT_NAME}::")
+-set(G2O_SRC_DIR "${PROJECT_SOURCE_DIR}")
++# QNX: G2O_SRC_DIR only serves the unit tests; leave it undefined so the installed config.h names no build-machine path
++# set(G2O_SRC_DIR "${PROJECT_SOURCE_DIR}")
+ 
+ include(CMakePackageConfigHelpers)
+ WRITE_BASIC_PACKAGE_VERSION_FILE(

@@ -1,0 +1,149 @@
+QNX portability fixes in fluent-bit and its bundled chunkio and monkey: (1) no <endian.h> -- flb_endian.h and chunkio's crc32.c take QNX's <net/netbyte.h> (htole16/le32toh/be64toh ...), crc32 its byte order from the compiler; (2) flb_coro.h and flb_output.h define an empty _XOPEN_SOURCE for macOS, which QNX's <sys/platform.h> rejects ('This version of XOPEN_SOURCE is not supported') -- not on QNX; (3) QNX's struct dirent has no d_type -- chunkio's scan asks fstatat() for the entry type; (4) no <fts.h> -- chunkio's recursive delete uses nftw(), the walk it already has for Emscripten; (5) monkey includes the Linux-only <sys/syscall.h> for gettid, used only under __linux__; (6) no SO_PEERCRED / struct ucred -- the Unix-socket peer pid is reported unavailable, as on macOS and FreeBSD.
+
+Upstream-Status: QNX-specific
+
+--- a/include/fluent-bit/flb_coro.h
++++ b/include/fluent-bit/flb_coro.h
+@@ -21,7 +21,7 @@
+ #define FLB_CORO_H
+ 
+ /* Required by OSX */
+-#ifndef _XOPEN_SOURCE
++#if !defined(_XOPEN_SOURCE) && !defined(__QNX__)
+ #define _XOPEN_SOURCE
+ #endif
+ 
+--- a/include/fluent-bit/flb_endian.h
++++ b/include/fluent-bit/flb_endian.h
+@@ -41,6 +41,8 @@
+ #include <endian.h>
+ #elif defined(__OpenBSD__) || defined(__FreeBSD__) || defined(__NetBSD__)
+ #include <sys/endian.h>
++#elif defined(__QNX__)
++#include <net/netbyte.h>
+ #elif defined(__APPLE__)
+ #include <libkern/OSByteOrder.h>
+ #define le16toh(x) OSSwapLittleToHostInt16(x)
+--- a/include/fluent-bit/flb_output.h
++++ b/include/fluent-bit/flb_output.h
+@@ -20,7 +20,7 @@
+ #ifndef FLB_OUTPUT_H
+ #define FLB_OUTPUT_H
+ 
+-#ifndef _XOPEN_SOURCE
++#if !defined(_XOPEN_SOURCE) && !defined(__QNX__)
+ #define _XOPEN_SOURCE
+ #endif
+ 
+--- a/lib/chunkio/deps/crc32/crc32.c
++++ b/lib/chunkio/deps/crc32/crc32.c
+@@ -51,6 +51,11 @@
+ #   define BYTE_ORDER LITTLE_ENDIAN
+ #  endif
+ # endif
++#elif defined(__QNX__)
++#  include <net/netbyte.h>
++#  define __LITTLE_ENDIAN __ORDER_LITTLE_ENDIAN__
++#  define __BIG_ENDIAN __ORDER_BIG_ENDIAN__
++#  define __BYTE_ORDER __BYTE_ORDER__
+ #else
+ #  include <endian.h>
+ #endif
+--- a/lib/chunkio/src/cio_scan.c
++++ b/lib/chunkio/src/cio_scan.c
+@@ -36,6 +36,26 @@
+ #include "win32/dirent.h"
+ #endif
+ 
++#ifdef __QNX__
++/* QNX's struct dirent has no d_type: ask stat() for the entry's type */
++#include <dirent.h>
++#include <sys/stat.h>
++#define DT_REG S_IFREG
++#define DT_DIR S_IFDIR
++static int cio_scan_d_type(DIR *dir, struct dirent *ent)
++{
++    struct stat st;
++
++    if (fstatat(dirfd(dir), ent->d_name, &st, 0) != 0) {
++        return -1;
++    }
++    return st.st_mode & S_IFMT;
++}
++#define CIO_D_TYPE(dir, ent) cio_scan_d_type(dir, ent)
++#else
++#define CIO_D_TYPE(dir, ent) ((ent)->d_type)
++#endif
++
+ #ifdef CIO_HAVE_BACKEND_FILESYSTEM
+ static int cio_scan_stream_files(struct cio_ctx *ctx, struct cio_stream *st,
+                                  char *chunk_extension)
+@@ -83,7 +103,7 @@
+         }
+ 
+         /* Look just for directories */
+-        if (ent->d_type != DT_REG) {
++        if (CIO_D_TYPE(dir, ent) != DT_REG) {
+             continue;
+         }
+ 
+@@ -147,7 +167,7 @@
+         }
+ 
+         /* Look just for directories */
+-        if (ent->d_type != DT_DIR) {
++        if (CIO_D_TYPE(dir, ent) != DT_DIR) {
+             continue;
+         }
+ 
+--- a/lib/chunkio/src/cio_utils.c
++++ b/lib/chunkio/src/cio_utils.c
+@@ -26,7 +26,7 @@
+ #include <fcntl.h>
+ #include <errno.h>
+ #include <chunkio/cio_info.h>
+-#if defined(CIO_HAVE_BACKEND_FILESYSTEM) && defined(__EMSCRIPTEN__)
++#if defined(CIO_HAVE_BACKEND_FILESYSTEM) && (defined(__EMSCRIPTEN__) || defined(__QNX__))
+ #include <ftw.h>
+ #elif defined(CIO_HAVE_BACKEND_FILESYSTEM) && !defined(_WIN32)
+ #include <fts.h>
+@@ -43,7 +43,7 @@
+     errno = ENOSYS;
+     return CIO_ERROR;
+ }
+-#elif defined(__EMSCRIPTEN__)
++#elif defined(__EMSCRIPTEN__) || defined(__QNX__)
+ static int cio_utils_remove_entry(const char *path, const struct stat *st,
+                                   int type, struct FTW *walk)
+ {
+--- a/lib/monkey/mk_server/mk_scheduler.c
++++ b/lib/monkey/mk_server/mk_scheduler.c
+@@ -38,7 +38,7 @@
+ 
+ #include <signal.h>
+ 
+-#ifndef _WIN32
++#if !defined(_WIN32) && !defined(__QNX__)
+ #include <sys/syscall.h>
+ #endif
+ 
+--- a/src/flb_network.c
++++ b/src/flb_network.c
+@@ -2150,7 +2150,7 @@
+                                                 int output_buffer_size,
+                                                 size_t *output_data_size)
+ {
+-#if !defined(FLB_SYSTEM_MACOS) && !defined(FLB_SYSTEM_FREEBSD)
++#if !defined(FLB_SYSTEM_MACOS) && !defined(FLB_SYSTEM_FREEBSD) && !defined(__QNX__)
+     unsigned int peer_credentials_size;
+     struct ucred peer_credentials;
+ #endif
+@@ -2168,7 +2168,7 @@
+         return -1;
+     }
+ 
+-#if !defined(FLB_SYSTEM_MACOS) && !defined(FLB_SYSTEM_FREEBSD)
++#if !defined(FLB_SYSTEM_MACOS) && !defined(FLB_SYSTEM_FREEBSD) && !defined(__QNX__)
+     peer_credentials_size = sizeof(struct ucred);
+ 
+     result = getsockopt(fd,

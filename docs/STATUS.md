@@ -41,6 +41,12 @@ current: it is the hand-over, not a history (that is `git log`).
   Python (boto3, lxml, matplotlib, ...), GNOME (libadwaita, libpanel). Each
   passed its run-level test on both QEMU targets; the QNX problems the tests
   found are hazards 137-151 in docs/porting-hazards.md.
+- **Minor updates** (2026-12-08, not published yet): boost 1.89, sqlite, opencv,
+  libxml2 2.15.4, expat, re2, libwebsockets, at-spi2-core, fakeroot, GStreamer,
+  and the ports that use them rebuilt. Also fixes ROS 2 over Fast DDS: the
+  published ros2 r3 with fastcdr 2.5.0 throws BadParamException, because fastdds
+  r4 was built for fastcdr 2.2.6 (fastdds 2.14.4-r5 is built for 2.5.0). After a
+  library update, re-test the ports that use it but were not rebuilt.
 - **Looked at, not ported:**
   - ndash: the public source (google/ndash, 2017) bundles a 2016 Chromium
     base with much Linux-only code; nothing names it in the SDP.

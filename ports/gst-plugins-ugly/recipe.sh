@@ -1,4 +1,4 @@
-VERSION=1.24.10
+VERSION=1.26.11
 SRCROOT="$SRC_DIR/gstreamer"
 SUBDIR=subprojects/gst-plugins-ugly
 DEPS="gst-plugins-base x264"
@@ -11,3 +11,6 @@ MESON_ARGS_EXTRA=(
   -Da52dec=disabled -Dcdio=disabled
   -Ddvdread=disabled -Dmpeg2dec=disabled -Dsidplay=disabled
 )
+
+# GStreamer 1.26 requires meson >= 1.4, newer than the build image's default
+HOSTTOOLS_NEW=1

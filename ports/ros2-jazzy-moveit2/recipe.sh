@@ -32,5 +32,5 @@ OVERLAY_IGNORE="src/moveit/moveit2/moveit_ros/visualization src/moveit/moveit2/m
 src/moveit/moveit2/moveit_ros/robot_interaction src/moveit/moveit2/moveit_ros/perception src/moveit/moveit2/moveit_py
 src/moveit/moveit2/moveit_ros/moveit_ros src/moveit/moveit2/moveit src/moveit/moveit2/moveit_runtime
 src/moveit/moveit2/moveit_planners/moveit_planners src/moveit/moveit2/moveit_kinematics/test"
-OVERLAY_CMAKE_ARGS=( -DBoost_NO_BOOST_CMAKE=ON -DBoost_INCLUDE_DIR="$STAGE_SYSROOT$PREFIX/include" -DWITH_OPENGL=OFF -DBUILD_TESTING=OFF )
+OVERLAY_CMAKE_ARGS=( -DWITH_OPENGL=OFF -DBUILD_TESTING=OFF )
 OVERLAY_PIP=""

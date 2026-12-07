@@ -1,6 +1,6 @@
-VERSION=2.54.2
-TARBALL=https://download.gnome.org/sources/at-spi2-core/2.54/at-spi2-core-2.54.2.tar.xz
-SHA256=510e1760a27ce9ce27a300f116d9b8a7dc8eac1f78714915685833643cb36236
+VERSION=2.58.9
+TARBALL=https://download.gnome.org/sources/at-spi2-core/2.58/at-spi2-core-2.58.9.tar.xz
+SHA256=c8eacbe2640038178f2c2cd7abef2c23c7a4777909119f9d815c7151b39fb82a
 DEPS="glib dbus libxml2 libx11 libxtst"
 BUILDSYS=meson
 # The accessibility bus, the ATK bridge GTK loads as a module -- and ATK

@@ -8,7 +8,7 @@ Upstream-Status: QNX-specific
 
 --- a/tools/build/src/tools/gcc.jam
 +++ b/tools/build/src/tools/gcc.jam
-@@ -408,6 +408,10 @@
+@@ -406,6 +406,10 @@
      threading-flags <target-os>cygwin/<threadapi>pthread : -pthread ;
      threading-flags <target-os>solaris  : -pthreads : rt ;
      threading-flags <target-os>qnx : -pthread ;
@@ -19,7 +19,7 @@ Upstream-Status: QNX-specific
  
      local bsd = [ MATCH ^(.*bsd)$ : $(all-os) ] ;
      threading-flags <target-os>$(bsd) : -pthread ;
-@@ -415,7 +419,7 @@
+@@ -413,7 +417,7 @@
      # iOS doesn't need pthread flag according to the https://developer.apple.com/library/archive/documentation/System/Conceptual/ManPages_iPhoneOS/man3/pthread.3.html
      # The default system libraries include pthread functions.  No additional libraries or CFLAGS are necessary to use this API.
      local no-threading = android beos haiku sgi darwin vxworks iphone appletv ;

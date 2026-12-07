@@ -1,26 +1,25 @@
-Python bindings as a plain extension module (no libpython NEEDED, no version suffix)
+Python bindings: keep the module's plain libxml2mod.so name when cross-compiling
+
+Upstream (2.15) builds the module with Python3_add_library(MODULE
+WITH_SOABI): no libpython NEEDED and no version suffix any more (what this
+patch did before 2.15), but the SOABI suffix comes from the build host's
+interpreter (cpython-314-x86_64-linux-gnu), which QNX's python does not
+import. A cross build keeps the plain .so suffix.
 
 Upstream-Status: QNX-specific
 
-
 --- a/CMakeLists.txt
 +++ b/CMakeLists.txt
-@@ -561,14 +561,16 @@ if(LIBXML2_WITH_PYTHON)
-         PUBLIC
-         $<BUILD_INTERFACE:${CMAKE_CURRENT_SOURCE_DIR}/python>
-     )
--    target_link_libraries(LibXml2Mod LibXml2 Python::Python)
-+    # An extension module takes the Python C API from the interpreter that
-+    # loads it (as CPython's own lib-dynload modules do), so link the module
-+    # target, not libpython: libxml2 must not depend on Python.
-+    target_link_libraries(LibXml2Mod LibXml2 Python::Module)
-     set_target_properties(
-         LibXml2Mod
-         PROPERTIES
-         IMPORT_PREFIX lib
+@@ -635,6 +635,12 @@
          OUTPUT_NAME xml2mod
          PREFIX lib
--        VERSION ${PROJECT_VERSION}
      )
-     if (WIN32)
-         set_target_properties(LibXml2Mod PROPERTIES SUFFIX ".pyd")
++    if(CMAKE_CROSSCOMPILING)
++        # WITH_SOABI takes the SOABI of the build host's interpreter
++        # (cpython-3XX-x86_64-linux-gnu), which the target's python does not
++        # import: keep the plain libxml2mod.so, which every python loads.
++        set_target_properties(LibXml2Mod PROPERTIES SUFFIX "${CMAKE_SHARED_MODULE_SUFFIX}")
++    endif()
+     install(
+         TARGETS    LibXml2Mod
+         ARCHIVE DESTINATION ${LIBXML2_PYTHON_INSTALL_DIR} COMPONENT development

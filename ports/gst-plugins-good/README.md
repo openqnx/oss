@@ -1,4 +1,4 @@
-# gst-plugins-good 1.24.10
+# gst-plugins-good 1.26.11
 
 > Well-supported GStreamer plugins under preferred licenses (good set)
 
@@ -10,7 +10,7 @@
 | Build system | Meson |
 | QNX patches | 0 |
 | Build dependencies | [`gst-plugins-base`](../gst-plugins-base/) [`flac`](../flac/) [`libpng`](../libpng/) [`libjpeg-turbo`](../libjpeg-turbo/) [`libvpx`](../libvpx/) [`lame`](../lame/) [`zlib`](../zlib/) [`cairo`](../cairo/) [`libsoup`](../libsoup/) [`gdk-pixbuf`](../gdk-pixbuf/) [`bzip2`](../bzip2/) [`gtk3`](../gtk3/) |
-| Run-time dependencies | [`bzip2`](../bzip2/) [`cairo`](../cairo/) [`flac`](../flac/) [`gdk-pixbuf`](../gdk-pixbuf/) [`gettext`](../gettext/) [`glib`](../glib/) [`gst-plugins-base`](../gst-plugins-base/) [`gstreamer`](../gstreamer/) [`gtk3`](../gtk3/) [`lame`](../lame/) [`libjpeg-turbo`](../libjpeg-turbo/) [`libpng`](../libpng/) [`libsoup`](../libsoup/) [`libvpx`](../libvpx/) [`zlib`](../zlib/) |
+| Run-time dependencies | [`bzip2`](../bzip2/) [`cairo`](../cairo/) [`flac`](../flac/) [`gdk-pixbuf`](../gdk-pixbuf/) [`gettext`](../gettext/) [`glib`](../glib/) [`gst-plugins-base`](../gst-plugins-base/) [`gstreamer`](../gstreamer/) [`gtk3`](../gtk3/) [`lame`](../lame/) [`libjpeg-turbo`](../libjpeg-turbo/) [`libpng`](../libpng/) [`libvpx`](../libvpx/) [`zlib`](../zlib/) |
 | Targets | QNX SDP 8.0 — `aarch64le`, `x86_64` |
 | On-target test | [`test_gst_plugins_good`](../../tests/src/) |
 
@@ -138,6 +138,10 @@ ninja -C build/$QNX_ARCH/gst-plugins-good
 DESTDIR=$STAGE ninja -C build/$QNX_ARCH/gst-plugins-good install
 ```
 
+Why the configuration looks like this (from [`recipe.sh`](recipe.sh)):
+
+- GStreamer 1.26 requires meson >= 1.4, newer than the build image's default
+
 Or all of steps 2–4 at once: `./scripts/qnxbuild -a $QNX_ARCH gst-plugins-good`.
 
 ### 5. What it installs
@@ -221,22 +225,24 @@ Results recorded in [`tests/results/`](../../tests/results/) (`scripts/record-re
 | aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | gst-plugins-good 1.24.10-r0 | ✅ PASS | 2026-11-21 | [log](../../tests/logs/8.0.6/aarch64le/gst-plugins-good-1.24.10-r0.log) |
 | aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | gst-plugins-good 1.24.10-r1 | ✅ PASS | 2026-11-24 | [log](../../tests/logs/8.0.6/aarch64le/gst-plugins-good-1.24.10-r1.log) |
 | aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | gst-plugins-good 1.24.10-r2 | ✅ PASS | 2026-11-27 | [log](../../tests/logs/8.0.6/aarch64le/gst-plugins-good-1.24.10-r2.log) |
+| aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | gst-plugins-good 1.26.11-r0 | ✅ PASS | 2026-12-08 | [log](../../tests/logs/8.0.6/aarch64le/gst-plugins-good-1.26.11-r0.log) |
 | x86_64 | QEMU x86_64 (mkqnximage image + SDP runtime libraries) | bundle | – | ✅ PASS | 2026-10-30 | – |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image | apk:local-dists | gst-plugins-good 1.24.10-r0 | ✅ PASS | 2026-11-01 | [log](../../tests/logs/x86_64/gst-plugins-good-1.24.10-r0.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | gst-plugins-good 1.24.10-r0 | ✅ PASS | 2026-11-21 | [log](../../tests/logs/8.0.6/x86_64/gst-plugins-good-1.24.10-r0.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | gst-plugins-good 1.24.10-r1 | ✅ PASS | 2026-11-24 | [log](../../tests/logs/8.0.6/x86_64/gst-plugins-good-1.24.10-r1.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | gst-plugins-good 1.24.10-r2 | ✅ PASS | 2026-11-27 | [log](../../tests/logs/8.0.6/x86_64/gst-plugins-good-1.24.10-r2.log) |
+| x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | gst-plugins-good 1.26.11-r0 | ✅ PASS | 2026-12-08 | [log](../../tests/logs/8.0.6/x86_64/gst-plugins-good-1.26.11-r0.log) |
 
 The targets are stock QNX SDP 8.0 QEMU images; [docs/qemu-test-vms.md](../../docs/qemu-test-vms.md) shows how to build the same ones and run the same commands yourself.
 
 ## Versions
 
-This recipe builds **1.24.10**. Every version stays available: packages in `dists/8.0/<arch>/` (`apk add gst-plugins-good=<version>`), sources in `ported/gst-plugins-good/<version>/`, results per version in `tests/results/`. Newer upstream releases: `scripts/check-updates gst-plugins-good`; port one with `scripts/port-update gst-plugins-good`.
+This recipe builds **1.26.11**. Kept from earlier: `1.24.10` ([recipe and patches](versions/1.24.10/)). Every version stays available: packages in `dists/8.0/<arch>/` (`apk add gst-plugins-good=<version>`), sources in `ported/gst-plugins-good/<version>/`, results per version in `tests/results/`. Newer upstream releases: `scripts/check-updates gst-plugins-good`; port one with `scripts/port-update gst-plugins-good`.
 
 <details><summary>recipe.sh</summary>
 
 ```bash
-VERSION=1.24.10
+VERSION=1.26.11
 SRCROOT="$SRC_DIR/gstreamer"
 SUBDIR=subprojects/gst-plugins-good
 DEPS="gst-plugins-base flac libpng libjpeg-turbo libvpx lame zlib cairo libsoup gdk-pixbuf bzip2 gtk3"
@@ -256,6 +262,9 @@ MESON_ARGS_EXTRA=(
   -Daalib=disabled -Dlibcaca=disabled -Dgdk-pixbuf=enabled -Dbz2=enabled
   -Dadaptivedemux2=disabled
 )
+
+# GStreamer 1.26 requires meson >= 1.4, newer than the build image's default
+HOSTTOOLS_NEW=1
 ```
 </details>
 

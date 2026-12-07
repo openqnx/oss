@@ -1,4 +1,4 @@
-VERSION=4.10.0; GIT=https://github.com/opencv/opencv.git; REF=4.10.0
+VERSION=4.12.0; GIT=https://github.com/opencv/opencv.git; REF=4.12.0
 DEPS="zlib eigen"
 CMAKE_ARGS_EXTRA=( -DBUILD_SHARED_LIBS=ON -DBUILD_TESTS=OFF -DBUILD_PERF_TESTS=OFF
                    -DBUILD_EXAMPLES=OFF -DBUILD_DOCS=OFF -DBUILD_JAVA=OFF
@@ -19,4 +19,12 @@ CMAKE_ARGS_EXTRA=( -DBUILD_SHARED_LIBS=ON -DBUILD_TESTS=OFF -DBUILD_PERF_TESTS=O
                    -DWITH_WEBP=OFF -DWITH_TIFF=OFF -DWITH_OPENJPEG=OFF
                    -DBUILD_ZLIB=OFF -DBUILD_PNG=ON -DBUILD_JPEG=ON
                    -DWITH_EIGEN=ON -DOPENCV_GENERATE_PKGCONFIG=ON
+                   # 4.12 has an install layout for QNX, made for the SDP's own
+                   # tree (<cpu>/usr/lib, usr/share/OpenCV): use the Unix one
+                   -DOPENCV_BIN_INSTALL_PATH=bin -DOPENCV_LIB_INSTALL_PATH=lib
+                   -DOPENCV_3P_LIB_INSTALL_PATH=lib/opencv4/3rdparty
+                   -DOPENCV_CONFIG_INSTALL_PATH=lib/cmake/opencv4
+                   -DOPENCV_INCLUDE_INSTALL_PATH=include/opencv4
+                   -DOPENCV_OTHER_INSTALL_PATH=share/opencv4
+                   -DOPENCV_LICENSES_INSTALL_PATH=share/licenses/opencv4
                    -DCMAKE_POSITION_INDEPENDENT_CODE=ON )

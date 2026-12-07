@@ -1,4 +1,4 @@
-# fakeroot 1.37.1.1
+# fakeroot 1.38.1
 
 > Runs a command in an environment faking root privileges for packaging
 
@@ -6,8 +6,8 @@
 
 | | |
 |---|---|
-| Upstream | https://deb.debian.org/debian/pool/main/f/fakeroot/fakeroot_1.37.1.1.orig.tar.gz |
-| SHA-256 | `86b0b75bf319ca42e525c098675b6ed10a06b76e69ec9ccf20ef5e03883b3a14` |
+| Upstream | https://snapshot.debian.org/archive/debian/20260521T022817Z/pool/main/f/fakeroot/fakeroot_1.38.1.orig.tar.gz |
+| SHA-256 | `37c5063942efe2e2aeefd6e71ae2690bcb9b7d512c53bc6409b54d0730cbdac1` |
 | Build system | GNU Autotools |
 | QNX patches | 3 |
 | Build dependencies | none |
@@ -73,10 +73,10 @@ No other component has to be built first.
 ### 2. Get the upstream source
 
 ```bash
-URL=https://deb.debian.org/debian/pool/main/f/fakeroot/fakeroot_1.37.1.1.orig.tar.gz
+URL=https://snapshot.debian.org/archive/debian/20260521T022817Z/pool/main/f/fakeroot/fakeroot_1.38.1.orig.tar.gz
 mkdir -p dist src/fakeroot
 curl -fL -o dist/$(basename $URL) $URL
-echo "86b0b75bf319ca42e525c098675b6ed10a06b76e69ec9ccf20ef5e03883b3a14  dist/$(basename $URL)" | sha256sum -c -
+echo "37c5063942efe2e2aeefd6e71ae2690bcb9b7d512c53bc6409b54d0730cbdac1  dist/$(basename $URL)" | sha256sum -c -
 tar xf dist/$(basename $URL) -C src/fakeroot --strip-components=1
 ```
 
@@ -105,14 +105,15 @@ Touches: `fakeroot-1.38.1/libfakeroot.c` · Upstream status: QNX-specific
 > Changed here: its message.h hunk (an endian-header case that only exists in
 > 1.38) is replaced by 0003 for this release.
 
-Touches: `fakeroot-1.38.1/communicate.c`, `fakeroot-1.38.1/faked.c`, `fakeroot-1.38.1/libfakeroot.c` · Upstream status: QNX-specific
+Touches: `communicate.c`, `faked.c`, `libfakeroot.c` · Upstream status: QNX-specific
 
-**[`0003-qnx-byte-order-macros.patch`](patches/0003-qnx-byte-order-macros.patch)** — Give message.h the glibc byte-order macro names on QNX.
+**[`0003-qnx-byte-order-macros.patch`](patches/0003-qnx-byte-order-macros.patch)** — Give message.h an endian header and the glibc byte-order names on QNX.
 
-> message.h picks its 64-bit network byte-order helpers by testing
-> __BYTE_ORDER against __BIG_ENDIAN/__LITTLE_ENDIAN, glibc's names. QNX only
-> has the BSD spellings in <sys/param.h>; map the glibc names onto the GCC
-> predefined macros, which every QNX compiler has.
+> message.h includes <endian.h> or <machine/endian.h> for BYTE_ORDER /
+> BIG_ENDIAN / LITTLE_ENDIAN and stops with "No endian header" otherwise; QNX
+> has neither, its BSD spellings are in <sys/param.h>. faked.c still tests
+> __BYTE_ORDER against __BIG_ENDIAN/__LITTLE_ENDIAN, glibc's names; map those
+> onto the GCC predefined macros, which every QNX compiler has.
 
 Touches: `message.h` · Upstream status: QNX-specific
 
@@ -231,24 +232,26 @@ Results recorded in [`tests/results/`](../../tests/results/) (`scripts/record-re
 | aarch64le | QEMU aarch64le, vanilla mkqnximage image | apk:local-dists | fakeroot 1.37.1.1-r1 | ✅ PASS | 2026-11-01 | [log](../../tests/logs/aarch64le/fakeroot-1.37.1.1-r1.log) |
 | aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | fakeroot 1.37.1.1-r0 | ✅ PASS | 2026-11-24 | [log](../../tests/logs/8.0.6/aarch64le/fakeroot-1.37.1.1-r0.log) |
 | aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | fakeroot 1.37.1.1-r1 | ✅ PASS | 2026-11-27 | [log](../../tests/logs/8.0.6/aarch64le/fakeroot-1.37.1.1-r1.log) |
+| aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | fakeroot 1.38.1-r0 | ✅ PASS | 2026-12-08 | [log](../../tests/logs/8.0.6/aarch64le/fakeroot-1.38.1-r0.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image | apk:local-dists | fakeroot 1.37.1.1-r0 | ✅ PASS | 2026-10-31 | [log](../../tests/logs/x86_64/fakeroot-1.37.1.1-r0.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image | apk:local-dists | fakeroot 1.37.1.1-r1 | ✅ PASS | 2026-11-01 | [log](../../tests/logs/x86_64/fakeroot-1.37.1.1-r1.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | fakeroot 1.37.1.1-r0 | ✅ PASS | 2026-11-24 | [log](../../tests/logs/8.0.6/x86_64/fakeroot-1.37.1.1-r0.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | fakeroot 1.37.1.1-r1 | ✅ PASS | 2026-11-27 | [log](../../tests/logs/8.0.6/x86_64/fakeroot-1.37.1.1-r1.log) |
+| x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | fakeroot 1.38.1-r0 | ✅ PASS | 2026-12-08 | [log](../../tests/logs/8.0.6/x86_64/fakeroot-1.38.1-r0.log) |
 
 The targets are stock QNX SDP 8.0 QEMU images; [docs/qemu-test-vms.md](../../docs/qemu-test-vms.md) shows how to build the same ones and run the same commands yourself.
 
 ## Versions
 
-This recipe builds **1.37.1.1**. Every version stays available: packages in `dists/8.0/<arch>/` (`apk add fakeroot=<version>`), sources in `ported/fakeroot/<version>/`, results per version in `tests/results/`. Newer upstream releases: `scripts/check-updates fakeroot`; port one with `scripts/port-update fakeroot`.
+This recipe builds **1.38.1**. Kept from earlier: `1.37.1.1` ([recipe and patches](versions/1.37.1.1/)). Every version stays available: packages in `dists/8.0/<arch>/` (`apk add fakeroot=<version>`), sources in `ported/fakeroot/<version>/`, results per version in `tests/results/`. Newer upstream releases: `scripts/check-updates fakeroot`; port one with `scripts/port-update fakeroot`.
 
 <details><summary>recipe.sh</summary>
 
 ```bash
 # fakeroot (run as fake root for packaging). Version as in the QNX Everywhere 8.0.4r1 image.
-VERSION=1.37.1.1
-TARBALL=https://deb.debian.org/debian/pool/main/f/fakeroot/fakeroot_1.37.1.1.orig.tar.gz
-SHA256=86b0b75bf319ca42e525c098675b6ed10a06b76e69ec9ccf20ef5e03883b3a14
+VERSION=1.38.1
+TARBALL=https://snapshot.debian.org/archive/debian/20260521T022817Z/pool/main/f/fakeroot/fakeroot_1.38.1.orig.tar.gz
+SHA256=37c5063942efe2e2aeefd6e71ae2690bcb9b7d512c53bc6409b54d0730cbdac1
 BUILDSYS=autotools
 # configure cannot test which IPC works when cross compiling; fakeroot uses
 # its TCP transport on QNX.

@@ -1,4 +1,4 @@
-VERSION=1.24.10; GIT=https://gitlab.freedesktop.org/gstreamer/gstreamer.git; REF=1.24.10
+VERSION=1.26.11; GIT=https://gitlab.freedesktop.org/gstreamer/gstreamer.git; REF=1.26.11
 DEPS="glib libxml2"
 SUBDIR=subprojects/gstreamer
 BUILDSYS=meson
@@ -10,3 +10,6 @@ MESON_ARGS_EXTRA=(
   -Dlibunwind=disabled -Dlibdw=disabled -Ddbghelp=disabled
   -Dbash-completion=disabled
 )
+
+# GStreamer 1.26 requires meson >= 1.4, newer than the build image's default
+HOSTTOOLS_NEW=1

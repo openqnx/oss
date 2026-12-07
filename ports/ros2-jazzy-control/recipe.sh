@@ -37,5 +37,5 @@ src/PickNikRobotics/generate_parameter_library/example_external"
 # STACK_DETAILS_AUTO_DETECT off: backward_ros otherwise found the binutils
 # component's static libbfd.a in staging and linked it (with -liberty, which
 # is not there); stack traces print addresses only, as without libdw/libbfd.
-OVERLAY_CMAKE_ARGS=( -DSTACK_DETAILS_AUTO_DETECT=OFF -DBoost_NO_BOOST_CMAKE=ON -DBoost_INCLUDE_DIR="$STAGE_SYSROOT$PREFIX/include" )
+OVERLAY_CMAKE_ARGS=( -DSTACK_DETAILS_AUTO_DETECT=OFF )
 OVERLAY_PIP=""

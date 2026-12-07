@@ -1,4 +1,4 @@
-VERSION=2.6.4; GIT=https://github.com/libexpat/libexpat.git; REF=R_2_6_4
+VERSION=2.7.5; GIT=https://github.com/libexpat/libexpat.git; REF=R_2_7_5
 SUBDIR=expat
 CMAKE_ARGS_EXTRA=( -DEXPAT_BUILD_TESTS=OFF -DEXPAT_BUILD_EXAMPLES=OFF
                    -DEXPAT_BUILD_TOOLS=OFF -DEXPAT_SHARED_LIBS=ON

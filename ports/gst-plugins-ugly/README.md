@@ -1,4 +1,4 @@
-# gst-plugins-ugly 1.24.10
+# gst-plugins-ugly 1.26.11
 
 > Quality GStreamer plugins with possible licensing issues (ugly set)
 
@@ -131,6 +131,10 @@ ninja -C build/$QNX_ARCH/gst-plugins-ugly
 DESTDIR=$STAGE ninja -C build/$QNX_ARCH/gst-plugins-ugly install
 ```
 
+Why the configuration looks like this (from [`recipe.sh`](recipe.sh)):
+
+- GStreamer 1.26 requires meson >= 1.4, newer than the build image's default
+
 Or all of steps 2–4 at once: `./scripts/qnxbuild -a $QNX_ARCH gst-plugins-ugly`.
 
 ### 5. What it installs
@@ -211,21 +215,23 @@ Results recorded in [`tests/results/`](../../tests/results/) (`scripts/record-re
 | aarch64le | QEMU aarch64le, vanilla mkqnximage image | apk:local-dists | gst-plugins-ugly 1.24.10-r0 | ✅ PASS | 2026-11-01 | [log](../../tests/logs/aarch64le/gst-plugins-ugly-1.24.10-r0.log) |
 | aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | gst-plugins-ugly 1.24.10-r0 | ✅ PASS | 2026-11-24 | [log](../../tests/logs/8.0.6/aarch64le/gst-plugins-ugly-1.24.10-r0.log) |
 | aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | gst-plugins-ugly 1.24.10-r1 | ✅ PASS | 2026-11-27 | [log](../../tests/logs/8.0.6/aarch64le/gst-plugins-ugly-1.24.10-r1.log) |
+| aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | gst-plugins-ugly 1.26.11-r0 | ✅ PASS | 2026-12-08 | [log](../../tests/logs/8.0.6/aarch64le/gst-plugins-ugly-1.26.11-r0.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image | apk:local-dists | gst-plugins-ugly 1.24.10-r0 | ✅ PASS | 2026-10-31 | [log](../../tests/logs/x86_64/gst-plugins-ugly-1.24.10-r0.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image | apk:local-dists | gst-plugins-ugly 1.24.10-r0 | ✅ PASS | 2026-11-01 | [log](../../tests/logs/x86_64/gst-plugins-ugly-1.24.10-r0.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | gst-plugins-ugly 1.24.10-r0 | ✅ PASS | 2026-11-24 | [log](../../tests/logs/8.0.6/x86_64/gst-plugins-ugly-1.24.10-r0.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | gst-plugins-ugly 1.24.10-r1 | ✅ PASS | 2026-11-27 | [log](../../tests/logs/8.0.6/x86_64/gst-plugins-ugly-1.24.10-r1.log) |
+| x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | gst-plugins-ugly 1.26.11-r0 | ✅ PASS | 2026-12-08 | [log](../../tests/logs/8.0.6/x86_64/gst-plugins-ugly-1.26.11-r0.log) |
 
 The targets are stock QNX SDP 8.0 QEMU images; [docs/qemu-test-vms.md](../../docs/qemu-test-vms.md) shows how to build the same ones and run the same commands yourself.
 
 ## Versions
 
-This recipe builds **1.24.10**. Every version stays available: packages in `dists/8.0/<arch>/` (`apk add gst-plugins-ugly=<version>`), sources in `ported/gst-plugins-ugly/<version>/`, results per version in `tests/results/`. Newer upstream releases: `scripts/check-updates gst-plugins-ugly`; port one with `scripts/port-update gst-plugins-ugly`.
+This recipe builds **1.26.11**. Kept from earlier: `1.24.10` ([recipe and patches](versions/1.24.10/)). Every version stays available: packages in `dists/8.0/<arch>/` (`apk add gst-plugins-ugly=<version>`), sources in `ported/gst-plugins-ugly/<version>/`, results per version in `tests/results/`. Newer upstream releases: `scripts/check-updates gst-plugins-ugly`; port one with `scripts/port-update gst-plugins-ugly`.
 
 <details><summary>recipe.sh</summary>
 
 ```bash
-VERSION=1.24.10
+VERSION=1.26.11
 SRCROOT="$SRC_DIR/gstreamer"
 SUBDIR=subprojects/gst-plugins-ugly
 DEPS="gst-plugins-base x264"
@@ -238,6 +244,9 @@ MESON_ARGS_EXTRA=(
   -Da52dec=disabled -Dcdio=disabled
   -Ddvdread=disabled -Dmpeg2dec=disabled -Dsidplay=disabled
 )
+
+# GStreamer 1.26 requires meson >= 1.4, newer than the build image's default
+HOSTTOOLS_NEW=1
 ```
 </details>
 

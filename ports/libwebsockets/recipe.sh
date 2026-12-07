@@ -1,4 +1,4 @@
-VERSION=4.3.5; GIT=https://github.com/warmcat/libwebsockets.git; REF=v4.3.5
+VERSION=4.5.8; GIT=https://github.com/warmcat/libwebsockets.git; REF=v4.5.8
 DEPS="openssl zlib"
 CMAKE_ARGS_EXTRA=( -DLWS_WITH_SHARED=ON -DLWS_WITH_STATIC=ON
                    -DLWS_WITHOUT_TESTAPPS=ON -DLWS_WITHOUT_TEST_SERVER=ON

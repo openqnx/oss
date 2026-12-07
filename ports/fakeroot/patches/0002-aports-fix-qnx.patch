@@ -8,9 +8,8 @@ Changed here: its message.h hunk (an endian-header case that only exists in
 
 Upstream-Status: QNX-specific
 
-diff -Naur fakeroot-1.38.1.orig/communicate.c fakeroot-1.38.1/communicate.c
---- fakeroot-1.38.1.orig/communicate.c	2026-06-11 15:33:54.000000000 +0000
-+++ fakeroot-1.38.1/communicate.c	2026-06-11 15:34:04.000000000 +0000
+--- a/communicate.c
++++ b/communicate.c
 @@ -32,6 +32,9 @@
  # endif
  #endif
@@ -21,9 +20,8 @@ diff -Naur fakeroot-1.38.1.orig/communicate.c fakeroot-1.38.1/communicate.c
  #include "communicate.h"
  #include <dlfcn.h>
  #include <stdio.h>
-diff -Naur fakeroot-1.38.1.orig/faked.c fakeroot-1.38.1/faked.c
---- fakeroot-1.38.1.orig/faked.c	2026-06-11 15:33:54.000000000 +0000
-+++ fakeroot-1.38.1/faked.c	2026-06-11 15:34:05.000000000 +0000
+--- a/faked.c
++++ b/faked.c
 @@ -103,6 +103,7 @@
  #else /* FAKEROOT_FAKENET */
  # include <sys/socket.h>
@@ -41,10 +39,9 @@ diff -Naur fakeroot-1.38.1.orig/faked.c fakeroot-1.38.1/faked.c
      }
  
      count = select(maxfd + 1, &readfds, NULL, NULL, NULL);
-diff -Naur fakeroot-1.38.1.orig/libfakeroot.c fakeroot-1.38.1/libfakeroot.c
---- fakeroot-1.38.1.orig/libfakeroot.c	2026-06-11 15:33:54.000000000 +0000
-+++ fakeroot-1.38.1/libfakeroot.c	2026-06-11 15:34:05.000000000 +0000
-@@ -1130,7 +1130,7 @@
+--- a/libfakeroot.c
++++ b/libfakeroot.c
+@@ -1174,7 +1174,7 @@
  }
  
  #ifdef HAVE_FSTATAT
@@ -53,7 +50,7 @@ diff -Naur fakeroot-1.38.1.orig/libfakeroot.c fakeroot-1.38.1/libfakeroot.c
  int WRAP_MKNODAT MKNODAT_ARG(int ver UNUSED,
  			     int dir_fd,
  			     const char *pathname,
-@@ -1508,12 +1508,6 @@
+@@ -1552,12 +1552,6 @@
    return pid;
  }
  

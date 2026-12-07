@@ -105,7 +105,7 @@ Or all of steps 2–4 at once: `./scripts/qnxbuild -a $QNX_ARCH ros2-jazzy-contr
 
 ### 5. What it installs
 
-4756 files under `/usr/local`.
+4759 files under `/usr/local`.
 
 The complete list is `stage/<arch>/.manifest/ros2-jazzy-control` after a build.
 
@@ -174,11 +174,15 @@ Results recorded in [`tests/results/`](../../tests/results/) (`scripts/record-re
 | aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | ros2-jazzy-control 20260128-r0 | ✅ PASS | 2026-11-21 | [log](../../tests/logs/8.0.6/aarch64le/ros2-jazzy-control-20260128-r0.log) |
 | aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | ros2-jazzy-control 20260128-r2 | ✅ PASS | 2026-11-25 | [log](../../tests/logs/8.0.6/aarch64le/ros2-jazzy-control-20260128-r2.log) |
 | aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | ros2-jazzy-control 20260128-r3 | ✅ PASS | 2026-11-28 | [log](../../tests/logs/8.0.6/aarch64le/ros2-jazzy-control-20260128-r3.log) |
+| aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | ros2-jazzy-control 20260128-r4 | ❌ FAIL | 2026-12-08 | [log](../../tests/logs/8.0.6/aarch64le/ros2-jazzy-control-20260128-r4.log) |
+| aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | ros2-jazzy-control 20260128-r5 | ✅ PASS | 2026-12-08 | [log](../../tests/logs/8.0.6/aarch64le/ros2-jazzy-control-20260128-r5.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image | apk:local-dists | ros2-jazzy-control 20260128-r2 | ✅ PASS | 2026-11-05 | [log](../../tests/logs/x86_64/ros2-jazzy-control-20260128-r2.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | ros2-jazzy-control 20260128-r0 | ✅ PASS | 2026-11-21 | [log](../../tests/logs/8.0.6/x86_64/ros2-jazzy-control-20260128-r0.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | ros2-jazzy-control 20260128-r1 | ✅ PASS | 2026-11-23 | [log](../../tests/logs/8.0.6/x86_64/ros2-jazzy-control-20260128-r1.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | ros2-jazzy-control 20260128-r2 | ✅ PASS | 2026-11-24 | [log](../../tests/logs/8.0.6/x86_64/ros2-jazzy-control-20260128-r2.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | ros2-jazzy-control 20260128-r3 | ✅ PASS | 2026-11-27 | [log](../../tests/logs/8.0.6/x86_64/ros2-jazzy-control-20260128-r3.log) |
+| x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | ros2-jazzy-control 20260128-r4 | ❌ FAIL | 2026-12-08 | [log](../../tests/logs/8.0.6/x86_64/ros2-jazzy-control-20260128-r4.log) |
+| x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | ros2-jazzy-control 20260128-r5 | ✅ PASS | 2026-12-08 | [log](../../tests/logs/8.0.6/x86_64/ros2-jazzy-control-20260128-r5.log) |
 
 The targets are stock QNX SDP 8.0 QEMU images; [docs/qemu-test-vms.md](../../docs/qemu-test-vms.md) shows how to build the same ones and run the same commands yourself.
 
@@ -228,7 +232,7 @@ src/PickNikRobotics/generate_parameter_library/example_external"
 # STACK_DETAILS_AUTO_DETECT off: backward_ros otherwise found the binutils
 # component's static libbfd.a in staging and linked it (with -liberty, which
 # is not there); stack traces print addresses only, as without libdw/libbfd.
-OVERLAY_CMAKE_ARGS=( -DSTACK_DETAILS_AUTO_DETECT=OFF -DBoost_NO_BOOST_CMAKE=ON -DBoost_INCLUDE_DIR="$STAGE_SYSROOT$PREFIX/include" )
+OVERLAY_CMAKE_ARGS=( -DSTACK_DETAILS_AUTO_DETECT=OFF )
 OVERLAY_PIP=""
 ```
 </details>

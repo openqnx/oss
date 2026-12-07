@@ -1,8 +1,8 @@
-VERSION=1.86.0
+VERSION=1.89.0
 # Also linked at run time (found by scripts/gen-dependency-index): xz
 DEPS="zlib bzip2 xz"
-TARBALL=https://archives.boost.io/release/1.86.0/source/boost_1_86_0.tar.gz
-SHA256=2575e74ffc3ef1cd0babac2c1ee8bdb5782a0ee672b1912da40e5b4b591ca01f
+TARBALL=https://archives.boost.io/release/1.89.0/source/boost_1_89_0.tar.gz
+SHA256=9de758db755e8330a01d995b0a24d09798048400ac25c03fc5ea9be364b13c93
 BUILDSYS=custom
 # Build every compiled Boost library except python, which would need a target
 # Python interpreter and headers to link against. Leaving BOOST_LIBS empty makes
@@ -55,4 +55,29 @@ JAM
 }
 
 do_build()   { cd "$S"; _b2_args; ./b2 "${B2_ARGS[@]}"; }
-do_install() { cd "$S"; _b2_args; ./b2 "${B2_ARGS[@]}" install; }
+# 1.89 dropped the empty libboost_system (Boost.System is header-only since
+# 1.69) and with it the CMake component "system", which ompl, pcl and others
+# still ask for: keep the component, as a target with the headers only.
+do_install() {
+  cd "$S"; _b2_args; ./b2 "${B2_ARGS[@]}" install
+  local d="$STAGE$PREFIX/lib/cmake/boost_system-$VERSION"
+  mkdir -p "$d"
+  cp "$STAGE$PREFIX/lib/cmake/boost_headers-$VERSION/boost_headers-config-version.cmake" \
+     "$d/boost_system-config-version.cmake"
+  cat > "$d/boost_system-config.cmake" <<'CMAKE'
+# Boost.System is header-only: the component is the Boost headers.
+if(TARGET Boost::system)
+  return()
+endif()
+include(CMakeFindDependencyMacro)
+find_dependency(boost_headers ${boost_system_FIND_VERSION} EXACT CONFIG HINTS "${CMAKE_CURRENT_LIST_DIR}/..")
+add_library(Boost::system INTERFACE IMPORTED)
+# The include directory too, as Boost's own components have it: ament reads
+# that property of every target.
+get_target_property(_boost_system_inc Boost::headers INTERFACE_INCLUDE_DIRECTORIES)
+set_target_properties(Boost::system PROPERTIES
+  INTERFACE_INCLUDE_DIRECTORIES "${_boost_system_inc}"
+  INTERFACE_LINK_LIBRARIES Boost::headers)
+unset(_boost_system_inc)
+CMAKE
+}

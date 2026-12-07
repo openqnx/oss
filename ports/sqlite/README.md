@@ -1,4 +1,4 @@
-# sqlite 3.47.2
+# sqlite 3.51.3
 
 > SQLite embedded SQL database engine and command line shell
 
@@ -6,8 +6,8 @@
 
 | | |
 |---|---|
-| Upstream | https://www.sqlite.org/2024/sqlite-autoconf-3470200.tar.gz |
-| SHA-256 | `f1b2ee412c28d7472bc95ba996368d6f0cdcf00362affdadb27ed286c179540b` |
+| Upstream | https://www.sqlite.org/2026/sqlite-autoconf-3510300.tar.gz |
+| SHA-256 | `81f5be397049b0cae1b167f2225af7646fc0f82e4a9b3c48c9ea3a533e21d77a` |
 | Build system | GNU Autotools |
 | QNX patches | 0 |
 | Build dependencies | [`zlib`](../zlib/) |
@@ -77,10 +77,10 @@ source ./env.sh aarch64le              # or x86_64; once per shell
 ### 2. Get the upstream source
 
 ```bash
-URL=https://www.sqlite.org/2024/sqlite-autoconf-3470200.tar.gz
+URL=https://www.sqlite.org/2026/sqlite-autoconf-3510300.tar.gz
 mkdir -p dist src/sqlite
 curl -fL -o dist/$(basename $URL) $URL
-echo "f1b2ee412c28d7472bc95ba996368d6f0cdcf00362affdadb27ed286c179540b  dist/$(basename $URL)" | sha256sum -c -
+echo "81f5be397049b0cae1b167f2225af7646fc0f82e4a9b3c48c9ea3a533e21d77a  dist/$(basename $URL)" | sha256sum -c -
 tar xf dist/$(basename $URL) -C src/sqlite --strip-components=1
 ```
 
@@ -90,39 +90,34 @@ None — the upstream source builds for QNX unmodified; everything QNX-specific 
 
 ### 4. Configure, build and install into the staging tree
 
+This component uses its own build steps (`do_install`), run with `S` = the source tree, `B` = the build directory:
+
 ```bash
-mkdir -p build/$QNX_ARCH/sqlite && cd build/$QNX_ARCH/sqlite
-CC="qcc -V$QCC_TARGET -D_QNX_SOURCE" CXX="q++ -V${QCC_TARGET}_cxx -D_QNX_SOURCE" \
-CPP="$QNX_HOST/usr/bin/$QNX_TRIPLE-gcc -E" \
-CPPFLAGS="-D_QNX_SOURCE -I$STAGE/usr/local/include -I$QNX_TARGET/usr/include" \
-CFLAGS="$CPPFLAGS" CXXFLAGS="$CPPFLAGS" \
-LDFLAGS="-L$STAGE/usr/local/lib -Wl,-rpath-link,$STAGE/usr/local/lib \
-         -lsocket -lm -leventfd -lepoll -lsignalfd -ltimerfd -lfsnotify" \
-$OLDPWD/src/sqlite/configure --host=$QNX_TRIPLE --prefix=/usr/local \
-    --enable-shared \
-    --enable-static \
-    --disable-readline \
-    --disable-editline \
-    --enable-threadsafe \
-    --enable-session
-make -j$(nproc)
-make DESTDIR=$STAGE install
-cd -
+S=src/sqlite; B=build/$QNX_ARCH/sqlite; mkdir -p $B
+```
+
+```bash
+do_install() {
+  make -C "$B" install DESTDIR="$STAGE"
+  rm -f "$STAGE$PREFIX/lib/libsqlite3.so.0"
+  ln -sf "libsqlite3.so.$VERSION" "$STAGE$PREFIX/lib/libsqlite3.so.8"
+}
 ```
 
 Why the configuration looks like this (from [`recipe.sh`](recipe.sh)):
 
 - Also linked at run time (found by scripts/gen-dependency-index): zlib
-- The session extension (with the pre-update hook) and column metadata, as Node.js builds its bundled SQLite: node:sqlite calls sqlite3session_*, sqlite3changeset_apply and sqlite3_column_origin_name.
+- Since 3.48 the tarball's configure is autosetup, not autoconf (it accepts the options above); without --soname it gives libsqlite3.so no SONAME at all. Every dependent here was linked with libsqlite3.so.8, the name the old libtool build gave it on QNX ("legacy" would give Linux's libsqlite3.so.0); the Makefile only makes the .so.0 link, so do_install makes the .so.8 one. The session extension (with the pre-update hook) and column metadata, as Node.js builds its bundled SQLite: node:sqlite calls sqlite3session_*, sqlite3changeset_apply and sqlite3_column_origin_name.
 
 Or all of steps 2–4 at once: `./scripts/qnxbuild -a $QNX_ARCH sqlite`.
 
 ### 5. What it installs
 
-8 files under `/usr/local`: 2 shared-library entries, 1 programs, 2 headers.
+9 files under `/usr/local`: 3 shared-library entries, 1 programs, 2 headers.
 
 ```
 /usr/local/lib/libsqlite3.so
+/usr/local/lib/libsqlite3.so.3.51.3
 /usr/local/lib/libsqlite3.so.8
 /usr/local/bin/sqlite3
 ```
@@ -199,32 +194,45 @@ Results recorded in [`tests/results/`](../../tests/results/) (`scripts/record-re
 | aarch64le | QEMU aarch64le, vanilla mkqnximage image | apk:local-dists | sqlite 3.47.2-r0 | ✅ PASS | 2026-11-01 | [log](../../tests/logs/aarch64le/sqlite-3.47.2-r0.log) |
 | aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | sqlite 3.47.2-r0 | ✅ PASS | 2026-11-25 | [log](../../tests/logs/8.0.6/aarch64le/sqlite-3.47.2-r0.log) |
 | aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | sqlite 3.47.2-r1 | ✅ PASS | 2026-11-28 | [log](../../tests/logs/8.0.6/aarch64le/sqlite-3.47.2-r1.log) |
+| aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | sqlite 3.51.3-r0 | ✅ PASS | 2026-12-08 | [log](../../tests/logs/8.0.6/aarch64le/sqlite-3.51.3-r0.log) |
 | x86_64 | QEMU x86_64 (mkqnximage image + SDP runtime libraries) | bundle | – | ✅ PASS | 2026-10-30 | – |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image | apk:local-dists | sqlite 3.47.2-r0 | ✅ PASS | 2026-11-01 | [log](../../tests/logs/x86_64/sqlite-3.47.2-r0.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | sqlite 3.47.2-r0 | ✅ PASS | 2026-11-24 | [log](../../tests/logs/8.0.6/x86_64/sqlite-3.47.2-r0.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | sqlite 3.47.2-r1 | ✅ PASS | 2026-11-27 | [log](../../tests/logs/8.0.6/x86_64/sqlite-3.47.2-r1.log) |
+| x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | sqlite 3.51.3-r0 | ✅ PASS | 2026-12-08 | [log](../../tests/logs/8.0.6/x86_64/sqlite-3.51.3-r0.log) |
 
 The targets are stock QNX SDP 8.0 QEMU images; [docs/qemu-test-vms.md](../../docs/qemu-test-vms.md) shows how to build the same ones and run the same commands yourself.
 
 ## Versions
 
-This recipe builds **3.47.2**. Every version stays available: packages in `dists/8.0/<arch>/` (`apk add sqlite=<version>`), sources in `ported/sqlite/<version>/`, results per version in `tests/results/`. Newer upstream releases: `scripts/check-updates sqlite`; port one with `scripts/port-update sqlite`.
+This recipe builds **3.51.3**. Kept from earlier: `3.47.2` ([recipe and patches](versions/3.47.2/)). Every version stays available: packages in `dists/8.0/<arch>/` (`apk add sqlite=<version>`), sources in `ported/sqlite/<version>/`, results per version in `tests/results/`. Newer upstream releases: `scripts/check-updates sqlite`; port one with `scripts/port-update sqlite`.
 
 <details><summary>recipe.sh</summary>
 
 ```bash
-VERSION=3.47.2
+VERSION=3.51.3
 # Also linked at run time (found by scripts/gen-dependency-index): zlib
 DEPS="zlib"
-TARBALL=https://www.sqlite.org/2024/sqlite-autoconf-3470200.tar.gz
-SHA256=f1b2ee412c28d7472bc95ba996368d6f0cdcf00362affdadb27ed286c179540b
+TARBALL=https://www.sqlite.org/2026/sqlite-autoconf-3510300.tar.gz
+SHA256=81f5be397049b0cae1b167f2225af7646fc0f82e4a9b3c48c9ea3a533e21d77a
 BUILDSYS=autotools
 CONF_ARGS_EXTRA=( --enable-shared --enable-static --disable-readline
-                  --disable-editline --enable-threadsafe --enable-session )
+                  --disable-editline --enable-threadsafe --enable-session
+                  --soname=libsqlite3.so.8 )
+# Since 3.48 the tarball's configure is autosetup, not autoconf (it accepts
+# the options above); without --soname it gives libsqlite3.so no SONAME at
+# all. Every dependent here was linked with libsqlite3.so.8, the name the old
+# libtool build gave it on QNX ("legacy" would give Linux's libsqlite3.so.0);
+# the Makefile only makes the .so.0 link, so do_install makes the .so.8 one.
 # The session extension (with the pre-update hook) and column metadata, as
 # Node.js builds its bundled SQLite: node:sqlite calls sqlite3session_*,
 # sqlite3changeset_apply and sqlite3_column_origin_name.
 CFLAGS_APPEND="-DSQLITE_ENABLE_COLUMN_METADATA"
+do_install() {
+  make -C "$B" install DESTDIR="$STAGE"
+  rm -f "$STAGE$PREFIX/lib/libsqlite3.so.0"
+  ln -sf "libsqlite3.so.$VERSION" "$STAGE$PREFIX/lib/libsqlite3.so.8"
+}
 ```
 </details>
 

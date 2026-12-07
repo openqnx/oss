@@ -185,7 +185,6 @@
    "pixman",
    "wayland",
    "wv",
-   "xz",
    "zlib"
   ],
   "runtime_deps": [
@@ -1198,12 +1197,12 @@
   "class": "dependent",
   "installs": {
    "bins": [],
-   "files": 195,
-   "headers": 68,
+   "files": 200,
+   "headers": 69,
    "libs": [
     "usr/local/lib/libatk-1.0.so",
     "usr/local/lib/libatk-1.0.so.0",
-    "usr/local/lib/libatk-1.0.so.0.25411.1",
+    "usr/local/lib/libatk-1.0.so.0.25818.1",
     "usr/local/lib/libatk-bridge-2.0.so",
     "usr/local/lib/libatk-bridge-2.0.so.0",
     "usr/local/lib/libatk-bridge-2.0.so.0.0.0",
@@ -1243,7 +1242,7 @@
   "standalone_verified": {},
   "undeclared": [],
   "unresolved": [],
-  "version": "2.54.2"
+  "version": "2.58.9"
  },
  "autoconf": {
   "build_closure": [],
@@ -2347,87 +2346,85 @@
   "class": "dependent",
   "installs": {
    "bins": [],
-   "files": 16021,
-   "headers": 15810,
+   "files": 16171,
+   "headers": 15946,
    "libs": [
     "usr/local/lib/libboost_atomic.so",
-    "usr/local/lib/libboost_atomic.so.1.86.0",
+    "usr/local/lib/libboost_atomic.so.1.89.0",
     "usr/local/lib/libboost_charconv.so",
-    "usr/local/lib/libboost_charconv.so.1.86.0",
+    "usr/local/lib/libboost_charconv.so.1.89.0",
     "usr/local/lib/libboost_chrono.so",
-    "usr/local/lib/libboost_chrono.so.1.86.0",
+    "usr/local/lib/libboost_chrono.so.1.89.0",
     "usr/local/lib/libboost_container.so",
-    "usr/local/lib/libboost_container.so.1.86.0",
+    "usr/local/lib/libboost_container.so.1.89.0",
     "usr/local/lib/libboost_context.so",
-    "usr/local/lib/libboost_context.so.1.86.0",
+    "usr/local/lib/libboost_context.so.1.89.0",
     "usr/local/lib/libboost_contract.so",
-    "usr/local/lib/libboost_contract.so.1.86.0",
+    "usr/local/lib/libboost_contract.so.1.89.0",
     "usr/local/lib/libboost_coroutine.so",
-    "usr/local/lib/libboost_coroutine.so.1.86.0",
+    "usr/local/lib/libboost_coroutine.so.1.89.0",
     "usr/local/lib/libboost_date_time.so",
-    "usr/local/lib/libboost_date_time.so.1.86.0",
+    "usr/local/lib/libboost_date_time.so.1.89.0",
     "usr/local/lib/libboost_fiber.so",
-    "usr/local/lib/libboost_fiber.so.1.86.0",
+    "usr/local/lib/libboost_fiber.so.1.89.0",
     "usr/local/lib/libboost_filesystem.so",
-    "usr/local/lib/libboost_filesystem.so.1.86.0",
+    "usr/local/lib/libboost_filesystem.so.1.89.0",
     "usr/local/lib/libboost_graph.so",
-    "usr/local/lib/libboost_graph.so.1.86.0",
+    "usr/local/lib/libboost_graph.so.1.89.0",
     "usr/local/lib/libboost_iostreams.so",
-    "usr/local/lib/libboost_iostreams.so.1.86.0",
+    "usr/local/lib/libboost_iostreams.so.1.89.0",
     "usr/local/lib/libboost_json.so",
-    "usr/local/lib/libboost_json.so.1.86.0",
+    "usr/local/lib/libboost_json.so.1.89.0",
     "usr/local/lib/libboost_locale.so",
-    "usr/local/lib/libboost_locale.so.1.86.0",
+    "usr/local/lib/libboost_locale.so.1.89.0",
     "usr/local/lib/libboost_log.so",
-    "usr/local/lib/libboost_log.so.1.86.0",
+    "usr/local/lib/libboost_log.so.1.89.0",
     "usr/local/lib/libboost_log_setup.so",
-    "usr/local/lib/libboost_log_setup.so.1.86.0",
+    "usr/local/lib/libboost_log_setup.so.1.89.0",
     "usr/local/lib/libboost_math_c99.so",
-    "usr/local/lib/libboost_math_c99.so.1.86.0",
+    "usr/local/lib/libboost_math_c99.so.1.89.0",
     "usr/local/lib/libboost_math_c99f.so",
-    "usr/local/lib/libboost_math_c99f.so.1.86.0",
+    "usr/local/lib/libboost_math_c99f.so.1.89.0",
     "usr/local/lib/libboost_math_c99l.so",
-    "usr/local/lib/libboost_math_c99l.so.1.86.0",
+    "usr/local/lib/libboost_math_c99l.so.1.89.0",
     "usr/local/lib/libboost_math_tr1.so",
-    "usr/local/lib/libboost_math_tr1.so.1.86.0",
+    "usr/local/lib/libboost_math_tr1.so.1.89.0",
     "usr/local/lib/libboost_math_tr1f.so",
-    "usr/local/lib/libboost_math_tr1f.so.1.86.0",
+    "usr/local/lib/libboost_math_tr1f.so.1.89.0",
     "usr/local/lib/libboost_math_tr1l.so",
-    "usr/local/lib/libboost_math_tr1l.so.1.86.0",
+    "usr/local/lib/libboost_math_tr1l.so.1.89.0",
     "usr/local/lib/libboost_nowide.so",
-    "usr/local/lib/libboost_nowide.so.1.86.0",
+    "usr/local/lib/libboost_nowide.so.1.89.0",
     "usr/local/lib/libboost_prg_exec_monitor.so",
-    "usr/local/lib/libboost_prg_exec_monitor.so.1.86.0",
+    "usr/local/lib/libboost_prg_exec_monitor.so.1.89.0",
     "usr/local/lib/libboost_process.so",
-    "usr/local/lib/libboost_process.so.1.86.0",
+    "usr/local/lib/libboost_process.so.1.89.0",
     "usr/local/lib/libboost_program_options.so",
-    "usr/local/lib/libboost_program_options.so.1.86.0",
+    "usr/local/lib/libboost_program_options.so.1.89.0",
     "usr/local/lib/libboost_random.so",
-    "usr/local/lib/libboost_random.so.1.86.0",
+    "usr/local/lib/libboost_random.so.1.89.0",
     "usr/local/lib/libboost_regex.so",
-    "usr/local/lib/libboost_regex.so.1.86.0",
+    "usr/local/lib/libboost_regex.so.1.89.0",
     "usr/local/lib/libboost_serialization.so",
-    "usr/local/lib/libboost_serialization.so.1.86.0",
+    "usr/local/lib/libboost_serialization.so.1.89.0",
     "usr/local/lib/libboost_stacktrace_basic.so",
-    "usr/local/lib/libboost_stacktrace_basic.so.1.86.0",
+    "usr/local/lib/libboost_stacktrace_basic.so.1.89.0",
     "usr/local/lib/libboost_stacktrace_noop.so",
-    "usr/local/lib/libboost_stacktrace_noop.so.1.86.0",
-    "usr/local/lib/libboost_system.so",
-    "usr/local/lib/libboost_system.so.1.86.0",
+    "usr/local/lib/libboost_stacktrace_noop.so.1.89.0",
     "usr/local/lib/libboost_thread.so",
-    "usr/local/lib/libboost_thread.so.1.86.0",
+    "usr/local/lib/libboost_thread.so.1.89.0",
     "usr/local/lib/libboost_timer.so",
-    "usr/local/lib/libboost_timer.so.1.86.0",
+    "usr/local/lib/libboost_timer.so.1.89.0",
     "usr/local/lib/libboost_type_erasure.so",
-    "usr/local/lib/libboost_type_erasure.so.1.86.0",
+    "usr/local/lib/libboost_type_erasure.so.1.89.0",
     "usr/local/lib/libboost_unit_test_framework.so",
-    "usr/local/lib/libboost_unit_test_framework.so.1.86.0",
+    "usr/local/lib/libboost_unit_test_framework.so.1.89.0",
     "usr/local/lib/libboost_url.so",
-    "usr/local/lib/libboost_url.so.1.86.0",
+    "usr/local/lib/libboost_url.so.1.89.0",
     "usr/local/lib/libboost_wave.so",
-    "usr/local/lib/libboost_wave.so.1.86.0",
+    "usr/local/lib/libboost_wave.so.1.89.0",
     "usr/local/lib/libboost_wserialization.so",
-    "usr/local/lib/libboost_wserialization.so.1.86.0"
+    "usr/local/lib/libboost_wserialization.so.1.89.0"
    ]
   },
   "linked_by_dev_name": [],
@@ -2446,7 +2443,7 @@
   "standalone_verified": {},
   "undeclared": [],
   "unresolved": [],
-  "version": "1.86.0"
+  "version": "1.89.0"
  },
  "boringssl": {
   "build_closure": [],
@@ -3713,7 +3710,6 @@
   "runtime_closure": [
    "libxml2",
    "llvm",
-   "xz",
    "zlib",
    "zstd"
   ],
@@ -5551,7 +5547,6 @@
    "nettle",
    "sqlite",
    "tree-sitter",
-   "xz",
    "zlib",
    "zstd"
   ],
@@ -6459,7 +6454,6 @@
    "pixman",
    "wayland",
    "xfconf",
-   "xz",
    "zlib"
   ],
   "runtime_deps": [
@@ -6496,7 +6490,7 @@
    "libs": [
     "usr/local/lib/libexpat.so",
     "usr/local/lib/libexpat.so.1",
-    "usr/local/lib/libexpat.so.1.10.0"
+    "usr/local/lib/libexpat.so.1.11.3"
    ]
   },
   "linked_by_dev_name": [],
@@ -6505,7 +6499,7 @@
   "standalone_verified": {},
   "undeclared": [],
   "unresolved": [],
-  "version": "2.6.4"
+  "version": "2.7.5"
  },
  "fakeroot": {
   "build_closure": [],
@@ -6534,7 +6528,7 @@
   "standalone_verified": {},
   "undeclared": [],
   "unresolved": [],
-  "version": "1.37.1.1"
+  "version": "1.38.1"
  },
  "farmhash": {
   "build_closure": [],
@@ -8151,7 +8145,6 @@
    "pixman",
    "utf8proc",
    "wayland",
-   "xz",
    "zlib"
   ],
   "runtime_deps": [
@@ -8467,14 +8460,17 @@
   },
   "linked_by_dev_name": [],
   "runtime_closure": [
+   "aom",
    "brotli",
    "bzip2",
    "cairo",
+   "dav1d",
    "expat",
    "fontconfig",
    "freetype",
    "gettext",
    "glib",
+   "libavif",
    "libffi",
    "libiconv",
    "libpng",
@@ -8853,7 +8849,6 @@
    "pixman",
    "wayland",
    "xfconf",
-   "xz",
    "zlib"
   ],
   "runtime_deps": [
@@ -9061,7 +9056,6 @@
    "pcre2",
    "pixman",
    "wayland",
-   "xz",
    "zlib"
   ],
   "runtime_deps": [
@@ -9493,7 +9487,6 @@
    "pcre2",
    "pixman",
    "wayland",
-   "xz",
    "zlib"
   ],
   "runtime_deps": [
@@ -9640,7 +9633,6 @@
    "pcre2",
    "pixman",
    "wayland",
-   "xz",
    "zlib"
   ],
   "runtime_deps": [
@@ -10574,7 +10566,6 @@
    "pcre2",
    "pixman",
    "wayland",
-   "xz",
    "zlib"
   ],
   "runtime_deps": [
@@ -10740,7 +10731,6 @@
    "pcre2",
    "pixman",
    "wayland",
-   "xz",
    "zlib"
   ],
   "runtime_deps": [
@@ -11097,7 +11087,6 @@
    "libxml2",
    "ncurses",
    "pcre2",
-   "xz",
    "zlib",
    "zstd"
   ],
@@ -11270,7 +11259,6 @@
    "pcre2",
    "pixman",
    "wayland",
-   "xz",
    "zlib"
   ],
   "runtime_deps": [
@@ -12312,7 +12300,7 @@
   "standalone_verified": {},
   "undeclared": [],
   "unresolved": [],
-  "version": "1.24.10"
+  "version": "1.26.11"
  },
  "gst-plugins-bad": {
   "build_closure": [
@@ -12399,62 +12387,62 @@
   "class": "dependent",
   "installs": {
    "bins": [],
-   "files": 385,
-   "headers": 106,
+   "files": 388,
+   "headers": 109,
    "libs": [
     "usr/local/lib/libgstadaptivedemux-1.0.so",
     "usr/local/lib/libgstadaptivedemux-1.0.so.0",
-    "usr/local/lib/libgstadaptivedemux-1.0.so.0.2410.0",
+    "usr/local/lib/libgstadaptivedemux-1.0.so.0.2611.0",
     "usr/local/lib/libgstanalytics-1.0.so",
     "usr/local/lib/libgstanalytics-1.0.so.0",
-    "usr/local/lib/libgstanalytics-1.0.so.0.2410.0",
+    "usr/local/lib/libgstanalytics-1.0.so.0.2611.0",
     "usr/local/lib/libgstbadaudio-1.0.so",
     "usr/local/lib/libgstbadaudio-1.0.so.0",
-    "usr/local/lib/libgstbadaudio-1.0.so.0.2410.0",
+    "usr/local/lib/libgstbadaudio-1.0.so.0.2611.0",
     "usr/local/lib/libgstbasecamerabinsrc-1.0.so",
     "usr/local/lib/libgstbasecamerabinsrc-1.0.so.0",
-    "usr/local/lib/libgstbasecamerabinsrc-1.0.so.0.2410.0",
+    "usr/local/lib/libgstbasecamerabinsrc-1.0.so.0.2611.0",
     "usr/local/lib/libgstcodecparsers-1.0.so",
     "usr/local/lib/libgstcodecparsers-1.0.so.0",
-    "usr/local/lib/libgstcodecparsers-1.0.so.0.2410.0",
+    "usr/local/lib/libgstcodecparsers-1.0.so.0.2611.0",
     "usr/local/lib/libgstcodecs-1.0.so",
     "usr/local/lib/libgstcodecs-1.0.so.0",
-    "usr/local/lib/libgstcodecs-1.0.so.0.2410.0",
+    "usr/local/lib/libgstcodecs-1.0.so.0.2611.0",
     "usr/local/lib/libgstinsertbin-1.0.so",
     "usr/local/lib/libgstinsertbin-1.0.so.0",
-    "usr/local/lib/libgstinsertbin-1.0.so.0.2410.0",
+    "usr/local/lib/libgstinsertbin-1.0.so.0.2611.0",
     "usr/local/lib/libgstisoff-1.0.so",
     "usr/local/lib/libgstisoff-1.0.so.0",
-    "usr/local/lib/libgstisoff-1.0.so.0.2410.0",
+    "usr/local/lib/libgstisoff-1.0.so.0.2611.0",
     "usr/local/lib/libgstmpegts-1.0.so",
     "usr/local/lib/libgstmpegts-1.0.so.0",
-    "usr/local/lib/libgstmpegts-1.0.so.0.2410.0",
+    "usr/local/lib/libgstmpegts-1.0.so.0.2611.0",
     "usr/local/lib/libgstmse-1.0.so",
     "usr/local/lib/libgstmse-1.0.so.0",
-    "usr/local/lib/libgstmse-1.0.so.0.2410.0",
+    "usr/local/lib/libgstmse-1.0.so.0.2611.0",
     "usr/local/lib/libgstphotography-1.0.so",
     "usr/local/lib/libgstphotography-1.0.so.0",
-    "usr/local/lib/libgstphotography-1.0.so.0.2410.0",
+    "usr/local/lib/libgstphotography-1.0.so.0.2611.0",
     "usr/local/lib/libgstplay-1.0.so",
     "usr/local/lib/libgstplay-1.0.so.0",
-    "usr/local/lib/libgstplay-1.0.so.0.2410.0",
+    "usr/local/lib/libgstplay-1.0.so.0.2611.0",
     "usr/local/lib/libgstplayer-1.0.so",
     "usr/local/lib/libgstplayer-1.0.so.0",
-    "usr/local/lib/libgstplayer-1.0.so.0.2410.0",
+    "usr/local/lib/libgstplayer-1.0.so.0.2611.0",
     "usr/local/lib/libgstsctp-1.0.so",
     "usr/local/lib/libgstsctp-1.0.so.0",
-    "usr/local/lib/libgstsctp-1.0.so.0.2410.0",
+    "usr/local/lib/libgstsctp-1.0.so.0.2611.0",
     "usr/local/lib/libgsttranscoder-1.0.so",
     "usr/local/lib/libgsttranscoder-1.0.so.0",
     "usr/local/lib/libgsturidownloader-1.0.so",
     "usr/local/lib/libgsturidownloader-1.0.so.0",
-    "usr/local/lib/libgsturidownloader-1.0.so.0.2410.0",
+    "usr/local/lib/libgsturidownloader-1.0.so.0.2611.0",
     "usr/local/lib/libgstwayland-1.0.so",
     "usr/local/lib/libgstwayland-1.0.so.0",
-    "usr/local/lib/libgstwayland-1.0.so.0.2410.0",
+    "usr/local/lib/libgstwayland-1.0.so.0.2611.0",
     "usr/local/lib/libgstwebrtc-1.0.so",
     "usr/local/lib/libgstwebrtc-1.0.so.0",
-    "usr/local/lib/libgstwebrtc-1.0.so.0.2410.0"
+    "usr/local/lib/libgstwebrtc-1.0.so.0.2611.0"
    ]
   },
   "linked_by_dev_name": [],
@@ -12519,7 +12507,7 @@
   "standalone_verified": {},
   "undeclared": [],
   "unresolved": [],
-  "version": "1.24.10"
+  "version": "1.26.11"
  },
  "gst-plugins-base": {
   "build_closure": [
@@ -12574,37 +12562,37 @@
    "libs": [
     "usr/local/lib/libgstallocators-1.0.so",
     "usr/local/lib/libgstallocators-1.0.so.0",
-    "usr/local/lib/libgstallocators-1.0.so.0.2410.0",
+    "usr/local/lib/libgstallocators-1.0.so.0.2611.0",
     "usr/local/lib/libgstapp-1.0.so",
     "usr/local/lib/libgstapp-1.0.so.0",
-    "usr/local/lib/libgstapp-1.0.so.0.2410.0",
+    "usr/local/lib/libgstapp-1.0.so.0.2611.0",
     "usr/local/lib/libgstaudio-1.0.so",
     "usr/local/lib/libgstaudio-1.0.so.0",
-    "usr/local/lib/libgstaudio-1.0.so.0.2410.0",
+    "usr/local/lib/libgstaudio-1.0.so.0.2611.0",
     "usr/local/lib/libgstfft-1.0.so",
     "usr/local/lib/libgstfft-1.0.so.0",
-    "usr/local/lib/libgstfft-1.0.so.0.2410.0",
+    "usr/local/lib/libgstfft-1.0.so.0.2611.0",
     "usr/local/lib/libgstpbutils-1.0.so",
     "usr/local/lib/libgstpbutils-1.0.so.0",
-    "usr/local/lib/libgstpbutils-1.0.so.0.2410.0",
+    "usr/local/lib/libgstpbutils-1.0.so.0.2611.0",
     "usr/local/lib/libgstriff-1.0.so",
     "usr/local/lib/libgstriff-1.0.so.0",
-    "usr/local/lib/libgstriff-1.0.so.0.2410.0",
+    "usr/local/lib/libgstriff-1.0.so.0.2611.0",
     "usr/local/lib/libgstrtp-1.0.so",
     "usr/local/lib/libgstrtp-1.0.so.0",
-    "usr/local/lib/libgstrtp-1.0.so.0.2410.0",
+    "usr/local/lib/libgstrtp-1.0.so.0.2611.0",
     "usr/local/lib/libgstrtsp-1.0.so",
     "usr/local/lib/libgstrtsp-1.0.so.0",
-    "usr/local/lib/libgstrtsp-1.0.so.0.2410.0",
+    "usr/local/lib/libgstrtsp-1.0.so.0.2611.0",
     "usr/local/lib/libgstsdp-1.0.so",
     "usr/local/lib/libgstsdp-1.0.so.0",
-    "usr/local/lib/libgstsdp-1.0.so.0.2410.0",
+    "usr/local/lib/libgstsdp-1.0.so.0.2611.0",
     "usr/local/lib/libgsttag-1.0.so",
     "usr/local/lib/libgsttag-1.0.so.0",
-    "usr/local/lib/libgsttag-1.0.so.0.2410.0",
+    "usr/local/lib/libgsttag-1.0.so.0.2611.0",
     "usr/local/lib/libgstvideo-1.0.so",
     "usr/local/lib/libgstvideo-1.0.so.0",
-    "usr/local/lib/libgstvideo-1.0.so.0.2410.0"
+    "usr/local/lib/libgstvideo-1.0.so.0.2611.0"
    ]
   },
   "linked_by_dev_name": [],
@@ -12636,7 +12624,7 @@
   "standalone_verified": {},
   "undeclared": [],
   "unresolved": [],
-  "version": "1.24.10"
+  "version": "1.26.11"
  },
  "gst-plugins-good": {
   "build_closure": [
@@ -12765,12 +12753,9 @@
    "libepoxy",
    "libffi",
    "libiconv",
-   "libidn2",
    "libjpeg-turbo",
    "libogg",
    "libpng",
-   "libpsl",
-   "libsoup",
    "libtheora",
    "libunistring",
    "libvorbis",
@@ -12795,16 +12780,12 @@
    "lzo",
    "mpg123",
    "ncurses",
-   "nghttp2",
    "opus",
    "pango",
    "pcre2",
    "pixman",
-   "sqlite",
    "wayland",
-   "xz",
-   "zlib",
-   "zstd"
+   "zlib"
   ],
   "runtime_deps": [
    "bzip2",
@@ -12819,14 +12800,13 @@
    "lame",
    "libjpeg-turbo",
    "libpng",
-   "libsoup",
    "libvpx",
    "zlib"
   ],
   "standalone_verified": {},
   "undeclared": [],
   "unresolved": [],
-  "version": "1.24.10"
+  "version": "1.26.11"
  },
  "gst-plugins-ugly": {
   "build_closure": [
@@ -12901,7 +12881,7 @@
   "standalone_verified": {},
   "undeclared": [],
   "unresolved": [],
-  "version": "1.24.10"
+  "version": "1.26.11"
  },
  "gstreamer": {
   "build_closure": [
@@ -12941,24 +12921,24 @@
     "usr/local/bin/gst-stats-1.0",
     "usr/local/bin/gst-typefind-1.0"
    ],
-   "files": 212,
-   "headers": 123,
+   "files": 215,
+   "headers": 125,
    "libs": [
     "usr/local/lib/libgstbase-1.0.so",
     "usr/local/lib/libgstbase-1.0.so.0",
-    "usr/local/lib/libgstbase-1.0.so.0.2410.0",
+    "usr/local/lib/libgstbase-1.0.so.0.2611.0",
     "usr/local/lib/libgstcheck-1.0.so",
     "usr/local/lib/libgstcheck-1.0.so.0",
-    "usr/local/lib/libgstcheck-1.0.so.0.2410.0",
+    "usr/local/lib/libgstcheck-1.0.so.0.2611.0",
     "usr/local/lib/libgstcontroller-1.0.so",
     "usr/local/lib/libgstcontroller-1.0.so.0",
-    "usr/local/lib/libgstcontroller-1.0.so.0.2410.0",
+    "usr/local/lib/libgstcontroller-1.0.so.0.2611.0",
     "usr/local/lib/libgstnet-1.0.so",
     "usr/local/lib/libgstnet-1.0.so.0",
-    "usr/local/lib/libgstnet-1.0.so.0.2410.0",
+    "usr/local/lib/libgstnet-1.0.so.0.2611.0",
     "usr/local/lib/libgstreamer-1.0.so",
     "usr/local/lib/libgstreamer-1.0.so.0",
-    "usr/local/lib/libgstreamer-1.0.so.0.2410.0"
+    "usr/local/lib/libgstreamer-1.0.so.0.2611.0"
    ]
   },
   "linked_by_dev_name": [],
@@ -12979,7 +12959,7 @@
   "standalone_verified": {},
   "undeclared": [],
   "unresolved": [],
-  "version": "1.24.10"
+  "version": "1.26.11"
  },
  "gthumb": {
   "build_closure": [
@@ -13285,7 +13265,6 @@
    "pcre2",
    "pixman",
    "wayland",
-   "xz",
    "zlib"
   ],
   "runtime_deps": [
@@ -13450,7 +13429,6 @@
    "pcre2",
    "pixman",
    "wayland",
-   "xz",
    "zlib",
    "zstd"
   ],
@@ -13629,7 +13607,6 @@
    "pcre2",
    "pixman",
    "wayland",
-   "xz",
    "zlib"
   ],
   "runtime_deps": [
@@ -13952,7 +13929,6 @@
    "pcre2",
    "pixman",
    "wayland",
-   "xz",
    "zlib"
   ],
   "runtime_deps": [
@@ -14012,14 +13988,19 @@
    "boost",
    "bzip2",
    "libiconv",
+   "openblas",
+   "suitesparse",
    "xz",
    "zlib"
   ],
   "runtime_deps": [
-   "boost"
+   "boost",
+   "suitesparse"
   ],
   "standalone_verified": {},
-  "undeclared": [],
+  "undeclared": [
+   "suitesparse"
+  ],
   "unresolved": [],
   "version": "4.3.0"
  },
@@ -15067,7 +15048,6 @@
    "libxcrypt",
    "libxml2",
    "openssl",
-   "xz",
    "zlib"
   ],
   "runtime_deps": [
@@ -15682,7 +15662,6 @@
    "pixman",
    "wayland",
    "wlroots",
-   "xz",
    "zlib"
   ],
   "runtime_deps": [
@@ -16899,7 +16878,6 @@
    "pcre2",
    "pixman",
    "wayland",
-   "xz",
    "zlib"
   ],
   "runtime_deps": [
@@ -17078,7 +17056,6 @@
    "pcre2",
    "pixman",
    "wayland",
-   "xz",
    "zlib"
   ],
   "runtime_deps": [
@@ -17710,7 +17687,6 @@
    "libxml2",
    "ncurses",
    "pcre2",
-   "xz",
    "zlib"
   ],
   "runtime_deps": [
@@ -17852,7 +17828,6 @@
    "pcre2",
    "pixman",
    "wayland",
-   "xz",
    "zlib"
   ],
   "runtime_deps": [
@@ -19292,7 +19267,6 @@
    "pcre2",
    "pixman",
    "wayland",
-   "xz",
    "zlib"
   ],
   "runtime_deps": [
@@ -19816,7 +19790,6 @@
    "pango",
    "pcre2",
    "pixman",
-   "xz",
    "zlib"
   ],
   "runtime_deps": [
@@ -21310,11 +21283,10 @@
   "class": "dependent",
   "installs": {
    "bins": [],
-   "files": 95,
-   "headers": 85,
+   "files": 100,
+   "headers": 91,
    "libs": [
-    "usr/local/lib/libwebsockets.so",
-    "usr/local/lib/libwebsockets.so.19"
+    "usr/local/lib/libwebsockets.so"
    ]
   },
   "linked_by_dev_name": [],
@@ -21327,7 +21299,7 @@
   "standalone_verified": {},
   "undeclared": [],
   "unresolved": [],
-  "version": "4.3.5"
+  "version": "4.5.8"
  },
  "libwpd": {
   "build_closure": [
@@ -21965,7 +21937,6 @@
    "pixman",
    "wayland",
    "xfconf",
-   "xz",
    "zlib"
   ],
   "runtime_deps": [
@@ -22172,7 +22143,6 @@
    "pcre2",
    "pixman",
    "wayland",
-   "xz",
    "zlib"
   ],
   "runtime_deps": [
@@ -22505,7 +22475,6 @@
   "linked_by_dev_name": [],
   "runtime_closure": [
    "libxml2",
-   "xz",
    "zlib"
   ],
   "runtime_deps": [
@@ -22609,7 +22578,6 @@
   ],
   "build_deps": [
    "zlib",
-   "xz",
    "python3"
   ],
   "buildsys": "cmake",
@@ -22622,27 +22590,25 @@
    "bins": [
     "usr/local/bin/xml2-config"
    ],
-   "files": 121,
+   "files": 58,
    "headers": 46,
    "libs": [
     "usr/local/lib/libxml2.so",
-    "usr/local/lib/libxml2.so.2",
-    "usr/local/lib/libxml2.so.2.13.5"
+    "usr/local/lib/libxml2.so.16",
+    "usr/local/lib/libxml2.so.16.1.4"
    ]
   },
   "linked_by_dev_name": [],
   "runtime_closure": [
-   "xz",
    "zlib"
   ],
   "runtime_deps": [
-   "xz",
    "zlib"
   ],
   "standalone_verified": {},
   "undeclared": [],
   "unresolved": [],
-  "version": "2.13.5"
+  "version": "2.15.4"
  },
  "libxml2-utils": {
   "build_closure": [
@@ -22665,8 +22631,7 @@
   ],
   "build_deps": [
    "libxml2",
-   "zlib",
-   "xz"
+   "zlib"
   ],
   "buildsys": "cmake",
   "built": {
@@ -22686,16 +22651,16 @@
   "linked_by_dev_name": [],
   "runtime_closure": [
    "libxml2",
-   "xz",
    "zlib"
   ],
   "runtime_deps": [
-   "libxml2"
+   "libxml2",
+   "zlib"
   ],
   "standalone_verified": {},
   "undeclared": [],
   "unresolved": [],
-  "version": "2.13.5"
+  "version": "2.15.4"
  },
  "libxmlb": {
   "build_closure": [
@@ -23080,7 +23045,6 @@
   "linked_by_dev_name": [],
   "runtime_closure": [
    "libxml2",
-   "xz",
    "zlib"
   ],
   "runtime_deps": [
@@ -23765,7 +23729,6 @@
   "linked_by_dev_name": [],
   "runtime_closure": [
    "libxml2",
-   "xz",
    "zlib",
    "zstd"
   ],
@@ -24697,7 +24660,6 @@
    "pcre2",
    "pixman",
    "wayland",
-   "xz",
    "zlib"
   ],
   "runtime_deps": [
@@ -24986,7 +24948,6 @@
    "llvm",
    "spirv-tools",
    "wayland",
-   "xz",
    "zlib",
    "zstd"
   ],
@@ -25649,7 +25610,6 @@
    "pixman",
    "wayland",
    "xfconf",
-   "xz",
    "zlib"
   ],
   "runtime_deps": [
@@ -27644,67 +27604,73 @@
    "bins": [
     "usr/local/bin/setup_vars_opencv4.sh"
    ],
-   "files": 438,
-   "headers": 353,
+   "files": 433,
+   "headers": 348,
    "libs": [
     "usr/local/lib/libopencv_calib3d.so",
-    "usr/local/lib/libopencv_calib3d.so.4.10.0",
-    "usr/local/lib/libopencv_calib3d.so.410",
+    "usr/local/lib/libopencv_calib3d.so.4.12.0",
+    "usr/local/lib/libopencv_calib3d.so.412",
     "usr/local/lib/libopencv_core.so",
-    "usr/local/lib/libopencv_core.so.4.10.0",
-    "usr/local/lib/libopencv_core.so.410",
+    "usr/local/lib/libopencv_core.so.4.12.0",
+    "usr/local/lib/libopencv_core.so.412",
     "usr/local/lib/libopencv_dnn.so",
-    "usr/local/lib/libopencv_dnn.so.4.10.0",
-    "usr/local/lib/libopencv_dnn.so.410",
+    "usr/local/lib/libopencv_dnn.so.4.12.0",
+    "usr/local/lib/libopencv_dnn.so.412",
     "usr/local/lib/libopencv_features2d.so",
-    "usr/local/lib/libopencv_features2d.so.4.10.0",
-    "usr/local/lib/libopencv_features2d.so.410",
+    "usr/local/lib/libopencv_features2d.so.4.12.0",
+    "usr/local/lib/libopencv_features2d.so.412",
     "usr/local/lib/libopencv_flann.so",
-    "usr/local/lib/libopencv_flann.so.4.10.0",
-    "usr/local/lib/libopencv_flann.so.410",
+    "usr/local/lib/libopencv_flann.so.4.12.0",
+    "usr/local/lib/libopencv_flann.so.412",
     "usr/local/lib/libopencv_gapi.so",
-    "usr/local/lib/libopencv_gapi.so.4.10.0",
-    "usr/local/lib/libopencv_gapi.so.410",
+    "usr/local/lib/libopencv_gapi.so.4.12.0",
+    "usr/local/lib/libopencv_gapi.so.412",
     "usr/local/lib/libopencv_highgui.so",
-    "usr/local/lib/libopencv_highgui.so.4.10.0",
-    "usr/local/lib/libopencv_highgui.so.410",
+    "usr/local/lib/libopencv_highgui.so.4.12.0",
+    "usr/local/lib/libopencv_highgui.so.412",
     "usr/local/lib/libopencv_imgcodecs.so",
-    "usr/local/lib/libopencv_imgcodecs.so.4.10.0",
-    "usr/local/lib/libopencv_imgcodecs.so.410",
+    "usr/local/lib/libopencv_imgcodecs.so.4.12.0",
+    "usr/local/lib/libopencv_imgcodecs.so.412",
     "usr/local/lib/libopencv_imgproc.so",
-    "usr/local/lib/libopencv_imgproc.so.4.10.0",
-    "usr/local/lib/libopencv_imgproc.so.410",
+    "usr/local/lib/libopencv_imgproc.so.4.12.0",
+    "usr/local/lib/libopencv_imgproc.so.412",
     "usr/local/lib/libopencv_ml.so",
-    "usr/local/lib/libopencv_ml.so.4.10.0",
-    "usr/local/lib/libopencv_ml.so.410",
+    "usr/local/lib/libopencv_ml.so.4.12.0",
+    "usr/local/lib/libopencv_ml.so.412",
     "usr/local/lib/libopencv_objdetect.so",
-    "usr/local/lib/libopencv_objdetect.so.4.10.0",
-    "usr/local/lib/libopencv_objdetect.so.410",
+    "usr/local/lib/libopencv_objdetect.so.4.12.0",
+    "usr/local/lib/libopencv_objdetect.so.412",
     "usr/local/lib/libopencv_photo.so",
-    "usr/local/lib/libopencv_photo.so.4.10.0",
-    "usr/local/lib/libopencv_photo.so.410",
+    "usr/local/lib/libopencv_photo.so.4.12.0",
+    "usr/local/lib/libopencv_photo.so.412",
     "usr/local/lib/libopencv_stitching.so",
-    "usr/local/lib/libopencv_stitching.so.4.10.0",
-    "usr/local/lib/libopencv_stitching.so.410",
+    "usr/local/lib/libopencv_stitching.so.4.12.0",
+    "usr/local/lib/libopencv_stitching.so.412",
     "usr/local/lib/libopencv_video.so",
-    "usr/local/lib/libopencv_video.so.4.10.0",
-    "usr/local/lib/libopencv_video.so.410",
+    "usr/local/lib/libopencv_video.so.4.12.0",
+    "usr/local/lib/libopencv_video.so.412",
     "usr/local/lib/libopencv_videoio.so",
-    "usr/local/lib/libopencv_videoio.so.4.10.0",
-    "usr/local/lib/libopencv_videoio.so.410"
+    "usr/local/lib/libopencv_videoio.so.4.12.0",
+    "usr/local/lib/libopencv_videoio.so.412"
    ]
   },
   "linked_by_dev_name": [],
   "runtime_closure": [
+   "aom",
+   "dav1d",
+   "libavif",
    "zlib"
   ],
   "runtime_deps": [
+   "libavif",
    "zlib"
   ],
   "standalone_verified": {},
-  "undeclared": [],
+  "undeclared": [
+   "libavif"
+  ],
   "unresolved": [],
-  "version": "4.10.0"
+  "version": "4.12.0"
  },
  "openexr": {
   "build_closure": [
@@ -30228,7 +30194,6 @@
    "pcre2",
    "pixman",
    "wayland",
-   "xz",
    "zlib"
   ],
   "runtime_deps": [
@@ -30392,7 +30357,6 @@
    "wayland",
    "xfce4-panel",
    "xfconf",
-   "xz",
    "zlib"
   ],
   "runtime_deps": [
@@ -30542,7 +30506,6 @@
    "pcre2",
    "pixman",
    "wayland",
-   "xz",
    "zlib"
   ],
   "runtime_deps": [
@@ -31034,7 +30997,6 @@
    "taglib",
    "wayland",
    "xfconf",
-   "xz",
    "zlib"
   ],
   "runtime_deps": [
@@ -33101,7 +33063,6 @@
    "libxml2",
    "llvm",
    "opencl-icd-loader",
-   "xz",
    "zlib",
    "zstd"
   ],
@@ -33476,7 +33437,6 @@
    "pcre2",
    "pixman",
    "wayland",
-   "xz",
    "zlib"
   ],
   "runtime_deps": [
@@ -38724,7 +38684,6 @@
   "runtime_closure": [
    "libxml2",
    "libxslt",
-   "xz",
    "zlib"
   ],
   "runtime_deps": [
@@ -46020,7 +45979,7 @@
   "standalone_verified": {},
   "undeclared": [],
   "unresolved": [],
-  "version": "2024-07-02"
+  "version": "2025-11-05"
  },
  "readline": {
   "build_closure": [
@@ -46206,7 +46165,6 @@
    "ncurses",
    "openssl",
    "pcre2",
-   "xz",
    "zlib"
   ],
   "runtime_deps": [
@@ -46521,12 +46479,13 @@
   "class": "dependent",
   "installs": {
    "bins": [],
-   "files": 24222,
+   "files": 24033,
    "headers": 0,
    "libs": []
   },
   "linked_by_dev_name": [],
   "runtime_closure": [
+   "aom",
    "benchmark",
    "brotli",
    "bzip2",
@@ -46534,12 +46493,14 @@
    "console_bridge",
    "curl",
    "cyclonedds",
+   "dav1d",
    "expat",
    "fastcdr",
    "fastdds",
    "foonathan_memory",
    "gdbm",
    "gettext",
+   "libavif",
    "libffi",
    "libiconv",
    "libunistring",
@@ -46633,7 +46594,7 @@
   "class": "dependent",
   "installs": {
    "bins": [],
-   "files": 4756,
+   "files": 4759,
    "headers": 0,
    "libs": []
   },
@@ -46851,7 +46812,7 @@
   "class": "dependent",
   "installs": {
    "bins": [],
-   "files": 4647,
+   "files": 4653,
    "headers": 0,
    "libs": []
   },
@@ -47115,7 +47076,7 @@
   "class": "dependent",
   "installs": {
    "bins": [],
-   "files": 5419,
+   "files": 5413,
    "headers": 0,
    "libs": []
   },
@@ -47139,6 +47100,7 @@
    "graphicsmagick",
    "highway",
    "lcms2",
+   "libavif",
    "libde265",
    "libffi",
    "libheif",
@@ -48676,7 +48638,6 @@
    "libxml2",
    "ncurses",
    "pcre2",
-   "xz",
    "zlib"
   ],
   "runtime_deps": [
@@ -48946,7 +48907,6 @@
    "pcre2",
    "pixman",
    "wayland",
-   "xz",
    "zlib"
   ],
   "runtime_deps": [
@@ -49302,10 +49262,11 @@
    "bins": [
     "usr/local/bin/sqlite3"
    ],
-   "files": 8,
+   "files": 9,
    "headers": 2,
    "libs": [
     "usr/local/lib/libsqlite3.so",
+    "usr/local/lib/libsqlite3.so.3.51.3",
     "usr/local/lib/libsqlite3.so.8"
    ]
   },
@@ -49319,7 +49280,7 @@
   "standalone_verified": {},
   "undeclared": [],
   "unresolved": [],
-  "version": "3.47.2"
+  "version": "3.51.3"
  },
  "sqlite_orm": {
   "build_closure": [
@@ -49897,7 +49858,6 @@
    "pcre2",
    "pixman",
    "wayland",
-   "xz",
    "zlib"
   ],
   "runtime_deps": [
@@ -50492,7 +50452,6 @@
    "wayland",
    "xfce4-panel",
    "xfconf",
-   "xz",
    "zlib"
   ],
   "runtime_deps": [
@@ -52745,7 +52704,6 @@
    "nettle",
    "pixman",
    "wayland",
-   "xz",
    "zlib",
    "zstd"
   ],
@@ -52983,7 +52941,6 @@
    "pixman",
    "sqlite",
    "wayland",
-   "xz",
    "zlib",
    "zstd"
   ],
@@ -53098,7 +53055,6 @@
    "libxkbcommon",
    "libxml2",
    "wayland",
-   "xz",
    "zlib"
   ],
   "runtime_deps": [
@@ -53433,7 +53389,6 @@
    "libxml2",
    "pixman",
    "wayland",
-   "xz",
    "zlib"
   ],
   "runtime_deps": [
@@ -53586,7 +53541,6 @@
    "libxml2",
    "ncurses",
    "pcre2",
-   "xz",
    "zlib"
   ],
   "runtime_deps": [
@@ -53783,7 +53737,6 @@
    "pcre2",
    "pixman",
    "wayland",
-   "xz",
    "zlib"
   ],
   "runtime_deps": [
@@ -54081,7 +54034,6 @@
    "wayland",
    "xfce4-panel",
    "xfconf",
-   "xz",
    "zlib"
   ],
   "runtime_deps": [
@@ -54234,7 +54186,6 @@
    "pixman",
    "wayland",
    "xfconf",
-   "xz",
    "zlib"
   ],
   "runtime_deps": [
@@ -54396,7 +54347,6 @@
    "wayland",
    "xfce4-panel",
    "xfconf",
-   "xz",
    "zlib"
   ],
   "runtime_deps": [
@@ -54615,7 +54565,6 @@
    "wayland",
    "xfce4-panel",
    "xfconf",
-   "xz",
    "zlib"
   ],
   "runtime_deps": [
@@ -54785,7 +54734,6 @@
    "wayland",
    "xfce4-panel",
    "xfconf",
-   "xz",
    "zlib"
   ],
   "runtime_deps": [
@@ -54964,7 +54912,6 @@
    "pixman",
    "wayland",
    "xfconf",
-   "xz",
    "zlib"
   ],
   "runtime_deps": [
@@ -55139,7 +55086,6 @@
    "wayland",
    "xfce4-panel",
    "xfconf",
-   "xz",
    "zlib"
   ],
   "runtime_deps": [
@@ -55306,7 +55252,6 @@
    "pixman",
    "wayland",
    "xfconf",
-   "xz",
    "zlib"
   ],
   "runtime_deps": [
@@ -55482,7 +55427,6 @@
    "pixman",
    "wayland",
    "xfconf",
-   "xz",
    "zlib"
   ],
   "runtime_deps": [
@@ -55647,7 +55591,6 @@
    "pixman",
    "wayland",
    "xfconf",
-   "xz",
    "zlib"
   ],
   "runtime_deps": [
@@ -56077,7 +56020,6 @@
    "wayland",
    "xfce4-panel",
    "xfconf",
-   "xz",
    "zlib"
   ],
   "runtime_deps": [
@@ -56325,7 +56267,6 @@
   "runtime_closure": [
    "libxml2",
    "libxslt",
-   "xz",
    "zlib"
   ],
   "runtime_deps": [

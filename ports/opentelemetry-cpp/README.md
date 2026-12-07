@@ -268,10 +268,10 @@ PASS opentelemetry-cpp
    - traceparent header: sampled flag set
    - traceparent header extracted
    - tracer provider shut down
+   - flush with no metrics yet
    - metrics flushed
    - counter: one point per attribute set
-   - counter: sums 3+4 = 7 and 5
-   - ... and 15 more
+   - ... and 16 more
 
 Results recorded in [`tests/results/`](../../tests/results/) (`scripts/record-results`, `scripts/verify-on-target`):
 
@@ -281,12 +281,12 @@ Results recorded in [`tests/results/`](../../tests/results/) (`scripts/record-re
 | aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | opentelemetry-cpp 1.30.0-r0 | ✅ PASS | 2026-11-21 | [log](../../tests/logs/8.0.6/aarch64le/opentelemetry-cpp-1.30.0-r0.log) |
 | aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | opentelemetry-cpp 1.30.0-r1 | ✅ PASS | 2026-11-25 | [log](../../tests/logs/8.0.6/aarch64le/opentelemetry-cpp-1.30.0-r1.log) |
 | aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | opentelemetry-cpp 1.30.0-r2 | ✅ PASS | 2026-11-27 | [log](../../tests/logs/8.0.6/aarch64le/opentelemetry-cpp-1.30.0-r2.log) |
-| aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | opentelemetry-cpp 1.30.0-r3 | ✅ PASS | 2026-12-01 | [log](../../tests/logs/8.0.6/aarch64le/opentelemetry-cpp-1.30.0-r3.log) |
+| aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | opentelemetry-cpp 1.30.0-r3 | ✅ PASS | 2026-12-08 | [log](../../tests/logs/8.0.6/aarch64le/opentelemetry-cpp-1.30.0-r3.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image | apk:local-dists | opentelemetry-cpp 1.30.0-r0 | ✅ PASS | 2026-11-13 | [log](../../tests/logs/x86_64/opentelemetry-cpp-1.30.0-r0.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | opentelemetry-cpp 1.30.0-r0 | ✅ PASS | 2026-11-21 | [log](../../tests/logs/8.0.6/x86_64/opentelemetry-cpp-1.30.0-r0.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | opentelemetry-cpp 1.30.0-r1 | ✅ PASS | 2026-11-24 | [log](../../tests/logs/8.0.6/x86_64/opentelemetry-cpp-1.30.0-r1.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | opentelemetry-cpp 1.30.0-r2 | ✅ PASS | 2026-11-27 | [log](../../tests/logs/8.0.6/x86_64/opentelemetry-cpp-1.30.0-r2.log) |
-| x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | opentelemetry-cpp 1.30.0-r3 | ✅ PASS | 2026-12-01 | [log](../../tests/logs/8.0.6/x86_64/opentelemetry-cpp-1.30.0-r3.log) |
+| x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | opentelemetry-cpp 1.30.0-r3 | ✅ PASS | 2026-12-08 | [log](../../tests/logs/8.0.6/x86_64/opentelemetry-cpp-1.30.0-r3.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6), devc-pty as root | apk:local-dists | opentelemetry-cpp 1.30.0-r0 | ✅ PASS | 2026-11-21 | [log](../../tests/logs/8.0.6/x86_64/opentelemetry-cpp-1.30.0-r0.log) |
 
 The targets are stock QNX SDP 8.0 QEMU images; [docs/qemu-test-vms.md](../../docs/qemu-test-vms.md) shows how to build the same ones and run the same commands yourself.

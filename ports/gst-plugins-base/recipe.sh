@@ -1,4 +1,4 @@
-VERSION=1.24.10
+VERSION=1.26.11
 SRCROOT="$SRC_DIR/gstreamer"          # same monorepo as the core
 SUBDIR=subprojects/gst-plugins-base
 DEPS="gstreamer orc libogg libvorbis opus libtheora zlib"
@@ -17,3 +17,6 @@ MESON_ARGS_EXTRA=(
   -Dx11=disabled -Dxvideo=disabled -Dxshm=disabled
   -Dgl=disabled -Dgl-graphene=disabled
 )
+
+# GStreamer 1.26 requires meson >= 1.4, newer than the build image's default
+HOSTTOOLS_NEW=1

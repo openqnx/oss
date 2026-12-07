@@ -1,4 +1,4 @@
-# libxml2 2.13.5
+# libxml2 2.15.4
 
 > XML parser and toolkit library in C
 
@@ -6,11 +6,11 @@
 
 | | |
 |---|---|
-| Upstream | https://gitlab.gnome.org/GNOME/libxml2.git (tag `v2.13.5`) |
+| Upstream | https://gitlab.gnome.org/GNOME/libxml2.git (tag `v2.15.4`) |
 | Build system | CMake |
 | QNX patches | 1 |
-| Build dependencies | [`zlib`](../zlib/) [`xz`](../xz/) [`python3`](../python3/) |
-| Run-time dependencies | [`xz`](../xz/) [`zlib`](../zlib/) |
+| Build dependencies | [`zlib`](../zlib/) [`python3`](../python3/) |
+| Run-time dependencies | [`zlib`](../zlib/) |
 | Targets | QNX SDP 8.0 — `aarch64le`, `x86_64` |
 | On-target test | [`test_libxml2`](../../tests/src/) |
 
@@ -70,7 +70,7 @@ source ./env.sh aarch64le              # or x86_64; once per shell
 **Build the dependencies first** (15 component(s)), or let `qnxbuild` do it:
 
 ```bash
-./scripts/qnxbuild zlib xz python3
+./scripts/qnxbuild zlib python3
 ```
 
 <details><summary>Full build chain (15)</summary>
@@ -81,7 +81,7 @@ source ./env.sh aarch64le              # or x86_64; once per shell
 ### 2. Get the upstream source
 
 ```bash
-git clone --depth 1 -b v2.13.5 --recurse-submodules --shallow-submodules \
+git clone --depth 1 -b v2.15.4 --recurse-submodules --shallow-submodules \
     https://gitlab.gnome.org/GNOME/libxml2.git src/libxml2
 ```
 
@@ -93,7 +93,13 @@ git clone --depth 1 -b v2.13.5 --recurse-submodules --shallow-submodules \
 patch -p1 -d src/libxml2 < ports/libxml2/patches/0001-python-module-not-libpython.patch
 ```
 
-**[`0001-python-module-not-libpython.patch`](patches/0001-python-module-not-libpython.patch)** — Python bindings as a plain extension module (no libpython NEEDED, no version suffix)
+**[`0001-python-module-not-libpython.patch`](patches/0001-python-module-not-libpython.patch)** — Python bindings: keep the module's plain libxml2mod.so name when cross-compiling
+
+> Upstream (2.15) builds the module with Python3_add_library(MODULE
+> WITH_SOABI): no libpython NEEDED and no version suffix any more (what this
+> patch did before 2.15), but the SOABI suffix comes from the build host's
+> interpreter (cpython-314-x86_64-linux-gnu), which QNX's python does not
+> import. A cross build keeps the plain .so suffix.
 
 Touches: `CMakeLists.txt` · Upstream status: QNX-specific
 
@@ -109,7 +115,6 @@ cmake -S src/libxml2 -B build/$QNX_ARCH/libxml2 -G Ninja \
       -DLIBXML2_WITH_TESTS=OFF \
       -DLIBXML2_WITH_PROGRAMS=OFF \
       -DLIBXML2_WITH_ICONV=OFF \
-      -DLIBXML2_WITH_LZMA=ON \
       -DLIBXML2_WITH_ZLIB=ON \
       -DCMAKE_POSITION_INDEPENDENT_CODE=ON
 cmake --build build/$QNX_ARCH/libxml2 -j$(nproc)
@@ -118,18 +123,18 @@ DESTDIR=$STAGE cmake --install build/$QNX_ARCH/libxml2
 
 Why the configuration looks like this (from [`recipe.sh`](recipe.sh)):
 
-- Python bindings (libxml2.py + libxml2mod.so) for the target's python3, which itstool imports. The generator runs on the build host's Python of the same version; headers and library come from staging. They install into site-packages; the module links no libpython (patches/0001), so libxml2 itself does not depend on python3.
+- Python bindings (libxml2.py + libxml2mod.so) for the target's python3, which itstool imports. The generator runs on the build host's Python of the same version; headers and library come from staging. They install into site-packages; the module links no libpython, so libxml2 itself does not depend on python3. In 2.15 the module's C wrappers are generated from Doxygen XML: the build host needs doxygen. CMake looks for Python3 (not Python) in 2.15; patches/0001 keeps the plain libxml2mod.so name. LZMA support is gone upstream (2.15), so xz is no longer a dependency.
 
 Or all of steps 2–4 at once: `./scripts/qnxbuild -a $QNX_ARCH libxml2`.
 
 ### 5. What it installs
 
-121 files under `/usr/local`: 3 shared-library entries, 1 programs, 46 headers.
+58 files under `/usr/local`: 3 shared-library entries, 1 programs, 46 headers.
 
 ```
 /usr/local/lib/libxml2.so
-/usr/local/lib/libxml2.so.2
-/usr/local/lib/libxml2.so.2.13.5
+/usr/local/lib/libxml2.so.16
+/usr/local/lib/libxml2.so.16.1.4
 /usr/local/bin/xml2-config
 ```
 
@@ -206,36 +211,41 @@ Results recorded in [`tests/results/`](../../tests/results/) (`scripts/record-re
 | aarch64le | QEMU aarch64le, vanilla mkqnximage image | apk:local-dists | libxml2 2.13.5-r1 | ✅ PASS | 2026-11-01 | [log](../../tests/logs/aarch64le/libxml2-2.13.5-r1.log) |
 | aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | libxml2 2.13.5-r0 | ✅ PASS | 2026-11-24 | [log](../../tests/logs/8.0.6/aarch64le/libxml2-2.13.5-r0.log) |
 | aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | libxml2 2.13.5-r1 | ✅ PASS | 2026-11-27 | [log](../../tests/logs/8.0.6/aarch64le/libxml2-2.13.5-r1.log) |
+| aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | libxml2 2.15.4-r0 | ✅ PASS | 2026-12-08 | [log](../../tests/logs/8.0.6/aarch64le/libxml2-2.15.4-r0.log) |
 | x86_64 | QEMU x86_64 (mkqnximage image + SDP runtime libraries) | bundle | – | ✅ PASS | 2026-10-30 | – |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image | apk:local-dists | libxml2 2.13.5-r0 | ✅ PASS | 2026-10-31 | [log](../../tests/logs/x86_64/libxml2-2.13.5-r0.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image | apk:local-dists | libxml2 2.13.5-r1 | ✅ PASS | 2026-11-01 | [log](../../tests/logs/x86_64/libxml2-2.13.5-r1.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | libxml2 2.13.5-r0 | ✅ PASS | 2026-11-24 | [log](../../tests/logs/8.0.6/x86_64/libxml2-2.13.5-r0.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | libxml2 2.13.5-r1 | ✅ PASS | 2026-11-27 | [log](../../tests/logs/8.0.6/x86_64/libxml2-2.13.5-r1.log) |
+| x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | libxml2 2.15.4-r0 | ✅ PASS | 2026-12-08 | [log](../../tests/logs/8.0.6/x86_64/libxml2-2.15.4-r0.log) |
 
 The targets are stock QNX SDP 8.0 QEMU images; [docs/qemu-test-vms.md](../../docs/qemu-test-vms.md) shows how to build the same ones and run the same commands yourself.
 
 ## Versions
 
-This recipe builds **2.13.5**. Every version stays available: packages in `dists/8.0/<arch>/` (`apk add libxml2=<version>`), sources in `ported/libxml2/<version>/`, results per version in `tests/results/`. Newer upstream releases: `scripts/check-updates libxml2`; port one with `scripts/port-update libxml2`.
+This recipe builds **2.15.4**. Kept from earlier: `2.13.5` ([recipe and patches](versions/2.13.5/)). Every version stays available: packages in `dists/8.0/<arch>/` (`apk add libxml2=<version>`), sources in `ported/libxml2/<version>/`, results per version in `tests/results/`. Newer upstream releases: `scripts/check-updates libxml2`; port one with `scripts/port-update libxml2`.
 
 <details><summary>recipe.sh</summary>
 
 ```bash
-VERSION=2.13.5; GIT=https://gitlab.gnome.org/GNOME/libxml2.git; REF=v2.13.5
-DEPS="zlib xz python3"
+VERSION=2.15.4; GIT=https://gitlab.gnome.org/GNOME/libxml2.git; REF=v2.15.4
+DEPS="zlib python3"
 CMAKE_ARGS_EXTRA=( -DBUILD_SHARED_LIBS=ON -DLIBXML2_WITH_PYTHON=ON
                    -DLIBXML2_WITH_TESTS=OFF -DLIBXML2_WITH_PROGRAMS=OFF
-                   -DLIBXML2_WITH_ICONV=OFF -DLIBXML2_WITH_LZMA=ON -DLIBXML2_WITH_ZLIB=ON
+                   -DLIBXML2_WITH_ICONV=OFF -DLIBXML2_WITH_ZLIB=ON
                    -DCMAKE_POSITION_INDEPENDENT_CODE=ON )
 # Python bindings (libxml2.py + libxml2mod.so) for the target's python3, which
 # itstool imports. The generator runs on the build host's Python of the same
 # version; headers and library come from staging. They install into
-# site-packages; the module links no libpython (patches/0001), so libxml2
-# itself does not depend on python3.
+# site-packages; the module links no libpython, so libxml2 itself does not
+# depend on python3. In 2.15 the module's C wrappers are generated from
+# Doxygen XML: the build host needs doxygen. CMake looks for Python3 (not
+# Python) in 2.15; patches/0001 keeps the plain libxml2mod.so name.
+# LZMA support is gone upstream (2.15), so xz is no longer a dependency.
 _pv=3.14
-CMAKE_ARGS_EXTRA+=( -DPython_EXECUTABLE="$WS/hosttools/bin/python$_pv"
-                    -DPython_INCLUDE_DIR="$STAGE$PREFIX/include/python$_pv"
-                    -DPython_LIBRARY="$STAGE$PREFIX/lib/libpython$_pv.so"
+CMAKE_ARGS_EXTRA+=( -DPython3_EXECUTABLE="$WS/hosttools/bin/python$_pv"
+                    -DPython3_INCLUDE_DIR="$STAGE$PREFIX/include/python$_pv"
+                    -DPython3_LIBRARY="$STAGE$PREFIX/lib/libpython$_pv.so"
                     -DLIBXML2_PYTHON_INSTALL_DIR="$PREFIX/lib/python$_pv/site-packages" )
 ```
 </details>

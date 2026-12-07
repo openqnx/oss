@@ -1,4 +1,4 @@
-# libwebsockets 4.3.5
+# libwebsockets 4.5.8
 
 > Lightweight C library for HTTP, WebSocket and MQTT clients and servers
 
@@ -6,9 +6,9 @@
 
 | | |
 |---|---|
-| Upstream | https://github.com/warmcat/libwebsockets.git (tag `v4.3.5`) |
+| Upstream | https://github.com/warmcat/libwebsockets.git (tag `v4.5.8`) |
 | Build system | CMake |
-| QNX patches | 1 |
+| QNX patches | 2 |
 | Build dependencies | [`openssl`](../openssl/) [`zlib`](../zlib/) |
 | Run-time dependencies | [`openssl`](../openssl/) |
 | Targets | QNX SDP 8.0 — `aarch64le`, `x86_64` |
@@ -76,16 +76,17 @@ source ./env.sh aarch64le              # or x86_64; once per shell
 ### 2. Get the upstream source
 
 ```bash
-git clone --depth 1 -b v4.3.5 --recurse-submodules --shallow-submodules \
+git clone --depth 1 -b v4.5.8 --recurse-submodules --shallow-submodules \
     https://github.com/warmcat/libwebsockets.git src/libwebsockets
 ```
 
 ### 3. Apply the QNX patches
 
-1 patch(es), each a separate file in [`patches/`](patches/), applied in order:
+2 patch(es), each a separate file in [`patches/`](patches/), applied in order:
 
 ```bash
 patch -p1 -d src/libwebsockets < ports/libwebsockets/patches/0001-qnx8-standard-tcp-keepalive.patch
+patch -p1 -d src/libwebsockets < ports/libwebsockets/patches/0002-qnx-ether-addr-len.patch
 ```
 
 **[`0001-qnx8-standard-tcp-keepalive.patch`](patches/0001-qnx8-standard-tcp-keepalive.patch)** — libwebsockets: standard TCP keepalive options on QNX 8.0.
@@ -95,6 +96,17 @@ patch -p1 -d src/libwebsockets < ports/libwebsockets/patches/0001-qnx8-standard-
 > (qcc predefines __QNX__ as 700, 710 or 800).
 
 Touches: `lib/plat/unix/private-lib-plat-unix.h` · Upstream status: Pending
+
+**[`0002-qnx-ether-addr-len.patch`](patches/0002-qnx-ether-addr-len.patch)** — libwebsockets.h: define ETHER_ADDR_LEN on QNX.
+
+> 4.5 uses ETHER_ADDR_LEN (via LWS_ETHER_ADDR_LEN) in the public header; the
+> header defines it for Windows and finds it for Solaris and OpenBSD, but on
+> QNX nothing it includes defines it. QNX's <net/ethernet.h> has it, but does
+> not compile unless the includer has set up __packed and the BSD types, which
+> a public header cannot ask for: define the same value (a later include of
+> <net/ethernet.h> repeats it identically).
+
+Touches: `include/libwebsockets.h` · Upstream status: Pending
 
 ### 4. Configure, build and install into the staging tree
 
@@ -134,11 +146,10 @@ Or all of steps 2–4 at once: `./scripts/qnxbuild -a $QNX_ARCH libwebsockets`.
 
 ### 5. What it installs
 
-95 files under `/usr/local`: 2 shared-library entries, 85 headers.
+100 files under `/usr/local`: 1 shared-library entries, 91 headers.
 
 ```
 /usr/local/lib/libwebsockets.so
-/usr/local/lib/libwebsockets.so.19
 ```
 
 The complete list is `stage/<arch>/.manifest/libwebsockets` after a build.
@@ -211,21 +222,23 @@ Results recorded in [`tests/results/`](../../tests/results/) (`scripts/record-re
 | aarch64le | QEMU aarch64le, vanilla mkqnximage image | apk:local-dists | libwebsockets 4.3.5-r0 | ✅ PASS | 2026-11-01 | [log](../../tests/logs/aarch64le/libwebsockets-4.3.5-r0.log) |
 | aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | libwebsockets 4.3.5-r0 | ✅ PASS | 2026-11-24 | [log](../../tests/logs/8.0.6/aarch64le/libwebsockets-4.3.5-r0.log) |
 | aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | libwebsockets 4.3.5-r1 | ✅ PASS | 2026-11-27 | [log](../../tests/logs/8.0.6/aarch64le/libwebsockets-4.3.5-r1.log) |
+| aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | libwebsockets 4.5.8-r0 | ✅ PASS | 2026-12-08 | [log](../../tests/logs/8.0.6/aarch64le/libwebsockets-4.5.8-r0.log) |
 | x86_64 | QEMU x86_64 (mkqnximage image + SDP runtime libraries) | bundle | – | ✅ PASS | 2026-10-30 | – |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image | apk:local-dists | libwebsockets 4.3.5-r0 | ✅ PASS | 2026-11-01 | [log](../../tests/logs/x86_64/libwebsockets-4.3.5-r0.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | libwebsockets 4.3.5-r0 | ✅ PASS | 2026-11-24 | [log](../../tests/logs/8.0.6/x86_64/libwebsockets-4.3.5-r0.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | libwebsockets 4.3.5-r1 | ✅ PASS | 2026-11-27 | [log](../../tests/logs/8.0.6/x86_64/libwebsockets-4.3.5-r1.log) |
+| x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | libwebsockets 4.5.8-r0 | ✅ PASS | 2026-12-08 | [log](../../tests/logs/8.0.6/x86_64/libwebsockets-4.5.8-r0.log) |
 
 The targets are stock QNX SDP 8.0 QEMU images; [docs/qemu-test-vms.md](../../docs/qemu-test-vms.md) shows how to build the same ones and run the same commands yourself.
 
 ## Versions
 
-This recipe builds **4.3.5**. Every version stays available: packages in `dists/8.0/<arch>/` (`apk add libwebsockets=<version>`), sources in `ported/libwebsockets/<version>/`, results per version in `tests/results/`. Newer upstream releases: `scripts/check-updates libwebsockets`; port one with `scripts/port-update libwebsockets`.
+This recipe builds **4.5.8**. Kept from earlier: `4.3.5` ([recipe and patches](versions/4.3.5/)). Every version stays available: packages in `dists/8.0/<arch>/` (`apk add libwebsockets=<version>`), sources in `ported/libwebsockets/<version>/`, results per version in `tests/results/`. Newer upstream releases: `scripts/check-updates libwebsockets`; port one with `scripts/port-update libwebsockets`.
 
 <details><summary>recipe.sh</summary>
 
 ```bash
-VERSION=4.3.5; GIT=https://github.com/warmcat/libwebsockets.git; REF=v4.3.5
+VERSION=4.5.8; GIT=https://github.com/warmcat/libwebsockets.git; REF=v4.5.8
 DEPS="openssl zlib"
 CMAKE_ARGS_EXTRA=( -DLWS_WITH_SHARED=ON -DLWS_WITH_STATIC=ON
                    -DLWS_WITHOUT_TESTAPPS=ON -DLWS_WITHOUT_TEST_SERVER=ON

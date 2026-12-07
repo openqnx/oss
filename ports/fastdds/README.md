@@ -215,6 +215,7 @@ Results recorded in [`tests/results/`](../../tests/results/) (`scripts/record-re
 | aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | fastdds 2.14.4-r1 | ✅ PASS | 2026-11-22 | [log](../../tests/logs/8.0.6/aarch64le/fastdds-2.14.4-r1.log) |
 | aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | fastdds 2.14.4-r3 | ✅ PASS | 2026-11-24 | [log](../../tests/logs/8.0.6/aarch64le/fastdds-2.14.4-r3.log) |
 | aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | fastdds 2.14.4-r4 | ✅ PASS | 2026-11-27 | [log](../../tests/logs/8.0.6/aarch64le/fastdds-2.14.4-r4.log) |
+| aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | fastdds 2.14.4-r5 | ✅ PASS | 2026-12-08 | [log](../../tests/logs/8.0.6/aarch64le/fastdds-2.14.4-r5.log) |
 | x86_64 | QEMU x86_64 (mkqnximage image + SDP runtime libraries) | bundle | – | ✅ PASS | 2026-10-30 | – |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image | apk:local-dists | fastdds 2.14.4-r0 | ✅ PASS | 2026-11-01 | [log](../../tests/logs/x86_64/fastdds-2.14.4-r0.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | fastdds 2.14.4-r0 | ✅ PASS | 2026-11-21 | [log](../../tests/logs/8.0.6/x86_64/fastdds-2.14.4-r0.log) |
@@ -222,6 +223,7 @@ Results recorded in [`tests/results/`](../../tests/results/) (`scripts/record-re
 | x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | fastdds 2.14.4-r2 | ✅ PASS | 2026-11-23 | [log](../../tests/logs/8.0.6/x86_64/fastdds-2.14.4-r2.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | fastdds 2.14.4-r3 | ✅ PASS | 2026-11-24 | [log](../../tests/logs/8.0.6/x86_64/fastdds-2.14.4-r3.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | fastdds 2.14.4-r4 | ✅ PASS | 2026-11-27 | [log](../../tests/logs/8.0.6/x86_64/fastdds-2.14.4-r4.log) |
+| x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | fastdds 2.14.4-r5 | ✅ PASS | 2026-12-08 | [log](../../tests/logs/8.0.6/x86_64/fastdds-2.14.4-r5.log) |
 
 The targets are stock QNX SDP 8.0 QEMU images; [docs/qemu-test-vms.md](../../docs/qemu-test-vms.md) shows how to build the same ones and run the same commands yourself.
 

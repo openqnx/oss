@@ -9,7 +9,7 @@ Upstream-Status: Pending
 
 --- a/boost/asio/detail/config.hpp
 +++ b/boost/asio/detail/config.hpp
-@@ -521,7 +521,18 @@
+@@ -514,7 +514,18 @@
  #  elif defined(__GNUC__)
  #   if ((__GNUC__ == 4) && (__GNUC_MINOR__ >= 9)) || (__GNUC__ > 4)
  #    if (__cplusplus >= 201402)

@@ -175,10 +175,14 @@ Results recorded in [`tests/results/`](../../tests/results/) (`scripts/record-re
 | aarch64le | QEMU aarch64le, vanilla mkqnximage image | apk:local-dists | lanelet2 1.2.3-r2 | ✅ PASS | 2026-11-10 | [log](../../tests/logs/aarch64le/lanelet2-1.2.3-r2.log) |
 | aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | lanelet2 1.2.3-r0 | ✅ PASS | 2026-11-24 | [log](../../tests/logs/8.0.6/aarch64le/lanelet2-1.2.3-r0.log) |
 | aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | lanelet2 1.2.3-r1 | ✅ PASS | 2026-11-27 | [log](../../tests/logs/8.0.6/aarch64le/lanelet2-1.2.3-r1.log) |
+| aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | lanelet2 1.2.3-r2 | ✅ PASS | 2026-12-08 | [log](../../tests/logs/8.0.6/aarch64le/lanelet2-1.2.3-r2.log) |
+| aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | lanelet2 1.2.3-r3 | ✅ PASS | 2026-12-08 | [log](../../tests/logs/8.0.6/aarch64le/lanelet2-1.2.3-r3.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image | apk:local-dists | lanelet2 1.2.3-r1 | ✅ PASS | 2026-11-05 | [log](../../tests/logs/x86_64/lanelet2-1.2.3-r1.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image | apk:local-dists | lanelet2 1.2.3-r2 | ✅ PASS | 2026-11-10 | [log](../../tests/logs/x86_64/lanelet2-1.2.3-r2.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | lanelet2 1.2.3-r0 | ✅ PASS | 2026-11-24 | [log](../../tests/logs/8.0.6/x86_64/lanelet2-1.2.3-r0.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | lanelet2 1.2.3-r1 | ✅ PASS | 2026-11-27 | [log](../../tests/logs/8.0.6/x86_64/lanelet2-1.2.3-r1.log) |
+| x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | lanelet2 1.2.3-r2 | ✅ PASS | 2026-12-08 | [log](../../tests/logs/8.0.6/x86_64/lanelet2-1.2.3-r2.log) |
+| x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | lanelet2 1.2.3-r3 | ✅ PASS | 2026-12-08 | [log](../../tests/logs/8.0.6/x86_64/lanelet2-1.2.3-r3.log) |
 
 The targets are stock QNX SDP 8.0 QEMU images; [docs/qemu-test-vms.md](../../docs/qemu-test-vms.md) shows how to build the same ones and run the same commands yourself.
 
@@ -210,7 +214,7 @@ source "$WS/scripts/lib/ros2-overlay.sh"
 OVERLAY_REPOS="$RECIPE_DIR/lanelet2/lanelet2.repos"
 OVERLAY_PATCHES="$RECIPE_DIR/lanelet2/repo-patches"
 OVERLAY_IGNORE="src/fzi-forschungszentrum-informatik/Lanelet2/lanelet2_python src/fzi-forschungszentrum-informatik/Lanelet2/lanelet2_examples"
-OVERLAY_CMAKE_ARGS=( -DBoost_NO_BOOST_CMAKE=ON -DBoost_INCLUDE_DIR="$STAGE_SYSROOT$PREFIX/include" -DMRT_ENABLE_COVERAGE=OFF )
+OVERLAY_CMAKE_ARGS=( -DMRT_ENABLE_COVERAGE=OFF )
 OVERLAY_PIP=""
 ```
 </details>

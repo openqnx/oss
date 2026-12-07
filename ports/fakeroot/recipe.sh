@@ -1,7 +1,7 @@
 # fakeroot (run as fake root for packaging). Version as in the QNX Everywhere 8.0.4r1 image.
-VERSION=1.37.1.1
-TARBALL=https://deb.debian.org/debian/pool/main/f/fakeroot/fakeroot_1.37.1.1.orig.tar.gz
-SHA256=86b0b75bf319ca42e525c098675b6ed10a06b76e69ec9ccf20ef5e03883b3a14
+VERSION=1.38.1
+TARBALL=https://snapshot.debian.org/archive/debian/20260521T022817Z/pool/main/f/fakeroot/fakeroot_1.38.1.orig.tar.gz
+SHA256=37c5063942efe2e2aeefd6e71ae2690bcb9b7d512c53bc6409b54d0730cbdac1
 BUILDSYS=autotools
 # configure cannot test which IPC works when cross compiling; fakeroot uses
 # its TCP transport on QNX.

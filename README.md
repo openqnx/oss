@@ -106,7 +106,7 @@ How this set compares with QNX's: [docs/upstream-comparison.md](docs/upstream-co
 | 🟢 Standalone | **357** — QNX SDP only, at build time and at run time |
 | 🟡 Build-deps only | **276** — need other components to build, run on their own |
 | 🔴 Dependent | **442** — need other components to build and to run |
-| QNX patches | **1199**, one file per change, each with its reason |
+| QNX patches | **1212**, one file per change, each with its reason |
 | On-target tests | **262** test programs |
 | Packages | runtime + `-dev` per component, `.tar.gz` and APK v2 |
 

@@ -1,4 +1,4 @@
-# libxml2-utils 2.13.5
+# libxml2-utils 2.15.4
 
 > xmllint and xmlcatalog, the command-line tools of libxml2
 
@@ -6,11 +6,11 @@
 
 | | |
 |---|---|
-| Upstream | https://gitlab.gnome.org/GNOME/libxml2.git (tag `v2.13.5`) |
+| Upstream | https://gitlab.gnome.org/GNOME/libxml2.git (tag `v2.15.4`) |
 | Build system | CMake |
 | QNX patches | 0 |
-| Build dependencies | [`libxml2`](../libxml2/) [`zlib`](../zlib/) [`xz`](../xz/) |
-| Run-time dependencies | [`libxml2`](../libxml2/) |
+| Build dependencies | [`libxml2`](../libxml2/) [`zlib`](../zlib/) |
+| Run-time dependencies | [`libxml2`](../libxml2/) [`zlib`](../zlib/) |
 | Targets | QNX SDP 8.0 — `aarch64le`, `x86_64` |
 | On-target test | [`test_libxml2_utils`](../../tests/src/) |
 
@@ -67,7 +67,7 @@ source ./env.sh aarch64le              # or x86_64; once per shell
 **Build the dependencies first** (16 component(s)), or let `qnxbuild` do it:
 
 ```bash
-./scripts/qnxbuild libxml2 zlib xz
+./scripts/qnxbuild libxml2 zlib
 ```
 
 <details><summary>Full build chain (16)</summary>
@@ -78,7 +78,7 @@ source ./env.sh aarch64le              # or x86_64; once per shell
 ### 2. Get the upstream source
 
 ```bash
-git clone --depth 1 -b v2.13.5 --recurse-submodules --shallow-submodules \
+git clone --depth 1 -b v2.15.4 --recurse-submodules --shallow-submodules \
     https://gitlab.gnome.org/GNOME/libxml2.git src/libxml2-utils
 ```
 
@@ -104,7 +104,7 @@ do_install() { install -d "$STAGE$PREFIX/bin" && install -m755 "$B/xmllint" "$B/
 
 Why the configuration looks like this (from [`recipe.sh`](recipe.sh)):
 
-- xmllint and xmlcatalog, libxml2's command-line tools: parse, validate (DTD, RelaxNG, XML Schema), pretty-print and query XML, and maintain XML catalogs. The libxml2 component is built without its programs; this builds them from the same release and installs only the programs, which link that component's libxml2.so.2.
+- xmllint and xmlcatalog, libxml2's command-line tools: parse, validate (DTD, RelaxNG, XML Schema), pretty-print and query XML, and maintain XML catalogs. The libxml2 component is built without its programs; this builds them from the same release and installs only the programs, which link that component's libxml2 (libxml2.so.16 in 2.15). LZMA support is gone upstream (2.15).
 - Same options as the libxml2 component except the Python bindings (not needed for the programs). No readline (xmllint --shell then reads plain lines): libxml2 2.13's CMakeLists links the programs with libhistory whenever it finds one, whatever LIBXML2_WITH_HISTORY says, so the probe results are preset. The programs are installed by hand, so they are linked without the build tree's RPATH.
 - Their man pages are already in the libxml2 component.
 
@@ -183,19 +183,19 @@ Results recorded in [`tests/results/`](../../tests/results/) (`scripts/record-re
 | Arch | Target | Installed from | Version | Result | Date | Log |
 |---|---|---|---|---|---|---|
 | aarch64le | QEMU aarch64le, vanilla mkqnximage image | apk:local-dists | libxml2-utils 2.13.5-r0 | ✅ PASS | 2026-11-01 | [log](../../tests/logs/aarch64le/libxml2-utils-2.13.5-r0.log) |
-| aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | libxml2-utils 2.15.4-r0 | ❌ FAIL | 2026-11-22 | [log](../../tests/logs/8.0.6/aarch64le/libxml2-utils-2.15.4-r0.log) |
 | aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | libxml2-utils 2.13.5-r0 | ✅ PASS | 2026-11-24 | [log](../../tests/logs/8.0.6/aarch64le/libxml2-utils-2.13.5-r0.log) |
 | aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | libxml2-utils 2.13.5-r1 | ✅ PASS | 2026-11-27 | [log](../../tests/logs/8.0.6/aarch64le/libxml2-utils-2.13.5-r1.log) |
+| aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | libxml2-utils 2.15.4-r0 | ✅ PASS | 2026-12-08 | [log](../../tests/logs/8.0.6/aarch64le/libxml2-utils-2.15.4-r0.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image | apk:local-dists | libxml2-utils 2.13.5-r0 | ✅ PASS | 2026-11-01 | [log](../../tests/logs/x86_64/libxml2-utils-2.13.5-r0.log) |
-| x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | libxml2-utils 2.15.4-r0 | ❌ FAIL | 2026-11-22 | [log](../../tests/logs/8.0.6/x86_64/libxml2-utils-2.15.4-r0.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | libxml2-utils 2.13.5-r0 | ✅ PASS | 2026-11-24 | [log](../../tests/logs/8.0.6/x86_64/libxml2-utils-2.13.5-r0.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | libxml2-utils 2.13.5-r1 | ✅ PASS | 2026-11-27 | [log](../../tests/logs/8.0.6/x86_64/libxml2-utils-2.13.5-r1.log) |
+| x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | libxml2-utils 2.15.4-r0 | ✅ PASS | 2026-12-08 | [log](../../tests/logs/8.0.6/x86_64/libxml2-utils-2.15.4-r0.log) |
 
 The targets are stock QNX SDP 8.0 QEMU images; [docs/qemu-test-vms.md](../../docs/qemu-test-vms.md) shows how to build the same ones and run the same commands yourself.
 
 ## Versions
 
-This recipe builds **2.13.5**. Every version stays available: packages in `dists/8.0/<arch>/` (`apk add libxml2-utils=<version>`), sources in `ported/libxml2-utils/<version>/`, results per version in `tests/results/`. Newer upstream releases: `scripts/check-updates libxml2-utils`; port one with `scripts/port-update libxml2-utils`.
+This recipe builds **2.15.4**. Kept from earlier: `2.13.5` ([recipe and patches](versions/2.13.5/)). Every version stays available: packages in `dists/8.0/<arch>/` (`apk add libxml2-utils=<version>`), sources in `ported/libxml2-utils/<version>/`, results per version in `tests/results/`. Newer upstream releases: `scripts/check-updates libxml2-utils`; port one with `scripts/port-update libxml2-utils`.
 
 <details><summary>recipe.sh</summary>
 
@@ -204,9 +204,10 @@ This recipe builds **2.13.5**. Every version stays available: packages in `dists
 # (DTD, RelaxNG, XML Schema), pretty-print and query XML, and maintain XML
 # catalogs. The libxml2 component is built without its programs; this
 # builds them from the same release and installs only the programs, which
-# link that component's libxml2.so.2.
-VERSION=2.13.5; GIT=https://gitlab.gnome.org/GNOME/libxml2.git; REF=v2.13.5
-DEPS="libxml2 zlib xz"
+# link that component's libxml2 (libxml2.so.16 in 2.15). LZMA support is
+# gone upstream (2.15).
+VERSION=2.15.4; GIT=https://gitlab.gnome.org/GNOME/libxml2.git; REF=v2.15.4
+DEPS="libxml2 zlib"
 # Same options as the libxml2 component except the Python bindings (not
 # needed for the programs). No readline (xmllint --shell then reads plain
 # lines): libxml2 2.13's CMakeLists links the programs with libhistory
@@ -214,7 +215,7 @@ DEPS="libxml2 zlib xz"
 # results are preset. The programs are installed by hand, so they are
 # linked without the build tree's RPATH.
 CMAKE_ARGS_EXTRA=( -DBUILD_SHARED_LIBS=ON -DLIBXML2_WITH_PYTHON=OFF -DLIBXML2_WITH_TESTS=OFF
-                   -DLIBXML2_WITH_PROGRAMS=ON -DLIBXML2_WITH_ICONV=OFF -DLIBXML2_WITH_LZMA=ON
+                   -DLIBXML2_WITH_PROGRAMS=ON -DLIBXML2_WITH_ICONV=OFF
                    -DLIBXML2_WITH_ZLIB=ON -DLIBXML2_WITH_READLINE=OFF -DLIBXML2_WITH_HISTORY=OFF
                    -DHAVE_LIBHISTORY=0 -DHAVE_LIBREADLINE=0 -DCMAKE_SKIP_BUILD_RPATH=ON
                    -DCMAKE_POSITION_INDEPENDENT_CODE=ON )

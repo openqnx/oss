@@ -19,5 +19,5 @@ source "$WS/scripts/lib/ros2-overlay.sh"
 OVERLAY_REPOS="$RECIPE_DIR/lanelet2/lanelet2.repos"
 OVERLAY_PATCHES="$RECIPE_DIR/lanelet2/repo-patches"
 OVERLAY_IGNORE="src/fzi-forschungszentrum-informatik/Lanelet2/lanelet2_python src/fzi-forschungszentrum-informatik/Lanelet2/lanelet2_examples"
-OVERLAY_CMAKE_ARGS=( -DBoost_NO_BOOST_CMAKE=ON -DBoost_INCLUDE_DIR="$STAGE_SYSROOT$PREFIX/include" -DMRT_ENABLE_COVERAGE=OFF )
+OVERLAY_CMAKE_ARGS=( -DMRT_ENABLE_COVERAGE=OFF )
 OVERLAY_PIP=""

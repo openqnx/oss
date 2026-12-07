@@ -1,16 +1,23 @@
-Give message.h the glibc byte-order macro names on QNX.
+Give message.h an endian header and the glibc byte-order names on QNX.
 
-message.h picks its 64-bit network byte-order helpers by testing
-__BYTE_ORDER against __BIG_ENDIAN/__LITTLE_ENDIAN, glibc's names. QNX only
-has the BSD spellings in <sys/param.h>; map the glibc names onto the GCC
-predefined macros, which every QNX compiler has.
+message.h includes <endian.h> or <machine/endian.h> for BYTE_ORDER /
+BIG_ENDIAN / LITTLE_ENDIAN and stops with "No endian header" otherwise; QNX
+has neither, its BSD spellings are in <sys/param.h>. faked.c still tests
+__BYTE_ORDER against __BIG_ENDIAN/__LITTLE_ENDIAN, glibc's names; map those
+onto the GCC predefined macros, which every QNX compiler has.
 
 Upstream-Status: QNX-specific
 
 --- a/message.h
 +++ b/message.h
-@@ -27,6 +27,12 @@
- # endif
+@@ -30,10 +30,18 @@
+ # include <endian.h>
+ #elif defined(HAVE_MACHINE_ENDIAN_H)
+ # include <machine/endian.h>
++#elif defined(__QNX__)
++# include <sys/param.h>
+ #else
+ # error No endian header
  #endif
  
 +#if defined(__QNX__) && !defined(__BYTE_ORDER)
@@ -19,6 +26,6 @@ Upstream-Status: QNX-specific
 +# define __LITTLE_ENDIAN __ORDER_LITTLE_ENDIAN__
 +#endif
 +
- /* On Solaris, use the native htonll(n)/ntohll(n) */
- #if !defined(sun) && !defined(_NETINET_IN_H)
- #if __BYTE_ORDER == __BIG_ENDIAN
+ /* On Solaris and macOS, use the native htonll(n)/ntohll(n) */
+ #if !defined(sun) && !defined(__APPLE__) && !defined(_NETINET_IN_H)
+ #if BYTE_ORDER == BIG_ENDIAN

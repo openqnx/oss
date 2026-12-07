@@ -1,4 +1,4 @@
-# gstreamer 1.24.10
+# gstreamer 1.26.11
 
 > GStreamer streaming media framework core
 
@@ -6,7 +6,7 @@
 
 | | |
 |---|---|
-| Upstream | https://gitlab.freedesktop.org/gstreamer/gstreamer.git (tag `1.24.10`) |
+| Upstream | https://gitlab.freedesktop.org/gstreamer/gstreamer.git (tag `1.26.11`) |
 | Build system | Meson |
 | QNX patches | 1 |
 | Build dependencies | [`glib`](../glib/) [`libxml2`](../libxml2/) |
@@ -81,7 +81,7 @@ source ./env.sh aarch64le              # or x86_64; once per shell
 ### 2. Get the upstream source
 
 ```bash
-git clone --depth 1 -b 1.24.10 --recurse-submodules --shallow-submodules \
+git clone --depth 1 -b 1.26.11 --recurse-submodules --shallow-submodules \
     https://gitlab.freedesktop.org/gstreamer/gstreamer.git src/gstreamer
 ```
 
@@ -107,7 +107,7 @@ patch -p1 -d src/gstreamer < ports/gstreamer/patches/0001-gst-plugins-base-alsa-
 > snd_midi_event_new links. alsasink, alsasrc and the device provider are
 > unchanged. Elsewhere (alsa.pc found, full alsa-lib) nothing changes.
 
-Touches: `subprojects/gst-plugins-base/ext/alsa/meson.build`, `subprojects/gst-plugins-base/ext/alsa/gstalsaplugin.c` · Upstream status: Pending
+Touches: `subprojects/gst-plugins-base/ext/alsa/gstalsaplugin.c`, `subprojects/gst-plugins-base/ext/alsa/meson.build` · Upstream status: Pending
 
 ### 4. Configure, build and install into the staging tree
 
@@ -138,28 +138,32 @@ ninja -C build/$QNX_ARCH/gstreamer
 DESTDIR=$STAGE ninja -C build/$QNX_ARCH/gstreamer install
 ```
 
+Why the configuration looks like this (from [`recipe.sh`](recipe.sh)):
+
+- GStreamer 1.26 requires meson >= 1.4, newer than the build image's default
+
 Or all of steps 2–4 at once: `./scripts/qnxbuild -a $QNX_ARCH gstreamer`.
 
 ### 5. What it installs
 
-212 files under `/usr/local`: 15 shared-library entries, 4 programs, 123 headers.
+215 files under `/usr/local`: 15 shared-library entries, 4 programs, 125 headers.
 
 ```
 /usr/local/lib/libgstbase-1.0.so
 /usr/local/lib/libgstbase-1.0.so.0
-/usr/local/lib/libgstbase-1.0.so.0.2410.0
+/usr/local/lib/libgstbase-1.0.so.0.2611.0
 /usr/local/lib/libgstcheck-1.0.so
 /usr/local/lib/libgstcheck-1.0.so.0
-/usr/local/lib/libgstcheck-1.0.so.0.2410.0
+/usr/local/lib/libgstcheck-1.0.so.0.2611.0
 /usr/local/lib/libgstcontroller-1.0.so
 /usr/local/lib/libgstcontroller-1.0.so.0
-/usr/local/lib/libgstcontroller-1.0.so.0.2410.0
+/usr/local/lib/libgstcontroller-1.0.so.0.2611.0
 /usr/local/lib/libgstnet-1.0.so
 /usr/local/lib/libgstnet-1.0.so.0
-/usr/local/lib/libgstnet-1.0.so.0.2410.0
+/usr/local/lib/libgstnet-1.0.so.0.2611.0
 /usr/local/lib/libgstreamer-1.0.so
 /usr/local/lib/libgstreamer-1.0.so.0
-/usr/local/lib/libgstreamer-1.0.so.0.2410.0
+/usr/local/lib/libgstreamer-1.0.so.0.2611.0
 /usr/local/bin/gst-inspect-1.0
 ...
 ```
@@ -246,22 +250,24 @@ Results recorded in [`tests/results/`](../../tests/results/) (`scripts/record-re
 | aarch64le | QEMU aarch64le, vanilla mkqnximage image | apk:local-dists | gstreamer 1.24.10-r0 | ✅ PASS | 2026-11-01 | [log](../../tests/logs/aarch64le/gstreamer-1.24.10-r0.log) |
 | aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | gstreamer 1.24.10-r0 | ✅ PASS | 2026-11-24 | [log](../../tests/logs/8.0.6/aarch64le/gstreamer-1.24.10-r0.log) |
 | aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | gstreamer 1.24.10-r1 | ✅ PASS | 2026-11-27 | [log](../../tests/logs/8.0.6/aarch64le/gstreamer-1.24.10-r1.log) |
+| aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | gstreamer 1.26.11-r0 | ✅ PASS | 2026-12-08 | [log](../../tests/logs/8.0.6/aarch64le/gstreamer-1.26.11-r0.log) |
 | x86_64 | QEMU x86_64 (mkqnximage image + SDP runtime libraries) | bundle | – | ✅ PASS | 2026-10-30 | – |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image | apk:local-dists | – | ✅ PASS | 2026-10-30 | – |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image | apk:local-dists | gstreamer 1.24.10-r0 | ✅ PASS | 2026-11-01 | [log](../../tests/logs/x86_64/gstreamer-1.24.10-r0.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | gstreamer 1.24.10-r0 | ✅ PASS | 2026-11-24 | [log](../../tests/logs/8.0.6/x86_64/gstreamer-1.24.10-r0.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | gstreamer 1.24.10-r1 | ✅ PASS | 2026-11-27 | [log](../../tests/logs/8.0.6/x86_64/gstreamer-1.24.10-r1.log) |
+| x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | gstreamer 1.26.11-r0 | ✅ PASS | 2026-12-08 | [log](../../tests/logs/8.0.6/x86_64/gstreamer-1.26.11-r0.log) |
 
 The targets are stock QNX SDP 8.0 QEMU images; [docs/qemu-test-vms.md](../../docs/qemu-test-vms.md) shows how to build the same ones and run the same commands yourself.
 
 ## Versions
 
-This recipe builds **1.24.10**. Every version stays available: packages in `dists/8.0/<arch>/` (`apk add gstreamer=<version>`), sources in `ported/gstreamer/<version>/`, results per version in `tests/results/`. Newer upstream releases: `scripts/check-updates gstreamer`; port one with `scripts/port-update gstreamer`.
+This recipe builds **1.26.11**. Kept from earlier: `1.24.10` ([recipe and patches](versions/1.24.10/)). Every version stays available: packages in `dists/8.0/<arch>/` (`apk add gstreamer=<version>`), sources in `ported/gstreamer/<version>/`, results per version in `tests/results/`. Newer upstream releases: `scripts/check-updates gstreamer`; port one with `scripts/port-update gstreamer`.
 
 <details><summary>recipe.sh</summary>
 
 ```bash
-VERSION=1.24.10; GIT=https://gitlab.freedesktop.org/gstreamer/gstreamer.git; REF=1.24.10
+VERSION=1.26.11; GIT=https://gitlab.freedesktop.org/gstreamer/gstreamer.git; REF=1.26.11
 DEPS="glib libxml2"
 SUBDIR=subprojects/gstreamer
 BUILDSYS=meson
@@ -273,6 +279,9 @@ MESON_ARGS_EXTRA=(
   -Dlibunwind=disabled -Dlibdw=disabled -Ddbghelp=disabled
   -Dbash-completion=disabled
 )
+
+# GStreamer 1.26 requires meson >= 1.4, newer than the build image's default
+HOSTTOOLS_NEW=1
 ```
 </details>
 

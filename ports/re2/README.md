@@ -1,4 +1,4 @@
-# re2 2024-07-02
+# re2 2025-11-05
 
 > Fast, safe, thread-friendly regular expression library
 
@@ -6,7 +6,7 @@
 
 | | |
 |---|---|
-| Upstream | https://github.com/google/re2.git (tag `2024-07-02`) |
+| Upstream | https://github.com/google/re2.git (tag `2025-11-05`) |
 | Build system | CMake |
 | QNX patches | 0 |
 | Build dependencies | [`abseil`](../abseil/) |
@@ -76,7 +76,7 @@ source ./env.sh aarch64le              # or x86_64; once per shell
 ### 2. Get the upstream source
 
 ```bash
-git clone --depth 1 -b 2024-07-02 --recurse-submodules --shallow-submodules \
+git clone --depth 1 -b 2025-11-05 --recurse-submodules --shallow-submodules \
     https://github.com/google/re2.git src/re2
 ```
 
@@ -180,22 +180,24 @@ Results recorded in [`tests/results/`](../../tests/results/) (`scripts/record-re
 | aarch64le | QEMU aarch64le, vanilla mkqnximage image | apk:local-dists | re2 2024.07.02-r1 | ✅ PASS | 2026-11-03 | [log](../../tests/logs/aarch64le/re2-2024.07.02-r1.log) |
 | aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | re2 2024.07.02-r0 | ✅ PASS | 2026-11-25 | [log](../../tests/logs/8.0.6/aarch64le/re2-2024.07.02-r0.log) |
 | aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | re2 2024.07.02-r1 | ✅ PASS | 2026-11-28 | [log](../../tests/logs/8.0.6/aarch64le/re2-2024.07.02-r1.log) |
+| aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | re2 2025.11.05-r0 | ✅ PASS | 2026-12-08 | [log](../../tests/logs/8.0.6/aarch64le/re2-2025.11.05-r0.log) |
 | x86_64 | QEMU x86_64 (mkqnximage image + SDP runtime libraries) | bundle | – | ✅ PASS | 2026-10-30 | – |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image | apk:local-dists | re2 2024.07.02-r0 | ✅ PASS | 2026-11-01 | [log](../../tests/logs/x86_64/re2-2024.07.02-r0.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image | apk:local-dists | re2 2024.07.02-r1 | ✅ PASS | 2026-11-03 | [log](../../tests/logs/x86_64/re2-2024.07.02-r1.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | re2 2024.07.02-r0 | ✅ PASS | 2026-11-24 | [log](../../tests/logs/8.0.6/x86_64/re2-2024.07.02-r0.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | re2 2024.07.02-r1 | ✅ PASS | 2026-11-27 | [log](../../tests/logs/8.0.6/x86_64/re2-2024.07.02-r1.log) |
+| x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | re2 2025.11.05-r0 | ✅ PASS | 2026-12-08 | [log](../../tests/logs/8.0.6/x86_64/re2-2025.11.05-r0.log) |
 
 The targets are stock QNX SDP 8.0 QEMU images; [docs/qemu-test-vms.md](../../docs/qemu-test-vms.md) shows how to build the same ones and run the same commands yourself.
 
 ## Versions
 
-This recipe builds **2024-07-02**. Every version stays available: packages in `dists/8.0/<arch>/` (`apk add re2=<version>`), sources in `ported/re2/<version>/`, results per version in `tests/results/`. Newer upstream releases: `scripts/check-updates re2`; port one with `scripts/port-update re2`.
+This recipe builds **2025-11-05**. Kept from earlier: `2024-07-02` ([recipe and patches](versions/2024-07-02/)). Every version stays available: packages in `dists/8.0/<arch>/` (`apk add re2=<version>`), sources in `ported/re2/<version>/`, results per version in `tests/results/`. Newer upstream releases: `scripts/check-updates re2`; port one with `scripts/port-update re2`.
 
 <details><summary>recipe.sh</summary>
 
 ```bash
-VERSION=2024-07-02; GIT=https://github.com/google/re2.git; REF=2024-07-02
+VERSION=2025-11-05; GIT=https://github.com/google/re2.git; REF=2025-11-05
 DEPS="abseil"
 CMAKE_ARGS_EXTRA=( -DBUILD_SHARED_LIBS=ON -DRE2_BUILD_TESTING=OFF )
 ```

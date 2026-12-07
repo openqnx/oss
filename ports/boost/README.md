@@ -1,4 +1,4 @@
-# boost 1.86.0
+# boost 1.89.0
 
 > Boost peer-reviewed portable C++ source libraries
 
@@ -6,8 +6,8 @@
 
 | | |
 |---|---|
-| Upstream | https://archives.boost.io/release/1.86.0/source/boost_1_86_0.tar.gz |
-| SHA-256 | `2575e74ffc3ef1cd0babac2c1ee8bdb5782a0ee672b1912da40e5b4b591ca01f` |
+| Upstream | https://archives.boost.io/release/1.89.0/source/boost_1_89_0.tar.gz |
+| SHA-256 | `9de758db755e8330a01d995b0a24d09798048400ac25c03fc5ea9be364b13c93` |
 | Build system | custom (see recipe) |
 | QNX patches | 4 |
 | Build dependencies | [`zlib`](../zlib/) [`bzip2`](../bzip2/) [`xz`](../xz/) |
@@ -82,10 +82,10 @@ source ./env.sh aarch64le              # or x86_64; once per shell
 ### 2. Get the upstream source
 
 ```bash
-URL=https://archives.boost.io/release/1.86.0/source/boost_1_86_0.tar.gz
+URL=https://archives.boost.io/release/1.89.0/source/boost_1_89_0.tar.gz
 mkdir -p dist src/boost
 curl -fL -o dist/$(basename $URL) $URL
-echo "2575e74ffc3ef1cd0babac2c1ee8bdb5782a0ee672b1912da40e5b4b591ca01f  dist/$(basename $URL)" | sha256sum -c -
+echo "9de758db755e8330a01d995b0a24d09798048400ac25c03fc5ea9be364b13c93  dist/$(basename $URL)" | sha256sum -c -
 tar xf dist/$(basename $URL) -C src/boost --strip-components=1
 ```
 
@@ -132,7 +132,7 @@ Touches: `boost/asio/detail/config.hpp` · Upstream status: Pending
 > parent_pid() and the related functions that way so Boost.Process v2 builds
 > and works on QNX.
 
-Touches: `libs/process/src/pid.cpp`, `libs/process/src/ext/exe.cpp`, `libs/process/src/ext/cmd.cpp`, `libs/process/src/ext/cwd.cpp`, `libs/process/src/ext/env.cpp` · Upstream status: QNX-specific
+Touches: `libs/process/src/ext/cmd.cpp`, `libs/process/src/ext/cwd.cpp`, `libs/process/src/ext/env.cpp`, `libs/process/src/ext/exe.cpp`, `libs/process/src/pid.cpp` · Upstream status: QNX-specific
 
 ### 4. Configure, build and install into the staging tree
 
@@ -165,7 +165,29 @@ do_build()   { cd "$S"; _b2_args; ./b2 "${B2_ARGS[@]}"; }
 ```
 
 ```bash
-do_install() { cd "$S"; _b2_args; ./b2 "${B2_ARGS[@]}" install; }
+do_install() {
+  cd "$S"; _b2_args; ./b2 "${B2_ARGS[@]}" install
+  local d="$STAGE$PREFIX/lib/cmake/boost_system-$VERSION"
+  mkdir -p "$d"
+  cp "$STAGE$PREFIX/lib/cmake/boost_headers-$VERSION/boost_headers-config-version.cmake" \
+     "$d/boost_system-config-version.cmake"
+  cat > "$d/boost_system-config.cmake" <<'CMAKE'
+# Boost.System is header-only: the component is the Boost headers.
+if(TARGET Boost::system)
+  return()
+endif()
+include(CMakeFindDependencyMacro)
+find_dependency(boost_headers ${boost_system_FIND_VERSION} EXACT CONFIG HINTS "${CMAKE_CURRENT_LIST_DIR}/..")
+add_library(Boost::system INTERFACE IMPORTED)
+# The include directory too, as Boost's own components have it: ament reads
+# that property of every target.
+get_target_property(_boost_system_inc Boost::headers INTERFACE_INCLUDE_DIRECTORIES)
+set_target_properties(Boost::system PROPERTIES
+  INTERFACE_INCLUDE_DIRECTORIES "${_boost_system_inc}"
+  INTERFACE_LINK_LIBRARIES Boost::headers)
+unset(_boost_system_inc)
+CMAKE
+}
 ```
 
 Why the configuration looks like this (from [`recipe.sh`](recipe.sh)):
@@ -173,30 +195,33 @@ Why the configuration looks like this (from [`recipe.sh`](recipe.sh)):
 - Also linked at run time (found by scripts/gen-dependency-index): xz
 - Build every compiled Boost library except python, which would need a target Python interpreter and headers to link against. Leaving BOOST_LIBS empty makes b2 build its default set (everything), rather than the --with-<lib> subset the automotive middleware alone needs -- a consumer reaching for boost_json, boost_url, boost_context or boost_locale should find them staged.
 - NOTE: b2 5.2.1 (bundled with Boost 1.86) segfaults during configuration of its own "qcc" toolset, with or without a user-config. The QNX cross-GCC driver behind qcc works fine when declared as a *named gcc toolset*, so use that.
+- 1.89 dropped the empty libboost_system (Boost.System is header-only since 1.69) and with it the CMake component "system", which ompl, pcl and others still ask for: keep the component, as a target with the headers only.
+- Boost.System is header-only: the component is the Boost headers.
+- The include directory too, as Boost's own components have it: ament reads that property of every target.
 
 Or all of steps 2–4 at once: `./scripts/qnxbuild -a $QNX_ARCH boost`.
 
 ### 5. What it installs
 
-16021 files under `/usr/local`: 78 shared-library entries, 15810 headers.
+16171 files under `/usr/local`: 76 shared-library entries, 15946 headers.
 
 ```
 /usr/local/lib/libboost_atomic.so
-/usr/local/lib/libboost_atomic.so.1.86.0
+/usr/local/lib/libboost_atomic.so.1.89.0
 /usr/local/lib/libboost_charconv.so
-/usr/local/lib/libboost_charconv.so.1.86.0
+/usr/local/lib/libboost_charconv.so.1.89.0
 /usr/local/lib/libboost_chrono.so
-/usr/local/lib/libboost_chrono.so.1.86.0
+/usr/local/lib/libboost_chrono.so.1.89.0
 /usr/local/lib/libboost_container.so
-/usr/local/lib/libboost_container.so.1.86.0
+/usr/local/lib/libboost_container.so.1.89.0
 /usr/local/lib/libboost_context.so
-/usr/local/lib/libboost_context.so.1.86.0
+/usr/local/lib/libboost_context.so.1.89.0
 /usr/local/lib/libboost_contract.so
-/usr/local/lib/libboost_contract.so.1.86.0
+/usr/local/lib/libboost_contract.so.1.89.0
 /usr/local/lib/libboost_coroutine.so
-/usr/local/lib/libboost_coroutine.so.1.86.0
+/usr/local/lib/libboost_coroutine.so.1.89.0
 /usr/local/lib/libboost_date_time.so
-/usr/local/lib/libboost_date_time.so.1.86.0
+/usr/local/lib/libboost_date_time.so.1.89.0
 ...
 ```
 
@@ -271,25 +296,27 @@ Results recorded in [`tests/results/`](../../tests/results/) (`scripts/record-re
 | aarch64le | QEMU aarch64le, vanilla mkqnximage image | apk:local-dists | boost 1.86.0-r0 | ✅ PASS | 2026-11-01 | [log](../../tests/logs/aarch64le/boost-1.86.0-r0.log) |
 | aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | boost 1.86.0-r0 | ✅ PASS | 2026-11-24 | [log](../../tests/logs/8.0.6/aarch64le/boost-1.86.0-r0.log) |
 | aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | boost 1.86.0-r1 | ✅ PASS | 2026-11-27 | [log](../../tests/logs/8.0.6/aarch64le/boost-1.86.0-r1.log) |
+| aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | boost 1.89.0-r0 | ✅ PASS | 2026-12-08 | [log](../../tests/logs/8.0.6/aarch64le/boost-1.89.0-r0.log) |
 | x86_64 | QEMU x86_64 (mkqnximage image + SDP runtime libraries) | bundle | – | ✅ PASS | 2026-10-30 | – |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image | apk:local-dists | boost 1.86.0-r0 | ✅ PASS | 2026-11-01 | [log](../../tests/logs/x86_64/boost-1.86.0-r0.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | boost 1.86.0-r0 | ✅ PASS | 2026-11-24 | [log](../../tests/logs/8.0.6/x86_64/boost-1.86.0-r0.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | boost 1.86.0-r1 | ✅ PASS | 2026-11-27 | [log](../../tests/logs/8.0.6/x86_64/boost-1.86.0-r1.log) |
+| x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | boost 1.89.0-r0 | ✅ PASS | 2026-12-08 | [log](../../tests/logs/8.0.6/x86_64/boost-1.89.0-r0.log) |
 
 The targets are stock QNX SDP 8.0 QEMU images; [docs/qemu-test-vms.md](../../docs/qemu-test-vms.md) shows how to build the same ones and run the same commands yourself.
 
 ## Versions
 
-This recipe builds **1.86.0**. Every version stays available: packages in `dists/8.0/<arch>/` (`apk add boost=<version>`), sources in `ported/boost/<version>/`, results per version in `tests/results/`. Newer upstream releases: `scripts/check-updates boost`; port one with `scripts/port-update boost`.
+This recipe builds **1.89.0**. Kept from earlier: `1.86.0` ([recipe and patches](versions/1.86.0/)). Every version stays available: packages in `dists/8.0/<arch>/` (`apk add boost=<version>`), sources in `ported/boost/<version>/`, results per version in `tests/results/`. Newer upstream releases: `scripts/check-updates boost`; port one with `scripts/port-update boost`.
 
 <details><summary>recipe.sh</summary>
 
 ```bash
-VERSION=1.86.0
+VERSION=1.89.0
 # Also linked at run time (found by scripts/gen-dependency-index): xz
 DEPS="zlib bzip2 xz"
-TARBALL=https://archives.boost.io/release/1.86.0/source/boost_1_86_0.tar.gz
-SHA256=2575e74ffc3ef1cd0babac2c1ee8bdb5782a0ee672b1912da40e5b4b591ca01f
+TARBALL=https://archives.boost.io/release/1.89.0/source/boost_1_89_0.tar.gz
+SHA256=9de758db755e8330a01d995b0a24d09798048400ac25c03fc5ea9be364b13c93
 BUILDSYS=custom
 # Build every compiled Boost library except python, which would need a target
 # Python interpreter and headers to link against. Leaving BOOST_LIBS empty makes
@@ -342,7 +369,32 @@ JAM
 }
 
 do_build()   { cd "$S"; _b2_args; ./b2 "${B2_ARGS[@]}"; }
-do_install() { cd "$S"; _b2_args; ./b2 "${B2_ARGS[@]}" install; }
+# 1.89 dropped the empty libboost_system (Boost.System is header-only since
+# 1.69) and with it the CMake component "system", which ompl, pcl and others
+# still ask for: keep the component, as a target with the headers only.
+do_install() {
+  cd "$S"; _b2_args; ./b2 "${B2_ARGS[@]}" install
+  local d="$STAGE$PREFIX/lib/cmake/boost_system-$VERSION"
+  mkdir -p "$d"
+  cp "$STAGE$PREFIX/lib/cmake/boost_headers-$VERSION/boost_headers-config-version.cmake" \
+     "$d/boost_system-config-version.cmake"
+  cat > "$d/boost_system-config.cmake" <<'CMAKE'
+# Boost.System is header-only: the component is the Boost headers.
+if(TARGET Boost::system)
+  return()
+endif()
+include(CMakeFindDependencyMacro)
+find_dependency(boost_headers ${boost_system_FIND_VERSION} EXACT CONFIG HINTS "${CMAKE_CURRENT_LIST_DIR}/..")
+add_library(Boost::system INTERFACE IMPORTED)
+# The include directory too, as Boost's own components have it: ament reads
+# that property of every target.
+get_target_property(_boost_system_inc Boost::headers INTERFACE_INCLUDE_DIRECTORIES)
+set_target_properties(Boost::system PROPERTIES
+  INTERFACE_INCLUDE_DIRECTORIES "${_boost_system_inc}"
+  INTERFACE_LINK_LIBRARIES Boost::headers)
+unset(_boost_system_inc)
+CMAKE
+}
 ```
 </details>
 

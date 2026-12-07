@@ -8,7 +8,7 @@
 |---|---|
 | Upstream | https://github.com/xkbcommon/libxkbcommon.git (tag `xkbcommon-1.8.1`) |
 | Build system | Meson |
-| QNX patches | 1 |
+| QNX patches | 2 |
 | Build dependencies | [`libxml2`](../libxml2/) |
 | Run-time dependencies | [`libxml2`](../libxml2/) |
 | Targets | QNX SDP 8.0 — `aarch64le`, `x86_64` |
@@ -87,10 +87,11 @@ git clone --depth 1 -b xkbcommon-1.8.1 --recurse-submodules --shallow-submodules
 
 ### 3. Apply the QNX patches
 
-1 patch(es), each a separate file in [`patches/`](patches/), applied in order:
+2 patch(es), each a separate file in [`patches/`](patches/), applied in order:
 
 ```bash
 patch -p1 -d src/libxkbcommon < ports/libxkbcommon/patches/0001-libxml-checks-use-dependency.patch
+patch -p1 -d src/libxkbcommon < ports/libxkbcommon/patches/0002-registry-dtd-without-nul.patch
 ```
 
 **[`0001-libxml-checks-use-dependency.patch`](patches/0001-libxml-checks-use-dependency.patch)** — Check libxml features against the libxml2 being built with
@@ -103,6 +104,14 @@ patch -p1 -d src/libxkbcommon < ports/libxkbcommon/patches/0001-libxml-checks-us
 > against libxml2 2.13 and failed. Check with the dependency's flags.
 
 Touches: `meson.build` · Upstream status: Pending
+
+**[`0002-registry-dtd-without-nul.patch`](patches/0002-registry-dtd-without-nul.patch)** — The registry's built-in DTD is passed to libxml2 with sizeof(), which counts the
+
+> string's terminating NUL. libxml2 2.15 no longer ignores that byte ("Content error
+> in the external subset", "Failed to load DTD"): rxkb_context_parse() failed and the
+> registry was empty. Pass the length of the text.
+
+Touches: `src/registry.c`
 
 ### 4. Configure, build and install into the staging tree
 
@@ -229,11 +238,15 @@ Results recorded in [`tests/results/`](../../tests/results/) (`scripts/record-re
 | aarch64le | QEMU aarch64le, vanilla mkqnximage image | apk:local-dists | libxkbcommon 1.8.1-r1 | ✅ PASS | 2026-11-01 | [log](../../tests/logs/aarch64le/libxkbcommon-1.8.1-r1.log) |
 | aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | libxkbcommon 1.8.1-r0 | ✅ PASS | 2026-11-24 | [log](../../tests/logs/8.0.6/aarch64le/libxkbcommon-1.8.1-r0.log) |
 | aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | libxkbcommon 1.8.1-r1 | ✅ PASS | 2026-11-27 | [log](../../tests/logs/8.0.6/aarch64le/libxkbcommon-1.8.1-r1.log) |
+| aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | libxkbcommon 1.8.1-r2 | ❌ FAIL | 2026-12-08 | [log](../../tests/logs/8.0.6/aarch64le/libxkbcommon-1.8.1-r2.log) |
+| aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | libxkbcommon 1.8.1-r3 | ✅ PASS | 2026-12-08 | [log](../../tests/logs/8.0.6/aarch64le/libxkbcommon-1.8.1-r3.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image | apk:local-dists | libxkbcommon 1.7.0-r0 | ✅ PASS | 2026-10-30 | – |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image | apk:local-dists | libxkbcommon 1.8.1-r1 | ✅ PASS | 2026-10-31 | [log](../../tests/logs/x86_64/libxkbcommon-1.8.1-r1.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image | apk:local-dists | libxkbcommon 1.8.1-r1 | ✅ PASS | 2026-11-01 | [log](../../tests/logs/x86_64/libxkbcommon-1.8.1-r1.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | libxkbcommon 1.8.1-r0 | ✅ PASS | 2026-11-24 | [log](../../tests/logs/8.0.6/x86_64/libxkbcommon-1.8.1-r0.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | libxkbcommon 1.8.1-r1 | ✅ PASS | 2026-11-27 | [log](../../tests/logs/8.0.6/x86_64/libxkbcommon-1.8.1-r1.log) |
+| x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | libxkbcommon 1.8.1-r2 | ❌ FAIL | 2026-12-08 | [log](../../tests/logs/8.0.6/x86_64/libxkbcommon-1.8.1-r2.log) |
+| x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | libxkbcommon 1.8.1-r3 | ✅ PASS | 2026-12-08 | [log](../../tests/logs/8.0.6/x86_64/libxkbcommon-1.8.1-r3.log) |
 
 The targets are stock QNX SDP 8.0 QEMU images; [docs/qemu-test-vms.md](../../docs/qemu-test-vms.md) shows how to build the same ones and run the same commands yourself.
 

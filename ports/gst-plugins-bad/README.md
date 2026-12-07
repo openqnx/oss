@@ -1,4 +1,4 @@
-# gst-plugins-bad 1.24.10
+# gst-plugins-bad 1.26.11
 
 > GStreamer plugins of lesser quality or maturity (bad set)
 
@@ -104,29 +104,30 @@ Why the configuration looks like this (from [`recipe.sh`](recipe.sh)):
 
 - This plugin set probes for well over a hundred optional dependencies, most of them desktop-Linux only. Turn the auto-detection off and name what we ported.
 - waylandsink (video in a window on the desktop: labwc / any Wayland compositor) needs only drm_fourcc.h from libdrm; the SDP's libdrm.so is found through scripts/lib/sdp-pc.sh, as for wlroots.
+- GStreamer 1.26 requires meson >= 1.4, newer than the build image's default
 
 Or all of steps 2–4 at once: `./scripts/qnxbuild -a $QNX_ARCH gst-plugins-bad`.
 
 ### 5. What it installs
 
-385 files under `/usr/local`: 53 shared-library entries, 106 headers.
+388 files under `/usr/local`: 53 shared-library entries, 109 headers.
 
 ```
 /usr/local/lib/libgstadaptivedemux-1.0.so
 /usr/local/lib/libgstadaptivedemux-1.0.so.0
-/usr/local/lib/libgstadaptivedemux-1.0.so.0.2410.0
+/usr/local/lib/libgstadaptivedemux-1.0.so.0.2611.0
 /usr/local/lib/libgstanalytics-1.0.so
 /usr/local/lib/libgstanalytics-1.0.so.0
-/usr/local/lib/libgstanalytics-1.0.so.0.2410.0
+/usr/local/lib/libgstanalytics-1.0.so.0.2611.0
 /usr/local/lib/libgstbadaudio-1.0.so
 /usr/local/lib/libgstbadaudio-1.0.so.0
-/usr/local/lib/libgstbadaudio-1.0.so.0.2410.0
+/usr/local/lib/libgstbadaudio-1.0.so.0.2611.0
 /usr/local/lib/libgstbasecamerabinsrc-1.0.so
 /usr/local/lib/libgstbasecamerabinsrc-1.0.so.0
-/usr/local/lib/libgstbasecamerabinsrc-1.0.so.0.2410.0
+/usr/local/lib/libgstbasecamerabinsrc-1.0.so.0.2611.0
 /usr/local/lib/libgstcodecparsers-1.0.so
 /usr/local/lib/libgstcodecparsers-1.0.so.0
-/usr/local/lib/libgstcodecparsers-1.0.so.0.2410.0
+/usr/local/lib/libgstcodecparsers-1.0.so.0.2611.0
 /usr/local/lib/libgstcodecs-1.0.so
 ...
 ```
@@ -211,23 +212,25 @@ Results recorded in [`tests/results/`](../../tests/results/) (`scripts/record-re
 | aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | gst-plugins-bad 1.24.10-r1 | ✅ PASS | 2026-11-23 | [log](../../tests/logs/8.0.6/aarch64le/gst-plugins-bad-1.24.10-r1.log) |
 | aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | gst-plugins-bad 1.24.10-r2 | ✅ PASS | 2026-11-24 | [log](../../tests/logs/8.0.6/aarch64le/gst-plugins-bad-1.24.10-r2.log) |
 | aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | gst-plugins-bad 1.24.10-r3 | ✅ PASS | 2026-11-27 | [log](../../tests/logs/8.0.6/aarch64le/gst-plugins-bad-1.24.10-r3.log) |
+| aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | gst-plugins-bad 1.26.11-r0 | ✅ PASS | 2026-12-08 | [log](../../tests/logs/8.0.6/aarch64le/gst-plugins-bad-1.26.11-r0.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image | apk:local-dists | gst-plugins-bad 1.24.10-r0 | ✅ PASS | 2026-10-31 | [log](../../tests/logs/x86_64/gst-plugins-bad-1.24.10-r0.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image | apk:local-dists | gst-plugins-bad 1.24.10-r0 | ✅ PASS | 2026-11-01 | [log](../../tests/logs/x86_64/gst-plugins-bad-1.24.10-r0.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | gst-plugins-bad 1.24.10-r0 | ✅ PASS | 2026-11-21 | [log](../../tests/logs/8.0.6/x86_64/gst-plugins-bad-1.24.10-r0.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | gst-plugins-bad 1.24.10-r1 | ✅ PASS | 2026-11-23 | [log](../../tests/logs/8.0.6/x86_64/gst-plugins-bad-1.24.10-r1.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | gst-plugins-bad 1.24.10-r2 | ✅ PASS | 2026-11-24 | [log](../../tests/logs/8.0.6/x86_64/gst-plugins-bad-1.24.10-r2.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | gst-plugins-bad 1.24.10-r3 | ✅ PASS | 2026-11-27 | [log](../../tests/logs/8.0.6/x86_64/gst-plugins-bad-1.24.10-r3.log) |
+| x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | gst-plugins-bad 1.26.11-r0 | ✅ PASS | 2026-12-08 | [log](../../tests/logs/8.0.6/x86_64/gst-plugins-bad-1.26.11-r0.log) |
 
 The targets are stock QNX SDP 8.0 QEMU images; [docs/qemu-test-vms.md](../../docs/qemu-test-vms.md) shows how to build the same ones and run the same commands yourself.
 
 ## Versions
 
-This recipe builds **1.24.10**. Every version stays available: packages in `dists/8.0/<arch>/` (`apk add gst-plugins-bad=<version>`), sources in `ported/gst-plugins-bad/<version>/`, results per version in `tests/results/`. Newer upstream releases: `scripts/check-updates gst-plugins-bad`; port one with `scripts/port-update gst-plugins-bad`.
+This recipe builds **1.26.11**. Kept from earlier: `1.24.10` ([recipe and patches](versions/1.24.10/)). Every version stays available: packages in `dists/8.0/<arch>/` (`apk add gst-plugins-bad=<version>`), sources in `ported/gst-plugins-bad/<version>/`, results per version in `tests/results/`. Newer upstream releases: `scripts/check-updates gst-plugins-bad`; port one with `scripts/port-update gst-plugins-bad`.
 
 <details><summary>recipe.sh</summary>
 
 ```bash
-VERSION=1.24.10
+VERSION=1.26.11
 SRCROOT="$SRC_DIR/gstreamer"
 SUBDIR=subprojects/gst-plugins-bad
 DEPS="gst-plugins-base x265 openh264 aom svt-av1 fdk-aac libwebp openssl pango cairo wayland wayland-protocols libdrm-headers"
@@ -261,6 +264,10 @@ MESON_ARGS_EXTRA=(
 # found through scripts/lib/sdp-pc.sh, as for wlroots.
 source "$WS/scripts/lib/sdp-pc.sh"
 do_configure() { qnx_sdp_pc && qnx_meson_setup; }
+
+
+# GStreamer 1.26 requires meson >= 1.4, newer than the build image's default
+HOSTTOOLS_NEW=1
 ```
 </details>
 

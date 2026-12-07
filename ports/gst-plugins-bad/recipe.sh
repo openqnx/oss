@@ -1,4 +1,4 @@
-VERSION=1.24.10
+VERSION=1.26.11
 SRCROOT="$SRC_DIR/gstreamer"
 SUBDIR=subprojects/gst-plugins-bad
 DEPS="gst-plugins-base x265 openh264 aom svt-av1 fdk-aac libwebp openssl pango cairo wayland wayland-protocols libdrm-headers"
@@ -33,3 +33,6 @@ MESON_ARGS_EXTRA=(
 source "$WS/scripts/lib/sdp-pc.sh"
 do_configure() { qnx_sdp_pc && qnx_meson_setup; }
 
+
+# GStreamer 1.26 requires meson >= 1.4, newer than the build image's default
+HOSTTOOLS_NEW=1

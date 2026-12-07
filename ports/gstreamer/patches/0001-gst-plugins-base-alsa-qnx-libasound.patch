@@ -12,9 +12,21 @@ unchanged. Elsewhere (alsa.pc found, full alsa-lib) nothing changes.
 
 Upstream-Status: Pending
 
+--- a/subprojects/gst-plugins-base/ext/alsa/gstalsaplugin.c
++++ b/subprojects/gst-plugins-base/ext/alsa/gstalsaplugin.c
+@@ -37,7 +37,9 @@
+ 
+   ret |= GST_ELEMENT_REGISTER (alsasrc, plugin);
+   ret |= GST_ELEMENT_REGISTER (alsasink, plugin);
++#ifdef HAVE_ALSA_MIDI_EVENT
+   ret |= GST_ELEMENT_REGISTER (alsamidisrc, plugin);
++#endif
+ 
+   return ret;
+ }
 --- a/subprojects/gst-plugins-base/ext/alsa/meson.build
 +++ b/subprojects/gst-plugins-base/ext/alsa/meson.build
-@@ -1,19 +1,35 @@
+@@ -1,7 +1,6 @@
  alsa_sources = [
    'gstalsa.c',
    'gstalsadeviceprovider.c',
@@ -22,8 +34,9 @@ Upstream-Status: Pending
    'gstalsaelement.c',
    'gstalsaplugin.c',
    'gstalsasink.c',
-   'gstalsasrc.c',
- ]
+@@ -26,12 +25,29 @@
+   'alsa': pathsep.join(doc_sources)
+ }
  
 -alsa_dep = dependency('alsa', version : '>=0.9.1', required : get_option('alsa'))
 +alsa_dep = dependency('alsa', version : '>=0.9.1', required : false)
@@ -53,15 +66,3 @@ Upstream-Status: Pending
      include_directories: [configinc, libsinc],
      dependencies : [alsa_dep, audio_dep, tag_dep, gst_dep, gst_base_dep],
      install : true,
---- a/subprojects/gst-plugins-base/ext/alsa/gstalsaplugin.c
-+++ b/subprojects/gst-plugins-base/ext/alsa/gstalsaplugin.c
-@@ -37,7 +37,9 @@
- 
-   ret |= GST_ELEMENT_REGISTER (alsasrc, plugin);
-   ret |= GST_ELEMENT_REGISTER (alsasink, plugin);
-+#ifdef HAVE_ALSA_MIDI_EVENT
-   ret |= GST_ELEMENT_REGISTER (alsamidisrc, plugin);
-+#endif
- 
-   return ret;
- }

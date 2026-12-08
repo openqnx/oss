@@ -36,15 +36,15 @@ qnx# cd /data/oss && for LIST_FILE in var/lib/manual/*.list; do
 
 ```sh
 qnx# mkdir -p /data/oss/dl /data/oss/var/lib/manual && cd /data/oss/dl
-qnx# curl -fsSL -o INDEX     $GH_RELEASES/packages-8.0.6-$ARCH/INDEX       # names 0-9, a-l
-qnx# curl -fsSL -o INDEX-m-z $GH_RELEASES/packages-8.0.6-$ARCH-m-z/INDEX   # names m-z
+qnx# for SHARD in "" -l -m-z -p; do curl -fsSL -o INDEX$SHARD $GH_RELEASES/packages-8.0.6-$ARCH$SHARD/INDEX; done
+                                  # INDEX: names 0-9, a-k   INDEX-l: l   INDEX-m-z: m-z but p   INDEX-p: p
 qnx# grep -m1 '^curl|' INDEX | cut -d'|' -f3       # its dependencies: install them first, the same way
 ```
 
 The five steps for one package (curl: its name starts with c, so `INDEX` and `packages-8.0.6-$ARCH`):
 
 ```sh
-qnx# PKG=curl; INDEX_FILE=INDEX; RELEASE=packages-8.0.6-$ARCH   # m-z name: INDEX-m-z, packages-8.0.6-$ARCH-m-z
+qnx# PKG=curl; INDEX_FILE=INDEX; RELEASE=packages-8.0.6-$ARCH   # l name: INDEX-l, packages-8.0.6-$ARCH-l; ...
 qnx# PKG_FILE=$(grep -m1 "^$PKG|" $INDEX_FILE | cut -d'|' -f4)
 qnx# PKG_SHA256=$(grep -m1 "^$PKG|" $INDEX_FILE | cut -d'|' -f5)
 qnx# curl -fsSLO $GH_RELEASES/$RELEASE/$PKG_FILE                           # 1. download

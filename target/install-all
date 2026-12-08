@@ -22,17 +22,17 @@ LIST_DIR=$INSTALL_ROOT/var/lib/manual          # <package>.list: the files it in
 mkdir -p "$INSTALL_ROOT/dl" "$LIST_DIR" || exit 1
 cd "$INSTALL_ROOT/dl" || exit 1
 
-# The packages are split over two releases by the first letter of the name
-# (GitHub allows 1000 files per release): packages-8.0.6-<arch> (0-9, a-l) and
-# packages-8.0.6-<arch>-m-z. Each has an INDEX: name|version|depends|file|sha256|size|...
+# The packages are split over four releases by the first letter of the name
+# (GitHub allows 1000 files per release): packages-8.0.6-<arch> (0-9, a-k) and
+# the same with -l (l), -m-z (m-z but p) and -p (p). Each has an INDEX: name|version|depends|file|sha256|size|...
 # listing every version, newest first.
-for SHARD in "" -m-z; do
+for SHARD in "" -m-z -l -p; do
   curl -fsSL -o "INDEX$SHARD" "$GH_RELEASES/packages-8.0.6-$ARCH$SHARD/INDEX" ||
     { echo "cannot download INDEX$SHARD"; exit 1; }
 done
 # One line per package (its newest version), with the release suffix in front.
 # sdl2-compat is the alternative to sdl2 (the same files): left out.
-for SHARD in "" -m-z; do
+for SHARD in "" -m-z -l -p; do
   grep -v '^#' "INDEX$SHARD" | awk -F'|' -v shard="$SHARD" 'NF >= 5 && !seen[$1]++ { print shard "|" $0 }'
 done | grep -vE '^[^|]*\|sdl2-compat(-dev)?\|' |
   { if [ -n "$ONLY" ]; then grep -E "^[^|]*\|($ONLY)\|"; else cat; fi; } > all.list

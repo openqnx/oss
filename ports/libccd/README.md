@@ -35,12 +35,12 @@ apk add qnx-test-fcl && /usr/local/bin/qnx-port-tests/test_fcl    # its on-targe
 apk del libccd libccd-dev qnx-test-fcl
 ```
 
-By hand (B-2), from the release `packages-8.0.6-<arch>`; take `<file>` and `<sha256>` from the package's page (or its release's `INDEX`: `name|version|depends|file|sha256|...`), and install its dependencies first, the same way:
+By hand (B-2), from the release `packages-8.0.6-<arch>-l`; take `<file>` and `<sha256>` from the package's page (or its release's `INDEX`: `name|version|depends|file|sha256|...`), and install its dependencies first, the same way:
 
 ```sh
 GH=https://github.com/openqnx/oss/releases/download
 mkdir -p /data/oss/dl /data/oss/var/lib/manual && cd /data/oss/dl
-curl -fsSLO $GH/packages-8.0.6-<arch>/<file>
+curl -fsSLO $GH/packages-8.0.6-<arch>-l/<file>
 [ "$(openssl dgst -sha256 <file> | sed 's/.*= *//')" = <sha256> ] && echo OK || echo BAD
 gzip -dc <file> | tar -tf - | grep -v '/$' > /data/oss/var/lib/manual/libccd.list
 gzip -dc <file> | (cd /data/oss && tar -xf -) && rm <file>

@@ -43,10 +43,10 @@
 #              A URL ending in APKINDEX.tar.gz is that index with its packages
 #              beside it (the GitHub release layout); anything else gets
 #              /<arch>/APKINDEX.tar.gz appended by apk (a dists/8.0 tree on a
-#              web server: one repository). Default: the two GitHub releases
-#              apk-8.0.6-@ARCH@ (packages named 0-9, a-l) and apk-8.0.6-@ARCH@-m-z
-#              (m-z) -- GitHub allows 1000 files per release, so the packages
-#              are split; apk resolves dependencies across both.
+#              web server: one repository). Default: the four GitHub releases
+#              apk-8.0.6-@ARCH@ (packages named 0-9, a-k), apk-8.0.6-@ARCH@-l (l),
+#              apk-8.0.6-@ARCH@-m-z (m-z but p) and apk-8.0.6-@ARCH@-p (p) -- GitHub allows 1000 files per release, so the packages
+#              are split; apk resolves dependencies across them.
 #   APK_TESTS_REPO  the port tests' repositories (apk add qnx-test-<name>),
 #              separated by spaces like APK_REPO: .../test_suites/8.0 next to
 #              a .../dists/8.0 repository (what scripts/serve-dists serves);
@@ -54,7 +54,7 @@
 #   APK_KEY    public key: a file on the target or a URL. Its file name must be
 #              the one the repository was signed with.
 #   OSS_REPO   where oss-get bootstraps apk-tools from (oss-get's default: the
-#              packages-8.0.6-@ARCH@ and packages-8.0.6-@ARCH@-m-z releases).
+#              packages-8.0.6-@ARCH@ releases and its -l, -m-z and -p ones).
 #   OSS_GET    the oss-get script (default: next to this one, then $PATH, then
 #              downloaded from OSS_GET_URL).
 #
@@ -67,7 +67,7 @@ APK_ROOT=${APK_ROOT:-/data/oss}
 # The SDP release the packages were built against: OSS_SDP (the releases
 # published are the 8.0.6 ones).
 OSS_SDP=${OSS_SDP:-8.0.6}; export OSS_SDP
-APK_REPO=${APK_REPO:-$GH/releases/download/apk-$OSS_SDP-@ARCH@/APKINDEX.tar.gz $GH/releases/download/apk-$OSS_SDP-@ARCH@-m-z/APKINDEX.tar.gz}
+APK_REPO=${APK_REPO:-$GH/releases/download/apk-$OSS_SDP-@ARCH@/APKINDEX.tar.gz $GH/releases/download/apk-$OSS_SDP-@ARCH@-m-z/APKINDEX.tar.gz $GH/releases/download/apk-$OSS_SDP-@ARCH@-l/APKINDEX.tar.gz $GH/releases/download/apk-$OSS_SDP-@ARCH@-p/APKINDEX.tar.gz}
 APK_KEY=${APK_KEY:-$RAW/keys/openqnx-oss-20261029.rsa.pub}
 APK_TESTS_REPO=${APK_TESTS_REPO:-}
 OSS_GET_URL=${OSS_GET_URL:-$RAW/target/oss-get}

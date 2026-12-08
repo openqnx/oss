@@ -218,7 +218,7 @@ QNX has no `ld.so.conf`; make the libraries findable with `. /data/oss/etc/oss-e
 
 ### Test
 
-[`test_libcamera`](../../tests/src/) links libcamera the way an application would and checks its core API on the target. It is a package of its own, `qnx-test-libcamera`, in the tests repository (`test_suites/8.0/<arch>/`, `scripts/qnxpkg --tests`; on GitHub the release `tests-8.0.6-<arch>`), which apk-setup adds next to the package repository:
+[`test_libcamera`](../../tests/src/) links libcamera the way an application would and checks its core API on the target. It is a package of its own, `qnx-test-libcamera`, in the tests repository (`test_suites/8.0/<arch>/`, `scripts/qnxpkg --tests`; on GitHub the release `tests-8.0.6-<arch>-l`), which apk-setup adds next to the package repository:
 
 ```sh
 # on the target

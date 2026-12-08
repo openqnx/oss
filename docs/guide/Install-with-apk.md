@@ -6,15 +6,14 @@ steps first, including section 5 (the variables and the `/usr/local` link).
 ## 1. A temporary apk, once
 
 apk is a package too. Unpack it by hand once, then let it install itself properly. apk-tools needs
-`zlib`, `zstd`, `openssl` and `ca-certificates`. Each is in the half of the release that its name's
+`zlib`, `zstd`, `openssl` and `ca-certificates`. Each is in the release that its name's
 first letter belongs to.
 
 ```sh
 qnx# mkdir -p /data/boot/root && cd /data/boot
-qnx# curl -fsSL -o INDEX     $GH_RELEASES/packages-8.0.6-$ARCH/INDEX       # names 0-9, a-l
-qnx# curl -fsSL -o INDEX-m-z $GH_RELEASES/packages-8.0.6-$ARCH-m-z/INDEX   # names m-z
+qnx# for SHARD in "" -l -m-z -p; do curl -fsSL -o INDEX$SHARD $GH_RELEASES/packages-8.0.6-$ARCH$SHARD/INDEX; done
 qnx# for PKG in zlib zstd openssl ca-certificates apk-tools; do
-       case $PKG in [0-9a-l]*) SHARD= ;; *) SHARD=-m-z ;; esac
+       case $PKG in l*) SHARD=-l ;; p*) SHARD=-p ;; [m-z]*) SHARD=-m-z ;; *) SHARD= ;; esac
        PKG_FILE=$(grep -m1 "^$PKG|" INDEX$SHARD | cut -d'|' -f4)
        PKG_SHA256=$(grep -m1 "^$PKG|" INDEX$SHARD | cut -d'|' -f5)
        curl -fsSLO $GH_RELEASES/packages-8.0.6-$ARCH$SHARD/$PKG_FILE
@@ -30,13 +29,20 @@ Every line must say `ok`.
 
 ```sh
 qnx# mkdir -p /data/oss/etc/apk/keys
-qnx# echo "$GH_RELEASES/apk-8.0.6-$ARCH/APKINDEX.tar.gz"       >  /data/oss/etc/apk/repositories
-qnx# echo "$GH_RELEASES/apk-8.0.6-$ARCH-m-z/APKINDEX.tar.gz"   >> /data/oss/etc/apk/repositories
+qnx# for SHARD in "" -l -m-z -p; do echo "$GH_RELEASES/apk-8.0.6-$ARCH$SHARD/APKINDEX.tar.gz"; done > /data/oss/etc/apk/repositories
 qnx# curl -fsSL -o /data/oss/etc/apk/keys/openqnx-oss-20261029.rsa.pub \
        https://raw.githubusercontent.com/openqnx/oss/main/keys/openqnx-oss-20261029.rsa.pub
 qnx# BOOT_APK=/data/boot/root/usr/local
 qnx# LD_LIBRARY_PATH=$BOOT_APK/lib:/data/oss/qnx-runtime/lib $BOOT_APK/bin/apk --root /data/oss --force-no-chroot --initdb add apk-tools ca-certificates
 qnx# cd /; rm -rf /data/boot
+```
+
+On a target set up before the `-l` and `-p` releases existed (December 2026), add their two lines, or
+packages whose names start with l or p are no longer found:
+
+```sh
+qnx# for SHARD in -l -p; do echo "$GH_RELEASES/apk-8.0.6-$ARCH$SHARD/APKINDEX.tar.gz"; done >> /data/oss/etc/apk/repositories
+qnx# apk update
 ```
 
 ## 3. Using apk (at every login, after the base settings)
@@ -71,7 +77,7 @@ Make the image with the large `/data` ([Base QEMU images](Base-QEMU-Images), sec
 
 ```sh
 qnx# mkdir -p /data/oss/dl && cd /data/oss/dl
-qnx# curl -fsSL $GH_RELEASES/packages-8.0.6-$ARCH/INDEX $GH_RELEASES/packages-8.0.6-$ARCH-m-z/INDEX \
+qnx# for SHARD in "" -l -m-z -p; do curl -fsSL $GH_RELEASES/packages-8.0.6-$ARCH$SHARD/INDEX; done \
        | grep -v '^#' | cut -d'|' -f1 | sort -u \
        | grep -vxE 'sdl2-compat(-dev)?' > all-names.txt     # sdl2-compat cannot be installed with sdl2
 qnx# wc -l all-names.txt

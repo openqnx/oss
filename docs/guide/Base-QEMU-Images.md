@@ -57,10 +57,8 @@ host$ ssh -i $SSH_KEY root@$TARGET_IP 'uname -a; df -h /data'
 
 The images above have no display. Graphical packages (the labwc/Xfce desktop, GTK, Qt, SDL programs,
 MAME, RetroArch, VLC, ...) need a target where QNX Screen runs on a display; setting one up is not
-covered here.
-
-- Check with `gles2-gears` on the target. For screenshots, copy the SDP's
-  `$SDP_DIR/target/qnx/$SDP_ARCH/usr/bin/screenshot` to the target.
+covered here. On such a target, check with `gles2-gears`; for screenshots, copy the SDP's
+`$SDP_DIR/target/qnx/$SDP_ARCH/usr/bin/screenshot` to the target.
 
 ## 4. What a stock image lacks (from the host, once per VM)
 

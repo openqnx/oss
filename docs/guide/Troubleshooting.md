@@ -14,7 +14,6 @@
 | `404` from curl | the release does not match the name's first letter: 0-9, a-k → `…-<ARCH>`, l → `…-<ARCH>-l`, p → `…-<ARCH>-p`, the rest → `…-<ARCH>-m-z` |
 | apk: a package whose name starts with l or p is not found | the target was set up before the `-l` and `-p` releases: add their lines ([Install with apk](Install-with-apk), section 2) |
 | labwc: "Can't open 'dri' library" | `dri_gbm.so` from the SDP is missing in `/data/oss/qnx-runtime/lib` ([Base QEMU images](Base-QEMU-Images) 4 ②) |
-| graphics image, x86_64: `screen` crashes, "No virgl contexts available" | QEMU runs without KVM: the user must be in group `kvm` and `/dev/kvm` writable |
 | aarch64 is slow | QEMU emulation; normal. Big packages (llvm, webkitgtk, pytorch) take minutes to install |
 
 Still stuck? Open an [issue](https://github.com/openqnx/oss/issues) with the command, its output and

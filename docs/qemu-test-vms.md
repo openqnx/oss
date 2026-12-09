@@ -35,8 +35,6 @@ The results in `tests/results/<arch>.tsv` and the per-package logs in
 2. Install and start it, sign in, and add your license key.
 3. Add an installation of **QNX Software Development Platform 8.0**, e.g.
    into `~/qnx800`.
-4. Only for the graphics VM (step 9): add the package **Screen Board Support
-   VirtIO** to that installation (search for "VirtIO" in its package list).
 
 Check:
 
@@ -208,19 +206,9 @@ Remove it again: `apk del zstd qnx-test-zstd`.
 
 ## 9. The graphics VM (QNX Screen, the desktop)
 
-With the **Screen Board Support VirtIO** package installed (step 2), add
-`--graphics=yes` (in a directory of its own). QEMU then opens a window
-(virtio GPU) and the image starts QNX Screen at boot:
-
-```bash
-mkdir -p ~/vm/oss-desktop-x86_64 && cd ~/vm/oss-desktop-x86_64
-mkqnximage --type=qemu --arch=x86_64 --hostname=desktop-x86 \
-           --ssh-ident=$HOME/.ssh/qnx-target.pub \
-           --data-size=8000 --data-inodes=160000 --ram=4G --cpu=4 \
-           --graphics=yes --run=-h
-```
-
-Then steps 6-7, and on the target `apk add oss-desktop && oss-desktop`.
+The graphical packages need a target where QNX Screen runs on a display;
+the VMs of steps 4-5 have none, and making a graphics image is not covered
+here. On such a target: steps 6-7, then `apk add oss-desktop && oss-desktop`.
 
 ### An image that boots into the desktop
 
@@ -245,13 +233,10 @@ Add or remove packages with `apk add` / `apk del` on the target, or edit
 
 What to know about the graphics image:
 
-- `--graphics=yes` needs QNX Screen's VirtIO support in the SDP (the
-  **Screen Board Support VirtIO** package, step 2); without it mkqnximage
-  cannot build a graphics image.
 - Run the x86_64 graphics VM with KVM; emulated (TCG), Screen and GL are too
   slow to use. The aarch64le VM is always emulated, so give programs there
   much longer to start.
-- QEMU's `screendump` (monitor) cannot read the GL (virgl) display: it shows
+- QEMU's `screendump` (monitor) cannot read the GL display: it shows
   black or stale content. Take screenshots on the target with the SDP's
   `screenshot` tool (copy it from `$QNX_TARGET/<arch>/usr/bin` when the image
   lacks it) and copy the file back.

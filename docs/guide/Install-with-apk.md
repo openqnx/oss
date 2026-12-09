@@ -96,7 +96,7 @@ qnx# SSL_CERT_FILE=/usr/local/ssl/cert.pem \
        curl -fsSL -o /dev/null -w '%{http_code}\n' https://github.com/      # 200
 ```
 
-## 7. Graphical programs (image with `--graphics=yes`)
+## 7. Graphical programs (target with QNX Screen on a display)
 
 ```sh
 qnx# apk add oss-desktop                    # labwc, swaybg, the Xfce panel, terminal, file manager

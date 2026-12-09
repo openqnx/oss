@@ -1648,7 +1648,7 @@ size with `pidin info`).
 
 **157. On QNX Screen, an EGL window must be in its config's native visual,
 and the first config eglChooseConfig() returns is the wrong one.** The SDP 8
-EGL (Mesa; virtio-gpu on the screen VMs) lists the deepest configs first --
+EGL (Mesa on the screen VMs) lists the deepest configs first --
 RGBX1010102 -- and Screen cannot allocate window buffers in that format
 (`screen_create_window_buffers()`: "Not supported"); a window whose
 `SCREEN_PROPERTY_FORMAT` differs from the config's `EGL_NATIVE_VISUAL_ID`
@@ -1689,7 +1689,7 @@ a second time (different `wl_display_interface` address). libepoxy then
 dlopen()ed `libGLESv2.so.2`, where QNX has `libGLESv2.so.1` ("Couldn't open
 libGLESv2.so.2: Library cannot be found", abort);
 `ports/libepoxy/patches/0001-*` uses QNX's names. With both fixed, GTK 4
-programs on labwc use GskNglRenderer on virgl (both screen VMs). Do not set
+programs on labwc use GskNglRenderer (both screen VMs). Do not set
 `GDK_DEBUG=opengl` there: it calls eglQueryDisplayAttribEXT, which QNX's EGL
 lacks, and epoxy aborts. (Seen 2026-11-03 with vte-2.91-gtk4.)
 

@@ -204,42 +204,8 @@ installs (`ldd`), as its log shows.
 
 Remove it again: `apk del zstd qnx-test-zstd`.
 
-## 9. The graphics VM (QNX Screen, the desktop)
+## 9. Graphical packages (QNX Screen, the desktop)
 
 The graphical packages need a target where QNX Screen runs on a display;
 the VMs of steps 4-5 have none, and making a graphics image is not covered
 here. On such a target: steps 6-7, then `apk add oss-desktop && oss-desktop`.
-
-### An image that boots into the desktop
-
-`scripts/make-ported-image --desktop` makes the whole VM in one step: a
-graphics image, in the way of QNX Everywhere's Developer Desktop, that
-installs everything from the project's GitHub releases at its first boot and
-then starts the Xfce session by itself -- the panel with the Applications
-menu and the log out / restart / shut down buttons, terminal, file manager,
-editors, and the compiler that runs on the target.
-
-```bash
-source ./env.sh x86_64                  # or aarch64le
-scripts/make-ported-image --desktop     # makes lab/vm/oss-qdd-x86_64
-cd lab/vm/oss-qdd-x86_64 && mkqnximage --run    # in a desktop session: QEMU opens a window
-```
-
-The VM needs Internet access (GitHub). The first boot downloads and installs
-the packages, which takes several minutes; the desktop appears when that is
-done, and at once on every later boot. Log in on the console as root.
-Add or remove packages with `apk add` / `apk del` on the target, or edit
-`/data/oss/etc/oss-packages` and reboot.
-
-What to know about the graphics image:
-
-- Run the x86_64 graphics VM with KVM; emulated (TCG), Screen and GL are too
-  slow to use. The aarch64le VM is always emulated, so give programs there
-  much longer to start.
-- QEMU's `screendump` (monitor) cannot read the GL display: it shows
-  black or stale content. Take screenshots on the target with the SDP's
-  `screenshot` tool (copy it from `$QNX_TARGET/<arch>/usr/bin` when the image
-  lacks it) and copy the file back.
-- The `/usr/local` link (`ln -sP /data/oss/usr/local /usr/local`, step 7)
-  does not survive a reboot: make it again after every reboot (before
-  `oss-desktop` or any package's program).

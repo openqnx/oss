@@ -1,8 +1,8 @@
 # Screenshots
 
-Real screenshots from QNX SDP 8.0 QEMU images made with `mkqnximage --graphics=yes` (virtio-gpu with
-virgl, 1280x800), taken on the target with the SDP's `screenshot` tool. Every program was installed with
-`apk add` from this repository's releases. How to build the same image and run them:
+Real screenshots from QNX SDP 8.0 QEMU images with QNX Screen (1280x800), taken on the target with
+the SDP's `screenshot` tool. Every program was installed with `apk add` from this repository's
+releases. How to install and run them:
 [docs/qemu-test-vms.md](../qemu-test-vms.md).
 
 | | |

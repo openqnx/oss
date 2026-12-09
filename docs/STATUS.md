@@ -179,10 +179,8 @@ current: it is the hand-over, not a history (that is `git log`).
    vanilla image (test_wlroots, test_labwc incl. swaybg, test_libsfdo pass;
    `oss-desktop --headless` brings labwc + swaybg + xfce4-panel up). Updated
    for it: wayland 1.24.0, wayland-protocols 1.47, pixman 0.46.4,
-   libxkbcommon 1.8.1 (older versions kept). **Blocked on graphics:** the
-   SDP here lacks QNX's "Screen Board Support VirtIO" package that
-   `mkqnximage --graphics=yes` needs -- install it (QNX Software Center),
-   then `vanilla-vm/desktop x86_64` and check the session on screen
+   libxkbcommon 1.8.1 (older versions kept). **Blocked on graphics:** needs a
+   graphics image; then check the session on screen
    (xfconfd D-Bus activation, panel menu, every application).
    Not yet packaged/verified for aarch64 (waits for the aarch64 run).
 2b. **Remote display for VirtualGL / RViz** (done, 2026-10-30): RViz rendered on a

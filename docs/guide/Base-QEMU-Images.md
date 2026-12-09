@@ -53,24 +53,14 @@ In the VM's directory: `mkqnximage --stop`, `mkqnximage --run=-h` (start again),
 host$ ssh -i $SSH_KEY root@$TARGET_IP 'uname -a; df -h /data'
 ```
 
-## 3. Optional: an image with graphics (`--graphics=yes`)
+## 3. Optional: a target with graphics
 
-To run graphical packages on screen too (the labwc/Xfce desktop, GTK, Qt, SDL programs, MAME,
-RetroArch, VLC, ...), create the image **again** with `--graphics=yes`. Changing options alone gives
-"Nothing to do", so use `--clean --build`:
+The images above have no display. Graphical packages (the labwc/Xfce desktop, GTK, Qt, SDL programs,
+MAME, RetroArch, VLC, ...) need a target where QNX Screen runs on a display; setting one up is not
+covered here.
 
-```bash
-host$ mkqnximage --clean --build --type=qemu --arch=x86_64 --hostname=$TARGET_NAME --graphics=yes \
-        --ssh-ident=$SSH_KEY.pub \
-        --data-size=16000 --data-inodes=320000 --ram=2G --cpu=4 --run=-h
-```
-
-- It needs QNX Screen's VirtIO graphics support (*Screen Board Support VirtIO*) in the SDP.
-- x86_64 must run under **KVM** (`[ -w /dev/kvm ]`); without it, `screen` crashes. The QEMU window
-  opens on the host's desktop.
 - Check with `gles2-gears` on the target. For screenshots, copy the SDP's
-  `$SDP_DIR/target/qnx/$SDP_ARCH/usr/bin/screenshot` to the target. QEMU's `screendump` cannot read the
-  GL display.
+  `$SDP_DIR/target/qnx/$SDP_ARCH/usr/bin/screenshot` to the target.
 
 ## 4. What a stock image lacks (from the host, once per VM)
 

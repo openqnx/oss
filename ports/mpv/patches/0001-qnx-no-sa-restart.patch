@@ -1,0 +1,58 @@
+osdep, input: define SA_RESTART where the system has none (QNX)
+
+QNX's <signal.h> has SA_RESTART commented out ("not supported yet"), so
+the terminal, subprocess and IPC code does not compile:
+"'SA_RESTART' undeclared". Define it to 0 where the header has none: the
+handlers are installed without it, as on any system where a kernel call
+interrupted by a handled signal returns EINTR.
+
+Two of the three places only ignore SIGPIPE (nothing is interrupted by an
+ignored signal). The terminal code handles SIGCONT, SIGTSTP, SIGTTIN,
+SIGTTOU and SIGWINCH; its input loop goes round again after a poll() that
+returns early and takes EINTR from read() as "try again". What is lost is
+the restart of a call in another thread that one of these terminal
+signals happens to interrupt, which QNX cannot provide.
+
+Upstream-Status: QNX-specific
+--- a/osdep/terminal-unix.c
++++ b/osdep/terminal-unix.c
+@@ -39,6 +39,11 @@
+ #include "misc/ctype.h"
+ #include "terminal.h"
+ 
++// QNX: <signal.h> has SA_RESTART commented out ("not supported yet").
++#ifndef SA_RESTART
++#define SA_RESTART 0
++#endif
++
+ // Timeout in ms after which the (normally ambiguous) ESC key is detected.
+ #define ESC_TIMEOUT 100
+ 
+--- a/osdep/subprocess-posix.c
++++ b/osdep/subprocess-posix.c
+@@ -32,6 +32,11 @@
+ 
+ extern char **environ;
+ 
++// QNX: <signal.h> has SA_RESTART commented out ("not supported yet").
++#ifndef SA_RESTART
++#define SA_RESTART 0
++#endif
++
+ #if HAVE_CLONE
+ #include <sched.h>
+ #endif
+--- a/input/ipc-unix.c
++++ b/input/ipc-unix.c
+@@ -42,6 +42,11 @@
+ #define MSG_NOSIGNAL 0
+ #endif
+ 
++// QNX: <signal.h> has SA_RESTART commented out ("not supported yet").
++#ifndef SA_RESTART
++#define SA_RESTART 0
++#endif
++
+ struct mp_ipc_ctx {
+     struct mp_log *log;
+     struct mp_client_api *client_api;

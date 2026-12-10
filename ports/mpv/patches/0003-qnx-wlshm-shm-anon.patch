@@ -1,0 +1,75 @@
+wayland: wl_shm buffers from shm_open(SHM_ANON) where there is no memfd_create()
+
+vo_wayland_allocate_memfd() -- the buffer memory of the wlshm video output
+(software rendering into wl_shm buffers) -- exists only with
+memfd_create(), so on a system without it vo_wlshm.c is not built at all
+and "--vo=wlshm" is unknown. QNX has no memfd_create(); its
+shm_open(SHM_ANON, ...) creates the same kind of object, an unnamed shared
+memory object that lives as long as a descriptor or mapping of it does and
+can be passed to the compositor.
+
+A new feature, shm-anon (wayland, no memfd_create(), <sys/mman.h> defines
+SHM_ANON), builds vo_wlshm.c and gives vo_wayland_allocate_memfd() a
+second implementation: shm_open(SHM_ANON), close-on-exec, sized with
+ftruncate(). There are no seals to set; the compositor maps what it is
+given, as with any wl_shm client that does not seal. dmabuf-wayland keeps
+requiring memfd_create().
+
+Upstream-Status: QNX-specific
+--- a/meson.build
++++ b/meson.build
+@@ -1114,7 +1114,13 @@
+     features += {'memfd-create': cc.has_function('memfd_create',
+                                                  prefix: '#define _GNU_SOURCE\n#include <sys/mman.h>')}
+ endif
+-if features['wayland'] and features['memfd-create']
++# QNX has no memfd_create(); shm_open(SHM_ANON) gives the same kind of
++# unnamed shared memory object for wl_shm buffers.
++features += {'shm-anon': false}
++if features['wayland'] and not features['memfd-create']
++    features += {'shm-anon': cc.has_header_symbol('sys/mman.h', 'SHM_ANON')}
++endif
++if features['wayland'] and (features['memfd-create'] or features['shm-anon'])
+     sources += files('video/out/vo_wlshm.c')
+ endif
+ 
+--- a/video/out/vo.c
++++ b/video/out/vo.c
+@@ -82,7 +82,7 @@
+ #if HAVE_DMABUF_WAYLAND
+     &video_out_dmabuf_wayland,
+ #endif
+-#if HAVE_WAYLAND && HAVE_MEMFD_CREATE
++#if HAVE_WAYLAND && (HAVE_MEMFD_CREATE || HAVE_SHM_ANON)
+     &video_out_wlshm,
+ #endif
+ #if HAVE_XV
+--- a/video/out/wayland_common.c
++++ b/video/out/wayland_common.c
+@@ -4219,7 +4219,25 @@
+ /* Non-static */
+ int vo_wayland_allocate_memfd(struct vo *vo, size_t size)
+ {
+-#if !HAVE_MEMFD_CREATE
++#if HAVE_SHM_ANON
++    // No memfd_create(): an unnamed shared memory object, sized with
++    // ftruncate() (there are no seals to set).
++    int fd = shm_open(SHM_ANON, O_RDWR | O_CREAT, 0600);
++    if (fd < 0) {
++        MP_ERR(vo, "Failed to allocate shared memory: %s\n", mp_strerror(errno));
++        return VO_ERROR;
++    }
++
++    fcntl(fd, F_SETFD, FD_CLOEXEC);
++
++    if (ftruncate(fd, size) == 0)
++        return fd;
++
++    MP_ERR(vo, "Failed to allocate shared memory: %s\n", mp_strerror(errno));
++    close(fd);
++
++    return VO_ERROR;
++#elif !HAVE_MEMFD_CREATE
+     return VO_ERROR;
+ #else
+     int fd = memfd_create("mpv", MFD_CLOEXEC | MFD_ALLOW_SEALING);

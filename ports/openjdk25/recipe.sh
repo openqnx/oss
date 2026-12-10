@@ -43,6 +43,8 @@
 # lib/security/cacerts links to java-cacerts' trust store, and jre -> . is the
 # layout java-common expects, both as in QNX's package.
 VERSION=25.0.2+10
+# --with-build-user: configure asks whoami, which has no answer when the build runs under a
+# numeric user id (a container); the name is not used, the version options are all given.
 TARBALL=https://github.com/openjdk/jdk25u/archive/refs/tags/jdk-25.0.2+10.tar.gz
 SHA256=9b3164cedf78d7a76a59499d7a6833145c7e0269ec7b664bfe5ee03ced2f449e
 DEPS="zlib libjpeg-turbo giflib libpng lcms2 freetype fontconfig cups java-common java-cacerts"
@@ -71,12 +73,16 @@ do_configure() {
         bash "$S/configure" --with-boot-jdk="$boot" --enable-headless-only --with-cups-include="$H/inc" --x-includes="$H/inc" \
           --with-jvm-variants=server --with-debug-level=release --with-native-debug-symbols=none \
           --disable-warnings-as-errors --disable-precompiled-headers --enable-dtrace=no \
-          --with-jtreg=no --with-gtest=no --with-version-pre= --with-version-opt= --with-version-build=10 \
-          --with-jobs="${JOBS:-4}") || return 1
+          --with-jtreg=no --with-gtest=no --with-build-user=openqnx --with-version-pre= --with-version-opt= --with-version-build=10 \
+          --with-jobs="${JOBS:-4}") || { rm -f "$H/spec.gmk"; return 1; }   # a failed configure is not built on
     fi
     # A jlinked image, as upstream's own build JDK: the cross build runs it with
     # CDS to make the class list, which an exploded JDK cannot do.
-    env -u SYSROOT make -C "$H" jdk-image LOG=info || return 1
+    # Without MAKEFLAGS: when the SDP environment sets it (-I<SDP include>), OpenJDK's
+    # top Makefile takes it for a recursive call and does nothing ("Nothing to be done").
+    # CONF_CHECK=auto: a tree configured before a fresh checkout of the source is older than
+    # the source ("The configuration is not up to date"); make then runs configure again itself.
+    env -u SYSROOT -u MAKEFLAGS make -C "$H" jdk-image LOG=info CONF_CHECK=auto || return 1
   fi
   mkdir -p "$B" && cd "$B" || return 1
   # configure takes the target compilers from CC/CXX and the build machine's
@@ -109,10 +115,10 @@ do_configure() {
       --disable-precompiled-headers \
       --enable-dtrace=no \
       --with-jtreg=no --with-gtest=no \
-      --with-version-pre= --with-version-opt= --with-version-build=10 \
+      --with-build-user=openqnx --with-version-pre= --with-version-opt= --with-version-build=10 \
       --with-jobs="${JOBS:-4}"
 }
-do_build() { make -C "$B" images LOG=info; }
+do_build() { env -u MAKEFLAGS make -C "$B" images LOG=info; }
 do_install() {
   local img; img=$(ls -d "$B"/images/jdk 2>/dev/null) || { echo "no images/jdk in $B"; return 1; }
   install -d "$STAGE$JH" && cp -a "$img"/. "$STAGE$JH"/ || return 1

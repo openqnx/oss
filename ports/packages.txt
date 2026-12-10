@@ -79,6 +79,7 @@ bash
 bash-completion
 bash-completion-dev
 bash-dev
+bazel6
 bc
 bc-dev
 benchmark
@@ -294,6 +295,7 @@ font-hack
 font-inconsolata
 font-inter
 font-liberation
+font-noto
 font-noto-emoji
 font-noto-sans
 font-noto-sans-cjk
@@ -320,6 +322,8 @@ frei0r-plugins
 frei0r-plugins-dev
 fribidi
 fribidi-dev
+fuzzel
+fuzzel-dev
 fxdiv-dev
 g2o
 g2o-dev
@@ -414,6 +418,8 @@ grpc
 grpc-dev
 gsettings-desktop-schemas
 gsettings-desktop-schemas-dev
+gsl
+gsl-dev
 gsm
 gsm-dev
 gst-libav
@@ -587,6 +593,7 @@ libev
 libev-dev
 libevent
 libevent-dev
+libevents-dev
 libexif
 libexif-dev
 libfdt
@@ -635,6 +642,8 @@ libjxl
 libjxl-dev
 libksba
 libksba-dev
+libmavlike
+libmavlike-dev
 libmd
 libmd-dev
 libmetal-dev
@@ -659,6 +668,8 @@ libpcap
 libpcap-dev
 libpipeline
 libpipeline-dev
+libplacebo
+libplacebo-dev
 libplist
 libplist-dev
 libpng
@@ -890,6 +901,8 @@ mate-calc-dev
 mate-common
 mate-common-dev
 mavlink-dev
+mavsdk
+mavsdk-dev
 mbedtls
 mbedtls-dev
 mcap-cpp-dev
@@ -927,6 +940,8 @@ mpfr
 mpfr-dev
 mpg123
 mpg123-dev
+mpv
+mpv-dev
 msgpack-c
 msgpack-c-dev
 mujoco
@@ -949,6 +964,8 @@ nasm-dev
 native-toolchain
 nats-c
 nats-c-dev
+ncdu
+ncdu-dev
 ncnn
 ncnn-dev
 ncurses
@@ -1151,6 +1168,7 @@ perl-xml-parser
 perl-xml-parser-dev
 perl-xml-simple
 picocom
+picosha2-dev
 pinentry
 pinentry-dev
 pinocchio

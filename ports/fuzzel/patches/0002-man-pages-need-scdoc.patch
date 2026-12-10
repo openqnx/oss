@@ -1,0 +1,26 @@
+doc: build the manual pages only when scdoc is on the build machine
+
+doc/meson.build requires scdoc (a native dependency) unconditionally and
+there is no option to leave the manual pages out, so the configuration fails
+on a build machine without scdoc. Make the dependency optional: with scdoc
+the pages are built and installed as before, without it they are skipped with
+a warning. The program, its --help text, the example fuzzel.ini and the shell
+completions do not depend on it.
+
+Upstream-Status: Inappropriate [build environment]
+
+--- a/doc/meson.build
++++ b/doc/meson.build
+@@ -1,5 +1,11 @@
+ sh = find_program('sh', native: true)
+-scdoc = dependency('scdoc', native: true)
++# The manual pages are generated with scdoc on the build machine; without it
++# they are left out instead of failing the configuration.
++scdoc = dependency('scdoc', native: true, required: false)
++if not scdoc.found()
++  warning('scdoc not found on the build machine: the manual pages are not built')
++  subdir_done()
++endif
+ scdoc_prog = find_program(scdoc.get_variable('scdoc'), native: true)
+ 
+ foreach man_src : [{'name': 'fuzzel', 'section': 1},

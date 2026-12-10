@@ -1,0 +1,43 @@
+ao_alsa: define the IEC958 sample rate codes QNX's header lacks
+
+<alsa/asoundef.h> of QNX SDP 8.0 defines IEC958_AES3_CON_FS_ only for
+44.1, 48 and 32 kHz. Define the missing codes (values of IEC 60958-3, as
+in alsa-lib) when the header does not.
+
+Upstream-Status: QNX-specific
+--- a/audio/out/ao_alsa.c
++++ b/audio/out/ao_alsa.c
+@@ -526,6 +526,33 @@
+     snd_output_flush(p->output);
+ }
+ 
++// QNX's <alsa/asoundef.h> has only the 44.1, 48 and 32 kHz codes; the others are the
++// IEC 60958-3 channel status values (the same numbers as in alsa-lib).
++#ifndef IEC958_AES3_CON_FS_NOTID
++#define IEC958_AES3_CON_FS_NOTID        (1<<0)
++#endif
++#ifndef IEC958_AES3_CON_FS_22050
++#define IEC958_AES3_CON_FS_22050        (4<<0)
++#endif
++#ifndef IEC958_AES3_CON_FS_24000
++#define IEC958_AES3_CON_FS_24000        (6<<0)
++#endif
++#ifndef IEC958_AES3_CON_FS_88200
++#define IEC958_AES3_CON_FS_88200        (8<<0)
++#endif
++#ifndef IEC958_AES3_CON_FS_768000
++#define IEC958_AES3_CON_FS_768000       (9<<0)
++#endif
++#ifndef IEC958_AES3_CON_FS_96000
++#define IEC958_AES3_CON_FS_96000        (10<<0)
++#endif
++#ifndef IEC958_AES3_CON_FS_176400
++#define IEC958_AES3_CON_FS_176400       (12<<0)
++#endif
++#ifndef IEC958_AES3_CON_FS_192000
++#define IEC958_AES3_CON_FS_192000       (14<<0)
++#endif
++
+ static int map_iec958_srate(int srate)
+ {
+     switch (srate) {

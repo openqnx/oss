@@ -1,0 +1,54 @@
+#undef QNX's <stdlib.h> min()/max() before fuzzel's own
+
+QNX's <stdlib.h> defines min() and max() macros (for C, under the default
+_QNX_SOURCE extensions, unless they are defined already). main.c, match.c,
+render.c and wayland.c include <stdlib.h> first and then define their own;
+the bodies differ in spelling, so the compiler reports a redefinition, which
+is an error under the project's werror=true. #undef them first; the
+definitions compute the same value.
+
+Upstream-Status: QNX-specific
+
+--- a/main.c
++++ b/main.c
+@@ -44,6 +44,8 @@
+ 
+ #include "timing.h"
+ 
++#undef min   /* QNX's <stdlib.h> defines min() and max() */
++#undef max
+ #define max(x, y) ((x) > (y) ? (x) : (y))
+ #define min(x, y) ((x)  < (y) ? (x) : (y))
+ 
+--- a/match.c
++++ b/match.c
+@@ -31,6 +31,8 @@
+ #include "xmalloc.h"
+ #include "xsnprintf.h"
+ 
++#undef min   /* QNX's <stdlib.h> defines min() and max() */
++#undef max
+ #define min(x, y) ((x < y) ? (x) : (y))
+ #define max(x, y) ((x > y) ? (x) : (y))
+ 
+--- a/render.c
++++ b/render.c
+@@ -48,6 +48,8 @@
+ #include "xmalloc.h"
+ #include "xsnprintf.h"
+ 
++#undef min   /* QNX's <stdlib.h> defines min() and max() */
++#undef max
+ #define min(x, y) ((x) < (y) ? (x) : (y))
+ #define max(x, y) ((x) > (y) ? (x) : (y))
+ 
+--- a/wayland.c
++++ b/wayland.c
+@@ -54,6 +54,7 @@
+ 
+ #include "timing.h"
+ 
++#undef min   /* QNX's <stdlib.h> defines min() */
+ #define min(x, y) ((x) < (y) ? (x) : (y))
+ 
+ struct font_spec {

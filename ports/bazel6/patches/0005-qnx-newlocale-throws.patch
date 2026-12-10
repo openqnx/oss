@@ -1,0 +1,35 @@
+The client does not abort when the ISO-8859-1 locale is not there.
+
+Before it starts the server the client asks newlocale() whether the locale
+en_US.ISO-8859-1 exists, and only then puts it in the server's environment.
+On QNX newlocale() comes from the C++ library, and for a locale the system
+does not have it throws std::runtime_error instead of returning 0: every
+command that needs the server ended with "terminate called after throwing an
+instance of 'std::runtime_error' what(): can not set locale" (bazel --version,
+answered by the client alone, still worked). The exception is taken as the
+answer "not available", so the server keeps the user's locale, as on any
+system without that locale.
+
+Upstream-Status: QNX-specific
+
+--- a/src/main/cpp/blaze.cc
++++ b/src/main/cpp/blaze.cc
+@@ -1440,7 +1440,18 @@
+   const char *want_locale = "en_US.ISO-8859-1";
+   bool override_locale = true;
+ #ifndef _WIN32
++#ifdef __QNX__
++  // QNX's newlocale() (in its C++ library) throws std::runtime_error for a
++  // locale the system does not have instead of returning 0.
++  locale_t iso_locale = (locale_t)0;
++  try {
++    iso_locale = newlocale(LC_CTYPE_MASK, want_locale, (locale_t)0);
++  } catch (...) {
++    iso_locale = (locale_t)0;
++  }
++#else
+   locale_t iso_locale = newlocale(LC_CTYPE_MASK, want_locale, (locale_t)0);
++#endif
+   if (iso_locale == 0) {
+     // ISO-8859-1 locale not available, use whatever the user has defined.
+     override_locale = false;

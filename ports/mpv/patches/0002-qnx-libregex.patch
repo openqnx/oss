@@ -1,0 +1,22 @@
+meson: link libregex on QNX
+
+QNX keeps the POSIX regex functions (regcomp, regexec, regerror, regfree)
+in libregex, not in libc; sub/filter_regex.c (the --sub-filter-regex
+subtitle filter, built on every POSIX system) then fails to link with
+"undefined reference to `regcomp'". Link libregex on QNX.
+
+Upstream-Status: QNX-specific
+--- a/meson.build
++++ b/meson.build
+@@ -740,6 +740,11 @@
+     dependencies += librt
+ endif
+ 
++# regcomp()/regexec() (sub/filter_regex.c): in libregex on QNX, not in libc
++if host_machine.system() == 'qnx'
++    dependencies += cc.find_library('regex')
++endif
++
+ lua = dependency('', required: false)
+ lua_opt = get_option('lua')
+ if lua_opt != 'disabled'

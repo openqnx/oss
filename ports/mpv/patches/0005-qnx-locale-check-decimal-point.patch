@@ -1,0 +1,29 @@
+player: check the decimal point, not the locale's name, on QNX
+
+mpv refuses to start unless setlocale(LC_NUMERIC, NULL) is "C" or
+"C.UTF-8". On QNX the name is neither, in a program that never changed
+its locale as well, so every invocation printed "Non-C locale detected.
+This is not supported." and ended (seen on the target: --version, --help
+and playback all failed). Ask localeconv() for the decimal point, which is
+what the check is about.
+
+Upstream-Status: QNX-specific
+--- a/player/main.c
++++ b/player/main.c
+@@ -253,8 +253,16 @@
+ // Other locale stuff might break too, but probably isn't too bad.
+ static bool check_locale(void)
+ {
++#ifdef __QNX__
++    // QNX does not name its default locale "C" (a program that changed only
++    // LC_CTYPE gets "C;ctype:POSIX" for LC_NUMERIC too). Check what matters
++    // instead: the decimal point.
++    struct lconv *lc = localeconv();
++    return !lc || !lc->decimal_point || strcmp(lc->decimal_point, ".") == 0;
++#else
+     char *name = setlocale(LC_NUMERIC, NULL);
+     return !name || strcmp(name, "C") == 0 || strcmp(name, "C.UTF-8") == 0;
++#endif
+ }
+ 
+ struct MPContext *mp_create(void)

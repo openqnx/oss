@@ -1,0 +1,31 @@
+A symbolic link in a directory listing is reported as a link.
+
+QNX's struct dirent has no d_type; QNX's patch takes the type from the
+entry's stat extension, and where the file system gives none, from fstatat()
+-- called without AT_SYMLINK_NOFOLLOW also when the caller asked for the
+entries themselves. A link to a directory was then listed as a directory.
+The server trusts that type: it did not see that bazel-<workspace>, the
+convenience link a build leaves in the workspace, is a link into its own
+output tree, so after the first build "bazel query //..." (any recursive
+pattern) walked into the execution root and failed on the packages of
+external/bazel_tools ("error loading package under directory ''"). The
+fallback now stats the entry itself unless links are to be followed.
+
+Upstream-Status: QNX-specific
+
+--- a/src/main/native/unix_jni.cc
++++ b/src/main/native/unix_jni.cc
+@@ -711,9 +711,11 @@
+         break;
+     }
+   }
+-  // Fallback to fstat()...
++  // Fallback to fstatat(): of the entry itself when symbolic links are not
++  // followed, or a link to a directory is reported as a directory.
+   struct stat st;
+-  if (fstatat(dirfd, entry->d_name, &st, 0) != -1) {
++  if (fstatat(dirfd, entry->d_name, &st,
++              follow_symlinks ? 0 : AT_SYMLINK_NOFOLLOW) != -1) {
+     if (S_ISDIR(st.st_mode)) {
+       return 'd';
+     } else if (S_ISLNK(st.st_mode)) {

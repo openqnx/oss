@@ -2175,6 +2175,68 @@
   "unresolved": [],
   "version": "2.18.0"
  },
+ "bazel6": {
+  "build_closure": [
+   "avahi",
+   "brotli",
+   "bzip2",
+   "ca-certificates",
+   "cups",
+   "dbus",
+   "expat",
+   "fontconfig",
+   "freetype",
+   "gdbm",
+   "gettext",
+   "giflib",
+   "glib",
+   "gobject-introspection",
+   "java-cacerts",
+   "java-common",
+   "lcms2",
+   "libdaemon",
+   "libffi",
+   "libiconv",
+   "libjpeg-turbo",
+   "libpng",
+   "libunistring",
+   "libxcrypt",
+   "ncurses",
+   "openjdk25",
+   "openssl",
+   "pcre2",
+   "python3",
+   "readline",
+   "sqlite",
+   "xz",
+   "zlib",
+   "zstd"
+  ],
+  "build_deps": [
+   "openjdk25"
+  ],
+  "buildsys": "custom",
+  "built": {
+   "aarch64le": true,
+   "x86_64": true
+  },
+  "class": "runtime-standalone",
+  "installs": {
+   "bins": [
+    "usr/local/bin/bazel"
+   ],
+   "files": 1,
+   "headers": 0,
+   "libs": []
+  },
+  "linked_by_dev_name": [],
+  "runtime_closure": [],
+  "runtime_deps": [],
+  "standalone_verified": {},
+  "undeclared": [],
+  "unresolved": [],
+  "version": "6.5.0"
+ },
  "bc": {
   "build_closure": [
    "ncurses",
@@ -7779,6 +7841,29 @@
   "unresolved": [],
   "version": "2.1.5"
  },
+ "font-noto": {
+  "build_closure": [],
+  "build_deps": [],
+  "buildsys": "custom",
+  "built": {
+   "aarch64le": true,
+   "x86_64": true
+  },
+  "class": "standalone",
+  "installs": {
+   "bins": [],
+   "files": 312,
+   "headers": 0,
+   "libs": []
+  },
+  "linked_by_dev_name": [],
+  "runtime_closure": [],
+  "runtime_deps": [],
+  "standalone_verified": {},
+  "undeclared": [],
+  "unresolved": [],
+  "version": "2026.12.01"
+ },
  "font-noto-emoji": {
   "build_closure": [],
   "build_deps": [],
@@ -8523,6 +8608,106 @@
   "undeclared": [],
   "unresolved": [],
   "version": "1.0.18"
+ },
+ "fuzzel": {
+  "build_closure": [
+   "brotli",
+   "bzip2",
+   "expat",
+   "fcft",
+   "fontconfig",
+   "freetype",
+   "gdbm",
+   "gettext",
+   "glib",
+   "graphite2",
+   "harfbuzz",
+   "icu",
+   "libffi",
+   "libiconv",
+   "libpng",
+   "libunistring",
+   "libxkbcommon",
+   "libxml2",
+   "linux-headers-input-codes",
+   "ncurses",
+   "openssl",
+   "pcre2",
+   "pixman",
+   "python3",
+   "readline",
+   "sqlite",
+   "tllist",
+   "utf8proc",
+   "wayland",
+   "wayland-protocols",
+   "xz",
+   "zlib",
+   "zstd"
+  ],
+  "build_deps": [
+   "pixman",
+   "wayland",
+   "wayland-protocols",
+   "libxkbcommon",
+   "fontconfig",
+   "tllist",
+   "fcft",
+   "libpng",
+   "linux-headers-input-codes"
+  ],
+  "buildsys": "meson",
+  "built": {
+   "aarch64le": true,
+   "x86_64": true
+  },
+  "class": "dependent",
+  "installs": {
+   "bins": [
+    "usr/local/bin/fuzzel"
+   ],
+   "files": 7,
+   "headers": 0,
+   "libs": []
+  },
+  "linked_by_dev_name": [],
+  "runtime_closure": [
+   "brotli",
+   "bzip2",
+   "expat",
+   "fcft",
+   "fontconfig",
+   "freetype",
+   "gettext",
+   "glib",
+   "graphite2",
+   "harfbuzz",
+   "icu",
+   "libffi",
+   "libiconv",
+   "libpng",
+   "libunistring",
+   "libxkbcommon",
+   "libxml2",
+   "ncurses",
+   "pcre2",
+   "pixman",
+   "utf8proc",
+   "wayland",
+   "zlib"
+  ],
+  "runtime_deps": [
+   "fcft",
+   "fontconfig",
+   "libpng",
+   "libxkbcommon",
+   "pixman",
+   "wayland"
+  ],
+  "standalone_verified": {},
+  "undeclared": [],
+  "unresolved": [],
+  "version": "1.15.0"
  },
  "fxdiv": {
   "build_closure": [],
@@ -12184,6 +12369,38 @@
   "undeclared": [],
   "unresolved": [],
   "version": "49.0"
+ },
+ "gsl": {
+  "build_closure": [],
+  "build_deps": [],
+  "buildsys": "autotools",
+  "built": {
+   "aarch64le": true,
+   "x86_64": true
+  },
+  "class": "standalone",
+  "installs": {
+   "bins": [
+    "usr/local/bin/gsl-config",
+    "usr/local/bin/gsl-histogram",
+    "usr/local/bin/gsl-randist"
+   ],
+   "files": 287,
+   "headers": 273,
+   "libs": [
+    "usr/local/lib/libgsl.so",
+    "usr/local/lib/libgsl.so.29",
+    "usr/local/lib/libgslcblas.so",
+    "usr/local/lib/libgslcblas.so.0"
+   ]
+  },
+  "linked_by_dev_name": [],
+  "runtime_closure": [],
+  "runtime_deps": [],
+  "standalone_verified": {},
+  "undeclared": [],
+  "unresolved": [],
+  "version": "2.9"
  },
  "gsm": {
   "build_closure": [],
@@ -17346,6 +17563,29 @@
   "unresolved": [],
   "version": "2.1.12"
  },
+ "libevents": {
+  "build_closure": [],
+  "build_deps": [],
+  "buildsys": "cmake",
+  "built": {
+   "aarch64le": true,
+   "x86_64": true
+  },
+  "class": "standalone",
+  "installs": {
+   "bins": [],
+   "files": 10,
+   "headers": 5,
+   "libs": []
+  },
+  "linked_by_dev_name": [],
+  "runtime_closure": [],
+  "runtime_deps": [],
+  "standalone_verified": {},
+  "undeclared": [],
+  "unresolved": [],
+  "version": "0_git20260928"
+ },
  "libexif": {
   "build_closure": [],
   "build_deps": [],
@@ -18481,6 +18721,35 @@
   "unresolved": [],
   "version": "1.9.1"
  },
+ "libmavlike": {
+  "build_closure": [
+   "picosha2",
+   "tinyxml2"
+  ],
+  "build_deps": [
+   "tinyxml2",
+   "picosha2"
+  ],
+  "buildsys": "cmake",
+  "built": {
+   "aarch64le": true,
+   "x86_64": true
+  },
+  "class": "runtime-standalone",
+  "installs": {
+   "bins": [],
+   "files": 12,
+   "headers": 7,
+   "libs": []
+  },
+  "linked_by_dev_name": [],
+  "runtime_closure": [],
+  "runtime_deps": [],
+  "standalone_verified": {},
+  "undeclared": [],
+  "unresolved": [],
+  "version": "0.1.0-git-20260928"
+ },
  "libmd": {
   "build_closure": [],
   "build_deps": [],
@@ -19065,6 +19334,41 @@
   "undeclared": [],
   "unresolved": [],
   "version": "1.5.8"
+ },
+ "libplacebo": {
+  "build_closure": [
+   "lcms2",
+   "zlib"
+  ],
+  "build_deps": [
+   "lcms2"
+  ],
+  "buildsys": "meson",
+  "built": {
+   "aarch64le": true,
+   "x86_64": true
+  },
+  "class": "dependent",
+  "installs": {
+   "bins": [],
+   "files": 39,
+   "headers": 35,
+   "libs": [
+    "usr/local/lib/libplacebo.so",
+    "usr/local/lib/libplacebo.so.387"
+   ]
+  },
+  "linked_by_dev_name": [],
+  "runtime_closure": [
+   "lcms2"
+  ],
+  "runtime_deps": [
+   "lcms2"
+  ],
+  "standalone_verified": {},
+  "undeclared": [],
+  "unresolved": [],
+  "version": "7.387.0"
  },
  "libplist": {
   "build_closure": [],
@@ -24731,6 +25035,81 @@
   "unresolved": [],
   "version": "0_git20261204"
  },
+ "mavsdk": {
+  "build_closure": [
+   "asio",
+   "brotli",
+   "c-ares",
+   "curl",
+   "fmt",
+   "gettext",
+   "libevents",
+   "libiconv",
+   "libmavlike",
+   "libunistring",
+   "mavlink",
+   "ncurses",
+   "nghttp2",
+   "nlohmann_json",
+   "openssl",
+   "picosha2",
+   "tinyxml2",
+   "xz",
+   "zlib",
+   "zstd"
+  ],
+  "build_deps": [
+   "asio",
+   "mavlink",
+   "tinyxml2",
+   "nlohmann_json",
+   "fmt",
+   "curl",
+   "xz",
+   "picosha2",
+   "libmavlike",
+   "libevents"
+  ],
+  "buildsys": "cmake",
+  "built": {
+   "aarch64le": true,
+   "x86_64": true
+  },
+  "class": "dependent",
+  "installs": {
+   "bins": [],
+   "files": 547,
+   "headers": 539,
+   "libs": [
+    "usr/local/lib/libmavsdk.so",
+    "usr/local/lib/libmavsdk.so.4",
+    "usr/local/lib/libmavsdk.so.4.4.0"
+   ]
+  },
+  "linked_by_dev_name": [],
+  "runtime_closure": [
+   "brotli",
+   "c-ares",
+   "curl",
+   "fmt",
+   "nghttp2",
+   "openssl",
+   "tinyxml2",
+   "xz",
+   "zlib",
+   "zstd"
+  ],
+  "runtime_deps": [
+   "curl",
+   "fmt",
+   "tinyxml2",
+   "xz"
+  ],
+  "standalone_verified": {},
+  "undeclared": [],
+  "unresolved": [],
+  "version": "4.4.0"
+ },
  "mbedtls": {
   "build_closure": [],
   "build_deps": [],
@@ -25726,6 +26105,165 @@
   "unresolved": [],
   "version": "1.33.7"
  },
+ "mpv": {
+  "build_closure": [
+   "brotli",
+   "bzip2",
+   "c-ares",
+   "curl",
+   "dav1d",
+   "expat",
+   "ffmpeg",
+   "fontconfig",
+   "freetype",
+   "fribidi",
+   "gdbm",
+   "gettext",
+   "glib",
+   "graphite2",
+   "harfbuzz",
+   "icu",
+   "lame",
+   "lcms2",
+   "libass",
+   "libffi",
+   "libiconv",
+   "libjpeg-turbo",
+   "libogg",
+   "libplacebo",
+   "libpng",
+   "libtheora",
+   "libunistring",
+   "libvorbis",
+   "libvpx",
+   "libxkbcommon",
+   "libxml2",
+   "linux-headers-input-codes",
+   "lua5.2",
+   "mpg123",
+   "ncurses",
+   "nghttp2",
+   "openh264",
+   "openssl",
+   "opus",
+   "pcre2",
+   "python3",
+   "readline",
+   "sdl2",
+   "sqlite",
+   "wayland",
+   "wayland-protocols",
+   "x264",
+   "x265",
+   "xz",
+   "zimg",
+   "zlib",
+   "zstd"
+  ],
+  "build_deps": [
+   "ffmpeg",
+   "libass",
+   "libplacebo",
+   "lua5.2",
+   "zlib",
+   "libiconv",
+   "lcms2",
+   "zimg",
+   "libjpeg-turbo",
+   "curl",
+   "wayland",
+   "wayland-protocols",
+   "libxkbcommon",
+   "linux-headers-input-codes",
+   "sdl2"
+  ],
+  "buildsys": "meson",
+  "built": {
+   "aarch64le": true,
+   "x86_64": true
+  },
+  "class": "dependent",
+  "installs": {
+   "bins": [
+    "usr/local/bin/mpv"
+   ],
+   "files": 28,
+   "headers": 5,
+   "libs": [
+    "usr/local/lib/libmpv.so",
+    "usr/local/lib/libmpv.so.2",
+    "usr/local/lib/libmpv.so.2.6.0"
+   ]
+  },
+  "linked_by_dev_name": [],
+  "runtime_closure": [
+   "brotli",
+   "bzip2",
+   "c-ares",
+   "curl",
+   "dav1d",
+   "expat",
+   "ffmpeg",
+   "fontconfig",
+   "freetype",
+   "fribidi",
+   "gettext",
+   "glib",
+   "graphite2",
+   "harfbuzz",
+   "icu",
+   "lame",
+   "lcms2",
+   "libass",
+   "libffi",
+   "libiconv",
+   "libjpeg-turbo",
+   "libogg",
+   "libplacebo",
+   "libpng",
+   "libtheora",
+   "libunistring",
+   "libvorbis",
+   "libvpx",
+   "libxkbcommon",
+   "libxml2",
+   "lua5.2",
+   "mpg123",
+   "ncurses",
+   "nghttp2",
+   "openh264",
+   "openssl",
+   "opus",
+   "pcre2",
+   "sdl2",
+   "wayland",
+   "x264",
+   "x265",
+   "xz",
+   "zimg",
+   "zlib",
+   "zstd"
+  ],
+  "runtime_deps": [
+   "curl",
+   "ffmpeg",
+   "lcms2",
+   "libass",
+   "libiconv",
+   "libjpeg-turbo",
+   "libplacebo",
+   "libxkbcommon",
+   "lua5.2",
+   "sdl2",
+   "wayland",
+   "zimg",
+   "zlib"
+  ],
+  "standalone_verified": {},
+  "undeclared": [],
+  "unresolved": [],
+  "version": "0.42.0"
+ },
  "msgpack-c": {
   "build_closure": [],
   "build_deps": [],
@@ -26131,6 +26669,39 @@
   ],
   "unresolved": [],
   "version": "3.15.0"
+ },
+ "ncdu": {
+  "build_closure": [
+   "ncurses"
+  ],
+  "build_deps": [
+   "ncurses"
+  ],
+  "buildsys": "autotools",
+  "built": {
+   "aarch64le": true,
+   "x86_64": true
+  },
+  "class": "dependent",
+  "installs": {
+   "bins": [
+    "usr/local/bin/ncdu"
+   ],
+   "files": 2,
+   "headers": 0,
+   "libs": []
+  },
+  "linked_by_dev_name": [],
+  "runtime_closure": [
+   "ncurses"
+  ],
+  "runtime_deps": [
+   "ncurses"
+  ],
+  "standalone_verified": {},
+  "undeclared": [],
+  "unresolved": [],
+  "version": "1.22"
  },
  "ncnn": {
   "build_closure": [],
@@ -32685,6 +33256,29 @@
   "undeclared": [],
   "unresolved": [],
   "version": "3.1"
+ },
+ "picosha2": {
+  "build_closure": [],
+  "build_deps": [],
+  "buildsys": "cmake",
+  "built": {
+   "aarch64le": true,
+   "x86_64": true
+  },
+  "class": "standalone",
+  "installs": {
+   "bins": [],
+   "files": 4,
+   "headers": 1,
+   "libs": []
+  },
+  "linked_by_dev_name": [],
+  "runtime_closure": [],
+  "runtime_deps": [],
+  "standalone_verified": {},
+  "undeclared": [],
+  "unresolved": [],
+  "version": "1.0.1-git-20250712"
  },
  "pinentry": {
   "build_closure": [

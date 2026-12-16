@@ -2,9 +2,9 @@
 # framework (share/bash-completion/bash_completion) and the completions of
 # several hundred commands, loaded on demand. Shell scripts, the same for
 # every architecture; RUNTIME_DEPS bash (ports/bash, 5.2).
-VERSION=2.18.0
-TARBALL=https://github.com/scop/bash-completion/releases/download/2.18.0/bash-completion-2.18.0.tar.xz
-SHA256=88bcf85124f77f74f2f2f8bcd16ac4382d807a827ede742a64940c7116aea33f
+VERSION=2.19.0
+TARBALL=https://github.com/scop/bash-completion/releases/download/2.19.0/bash-completion-2.19.0.tar.xz
+SHA256=2cd4103fedb5ab801d5dcee45fecc894a5452a76c9d4986039692b2f8899829f
 RUNTIME_DEPS="bash"
 BUILDSYS=autotools
 # sysconfdir is the package tree's own etc (hazard 124): the profile.d

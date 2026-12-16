@@ -1,0 +1,1 @@
+Recursively searches directories for a regex pattern, respecting ignore files (rg)

@@ -1,14 +1,18 @@
 # setuptools-scm: package versions from git/hg metadata.
-# Version 9.2.2 (the version QNX ships): 10 splits the core into vcs-versioning.
+# Version 10 (9.2.2 kept in versions/): the core (version schemes, the git,
+# hg and jj backends, file finders, the command line) moved to
+# vcs-versioning; setuptools-scm keeps the setuptools integration and
+# re-exports the API (get_version, Version). Its setuptools-scm console
+# script runs vcs_versioning._cli.
 # Pure Python: the published wheel is platform independent, so it is
 # installed as released (see scripts/lib/pywheel.sh).
 # Its console scripts are written as launchers (qnx_py_scripts).
-VERSION=9.2.2
-TARBALL=https://files.pythonhosted.org/packages/3d/ea/ac2bf868899d0d2e82ef72d350d97a846110c709bacf2d968431576ca915/setuptools_scm-9.2.2-py3-none-any.whl
-SHA256=30e8f84d2ab1ba7cb0e653429b179395d0c33775d54807fc5f1dd6671801aef7
-DEPS="python3 python3-packaging python3-setuptools"
+VERSION=10.3.4
+TARBALL=https://files.pythonhosted.org/packages/da/f5/54538a1f17ea753c42b0928dc2e62986d463f8c393340b9a1e602f2d4dd9/setuptools_scm-10.3.4-py3-none-any.whl
+SHA256=82f34c3e3084fc2b57d397200637cc13f2338004052d2fee47baa5f0e902464e
+DEPS="python3 python3-packaging python3-setuptools python3-vcs-versioning"
 # Python modules are imported, not linked: what they need is named here.
-RUNTIME_DEPS="python3 python3-packaging python3-setuptools"
+RUNTIME_DEPS="python3 python3-packaging python3-setuptools python3-vcs-versioning"
 BUILDSYS=custom
 source "$WS/scripts/lib/pywheel.sh"
 do_fetch() { qnx_py_fetch_wheel; }

@@ -1,0 +1,314 @@
+Shared memory without System V IPC on QNX
+
+QNX has no System V shared memory: no <sys/shm.h>, no shmget, shmat, shmdt
+or shmctl. The main shared memory of the server is an anonymous shared
+mapping inherited by fork() (shared_memory_type = mmap, the default), which
+QNX supports; sysv_shmem.c still needs a small System V segment for the
+header and, above all, for its attach count, by which a new postmaster sees
+that processes of a crashed one still use the data directory.
+
+sysv_shmem.c gets the four calls on QNX: a segment is a POSIX shared memory
+object (shm_open) named after its ID, and the attach count is a shared
+flock() on the data directory taken by each attach. Postmaster children
+inherit that descriptor through fork() as they inherit the mapping, and
+QNX's flock() belongs to the open file description (measured on QNX 8.0
+x86_64 and aarch64le: a lock taken before fork() stays held while any
+process still has the descriptor open, and is released when the last one
+closes it or exits; flock() works on directories but not on shared memory
+objects). IPC_STAT reports one attachment when an exclusive non-blocking
+flock() on the directory fails, none when it succeeds; a crashed server's
+surviving backends thus keep a new postmaster from starting, as with System
+V segments, and a stale segment is removed once they are gone.
+
+Dynamic shared memory: the "sysv" implementation is left out on QNX (it
+calls shmget directly), POSIX shm_open stays the default, and initdb falls
+back to "mmap" instead of "sysv" when shm_open fails.
+
+Upstream-Status: QNX-specific
+
+--- a/src/backend/port/sysv_shmem.c
++++ b/src/backend/port/sysv_shmem.c
+@@ -24,7 +24,9 @@
+ #include <sys/file.h>
+ #include <sys/ipc.h>
+ #include <sys/mman.h>
++#ifndef __QNX__
+ #include <sys/shm.h>
++#endif
+ #include <sys/stat.h>
+ 
+ #include "miscadmin.h"
+@@ -66,6 +68,236 @@
+  * memory region even in non-EXEC_BACKEND builds, if shared_memory_type is set
+  * to sysv (though this is not the default).
+  */
++
++#ifdef __QNX__
++/*
++ * QNX has no System V shared memory: no shmget(), shmat(), shmdt() or
++ * shmctl().  The four calls are provided here on top of what it has.
++ *
++ * A segment is a POSIX shared memory object named after its ID; the ID is
++ * the key folded to a non-negative int, so every process derives the same
++ * name from either.
++ *
++ * What the System V segment is really needed for is its attach count
++ * (shm_nattch): it tells a new postmaster whether processes of a crashed one
++ * are still running on the data directory.  Here every attach takes a shared
++ * flock() on the data directory through a descriptor of its own, and
++ * postmaster children inherit that descriptor through fork(), as they inherit
++ * the mapping.  QNX's flock() belongs to the open file description, as on the
++ * BSDs, so the lock is held until the last process that has the segment
++ * mapped has detached or exited.  IPC_STAT reports one attachment when an
++ * exclusive non-blocking flock() on the directory fails and none when it
++ * succeeds.  (QNX's flock() works on files and directories, not on shared
++ * memory objects; nothing else in PostgreSQL flocks the data directory.)
++ */
++#define QNX_SHM_MAX_ATTACH 4
++
++struct shmid_ds
++{
++	struct ipc_perm shm_perm;
++	size_t		shm_segsz;
++	unsigned long shm_nattch;
++};
++
++static struct
++{
++	void	   *addr;
++	size_t		size;
++	int			lockfd;
++}			qnx_shm_att[QNX_SHM_MAX_ATTACH];
++
++static void
++qnx_shm_name(int shmid, char *name, size_t len)
++{
++	snprintf(name, len, "/PostgreSQL.sysv.%d", shmid);
++}
++
++static int
++qnx_shmget(key_t key, size_t size, int shmflg)
++{
++	int			shmid = (int) ((unsigned int) key & 0x7fffffff);
++	char		name[64];
++	int			fd;
++
++	qnx_shm_name(shmid, name, sizeof(name));
++	if (shmflg & IPC_CREAT)
++	{
++		/* PostgreSQL always creates with IPC_EXCL: a new, empty object */
++		fd = shm_open(name, O_RDWR | O_CREAT | O_EXCL, shmflg & 0777);
++		if (fd < 0)
++			return -1;
++		if (ftruncate(fd, size) < 0)
++		{
++			int			save_errno = errno;
++
++			close(fd);
++			shm_unlink(name);
++			errno = save_errno;
++			return -1;
++		}
++	}
++	else
++	{
++		/* look up an existing segment: ENOENT or EACCES as shmget() */
++		fd = shm_open(name, O_RDONLY, 0);
++		if (fd < 0)
++			return -1;
++	}
++	close(fd);
++	return shmid;
++}
++
++static void *
++qnx_shmat(int shmid, const void *shmaddr, int shmflg)
++{
++	char		name[64];
++	struct stat st;
++	void	   *addr;
++	int			fd,
++				lockfd,
++				i,
++				save_errno;
++
++	for (i = 0; i < QNX_SHM_MAX_ATTACH && qnx_shm_att[i].addr; i++)
++		;
++	if (i == QNX_SHM_MAX_ATTACH)
++	{
++		errno = EMFILE;
++		return (void *) -1;
++	}
++	qnx_shm_name(shmid, name, sizeof(name));
++	fd = shm_open(name, O_RDWR, 0);
++	if (fd < 0)
++	{
++		if (errno == ENOENT)
++			errno = EINVAL;		/* no segment with that ID */
++		return (void *) -1;
++	}
++	if (fstat(fd, &st) < 0)
++	{
++		save_errno = errno;
++		close(fd);
++		errno = save_errno;
++		return (void *) -1;
++	}
++	addr = mmap((void *) shmaddr, st.st_size, PROT_READ | PROT_WRITE,
++				MAP_SHARED | MAP_HASSEMAPHORE, fd, 0);
++	save_errno = errno;
++	close(fd);
++	if (addr == MAP_FAILED)
++	{
++		errno = save_errno;
++		return (void *) -1;
++	}
++	/* count this attachment: a shared lock on the data directory */
++	lockfd = open(DataDir, O_RDONLY | O_CLOEXEC);
++	if (lockfd < 0 || flock(lockfd, LOCK_SH) < 0)
++	{
++		save_errno = errno;
++		if (lockfd >= 0)
++			close(lockfd);
++		munmap(addr, st.st_size);
++		errno = save_errno;
++		return (void *) -1;
++	}
++	qnx_shm_att[i].addr = addr;
++	qnx_shm_att[i].size = st.st_size;
++	qnx_shm_att[i].lockfd = lockfd;
++	return addr;
++}
++
++static int
++qnx_shmdt(const void *shmaddr)
++{
++	int			i;
++
++	for (i = 0; i < QNX_SHM_MAX_ATTACH; i++)
++	{
++		if (qnx_shm_att[i].addr != NULL && qnx_shm_att[i].addr == shmaddr)
++		{
++			munmap(qnx_shm_att[i].addr, qnx_shm_att[i].size);
++			/* this process's share of the attach count */
++			close(qnx_shm_att[i].lockfd);
++			qnx_shm_att[i].addr = NULL;
++			return 0;
++		}
++	}
++	errno = EINVAL;
++	return -1;
++}
++
++static int
++qnx_shmctl(int shmid, int cmd, struct shmid_ds *buf)
++{
++	char		name[64];
++	struct stat st;
++	int			fd,
++				save_errno;
++
++	qnx_shm_name(shmid, name, sizeof(name));
++	if (cmd == IPC_RMID)
++	{
++		if (shm_unlink(name) < 0)
++		{
++			if (errno == ENOENT)
++				errno = EINVAL;
++			return -1;
++		}
++		return 0;
++	}
++	if (cmd != IPC_STAT)
++	{
++		errno = EINVAL;
++		return -1;
++	}
++	fd = shm_open(name, O_RDONLY, 0);
++	if (fd < 0)
++	{
++		if (errno == ENOENT)
++			errno = EINVAL;		/* the segment does not exist */
++		return -1;
++	}
++	if (fstat(fd, &st) < 0)
++	{
++		save_errno = errno;
++		close(fd);
++		errno = save_errno;
++		return -1;
++	}
++	close(fd);
++	memset(buf, 0, sizeof(*buf));
++	buf->shm_perm.uid = st.st_uid;
++	buf->shm_perm.gid = st.st_gid;
++	buf->shm_perm.mode = st.st_mode & 0777;
++	buf->shm_segsz = st.st_size;
++
++	/* attached processes hold a shared lock on the data directory */
++	fd = open(DataDir, O_RDONLY | O_CLOEXEC);
++	if (fd < 0)
++		return -1;
++	if (flock(fd, LOCK_EX | LOCK_NB) == 0)
++	{
++		buf->shm_nattch = 0;
++		flock(fd, LOCK_UN);
++	}
++	else if (errno == EWOULDBLOCK)
++		buf->shm_nattch = 1;
++	else
++	{
++		save_errno = errno;
++		close(fd);
++		errno = save_errno;
++		return -1;
++	}
++	close(fd);
++	return 0;
++}
++
++#define shmget(key, size, flg)	qnx_shmget(key, size, flg)
++#define shmat(id, addr, flg)	qnx_shmat(id, addr, flg)
++#define shmdt(addr)				qnx_shmdt(addr)
++#define shmctl(id, cmd, buf)	qnx_shmctl(id, cmd, buf)
++#endif							/* __QNX__ */
+ 
+ 
+ typedef key_t IpcMemoryKey;		/* shared memory key passed to shmget(2) */
+--- a/src/backend/storage/ipc/dsm_impl.c
++++ b/src/backend/storage/ipc/dsm_impl.c
+@@ -54,7 +54,9 @@
+ #ifndef WIN32
+ #include <sys/mman.h>
+ #include <sys/ipc.h>
++#ifndef __QNX__					/* no System V shared memory (dsm_impl.h) */
+ #include <sys/shm.h>
++#endif
+ #include <sys/stat.h>
+ #endif
+ 
+--- a/src/bin/initdb/initdb.c
++++ b/src/bin/initdb/initdb.c
+@@ -1099,6 +1099,8 @@
+ 
+ #ifdef WIN32
+ 	return "windows";
++#elif defined(__QNX__)
++	return "mmap";				/* no System V shared memory */
+ #else
+ 	return "sysv";
+ #endif
+--- a/src/include/storage/dsm_impl.h
++++ b/src/include/storage/dsm_impl.h
+@@ -31,9 +31,11 @@
+ #define USE_DSM_POSIX
+ #define DEFAULT_DYNAMIC_SHARED_MEMORY_TYPE		DSM_IMPL_POSIX
+ #endif
++#ifndef __QNX__					/* QNX has no System V shared memory */
+ #define USE_DSM_SYSV
+ #ifndef DEFAULT_DYNAMIC_SHARED_MEMORY_TYPE
+ #define DEFAULT_DYNAMIC_SHARED_MEMORY_TYPE		DSM_IMPL_SYSV
++#endif
+ #endif
+ #define USE_DSM_MMAP
+ #endif

@@ -2,9 +2,9 @@
 # transactions and multi-process locking, used by Samba and others -- with
 # tdbtool, tdbdump, tdbrestore and tdbbackup. Standalone build of the
 # Samba project's release (the copy samba bundles is built with samba).
-VERSION=1.4.15
-TARBALL=https://download.samba.org/pub/tdb/tdb-1.4.15.tar.gz
-SHA256=fba09d8df1f1b9072aeae8e78b2bd43c5afef20b2f6deefa633aa14a377a8dd2
+VERSION=1.4.16
+TARBALL=https://download.samba.org/pub/tdb/tdb-1.4.16.tar.gz
+SHA256=2e0482c4c8578f0b740bff6b849dbe8a0c79e601edbf4f8fe25f2bee58b98ec8
 BUILDSYS=custom
 # waf (Samba's buildtools) in cross mode: every configure question that
 # needs a test program run is answered from ports/tdb/cross-answers-<arch>.txt,

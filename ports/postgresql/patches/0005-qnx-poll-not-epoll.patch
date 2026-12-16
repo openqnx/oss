@@ -1,0 +1,31 @@
+Wait events with poll() and a self-pipe on QNX, not epoll and signalfd
+
+QNX's <sys/epoll.h> and <sys/signalfd.h> belong to its Linux emulation
+libraries (libepoll, libsignalfd). waiteventset.c did not compile with
+them: EPOLLRDHUP is not defined, and <sys/signalfd.h> includes
+<sys/neutrino.h>, whose STATE_RUNNING and other thread-state macros clash
+with PostgreSQL's BackendState enum. The headers are not looked for on
+QNX, so the server waits with QNX's native poll() and wakes itself with a
+self-pipe, the portable implementation PostgreSQL also uses elsewhere.
+
+Upstream-Status: QNX-specific
+
+--- a/meson.build
++++ b/meson.build
+@@ -2897,6 +2897,16 @@
+ 
+ foreach header : header_checks
+   varname = 'HAVE_' + header.underscorify().to_upper()
++
++  # QNX's <sys/epoll.h> and <sys/signalfd.h> belong to Linux emulation
++  # libraries (libepoll, libsignalfd): no EPOLLRDHUP, and <sys/signalfd.h>
++  # pulls in <sys/neutrino.h>, whose STATE_* macros clash with BackendState.
++  # Wait events use QNX's native poll() and a self-pipe instead.
++  if host_system == 'qnx' and header in ['sys/epoll.h', 'sys/signalfd.h']
++    cdata.set(varname, false,
++              description: 'Define to 1 if you have the <@0@> header file.'.format(header))
++    continue
++  endif
+ 
+   # Emulate autoconf behaviour of not-found->undef, found->1
+   found = cc.has_header(header,

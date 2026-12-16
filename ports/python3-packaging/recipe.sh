@@ -1,9 +1,11 @@
-# packaging (version as in the QNX Everywhere 8.0.4r1 image).
+# packaging: PEP 440 versions, specifiers, markers, wheel tags.
+# Version 26 (25.0 kept in versions/): a single pre-release now matches a
+# specifier set when prereleases is not given (PEP 440); virtualenv 21 needs >=26.3.
 # Pure Python: the published wheel is platform independent, so it is
 # installed as released (see scripts/lib/pywheel.sh).
-VERSION=25.0
-TARBALL=https://files.pythonhosted.org/packages/20/12/38679034af332785aac8774540895e234f4d07f7545804097de4b666afd8/packaging-25.0-py3-none-any.whl
-SHA256=29572ef2b1f17581046b3a2227d5c611fb25ec70ca1ba8554b24b0e69331a484
+VERSION=26.4
+TARBALL=https://files.pythonhosted.org/packages/ba/7b/5504f91c9c2733f693d7759e50ede5d27119d4da7e5836c46d3b5ff81d56/packaging-26.4-py3-none-any.whl
+SHA256=81383611a09c1bc0b08b76e0fd5829d7c6824c65b27a6aee339da133f4233ea2
 DEPS="python3"
 BUILDSYS=custom
 source "$WS/scripts/lib/pywheel.sh"

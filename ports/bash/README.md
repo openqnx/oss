@@ -116,6 +116,9 @@ CPPFLAGS="-D_QNX_SOURCE -I$STAGE/usr/local/include -I$QNX_TARGET/usr/include" \
 CFLAGS="$CPPFLAGS" CXXFLAGS="$CPPFLAGS" \
 LDFLAGS="-L$STAGE/usr/local/lib -Wl,-rpath-link,$STAGE/usr/local/lib \
          -lsocket -lm -leventfd -lepoll -lsignalfd -ltimerfd -lfsnotify" \
+bash_cv_dev_fd=absent \
+bash_cv_dev_stdin=absent \
+bash_cv_sys_named_pipes=present \
 $OLDPWD/src/bash/configure --host=$QNX_TRIPLE --prefix=/usr/local \
     --without-bash-malloc \
     --disable-nls \
@@ -130,6 +133,7 @@ Why the configuration looks like this (from [`recipe.sh`](recipe.sh)):
 
 - 5.3.9 = the 5.3 release tarball + GNU's official patches (patches/0000-gnu-official-patches.patch)
 - Also linked at run time (found by scripts/gen-dependency-index): libiconv
+- A cross build cannot test the target: configure took /dev/fd, /dev/stdin and "no named pipes" from guesses. QNX has no /dev/fd (and /dev/stdout cannot be opened), but FIFOs work: with these answers bash makes <( ) and >( ) from named pipes and handles /dev/fd/N, /dev/stdin, /dev/stdout and /dev/stderr in redirections itself.
 - regcomp/regexec live in libregex on QNX: without it configure finds no regexec and [[ string =~ regex ]] is compiled out ("conditional binary operator expected").
 
 Or all of steps 2–4 at once: `./scripts/qnxbuild -a $QNX_ARCH bash`.
@@ -214,6 +218,8 @@ Results recorded in [`tests/results/`](../../tests/results/) (`scripts/record-re
 | aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | bash 5.3.9-r0 | ✅ PASS | 2026-12-04 | [log](../../tests/logs/8.0.6/aarch64le/bash-5.3.9-r0.log) |
 | aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | bash 5.3.9-r1 | ✅ PASS | 2026-12-05 | [log](../../tests/logs/8.0.6/aarch64le/bash-5.3.9-r1.log) |
 | aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | bash 5.3.9-r2 | ✅ PASS | 2026-12-07 | [log](../../tests/logs/8.0.6/aarch64le/bash-5.3.9-r2.log) |
+| aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | bash 5.3.9-r3 | ✅ PASS | 2026-12-11 | [log](../../tests/logs/8.0.6/aarch64le/bash-5.3.9-r3.log) |
+| aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | bash 5.3.9-r4 | ✅ PASS | 2026-12-12 | [log](../../tests/logs/8.0.6/aarch64le/bash-5.3.9-r4.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image | apk:local-dists | bash 5.2.37-r0 | ✅ PASS | 2026-10-31 | [log](../../tests/logs/x86_64/bash-5.2.37-r0.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image | apk:local-dists | bash 5.2.37-r2 | ✅ PASS | 2026-11-01 | [log](../../tests/logs/x86_64/bash-5.2.37-r2.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | bash 5.2.37-r0 | ✅ PASS | 2026-11-21 | [log](../../tests/logs/8.0.6/x86_64/bash-5.2.37-r0.log) |
@@ -222,6 +228,8 @@ Results recorded in [`tests/results/`](../../tests/results/) (`scripts/record-re
 | x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | bash 5.3.9-r0 | ✅ PASS | 2026-12-04 | [log](../../tests/logs/8.0.6/x86_64/bash-5.3.9-r0.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | bash 5.3.9-r1 | ✅ PASS | 2026-12-05 | [log](../../tests/logs/8.0.6/x86_64/bash-5.3.9-r1.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | bash 5.3.9-r2 | ✅ PASS | 2026-12-07 | [log](../../tests/logs/8.0.6/x86_64/bash-5.3.9-r2.log) |
+| x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | bash 5.3.9-r3 | ✅ PASS | 2026-12-11 | [log](../../tests/logs/8.0.6/x86_64/bash-5.3.9-r3.log) |
+| x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | bash 5.3.9-r4 | ✅ PASS | 2026-12-12 | [log](../../tests/logs/8.0.6/x86_64/bash-5.3.9-r4.log) |
 
 The targets are stock QNX SDP 8.0 QEMU images; [docs/qemu-test-vms.md](../../docs/qemu-test-vms.md) shows how to build the same ones and run the same commands yourself.
 
@@ -240,6 +248,12 @@ SHA256=0d5cd86965f869a26cf64f4b71be7b96f90a3ba8b3d74e27e8e9d9d5550f31ba
 DEPS="ncurses readline libiconv"
 BUILDSYS=autotools
 CONF_ARGS_EXTRA=( --without-bash-malloc --disable-nls --with-installed-readline --with-curses )
+# A cross build cannot test the target: configure took /dev/fd, /dev/stdin
+# and "no named pipes" from guesses. QNX has no /dev/fd (and /dev/stdout
+# cannot be opened), but FIFOs work: with these answers bash makes
+# <( ) and >( ) from named pipes and handles /dev/fd/N, /dev/stdin,
+# /dev/stdout and /dev/stderr in redirections itself.
+CONF_ENV=( bash_cv_dev_fd=absent bash_cv_dev_stdin=absent bash_cv_sys_named_pipes=present )
 # regcomp/regexec live in libregex on QNX: without it configure finds no
 # regexec and [[ string =~ regex ]] is compiled out ("conditional binary
 # operator expected").

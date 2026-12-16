@@ -1,0 +1,36 @@
+Read JSON reals with the correctly rounded strtod of the bundled dtoa.c.
+
+jansson parsed reals with the C library strtod(). QNX libc strtod is not
+correctly rounded (0.3 comes out 1 ulp off, DBL_MAX overflows to an error,
+436 of 2000 random doubles did not come back unchanged). dtoa.c, already
+built for the output side, has a locale-independent exact strtod.
+
+Upstream-Status: Pending
+
+--- a/src/strconv.c
++++ b/src/strconv.c
+@@ -42,14 +42,22 @@
+         *pos = point;
+ }
+ 
++#if DTOA_ENABLED
++/* David Gay's correctly rounded strtod from dtoa.c; locale independent */
++double strtod__unused(const char *s00, char **se);
++#endif
++
+ int jsonp_strtod(strbuffer_t *strbuffer, double *out) {
+     double value;
+     char *end;
+ 
+-    to_locale(strbuffer);
+-
+     errno = 0;
++#if DTOA_ENABLED
++    value = strtod__unused(strbuffer->value, &end);
++#else
++    to_locale(strbuffer);
+     value = strtod(strbuffer->value, &end);
++#endif
+     assert(end == strbuffer->value + strbuffer->length);
+ 
+     if ((value == HUGE_VAL || value == -HUGE_VAL) && errno == ERANGE) {

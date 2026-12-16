@@ -1,0 +1,19 @@
+XLA is patched for the SDP's GCC when Bazel unpacks it.
+
+QNX builds XLA on QNX with Clang; the cross build compiles it with the SDP's
+GCC, which needs a few source changes in XLA itself. XLA is an archive Bazel
+downloads, so the changes are a patch file its repository rule applies:
+third_party/xla/xla-gcc.patch, which the recipe puts there (files/).
+
+Upstream-Status: Inappropriate [cross build with GCC]
+
+--- a/third_party/xla/workspace.bzl
++++ b/third_party/xla/workspace.bzl
+@@ -30,6 +30,7 @@
+         sha256 = XLA_SHA256,
+         strip_prefix = "xla-{commit}".format(commit = XLA_COMMIT),
+         urls = tf_mirror_urls("https://github.com/qnx-ports/xla/archive/{commit}.tar.gz".format(commit = XLA_COMMIT)),
++        patch_file = ["//third_party/xla:xla-gcc.patch"],
+     )
+ 
+     # For development, one often wants to make changes to the TF repository as well

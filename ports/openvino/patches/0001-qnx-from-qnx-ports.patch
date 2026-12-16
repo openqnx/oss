@@ -1,0 +1,717 @@
+OpenVINO on QNX, from QNX's port (github.com/qnx-ports/openvino, branch
+qnx-2026.1.2, commit 4f30f4c0 "Add QNX Support (#1)", on top of the
+2026.1.2 tag). The parts kept here, as QNX published them:
+
+- CMake: QNX is not LINUX (target_flags.cmake), so the Linux-only
+  sources (os/lin: /sys and /proc parsing) and Linux link flags are not
+  used; the inference library builds os/qnx/qnx_system_conf.cpp (new) --
+  processors, cores and the CPU mapping table from the system page
+  (_syspage_ptr cpuinfo/cacheattr) and the thread runmask; openvino.pc
+  is generated on QNX too.
+- Thread pinning with ThreadCtl(_NTO_TCTL_RUNMASK_GET_AND_SET) and the
+  current CPU with SchedGetCpuNum() instead of sched_{get,set}affinity
+  and sched_getcpu, which QNX does not have (thread_affinity.*,
+  system_conf.cpp); <asm/hwcap.h>/getauxval are Linux's, so the ARM
+  feature queries take their "unknown OS" branch (a later patch gives
+  them QNX's own API).
+- The library's own path (plugins are found next to it) with dladdr(), as
+  on Linux (file_util.cpp).
+- The aarch64 CPU plugin takes the Linux arm64 thread-count and ISA code
+  on QNX as well (cpu_streams_calculation.cpp); without it the x86-64
+  header cpu/x64/cpu_isa_traits.hpp is included on aarch64.
+- libc++ fixes: ov::Any compares std::type_index by name as well, as it
+  already does for Android/Apple with libc++ (QNX's C++ library is libc++,
+  whose type_info equality is by address, and template instances such as
+  Any::Impl<std::string> exist once per shared library);
+  pass names stay mangled when __cxa_demangle fails instead of assigning a
+  null pointer to a std::string; the Range output-conversion table is a
+  function-local static, so it is not built during static initialization
+  before the op type infos it refers to (constant_fold_utils.cpp);
+  std::isnan/isfinite/isinf for float16/bfloat16, which QNX's <math.h>
+  macros otherwise hide (float16.hpp).
+- ENABLE_SYSTEM_GFLAGS / ENABLE_SYSTEM_ZLIB: the samples link the
+  workspace's gflags and zlib instead of building the bundled copies.
+
+Left out, with the reason:
+- Default (not hidden) symbol visibility on QNX: it would export every
+  symbol of the oneDNN, MLAS and ACL code linked statically into the
+  CPU plugin; the type_index fix above is what Android needs with the same
+  C++ library and hidden visibility.
+- No -D_FORTIFY_SOURCE=2 on QNX ("C++ fortification bug in wchar_chk.h"):
+  QNX's GCC 12 with libc++ compiles fortified C++ (<cwchar>, <string>,
+  <regex>, -O2) on both architectures.
+- find_package(Threads) removed in ten CMake files: the workspace's QNX
+  toolchain file answers FindThreads (threads are in libc).
+- -msse4.2/-mavx2/-mavx512 for compiler id "QCC": a later patch makes the
+  whole build treat QCC as the GCC it is.
+- -fno-tree-vectorize for the CPU plugin's third-party code and
+  -march=armv8.2-a+sve for Xbyak_aarch64: needed only for QNX's own
+  Xbyak_aarch64 CPU-information code, replaced here by the one
+  ports/onednn uses (no SVE code generation in a library that must run on
+  Cortex-A72/A76).
+- benchmark_app's peak memory from /proc/self/status on QNX: QNX has no
+  such file, and benchmark_app then stops with "Can't get system memory
+  values"; a later patch uses getrusage() instead.
+- TBBBind default on QNX x86_64 (the workspace builds without TBBBind:
+  it is a prebuilt Linux download); the QNX branch of the protobuf lookup
+  (upstream's finds protobuf 29.3 by version); the GPU plugin, test,
+  Python packaging (setup.py, wheel) changes.
+
+Upstream-Status: Inappropriate [QNX's port, kept as QNX published it]
+
+diff --git a/cmake/developer_package/target_flags.cmake b/cmake/developer_package/target_flags.cmake
+index b1de1580..8263f5e4 100644
+--- a/cmake/developer_package/target_flags.cmake
++++ b/cmake/developer_package/target_flags.cmake
+@@ -82,7 +82,7 @@ if(CMAKE_SYSTEM_NAME STREQUAL "Emscripten")
+     set(EMSCRIPTEN ON)
+ endif()
+ 
+-if(UNIX AND NOT (APPLE OR ANDROID OR EMSCRIPTEN OR CYGWIN))
++if(UNIX AND NOT (APPLE OR ANDROID OR EMSCRIPTEN OR CYGWIN OR QNX))
+     set(LINUX ON)
+ endif()
+ 
+diff --git a/cmake/features.cmake b/cmake/features.cmake
+index 8badc2e5..440a7a85 100644
+--- a/cmake/features.cmake
++++ b/cmake/features.cmake
+@@ -83,7 +83,7 @@ Usage: -DSELECTIVE_BUILD=ON -DSELECTIVE_BUILD_STAT=/path/*.csv" OFF
+ ov_option (ENABLE_DOCS "Build docs using Doxygen" OFF)
+ 
+ find_package(PkgConfig QUIET)
+-ov_dependent_option (ENABLE_PKGCONFIG_GEN "Enable openvino.pc pkg-config file generation" ON "LINUX OR APPLE;PkgConfig_FOUND;BUILD_SHARED_LIBS" OFF)
++ov_dependent_option (ENABLE_PKGCONFIG_GEN "Enable openvino.pc pkg-config file generation" ON "LINUX OR APPLE OR QNX;PkgConfig_FOUND;BUILD_SHARED_LIBS" OFF)
+ 
+ #
+ # OpenVINO Runtime specific options
+@@ -209,6 +209,8 @@ ov_dependent_option (ENABLE_SYSTEM_SNAPPY "Enables use of system version of Snap
+ # the option is turned off by default, because we are not sure that system version of ZE loader is fresh enough
+ ov_dependent_option (ENABLE_SYSTEM_LEVEL_ZERO "Enables use of system version of Level Zero" OFF
+     "ENABLE_INTEL_NPU" OFF)
++ov_option(ENABLE_SYSTEM_GFLAGS "Enables use of system gflags" OFF)
++ov_option(ENABLE_SYSTEM_ZLIB "Enables use of system zlib" OFF)
+ 
+ ov_dependent_option(ENABLE_JS "Enables JS API building" ${ENABLE_JS_DEFAULT} "NOT ANDROID;NOT EMSCRIPTEN" OFF)
+ 
+diff --git a/src/common/util/src/file_util.cpp b/src/common/util/src/file_util.cpp
+index 891c20f5..336f1c4b 100644
+--- a/src/common/util/src/file_util.cpp
++++ b/src/common/util/src/file_util.cpp
+@@ -178,7 +178,7 @@ std::filesystem::path ov::util::get_ov_lib_path() {
+     GetModuleFileNameA(hm, (LPSTR)ov_library_path, sizeof(ov_library_path));
+     return make_path(ov_library_path).parent_path();
+ #    endif
+-#elif defined(__APPLE__) || defined(__linux__) || defined(__EMSCRIPTEN__)
++#elif defined(__APPLE__) || defined(__linux__) || defined(__EMSCRIPTEN__) || defined(__QNX__)
+     Dl_info info;
+     dladdr(reinterpret_cast<void*>(ov::util::get_ov_lib_path), &info);
+     return ov::util::get_absolute_file_path(info.dli_fname).parent_path();
+diff --git a/src/core/include/openvino/core/type/float16.hpp b/src/core/include/openvino/core/type/float16.hpp
+index be16ffde..467e64e8 100644
+--- a/src/core/include/openvino/core/type/float16.hpp
++++ b/src/core/include/openvino/core/type/float16.hpp
+@@ -222,4 +222,43 @@ public:
+     static constexpr bool tinyness_before = false;
+     static constexpr float_round_style round_style = round_to_nearest;
+ };
++#if defined(__QNX__)
++#ifdef isnan
++#undef isnan
++#endif
++#ifdef isfinite
++#undef isfinite
++#endif
++#ifdef isinf
++#undef isinf
++#endif
++
++template <typename T,
++            typename std::enable_if<
++                std::is_convertible<T, float>::value &&
++                !std::is_arithmetic<T>::value,
++                int
++            >::type = 0>
++inline bool isnan(const T& val) {
++    return std::isnan(static_cast<float>(val));
++}
++template <typename T,
++            typename std::enable_if<
++                std::is_convertible<T, float>::value &&
++                !std::is_arithmetic<T>::value,
++                int
++            >::type = 0>
++inline bool isfinite(const T& val) {
++    return std::isfinite(static_cast<float>(val));
++}
++template <typename T,
++            typename std::enable_if<
++                std::is_convertible<T, float>::value &&
++                !std::is_arithmetic<T>::value,
++                int
++            >::type = 0>
++inline bool isinf(const T& val) {
++    return std::isinf(static_cast<float>(val));
++}
++#endif
+ }  // namespace std
+diff --git a/src/core/src/any.cpp b/src/core/src/any.cpp
+index d82a8688..815f6ca5 100644
+--- a/src/core/src/any.cpp
++++ b/src/core/src/any.cpp
+@@ -26,7 +26,7 @@ namespace ov {
+ 
+ bool util::equal(std::type_index lhs, std::type_index rhs) {
+     auto result = lhs == rhs;
+-#if (defined(__ANDROID__) || defined(__APPLE__) || defined(__CHROMIUMOS__)) && defined(__clang__)
++#if ((defined(__ANDROID__) || defined(__APPLE__) || defined(__CHROMIUMOS__)) && defined(__clang__)) || defined(__QNX__)
+     if (!result) {
+         result = std::strcmp(lhs.name(), rhs.name()) == 0;
+     }
+diff --git a/src/core/src/constant_fold_utils.cpp b/src/core/src/constant_fold_utils.cpp
+index ea361846..170a9b78 100644
+--- a/src/core/src/constant_fold_utils.cpp
++++ b/src/core/src/constant_fold_utils.cpp
+@@ -124,10 +124,12 @@ static bool convert_range_precision(const std::shared_ptr<ov::Node>& node) {
+     return false;
+ }
+ 
+-static const std::unordered_map<ov::NodeTypeInfo, std::function<bool(const std::shared_ptr<ov::Node>&)>>
+-    output_conversion_methods = {
++const std::unordered_map<ov::NodeTypeInfo, std::function<bool(const std::shared_ptr<ov::Node>&)>>& get_output_conversion_methods() {
++    static const std::unordered_map<ov::NodeTypeInfo, std::function<bool(const std::shared_ptr<ov::Node>&)>> methods = {
+         {ov::op::v4::Range::get_type_info_static(), convert_range_precision},
+-};
++    };
++    return methods;
++}
+ 
+ std::shared_ptr<ov::Node> ov::util::convert_to_supported_precision(Node* const node) {
+     return ov::util::convert_to_supported_precision(node, node->input_values());
+@@ -199,8 +201,8 @@ std::shared_ptr<ov::Node> ov::util::convert_to_supported_precision(Node* const n
+     }
+ 
+     // Handle nodes which outputs precisions don't depend on input precisions
+-    auto method_it = output_conversion_methods.find(cloned_node->get_type_info());
+-    if (method_it != output_conversion_methods.end()) {
++    auto method_it = get_output_conversion_methods().find(cloned_node->get_type_info());
++    if (method_it != get_output_conversion_methods().end()) {
+         if (method_it->second(cloned_node)) {
+             cloned_node->validate_and_infer_types();
+         }
+diff --git a/src/core/src/pass/pass.cpp b/src/core/src/pass/pass.cpp
+index 445c8c1d..1b4310f1 100644
+--- a/src/core/src/pass/pass.cpp
++++ b/src/core/src/pass/pass.cpp
+@@ -39,7 +39,9 @@ std::string ov::pass::PassBase::get_name() const {
+         std::unique_ptr<char, void (*)(void*)> demangled_name(
+             abi::__cxa_demangle(pass_name.c_str(), nullptr, nullptr, &status),
+             std::free);
+-        pass_name = demangled_name.get();
++        if (demangled_name) {
++            pass_name = demangled_name.get();
++        }
+ #endif
+         return pass_name;
+     } else {
+diff --git a/src/inference/CMakeLists.txt b/src/inference/CMakeLists.txt
+index 90d6a4b6..659c6511 100644
+--- a/src/inference/CMakeLists.txt
++++ b/src/inference/CMakeLists.txt
+@@ -34,6 +34,13 @@ elseif(APPLE)
+     file (GLOB LIBRARY_HEADERS
+         ${LIBRARY_HEADERS}
+         ${CMAKE_CURRENT_SOURCE_DIR}/src/os/mac/*.hpp)
++elseif(QNX)
++    file (GLOB LIBRARY_SRC
++          ${LIBRARY_SRC}
++          ${CMAKE_CURRENT_SOURCE_DIR}/src/os/qnx/*.cpp)
++    file (GLOB LIBRARY_HEADERS
++         ${LIBRARY_HEADERS}
++         ${CMAKE_CURRENT_SOURCE_DIR}/src/os/qnx/*.hpp)
+ elseif(NOT EMSCRIPTEN)
+     file (GLOB LIBRARY_SRC
+           ${LIBRARY_SRC}
+diff --git a/src/inference/src/dev/threading/thread_affinity.cpp b/src/inference/src/dev/threading/thread_affinity.cpp
+index 008e1b36..f916f728 100644
+--- a/src/inference/src/dev/threading/thread_affinity.cpp
++++ b/src/inference/src/dev/threading/thread_affinity.cpp
+@@ -16,9 +16,14 @@
+ #    include <unistd.h>
+ #endif
+ 
++#if defined(__QNX__)
++#    include <sys/neutrino.h>
++#    include <sys/syspage.h>
++#endif
++
+ namespace ov {
+ namespace threading {
+-#if !(defined(__APPLE__) || defined(__EMSCRIPTEN__) || defined(_WIN32))
++#if !(defined(__APPLE__) || defined(__EMSCRIPTEN__) || defined(_WIN32) || defined(__QNX__))
+ std::tuple<CpuSet, int> get_process_mask() {
+     for (int ncpus = sizeof(cpu_set_t) / CHAR_BIT; ncpus < 32768 /* reasonable limit of #cores*/; ncpus <<= 1) {
+         CpuSet mask{CPU_ALLOC(ncpus)};
+@@ -144,6 +149,76 @@ bool pin_current_thread_by_mask(int ncores, const CpuSet& procMask) {
+     DWORD_PTR mask = *procMask.get();
+     return 0 != SetThreadAffinityMask(GetCurrentThread(), mask);
+ }
++bool pin_current_thread_to_socket(int socket) {
++    return false;
++}
++#elif __QNX__
++std::tuple<CpuSet, int> get_process_mask() {
++    cpu_set_t *runmask = new cpu_set_t(~0u);
++
++    if (ThreadCtl(_NTO_TCTL_RUNMASK_GET_AND_SET, runmask) != -1) {
++
++        cpu_set_t tmpmask = *runmask;
++        ThreadCtl(_NTO_TCTL_RUNMASK_GET_AND_SET, &tmpmask);
++
++        CpuSet mask{runmask};
++        return std::make_tuple(std::move(mask), static_cast<int>(sizeof(cpu_set_t)));
++    }
++
++    delete runmask;
++    return std::make_tuple(CpuSet(nullptr), 0);
++}
++
++void release_process_mask(cpu_set_t* mask) {
++    delete mask;
++}
++
++bool pin_thread_to_vacant_core(int thrIdx,
++                               int hyperthreads,
++                               int ncores,
++                               const CpuSet& procMask,
++                               const std::vector<int>& cpu_ids) {
++    if (procMask == nullptr) {
++        return false;
++    }
++    const uint32_t mask_val = *procMask.get();
++    const int num_cpus = __builtin_popcount(mask_val);
++    if (num_cpus == 0) {
++        return false;
++    }
++    thrIdx %= num_cpus;
++
++    int mapped_idx = -1;
++    if (cpu_ids.size() > 0) {
++        mapped_idx = cpu_ids[thrIdx];
++    } else {
++        int cpu_idx = 0;
++        for (int i = 0, offset = 0; i < thrIdx; ++i) {
++            cpu_idx += hyperthreads;
++            if (cpu_idx >= num_cpus) {
++                cpu_idx = ++offset;
++            }
++        }
++        while (cpu_idx >= 0) {
++            mapped_idx++;
++            if (mask_val & (1U << mapped_idx)) {
++                --cpu_idx;
++            }
++        }
++    }
++
++    CpuSet targetMask{new uint32_t(1U << mapped_idx)};
++    return pin_current_thread_by_mask(ncores, targetMask);
++}
++
++bool pin_current_thread_by_mask(int ncores, const CpuSet& procMask) {
++    if (procMask == nullptr) {
++        return false;
++    }
++    uint32_t mask = *procMask.get();
++    return ThreadCtl(_NTO_TCTL_RUNMASK_GET_AND_SET, &mask) != -1;
++}
++
+ bool pin_current_thread_to_socket(int socket) {
+     return false;
+ }
+diff --git a/src/inference/src/dev/threading/thread_affinity.hpp b/src/inference/src/dev/threading/thread_affinity.hpp
+index a58d0571..c3bf33d4 100644
+--- a/src/inference/src/dev/threading/thread_affinity.hpp
++++ b/src/inference/src/dev/threading/thread_affinity.hpp
+@@ -24,6 +24,8 @@ namespace threading {
+ using cpu_set_t = void;
+ #elif defined(_WIN32)
+ using cpu_set_t = DWORD_PTR;
++#elif defined(__QNX__)
++using cpu_set_t = uint32_t;
+ #endif
+ 
+ /**
+diff --git a/src/inference/src/os/cpu_map_info.hpp b/src/inference/src/os/cpu_map_info.hpp
+index 889de15e..34a18aa7 100644
+--- a/src/inference/src/os/cpu_map_info.hpp
++++ b/src/inference/src/os/cpu_map_info.hpp
+@@ -214,4 +214,15 @@ void parse_processor_info_macos(const std::vector<std::pair<std::string, uint64_
+                                 std::vector<std::vector<int>>& _proc_type_table);
+ #endif
+ 
++#if defined(__QNX__)
++void parse_processor_info_qnx(std::map<std::string, int> system_info_table,
++                              int& _processors,
++                              int& _numa_nodes,
++                              int& _sockets,
++                              int& _cores,
++                              int& _blocked_cores,
++                              std::vector<std::vector<int>>& _proc_type_table,
++                              std::vector<std::vector<int>>& _cpu_mapping_table);
++#endif
++
+ }  // namespace ov
+diff --git a/src/inference/src/os/qnx/qnx_system_conf.cpp b/src/inference/src/os/qnx/qnx_system_conf.cpp
+new file mode 100644
+index 00000000..3ebf5df3
+--- /dev/null
++++ b/src/inference/src/os/qnx/qnx_system_conf.cpp
+@@ -0,0 +1,169 @@
++#include <sched.h>
++#include <string.h>
++#include <unistd.h>
++
++#include <algorithm>
++#include <fstream>
++#include <iostream>
++#include <string>
++#include <vector>
++#include <map>
++#include <set>
++
++#include <sys/syspage.h>
++#include <sys/neutrino.h>
++
++#include "dev/threading/parallel_custom_arena.hpp"
++#include "openvino/core/except.hpp"
++#include "openvino/runtime/system_conf.hpp"
++#include "os/cpu_map_info.hpp"
++
++namespace ov {
++#define SOCKET_MASK 0xFFFF0000
++
++CPU::CPU() {
++    std::set<uint8_t> physical_cores;
++    std::map<std::string, int> system_info_table = {
++        {"logical_cores", 0},
++        {"physical_cores", 0},
++        {"sockets", 1},
++        {"numa_nodes", 1},
++        {"blocked_cores", 0},
++        {"p_cores", 0},
++        {"e_cores", 0}
++    };
++
++    uint16_t num_cores = _syspage_ptr->num_cpu;
++    struct cpuinfo_entry *cpus = SYSPAGE_ENTRY(cpuinfo);
++    uint32_t runmask = 0;
++    uint32_t max_speed = 0;
++
++    // find physical cores
++    for (uint16_t idx = 0; idx < num_cores; idx++ ) {
++        uint8_t hwid = static_cast<uint8_t>(cpus[idx].smp_hwcoreid);
++        uint32_t sock_id = cpus[idx].smp_hwcoreid & SOCKET_MASK;
++        physical_cores.insert(hwid);
++        max_speed = std::max(max_speed, cpus[idx].speed);
++    }
++
++    // find blocked cores
++    if (ThreadCtl(_NTO_TCTL_RUNMASK_GET_AND_SET, (void *)&runmask) == -1) {
++        OPENVINO_THROW("Cannot find CPUs which allow openvino execution.");
++    }
++
++    // find P and E cores
++    uint16_t pcount = 0;
++    for (uint16_t idx = 0; idx < num_cores; idx++ ) {
++        if(cpus[idx].speed == max_speed) {
++            pcount++;
++        }
++    }
++
++    system_info_table["logical_cores"] = static_cast<int32_t>(num_cores);
++    system_info_table["physical_cores"] = physical_cores.size();
++    system_info_table["blocked_cores"] = system_info_table["logical_cores"] - __builtin_popcount(runmask);
++    if (pcount == system_info_table["physical_cores"]) {
++        system_info_table["p_cores"] = 0;
++        system_info_table["e_cores"] = pcount;
++    }
++    else {
++        system_info_table["p_cores"] = pcount;
++        system_info_table["e_cores"] = system_info_table["physical_cores"] - pcount;
++    }
++
++    parse_processor_info_qnx(system_info_table, _processors, _numa_nodes, _sockets, _cores,
++                             _blocked_cores, _proc_type_table, _cpu_mapping_table);
++    _org_proc_type_table = _proc_type_table;
++    _numaid_mapping_table = {{0, 0}};
++    _socketid_mapping_table = {{0, 0}};
++
++    cpu_debug();
++}
++
++void parse_processor_info_qnx(std::map<std::string, int> system_info_table,
++                              int& _processors,
++                              int& _numa_nodes,
++                              int& _sockets,
++                              int& _cores,
++                              int& _blocked_cores,
++                              std::vector<std::vector<int>>& _proc_type_table,
++                              std::vector<std::vector<int>>& _cpu_mapping_table) {
++
++    _processors = system_info_table["logical_cores"];
++    _numa_nodes = 1;
++    _sockets = 1;
++    _cores = system_info_table["physical_cores"];
++    _blocked_cores = system_info_table["blocked_cores"];
++
++    _proc_type_table.resize(1, std::vector<int>(PROC_TYPE_TABLE_SIZE, 0));
++
++    _proc_type_table[0][ALL_PROC] = _processors;
++    _proc_type_table[0][MAIN_CORE_PROC] = system_info_table["p_cores"];
++    _proc_type_table[0][HYPER_THREADING_PROC] = _processors - _cores;
++    _proc_type_table[0][EFFICIENT_CORE_PROC] = system_info_table["e_cores"];
++    _proc_type_table[0][LP_EFFICIENT_CORE_PROC] = 0;
++    _proc_type_table[0][PROC_NUMA_NODE_ID] = -1;
++    _proc_type_table[0][PROC_SOCKET_ID] = -1;
++
++    _cpu_mapping_table.resize(_processors, std::vector<int>(CPU_MAP_TABLE_SIZE, -1));
++    struct cpuinfo_entry *cpus = SYSPAGE_ENTRY(cpuinfo);
++    struct cacheattr_entry *caches = SYSPAGE_ENTRY(cacheattr);
++    uint32_t runmask = 0;
++    std::map<int, std::vector<int>> l2_cache_map;
++
++    if (ThreadCtl(_NTO_TCTL_RUNMASK_GET_AND_SET, (void *)&runmask) == -1) {
++        OPENVINO_THROW("Cannot find CPUs which allow openvino execution.");
++    }
++
++    if (system_info_table["p_cores"] == 0) {
++        for (int idx = 0; idx < _processors; idx++ ) {
++            _cpu_mapping_table[idx][CPU_MAP_PROCESSOR_ID] = idx;
++            _cpu_mapping_table[idx][CPU_MAP_NUMA_NODE_ID] = 0;
++            _cpu_mapping_table[idx][CPU_MAP_SOCKET_ID] = 0;
++            _cpu_mapping_table[idx][CPU_MAP_CORE_ID] = idx;
++            _cpu_mapping_table[idx][CPU_MAP_CORE_TYPE] = 2;
++
++            uint8_t data_cache = cpus[idx].data_cache;
++            uint32_t l2_cache_idx = caches[data_cache].next;
++            l2_cache_map[l2_cache_idx].push_back(idx);
++            _cpu_mapping_table[idx][CPU_MAP_USED_FLAG] = (runmask & (1 << idx)) ? NOT_USED : CPU_BLOCKED;
++        }
++    }
++    else {
++        int e_core_idx = 0;
++        for (int idx = 0; idx < _processors; idx++ ) {
++            _cpu_mapping_table[idx][CPU_MAP_PROCESSOR_ID] = idx;
++            _cpu_mapping_table[idx][CPU_MAP_NUMA_NODE_ID] = 0;
++            _cpu_mapping_table[idx][CPU_MAP_SOCKET_ID] = 0;
++
++            // assuming sequential layout
++            if (idx < 2 * system_info_table["p_cores"]) {
++                _cpu_mapping_table[idx][CPU_MAP_CORE_ID] = (idx & 1) ? idx - 1 : idx;
++                _cpu_mapping_table[idx][CPU_MAP_CORE_TYPE] = (idx & 1) ? 4 : 1;
++            }
++            else {
++                if (e_core_idx == 0) {
++                  e_core_idx = idx / 2;
++                }
++                _cpu_mapping_table[idx][CPU_MAP_CORE_ID] = e_core_idx;
++                _cpu_mapping_table[idx][CPU_MAP_CORE_TYPE] = 2;
++                e_core_idx++;
++            }
++
++            uint8_t data_cache = cpus[idx].data_cache;
++            uint32_t l2_cache_idx = caches[data_cache].next;
++            l2_cache_map[l2_cache_idx].push_back(idx);
++            _cpu_mapping_table[idx][CPU_MAP_USED_FLAG] = (runmask & (1 << idx)) ? NOT_USED : CPU_BLOCKED;
++        }
++    }
++
++    uint32_t l2_cache_idx = 0;
++    for(auto &l2_cache : l2_cache_map) {
++        for(auto &idx : l2_cache.second) {
++            _cpu_mapping_table[idx][CPU_MAP_GROUP_ID] = l2_cache_idx;
++        }
++        l2_cache_idx++;
++    }
++}
++
++} // namespace ov
+diff --git a/src/inference/src/system_conf.cpp b/src/inference/src/system_conf.cpp
+index c2499e49..4c9ada68 100644
+--- a/src/inference/src/system_conf.cpp
++++ b/src/inference/src/system_conf.cpp
+@@ -17,7 +17,7 @@
+ #    include <sched.h>
+ #endif
+ 
+-#if !defined(BARE_METAL) && !defined(__APPLE__) && !defined(__OpenBSD__) && (defined(__arm__) || defined(__aarch64__))
++#if !defined(BARE_METAL) && !defined(__APPLE__) && !defined(__OpenBSD__) && !defined(__QNX__) && (defined(__arm__) || defined(__aarch64__))
+ #    include <asm/hwcap.h> /* Get HWCAP bits from asm/hwcap.h */
+ #    include <sys/auxv.h>
+ #    define ARM_COMPUTE_CPU_FEATURE_HWCAP_FPHP    (1 << 9)
+@@ -42,6 +42,10 @@
+ #    include <sys/types.h>
+ #endif
+ 
++#ifdef __QNX__
++#    include <sys/neutrino.h>
++#endif
++
+ #if defined(OPENVINO_ARCH_X86) || defined(OPENVINO_ARCH_X86_64)
+ #    define XBYAK_NO_OP_NAMES
+ #    define XBYAK_UNDEF_JNL
+@@ -170,7 +174,7 @@ bool with_cpu_x86_avx512_core_amx() {
+     return false;
+ }
+ bool with_cpu_neon_fp16() {
+-#    if !defined(_WIN64) && !defined(BARE_METAL) && !defined(__APPLE__) && !defined(__OpenBSD__) && \
++#    if !defined(_WIN64) && !defined(BARE_METAL) && !defined(__APPLE__) && !defined(__OpenBSD__) && !defined(__QNX__) && \
+         !defined(__arm__) && defined(__aarch64__)
+     const uint32_t hwcaps = getauxval(AT_HWCAP);
+     return hwcaps & (ARM_COMPUTE_CPU_FEATURE_HWCAP_FPHP | ARM_COMPUTE_CPU_FEATURE_HWCAP_ASIMDHP);
+@@ -188,7 +192,7 @@ bool with_cpu_neon_fp16() {
+ #    endif
+ }
+ bool with_cpu_sve() {
+-#    if !defined(_WIN64) && !defined(BARE_METAL) && !defined(__APPLE__) && !defined(__OpenBSD__) && \
++#    if !defined(_WIN64) && !defined(BARE_METAL) && !defined(__APPLE__) && !defined(__OpenBSD__) && !defined(__QNX__) && \
+         !defined(__arm__) && defined(__aarch64__)
+     const uint32_t hwcaps = getauxval(AT_HWCAP);
+     return hwcaps & ARM_COMPUTE_CPU_FEATURE_HWCAP_SVE;
+@@ -203,7 +207,7 @@ bool with_cpu_sve() {
+ }
+ 
+ bool with_cpu_arm_dotprod() {
+-#    if !defined(_WIN64) && !defined(BARE_METAL) && !defined(__APPLE__) && !defined(__OpenBSD__) && \
++#    if !defined(_WIN64) && !defined(BARE_METAL) && !defined(__APPLE__) && !defined(__OpenBSD__) && !defined(__QNX__) && \
+         !defined(__arm__) && defined(__aarch64__)
+     const uint32_t hwcaps = getauxval(AT_HWCAP);
+     return hwcaps & HWCAP_ASIMDDP;
+@@ -222,7 +226,7 @@ bool with_cpu_arm_dotprod() {
+ }
+ 
+ bool with_cpu_arm_i8mm() {
+-#    if !defined(_WIN64) && !defined(BARE_METAL) && !defined(__APPLE__) && !defined(__OpenBSD__) && \
++#    if !defined(_WIN64) && !defined(BARE_METAL) && !defined(__APPLE__) && !defined(__OpenBSD__) && !defined(__QNX__) && \
+         !defined(__arm__) && defined(__aarch64__)
+     const uint32_t hwcaps2 = getauxval(AT_HWCAP2);
+     return hwcaps2 & ARM_COMPUTE_CPU_FEATURE_HWCAP2_I8MM;
+@@ -442,7 +446,11 @@ std::vector<int> get_available_numa_nodes() {
+ 
+ int get_current_socket_id() {
+     CPU& cpu = cpu_info();
++#if __QNX__
++    int cur_processor_id = SchedGetCpuNum();
++#else
+     int cur_processor_id = sched_getcpu();
++#endif
+ 
+     for (auto& row : cpu._cpu_mapping_table) {
+         if (cur_processor_id == row[CPU_MAP_PROCESSOR_ID]) {
+@@ -455,7 +463,11 @@ int get_current_socket_id() {
+ 
+ int get_current_numa_node_id() {
+     CPU& cpu = cpu_info();
++#if __QNX__
++    int cur_processor_id = SchedGetCpuNum();
++#else
+     int cur_processor_id = sched_getcpu();
++#endif
+ 
+     for (auto& row : cpu._cpu_mapping_table) {
+         if (cur_processor_id == row[CPU_MAP_PROCESSOR_ID]) {
+diff --git a/src/plugins/intel_cpu/src/cpu_streams_calculation.cpp b/src/plugins/intel_cpu/src/cpu_streams_calculation.cpp
+index 410b7fc7..ef374851 100644
+--- a/src/plugins/intel_cpu/src/cpu_streams_calculation.cpp
++++ b/src/plugins/intel_cpu/src/cpu_streams_calculation.cpp
+@@ -23,7 +23,7 @@
+ #include "openvino/runtime/properties.hpp"
+ #include "openvino/runtime/system_conf.hpp"
+ 
+-#if (defined(OPENVINO_ARCH_ARM64) && defined(__linux__))
++#if (defined(OPENVINO_ARCH_ARM64) && (defined(__linux__) || defined(__QNX__)))
+ #    include "cpu/aarch64/cpu_isa_traits.hpp"
+ #else
+ #    if !defined(OPENVINO_ARCH_RISCV64)
+@@ -870,7 +870,7 @@ std::vector<std::vector<int>> get_streams_rank_table(const std::vector<std::vect
+     return rank_table;
+ }
+ 
+-#if defined(OPENVINO_ARCH_ARM64) && defined(__linux__)
++#if defined(OPENVINO_ARCH_ARM64) && (defined(__linux__) || defined(__QNX__))
+ static void configure_arm64_linux_threads(Config& config,
+                                           const std::vector<std::vector<int>>& proc_type_table,
+                                           bool int8_intensive,
+@@ -894,7 +894,7 @@ static void configure_arm64_linux_threads(Config& config,
+ }
+ #endif
+ 
+-#if defined(OPENVINO_ARCH_ARM) && defined(__linux__)
++#if defined(OPENVINO_ARCH_ARM) && (defined(__linux__) || defined(__QNX__))
+ void configure_arm_linux_threads(Config& config,
+                                  const std::vector<std::vector<int>>& proc_type_table,
+                                  const ov::MemBandwidthPressure& tolerance,
+@@ -1072,7 +1072,7 @@ int get_model_prefer_threads(const int num_streams,
+ 
+         config.modelPreferThreads = 0;
+ 
+-#if defined(OPENVINO_ARCH_ARM64) && defined(__linux__)
++#if defined(OPENVINO_ARCH_ARM64) && (defined(__linux__) || defined(__QNX__))
+         configure_arm64_linux_threads(config, proc_type_table, int8_intensive, is_LLM);
+         (void)isaSpecificThreshold;
+ #else
+@@ -1099,7 +1099,7 @@ int get_model_prefer_threads(const int num_streams,
+                                                  memThresholdAssumeLimitedForISA,
+                                                  config.inferencePrecision);
+ 
+-#    if defined(OPENVINO_ARCH_ARM) && defined(__linux__)
++#    if defined(OPENVINO_ARCH_ARM) && (defined(__linux__) || defined(__QNX__))
+         configure_arm_linux_threads(config, proc_type_table, networkToleranceForLowCache, int8_intensive, is_LLM);
+ 
+ #    elif (defined(OPENVINO_ARCH_ARM) || defined(OPENVINO_ARCH_ARM64)) && defined(__APPLE__)
+diff --git a/thirdparty/dependencies.cmake b/thirdparty/dependencies.cmake
+index 95b97fcb..183185fa 100644
+--- a/thirdparty/dependencies.cmake
++++ b/thirdparty/dependencies.cmake
+@@ -166,7 +166,12 @@ endif()
+ #
+ 
+ if(ENABLE_SAMPLES OR ENABLE_TESTS)
+-    add_subdirectory(thirdparty/zlib EXCLUDE_FROM_ALL)
++    if(ENABLE_SYSTEM_ZLIB)
++        find_package(ZLIB REQUIRED)
++        add_library(openvino::zlib ALIAS ZLIB::ZLIB)
++    else()
++        add_subdirectory(thirdparty/zlib EXCLUDE_FROM_ALL)
++    endif()
+ endif()
+ 
+ #
+@@ -310,11 +315,21 @@ endif()
+ #
+ 
+ if(ENABLE_SAMPLES OR ENABLE_TESTS OR ENABLE_INTEL_NPU_INTERNAL)
+-    add_subdirectory(thirdparty/gflags EXCLUDE_FROM_ALL)
+-    ov_developer_package_export_targets(
+-        TARGET gflags
+-        INSTALL_INCLUDE_DIRECTORIES "${CMAKE_BINARY_DIR}/thirdparty/gflags/gflags/include/gflags"
+-        INSTALL_DESTIONATION "developer_package/include/gflags")
++    if(ENABLE_SYSTEM_GFLAGS)
++        find_package(gflags REQUIRED)
++        # create an alias so internal targets can link to 'gflags' smoothly
++        if(TARGET gflags::gflags AND NOT TARGET gflags)
++            add_library(gflags ALIAS gflags::gflags)
++        elseif(TARGET gflags-shared AND NOT TARGET gflags)
++            add_library(gflags ALIAS gflags-shared)
++        endif()
++    else()
++        add_subdirectory(thirdparty/gflags EXCLUDE_FROM_ALL)
++        ov_developer_package_export_targets(
++            TARGET gflags
++            INSTALL_INCLUDE_DIRECTORIES "${CMAKE_BINARY_DIR}/thirdparty/gflags/gflags/include/gflags"
++            INSTALL_DESTIONATION "developer_package/include/gflags")
++    endif()
+ endif()
+ 
+ #

@@ -1,0 +1,26 @@
+Point the data-path macros of the installed config header at the installed sample data.
+
+dart/config.hpp.in defines DART_ROOT_PATH, DART_DATA_PATH and DART_DATA_LOCAL_PATH as the source directory of the build ("@DART_SOURCE_DIR@/data/"). config.hpp is installed, and libdart-utils compiles DART_DATA_LOCAL_PATH into DartResourceRetriever, so the shipped header and library carry the path of the build machine's source tree, which never exists on a target. They now name the installed copy of the same data (<prefix>/share/doc/dart/data/, installed by the top-level CMakeLists.txt), which DART_DATA_GLOBAL_PATH already names. "dart://sample/..." URIs resolve the same way (local, then global, then $DART_DATA_PATH); only the build-tree lookup that the in-tree unit tests and examples use is gone, and this port builds neither. Not QNX-specific: any packaged DART has the same build path inside.
+
+Upstream-Status: Pending
+
+--- a/dart/config.hpp.in
++++ b/dart/config.hpp.in
+@@ -74,10 +74,14 @@
+ #cmakedefine01 DART_ENABLE_SIMD
+ 
+ // Deprecated in DART 6.2 and will be removed in DART 7.
+-#define DART_ROOT_PATH "@DART_SOURCE_DIR@/"
+-#define DART_DATA_PATH "@DART_SOURCE_DIR@/data/"
++// Installed builds name the installed sample data, not the source tree.
++#define DART_ROOT_PATH                                                         \
++  "@CMAKE_INSTALL_PREFIX@/@DART_ADDITIONAL_DOCUMENTATION_INSTALL_PATH@/"
++#define DART_DATA_PATH                                                         \
++  "@CMAKE_INSTALL_PREFIX@/@DART_ADDITIONAL_DOCUMENTATION_INSTALL_PATH@/data/"
+ 
+-#define DART_DATA_LOCAL_PATH "@DART_SOURCE_DIR@/data/"
++#define DART_DATA_LOCAL_PATH                                                   \
++  "@CMAKE_INSTALL_PREFIX@/@DART_ADDITIONAL_DOCUMENTATION_INSTALL_PATH@/data/"
+ #define DART_DATA_GLOBAL_PATH                                                  \
+   "@CMAKE_INSTALL_PREFIX@/@DART_ADDITIONAL_DOCUMENTATION_INSTALL_PATH@/data/"
+ 

@@ -1,4 +1,4 @@
-# lely-core 2.3.5
+# lely-core 3.2.0
 
 > Lely C/C++ libraries for CANopen, CAN, event loop and I/O
 
@@ -6,7 +6,7 @@
 
 | | |
 |---|---|
-| Upstream | https://gitlab.com/lely_industries/lely-core.git (tag `v2.3.5`) |
+| Upstream | https://gitlab.com/lely_industries/lely-core.git (tag `v3.2.0`) |
 | Build system | GNU Autotools |
 | QNX patches | 1 |
 | Build dependencies | none |
@@ -72,7 +72,7 @@ No other component has to be built first.
 ### 2. Get the upstream source
 
 ```bash
-git clone --depth 1 -b v2.3.5 --recurse-submodules --shallow-submodules \
+git clone --depth 1 -b v3.2.0 --recurse-submodules --shallow-submodules \
     https://gitlab.com/lely_industries/lely-core.git src/lely-core
 ```
 
@@ -81,70 +81,69 @@ git clone --depth 1 -b v2.3.5 --recurse-submodules --shallow-submodules \
 1 patch(es), each a separate file in [`patches/`](patches/), applied in order:
 
 ```bash
-patch -p1 -d src/lely-core < ports/lely-core/patches/0001-qnx-libc-shim-collisions.patch
+patch -p1 -d src/lely-core < ports/lely-core/patches/0001-qnx-compat-probes.patch
 ```
 
-**[`0001-qnx-libc-shim-collisions.patch`](patches/0001-qnx-libc-shim-collisions.patch)** — lely-core: do not redefine struct timespec/itimerspec on QNX.
+**[`0001-qnx-compat-probes.patch`](patches/0001-qnx-compat-probes.patch)** — lely-core: take QNX's own time, strings and unistd declarations.
 
-> QNX defines them in <time.h> but gates its POSIX declarations on __EXT_POSIX*
-> rather than _POSIX_C_SOURCE, so lely's probes miss them and its fallback
-> definitions collide with the system ones.
+> lely's C11/POSIX compatibility headers (include/lely/compat, called
+> include/lely/libc in 2.x) decide what the system has from
+> _POSIX_C_SOURCE. QNX defines struct timespec/itimerspec, the CLOCK_* ids,
+> strcasecmp and getopt in its headers but gates its POSIX surface on
+> __EXT_POSIX* and does not set _POSIX_C_SOURCE, so lely's probes miss them:
+> its fallback definitions collide with the system ones (timespec, the clock
+> ids, getopt's globals at link time) or replace libc's names with macros
+> (strcasecmp). And QNX's libc++ system_clock counts microseconds, so the
+> nanosecond duration from from_timespec() needs an explicit cast to make a
+> system_clock time point.
+>
+> The ffs() part of the 2.3.5 patch is gone: 3.2.0 no longer wraps ffs().
 
-Touches: `include/lely/libc/time.h`, `include/lely/libc/strings.h`, `include/lely/libc/unistd.h`, `src/coapp/node.cpp` · Upstream status: QNX-specific
+Touches: `include/lely/compat/time.h`, `include/lely/compat/strings.h`, `include/lely/compat/unistd.h`, `lib/coapp/node.cpp` · Upstream status: QNX-specific
 
 ### 4. Configure, build and install into the staging tree
 
+This component uses its own build steps (`do_build`), run with `S` = the source tree, `B` = the build directory:
+
 ```bash
-# A git checkout has no ./configure yet
-( cd src/lely-core && if [ -f autogen.sh ]; then NOCONFIGURE=1 ./autogen.sh; else autoreconf -fi; fi )
-mkdir -p build/$QNX_ARCH/lely-core && cd build/$QNX_ARCH/lely-core
-CC="qcc -V$QCC_TARGET -D_QNX_SOURCE" CXX="q++ -V${QCC_TARGET}_cxx -D_QNX_SOURCE" \
-CPP="$QNX_HOST/usr/bin/$QNX_TRIPLE-gcc -E" \
-CPPFLAGS="-D_QNX_SOURCE -I$STAGE/usr/local/include -I$QNX_TARGET/usr/include" \
-CFLAGS="$CPPFLAGS" CXXFLAGS="$CPPFLAGS" \
-LDFLAGS="-L$STAGE/usr/local/lib -Wl,-rpath-link,$STAGE/usr/local/lib \
-         -lsocket -lm -leventfd -lepoll -lsignalfd -ltimerfd -lfsnotify" \
-$OLDPWD/src/lely-core/configure --host=$QNX_TRIPLE --prefix=/usr/local \
-    --enable-shared \
-    --disable-static \
-    --disable-cython \
-    --disable-python \
-    --disable-tools \
-    --disable-doc \
-    --disable-tests \
-    --disable-daemon
-make -j$(nproc)
-make DESTDIR=$STAGE install
-cd -
+S=src/lely-core; B=build/$QNX_ARCH/lely-core; mkdir -p $B
+```
+
+```bash
+do_build() {
+  rm -f "$STAGE$PREFIX"/lib/liblely-*.so* "$STAGE$PREFIX"/lib/liblely-*.la
+  make -C "$B" -j"$(nproc)"
+}
 ```
 
 Why the configuration looks like this (from [`recipe.sh`](recipe.sh)):
 
 - CANopen stack. QNX has no SocketCAN, so the generic (non-socketcan) CAN backend is selected; the vehicle interface is bound at integration time. lely bundles a getopt replacement whose header declares optarg/optind/opterr/ optopt as tentative definitions. Since GCC 10 the default is -fno-common, so every translation unit that includes it emits its own definition and the library fails to link with "multiple definition of optarg".
+- The libraries link each other through libtool (.la), but the driver's LDFLAGS put -L$STAGE/usr/local/lib first, and ld searches every -L in command-line order: an older lely-core still in staging won. 3.2.0 built over 2.3.5 came out with liblely-can.so.1 and liblely-ev.so.3 needing liblely-util.so.2, liblely-io2.so.3 needing liblely-ev.so.2 and liblely-coapp.so.3 needing liblely-io2.so.2 and liblely-co.so.2, which no package has ("Could not load library liblely-util.so.2" on the target, 2026-12-12). Remove this component's own libraries from staging before make (install stages the new ones; configure does not need them).
 
 Or all of steps 2–4 at once: `./scripts/qnxbuild -a $QNX_ARCH lely-core`.
 
 ### 5. What it installs
 
-227 files under `/usr/local`: 16 shared-library entries, 201 headers.
+197 files under `/usr/local`: 16 shared-library entries, 172 headers.
 
 ```
 /usr/local/lib/liblely-can.so
 /usr/local/lib/liblely-can.so.1
 /usr/local/lib/liblely-co.so
-/usr/local/lib/liblely-co.so.2
+/usr/local/lib/liblely-co.so.3
 /usr/local/lib/liblely-coapp.so
-/usr/local/lib/liblely-coapp.so.2
+/usr/local/lib/liblely-coapp.so.3
+/usr/local/lib/liblely-compat.so
+/usr/local/lib/liblely-compat.so.3
 /usr/local/lib/liblely-ev.so
-/usr/local/lib/liblely-ev.so.2
+/usr/local/lib/liblely-ev.so.3
 /usr/local/lib/liblely-io2.so
-/usr/local/lib/liblely-io2.so.2
-/usr/local/lib/liblely-libc.so
-/usr/local/lib/liblely-libc.so.2
+/usr/local/lib/liblely-io2.so.3
 /usr/local/lib/liblely-tap.so
-/usr/local/lib/liblely-tap.so.2
+/usr/local/lib/liblely-tap.so.3
 /usr/local/lib/liblely-util.so
-/usr/local/lib/liblely-util.so.2
+/usr/local/lib/liblely-util.so.3
 ```
 
 The complete list is `stage/<arch>/.manifest/lely-core` after a build.
@@ -222,22 +221,26 @@ Results recorded in [`tests/results/`](../../tests/results/) (`scripts/record-re
 | aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | lely-core 2.3.4-r0 | ✅ PASS | 2026-11-21 | [log](../../tests/logs/8.0.6/aarch64le/lely-core-2.3.4-r0.log) |
 | aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | lely-core 2.3.5-r0 | ✅ PASS | 2026-11-24 | [log](../../tests/logs/8.0.6/aarch64le/lely-core-2.3.5-r0.log) |
 | aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | lely-core 2.3.5-r1 | ✅ PASS | 2026-11-27 | [log](../../tests/logs/8.0.6/aarch64le/lely-core-2.3.5-r1.log) |
+| aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | lely-core 3.2.0-r0 | ❌ FAIL | 2026-12-12 | [log](../../tests/logs/8.0.6/aarch64le/lely-core-3.2.0-r0.log) |
+| aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | lely-core 3.2.0-r1 | ✅ PASS | 2026-12-12 | [log](../../tests/logs/8.0.6/aarch64le/lely-core-3.2.0-r1.log) |
 | x86_64 | QEMU x86_64 (mkqnximage image + SDP runtime libraries) | bundle | – | ✅ PASS | 2026-10-30 | – |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image | apk:local-dists | lely-core 2.3.4-r0 | ✅ PASS | 2026-11-01 | [log](../../tests/logs/x86_64/lely-core-2.3.4-r0.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | lely-core 2.3.4-r0 | ✅ PASS | 2026-11-21 | [log](../../tests/logs/8.0.6/x86_64/lely-core-2.3.4-r0.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | lely-core 2.3.5-r0 | ✅ PASS | 2026-11-24 | [log](../../tests/logs/8.0.6/x86_64/lely-core-2.3.5-r0.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | lely-core 2.3.5-r1 | ✅ PASS | 2026-11-27 | [log](../../tests/logs/8.0.6/x86_64/lely-core-2.3.5-r1.log) |
+| x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | lely-core 3.2.0-r0 | ❌ FAIL | 2026-12-12 | [log](../../tests/logs/8.0.6/x86_64/lely-core-3.2.0-r0.log) |
+| x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | lely-core 3.2.0-r1 | ✅ PASS | 2026-12-12 | [log](../../tests/logs/8.0.6/x86_64/lely-core-3.2.0-r1.log) |
 
 The targets are stock QNX SDP 8.0 QEMU images; [docs/qemu-test-vms.md](../../docs/qemu-test-vms.md) shows how to build the same ones and run the same commands yourself.
 
 ## Versions
 
-This recipe builds **2.3.5**. Kept from earlier: `2.3.4` ([recipe and patches](versions/2.3.4/)). Every version stays available: packages in `dists/8.0/<arch>/` (`apk add lely-core=<version>`), sources in `ported/lely-core/<version>/`, results per version in `tests/results/`. Newer upstream releases: `scripts/check-updates lely-core`; port one with `scripts/port-update lely-core`.
+This recipe builds **3.2.0**. Kept from earlier: `2.3.4` ([recipe and patches](versions/2.3.4/)), `2.3.5` ([recipe and patches](versions/2.3.5/)). Every version stays available: packages in `dists/8.0/<arch>/` (`apk add lely-core=<version>`), sources in `ported/lely-core/<version>/`, results per version in `tests/results/`. Newer upstream releases: `scripts/check-updates lely-core`; port one with `scripts/port-update lely-core`.
 
 <details><summary>recipe.sh</summary>
 
 ```bash
-VERSION=2.3.5; GIT=https://gitlab.com/lely_industries/lely-core.git; REF=v2.3.5
+VERSION=3.2.0; GIT=https://gitlab.com/lely_industries/lely-core.git; REF=v3.2.0
 BUILDSYS=autotools
 # CANopen stack. QNX has no SocketCAN, so the generic (non-socketcan) CAN
 # backend is selected; the vehicle interface is bound at integration time.
@@ -249,6 +252,19 @@ CFLAGS_APPEND="-fcommon"
 CONF_ARGS_EXTRA=( --enable-shared --disable-static --disable-cython
                   --disable-python --disable-tools --disable-doc
                   --disable-tests --disable-daemon )
+# The libraries link each other through libtool (.la), but the driver's
+# LDFLAGS put -L$STAGE/usr/local/lib first, and ld searches every -L in
+# command-line order: an older lely-core still in staging won. 3.2.0 built
+# over 2.3.5 came out with liblely-can.so.1 and liblely-ev.so.3 needing
+# liblely-util.so.2, liblely-io2.so.3 needing liblely-ev.so.2 and
+# liblely-coapp.so.3 needing liblely-io2.so.2 and liblely-co.so.2, which no
+# package has ("Could not load library liblely-util.so.2" on the target,
+# 2026-12-12). Remove this component's own libraries from staging before
+# make (install stages the new ones; configure does not need them).
+do_build() {
+  rm -f "$STAGE$PREFIX"/lib/liblely-*.so* "$STAGE$PREFIX"/lib/liblely-*.la
+  make -C "$B" -j"$(nproc)"
+}
 ```
 </details>
 

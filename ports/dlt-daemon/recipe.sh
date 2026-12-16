@@ -1,6 +1,6 @@
 VERSION=3.0.0; GIT=https://github.com/COVESA/dlt-daemon.git; REF=v3.0.0
 # dlt-qnx-system reads its slog2 context map with the libjson port (patch
-# 0002), not with the libjson of QNX: "-ljson" finds the port first, and
+# 0002, linked from its static archive), not with the libjson of QNX: "-ljson" finds the port first, and
 # the ports use ported libraries rather than those of QNX where they can.
 DEPS="zlib libjson"
 CMAKE_ARGS_EXTRA=( -DBUILD_SHARED_LIBS=ON -DWITH_DLT_QNX_SYSTEM=ON

@@ -176,7 +176,7 @@ PASS piper-voice-en-us-joe
 2. **Staging audits** (`scripts/check-all`) over what it installs: every undefined symbol resolvable, no library taken from the SDP where this tree builds one, development links present, no duplicate files, no host binaries or build paths, no private copies of libc, every DT_NEEDED a plain soname.
 3. **On the target**: [`test_piper`](../../tests/src/) -- a program linked against piper-voice-en-us-joe the way an application would be -- run on QNX 8.0, each check printing `ok`/`FAIL`:
 
-   - piper_version() is 1.8.0
+   - piper_version() is 1.9.0
    - voice en_US-joe-medium installed (piper-voice-en-us-joe)
    - piper_exe installed
    - a missing model is refused
@@ -199,7 +199,7 @@ PASS piper-voice-en-us-joe
    - RIFF / WAVE / fmt / data chunks
    - IEEE float, mono, 32 bit
    - 22050 Hz, 88200 bytes per second, 4 bytes per frame
-   - stream header: length fields \"unknown\"
+   - length fields: the data's real length (and + 36 in RIFF)
    - the data is whole frames
    - ... and 2 more
 
@@ -213,12 +213,16 @@ Results recorded in [`tests/results/`](../../tests/results/) (`scripts/record-re
 | aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | piper-voice-en-us-joe 1.0.0-r0 | ✅ PASS | 2026-11-25 | [log](../../tests/logs/8.0.6/aarch64le/piper-voice-en-us-joe-1.0.0-r0.log) |
 | aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | piper 1.8.0-r1 | ✅ PASS | 2026-11-27 | [log](../../tests/logs/8.0.6/aarch64le/piper-1.8.0-r1.log) |
 | aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | piper-voice-en-us-joe 1.0.0-r1 | ✅ PASS | 2026-11-27 | [log](../../tests/logs/8.0.6/aarch64le/piper-voice-en-us-joe-1.0.0-r1.log) |
+| aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | piper 1.8.0-r2 | ✅ PASS | 2026-12-11 | [log](../../tests/logs/8.0.6/aarch64le/piper-1.8.0-r2.log) |
+| aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | piper 1.9.0-r0 | ✅ PASS | 2026-12-12 | [log](../../tests/logs/8.0.6/aarch64le/piper-1.9.0-r0.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image | apk:local-dists | piper 1.8.0-r1 | ✅ PASS | 2026-11-13 | [log](../../tests/logs/x86_64/piper-1.8.0-r1.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image | apk:local-dists | piper-voice-en-us-joe 1.0.0-r0 | ✅ PASS | 2026-11-13 | [log](../../tests/logs/x86_64/piper-voice-en-us-joe-1.0.0-r0.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | piper 1.8.0-r0 | ✅ PASS | 2026-11-24 | [log](../../tests/logs/8.0.6/x86_64/piper-1.8.0-r0.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | piper-voice-en-us-joe 1.0.0-r0 | ✅ PASS | 2026-11-24 | [log](../../tests/logs/8.0.6/x86_64/piper-voice-en-us-joe-1.0.0-r0.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | piper 1.8.0-r1 | ✅ PASS | 2026-11-27 | [log](../../tests/logs/8.0.6/x86_64/piper-1.8.0-r1.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | piper-voice-en-us-joe 1.0.0-r1 | ✅ PASS | 2026-11-27 | [log](../../tests/logs/8.0.6/x86_64/piper-voice-en-us-joe-1.0.0-r1.log) |
+| x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | piper 1.8.0-r2 | ✅ PASS | 2026-12-11 | [log](../../tests/logs/8.0.6/x86_64/piper-1.8.0-r2.log) |
+| x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | piper 1.9.0-r0 | ✅ PASS | 2026-12-12 | [log](../../tests/logs/8.0.6/x86_64/piper-1.9.0-r0.log) |
 
 The targets are stock QNX SDP 8.0 QEMU images; [docs/qemu-test-vms.md](../../docs/qemu-test-vms.md) shows how to build the same ones and run the same commands yourself.
 

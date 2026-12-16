@@ -1,0 +1,21 @@
+Do not link libstdc++fs on QNX (libc++ has std::filesystem built in).
+
+gz-sim links libstdc++fs on every Unix but macOS, the separate library
+older GNU libstdc++ releases kept std::filesystem in. QNX's C++ library is
+LLVM libc++, which has std::filesystem in libc++ itself and has no
+libstdc++fs, so -lstdc++fs cannot be resolved there. Skip it on QNX, as
+the qnx-ports fork of gz-sim does.
+
+Upstream-Status: QNX-specific
+
+--- a/src/CMakeLists.txt
++++ b/src/CMakeLists.txt
+@@ -212,7 +212,7 @@
+   target_compile_definitions(${PROJECT_LIBRARY_TARGET_NAME} PUBLIC -DHAVE_PYBIND11)
+ endif()
+ 
+-if (UNIX AND NOT APPLE)
++if (UNIX AND NOT APPLE AND NOT CMAKE_SYSTEM_NAME STREQUAL "QNX")
+   target_link_libraries(${PROJECT_LIBRARY_TARGET_NAME}
+     PRIVATE stdc++fs)
+ endif()

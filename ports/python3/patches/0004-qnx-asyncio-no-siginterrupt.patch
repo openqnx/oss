@@ -1,0 +1,31 @@
+QNX: asyncio add_signal_handler() works without signal.siginterrupt().
+
+QNX 8.0's libc has no siginterrupt() (its <signal.h> lists it under "Not
+currently supported", and SA_RESTART is commented out), so CPython builds
+the signal module without signal.siginterrupt. The Unix event loop's
+add_signal_handler() calls it unconditionally and only catches OSError: on
+QNX every add_signal_handler() raised AttributeError and left the handler
+half installed. prompt_toolkit's Application.run() (SIGWINCH) failed with
+"module 'signal' has no attribute 'siginterrupt'", and so would any asyncio
+server that handles SIGINT or SIGTERM through the loop. The call only asks
+for restarted system calls, which QNX never does, so it is skipped when the
+function does not exist.
+
+Upstream-Status: Pending
+
+--- a/Lib/asyncio/unix_events.py
++++ b/Lib/asyncio/unix_events.py
+@@ -117,8 +117,11 @@
+             # read signal numbers from this file descriptor to handle signals.
+             signal.signal(sig, _sighandler_noop)
+ 
+-            # Set SA_RESTART to limit EINTR occurrences.
+-            signal.siginterrupt(sig, False)
++            # Set SA_RESTART to limit EINTR occurrences.  QNX has no
++            # siginterrupt() (nor SA_RESTART), so the signal module has no
++            # siginterrupt there; system calls are never restarted anyway.
++            if hasattr(signal, 'siginterrupt'):
++                signal.siginterrupt(sig, False)
+         except OSError as exc:
+             del self._signal_handlers[sig]
+             if not self._signal_handlers:

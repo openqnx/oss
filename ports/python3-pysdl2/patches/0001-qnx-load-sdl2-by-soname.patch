@@ -1,0 +1,35 @@
+Find the SDL2 libraries through the runtime loader on QNX.
+
+PySDL2 locates libSDL2 (and SDL2_image, _mixer, _ttf, _gfx) with
+ctypes.util.find_library(), which asks ldconfig, gcc or ld. A QNX target
+has none of them, so "import sdl2" stopped with "could not find any
+library for SDL2 (PYSDL2_DLL_PATH: unset)" although the library is
+installed. QNX's runtime loader finds a library by its file name on its
+search path: when find_library() returned nothing, the names
+lib<name>.so.0 and lib<name>.so are tried for each name PySDL2 knows the
+library by (libSDL2-2.0.so.0 is SDL2's soname), and those that load are
+used. PYSDL2_DLL_PATH still takes precedence.
+
+Upstream-Status: QNX-specific
+
+--- a/sdl2/dll.py
++++ b/sdl2/dll.py
+@@ -207,6 +207,18 @@
+                 dllfile = "./" + dllfile
+             results.append(dllfile)
+ 
++    # QNX: find_library() asks ldconfig, gcc or ld, none of which a QNX target
++    # has. The runtime loader finds a library by its file name on its own
++    # search path, so offer the names that it can load.
++    if platform.startswith("qnx") and not results:
++        for libname in libnames:
++            for soname in ("lib{0}.so.0".format(libname), "lib{0}.so".format(libname)):
++                try:
++                    CDLL(soname)
++                except OSError:
++                    continue
++                results.append(soname)
++
+     # On ARM64 Macs, search the non-standard brew library path as a fallback
+     arm_brewpath = "/opt/Homebrew/lib"
+     is_apple_silicon = platform == "darwin" and cpu_arch() == "arm64"

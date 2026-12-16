@@ -1,5 +1,5 @@
-VERSION=3.8.2
-TARBALL=https://github.com/libffi/libffi/releases/download/v3.8.2/libffi-3.8.2.tar.gz
-SHA256=a699fda2b090c4b46cb79cf60c4dacfce480eb05742c0de66acf3af174a47f92
+VERSION=3.8.3
+TARBALL=https://github.com/libffi/libffi/releases/download/v3.8.3/libffi-3.8.3.tar.gz
+SHA256=ec4eced49619165c5a18a66b00a0a501250e74eb1b0e7b6547c8beabf95a98e2
 BUILDSYS=autotools
 CONF_ARGS_EXTRA=( --enable-shared --disable-static --disable-docs --disable-multi-os-directory )

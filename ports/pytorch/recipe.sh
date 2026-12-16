@@ -1,25 +1,25 @@
-VERSION=2.3.1; GIT=https://github.com/pytorch/pytorch.git; REF=v2.3.1
-# Fetched like any git component, except the Eigen submodule: gitlab.com kept
-# refusing git clones ("GitLab is currently unable to handle this request"),
-# so Eigen is the archive of the commit the submodule pins, checksum-verified.
-PT_EIGEN_COMMIT=3147391d946bb4b6c68edd901f2add6ac1f31f8c
-PT_EIGEN_SHA256=0c8c490764f9c2a793133491adca0cd073b73e0bde965c68cbe58d91b5ed4261
+VERSION=2.15.0; GIT=https://github.com/pytorch/pytorch.git; REF=v2.15.0
+# Fetched like any git component, with its submodules. Eigen is no longer one
+# of them (2.15 names a release in third_party/eigen_pin.txt and takes it only
+# on request): it is used by USE_EIGEN_SPARSE and by the mobile Eigen BLAS
+# alone, both off in this build, so it is not fetched.
 do_fetch() {
   git clone -q --depth 1 --branch "$REF" "$GIT" "$SRCROOT" || return 1
-  [ "$(git -C "$SRCROOT" ls-tree HEAD third_party/eigen | awk '{print $3}')" = "$PT_EIGEN_COMMIT" ] || \
-    { echo "third_party/eigen is not at $PT_EIGEN_COMMIT"; return 1; }
-  git -C "$SRCROOT" -c submodule.third_party/eigen.update=none submodule update -q --init --recursive --depth 1 || return 1
-  local t="$WS/dist/eigen-$PT_EIGEN_COMMIT.tar.gz"
-  [ -f "$t" ] || curl -fsSL -o "$t" "https://gitlab.com/libeigen/eigen/-/archive/$PT_EIGEN_COMMIT/eigen-$PT_EIGEN_COMMIT.tar.gz" || return 1
-  echo "$PT_EIGEN_SHA256  $t" | sha256sum -c --status || { echo "checksum mismatch: $t"; rm -f "$t"; return 1; }
-  mkdir -p "$SRCROOT/third_party/eigen" && tar xzf "$t" -C "$SRCROOT/third_party/eigen" --strip-components=1
+  git -C "$SRCROOT" submodule update -q --init --recursive --depth 1
 }
-# PyTorch 2.3.1 as a C++ library (libtorch), the release qnx-ports ports to
-# QNX 8.0. No Python bindings, no CUDA/ROCm, CPU kernels only.
+# PyTorch as a C++ library (libtorch). No Python bindings, no CUDA/ROCm, CPU
+# kernels only. qnx-ports ports 2.3.1 to QNX 8.0 (kept in versions/2.3.1); its
+# QNX changes are carried to this release here.
 #
-# patches/: PyTorch's own QNX changes (qnx-ports/pytorch qnx_v2.3.1).
+# patches/: PyTorch's own QNX changes (qnx-ports/pytorch qnx_v2.3.1), and the
+# one for third_party/kineto, which is part of the PyTorch tree since it
+# stopped being a submodule.
 # deps/<submodule>/*.patch: QNX changes to the third_party submodules, applied
 # inside each submodule (qnx-ports/build-files ports/pytorch/patches).
+#
+# Needs on the build host: CMake 3.27 or later, Python 3.11 or later with
+# pyyaml and typing_extensions (the code generators). PyTorch 2.15 is C++20 and
+# asks for GCC 11.3 or later; the SDP's compiler is GCC 12.2.
 #
 # Two generators must run on the build host: SLEEF's helper programs, built
 # natively from PyTorch's own third_party copy, and protoc, the protobuf
@@ -31,6 +31,9 @@ do_patch() {
   local d p
   for d in "$RECIPE_DIR/pytorch/deps"/*/; do
     d=$(basename "$d")
+    # Only for submodules: inside a directory of the PyTorch tree itself,
+    # "git apply" skips every file of the patch and still reports success.
+    [ -e "$SRCROOT/third_party/$d/.git" ] || { echo "third_party/$d is not a submodule: its patch belongs in patches/"; return 1; }
     for p in "$RECIPE_DIR/pytorch/deps/$d"/*.patch; do
       echo "-- patch third_party/$d: $(basename "$p")"
       git -C "$SRCROOT/third_party/$d" apply --whitespace=nowarn "$p" || return 1
@@ -46,7 +49,7 @@ do_configure() {
   local H="$BUILD_DIR/host/pytorch-$VERSION"
   if [ ! -x "$H/sleef/bin/mkrename" ]; then
     env -u CC -u CXX cmake -S "$S/third_party/sleef" -B "$H/sleef" -G Ninja -DCMAKE_BUILD_TYPE=Release \
-      -DBUILD_TESTS=OFF -DBUILD_DFT=OFF -DBUILD_QUAD=OFF -DBUILD_GNUABI_LIBS=OFF && ninja -C "$H/sleef" || return 1
+      -DSLEEF_BUILD_TESTS=OFF -DSLEEF_BUILD_DFT=OFF -DSLEEF_BUILD_QUAD=OFF -DSLEEF_BUILD_GNUABI_LIBS=OFF && ninja -C "$H/sleef" || return 1
   fi
   [ -x "$BUILD_DIR/host/protobuf/protoc" ] || { echo "no host protoc: build the protobuf component first"; return 1; }
   rm -rf "$B/xnnpack-include" && cp -a "$S/third_party/XNNPACK/include" "$B/xnnpack-include" || return 1
@@ -54,16 +57,29 @@ do_configure() {
   cmake -S "$S" -B "$B" -G Ninja -DCMAKE_TOOLCHAIN_FILE="$TOOLCHAIN_DIR/qnx-$QNX_ARCH.cmake" \
     -DCMAKE_BUILD_TYPE=Release -DCMAKE_INSTALL_PREFIX="$PT_PREFIX" -DCMAKE_POLICY_VERSION_MINIMUM=3.5 \
     -DCMAKE_POSITION_INDEPENDENT_CODE=ON -DBUILD_SHARED_LIBS=ON \
-    -DBUILD_PYTHON=OFF -DBUILD_CAFFE2=OFF -DBUILD_TEST=OFF -DBUILD_BINARY=OFF -DBUILD_LITE_INTERPRETER=OFF \
-    -DUSE_ROCM=OFF -DUSE_CUDA=OFF -DUSE_ITT=OFF -DUSE_GFLAGS=OFF -DUSE_GLOG=OFF -DUSE_OPENCV=OFF \
-    -DUSE_LMDB=OFF -DUSE_LEVELDB=OFF -DUSE_MPI=OFF -DUSE_OPENMP=OFF -DUSE_MKLDNN=OFF -DUSE_NNPACK=OFF \
+    -DBUILD_PYTHON=OFF -DBUILD_TEST=OFF -DBUILD_BINARY=OFF -DBUILD_LITE_INTERPRETER=OFF \
+    -DUSE_ROCM=OFF -DUSE_CUDA=OFF -DUSE_ITT=OFF -DUSE_GFLAGS=OFF -DUSE_GLOG=OFF \
+    -DUSE_MPI=OFF -DUSE_OPENMP=OFF -DUSE_MKLDNN=OFF -DUSE_NNPACK=OFF \
     -DUSE_NUMPY=OFF -DUSE_BLAS=OFF -DUSE_DISTRIBUTED=OFF -DUSE_KINETO=OFF -DUSE_FBGEMM=OFF \
+    -DUSE_XNNPACK=ON -DUSE_EIGEN_SPARSE=OFF \
+    -DCMAKE_LINK_LIBRARY_USING_WHOLE_ARCHIVE="LINKER:--whole-archive;<LINK_ITEM>;LINKER:--no-whole-archive" \
+    -DCMAKE_LINK_LIBRARY_USING_WHOLE_ARCHIVE_SUPPORTED=TRUE \
     -DNATIVE_BUILD_DIR="$H/sleef" \
     -DBUILD_CUSTOM_PROTOBUF=OFF -DCAFFE2_CUSTOM_PROTOC_EXECUTABLE="$BUILD_DIR/host/protobuf/protoc" \
     -DProtobuf_PROTOC_EXECUTABLE="$BUILD_DIR/host/protobuf/protoc" \
-    -DPYTHON_EXECUTABLE=/usr/bin/python3 -DPython_EXECUTABLE=/usr/bin/python3 $(_pt_tryrun) \
+    -DPython_EXECUTABLE=/usr/bin/python3 $(_pt_noavx) \
     -DCMAKE_DISABLE_FIND_PACKAGE_Backtrace=ON
 }
+# Options no longer passed, PyTorch 2.15 has none of them: BUILD_CAFFE2,
+# USE_OPENCV, USE_LMDB, USE_LEVELDB, PYTHON_EXECUTABLE.
+# USE_XNNPACK: on by default up to 2.3.1 and part of this package since; 2.15
+# turned the default off, so it is asked for.
+# CMAKE_LINK_LIBRARY_USING_WHOLE_ARCHIVE: 2.15 links static libraries whole
+# with $<LINK_LIBRARY:WHOLE_ARCHIVE,...> (cpuinfo into c10, and
+# caffe2_interface_library). CMake defines that link feature per platform and
+# its QNX platform file does not, which stops the generate step ("Feature
+# 'WHOLE_ARCHIVE' ... is not supported"); given here in the GNU ld form CMake
+# uses on Linux.
 # Protobuf: the protobuf component (29.3) with its build-host protoc, not the
 # bundled third_party/protobuf -- generating the ONNX sources with one protoc
 # and compiling them against the other's headers failed ("generated by a
@@ -79,13 +95,17 @@ do_configure() {
 # Backtrace: CMake's FindBacktrace takes QNX's unrelated <backtrace.h> (bt_*
 # API) for glibc's and c10 then had no include directory for it; without it
 # c10 builds with SUPPORTS_BACKTRACE=0.
-# CPU-feature checks (cmake/Modules/FindAVX.cmake) are try_run()s, which a cross
-# build cannot run; give their answer instead: no AVX/AVX2/AVX-512 assumed at
-# build time, so the generic code paths are compiled in.
-_pt_tryrun() {
+# CPU-feature checks (cmake/Modules/FindAVX.cmake): up to 2.3.1 they were
+# try_run()s, which a cross build cannot run, and were answered "no" here. In
+# 2.15 they only compile, which a cross compiler does whatever CPU the target
+# has, and that would add the AVX2/AVX-512 kernels. Their results are given
+# instead, as before: no AVX/AVX2/AVX-512 assumed at build time, so the
+# generic code paths are compiled in. (The kernels are chosen at run time by
+# cpuinfo, and its QNX layer reports AVX2 as present on every x86_64.)
+_pt_noavx() {
   local l v n
   for l in C CXX; do for v in AVX AVX2 AVX512; do for n in 1 2 3; do
-    printf -- '-D%s_HAS_%s_%s_EXITCODE=1 -D%s_HAS_%s_%s_EXITCODE__TRYRUN_OUTPUT= ' $l $v $n $l $v $n
+    printf -- '-D%s_HAS_%s_%s=OFF ' $l $v $n
   done; done; done
 }
 do_build() { cmake --build "$B" -j"$(nproc)"; }

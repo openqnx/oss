@@ -1,0 +1,116 @@
+Generate the sdb databases with a build-machine sdb in cross builds.
+
+The databases radare2 installs (syscall tables, C types, opcode and
+format descriptions, Windows DLL ordinals) are generated while building
+by running sdb: custom_target commands name sdb_exe, the sdb executable
+of the sdb subproject. In a cross build that executable is built for the
+host machine (QNX), so Meson cannot run it ("an exe_wrapper is needed").
+The sdb subproject's own "sdb_native" executable does not help: it is
+not declared native and links the cross-built library. Upstream's
+Makefile build makes a separate build-machine sdb for this (shlr/Makefile,
+sdb-host). Do the same here: in a cross build the generators take an sdb
+for the build machine from the native file or PATH (sdb_tool); sdb_exe
+itself is still what is installed as bin/r2sdb. Native builds and the
+UEFI build (which generates no databases) are unchanged.
+
+Upstream-Status: Pending
+---
+--- a/libr/anal/d/meson.build
++++ b/libr/anal/d/meson.build
+@@ -125,7 +125,7 @@
+   r_anal_d_target = custom_target('fcnsign-sdb',
+     input: [],
+     output: fcnsign_sdb_files,
+-    command: [sdb_exe, '-r', meson.current_source_dir()],
++    command: [sdb_tool, '-r', meson.current_source_dir()],
+     env: sdb_env,
+     depends: host_machine.system() == 'uefi' ? [windows_type_file] : [sdb_exe, windows_type_file],
+     build_by_default: true,
+--- a/libr/asm/d/meson.build
++++ b/libr/asm/d/meson.build
+@@ -62,7 +62,7 @@
+   r_asm_d_sources = custom_target('opcodes-sdb',
+     input: [],
+     output: opcodes_sdb_files,
+-    command: [sdb_exe, '-r', meson.current_source_dir()],
++    command: [sdb_tool, '-r', meson.current_source_dir()],
+     env: sdb_env,
+     depends: sdb_exe,
+     build_by_default: true,
+--- a/libr/bin/d/dll/meson.build
++++ b/libr/bin/d/dll/meson.build
+@@ -168,7 +168,7 @@
+   r_bin_d_dll_sources = custom_target('dll-sdb',
+     input: [],
+     output: dll_sdb_files,
+-    command: [sdb_exe, '-r', meson.current_source_dir()],
++    command: [sdb_tool, '-r', meson.current_source_dir()],
+     env: sdb_env,
+     depends: sdb_exe,
+     build_by_default: true,
+--- a/libr/bin/d/meson.build
++++ b/libr/bin/d/meson.build
+@@ -25,7 +25,7 @@
+   r_bin_d_format_sources = custom_target('format-sdb',
+     input: [],
+     output: format_sdb_files,
+-    command: [sdb_exe, '-r', meson.current_source_dir()],
++    command: [sdb_tool, '-r', meson.current_source_dir()],
+     env: format_sdb_env,
+     depends: sdb_exe,
+     build_by_default: true,
+--- a/libr/fs/d/meson.build
++++ b/libr/fs/d/meson.build
+@@ -19,7 +19,7 @@
+   r_fs_d_sources = custom_target('fs-sdb',
+     input: [],
+     output: fs_sdb_files,
+-    command: [sdb_exe, '-r', meson.current_source_dir()],
++    command: [sdb_tool, '-r', meson.current_source_dir()],
+     env: sdb_env,
+     depends: sdb_exe,
+     build_by_default: true,
+--- a/libr/syscall/d/meson.build
++++ b/libr/syscall/d/meson.build
+@@ -42,7 +42,7 @@
+   r_syscall_d_sources = custom_target('syscall-sdb',
+     input: [],
+     output: syscall_sdb_files,
+-    command: [sdb_exe, '-r', '-r', meson.current_source_dir()],
++    command: [sdb_tool, '-r', '-r', meson.current_source_dir()],
+     env: sdb_env,
+     depends: sdb_exe,
+     build_by_default: true,
+--- a/meson.build
++++ b/meson.build
+@@ -582,6 +582,15 @@
+ 
+ sdb_exe = libsdb_sp.get_variable('sdb_exe')
+ 
++# The sdb databases (syscalls, types, opcodes, ...) are generated while
++# building, by running sdb. In a cross build sdb_exe is a program for the
++# host machine, which cannot run here: take an sdb for the build machine
++# from the native file or PATH instead (sdb_exe is still installed as r2sdb).
++sdb_tool = sdb_exe
++if meson.is_cross_build() and host_machine.system() != 'uefi'
++  sdb_tool = find_program('sdb', native: true)
++endif
++
+ if host_machine.system() == 'windows'
+ copyinout = [
+ 	'powershell', '-Command',
+@@ -618,11 +627,11 @@
+     install_dir : get_option('libdir'))
+ endif
+ 
+-sdb_gen_cmd_cgen = [ sdb_exe, '-t', '-C', '-o', '@OUTPUT@', '@INPUT@' ]
+-sdb_gen_cmd = [ sdb_exe, '@OUTPUT@', '==', '@INPUT@' ]
++sdb_gen_cmd_cgen = [ sdb_tool, '-t', '-C', '-o', '@OUTPUT@', '@INPUT@' ]
++sdb_gen_cmd = [ sdb_tool, '@OUTPUT@', '==', '@INPUT@' ]
+ 
+ py_cmd = '__import__("os").readlink(r"@0@"))'.format(repo)
+-syscall_sdb_gen_cmd = [ py3_exe, gen_py, sdb_exe, '@INPUT@', '@OUTPUT@', ]
++syscall_sdb_gen_cmd = [ py3_exe, gen_py, sdb_tool, '@INPUT@', '@OUTPUT@', ]
+ 
+ # handle spp dependency
+ spp_files = [

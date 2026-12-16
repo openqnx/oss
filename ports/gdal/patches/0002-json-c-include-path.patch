@@ -1,0 +1,133 @@
+gdal: include json-c as <json-c/json.h>.
+
+With the external json-c, eleven files include <json.h> or "json.h", which the build
+finds through json-c's include/json-c directory. In a prefix that also
+holds another library's include/json.h (the libjson component), GCC takes
+that one: GEOS and other dependencies put include/ itself among the
+SYSTEM directories ahead of include/json-c, and an -I for a directory that
+is already an -isystem is ignored. "json-c/json.h" is unambiguous.
+(GDAL's internal libjson copy, not used here, keeps <json.h>.)
+
+Upstream-Status: QNX-specific (prefix layout)
+
+--- a/ogr/ogrgeojsonwriter.cpp
++++ b/ogr/ogrgeojsonwriter.cpp
+@@ -21,7 +21,7 @@
+ #include "ogrlibjsonutils.h"
+ #include "ogr_feature.h"
+ #include "ogr_p.h"
+-#include <json.h>  // JSON-C
++#include <json-c/json.h>  // JSON-C
+ 
+ #if (!defined(JSON_C_VERSION_NUM)) || (JSON_C_VERSION_NUM < JSON_C_VER_013)
+ #include <json_object_private.h>
+--- a/ogr/ogrsf_frmts/geojson/ogrgeojsonlayer.cpp
++++ b/ogr/ogrsf_frmts/geojson/ogrgeojsonlayer.cpp
+@@ -22,7 +22,7 @@
+ #endif
+ #endif  // !DEBUG_VERBOSE
+ 
+-#include <json.h>
++#include <json-c/json.h>
+ 
+ #if !DEBUG_JSON
+ #ifdef __clang
+--- a/ogr/ogrsf_frmts/geojson/ogrgeojsonutils.cpp
++++ b/ogr/ogrsf_frmts/geojson/ogrgeojsonutils.cpp
+@@ -17,7 +17,7 @@
+ #include "cpl_conv.h"
+ #include "cpl_json_streaming_parser.h"
+ #include "ogr_geometry.h"
+-#include <json.h>  // JSON-C
++#include <json-c/json.h>  // JSON-C
+ 
+ #include <algorithm>
+ #include <memory>
+--- a/ogr/ogrsf_frmts/geojson/ogrjsoncollectionstreamingparser.cpp
++++ b/ogr/ogrsf_frmts/geojson/ogrjsoncollectionstreamingparser.cpp
+@@ -19,7 +19,7 @@
+ 
+ #define JSON_C_VER_013 (13 << 8)
+ 
+-#include <json.h>  // JSON-C
++#include <json-c/json.h>  // JSON-C
+ 
+ #if (!defined(JSON_C_VERSION_NUM)) || (JSON_C_VERSION_NUM < JSON_C_VER_013)
+ #include <json_object_private.h>  // just for sizeof(struct json_object)
+--- a/ogr/ogrsf_frmts/geojson/ogrjsoncollectionstreamingparser.h
++++ b/ogr/ogrsf_frmts/geojson/ogrjsoncollectionstreamingparser.h
+@@ -15,7 +15,7 @@
+ 
+ #include "cpl_json_streaming_parser.h"
+ 
+-#include <json.h>  // JSON-C
++#include <json-c/json.h>  // JSON-C
+ 
+ /************************************************************************/
+ /*                   OGRJSONCollectionStreamingParser                   */
+--- a/ogr/ogrsf_frmts/geojson/ogrtopojsonreader.cpp
++++ b/ogr/ogrsf_frmts/geojson/ogrtopojsonreader.cpp
+@@ -15,7 +15,7 @@
+ #include "ogrlibjsonutils.h"
+ #include "ogr_geojson.h"
+ #include "ogrgeojsongeometry.h"
+-#include <json.h>  // JSON-C
++#include <json-c/json.h>  // JSON-C
+ #include "ogr_api.h"
+ 
+ /************************************************************************/
+--- a/ogr/ogrsf_frmts/jsonfg/ogrjsonfgreader.cpp
++++ b/ogr/ogrsf_frmts/jsonfg/ogrjsonfgreader.cpp
+@@ -20,7 +20,7 @@
+ 
+ #include "cpl_vsi_virtual.h"
+ 
+-#include <json.h>  // JSON-C
++#include <json-c/json.h>  // JSON-C
+ 
+ /************************************************************************/
+ /*                 OGRJSONFGReader::~OGRJSONFGReader()                  */
+--- a/port/cpl_json_header.h
++++ b/port/cpl_json_header.h
+@@ -24,7 +24,7 @@
+ #pragma warning(disable : 4005)
+ #endif
+ 
+-#include <json.h>
++#include <json-c/json.h>
+ 
+ #ifdef _MSC_VER
+ #pragma warning(pop)
+--- a/gcore/gdal_rat.cpp
++++ b/gcore/gdal_rat.cpp
+@@ -34,7 +34,7 @@
+ #pragma clang diagnostic ignored "-Wdocumentation"
+ #pragma clang diagnostic ignored "-Wold-style-cast"
+ #endif
+-#include "json.h"
++#include <json-c/json.h>
+ #ifdef __clang__
+ #pragma clang diagnostic pop
+ #endif
+--- a/ogr/ogrsf_frmts/geojson/ogresrijsonreader.cpp
++++ b/ogr/ogrsf_frmts/geojson/ogresrijsonreader.cpp
+@@ -22,7 +22,7 @@
+ #include "cpl_conv.h"
+ #include "cpl_error.h"
+ #include "cpl_time.h"
+-#include "json.h"
++#include <json-c/json.h>
+ // #include "json_object.h"
+ // #include "json_tokener.h"
+ #include "ogr_api.h"
+--- a/ogr/ogrsf_frmts/geojson/ogrgeojsondatasource.cpp
++++ b/ogr/ogrsf_frmts/geojson/ogrgeojsondatasource.cpp
+@@ -27,7 +27,7 @@
+ #include "cpl_string.h"
+ #include "cpl_vsi.h"
+ #include "cpl_vsi_error.h"
+-#include "json.h"
++#include <json-c/json.h>
+ // #include "json_object.h"
+ #include "gdal_utils.h"
+ #include "gdal.h"

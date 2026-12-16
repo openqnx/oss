@@ -1,0 +1,52 @@
+Build for QNX: a host system branch, port header and PGXS makefile
+
+PostgreSQL's meson build stops with "unknown host system: qnx". QNX gets a
+branch of its own: unnamed POSIX semaphores (sem_init with pshared in the
+shared memory, which works between processes on QNX; System V semaphores
+do not exist there), and _QNX_SOURCE for the QNX extensions to POSIX that
+the code uses (flock, BSD socket options). src/include/port/qnx.h becomes
+pg_config_os.h: fdatasync for the WAL by default, as on Linux and FreeBSD,
+rather than open_datasync. src/makefiles/Makefile.qnx is the Makefile.port
+of PGXS for building extensions: Makefile.linux with a plain DT_RPATH, the
+form PostgreSQL's own binaries get on QNX.
+
+Upstream-Status: QNX-specific
+
+--- a/meson.build
++++ b/meson.build
+@@ -321,6 +321,13 @@
+ 
+ elif host_system == 'openbsd'
+   # you're ok
++
++elif host_system == 'qnx'
++  # QNX has no System V semaphores; unnamed POSIX semaphores in shared memory
++  # (sem_init with pshared) work between processes.
++  sema_kind = 'unnamed_posix'
++  # The QNX extensions to POSIX (flock, the BSD socket options, ...).
++  cppflags += '-D_QNX_SOURCE'
+ 
+ elif host_system == 'sunos'
+   portname = 'solaris'
+--- /dev/null
++++ b/src/include/port/qnx.h
+@@ -0,0 +1,8 @@
++/* src/include/port/qnx.h */
++
++/*
++ * As on Linux and FreeBSD, use fdatasync() for the WAL by default rather
++ * than open_datasync (O_DSYNC), which QNX accepts but which writes every
++ * block synchronously.
++ */
++#define PLATFORM_DEFAULT_WAL_SYNC_METHOD	WAL_SYNC_METHOD_FDATASYNC
+--- /dev/null
++++ b/src/makefiles/Makefile.qnx
+@@ -0,0 +1,8 @@
++# As Makefile.linux, but a plain DT_RPATH (no --enable-new-dtags), the form
++# the meson build of PostgreSQL itself produces on QNX.
++rpath = -Wl,-rpath,'$(rpathdir)'
++
++
++# Rule for building a shared library from a single .o file
++%.so: %.o
++	$(CC) $(CFLAGS) $< $(LDFLAGS) $(LDFLAGS_SL) -shared -o $@

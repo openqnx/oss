@@ -1,4 +1,4 @@
-# pandas 2.3.3
+# pandas 3.1.2
 
 > Python data analysis library with labeled data structures
 
@@ -6,10 +6,10 @@
 
 | | |
 |---|---|
-| Upstream | https://github.com/pandas-dev/pandas.git (tag `v2.3.3`) |
+| Upstream | https://github.com/pandas-dev/pandas.git (tag `v3.1.2`) |
 | Build system | custom (see recipe) |
 | QNX patches | 0 |
-| Build dependencies | [`numpy`](../numpy/) [`python3-dateutil`](../python3-dateutil/) [`python3-pytz`](../python3-pytz/) [`python3-tzdata`](../python3-tzdata/) |
+| Build dependencies | [`numpy`](../numpy/) [`python3-dateutil`](../python3-dateutil/) [`python3-tzdata`](../python3-tzdata/) |
 | Run-time dependencies | [`python3`](../python3/) |
 | Targets | QNX SDP 8.0 — `aarch64le`, `x86_64` |
 | On-target test | [`test_pandas`](../../tests/src/) |
@@ -64,21 +64,21 @@ source ./env.sh aarch64le              # or x86_64; once per shell
 
 `env.sh` sets up the cross compiler (`qcc`/`q++`), the staging tree `stage/<arch>/usr/local` (= `/usr/local` on the target), pkg-config, and the CMake/Meson toolchain files.
 
-**Build the dependencies first** (21 component(s)), or let `qnxbuild` do it:
+**Build the dependencies first** (20 component(s)), or let `qnxbuild` do it:
 
 ```bash
-./scripts/qnxbuild numpy python3-dateutil python3-pytz python3-tzdata
+./scripts/qnxbuild numpy python3-dateutil python3-tzdata
 ```
 
-<details><summary>Full build chain (21)</summary>
+<details><summary>Full build chain (20)</summary>
 
-[`bzip2`](../bzip2/) [`expat`](../expat/) [`gdbm`](../gdbm/) [`gettext`](../gettext/) [`libffi`](../libffi/) [`libiconv`](../libiconv/) [`libunistring`](../libunistring/) [`ncurses`](../ncurses/) [`numpy`](../numpy/) [`openblas`](../openblas/) [`openssl`](../openssl/) [`python3`](../python3/) [`python3-dateutil`](../python3-dateutil/) [`python3-pytz`](../python3-pytz/) [`python3-six`](../python3-six/) [`python3-tzdata`](../python3-tzdata/) [`readline`](../readline/) [`sqlite`](../sqlite/) [`xz`](../xz/) [`zlib`](../zlib/) [`zstd`](../zstd/)
+[`bzip2`](../bzip2/) [`expat`](../expat/) [`gdbm`](../gdbm/) [`gettext`](../gettext/) [`libffi`](../libffi/) [`libiconv`](../libiconv/) [`libunistring`](../libunistring/) [`ncurses`](../ncurses/) [`numpy`](../numpy/) [`openblas`](../openblas/) [`openssl`](../openssl/) [`python3`](../python3/) [`python3-dateutil`](../python3-dateutil/) [`python3-six`](../python3-six/) [`python3-tzdata`](../python3-tzdata/) [`readline`](../readline/) [`sqlite`](../sqlite/) [`xz`](../xz/) [`zlib`](../zlib/) [`zstd`](../zstd/)
 </details>
 
 ### 2. Get the upstream source
 
 ```bash
-git clone --depth 1 -b v2.3.3 --recurse-submodules --shallow-submodules \
+git clone --depth 1 -b v3.1.2 --recurse-submodules --shallow-submodules \
     https://github.com/pandas-dev/pandas.git src/pandas
 ```
 
@@ -96,7 +96,7 @@ S=src/pandas; B=build/$QNX_ARCH/pandas; mkdir -p $B
 
 ```bash
 do_configure() {
-  qnx_py_venv "meson-python>=0.13.1" "meson>=1.2.1" "Cython~=3.0.5" "versioneer[toml]" "numpy==$PANDAS_BUILD_NUMPY" "patchelf>=0.11.0" || return 1
+  qnx_py_venv "meson-python>=0.19.0,<1" "meson>=1.2.3,<2" "Cython>3.1.0,<4" "versioneer[toml]" "numpy==$PANDAS_BUILD_NUMPY" "patchelf>=0.11.0" || return 1
   local hostinc
   hostinc=$("$B/venv/bin/python" -c 'import numpy; print(numpy.get_include())') || return 1
   sed -i 's|^#define NPY_HAVE_ENDIAN_H 1$|/* #undef NPY_HAVE_ENDIAN_H */|' "$hostinc/numpy/_numpyconfig.h" || return 1
@@ -115,13 +115,14 @@ do_install() { qnx_py_install; }
 
 Why the configuration looks like this (from [`recipe.sh`](recipe.sh)):
 
-- pandas 2.3.3: the first release line that supports Python 3.14 (the target's). Cross built like numpy (scripts/lib/pywheel.sh). pandas finds numpy's C headers by asking the build-host numpy for get_include(). pandas 2.3.3 is built against numpy 2.3 (PANDAS_BUILD_NUMPY), not the target's newer numpy: built against numpy 2.5 headers, Timestamp.as_unit() and date_range() crash (SIGSEGV) on QNX, while the same pandas built against numpy 2.3.4 passes test_pandas with numpy 2.5.5 at run time -- numpy's C ABI is forward compatible, so building against the older numpy is the usual way. The venv's numpy 2.3.4 headers equal the QNX build's except that QNX has no <endian.h> (NPY_HAVE_ENDIAN_H): that line is switched off here, and npy_endian.h then takes the compiler's __BYTE_ORDER__ like on QNX. qnx-ports' pandas change only touches setup.py, which the Meson build does not use -- no patch is needed.
+- pandas 3 (2.3.3 kept in versions/) no longer needs pytz: time zones are zoneinfo. QNX has no system zoneinfo database, so tzdata stays a dependency (zoneinfo falls back to the tzdata package).
+- Cross built like numpy (scripts/lib/pywheel.sh). pandas finds numpy's C headers by asking the build-host numpy for get_include(). pandas 3 is C++20 (std::span) and builds two Meson subprojects from wrap files, fetched at configure time with their SHA-256 pinned in subprojects/*.wrap: fast_float 8.2.10 and xsimd 14.2.0 (header only). The moments (skew, kurtosis) use xsimd: NEON when Meson's cpu_family is aarch64 (the cross file's, QNX_CPU), SSE2 on x86_64. pandas is built against numpy 2.3 (PANDAS_BUILD_NUMPY), not the target's newer numpy: pandas 2.3.3 built against numpy 2.5 headers crashed (SIGSEGV) in Timestamp.as_unit() and date_range() on QNX, while built against numpy 2.3.4 it passed with numpy 2.5.5 at run time -- numpy's C ABI is forward compatible. (pandas 3's pyproject excludes numpy 2.5.0 for the same kind of crash, numpy GH#31804.) pandas 3 asks numpy>=2.3.3 at run time on Python 3.14: the target has 2.5.5. The venv's numpy 2.3.4 headers equal the QNX build's except that QNX has no <endian.h> (NPY_HAVE_ENDIAN_H): that line is switched off here, and npy_endian.h then takes the compiler's __BYTE_ORDER__ like on QNX. qnx-ports' pandas change only touches setup.py, which the Meson build does not use -- no patch is needed.
 
 Or all of steps 2–4 at once: `./scripts/qnxbuild -a $QNX_ARCH pandas`.
 
 ### 5. What it installs
 
-1937 files under `/usr/local`.
+2046 files under `/usr/local`.
 
 The complete list is `stage/<arch>/.manifest/pandas` after a build.
 
@@ -191,34 +192,45 @@ Results recorded in [`tests/results/`](../../tests/results/) (`scripts/record-re
 | aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | pandas 2.3.3-r0 | ✅ PASS | 2026-11-24 | [log](../../tests/logs/8.0.6/aarch64le/pandas-2.3.3-r0.log) |
 | aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | pandas 2.3.3-r1 | ❌ FAIL | 2026-11-27 | [log](../../tests/logs/8.0.6/aarch64le/pandas-2.3.3-r1.log) |
 | aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | pandas 2.3.3-r3 | ✅ PASS | 2026-11-28 | [log](../../tests/logs/8.0.6/aarch64le/pandas-2.3.3-r3.log) |
+| aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | pandas 3.1.2-r0 | ✅ PASS | 2026-12-12 | [log](../../tests/logs/8.0.6/aarch64le/pandas-3.1.2-r0.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image | apk:local-dists | pandas 2.3.3-r0 | ✅ PASS | 2026-10-31 | [log](../../tests/logs/x86_64/pandas-2.3.3-r0.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image | apk:local-dists | pandas 2.3.3-r0 | ✅ PASS | 2026-11-01 | [log](../../tests/logs/x86_64/pandas-2.3.3-r0.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | pandas 2.3.3-r0 | ✅ PASS | 2026-11-24 | [log](../../tests/logs/8.0.6/x86_64/pandas-2.3.3-r0.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | pandas 2.3.3-r1 | ❌ FAIL | 2026-11-27 | [log](../../tests/logs/8.0.6/x86_64/pandas-2.3.3-r1.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | pandas 2.3.3-r2 | ❌ FAIL | 2026-11-27 | [log](../../tests/logs/8.0.6/x86_64/pandas-2.3.3-r2.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | pandas 2.3.3-r3 | ✅ PASS | 2026-11-27 | [log](../../tests/logs/8.0.6/x86_64/pandas-2.3.3-r3.log) |
+| x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | pandas 3.1.2-r0 | ✅ PASS | 2026-12-12 | [log](../../tests/logs/8.0.6/x86_64/pandas-3.1.2-r0.log) |
 
 The targets are stock QNX SDP 8.0 QEMU images; [docs/qemu-test-vms.md](../../docs/qemu-test-vms.md) shows how to build the same ones and run the same commands yourself.
 
 ## Versions
 
-This recipe builds **2.3.3**. Every version stays available: packages in `dists/8.0/<arch>/` (`apk add pandas=<version>`), sources in `ported/pandas/<version>/`, results per version in `tests/results/`. Newer upstream releases: `scripts/check-updates pandas`; port one with `scripts/port-update pandas`.
+This recipe builds **3.1.2**. Kept from earlier: `2.3.3` ([recipe and patches](versions/2.3.3/)). Every version stays available: packages in `dists/8.0/<arch>/` (`apk add pandas=<version>`), sources in `ported/pandas/<version>/`, results per version in `tests/results/`. Newer upstream releases: `scripts/check-updates pandas`; port one with `scripts/port-update pandas`.
 
 <details><summary>recipe.sh</summary>
 
 ```bash
-VERSION=2.3.3; GIT=https://github.com/pandas-dev/pandas.git; REF=v2.3.3
-DEPS="numpy python3-dateutil python3-pytz python3-tzdata"
+VERSION=3.1.2; GIT=https://github.com/pandas-dev/pandas.git; REF=v3.1.2
+# pandas 3 (2.3.3 kept in versions/) no longer needs pytz: time zones are
+# zoneinfo. QNX has no system zoneinfo database, so tzdata stays a
+# dependency (zoneinfo falls back to the tzdata package).
+DEPS="numpy python3-dateutil python3-tzdata"
 BUILDSYS=custom
-# pandas 2.3.3: the first release line that supports Python 3.14 (the
-# target's). Cross built like numpy (scripts/lib/pywheel.sh). pandas finds
-# numpy's C headers by asking the build-host numpy for get_include().
+# Cross built like numpy (scripts/lib/pywheel.sh). pandas finds numpy's C
+# headers by asking the build-host numpy for get_include().
+# pandas 3 is C++20 (std::span) and builds two Meson subprojects from wrap
+# files, fetched at configure time with their SHA-256 pinned in
+# subprojects/*.wrap: fast_float 8.2.10 and xsimd 14.2.0 (header only). The
+# moments (skew, kurtosis) use xsimd: NEON when Meson's cpu_family is
+# aarch64 (the cross file's, QNX_CPU), SSE2 on x86_64.
 #
-# pandas 2.3.3 is built against numpy 2.3 (PANDAS_BUILD_NUMPY), not the
-# target's newer numpy: built against numpy 2.5 headers, Timestamp.as_unit()
-# and date_range() crash (SIGSEGV) on QNX, while the same pandas built against
-# numpy 2.3.4 passes test_pandas with numpy 2.5.5 at run time -- numpy's C ABI
-# is forward compatible, so building against the older numpy is the usual way.
+# pandas is built against numpy 2.3 (PANDAS_BUILD_NUMPY), not the target's
+# newer numpy: pandas 2.3.3 built against numpy 2.5 headers crashed
+# (SIGSEGV) in Timestamp.as_unit() and date_range() on QNX, while built
+# against numpy 2.3.4 it passed with numpy 2.5.5 at run time -- numpy's C ABI
+# is forward compatible. (pandas 3's pyproject excludes numpy 2.5.0 for
+# the same kind of crash, numpy GH#31804.) pandas 3 asks numpy>=2.3.3 at run
+# time on Python 3.14: the target has 2.5.5.
 # The venv's numpy 2.3.4 headers equal the QNX build's except that QNX has no
 # <endian.h> (NPY_HAVE_ENDIAN_H): that line is switched off here, and
 # npy_endian.h then takes the compiler's __BYTE_ORDER__ like on QNX.
@@ -227,7 +239,7 @@ BUILDSYS=custom
 PANDAS_BUILD_NUMPY=2.3.4
 source "$WS/scripts/lib/pywheel.sh"
 do_configure() {
-  qnx_py_venv "meson-python>=0.13.1" "meson>=1.2.1" "Cython~=3.0.5" "versioneer[toml]" "numpy==$PANDAS_BUILD_NUMPY" "patchelf>=0.11.0" || return 1
+  qnx_py_venv "meson-python>=0.19.0,<1" "meson>=1.2.3,<2" "Cython>3.1.0,<4" "versioneer[toml]" "numpy==$PANDAS_BUILD_NUMPY" "patchelf>=0.11.0" || return 1
   local hostinc
   hostinc=$("$B/venv/bin/python" -c 'import numpy; print(numpy.get_include())') || return 1
   sed -i 's|^#define NPY_HAVE_ENDIAN_H 1$|/* #undef NPY_HAVE_ENDIAN_H */|' "$hostinc/numpy/_numpyconfig.h" || return 1

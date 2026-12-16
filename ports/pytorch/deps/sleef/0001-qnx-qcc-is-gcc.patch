@@ -7,11 +7,10 @@ the FMA scalar one stopped at "#error FP_FAST_FMA or FP_FAST_FMAF not defined".
 
 Upstream-Status: Pending
 ---
-diff --git a/Configure.cmake b/Configure.cmake
-index 8141e8e..b1d08cb 100644
+
 --- a/Configure.cmake
 +++ b/Configure.cmake
-@@ -166,7 +166,7 @@ set(CLANG_FLAGS_ENABLE_VXE2NOFMA "-march=z15;-mzvector")
+@@ -190,7 +190,7 @@
  set(FLAGS_OTHERS "")
  
  # All variables storing compiler flags should be prefixed with FLAGS_
@@ -20,10 +19,10 @@ index 8141e8e..b1d08cb 100644
    # Always compile sleef with -ffp-contract.
    set(FLAGS_STRICTMATH "-ffp-contract=off")
    set(FLAGS_FASTMATH "-ffast-math")
-@@ -187,13 +187,13 @@ if(CMAKE_C_COMPILER_ID MATCHES "(GNU|Clang)")
+@@ -211,13 +211,13 @@
  
    # Warning flags.
-   set(FLAGS_WALL "-Wall -Wno-unused -Wno-attributes -Wno-unused-result")
+   set(FLAGS_WALL "-Wall -Wno-unused-function -Wno-attributes -Wno-unused-result")
 -  if(CMAKE_C_COMPILER_ID MATCHES "GNU")
 +  if(CMAKE_C_COMPILER_ID MATCHES "(GNU|QCC)")
      # The following compiler option is needed to suppress the warning
@@ -34,5 +33,5 @@ index 8141e8e..b1d08cb 100644
 -  endif(CMAKE_C_COMPILER_ID MATCHES "GNU")
 +  endif(CMAKE_C_COMPILER_ID MATCHES "(GNU|QCC)")
  
-   if(CMAKE_C_COMPILER_ID MATCHES "Clang" AND ENABLE_LTO)
-     if (NOT LLVM_AR_COMMAND)
+   if(CMAKE_C_COMPILER_ID MATCHES "Clang" AND SLEEF_ENABLE_LTO)
+     if (NOT SLEEF_LLVM_AR_COMMAND)

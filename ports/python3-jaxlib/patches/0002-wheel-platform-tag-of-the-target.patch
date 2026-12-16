@@ -1,0 +1,21 @@
+The wheel's platform tag can be that of another system than the one the wheel
+is assembled on.
+
+build_wheel.py, run by the build machine's Python, names the wheel after
+platform.system() of that Python: a jaxlib cross built for QNX would be tagged
+manylinux2014. JAXLIB_TARGET_SYSTEM in the environment, when set, is the
+system the tag is looked up for ("QNX": nto_x86_64 / nto_aarch64).
+
+Upstream-Status: Inappropriate [cross build]
+
+--- a/jax/tools/build_utils.py
++++ b/jax/tools/build_utils.py
+@@ -61,7 +61,7 @@
+     ("Windows", "AMD64"): ("win", "amd64"),
+     ("QNX", "x86_64"): ("nto", "x86_64"),
+     ("QNX", "aarch64"): ("nto", "aarch64"),
+-  }[(platform.system(), cpu)]
++  }[(os.environ.get("JAXLIB_TARGET_SYSTEM") or platform.system(), cpu)]
+   return f"{platform_name}_{cpu_name}"
+ 
+ 

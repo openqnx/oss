@@ -1,4 +1,4 @@
-# boringssl 0.20261105.0
+# boringssl 0.20261208.0
 
 > Fork of OpenSSL designed to meet Google's needs (libcrypto, libssl, bssl)
 
@@ -6,7 +6,7 @@
 
 | | |
 |---|---|
-| Upstream | https://github.com/google/boringssl.git (tag `0.20261105.0`) |
+| Upstream | https://github.com/google/boringssl.git (tag `0.20261208.0`) |
 | Build system | CMake |
 | QNX patches | 4 |
 | Build dependencies | none |
@@ -69,7 +69,7 @@ No other component has to be built first.
 ### 2. Get the upstream source
 
 ```bash
-git clone --depth 1 -b 0.20261105.0 --recurse-submodules --shallow-submodules \
+git clone --depth 1 -b 0.20261208.0 --recurse-submodules --shallow-submodules \
     https://github.com/google/boringssl.git src/boringssl
 ```
 
@@ -257,16 +257,18 @@ Results recorded in [`tests/results/`](../../tests/results/) (`scripts/record-re
 | aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | boringssl 0.20260929.0-r0 | ✅ PASS | 2026-11-21 | [log](../../tests/logs/8.0.6/aarch64le/boringssl-0.20260929.0-r0.log) |
 | aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | boringssl 0.20261105.0-r0 | ✅ PASS | 2026-11-24 | [log](../../tests/logs/8.0.6/aarch64le/boringssl-0.20261105.0-r0.log) |
 | aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | boringssl 0.20261105.0-r1 | ✅ PASS | 2026-11-27 | [log](../../tests/logs/8.0.6/aarch64le/boringssl-0.20261105.0-r1.log) |
+| aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | boringssl 0.20261208.0-r0 | ✅ PASS | 2026-12-12 | [log](../../tests/logs/8.0.6/aarch64le/boringssl-0.20261208.0-r0.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image | apk:local-dists | boringssl 0.20260929.0-r0 | ✅ PASS | 2026-11-01 | [log](../../tests/logs/x86_64/boringssl-0.20260929.0-r0.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | boringssl 0.20260929.0-r0 | ✅ PASS | 2026-11-21 | [log](../../tests/logs/8.0.6/x86_64/boringssl-0.20260929.0-r0.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | boringssl 0.20261105.0-r0 | ✅ PASS | 2026-11-24 | [log](../../tests/logs/8.0.6/x86_64/boringssl-0.20261105.0-r0.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | boringssl 0.20261105.0-r1 | ✅ PASS | 2026-11-27 | [log](../../tests/logs/8.0.6/x86_64/boringssl-0.20261105.0-r1.log) |
+| x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | boringssl 0.20261208.0-r0 | ✅ PASS | 2026-12-12 | [log](../../tests/logs/8.0.6/x86_64/boringssl-0.20261208.0-r0.log) |
 
 The targets are stock QNX SDP 8.0 QEMU images; [docs/qemu-test-vms.md](../../docs/qemu-test-vms.md) shows how to build the same ones and run the same commands yourself.
 
 ## Versions
 
-This recipe builds **0.20261105.0**. Kept from earlier: `0.20260929.0` ([recipe and patches](versions/0.20260929.0/)). Every version stays available: packages in `dists/8.0/<arch>/` (`apk add boringssl=<version>`), sources in `ported/boringssl/<version>/`, results per version in `tests/results/`. Newer upstream releases: `scripts/check-updates boringssl`; port one with `scripts/port-update boringssl`.
+This recipe builds **0.20261208.0**. Kept from earlier: `0.20260929.0` ([recipe and patches](versions/0.20260929.0/)), `0.20261105.0` ([recipe and patches](versions/0.20261105.0/)). Every version stays available: packages in `dists/8.0/<arch>/` (`apk add boringssl=<version>`), sources in `ported/boringssl/<version>/`, results per version in `tests/results/`. Newer upstream releases: `scripts/check-updates boringssl`; port one with `scripts/port-update boringssl`.
 
 <details><summary>recipe.sh</summary>
 
@@ -275,7 +277,7 @@ This recipe builds **0.20261105.0**. Kept from earlier: `0.20260929.0` ([recipe 
 # at a release tag, with QNX's aarch64 CPU setup (patches/0001, from
 # github.com/qnx-ports/boringssl, branch qnx-mediapipe) and the QNX changes
 # around it (patches/0002-0004).
-VERSION=0.20261105.0; GIT=https://github.com/google/boringssl.git; REF=0.20261105.0
+VERSION=0.20261208.0; GIT=https://github.com/google/boringssl.git; REF=0.20261208.0
 DEPS=""
 BUILDSYS=cmake
 # It installs libcrypto/libssl and <openssl/*.h> under the same names as the

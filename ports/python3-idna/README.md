@@ -1,4 +1,4 @@
-# python3-idna 3.20
+# python3-idna 3.21
 
 > Python support for internationalized domain names (IDNA 2008, UTS 46)
 
@@ -6,8 +6,8 @@
 
 | | |
 |---|---|
-| Upstream | https://files.pythonhosted.org/packages/58/a2/bb081bab032533a855d44de1d56f8e8426114ff1ba5d1f07a438a0a654f8/idna-3.20-py3-none-any.whl |
-| SHA-256 | `ab7ae7122974553370f0bdb919e1a960b2cd1bc1ef0276416d896db81c14582c` |
+| Upstream | https://files.pythonhosted.org/packages/1a/b2/3b613e8a32f9de30d202ae40031f4946248eb716797a3ecb4fc9d9610ef5/idna-3.21-py3-none-any.whl |
+| SHA-256 | `387ab0bbea1ee7a196ea5b24eb007bad0242cc3127fe96713939942bc9e720d7` |
 | Build system | custom (see recipe) |
 | QNX patches | 0 |
 | Build dependencies | [`python3`](../python3/) |
@@ -79,10 +79,10 @@ source ./env.sh aarch64le              # or x86_64; once per shell
 ### 2. Get the upstream source
 
 ```bash
-URL=https://files.pythonhosted.org/packages/58/a2/bb081bab032533a855d44de1d56f8e8426114ff1ba5d1f07a438a0a654f8/idna-3.20-py3-none-any.whl
+URL=https://files.pythonhosted.org/packages/1a/b2/3b613e8a32f9de30d202ae40031f4946248eb716797a3ecb4fc9d9610ef5/idna-3.21-py3-none-any.whl
 mkdir -p dist src/python3-idna
 curl -fL -o dist/$(basename $URL) $URL
-echo "ab7ae7122974553370f0bdb919e1a960b2cd1bc1ef0276416d896db81c14582c  dist/$(basename $URL)" | sha256sum -c -
+echo "387ab0bbea1ee7a196ea5b24eb007bad0242cc3127fe96713939942bc9e720d7  dist/$(basename $URL)" | sha256sum -c -
 tar xf dist/$(basename $URL) -C src/python3-idna --strip-components=1
 ```
 
@@ -247,6 +247,8 @@ Results recorded in [`tests/results/`](../../tests/results/) (`scripts/record-re
 | aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | python3-coverage 7.17.5-r0 | ✅ PASS | 2026-11-29 | [log](../../tests/logs/8.0.6/aarch64le/python3-coverage-7.17.5-r0.log) |
 | aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | python3-coverage 7.18.0-r0 | ✅ PASS | 2026-12-01 | [log](../../tests/logs/8.0.6/aarch64le/python3-coverage-7.18.0-r0.log) |
 | aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | python3-versioneer 0.30-r0 | ✅ PASS | 2026-12-01 | [log](../../tests/logs/8.0.6/aarch64le/python3-versioneer-0.30-r0.log) |
+| aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | python3-idna 3.21-r0 | ✅ PASS | 2026-12-12 | [log](../../tests/logs/8.0.6/aarch64le/python3-idna-3.21-r0.log) |
+| aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | python3-tornado 6.6.2-r0 | ✅ PASS | 2026-12-12 | [log](../../tests/logs/8.0.6/aarch64le/python3-tornado-6.6.2-r0.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image | apk:local-dists | python3-astor 0.8.1-r0 | ✅ PASS | 2026-11-01 | [log](../../tests/logs/x86_64/python3-astor-0.8.1-r0.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image | apk:local-dists | python3-async-generator 1.10-r0 | ✅ PASS | 2026-11-01 | [log](../../tests/logs/x86_64/python3-async-generator-1.10-r0.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image | apk:local-dists | python3-click 8.5.0-r0 | ✅ PASS | 2026-11-01 | [log](../../tests/logs/x86_64/python3-click-8.5.0-r0.log) |
@@ -314,12 +316,14 @@ Results recorded in [`tests/results/`](../../tests/results/) (`scripts/record-re
 | x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | python3-coverage 7.17.5-r0 | ✅ PASS | 2026-11-29 | [log](../../tests/logs/8.0.6/x86_64/python3-coverage-7.17.5-r0.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | python3-coverage 7.18.0-r0 | ✅ PASS | 2026-12-01 | [log](../../tests/logs/8.0.6/x86_64/python3-coverage-7.18.0-r0.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | python3-versioneer 0.30-r0 | ✅ PASS | 2026-12-01 | [log](../../tests/logs/8.0.6/x86_64/python3-versioneer-0.30-r0.log) |
+| x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | python3-idna 3.21-r0 | ✅ PASS | 2026-12-12 | [log](../../tests/logs/8.0.6/x86_64/python3-idna-3.21-r0.log) |
+| x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | python3-tornado 6.6.2-r0 | ✅ PASS | 2026-12-12 | [log](../../tests/logs/8.0.6/x86_64/python3-tornado-6.6.2-r0.log) |
 
 The targets are stock QNX SDP 8.0 QEMU images; [docs/qemu-test-vms.md](../../docs/qemu-test-vms.md) shows how to build the same ones and run the same commands yourself.
 
 ## Versions
 
-This recipe builds **3.20**. Every version stays available: packages in `dists/8.0/<arch>/` (`apk add python3-idna=<version>`), sources in `ported/python3-idna/<version>/`, results per version in `tests/results/`. Newer upstream releases: `scripts/check-updates python3-idna`; port one with `scripts/port-update python3-idna`.
+This recipe builds **3.21**. Kept from earlier: `3.20` ([recipe and patches](versions/3.20/)). Every version stays available: packages in `dists/8.0/<arch>/` (`apk add python3-idna=<version>`), sources in `ported/python3-idna/<version>/`, results per version in `tests/results/`. Newer upstream releases: `scripts/check-updates python3-idna`; port one with `scripts/port-update python3-idna`.
 
 <details><summary>recipe.sh</summary>
 
@@ -327,9 +331,9 @@ This recipe builds **3.20**. Every version stays available: packages in `dists/8
 # idna: internationalized domain names (IDNA 2008, UTS #46).
 # Pure Python: the published wheel is platform independent, so it is
 # installed as released (see scripts/lib/pywheel.sh).
-VERSION=3.20
-TARBALL=https://files.pythonhosted.org/packages/58/a2/bb081bab032533a855d44de1d56f8e8426114ff1ba5d1f07a438a0a654f8/idna-3.20-py3-none-any.whl
-SHA256=ab7ae7122974553370f0bdb919e1a960b2cd1bc1ef0276416d896db81c14582c
+VERSION=3.21
+TARBALL=https://files.pythonhosted.org/packages/1a/b2/3b613e8a32f9de30d202ae40031f4946248eb716797a3ecb4fc9d9610ef5/idna-3.21-py3-none-any.whl
+SHA256=387ab0bbea1ee7a196ea5b24eb007bad0242cc3127fe96713939942bc9e720d7
 DEPS="python3"
 # Python modules are imported, not linked: what they need is named here.
 RUNTIME_DEPS="python3"

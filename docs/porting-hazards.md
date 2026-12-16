@@ -2235,3 +2235,72 @@ that still uses `find_package(PythonInterp)` (the ONNX sources inside ONNX
 Runtime) picks that one from the sysroot and fails to run it. Set
 `-DPYTHON_EXECUTABLE`, `-DPython_EXECUTABLE` and `-DPython3_EXECUTABLE` to
 `hosttools/bin/python3`.
+
+**222. A library under `opt/` is not a package dependency by itself.**
+qnxpkg derives a package's dependencies from the sonames other packages
+provide, and libraries under `usr/local/opt/<name>/` (mesa's renamed
+`libEGL_mesa.so.1`, PyTorch's `libtorch`/`libc10`, ...) are deliberately not
+in any package's provides. A port that links such a library through an
+RPATH into `opt/` therefore gets no dependency on its owner:
+gz-rendering and ogre-next were packaged without mesa, python3-torch
+without pytorch. On the target `dlopen()` then reports the *plugin* as
+missing ("Library cannot be found": the file is there, its dependency is
+not), or the import fails on `libc10.so`. Name the owner in the recipe:
+`RUNTIME_DEPS="mesa"`, `RUNTIME_DEPS="pytorch ..."`. Two things hide the
+defect: a trial run that copies the library closure from staging, and a
+test whose extras (`tests/run-level/*.extras`) happen to name a file of that
+port, which makes the *test* package pull it in. The check that counts is
+the package set `apk add <name>` installs on a clean target.
+
+**223. A link in a plugin directory must not point at the unversioned
+`lib/libX.so`.** To avoid a second copy, an install hook made
+`lib/<project>/plugins/libX.so -> ../../libX.so`. The unversioned
+`lib/libX.so` is the link-time name and goes to the `-dev` package
+(hazard 106), so with the run-time package alone the plugin link dangles:
+gz-sim's 76 system plugins ("Could not find shared library"), the
+gz-physics engines and the gz-rendering engine. Point the link at the real
+file (`../../libX.so.10.7.0`, what `readlink -f` gives at install time).
+Again a test hid it for two of the three: its extras named
+`lib/libgz-physics-*-plugin.so`, so the test package depended on `-dev`.
+Extras should name the path the program really opens (the plugin
+directory), so the test checks the run-time package on its own.
+
+**224. Installed text files keep absolute paths of the build workspace --
+and break the next build on another machine.** Besides what ends up in
+packages (hazards 128-130, sanitized by qnxpkg), the *staging tree* itself
+is used to build the ports that come later, and it travels: built on one
+machine, copied to another. Three kinds stopped a build there:
+CMake export files with a full path to a system library
+(libccd's `ccd-targets-release.cmake`:
+`IMPORTED_LINK_INTERFACE_LIBRARIES ".../linkroot/<arch>/lib/libm.so"`,
+which failed fcl's consumers with "No rule to make target"; OGRE's
+`OgreTargets.cmake` with `.../usr/lib/libEGL.so`), pkg-config files whose
+`prefix=` is the build directory (the OGRE `.pc` files of rviz_ogre_vendor),
+and `*-config` scripts with `-L<workspace>/stage/<arch>/usr/local/lib`
+(`cups-config`). Fix it where it is installed -- in the recipe's
+`do_install`, with an expression that does not name any particular
+workspace: the library path becomes the plain name (`m`, `EGL`), the prefix
+the target prefix, the `-L` goes. To find them:
+`grep -rIl "$WS" stage/<arch>` after a build, and once more for the path of
+any other machine the tree was built on. Paths in ELF files (debug
+information, `__FILE__` in assertions) are a different matter: they do not
+affect a build, and `-ffile-prefix-map` neutralizes them.
+
+**225. Python tests on a slow target: byte code in the test's own
+directory, limits through `QNX_PORT_TIME_SCALE`.** Our packages ship no
+`.pyc`, and the tests ran with `PYTHONDONTWRITEBYTECODE=1` so that nothing
+is left in `site-packages` (hazard 183). A test that starts many Python
+processes (Jupyter kernels, `jupyter` and `fastmcp` commands) then compiles
+every imported module from source in each of them: `fastmcp version` took
+113 s the first time on an emulated x86_64 target and 35 s with a cache,
+and upstream's own defaults (60 s kernel start, 20 s HTTP client) ran out.
+Such tests now `unset PYTHONDONTWRITEBYTECODE` and
+`export PYTHONPYCACHEPREFIX="$T/pycache"` (the test's temporary directory,
+inherited by child processes, removed with it). Their limits are in one
+place per test and multiplied by `QNX_PORT_TIME_SCALE` (default 1), passed
+to upstream through its own arguments (`startup_timeout`,
+`kernel_info_timeout`, `request_timeout`, ...) rather than by patching;
+the whole test has a budget after which it prints its own FAIL line and
+ends its process tree. `scripts/verify-on-target` hands
+`QNX_PORT_TIME_SCALE` from its environment to the tests. What a test
+checks is never changed for a slow target -- only how long it waits.

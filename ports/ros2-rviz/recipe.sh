@@ -121,5 +121,19 @@ do_install() {
   # (tar keeps the directories of what it left out; STAGE is this package's own root here)
   local d; for d in include/OGRE lib/OGRE lib/pkgconfig share/OGRE; do
     [ -d "$STAGE$ROS_PREFIX/$d" ] && find "$STAGE$ROS_PREFIX/$d" -depth -type d -empty -delete
+  done
+  # OGRE's installed package files name the build machine: OgreTargets.cmake
+  # links OgreGLSupport to libEGL by the absolute path find_library() gave
+  # (<workspace>/stage/<arch>/linkroot/<arch>/usr/lib/libEGL.so), and the
+  # OGRE*.pc files have the colcon install base (a build directory) as their
+  # prefix. Neither exists on another machine or a target. Name the library
+  # ("EGL", -lEGL: the toolchain finds the SDP's libEGL), and give the .pc
+  # files the installed prefix (pkg-config adds the sysroot in a cross build).
+  local ov="$STAGE$ROS_PREFIX/opt/rviz_ogre_vendor" f
+  for f in "$ov"/lib/OGRE/cmake/OgreTargets*.cmake; do
+    [ -f "$f" ] && sed -i -E 's#[^";]*/linkroot/[^/";]+/(usr/)?lib/libEGL\.so([";])#EGL\2#g' "$f"
+  done
+  for f in "$ov"/lib/pkgconfig/OGRE*.pc; do
+    [ -f "$f" ] && sed -i "s#^prefix=.*/opt/rviz_ogre_vendor\$#prefix=$ROS_PREFIX/opt/rviz_ogre_vendor#" "$f"
   done; return 0
 }

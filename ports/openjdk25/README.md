@@ -9,7 +9,7 @@
 | Upstream | https://github.com/openjdk/jdk25u/archive/refs/tags/jdk-25.0.2+10.tar.gz |
 | SHA-256 | `9b3164cedf78d7a76a59499d7a6833145c7e0269ec7b664bfe5ee03ced2f449e` |
 | Build system | custom (see recipe) |
-| QNX patches | 3 |
+| QNX patches | 5 |
 | Build dependencies | [`zlib`](../zlib/) [`libjpeg-turbo`](../libjpeg-turbo/) [`giflib`](../giflib/) [`libpng`](../libpng/) [`lcms2`](../lcms2/) [`freetype`](../freetype/) [`fontconfig`](../fontconfig/) [`cups`](../cups/) [`java-common`](../java-common/) [`java-cacerts`](../java-cacerts/) |
 | Run-time dependencies | [`freetype`](../freetype/) [`lcms2`](../lcms2/) [`libiconv`](../libiconv/) [`libjpeg-turbo`](../libjpeg-turbo/) [`zlib`](../zlib/) |
 | Targets | QNX SDP 8.0 — `aarch64le`, `x86_64` |
@@ -88,12 +88,14 @@ tar xf dist/$(basename $URL) -C src/openjdk25 --strip-components=1
 
 ### 3. Apply the QNX patches
 
-3 patch(es), each a separate file in [`patches/`](patches/), applied in order:
+5 patch(es), each a separate file in [`patches/`](patches/), applied in order:
 
 ```bash
 patch -p1 -d src/openjdk25 < ports/openjdk25/patches/0001-qnx-initial-support.patch
 patch -p1 -d src/openjdk25 < ports/openjdk25/patches/0002-qnx-commit-memory-mprotect.patch
 patch -p1 -d src/openjdk25 < ports/openjdk25/patches/0003-headless-jawt.patch
+patch -p1 -d src/openjdk25 < ports/openjdk25/patches/0004-qnx-pipe-available.patch
+patch -p1 -d src/openjdk25 < ports/openjdk25/patches/0005-qnx-aarch64-cpu-features-from-syspage.patch
 ```
 
 **[`0001-qnx-initial-support.patch`](patches/0001-qnx-initial-support.patch)** — QNX's own port of OpenJDK 25 (qnx-ports/jdk25u, tag qnx-jdk-25.0.2+10_p1, the openjdk25 package oss.qnx.com ships), its first commit on upstream jdk-25.0.2+10: QNX as a target operating system for the build (autoconf: the *-qnx/*-nto triples as OS 'qnx', gcc and clang as its tool chains, ALSA for sound, $ORIGIN rpaths without new dtags, the CPU macro given a value), HotSpot's os/qnx and os_cpu/qnx_x86 / qnx_aarch64 (memory reservation, threads, signals and stack guards, atomics and stubs, the process and system information QNX offers instead of Linux /proc and sysfs), and the class libraries' QNX sources and changes (java.base: process launching, NIO dispatchers and polling, network interfaces, time zone, file I/O; jdk.attach, jdk.net, jdk.management, java.desktop), with -lsocket, -lepoll and -leventfd where QNX keeps the socket and Linux-compatibility functions outside libc. Left out of the fork's commit: its build-*.sh helper scripts (this recipe configures the build itself), and its change to make/Main.gmk and make/PreInit.gmk, which stops the build from writing make-support/main-targets.gmk -- QNX's native build on QNX supplies that file pre-made because writing it there exceeds QNX's argument-length limit; a cross build on Linux writes it as upstream does.
@@ -123,6 +125,31 @@ Touches: `src/hotspot/os/qnx/os_qnx.cpp` · Upstream status: QNX-specific (from 
 > Linux is, so it gets the same definition.
 
 Touches: `make/modules/java.desktop/lib/AwtLibraries.gmk` · Upstream status: QNX-specific
+
+**[`0004-qnx-pipe-available.patch`](patches/0004-qnx-pipe-available.patch)** — qnx: available() on a pipe, and the output of an exited child process.
+
+> A QNX pipe answers ioctl(FIONREAD) with ENOTTY and lseek() with ESPIPE,
+> so FileInputStream.available() on a pipe threw IOException("Invalid seek").
+> BufferedInputStream calls available() while reading, so the output of every
+> child process (Process.getInputStream(), inputReader()) and a piped System.in
+> could not be read: Bazel got empty output from every command it ran, a
+> Scanner on piped input failed. The number of bytes that wait in a QNX pipe
+> is not known, so handleAvailable() now answers 1 when poll() says the pipe is
+> readable, else 0. "Readable" may be the end of the stream, so the loop that
+> collects the remaining output of an exited process stops when read() says so.
+
+Touches: `src/java.base/unix/classes/java/lang/ProcessImpl.java`, `src/java.base/unix/native/libjava/io_util_md.c` · Upstream status: Inappropriate [QNX-specific]
+
+**[`0005-qnx-aarch64-cpu-features-from-syspage.patch`](patches/0005-qnx-aarch64-cpu-features-from-syspage.patch)** — QNX aarch64: take the CPU features from the system page, not as granted.
+
+> get_os_cpu_info() came from the macOS port and set AES, PMULL, SHA1 and SHA2
+> for every CPU. A Cortex-A72 without the crypto extension (Raspberry Pi 4)
+> then died with SIGILL in StubRoutines::sha256_implCompress as soon as Java
+> computed a SHA-256 (bazel build, jar signature checks, TLS). The startup code
+> records the features in the cpuinfo flags of the system page (ID registers
+> cannot be read from EL0 on QNX); the CPU identity comes from the MIDR there.
+
+Touches: `src/hotspot/os_cpu/qnx_aarch64/vm_version_qnx_aarch64.cpp` · Upstream status: Pending
 
 ### 4. Configure, build and install into the staging tree
 
@@ -290,8 +317,12 @@ Results recorded in [`tests/results/`](../../tests/results/) (`scripts/record-re
 |---|---|---|---|---|---|---|
 | aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | openjdk25 25.0.2_git-r0 | ❌ FAIL | 2026-12-07 | [log](../../tests/logs/8.0.6/aarch64le/openjdk25-25.0.2_git-r0.log) |
 | aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | openjdk25 25.0.2_git-r1 | ✅ PASS | 2026-12-07 | [log](../../tests/logs/8.0.6/aarch64le/openjdk25-25.0.2_git-r1.log) |
+| aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | openjdk25 25.0.2_git-r2 | ✅ PASS | 2026-12-11 | [log](../../tests/logs/8.0.6/aarch64le/openjdk25-25.0.2_git-r2.log) |
+| aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | openjdk25 25.0.2_git-r3 | ✅ PASS | 2026-12-11 | [log](../../tests/logs/8.0.6/aarch64le/openjdk25-25.0.2_git-r3.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | openjdk25 25.0.2_git-r0 | ❌ FAIL | 2026-12-07 | [log](../../tests/logs/8.0.6/x86_64/openjdk25-25.0.2_git-r0.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | openjdk25 25.0.2_git-r1 | ✅ PASS | 2026-12-07 | [log](../../tests/logs/8.0.6/x86_64/openjdk25-25.0.2_git-r1.log) |
+| x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | openjdk25 25.0.2_git-r2 | ✅ PASS | 2026-12-10 | [log](../../tests/logs/8.0.6/x86_64/openjdk25-25.0.2_git-r2.log) |
+| x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | openjdk25 25.0.2_git-r3 | ✅ PASS | 2026-12-11 | [log](../../tests/logs/8.0.6/x86_64/openjdk25-25.0.2_git-r3.log) |
 
 The targets are stock QNX SDP 8.0 QEMU images; [docs/qemu-test-vms.md](../../docs/qemu-test-vms.md) shows how to build the same ones and run the same commands yourself.
 

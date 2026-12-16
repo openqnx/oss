@@ -1,4 +1,4 @@
-# shaderc 2026.4
+# shaderc 2026.5
 
 > Tools and libraries for Vulkan shader compilation (glslc, libshaderc)
 
@@ -6,7 +6,7 @@
 
 | | |
 |---|---|
-| Upstream | https://github.com/google/shaderc.git (tag `v2026.4`) |
+| Upstream | https://github.com/google/shaderc.git (tag `v2026.5`) |
 | Build system | CMake |
 | QNX patches | 1 |
 | Build dependencies | [`glslang`](../glslang/) [`spirv-tools`](../spirv-tools/) [`spirv-headers`](../spirv-headers/) |
@@ -76,7 +76,7 @@ source ./env.sh aarch64le              # or x86_64; once per shell
 ### 2. Get the upstream source
 
 ```bash
-git clone --depth 1 -b v2026.4 --recurse-submodules --shallow-submodules \
+git clone --depth 1 -b v2026.5 --recurse-submodules --shallow-submodules \
     https://github.com/google/shaderc.git src/shaderc
 ```
 
@@ -203,16 +203,18 @@ Results recorded in [`tests/results/`](../../tests/results/) (`scripts/record-re
 | aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | shaderc 2026.2-r0 | ✅ PASS | 2026-11-21 | [log](../../tests/logs/8.0.6/aarch64le/shaderc-2026.2-r0.log) |
 | aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | shaderc 2026.4-r0 | ✅ PASS | 2026-11-25 | [log](../../tests/logs/8.0.6/aarch64le/shaderc-2026.4-r0.log) |
 | aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | shaderc 2026.4-r1 | ✅ PASS | 2026-11-28 | [log](../../tests/logs/8.0.6/aarch64le/shaderc-2026.4-r1.log) |
+| aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | shaderc 2026.5-r0 | ✅ PASS | 2026-12-12 | [log](../../tests/logs/8.0.6/aarch64le/shaderc-2026.5-r0.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image | apk:local-dists | shaderc 2026.2-r0 | ✅ PASS | 2026-11-04 | [log](../../tests/logs/x86_64/shaderc-2026.2-r0.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | shaderc 2026.2-r0 | ✅ PASS | 2026-11-21 | [log](../../tests/logs/8.0.6/x86_64/shaderc-2026.2-r0.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | shaderc 2026.4-r0 | ✅ PASS | 2026-11-24 | [log](../../tests/logs/8.0.6/x86_64/shaderc-2026.4-r0.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | shaderc 2026.4-r1 | ✅ PASS | 2026-11-27 | [log](../../tests/logs/8.0.6/x86_64/shaderc-2026.4-r1.log) |
+| x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | shaderc 2026.5-r0 | ✅ PASS | 2026-12-12 | [log](../../tests/logs/8.0.6/x86_64/shaderc-2026.5-r0.log) |
 
 The targets are stock QNX SDP 8.0 QEMU images; [docs/qemu-test-vms.md](../../docs/qemu-test-vms.md) shows how to build the same ones and run the same commands yourself.
 
 ## Versions
 
-This recipe builds **2026.4**. Kept from earlier: `2026.2` ([recipe and patches](versions/2026.2/)). Every version stays available: packages in `dists/8.0/<arch>/` (`apk add shaderc=<version>`), sources in `ported/shaderc/<version>/`, results per version in `tests/results/`. Newer upstream releases: `scripts/check-updates shaderc`; port one with `scripts/port-update shaderc`.
+This recipe builds **2026.5**. Kept from earlier: `2026.2` ([recipe and patches](versions/2026.2/)), `2026.4` ([recipe and patches](versions/2026.4/)). Every version stays available: packages in `dists/8.0/<arch>/` (`apk add shaderc=<version>`), sources in `ported/shaderc/<version>/`, results per version in `tests/results/`. Newer upstream releases: `scripts/check-updates shaderc`; port one with `scripts/port-update shaderc`.
 
 <details><summary>recipe.sh</summary>
 
@@ -220,7 +222,7 @@ This recipe builds **2026.4**. Kept from earlier: `2026.2` ([recipe and patches]
 # shaderc: Google's shader compiler collection -- glslc (a GCC/Clang-like
 # command line GLSL/HLSL -> SPIR-V compiler) and libshaderc, the API Vulkan
 # applications and ffmpeg/libplacebo/mpv compile shaders with.
-VERSION=2026.4; GIT=https://github.com/google/shaderc.git; REF=v2026.4
+VERSION=2026.5; GIT=https://github.com/google/shaderc.git; REF=v2026.5
 DEPS="glslang spirv-tools spirv-headers"
 BUILDSYS=cmake
 # Built against the staged glslang and SPIRV-Tools rather than source trees in

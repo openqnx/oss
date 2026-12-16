@@ -9,9 +9,9 @@
 | Upstream | https://www.python.org/ftp/python/3.14.0/Python-3.14.0.tar.xz |
 | SHA-256 | `2299dae542d395ce3883aca00d3c910307cd68e0b2f7336098c8e7b7eee9f3e9` |
 | Build system | GNU Autotools |
-| QNX patches | 2 |
+| QNX patches | 7 |
 | Build dependencies | [`zlib`](../zlib/) [`openssl`](../openssl/) [`libffi`](../libffi/) [`expat`](../expat/) [`bzip2`](../bzip2/) [`xz`](../xz/) [`sqlite`](../sqlite/) [`ncurses`](../ncurses/) [`readline`](../readline/) [`gdbm`](../gdbm/) [`zstd`](../zstd/) |
-| Run-time dependencies | [`bzip2`](../bzip2/) [`expat`](../expat/) [`gdbm`](../gdbm/) [`gettext`](../gettext/) [`libffi`](../libffi/) [`ncurses`](../ncurses/) [`openssl`](../openssl/) [`readline`](../readline/) [`sqlite`](../sqlite/) [`xz`](../xz/) [`zlib`](../zlib/) [`zstd`](../zstd/) |
+| Run-time dependencies | [`bzip2`](../bzip2/) [`expat`](../expat/) [`gdbm`](../gdbm/) [`gettext`](../gettext/) [`libffi`](../libffi/) [`libuuid`](../libuuid/) [`ncurses`](../ncurses/) [`openssl`](../openssl/) [`readline`](../readline/) [`sqlite`](../sqlite/) [`xz`](../xz/) [`zlib`](../zlib/) [`zstd`](../zstd/) |
 | Targets | QNX SDP 8.0 — `aarch64le`, `x86_64` |
 | On-target test | [`test_python`](../../tests/src/) |
 
@@ -91,11 +91,16 @@ tar xf dist/$(basename $URL) -C src/python3 --strip-components=1
 
 ### 3. Apply the QNX patches
 
-2 patch(es), each a separate file in [`patches/`](patches/), applied in order:
+7 patch(es), each a separate file in [`patches/`](patches/), applied in order:
 
 ```bash
 patch -p1 -d src/python3 < ports/python3/patches/0001-qnx-support.patch
 patch -p1 -d src/python3 < ports/python3/patches/0002-qnx-dirfd-o-directory.patch
+patch -p1 -d src/python3 < ports/python3/patches/0003-qnx-epoll-selector-close-empty.patch
+patch -p1 -d src/python3 < ports/python3/patches/0004-qnx-asyncio-no-siginterrupt.patch
+patch -p1 -d src/python3 < ports/python3/patches/0005-qnx-asyncio-iov-max.patch
+patch -p1 -d src/python3 < ports/python3/patches/0006-qnx-composite-locale-name.patch
+patch -p1 -d src/python3 < ports/python3/patches/0007-qnx-asyncio-pipe-write-end.patch
 ```
 
 **[`0001-qnx-support.patch`](patches/0001-qnx-support.patch)** — CPython: build for QNX.
@@ -124,6 +129,92 @@ Touches: `configure.ac`, `configure`, `Objects/mimalloc/prim/unix/prim.c`, `Incl
 > glob already opens with O_DIRECTORY.
 
 Touches: `Lib/os.py`, `Lib/shutil.py` · Upstream status: QNX-specific
+
+**[`0003-qnx-epoll-selector-close-empty.patch`](patches/0003-qnx-epoll-selector-close-empty.patch)** — QNX: EpollSelector.close() unregisters its file descriptors first.
+
+> The epoll of QNX 8.0 (libepoll.so.1, a resource manager thread inside the
+> process) crashes with SIGSEGV or hangs when two or more threads each close an
+> epoll object that still has file descriptors registered. A C program shows it
+> without Python: in every thread epoll_create1(), EPOLL_CTL_ADD, close() --
+> two threads, 300 rounds each, die; with EPOLL_CTL_DEL before the close, or
+> with nothing registered, 16 threads run 1000 rounds each.
+>
+> selectors.DefaultSelector is EpollSelector on QNX, and servers make one
+> selector per request thread (socketserver, the werkzeug development server):
+> eight requests at once killed python3. The selector now empties its epoll
+> object before closing it. Code that uses select.epoll directly has to do the
+> same.
+
+Touches: `Lib/selectors.py` · Upstream status: Inappropriate [works around a QNX library defect]
+
+**[`0004-qnx-asyncio-no-siginterrupt.patch`](patches/0004-qnx-asyncio-no-siginterrupt.patch)** — QNX: asyncio add_signal_handler() works without signal.siginterrupt().
+
+> QNX 8.0's libc has no siginterrupt() (its <signal.h> lists it under "Not
+> currently supported", and SA_RESTART is commented out), so CPython builds
+> the signal module without signal.siginterrupt. The Unix event loop's
+> add_signal_handler() calls it unconditionally and only catches OSError: on
+> QNX every add_signal_handler() raised AttributeError and left the handler
+> half installed. prompt_toolkit's Application.run() (SIGWINCH) failed with
+> "module 'signal' has no attribute 'siginterrupt'", and so would any asyncio
+> server that handles SIGINT or SIGTERM through the loop. The call only asks
+> for restarted system calls, which QNX never does, so it is skipped when the
+> function does not exist.
+
+Touches: `Lib/asyncio/unix_events.py` · Upstream status: Pending
+
+**[`0005-qnx-asyncio-iov-max.patch`](patches/0005-qnx-asyncio-iov-max.patch)** — QNX: asyncio sendmsg() with sysconf(SC_IOV_MAX) = -1.
+
+> QNX 8.0 has no IOV_MAX (<limits.h> undefines it and gives only
+> _XOPEN_IOV_MAX 16), and sysconf(_SC_IOV_MAX) returns -1, "no fixed
+> limit" (seen on a QNX 8.0.6 target: os.sysconf('SC_IOV_MAX') == -1 and
+> getconf IOV_MAX prints -1). asyncio's socket transport passes that value
+> to itertools.islice() as the number of buffers for one sendmsg(); islice
+> refuses -1, so the first write that has to queue data (a peer that does
+> not read at once, a large message) raised ValueError and closed the
+> connection ("Fatal write error on socket transport"). websockets' asyncio
+> client failed this way on every large send. A non-positive value now
+> means the POSIX minimum, 16 buffers per call.
+
+Touches: `Lib/asyncio/selector_events.py` · Upstream status: QNX-specific
+
+**[`0006-qnx-composite-locale-name.patch`](patches/0006-qnx-composite-locale-name.patch)** — QNX: locale.setlocale()/getlocale() answer with the category's own name, not QNX's composite state.
+
+> QNX 8.0's setlocale() answers for every category with the whole locale
+> state once the categories differ, also when one category is asked for:
+> Python starts with LC_CTYPE set from the environment, which QNX makes
+> "POSIX" when no LANG is set, so setlocale(LC_TIME, NULL) and every other
+> category answered "C;ctype:POSIX" (measured on QNX 8.0.6 x86_64 and
+> aarch64le). A state set one category at a time may also list every
+> category and no default name ("collate:C;ctype:C;...", seen by the
+> postgresql port). POSIX specifies the category's own name. locale.getlocale() handed the composite string to
+> _parse_localename(), which raised "ValueError: unknown locale:
+> C;ctype:POSIX", so every time.strptime() and datetime.strptime() failed
+> (_strptime asks getlocale(LC_TIME)), and with them babel's .po reader.
+> On QNX, locale.setlocale() and getlocale() now take the category's own
+> entry ("ctype:POSIX" -> "POSIX") or else the default name. QNX accepts
+> that name back, and a composite string too (it takes the category's own
+> entry from it), so calendar.different_locale still restores what it
+> saved. LC_ALL keeps the composite answer and getlocale(LC_ALL) still
+> raises TypeError, as on glibc.
+
+Touches: `Lib/locale.py` · Upstream status: QNX-specific
+
+**[`0007-qnx-asyncio-pipe-write-end.patch`](patches/0007-qnx-asyncio-pipe-write-end.patch)** — QNX: asyncio, the write end of a pipe watched for reading.
+
+> asyncio's pipe write transport watches its own fd for reading, to learn
+> that the reader has gone: on Linux the write end of a pipe becomes
+> "readable" only then. The pipe server of a stock QNX 8.0.6 image
+> (mkqnximage: "pipe -U 24:24") reports the write end readable as soon as
+> the reader has read, with epoll, poll and select alike. asyncio took that
+> for the reader closing and closed the transport: the second write to a
+> child's stdin failed with "Connection lost" (mcp's and fastmcp's stdio
+> clients: "Connection closed" after initialize), and communicate() gave the
+> child only the first 64 KiB of its input. AIX has the same behaviour and
+> CPython handles it there: no reader on a pipe's write end, and a socket
+> pair for a child's stdin. QNX now takes the same paths. A write after the
+> child has gone still fails at once (EPIPE).
+
+Touches: `Lib/asyncio/unix_events.py` · Upstream status: QNX-specific
 
 ### 4. Configure, build and install into the staging tree
 
@@ -264,14 +355,14 @@ cd -
 Why the configuration looks like this (from [`recipe.sh`](recipe.sh)):
 
 - Also linked at run time (found by scripts/gen-dependency-index): zstd
-- Prune the byte code that removed packages leave in site-packages (apk.trigger).
+- Prune the byte code that removed packages leave in site-packages (apk.trigger). Only site-packages itself: apk hands the trigger every changed directory that matches, as arguments. With site-packages/* and */* too, one "apk add" of a few hundred Python packages passed more than QNX's ARG_MAX (61440 bytes) and the trigger failed with "execve: Arg list too long". Adding, removing or upgrading a module changes site-packages itself (its directory or its .dist-info).
 - Cross-building CPython needs a *native* interpreter of the same version: the build freezes its own stdlib modules and runs setup steps with it. scripts/build-host-tools.sh puts one in hosttools/.
 
 Or all of steps 2–4 at once: `./scripts/qnxbuild -a $QNX_ARCH python3`.
 
 ### 5. What it installs
 
-3026 files under `/usr/local`: 3 shared-library entries, 8 programs, 283 headers.
+3027 files under `/usr/local`: 3 shared-library entries, 8 programs, 283 headers.
 
 ```
 /usr/local/lib/libpython3.14.so
@@ -351,6 +442,9 @@ PASS python3
    - stdlib and extension modules all load from the bundle
    - run a generator expression
    - core extension modules import
+   - setlocale() and getlocale() name one category when the categories differ
+   - time.strptime and datetime.strptime with LC_CTYPE set apart
+   - calendar switches LC_TIME and restores it; setlocale(LC_TIME, x) answers for LC_TIME
    - Py_FinalizeEx
 
 Results recorded in [`tests/results/`](../../tests/results/) (`scripts/record-results`, `scripts/verify-on-target`):
@@ -365,6 +459,11 @@ Results recorded in [`tests/results/`](../../tests/results/) (`scripts/record-re
 | aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | python3 3.14.0-r0 | ✅ PASS | 2026-11-21 | [log](../../tests/logs/8.0.6/aarch64le/python3-3.14.0-r0.log) |
 | aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | python3 3.14.0-r1 | ✅ PASS | 2026-11-25 | [log](../../tests/logs/8.0.6/aarch64le/python3-3.14.0-r1.log) |
 | aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | python3 3.14.0-r2 | ✅ PASS | 2026-12-08 | [log](../../tests/logs/8.0.6/aarch64le/python3-3.14.0-r2.log) |
+| aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | python3 3.14.0-r3 | ❌ FAIL | 2026-12-11 | [log](../../tests/logs/8.0.6/aarch64le/python3-3.14.0-r3.log) |
+| aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | python3 3.14.0-r4 | ✅ PASS | 2026-12-11 | [log](../../tests/logs/8.0.6/aarch64le/python3-3.14.0-r4.log) |
+| aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | python3 3.14.0-r5 | ✅ PASS | 2026-12-12 | [log](../../tests/logs/8.0.6/aarch64le/python3-3.14.0-r5.log) |
+| aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | python3 3.14.0-r6 | ✅ PASS | 2026-12-12 | [log](../../tests/logs/8.0.6/aarch64le/python3-3.14.0-r6.log) |
+| aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | python3 3.14.0-r7 | ✅ PASS | 2026-12-13 | [log](../../tests/logs/8.0.6/aarch64le/python3-3.14.0-r7.log) |
 | x86_64 | QEMU x86_64 (mkqnximage image + SDP runtime libraries) | bundle | – | ✅ PASS | 2026-10-30 | – |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image | apk:local-dists | – | ✅ PASS | 2026-10-30 | – |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image | apk:local-dists | python3 3.14.0-r0 | ✅ PASS | 2026-10-31 | [log](../../tests/logs/x86_64/python3-3.14.0-r0.log) |
@@ -372,7 +471,12 @@ Results recorded in [`tests/results/`](../../tests/results/) (`scripts/record-re
 | x86_64 | QEMU x86_64, vanilla mkqnximage image | apk:local-dists | python3 3.14.0-r3 | ✅ PASS | 2026-11-04 | [log](../../tests/logs/x86_64/python3-3.14.0-r3.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | python3 3.14.0-r0 | ✅ PASS | 2026-11-21 | [log](../../tests/logs/8.0.6/x86_64/python3-3.14.0-r0.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | python3 3.14.0-r1 | ✅ PASS | 2026-11-24 | [log](../../tests/logs/8.0.6/x86_64/python3-3.14.0-r1.log) |
-| x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | python3 3.14.0-r2 | ✅ PASS | 2026-12-08 | [log](../../tests/logs/8.0.6/x86_64/python3-3.14.0-r2.log) |
+| x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | python3 3.14.0-r2 | ❌ FAIL | 2026-12-11 | [log](../../tests/logs/8.0.6/x86_64/python3-3.14.0-r2.log) |
+| x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | python3 3.14.0-r3 | ✅ PASS | 2026-12-11 | [log](../../tests/logs/8.0.6/x86_64/python3-3.14.0-r3.log) |
+| x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | python3 3.14.0-r4 | ✅ PASS | 2026-12-11 | [log](../../tests/logs/8.0.6/x86_64/python3-3.14.0-r4.log) |
+| x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | python3 3.14.0-r5 | ✅ PASS | 2026-12-12 | [log](../../tests/logs/8.0.6/x86_64/python3-3.14.0-r5.log) |
+| x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | python3 3.14.0-r6 | ✅ PASS | 2026-12-12 | [log](../../tests/logs/8.0.6/x86_64/python3-3.14.0-r6.log) |
+| x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | python3 3.14.0-r7 | ✅ PASS | 2026-12-13 | [log](../../tests/logs/8.0.6/x86_64/python3-3.14.0-r7.log) |
 
 The targets are stock QNX SDP 8.0 QEMU images; [docs/qemu-test-vms.md](../../docs/qemu-test-vms.md) shows how to build the same ones and run the same commands yourself.
 
@@ -390,7 +494,12 @@ SHA256=2299dae542d395ce3883aca00d3c910307cd68e0b2f7336098c8e7b7eee9f3e9
 DEPS="zlib openssl libffi expat bzip2 xz sqlite ncurses readline gdbm zstd"
 BUILDSYS=autotools
 # Prune the byte code that removed packages leave in site-packages (apk.trigger).
-APK_TRIGGERS="/usr/local/lib/python3.14/site-packages /usr/local/lib/python3.14/site-packages/* /usr/local/lib/python3.14/site-packages/*/*"
+# Only site-packages itself: apk hands the trigger every changed directory that
+# matches, as arguments. With site-packages/* and */* too, one "apk add" of a few
+# hundred Python packages passed more than QNX's ARG_MAX (61440 bytes) and the
+# trigger failed with "execve: Arg list too long". Adding, removing or upgrading
+# a module changes site-packages itself (its directory or its .dist-info).
+APK_TRIGGERS="/usr/local/lib/python3.14/site-packages"
 # Cross-building CPython needs a *native* interpreter of the same version: the
 # build freezes its own stdlib modules and runs setup steps with it.
 # scripts/build-host-tools.sh puts one in hosttools/.

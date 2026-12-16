@@ -1,0 +1,24 @@
+Open libpq by its soname on QNX, where find_library() finds nothing
+
+ctypes.util.find_library() asks ldconfig, gcc or ld, none of which a QNX
+target has, so it answers None and importing psycopg stopped with
+"libpq library not found" (no implementation available). The runtime
+loader finds libpq.so.5, the soname of the postgresql component's libpq,
+on its own search path.
+
+Upstream-Status: QNX-specific
+
+--- a/psycopg/pq/misc.py
++++ b/psycopg/pq/misc.py
+@@ -125,6 +125,11 @@
+ 
+     else:
+         libname = ctypes.util.find_library("pq")
++        if libname is None and sys.platform.startswith("qnx"):
++            # ctypes.util.find_library() finds nothing on QNX (it asks
++            # ldconfig, gcc or ld, which a QNX target does not have): the
++            # runtime loader finds libpq by its soname.
++            libname = "libpq.so.5"
+ 
+     return libname
+ 

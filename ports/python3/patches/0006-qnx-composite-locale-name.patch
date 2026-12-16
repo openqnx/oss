@@ -1,0 +1,56 @@
+QNX: locale.setlocale()/getlocale() answer with the category's own name, not QNX's composite state.
+
+QNX 8.0's setlocale() answers for every category with the whole locale
+state once the categories differ, also when one category is asked for:
+Python starts with LC_CTYPE set from the environment, which QNX makes
+"POSIX" when no LANG is set, so setlocale(LC_TIME, NULL) and every other
+category answered "C;ctype:POSIX" (measured on QNX 8.0.6 x86_64 and
+aarch64le). A state set one category at a time may also list every
+category and no default name ("collate:C;ctype:C;...", seen by the
+postgresql port). POSIX specifies the category's own name. locale.getlocale() handed the composite string to
+_parse_localename(), which raised "ValueError: unknown locale:
+C;ctype:POSIX", so every time.strptime() and datetime.strptime() failed
+(_strptime asks getlocale(LC_TIME)), and with them babel's .po reader.
+On QNX, locale.setlocale() and getlocale() now take the category's own
+entry ("ctype:POSIX" -> "POSIX") or else the default name. QNX accepts
+that name back, and a composite string too (it takes the category's own
+entry from it), so calendar.different_locale still restores what it
+saved. LC_ALL keeps the composite answer and getlocale(LC_ALL) still
+raises TypeError, as on glibc.
+
+Upstream-Status: QNX-specific
+
+--- a/Lib/locale.py
++++ b/Lib/locale.py
+@@ -349,6 +349,31 @@
+ # overridden below)
+ _setlocale = setlocale
+ 
++if sys.platform == 'qnx':
++    # QNX's setlocale() answers for every category with the whole locale
++    # state once the categories differ: "C;ctype:POSIX" is the default name
++    # "C" with LC_CTYPE set to "POSIX", and a state set one category at a time
++    # may list every category ("collate:C;ctype:C;...").  POSIX specifies the
++    # category's own name, which getlocale() and _strptime need, and which
++    # QNX accepts back.  LC_ALL keeps the composite answer, as on glibc.
++    _qnx_category_keys = {LC_COLLATE: 'collate', LC_CTYPE: 'ctype',
++                          LC_MONETARY: 'monetary', LC_NUMERIC: 'numeric',
++                          LC_TIME: 'time', LC_MESSAGES: 'messages'}
++
++    def _setlocale(category, locale=None, _qnx_setlocale=_setlocale):
++        result = _qnx_setlocale(category, locale)
++        key = _qnx_category_keys.get(category)
++        if key is None or ';' not in result:
++            return result
++        default = None
++        for part in result.split(';'):
++            name, sep, value = part.partition(':')
++            if not sep:
++                default = part
++            elif name == key:
++                return value
++        return result if default is None else default
++
+ def _replace_encoding(code, encoding):
+     if '.' in code:
+         langname = code[:code.index('.')]

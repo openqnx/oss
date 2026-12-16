@@ -125,7 +125,7 @@ Or all of steps 2–4 at once: `./scripts/qnxbuild -a $QNX_ARCH libmtp`.
 
 ### 5. What it installs
 
-25 files under `/usr/local`: 2 shared-library entries, 21 programs, 1 headers.
+169 files under `/usr/local`: 2 shared-library entries, 21 programs, 1 headers.
 
 ```
 /usr/local/lib/libmtp.so
@@ -216,8 +216,12 @@ Results recorded in [`tests/results/`](../../tests/results/) (`scripts/record-re
 |---|---|---|---|---|---|---|
 | aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | libmtp 1.1.23-r0 | ✅ PASS | 2026-12-04 | [log](../../tests/logs/8.0.6/aarch64le/libmtp-1.1.23-r0.log) |
 | aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | libmtp 1.1.23-r1 | ✅ PASS | 2026-12-05 | [log](../../tests/logs/8.0.6/aarch64le/libmtp-1.1.23-r1.log) |
+| aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | libmtp 1.1.23-r2 | ✅ PASS | 2026-12-12 | [log](../../tests/logs/8.0.6/aarch64le/libmtp-1.1.23-r2.log) |
+| aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | libmtp 1.1.23-r3 | ✅ PASS | 2026-12-12 | [log](../../tests/logs/8.0.6/aarch64le/libmtp-1.1.23-r3.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | libmtp 1.1.23-r0 | ✅ PASS | 2026-12-04 | [log](../../tests/logs/8.0.6/x86_64/libmtp-1.1.23-r0.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | libmtp 1.1.23-r1 | ✅ PASS | 2026-12-05 | [log](../../tests/logs/8.0.6/x86_64/libmtp-1.1.23-r1.log) |
+| x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | libmtp 1.1.23-r2 | ✅ PASS | 2026-12-12 | [log](../../tests/logs/8.0.6/x86_64/libmtp-1.1.23-r2.log) |
+| x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | libmtp 1.1.23-r3 | ✅ PASS | 2026-12-12 | [log](../../tests/logs/8.0.6/x86_64/libmtp-1.1.23-r3.log) |
 
 The targets are stock QNX SDP 8.0 QEMU images; [docs/qemu-test-vms.md](../../docs/qemu-test-vms.md) shows how to build the same ones and run the same commands yourself.
 

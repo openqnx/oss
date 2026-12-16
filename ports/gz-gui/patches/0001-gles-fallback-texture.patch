@@ -1,0 +1,29 @@
+Use GL_UNSIGNED_BYTE for the fallback texture where OpenGL ES lacks GL_UNSIGNED_INT_8_8_8_8_REV.
+
+MinimalScene's slow fallback path uploads the camera image (PF_R8G8B8A8:
+bytes R, G, B, A) with glTexSubImage2D(GL_RGBA, GL_UNSIGNED_INT_8_8_8_8_REV),
+a desktop OpenGL type. Qt on QNX is built for OpenGL ES (the SDP's EGL and
+GLES), whose headers do not define it, so the file does not compile. With
+GL_RGBA the _REV packed type means bytes R, G, B, A in memory on a
+little-endian CPU, which is what GL_UNSIGNED_BYTE means everywhere: use that
+where the packed type is not defined (both QNX targets are little-endian).
+The qnx-ports fork of gz-gui makes the same replacement unconditionally.
+
+Upstream-Status: QNX-specific
+
+--- a/src/plugins/minimal_scene/EngineToQtInterface.cc
++++ b/src/plugins/minimal_scene/EngineToQtInterface.cc
+@@ -176,7 +176,13 @@
+     glFuncs->glTexSubImage2D(
+       GL_TEXTURE_2D, 0, 0, 0, GLsizei(this->dataPtr->fallbackImage->Width()),
+       GLsizei(this->dataPtr->fallbackImage->Height()), GL_RGBA,
++#ifdef GL_UNSIGNED_INT_8_8_8_8_REV
+       GL_UNSIGNED_INT_8_8_8_8_REV, this->dataPtr->fallbackImage->Data());
++#else
++      // OpenGL ES has no packed 8_8_8_8_REV type; on a little-endian CPU it
++      // is the same byte order (R, G, B, A in memory) as GL_UNSIGNED_BYTE.
++      GL_UNSIGNED_BYTE, this->dataPtr->fallbackImage->Data());
++#endif
+ 
+     return this->dataPtr->fallbackTexture;
+   }

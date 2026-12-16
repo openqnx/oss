@@ -1,0 +1,105 @@
+fakeroot 2.x: leave out the stat wrappers whose function configure did not find.
+
+2.0 moved the stat/lstat/fstat/fstatat symbol wrappers and their *64
+twins out of libfakeroot.c into libfakeroot_time64_entry.c, and lost the
+__GLIBC__ >= 2.33 guard they had there. Each one is now compiled unless
+NO_WRAP_<F>_SYMBOL is set, and uses <F>_ARG, which configure writes to
+fakerootconfig.h only when it found a function to wrap. QNX's libc has
+stat, lstat, fstat and fstatat (configure sets NO_WRAP_* for those: no
+extra wrapper) but no stat64 family at all, so neither NO_WRAP_STAT64_SYMBOL
+nor STAT64_ARG is defined and the file does not compile ("expected ';'
+before 'STAT64_ARG'"; the config.h template #undefs NO_WRAP_*, so it
+cannot be set from CFLAGS). Compile each wrapper only when its <F>_ARG
+exists as well.
+
+Upstream-Status: Pending
+
+--- a/libfakeroot_time64_entry.c
++++ b/libfakeroot_time64_entry.c
+@@ -21,6 +21,14 @@
+ #include "libfakeroot-internal.h"
+ 
+ /*
++ Each wrapper below needs its <X>_ARG macro, which configure writes to
++ fakerootconfig.h only when it found the function to wrap. A C library
++ without the glibc *64 functions (QNX has stat, lstat, fstat and fstatat
++ only) gets no STAT64_ARG etc., so those wrappers are left out there, as
++ libfakeroot.c leaves out its *64 functions without STAT64_SUPPORT.
++*/
++
++/*
+  glibc headers rename the asm symbol for lstat64, stat64, fstat64, fstatat64
+  on 32bit time_t platforms, _if_ -D_TIME_BITS=64 is set.
+  Unfortunately us redefining the functions then results in duplicate symbols
+@@ -29,7 +37,7 @@
+  Solution: put these functions into its own .c, which does not include
+  <sys/stat.h>.
+ */
+-#ifndef NO_WRAP_LSTAT_SYMBOL
++#if !defined(NO_WRAP_LSTAT_SYMBOL) && defined(LSTAT_ARG)
+   extern int WRAP_LSTAT LSTAT_ARG(int ver, const char *file_name, void *statbuf);
+ 
+   /* glibc exports both lstat and __xstat */
+@@ -38,7 +46,7 @@
+   }
+ #endif
+ 
+-#ifndef NO_WRAP_STAT_SYMBOL
++#if !defined(NO_WRAP_STAT_SYMBOL) && defined(STAT_ARG)
+   extern int WRAP_STAT STAT_ARG(int ver, const char *file_name, void *st);
+ 
+   /* glibc exports both stat and __xstat */
+@@ -46,7 +54,7 @@
+      return WRAP_STAT STAT_ARG(_STAT_VER, file_name, st);
+   }
+ #endif
+-#ifndef NO_WRAP_FSTAT_SYMBOL
++#if !defined(NO_WRAP_FSTAT_SYMBOL) && defined(FSTAT_ARG)
+   extern int WRAP_FSTAT FSTAT_ARG(int ver, int fd, void *st);
+ 
+   /* glibc exports both fstat and __fxstat */
+@@ -55,7 +63,7 @@
+   }
+ #endif
+ 
+-  #if defined(HAVE_FSTATAT) && !defined(NO_WRAP_FSTATAT_SYMBOL)
++  #if defined(HAVE_FSTATAT) && !defined(NO_WRAP_FSTATAT_SYMBOL) && defined(FSTATAT_ARG)
+     extern int WRAP_FSTATAT FSTATAT_ARG(int ver, int dir_fd, const char *path, void *st, int flags);
+ 
+     /* glibc exports both fstatat and __fxstatat */
+@@ -64,7 +72,7 @@
+     }
+   #endif
+ 
+-    #ifndef NO_WRAP_LSTAT64_SYMBOL
++    #if !defined(NO_WRAP_LSTAT64_SYMBOL) && defined(LSTAT64_ARG)
+     extern int WRAP_LSTAT64 LSTAT64_ARG (int ver, const char *file_name, void *st);
+ 
+     /* glibc exports both lstat64 and __xstat64 */
+@@ -72,7 +80,7 @@
+        return WRAP_LSTAT64 LSTAT64_ARG(_STAT_VER, file_name, st);
+     }
+     #endif
+-    #ifndef NO_WRAP_STAT64_SYMBOL
++    #if !defined(NO_WRAP_STAT64_SYMBOL) && defined(STAT64_ARG)
+     extern int WRAP_STAT64 STAT64_ARG(int ver, const char *file_name, void *st);
+ 
+     /* glibc exports both stat64 and __xstat64 */
+@@ -80,7 +88,7 @@
+        return WRAP_STAT64 STAT64_ARG(_STAT_VER, file_name, st);
+     }
+     #endif
+-    #ifndef NO_WRAP_FSTAT64_SYMBOL
++    #if !defined(NO_WRAP_FSTAT64_SYMBOL) && defined(FSTAT64_ARG)
+     extern int WRAP_FSTAT64 FSTAT64_ARG(int ver, int fd, void *st);
+ 
+     /* glibc exports both fstat64 and __fxstat64 */
+@@ -89,7 +97,7 @@
+     }
+     #endif
+ 
+-    #if defined(HAVE_FSTATAT) && !defined(NO_WRAP_FSTATAT64_SYMBOL)
++    #if defined(HAVE_FSTATAT) && !defined(NO_WRAP_FSTATAT64_SYMBOL) && defined(FSTATAT64_ARG)
+     extern int WRAP_FSTATAT64 FSTATAT64_ARG(int ver, int dir_fd, const char *path, void *st, int flags);
+ 
+     /* glibc exports both fstatat64 and __fxstatat64 */

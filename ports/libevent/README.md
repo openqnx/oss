@@ -8,7 +8,7 @@
 |---|---|
 | Upstream | https://github.com/libevent/libevent.git (tag `release-2.1.12-stable`) |
 | Build system | CMake |
-| QNX patches | 1 |
+| QNX patches | 2 |
 | Build dependencies | [`openssl`](../openssl/) |
 | Run-time dependencies | [`openssl`](../openssl/) |
 | Targets | QNX SDP 8.0 — `aarch64le`, `x86_64` |
@@ -82,10 +82,11 @@ git clone --depth 1 -b release-2.1.12-stable --recurse-submodules --shallow-subm
 
 ### 3. Apply the QNX patches
 
-1 patch(es), each a separate file in [`patches/`](patches/), applied in order:
+2 patch(es), each a separate file in [`patches/`](patches/), applied in order:
 
 ```bash
 patch -p1 -d src/libevent < ports/libevent/patches/0001-qnx-sa-restart-and-epollet.patch
+patch -p1 -d src/libevent < ports/libevent/patches/0002-qnx-epoll-changelist-early-close.patch
 ```
 
 **[`0001-qnx-sa-restart-and-epollet.patch`](patches/0001-qnx-sa-restart-and-epollet.patch)** — libevent: QNX's epoll has no EPOLLET.
@@ -95,6 +96,18 @@ patch -p1 -d src/libevent < ports/libevent/patches/0001-qnx-sa-restart-and-epoll
 > gets another backend instead of silently level-triggered events.
 
 Touches: `epoll.c`, `signal.c` · Upstream status: QNX-specific
+
+**[`0002-qnx-epoll-changelist-early-close.patch`](patches/0002-qnx-epoll-changelist-early-close.patch)** — QNX: the changelist epoll backend promised EV_FEATURE_EARLY_CLOSE; event_rpcgen.py runs with python3.
+
+> QNX has no EPOLLRDHUP, so EV_CLOSED never fires. The plain epoll backend
+> already uses EARLY_CLOSE_IF_HAVE_RDHUP; the changelist backend hard-coded the
+> feature, and asking for EV_FEATURE_EARLY_CLOSE gave a base that never reports
+> a closed peer.
+>
+> event_rpcgen.py (installed) started with "#!/usr/bin/env python": a QNX
+> target has python3 only.
+
+Touches: `epoll.c`, `event_rpcgen.py` · Upstream status: Pending
 
 ### 4. Configure, build and install into the staging tree
 
@@ -214,10 +227,12 @@ Results recorded in [`tests/results/`](../../tests/results/) (`scripts/record-re
 | aarch64le | QEMU aarch64le, vanilla mkqnximage image | apk:local-dists | libevent 2.1.12-r0 | ✅ PASS | 2026-11-01 | [log](../../tests/logs/aarch64le/libevent-2.1.12-r0.log) |
 | aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | libevent 2.1.12-r0 | ✅ PASS | 2026-11-24 | [log](../../tests/logs/8.0.6/aarch64le/libevent-2.1.12-r0.log) |
 | aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | libevent 2.1.12-r1 | ✅ PASS | 2026-11-27 | [log](../../tests/logs/8.0.6/aarch64le/libevent-2.1.12-r1.log) |
+| aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | libevent 2.1.12-r2 | ✅ PASS | 2026-12-11 | [log](../../tests/logs/8.0.6/aarch64le/libevent-2.1.12-r2.log) |
 | x86_64 | QEMU x86_64 (mkqnximage image + SDP runtime libraries) | bundle | – | ✅ PASS | 2026-10-30 | – |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image | apk:local-dists | libevent 2.1.12-r0 | ✅ PASS | 2026-11-01 | [log](../../tests/logs/x86_64/libevent-2.1.12-r0.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | libevent 2.1.12-r0 | ✅ PASS | 2026-11-24 | [log](../../tests/logs/8.0.6/x86_64/libevent-2.1.12-r0.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | libevent 2.1.12-r1 | ✅ PASS | 2026-11-27 | [log](../../tests/logs/8.0.6/x86_64/libevent-2.1.12-r1.log) |
+| x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | libevent 2.1.12-r2 | ✅ PASS | 2026-12-11 | [log](../../tests/logs/8.0.6/x86_64/libevent-2.1.12-r2.log) |
 
 The targets are stock QNX SDP 8.0 QEMU images; [docs/qemu-test-vms.md](../../docs/qemu-test-vms.md) shows how to build the same ones and run the same commands yourself.
 

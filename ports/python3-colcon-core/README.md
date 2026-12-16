@@ -1,4 +1,4 @@
-# python3-colcon-core 0.21.3
+# python3-colcon-core 0.21.4
 
 > Command line tool to build sets of software packages
 
@@ -6,8 +6,8 @@
 
 | | |
 |---|---|
-| Upstream | https://files.pythonhosted.org/packages/8f/ab/f52f1c8410518f4419ed7bb06550c9bb26acf1928848ae23136c0dbd51e5/colcon_core-0.21.3-py3-none-any.whl |
-| SHA-256 | `033b06d77f972ce043efcbd7058a8020892d671e5b862dbb2cebe866a03e8ae7` |
+| Upstream | https://files.pythonhosted.org/packages/3a/9c/e99b127fb5bdef74623033e078cea2f42fef7d4436a4e16d7c3a58acdaab/colcon_core-0.21.4-py3-none-any.whl |
+| SHA-256 | `12444ca003205cf6cf325a242cb7776489f85304dfaf0ffbf41b8ab839f46d42` |
 | Build system | custom (see recipe) |
 | QNX patches | 0 |
 | Build dependencies | [`python3`](../python3/) [`python3-distlib`](../python3-distlib/) [`python3-empy`](../python3-empy/) [`python3-packaging`](../python3-packaging/) [`python3-pytest`](../python3-pytest/) [`python3-pytest-cov`](../python3-pytest-cov/) [`python3-pytest-repeat`](../python3-pytest-repeat/) [`python3-pytest-rerunfailures`](../python3-pytest-rerunfailures/) [`python3-setuptools`](../python3-setuptools/) |
@@ -79,10 +79,10 @@ source ./env.sh aarch64le              # or x86_64; once per shell
 ### 2. Get the upstream source
 
 ```bash
-URL=https://files.pythonhosted.org/packages/8f/ab/f52f1c8410518f4419ed7bb06550c9bb26acf1928848ae23136c0dbd51e5/colcon_core-0.21.3-py3-none-any.whl
+URL=https://files.pythonhosted.org/packages/3a/9c/e99b127fb5bdef74623033e078cea2f42fef7d4436a4e16d7c3a58acdaab/colcon_core-0.21.4-py3-none-any.whl
 mkdir -p dist src/python3-colcon-core
 curl -fL -o dist/$(basename $URL) $URL
-echo "033b06d77f972ce043efcbd7058a8020892d671e5b862dbb2cebe866a03e8ae7  dist/$(basename $URL)" | sha256sum -c -
+echo "12444ca003205cf6cf325a242cb7776489f85304dfaf0ffbf41b8ab839f46d42  dist/$(basename $URL)" | sha256sum -c -
 tar xf dist/$(basename $URL) -C src/python3-colcon-core --strip-components=1
 ```
 
@@ -285,6 +285,9 @@ Results recorded in [`tests/results/`](../../tests/results/) (`scripts/record-re
 | aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | python3-pytest-rerunfailures 16.7-r1 | ✅ PASS | 2026-11-28 | [log](../../tests/logs/8.0.6/aarch64le/python3-pytest-rerunfailures-16.7-r1.log) |
 | aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | python3-pyyaml 6.0.4-r1 | ✅ PASS | 2026-11-28 | [log](../../tests/logs/8.0.6/aarch64le/python3-pyyaml-6.0.4-r1.log) |
 | aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | python3-argcomplete 3.8.0-r0 | ✅ PASS | 2026-11-29 | [log](../../tests/logs/8.0.6/aarch64le/python3-argcomplete-3.8.0-r0.log) |
+| aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | python3-colcon-core 0.21.4-r0 | ✅ PASS | 2026-12-12 | [log](../../tests/logs/8.0.6/aarch64le/python3-colcon-core-0.21.4-r0.log) |
+| aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | python3-distlib 0.4.5-r0 | ✅ PASS | 2026-12-12 | [log](../../tests/logs/8.0.6/aarch64le/python3-distlib-0.4.5-r0.log) |
+| aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | python3-docutils 0.23.1-r0 | ✅ PASS | 2026-12-12 | [log](../../tests/logs/8.0.6/aarch64le/python3-docutils-0.23.1-r0.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image | apk:local-dists | python3-argcomplete 3.7.2-r0 | ✅ PASS | 2026-11-01 | [log](../../tests/logs/x86_64/python3-argcomplete-3.7.2-r0.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image | apk:local-dists | python3-catkin-pkg 1.1.1-r0 | ✅ PASS | 2026-11-01 | [log](../../tests/logs/x86_64/python3-catkin-pkg-1.1.1-r0.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image | apk:local-dists | python3-colcon-argcomplete 0.3.3-r0 | ✅ PASS | 2026-11-01 | [log](../../tests/logs/x86_64/python3-colcon-argcomplete-0.3.3-r0.log) |
@@ -380,12 +383,15 @@ Results recorded in [`tests/results/`](../../tests/results/) (`scripts/record-re
 | x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | python3-pytest-rerunfailures 16.7-r1 | ✅ PASS | 2026-11-27 | [log](../../tests/logs/8.0.6/x86_64/python3-pytest-rerunfailures-16.7-r1.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | python3-pyyaml 6.0.4-r1 | ✅ PASS | 2026-11-27 | [log](../../tests/logs/8.0.6/x86_64/python3-pyyaml-6.0.4-r1.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | python3-argcomplete 3.8.0-r0 | ✅ PASS | 2026-11-29 | [log](../../tests/logs/8.0.6/x86_64/python3-argcomplete-3.8.0-r0.log) |
+| x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | python3-colcon-core 0.21.4-r0 | ✅ PASS | 2026-12-12 | [log](../../tests/logs/8.0.6/x86_64/python3-colcon-core-0.21.4-r0.log) |
+| x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | python3-distlib 0.4.5-r0 | ✅ PASS | 2026-12-12 | [log](../../tests/logs/8.0.6/x86_64/python3-distlib-0.4.5-r0.log) |
+| x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | python3-docutils 0.23.1-r0 | ✅ PASS | 2026-12-12 | [log](../../tests/logs/8.0.6/x86_64/python3-docutils-0.23.1-r0.log) |
 
 The targets are stock QNX SDP 8.0 QEMU images; [docs/qemu-test-vms.md](../../docs/qemu-test-vms.md) shows how to build the same ones and run the same commands yourself.
 
 ## Versions
 
-This recipe builds **0.21.3**. Every version stays available: packages in `dists/8.0/<arch>/` (`apk add python3-colcon-core=<version>`), sources in `ported/python3-colcon-core/<version>/`, results per version in `tests/results/`. Newer upstream releases: `scripts/check-updates python3-colcon-core`; port one with `scripts/port-update python3-colcon-core`.
+This recipe builds **0.21.4**. Kept from earlier: `0.21.3` ([recipe and patches](versions/0.21.3/)). Every version stays available: packages in `dists/8.0/<arch>/` (`apk add python3-colcon-core=<version>`), sources in `ported/python3-colcon-core/<version>/`, results per version in `tests/results/`. Newer upstream releases: `scripts/check-updates python3-colcon-core`; port one with `scripts/port-update python3-colcon-core`.
 
 <details><summary>recipe.sh</summary>
 
@@ -398,9 +404,9 @@ This recipe builds **0.21.3**. Every version stays available: packages in `dists
 # importlib.metadata entry points).
 # Pure Python: the published wheel is platform independent, so it is
 # installed as released (see scripts/lib/pywheel.sh).
-VERSION=0.21.3
-TARBALL=https://files.pythonhosted.org/packages/8f/ab/f52f1c8410518f4419ed7bb06550c9bb26acf1928848ae23136c0dbd51e5/colcon_core-0.21.3-py3-none-any.whl
-SHA256=033b06d77f972ce043efcbd7058a8020892d671e5b862dbb2cebe866a03e8ae7
+VERSION=0.21.4
+TARBALL=https://files.pythonhosted.org/packages/3a/9c/e99b127fb5bdef74623033e078cea2f42fef7d4436a4e16d7c3a58acdaab/colcon_core-0.21.4-py3-none-any.whl
+SHA256=12444ca003205cf6cf325a242cb7776489f85304dfaf0ffbf41b8ab839f46d42
 DEPS="python3 python3-distlib python3-empy python3-packaging python3-pytest python3-pytest-cov python3-pytest-repeat python3-pytest-rerunfailures python3-setuptools"
 # Python modules are imported, not linked: what they need is named here.
 RUNTIME_DEPS="python3 python3-distlib python3-empy python3-packaging python3-pytest python3-pytest-cov python3-pytest-repeat python3-pytest-rerunfailures python3-setuptools"

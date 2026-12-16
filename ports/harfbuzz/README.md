@@ -1,4 +1,4 @@
-# harfbuzz 10.1.0
+# harfbuzz 15.2.0
 
 > OpenType text shaping engine
 
@@ -6,11 +6,11 @@
 
 | | |
 |---|---|
-| Upstream | https://github.com/harfbuzz/harfbuzz.git (tag `10.1.0`) |
+| Upstream | https://github.com/harfbuzz/harfbuzz.git (tag `15.2.0`) |
 | Build system | Meson |
 | QNX patches | 0 |
-| Build dependencies | [`freetype`](../freetype/) [`glib`](../glib/) [`icu`](../icu/) [`graphite2`](../graphite2/) |
-| Run-time dependencies | [`freetype`](../freetype/) [`glib`](../glib/) [`graphite2`](../graphite2/) [`icu`](../icu/) |
+| Build dependencies | [`freetype`](../freetype/) [`glib`](../glib/) [`icu`](../icu/) [`graphite2`](../graphite2/) [`libpng`](../libpng/) [`zlib`](../zlib/) |
+| Run-time dependencies | [`freetype`](../freetype/) [`glib`](../glib/) [`graphite2`](../graphite2/) [`icu`](../icu/) [`libpng`](../libpng/) [`zlib`](../zlib/) |
 | Targets | QNX SDP 8.0 — `aarch64le`, `x86_64` |
 | On-target test | [`test_harfbuzz`](../../tests/src/) |
 
@@ -70,7 +70,7 @@ source ./env.sh aarch64le              # or x86_64; once per shell
 **Build the dependencies first** (14 component(s)), or let `qnxbuild` do it:
 
 ```bash
-./scripts/qnxbuild freetype glib icu graphite2
+./scripts/qnxbuild freetype glib icu graphite2 libpng zlib
 ```
 
 <details><summary>Full build chain (14)</summary>
@@ -81,7 +81,7 @@ source ./env.sh aarch64le              # or x86_64; once per shell
 ### 2. Get the upstream source
 
 ```bash
-git clone --depth 1 -b 10.1.0 --recurse-submodules --shallow-submodules \
+git clone --depth 1 -b 15.2.0 --recurse-submodules --shallow-submodules \
     https://github.com/harfbuzz/harfbuzz.git src/harfbuzz
 ```
 
@@ -106,30 +106,45 @@ meson setup build/$QNX_ARCH/harfbuzz src/harfbuzz \
       -Dicu=enabled \
       -Dgraphite2=enabled \
       -Dcairo=disabled \
-      -Dchafa=disabled
+      -Dchafa=disabled \
+      -Dpng=enabled \
+      -Dzlib=enabled \
+      -Draster=enabled \
+      -Dvector=enabled \
+      -Dgpu=enabled \
+      -Dgpu_demo=disabled
 ninja -C build/$QNX_ARCH/harfbuzz
 DESTDIR=$STAGE ninja -C build/$QNX_ARCH/harfbuzz install
 ```
+
+Why the configuration looks like this (from [`recipe.sh`](recipe.sh)):
+
+- HarfBuzz 15 (10.1.0 kept in versions/): the soname stays libharfbuzz.so.0 (the file is .so.0.61520.0; HarfBuzz keeps its ABI), so its users need no rebuild. 15 changed behaviour: scaled glyph extents round outward, empty glyphs have zero extents, and the deprecated hb_font_set_face() does nothing (no dependent port calls it). New libraries, built (no new dependencies): harfbuzz-raster (glyph rasterizer, PNG in/out with libpng), harfbuzz-vector (SVG/PDF output, zlib) and harfbuzz-gpu (GLSL shader sources and glyph encoding; it does not link GL). png and zlib are named, not "auto": both are already in HarfBuzz's closure through freetype. The GLFW/GLEW demo is off.
 
 Or all of steps 2–4 at once: `./scripts/qnxbuild -a $QNX_ARCH harfbuzz`.
 
 ### 5. What it installs
 
-61 files under `/usr/local`: 12 shared-library entries, 40 headers.
+82 files under `/usr/local`: 21 shared-library entries, 46 headers.
 
 ```
 /usr/local/lib/libharfbuzz-gobject.so
 /usr/local/lib/libharfbuzz-gobject.so.0
-/usr/local/lib/libharfbuzz-gobject.so.0.61010.0
+/usr/local/lib/libharfbuzz-gobject.so.0.61520.0
+/usr/local/lib/libharfbuzz-gpu.so
+/usr/local/lib/libharfbuzz-gpu.so.0
+/usr/local/lib/libharfbuzz-gpu.so.0.61520.0
 /usr/local/lib/libharfbuzz-icu.so
 /usr/local/lib/libharfbuzz-icu.so.0
-/usr/local/lib/libharfbuzz-icu.so.0.61010.0
+/usr/local/lib/libharfbuzz-icu.so.0.61520.0
+/usr/local/lib/libharfbuzz-raster.so
+/usr/local/lib/libharfbuzz-raster.so.0
+/usr/local/lib/libharfbuzz-raster.so.0.61520.0
 /usr/local/lib/libharfbuzz-subset.so
 /usr/local/lib/libharfbuzz-subset.so.0
-/usr/local/lib/libharfbuzz-subset.so.0.61010.0
-/usr/local/lib/libharfbuzz.so
-/usr/local/lib/libharfbuzz.so.0
-/usr/local/lib/libharfbuzz.so.0.61010.0
+/usr/local/lib/libharfbuzz-subset.so.0.61520.0
+/usr/local/lib/libharfbuzz-vector.so
+...
 ```
 
 The complete list is `stage/<arch>/.manifest/harfbuzz` after a build.
@@ -199,6 +214,10 @@ PASS harfbuzz
    - cmap: A -> 36, V -> 57
    - unmapped private-use code point
    - GSUB and GPOS present
+   - extents of A in font units: the glyf box 16,0 - 1384,1493
+   - space (empty glyph 3): zero extents
+   - scaled extents of A round outward: 7, 669 wide, 730 high
+   - hb_version_atleast(15, 0, 0)
    - \"office\": ffi ligature (glyph 5044) spanning clusters 1-3
    - LTR Latin guessed
    - \"office\" with -liga keeps f f i
@@ -215,27 +234,41 @@ Results recorded in [`tests/results/`](../../tests/results/) (`scripts/record-re
 | aarch64le | QEMU aarch64le, vanilla mkqnximage image | apk:local-dists | harfbuzz 10.1.0-r0 | ✅ PASS | 2026-11-01 | [log](../../tests/logs/aarch64le/harfbuzz-10.1.0-r0.log) |
 | aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | harfbuzz 10.1.0-r0 | ✅ PASS | 2026-11-24 | [log](../../tests/logs/8.0.6/aarch64le/harfbuzz-10.1.0-r0.log) |
 | aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | harfbuzz 10.1.0-r1 | ✅ PASS | 2026-11-27 | [log](../../tests/logs/8.0.6/aarch64le/harfbuzz-10.1.0-r1.log) |
+| aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | harfbuzz 15.2.0-r0 | ✅ PASS | 2026-12-12 | [log](../../tests/logs/8.0.6/aarch64le/harfbuzz-15.2.0-r0.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image | apk:local-dists | harfbuzz 10.1.0-r0 | ✅ PASS | 2026-10-31 | [log](../../tests/logs/x86_64/harfbuzz-10.1.0-r0.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image | apk:local-dists | harfbuzz 10.1.0-r0 | ✅ PASS | 2026-11-01 | [log](../../tests/logs/x86_64/harfbuzz-10.1.0-r0.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | harfbuzz 10.1.0-r0 | ✅ PASS | 2026-11-24 | [log](../../tests/logs/8.0.6/x86_64/harfbuzz-10.1.0-r0.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | harfbuzz 10.1.0-r1 | ✅ PASS | 2026-11-27 | [log](../../tests/logs/8.0.6/x86_64/harfbuzz-10.1.0-r1.log) |
+| x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | harfbuzz 15.2.0-r0 | ✅ PASS | 2026-12-12 | [log](../../tests/logs/8.0.6/x86_64/harfbuzz-15.2.0-r0.log) |
 
 The targets are stock QNX SDP 8.0 QEMU images; [docs/qemu-test-vms.md](../../docs/qemu-test-vms.md) shows how to build the same ones and run the same commands yourself.
 
 ## Versions
 
-This recipe builds **10.1.0**. Every version stays available: packages in `dists/8.0/<arch>/` (`apk add harfbuzz=<version>`), sources in `ported/harfbuzz/<version>/`, results per version in `tests/results/`. Newer upstream releases: `scripts/check-updates harfbuzz`; port one with `scripts/port-update harfbuzz`.
+This recipe builds **15.2.0**. Kept from earlier: `10.1.0` ([recipe and patches](versions/10.1.0/)). Every version stays available: packages in `dists/8.0/<arch>/` (`apk add harfbuzz=<version>`), sources in `ported/harfbuzz/<version>/`, results per version in `tests/results/`. Newer upstream releases: `scripts/check-updates harfbuzz`; port one with `scripts/port-update harfbuzz`.
 
 <details><summary>recipe.sh</summary>
 
 ```bash
-VERSION=10.1.0; GIT=https://github.com/harfbuzz/harfbuzz.git; REF=10.1.0
-DEPS="freetype glib icu graphite2"
+VERSION=15.2.0; GIT=https://github.com/harfbuzz/harfbuzz.git; REF=15.2.0
+# HarfBuzz 15 (10.1.0 kept in versions/): the soname stays libharfbuzz.so.0
+# (the file is .so.0.61520.0; HarfBuzz keeps its ABI), so its users need no
+# rebuild. 15 changed behaviour: scaled glyph extents round outward, empty
+# glyphs have zero extents, and the deprecated hb_font_set_face() does
+# nothing (no dependent port calls it).
+# New libraries, built (no new dependencies): harfbuzz-raster (glyph
+# rasterizer, PNG in/out with libpng), harfbuzz-vector (SVG/PDF output,
+# zlib) and harfbuzz-gpu (GLSL shader sources and glyph encoding; it does not
+# link GL). png and zlib are named, not "auto": both are already in
+# HarfBuzz's closure through freetype. The GLFW/GLEW demo is off.
+DEPS="freetype glib icu graphite2 libpng zlib"
 BUILDSYS=meson
 MESON_ARGS_EXTRA=( -Dtests=disabled -Ddocs=disabled -Dbenchmark=disabled
                    -Dutilities=disabled -Dintrospection=disabled
                    -Dfreetype=enabled -Dglib=enabled -Dicu=enabled
-                   -Dgraphite2=enabled -Dcairo=disabled -Dchafa=disabled )
+                   -Dgraphite2=enabled -Dcairo=disabled -Dchafa=disabled
+                   -Dpng=enabled -Dzlib=enabled
+                   -Draster=enabled -Dvector=enabled -Dgpu=enabled -Dgpu_demo=disabled )
 ```
 </details>
 

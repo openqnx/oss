@@ -9,11 +9,11 @@
 | Upstream | https://www.cpan.org/src/5.0/perl-5.40.2.tar.gz |
 | SHA-256 | `10d4647cfbb543a7f9ae3e5f6851ec49305232ea7621aed24c7cfbb0bef4b70d` |
 | Build system | custom (see recipe) |
-| QNX patches | 2 |
+| QNX patches | 4 |
 | Build dependencies | [`libxcrypt`](../libxcrypt/) |
 | Run-time dependencies | [`libxcrypt`](../libxcrypt/) |
 | Targets | QNX SDP 8.0 — `aarch64le`, `x86_64` |
-| On-target test | none (no run-time code) |
+| On-target test | [`test_perl`](../../tests/src/) |
 
 ## Install and remove on a target
 
@@ -32,7 +32,8 @@ Each package's page gives the exact file, URL, SHA-256 and dependencies per arch
 ```sh
 # on the QNX target, as root
 apk add perl perl-dev
-apk del perl perl-dev
+apk add qnx-test-perl && /usr/local/bin/qnx-port-tests/test_perl    # its on-target test, from tests-8.0.6-<arch>-p
+apk del perl perl-dev qnx-test-perl
 ```
 
 By hand (B-2), from the release `packages-8.0.6-<arch>-p`; take `<file>` and `<sha256>` from the package's page (or its release's `INDEX`: `name|version|depends|file|sha256|...`), and install its dependencies first, the same way:
@@ -85,11 +86,13 @@ tar xf dist/$(basename $URL) -C src/perl --strip-components=1
 
 ### 3. Apply the QNX patches
 
-2 patch(es), each a separate file in [`patches/`](patches/), applied in order:
+4 patch(es), each a separate file in [`patches/`](patches/), applied in order:
 
 ```bash
 patch -p1 -d src/perl < ports/perl/patches/0001-errno-target-osname.patch
 patch -p1 -d src/perl < ports/perl/patches/0002-qnx-atfork-child-reinit.patch
+patch -p1 -d src/perl < ports/perl/patches/0003-qnx-strtold-for-decimal-strings.patch
+patch -p1 -d src/perl < ports/perl/patches/0004-qnx-langinfo-items-are-enumerators.patch
 ```
 
 **[`0001-errno-target-osname.patch`](patches/0001-errno-target-osname.patch)** — Errno_pm.PL: decide by the target OS, not the build host's.
@@ -112,6 +115,34 @@ Touches: `ext/Errno/Errno_pm.PL` · Upstream status: QNX-specific
 > No symbol or structure changes (the pid is a file-static).
 
 Touches: `util.c` · Upstream status: QNX-specific
+
+**[`0003-qnx-strtold-for-decimal-strings.patch`](patches/0003-qnx-strtold-for-decimal-strings.patch)** — qnx: read decimal strings with strtold(), not strtod().
+
+> The strtod() (and atof()) of the QNX 8.0 C library is not correctly rounded.
+> Measured on x86_64 and aarch64 against correctly rounded values: 5229 of
+> 20000 random decimal strings were converted to a neighbour of the nearest
+> double (one or two units in the last place), and "1.7976931348623157e308"
+> (DBL_MAX) to infinity with ERANGE. So on QNX 0.1 + 0.2 == 0.3 was true,
+> sprintf("%.2f", "2.675") gave 2.68 and int("4.35" * 100) gave 435, unlike
+> perl on other systems. strtold() of the same library is correctly rounded;
+> its result converted to double was wrong for 4 of the 20000 strings on
+> x86_64 and for none on aarch64.
+
+Touches: `numeric.c` · Upstream status: Inappropriate [works around a QNX C library defect]
+
+**[`0004-qnx-langinfo-items-are-enumerators.patch`](patches/0004-qnx-langinfo-items-are-enumerators.patch)** — QNX: the nl_langinfo() items are enumerators in <langinfo.h>, not macros.
+
+> perl_langinfo.h tests each item with "#ifndef" and defines a negative
+> stand-in for a missing one. On QNX all 55 items are enumerators, so every
+> item was taken for missing: I18N::Langinfo::langinfo() returned an empty
+> string for CODESET, the day and month names, the formats and the rest
+> (ext/I18N-Langinfo/t/Langinfo.t, ext/XS-APItest/t/locale.t). Each item but
+> CODESET is now also a macro of its own name. CODESET stays missing: QNX's C
+> locale answers "UTF-8", which makes perl treat C as a UTF-8 locale and then
+> panic on QNX's mixed LC_ALL names ("'C;ctype:POSIX' needs an '='"; re/charset,
+> POSIX/mb and 8 more test files failed with it).
+
+Touches: `perl_langinfo.h` · Upstream status: Pending
 
 ### 4. Configure, build and install into the staging tree
 
@@ -207,10 +238,31 @@ ssh root@<target> 'mkdir -p /data/oss && cd /data/oss && tar xzf /data/perl-*-r0
 
 QNX has no `ld.so.conf`; make the libraries findable with `. /data/oss/etc/oss-env.sh` (apk) or `eval $(oss-get env)`.
 
+### Test
+
+[`test_perl`](../../tests/src/) links perl the way an application would and checks its core API on the target. It is a package of its own, `qnx-test-perl`, in the tests repository (`test_suites/8.0/<arch>/`, `scripts/qnxpkg --tests`; on GitHub the release `tests-8.0.6-<arch>-p`), which apk-setup adds next to the package repository:
+
+```sh
+# on the target
+apk add qnx-test-perl
+/usr/local/bin/qnx-port-tests/test_perl
+```
+
+```
+== perl ==
+  ok   ...
+PASS perl
+```
+
+`apk add qnx-port-tests` adds `run-on-target.sh`, which runs every installed test. Without apk: `./tests/build-tests.sh $QNX_ARCH`, copy `stage/$QNX_ARCH/usr/local/bin/qnx-port-tests/test_perl` over and run it with `LD_LIBRARY_PATH=/usr/local/lib`; `./tests/make-bundle.sh && ./tests/deploy-and-run.sh <arch> <target>` runs every test at once.
+
 ## How it was verified
 
 1. **Built** from the original source with the patches above for `aarch64le`, `x86_64`, by `scripts/qnxbuild` from a clean build directory.
 2. **Staging audits** (`scripts/check-all`) over what it installs: every undefined symbol resolvable, no library taken from the SDP where this tree builds one, development links present, no duplicate files, no host binaries or build paths, no private copies of libc, every DT_NEEDED a plain soname.
+3. **On the target**: [`test_perl`](../../tests/src/) -- a program linked against perl the way an application would be -- run on QNX 8.0, each check printing `ok`/`FAIL`:
+
+
 Results recorded in [`tests/results/`](../../tests/results/) (`scripts/record-results`, `scripts/verify-on-target`):
 
 | Arch | Target | Installed from | Version | Result | Date | Log |
@@ -218,9 +270,19 @@ Results recorded in [`tests/results/`](../../tests/results/) (`scripts/record-re
 | aarch64le | QEMU aarch64le, vanilla mkqnximage image | apk:local-dists | perl 5.40.2-r0 | ✅ PASS | 2026-10-31 | [log](../../tests/logs/aarch64le/perl-5.40.2-r0.log) |
 | aarch64le | QEMU aarch64le, vanilla mkqnximage image | apk:local-dists | perl 5.40.2-r2 | ✅ PASS | 2026-11-01 | [log](../../tests/logs/aarch64le/perl-5.40.2-r2.log) |
 | aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | perl 5.40.2-r0 | ✅ PASS | 2026-11-25 | [log](../../tests/logs/8.0.6/aarch64le/perl-5.40.2-r0.log) |
+| aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | perl 5.40.2-r1 | ✅ PASS | 2026-12-10 | [log](../../tests/logs/8.0.6/aarch64le/perl-5.40.2-r1.log) |
+| aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | perl 5.40.2-r1 | ✅ PASS | 2026-12-11 | [log](../../tests/logs/8.0.6/aarch64le/perl-5.40.2-r1.log) |
+| aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | perl 5.40.2-r2 | ✅ PASS | 2026-12-11 | [log](../../tests/logs/8.0.6/aarch64le/perl-5.40.2-r2.log) |
+| aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | perl 5.40.2-r3 | ❌ FAIL | 2026-12-11 | [log](../../tests/logs/8.0.6/aarch64le/perl-5.40.2-r3.log) |
+| aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | perl 5.40.2-r4 | ✅ PASS | 2026-12-12 | [log](../../tests/logs/8.0.6/aarch64le/perl-5.40.2-r4.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image | apk:local-dists | perl 5.40.2-r0 | ✅ PASS | 2026-10-31 | [log](../../tests/logs/x86_64/perl-5.40.2-r0.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image | apk:local-dists | perl 5.40.2-r2 | ✅ PASS | 2026-11-01 | [log](../../tests/logs/x86_64/perl-5.40.2-r2.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | perl 5.40.2-r0 | ✅ PASS | 2026-11-24 | [log](../../tests/logs/8.0.6/x86_64/perl-5.40.2-r0.log) |
+| x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | perl 5.40.2-r1 | ✅ PASS | 2026-12-10 | [log](../../tests/logs/8.0.6/x86_64/perl-5.40.2-r1.log) |
+| x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | perl 5.40.2-r1 | ❌ FAIL | 2026-12-11 | [log](../../tests/logs/8.0.6/x86_64/perl-5.40.2-r1.log) |
+| x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | perl 5.40.2-r2 | ✅ PASS | 2026-12-11 | [log](../../tests/logs/8.0.6/x86_64/perl-5.40.2-r2.log) |
+| x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | perl 5.40.2-r3 | ✅ PASS | 2026-12-11 | [log](../../tests/logs/8.0.6/x86_64/perl-5.40.2-r3.log) |
+| x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | perl 5.40.2-r4 | ✅ PASS | 2026-12-12 | [log](../../tests/logs/8.0.6/x86_64/perl-5.40.2-r4.log) |
 
 The targets are stock QNX SDP 8.0 QEMU images; [docs/qemu-test-vms.md](../../docs/qemu-test-vms.md) shows how to build the same ones and run the same commands yourself.
 

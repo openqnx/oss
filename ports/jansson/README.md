@@ -8,7 +8,7 @@
 |---|---|
 | Upstream | https://github.com/akheron/jansson.git (tag `v2.15.1`) |
 | Build system | CMake |
-| QNX patches | 0 |
+| QNX patches | 1 |
 | Build dependencies | none |
 | Run-time dependencies | none (QNX SDP only) |
 | Targets | QNX SDP 8.0 — `aarch64le`, `x86_64` |
@@ -78,7 +78,20 @@ git clone --depth 1 -b v2.15.1 --recurse-submodules --shallow-submodules \
 
 ### 3. Apply the QNX patches
 
-None — the upstream source builds for QNX unmodified; everything QNX-specific is in the configuration below and in the shared toolchain files.
+1 patch(es), each a separate file in [`patches/`](patches/), applied in order:
+
+```bash
+patch -p1 -d src/jansson < ports/jansson/patches/0001-use-dtoa-strtod.patch
+```
+
+**[`0001-use-dtoa-strtod.patch`](patches/0001-use-dtoa-strtod.patch)** — Read JSON reals with the correctly rounded strtod of the bundled dtoa.c.
+
+> jansson parsed reals with the C library strtod(). QNX libc strtod is not
+> correctly rounded (0.3 comes out 1 ulp off, DBL_MAX overflows to an error,
+> 436 of 2000 random doubles did not come back unchanged). dtoa.c, already
+> built for the output side, has a locale-independent exact strtod.
+
+Touches: `src/strconv.c` · Upstream status: Pending
 
 ### 4. Configure, build and install into the staging tree
 
@@ -181,11 +194,13 @@ Results recorded in [`tests/results/`](../../tests/results/) (`scripts/record-re
 | aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | jansson 2.14-r0 | ✅ PASS | 2026-11-21 | [log](../../tests/logs/8.0.6/aarch64le/jansson-2.14-r0.log) |
 | aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | jansson 2.15.1-r0 | ✅ PASS | 2026-11-24 | [log](../../tests/logs/8.0.6/aarch64le/jansson-2.15.1-r0.log) |
 | aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | jansson 2.15.1-r1 | ✅ PASS | 2026-11-27 | [log](../../tests/logs/8.0.6/aarch64le/jansson-2.15.1-r1.log) |
+| aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | jansson 2.15.1-r2 | ✅ PASS | 2026-12-11 | [log](../../tests/logs/8.0.6/aarch64le/jansson-2.15.1-r2.log) |
 | x86_64 | QEMU x86_64 (mkqnximage image + SDP runtime libraries) | bundle | – | ✅ PASS | 2026-10-30 | – |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image | apk:local-dists | jansson 2.14-r0 | ✅ PASS | 2026-11-01 | [log](../../tests/logs/x86_64/jansson-2.14-r0.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | jansson 2.14-r0 | ✅ PASS | 2026-11-21 | [log](../../tests/logs/8.0.6/x86_64/jansson-2.14-r0.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | jansson 2.15.1-r0 | ✅ PASS | 2026-11-24 | [log](../../tests/logs/8.0.6/x86_64/jansson-2.15.1-r0.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | jansson 2.15.1-r1 | ✅ PASS | 2026-11-27 | [log](../../tests/logs/8.0.6/x86_64/jansson-2.15.1-r1.log) |
+| x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | jansson 2.15.1-r2 | ✅ PASS | 2026-12-11 | [log](../../tests/logs/8.0.6/x86_64/jansson-2.15.1-r2.log) |
 
 The targets are stock QNX SDP 8.0 QEMU images; [docs/qemu-test-vms.md](../../docs/qemu-test-vms.md) shows how to build the same ones and run the same commands yourself.
 

@@ -1,0 +1,56 @@
+CPU plugin: its own oneDNN headers before the oneDNN component's (QNX).
+
+The CPU plugin compiles against OpenVINO's fork of oneDNN (bundled, with
+enums and layouts of its own: dnnl_eltwise_hsigmoid, dnnl_depthwise,
+dnnl_nf4, ...) and adds the fork's include directories as SYSTEM, i.e.
+-isystem. This workspace's QNX toolchain file puts the staging tree's
+include directory in front of every compile with -isystem too, and the
+oneDNN component (ports/onednn, upstream oneDNN 3.14) has its
+oneapi/dnnl/*.h there, so q++ found those first: 292 plugin files failed
+with "'dnnl_eltwise_hsigmoid' was not declared in this scope" and the like.
+On QNX the fork's directories are added with -I, which GCC searches before
+every -isystem directory.
+
+Upstream-Status: Inappropriate [workaround for this workspace's toolchain file]
+
+diff --git a/src/plugins/intel_cpu/CMakeLists.txt b/src/plugins/intel_cpu/CMakeLists.txt
+index cbea303d..6524cdc0 100644
+--- a/src/plugins/intel_cpu/CMakeLists.txt
++++ b/src/plugins/intel_cpu/CMakeLists.txt
+@@ -269,7 +269,17 @@ endif()
+ # since many files include x64 related headers unconditionally.
+ add_definitions(-DXBYAK64)
+ 
+-target_include_directories(${TARGET_NAME} SYSTEM PRIVATE $<TARGET_PROPERTY:dnnl,INCLUDE_DIRECTORIES>)
++# QNX: the toolchain puts the staging tree's include directory first with
++# -isystem, and the oneDNN component installs its headers there
++# (oneapi/dnnl/dnnl_types.h ...). As -isystem, this plugin's own oneDNN fork
++# comes after it and the plugin compiles against the wrong oneDNN; -I is
++# searched before every -isystem directory.
++if(QNX)
++    set(ov_cpu_dnnl_include_system "")
++else()
++    set(ov_cpu_dnnl_include_system SYSTEM)
++endif()
++target_include_directories(${TARGET_NAME} ${ov_cpu_dnnl_include_system} PRIVATE $<TARGET_PROPERTY:dnnl,INCLUDE_DIRECTORIES>)
+ 
+ # Temporal solution to use template reference implementations in cases where optimizied implementation
+ # is not (yet) needed.
+@@ -357,7 +367,7 @@ ov_build_target_faster(${TARGET_NAME} PCH PCH_EXCLUDE ${PCH_EXCLUDE_FILES})
+ 
+ if(BUILD_SHARED_LIBS)
+     add_library(${TARGET_NAME}_obj OBJECT ${SOURCES} ${HEADERS})
+-    target_include_directories(${TARGET_NAME}_obj SYSTEM PUBLIC $<TARGET_PROPERTY:dnnl,INCLUDE_DIRECTORIES>)
++    target_include_directories(${TARGET_NAME}_obj ${ov_cpu_dnnl_include_system} PUBLIC $<TARGET_PROPERTY:dnnl,INCLUDE_DIRECTORIES>)
+ 
+     set(CPU_OBJ_LINK_SYSTEM LIBRARIES dnnl openvino::pugixml)
+     if(RISCV64)
+@@ -379,7 +389,7 @@ if(BUILD_SHARED_LIBS)
+             ${CMAKE_CURRENT_SOURCE_DIR}/src
+             $<TARGET_PROPERTY:openvino::conditional_compilation,INTERFACE_INCLUDE_DIRECTORIES>)
+ 
+-    target_include_directories(${TARGET_NAME}_obj SYSTEM PUBLIC $<TARGET_PROPERTY:dnnl,INCLUDE_DIRECTORIES>)
++    target_include_directories(${TARGET_NAME}_obj ${ov_cpu_dnnl_include_system} PUBLIC $<TARGET_PROPERTY:dnnl,INCLUDE_DIRECTORIES>)
+     if(ENABLE_SNIPPETS_LIBXSMM_TPP)
+         target_include_directories(${TARGET_NAME}_obj SYSTEM PUBLIC $<TARGET_PROPERTY:xsmm,INCLUDE_DIRECTORIES>)
+     endif()

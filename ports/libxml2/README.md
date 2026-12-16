@@ -112,6 +112,7 @@ cmake -S src/libxml2 -B build/$QNX_ARCH/libxml2 -G Ninja \
       -DCMAKE_POLICY_VERSION_MINIMUM=3.5 -DBUILD_TESTING=OFF \
       -DBUILD_SHARED_LIBS=ON \
       -DLIBXML2_WITH_PYTHON=ON \
+      -DLIBXML2_WITH_SCHEMATRON=ON \
       -DLIBXML2_WITH_TESTS=OFF \
       -DLIBXML2_WITH_PROGRAMS=OFF \
       -DLIBXML2_WITH_ICONV=OFF \
@@ -123,6 +124,7 @@ DESTDIR=$STAGE cmake --install build/$QNX_ARCH/libxml2
 
 Why the configuration looks like this (from [`recipe.sh`](recipe.sh)):
 
+- Since 2.15 Schematron is off by default (LIBXML2_WITH_SCHEMATRON OFF in CMakeLists.txt): the 2.13 package had it, and schematron.h is still installed.
 - Python bindings (libxml2.py + libxml2mod.so) for the target's python3, which itstool imports. The generator runs on the build host's Python of the same version; headers and library come from staging. They install into site-packages; the module links no libpython, so libxml2 itself does not depend on python3. In 2.15 the module's C wrappers are generated from Doxygen XML: the build host needs doxygen. CMake looks for Python3 (not Python) in 2.15; patches/0001 keeps the plain libxml2mod.so name. LZMA support is gone upstream (2.15), so xz is no longer a dependency.
 
 Or all of steps 2–4 at once: `./scripts/qnxbuild -a $QNX_ARCH libxml2`.
@@ -212,12 +214,14 @@ Results recorded in [`tests/results/`](../../tests/results/) (`scripts/record-re
 | aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | libxml2 2.13.5-r0 | ✅ PASS | 2026-11-24 | [log](../../tests/logs/8.0.6/aarch64le/libxml2-2.13.5-r0.log) |
 | aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | libxml2 2.13.5-r1 | ✅ PASS | 2026-11-27 | [log](../../tests/logs/8.0.6/aarch64le/libxml2-2.13.5-r1.log) |
 | aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | libxml2 2.15.4-r0 | ✅ PASS | 2026-12-08 | [log](../../tests/logs/8.0.6/aarch64le/libxml2-2.15.4-r0.log) |
+| aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | libxml2 2.15.4-r1 | ✅ PASS | 2026-12-11 | [log](../../tests/logs/8.0.6/aarch64le/libxml2-2.15.4-r1.log) |
 | x86_64 | QEMU x86_64 (mkqnximage image + SDP runtime libraries) | bundle | – | ✅ PASS | 2026-10-30 | – |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image | apk:local-dists | libxml2 2.13.5-r0 | ✅ PASS | 2026-10-31 | [log](../../tests/logs/x86_64/libxml2-2.13.5-r0.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image | apk:local-dists | libxml2 2.13.5-r1 | ✅ PASS | 2026-11-01 | [log](../../tests/logs/x86_64/libxml2-2.13.5-r1.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | libxml2 2.13.5-r0 | ✅ PASS | 2026-11-24 | [log](../../tests/logs/8.0.6/x86_64/libxml2-2.13.5-r0.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | libxml2 2.13.5-r1 | ✅ PASS | 2026-11-27 | [log](../../tests/logs/8.0.6/x86_64/libxml2-2.13.5-r1.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | libxml2 2.15.4-r0 | ✅ PASS | 2026-12-08 | [log](../../tests/logs/8.0.6/x86_64/libxml2-2.15.4-r0.log) |
+| x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | libxml2 2.15.4-r1 | ✅ PASS | 2026-12-11 | [log](../../tests/logs/8.0.6/x86_64/libxml2-2.15.4-r1.log) |
 
 The targets are stock QNX SDP 8.0 QEMU images; [docs/qemu-test-vms.md](../../docs/qemu-test-vms.md) shows how to build the same ones and run the same commands yourself.
 
@@ -230,7 +234,9 @@ This recipe builds **2.15.4**. Kept from earlier: `2.13.5` ([recipe and patches]
 ```bash
 VERSION=2.15.4; GIT=https://gitlab.gnome.org/GNOME/libxml2.git; REF=v2.15.4
 DEPS="zlib python3"
-CMAKE_ARGS_EXTRA=( -DBUILD_SHARED_LIBS=ON -DLIBXML2_WITH_PYTHON=ON
+# Since 2.15 Schematron is off by default (LIBXML2_WITH_SCHEMATRON OFF in
+# CMakeLists.txt): the 2.13 package had it, and schematron.h is still installed.
+CMAKE_ARGS_EXTRA=( -DBUILD_SHARED_LIBS=ON -DLIBXML2_WITH_PYTHON=ON -DLIBXML2_WITH_SCHEMATRON=ON
                    -DLIBXML2_WITH_TESTS=OFF -DLIBXML2_WITH_PROGRAMS=OFF
                    -DLIBXML2_WITH_ICONV=OFF -DLIBXML2_WITH_ZLIB=ON
                    -DCMAKE_POSITION_INDEPENDENT_CODE=ON )

@@ -6,13 +6,14 @@ Applied by ports/pytorch/recipe.sh, inside the PyTorch submodule it is named for
 The reasons for the individual changes are in that file's history in
 qnx-ports/build-files.
 
+Context lines refreshed for the revision PyTorch 2.15 pins; the changed lines
+are the same.
+
 Upstream-Status: QNX-specific
 
-diff --git a/CMakeLists.txt b/CMakeLists.txt
-index 134523e7..0f2fc78f 100644
 --- a/CMakeLists.txt
 +++ b/CMakeLists.txt
-@@ -30,6 +30,13 @@ function(get_filelist name outputvar)
+@@ -44,6 +44,13 @@
    set(${outputvar} ${_tempvar} PARENT_SCOPE)
  endfunction()
  
@@ -25,4 +26,4 @@ index 134523e7..0f2fc78f 100644
 +endif()
  
  ################################################################################
- # FBGEMM C++ Setup
+ # FBGEMM Build Kickstart

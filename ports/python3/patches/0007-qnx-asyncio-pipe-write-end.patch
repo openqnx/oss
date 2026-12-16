@@ -1,0 +1,44 @@
+QNX: asyncio, the write end of a pipe watched for reading.
+
+asyncio's pipe write transport watches its own fd for reading, to learn
+that the reader has gone: on Linux the write end of a pipe becomes
+"readable" only then. The pipe server of a stock QNX 8.0.6 image
+(mkqnximage: "pipe -U 24:24") reports the write end readable as soon as
+the reader has read, with epoll, poll and select alike. asyncio took that
+for the reader closing and closed the transport: the second write to a
+child's stdin failed with "Connection lost" (mcp's and fastmcp's stdio
+clients: "Connection closed" after initialize), and communicate() gave the
+child only the first 64 KiB of its input. AIX has the same behaviour and
+CPython handles it there: no reader on a pipe's write end, and a socket
+pair for a child's stdin. QNX now takes the same paths. A write after the
+child has gone still fails at once (EPIPE).
+
+Upstream-Status: QNX-specific
+
+--- a/Lib/asyncio/unix_events.py
++++ b/Lib/asyncio/unix_events.py
+@@ -658,7 +658,9 @@
+         # On AIX, the reader trick (to be notified when the read end of the
+         # socket is closed) only works for sockets. On other platforms it
+         # works for pipes and sockets. (Exception: OS X 10.4?  Issue #19294.)
+-        if is_socket or (is_fifo and not sys.platform.startswith("aix")):
++        # QNX: the pipe server of a stock image reports the write end
++        # readable once the reader has read, which closed the transport.
++        if is_socket or (is_fifo and not sys.platform.startswith(("aix", "qnx"))):
+             # only start reading when connection_made() has been called
+             self._loop.call_soon(self._loop._add_reader,
+                                  self._fileno, self._read_ready)
+@@ -837,11 +839,11 @@
+ 
+     def _start(self, args, shell, stdin, stdout, stderr, bufsize, **kwargs):
+         stdin_w = None
+-        if stdin == subprocess.PIPE and sys.platform.startswith('aix'):
++        if stdin == subprocess.PIPE and sys.platform.startswith(('aix', 'qnx')):
+             # Use a socket pair for stdin on AIX, since it does not
+             # support selecting read events on the write end of a
+             # socket (which we use in order to detect closing of the
+-            # other end).
++            # other end). QNX: the same for its pipes.
+             stdin, stdin_w = socket.socketpair()
+         try:
+             self._proc = subprocess.Popen(

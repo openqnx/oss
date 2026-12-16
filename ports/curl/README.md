@@ -1,4 +1,4 @@
-# curl 8.23.0
+# curl 8.24.0
 
 > Command line tool and library for transferring data with URLs
 
@@ -6,11 +6,11 @@
 
 | | |
 |---|---|
-| Upstream | https://github.com/curl/curl.git (tag `curl-8_23_0`) |
+| Upstream | https://github.com/curl/curl.git (tag `curl-8_24_0`) |
 | Build system | CMake |
 | QNX patches | 0 |
 | Build dependencies | [`openssl`](../openssl/) [`zlib`](../zlib/) [`nghttp2`](../nghttp2/) [`c-ares`](../c-ares/) [`brotli`](../brotli/) [`zstd`](../zstd/) |
-| Run-time dependencies | [`brotli`](../brotli/) [`c-ares`](../c-ares/) [`nghttp2`](../nghttp2/) [`openssl`](../openssl/) [`zlib`](../zlib/) [`zstd`](../zstd/) |
+| Run-time dependencies | [`brotli`](../brotli/) [`c-ares`](../c-ares/) [`libidn2`](../libidn2/) [`nghttp2`](../nghttp2/) [`openssl`](../openssl/) [`zlib`](../zlib/) [`zstd`](../zstd/) |
 | Targets | QNX SDP 8.0 — `aarch64le`, `x86_64` |
 | On-target test | [`test_curl`](../../tests/src/) |
 
@@ -76,7 +76,7 @@ source ./env.sh aarch64le              # or x86_64; once per shell
 ### 2. Get the upstream source
 
 ```bash
-git clone --depth 1 -b curl-8_23_0 --recurse-submodules --shallow-submodules \
+git clone --depth 1 -b curl-8_24_0 --recurse-submodules --shallow-submodules \
     https://github.com/curl/curl.git src/curl
 ```
 
@@ -106,6 +106,10 @@ cmake -S src/curl -B build/$QNX_ARCH/curl -G Ninja \
 cmake --build build/$QNX_ARCH/curl -j$(nproc)
 DESTDIR=$STAGE cmake --install build/$QNX_ARCH/curl
 ```
+
+Why the configuration looks like this (from [`recipe.sh`](recipe.sh)):
+
+- wcurl (a shell script curl installs) calls tr and fold, which a QNX target does not have (user 2026-12-11: coreutils as a run-time dependency).
 
 Or all of steps 2–4 at once: `./scripts/qnxbuild -a $QNX_ARCH curl`.
 
@@ -199,24 +203,31 @@ Results recorded in [`tests/results/`](../../tests/results/) (`scripts/record-re
 | aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | curl 8.11.1-r0 | ✅ PASS | 2026-11-21 | [log](../../tests/logs/8.0.6/aarch64le/curl-8.11.1-r0.log) |
 | aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | curl 8.23.0-r0 | ✅ PASS | 2026-11-24 | [log](../../tests/logs/8.0.6/aarch64le/curl-8.23.0-r0.log) |
 | aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | curl 8.23.0-r1 | ✅ PASS | 2026-11-27 | [log](../../tests/logs/8.0.6/aarch64le/curl-8.23.0-r1.log) |
+| aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | curl 8.23.0-r2 | ✅ PASS | 2026-12-11 | [log](../../tests/logs/8.0.6/aarch64le/curl-8.23.0-r2.log) |
+| aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | curl 8.24.0-r0 | ✅ PASS | 2026-12-12 | [log](../../tests/logs/8.0.6/aarch64le/curl-8.24.0-r0.log) |
 | x86_64 | QEMU x86_64 (mkqnximage image + SDP runtime libraries) | bundle | – | ✅ PASS | 2026-10-30 | – |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image | apk:local-dists | curl 8.11.1-r0 | ✅ PASS | 2026-10-31 | [log](../../tests/logs/x86_64/curl-8.11.1-r0.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image | apk:local-dists | curl 8.11.1-r1 | ✅ PASS | 2026-11-01 | [log](../../tests/logs/x86_64/curl-8.11.1-r1.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | curl 8.11.1-r0 | ✅ PASS | 2026-11-21 | [log](../../tests/logs/8.0.6/x86_64/curl-8.11.1-r0.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | curl 8.23.0-r0 | ✅ PASS | 2026-11-24 | [log](../../tests/logs/8.0.6/x86_64/curl-8.23.0-r0.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | curl 8.23.0-r1 | ✅ PASS | 2026-11-27 | [log](../../tests/logs/8.0.6/x86_64/curl-8.23.0-r1.log) |
+| x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | curl 8.23.0-r2 | ✅ PASS | 2026-12-11 | [log](../../tests/logs/8.0.6/x86_64/curl-8.23.0-r2.log) |
+| x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | curl 8.24.0-r0 | ✅ PASS | 2026-12-12 | [log](../../tests/logs/8.0.6/x86_64/curl-8.24.0-r0.log) |
 
 The targets are stock QNX SDP 8.0 QEMU images; [docs/qemu-test-vms.md](../../docs/qemu-test-vms.md) shows how to build the same ones and run the same commands yourself.
 
 ## Versions
 
-This recipe builds **8.23.0**. Kept from earlier: `8.11.1` ([recipe and patches](versions/8.11.1/)). Every version stays available: packages in `dists/8.0/<arch>/` (`apk add curl=<version>`), sources in `ported/curl/<version>/`, results per version in `tests/results/`. Newer upstream releases: `scripts/check-updates curl`; port one with `scripts/port-update curl`.
+This recipe builds **8.24.0**. Kept from earlier: `8.11.1` ([recipe and patches](versions/8.11.1/)), `8.23.0` ([recipe and patches](versions/8.23.0/)). Every version stays available: packages in `dists/8.0/<arch>/` (`apk add curl=<version>`), sources in `ported/curl/<version>/`, results per version in `tests/results/`. Newer upstream releases: `scripts/check-updates curl`; port one with `scripts/port-update curl`.
 
 <details><summary>recipe.sh</summary>
 
 ```bash
-VERSION=8.23.0; GIT=https://github.com/curl/curl.git; REF=curl-8_23_0
+VERSION=8.24.0; GIT=https://github.com/curl/curl.git; REF=curl-8_24_0
 DEPS="openssl zlib nghttp2 c-ares brotli zstd"
+# wcurl (a shell script curl installs) calls tr and fold, which a QNX target does not have
+# (user 2026-12-11: coreutils as a run-time dependency).
+RUNTIME_DEPS="coreutils"
 CMAKE_ARGS_EXTRA=( -DBUILD_SHARED_LIBS=ON -DBUILD_CURL_EXE=ON -DBUILD_TESTING=OFF
                    -DCURL_USE_OPENSSL=ON -DOPENSSL_ROOT_DIR="$STAGE$PREFIX"
                    -DUSE_NGHTTP2=ON -DENABLE_ARES=ON

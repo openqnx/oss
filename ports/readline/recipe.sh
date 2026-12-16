@@ -7,3 +7,6 @@ DEPS="ncurses"
 # --with-shared-termcap-library: libreadline.so records libncursesw as needed, so programs that
 # link only -lreadline (libimobiledevice's tools) find tgetent and friends.
 CONF_ARGS_EXTRA=( --enable-shared --disable-static --with-curses --with-shared-termcap-library )
+# Cross-building, configure guesses chown() and strcoll() do not work: without
+# HAVE_CHOWN root rewriting another user's history file left it owned by 0:0.
+CONF_ENV=( ac_cv_func_chown_works=yes ac_cv_func_strcoll_works=yes )

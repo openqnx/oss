@@ -1,4 +1,4 @@
-# onetbb 2022.0.0
+# onetbb 2023.2.0
 
 > oneAPI Threading Building Blocks, C++ library for parallel programming
 
@@ -6,7 +6,7 @@
 
 | | |
 |---|---|
-| Upstream | https://github.com/uxlfoundation/oneTBB.git (tag `v2022.0.0`) |
+| Upstream | https://github.com/uxlfoundation/oneTBB.git (tag `v2023.2.0`) |
 | Build system | CMake |
 | QNX patches | 0 |
 | Build dependencies | none |
@@ -72,7 +72,7 @@ No other component has to be built first.
 ### 2. Get the upstream source
 
 ```bash
-git clone --depth 1 -b v2022.0.0 --recurse-submodules --shallow-submodules \
+git clone --depth 1 -b v2023.2.0 --recurse-submodules --shallow-submodules \
     https://github.com/uxlfoundation/oneTBB.git src/onetbb
 ```
 
@@ -99,18 +99,18 @@ Or all of steps 2–4 at once: `./scripts/qnxbuild -a $QNX_ARCH onetbb`.
 
 ### 5. What it installs
 
-157 files under `/usr/local`: 9 shared-library entries, 142 headers.
+165 files under `/usr/local`: 9 shared-library entries, 150 headers.
 
 ```
 /usr/local/lib/libtbb.so
 /usr/local/lib/libtbb.so.12
-/usr/local/lib/libtbb.so.12.14
+/usr/local/lib/libtbb.so.12.20
 /usr/local/lib/libtbbmalloc.so
 /usr/local/lib/libtbbmalloc.so.2
-/usr/local/lib/libtbbmalloc.so.2.14
+/usr/local/lib/libtbbmalloc.so.2.20
 /usr/local/lib/libtbbmalloc_proxy.so
 /usr/local/lib/libtbbmalloc_proxy.so.2
-/usr/local/lib/libtbbmalloc_proxy.so.2.14
+/usr/local/lib/libtbbmalloc_proxy.so.2.20
 ```
 
 The complete list is `stage/<arch>/.manifest/onetbb` after a build.
@@ -191,21 +191,23 @@ Results recorded in [`tests/results/`](../../tests/results/) (`scripts/record-re
 | aarch64le | QEMU aarch64le, vanilla mkqnximage image | apk:local-dists | onetbb 2022.0.0-r0 | ✅ PASS | 2026-11-01 | [log](../../tests/logs/aarch64le/onetbb-2022.0.0-r0.log) |
 | aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | onetbb 2022.0.0-r0 | ✅ PASS | 2026-11-24 | [log](../../tests/logs/8.0.6/aarch64le/onetbb-2022.0.0-r0.log) |
 | aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | onetbb 2022.0.0-r1 | ✅ PASS | 2026-11-27 | [log](../../tests/logs/8.0.6/aarch64le/onetbb-2022.0.0-r1.log) |
+| aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | onetbb 2023.2.0-r0 | ✅ PASS | 2026-12-12 | [log](../../tests/logs/8.0.6/aarch64le/onetbb-2023.2.0-r0.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image | apk:local-dists | onetbb 2022.0.0-r0 | ✅ PASS | 2026-10-31 | [log](../../tests/logs/x86_64/onetbb-2022.0.0-r0.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image | apk:local-dists | onetbb 2022.0.0-r0 | ✅ PASS | 2026-11-01 | [log](../../tests/logs/x86_64/onetbb-2022.0.0-r0.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | onetbb 2022.0.0-r0 | ✅ PASS | 2026-11-24 | [log](../../tests/logs/8.0.6/x86_64/onetbb-2022.0.0-r0.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | onetbb 2022.0.0-r1 | ✅ PASS | 2026-11-27 | [log](../../tests/logs/8.0.6/x86_64/onetbb-2022.0.0-r1.log) |
+| x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | onetbb 2023.2.0-r0 | ✅ PASS | 2026-12-12 | [log](../../tests/logs/8.0.6/x86_64/onetbb-2023.2.0-r0.log) |
 
 The targets are stock QNX SDP 8.0 QEMU images; [docs/qemu-test-vms.md](../../docs/qemu-test-vms.md) shows how to build the same ones and run the same commands yourself.
 
 ## Versions
 
-This recipe builds **2022.0.0**. Every version stays available: packages in `dists/8.0/<arch>/` (`apk add onetbb=<version>`), sources in `ported/onetbb/<version>/`, results per version in `tests/results/`. Newer upstream releases: `scripts/check-updates onetbb`; port one with `scripts/port-update onetbb`.
+This recipe builds **2023.2.0**. Kept from earlier: `2022.0.0` ([recipe and patches](versions/2022.0.0/)). Every version stays available: packages in `dists/8.0/<arch>/` (`apk add onetbb=<version>`), sources in `ported/onetbb/<version>/`, results per version in `tests/results/`. Newer upstream releases: `scripts/check-updates onetbb`; port one with `scripts/port-update onetbb`.
 
 <details><summary>recipe.sh</summary>
 
 ```bash
-VERSION=2022.0.0; GIT=https://github.com/uxlfoundation/oneTBB.git; REF=v2022.0.0
+VERSION=2023.2.0; GIT=https://github.com/uxlfoundation/oneTBB.git; REF=v2023.2.0
 CMAKE_ARGS_EXTRA=( -DTBB_TEST=OFF -DTBB_EXAMPLES=OFF -DTBB_STRICT=OFF -DBUILD_SHARED_LIBS=ON )
 ```
 </details>

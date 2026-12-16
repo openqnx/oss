@@ -63,4 +63,13 @@ do_build() { make -C "$B" -j"$(nproc)"; }
 # BUILDROOT is CUPS's DESTDIR. SYSTEMD_DIR=: --without-systemd leaves
 # SYSTEMD_DIR=no in Makedefs, and "make install" then put the systemd units in
 # "$BUILDROOT"no -- a directory next to the package's own (pkgroot/<arch>/cupsno).
-do_install() { make -C "$B" BUILDROOT="$STAGE" SYSTEMD_DIR= install; }
+# cups-config's LIBS is configure's, with the -L<staging tree>/usr/local/lib
+# that pkg-config gave for avahi and openssl in the cross build: a directory
+# of the build machine. The script adds -L$libdir (/usr/local/lib) itself,
+# so the staging -L flags go.
+do_install() {
+  make -C "$B" BUILDROOT="$STAGE" SYSTEMD_DIR= install
+  local f="$STAGE$PREFIX/bin/cups-config"
+  [ -f "$f" ] && sed -i -E 's#[[:space:]]-L[^[:space:]"]*/stage/[^/[:space:]"]+/usr/local/lib(["[:space:]])#\1#g' "$f"
+  return 0
+}

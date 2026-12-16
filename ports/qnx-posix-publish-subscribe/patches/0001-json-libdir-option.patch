@@ -1,0 +1,44 @@
+Add a json_libdir option: link QNX's libjson by its path.
+
+qpp, the playback tools and echo-actuator use QNX's JSON library
+(<sys/json.h>, libjson.so.1 in the SDP's lib directory), found with
+cc.find_library('json'), that is "-ljson". Other JSON libraries are also
+named libjson; when one of them is in a directory the link line searches
+before the SDP's (a cross build's staging directory, for one), -ljson picks
+that one, which has none of the json_decoder_* and json_encoder_* functions
+the programs call.
+
+With -Djson_libdir=<the SDP's lib directory> the library is looked up in
+that directory first and linked by its full path. Without the option nothing
+changes.
+
+Upstream-Status: QNX-specific
+
+--- a/meson.build
++++ b/meson.build
+@@ -32,7 +32,15 @@
+ # ---------------------------------------------------------------------------
+ # System libraries
+ # ---------------------------------------------------------------------------
+-json_dep   = cc.find_library('json')
++# QNX's JSON library is named libjson, and so are unrelated libraries that
++# may be installed ahead of it on the library search path: 'json_libdir' names
++# the directory that holds QNX's, and the library is then linked by its path.
++json_libdir = get_option('json_libdir')
++if json_libdir != ''
++  json_dep = cc.find_library('json', dirs : [json_libdir])
++else
++  json_dep = cc.find_library('json')
++endif
+ slog2_dep  = cc.find_library('slog2')
+ socket_dep = cc.find_library('socket')
+ 
+--- /dev/null
++++ b/meson.options
+@@ -0,0 +1,6 @@
++option(
++  'json_libdir',
++  type : 'string',
++  value : '',
++  description : 'Directory that holds the QNX JSON library (libjson); empty: the default library search path',
++)

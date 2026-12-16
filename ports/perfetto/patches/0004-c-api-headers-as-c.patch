@@ -1,0 +1,106 @@
+Make the C API headers pb_decoder.h and tracing_session.h compile as C
+
+Two headers of the stable C API (include/perfetto/public) do not compile as
+C, though the API is meant for C programs:
+- pb_decoder.h uses bool without <stdbool.h> and the struct type
+  PerfettoPbDecoderField without the "struct" keyword (C needs it);
+- tracing_session.h returns nullptr from an inline function; it now uses
+  PERFETTO_NULL from compiler.h (nullptr in C++, NULL in C).
+Headers only: the ABI, libperfetto_c.so and C++ users are unchanged.
+Seen with gcc -std=c11 (and qcc) on test_perfetto_c.c.
+
+Upstream-Status: QNX-specific
+
+--- a/include/perfetto/public/pb_decoder.h
++++ b/include/perfetto/public/pb_decoder.h
+@@ -17,6 +17,8 @@
+ #ifndef INCLUDE_PERFETTO_PUBLIC_PB_DECODER_H_
+ #define INCLUDE_PERFETTO_PUBLIC_PB_DECODER_H_
+ 
++#include <stdbool.h>
++
+ #include "perfetto/public/abi/pb_decoder_abi.h"
+ #include "perfetto/public/compiler.h"
+ #include "perfetto/public/pb_utils.h"
+@@ -65,7 +67,7 @@
+ }
+ 
+ static inline bool PerfettoPbDecoderFieldGetUint32(
+-    const PerfettoPbDecoderField* field,
++    const struct PerfettoPbDecoderField* field,
+     uint32_t* out) {
+   switch (field->wire_type) {
+     case PERFETTO_PB_WIRE_TYPE_VARINT:
+@@ -80,7 +82,7 @@
+ }
+ 
+ static inline bool PerfettoPbDecoderFieldGetInt32(
+-    const PerfettoPbDecoderField* field,
++    const struct PerfettoPbDecoderField* field,
+     int32_t* out) {
+   switch (field->wire_type) {
+     case PERFETTO_PB_WIRE_TYPE_VARINT:
+@@ -95,7 +97,7 @@
+ }
+ 
+ static inline bool PerfettoPbDecoderFieldGetUint64(
+-    const PerfettoPbDecoderField* field,
++    const struct PerfettoPbDecoderField* field,
+     uint64_t* out) {
+   switch (field->wire_type) {
+     case PERFETTO_PB_WIRE_TYPE_VARINT:
+@@ -110,7 +112,7 @@
+ }
+ 
+ static inline bool PerfettoPbDecoderFieldGetInt64(
+-    const PerfettoPbDecoderField* field,
++    const struct PerfettoPbDecoderField* field,
+     int64_t* out) {
+   switch (field->wire_type) {
+     case PERFETTO_PB_WIRE_TYPE_VARINT:
+@@ -125,7 +127,7 @@
+ }
+ 
+ static inline bool PerfettoPbDecoderFieldGetBool(
+-    const PerfettoPbDecoderField* field,
++    const struct PerfettoPbDecoderField* field,
+     bool* out) {
+   switch (field->wire_type) {
+     case PERFETTO_PB_WIRE_TYPE_VARINT:
+@@ -140,7 +142,7 @@
+ }
+ 
+ static inline bool PerfettoPbDecoderFieldGetFloat(
+-    const PerfettoPbDecoderField* field,
++    const struct PerfettoPbDecoderField* field,
+     float* out) {
+   switch (field->wire_type) {
+     case PERFETTO_PB_WIRE_TYPE_FIXED64:
+@@ -154,7 +156,7 @@
+ }
+ 
+ static inline bool PerfettoPbDecoderFieldGetDouble(
+-    const PerfettoPbDecoderField* field,
++    const struct PerfettoPbDecoderField* field,
+     double* out) {
+   switch (field->wire_type) {
+     case PERFETTO_PB_WIRE_TYPE_FIXED64:
+--- a/include/perfetto/public/tracing_session.h
++++ b/include/perfetto/public/tracing_session.h
+@@ -19,6 +19,7 @@
+ 
+ #include "perfetto/public/abi/backend_type.h"
+ #include "perfetto/public/abi/tracing_session_abi.h"
++#include "perfetto/public/compiler.h"
+ 
+ static inline struct PerfettoTracingSessionImpl* PerfettoTracingSessionCreate(
+     PerfettoBackendTypes backend) {
+@@ -28,7 +29,7 @@
+   if (backend == PERFETTO_BACKEND_SYSTEM) {
+     return PerfettoTracingSessionSystemCreate();
+   }
+-  return nullptr;
++  return PERFETTO_NULL;
+ }
+ 
+ #endif  // INCLUDE_PERFETTO_PUBLIC_TRACING_SESSION_H_

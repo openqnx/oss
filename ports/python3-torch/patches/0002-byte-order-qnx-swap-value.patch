@@ -1,0 +1,31 @@
+byte_order.h: byte swaps that return a value on QNX
+
+The QNX branch of torch/csrc/utils/byte_order.h (from the pytorch
+component's QNX patch) defines thp_bswap16/32/64 as ENDIAN_SWAP16/32/64
+without including <gulliver.h>, where QNX declares them -- and those macros
+take a pointer and swap in place, while thp_bswap*() is used as an
+expression that returns the swapped value. libtorch never expands the
+macros, so it builds; the Python bindings do (Storage.byteswap in
+torch/csrc/StorageMethods.cpp): "'ENDIAN_SWAP16' was not declared in this
+scope". The compiler's __builtin_bswap16/32/64 are used instead (QNX's
+compiler is GCC; they are what <gulliver.h>'s value-returning ENDIAN_RET*
+expand to), which keeps <gulliver.h> and what it includes out of this
+widely included header.
+
+Upstream-Status: QNX-specific
+
+--- a/torch/csrc/utils/byte_order.h
++++ b/torch/csrc/utils/byte_order.h
+@@ -22,9 +22,9 @@
+ #define thp_bswap32(x) OSSwapInt32(x)
+ #define thp_bswap64(x) OSSwapInt64(x)
+ #elif defined (__QNX__)
+-#define thp_bswap16(x) ENDIAN_SWAP16(x)
+-#define thp_bswap32(x) ENDIAN_SWAP32(x)
+-#define thp_bswap64(x) ENDIAN_SWAP64(x)
++#define thp_bswap16(x) __builtin_bswap16(x)
++#define thp_bswap32(x) __builtin_bswap32(x)
++#define thp_bswap64(x) __builtin_bswap64(x)
+ #elif defined(__GNUC__) && !defined(__MINGW32__)
+ #include <byteswap.h>
+ #define thp_bswap16(x) bswap_16(x)

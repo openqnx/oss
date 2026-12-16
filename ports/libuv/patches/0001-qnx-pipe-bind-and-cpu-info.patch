@@ -1,0 +1,32 @@
+QNX: uv_pipe_bind() and uv_cpu_info().
+
+pipe.c sized the bind address with SOCK_MAXADDRLEN (255), and QNX refuses a
+sockaddr_un longer than sizeof(struct sockaddr_un) (106): every uv_pipe_bind()
+failed with EINVAL since 1.53.0 (1.51.0 used sun_path). qnx.c filled only some
+fields of the uv_cpu_info_t array from malloc(), so the CPU times were
+left-over memory: calloc() it.
+
+Upstream-Status: Pending
+
+--- a/src/unix/pipe.c
++++ b/src/unix/pipe.c
+@@ -36,7 +36,7 @@
+     /* FreeBSD advertises SOCK_MAXADDRLEN but nevertheless clamps the
+      * path length to sizeof(sun_path).
+      */
+-#if defined(SOCK_MAXADDRLEN) && !defined(__FreeBSD__)
++#if defined(SOCK_MAXADDRLEN) && !defined(__FreeBSD__) && !defined(__QNX__)
+     char path[SOCK_MAXADDRLEN - offsetof(struct sockaddr_un, sun_path)];
+ #else
+     char path[sizeof(((struct sockaddr_un*)0)->sun_path)];
+--- a/src/unix/qnx.c
++++ b/src/unix/qnx.c
+@@ -164,7 +164,7 @@
+   int i;
+ 
+   *count = num_cpus;
+-  *cpu_infos = uv__malloc(num_cpus * sizeof(**cpu_infos));
++  *cpu_infos = uv__calloc(num_cpus, sizeof(**cpu_infos));
+   if (*cpu_infos == NULL)
+     return UV_ENOMEM;
+ 

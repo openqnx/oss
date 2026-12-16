@@ -1,0 +1,1 @@
+Modifies the dynamic loader, RPATH, needed libraries and soname of ELF binaries

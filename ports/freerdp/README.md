@@ -1,10 +1,10 @@
-# freerdp 3.34.1
+# freerdp 3.34.2
 
 **🔴 Dependent** — Needs other components **to build and at run time**. `oss-get` installs the run-time ones with it.
 
 | | |
 |---|---|
-| Upstream | https://github.com/FreeRDP/FreeRDP.git (tag `3.34.1`) |
+| Upstream | https://github.com/FreeRDP/FreeRDP.git (tag `3.34.2`) |
 | Build system | CMake |
 | QNX patches | 2 |
 | Build dependencies | [`openssl`](../openssl/) [`zlib`](../zlib/) [`ffmpeg`](../ffmpeg/) [`jansson`](../jansson/) [`libjpeg-turbo`](../libjpeg-turbo/) [`libx11`](../libx11/) [`libxext`](../libxext/) [`libxkbfile`](../libxkbfile/) [`libxcursor`](../libxcursor/) [`libxinerama`](../libxinerama/) [`libxi`](../libxi/) [`libxrender`](../libxrender/) [`libxrandr`](../libxrandr/) [`libxfixes`](../libxfixes/) |
@@ -79,7 +79,7 @@ source ./env.sh aarch64le              # or x86_64; once per shell
 ### 2. Get the upstream source
 
 ```bash
-git clone --depth 1 -b 3.34.1 --recurse-submodules --shallow-submodules \
+git clone --depth 1 -b 3.34.2 --recurse-submodules --shallow-submodules \
     https://github.com/FreeRDP/FreeRDP.git src/freerdp
 ```
 
@@ -149,16 +149,16 @@ Or all of steps 2–4 at once: `./scripts/qnxbuild -a $QNX_ARCH freerdp`.
 ```
 /usr/local/lib/libfreerdp-client3.so
 /usr/local/lib/libfreerdp-client3.so.3
-/usr/local/lib/libfreerdp-client3.so.3.34.1
+/usr/local/lib/libfreerdp-client3.so.3.34.2
 /usr/local/lib/libfreerdp3.so
 /usr/local/lib/libfreerdp3.so.3
-/usr/local/lib/libfreerdp3.so.3.34.1
+/usr/local/lib/libfreerdp3.so.3.34.2
 /usr/local/lib/libwinpr-tools3.so
 /usr/local/lib/libwinpr-tools3.so.3
-/usr/local/lib/libwinpr-tools3.so.3.34.1
+/usr/local/lib/libwinpr-tools3.so.3.34.2
 /usr/local/lib/libwinpr3.so
 /usr/local/lib/libwinpr3.so.3
-/usr/local/lib/libwinpr3.so.3.34.1
+/usr/local/lib/libwinpr3.so.3.34.2
 /usr/local/bin/winpr-hash
 /usr/local/bin/winpr-makecert
 /usr/local/bin/xfreerdp
@@ -222,7 +222,7 @@ PASS freerdp
 2. **Staging audits** (`scripts/check-all`) over what it installs: every undefined symbol resolvable, no library taken from the SDP where this tree builds one, development links present, no duplicate files, no host binaries or build paths, no private copies of libc, every DT_NEEDED a plain soname.
 3. **On the target**: [`test_freerdp`](../../tests/src/) -- a program linked against freerdp the way an application would be -- run on QNX 8.0, each check printing `ok`/`FAIL`:
 
-   - version 3.34.1
+   - version 3.34.2
    - base64 encode
    - base64 decode
    - SHA-256(abc) = ba7816bf...15ad
@@ -237,19 +237,21 @@ Results recorded in [`tests/results/`](../../tests/results/) (`scripts/record-re
 | Arch | Target | Installed from | Version | Result | Date | Log |
 |---|---|---|---|---|---|---|
 | aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | freerdp 3.34.1-r0 | ✅ PASS | 2026-12-07 | [log](../../tests/logs/8.0.6/aarch64le/freerdp-3.34.1-r0.log) |
+| aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | freerdp 3.34.2-r0 | ✅ PASS | 2026-12-12 | [log](../../tests/logs/8.0.6/aarch64le/freerdp-3.34.2-r0.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | freerdp 3.34.1-r0 | ✅ PASS | 2026-12-07 | [log](../../tests/logs/8.0.6/x86_64/freerdp-3.34.1-r0.log) |
+| x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | freerdp 3.34.2-r0 | ✅ PASS | 2026-12-12 | [log](../../tests/logs/8.0.6/x86_64/freerdp-3.34.2-r0.log) |
 
 The targets are stock QNX SDP 8.0 QEMU images; [docs/qemu-test-vms.md](../../docs/qemu-test-vms.md) shows how to build the same ones and run the same commands yourself.
 
 ## Versions
 
-This recipe builds **3.34.1**. Every version stays available: packages in `dists/8.0/<arch>/` (`apk add freerdp=<version>`), sources in `ported/freerdp/<version>/`, results per version in `tests/results/`. Newer upstream releases: `scripts/check-updates freerdp`; port one with `scripts/port-update freerdp`.
+This recipe builds **3.34.2**. Kept from earlier: `3.34.1` ([recipe and patches](versions/3.34.1/)). Every version stays available: packages in `dists/8.0/<arch>/` (`apk add freerdp=<version>`), sources in `ported/freerdp/<version>/`, results per version in `tests/results/`. Newer upstream releases: `scripts/check-updates freerdp`; port one with `scripts/port-update freerdp`.
 
 <details><summary>recipe.sh</summary>
 
 ```bash
 # freerdp: Remote Desktop Protocol (RDP) client library and the X11 client xfreerdp. Ported by request; see ports/freerdp/README.md.
-VERSION=3.34.1; GIT=https://github.com/FreeRDP/FreeRDP.git; REF=3.34.1
+VERSION=3.34.2; GIT=https://github.com/FreeRDP/FreeRDP.git; REF=3.34.2
 # OpenSSL (TLS, NTLM, crypto), zlib, FFmpeg (H.264 for the graphics
 # pipeline, audio codecs), jansson (WinPR JSON: Azure AD sign-in), libjpeg;
 # for xfreerdp the X11 libraries with the extensions it uses (keyboard map,

@@ -1,4 +1,4 @@
-# libgcrypt 1.12.4
+# libgcrypt 1.12.5
 
 > GNU general purpose cryptographic library
 
@@ -6,8 +6,8 @@
 
 | | |
 |---|---|
-| Upstream | https://gnupg.org/ftp/gcrypt/libgcrypt/libgcrypt-1.12.4.tar.bz2 |
-| SHA-256 | `d77f68f48879510e79a2f65977ccc68981781ea0923e5bdffac2a193ea3d660e` |
+| Upstream | https://gnupg.org/ftp/gcrypt/libgcrypt/libgcrypt-1.12.5.tar.bz2 |
+| SHA-256 | `e44f3071bd66b6b06b7982af42bef28001984f7ea240f9fa74b575202686cbdd` |
 | Build system | GNU Autotools |
 | QNX patches | 0 |
 | Build dependencies | [`libgpg-error`](../libgpg-error/) |
@@ -82,10 +82,10 @@ source ./env.sh aarch64le              # or x86_64; once per shell
 ### 2. Get the upstream source
 
 ```bash
-URL=https://gnupg.org/ftp/gcrypt/libgcrypt/libgcrypt-1.12.4.tar.bz2
+URL=https://gnupg.org/ftp/gcrypt/libgcrypt/libgcrypt-1.12.5.tar.bz2
 mkdir -p dist src/libgcrypt
 curl -fL -o dist/$(basename $URL) $URL
-echo "d77f68f48879510e79a2f65977ccc68981781ea0923e5bdffac2a193ea3d660e  dist/$(basename $URL)" | sha256sum -c -
+echo "e44f3071bd66b6b06b7982af42bef28001984f7ea240f9fa74b575202686cbdd  dist/$(basename $URL)" | sha256sum -c -
 tar xf dist/$(basename $URL) -C src/libgcrypt --strip-components=1
 ```
 
@@ -127,7 +127,7 @@ Or all of steps 2–4 at once: `./scripts/qnxbuild -a $QNX_ARCH libgcrypt`.
 
 ```
 /usr/local/lib/libgcrypt.so
-/usr/local/lib/libgcrypt.so.28
+/usr/local/lib/libgcrypt.so.29
 /usr/local/bin/dumpsexp
 /usr/local/bin/hmac256
 /usr/local/bin/libgcrypt-config
@@ -211,25 +211,29 @@ Results recorded in [`tests/results/`](../../tests/results/) (`scripts/record-re
 | aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | libgcrypt 1.11.0-r0 | ✅ PASS | 2026-11-21 | [log](../../tests/logs/8.0.6/aarch64le/libgcrypt-1.11.0-r0.log) |
 | aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | libgcrypt 1.12.4-r0 | ✅ PASS | 2026-11-24 | [log](../../tests/logs/8.0.6/aarch64le/libgcrypt-1.12.4-r0.log) |
 | aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | libgcrypt 1.12.4-r1 | ✅ PASS | 2026-11-27 | [log](../../tests/logs/8.0.6/aarch64le/libgcrypt-1.12.4-r1.log) |
+| aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | libgcrypt 1.12.4-r2 | ✅ PASS | 2026-12-12 | [log](../../tests/logs/8.0.6/aarch64le/libgcrypt-1.12.4-r2.log) |
+| aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | libgcrypt 1.12.5-r0 | ✅ PASS | 2026-12-12 | [log](../../tests/logs/8.0.6/aarch64le/libgcrypt-1.12.5-r0.log) |
 | x86_64 | QEMU x86_64 (mkqnximage image + SDP runtime libraries) | bundle | – | ✅ PASS | 2026-10-30 | – |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image | apk:local-dists | libgcrypt 1.11.0-r0 | ✅ PASS | 2026-10-31 | [log](../../tests/logs/x86_64/libgcrypt-1.11.0-r0.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image | apk:local-dists | libgcrypt 1.11.0-r1 | ✅ PASS | 2026-11-01 | [log](../../tests/logs/x86_64/libgcrypt-1.11.0-r1.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | libgcrypt 1.11.0-r0 | ✅ PASS | 2026-11-21 | [log](../../tests/logs/8.0.6/x86_64/libgcrypt-1.11.0-r0.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | libgcrypt 1.12.4-r0 | ✅ PASS | 2026-11-24 | [log](../../tests/logs/8.0.6/x86_64/libgcrypt-1.12.4-r0.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | libgcrypt 1.12.4-r1 | ✅ PASS | 2026-11-27 | [log](../../tests/logs/8.0.6/x86_64/libgcrypt-1.12.4-r1.log) |
+| x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | libgcrypt 1.12.4-r2 | ✅ PASS | 2026-12-12 | [log](../../tests/logs/8.0.6/x86_64/libgcrypt-1.12.4-r2.log) |
+| x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | libgcrypt 1.12.5-r0 | ✅ PASS | 2026-12-12 | [log](../../tests/logs/8.0.6/x86_64/libgcrypt-1.12.5-r0.log) |
 
 The targets are stock QNX SDP 8.0 QEMU images; [docs/qemu-test-vms.md](../../docs/qemu-test-vms.md) shows how to build the same ones and run the same commands yourself.
 
 ## Versions
 
-This recipe builds **1.12.4**. Kept from earlier: `1.11.0` ([recipe and patches](versions/1.11.0/)). Every version stays available: packages in `dists/8.0/<arch>/` (`apk add libgcrypt=<version>`), sources in `ported/libgcrypt/<version>/`, results per version in `tests/results/`. Newer upstream releases: `scripts/check-updates libgcrypt`; port one with `scripts/port-update libgcrypt`.
+This recipe builds **1.12.5**. Kept from earlier: `1.11.0` ([recipe and patches](versions/1.11.0/)), `1.12.4` ([recipe and patches](versions/1.12.4/)). Every version stays available: packages in `dists/8.0/<arch>/` (`apk add libgcrypt=<version>`), sources in `ported/libgcrypt/<version>/`, results per version in `tests/results/`. Newer upstream releases: `scripts/check-updates libgcrypt`; port one with `scripts/port-update libgcrypt`.
 
 <details><summary>recipe.sh</summary>
 
 ```bash
-VERSION=1.12.4
-TARBALL=https://gnupg.org/ftp/gcrypt/libgcrypt/libgcrypt-1.12.4.tar.bz2
-SHA256=d77f68f48879510e79a2f65977ccc68981781ea0923e5bdffac2a193ea3d660e
+VERSION=1.12.5
+TARBALL=https://gnupg.org/ftp/gcrypt/libgcrypt/libgcrypt-1.12.5.tar.bz2
+SHA256=e44f3071bd66b6b06b7982af42bef28001984f7ea240f9fa74b575202686cbdd
 BUILDSYS=autotools
 DEPS="libgpg-error"
 # configure probes PATH for gpgrt-config and would otherwise pick up the build

@@ -1,0 +1,28 @@
+Name the OGRE plugins without the lib prefix with QNX's compiler (QCC), as with GCC.
+
+OGRE builds its plugins (RenderSystem_GL3Plus, RenderSystem_NULL,
+Plugin_ParticleFX) without the "lib" prefix on Unix, and every program
+loads them by that name (Root::loadPlugin("RenderSystem_GL3Plus"), as
+gz-rendering's ogre2 engine does, adding only ".so"). The prefix is dropped
+only when CMake identifies the compiler as GNU or Clang; CMake identifies
+QNX's compiler driver (qcc/q++, which runs GCC) as "QCC", so the plugins
+were installed as libRenderSystem_GL3Plus.so etc. and could not be loaded
+by name. Treat QCC like GCC there.
+
+Upstream-Status: QNX-specific
+
+--- a/CMake/Utils/OgreConfigTargets.cmake
++++ b/CMake/Utils/OgreConfigTargets.cmake
+@@ -271,10 +271,10 @@
+       set_target_properties(${PLUGINNAME} PROPERTIES XCODE_ATTRIBUTE_GCC_PRECOMPILE_PREFIX_HEADER "YES")
+     endif(OGRE_BUILD_PLATFORM_APPLE_IOS)
+   else (OGRE_STATIC)
+-    if (CMAKE_COMPILER_IS_GNUCXX OR CMAKE_CXX_COMPILER_ID MATCHES "Clang")
++    if (CMAKE_COMPILER_IS_GNUCXX OR CMAKE_CXX_COMPILER_ID MATCHES "Clang" OR CMAKE_CXX_COMPILER_ID STREQUAL "QCC")
+       # disable "lib" prefix on Unix
+       set_target_properties(${PLUGINNAME} PROPERTIES PREFIX "${OGRE_PLUGIN_LIB_PREFIX}")
+-    endif (CMAKE_COMPILER_IS_GNUCXX OR CMAKE_CXX_COMPILER_ID MATCHES "Clang")
++    endif ()
+   endif (OGRE_STATIC)
+   # export only if static
+   ogre_install_target(${PLUGINNAME} ${OGRE_PLUGIN_PATH} ${OGRE_STATIC})

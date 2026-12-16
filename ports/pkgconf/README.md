@@ -1,4 +1,4 @@
-# pkgconf 2.3.0
+# pkgconf 3.0.11
 
 > Tool and library for managing compiler and linker flags (pkg-config)
 
@@ -6,8 +6,8 @@
 
 | | |
 |---|---|
-| Upstream | https://distfiles.ariadne.space/pkgconf/pkgconf-2.3.0.tar.xz |
-| SHA-256 | `3a9080ac51d03615e7c1910a0a2a8df08424892b5f13b0628a204d3fcce0ea8b` |
+| Upstream | https://distfiles.ariadne.space/pkgconf/pkgconf-3.0.11.tar.xz |
+| SHA-256 | `d0cd841bc8e55b9da888106c00dc256d05b7d1d8e5a46f4be4eb4c5125bd2dc4` |
 | Build system | Meson |
 | QNX patches | 0 |
 | Build dependencies | none |
@@ -73,10 +73,10 @@ No other component has to be built first.
 ### 2. Get the upstream source
 
 ```bash
-URL=https://distfiles.ariadne.space/pkgconf/pkgconf-2.3.0.tar.xz
+URL=https://distfiles.ariadne.space/pkgconf/pkgconf-3.0.11.tar.xz
 mkdir -p dist src/pkgconf
 curl -fL -o dist/$(basename $URL) $URL
-echo "3a9080ac51d03615e7c1910a0a2a8df08424892b5f13b0628a204d3fcce0ea8b  dist/$(basename $URL)" | sha256sum -c -
+echo "d0cd841bc8e55b9da888106c00dc256d05b7d1d8e5a46f4be4eb4c5125bd2dc4  dist/$(basename $URL)" | sha256sum -c -
 tar xf dist/$(basename $URL) -C src/pkgconf --strip-components=1
 ```
 
@@ -90,28 +90,30 @@ None — the upstream source builds for QNX unmodified; everything QNX-specific 
 meson setup build/$QNX_ARCH/pkgconf src/pkgconf \
       --cross-file $QNX_MESON_DIR/meson-$QNX_ARCH.ini \
       --native-file $QNX_MESON_DIR/meson-native.ini \
-      --prefix=/usr/local --buildtype=release --default-library=both \
-      -Dtests=disabled
+      --prefix=/usr/local --buildtype=release --default-library=both
 ninja -C build/$QNX_ARCH/pkgconf
 DESTDIR=$STAGE ninja -C build/$QNX_ARCH/pkgconf install
 ```
 
 Why the configuration looks like this (from [`recipe.sh`](recipe.sh)):
 
-- The release tarball: pkgconf's git tree needs autoreconf and the tarball ships a generated configure.  It also carries its own meson.build, which is the simpler path here.
-- A *target* pkg-config, for software built on the target itself.  The cross build on this machine uses hosttools/bin/pkg-config-native and never this binary -- so nothing in the workspace depends on it, and it is here because a QNX image that carries development headers wants one.
+- The release tarball: pkgconf's git tree needs autoreconf and the tarball ships a generated configure.  It also carries its own meson.build, which is the simpler path here (3.x deprecates the Autotools build; Meson is the supported one). 3.x: libpkgconf.so.8 (soversion set in meson.build, was .so.5 in 2.3.0), and it also installs the bomtool, spdxtool and pccritic programs.
+- A *target* pkg-config, for software built on the target itself.  The cross build on this machine uses hosttools/bin/pkg-config-native and never this binary -- so nothing in the workspace depends on it, and it is here because a QNX image that carries development headers wants one. 3.x dropped the "tests" option: its test programs are not built by default.
 
 Or all of steps 2–4 at once: `./scripts/qnxbuild -a $QNX_ARCH pkgconf`.
 
 ### 5. What it installs
 
-18 files under `/usr/local`: 3 shared-library entries, 1 programs, 5 headers.
+25 files under `/usr/local`: 3 shared-library entries, 4 programs, 5 headers.
 
 ```
 /usr/local/lib/libpkgconf.so
-/usr/local/lib/libpkgconf.so.5
-/usr/local/lib/libpkgconf.so.5.0.0
+/usr/local/lib/libpkgconf.so.8
+/usr/local/lib/libpkgconf.so.8.0.0
+/usr/local/bin/bomtool
+/usr/local/bin/pccritic
 /usr/local/bin/pkgconf
+/usr/local/bin/spdxtool
 ```
 
 The complete list is `stage/<arch>/.manifest/pkgconf` after a build.
@@ -181,32 +183,37 @@ Results recorded in [`tests/results/`](../../tests/results/) (`scripts/record-re
 | aarch64le | QEMU aarch64le, vanilla mkqnximage image | apk:local-dists | pkgconf 2.3.0-r0 | ✅ PASS | 2026-11-01 | [log](../../tests/logs/aarch64le/pkgconf-2.3.0-r0.log) |
 | aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | pkgconf 2.3.0-r0 | ✅ PASS | 2026-11-25 | [log](../../tests/logs/8.0.6/aarch64le/pkgconf-2.3.0-r0.log) |
 | aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | pkgconf 2.3.0-r1 | ✅ PASS | 2026-11-27 | [log](../../tests/logs/8.0.6/aarch64le/pkgconf-2.3.0-r1.log) |
+| aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | pkgconf 3.0.11-r0 | ✅ PASS | 2026-12-12 | [log](../../tests/logs/8.0.6/aarch64le/pkgconf-3.0.11-r0.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image | apk:local-dists | pkgconf 2.3.0-r0 | ✅ PASS | 2026-10-31 | [log](../../tests/logs/x86_64/pkgconf-2.3.0-r0.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image | apk:local-dists | pkgconf 2.3.0-r0 | ✅ PASS | 2026-11-01 | [log](../../tests/logs/x86_64/pkgconf-2.3.0-r0.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | pkgconf 2.3.0-r0 | ✅ PASS | 2026-11-24 | [log](../../tests/logs/8.0.6/x86_64/pkgconf-2.3.0-r0.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | pkgconf 2.3.0-r1 | ✅ PASS | 2026-11-27 | [log](../../tests/logs/8.0.6/x86_64/pkgconf-2.3.0-r1.log) |
+| x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | pkgconf 3.0.11-r0 | ✅ PASS | 2026-12-12 | [log](../../tests/logs/8.0.6/x86_64/pkgconf-3.0.11-r0.log) |
 
 The targets are stock QNX SDP 8.0 QEMU images; [docs/qemu-test-vms.md](../../docs/qemu-test-vms.md) shows how to build the same ones and run the same commands yourself.
 
 ## Versions
 
-This recipe builds **2.3.0**. Every version stays available: packages in `dists/8.0/<arch>/` (`apk add pkgconf=<version>`), sources in `ported/pkgconf/<version>/`, results per version in `tests/results/`. Newer upstream releases: `scripts/check-updates pkgconf`; port one with `scripts/port-update pkgconf`.
+This recipe builds **3.0.11**. Kept from earlier: `2.3.0` ([recipe and patches](versions/2.3.0/)). Every version stays available: packages in `dists/8.0/<arch>/` (`apk add pkgconf=<version>`), sources in `ported/pkgconf/<version>/`, results per version in `tests/results/`. Newer upstream releases: `scripts/check-updates pkgconf`; port one with `scripts/port-update pkgconf`.
 
 <details><summary>recipe.sh</summary>
 
 ```bash
-VERSION=2.3.0
+VERSION=3.0.11
 # The release tarball: pkgconf's git tree needs autoreconf and the tarball
 # ships a generated configure.  It also carries its own meson.build, which is
-# the simpler path here.
-TARBALL=https://distfiles.ariadne.space/pkgconf/pkgconf-2.3.0.tar.xz
-SHA256=3a9080ac51d03615e7c1910a0a2a8df08424892b5f13b0628a204d3fcce0ea8b
+# the simpler path here (3.x deprecates the Autotools build; Meson is the
+# supported one). 3.x: libpkgconf.so.8 (soversion set in meson.build, was .so.5
+# in 2.3.0), and it also installs the bomtool, spdxtool and pccritic programs.
+TARBALL=https://distfiles.ariadne.space/pkgconf/pkgconf-3.0.11.tar.xz
+SHA256=d0cd841bc8e55b9da888106c00dc256d05b7d1d8e5a46f4be4eb4c5125bd2dc4
 BUILDSYS=meson
 # A *target* pkg-config, for software built on the target itself.  The cross
 # build on this machine uses hosttools/bin/pkg-config-native and never this
 # binary -- so nothing in the workspace depends on it, and it is here because
 # a QNX image that carries development headers wants one.
-MESON_ARGS_EXTRA=( -Dtests=disabled )
+# 3.x dropped the "tests" option: its test programs are not built by default.
+MESON_ARGS_EXTRA=( )
 ```
 </details>
 

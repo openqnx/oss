@@ -1,9 +1,9 @@
 # distlib: distribution utilities.
 # Pure Python: the published wheel is platform independent, so it is
 # installed as released (see scripts/lib/pywheel.sh).
-VERSION=0.4.4
-TARBALL=https://files.pythonhosted.org/packages/c1/2b/238f02a4927fa2e27aa995371d240a468b52e42eae44a678434aff736b38/distlib-0.4.4-py2.py3-none-any.whl
-SHA256=cf09d55b1e85a89576b036aeb71550bfd68320f3f21761ca329eadadad918638
+VERSION=0.4.5
+TARBALL=https://files.pythonhosted.org/packages/1d/d5/c1a09b870fda9602ec8fd697dbf9db64c326221326739df18e40dc3c8e25/distlib-0.4.5-py2.py3-none-any.whl
+SHA256=5ecb9de421959c555a9c322614685c4584c5875030047663ae54042ffca80a61
 DEPS="python3"
 # Python modules are imported, not linked: what they need is named here.
 RUNTIME_DEPS="python3"

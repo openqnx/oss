@@ -1,0 +1,22 @@
+Treat QCC as GCC in the x86 SSE FP math check.
+
+The FP math block of the top-level CMakeLists.txt knows the GNU, Clang,
+Intel and MSVC compiler IDs and stops with "Unknown compiler QCC" for any
+other on x86_64 / i686. QNX's qcc/q++ (compiler ID QCC) drive GCC, which
+takes the same "-mfpmath=sse -msse -msse2" as GNU; CHECK_CXX_COMPILER_FLAG
+still decides whether they are used. aarch64 never enters this block.
+
+Upstream-Status: QNX-specific
+
+--- a/CMakeLists.txt
++++ b/CMakeLists.txt
+@@ -288,7 +288,8 @@
+ ################################################################################
+ # FIXME: Support ARM "-mfpu=vfp -mfloat-abi=hard"
+ if ((TARGET_ARCHITECTURE STREQUAL "x86_64") OR (TARGET_ARCHITECTURE STREQUAL "i686"))
+-  if ((CMAKE_CXX_COMPILER_ID MATCHES "GNU") OR (CMAKE_CXX_COMPILER_ID MATCHES "Clang") OR (CMAKE_CXX_COMPILER_ID MATCHES "Intel"))
++  # QCC: the QNX compiler driver, GCC underneath
++  if ((CMAKE_CXX_COMPILER_ID MATCHES "GNU") OR (CMAKE_CXX_COMPILER_ID MATCHES "Clang") OR (CMAKE_CXX_COMPILER_ID MATCHES "Intel") OR (CMAKE_CXX_COMPILER_ID STREQUAL "QCC"))
+     set(SSE_FLAGS "-mfpmath=sse" "-msse" "-msse2")
+   elseif (CMAKE_CXX_COMPILER_ID STREQUAL "MSVC")
+     set(SSE_FLAGS "/arch:SSE2")

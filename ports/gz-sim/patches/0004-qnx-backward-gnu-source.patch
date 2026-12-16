@@ -1,0 +1,28 @@
+On QNX, build the vendored backward-cpp with _GNU_SOURCE (QNX's unwind.h).
+
+gz-sim builds its vendored backward-cpp (the backward and backward_object
+targets; gz-sim's tests link backward_object) with BACKWARD_HAS_UNWIND=1,
+the compiler's unwind API, which BackwardConfig.cmake chooses by default.
+backward.hpp then includes <unwind.h> and calls _Unwind_Backtrace. QNX's
+<unwind.h> declares _Unwind_Backtrace (and its callback type) only when
+_GNU_SOURCE is defined, which nothing defines here, so both targets stop
+with "'_Unwind_Backtrace' was not declared in this scope". Define
+_GNU_SOURCE for those two targets on QNX. The rest of gz-sim is unchanged.
+
+Upstream-Status: QNX-specific
+
+--- a/CMakeLists.txt
++++ b/CMakeLists.txt
+@@ -45,6 +45,12 @@
+   target_compile_options(backward_object PRIVATE /EHsc)
+   target_compile_options(backward PRIVATE /EHsc)
+ endif()
++# QNX's <unwind.h> declares _Unwind_Backtrace, which backward-cpp's unwind
++# walker calls, only for _GNU_SOURCE.
++if(CMAKE_SYSTEM_NAME STREQUAL "QNX")
++  target_compile_definitions(backward_object PRIVATE _GNU_SOURCE)
++  target_compile_definitions(backward PRIVATE _GNU_SOURCE)
++endif()
+ 
+ # Using other CMake interfaces from backwards won't work here since
+ # CMake would not resolve them into gz-cmake (uses EXTRA_TEST_LIB_DEPS)

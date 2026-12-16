@@ -1,0 +1,134 @@
+QNX CPU map: physical cores from MPIDR on aarch64; a homogeneous CPU has main cores.
+
+QNX's qnx_system_conf.cpp (patch 0001) tells physical cores apart by the
+low byte of smp_hwcoreid. On x86-64 that is the local APIC id, but on
+aarch64 smp_hwcoreid is MPIDR_EL1, and a Cortex-A76 sets MT (bit 24) and
+numbers its cores in Aff1 with Aff0 = 0 (the Raspberry Pi 5's system page:
+0x81000000, 0x81000100, 0x81000200, 0x81000300). All four CPUs then count
+as one physical core (by the code: 4 cores at full speed against 1
+physical core, so -3 efficient cores and 3 hyper-threading siblings), and
+compiling any model on the CPU failed with "Not enough CPU resources!"
+(seen on the board). On aarch64 the core is now Aff2:Aff1 when MT is set
+and Aff2:Aff1:Aff0 when it is not.
+
+It also tells performance cores from efficient ones by their speed in the
+system page. When all cores run at the same speed -- every x86-64 PC and
+every Raspberry Pi -- it reports all of them as *efficient* cores
+(EFFICIENT_CORE_PROC) and none as main cores, and numbers the single
+socket and NUMA node -1, the value Linux uses only for the summary row of
+a multi-socket table. OpenVINO's stream and thread planning
+(latency/throughput hints, core-type selection) reads those tables; on
+Linux and macOS a homogeneous CPU is all main cores in socket 0. Do the
+same on QNX: main cores, the logical CPUs that share a physical core
+counted as hyper-threading siblings, each core its own group, socket and
+NUMA node 0. The hybrid case (cores at different speeds) is left as QNX
+wrote it. (x86-64 with Hyper-Threading: siblings have different APIC ids
+and still count as separate cores, as in QNX's port; nothing in the
+system page says how many threads a core has.)
+
+Upstream-Status: Inappropriate [fixes code that exists only in QNX's port]
+
+diff --git a/src/inference/src/os/qnx/qnx_system_conf.cpp b/src/inference/src/os/qnx/qnx_system_conf.cpp
+--- a/src/inference/src/os/qnx/qnx_system_conf.cpp
++++ b/src/inference/src/os/qnx/qnx_system_conf.cpp
+@@ -21,8 +21,23 @@
+ namespace ov {
+ #define SOCKET_MASK 0xFFFF0000
+ 
++// One key per physical core, from the system page's smp_hwcoreid.
++// x86-64: the local APIC id. aarch64: MPIDR_EL1, whose affinity fields are
++// Aff2 [23:16], Aff1 [15:8], Aff0 [7:0]; with MT (bit 24) set Aff0 numbers the
++// threads of one core (Cortex-A76 and later set it, Aff0 is then 0 for every
++// core and Aff1 is the core: 0x81000000, 0x81000100, ... on a Raspberry Pi 5),
++// without it Aff0 is the core.
++static uint32_t qnx_core_key(uint64_t hwid) {
++#if defined(__aarch64__)
++    const uint32_t aff = static_cast<uint32_t>(hwid & 0xffffffu);
++    return (hwid & (1u << 24)) ? (aff >> 8) : aff;
++#else
++    return static_cast<uint8_t>(hwid);
++#endif
++}
++
+ CPU::CPU() {
+-    std::set<uint8_t> physical_cores;
++    std::set<uint32_t> physical_cores;
+     std::map<std::string, int> system_info_table = {
+         {"logical_cores", 0},
+         {"physical_cores", 0},
+@@ -30,7 +45,8 @@
+         {"numa_nodes", 1},
+         {"blocked_cores", 0},
+         {"p_cores", 0},
+-        {"e_cores", 0}
++        {"e_cores", 0},
++        {"homogeneous", 0}
+     };
+ 
+     uint16_t num_cores = _syspage_ptr->num_cpu;
+@@ -40,7 +56,7 @@
+ 
+     // find physical cores
+     for (uint16_t idx = 0; idx < num_cores; idx++ ) {
+-        uint8_t hwid = static_cast<uint8_t>(cpus[idx].smp_hwcoreid);
++        uint32_t hwid = qnx_core_key(cpus[idx].smp_hwcoreid);
+         uint32_t sock_id = cpus[idx].smp_hwcoreid & SOCKET_MASK;
+         physical_cores.insert(hwid);
+         max_speed = std::max(max_speed, cpus[idx].speed);
+@@ -63,8 +79,11 @@
+     system_info_table["physical_cores"] = physical_cores.size();
+     system_info_table["blocked_cores"] = system_info_table["logical_cores"] - __builtin_popcount(runmask);
+     if (pcount == system_info_table["physical_cores"]) {
+-        system_info_table["p_cores"] = 0;
+-        system_info_table["e_cores"] = pcount;
++        // all cores run at the same speed: a homogeneous CPU, whose cores Linux and
++        // macOS report as main cores (MAIN_CORE_PROC), not as efficient ones
++        system_info_table["p_cores"] = pcount;
++        system_info_table["e_cores"] = 0;
++        system_info_table["homogeneous"] = 1;
+     }
+     else {
+         system_info_table["p_cores"] = pcount;
+@@ -102,8 +121,10 @@
+     _proc_type_table[0][HYPER_THREADING_PROC] = _processors - _cores;
+     _proc_type_table[0][EFFICIENT_CORE_PROC] = system_info_table["e_cores"];
+     _proc_type_table[0][LP_EFFICIENT_CORE_PROC] = 0;
+-    _proc_type_table[0][PROC_NUMA_NODE_ID] = -1;
+-    _proc_type_table[0][PROC_SOCKET_ID] = -1;
++    // one socket and one NUMA node: their ids are 0, as on Linux (-1 marks the summary
++    // row of a table with several sockets)
++    _proc_type_table[0][PROC_NUMA_NODE_ID] = 0;
++    _proc_type_table[0][PROC_SOCKET_ID] = 0;
+ 
+     _cpu_mapping_table.resize(_processors, std::vector<int>(CPU_MAP_TABLE_SIZE, -1));
+     struct cpuinfo_entry *cpus = SYSPAGE_ENTRY(cpuinfo);
+@@ -115,6 +136,29 @@
+         OPENVINO_THROW("Cannot find CPUs which allow openvino execution.");
+     }
+ 
++    if (system_info_table["homogeneous"]) {
++        // Homogeneous CPU: the logical CPUs of one physical core share a core key
++        // (qnx_core_key). The first of each core is its main processor, any further one
++        // a hyper-threading sibling; each core is a group of its own (as on Linux).
++        std::map<uint32_t, int> core_index;
++        for (int idx = 0; idx < _processors; idx++) {
++            const uint32_t hwid = qnx_core_key(cpus[idx].smp_hwcoreid);
++            const bool first = core_index.find(hwid) == core_index.end();
++            if (first) {
++                const int next = static_cast<int>(core_index.size());
++                core_index[hwid] = next;
++            }
++            _cpu_mapping_table[idx][CPU_MAP_PROCESSOR_ID] = idx;
++            _cpu_mapping_table[idx][CPU_MAP_NUMA_NODE_ID] = 0;
++            _cpu_mapping_table[idx][CPU_MAP_SOCKET_ID] = 0;
++            _cpu_mapping_table[idx][CPU_MAP_CORE_ID] = core_index[hwid];
++            _cpu_mapping_table[idx][CPU_MAP_CORE_TYPE] = first ? MAIN_CORE_PROC : HYPER_THREADING_PROC;
++            _cpu_mapping_table[idx][CPU_MAP_GROUP_ID] = core_index[hwid];
++            _cpu_mapping_table[idx][CPU_MAP_USED_FLAG] = (runmask & (1u << idx)) ? NOT_USED : CPU_BLOCKED;
++        }
++        return;
++    }
++
+     if (system_info_table["p_cores"] == 0) {
+         for (int idx = 0; idx < _processors; idx++ ) {
+             _cpu_mapping_table[idx][CPU_MAP_PROCESSOR_ID] = idx;

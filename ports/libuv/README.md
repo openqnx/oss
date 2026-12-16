@@ -8,7 +8,7 @@
 |---|---|
 | Upstream | https://github.com/libuv/libuv.git (tag `v1.53.0`) |
 | Build system | CMake |
-| QNX patches | 0 |
+| QNX patches | 1 |
 | Build dependencies | none |
 | Run-time dependencies | none (QNX SDP only) |
 | Targets | QNX SDP 8.0 — `aarch64le`, `x86_64` |
@@ -78,7 +78,21 @@ git clone --depth 1 -b v1.53.0 --recurse-submodules --shallow-submodules \
 
 ### 3. Apply the QNX patches
 
-None — the upstream source builds for QNX unmodified; everything QNX-specific is in the configuration below and in the shared toolchain files.
+1 patch(es), each a separate file in [`patches/`](patches/), applied in order:
+
+```bash
+patch -p1 -d src/libuv < ports/libuv/patches/0001-qnx-pipe-bind-and-cpu-info.patch
+```
+
+**[`0001-qnx-pipe-bind-and-cpu-info.patch`](patches/0001-qnx-pipe-bind-and-cpu-info.patch)** — QNX: uv_pipe_bind() and uv_cpu_info().
+
+> pipe.c sized the bind address with SOCK_MAXADDRLEN (255), and QNX refuses a
+> sockaddr_un longer than sizeof(struct sockaddr_un) (106): every uv_pipe_bind()
+> failed with EINVAL since 1.53.0 (1.51.0 used sun_path). qnx.c filled only some
+> fields of the uv_cpu_info_t array from malloc(), so the CPU times were
+> left-over memory: calloc() it.
+
+Touches: `src/unix/pipe.c`, `src/unix/qnx.c` · Upstream status: Pending
 
 ### 4. Configure, build and install into the staging tree
 
@@ -188,11 +202,13 @@ Results recorded in [`tests/results/`](../../tests/results/) (`scripts/record-re
 | aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | libuv 1.51.0-r0 | ✅ PASS | 2026-11-21 | [log](../../tests/logs/8.0.6/aarch64le/libuv-1.51.0-r0.log) |
 | aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | libuv 1.53.0-r0 | ✅ PASS | 2026-11-24 | [log](../../tests/logs/8.0.6/aarch64le/libuv-1.53.0-r0.log) |
 | aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | libuv 1.53.0-r1 | ✅ PASS | 2026-11-27 | [log](../../tests/logs/8.0.6/aarch64le/libuv-1.53.0-r1.log) |
+| aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | libuv 1.53.0-r2 | ✅ PASS | 2026-12-11 | [log](../../tests/logs/8.0.6/aarch64le/libuv-1.53.0-r2.log) |
 | x86_64 | QEMU x86_64 (mkqnximage image + SDP runtime libraries) | bundle | – | ✅ PASS | 2026-10-30 | – |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image | apk:local-dists | libuv 1.51.0-r0 | ✅ PASS | 2026-11-01 | [log](../../tests/logs/x86_64/libuv-1.51.0-r0.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | libuv 1.51.0-r0 | ✅ PASS | 2026-11-21 | [log](../../tests/logs/8.0.6/x86_64/libuv-1.51.0-r0.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | libuv 1.53.0-r0 | ✅ PASS | 2026-11-24 | [log](../../tests/logs/8.0.6/x86_64/libuv-1.53.0-r0.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | libuv 1.53.0-r1 | ✅ PASS | 2026-11-27 | [log](../../tests/logs/8.0.6/x86_64/libuv-1.53.0-r1.log) |
+| x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | libuv 1.53.0-r2 | ✅ PASS | 2026-12-11 | [log](../../tests/logs/8.0.6/x86_64/libuv-1.53.0-r2.log) |
 
 The targets are stock QNX SDP 8.0 QEMU images; [docs/qemu-test-vms.md](../../docs/qemu-test-vms.md) shows how to build the same ones and run the same commands yourself.
 

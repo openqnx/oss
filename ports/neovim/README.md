@@ -1,4 +1,4 @@
-# neovim 0.12.6
+# neovim 0.13.0
 
 > Vim-based extensible text editor
 
@@ -6,10 +6,10 @@
 
 | | |
 |---|---|
-| Upstream | https://github.com/neovim/neovim.git (tag `v0.12.6`) |
+| Upstream | https://github.com/neovim/neovim.git (tag `v0.13.0`) |
 | Build system | custom (see recipe) |
 | QNX patches | 4 |
-| Build dependencies | [`luajit`](../luajit/) [`libuv`](../libuv/) [`utf8proc`](../utf8proc/) [`tree-sitter`](../tree-sitter/) [`unibilium`](../unibilium/) [`lua-lpeg`](../lua-lpeg/) [`luv`](../luv/) [`libiconv`](../libiconv/) [`gettext`](../gettext/) |
+| Build dependencies | [`luajit`](../luajit/) [`libuv`](../libuv/) [`utf8proc`](../utf8proc/) [`tree-sitter`](../tree-sitter/) [`unibilium`](../unibilium/) [`luv`](../luv/) [`libiconv`](../libiconv/) [`gettext`](../gettext/) |
 | Run-time dependencies | [`gettext`](../gettext/) [`libiconv`](../libiconv/) [`luv`](../luv/) [`tree-sitter`](../tree-sitter/) [`unibilium`](../unibilium/) [`utf8proc`](../utf8proc/) |
 | Targets | QNX SDP 8.0 — `aarch64le`, `x86_64` |
 | On-target test | [`test_neovim`](../../tests/src/) |
@@ -67,21 +67,21 @@ source ./env.sh aarch64le              # or x86_64; once per shell
 
 `env.sh` sets up the cross compiler (`qcc`/`q++`), the staging tree `stage/<arch>/usr/local` (= `/usr/local` on the target), pkg-config, and the CMake/Meson toolchain files.
 
-**Build the dependencies first** (11 component(s)), or let `qnxbuild` do it:
+**Build the dependencies first** (10 component(s)), or let `qnxbuild` do it:
 
 ```bash
-./scripts/qnxbuild luajit libuv utf8proc tree-sitter unibilium lua-lpeg luv libiconv gettext
+./scripts/qnxbuild luajit libuv utf8proc tree-sitter unibilium luv libiconv gettext
 ```
 
-<details><summary>Full build chain (11)</summary>
+<details><summary>Full build chain (10)</summary>
 
-[`gettext`](../gettext/) [`libiconv`](../libiconv/) [`libunistring`](../libunistring/) [`libuv`](../libuv/) [`lua-lpeg`](../lua-lpeg/) [`luajit`](../luajit/) [`luv`](../luv/) [`ncurses`](../ncurses/) [`tree-sitter`](../tree-sitter/) [`unibilium`](../unibilium/) [`utf8proc`](../utf8proc/)
+[`gettext`](../gettext/) [`libiconv`](../libiconv/) [`libunistring`](../libunistring/) [`libuv`](../libuv/) [`luajit`](../luajit/) [`luv`](../luv/) [`ncurses`](../ncurses/) [`tree-sitter`](../tree-sitter/) [`unibilium`](../unibilium/) [`utf8proc`](../utf8proc/)
 </details>
 
 ### 2. Get the upstream source
 
 ```bash
-git clone --depth 1 -b v0.12.6 --recurse-submodules --shallow-submodules \
+git clone --depth 1 -b v0.13.0 --recurse-submodules --shallow-submodules \
     https://github.com/neovim/neovim.git src/neovim
 ```
 
@@ -145,8 +145,7 @@ do_configure() {
   fi
   cmake -S "$S" -B "$B" -G Ninja -DCMAKE_TOOLCHAIN_FILE="$TOOLCHAIN_DIR/qnx-$QNX_ARCH.cmake" -DCMAKE_BUILD_TYPE=Release \
     -DCMAKE_INSTALL_PREFIX="$PREFIX" -DCMAKE_POLICY_VERSION_MINIMUM=3.5 -DCI_BUILD=OFF -DENABLE_TRANSLATIONS=OFF \
-    -DLUA_PRG="$H/usr/bin/luajit" -DLUA_GEN_PRG="$H/usr/bin/luajit" -DNLUA0_HOST_PRG="$N/lib/libnlua0.so" -DNVIM_HOST_PRG="$N/bin/nvim" \
-    -DLPEG_LIBRARY="$STAGE$PREFIX/lib/liblpeg.a"
+    -DLUA_PRG="$H/usr/bin/luajit" -DLUA_GEN_PRG="$H/usr/bin/luajit" -DNLUA0_HOST_PRG="$N/lib/libnlua0.so" -DNVIM_HOST_PRG="$N/bin/nvim"
 }
 ```
 
@@ -160,13 +159,13 @@ do_install() { DESTDIR="$STAGE" cmake --install "$B"; }
 
 Why the configuration looks like this (from [`recipe.sh`](recipe.sh)):
 
-- Neovim with the QNX changes of QNX's aports (patches/), using this tree's libraries (USE_BUNDLED=OFF) as the QNX Everywhere image does. Neovim generates sources with Lua scripts while it builds, run by the host LuaJIT with "nlua0" -- a module (LPeg, mpack, ...) that must therefore be built for the *build host* as well. 0.12 takes a host-built one through NLUA0_HOST_PRG; without it, the cross build uses its own QNX nlua0 and the host LuaJIT cannot load it ("libsocket.so.4: cannot open shared object"). So, on the build host: cmake.deps makes Neovim's bundled dependencies, then a native configure of Neovim builds the nlua0 target against them -- and a host nvim, which the build runs to generate the help tags (NVIM_HOST_PRG).
+- Neovim with the QNX changes of QNX's aports (patches/), using this tree's libraries (USE_BUNDLED=OFF) as the QNX Everywhere image does. Neovim generates sources with Lua scripts while it builds, run by the host LuaJIT with "nlua0" -- a module (LPeg, mpack, ...) that must therefore be built for the *build host* as well. 0.12 takes a host-built one through NLUA0_HOST_PRG; without it, the cross build uses its own QNX nlua0 and the host LuaJIT cannot load it ("libsocket.so.4: cannot open shared object"). So, on the build host: cmake.deps makes Neovim's bundled dependencies, then a native configure of Neovim builds the nlua0 target against them -- and a host nvim, which the build runs to generate the help tags (NVIM_HOST_PRG). 0.13 compiles LPeg from its own src/lpeg (into nvim and nlua0): the lua-lpeg component is no longer linked, and -DLPEG_LIBRARY is gone with it.
 
 Or all of steps 2–4 at once: `./scripts/qnxbuild -a $QNX_ARCH neovim`.
 
 ### 5. What it installs
 
-2101 files under `/usr/local`, 1 programs.
+2195 files under `/usr/local`, 1 programs.
 
 ```
 /usr/local/bin/nvim
@@ -241,23 +240,25 @@ Results recorded in [`tests/results/`](../../tests/results/) (`scripts/record-re
 | aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | neovim 0.12.6-r0 | ✅ PASS | 2026-11-22 | [log](../../tests/logs/8.0.6/aarch64le/neovim-0.12.6-r0.log) |
 | aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | neovim 0.12.6-r1 | ✅ PASS | 2026-11-24 | [log](../../tests/logs/8.0.6/aarch64le/neovim-0.12.6-r1.log) |
 | aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | neovim 0.12.6-r2 | ✅ PASS | 2026-11-27 | [log](../../tests/logs/8.0.6/aarch64le/neovim-0.12.6-r2.log) |
+| aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | neovim 0.13.0-r0 | ✅ PASS | 2026-12-12 | [log](../../tests/logs/8.0.6/aarch64le/neovim-0.13.0-r0.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image | apk:local-dists | neovim 0.12.3-r0 | ✅ PASS | 2026-10-31 | [log](../../tests/logs/x86_64/neovim-0.12.3-r0.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image | apk:local-dists | neovim 0.12.3-r0 | ✅ PASS | 2026-11-01 | [log](../../tests/logs/x86_64/neovim-0.12.3-r0.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | neovim 0.12.3-r0 | ✅ PASS | 2026-11-21 | [log](../../tests/logs/8.0.6/x86_64/neovim-0.12.3-r0.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | neovim 0.12.6-r0 | ✅ PASS | 2026-11-22 | [log](../../tests/logs/8.0.6/x86_64/neovim-0.12.6-r0.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | neovim 0.12.6-r1 | ✅ PASS | 2026-11-24 | [log](../../tests/logs/8.0.6/x86_64/neovim-0.12.6-r1.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | neovim 0.12.6-r2 | ✅ PASS | 2026-11-27 | [log](../../tests/logs/8.0.6/x86_64/neovim-0.12.6-r2.log) |
+| x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | neovim 0.13.0-r0 | ✅ PASS | 2026-12-12 | [log](../../tests/logs/8.0.6/x86_64/neovim-0.13.0-r0.log) |
 
 The targets are stock QNX SDP 8.0 QEMU images; [docs/qemu-test-vms.md](../../docs/qemu-test-vms.md) shows how to build the same ones and run the same commands yourself.
 
 ## Versions
 
-This recipe builds **0.12.6**. Kept from earlier: `0.12.3` ([recipe and patches](versions/0.12.3/)). Every version stays available: packages in `dists/8.0/<arch>/` (`apk add neovim=<version>`), sources in `ported/neovim/<version>/`, results per version in `tests/results/`. Newer upstream releases: `scripts/check-updates neovim`; port one with `scripts/port-update neovim`.
+This recipe builds **0.13.0**. Kept from earlier: `0.12.3` ([recipe and patches](versions/0.12.3/)), `0.12.6` ([recipe and patches](versions/0.12.6/)). Every version stays available: packages in `dists/8.0/<arch>/` (`apk add neovim=<version>`), sources in `ported/neovim/<version>/`, results per version in `tests/results/`. Newer upstream releases: `scripts/check-updates neovim`; port one with `scripts/port-update neovim`.
 
 <details><summary>recipe.sh</summary>
 
 ```bash
-VERSION=0.12.6; GIT=https://github.com/neovim/neovim.git; REF=v0.12.6
+VERSION=0.13.0; GIT=https://github.com/neovim/neovim.git; REF=v0.13.0
 # Neovim with the QNX changes of QNX's aports (patches/), using this tree's
 # libraries (USE_BUNDLED=OFF) as the QNX Everywhere image does.
 #
@@ -269,7 +270,9 @@ VERSION=0.12.6; GIT=https://github.com/neovim/neovim.git; REF=v0.12.6
 # So, on the build host: cmake.deps makes Neovim's bundled dependencies, then
 # a native configure of Neovim builds the nlua0 target against them -- and a
 # host nvim, which the build runs to generate the help tags (NVIM_HOST_PRG).
-DEPS="luajit libuv utf8proc tree-sitter unibilium lua-lpeg luv libiconv gettext"
+# 0.13 compiles LPeg from its own src/lpeg (into nvim and nlua0): the lua-lpeg
+# component is no longer linked, and -DLPEG_LIBRARY is gone with it.
+DEPS="luajit libuv utf8proc tree-sitter unibilium luv libiconv gettext"
 BUILDSYS=custom
 _host() { env -u CC -u CXX -u CFLAGS -u CXXFLAGS -u LDFLAGS -u PKG_CONFIG_LIBDIR -u PKG_CONFIG_SYSROOT_DIR -u PKG_CONFIG_PATH "$@"; }
 do_configure() {
@@ -284,8 +287,7 @@ do_configure() {
   fi
   cmake -S "$S" -B "$B" -G Ninja -DCMAKE_TOOLCHAIN_FILE="$TOOLCHAIN_DIR/qnx-$QNX_ARCH.cmake" -DCMAKE_BUILD_TYPE=Release \
     -DCMAKE_INSTALL_PREFIX="$PREFIX" -DCMAKE_POLICY_VERSION_MINIMUM=3.5 -DCI_BUILD=OFF -DENABLE_TRANSLATIONS=OFF \
-    -DLUA_PRG="$H/usr/bin/luajit" -DLUA_GEN_PRG="$H/usr/bin/luajit" -DNLUA0_HOST_PRG="$N/lib/libnlua0.so" -DNVIM_HOST_PRG="$N/bin/nvim" \
-    -DLPEG_LIBRARY="$STAGE$PREFIX/lib/liblpeg.a"
+    -DLUA_PRG="$H/usr/bin/luajit" -DLUA_GEN_PRG="$H/usr/bin/luajit" -DNLUA0_HOST_PRG="$N/lib/libnlua0.so" -DNVIM_HOST_PRG="$N/bin/nvim"
 }
 do_build() { cmake --build "$B" -j"$(nproc)"; }
 do_install() { DESTDIR="$STAGE" cmake --install "$B"; }

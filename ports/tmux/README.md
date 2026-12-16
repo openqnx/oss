@@ -1,4 +1,4 @@
-# tmux 3.8
+# tmux 3.8a
 
 > Terminal multiplexer
 
@@ -6,8 +6,8 @@
 
 | | |
 |---|---|
-| Upstream | https://github.com/tmux/tmux/releases/download/3.8/tmux-3.8.tar.gz |
-| SHA-256 | `e79c699c7e949dccd0a4a125e17b8d1261e311b16979dbc8eb34542f3966d82e` |
+| Upstream | https://github.com/tmux/tmux/releases/download/3.8a/tmux-3.8a.tar.gz |
+| SHA-256 | `fabf29af2d69e2760f3d07aed912f281907290a25ec4459e31e4b8cff154d0c9` |
 | Build system | GNU Autotools |
 | QNX patches | 3 |
 | Build dependencies | [`libevent`](../libevent/) [`ncurses`](../ncurses/) |
@@ -82,10 +82,10 @@ source ./env.sh aarch64le              # or x86_64; once per shell
 ### 2. Get the upstream source
 
 ```bash
-URL=https://github.com/tmux/tmux/releases/download/3.8/tmux-3.8.tar.gz
+URL=https://github.com/tmux/tmux/releases/download/3.8a/tmux-3.8a.tar.gz
 mkdir -p dist src/tmux
 curl -fL -o dist/$(basename $URL) $URL
-echo "e79c699c7e949dccd0a4a125e17b8d1261e311b16979dbc8eb34542f3966d82e  dist/$(basename $URL)" | sha256sum -c -
+echo "fabf29af2d69e2760f3d07aed912f281907290a25ec4459e31e4b8cff154d0c9  dist/$(basename $URL)" | sha256sum -c -
 tar xf dist/$(basename $URL) -C src/tmux --strip-components=1
 ```
 
@@ -217,25 +217,27 @@ Results recorded in [`tests/results/`](../../tests/results/) (`scripts/record-re
 | aarch64le | QEMU aarch64le, vanilla mkqnximage image | apk:local-dists | tmux 3.5a-r2 | ✅ PASS | 2026-11-01 | [log](../../tests/logs/aarch64le/tmux-3.5a-r2.log) |
 | aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | tmux 3.5a-r0 | ✅ PASS | 2026-11-22 | [log](../../tests/logs/8.0.6/aarch64le/tmux-3.5a-r0.log) |
 | aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | tmux 3.8-r0 | ✅ PASS | 2026-11-25 | [log](../../tests/logs/8.0.6/aarch64le/tmux-3.8-r0.log) |
-| aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | tmux 3.8-r1 | ✅ PASS | 2026-12-03 | [log](../../tests/logs/8.0.6/aarch64le/tmux-3.8-r1.log) |
+| aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | tmux 3.8-r1 | ✅ PASS | 2026-12-12 | [log](../../tests/logs/8.0.6/aarch64le/tmux-3.8-r1.log) |
+| aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | tmux 3.8a-r0 | ✅ PASS | 2026-12-12 | [log](../../tests/logs/8.0.6/aarch64le/tmux-3.8a-r0.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image | apk:local-dists | tmux 3.5a-r0 | ✅ PASS | 2026-10-31 | [log](../../tests/logs/x86_64/tmux-3.5a-r0.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image | apk:local-dists | tmux 3.5a-r2 | ✅ PASS | 2026-11-01 | [log](../../tests/logs/x86_64/tmux-3.5a-r2.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | tmux 3.5a-r0 | ✅ PASS | 2026-11-21 | [log](../../tests/logs/8.0.6/x86_64/tmux-3.5a-r0.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | tmux 3.8-r0 | ✅ PASS | 2026-11-24 | [log](../../tests/logs/8.0.6/x86_64/tmux-3.8-r0.log) |
-| x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | tmux 3.8-r1 | ✅ PASS | 2026-12-03 | [log](../../tests/logs/8.0.6/x86_64/tmux-3.8-r1.log) |
+| x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | tmux 3.8-r1 | ✅ PASS | 2026-12-12 | [log](../../tests/logs/8.0.6/x86_64/tmux-3.8-r1.log) |
+| x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | tmux 3.8a-r0 | ✅ PASS | 2026-12-12 | [log](../../tests/logs/8.0.6/x86_64/tmux-3.8a-r0.log) |
 
 The targets are stock QNX SDP 8.0 QEMU images; [docs/qemu-test-vms.md](../../docs/qemu-test-vms.md) shows how to build the same ones and run the same commands yourself.
 
 ## Versions
 
-This recipe builds **3.8**. Kept from earlier: `3.5a` ([recipe and patches](versions/3.5a/)). Every version stays available: packages in `dists/8.0/<arch>/` (`apk add tmux=<version>`), sources in `ported/tmux/<version>/`, results per version in `tests/results/`. Newer upstream releases: `scripts/check-updates tmux`; port one with `scripts/port-update tmux`.
+This recipe builds **3.8a**. Kept from earlier: `3.5a` ([recipe and patches](versions/3.5a/)), `3.8` ([recipe and patches](versions/3.8/)). Every version stays available: packages in `dists/8.0/<arch>/` (`apk add tmux=<version>`), sources in `ported/tmux/<version>/`, results per version in `tests/results/`. Newer upstream releases: `scripts/check-updates tmux`; port one with `scripts/port-update tmux`.
 
 <details><summary>recipe.sh</summary>
 
 ```bash
-VERSION=3.8
-TARBALL=https://github.com/tmux/tmux/releases/download/3.8/tmux-3.8.tar.gz
-SHA256=e79c699c7e949dccd0a4a125e17b8d1261e311b16979dbc8eb34542f3966d82e
+VERSION=3.8a
+TARBALL=https://github.com/tmux/tmux/releases/download/3.8a/tmux-3.8a.tar.gz
+SHA256=fabf29af2d69e2760f3d07aed912f281907290a25ec4459e31e4b8cff154d0c9
 DEPS="libevent ncurses"
 BUILDSYS=autotools
 CONF_ARGS_EXTRA=( --disable-utf8proc --enable-static=no )

@@ -1,0 +1,22 @@
+llama-quantize: QNX has no SA_RESTART.
+
+QNX SDP 8.0.6 <signal.h> leaves SA_RESTART undefined ("not supported yet").
+The SIGINT/SIGTERM handler of llama-quantize only sets a flag, so it is
+installed without it there.
+
+Upstream-Status: QNX-specific
+
+--- a/tools/quantize/quantize.cpp	2026-12-11 20:33:15.131489640 +0900
++++ b/tools/quantize/quantize.cpp	2026-12-11 20:33:15.131816941 +0900
+@@ -928,7 +928,11 @@
+         struct sigaction sigint_action;
+         sigint_action.sa_handler = signal_handler;
+         sigemptyset(&sigint_action.sa_mask);
++#ifdef SA_RESTART
+         sigint_action.sa_flags = SA_RESTART;
++#else
++        sigint_action.sa_flags = 0; // QNX: no SA_RESTART
++#endif
+         sigaction(SIGINT, &sigint_action, nullptr);
+         sigaction(SIGTERM, &sigint_action, nullptr);
+ #elif defined (_WIN32)

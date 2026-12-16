@@ -6,9 +6,9 @@
 # importlib.metadata entry points).
 # Pure Python: the published wheel is platform independent, so it is
 # installed as released (see scripts/lib/pywheel.sh).
-VERSION=0.21.3
-TARBALL=https://files.pythonhosted.org/packages/8f/ab/f52f1c8410518f4419ed7bb06550c9bb26acf1928848ae23136c0dbd51e5/colcon_core-0.21.3-py3-none-any.whl
-SHA256=033b06d77f972ce043efcbd7058a8020892d671e5b862dbb2cebe866a03e8ae7
+VERSION=0.21.4
+TARBALL=https://files.pythonhosted.org/packages/3a/9c/e99b127fb5bdef74623033e078cea2f42fef7d4436a4e16d7c3a58acdaab/colcon_core-0.21.4-py3-none-any.whl
+SHA256=12444ca003205cf6cf325a242cb7776489f85304dfaf0ffbf41b8ab839f46d42
 DEPS="python3 python3-distlib python3-empy python3-packaging python3-pytest python3-pytest-cov python3-pytest-repeat python3-pytest-rerunfailures python3-setuptools"
 # Python modules are imported, not linked: what they need is named here.
 RUNTIME_DEPS="python3 python3-distlib python3-empy python3-packaging python3-pytest python3-pytest-cov python3-pytest-repeat python3-pytest-rerunfailures python3-setuptools"

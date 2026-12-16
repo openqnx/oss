@@ -1,7 +1,8 @@
-VERSION=3.50.1; GIT=https://github.com/flutter/flutter.git; REF=3.50.1
+VERSION=3.50.3; GIT=https://github.com/flutter/flutter.git; REF=3.50.3
 # The Flutter engine for QNX: libflutter_engine.so (the embedder API,
-# shell/platform/embedder/embedder.h), release mode, software rendering on the
-# CPU (Skia raster; no GL/Vulkan yet). An embedder -- qnx-flutter-wayland, a
+# shell/platform/embedder/embedder.h), release mode, GLES rendering (Skia
+# GL and Impeller GLES, loaded at run time) with the CPU (Skia raster) as
+# the fallback for targets without GL; no Vulkan yet. An embedder -- qnx-flutter-wayland, a
 # Wayland window on labwc -- loads it together with an app's AOT snapshot.
 #
 # Upstream builds the engine only for its own platforms; it knows QNX just for
@@ -74,7 +75,9 @@ do_configure() {
     --no-enable-unittests --no-goma --no-rbe --embedder-for-target --gn-args qnx_use_clang=true \
     --gn-args "qnx_clang_dir=\"$WS/hosttools/qnx-clang\"" \
     --gn-args "qnx_sysroot_$c=\"$B/sysroot\"" \
-    --gn-args shell_enable_vulkan=false --gn-args shell_enable_gl=false --gn-args skia_use_vulkan=false \
+    --gn-args shell_enable_vulkan=false --gn-args skia_use_vulkan=false \
+    --gn-args shell_enable_gl=true --gn-args skia_use_gl=true --gn-args impeller_enable_opengles=true \
+    --gn-args skia_use_egl=false \
     --gn-args skia_enable_ganesh=true --gn-args skia_use_freetype=true \
     --gn-args skia_enable_fontmgr_custom_directory=true --gn-args skia_enable_fontmgr_custom_empty=true
 }

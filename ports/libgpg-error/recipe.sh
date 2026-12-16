@@ -1,8 +1,8 @@
-VERSION=1.61
+VERSION=1.62
 # Also linked at run time (found by scripts/gen-dependency-index): gettext
 DEPS="gettext"
-TARBALL=https://gnupg.org/ftp/gcrypt/libgpg-error/libgpg-error-1.61.tar.bz2
-SHA256=7a85413f2bc354f4f8aa832b718af122e48965e9e0eb9012ee659c13c6385c93
+TARBALL=https://gnupg.org/ftp/gcrypt/libgpg-error/libgpg-error-1.62.tar.bz2
+SHA256=d83366a8b18ed79fcd8225bf5711bf7091edde40728b6a490b8ad0a7c012efd7
 BUILDSYS=autotools
 # libgpg-error needs a syscfg/lock-obj-pub.<triplet>.h describing the target's
 # pthread_mutex_t layout, and ships none for QNX. The two under files/ were

@@ -1,0 +1,34 @@
+Find a system libcapstone through the dynamic linker.
+
+capstone/__init__.py tries a list of directories for libcapstone.so; the
+empty entry is meant as the "global load" (the comment above the list),
+but _load_lib() joins it with the file name and tests os.path.exists(),
+so it only finds a library in the current directory. The binding built
+against the ported libcapstone (ports/capstone, installed in the
+system's library directory and not bundled in the package) then fails to
+import with "fail to load the dynamic library". For the empty entry the
+library is now loaded by name with ctypes.CDLL -- libcapstone.so.5 (the
+soname) first, then libcapstone.so -- so the dynamic linker searches its
+usual path.
+
+Upstream-Status: Pending
+
+--- a/capstone/__init__.py
++++ b/capstone/__init__.py
+@@ -373,6 +373,16 @@
+ _found = False
+ 
+ def _load_lib(path):
++    if path == '':
++        # Global load: the dynamic linker's search path finds a system
++        # libcapstone (by soname first). join('', _lib) below would only
++        # look in the current directory.
++        for name in (_lib + '.{}'.format(CS_VERSION_MAJOR), _lib):
++            try:
++                return ctypes.CDLL(name, mode=mode)
++            except OSError:
++                pass
++        return None
+     lib_file = join(path, _lib)
+     if os.path.exists(lib_file):
+         return ctypes.CDLL(lib_file, mode=mode)

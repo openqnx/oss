@@ -1,0 +1,38 @@
+Generated message headers: undefine QNX's major()/minor() macros.
+
+QNX's <sys/types.h> defines major(dev) and minor(dev) as function-like
+macros (device numbers). gz.msgs.Version has fields named major and minor,
+and protoc generates accessors major(), set_major(), minor(), ... for them:
+with the macros in effect, version.pb.h and everything including it
+(fuel_metadata.pb.h, gz-fuel-tools, gz-sim) did not compile. glibc no longer
+defines these macros in <sys/types.h>, so Linux never sees the clash.
+
+Every header the gz-msgs protoc plugin generates is the public wrapper that
+includes protoc's own header (gz/msgs/details/<msg>.pb.h): on QNX it now
+includes <sys/types.h> first and undefines the two macros, so the generated
+accessors keep upstream's names and the messages stay the same API, text and
+JSON format as on every other platform.
+
+QNX's own port (qnx-ports/gz-msgs, qnx-gz-msgs12_12.0.2) renamed the proto
+fields to _major/_minor instead; that changes the C++ API and the text/JSON
+field names that other Gazebo installations exchange, so it is not taken.
+
+Upstream-Status: QNX-specific
+
+--- a/core/generator/Generator.cc
++++ b/core/generator/Generator.cc
+@@ -118,6 +118,14 @@
+ #include <gz/msgs/Export.hh>
+ #include <gz/utils/SuppressWarning.hh>
+ 
++#ifdef __QNX__
++// QNX's <sys/types.h> defines major(dev) and minor(dev) as macros, which
++// break the accessors protoc generates for fields named major and minor.
++#include <sys/types.h>
++#undef major
++#undef minor
++#endif
++
+ GZ_UTILS_WARN_IGNORE__DEPRECATED_DECLARATION
+ #include <$detail_header$>
+ GZ_UTILS_WARN_RESUME__DEPRECATED_DECLARATION

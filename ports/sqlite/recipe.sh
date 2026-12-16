@@ -6,7 +6,12 @@ SHA256=81f5be397049b0cae1b167f2225af7646fc0f82e4a9b3c48c9ea3a533e21d77a
 BUILDSYS=autotools
 CONF_ARGS_EXTRA=( --enable-shared --enable-static --disable-readline
                   --disable-editline --enable-threadsafe --enable-session
-                  --soname=libsqlite3.so.8 )
+                  --soname=libsqlite3.so.8
+                  --enable-fts3 --enable-fts4 --enable-fts5 --enable-rtree
+                  --enable-geopoly )
+# The autosetup configure turns no extension on by itself: without the
+# --enable-fts*/rtree/geopoly options the 3.51 library had lost FTS3/4/5,
+# R-Tree and GEOPOLY, which the 3.47 package (autoconf) had.
 # Since 3.48 the tarball's configure is autosetup, not autoconf (it accepts
 # the options above); without --soname it gives libsqlite3.so no SONAME at
 # all. Every dependent here was linked with libsqlite3.so.8, the name the old

@@ -1,0 +1,29 @@
+On QNX, look for EGL and GLES2 (no desktop libGL) and only for the OGRE engines.
+
+gz-rendering's CMakeLists makes desktop OpenGL (the OpenGL component:
+libOpenGL, or libGL) REQUIRED on every system but macOS, which gz-cmake turns
+into a build error for the whole project when it is missing. Only the ogre
+and ogre2 engine components use OpenGL (REQUIRED_BY ogre ogre2; ogre2 links
+OpenGL::EGL); the core library does not. QNX has EGL and OpenGL ES (the
+SDP's, or Mesa's) but no desktop libGL or libOpenGL, so the project could
+not be configured at all. On QNX, look for what QNX has -- EGL and GLES2,
+the components CMake's FindOpenGL can find without libOpenGL -- and make it
+required by the two engine components only, as the macOS branch does.
+
+Upstream-Status: QNX-specific
+
+--- a/CMakeLists.txt
++++ b/CMakeLists.txt
+@@ -52,6 +52,12 @@
+   gz_find_package(OpenGL
+     REQUIRED_BY ogre ogre2
+     PKGCONFIG gl)
++elseif (CMAKE_SYSTEM_NAME STREQUAL "QNX")
++  # QNX has EGL and OpenGL ES, no desktop libGL/libOpenGL; only the ogre and
++  # ogre2 engine components need OpenGL (ogre2 links OpenGL::EGL).
++  gz_find_package(OpenGL
++    COMPONENTS EGL GLES2
++    REQUIRED_BY ogre ogre2)
+ else()
+   gz_find_package(OpenGL REQUIRED
+     COMPONENTS OpenGL

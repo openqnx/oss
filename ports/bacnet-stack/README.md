@@ -1,10 +1,10 @@
-# bacnet-stack 1.7.0
+# bacnet-stack 1.8.0
 
 **🟢 Standalone** — Builds with only the QNX SDP and runs on a stock QNX 8.0 target. Nothing else from this repository is needed, at build time or at run time.
 
 | | |
 |---|---|
-| Upstream | https://github.com/bacnet-stack/bacnet-stack.git (tag `bacnet-stack-1.7.0`) |
+| Upstream | https://github.com/bacnet-stack/bacnet-stack.git (tag `bacnet-stack-1.8.0`) |
 | Build system | CMake |
 | QNX patches | 2 |
 | Build dependencies | none |
@@ -70,7 +70,7 @@ No other component has to be built first.
 ### 2. Get the upstream source
 
 ```bash
-git clone --depth 1 -b bacnet-stack-1.7.0 --recurse-submodules --shallow-submodules \
+git clone --depth 1 -b bacnet-stack-1.8.0 --recurse-submodules --shallow-submodules \
     https://github.com/bacnet-stack/bacnet-stack.git src/bacnet-stack
 ```
 
@@ -89,7 +89,9 @@ Touches: `CMakeLists.txt` · Upstream status: QNX-specific
 
 **[`0002-qnx-bsd-port-headers.patch`](patches/0002-qnx-bsd-port-headers.patch)** — The BSD port's headers are macOS/FreeBSD-shaped: bacport.h includes libdispatch (used only by the MS/TP port, which QNX does not build) and the kernel-side <net/route.h>, <net/if_var.h> and <netinet/in_var.h>, which QNX does not provide or cannot compile standalone; bip-init.c includes <net/route.h> (for the routing-socket sysctl that finds the default interface) before anything declares struct sockaddr. On QNX skip the unused headers and include <sys/socket.h> first.
 
-Touches: `ports/bsd/bacport.h`, `ports/bsd/bip-init.c` · Upstream status: QNX-specific
+> As of 1.8.0 upstream guards <dispatch/dispatch.h> and <net/if_var.h> for QNX itself and includes <sys/socket.h> ahead of <net/route.h> in bip-init.c; what is left here is <net/route.h> and <netinet/in_var.h> in bacport.h. Neither is used outside bip-init.c (which includes <net/route.h> on its own), and <netinet/in_var.h> includes <netinet6/in6_var.h>, which QNX's headers compile only with GNU extensions (fails under -std=c99).
+
+Touches: `ports/bsd/bacport.h` · Upstream status: QNX-specific
 
 ### 4. Configure, build and install into the staging tree
 
@@ -114,7 +116,7 @@ Or all of steps 2–4 at once: `./scripts/qnxbuild -a $QNX_ARCH bacnet-stack`.
 
 ### 5. What it installs
 
-328 files under `/usr/local`: 1 shared-library entries, 49 programs, 274 headers.
+329 files under `/usr/local`: 1 shared-library entries, 50 programs, 274 headers.
 
 ```
 /usr/local/lib/libbacnet-stack.so
@@ -132,7 +134,7 @@ Or all of steps 2–4 at once: `./scripts/qnxbuild -a $QNX_ARCH bacnet-stack`.
 /usr/local/bin/bacepics
 /usr/local/bin/bacerror
 /usr/local/bin/bacevent
-/usr/local/bin/bacgateway
+/usr/local/bin/bacgas
 ...
 ```
 
@@ -208,19 +210,21 @@ Results recorded in [`tests/results/`](../../tests/results/) (`scripts/record-re
 | Arch | Target | Installed from | Version | Result | Date | Log |
 |---|---|---|---|---|---|---|
 | aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | bacnet-stack 1.7.0-r0 | ✅ PASS | 2026-12-07 | [log](../../tests/logs/8.0.6/aarch64le/bacnet-stack-1.7.0-r0.log) |
+| aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | bacnet-stack 1.8.0-r0 | ✅ PASS | 2026-12-12 | [log](../../tests/logs/8.0.6/aarch64le/bacnet-stack-1.8.0-r0.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | bacnet-stack 1.7.0-r0 | ✅ PASS | 2026-12-07 | [log](../../tests/logs/8.0.6/x86_64/bacnet-stack-1.7.0-r0.log) |
+| x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | bacnet-stack 1.8.0-r0 | ✅ PASS | 2026-12-12 | [log](../../tests/logs/8.0.6/x86_64/bacnet-stack-1.8.0-r0.log) |
 
 The targets are stock QNX SDP 8.0 QEMU images; [docs/qemu-test-vms.md](../../docs/qemu-test-vms.md) shows how to build the same ones and run the same commands yourself.
 
 ## Versions
 
-This recipe builds **1.7.0**. Every version stays available: packages in `dists/8.0/<arch>/` (`apk add bacnet-stack=<version>`), sources in `ported/bacnet-stack/<version>/`, results per version in `tests/results/`. Newer upstream releases: `scripts/check-updates bacnet-stack`; port one with `scripts/port-update bacnet-stack`.
+This recipe builds **1.8.0**. Kept from earlier: `1.7.0` ([recipe and patches](versions/1.7.0/)). Every version stays available: packages in `dists/8.0/<arch>/` (`apk add bacnet-stack=<version>`), sources in `ported/bacnet-stack/<version>/`, results per version in `tests/results/`. Newer upstream releases: `scripts/check-updates bacnet-stack`; port one with `scripts/port-update bacnet-stack`.
 
 <details><summary>recipe.sh</summary>
 
 ```bash
 # bacnet-stack: BACnet protocol stack (building automation) -- library and command line tools (bacrd, bacwp, bacwi, server ...). Ported by request; see ports/bacnet-stack/README.md.
-VERSION=1.7.0; GIT=https://github.com/bacnet-stack/bacnet-stack.git; REF=bacnet-stack-1.7.0
+VERSION=1.8.0; GIT=https://github.com/bacnet-stack/bacnet-stack.git; REF=bacnet-stack-1.8.0
 DEPS=""
 BUILDSYS=cmake
 # BACnet/IP and BACnet/IPv6 datalinks (the defaults) through the BSD port of

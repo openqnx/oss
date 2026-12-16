@@ -1,0 +1,67 @@
+qnx: available() on a pipe, and the output of an exited child process.
+
+A QNX pipe answers ioctl(FIONREAD) with ENOTTY and lseek() with ESPIPE,
+so FileInputStream.available() on a pipe threw IOException("Invalid seek").
+BufferedInputStream calls available() while reading, so the output of every
+child process (Process.getInputStream(), inputReader()) and a piped System.in
+could not be read: Bazel got empty output from every command it ran, a
+Scanner on piped input failed. The number of bytes that wait in a QNX pipe
+is not known, so handleAvailable() now answers 1 when poll() says the pipe is
+readable, else 0. "Readable" may be the end of the stream, so the loop that
+collects the remaining output of an exited process stops when read() says so.
+
+Upstream-Status: Inappropriate [QNX-specific]
+
+--- a/src/java.base/unix/classes/java/lang/ProcessImpl.java
++++ b/src/java.base/unix/classes/java/lang/ProcessImpl.java
+@@ -582,7 +582,12 @@
+             byte[] a = null;
+             while ((j = in.available()) > 0) {
+                 a = (a == null) ? new byte[j] : Arrays.copyOf(a, n + j);
+-                n += in.read(a, n, j);
++                // QNX: available() on a pipe says only "readable" (1), which
++                // may also be the end of the stream.
++                int r = in.read(a, n, j);
++                if (r < 0)
++                    break;
++                n += r;
+             }
+             return (a == null || n == a.length) ? a : Arrays.copyOf(a, n);
+         }
+--- a/src/java.base/unix/native/libjava/io_util_md.c
++++ b/src/java.base/unix/native/libjava/io_util_md.c
+@@ -32,6 +32,9 @@
+ 
+ #if defined(__linux__) || defined(_ALLBSD_SOURCE) || defined(_AIX) || defined(__QNX__)
+ #include <sys/ioctl.h>
++#ifdef __QNX__
++#include <poll.h>
++#endif
+ #endif
+ 
+ #if defined(__linux__)
+@@ -216,6 +219,24 @@
+                 *pbytes = n;
+                 return 1;
+             }
++#ifdef __QNX__
++            /* A QNX pipe answers FIONREAD with ENOTTY and lseek() with
++             * ESPIPE, and its st_size is always 0: the number of bytes that
++             * wait in it is not known. available() is an estimate of what
++             * can be read without blocking: 1 when poll() says the pipe is
++             * readable, else 0. Without this every available() on a pipe
++             * threw "Invalid seek", and with it every read of a child
++             * process's output through a BufferedInputStream. */
++            if (S_ISFIFO(mode)) {
++                struct pollfd pfd;
++                pfd.fd = fd;
++                pfd.events = POLLIN;
++                pfd.revents = 0;
++                RESTARTABLE(poll(&pfd, 1, 0), result);
++                *pbytes = (result > 0 && (pfd.revents & POLLIN) != 0) ? 1 : 0;
++                return 1;
++            }
++#endif
+         } else if (S_ISREG(mode)) {
+             size = buf.st_size;
+         }

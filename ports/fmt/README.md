@@ -1,4 +1,4 @@
-# fmt 11.2.0
+# fmt 12.2.1
 
 > Fast and safe C++ formatting library
 
@@ -6,7 +6,7 @@
 
 | | |
 |---|---|
-| Upstream | https://github.com/fmtlib/fmt.git (tag `11.2.0`) |
+| Upstream | https://github.com/fmtlib/fmt.git (tag `12.2.1`) |
 | Build system | CMake |
 | QNX patches | 0 |
 | Build dependencies | none |
@@ -72,7 +72,7 @@ No other component has to be built first.
 ### 2. Get the upstream source
 
 ```bash
-git clone --depth 1 -b 11.2.0 --recurse-submodules --shallow-submodules \
+git clone --depth 1 -b 12.2.1 --recurse-submodules --shallow-submodules \
     https://github.com/fmtlib/fmt.git src/fmt
 ```
 
@@ -95,16 +95,20 @@ cmake --build build/$QNX_ARCH/fmt -j$(nproc)
 DESTDIR=$STAGE cmake --install build/$QNX_ARCH/fmt
 ```
 
+Why the configuration looks like this (from [`recipe.sh`](recipe.sh)):
+
+- fmt 12 (11.2.0 kept in versions/): libfmt.so.12 (SOVERSION is the major version, not libtool), symbols in namespace fmt::v12 -- every component linking libfmt.so.11 is rebuilt with it. 12 removed fmt::localtime, has_formatter and the is_*char traits; none of the dependent ports use them. 12.2 adds a C API (fmt/fmt-c.h), installed as the static libfmt-c.a.
+
 Or all of steps 2–4 at once: `./scripts/qnxbuild -a $QNX_ARCH fmt`.
 
 ### 5. What it installs
 
-22 files under `/usr/local`: 3 shared-library entries, 14 headers.
+24 files under `/usr/local`: 3 shared-library entries, 15 headers.
 
 ```
 /usr/local/lib/libfmt.so
-/usr/local/lib/libfmt.so.11
-/usr/local/lib/libfmt.so.11.2.0
+/usr/local/lib/libfmt.so.12
+/usr/local/lib/libfmt.so.12.2.1
 ```
 
 The complete list is `stage/<arch>/.manifest/fmt` after a build.
@@ -165,9 +169,32 @@ PASS fmt
 2. **Staging audits** (`scripts/check-all`) over what it installs: every undefined symbol resolvable, no library taken from the SDP where this tree builds one, development links present, no duplicate files, no host binaries or build paths, no private copies of libc, every DT_NEEDED a plain soname.
 3. **On the target**: [`test_fmt`](../../tests/src/) -- a program linked against fmt the way an application would be -- run on QNX 8.0, each check printing `ok`/`FAIL`:
 
-   - positional format
+   - headers are fmt 12
+   - automatic positions
+   - explicit positions, reused
+   - named arguments
+   - dynamic argument store
    - zero padded
-   - float precision
+   - sign: plus and space
+   - hex, octal, binary, upper hex
+   - fill and alignment
+   - char presentation
+   - string precision truncates
+   - LLONG_MIN
+   - L with the C locale adds no separators
+   - fixed precision rounds
+   - shortest round trip: 0.1, 1e+23
+   - shortest round trip of 0.1+0.2
+   - e, g and a forms
+   - inf, -inf, nan
+   - float (not double) shortest form
+   - format_to_n: truncated output, full size 7
+   - formatted_size
+   - memory_buffer and to_string
+   - format_to a back_inserter of std::string
+   - null pointer is 0x0
+   - vector
+   - ... and 16 more
 
 Results recorded in [`tests/results/`](../../tests/results/) (`scripts/record-results`, `scripts/verify-on-target`):
 
@@ -177,21 +204,28 @@ Results recorded in [`tests/results/`](../../tests/results/) (`scripts/record-re
 | aarch64le | QEMU aarch64le, vanilla mkqnximage image | apk:local-dists | fmt 11.2.0-r0 | ✅ PASS | 2026-11-01 | [log](../../tests/logs/aarch64le/fmt-11.2.0-r0.log) |
 | aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | fmt 11.2.0-r0 | ✅ PASS | 2026-11-24 | [log](../../tests/logs/8.0.6/aarch64le/fmt-11.2.0-r0.log) |
 | aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | fmt 11.2.0-r1 | ✅ PASS | 2026-11-27 | [log](../../tests/logs/8.0.6/aarch64le/fmt-11.2.0-r1.log) |
+| aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | fmt 12.2.1-r0 | ✅ PASS | 2026-12-12 | [log](../../tests/logs/8.0.6/aarch64le/fmt-12.2.1-r0.log) |
 | x86_64 | QEMU x86_64 (mkqnximage image + SDP runtime libraries) | bundle | – | ✅ PASS | 2026-10-30 | – |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image | apk:local-dists | fmt 11.2.0-r0 | ✅ PASS | 2026-11-01 | [log](../../tests/logs/x86_64/fmt-11.2.0-r0.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | fmt 11.2.0-r0 | ✅ PASS | 2026-11-24 | [log](../../tests/logs/8.0.6/x86_64/fmt-11.2.0-r0.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | fmt 11.2.0-r1 | ✅ PASS | 2026-11-27 | [log](../../tests/logs/8.0.6/x86_64/fmt-11.2.0-r1.log) |
+| x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | fmt 12.2.1-r0 | ✅ PASS | 2026-12-12 | [log](../../tests/logs/8.0.6/x86_64/fmt-12.2.1-r0.log) |
 
 The targets are stock QNX SDP 8.0 QEMU images; [docs/qemu-test-vms.md](../../docs/qemu-test-vms.md) shows how to build the same ones and run the same commands yourself.
 
 ## Versions
 
-This recipe builds **11.2.0**. Every version stays available: packages in `dists/8.0/<arch>/` (`apk add fmt=<version>`), sources in `ported/fmt/<version>/`, results per version in `tests/results/`. Newer upstream releases: `scripts/check-updates fmt`; port one with `scripts/port-update fmt`.
+This recipe builds **12.2.1**. Kept from earlier: `11.2.0` ([recipe and patches](versions/11.2.0/)). Every version stays available: packages in `dists/8.0/<arch>/` (`apk add fmt=<version>`), sources in `ported/fmt/<version>/`, results per version in `tests/results/`. Newer upstream releases: `scripts/check-updates fmt`; port one with `scripts/port-update fmt`.
 
 <details><summary>recipe.sh</summary>
 
 ```bash
-VERSION=11.2.0; GIT=https://github.com/fmtlib/fmt.git; REF=11.2.0
+VERSION=12.2.1; GIT=https://github.com/fmtlib/fmt.git; REF=12.2.1
+# fmt 12 (11.2.0 kept in versions/): libfmt.so.12 (SOVERSION is the major
+# version, not libtool), symbols in namespace fmt::v12 -- every component
+# linking libfmt.so.11 is rebuilt with it. 12 removed fmt::localtime,
+# has_formatter and the is_*char traits; none of the dependent ports use
+# them. 12.2 adds a C API (fmt/fmt-c.h), installed as the static libfmt-c.a.
 CMAKE_ARGS_EXTRA=( -DFMT_TEST=OFF -DFMT_DOC=OFF -DBUILD_SHARED_LIBS=ON -DCMAKE_POSITION_INDEPENDENT_CODE=ON )
 ```
 </details>

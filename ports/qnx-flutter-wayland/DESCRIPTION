@@ -1,1 +1,1 @@
-A small Flutter embedder for QNX: Flutter apps in a Wayland window
+A small Flutter embedder for QNX: Flutter apps in a Wayland window (software rendering; OpenGL ES on request)

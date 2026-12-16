@@ -1,0 +1,29 @@
+Pass gz-msgs' protoc and Python settings to the private message generator.
+
+gz-sim generates its private messages by calling gz-msgs'
+gz_msgs_generate_messages_impl() directly, without PROTOC_EXEC and
+PYTHON_INTERPRETER, so the generator always takes the defaults: the
+protobuf::protoc target and Python3::Interpreter. When cross-compiling,
+protobuf::protoc is the target system's protoc (from the staged protobuf
+package), which cannot run on the build machine. gz-msgs provides
+gz-msgs_PROTOC_EXECUTABLE and gz-msgs_PYTHON_INTERPRETER for exactly this
+case (gz-msgs' CMakeLists.txt: "the same variables can be passed when
+configuring the downstream projects"), and its own gz_msgs_generate_messages()
+passes them on; do the same here. Without a cross build the variables hold
+the same defaults, so nothing changes.
+
+Upstream-Status: Pending (cross-compiling fix, not QNX-specific)
+
+--- a/src/CMakeLists.txt
++++ b/src/CMakeLists.txt
+@@ -37,6 +37,10 @@
+   OUTPUT_PYTHON
+     msgs_python
+   DEPENDENCY_DESCRIPTIONS ${msgs_desc_file}
++  PYTHON_INTERPRETER
++    ${gz-msgs_PYTHON_INTERPRETER}
++  PROTOC_EXEC
++    ${gz-msgs_PROTOC_EXECUTABLE}
+ )
+ 
+ set(network_sources

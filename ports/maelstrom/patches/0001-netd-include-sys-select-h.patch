@@ -1,0 +1,22 @@
+Include <sys/select.h> in the network game server.
+
+Maelstrom-netd waits for its players with select() and fd_set, which POSIX
+declares in <sys/select.h>. The file never includes it: on Linux
+<sys/types.h> brings it in, on QNX it does not, and the compiler stops at
+"unknown type name 'fd_set'".
+
+From the patch QNX publishes for building Maelstrom on QNX
+(github.com/qnx/codelabs, build-maelstrom-on-qnx/Maelstrom.patch).
+
+Upstream-Status: Pending
+
+--- a/Maelstrom-netd.c
++++ b/Maelstrom-netd.c
+@@ -7,6 +7,7 @@
+ #include <signal.h>
+ #include <errno.h>
+ #include <sys/types.h>
++#include <sys/select.h>
+ #include <time.h>
+ #include <sys/socket.h>
+ #include <netinet/in.h>

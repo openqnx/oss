@@ -1,0 +1,81 @@
+Explicit NEON vector casts where OGRE relied on clang's lax conversions (GCC aarch64).
+
+OGRE's NEON code passes vectors of one lane type where another is expected
+and relies on the compiler to bit-cast them: MathlibNEON::Sqrt gives
+float32x4_t to vtstq_u32 (uint32x4_t), and two masks are built as
+CastIntToReal( Mathlib::SetAll( ... ) ) -- an int32x4_t (ArrayInt) stored in
+a uint32x4_t (ArrayMaskR) -- in OgreDefaultSceneQueries.cpp and
+OgreMovableObject.cpp. Clang accepts such lax vector conversions; GCC, the
+QNX compiler for aarch64le, does not ("cannot convert 'float32x4_t' to
+'uint32x4_t'", "cannot convert 'Ogre::ArrayInt' to 'Ogre::ArrayMaskR'"),
+and its -flax-vector-conversions does not cover the float/integer case
+either. Upstream master still has all three. Make the casts explicit:
+vreinterpretq_u32_f32 for the Sqrt test, and a CastIntToMaskR(x) macro next
+to CastIntToReal in OgreArrayConfig.h -- vreinterpretq_u32_s32 on NEON, the
+same _mm_castsi128_ps as CastIntToReal on SSE2, (x) for the C path -- used
+at the two mask sites. Every lane keeps its bits, so the results are the
+same; x86 builds compile to exactly what they did before.
+
+Upstream-Status: Pending (GCC on aarch64, not QNX-specific)
+
+--- a/OgreMain/include/Math/Array/NEON/Single/OgreMathlibNEON.h
++++ b/OgreMain/include/Math/Array/NEON/Single/OgreMathlibNEON.h
+@@ -601,7 +601,7 @@
+             //Netwon-Raphson, 2 iterations.
+             ArrayReal fStep0 = vrsqrteq_f32( f );
+             //Nuke NaN when f == 0
+-            fStep0 = vreinterpretq_f32_u32( vandq_u32( vtstq_u32( f, f ),
++            fStep0 = vreinterpretq_f32_u32( vandq_u32( vtstq_u32( vreinterpretq_u32_f32( f ), vreinterpretq_u32_f32( f ) ),
+                                                        vreinterpretq_u32_f32( fStep0 ) ) );
+             // step fStep0 = 1 / sqrt(x)
+             const ArrayReal fStepParm0  = vmulq_f32( f, fStep0 );
+--- a/OgreMain/include/Math/Array/OgreArrayConfig.h
++++ b/OgreMain/include/Math/Array/OgreArrayConfig.h
+@@ -87,6 +87,8 @@
+         /// Does not convert, just cast ArrayReal to ArrayInt
+         #define CastRealToInt( x )          _mm_castps_si128( x )
+         #define CastIntToReal( x )          _mm_castsi128_ps( x )
++        /// Does not convert, just cast ArrayInt to ArrayMaskR
++        #define CastIntToMaskR( x )         _mm_castsi128_ps( x )
+         /// Input must be 16-byte aligned
+         #define CastArrayToReal( outFloatPtr, arraySimd )       _mm_store_ps( outFloatPtr, arraySimd )
+ 
+@@ -179,6 +181,8 @@
+         //#define CastIntToReal( x )          vreinterpretq_f32_s32( x )
+         #define CastRealToInt( x )          ( x )
+         #define CastIntToReal( x )          ( x )
++        /// Does not convert, just cast ArrayInt to ArrayMaskR (both 32-bit lanes; GCC needs it explicit)
++        #define CastIntToMaskR( x )         vreinterpretq_u32_s32( x )
+         /// Input must be 16-byte aligned
+         #define CastArrayToReal( outFloatPtr, arraySimd )       vst1q_f32( outFloatPtr, arraySimd )
+ 
+@@ -201,6 +205,7 @@
+         //Do NOT I REPEAT DO NOT change these to static_cast<Ogre::Real>(x) and static_cast<int>(x)
+         //These are not conversions. They're reinterpretations!
+         #define CastIntToReal( x ) (x)
++        #define CastIntToMaskR( x ) (x)
+         #define CastRealToInt( x ) (x)
+ 
+         #define ogre_madd( a, b, c )        ( (c) + ( (a) * (b) ) )
+--- a/OgreMain/src/OgreDefaultSceneQueries.cpp
++++ b/OgreMain/src/OgreDefaultSceneQueries.cpp
+@@ -537,7 +537,7 @@
+             {
+                 //For each volume test all planes and AND the dot product.
+                 //If one is false, then we dont intersect with this volume
+-                ArrayMaskR singleVolumeMask = CastIntToReal( Mathlib::SetAll( 0xffffffff ) );
++                ArrayMaskR singleVolumeMask = CastIntToMaskR( Mathlib::SetAll( 0xffffffff ) );
+                 ArrayReal dotResult;
+                 ArrayVector3 centerPlusFlippedHS;
+     
+--- a/OgreMain/src/OgreMovableObject.cpp
++++ b/OgreMain/src/OgreMovableObject.cpp
+@@ -500,7 +500,7 @@
+             planes[i].planeNegD = Mathlib::SetAll( -frustumPlanes[i].d );
+         }
+         
+-        const ArrayMaskR ignoreRenderingDistance = CastIntToReal(
++        const ArrayMaskR ignoreRenderingDistance = CastIntToMaskR(
+                     Mathlib::SetAll( lodCamera->getUseRenderingDistance() ? 0 : 0xffffffff ) );
+ 
+         //TODO: Profile whether we should use XOR to flip the sign or simple multiplication.

@@ -130,6 +130,7 @@ Why the configuration looks like this (from [`recipe.sh`](recipe.sh)):
 - GNU tar. Version as in the QNX Everywhere 8.0.4r1 image.
 - Also linked at run time (found by scripts/gen-dependency-index): libiconv
 - The libiconv component's <iconv.h> renames iconv_open to libiconv_open, so link that library explicitly.
+- gnulib's vasnprintf (behind xprintf, xasprintf and m4's own format) adds a "%n" to the format it hands snprintf unless configure knows that snprintf returns the C99 byte count and always NUL-terminates. A cross build cannot run those checks and guesses "no" for a QNX host. With optimisation (-O2, the autotools default here since 2026-12-11) tar is built fortified -- the 1.35-r2 binary calls __snprintf_chk from vasnprintf with that "%n" -- and QNX's __snprintf_chk aborts on a "%n" (__fortify_fail_fmt_n in libc), as m4 1.4.21-r3 did in "m4 --help". QNX's snprintf is C99 in both respects.
 - gnulib has no O_SEARCH on QNX and falls back to O_RDONLY, so save_cwd() opens "." without O_DIRECTORY, and QNX then refuses fchdir()/openat() on that descriptor with ENOTDIR (hazards 25, 120): every *at() emulation that returns to the start directory died with "failed to return to initial working directory: Not a directory".
 
 Or all of steps 2–4 at once: `./scripts/qnxbuild -a $QNX_ARCH tar`.
@@ -209,10 +210,14 @@ Results recorded in [`tests/results/`](../../tests/results/) (`scripts/record-re
 | aarch64le | QEMU aarch64le, vanilla mkqnximage image | apk:local-dists | tar 1.35-r1 | ✅ PASS | 2026-11-01 | [log](../../tests/logs/aarch64le/tar-1.35-r1.log) |
 | aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | tar 1.35-r0 | ✅ PASS | 2026-11-25 | [log](../../tests/logs/8.0.6/aarch64le/tar-1.35-r0.log) |
 | aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | tar 1.35-r1 | ✅ PASS | 2026-11-28 | [log](../../tests/logs/8.0.6/aarch64le/tar-1.35-r1.log) |
+| aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | tar 1.35-r2 | ✅ PASS | 2026-12-12 | [log](../../tests/logs/8.0.6/aarch64le/tar-1.35-r2.log) |
+| aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | tar 1.35-r3 | ✅ PASS | 2026-12-12 | [log](../../tests/logs/8.0.6/aarch64le/tar-1.35-r3.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image | apk:local-dists | tar 1.35-r0 | ✅ PASS | 2026-10-31 | [log](../../tests/logs/x86_64/tar-1.35-r0.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image | apk:local-dists | tar 1.35-r1 | ✅ PASS | 2026-11-01 | [log](../../tests/logs/x86_64/tar-1.35-r1.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | tar 1.35-r0 | ✅ PASS | 2026-11-24 | [log](../../tests/logs/8.0.6/x86_64/tar-1.35-r0.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | tar 1.35-r1 | ✅ PASS | 2026-11-27 | [log](../../tests/logs/8.0.6/x86_64/tar-1.35-r1.log) |
+| x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | tar 1.35-r2 | ✅ PASS | 2026-12-12 | [log](../../tests/logs/8.0.6/x86_64/tar-1.35-r2.log) |
+| x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | tar 1.35-r3 | ✅ PASS | 2026-12-12 | [log](../../tests/logs/8.0.6/x86_64/tar-1.35-r3.log) |
 
 The targets are stock QNX SDP 8.0 QEMU images; [docs/qemu-test-vms.md](../../docs/qemu-test-vms.md) shows how to build the same ones and run the same commands yourself.
 
@@ -234,6 +239,15 @@ CONF_ARGS_EXTRA=( --disable-nls )
 # The libiconv component's <iconv.h> renames iconv_open to libiconv_open, so
 # link that library explicitly.
 CONF_ENV=( LIBS="-liconv" )
+# gnulib's vasnprintf (behind xprintf, xasprintf and m4's own format) adds a
+# "%n" to the format it hands snprintf unless configure knows that snprintf
+# returns the C99 byte count and always NUL-terminates. A cross build cannot
+# run those checks and guesses "no" for a QNX host. With optimisation (-O2,
+# the autotools default here since 2026-12-11) tar is built fortified -- the
+# 1.35-r2 binary calls __snprintf_chk from vasnprintf with that "%n" -- and
+# QNX's __snprintf_chk aborts on a "%n" (__fortify_fail_fmt_n in libc), as
+# m4 1.4.21-r3 did in "m4 --help". QNX's snprintf is C99 in both respects.
+CONF_ENV+=( gl_cv_func_snprintf_retval_c99=yes gl_cv_func_snprintf_truncation_c99=yes )
 # gnulib has no O_SEARCH on QNX and falls back to O_RDONLY, so save_cwd()
 # opens "." without O_DIRECTORY, and QNX then refuses fchdir()/openat() on
 # that descriptor with ENOTDIR (hazards 25, 120): every *at() emulation that

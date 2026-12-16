@@ -1,0 +1,1 @@
+C implementation of psycopg 3, the PostgreSQL adapter for Python (faster, same API)

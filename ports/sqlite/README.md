@@ -107,7 +107,7 @@ do_install() {
 Why the configuration looks like this (from [`recipe.sh`](recipe.sh)):
 
 - Also linked at run time (found by scripts/gen-dependency-index): zlib
-- Since 3.48 the tarball's configure is autosetup, not autoconf (it accepts the options above); without --soname it gives libsqlite3.so no SONAME at all. Every dependent here was linked with libsqlite3.so.8, the name the old libtool build gave it on QNX ("legacy" would give Linux's libsqlite3.so.0); the Makefile only makes the .so.0 link, so do_install makes the .so.8 one. The session extension (with the pre-update hook) and column metadata, as Node.js builds its bundled SQLite: node:sqlite calls sqlite3session_*, sqlite3changeset_apply and sqlite3_column_origin_name.
+- The autosetup configure turns no extension on by itself: without the --enable-fts*/rtree/geopoly options the 3.51 library had lost FTS3/4/5, R-Tree and GEOPOLY, which the 3.47 package (autoconf) had. Since 3.48 the tarball's configure is autosetup, not autoconf (it accepts the options above); without --soname it gives libsqlite3.so no SONAME at all. Every dependent here was linked with libsqlite3.so.8, the name the old libtool build gave it on QNX ("legacy" would give Linux's libsqlite3.so.0); the Makefile only makes the .so.0 link, so do_install makes the .so.8 one. The session extension (with the pre-update hook) and column metadata, as Node.js builds its bundled SQLite: node:sqlite calls sqlite3session_*, sqlite3changeset_apply and sqlite3_column_origin_name.
 
 Or all of steps 2–4 at once: `./scripts/qnxbuild -a $QNX_ARCH sqlite`.
 
@@ -195,11 +195,15 @@ Results recorded in [`tests/results/`](../../tests/results/) (`scripts/record-re
 | aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | sqlite 3.47.2-r0 | ✅ PASS | 2026-11-25 | [log](../../tests/logs/8.0.6/aarch64le/sqlite-3.47.2-r0.log) |
 | aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | sqlite 3.47.2-r1 | ✅ PASS | 2026-11-28 | [log](../../tests/logs/8.0.6/aarch64le/sqlite-3.47.2-r1.log) |
 | aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | sqlite 3.51.3-r0 | ✅ PASS | 2026-12-08 | [log](../../tests/logs/8.0.6/aarch64le/sqlite-3.51.3-r0.log) |
+| aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | sqlite 3.51.3-r1 | ✅ PASS | 2026-12-11 | [log](../../tests/logs/8.0.6/aarch64le/sqlite-3.51.3-r1.log) |
+| aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | sqlite 3.51.3-r2 | ✅ PASS | 2026-12-12 | [log](../../tests/logs/8.0.6/aarch64le/sqlite-3.51.3-r2.log) |
 | x86_64 | QEMU x86_64 (mkqnximage image + SDP runtime libraries) | bundle | – | ✅ PASS | 2026-10-30 | – |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image | apk:local-dists | sqlite 3.47.2-r0 | ✅ PASS | 2026-11-01 | [log](../../tests/logs/x86_64/sqlite-3.47.2-r0.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | sqlite 3.47.2-r0 | ✅ PASS | 2026-11-24 | [log](../../tests/logs/8.0.6/x86_64/sqlite-3.47.2-r0.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | sqlite 3.47.2-r1 | ✅ PASS | 2026-11-27 | [log](../../tests/logs/8.0.6/x86_64/sqlite-3.47.2-r1.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | sqlite 3.51.3-r0 | ✅ PASS | 2026-12-08 | [log](../../tests/logs/8.0.6/x86_64/sqlite-3.51.3-r0.log) |
+| x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | sqlite 3.51.3-r1 | ✅ PASS | 2026-12-11 | [log](../../tests/logs/8.0.6/x86_64/sqlite-3.51.3-r1.log) |
+| x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | sqlite 3.51.3-r2 | ✅ PASS | 2026-12-12 | [log](../../tests/logs/8.0.6/x86_64/sqlite-3.51.3-r2.log) |
 
 The targets are stock QNX SDP 8.0 QEMU images; [docs/qemu-test-vms.md](../../docs/qemu-test-vms.md) shows how to build the same ones and run the same commands yourself.
 
@@ -218,7 +222,12 @@ SHA256=81f5be397049b0cae1b167f2225af7646fc0f82e4a9b3c48c9ea3a533e21d77a
 BUILDSYS=autotools
 CONF_ARGS_EXTRA=( --enable-shared --enable-static --disable-readline
                   --disable-editline --enable-threadsafe --enable-session
-                  --soname=libsqlite3.so.8 )
+                  --soname=libsqlite3.so.8
+                  --enable-fts3 --enable-fts4 --enable-fts5 --enable-rtree
+                  --enable-geopoly )
+# The autosetup configure turns no extension on by itself: without the
+# --enable-fts*/rtree/geopoly options the 3.51 library had lost FTS3/4/5,
+# R-Tree and GEOPOLY, which the 3.47 package (autoconf) had.
 # Since 3.48 the tarball's configure is autosetup, not autoconf (it accepts
 # the options above); without --soname it gives libsqlite3.so no SONAME at
 # all. Every dependent here was linked with libsqlite3.so.8, the name the old

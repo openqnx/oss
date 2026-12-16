@@ -1,0 +1,52 @@
+Remotery: build on QNX as a POSIX platform.
+
+Remotery (the profiler gz-common bundles in profiler/src/Remotery) knows
+Windows, Linux, macOS and a few others, but not QNX: on QNX it took no
+platform branch at all, so the POSIX headers it needs (pthread, sockets,
+select, clock_gettime) were never included and the file did not compile.
+QNX is a POSIX system: define RMT_PLATFORM_QNX together with
+RMT_PLATFORM_POSIX, and include <time.h> and <sys/select.h>, which the
+Linux branch gets indirectly. QNX's <stddef.h> and <string.h> already declare
+rsize_t (C11 Annex K, as size_t): Remotery's own "typedef unsigned int
+rsize_t" for platforms without it would conflict, so skip it on QNX.
+
+Taken from QNX's port (github.com/qnx-ports/gz-common, branch
+qnx-gz-common7_7.4.0, commit e4c1e1e "QNX: Add support."), unchanged.
+
+Upstream-Status: QNX-specific
+
+--- a/profiler/src/Remotery/lib/Remotery.c
++++ b/profiler/src/Remotery/lib/Remotery.c
+@@ -120,6 +120,11 @@
+         #endif
+     #endif
+ 
++    #ifdef RMT_PLATFORM_QNX
++        #include <time.h>
++        #include <sys/select.h>
++    #endif
++
+     #if defined(RMT_PLATFORM_POSIX)
+         #include <stdlib.h>
+         #include <pthread.h>
+@@ -1170,7 +1175,7 @@
+ typedef int errno_t;
+ #endif
+ 
+-#if (!defined(_WIN64) && !defined(__APPLE__)) || (defined(__MINGW32__) && !(defined(RSIZE_T_DEFINED) || defined(_RSIZE_T_DEFINED)))
++#if (!defined(_WIN64) && !defined(__APPLE__) && !defined(__QNX__)) || (defined(__MINGW32__) && !(defined(RSIZE_T_DEFINED) || defined(_RSIZE_T_DEFINED)))
+ typedef unsigned int rsize_t;
+ #endif
+ 
+--- a/profiler/src/Remotery/lib/Remotery.h
++++ b/profiler/src/Remotery/lib/Remotery.h
+@@ -125,6 +125,9 @@
+ #elif defined(__APPLE__)
+     #define RMT_PLATFORM_MACOS
+     #define RMT_PLATFORM_POSIX
++#elif defined(__QNX__)
++    #define RMT_PLATFORM_QNX
++    #define RMT_PLATFORM_POSIX
+ #endif
+ 
+ #ifdef RMT_DLL

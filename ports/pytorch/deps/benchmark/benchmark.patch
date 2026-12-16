@@ -6,20 +6,21 @@ Applied by ports/pytorch/recipe.sh, inside the PyTorch submodule it is named for
 The reasons for the individual changes are in that file's history in
 qnx-ports/build-files.
 
+Context lines refreshed for the revision PyTorch 2.15 pins; the changed lines
+are the same.
+
 Upstream-Status: QNX-specific
 
-diff --git a/src/CMakeLists.txt b/src/CMakeLists.txt
-index e814a4e..650abec 100644
 --- a/src/CMakeLists.txt
 +++ b/src/CMakeLists.txt
-@@ -63,6 +63,10 @@ set_target_properties(benchmark_main PROPERTIES
- )
- target_link_libraries(benchmark_main PUBLIC benchmark::benchmark)
+@@ -58,6 +58,10 @@
+   target_link_libraries(benchmark PRIVATE rt)
+ endif(HAVE_LIB_RT)
  
 +if(QNX)
 +  target_compile_options(benchmark PRIVATE -Wno-error=maybe-uninitialized)
 +  target_compile_options(benchmark_main PRIVATE -Wno-error=maybe-uninitialized)
 +endif()
  
- set(generated_dir "${PROJECT_BINARY_DIR}")
- 
+ # We need extra libraries on Windows
+ if(${CMAKE_SYSTEM_NAME} MATCHES "Windows")

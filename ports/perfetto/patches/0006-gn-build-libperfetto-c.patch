@@ -1,0 +1,27 @@
+Build libperfetto_c.so, the C SDK library, on QNX
+
+libperfetto_c.so, the library of the stable C SDK (include/perfetto/public),
+is what other ports link with, but upstream builds it only for its examples
+and tests: nothing else names src/shared_lib, so with tests off GN never
+loads that build file and ninja answered "unknown target 'libperfetto_c.so'".
+On QNX the root BUILD.gn now adds src/shared_lib:libperfetto_c to the
+default targets (with the platform services, as traced is).
+
+Upstream-Status: QNX-specific
+
+--- a/BUILD.gn
++++ b/BUILD.gn
+@@ -48,6 +48,13 @@
+   all_targets += [ "src/traced/qnx_probes:traced_qnx_probes" ]
+ }
+ 
++# QNX: the stable C SDK (include/perfetto/public) as a library other programs
++# link with; upstream builds libperfetto_c only for its examples and tests,
++# so without this src/shared_lib/BUILD.gn is never loaded.
++if (is_qnx && enable_perfetto_platform_services) {
++  all_targets += [ "src/shared_lib:libperfetto_c" ]
++}
++
+ if (enable_perfetto_trace_processor && enable_perfetto_trace_processor_sqlite) {
+   if (enable_perfetto_grpc) {
+     all_targets += [ "src/bigtrace/orchestrator:orchestrator_main" ]

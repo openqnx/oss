@@ -1,0 +1,26 @@
+Read the SIOCGIFINDEX result from ifr_index on QNX.
+
+gz-transport's determineInterfaces() asks SIOCGIFINDEX for the index of each
+interface, to list one address per interface, and reads it from
+struct ifreq's ifr_ifindex: that is Linux's name. QNX's network stack is
+BSD-derived; its <net/if.h> calls the same field ifr_index (FreeBSD does
+too), so the file did not compile ("struct ifreq has no member named
+ifr_ifindex"). Map the Linux name to QNX's on QNX. SIOCGIFINDEX itself is
+the same request (<sys/sockio.h>) with the same meaning: one index per
+interface, shared by all its addresses.
+
+Upstream-Status: QNX-specific
+
+--- a/src/NetUtils.cc
++++ b/src/NetUtils.cc
+@@ -210,6 +210,10 @@
+         continue;
+ 
+ #if defined(SIOCGIFINDEX)
++#if defined(__QNX__) && !defined(ifr_ifindex)
++      // QNX's struct ifreq (BSD) names the interface index ifr_index.
++#define ifr_ifindex ifr_index
++#endif
+       // We don't want to return multiple subinterfaces, as you won't be able
+       // to join the multicast group in all of them (using IP_ADD_MEMBERSHIP).
+       // All the subinterfaces share the same SIOCGIFINDEX.

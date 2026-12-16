@@ -1,0 +1,24 @@
+Know QNX as a platform (the BSD/Unix defaults).
+
+skbuild.platform_specifics.get_platform() picks the CMake generators to
+try from platform.system(). QNX was not in its list, so every build
+driven by scikit-build stopped on a QNX host with "Unsupported platform:
+qnx. Please contact the scikit-build team." QNX is handled like the BSDs:
+the plain Unix platform, which tries Ninja and then Unix Makefiles.
+
+The same change is carried in the qnx-ports fork of scikit-build (branch
+qnx-0.19.1, "Add QNX Support").
+
+Upstream-Status: QNX-specific (carried in the qnx-ports fork)
+
+--- a/skbuild/platform_specifics/platform_factory.py
++++ b/skbuild/platform_specifics/platform_factory.py
+@@ -35,7 +35,7 @@
+ 
+         return osx.OSXPlatform()
+ 
+-    if this_platform in {"freebsd", "netbsd", "os400", "openbsd"}:
++    if this_platform in {"freebsd", "netbsd", "os400", "openbsd", "qnx"}:
+         from . import bsd  # noqa: PLC0415
+ 
+         return bsd.BSDPlatform()

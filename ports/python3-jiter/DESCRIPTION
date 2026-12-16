@@ -1,0 +1,1 @@
+Fast iterable JSON parser for Python, written in Rust (partial JSON, big ints, decimals)

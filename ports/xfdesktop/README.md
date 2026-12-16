@@ -1,4 +1,4 @@
-# xfdesktop 4.20.2
+# xfdesktop 4.20.3
 
 > Xfce desktop manager: background, desktop icons, applications menu and window list
 
@@ -6,8 +6,8 @@
 
 | | |
 |---|---|
-| Upstream | https://archive.xfce.org/src/xfce/xfdesktop/4.20/xfdesktop-4.20.2.tar.bz2 |
-| SHA-256 | `1d9bd76015fb6e9aca05e73cd998c7c66ed4fc8c10b626e08fc2eb7c39df3f7b` |
+| Upstream | https://archive.xfce.org/src/xfce/xfdesktop/4.20/xfdesktop-4.20.3.tar.bz2 |
+| SHA-256 | `165a986bb2f6efa25a3829f01ab6e9e92fe1b82dad141844adc18eb05f8d5c38` |
 | Build system | Meson |
 | QNX patches | 1 |
 | Build dependencies | [`glib`](../glib/) [`gtk3`](../gtk3/) [`libxfce4util`](../libxfce4util/) [`libxfce4ui`](../libxfce4ui/) [`xfconf`](../xfconf/) [`exo`](../exo/) [`garcon`](../garcon/) [`libxfce4windowing`](../libxfce4windowing/) [`thunar`](../thunar/) [`libnotify`](../libnotify/) [`libyaml`](../libyaml/) [`gtk-layer-shell`](../gtk-layer-shell/) [`wayland`](../wayland/) |
@@ -82,10 +82,10 @@ source ./env.sh aarch64le              # or x86_64; once per shell
 ### 2. Get the upstream source
 
 ```bash
-URL=https://archive.xfce.org/src/xfce/xfdesktop/4.20/xfdesktop-4.20.2.tar.bz2
+URL=https://archive.xfce.org/src/xfce/xfdesktop/4.20/xfdesktop-4.20.3.tar.bz2
 mkdir -p dist src/xfdesktop
 curl -fL -o dist/$(basename $URL) $URL
-echo "1d9bd76015fb6e9aca05e73cd998c7c66ed4fc8c10b626e08fc2eb7c39df3f7b  dist/$(basename $URL)" | sha256sum -c -
+echo "165a986bb2f6efa25a3829f01ab6e9e92fe1b82dad141844adc18eb05f8d5c38  dist/$(basename $URL)" | sha256sum -c -
 tar xf dist/$(basename $URL) -C src/xfdesktop --strip-components=1
 ```
 
@@ -140,7 +140,7 @@ Or all of steps 2–4 at once: `./scripts/qnxbuild -a $QNX_ARCH xfdesktop`.
 
 ### 5. What it installs
 
-99 files under `/usr/local`, 2 programs.
+101 files under `/usr/local`, 2 programs.
 
 ```
 /usr/local/bin/xfdesktop
@@ -212,14 +212,16 @@ Results recorded in [`tests/results/`](../../tests/results/) (`scripts/record-re
 |---|---|---|---|---|---|---|
 | aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | xfdesktop 4.20.2-r0 | ❌ FAIL | 2026-11-25 | [log](../../tests/logs/8.0.6/aarch64le/xfdesktop-4.20.2-r0.log) |
 | aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | xfdesktop 4.20.2-r1 | ✅ PASS | 2026-11-28 | [log](../../tests/logs/8.0.6/aarch64le/xfdesktop-4.20.2-r1.log) |
+| aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | xfdesktop 4.20.3-r0 | ✅ PASS | 2026-12-12 | [log](../../tests/logs/8.0.6/aarch64le/xfdesktop-4.20.3-r0.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | xfdesktop 4.20.2-r0 | ❌ FAIL | 2026-11-25 | [log](../../tests/logs/8.0.6/x86_64/xfdesktop-4.20.2-r0.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | xfdesktop 4.20.2-r1 | ✅ PASS | 2026-11-27 | [log](../../tests/logs/8.0.6/x86_64/xfdesktop-4.20.2-r1.log) |
+| x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | xfdesktop 4.20.3-r0 | ✅ PASS | 2026-12-12 | [log](../../tests/logs/8.0.6/x86_64/xfdesktop-4.20.3-r0.log) |
 
 The targets are stock QNX SDP 8.0 QEMU images; [docs/qemu-test-vms.md](../../docs/qemu-test-vms.md) shows how to build the same ones and run the same commands yourself.
 
 ## Versions
 
-This recipe builds **4.20.2**. Every version stays available: packages in `dists/8.0/<arch>/` (`apk add xfdesktop=<version>`), sources in `ported/xfdesktop/<version>/`, results per version in `tests/results/`. Newer upstream releases: `scripts/check-updates xfdesktop`; port one with `scripts/port-update xfdesktop`.
+This recipe builds **4.20.3**. Kept from earlier: `4.20.2` ([recipe and patches](versions/4.20.2/)). Every version stays available: packages in `dists/8.0/<arch>/` (`apk add xfdesktop=<version>`), sources in `ported/xfdesktop/<version>/`, results per version in `tests/results/`. Newer upstream releases: `scripts/check-updates xfdesktop`; port one with `scripts/port-update xfdesktop`.
 
 <details><summary>recipe.sh</summary>
 
@@ -230,11 +232,11 @@ This recipe builds **4.20.2**. Every version stays available: packages in `dists
 # right-click applications menu and the middle-click window list. On Wayland
 # the desktop is a wlr-layer-shell surface in the background layer, so it needs
 # a compositor with that protocol (labwc). xfdesktop-settings is its dialog.
-VERSION=4.20.2
+VERSION=4.20.3
 # Release tarball, as for every Xfce package here: it carries the generated
 # sources a git checkout makes with xfce4-dev-tools.
-TARBALL=https://archive.xfce.org/src/xfce/xfdesktop/4.20/xfdesktop-4.20.2.tar.bz2
-SHA256=1d9bd76015fb6e9aca05e73cd998c7c66ed4fc8c10b626e08fc2eb7c39df3f7b
+TARBALL=https://archive.xfce.org/src/xfce/xfdesktop/4.20/xfdesktop-4.20.3.tar.bz2
+SHA256=165a986bb2f6efa25a3829f01ab6e9e92fe1b82dad141844adc18eb05f8d5c38
 # garcon: the applications menu; thunar (libthunarx): the file manager's
 # extensions in the icons' context menu; libnotify: mount/unmount messages;
 # libyaml: the saved icon positions (~/.config/xfce4/desktop/icons.screen0.yaml).

@@ -1,0 +1,62 @@
+Walk symbol directories with nftw on QNX, which has no fts
+
+QNX has no <fts.h>, so src/profiling/symbolizer/filesystem_posix.cc did not
+compile (the local symbolizer is on: perfetto's build_config.h sets OS_LINUX
+on QNX). On QNX WalkDirectories now uses nftw(3) from <ftw.h>: the regular
+files of every directory, following symbolic links as FTS_LOGICAL does; a
+directory that cannot be read is skipped, as fts reports it as an error
+entry. trace_processor_shell and traceconv use this to find binaries for
+symbolization.
+
+Upstream-Status: QNX-specific
+
+--- a/src/profiling/symbolizer/filesystem_posix.cc
++++ b/src/profiling/symbolizer/filesystem_posix.cc
+@@ -20,7 +20,11 @@
+ 
+ #if !PERFETTO_BUILDFLAG(PERFETTO_OS_WIN)
+ #if PERFETTO_BUILDFLAG(PERFETTO_LOCAL_SYMBOLIZER)
++#if PERFETTO_BUILDFLAG(PERFETTO_OS_QNX)
++#include <ftw.h>  // QNX has no fts(3); nftw(3) walks the same way.
++#else
+ #include <fts.h>
++#endif
+ #include <sys/stat.h>
+ #endif
+ 
+@@ -30,7 +34,34 @@
+ 
+ namespace perfetto {
+ namespace profiling {
+-#if PERFETTO_BUILDFLAG(PERFETTO_LOCAL_SYMBOLIZER)
++#if PERFETTO_BUILDFLAG(PERFETTO_LOCAL_SYMBOLIZER) && \
++    PERFETTO_BUILDFLAG(PERFETTO_OS_QNX)
++namespace {
++// nftw() takes a plain function: the callback of the walk in progress. The
++// symbolizer walks its directories from one thread.
++FileCallback* g_walk_fn = nullptr;
++
++int WalkOne(const char* path, const struct stat* st, int type, struct FTW*) {
++  if (type == FTW_F)
++    (*g_walk_fn)(path, static_cast<size_t>(st->st_size));
++  return 0;
++}
++}  // namespace
++
++// Like the fts version below: regular files of every directory, following
++// symbolic links (FTS_LOGICAL; nftw without FTW_PHYS); a directory that
++// cannot be read is skipped, as fts reports it as an error entry.
++bool WalkDirectories(std::vector<std::string> dirs, FileCallback fn) {
++  g_walk_fn = &fn;
++  for (const std::string& dir : dirs) {
++    if (nftw(dir.c_str(), WalkOne, 32, 0) != 0)
++      PERFETTO_DPLOG("nftw %s", dir.c_str());
++  }
++  g_walk_fn = nullptr;
++  return true;
++}
++
++#elif PERFETTO_BUILDFLAG(PERFETTO_LOCAL_SYMBOLIZER)
+ bool WalkDirectories(std::vector<std::string> dirs, FileCallback fn) {
+   std::vector<char*> dir_cstrs;
+   dir_cstrs.reserve(dirs.size());

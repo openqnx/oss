@@ -1,0 +1,60 @@
+Link GNU libatomic by path on QNX without exporting the path.
+
+folly's atomic_shared_ptr keeps its state in a 16-byte std::atomic, and the
+configure check (FOLLY_CPP_ATOMIC_BUILTIN) now has one too. GCC 12 does not
+expand 16-byte atomics inline on x86_64 or AArch64: it calls
+__atomic_load_16 and friends in GNU libatomic. QNX ships that library as a
+static archive in the compiler's own library directory only
+(<target>/<cpu>/lib/gcc/<version>/libatomic.a), which find_library() does not
+search, and a build environment can have another, empty libatomic.a earlier
+on the link line (a stub that makes "-latomic" a no-op), so linking by name
+finds no __atomic_*_16 and the configure step stops with "unable to link C++
+std::atomic code".
+
+The recipe passes the archive's path in ATOMIC_LIBRARY. Upstream would put
+that path in FOLLY_LINK_LIBRARIES, and so in the installed
+folly-targets.cmake and libfolly.pc. On QNX, for a library given by path:
+link it by path in the build tree only ($<BUILD_INTERFACE:...>, added after
+the pkg-config variables are generated) and keep the name "atomic" in the
+link interface, as upstream does when find_library() finds nothing.
+
+Upstream-Status: Inappropriate [QNX-specific]
+
+--- a/CMakeLists.txt
++++ b/CMakeLists.txt
+@@ -325,6 +325,14 @@
+     $<BUILD_INTERFACE:${CMAKE_CURRENT_BINARY_DIR}>
+ )
+ target_include_directories(folly_deps INTERFACE $<INSTALL_INTERFACE:include>)
++# The libatomic archive this build links by path (cmake/folly-deps.cmake).
++# Added after gen_pkgconfig_vars() above, and for the build tree only, so the
++# path reaches neither libfolly.pc nor the installed folly-targets.cmake.
++if (FOLLY_ATOMIC_BUILD_LIBRARY)
++  target_link_libraries(
++    folly_deps INTERFACE "$<BUILD_INTERFACE:${FOLLY_ATOMIC_BUILD_LIBRARY}>"
++  )
++endif ()
+ 
+ # =============================================================================
+ # Build granular libraries from subdirectory CMakeLists.txt files
+--- a/cmake/folly-deps.cmake
++++ b/cmake/folly-deps.cmake
+@@ -622,7 +622,17 @@
+     set(ATOMIC_LIBRARY atomic)
+   endif ()
+   list(APPEND CMAKE_REQUIRED_LIBRARIES ${ATOMIC_LIBRARY})
+-  list(APPEND FOLLY_LINK_LIBRARIES ${ATOMIC_LIBRARY})
++  if (CMAKE_SYSTEM_NAME STREQUAL "QNX" AND IS_ABSOLUTE "${ATOMIC_LIBRARY}")
++    # QNX has GNU libatomic as a static archive in the compiler's own library
++    # directory only. Given by path (-DATOMIC_LIBRARY=), it is linked by that
++    # path in this build (see FOLLY_ATOMIC_BUILD_LIBRARY in CMakeLists.txt);
++    # the installed package names it "atomic", which every QNX compiler
++    # resolves itself, instead of a path of the build machine.
++    list(APPEND FOLLY_LINK_LIBRARIES atomic)
++    set(FOLLY_ATOMIC_BUILD_LIBRARY "${ATOMIC_LIBRARY}")
++  else ()
++    list(APPEND FOLLY_LINK_LIBRARIES ${ATOMIC_LIBRARY})
++  endif ()
+   check_cxx_source_compiles(
+     "
+     #include <atomic>

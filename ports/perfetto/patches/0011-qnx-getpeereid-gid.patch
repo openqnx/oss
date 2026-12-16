@@ -1,0 +1,39 @@
+Pass a group id variable to getpeereid on QNX
+
+traced died with SIGSEGV on the first connection of any client (consumer or
+producer) on QNX 8.0.6: UnixSocket::ReadPeerCredentialsPosix calls
+getpeereid(fd, &peer_uid_, nullptr), and QNX's getpeereid() (libsocket)
+stores the group id without checking the pointer (fault at address 0 inside
+getpeereid, seen on the board). The call now passes a local gid_t. The same
+code is in the one-file SDK (sdk/perfetto.cc), changed the same way.
+
+Upstream-Status: QNX-specific
+
+--- a/src/base/unix_socket.cc
++++ b/src/base/unix_socket.cc
+@@ -1028,7 +1028,10 @@
+ 
+ #if PERFETTO_BUILDFLAG(PERFETTO_OS_QNX)
+   int fd = sock_raw_.fd();
+-  int res = getpeereid(fd, &peer_uid_, nullptr);
++  // QNX 8.0's getpeereid() stores the group id unconditionally: a null
++  // pointer for it crashed traced on the first connection.
++  gid_t peer_gid = 0;
++  int res = getpeereid(fd, &peer_uid_, &peer_gid);
+   PERFETTO_CHECK(res == 0);
+   // There is no pid when obtaining peer credentials for QNX
+ #elif PERFETTO_BUILDFLAG(PERFETTO_OS_LINUX) || \
+--- a/sdk/perfetto.cc
++++ b/sdk/perfetto.cc
+@@ -64240,7 +64240,10 @@
+ 
+ #if PERFETTO_BUILDFLAG(PERFETTO_OS_QNX)
+   int fd = sock_raw_.fd();
+-  int res = getpeereid(fd, &peer_uid_, nullptr);
++  // QNX 8.0's getpeereid() stores the group id unconditionally: a null
++  // pointer for it crashed traced on the first connection.
++  gid_t peer_gid = 0;
++  int res = getpeereid(fd, &peer_uid_, &peer_gid);
+   PERFETTO_CHECK(res == 0);
+   // There is no pid when obtaining peer credentials for QNX
+ #elif PERFETTO_BUILDFLAG(PERFETTO_OS_LINUX) || \

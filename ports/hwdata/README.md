@@ -1,4 +1,4 @@
-# hwdata 0.413
+# hwdata 0.414
 
 > Hardware identification databases (pci.ids, usb.ids, pnp.ids, OUI)
 
@@ -6,8 +6,8 @@
 
 | | |
 |---|---|
-| Upstream | https://github.com/vcrhonek/hwdata/archive/refs/tags/v0.413.tar.gz |
-| SHA-256 | `5a71ab7a48c668ef912fcfdbec046949087019f8dd7fb967445d36fbeb778350` |
+| Upstream | https://github.com/vcrhonek/hwdata/archive/refs/tags/v0.414.tar.gz |
+| SHA-256 | `553944a95d4ffedab13745a16a9fa552394f05b273b4a8318b11b0d456b23159` |
 | Build system | custom (see recipe) |
 | QNX patches | 0 |
 | Build dependencies | none |
@@ -73,10 +73,10 @@ No other component has to be built first.
 ### 2. Get the upstream source
 
 ```bash
-URL=https://github.com/vcrhonek/hwdata/archive/refs/tags/v0.413.tar.gz
+URL=https://github.com/vcrhonek/hwdata/archive/refs/tags/v0.414.tar.gz
 mkdir -p dist src/hwdata
 curl -fL -o dist/$(basename $URL) $URL
-echo "5a71ab7a48c668ef912fcfdbec046949087019f8dd7fb967445d36fbeb778350  dist/$(basename $URL)" | sha256sum -c -
+echo "553944a95d4ffedab13745a16a9fa552394f05b273b4a8318b11b0d456b23159  dist/$(basename $URL)" | sha256sum -c -
 tar xf dist/$(basename $URL) -C src/hwdata --strip-components=1
 ```
 
@@ -179,15 +179,17 @@ Results recorded in [`tests/results/`](../../tests/results/) (`scripts/record-re
 | aarch64le | QEMU aarch64le, vanilla mkqnximage image | apk:local-dists | hwdata 0.413-r0 | ✅ PASS | 2026-11-05 | [log](../../tests/logs/aarch64le/hwdata-0.413-r0.log) |
 | aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | hwdata 0.413-r0 | ✅ PASS | 2026-11-24 | [log](../../tests/logs/8.0.6/aarch64le/hwdata-0.413-r0.log) |
 | aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | hwdata 0.413-r1 | ✅ PASS | 2026-11-27 | [log](../../tests/logs/8.0.6/aarch64le/hwdata-0.413-r1.log) |
+| aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | hwdata 0.414-r0 | ✅ PASS | 2026-12-12 | [log](../../tests/logs/8.0.6/aarch64le/hwdata-0.414-r0.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image | apk:local-dists | hwdata 0.413-r0 | ✅ PASS | 2026-11-04 | [log](../../tests/logs/x86_64/hwdata-0.413-r0.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | hwdata 0.413-r0 | ✅ PASS | 2026-11-24 | [log](../../tests/logs/8.0.6/x86_64/hwdata-0.413-r0.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | hwdata 0.413-r1 | ✅ PASS | 2026-11-27 | [log](../../tests/logs/8.0.6/x86_64/hwdata-0.413-r1.log) |
+| x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | hwdata 0.414-r0 | ✅ PASS | 2026-12-12 | [log](../../tests/logs/8.0.6/x86_64/hwdata-0.414-r0.log) |
 
 The targets are stock QNX SDP 8.0 QEMU images; [docs/qemu-test-vms.md](../../docs/qemu-test-vms.md) shows how to build the same ones and run the same commands yourself.
 
 ## Versions
 
-This recipe builds **0.413**. Every version stays available: packages in `dists/8.0/<arch>/` (`apk add hwdata=<version>`), sources in `ported/hwdata/<version>/`, results per version in `tests/results/`. Newer upstream releases: `scripts/check-updates hwdata`; port one with `scripts/port-update hwdata`.
+This recipe builds **0.414**. Kept from earlier: `0.413` ([recipe and patches](versions/0.413/)). Every version stays available: packages in `dists/8.0/<arch>/` (`apk add hwdata=<version>`), sources in `ported/hwdata/<version>/`, results per version in `tests/results/`. Newer upstream releases: `scripts/check-updates hwdata`; port one with `scripts/port-update hwdata`.
 
 <details><summary>recipe.sh</summary>
 
@@ -196,9 +198,9 @@ This recipe builds **0.413**. Every version stays available: packages in `dists/
 # pnp.ids, the IEEE OUI/IAB registries -- in share/hwdata, as read by
 # lspci/lsusb-style tools and libraries (and hwdata.pc to find them).
 # Data, the same for every architecture.
-VERSION=0.413
-TARBALL=https://github.com/vcrhonek/hwdata/archive/refs/tags/v0.413.tar.gz
-SHA256=5a71ab7a48c668ef912fcfdbec046949087019f8dd7fb967445d36fbeb778350
+VERSION=0.414
+TARBALL=https://github.com/vcrhonek/hwdata/archive/refs/tags/v0.414.tar.gz
+SHA256=553944a95d4ffedab13745a16a9fa552394f05b273b4a8318b11b0d456b23159
 BUILDSYS=custom
 # Its own configure (not autoconf) writes Makefile.inc. The kernel-module
 # blacklist (lib/modprobe.d) is a Linux modprobe file: left out.

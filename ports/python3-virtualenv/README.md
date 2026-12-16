@@ -1,4 +1,4 @@
-# python3-virtualenv 20.39.1
+# python3-virtualenv 21.17.3
 
 > Isolated Python environments
 
@@ -6,11 +6,11 @@
 
 | | |
 |---|---|
-| Upstream | https://files.pythonhosted.org/packages/f6/7f/89d7e8a397752826dbbb81127dfb8feab8286f4f1f91a820f646f04368fb/virtualenv-20.39.1-py3-none-any.whl |
-| SHA-256 | `a00332e0b089ba64edefbf94ef34e6db33f45fe5184df0652cf0b754dcd36190` |
+| Upstream | https://files.pythonhosted.org/packages/16/83/2823838178d413f0df94897a26da827f539fbb40b139f86c6fcbb17d3d09/virtualenv-21.17.3-py3-none-any.whl |
+| SHA-256 | `f5b1a2beba2fcb0c0c2a2eed7ba25af330f213d67b31eb6ffca64a3151fe7997` |
 | Build system | custom (see recipe) |
 | QNX patches | 0 |
-| Build dependencies | [`python3`](../python3/) [`python3-distlib`](../python3-distlib/) [`python3-filelock`](../python3-filelock/) [`python3-platformdirs`](../python3-platformdirs/) |
+| Build dependencies | [`python3`](../python3/) [`python3-distlib`](../python3-distlib/) [`python3-filelock`](../python3-filelock/) [`python3-platformdirs`](../python3-platformdirs/) [`python3-packaging`](../python3-packaging/) [`python3-python-discovery`](../python3-python-discovery/) |
 | Run-time dependencies | none (QNX SDP only) |
 | Targets | QNX SDP 8.0 — `aarch64le`, `x86_64` |
 | On-target test | [`test_python3_virtualenv`](../../tests/src/) |
@@ -65,24 +65,24 @@ source ./env.sh aarch64le              # or x86_64; once per shell
 
 `env.sh` sets up the cross compiler (`qcc`/`q++`), the staging tree `stage/<arch>/usr/local` (= `/usr/local` on the target), pkg-config, and the CMake/Meson toolchain files.
 
-**Build the dependencies first** (18 component(s)), or let `qnxbuild` do it:
+**Build the dependencies first** (20 component(s)), or let `qnxbuild` do it:
 
 ```bash
-./scripts/qnxbuild python3 python3-distlib python3-filelock python3-platformdirs
+./scripts/qnxbuild python3 python3-distlib python3-filelock python3-platformdirs python3-packaging python3-python-discovery
 ```
 
-<details><summary>Full build chain (18)</summary>
+<details><summary>Full build chain (20)</summary>
 
-[`bzip2`](../bzip2/) [`expat`](../expat/) [`gdbm`](../gdbm/) [`gettext`](../gettext/) [`libffi`](../libffi/) [`libiconv`](../libiconv/) [`libunistring`](../libunistring/) [`ncurses`](../ncurses/) [`openssl`](../openssl/) [`python3`](../python3/) [`python3-distlib`](../python3-distlib/) [`python3-filelock`](../python3-filelock/) [`python3-platformdirs`](../python3-platformdirs/) [`readline`](../readline/) [`sqlite`](../sqlite/) [`xz`](../xz/) [`zlib`](../zlib/) [`zstd`](../zstd/)
+[`bzip2`](../bzip2/) [`expat`](../expat/) [`gdbm`](../gdbm/) [`gettext`](../gettext/) [`libffi`](../libffi/) [`libiconv`](../libiconv/) [`libunistring`](../libunistring/) [`ncurses`](../ncurses/) [`openssl`](../openssl/) [`python3`](../python3/) [`python3-distlib`](../python3-distlib/) [`python3-filelock`](../python3-filelock/) [`python3-packaging`](../python3-packaging/) [`python3-platformdirs`](../python3-platformdirs/) [`python3-python-discovery`](../python3-python-discovery/) [`readline`](../readline/) [`sqlite`](../sqlite/) [`xz`](../xz/) [`zlib`](../zlib/) [`zstd`](../zstd/)
 </details>
 
 ### 2. Get the upstream source
 
 ```bash
-URL=https://files.pythonhosted.org/packages/f6/7f/89d7e8a397752826dbbb81127dfb8feab8286f4f1f91a820f646f04368fb/virtualenv-20.39.1-py3-none-any.whl
+URL=https://files.pythonhosted.org/packages/16/83/2823838178d413f0df94897a26da827f539fbb40b139f86c6fcbb17d3d09/virtualenv-21.17.3-py3-none-any.whl
 mkdir -p dist src/python3-virtualenv
 curl -fL -o dist/$(basename $URL) $URL
-echo "a00332e0b089ba64edefbf94ef34e6db33f45fe5184df0652cf0b754dcd36190  dist/$(basename $URL)" | sha256sum -c -
+echo "f5b1a2beba2fcb0c0c2a2eed7ba25af330f213d67b31eb6ffca64a3151fe7997  dist/$(basename $URL)" | sha256sum -c -
 tar xf dist/$(basename $URL) -C src/python3-virtualenv --strip-components=1
 ```
 
@@ -108,14 +108,14 @@ do_install() { qnx_py_install_pure && qnx_py_scripts "$SRCROOT"/*.whl; }
 
 Why the configuration looks like this (from [`recipe.sh`](recipe.sh)):
 
-- virtualenv: isolated Python environments. Version 20.39.1: virtualenv 21 needs python-discovery and packaging>=26.3. Pure Python: the published wheel is platform independent, so it is installed as released (see scripts/lib/pywheel.sh). Its console scripts are written as launchers (qnx_py_scripts).
+- virtualenv: isolated Python environments. Version 21 (20.39.1 kept in versions/): it finds interpreters with python-discovery and parses versions with packaging>=26.3 -- both are imported at run time (virtualenv/create/via_global_ref/venv.py, virtualenv/seed/wheels/util.py), so both are dependencies. Pure Python: the published wheel is platform independent, so it is installed as released (see scripts/lib/pywheel.sh). Its console scripts are written as launchers (qnx_py_scripts).
 - Python modules are imported, not linked: what they need is named here.
 
 Or all of steps 2–4 at once: `./scripts/qnxbuild -a $QNX_ARCH python3-virtualenv`.
 
 ### 5. What it installs
 
-113 files under `/usr/local`, 1 programs.
+123 files under `/usr/local`, 1 programs.
 
 ```
 /usr/local/bin/virtualenv
@@ -187,30 +187,35 @@ Results recorded in [`tests/results/`](../../tests/results/) (`scripts/record-re
 | aarch64le | QEMU aarch64le, vanilla mkqnximage image | apk:local-dists | python3-virtualenv 20.39.1-r0 | ✅ PASS | 2026-11-05 | [log](../../tests/logs/aarch64le/python3-virtualenv-20.39.1-r0.log) |
 | aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | python3-virtualenv 20.39.1-r0 | ✅ PASS | 2026-11-25 | [log](../../tests/logs/8.0.6/aarch64le/python3-virtualenv-20.39.1-r0.log) |
 | aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | python3-virtualenv 20.39.1-r1 | ✅ PASS | 2026-11-28 | [log](../../tests/logs/8.0.6/aarch64le/python3-virtualenv-20.39.1-r1.log) |
+| aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | python3-virtualenv 21.17.3-r0 | ✅ PASS | 2026-12-12 | [log](../../tests/logs/8.0.6/aarch64le/python3-virtualenv-21.17.3-r0.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image | apk:local-dists | python3-virtualenv 20.39.1-r0 | ✅ PASS | 2026-11-04 | [log](../../tests/logs/x86_64/python3-virtualenv-20.39.1-r0.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | python3-virtualenv 20.39.1-r0 | ✅ PASS | 2026-11-24 | [log](../../tests/logs/8.0.6/x86_64/python3-virtualenv-20.39.1-r0.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | python3-virtualenv 20.39.1-r1 | ✅ PASS | 2026-11-27 | [log](../../tests/logs/8.0.6/x86_64/python3-virtualenv-20.39.1-r1.log) |
+| x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | python3-virtualenv 21.17.3-r0 | ✅ PASS | 2026-12-12 | [log](../../tests/logs/8.0.6/x86_64/python3-virtualenv-21.17.3-r0.log) |
 
 The targets are stock QNX SDP 8.0 QEMU images; [docs/qemu-test-vms.md](../../docs/qemu-test-vms.md) shows how to build the same ones and run the same commands yourself.
 
 ## Versions
 
-This recipe builds **20.39.1**. Every version stays available: packages in `dists/8.0/<arch>/` (`apk add python3-virtualenv=<version>`), sources in `ported/python3-virtualenv/<version>/`, results per version in `tests/results/`. Newer upstream releases: `scripts/check-updates python3-virtualenv`; port one with `scripts/port-update python3-virtualenv`.
+This recipe builds **21.17.3**. Kept from earlier: `20.39.1` ([recipe and patches](versions/20.39.1/)). Every version stays available: packages in `dists/8.0/<arch>/` (`apk add python3-virtualenv=<version>`), sources in `ported/python3-virtualenv/<version>/`, results per version in `tests/results/`. Newer upstream releases: `scripts/check-updates python3-virtualenv`; port one with `scripts/port-update python3-virtualenv`.
 
 <details><summary>recipe.sh</summary>
 
 ```bash
 # virtualenv: isolated Python environments.
-# Version 20.39.1: virtualenv 21 needs python-discovery and packaging>=26.3.
+# Version 21 (20.39.1 kept in versions/): it finds interpreters with
+# python-discovery and parses versions with packaging>=26.3 -- both are
+# imported at run time (virtualenv/create/via_global_ref/venv.py,
+# virtualenv/seed/wheels/util.py), so both are dependencies.
 # Pure Python: the published wheel is platform independent, so it is
 # installed as released (see scripts/lib/pywheel.sh).
 # Its console scripts are written as launchers (qnx_py_scripts).
-VERSION=20.39.1
-TARBALL=https://files.pythonhosted.org/packages/f6/7f/89d7e8a397752826dbbb81127dfb8feab8286f4f1f91a820f646f04368fb/virtualenv-20.39.1-py3-none-any.whl
-SHA256=a00332e0b089ba64edefbf94ef34e6db33f45fe5184df0652cf0b754dcd36190
-DEPS="python3 python3-distlib python3-filelock python3-platformdirs"
+VERSION=21.17.3
+TARBALL=https://files.pythonhosted.org/packages/16/83/2823838178d413f0df94897a26da827f539fbb40b139f86c6fcbb17d3d09/virtualenv-21.17.3-py3-none-any.whl
+SHA256=f5b1a2beba2fcb0c0c2a2eed7ba25af330f213d67b31eb6ffca64a3151fe7997
+DEPS="python3 python3-distlib python3-filelock python3-platformdirs python3-packaging python3-python-discovery"
 # Python modules are imported, not linked: what they need is named here.
-RUNTIME_DEPS="python3 python3-distlib python3-filelock python3-platformdirs"
+RUNTIME_DEPS="python3 python3-distlib python3-filelock python3-platformdirs python3-packaging python3-python-discovery"
 BUILDSYS=custom
 source "$WS/scripts/lib/pywheel.sh"
 do_fetch() { qnx_py_fetch_wheel; }

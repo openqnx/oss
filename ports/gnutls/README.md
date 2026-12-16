@@ -11,7 +11,7 @@
 | Build system | GNU Autotools |
 | QNX patches | 0 |
 | Build dependencies | [`nettle`](../nettle/) [`gmp`](../gmp/) [`libtasn1`](../libtasn1/) [`libunistring`](../libunistring/) [`libidn2`](../libidn2/) [`zlib`](../zlib/) [`brotli`](../brotli/) [`zstd`](../zstd/) |
-| Run-time dependencies | [`brotli`](../brotli/) [`gmp`](../gmp/) [`libidn2`](../libidn2/) [`libtasn1`](../libtasn1/) [`libunistring`](../libunistring/) [`nettle`](../nettle/) [`zlib`](../zlib/) [`zstd`](../zstd/) |
+| Run-time dependencies | [`brotli`](../brotli/) [`gmp`](../gmp/) [`libidn2`](../libidn2/) [`libtasn1`](../libtasn1/) [`libunistring`](../libunistring/) [`nettle`](../nettle/) [`unbound`](../unbound/) [`zlib`](../zlib/) [`zstd`](../zstd/) |
 | Targets | QNX SDP 8.0 — `aarch64le`, `x86_64` |
 | On-target test | [`test_gnutls`](../../tests/src/) |
 
@@ -130,9 +130,12 @@ Or all of steps 2–4 at once: `./scripts/qnxbuild -a $QNX_ARCH gnutls`.
 
 ### 5. What it installs
 
-22 files under `/usr/local`: 3 shared-library entries, 18 headers.
+27 files under `/usr/local`: 6 shared-library entries, 19 headers.
 
 ```
+/usr/local/lib/libgnutls-dane.so
+/usr/local/lib/libgnutls-dane.so.0
+/usr/local/lib/libgnutls-dane.so.0.4.1
 /usr/local/lib/libgnutls.so
 /usr/local/lib/libgnutls.so.30
 /usr/local/lib/libgnutls.so.30.43.0
@@ -215,11 +218,13 @@ Results recorded in [`tests/results/`](../../tests/results/) (`scripts/record-re
 | aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | gnutls 3.8.8-r0 | ✅ PASS | 2026-11-21 | [log](../../tests/logs/8.0.6/aarch64le/gnutls-3.8.8-r0.log) |
 | aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | gnutls 3.8.14-r1 | ✅ PASS | 2026-11-24 | [log](../../tests/logs/8.0.6/aarch64le/gnutls-3.8.14-r1.log) |
 | aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | gnutls 3.8.14-r2 | ✅ PASS | 2026-11-27 | [log](../../tests/logs/8.0.6/aarch64le/gnutls-3.8.14-r2.log) |
+| aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | gnutls 3.8.14-r3 | ✅ PASS | 2026-12-12 | [log](../../tests/logs/8.0.6/aarch64le/gnutls-3.8.14-r3.log) |
 | x86_64 | QEMU x86_64 (mkqnximage image + SDP runtime libraries) | bundle | – | ✅ PASS | 2026-10-30 | – |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image | apk:local-dists | gnutls 3.8.8-r0 | ✅ PASS | 2026-11-01 | [log](../../tests/logs/x86_64/gnutls-3.8.8-r0.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | gnutls 3.8.8-r0 | ✅ PASS | 2026-11-21 | [log](../../tests/logs/8.0.6/x86_64/gnutls-3.8.8-r0.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | gnutls 3.8.14-r1 | ✅ PASS | 2026-11-24 | [log](../../tests/logs/8.0.6/x86_64/gnutls-3.8.14-r1.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | gnutls 3.8.14-r2 | ✅ PASS | 2026-11-27 | [log](../../tests/logs/8.0.6/x86_64/gnutls-3.8.14-r2.log) |
+| x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | gnutls 3.8.14-r3 | ✅ PASS | 2026-12-12 | [log](../../tests/logs/8.0.6/x86_64/gnutls-3.8.14-r3.log) |
 
 The targets are stock QNX SDP 8.0 QEMU images; [docs/qemu-test-vms.md](../../docs/qemu-test-vms.md) shows how to build the same ones and run the same commands yourself.
 

@@ -101,11 +101,16 @@ LDFLAGS="-L$STAGE/usr/local/lib -Wl,-rpath-link,$STAGE/usr/local/lib \
 $OLDPWD/src/mpfr/configure --host=$QNX_TRIPLE --prefix=/usr/local \
     --enable-shared \
     --disable-static \
-    --with-gmp="$STAGE$PREFIX"
+    --with-gmp="$STAGE$PREFIX" \
+    --enable-thread-safe
 make -j$(nproc)
 make DESTDIR=$STAGE install
 cd -
 ```
+
+Why the configuration looks like this (from [`recipe.sh`](recipe.sh)):
+
+- Thread safety: configure cannot run its TLS test when cross-building and left it off, so threads shared the flags, exponent range and constant caches (4 threads computing pi gave wrong values, then SIGSEGV). -Bsymbolic: the QNX loader leaves a __thread initialiser that is the address of another symbol (R_AARCH64_ABS64) at 0 in the main thread; binding locally avoids it.
 
 Or all of steps 2–4 at once: `./scripts/qnxbuild -a $QNX_ARCH mpfr`.
 
@@ -192,11 +197,13 @@ Results recorded in [`tests/results/`](../../tests/results/) (`scripts/record-re
 | aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | mpfr 4.2.1-r0 | ✅ PASS | 2026-11-21 | [log](../../tests/logs/8.0.6/aarch64le/mpfr-4.2.1-r0.log) |
 | aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | mpfr 4.2.2-r0 | ✅ PASS | 2026-11-24 | [log](../../tests/logs/8.0.6/aarch64le/mpfr-4.2.2-r0.log) |
 | aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | mpfr 4.2.2-r1 | ✅ PASS | 2026-11-27 | [log](../../tests/logs/8.0.6/aarch64le/mpfr-4.2.2-r1.log) |
+| aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | mpfr 4.2.2-r2 | ✅ PASS | 2026-12-11 | [log](../../tests/logs/8.0.6/aarch64le/mpfr-4.2.2-r2.log) |
 | x86_64 | QEMU x86_64 (mkqnximage image + SDP runtime libraries) | bundle | – | ✅ PASS | 2026-10-30 | – |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image | apk:local-dists | mpfr 4.2.1-r0 | ✅ PASS | 2026-11-01 | [log](../../tests/logs/x86_64/mpfr-4.2.1-r0.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | mpfr 4.2.1-r0 | ✅ PASS | 2026-11-21 | [log](../../tests/logs/8.0.6/x86_64/mpfr-4.2.1-r0.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | mpfr 4.2.2-r0 | ✅ PASS | 2026-11-24 | [log](../../tests/logs/8.0.6/x86_64/mpfr-4.2.2-r0.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | mpfr 4.2.2-r1 | ✅ PASS | 2026-11-27 | [log](../../tests/logs/8.0.6/x86_64/mpfr-4.2.2-r1.log) |
+| x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | mpfr 4.2.2-r2 | ✅ PASS | 2026-12-11 | [log](../../tests/logs/8.0.6/x86_64/mpfr-4.2.2-r2.log) |
 
 The targets are stock QNX SDP 8.0 QEMU images; [docs/qemu-test-vms.md](../../docs/qemu-test-vms.md) shows how to build the same ones and run the same commands yourself.
 
@@ -212,7 +219,13 @@ TARBALL=https://ftp.gnu.org/gnu/mpfr/mpfr-4.2.2.tar.xz
 SHA256=b67ba0383ef7e8a8563734e2e889ef5ec3c3b898a01d00fa0a6869ad81c6ce01
 DEPS="gmp"
 BUILDSYS=autotools
-CONF_ARGS_EXTRA=( --enable-shared --disable-static --with-gmp="$STAGE$PREFIX" )
+# Thread safety: configure cannot run its TLS test when cross-building and left
+# it off, so threads shared the flags, exponent range and constant caches (4
+# threads computing pi gave wrong values, then SIGSEGV). -Bsymbolic: the QNX
+# loader leaves a __thread initialiser that is the address of another symbol
+# (R_AARCH64_ABS64) at 0 in the main thread; binding locally avoids it.
+CONF_ARGS_EXTRA=( --enable-shared --disable-static --with-gmp="$STAGE$PREFIX" --enable-thread-safe )
+LDFLAGS_APPEND="-Wl,-Bsymbolic"
 ```
 </details>
 

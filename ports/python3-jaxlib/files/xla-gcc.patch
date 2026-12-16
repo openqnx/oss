@@ -1,0 +1,14 @@
+--- a/xla/tsl/concurrency/async_value.h
++++ b/xla/tsl/concurrency/async_value.h
+@@ -390,6 +390,11 @@
+     static constexpr uint64_t kStateMask = (1ull << 2) - 1;
+     static constexpr uint64_t kPointerMask = ~kStateMask;
+ 
++    // std::atomic<T> of QNX's libc++ compiled by GCC loads into a
++    // default-constructed T (the __atomic_load builtin; with Clang it is
++    // _Atomic(T), which needs no constructor).
++    WaitersAndState() : value(0) {}
++
+     WaitersAndState(NotifierListNode* ptr, State state) {
+       value = (reinterpret_cast<uintptr_t>(ptr) & kPointerMask) |
+               (state & kStateMask);

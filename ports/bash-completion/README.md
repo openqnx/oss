@@ -1,4 +1,4 @@
-# bash-completion 2.18.0
+# bash-completion 2.19.0
 
 > Programmable command-line completion for bash
 
@@ -6,8 +6,8 @@
 
 | | |
 |---|---|
-| Upstream | https://github.com/scop/bash-completion/releases/download/2.18.0/bash-completion-2.18.0.tar.xz |
-| SHA-256 | `88bcf85124f77f74f2f2f8bcd16ac4382d807a827ede742a64940c7116aea33f` |
+| Upstream | https://github.com/scop/bash-completion/releases/download/2.19.0/bash-completion-2.19.0.tar.xz |
+| SHA-256 | `2cd4103fedb5ab801d5dcee45fecc894a5452a76c9d4986039692b2f8899829f` |
 | Build system | GNU Autotools |
 | QNX patches | 0 |
 | Build dependencies | none |
@@ -73,10 +73,10 @@ No other component has to be built first.
 ### 2. Get the upstream source
 
 ```bash
-URL=https://github.com/scop/bash-completion/releases/download/2.18.0/bash-completion-2.18.0.tar.xz
+URL=https://github.com/scop/bash-completion/releases/download/2.19.0/bash-completion-2.19.0.tar.xz
 mkdir -p dist src/bash-completion
 curl -fL -o dist/$(basename $URL) $URL
-echo "88bcf85124f77f74f2f2f8bcd16ac4382d807a827ede742a64940c7116aea33f  dist/$(basename $URL)" | sha256sum -c -
+echo "2cd4103fedb5ab801d5dcee45fecc894a5452a76c9d4986039692b2f8899829f  dist/$(basename $URL)" | sha256sum -c -
 tar xf dist/$(basename $URL) -C src/bash-completion --strip-components=1
 ```
 
@@ -110,7 +110,7 @@ Or all of steps 2–4 at once: `./scripts/qnxbuild -a $QNX_ARCH bash-completion`
 
 ### 5. What it installs
 
-1109 files under `/usr/local`.
+1129 files under `/usr/local`.
 
 The complete list is `stage/<arch>/.manifest/bash-completion` after a build.
 
@@ -186,16 +186,18 @@ Results recorded in [`tests/results/`](../../tests/results/) (`scripts/record-re
 |---|---|---|---|---|---|---|
 | aarch64le | QEMU aarch64le, vanilla mkqnximage image | apk:local-dists | bash-completion 2.18.0-r0 | ✅ PASS | 2026-11-10 | [log](../../tests/logs/aarch64le/bash-completion-2.18.0-r0.log) |
 | aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | bash-completion 2.18.0-r0 | ✅ PASS | 2026-11-24 | [log](../../tests/logs/8.0.6/aarch64le/bash-completion-2.18.0-r0.log) |
-| aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | bash-completion 2.18.0-r1 | ✅ PASS | 2026-11-27 | [log](../../tests/logs/8.0.6/aarch64le/bash-completion-2.18.0-r1.log) |
+| aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | bash-completion 2.18.0-r1 | ✅ PASS | 2026-12-12 | [log](../../tests/logs/8.0.6/aarch64le/bash-completion-2.18.0-r1.log) |
+| aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | bash-completion 2.19.0-r0 | ✅ PASS | 2026-12-12 | [log](../../tests/logs/8.0.6/aarch64le/bash-completion-2.19.0-r0.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image | apk:local-dists | bash-completion 2.18.0-r0 | ✅ PASS | 2026-11-04 | [log](../../tests/logs/x86_64/bash-completion-2.18.0-r0.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | bash-completion 2.18.0-r0 | ✅ PASS | 2026-11-24 | [log](../../tests/logs/8.0.6/x86_64/bash-completion-2.18.0-r0.log) |
-| x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | bash-completion 2.18.0-r1 | ✅ PASS | 2026-11-27 | [log](../../tests/logs/8.0.6/x86_64/bash-completion-2.18.0-r1.log) |
+| x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | bash-completion 2.18.0-r1 | ✅ PASS | 2026-12-12 | [log](../../tests/logs/8.0.6/x86_64/bash-completion-2.18.0-r1.log) |
+| x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | bash-completion 2.19.0-r0 | ✅ PASS | 2026-12-12 | [log](../../tests/logs/8.0.6/x86_64/bash-completion-2.19.0-r0.log) |
 
 The targets are stock QNX SDP 8.0 QEMU images; [docs/qemu-test-vms.md](../../docs/qemu-test-vms.md) shows how to build the same ones and run the same commands yourself.
 
 ## Versions
 
-This recipe builds **2.18.0**. Every version stays available: packages in `dists/8.0/<arch>/` (`apk add bash-completion=<version>`), sources in `ported/bash-completion/<version>/`, results per version in `tests/results/`. Newer upstream releases: `scripts/check-updates bash-completion`; port one with `scripts/port-update bash-completion`.
+This recipe builds **2.19.0**. Kept from earlier: `2.18.0` ([recipe and patches](versions/2.18.0/)). Every version stays available: packages in `dists/8.0/<arch>/` (`apk add bash-completion=<version>`), sources in `ported/bash-completion/<version>/`, results per version in `tests/results/`. Newer upstream releases: `scripts/check-updates bash-completion`; port one with `scripts/port-update bash-completion`.
 
 <details><summary>recipe.sh</summary>
 
@@ -204,9 +206,9 @@ This recipe builds **2.18.0**. Every version stays available: packages in `dists
 # framework (share/bash-completion/bash_completion) and the completions of
 # several hundred commands, loaded on demand. Shell scripts, the same for
 # every architecture; RUNTIME_DEPS bash (ports/bash, 5.2).
-VERSION=2.18.0
-TARBALL=https://github.com/scop/bash-completion/releases/download/2.18.0/bash-completion-2.18.0.tar.xz
-SHA256=88bcf85124f77f74f2f2f8bcd16ac4382d807a827ede742a64940c7116aea33f
+VERSION=2.19.0
+TARBALL=https://github.com/scop/bash-completion/releases/download/2.19.0/bash-completion-2.19.0.tar.xz
+SHA256=2cd4103fedb5ab801d5dcee45fecc894a5452a76c9d4986039692b2f8899829f
 RUNTIME_DEPS="bash"
 BUILDSYS=autotools
 # sysconfdir is the package tree's own etc (hazard 124): the profile.d

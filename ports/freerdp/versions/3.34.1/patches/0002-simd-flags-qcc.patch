@@ -1,0 +1,15 @@
+FreeRDP's SIMD detection emits the -msse3/-mssse3/-msse4.1/-mavx2 flags for its x86 codec files only for compilers it lists by CMake id; QNX's qcc (id QCC, a GCC driver that takes the same -m options) was missing, so rfx_sse2.c and friends were compiled without them and failed ('inlining failed ... target specific option mismatch'). List QCC with the GCC-style compilers.
+
+Upstream-Status: QNX-specific
+
+--- a/cmake/DetectIntrinsicSupport.cmake
++++ b/cmake/DetectIntrinsicSupport.cmake
+@@ -23,7 +23,7 @@
+   endif()
+ 
+   # see https://cmake.org/cmake/help/latest/variable/CMAKE_LANG_COMPILER_ID.html
+-  set(GCC_CLANG_NAMES "AppleClang;Clang;CrayClang;FujitsuClang;GNU;IntelLLVM;TIClang;XLClang;IBMClang")
++  set(GCC_CLANG_NAMES "AppleClang;Clang;CrayClang;FujitsuClang;GNU;IntelLLVM;TIClang;XLClang;IBMClang;QCC")
+ 
+   set(SSE_X86_LIST "i686;x86")
+   set(SSE_LIST "x86_64;ia64;x64;amd64;ia64;em64t;${SSE_X86_LIST}")

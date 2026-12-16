@@ -1,0 +1,69 @@
+libarchive: open directories with O_DIRECTORY for the disk reader on QNX.
+
+On QNX 8.0.6 a directory opened with plain O_RDONLY cannot be used as the
+base of fstatat()/openat() or by fchdir() (ENOTDIR), and a directory opened
+with O_DIRECTORY cannot be used by fstatvfs() (fails, errno not set).
+archive_read_disk opens its starting directory with O_RDONLY, so every
+directory walk fails with "Cannot stat: Not a directory": bsdtar -c of a
+directory, archive_read_disk_open() and archive_read_disk_entry_from_file()
+on trees do not work at all.
+
+Open the walk's base directories with O_DIRECTORY and, on QNX, fall back to
+statvfs(".") after entering the directory when fstatvfs() fails.
+
+Upstream-Status: QNX-specific
+
+--- a/libarchive/archive_read_disk_posix.c
++++ b/libarchive/archive_read_disk_posix.c
+@@ -373,6 +373,17 @@
+ static int	close_and_restore_time(int fd, struct tree *,
+ 		    struct restore_time *);
+ static int	open_on_current_dir(struct tree *, const char *, int);
++
++/*
++ * Directory descriptors used as the base of *at() calls and fchdir() must be
++ * opened with O_DIRECTORY on QNX: a plain O_RDONLY descriptor of a directory
++ * is refused there (ENOTDIR).
++ */
++#if defined(__QNXNTO__) && defined(O_DIRECTORY)
++#define TREE_O_DIRECTORY	O_DIRECTORY
++#else
++#define TREE_O_DIRECTORY	0
++#endif
+ static int	tree_dup(int);
+ 
+ 
+@@ -1892,6 +1903,14 @@
+ 		r = fstatvfs(tree_current_dir_fd(t), &svfs);
+ 		if (r == 0)
+ 			xr = get_xfer_size(t, tree_current_dir_fd(t), NULL);
++#if defined(__QNXNTO__)
++		/* QNX: fstatvfs() fails on O_DIRECTORY descriptors. */
++		if (r == -1 && tree_enter_working_dir(t) == 0) {
++			r = statvfs(".", &svfs);
++			if (r == 0)
++				xr = get_xfer_size(t, -1, ".");
++		}
++#endif
+ #else
+ 		if (tree_enter_working_dir(t) != 0) {
+ 			archive_set_error(&a->archive, errno, "fchdir failed");
+@@ -2147,7 +2166,7 @@
+ 	tree_push(t, path, 0, 0, 0, NULL);
+ 	t->stack->flags = needsFirstVisit;
+ 	t->maxOpenCount = t->openCount = 1;
+-	t->initial_dir_fd = open(".", O_RDONLY | O_CLOEXEC);
++	t->initial_dir_fd = open(".", O_RDONLY | O_CLOEXEC | TREE_O_DIRECTORY);
+ #if defined(O_PATH) || defined(O_SEARCH) || \
+  (defined(__FreeBSD__) && defined(O_EXEC))
+ 	/*
+@@ -2209,7 +2228,8 @@
+ 	if (te->flags & isDirLink)
+ 		new_fd = te->symlink_parent_fd;
+ 	else {
+-		new_fd = open_on_current_dir(t, "..", O_RDONLY | O_CLOEXEC);
++		new_fd = open_on_current_dir(t, "..",
++		    O_RDONLY | O_CLOEXEC | TREE_O_DIRECTORY);
+ 		__archive_ensure_cloexec_flag(new_fd);
+ 	}
+ 	if (new_fd < 0) {

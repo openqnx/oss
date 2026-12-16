@@ -1,0 +1,42 @@
+Load libz3 by its soname on QNX, as on Linux.
+
+The generated z3core.py loads libz3 with ctypes. Only on Linux (and only
+when CMake passes --z3py-soversion, which it does for Linux alone) does it
+look for the versioned name libz3.so.<major>.<minor>, the library's
+DT_SONAME; everywhere else it looks for plain libz3.so. On QNX libz3.so is
+the development link: the package split puts it in z3-dev, so an
+installation with only the run-time package (libz3.so.5.5) could not
+import z3. QNX is an ELF platform with the same soname scheme, so it now
+takes the Linux path: the bindings ask for libz3.so.5.5 first, then
+libz3.so (a build directory), and CMake passes the soversion for QNX too.
+
+Upstream-Status: QNX-specific
+
+diff -ruN a/scripts/update_api.py b/scripts/update_api.py
+--- a/scripts/update_api.py	2026-12-11 19:59:28.505472113 +0900
++++ b/scripts/update_api.py	2026-12-11 19:59:28.519884853 +0900
+@@ -1880,9 +1880,10 @@
+   core_py.write(
+ """
+ _ext = 'dll' if sys.platform in ('win32', 'cygwin') else 'dylib' if sys.platform == 'darwin' else 'so'
+-_lib_name = 'libz3.%s.%s' % (_ext, _sover) if sys.platform.startswith('linux') and _sover else 'libz3.%s' % _ext
++_sover_os = sys.platform.startswith('linux') or sys.platform.startswith('qnx')
++_lib_name = 'libz3.%s.%s' % (_ext, _sover) if _sover_os and _sover else 'libz3.%s' % _ext
+ # On Linux with a soversion, also try the unversioned name as a fallback (e.g. build directories)
+-_lib_names = ['libz3.%s.%s' % (_ext, _sover), 'libz3.%s' % _ext] if sys.platform.startswith('linux') and _sover else ['libz3.%s' % _ext]
++_lib_names = ['libz3.%s.%s' % (_ext, _sover), 'libz3.%s' % _ext] if _sover_os and _sover else ['libz3.%s' % _ext]
+ _lib = None
+ _z3_lib_resource = importlib_resources.files('z3').joinpath('lib')
+ _z3_lib_resource_path = _file_manager.enter_context(
+diff -ruN a/src/api/python/CMakeLists.txt b/src/api/python/CMakeLists.txt
+--- a/src/api/python/CMakeLists.txt	2026-12-11 19:59:28.506831682 +0900
++++ b/src/api/python/CMakeLists.txt	2026-12-11 19:59:28.526254632 +0900
+@@ -21,7 +21,7 @@
+ file(MAKE_DIRECTORY "${z3py_bindings_build_dest}/z3")
+ 
+ set(z3py_soversion_args "")
+-if (CMAKE_SYSTEM_NAME STREQUAL "Linux")
++if (CMAKE_SYSTEM_NAME STREQUAL "Linux" OR CMAKE_SYSTEM_NAME STREQUAL "QNX")
+   set(z3py_soversion_args
+     "--z3py-soversion"
+     "${Z3_VERSION_MAJOR}.${Z3_VERSION_MINOR}")

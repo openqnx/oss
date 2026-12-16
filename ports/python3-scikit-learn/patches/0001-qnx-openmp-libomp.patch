@@ -1,0 +1,35 @@
+Use LLVM's libomp for OpenMP on QNX.
+
+The QNX SDP's GCC has no libgomp. Meson's dependency('OpenMP') probes with
+-fopenmp at link time too, which makes GCC ask for libgomp, so on QNX the
+probe would fail and scikit-learn would be built without OpenMP (its
+estimators then run sequentially). Compile with -fopenmp (GCC emits GOMP_*
+calls) and link against libomp of the openmp port, which implements the
+GOMP_* entry points; its omp.h is found through the 'openmp-include-dir'
+cross-file property. Other systems keep Meson's probe.
+
+Upstream-Status: QNX-specific
+
+--- a/sklearn/meson.build
++++ b/sklearn/meson.build
+@@ -101,7 +101,19 @@
+ numpy_no_deprecated_api = ['-DNPY_NO_DEPRECATED_API=NPY_1_22_API_VERSION']
+ np_dep = declare_dependency(include_directories: inc_np, compile_args: numpy_no_deprecated_api)
+ 
+-openmp_dep = dependency('OpenMP', language: 'c', required: false)
++if host_machine.system() == 'qnx'
++  # QNX: the SDP's GCC has no libgomp, and Meson's OpenMP probe links with
++  # -fopenmp, which asks for it. The code is compiled with -fopenmp (GCC's
++  # GOMP_* calls) and linked against LLVM's libomp, which implements them;
++  # omp.h is libomp's, from the 'openmp-include-dir' cross property.
++  openmp_dep = declare_dependency(
++    compile_args: ['-fopenmp'],
++    link_args: ['-lomp'],
++    include_directories: include_directories(meson.get_external_property('openmp-include-dir')),
++  )
++else
++  openmp_dep = dependency('OpenMP', language: 'c', required: false)
++endif
+ 
+ if not openmp_dep.found()
+   warn_about_missing_openmp = true

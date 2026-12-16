@@ -1,0 +1,24 @@
+Link libregex for POSIX regex on QNX
+
+trace_processor_shell and traceconv did not link on QNX: undefined references
+to regcomp, regexec and regfree. The trace processor uses POSIX <regex.h>,
+which QNX implements in libregex (libregex.so.1, part of the SDP), not in
+libc. The regex source set now links libregex on QNX; GN carries the library
+to every program that uses it.
+
+Upstream-Status: QNX-specific
+
+--- a/src/trace_processor/util/BUILD.gn
++++ b/src/trace_processor/util/BUILD.gn
+@@ -193,6 +193,11 @@
+     "../../../gn:default_deps",
+     "../../base",
+   ]
++
++  # QNX: regcomp/regexec/regfree are in libregex, not in libc.
++  if (is_qnx) {
++    libs = [ "regex" ]
++  }
+ }
+ 
+ source_set("sql_argument") {

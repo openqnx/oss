@@ -1,0 +1,29 @@
+DataLoader: SA_RESTART on QNX
+
+torch/csrc/DataLoader.cpp installs the DataLoader workers' SIGBUS, SIGSEGV,
+SIGFPE and SIGTERM handlers with SA_RESTART. QNX 8.0's <signal.h> has that
+flag commented out ("not supported yet"), so the file does not compile
+("'SA_RESTART' was not declared in this scope"). The handlers never return
+to the interrupted call -- they re-raise the signal with its default action
+or call _exit() -- so no call is ever restarted and the flag is defined as 0
+on QNX.
+
+Upstream-Status: QNX-specific
+
+--- a/torch/csrc/DataLoader.cpp
++++ b/torch/csrc/DataLoader.cpp
+@@ -25,6 +25,14 @@
+ #include <set>
+ #include <sstream>
+ 
++// QNX's <signal.h> has SA_RESTART commented out ("not supported yet"). The
++// handlers installed below never return to the interrupted call (they
++// re-raise the signal with its default action, or _exit), so there is
++// nothing to restart.
++#if defined(__QNX__) && !defined(SA_RESTART)
++#define SA_RESTART 0
++#endif
++
+ using namespace torch;
+ 
+ // Critical signal handlers should be registered on worker processes before

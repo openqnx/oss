@@ -4,7 +4,7 @@ Taken from qnx-ports/aports core/fakeroot -- the APKBUILD the QNX Everywhere 8.0
 image's package is built from.
 
 Changed here: its message.h hunk (an endian-header case that only exists in
-1.38) is replaced by 0003 for this release.
+1.38 on) is replaced by 0003.
 
 Upstream-Status: QNX-specific
 
@@ -30,7 +30,7 @@ Upstream-Status: QNX-specific
  # include <netinet/in.h>
  # include <netinet/tcp.h>
  # include <arpa/inet.h>
-@@ -1163,7 +1164,7 @@
+@@ -1190,7 +1191,7 @@
        const int sd = sd_list_index(i);
  
        FD_SET(sd, &readfds);
@@ -41,7 +41,7 @@ Upstream-Status: QNX-specific
      count = select(maxfd + 1, &readfds, NULL, NULL, NULL);
 --- a/libfakeroot.c
 +++ b/libfakeroot.c
-@@ -1174,7 +1174,7 @@
+@@ -1232,7 +1232,7 @@
  }
  
  #ifdef HAVE_FSTATAT
@@ -50,7 +50,7 @@ Upstream-Status: QNX-specific
  int WRAP_MKNODAT MKNODAT_ARG(int ver UNUSED,
  			     int dir_fd,
  			     const char *pathname,
-@@ -1552,12 +1552,6 @@
+@@ -1587,12 +1587,6 @@
    return pid;
  }
  

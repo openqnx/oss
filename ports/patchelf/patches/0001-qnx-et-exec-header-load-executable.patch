@@ -1,0 +1,35 @@
+Keep the first PT_LOAD of a non-PIE executable executable on QNX.
+
+When patchelf shifts a file to make room at its start, it adds a PT_LOAD
+for the pages it inserted (ELF header and program header table) with the
+flags PF_R | PF_W. QNX's loader refuses a non-PIE executable (ET_EXEC)
+whose first PT_LOAD is not executable ("Exec format error"), so for
+ET_EXEC the new segment is PF_R | PF_X when patchelf runs on QNX. Shared
+objects and PIE executables keep upstream's flags.
+
+Taken from the QNX port of patchelf (github.com/qnx-ports/patchelf, branch
+qnx-0.19.3, commit f6542d8 "Workaround no-pie bin with Exec format error").
+
+Upstream-Status: QNX-specific (carried in the qnx-ports fork)
+
+--- a/src/patchelf.cc
++++ b/src/patchelf.cc
+@@ -590,7 +590,18 @@
+     wri(phdr.p_paddr, phdrs.at(splitIndex).p_paddr - splitShift - shift);
+     wri(phdr.p_vaddr, phdrs.at(splitIndex).p_vaddr - splitShift - shift);
+     wri(phdr.p_filesz, wri(phdr.p_memsz, splitShift + extraBytes));
++#ifdef __QNX__
++    /* QNX no-pie executables (ET_EXEC) will result "Exec format error" when
++       the first PT_LOAD is not executable (executable-page-growth.sh).
++       Workaround by adding PF_R | PF_X instead */
++    if (rdi(hdr()->e_type) == ET_EXEC) {
++        wri(phdr.p_flags, PF_R | PF_X);
++    } else {
++        wri(phdr.p_flags, PF_R | PF_W);
++    }
++#else
+     wri(phdr.p_flags, PF_R | PF_W);
++#endif
+     wri(phdr.p_align, getPageSize());
+ }
+ 

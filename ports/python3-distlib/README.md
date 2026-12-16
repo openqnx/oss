@@ -1,4 +1,4 @@
-# python3-distlib 0.4.4
+# python3-distlib 0.4.5
 
 > Distribution utilities
 
@@ -6,8 +6,8 @@
 
 | | |
 |---|---|
-| Upstream | https://files.pythonhosted.org/packages/c1/2b/238f02a4927fa2e27aa995371d240a468b52e42eae44a678434aff736b38/distlib-0.4.4-py2.py3-none-any.whl |
-| SHA-256 | `cf09d55b1e85a89576b036aeb71550bfd68320f3f21761ca329eadadad918638` |
+| Upstream | https://files.pythonhosted.org/packages/1d/d5/c1a09b870fda9602ec8fd697dbf9db64c326221326739df18e40dc3c8e25/distlib-0.4.5-py2.py3-none-any.whl |
+| SHA-256 | `5ecb9de421959c555a9c322614685c4584c5875030047663ae54042ffca80a61` |
 | Build system | custom (see recipe) |
 | QNX patches | 0 |
 | Build dependencies | [`python3`](../python3/) |
@@ -79,10 +79,10 @@ source ./env.sh aarch64le              # or x86_64; once per shell
 ### 2. Get the upstream source
 
 ```bash
-URL=https://files.pythonhosted.org/packages/c1/2b/238f02a4927fa2e27aa995371d240a468b52e42eae44a678434aff736b38/distlib-0.4.4-py2.py3-none-any.whl
+URL=https://files.pythonhosted.org/packages/1d/d5/c1a09b870fda9602ec8fd697dbf9db64c326221326739df18e40dc3c8e25/distlib-0.4.5-py2.py3-none-any.whl
 mkdir -p dist src/python3-distlib
 curl -fL -o dist/$(basename $URL) $URL
-echo "cf09d55b1e85a89576b036aeb71550bfd68320f3f21761ca329eadadad918638  dist/$(basename $URL)" | sha256sum -c -
+echo "5ecb9de421959c555a9c322614685c4584c5875030047663ae54042ffca80a61  dist/$(basename $URL)" | sha256sum -c -
 tar xf dist/$(basename $URL) -C src/python3-distlib --strip-components=1
 ```
 
@@ -275,6 +275,9 @@ Results recorded in [`tests/results/`](../../tests/results/) (`scripts/record-re
 | aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | python3-pytest-rerunfailures 16.7-r1 | ✅ PASS | 2026-11-28 | [log](../../tests/logs/8.0.6/aarch64le/python3-pytest-rerunfailures-16.7-r1.log) |
 | aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | python3-pyyaml 6.0.4-r1 | ✅ PASS | 2026-11-28 | [log](../../tests/logs/8.0.6/aarch64le/python3-pyyaml-6.0.4-r1.log) |
 | aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | python3-argcomplete 3.8.0-r0 | ✅ PASS | 2026-11-29 | [log](../../tests/logs/8.0.6/aarch64le/python3-argcomplete-3.8.0-r0.log) |
+| aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | python3-colcon-core 0.21.4-r0 | ✅ PASS | 2026-12-12 | [log](../../tests/logs/8.0.6/aarch64le/python3-colcon-core-0.21.4-r0.log) |
+| aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | python3-distlib 0.4.5-r0 | ✅ PASS | 2026-12-12 | [log](../../tests/logs/8.0.6/aarch64le/python3-distlib-0.4.5-r0.log) |
+| aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | python3-docutils 0.23.1-r0 | ✅ PASS | 2026-12-12 | [log](../../tests/logs/8.0.6/aarch64le/python3-docutils-0.23.1-r0.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image | apk:local-dists | python3-argcomplete 3.7.2-r0 | ✅ PASS | 2026-11-01 | [log](../../tests/logs/x86_64/python3-argcomplete-3.7.2-r0.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image | apk:local-dists | python3-catkin-pkg 1.1.1-r0 | ✅ PASS | 2026-11-01 | [log](../../tests/logs/x86_64/python3-catkin-pkg-1.1.1-r0.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image | apk:local-dists | python3-colcon-argcomplete 0.3.3-r0 | ✅ PASS | 2026-11-01 | [log](../../tests/logs/x86_64/python3-colcon-argcomplete-0.3.3-r0.log) |
@@ -370,12 +373,15 @@ Results recorded in [`tests/results/`](../../tests/results/) (`scripts/record-re
 | x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | python3-pytest-rerunfailures 16.7-r1 | ✅ PASS | 2026-11-27 | [log](../../tests/logs/8.0.6/x86_64/python3-pytest-rerunfailures-16.7-r1.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | python3-pyyaml 6.0.4-r1 | ✅ PASS | 2026-11-27 | [log](../../tests/logs/8.0.6/x86_64/python3-pyyaml-6.0.4-r1.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | python3-argcomplete 3.8.0-r0 | ✅ PASS | 2026-11-29 | [log](../../tests/logs/8.0.6/x86_64/python3-argcomplete-3.8.0-r0.log) |
+| x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | python3-colcon-core 0.21.4-r0 | ✅ PASS | 2026-12-12 | [log](../../tests/logs/8.0.6/x86_64/python3-colcon-core-0.21.4-r0.log) |
+| x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | python3-distlib 0.4.5-r0 | ✅ PASS | 2026-12-12 | [log](../../tests/logs/8.0.6/x86_64/python3-distlib-0.4.5-r0.log) |
+| x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | python3-docutils 0.23.1-r0 | ✅ PASS | 2026-12-12 | [log](../../tests/logs/8.0.6/x86_64/python3-docutils-0.23.1-r0.log) |
 
 The targets are stock QNX SDP 8.0 QEMU images; [docs/qemu-test-vms.md](../../docs/qemu-test-vms.md) shows how to build the same ones and run the same commands yourself.
 
 ## Versions
 
-This recipe builds **0.4.4**. Every version stays available: packages in `dists/8.0/<arch>/` (`apk add python3-distlib=<version>`), sources in `ported/python3-distlib/<version>/`, results per version in `tests/results/`. Newer upstream releases: `scripts/check-updates python3-distlib`; port one with `scripts/port-update python3-distlib`.
+This recipe builds **0.4.5**. Kept from earlier: `0.4.4` ([recipe and patches](versions/0.4.4/)). Every version stays available: packages in `dists/8.0/<arch>/` (`apk add python3-distlib=<version>`), sources in `ported/python3-distlib/<version>/`, results per version in `tests/results/`. Newer upstream releases: `scripts/check-updates python3-distlib`; port one with `scripts/port-update python3-distlib`.
 
 <details><summary>recipe.sh</summary>
 
@@ -383,9 +389,9 @@ This recipe builds **0.4.4**. Every version stays available: packages in `dists/
 # distlib: distribution utilities.
 # Pure Python: the published wheel is platform independent, so it is
 # installed as released (see scripts/lib/pywheel.sh).
-VERSION=0.4.4
-TARBALL=https://files.pythonhosted.org/packages/c1/2b/238f02a4927fa2e27aa995371d240a468b52e42eae44a678434aff736b38/distlib-0.4.4-py2.py3-none-any.whl
-SHA256=cf09d55b1e85a89576b036aeb71550bfd68320f3f21761ca329eadadad918638
+VERSION=0.4.5
+TARBALL=https://files.pythonhosted.org/packages/1d/d5/c1a09b870fda9602ec8fd697dbf9db64c326221326739df18e40dc3c8e25/distlib-0.4.5-py2.py3-none-any.whl
+SHA256=5ecb9de421959c555a9c322614685c4584c5875030047663ae54042ffca80a61
 DEPS="python3"
 # Python modules are imported, not linked: what they need is named here.
 RUNTIME_DEPS="python3"

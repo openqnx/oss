@@ -4,11 +4,11 @@
 # right-click applications menu and the middle-click window list. On Wayland
 # the desktop is a wlr-layer-shell surface in the background layer, so it needs
 # a compositor with that protocol (labwc). xfdesktop-settings is its dialog.
-VERSION=4.20.2
+VERSION=4.20.3
 # Release tarball, as for every Xfce package here: it carries the generated
 # sources a git checkout makes with xfce4-dev-tools.
-TARBALL=https://archive.xfce.org/src/xfce/xfdesktop/4.20/xfdesktop-4.20.2.tar.bz2
-SHA256=1d9bd76015fb6e9aca05e73cd998c7c66ed4fc8c10b626e08fc2eb7c39df3f7b
+TARBALL=https://archive.xfce.org/src/xfce/xfdesktop/4.20/xfdesktop-4.20.3.tar.bz2
+SHA256=165a986bb2f6efa25a3829f01ab6e9e92fe1b82dad141844adc18eb05f8d5c38
 # garcon: the applications menu; thunar (libthunarx): the file manager's
 # extensions in the icons' context menu; libnotify: mount/unmount messages;
 # libyaml: the saved icon positions (~/.config/xfce4/desktop/icons.screen0.yaml).

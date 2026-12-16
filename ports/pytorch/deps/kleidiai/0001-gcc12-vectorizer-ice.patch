@@ -1,0 +1,26 @@
+Work around an internal compiler error of GCC 12 in one file.
+
+kai_lhs_quant_pack_qai8dxp_bf16_neon.c: "internal compiler error: in
+vect_transform_reduction, at tree-vect-loop.cc:7457" with the GCC 12.2 of
+QNX SDP 8.0 (aarch64). The loop vectorizer is switched off for this file,
+for GCC 12 only.
+
+Upstream-Status: Inappropriate [compiler defect workaround]
+
+--- a/kai/ukernels/matmul/pack/kai_lhs_quant_pack_qai8dxp_bf16_neon.c
++++ b/kai/ukernels/matmul/pack/kai_lhs_quant_pack_qai8dxp_bf16_neon.c
+@@ -18,6 +18,14 @@
+ 
+ #include "kai/kai_common.h"
+ 
++// GCC 12 stops with an internal compiler error in the loop vectorizer
++// (vect_transform_reduction, tree-vect-loop.cc) on the scalar loops of this
++// file at -O2/-O3. The NEON code here is written with intrinsics and does not
++// depend on the vectorizer.
++#if defined(__GNUC__) && !defined(__clang__) && (__GNUC__ == 12)
++#pragma GCC optimize("no-tree-vectorize")
++#endif
++
+ static const size_t kai_num_bytes_per_multiplier = sizeof(float);
+ static const size_t kai_num_bytes_per_offset = sizeof(int32_t);
+ 

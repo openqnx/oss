@@ -1,4 +1,4 @@
-# piper 1.8.0
+# piper 1.9.0
 
 > Piper neural text to speech: libpiper (C API) and the piper_exe program, on ONNX Runtime and espeak-ng
 
@@ -6,7 +6,7 @@
 
 | | |
 |---|---|
-| Upstream | https://github.com/OHF-Voice/piper1-gpl.git (tag `v1.8.0`) |
+| Upstream | https://github.com/OHF-Voice/piper1-gpl.git (tag `v1.9.0`) |
 | Build system | CMake |
 | QNX patches | 4 |
 | Build dependencies | [`espeak-ng`](../espeak-ng/) [`onnxruntime`](../onnxruntime/) |
@@ -81,7 +81,7 @@ source ./env.sh aarch64le              # or x86_64; once per shell
 ### 2. Get the upstream source
 
 ```bash
-git clone --depth 1 -b v1.8.0 --recurse-submodules --shallow-submodules \
+git clone --depth 1 -b v1.9.0 --recurse-submodules --shallow-submodules \
     https://github.com/OHF-Voice/piper1-gpl.git src/piper
 ```
 
@@ -93,7 +93,7 @@ The project lives in the `libpiper/` subdirectory of the repository.
 
 ```bash
 patch -p1 -d src/piper < ports/piper/patches/0001-system-espeak-ng.patch
-patch -p1 -d src/piper < ports/piper/patches/0002-onnxruntime-1.20-output-names.patch
+patch -p1 -d src/piper < ports/piper/patches/0002-optional-japanese-frontend.patch
 patch -p1 -d src/piper < ports/piper/patches/0003-qnx-major-minor-macros.patch
 patch -p1 -d src/piper < ports/piper/patches/0004-config-missing-returns-null.patch
 ```
@@ -113,17 +113,30 @@ patch -p1 -d src/piper < ports/piper/patches/0004-config-missing-returns-null.pa
 > espeak-ng there is nothing next to the executable: unless --espeak_data
 > is given, no path is passed and espeak-ng uses its own data directory.
 > Off by default, upstream's behaviour is unchanged.
+>
+> As of 1.9.0 upstream finds the executable through /proc/self/exefile on
+> QNX, but espeak-ng-data next to it is still the private copy this option
+> leaves out, so the program keeps passing no path. The OpenJTalk frontend
+> (new in 1.9.0) is linked the same way in both branches.
 
 Touches: `libpiper/CMakeLists.txt`, `libpiper/src/main/main.cpp` · Upstream status: QNX-specific
 
-**[`0002-onnxruntime-1.20-output-names.patch`](patches/0002-onnxruntime-1.20-output-names.patch)** — Read the model's output names with the API onnxruntime 1.20 has.
+**[`0002-optional-japanese-frontend.patch`](patches/0002-optional-japanese-frontend.patch)** — Option to build libpiper without the Japanese (OpenJTalk) frontend.
 
-> Ort::Session::GetOutputNames() was added to the C++ API in onnxruntime
-> 1.22, the release upstream downloads. The onnxruntime component here is
-> 1.20.1, where the call does not compile. GetOutputCount() and
-> GetOutputNameAllocated() return the same names and exist in both.
+> 1.9.0 phonemizes Japanese voices with OpenJTalk: CMake fetches
+> tsukumijima/open_jtalk with git during the build (ExternalProject) and
+> compiles it with the build machine's compiler -- no toolchain file is
+> passed on -- into a static library that libpiper links. In a cross build
+> for QNX that library is for Linux and the link fails; the fetched source
+> would also not be part of the component's published source.
+> PIPER_WITH_JAPANESE=OFF leaves open_jtalk out and compiles
+> src/japanese_phonemizer_none.cpp instead: its load() always fails, so
+> piper_create() refuses a Japanese voice exactly as it does when the
+> dictionary is missing (which a QNX target does not have either: ~107 MB,
+> downloaded on demand by the Python package). Every other voice is
+> unaffected. On by default, upstream's behaviour is unchanged.
 
-Touches: `libpiper/src/piper.cpp` · Upstream status: QNX-specific
+Touches: `libpiper/CMakeLists.txt`, `libpiper/src/japanese_phonemizer_none.cpp` · Upstream status: QNX-specific
 
 **[`0003-qnx-major-minor-macros.patch`](patches/0003-qnx-major-minor-macros.patch)** — Keep QNX's major()/minor() macros away from uni-algo's version class.
 
@@ -160,7 +173,7 @@ do_install() {
 
 Why the configuration looks like this (from [`recipe.sh`](recipe.sh)):
 
-- piper: Piper, a fast local neural text to speech system (VITS voices run with ONNX Runtime, text turned into phonemes by espeak-ng). This is the maintained upstream, OHF-Voice/piper1-gpl (GPL-3.0-or-later): rhasspy/piper and rhasspy/piper-phonemize, the earlier C++ program and its phonemizer library, are archived, and their successor is no longer split in two -- libpiper does the phonemizing itself, with espeak-ng's own API. Built from its libpiper/ directory: libpiper.so with the C API of piper.h (piper_create(), piper_synthesize_start()/_next(): text in, float samples out) and piper_exe, the command line program (text on stdin, WAV files or raw samples out). The Python package (training, HTTP server) is not built. A voice is two files, <voice>.onnx and <voice>.onnx.json; none is part of this component (ports/piper-voice-en-us-joe is one). What is different here, and why: - espeak-ng is the espeak-ng component, not a private static copy that the build downloads and compiles (patches/0001, PIPER_USE_SYSTEM_ESPEAK_NG): one library and one share/espeak-ng-data on the target. piper_exe then needs no --espeak_data; upstream finds the data through /proc/self/exe, which QNX does not have. libpiper needs espeak_TextToPhonemesWithTerminator(), newer than espeak-ng 1.52.0: ports/espeak-ng backports it. - ONNX Runtime is the onnxruntime component (1.20.1) through its CMake package, not the 1.22 binary release upstream downloads -- there is none for QNX. One call that 1.20 does not have is replaced (patches/0002). - patches/0003: QNX's major()/minor() macros against a bundled header.
+- piper: Piper, a fast local neural text to speech system (VITS voices run with ONNX Runtime, text turned into phonemes by espeak-ng). This is the maintained upstream, OHF-Voice/piper1-gpl (GPL-3.0-or-later): rhasspy/piper and rhasspy/piper-phonemize, the earlier C++ program and its phonemizer library, are archived, and their successor is no longer split in two -- libpiper does the phonemizing itself, with espeak-ng's own API. Built from its libpiper/ directory: libpiper.so with the C API of piper.h (piper_create(), piper_synthesize_start()/_next(): text in, float samples out) and piper_exe, the command line program (text on stdin, WAV files or raw samples out). The Python package (training, HTTP server) is not built. A voice is two files, <voice>.onnx and <voice>.onnx.json; none is part of this component (ports/piper-voice-en-us-joe is one). What is different here, and why: - espeak-ng is the espeak-ng component, not a private static copy that the build downloads and compiles (patches/0001, PIPER_USE_SYSTEM_ESPEAK_NG): one library and one share/espeak-ng-data on the target. piper_exe then needs no --espeak_data; upstream finds the data through /proc/self/exe, which QNX does not have. libpiper needs espeak_TextToPhonemesWithTerminator(), newer than espeak-ng 1.52.0: ports/espeak-ng backports it. - ONNX Runtime is the onnxruntime component through its CMake package, not the 1.22 binary release upstream downloads -- there is none for QNX. (1.9.0 reads the output names with calls 1.20 has, so the replacement patch of earlier versions is gone.) - No Japanese voices (patches/0002, PIPER_WITH_JAPANESE=OFF): 1.9.0 fetches OpenJTalk with git during the build and compiles it for the build machine. A Japanese voice is refused at piper_create(), as without its dictionary. - patches/0003: QNX's major()/minor() macros against a bundled header.
 - onnxruntime_DIR: find_package(onnxruntime) must find the staged package; if it did not, the build would download a Linux binary.
 - -j4: other builds share the machine.
 
@@ -233,7 +246,7 @@ PASS piper
 2. **Staging audits** (`scripts/check-all`) over what it installs: every undefined symbol resolvable, no library taken from the SDP where this tree builds one, development links present, no duplicate files, no host binaries or build paths, no private copies of libc, every DT_NEEDED a plain soname.
 3. **On the target**: [`test_piper`](../../tests/src/) -- a program linked against piper the way an application would be -- run on QNX 8.0, each check printing `ok`/`FAIL`:
 
-   - piper_version() is 1.8.0
+   - piper_version() is 1.9.0
    - voice en_US-joe-medium installed (piper-voice-en-us-joe)
    - piper_exe installed
    - a missing model is refused
@@ -256,7 +269,7 @@ PASS piper
    - RIFF / WAVE / fmt / data chunks
    - IEEE float, mono, 32 bit
    - 22050 Hz, 88200 bytes per second, 4 bytes per frame
-   - stream header: length fields \"unknown\"
+   - length fields: the data's real length (and + 36 in RIFF)
    - the data is whole frames
    - ... and 2 more
 
@@ -270,18 +283,22 @@ Results recorded in [`tests/results/`](../../tests/results/) (`scripts/record-re
 | aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | piper-voice-en-us-joe 1.0.0-r0 | ✅ PASS | 2026-11-25 | [log](../../tests/logs/8.0.6/aarch64le/piper-voice-en-us-joe-1.0.0-r0.log) |
 | aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | piper 1.8.0-r1 | ✅ PASS | 2026-11-27 | [log](../../tests/logs/8.0.6/aarch64le/piper-1.8.0-r1.log) |
 | aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | piper-voice-en-us-joe 1.0.0-r1 | ✅ PASS | 2026-11-27 | [log](../../tests/logs/8.0.6/aarch64le/piper-voice-en-us-joe-1.0.0-r1.log) |
+| aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | piper 1.8.0-r2 | ✅ PASS | 2026-12-11 | [log](../../tests/logs/8.0.6/aarch64le/piper-1.8.0-r2.log) |
+| aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | piper 1.9.0-r0 | ✅ PASS | 2026-12-12 | [log](../../tests/logs/8.0.6/aarch64le/piper-1.9.0-r0.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image | apk:local-dists | piper 1.8.0-r1 | ✅ PASS | 2026-11-13 | [log](../../tests/logs/x86_64/piper-1.8.0-r1.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image | apk:local-dists | piper-voice-en-us-joe 1.0.0-r0 | ✅ PASS | 2026-11-13 | [log](../../tests/logs/x86_64/piper-voice-en-us-joe-1.0.0-r0.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | piper 1.8.0-r0 | ✅ PASS | 2026-11-24 | [log](../../tests/logs/8.0.6/x86_64/piper-1.8.0-r0.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | piper-voice-en-us-joe 1.0.0-r0 | ✅ PASS | 2026-11-24 | [log](../../tests/logs/8.0.6/x86_64/piper-voice-en-us-joe-1.0.0-r0.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | piper 1.8.0-r1 | ✅ PASS | 2026-11-27 | [log](../../tests/logs/8.0.6/x86_64/piper-1.8.0-r1.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | piper-voice-en-us-joe 1.0.0-r1 | ✅ PASS | 2026-11-27 | [log](../../tests/logs/8.0.6/x86_64/piper-voice-en-us-joe-1.0.0-r1.log) |
+| x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | piper 1.8.0-r2 | ✅ PASS | 2026-12-11 | [log](../../tests/logs/8.0.6/x86_64/piper-1.8.0-r2.log) |
+| x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | piper 1.9.0-r0 | ✅ PASS | 2026-12-12 | [log](../../tests/logs/8.0.6/x86_64/piper-1.9.0-r0.log) |
 
 The targets are stock QNX SDP 8.0 QEMU images; [docs/qemu-test-vms.md](../../docs/qemu-test-vms.md) shows how to build the same ones and run the same commands yourself.
 
 ## Versions
 
-This recipe builds **1.8.0**. Every version stays available: packages in `dists/8.0/<arch>/` (`apk add piper=<version>`), sources in `ported/piper/<version>/`, results per version in `tests/results/`. Newer upstream releases: `scripts/check-updates piper`; port one with `scripts/port-update piper`.
+This recipe builds **1.9.0**. Kept from earlier: `1.8.0` ([recipe and patches](versions/1.8.0/)). Every version stays available: packages in `dists/8.0/<arch>/` (`apk add piper=<version>`), sources in `ported/piper/<version>/`, results per version in `tests/results/`. Newer upstream releases: `scripts/check-updates piper`; port one with `scripts/port-update piper`.
 
 <details><summary>recipe.sh</summary>
 
@@ -308,17 +325,21 @@ This recipe builds **1.8.0**. Every version stays available: packages in `dists/
 #   which QNX does not have. libpiper needs
 #   espeak_TextToPhonemesWithTerminator(), newer than espeak-ng 1.52.0:
 #   ports/espeak-ng backports it.
-# - ONNX Runtime is the onnxruntime component (1.20.1) through its CMake
+# - ONNX Runtime is the onnxruntime component through its CMake
 #   package, not the 1.22 binary release upstream downloads -- there is none
-#   for QNX. One call that 1.20 does not have is replaced (patches/0002).
+#   for QNX. (1.9.0 reads the output names with calls 1.20 has, so the
+#   replacement patch of earlier versions is gone.)
+# - No Japanese voices (patches/0002, PIPER_WITH_JAPANESE=OFF): 1.9.0 fetches
+#   OpenJTalk with git during the build and compiles it for the build machine.
+#   A Japanese voice is refused at piper_create(), as without its dictionary.
 # - patches/0003: QNX's major()/minor() macros against a bundled header.
-VERSION=1.8.0; GIT=https://github.com/OHF-Voice/piper1-gpl.git; REF=v1.8.0
+VERSION=1.9.0; GIT=https://github.com/OHF-Voice/piper1-gpl.git; REF=v1.9.0
 SUBDIR=libpiper
 DEPS="espeak-ng onnxruntime"
 BUILDSYS=cmake
 # onnxruntime_DIR: find_package(onnxruntime) must find the staged package;
 # if it did not, the build would download a Linux binary.
-CMAKE_ARGS_EXTRA=( -DPIPER_USE_SYSTEM_ESPEAK_NG=ON -DPIPER_BUILD_TESTS=OFF
+CMAKE_ARGS_EXTRA=( -DPIPER_USE_SYSTEM_ESPEAK_NG=ON -DPIPER_WITH_JAPANESE=OFF -DPIPER_BUILD_TESTS=OFF
                    -Donnxruntime_DIR="$STAGE$PREFIX/lib/cmake/onnxruntime" )
 # -j4: other builds share the machine.
 do_build() { cmake --build "$B" -j4; }

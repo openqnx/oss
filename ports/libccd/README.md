@@ -82,17 +82,25 @@ None — the upstream source builds for QNX unmodified; everything QNX-specific 
 
 ### 4. Configure, build and install into the staging tree
 
+This component uses its own build steps (`do_install`), run with `S` = the source tree, `B` = the build directory:
+
 ```bash
-cmake -S src/libccd -B build/$QNX_ARCH/libccd -G Ninja \
-      -DCMAKE_TOOLCHAIN_FILE=$PWD/toolchain/qnx-$QNX_ARCH.cmake \
-      -DCMAKE_BUILD_TYPE=Release -DCMAKE_INSTALL_PREFIX=/usr/local \
-      -DCMAKE_POLICY_VERSION_MINIMUM=3.5 -DBUILD_TESTING=OFF \
-      -DBUILD_SHARED_LIBS=ON \
-      -DENABLE_DOUBLE_PRECISION=ON \
-      -DBUILD_DOCUMENTATION=OFF
-cmake --build build/$QNX_ARCH/libccd -j$(nproc)
-DESTDIR=$STAGE cmake --install build/$QNX_ARCH/libccd
+S=src/libccd; B=build/$QNX_ARCH/libccd; mkdir -p $B
 ```
+
+```bash
+do_install() {
+  DESTDIR="$STAGE" cmake --install "$B"
+  local f
+  for f in "$STAGE$PREFIX"/lib/ccd/ccd-targets*.cmake; do
+    [ -f "$f" ] && sed -i -E 's#[^";]*/linkroot/[^/";]+/(usr/)?lib/libm\.so([";])#m\2#g' "$f"
+  done; return 0
+}
+```
+
+Why the configuration looks like this (from [`recipe.sh`](recipe.sh)):
+
+- libccd links the libm find_library() found, by its absolute path -- the build machine's link sysroot (<workspace>/stage/<arch>/linkroot/<arch>/lib/ libm.so) -- and its exported CMake target repeats that path. A consumer on another machine (fcl's tests: "ninja: error: '.../libm.so', needed by 'bin/test_fcl', missing") or on a target has no such file. Name the library instead ("m", i.e. -lm): the same libm, wherever the toolchain is.
 
 Or all of steps 2–4 at once: `./scripts/qnxbuild -a $QNX_ARCH libccd`.
 
@@ -178,7 +186,8 @@ Results recorded in [`tests/results/`](../../tests/results/) (`scripts/record-re
 | aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | fcl 0.7.0-r0 | ✅ PASS | 2026-11-24 | [log](../../tests/logs/8.0.6/aarch64le/fcl-0.7.0-r0.log) |
 | aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | libccd 2.1-r0 | ✅ PASS | 2026-11-24 | [log](../../tests/logs/8.0.6/aarch64le/libccd-2.1-r0.log) |
 | aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | fcl 0.7.0-r1 | ✅ PASS | 2026-11-27 | [log](../../tests/logs/8.0.6/aarch64le/fcl-0.7.0-r1.log) |
-| aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | libccd 2.1-r1 | ✅ PASS | 2026-11-27 | [log](../../tests/logs/8.0.6/aarch64le/libccd-2.1-r1.log) |
+| aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | fcl 0.7.0-r2 | ✅ PASS | 2026-12-15 | [log](../../tests/logs/8.0.6/aarch64le/fcl-0.7.0-r2.log) |
+| aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | libccd 2.1-r1 | ✅ PASS | 2026-12-15 | [log](../../tests/logs/8.0.6/aarch64le/libccd-2.1-r1.log) |
 | x86_64 | QEMU x86_64 (mkqnximage image + SDP runtime libraries) | bundle | – | ✅ PASS | 2026-10-30 | – |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image | apk:local-dists | libccd 2.1-r0 | ✅ PASS | 2026-10-31 | [log](../../tests/logs/x86_64/libccd-2.1-r0.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image | apk:local-dists | fcl 0.7.0-r0 | ✅ PASS | 2026-11-01 | [log](../../tests/logs/x86_64/fcl-0.7.0-r0.log) |
@@ -186,7 +195,8 @@ Results recorded in [`tests/results/`](../../tests/results/) (`scripts/record-re
 | x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | fcl 0.7.0-r0 | ✅ PASS | 2026-11-24 | [log](../../tests/logs/8.0.6/x86_64/fcl-0.7.0-r0.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | libccd 2.1-r0 | ✅ PASS | 2026-11-24 | [log](../../tests/logs/8.0.6/x86_64/libccd-2.1-r0.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | fcl 0.7.0-r1 | ✅ PASS | 2026-11-27 | [log](../../tests/logs/8.0.6/x86_64/fcl-0.7.0-r1.log) |
-| x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | libccd 2.1-r1 | ✅ PASS | 2026-11-27 | [log](../../tests/logs/8.0.6/x86_64/libccd-2.1-r1.log) |
+| x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | fcl 0.7.0-r2 | ✅ PASS | 2026-12-15 | [log](../../tests/logs/8.0.6/x86_64/fcl-0.7.0-r2.log) |
+| x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | libccd 2.1-r1 | ✅ PASS | 2026-12-15 | [log](../../tests/logs/8.0.6/x86_64/libccd-2.1-r1.log) |
 
 The targets are stock QNX SDP 8.0 QEMU images; [docs/qemu-test-vms.md](../../docs/qemu-test-vms.md) shows how to build the same ones and run the same commands yourself.
 
@@ -199,6 +209,19 @@ This recipe builds **2.1**. Every version stays available: packages in `dists/8.
 ```bash
 VERSION=2.1; GIT=https://github.com/danfis/libccd.git; REF=v2.1
 CMAKE_ARGS_EXTRA=( -DBUILD_SHARED_LIBS=ON -DENABLE_DOUBLE_PRECISION=ON -DBUILD_DOCUMENTATION=OFF )
+# libccd links the libm find_library() found, by its absolute path -- the
+# build machine's link sysroot (<workspace>/stage/<arch>/linkroot/<arch>/lib/
+# libm.so) -- and its exported CMake target repeats that path. A consumer on
+# another machine (fcl's tests: "ninja: error: '.../libm.so', needed by
+# 'bin/test_fcl', missing") or on a target has no such file. Name the
+# library instead ("m", i.e. -lm): the same libm, wherever the toolchain is.
+do_install() {
+  DESTDIR="$STAGE" cmake --install "$B"
+  local f
+  for f in "$STAGE$PREFIX"/lib/ccd/ccd-targets*.cmake; do
+    [ -f "$f" ] && sed -i -E 's#[^";]*/linkroot/[^/";]+/(usr/)?lib/libm\.so([";])#m\2#g' "$f"
+  done; return 0
+}
 ```
 </details>
 

@@ -1,0 +1,17 @@
+Give QNX's qcc (compiler ID QCC) the GCC compiler-flags branch.
+
+QNX's compiler driver qcc/q++ runs GCC (12.2 in SDP 8.0), but CMake identifies it as CMAKE_CXX_COMPILER_ID "QCC", so CMAKE_COMPILER_IS_GNUCXX is false and the top-level CMakeLists.txt falls through to message(SEND_ERROR "Compiler[QCC] not supported."), which stops the configure. The GCC branch is what this compiler needs: GCC's warning options (with the GCC >= 12.1 workarounds), -fPIC, and the -O3 -DNDEBUG release flags DART is built with on Linux. The only other GCC-only branch (dart/CMakeLists.txt, -march=native) belongs to DART_ENABLE_SIMD, which stays off in a cross build.
+
+Upstream-Status: QNX-specific
+
+--- a/CMakeLists.txt
++++ b/CMakeLists.txt
+@@ -406,7 +406,7 @@ if(MSVC)
+   if(DART_TREAT_WARNINGS_AS_ERRORS)
+     add_compile_options($<$<COMPILE_LANGUAGE:CXX>:/WX>)
+   endif()
+-elseif(CMAKE_COMPILER_IS_GNUCXX)
++elseif(CMAKE_COMPILER_IS_GNUCXX OR CMAKE_CXX_COMPILER_ID STREQUAL "QCC")
+   # There is a known bug in GCC 12.1 and above that leads to spurious
+   # -Wmaybe-uninitialized warnings from gcc/x86_64-linux-gnu/12/include/avxintrin.h and
+   # -Warray-bounds warnings from gcc/x86_64-linux-gnu/12/include/avx512fintrin.h.

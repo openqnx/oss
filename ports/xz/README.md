@@ -1,4 +1,4 @@
-# xz 5.8.4
+# xz 5.8.5
 
 > XZ Utils, LZMA compression library and tools
 
@@ -6,7 +6,7 @@
 
 | | |
 |---|---|
-| Upstream | https://github.com/tukaani-project/xz.git (tag `v5.8.4`) |
+| Upstream | https://github.com/tukaani-project/xz.git (tag `v5.8.5`) |
 | Build system | CMake |
 | QNX patches | 0 |
 | Build dependencies | [`gettext`](../gettext/) |
@@ -81,7 +81,7 @@ source ./env.sh aarch64le              # or x86_64; once per shell
 ### 2. Get the upstream source
 
 ```bash
-git clone --depth 1 -b v5.8.4 --recurse-submodules --shallow-submodules \
+git clone --depth 1 -b v5.8.5 --recurse-submodules --shallow-submodules \
     https://github.com/tukaani-project/xz.git src/xz
 ```
 
@@ -113,7 +113,7 @@ Or all of steps 2–4 at once: `./scripts/qnxbuild -a $QNX_ARCH xz`.
 ```
 /usr/local/lib/liblzma.so
 /usr/local/lib/liblzma.so.5
-/usr/local/lib/liblzma.so.5.8.4
+/usr/local/lib/liblzma.so.5.8.5
 /usr/local/bin/lzcat
 /usr/local/bin/lzcmp
 /usr/local/bin/lzdiff
@@ -202,23 +202,25 @@ Results recorded in [`tests/results/`](../../tests/results/) (`scripts/record-re
 | aarch64le | QEMU aarch64le, vanilla mkqnximage image | apk:local-dists | xz 5.6.3-r0 | ✅ PASS | 2026-11-01 | [log](../../tests/logs/aarch64le/xz-5.6.3-r0.log) |
 | aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | xz 5.6.3-r0 | ✅ PASS | 2026-11-21 | [log](../../tests/logs/8.0.6/aarch64le/xz-5.6.3-r0.log) |
 | aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | xz 5.8.4-r0 | ✅ PASS | 2026-11-25 | [log](../../tests/logs/8.0.6/aarch64le/xz-5.8.4-r0.log) |
-| aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | xz 5.8.4-r1 | ✅ PASS | 2026-11-28 | [log](../../tests/logs/8.0.6/aarch64le/xz-5.8.4-r1.log) |
+| aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | xz 5.8.4-r1 | ✅ PASS | 2026-12-11 | [log](../../tests/logs/8.0.6/aarch64le/xz-5.8.4-r1.log) |
+| aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | xz 5.8.5-r0 | ✅ PASS | 2026-12-12 | [log](../../tests/logs/8.0.6/aarch64le/xz-5.8.5-r0.log) |
 | x86_64 | QEMU x86_64 (mkqnximage image + SDP runtime libraries) | bundle | – | ✅ PASS | 2026-10-30 | – |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image | apk:local-dists | xz 5.6.3-r0 | ✅ PASS | 2026-11-01 | [log](../../tests/logs/x86_64/xz-5.6.3-r0.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | xz 5.6.3-r0 | ✅ PASS | 2026-11-21 | [log](../../tests/logs/8.0.6/x86_64/xz-5.6.3-r0.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | xz 5.8.4-r0 | ✅ PASS | 2026-11-24 | [log](../../tests/logs/8.0.6/x86_64/xz-5.8.4-r0.log) |
-| x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | xz 5.8.4-r1 | ✅ PASS | 2026-11-27 | [log](../../tests/logs/8.0.6/x86_64/xz-5.8.4-r1.log) |
+| x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | xz 5.8.4-r1 | ✅ PASS | 2026-12-11 | [log](../../tests/logs/8.0.6/x86_64/xz-5.8.4-r1.log) |
+| x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | xz 5.8.5-r0 | ✅ PASS | 2026-12-12 | [log](../../tests/logs/8.0.6/x86_64/xz-5.8.5-r0.log) |
 
 The targets are stock QNX SDP 8.0 QEMU images; [docs/qemu-test-vms.md](../../docs/qemu-test-vms.md) shows how to build the same ones and run the same commands yourself.
 
 ## Versions
 
-This recipe builds **5.8.4**. Kept from earlier: `5.6.3` ([recipe and patches](versions/5.6.3/)). Every version stays available: packages in `dists/8.0/<arch>/` (`apk add xz=<version>`), sources in `ported/xz/<version>/`, results per version in `tests/results/`. Newer upstream releases: `scripts/check-updates xz`; port one with `scripts/port-update xz`.
+This recipe builds **5.8.5**. Kept from earlier: `5.6.3` ([recipe and patches](versions/5.6.3/)), `5.8.4` ([recipe and patches](versions/5.8.4/)). Every version stays available: packages in `dists/8.0/<arch>/` (`apk add xz=<version>`), sources in `ported/xz/<version>/`, results per version in `tests/results/`. Newer upstream releases: `scripts/check-updates xz`; port one with `scripts/port-update xz`.
 
 <details><summary>recipe.sh</summary>
 
 ```bash
-VERSION=5.8.4; GIT=https://github.com/tukaani-project/xz.git; REF=v5.8.4
+VERSION=5.8.5; GIT=https://github.com/tukaani-project/xz.git; REF=v5.8.5
 DEPS="gettext"   # links -lintl; undeclared, it found the SDP's libintl
 CMAKE_ARGS_EXTRA=( -DBUILD_SHARED_LIBS=ON -DBUILD_TESTING=OFF
                    -DXZ_NLS=OFF -DCMAKE_POSITION_INDEPENDENT_CODE=ON )

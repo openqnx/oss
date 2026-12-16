@@ -1,0 +1,70 @@
+QNX aarch64: take the CPU features from the system page, not as granted.
+
+get_os_cpu_info() came from the macOS port and set AES, PMULL, SHA1 and SHA2
+for every CPU. A Cortex-A72 without the crypto extension (Raspberry Pi 4)
+then died with SIGILL in StubRoutines::sha256_implCompress as soon as Java
+computed a SHA-256 (bazel build, jar signature checks, TLS). The startup code
+records the features in the cpuinfo flags of the system page (ID registers
+cannot be read from EL0 on QNX); the CPU identity comes from the MIDR there.
+
+Upstream-Status: Pending
+
+--- a/src/hotspot/os_cpu/qnx_aarch64/vm_version_qnx_aarch64.cpp
++++ b/src/hotspot/os_cpu/qnx_aarch64/vm_version_qnx_aarch64.cpp
+@@ -28,7 +28,8 @@
+ #include "runtime/os.hpp"
+ #include "runtime/vm_version.hpp"
+ 
+-#include <sys/sysctl.h>
++#include <sys/syspage.h>
++#include <aarch64/syspage.h>
+ 
+ int VM_Version::get_current_sve_vector_length() {
+   ShouldNotCallThis();
+@@ -41,19 +42,22 @@
+ }
+ 
+ void VM_Version::get_os_cpu_info() {
+-  size_t sysctllen;
++  // The startup code records what the CPU implements in the system page:
++  // ID_AA64ISAR0_EL1 cannot be read from EL0 on QNX (SIGILL, no emulation).
++  // The features must not be assumed: a Cortex-A72 without the crypto
++  // extension (Raspberry Pi 4) died with SIGILL in the SHA-256 stub.
++  const struct cpuinfo_entry *ci = SYSPAGE_ENTRY(cpuinfo);
++  const uint64_t f = ci[0].flags;
++  const uint32_t midr = ci[0].cpu;
+ 
+   _features = CPU_FP | CPU_ASIMD;
+-
+-  // All Apple-darwin Arm processors have AES, PMULL, SHA1 and SHA2.
+-  // See https://github.com/apple-oss-distributions/xnu/blob/main/osfmk/arm/commpage/commpage.c#L412
+-  // Note that we ought to add assertions to check sysctlbyname parameters for
+-  // these four CPU features, e.g., "hw.optional.arm.FEAT_AES", but the
+-  // corresponding string names are not available before xnu-8019 version.
+-  // Hence, assertions are omitted considering backward compatibility.
+-  _features |= CPU_AES | CPU_PMULL | CPU_SHA1 | CPU_SHA2;
+-
+-  // TODO move this over to syspage entry
++  if (f & AARCH64_CPU_FLAG_AES)    _features |= CPU_AES;
++  if (f & AARCH64_CPU_FLAG_PMULL)  _features |= CPU_PMULL;
++  if (f & AARCH64_CPU_FLAG_SHA1)   _features |= CPU_SHA1;
++  if (f & AARCH64_CPU_FLAG_SHA256) _features |= CPU_SHA2;
++  if (f & AARCH64_CPU_FLAG_SHA512) _features |= CPU_SHA512;
++  if (f & AARCH64_CPU_FLAG_SHA3)   _features |= CPU_SHA3;
++  if (f & AARCH64_CPU_FLAG_LSE)    _features |= CPU_LSE;
+ 
+   uint64_t ctr_el0;
+   uint64_t dczid_el0;
+@@ -70,7 +74,11 @@
+     _zva_length = 4 << (dczid_el0 & 0xf);
+   }
+ 
+-  _cpu = CPU_ARM;
++  // MIDR_EL1, as Linux reads it from /proc/cpuinfo
++  _cpu = (midr >> 24) & 0xff;
++  _variant = (midr >> 20) & 0xf;
++  _model = (midr >> 4) & 0xfff;
++  _revision = midr & 0xf;
+ }
+ 
+ void VM_Version::get_compatible_board(char *buf, int buflen) {

@@ -93,25 +93,22 @@ do_build() { cp -a "$S/." "$B/" && make -C "$B" CC="qcc -V$QCC_TARGET" CFLAGS="-
 ```
 
 ```bash
-do_install() { make -C "$B" PREFIX="$PREFIX" DESTDIR="$STAGE" install-lib; }
+do_install() {
+  make -C "$B" PREFIX="$PREFIX" DESTDIR="$STAGE" install-lib || return 1
+  rm -f "$STAGE$PREFIX"/lib/libjson.so*
+}
 ```
 
 Why the configuration looks like this (from [`recipe.sh`](recipe.sh)):
 
 - vincenthz/libjson: a small streaming JSON parser/printer in C. No releases; pinned to the last commit.
+- Static library only. Upstream's shared library is named libjson.so.1, and so is QNX's own JSON library (/proc/boot or /lib, <sys/json.h>): a different library with a different API. The loader takes LD_LIBRARY_PATH before anything else, so with /usr/local/lib on it every QNX program that needs QNX's libjson.so.1 would get this one and fail on json_decoder_*/ json_encoder_*. dlt-daemon, the user of this port, links the archive.
 
 Or all of steps 2–4 at once: `./scripts/qnxbuild -a $QNX_ARCH libjson`.
 
 ### 5. What it installs
 
-7 files under `/usr/local`: 4 shared-library entries, 1 headers.
-
-```
-/usr/local/lib/libjson.so
-/usr/local/lib/libjson.so.1
-/usr/local/lib/libjson.so.1.0
-/usr/local/lib/libjson.so.1.0.0
-```
+3 files under `/usr/local`, 1 headers.
 
 The complete list is `stage/<arch>/.manifest/libjson` after a build.
 
@@ -191,11 +188,11 @@ Results recorded in [`tests/results/`](../../tests/results/) (`scripts/record-re
 | aarch64le | QEMU aarch64le, vanilla mkqnximage image | apk:local-dists | libjson 0.8_git20260512-r0 | ✅ PASS | 2026-10-31 | [log](../../tests/logs/aarch64le/libjson-0.8_git20260512-r0.log) |
 | aarch64le | QEMU aarch64le, vanilla mkqnximage image | apk:local-dists | libjson 0.8_git20260512-r0 | ✅ PASS | 2026-11-01 | [log](../../tests/logs/aarch64le/libjson-0.8_git20260512-r0.log) |
 | aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | libjson 0.8_git20260512-r0 | ✅ PASS | 2026-11-24 | [log](../../tests/logs/8.0.6/aarch64le/libjson-0.8_git20260512-r0.log) |
-| aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | libjson 0.8_git20260512-r1 | ✅ PASS | 2026-11-27 | [log](../../tests/logs/8.0.6/aarch64le/libjson-0.8_git20260512-r1.log) |
+| aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | libjson 0.8_git20260512-r1 | ✅ PASS | 2026-12-11 | [log](../../tests/logs/8.0.6/aarch64le/libjson-0.8_git20260512-r1.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image | apk:local-dists | libjson 0.8_git20260512-r0 | ✅ PASS | 2026-10-31 | [log](../../tests/logs/x86_64/libjson-0.8_git20260512-r0.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image | apk:local-dists | libjson 0.8_git20260512-r0 | ✅ PASS | 2026-11-01 | [log](../../tests/logs/x86_64/libjson-0.8_git20260512-r0.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | libjson 0.8_git20260512-r0 | ✅ PASS | 2026-11-24 | [log](../../tests/logs/8.0.6/x86_64/libjson-0.8_git20260512-r0.log) |
-| x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | libjson 0.8_git20260512-r1 | ✅ PASS | 2026-11-27 | [log](../../tests/logs/8.0.6/x86_64/libjson-0.8_git20260512-r1.log) |
+| x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | libjson 0.8_git20260512-r1 | ✅ PASS | 2026-12-10 | [log](../../tests/logs/8.0.6/x86_64/libjson-0.8_git20260512-r1.log) |
 
 The targets are stock QNX SDP 8.0 QEMU images; [docs/qemu-test-vms.md](../../docs/qemu-test-vms.md) shows how to build the same ones and run the same commands yourself.
 
@@ -211,7 +208,16 @@ This recipe builds **0.8-git-20260512**. Every version stays available: packages
 VERSION=0.8-git-20260512; GIT=https://github.com/vincenthz/libjson.git; COMMIT=da08310c7a7b7919205425dfa9469d89accb7aee
 BUILDSYS=custom
 do_build() { cp -a "$S/." "$B/" && make -C "$B" CC="qcc -V$QCC_TARGET" CFLAGS="-O2 -fPIC -D_QNX_SOURCE" PREFIX="$PREFIX"; }
-do_install() { make -C "$B" PREFIX="$PREFIX" DESTDIR="$STAGE" install-lib; }
+# Static library only. Upstream's shared library is named libjson.so.1, and so
+# is QNX's own JSON library (/proc/boot or /lib, <sys/json.h>): a different
+# library with a different API. The loader takes LD_LIBRARY_PATH before
+# anything else, so with /usr/local/lib on it every QNX program that needs
+# QNX's libjson.so.1 would get this one and fail on json_decoder_*/
+# json_encoder_*. dlt-daemon, the user of this port, links the archive.
+do_install() {
+  make -C "$B" PREFIX="$PREFIX" DESTDIR="$STAGE" install-lib || return 1
+  rm -f "$STAGE$PREFIX"/lib/libjson.so*
+}
 ```
 </details>
 

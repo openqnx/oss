@@ -1,0 +1,43 @@
+Do not read dirent.d_type on QNX: stat the entry, as on Solaris and Haiku.
+
+VSIDIRUnixStdio::NextDirEntry() (the directory walker behind VSIOpenDir,
+VSIGetNextDirEntry and recursive VSIReadDirRecursive) takes the file type
+from struct dirent's d_type when the platform has it, and stats the file
+only when d_type is DT_UNKNOWN. QNX's struct dirent has no d_type member
+(the type comes from readdir's dirent_extra, D_FLAG_STAT, if asked for),
+so the file did not compile. Treat QNX like Solaris and Haiku, which have
+no d_type either: an entry is stat()ed when its mode, size and time are
+asked for, and its type is left unknown (bModeKnown false) when only
+names were, as there.
+
+Upstream-Status: Pending
+---
+--- a/port/cpl_vsil_unix_stdio_64.cpp
++++ b/port/cpl_vsil_unix_stdio_64.cpp
+@@ -1457,7 +1457,7 @@
+                 osCurFile += '/';
+             osCurFile += entry.pszName;
+ 
+-#if !defined(__sun) && !defined(__HAIKU__)
++#if !defined(__sun) && !defined(__HAIKU__) && !defined(__QNX__)
+             if (psEntry->d_type == DT_REG)
+                 entry.nMode = S_IFREG;
+             else if (psEntry->d_type == DT_DIR)
+@@ -1486,7 +1486,7 @@
+                 if (STARTS_WITH(m_osFilterPrefix.c_str(), osName.c_str()) &&
+                     m_osFilterPrefix[osName.size()] == '/')
+                 {
+-#if !defined(__sun) && !defined(__HAIKU__)
++#if !defined(__sun) && !defined(__HAIKU__) && !defined(__QNX__)
+                     if (psEntry->d_type == DT_UNKNOWN)
+ #endif
+                     {
+@@ -1506,7 +1506,7 @@
+             }
+ 
+             if (!m_bNameAndTypeOnly
+-#if !defined(__sun) && !defined(__HAIKU__)
++#if !defined(__sun) && !defined(__HAIKU__) && !defined(__QNX__)
+                 || psEntry->d_type == DT_UNKNOWN
+ #endif
+             )

@@ -3,7 +3,7 @@
 # coroutines, string formatting and conversion (to/from), dynamic/JSON,
 # synchronization primitives, IOBuf, async I/O on libevent, and more.
 # folly tags a release every week; this is one of them.
-VERSION=2026.11.23.00; GIT=https://github.com/facebook/folly.git; REF=v2026.11.23.00
+VERSION=2026.12.07.00; GIT=https://github.com/facebook/folly.git; REF=v2026.12.07.00
 DEPS="boost fast-float fmt gflags glog libevent openssl zlib zstd lz4 xz bzip2 libsodium"
 # Not snappy: the snappy component is built without RTTI (as upstream builds
 # it) and folly subclasses snappy::Source, whose typeinfo then does not exist
@@ -27,6 +27,13 @@ DEPS="boost fast-float fmt gflags glog libevent openssl zlib zstd lz4 xz bzip2 l
 # The release tag is the version: folly makes no ABI promise between weekly
 # releases, so each one gets a soname of its own.
 # (No double-conversion: this folly converts floating point with fast_float.)
+# libatomic: atomic_shared_ptr keeps a 16-byte std::atomic, and GCC 12 calls
+# GNU libatomic for those (__atomic_load_16, ...) on both architectures; the
+# configure check FOLLY_CPP_ATOMIC_BUILTIN tests exactly that. The SDP has
+# libatomic as a static archive in the compiler's own library directory
+# only, and the staging tree's empty libatomic.a stub comes first for
+# "-latomic", so the archive is passed by path (patches/0007 keeps the path
+# out of the installed CMake and pkg-config files; they say "atomic").
 CMAKE_ARGS_EXTRA=( -DPACKAGE_VERSION=$VERSION -DBUILD_SHARED_LIBS=ON -DBUILD_TESTS=OFF -DBUILD_BENCHMARKS=OFF -DPYTHON_EXTENSIONS=OFF
                    -DCMAKE_POSITION_INDEPENDENT_CODE=ON
                    -DCMAKE_DISABLE_FIND_PACKAGE_LibDwarf=ON -DCMAKE_DISABLE_FIND_PACKAGE_Libiberty=ON
@@ -36,3 +43,6 @@ CMAKE_ARGS_EXTRA=( -DPACKAGE_VERSION=$VERSION -DBUILD_SHARED_LIBS=ON -DBUILD_TES
                    -DFOLLY_HAVE_UNALIGNED_ACCESS_EXITCODE=0 -DFOLLY_HAVE_WEAK_SYMBOLS_EXITCODE=0
                    -DFOLLY_HAVE_LINUX_VDSO_EXITCODE=1 -DFOLLY_HAVE_WCHAR_SUPPORT_EXITCODE=0
                    -DHAVE_VSNPRINTF_ERRORS_EXITCODE=1 )
+_atomic=$(ls "$QNX_TARGET/$QNX_ARCH"/lib/gcc/*/libatomic.a 2>/dev/null | tail -n 1)
+if [ -n "$_atomic" ]; then CMAKE_ARGS_EXTRA+=( -DATOMIC_LIBRARY="$_atomic" ); fi
+unset _atomic

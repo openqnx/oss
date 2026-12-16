@@ -1,0 +1,21 @@
+QNX: PATH_MAX from <limits.h>.
+
+QNX has no <sys/syslimits.h>, the header download.cpp takes PATH_MAX from
+on systems other than Linux, Windows and AIX; QNX's PATH_MAX is in
+<limits.h>. (arg.cpp no longer needs PATH_MAX, and fs_get_cache_directory()
+now takes the XDG/HOME rule on every system other than Windows and macOS,
+so the cache-directory half of the earlier patch is upstream's own code.)
+
+Upstream-Status: QNX-specific
+
+--- a/common/download.cpp
++++ b/common/download.cpp
+@@ -31,6 +31,8 @@
+ #   endif
+ #elif defined(_AIX)
+ #include <sys/limits.h>
++#elif defined(__QNX__)
++#include <limits.h>
+ #else
+ #include <sys/syslimits.h>
+ #endif

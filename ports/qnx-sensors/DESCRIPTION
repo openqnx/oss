@@ -1,0 +1,1 @@
+Temperature sensors for QNX: a resource manager (/dev/sensors) and a `sensors`-like command (Intel Haswell CPU, ITE Super I/O, NVIDIA Pascal GPU, Raspberry Pi 5 SoC)

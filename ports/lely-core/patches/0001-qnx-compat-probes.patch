@@ -1,0 +1,136 @@
+lely-core: take QNX's own time, strings and unistd declarations.
+
+lely's C11/POSIX compatibility headers (include/lely/compat, called
+include/lely/libc in 2.x) decide what the system has from
+_POSIX_C_SOURCE. QNX defines struct timespec/itimerspec, the CLOCK_* ids,
+strcasecmp and getopt in its headers but gates its POSIX surface on
+__EXT_POSIX* and does not set _POSIX_C_SOURCE, so lely's probes miss them:
+its fallback definitions collide with the system ones (timespec, the clock
+ids, getopt's globals at link time) or replace libc's names with macros
+(strcasecmp). And QNX's libc++ system_clock counts microseconds, so the
+nanosecond duration from from_timespec() needs an explicit cast to make a
+system_clock time point.
+
+The ffs() part of the 2.3.5 patch is gone: 3.2.0 no longer wraps ffs().
+
+Upstream-Status: QNX-specific
+
+--- a/include/lely/compat/time.h
++++ b/include/lely/compat/time.h
+@@ -29,20 +29,28 @@
+ #endif
+ 
+ #ifndef LELY_HAVE_ITIMERSPEC
++/* QNX declares struct itimerspec in <time.h>, but gates its POSIX surface on
++ * __EXT_POSIX* rather than _POSIX_C_SOURCE, so none of the probes below fire
++ * and the fallback definition collides with the system one. */
+ #if !LELY_NO_HOSTED \
+ 		&& (defined(_POSIX_C_SOURCE) || defined(_POSIX_TIMERS) \
+-				|| defined(_TIMESPEC_DEFINED))
++				|| defined(_TIMESPEC_DEFINED) \
++				|| defined(__QNXNTO__))
+ #define LELY_HAVE_ITIMERSPEC 1
+ #endif
+ #endif
+ 
+ #ifndef LELY_HAVE_TIMESPEC
++/* __STDC_VERSION__ is not defined when compiling C++, and QNX does not set
++ * _POSIX_C_SOURCE, so none of these fire for QNX C++ translation units even
++ * though <time.h> defines struct timespec. */
+ #if !LELY_NO_HOSTED \
+ 		&& (__STDC_VERSION__ >= 201112L || _MSC_VER >= 1900 \
+ 				|| _POSIX_C_SOURCE >= 199309L \
+ 				|| defined(__CYGWIN__) \
+ 				|| defined(_TIMESPEC_DEFINED) \
+-				|| defined(__timespec_defined))
++				|| defined(__timespec_defined) \
++				|| defined(__QNXNTO__))
+ #define LELY_HAVE_TIMESPEC 1
+ #endif
+ #endif
+@@ -60,6 +68,8 @@
+ 		&& !defined(__MINGW32__)
+ 
+ #ifndef CLOCK_REALTIME
++/* Only CLOCK_REALTIME was guarded upstream. QNX defines the whole set in
++ * <time.h>, so each fallback needs its own #ifndef. */
+ /// The identifier of the system-wide clock measuring real time.
+ #define CLOCK_REALTIME 0
+ #endif
+@@ -69,19 +79,25 @@
+  * clock measuring real time, whose value cannot be set via `clock_settime()`
+  * and which cannot have negative clock jumps.
+  */
++#ifndef CLOCK_MONOTONIC
+ #define CLOCK_MONOTONIC 1
++#endif
+ 
+ /**
+  * The identifier of the CPU-time clock associated with the process making a
+  * `clock_*()` function call (not supported on Windows).
+  */
++#ifndef CLOCK_PROCESS_CPUTIME_ID
+ #define CLOCK_PROCESS_CPUTIME_ID 2
++#endif
+ 
+ /**
+  * The identifier of the CPU-time clock associated with the thread making a
+  * `clock_*()` function call (not supported on Windows).
+  */
++#ifndef CLOCK_THREAD_CPUTIME_ID
+ #define CLOCK_THREAD_CPUTIME_ID 3
++#endif
+ 
+ #ifndef TIMER_ABSTIME
+ /// Flag indicating time is absolute.
+--- a/include/lely/compat/strings.h
++++ b/include/lely/compat/strings.h
+@@ -25,7 +25,12 @@
+ #include <lely/compat/features.h>
+ 
+ #ifndef LELY_HAVE_STRINGS_H
+-#if !LELY_NO_HOSTED && (_POSIX_C_SOURCE >= 200112L || defined(__NEWLIB__))
++/* QNX has <strings.h> with strcasecmp/strncasecmp, but does not set
++ * _POSIX_C_SOURCE: without this the libc names are #defined to lely's own
++ * replacements in every file that includes this header. */
++#if !LELY_NO_HOSTED \
++		&& (_POSIX_C_SOURCE >= 200112L || defined(__NEWLIB__) \
++				|| defined(__QNXNTO__))
+ #define LELY_HAVE_STRINGS_H 1
+ #endif
+ #endif
+--- a/include/lely/compat/unistd.h
++++ b/include/lely/compat/unistd.h
+@@ -25,9 +25,13 @@
+ #include <lely/compat/features.h>
+ 
+ #ifndef LELY_HAVE_UNISTD_H
++/* QNX has a full <unistd.h> -- including getopt and its optarg/optind globals --
++ * but gates its POSIX surface on __EXT_POSIX* rather than _POSIX_C_SOURCE. Left
++ * undetected, lely compiles its own getopt replacement and it collides with the
++ * one in libc at link time. */
+ #if !LELY_NO_HOSTED \
+ 		&& (defined(_POSIX_C_SOURCE) || defined(__MINGW32__) \
+-				|| defined(__NEWLIB__))
++				|| defined(__NEWLIB__) || defined(__QNXNTO__))
+ #define LELY_HAVE_UNISTD_H 1
+ #endif
+ #endif
+--- a/lib/coapp/node.cpp
++++ b/lib/coapp/node.cpp
+@@ -746,7 +746,14 @@
+ void
+ Node::Impl_::OnTimeInd(co_time_t*, const timespec* tp) noexcept {
+   assert(tp);
+-  ::std::chrono::system_clock::time_point abs_time(util::from_timespec(*tp));
++  // from_timespec() yields nanoseconds. libstdc++ gives system_clock a
++  // nanosecond duration so that converts implicitly, but QNX ships libc++, where
++  // system_clock::duration is microseconds -- a narrowing conversion the
++  // time_point constructor will not perform implicitly. Cast it explicitly;
++  // this is a no-op wherever the two periods already match.
++  ::std::chrono::system_clock::time_point abs_time(
++      ::std::chrono::duration_cast< ::std::chrono::system_clock::duration>(
++          util::from_timespec(*tp)));
+   self->OnTime(abs_time);
+ 
+   if (on_time) {

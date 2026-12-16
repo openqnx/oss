@@ -1,0 +1,57 @@
+QNX: canonical path of an opened file (external data files could not be loaded)
+
+Since 1.2x a model's external data file is opened first and then checked:
+RandomAccessFile::GetCanonicalPath() returns the path the descriptor really
+refers to, and the loader refuses a file that lies outside the model's
+directory. The POSIX implementation knows F_GETPATH, Linux's /proc/self/fd
+and FreeBSD's F_KINFO; on QNX it returned NOT_IMPLEMENTED, so every model
+with external data failed to load (and the unused parameter stopped the
+build, which treats warnings as errors).
+
+QNX answers the same question with iofdinfo(): the resource manager returns
+the path it opened, absolute, with symbolic links and ".." resolved (checked
+on a QNX 8.0 target with a file, a link to a file, a link to a directory and
+paths with ".."; the result equalled realpath() in every case). A manager
+that gives no path, a relative one or one longer than PATH_MAX is an error,
+so the check stays closed.
+
+Upstream-Status: Inappropriate [QNX-specific]
+---
+--- a/onnxruntime/core/platform/posix/env.cc	2026-12-10 21:37:36.447862050 +0900
++++ b/onnxruntime/core/platform/posix/env.cc	2026-12-10 21:37:52.222160403 +0900
+@@ -37,6 +37,9 @@
+ #include <sys/syscall.h>
+ #endif
+ #include <unistd.h>
++#if defined(__QNX__)
++#include <sys/iomgr.h>  // iofdinfo()
++#endif
+ 
+ #include <array>
+ #include <climits>
+@@ -179,6 +182,25 @@
+     }
+     path.assign(file_info.kf_path);
+     return Status::OK();
++#elif defined(__QNX__)
++    // iofdinfo() asks the resource manager that serves the descriptor for the
++    // path it opened: absolute, with symbolic links and ".." already resolved.
++    // The return value is the length the path needs (terminating NUL included),
++    // so a larger value than the buffer means it was cut short.
++    std::array<char, PATH_MAX> buffer{};
++    struct _fdinfo info{};
++    const int length = iofdinfo(descriptor_.Get(), 0, &info, buffer.data(),
++                                static_cast<int>(buffer.size()));
++    if (length < 0) {
++      return ReportSystemError("iofdinfo", path_);
++    }
++    if (length == 0 || static_cast<size_t>(length) > buffer.size() || buffer[0] != '/') {
++      return ORT_MAKE_STATUS(
++          ONNXRUNTIME, FAIL, "Secure opened-file canonicalization: the resource manager serving ", path_,
++          " gave no absolute path for the opened file.");
++    }
++    path.assign(buffer.data());
++    return Status::OK();
+ #else
+     return ORT_MAKE_STATUS(
+         ONNXRUNTIME, NOT_IMPLEMENTED,

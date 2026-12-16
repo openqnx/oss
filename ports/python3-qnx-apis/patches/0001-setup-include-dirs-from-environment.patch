@@ -1,0 +1,43 @@
+setup.py: take the OpenCV and numpy include directories from the environment.
+
+setup.py names the two directories as absolute paths of the machine it runs
+on (/usr/include/opencv4 and /usr/lib/python3.14/site-packages/numpy/...),
+which is right only for a build on the QNX target itself. In a cross build
+they are the build machine's directories: missing, or another OpenCV and
+numpy than the target's. QNX_APIS_INCLUDE_DIRS (directories separated by
+":") now replaces them; without it the upstream paths are used as before.
+
+Upstream-Status: QNX-specific (cross build)
+
+--- a/setup.py
++++ b/setup.py
+@@ -14,9 +14,18 @@
+ # limitations under the License.
+ #
+ 
++import os
++
+ from setuptools import setup
+ from pybind11.setup_helpers import Pybind11Extension
+ 
++# Where OpenCV's and numpy's headers are: the paths of a build on the target
++# itself by default, QNX_APIS_INCLUDE_DIRS (separated by ":") for a cross build.
++OPENCV_NUMPY_INCLUDE_DIRS = [d for d in os.environ.get(
++    "QNX_APIS_INCLUDE_DIRS",
++    "/usr/include/opencv4:/usr/lib/python3.14/site-packages/numpy/_core/include",
++    ).split(":") if d]
++
+ ext_modules = [
+     Pybind11Extension(
+         name = "_qnx_apis_impl",
+@@ -33,9 +42,7 @@
+             ],
+         include_dirs = [
+             "third_party/opencv/modules/python/src2",
+-            "/usr/include/opencv4",
+-            "/usr/lib/python3.14/site-packages/numpy/_core/include",
+-            ],
++            ] + OPENCV_NUMPY_INCLUDE_DIRS,
+         libraries = [
+             "camapi",
+             "screen",

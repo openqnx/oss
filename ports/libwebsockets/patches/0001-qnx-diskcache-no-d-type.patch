@@ -1,0 +1,31 @@
+libwebsockets: QNX has no d_type in struct dirent.
+
+The disk cache scan (lib/misc/diskcache.c, on by default since 5.x) skips
+entries that are not regular files with dirent.d_type, which QNX does not
+have. On QNX it asks lstat() instead.
+
+Upstream-Status: QNX-specific
+
+--- a/lib/misc/diskcache.c	2026-12-11 20:33:00.860956274 +0900
++++ b/lib/misc/diskcache.c	2026-12-11 20:33:01.131327382 +0900
+@@ -385,8 +385,20 @@
+ 		if (!de)
+ 			break;
+ 
++#if defined(__QNX__)
++		{
++			/* QNX's struct dirent has no d_type: ask stat() */
++			char qp[1024];
++			struct stat qs;
++
++			lws_snprintf(qp, sizeof(qp), "%s/%s", dirpath, de->d_name);
++			if (lstat(qp, &qs) || !S_ISREG(qs.st_mode))
++				continue;
++		}
++#else
+ 		if (de->d_type != DT_REG)
+ 			continue;
++#endif
+ 
+ 		if (strlen(de->d_name) >= LWS_DISKCACHE_NAME_MAX) {
+ 			/*

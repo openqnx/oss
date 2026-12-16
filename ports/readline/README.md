@@ -128,6 +128,8 @@ CPPFLAGS="-D_QNX_SOURCE -I$STAGE/usr/local/include -I$QNX_TARGET/usr/include" \
 CFLAGS="$CPPFLAGS" CXXFLAGS="$CPPFLAGS" \
 LDFLAGS="-L$STAGE/usr/local/lib -Wl,-rpath-link,$STAGE/usr/local/lib \
          -lsocket -lm -leventfd -lepoll -lsignalfd -ltimerfd -lfsnotify" \
+ac_cv_func_chown_works=yes \
+ac_cv_func_strcoll_works=yes \
 $OLDPWD/src/readline/configure --host=$QNX_TRIPLE --prefix=/usr/local \
     --enable-shared \
     --disable-static \
@@ -142,6 +144,7 @@ Why the configuration looks like this (from [`recipe.sh`](recipe.sh)):
 
 - 8.3.001 = the 8.3 release tarball + GNU's official patches (patches/0000-gnu-official-patches.patch)
 - --with-shared-termcap-library: libreadline.so records libncursesw as needed, so programs that link only -lreadline (libimobiledevice's tools) find tgetent and friends.
+- Cross-building, configure guesses chown() and strcoll() do not work: without HAVE_CHOWN root rewriting another user's history file left it owned by 0:0.
 
 Or all of steps 2–4 at once: `./scripts/qnxbuild -a $QNX_ARCH readline`.
 
@@ -239,12 +242,14 @@ Results recorded in [`tests/results/`](../../tests/results/) (`scripts/record-re
 | aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | readline 8.3-r0 | ✅ PASS | 2026-11-25 | [log](../../tests/logs/8.0.6/aarch64le/readline-8.3-r0.log) |
 | aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | readline 8.3-r1 | ✅ PASS | 2026-12-03 | [log](../../tests/logs/8.0.6/aarch64le/readline-8.3-r1.log) |
 | aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | readline 8.3.001-r0 | ✅ PASS | 2026-12-04 | [log](../../tests/logs/8.0.6/aarch64le/readline-8.3.001-r0.log) |
+| aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | readline 8.3.001-r1 | ✅ PASS | 2026-12-11 | [log](../../tests/logs/8.0.6/aarch64le/readline-8.3.001-r1.log) |
 | x86_64 | QEMU x86_64 (mkqnximage image + SDP runtime libraries) | bundle | – | ✅ PASS | 2026-10-30 | – |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image | apk:local-dists | readline 8.2-r0 | ✅ PASS | 2026-11-01 | [log](../../tests/logs/x86_64/readline-8.2-r0.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | readline 8.2-r0 | ✅ PASS | 2026-11-21 | [log](../../tests/logs/8.0.6/x86_64/readline-8.2-r0.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | readline 8.3-r0 | ✅ PASS | 2026-11-24 | [log](../../tests/logs/8.0.6/x86_64/readline-8.3-r0.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | readline 8.3-r1 | ✅ PASS | 2026-12-03 | [log](../../tests/logs/8.0.6/x86_64/readline-8.3-r1.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | readline 8.3.001-r0 | ✅ PASS | 2026-12-04 | [log](../../tests/logs/8.0.6/x86_64/readline-8.3.001-r0.log) |
+| x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | readline 8.3.001-r1 | ✅ PASS | 2026-12-11 | [log](../../tests/logs/8.0.6/x86_64/readline-8.3.001-r1.log) |
 
 The targets are stock QNX SDP 8.0 QEMU images; [docs/qemu-test-vms.md](../../docs/qemu-test-vms.md) shows how to build the same ones and run the same commands yourself.
 
@@ -264,6 +269,9 @@ DEPS="ncurses"
 # --with-shared-termcap-library: libreadline.so records libncursesw as needed, so programs that
 # link only -lreadline (libimobiledevice's tools) find tgetent and friends.
 CONF_ARGS_EXTRA=( --enable-shared --disable-static --with-curses --with-shared-termcap-library )
+# Cross-building, configure guesses chown() and strcoll() do not work: without
+# HAVE_CHOWN root rewriting another user's history file left it owned by 0:0.
+CONF_ENV=( ac_cv_func_chown_works=yes ac_cv_func_strcoll_works=yes )
 ```
 </details>
 

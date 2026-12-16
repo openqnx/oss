@@ -1,0 +1,35 @@
+GCC 12.2 aarch64 ICE in the vectorizer on _kd_tree/_ball_tree: build them without -ftree-vectorize on QNX aarch64.
+
+The SDP 8.0 aarch64 compiler (GCC 12.2) stops with "internal compiler error:
+in vect_transform_reduction, at tree-vect-loop.cc:7457" on
+__pyx_f_7sklearn_9neighbors_8_kd_tree_min_rdist32 at -O3 (meson buildtype
+release). x86_64 builds fine. Only these two generated modules lose loop
+vectorization, only on QNX aarch64; the rest of the package keeps -O3.
+
+Upstream-Status: Inappropriate [compiler bug workaround]
+
+--- a/sklearn/neighbors/meson.build
++++ b/sklearn/neighbors/meson.build
+@@ -15,6 +15,14 @@
+ 
+ name_list = ['_ball_tree', '_kd_tree']
+ 
++# GCC 12.2 (QNX SDP 8.0 aarch64) dies in the loop vectorizer on the float32
++# min_rdist reduction of these two modules at -O3 ("internal compiler error:
++# in vect_transform_reduction, at tree-vect-loop.cc:7457").
++tree_c_args = []
++if host_machine.system() == 'qnx' and host_machine.cpu_family() == 'aarch64'
++  tree_c_args = ['-fno-tree-vectorize']
++endif
++
+ foreach name: name_list
+   pyx = custom_target(
+     name + '_pyx',
+@@ -30,6 +38,7 @@
+     name,
+     cython_gen.process(pyx),
+     dependencies: [np_dep],
++    c_args: tree_c_args,
+     subdir: 'sklearn/neighbors',
+     install: true
+ )

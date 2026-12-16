@@ -1,6 +1,8 @@
 VERSION=2.15.4; GIT=https://gitlab.gnome.org/GNOME/libxml2.git; REF=v2.15.4
 DEPS="zlib python3"
-CMAKE_ARGS_EXTRA=( -DBUILD_SHARED_LIBS=ON -DLIBXML2_WITH_PYTHON=ON
+# Since 2.15 Schematron is off by default (LIBXML2_WITH_SCHEMATRON OFF in
+# CMakeLists.txt): the 2.13 package had it, and schematron.h is still installed.
+CMAKE_ARGS_EXTRA=( -DBUILD_SHARED_LIBS=ON -DLIBXML2_WITH_PYTHON=ON -DLIBXML2_WITH_SCHEMATRON=ON
                    -DLIBXML2_WITH_TESTS=OFF -DLIBXML2_WITH_PROGRAMS=OFF
                    -DLIBXML2_WITH_ICONV=OFF -DLIBXML2_WITH_ZLIB=ON
                    -DCMAKE_POSITION_INDEPENDENT_CODE=ON )

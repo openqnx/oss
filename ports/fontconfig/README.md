@@ -130,7 +130,7 @@ meson setup build/$QNX_ARCH/fontconfig src/fontconfig \
       --prefix=/usr/local --buildtype=release --default-library=both \
       -Ddoc=disabled \
       -Dtests=disabled \
-      -Dtools=disabled \
+      -Dtools=enabled \
       -Dnls=enabled \
       -Dcache-build=disabled \
       -Diconv=disabled
@@ -140,18 +140,29 @@ DESTDIR=$STAGE ninja -C build/$QNX_ARCH/fontconfig install
 
 Why the configuration looks like this (from [`recipe.sh`](recipe.sh)):
 
+- fc-cache, fc-list, fc-match, fc-query, ...: needed to build the font cache after installing fonts and to inspect the configuration on the target.
 - fontconfig 2.18 requires meson >= 1.11, newer than the build image's default
 
 Or all of steps 2–4 at once: `./scripts/qnxbuild -a $QNX_ARCH fontconfig`.
 
 ### 5. What it installs
 
-84 files under `/usr/local`: 3 shared-library entries, 3 headers.
+94 files under `/usr/local`: 3 shared-library entries, 10 programs, 3 headers.
 
 ```
 /usr/local/lib/libfontconfig.so
 /usr/local/lib/libfontconfig.so.1
 /usr/local/lib/libfontconfig.so.1.17.0
+/usr/local/bin/fc-cache
+/usr/local/bin/fc-cat
+/usr/local/bin/fc-conflist
+/usr/local/bin/fc-genconf
+/usr/local/bin/fc-list
+/usr/local/bin/fc-match
+/usr/local/bin/fc-pattern
+/usr/local/bin/fc-query
+/usr/local/bin/fc-scan
+/usr/local/bin/fc-validate
 ```
 
 The complete list is `stage/<arch>/.manifest/fontconfig` after a build.
@@ -228,11 +239,13 @@ Results recorded in [`tests/results/`](../../tests/results/) (`scripts/record-re
 | aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | fontconfig 2.15.0-r0 | ✅ PASS | 2026-11-21 | [log](../../tests/logs/8.0.6/aarch64le/fontconfig-2.15.0-r0.log) |
 | aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | fontconfig 2.18.4-r0 | ✅ PASS | 2026-11-24 | [log](../../tests/logs/8.0.6/aarch64le/fontconfig-2.18.4-r0.log) |
 | aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | fontconfig 2.18.4-r1 | ✅ PASS | 2026-12-08 | [log](../../tests/logs/8.0.6/aarch64le/fontconfig-2.18.4-r1.log) |
+| aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | fontconfig 2.18.4-r2 | ✅ PASS | 2026-12-12 | [log](../../tests/logs/8.0.6/aarch64le/fontconfig-2.18.4-r2.log) |
 | x86_64 | QEMU x86_64 (mkqnximage image + SDP runtime libraries) | bundle | – | ✅ PASS | 2026-10-30 | – |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image | apk:local-dists | fontconfig 2.15.0-r0 | ✅ PASS | 2026-11-01 | [log](../../tests/logs/x86_64/fontconfig-2.15.0-r0.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | fontconfig 2.15.0-r0 | ✅ PASS | 2026-11-21 | [log](../../tests/logs/8.0.6/x86_64/fontconfig-2.15.0-r0.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | fontconfig 2.18.4-r0 | ✅ PASS | 2026-11-24 | [log](../../tests/logs/8.0.6/x86_64/fontconfig-2.18.4-r0.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | fontconfig 2.18.4-r1 | ✅ PASS | 2026-12-08 | [log](../../tests/logs/8.0.6/x86_64/fontconfig-2.18.4-r1.log) |
+| x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | fontconfig 2.18.4-r2 | ✅ PASS | 2026-12-12 | [log](../../tests/logs/8.0.6/x86_64/fontconfig-2.18.4-r2.log) |
 
 The targets are stock QNX SDP 8.0 QEMU images; [docs/qemu-test-vms.md](../../docs/qemu-test-vms.md) shows how to build the same ones and run the same commands yourself.
 
@@ -246,7 +259,9 @@ This recipe builds **2.18.4**. Kept from earlier: `2.15.0` ([recipe and patches]
 VERSION=2.18.4; GIT=https://gitlab.freedesktop.org/fontconfig/fontconfig.git; REF=2.18.4
 DEPS="freetype expat"
 BUILDSYS=meson
-MESON_ARGS_EXTRA=( -Ddoc=disabled -Dtests=disabled -Dtools=disabled
+# fc-cache, fc-list, fc-match, fc-query, ...: needed to build the font cache
+# after installing fonts and to inspect the configuration on the target.
+MESON_ARGS_EXTRA=( -Ddoc=disabled -Dtests=disabled -Dtools=enabled
                    -Dnls=enabled -Dcache-build=disabled -Diconv=disabled )
 # fontconfig 2.18 requires meson >= 1.11, newer than the build image's default
 HOSTTOOLS_NEW=1

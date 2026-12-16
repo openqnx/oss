@@ -20,17 +20,21 @@
 #   which QNX does not have. libpiper needs
 #   espeak_TextToPhonemesWithTerminator(), newer than espeak-ng 1.52.0:
 #   ports/espeak-ng backports it.
-# - ONNX Runtime is the onnxruntime component (1.20.1) through its CMake
+# - ONNX Runtime is the onnxruntime component through its CMake
 #   package, not the 1.22 binary release upstream downloads -- there is none
-#   for QNX. One call that 1.20 does not have is replaced (patches/0002).
+#   for QNX. (1.9.0 reads the output names with calls 1.20 has, so the
+#   replacement patch of earlier versions is gone.)
+# - No Japanese voices (patches/0002, PIPER_WITH_JAPANESE=OFF): 1.9.0 fetches
+#   OpenJTalk with git during the build and compiles it for the build machine.
+#   A Japanese voice is refused at piper_create(), as without its dictionary.
 # - patches/0003: QNX's major()/minor() macros against a bundled header.
-VERSION=1.8.0; GIT=https://github.com/OHF-Voice/piper1-gpl.git; REF=v1.8.0
+VERSION=1.9.0; GIT=https://github.com/OHF-Voice/piper1-gpl.git; REF=v1.9.0
 SUBDIR=libpiper
 DEPS="espeak-ng onnxruntime"
 BUILDSYS=cmake
 # onnxruntime_DIR: find_package(onnxruntime) must find the staged package;
 # if it did not, the build would download a Linux binary.
-CMAKE_ARGS_EXTRA=( -DPIPER_USE_SYSTEM_ESPEAK_NG=ON -DPIPER_BUILD_TESTS=OFF
+CMAKE_ARGS_EXTRA=( -DPIPER_USE_SYSTEM_ESPEAK_NG=ON -DPIPER_WITH_JAPANESE=OFF -DPIPER_BUILD_TESTS=OFF
                    -Donnxruntime_DIR="$STAGE$PREFIX/lib/cmake/onnxruntime" )
 # -j4: other builds share the machine.
 do_build() { cmake --build "$B" -j4; }

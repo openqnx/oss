@@ -1,0 +1,35 @@
+qnx_apis: check the QNX libraries before loading the extension.
+
+_qnx_apis_impl carries thread-local storage (pybind11's thread_local
+variables give it a PT_TLS segment). On QNX SDP 8.0.6 a dlopen() of a
+library with TLS whose dependency is missing does not return NULL: the
+runtime linker prints "ldd:FATAL: Could not clean up dynamic TLS memory"
+and exits the process. An image made by mkqnximage has no libcamapi, so
+"import qnx_apis" killed the interpreter there. libcamapi, libscreen,
+libEGL and libGLESv2 have no TLS; loading them through ctypes first turns
+a missing one into an ImportError that names it.
+
+Upstream-Status: QNX-specific (works around a QNX 8.0.6 loader defect)
+
+--- a/qnx_apis/__init__.py	2026-12-11 17:49:59.395983059 +0900
++++ b/qnx_apis/__init__.py	2026-12-11 17:49:59.404943823 +0900
+@@ -14,6 +14,19 @@
+ # limitations under the License.
+ #
+ 
++# The extension _qnx_apis_impl has thread-local storage (pybind11), and the
++# QNX 8.0.6 loader aborts the whole process ("ldd:FATAL: Could not clean up
++# dynamic TLS memory") instead of failing the dlopen() when one of its
++# libraries is missing. The QNX libraries it needs have no TLS: try them first,
++# so that a system without them raises ImportError.
++import ctypes as _ctypes
++for _lib in ("libcamapi.so.1", "libscreen.so.1", "libEGL.so.1", "libGLESv2.so.1"):
++    try:
++        _ctypes.CDLL(_lib)
++    except OSError as _e:
++        raise ImportError("qnx_apis needs %s, which this system does not have (%s)" % (_lib, _e), name=__name__) from None
++del _ctypes, _lib
++
+ from .camera import VideoCapture
+ from .screen import namedWindow, imshow, destroyAllWindows, destroyWindow, waitKey, waitKeyEx, pollKey
+ 

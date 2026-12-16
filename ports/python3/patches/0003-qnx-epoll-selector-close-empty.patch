@@ -1,0 +1,37 @@
+QNX: EpollSelector.close() unregisters its file descriptors first.
+
+The epoll of QNX 8.0 (libepoll.so.1, a resource manager thread inside the
+process) crashes with SIGSEGV or hangs when two or more threads each close an
+epoll object that still has file descriptors registered. A C program shows it
+without Python: in every thread epoll_create1(), EPOLL_CTL_ADD, close() --
+two threads, 300 rounds each, die; with EPOLL_CTL_DEL before the close, or
+with nothing registered, 16 threads run 1000 rounds each.
+
+selectors.DefaultSelector is EpollSelector on QNX, and servers make one
+selector per request thread (socketserver, the werkzeug development server):
+eight requests at once killed python3. The selector now empties its epoll
+object before closing it. Code that uses select.epoll directly has to do the
+same.
+
+Upstream-Status: Inappropriate [works around a QNX library defect]
+
+--- a/Lib/selectors.py
++++ b/Lib/selectors.py
+@@ -463,6 +463,17 @@
+             return ready
+ 
+         def close(self):
++            if sys.platform.startswith('qnx'):
++                # QNX: libepoll crashes or hangs the process when two
++                # threads each close an epoll object that still has file
++                # descriptors registered (a selector per thread, as
++                # socketserver and the werkzeug server make). Closing it
++                # empty is safe.
++                for fd in list(self._fd_to_key):
++                    try:
++                        self._selector.unregister(fd)
++                    except (OSError, ValueError):
++                        pass
+             self._selector.close()
+             super().close()
+ 

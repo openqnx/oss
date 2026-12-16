@@ -1,4 +1,4 @@
-# python3-zstandard 0.25.0
+# python3-zstandard 0.26.0
 
 > Zstandard compression bindings for Python (C backend on the system zstd)
 
@@ -6,8 +6,8 @@
 
 | | |
 |---|---|
-| Upstream | https://files.pythonhosted.org/packages/fd/aa/3e0508d5a5dd96529cdc5a97011299056e14c6505b678fd58938792794b1/zstandard-0.25.0.tar.gz |
-| SHA-256 | `7713e1179d162cf5c7906da876ec2ccb9c3a9dcbdffef0cc7f70c3667a205f0b` |
+| Upstream | https://files.pythonhosted.org/packages/a9/ba/74dc874b4da1f85dd007ab39aa8e3d740638c7f23b771241b91dc55fbff9/zstandard-0.26.0.tar.gz |
+| SHA-256 | `f8512a3ab00919f3a0352a02478b342bf33f6e71909a07e68a30a87b16c96471` |
 | Build system | custom (see recipe) |
 | QNX patches | 0 |
 | Build dependencies | [`python3`](../python3/) [`zstd`](../zstd/) |
@@ -79,10 +79,10 @@ source ./env.sh aarch64le              # or x86_64; once per shell
 ### 2. Get the upstream source
 
 ```bash
-URL=https://files.pythonhosted.org/packages/fd/aa/3e0508d5a5dd96529cdc5a97011299056e14c6505b678fd58938792794b1/zstandard-0.25.0.tar.gz
+URL=https://files.pythonhosted.org/packages/a9/ba/74dc874b4da1f85dd007ab39aa8e3d740638c7f23b771241b91dc55fbff9/zstandard-0.26.0.tar.gz
 mkdir -p dist src/python3-zstandard
 curl -fL -o dist/$(basename $URL) $URL
-echo "7713e1179d162cf5c7906da876ec2ccb9c3a9dcbdffef0cc7f70c3667a205f0b  dist/$(basename $URL)" | sha256sum -c -
+echo "f8512a3ab00919f3a0352a02478b342bf33f6e71909a07e68a30a87b16c96471  dist/$(basename $URL)" | sha256sum -c -
 tar xf dist/$(basename $URL) -C src/python3-zstandard --strip-components=1
 ```
 
@@ -194,18 +194,20 @@ Results recorded in [`tests/results/`](../../tests/results/) (`scripts/record-re
 | aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | python3-zstandard 0.25.0-r0 | ✅ PASS | 2026-11-25 | [log](../../tests/logs/8.0.6/aarch64le/python3-zstandard-0.25.0-r0.log) |
 | aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | python3-msgpack 1.2.4-r1 | ✅ PASS | 2026-11-28 | [log](../../tests/logs/8.0.6/aarch64le/python3-msgpack-1.2.4-r1.log) |
 | aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | python3-zstandard 0.25.0-r1 | ✅ PASS | 2026-11-28 | [log](../../tests/logs/8.0.6/aarch64le/python3-zstandard-0.25.0-r1.log) |
+| aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | python3-zstandard 0.26.0-r0 | ✅ PASS | 2026-12-12 | [log](../../tests/logs/8.0.6/aarch64le/python3-zstandard-0.26.0-r0.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image | apk:local-dists | python3-msgpack 1.2.4-r0 | ✅ PASS | 2026-11-05 | [log](../../tests/logs/x86_64/python3-msgpack-1.2.4-r0.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image | apk:local-dists | python3-zstandard 0.25.0-r0 | ✅ PASS | 2026-11-05 | [log](../../tests/logs/x86_64/python3-zstandard-0.25.0-r0.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | python3-msgpack 1.2.4-r0 | ✅ PASS | 2026-11-24 | [log](../../tests/logs/8.0.6/x86_64/python3-msgpack-1.2.4-r0.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | python3-zstandard 0.25.0-r0 | ✅ PASS | 2026-11-24 | [log](../../tests/logs/8.0.6/x86_64/python3-zstandard-0.25.0-r0.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | python3-msgpack 1.2.4-r1 | ✅ PASS | 2026-11-27 | [log](../../tests/logs/8.0.6/x86_64/python3-msgpack-1.2.4-r1.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | python3-zstandard 0.25.0-r1 | ✅ PASS | 2026-11-27 | [log](../../tests/logs/8.0.6/x86_64/python3-zstandard-0.25.0-r1.log) |
+| x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | python3-zstandard 0.26.0-r0 | ✅ PASS | 2026-12-13 | [log](../../tests/logs/8.0.6/x86_64/python3-zstandard-0.26.0-r0.log) |
 
 The targets are stock QNX SDP 8.0 QEMU images; [docs/qemu-test-vms.md](../../docs/qemu-test-vms.md) shows how to build the same ones and run the same commands yourself.
 
 ## Versions
 
-This recipe builds **0.25.0**. Every version stays available: packages in `dists/8.0/<arch>/` (`apk add python3-zstandard=<version>`), sources in `ported/python3-zstandard/<version>/`, results per version in `tests/results/`. Newer upstream releases: `scripts/check-updates python3-zstandard`; port one with `scripts/port-update python3-zstandard`.
+This recipe builds **0.26.0**. Kept from earlier: `0.25.0` ([recipe and patches](versions/0.25.0/)). Every version stays available: packages in `dists/8.0/<arch>/` (`apk add python3-zstandard=<version>`), sources in `ported/python3-zstandard/<version>/`, results per version in `tests/results/`. Newer upstream releases: `scripts/check-updates python3-zstandard`; port one with `scripts/port-update python3-zstandard`.
 
 <details><summary>recipe.sh</summary>
 
@@ -216,9 +218,9 @@ This recipe builds **0.25.0**. Every version stays available: packages in `dists
 # (--system-zstd) instead of the copy bundled in the sdist. The optional cffi
 # backend is not built: the build's requirement check (cffi>=2 on the build
 # machine) is skipped (-x), and without cffi setup.py leaves that backend out.
-VERSION=0.25.0
-TARBALL=https://files.pythonhosted.org/packages/fd/aa/3e0508d5a5dd96529cdc5a97011299056e14c6505b678fd58938792794b1/zstandard-0.25.0.tar.gz
-SHA256=7713e1179d162cf5c7906da876ec2ccb9c3a9dcbdffef0cc7f70c3667a205f0b
+VERSION=0.26.0
+TARBALL=https://files.pythonhosted.org/packages/a9/ba/74dc874b4da1f85dd007ab39aa8e3d740638c7f23b771241b91dc55fbff9/zstandard-0.26.0.tar.gz
+SHA256=f8512a3ab00919f3a0352a02478b342bf33f6e71909a07e68a30a87b16c96471
 DEPS="python3 zstd"
 RUNTIME_DEPS="python3"
 BUILDSYS=custom

@@ -1,0 +1,51 @@
+With OGRE_CONFIG_UNIX_NO_X11, build the window event utilities without X11/XCB.
+
+OgreWindowEventUtilities.cpp includes <xcb/xcb.h> and <X11/Xlib.h> and
+defines its X11/XCB event handlers (GLXProc, XcbProc) and the XCB window
+map on every Linux/FreeBSD build, although the only code that uses them,
+the X11 message pump, is already left out when OGRE_CONFIG_UNIX_NO_X11 is
+set. A build with OGRE_CONFIG_UNIX_NO_X11 therefore still needs the X11 and
+XCB headers. QNX (which OGRE builds as Linux) has neither. Leave those
+blocks out too when OGRE_CONFIG_UNIX_NO_X11 is defined (OgreBuildSettings.h);
+no function from X11 or XCB is called in them, so nothing else changes.
+
+Upstream-Status: Pending (not QNX-specific: any Unix without X11 headers)
+
+--- a/OgreMain/src/OgreWindowEventUtilities.cpp
++++ b/OgreMain/src/OgreWindowEventUtilities.cpp
+@@ -30,7 +30,7 @@
+ #include "OgreWindowEventUtilities.h"
+ #include "OgreLogManager.h"
+ #include "OgreWindow.h"
+-#if OGRE_PLATFORM == OGRE_PLATFORM_LINUX || OGRE_PLATFORM == OGRE_PLATFORM_FREEBSD
++#if ( OGRE_PLATFORM == OGRE_PLATFORM_LINUX || OGRE_PLATFORM == OGRE_PLATFORM_FREEBSD ) && !defined( OGRE_CONFIG_UNIX_NO_X11 )
+ #include <xcb/xcb.h>
+ #include <X11/Xlib.h>
+ static void GLXProc( Ogre::Window *win, const XEvent &event );
+@@ -163,7 +163,7 @@
+ {
+     _msWindows.push_back(window);
+ 
+-#if OGRE_PLATFORM == OGRE_PLATFORM_LINUX
++#if OGRE_PLATFORM == OGRE_PLATFORM_LINUX && !defined( OGRE_CONFIG_UNIX_NO_X11 )
+     xcb_window_t windowHandle = 0;
+     window->getCustomAttribute( "xcb_window_t", &windowHandle );
+     if( windowHandle )
+@@ -174,7 +174,7 @@
+ //--------------------------------------------------------------------------------//
+ void WindowEventUtilities::_removeRenderWindow( Window *window )
+ {
+-#if OGRE_PLATFORM == OGRE_PLATFORM_LINUX
++#if OGRE_PLATFORM == OGRE_PLATFORM_LINUX && !defined( OGRE_CONFIG_UNIX_NO_X11 )
+     xcb_window_t windowHandle = 0;
+     window->getCustomAttribute( "xcb_window_t", &windowHandle );
+     if( windowHandle )
+@@ -304,7 +304,7 @@
+     return DefWindowProc( hWnd, uMsg, wParam, lParam );
+ }
+ }
+-#elif OGRE_PLATFORM == OGRE_PLATFORM_LINUX || OGRE_PLATFORM == OGRE_PLATFORM_FREEBSD
++#elif ( OGRE_PLATFORM == OGRE_PLATFORM_LINUX || OGRE_PLATFORM == OGRE_PLATFORM_FREEBSD ) && !defined( OGRE_CONFIG_UNIX_NO_X11 )
+ //--------------------------------------------------------------------------------//
+ void GLXProc( Ogre::Window *win, const XEvent &event )
+ {

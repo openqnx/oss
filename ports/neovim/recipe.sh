@@ -1,4 +1,4 @@
-VERSION=0.12.6; GIT=https://github.com/neovim/neovim.git; REF=v0.12.6
+VERSION=0.13.0; GIT=https://github.com/neovim/neovim.git; REF=v0.13.0
 # Neovim with the QNX changes of QNX's aports (patches/), using this tree's
 # libraries (USE_BUNDLED=OFF) as the QNX Everywhere image does.
 #
@@ -10,7 +10,9 @@ VERSION=0.12.6; GIT=https://github.com/neovim/neovim.git; REF=v0.12.6
 # So, on the build host: cmake.deps makes Neovim's bundled dependencies, then
 # a native configure of Neovim builds the nlua0 target against them -- and a
 # host nvim, which the build runs to generate the help tags (NVIM_HOST_PRG).
-DEPS="luajit libuv utf8proc tree-sitter unibilium lua-lpeg luv libiconv gettext"
+# 0.13 compiles LPeg from its own src/lpeg (into nvim and nlua0): the lua-lpeg
+# component is no longer linked, and -DLPEG_LIBRARY is gone with it.
+DEPS="luajit libuv utf8proc tree-sitter unibilium luv libiconv gettext"
 BUILDSYS=custom
 _host() { env -u CC -u CXX -u CFLAGS -u CXXFLAGS -u LDFLAGS -u PKG_CONFIG_LIBDIR -u PKG_CONFIG_SYSROOT_DIR -u PKG_CONFIG_PATH "$@"; }
 do_configure() {
@@ -25,8 +27,7 @@ do_configure() {
   fi
   cmake -S "$S" -B "$B" -G Ninja -DCMAKE_TOOLCHAIN_FILE="$TOOLCHAIN_DIR/qnx-$QNX_ARCH.cmake" -DCMAKE_BUILD_TYPE=Release \
     -DCMAKE_INSTALL_PREFIX="$PREFIX" -DCMAKE_POLICY_VERSION_MINIMUM=3.5 -DCI_BUILD=OFF -DENABLE_TRANSLATIONS=OFF \
-    -DLUA_PRG="$H/usr/bin/luajit" -DLUA_GEN_PRG="$H/usr/bin/luajit" -DNLUA0_HOST_PRG="$N/lib/libnlua0.so" -DNVIM_HOST_PRG="$N/bin/nvim" \
-    -DLPEG_LIBRARY="$STAGE$PREFIX/lib/liblpeg.a"
+    -DLUA_PRG="$H/usr/bin/luajit" -DLUA_GEN_PRG="$H/usr/bin/luajit" -DNLUA0_HOST_PRG="$N/lib/libnlua0.so" -DNVIM_HOST_PRG="$N/bin/nvim"
 }
 do_build() { cmake --build "$B" -j"$(nproc)"; }
 do_install() { DESTDIR="$STAGE" cmake --install "$B"; }

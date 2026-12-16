@@ -1,0 +1,27 @@
+Give libfaiss.so a versioned soname.
+
+The faiss shared library is built without VERSION/SOVERSION, so its
+DT_SONAME is plain libfaiss.so -- the development link. Programs linked
+against it record that name in DT_NEEDED, which the package split puts in
+faiss-dev: an installation with only the run-time package could not load
+them, and two faiss versions could not be told apart. faiss is a C++
+library of classes with virtual functions and public data members and
+makes no ABI promise between minor releases, so the soname carries
+major.minor: libfaiss.so.1.16, with libfaiss.so.1.16.1 the file.
+
+Upstream-Status: Pending
+
+diff -ruN a/faiss/CMakeLists.txt b/faiss/CMakeLists.txt
+--- a/faiss/CMakeLists.txt	2026-12-11 20:08:42.823658097 +0900
++++ b/faiss/CMakeLists.txt	2026-12-11 20:08:42.839893826 +0900
+@@ -511,6 +511,10 @@
+ endif()
+ 
+ add_library(faiss ${FAISS_SRC})
++# A versioned soname: the C++ ABI changes between minor releases.
++set_target_properties(faiss PROPERTIES
++  VERSION ${PROJECT_VERSION}
++  SOVERSION ${PROJECT_VERSION_MAJOR}.${PROJECT_VERSION_MINOR})
+ 
+ add_library(faiss_avx2 ${FAISS_SRC})
+ if(NOT FAISS_OPT_LEVEL STREQUAL "avx2" AND NOT FAISS_OPT_LEVEL STREQUAL "avx512" AND NOT FAISS_OPT_LEVEL STREQUAL "avx512_spr")

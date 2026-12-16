@@ -1,4 +1,4 @@
-# hdf5 1.14.6
+# hdf5 2.3.0
 
 > HDF5 library and tools for self-describing binary files of large numerical data (C, C++ and high-level APIs)
 
@@ -6,9 +6,9 @@
 
 | | |
 |---|---|
-| Upstream | https://github.com/HDFGroup/hdf5.git (tag `hdf5_1.14.6`) |
+| Upstream | https://github.com/HDFGroup/hdf5.git (tag `2.3.0`) |
 | Build system | CMake |
-| QNX patches | 1 |
+| QNX patches | 0 |
 | Build dependencies | [`zlib`](../zlib/) [`libaec`](../libaec/) |
 | Run-time dependencies | [`libaec`](../libaec/) [`zlib`](../zlib/) |
 | Targets | QNX SDP 8.0 — `aarch64le`, `x86_64` |
@@ -76,30 +76,13 @@ source ./env.sh aarch64le              # or x86_64; once per shell
 ### 2. Get the upstream source
 
 ```bash
-git clone --depth 1 -b hdf5_1.14.6 --recurse-submodules --shallow-submodules \
+git clone --depth 1 -b 2.3.0 --recurse-submodules --shallow-submodules \
     https://github.com/HDFGroup/hdf5.git src/hdf5
 ```
 
 ### 3. Apply the QNX patches
 
-1 patch(es), each a separate file in [`patches/`](patches/), applied in order:
-
-```bash
-patch -p1 -d src/hdf5 < ports/hdf5/patches/0001-pkgconfig-libaec-names.patch
-```
-
-**[`0001-pkgconfig-libaec-names.patch`](patches/0001-pkgconfig-libaec-names.patch)** — Name libsz and libaec in hdf5.pc instead of libname-NOTFOUND.
-
-> hdf5.pc lists the compression libraries in Libs.private by reading each
-> CMake target's OUTPUT_NAME. The targets libaec's package files export
-> (libaec::sz, libaec::aec) are imported targets and have none, so the
-> installed file said "-llibname-NOTFOUND -llibname-NOTFOUND" and a static
-> or --static pkg-config consumer got a link line that cannot work. Fall
-> back to the target's own name, which for libaec is the library name
-> (libsz, libaec). Not QNX specific: any build against an installed libaec
-> shows it; QNX is where this port builds with SZIP enabled.
-
-Touches: `src/CMakeLists.txt` · Upstream status: Pending
+None — the upstream source builds for QNX unmodified; everything QNX-specific is in the configuration below and in the shared toolchain files.
 
 ### 4. Configure, build and install into the staging tree
 
@@ -130,30 +113,30 @@ do_build() {
 
 Why the configuration looks like this (from [`recipe.sh`](recipe.sh)):
 
-- hdf5: the HDF5 library and tools -- a self-describing binary file format for large numerical data (groups, n-dimensional datasets, attributes, compound types, chunking and compression filters). Built here: the C library (libhdf5), the high-level library (libhdf5_hl: H5LT, H5TB, H5IM, H5DS, H5PT), the C++ API (libhdf5_cpp, libhdf5_hl_cpp) and the command line tools (h5dump, h5ls, h5diff, h5repack, h5copy, h5stat, ...). QNX specifics: - Cross build. HDF5's CMake files run a handful of small programs at configure time to learn how the target converts long double and _Float16 values (config/cmake/ConversionTests.c); they cannot run here. Their answers are given below as cache variables instead of being left to the "cross-compile default" branch, so the configuration is stated in one place and identical on every build machine. For x86_64 and aarch64 with GCC 12 they are the answers every Linux build of these two ABIs gets: no IBM POWER special cases, accurate long double <-> long long conversion. - _Float16 (H5T_NATIVE_FLOAT16): HDF5 switches it off when it cannot run its probe. The probe's first half is a link test (does libgcc have __extendhfsf2, __truncdfhf2, ...): compiled and linked by hand for both QNX targets, with and without optimisation, it links. The second half guards against a macOS 13 compiler defect that does not apply to GCC. So it is enabled; tests/src/test_hdf5.cpp checks a _Float16 conversion on the target against the IEEE 754 binary16 bit pattern. - H5_HAVE_LIBDL=0: dlopen() is in QNX's libc and there is no libdl. The workspace's toolchain setup provides an empty stub libdl.a for projects that insist on -ldl; HDF5's probe finds it and would record "dl" as a library HDF5 needs (link line, libhdf5.settings, hdf5-config.cmake). - libhdf5.settings (installed, and compiled into libhdf5 for H5check_version()'s diagnostics) records the build: compiler and archiver paths, link flags, the build directory and the build machine's kernel as "Host system". do_build rewrites those to what is true on the target before anything is compiled, so neither the file nor the library depends on where and when it was built. - Shared libraries only (the tools link them); examples and the test suite are not built. Thread-safe mode stays off, as in upstream's default: it cannot be combined with the C++ and high-level APIs. - SZIP filter through libaec (encoder and decoder), DEFLATE through zlib. - Install layout: CMake package files in lib/cmake/hdf5 and COPYING, RELEASE.txt in share/hdf5 (upstream's defaults are <prefix>/cmake and <prefix>/share itself, shared with every other component).
+- hdf5: the HDF5 library and tools -- a self-describing binary file format for large numerical data (groups, n-dimensional datasets, attributes, compound types, chunking and compression filters). Built here: the C library (libhdf5), the high-level library (libhdf5_hl: H5LT, H5TB, H5IM, H5DS, H5PT), the C++ API (libhdf5_cpp, libhdf5_hl_cpp) and the command line tools (h5dump, h5ls, h5diff, h5repack, h5copy, h5stat, ...). QNX specifics: - Cross build. HDF5's CMake files run a handful of small programs at configure time to learn how the target converts long double and _Float16 values (config/cmake/ConversionTests.c); they cannot run here. Their answers are given below as cache variables instead of being left to the "cross-compile default" branch, so the configuration is stated in one place and identical on every build machine. For x86_64 and aarch64 with GCC 12 they are the answers every Linux build of these two ABIs gets: no IBM POWER special cases, accurate long double <-> long long conversion. - _Float16 (H5T_NATIVE_FLOAT16): HDF5 switches it off when it cannot run its probe. The probe's first half is a link test (does libgcc have __extendhfsf2, __truncdfhf2, ...): compiled and linked by hand for both QNX targets, with and without optimisation, it links. The second half guards against a macOS 13 compiler defect that does not apply to GCC. So it is enabled; tests/src/test_hdf5.cpp checks a _Float16 conversion on the target against the IEEE 754 binary16 bit pattern. - H5_HAVE_LIBDL=0: dlopen() is in QNX's libc and there is no libdl. The workspace's toolchain setup provides an empty stub libdl.a for projects that insist on -ldl; HDF5's probe finds it and would record "dl" as a library HDF5 needs (link line, libhdf5.settings, hdf5-config.cmake). - libhdf5.settings (installed, and compiled into libhdf5 for H5check_version()'s diagnostics) records the build: compiler and archiver paths, link flags, the build directory and the build machine's kernel as "Host system". do_build rewrites those to what is true on the target before anything is compiled, so neither the file nor the library depends on where and when it was built. - Shared libraries only (the tools link them); examples and the test suite are not built. Thread-safe mode stays off, as in upstream's default. - SZIP filter through libaec (encoder and decoder), DEFLATE through zlib. - Install layout: CMake package files in lib/cmake/hdf5 and COPYING, RELEASE.txt in share/hdf5 (upstream's defaults are <prefix>/cmake and <prefix>/share itself, shared with every other component). - 2.x (1.14.6 is kept in versions/1.14.6): CMake only, as this recipe already was; the zlib option is now HDF5_ENABLE_ZLIB_SUPPORT (was HDF5_ENABLE_Z_LIB_SUPPORT); the sonames go from .so.310 to .so.320 (config/lt_vers.am). hdf5.pc now names libaec's libraries itself (config/HDF5Pkgconfig.cmake takes an imported target's file), so the 1.14.6 patch that did is gone. The GitHub release is tagged with the bare version ("2.3.0").
 
 Or all of steps 2–4 at once: `./scripts/qnxbuild -a $QNX_ARCH hdf5`.
 
 ### 5. What it installs
 
-155 files under `/usr/local`: 15 shared-library entries, 24 programs, 104 headers.
+150 files under `/usr/local`: 15 shared-library entries, 19 programs, 102 headers.
 
 ```
 /usr/local/lib/libhdf5.so
-/usr/local/lib/libhdf5.so.310
-/usr/local/lib/libhdf5.so.310.5.1
+/usr/local/lib/libhdf5.so.320
+/usr/local/lib/libhdf5.so.320.3.0
 /usr/local/lib/libhdf5_cpp.so
-/usr/local/lib/libhdf5_cpp.so.310
-/usr/local/lib/libhdf5_cpp.so.310.0.6
+/usr/local/lib/libhdf5_cpp.so.320
+/usr/local/lib/libhdf5_cpp.so.320.2.1
 /usr/local/lib/libhdf5_hl.so
-/usr/local/lib/libhdf5_hl.so.310
-/usr/local/lib/libhdf5_hl.so.310.0.6
+/usr/local/lib/libhdf5_hl.so.320
+/usr/local/lib/libhdf5_hl.so.320.0.4
 /usr/local/lib/libhdf5_hl_cpp.so
-/usr/local/lib/libhdf5_hl_cpp.so.310
-/usr/local/lib/libhdf5_hl_cpp.so.310.0.6
+/usr/local/lib/libhdf5_hl_cpp.so.320
+/usr/local/lib/libhdf5_hl_cpp.so.320.0.4
 /usr/local/lib/libhdf5_tools.so
-/usr/local/lib/libhdf5_tools.so.310
-/usr/local/lib/libhdf5_tools.so.310.0.6
+/usr/local/lib/libhdf5_tools.so.320
+/usr/local/lib/libhdf5_tools.so.320.0.4
 /usr/local/bin/h5c++
 ...
 ```
@@ -217,7 +200,7 @@ PASS hdf5
 3. **On the target**: [`test_hdf5`](../../tests/src/) -- a program linked against hdf5 the way an application would be -- run on QNX 8.0, each check printing `ok`/`FAIL`:
 
    - library version matches the headers
-   - this is HDF5 1.14
+   - this is HDF5 2.3
    - DEFLATE filter encodes and decodes
    - SZIP filter encodes and decodes
    - H5Fcreate with the default file access (file locking: best effort)
@@ -250,15 +233,17 @@ Results recorded in [`tests/results/`](../../tests/results/) (`scripts/record-re
 | aarch64le | QEMU aarch64le, vanilla mkqnximage image | apk:local-dists | hdf5 1.14.6-r0 | ✅ PASS | 2026-11-13 | [log](../../tests/logs/aarch64le/hdf5-1.14.6-r0.log) |
 | aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | hdf5 1.14.6-r0 | ✅ PASS | 2026-11-24 | [log](../../tests/logs/8.0.6/aarch64le/hdf5-1.14.6-r0.log) |
 | aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | hdf5 1.14.6-r1 | ✅ PASS | 2026-11-27 | [log](../../tests/logs/8.0.6/aarch64le/hdf5-1.14.6-r1.log) |
+| aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | hdf5 2.3.0-r0 | ✅ PASS | 2026-12-12 | [log](../../tests/logs/8.0.6/aarch64le/hdf5-2.3.0-r0.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image | apk:local-dists | hdf5 1.14.6-r0 | ✅ PASS | 2026-11-13 | [log](../../tests/logs/x86_64/hdf5-1.14.6-r0.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | hdf5 1.14.6-r0 | ✅ PASS | 2026-11-24 | [log](../../tests/logs/8.0.6/x86_64/hdf5-1.14.6-r0.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | hdf5 1.14.6-r1 | ✅ PASS | 2026-11-27 | [log](../../tests/logs/8.0.6/x86_64/hdf5-1.14.6-r1.log) |
+| x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | hdf5 2.3.0-r0 | ✅ PASS | 2026-12-12 | [log](../../tests/logs/8.0.6/x86_64/hdf5-2.3.0-r0.log) |
 
 The targets are stock QNX SDP 8.0 QEMU images; [docs/qemu-test-vms.md](../../docs/qemu-test-vms.md) shows how to build the same ones and run the same commands yourself.
 
 ## Versions
 
-This recipe builds **1.14.6**. Every version stays available: packages in `dists/8.0/<arch>/` (`apk add hdf5=<version>`), sources in `ported/hdf5/<version>/`, results per version in `tests/results/`. Newer upstream releases: `scripts/check-updates hdf5`; port one with `scripts/port-update hdf5`.
+This recipe builds **2.3.0**. Kept from earlier: `1.14.6` ([recipe and patches](versions/1.14.6/)). Every version stays available: packages in `dists/8.0/<arch>/` (`apk add hdf5=<version>`), sources in `ported/hdf5/<version>/`, results per version in `tests/results/`. Newer upstream releases: `scripts/check-updates hdf5`; port one with `scripts/port-update hdf5`.
 
 <details><summary>recipe.sh</summary>
 
@@ -299,12 +284,19 @@ This recipe builds **1.14.6**. Every version stays available: packages in `dists
 #   depends on where and when it was built.
 # - Shared libraries only (the tools link them); examples and the test
 #   suite are not built. Thread-safe mode stays off, as in upstream's
-#   default: it cannot be combined with the C++ and high-level APIs.
+#   default.
 # - SZIP filter through libaec (encoder and decoder), DEFLATE through zlib.
 # - Install layout: CMake package files in lib/cmake/hdf5 and COPYING,
 #   RELEASE.txt in share/hdf5 (upstream's defaults are <prefix>/cmake and
 #   <prefix>/share itself, shared with every other component).
-VERSION=1.14.6; GIT=https://github.com/HDFGroup/hdf5.git; REF=hdf5_1.14.6
+# - 2.x (1.14.6 is kept in versions/1.14.6): CMake only, as this recipe
+#   already was; the zlib option is now HDF5_ENABLE_ZLIB_SUPPORT (was
+#   HDF5_ENABLE_Z_LIB_SUPPORT); the sonames go from .so.310 to .so.320
+#   (config/lt_vers.am). hdf5.pc now names libaec's libraries itself
+#   (config/HDF5Pkgconfig.cmake takes an imported target's file), so the
+#   1.14.6 patch that did is gone.
+# The GitHub release is tagged with the bare version ("2.3.0").
+VERSION=2.3.0; GIT=https://github.com/HDFGroup/hdf5.git; REF=2.3.0
 DEPS="zlib libaec"
 BUILDSYS=cmake
 CMAKE_ARGS_EXTRA=(
@@ -312,7 +304,7 @@ CMAKE_ARGS_EXTRA=(
   -DBUILD_SHARED_LIBS=ON -DBUILD_STATIC_LIBS=OFF
   -DHDF5_BUILD_TOOLS=ON -DHDF5_BUILD_HL_LIB=ON -DHDF5_BUILD_CPP_LIB=ON
   -DHDF5_BUILD_FORTRAN=OFF -DHDF5_BUILD_JAVA=OFF
-  -DHDF5_ENABLE_Z_LIB_SUPPORT=ON -DHDF5_ENABLE_SZIP_SUPPORT=ON -DHDF5_ENABLE_SZIP_ENCODING=ON
+  -DHDF5_ENABLE_ZLIB_SUPPORT=ON -DHDF5_ENABLE_SZIP_SUPPORT=ON -DHDF5_ENABLE_SZIP_ENCODING=ON
   -DHDF5_INSTALL_CMAKE_DIR=lib/cmake/hdf5 -DHDF5_INSTALL_DATA_DIR=share/hdf5
   -DH5_DEFAULT_PLUGINDIR=/usr/local/lib/hdf5/plugin
   # dlopen() is in libc (see above)

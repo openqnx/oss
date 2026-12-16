@@ -1,6 +1,6 @@
-VERSION=1.9.1
-TARBALL=https://gnupg.org/ftp/gcrypt/libksba/libksba-1.9.1.tar.bz2
-SHA256=9afdd398b4a076735e1e7fd29c7f6e7670b6c382aee2d3a55aa937b283f43e5b
+VERSION=1.9.2
+TARBALL=https://gnupg.org/ftp/gcrypt/libksba/libksba-1.9.2.tar.bz2
+SHA256=c7e7cf0fa8c556bcd80758bf2dc842bc023fd07461ea684789029db4252c1122
 BUILDSYS=autotools
 DEPS="libgpg-error"
 # configure probes PATH for gpgrt-config and would otherwise pick up the build

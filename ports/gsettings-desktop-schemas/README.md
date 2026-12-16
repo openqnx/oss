@@ -1,4 +1,4 @@
-# gsettings-desktop-schemas 49.0
+# gsettings-desktop-schemas 51.0
 
 > GSettings schemas for settings shared by desktop components
 
@@ -6,7 +6,7 @@
 
 | | |
 |---|---|
-| Upstream | https://gitlab.gnome.org/GNOME/gsettings-desktop-schemas.git (tag `49.0`) |
+| Upstream | https://gitlab.gnome.org/GNOME/gsettings-desktop-schemas.git (tag `51.0`) |
 | Build system | Meson |
 | QNX patches | 0 |
 | Build dependencies | [`glib`](../glib/) |
@@ -81,7 +81,7 @@ source ./env.sh aarch64le              # or x86_64; once per shell
 ### 2. Get the upstream source
 
 ```bash
-git clone --depth 1 -b 49.0 --recurse-submodules --shallow-submodules \
+git clone --depth 1 -b 51.0 --recurse-submodules --shallow-submodules \
     https://gitlab.gnome.org/GNOME/gsettings-desktop-schemas.git src/gsettings-desktop-schemas
 ```
 
@@ -109,7 +109,7 @@ Or all of steps 2–4 at once: `./scripts/qnxbuild -a $QNX_ARCH gsettings-deskto
 
 ### 5. What it installs
 
-98 files under `/usr/local`, 1 headers.
+99 files under `/usr/local`, 1 headers.
 
 The complete list is `stage/<arch>/.manifest/gsettings-desktop-schemas` after a build.
 
@@ -194,22 +194,24 @@ Results recorded in [`tests/results/`](../../tests/results/) (`scripts/record-re
 | aarch64le | QEMU aarch64le, vanilla mkqnximage image | apk:local-dists | gsettings-desktop-schemas 49.0-r0 | ✅ PASS | 2026-11-01 | [log](../../tests/logs/aarch64le/gsettings-desktop-schemas-49.0-r0.log) |
 | aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | gsettings-desktop-schemas 49.0-r0 | ✅ PASS | 2026-11-24 | [log](../../tests/logs/8.0.6/aarch64le/gsettings-desktop-schemas-49.0-r0.log) |
 | aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | gsettings-desktop-schemas 49.0-r1 | ✅ PASS | 2026-11-27 | [log](../../tests/logs/8.0.6/aarch64le/gsettings-desktop-schemas-49.0-r1.log) |
+| aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | gsettings-desktop-schemas 51.0-r0 | ✅ PASS | 2026-12-12 | [log](../../tests/logs/8.0.6/aarch64le/gsettings-desktop-schemas-51.0-r0.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image | apk:local-dists | gsettings-desktop-schemas 49.0-r0 | ✅ PASS | 2026-10-31 | [log](../../tests/logs/x86_64/gsettings-desktop-schemas-49.0-r0.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image | apk:local-dists | gsettings-desktop-schemas 49.0-r0 | ✅ PASS | 2026-11-01 | [log](../../tests/logs/x86_64/gsettings-desktop-schemas-49.0-r0.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | gsettings-desktop-schemas 49.0-r0 | ✅ PASS | 2026-11-24 | [log](../../tests/logs/8.0.6/x86_64/gsettings-desktop-schemas-49.0-r0.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | gsettings-desktop-schemas 49.0-r1 | ✅ PASS | 2026-11-27 | [log](../../tests/logs/8.0.6/x86_64/gsettings-desktop-schemas-49.0-r1.log) |
+| x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | gsettings-desktop-schemas 51.0-r0 | ✅ PASS | 2026-12-12 | [log](../../tests/logs/8.0.6/x86_64/gsettings-desktop-schemas-51.0-r0.log) |
 
 The targets are stock QNX SDP 8.0 QEMU images; [docs/qemu-test-vms.md](../../docs/qemu-test-vms.md) shows how to build the same ones and run the same commands yourself.
 
 ## Versions
 
-This recipe builds **49.0**. Every version stays available: packages in `dists/8.0/<arch>/` (`apk add gsettings-desktop-schemas=<version>`), sources in `ported/gsettings-desktop-schemas/<version>/`, results per version in `tests/results/`. Newer upstream releases: `scripts/check-updates gsettings-desktop-schemas`; port one with `scripts/port-update gsettings-desktop-schemas`.
+This recipe builds **51.0**. Kept from earlier: `49.0` ([recipe and patches](versions/49.0/)). Every version stays available: packages in `dists/8.0/<arch>/` (`apk add gsettings-desktop-schemas=<version>`), sources in `ported/gsettings-desktop-schemas/<version>/`, results per version in `tests/results/`. Newer upstream releases: `scripts/check-updates gsettings-desktop-schemas`; port one with `scripts/port-update gsettings-desktop-schemas`.
 
 <details><summary>recipe.sh</summary>
 
 ```bash
 # GSettings schemas shared by GNOME/GTK applications (data only).
-VERSION=49.0; GIT=https://gitlab.gnome.org/GNOME/gsettings-desktop-schemas.git; REF=49.0
+VERSION=51.0; GIT=https://gitlab.gnome.org/GNOME/gsettings-desktop-schemas.git; REF=51.0
 DEPS="glib"
 BUILDSYS=meson
 MESON_ARGS_EXTRA=( -Dintrospection=false )

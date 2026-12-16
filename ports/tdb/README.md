@@ -1,4 +1,4 @@
-# tdb 1.4.15
+# tdb 1.4.16
 
 > Samba's trivial database: a small multi-process key/value store
 
@@ -6,8 +6,8 @@
 
 | | |
 |---|---|
-| Upstream | https://download.samba.org/pub/tdb/tdb-1.4.15.tar.gz |
-| SHA-256 | `fba09d8df1f1b9072aeae8e78b2bd43c5afef20b2f6deefa633aa14a377a8dd2` |
+| Upstream | https://download.samba.org/pub/tdb/tdb-1.4.16.tar.gz |
+| SHA-256 | `2e0482c4c8578f0b740bff6b849dbe8a0c79e601edbf4f8fe25f2bee58b98ec8` |
 | Build system | custom (see recipe) |
 | QNX patches | 1 |
 | Build dependencies | none |
@@ -73,10 +73,10 @@ No other component has to be built first.
 ### 2. Get the upstream source
 
 ```bash
-URL=https://download.samba.org/pub/tdb/tdb-1.4.15.tar.gz
+URL=https://download.samba.org/pub/tdb/tdb-1.4.16.tar.gz
 mkdir -p dist src/tdb
 curl -fL -o dist/$(basename $URL) $URL
-echo "fba09d8df1f1b9072aeae8e78b2bd43c5afef20b2f6deefa633aa14a377a8dd2  dist/$(basename $URL)" | sha256sum -c -
+echo "2e0482c4c8578f0b740bff6b849dbe8a0c79e601edbf4f8fe25f2bee58b98ec8  dist/$(basename $URL)" | sha256sum -c -
 tar xf dist/$(basename $URL) -C src/tdb --strip-components=1
 ```
 
@@ -140,7 +140,7 @@ Or all of steps 2–4 at once: `./scripts/qnxbuild -a $QNX_ARCH tdb`.
 ```
 /usr/local/lib/libtdb.so
 /usr/local/lib/libtdb.so.1
-/usr/local/lib/libtdb.so.1.4.15
+/usr/local/lib/libtdb.so.1.4.16
 /usr/local/bin/tdbbackup
 /usr/local/bin/tdbdump
 /usr/local/bin/tdbrestore
@@ -229,15 +229,17 @@ Results recorded in [`tests/results/`](../../tests/results/) (`scripts/record-re
 | aarch64le | QEMU aarch64le, vanilla mkqnximage image | apk:local-dists | tdb 1.4.15-r1 | ✅ PASS | 2026-11-05 | [log](../../tests/logs/aarch64le/tdb-1.4.15-r1.log) |
 | aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | tdb 1.4.15-r0 | ✅ PASS | 2026-11-25 | [log](../../tests/logs/8.0.6/aarch64le/tdb-1.4.15-r0.log) |
 | aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | tdb 1.4.15-r1 | ✅ PASS | 2026-11-28 | [log](../../tests/logs/8.0.6/aarch64le/tdb-1.4.15-r1.log) |
+| aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | tdb 1.4.16-r0 | ✅ PASS | 2026-12-12 | [log](../../tests/logs/8.0.6/aarch64le/tdb-1.4.16-r0.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image | apk:local-dists | tdb 1.4.15-r1 | ✅ PASS | 2026-11-04 | [log](../../tests/logs/x86_64/tdb-1.4.15-r1.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | tdb 1.4.15-r0 | ✅ PASS | 2026-11-24 | [log](../../tests/logs/8.0.6/x86_64/tdb-1.4.15-r0.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | tdb 1.4.15-r1 | ✅ PASS | 2026-11-27 | [log](../../tests/logs/8.0.6/x86_64/tdb-1.4.15-r1.log) |
+| x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | tdb 1.4.16-r0 | ✅ PASS | 2026-12-12 | [log](../../tests/logs/8.0.6/x86_64/tdb-1.4.16-r0.log) |
 
 The targets are stock QNX SDP 8.0 QEMU images; [docs/qemu-test-vms.md](../../docs/qemu-test-vms.md) shows how to build the same ones and run the same commands yourself.
 
 ## Versions
 
-This recipe builds **1.4.15**. Every version stays available: packages in `dists/8.0/<arch>/` (`apk add tdb=<version>`), sources in `ported/tdb/<version>/`, results per version in `tests/results/`. Newer upstream releases: `scripts/check-updates tdb`; port one with `scripts/port-update tdb`.
+This recipe builds **1.4.16**. Kept from earlier: `1.4.15` ([recipe and patches](versions/1.4.15/)). Every version stays available: packages in `dists/8.0/<arch>/` (`apk add tdb=<version>`), sources in `ported/tdb/<version>/`, results per version in `tests/results/`. Newer upstream releases: `scripts/check-updates tdb`; port one with `scripts/port-update tdb`.
 
 <details><summary>recipe.sh</summary>
 
@@ -246,9 +248,9 @@ This recipe builds **1.4.15**. Every version stays available: packages in `dists
 # transactions and multi-process locking, used by Samba and others -- with
 # tdbtool, tdbdump, tdbrestore and tdbbackup. Standalone build of the
 # Samba project's release (the copy samba bundles is built with samba).
-VERSION=1.4.15
-TARBALL=https://download.samba.org/pub/tdb/tdb-1.4.15.tar.gz
-SHA256=fba09d8df1f1b9072aeae8e78b2bd43c5afef20b2f6deefa633aa14a377a8dd2
+VERSION=1.4.16
+TARBALL=https://download.samba.org/pub/tdb/tdb-1.4.16.tar.gz
+SHA256=2e0482c4c8578f0b740bff6b849dbe8a0c79e601edbf4f8fe25f2bee58b98ec8
 BUILDSYS=custom
 # waf (Samba's buildtools) in cross mode: every configure question that
 # needs a test program run is answered from ports/tdb/cross-answers-<arch>.txt,

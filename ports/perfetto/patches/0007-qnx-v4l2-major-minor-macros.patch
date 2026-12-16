@@ -1,0 +1,24 @@
+Undefine QNX's major()/minor() macros in the v4l2 tracker
+
+QNX's <sys/types.h>, reached through <memory>, defines major() and minor()
+as macros. The generated v4l2.pbzero.h has accessors of those names, and
+v4l2_tracker.cc failed to compile ("expected unqualified-id before 'int'" at
+"int32_t minor() const"). The tracker undefines the two macros after its
+includes of system headers; it never uses the macros.
+
+Upstream-Status: QNX-specific
+
+--- a/src/trace_processor/importers/ftrace/v4l2_tracker.cc
++++ b/src/trace_processor/importers/ftrace/v4l2_tracker.cc
+@@ -25,6 +25,11 @@
+ #include "src/trace_processor/importers/common/track_tracker.h"
+ #include "src/trace_processor/importers/ftrace/v4l2_tracker.h"
+ 
++// QNX's <sys/types.h> (reached through <memory>) defines major() and minor()
++// as macros; the v4l2 events have fields of those names.
++#undef major
++#undef minor
++
+ #include "protos/perfetto/trace/ftrace/ftrace_event.pbzero.h"
+ #include "protos/perfetto/trace/ftrace/v4l2.pbzero.h"
+ 

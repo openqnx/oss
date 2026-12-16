@@ -1,0 +1,46 @@
+Define traced_relay's integration tests only when integration tests are on
+
+gn gen failed with integration tests off (args enable_perfetto_integration_tests
+= false):
+  ERROR Unresolved dependencies.
+  //src/traced_relay:integrationtests needs //test:test_helper
+src/traced_relay/BUILD.gn defines its integrationtests source set
+unconditionally, while test:test_helper exists only when integration tests,
+benchmarks or fuzzers are on; GN resolves every target of a loaded build file,
+and traced_relay's file is loaded for the traced_relay program. The source set
+is now defined only with enable_perfetto_integration_tests, as the root
+BUILD.gn already uses it only then. No change to any built program.
+
+Upstream-Status: QNX-specific
+
+--- a/src/traced_relay/BUILD.gn
++++ b/src/traced_relay/BUILD.gn
+@@ -67,15 +67,17 @@
+   ]
+ }
+ 
+-source_set("integrationtests") {
+-  testonly = true
+-  deps = [
+-    ":lib",
+-    "../../gn:default_deps",
+-    "../../gn:gtest_and_gmock",
+-    "../../test:test_helper",
+-    "../base",
+-    "../base:test_support",
+-  ]
+-  sources = [ "relay_service_integrationtest.cc" ]
++if (enable_perfetto_integration_tests) {
++  source_set("integrationtests") {
++    testonly = true
++    deps = [
++      ":lib",
++      "../../gn:default_deps",
++      "../../gn:gtest_and_gmock",
++      "../../test:test_helper",
++      "../base",
++      "../base:test_support",
++    ]
++    sources = [ "relay_service_integrationtest.cc" ]
++  }
+ }

@@ -1,0 +1,67 @@
+QNX: the early CPU warning crashed programs that load libc++ first (arm64)
+
+CPUIDInfo::LogEarlyWarning() wrote to std::cerr when no logger exists yet. On
+arm64 the CPUIDInfo singleton is built during libonnxruntime.so's static
+initialization: the dispatch table in mlas/lib/rotary_embedding_kernel_neon.cpp
+is a namespace-scope object whose initializer calls
+MlasFp16AccelerationSupported(). With cpuinfo off (there is no QNX backend)
+the vendor is unknown, so VendorInfoInit() always issues the warning.
+
+QNX's loader runs the initializers in the reverse of the order in which the
+libraries were loaded, not in dependency order. A program that names libc++
+itself and reaches libonnxruntime only through another library (libpiper)
+loads libc++ first and therefore initializes it after libonnxruntime: std::cerr
+is not constructed yet, its vtable pointer is null, and
+std::ostream::sentry::sentry() faults (SIGSEGV before main). A program that
+names libonnxruntime ahead of libc++ is not affected, and neither is x86_64,
+where nothing asks for CPUIDInfo during static initialization.
+
+The message goes to stderr with fprintf() instead, which does not depend on
+the C++ library's initializers having run.
+
+The "Unknown CPU vendor" warning itself is left out on QNX, as upstream does
+for WebAssembly: without cpuinfo the vendor is never known, and every process
+that loads the library printed the line.
+
+Upstream-Status: Pending
+---
+--- a/onnxruntime/core/common/cpuid_info.cc
++++ b/onnxruntime/core/common/cpuid_info.cc
+@@ -3,6 +3,7 @@
+ // Licensed under the MIT License.
+ #include "core/common/cpuid_info.h"
+ 
++#include <cstdio>
+ #include <iostream>
+ #include <optional>
+ 
+@@ -115,7 +116,15 @@
+   if (logging::LoggingManager::HasDefaultLogger()) {
+     LOGS_DEFAULT(WARNING) << message;
+   } else {
+-    std::cerr << "onnxruntime cpuid_info warning: " << message << "\n";
++    // Not std::cerr: this runs while the CPUIDInfo singleton is built, and on
++    // arm64 that is during the library's own static initialization (the
++    // dispatch table in mlas/lib/rotary_embedding_kernel_neon.cpp asks for the
++    // CPU features). A dynamic loader that initializes libraries in the
++    // reverse of the order it loaded them (QNX) can get here before the C++
++    // library has constructed its standard streams, and writing to std::cerr
++    // then dereferences a null vtable pointer. The C stream is always ready.
++    std::fprintf(stderr, "onnxruntime cpuid_info warning: %.*s\n",
++                 static_cast<int>(message.size()), message.data());
+   }
+ }
+ 
+--- a/onnxruntime/core/common/cpuid_info_vendor.cc
++++ b/onnxruntime/core/common/cpuid_info_vendor.cc
+@@ -243,7 +243,9 @@
+   if (vendor_info == nullptr) {
+     // On Wasm/Emscripten, cpuinfo cannot detect the CPU vendor, so suppress the
+     // unhelpful warning there while still reporting a consistent "unknown" vendor.
+-#if !defined(__wasm__)
++    // Neither can it on QNX, where cpuinfo has no backend and is not built:
++    // every process that loads the library would print the warning.
++#if !defined(__wasm__) && !defined(__QNX__)
+     LogEarlyWarning(MakeString("Unknown CPU vendor. cpuinfo_vendor value: ", static_cast<int>(vendor)));
+ #endif
+     vendor_info = &kUnknownCpuVendorInfo;

@@ -1,4 +1,4 @@
-# xfce4-screenshooter 1.11.3
+# xfce4-screenshooter 1.11.4
 
 > Xfce screenshot tool: screen, window or region, to a file or the clipboard; also a panel plugin
 
@@ -6,8 +6,8 @@
 
 | | |
 |---|---|
-| Upstream | https://archive.xfce.org/src/apps/xfce4-screenshooter/1.11/xfce4-screenshooter-1.11.3.tar.xz |
-| SHA-256 | `1f6a14f7d1b0c440f31e24a8cc4fe2996185357fa786f0c2cdfe564ef673a710` |
+| Upstream | https://archive.xfce.org/src/apps/xfce4-screenshooter/1.11/xfce4-screenshooter-1.11.4.tar.xz |
+| SHA-256 | `20ce209a3d50682a9332ea0cbdd0e5fe41e5f4d30d5c0a07902ff7cc1cb7776a` |
 | Build system | Meson |
 | QNX patches | 2 |
 | Build dependencies | [`glib`](../glib/) [`gtk3`](../gtk3/) [`libxfce4util`](../libxfce4util/) [`libxfce4ui`](../libxfce4ui/) [`xfconf`](../xfconf/) [`xfce4-panel`](../xfce4-panel/) [`exo`](../exo/) [`gtk-layer-shell`](../gtk-layer-shell/) [`wayland`](../wayland/) [`wayland-protocols`](../wayland-protocols/) |
@@ -79,10 +79,10 @@ source ./env.sh aarch64le              # or x86_64; once per shell
 ### 2. Get the upstream source
 
 ```bash
-URL=https://archive.xfce.org/src/apps/xfce4-screenshooter/1.11/xfce4-screenshooter-1.11.3.tar.xz
+URL=https://archive.xfce.org/src/apps/xfce4-screenshooter/1.11/xfce4-screenshooter-1.11.4.tar.xz
 mkdir -p dist src/xfce4-screenshooter
 curl -fL -o dist/$(basename $URL) $URL
-echo "1f6a14f7d1b0c440f31e24a8cc4fe2996185357fa786f0c2cdfe564ef673a710  dist/$(basename $URL)" | sha256sum -c -
+echo "20ce209a3d50682a9332ea0cbdd0e5fe41e5f4d30d5c0a07902ff7cc1cb7776a  dist/$(basename $URL)" | sha256sum -c -
 tar xf dist/$(basename $URL) -C src/xfce4-screenshooter --strip-components=1
 ```
 
@@ -139,7 +139,7 @@ Or all of steps 2–4 at once: `./scripts/qnxbuild -a $QNX_ARCH xfce4-screenshoo
 
 ### 5. What it installs
 
-71 files under `/usr/local`, 1 programs.
+72 files under `/usr/local`, 1 programs.
 
 ```
 /usr/local/bin/xfce4-screenshooter
@@ -209,13 +209,15 @@ Results recorded in [`tests/results/`](../../tests/results/) (`scripts/record-re
 | Arch | Target | Installed from | Version | Result | Date | Log |
 |---|---|---|---|---|---|---|
 | aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | xfce4-screenshooter 1.11.3-r0 | ✅ PASS | 2026-11-28 | [log](../../tests/logs/8.0.6/aarch64le/xfce4-screenshooter-1.11.3-r0.log) |
+| aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | xfce4-screenshooter 1.11.4-r0 | ✅ PASS | 2026-12-12 | [log](../../tests/logs/8.0.6/aarch64le/xfce4-screenshooter-1.11.4-r0.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | xfce4-screenshooter 1.11.3-r0 | ✅ PASS | 2026-11-27 | [log](../../tests/logs/8.0.6/x86_64/xfce4-screenshooter-1.11.3-r0.log) |
+| x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | xfce4-screenshooter 1.11.4-r0 | ✅ PASS | 2026-12-12 | [log](../../tests/logs/8.0.6/x86_64/xfce4-screenshooter-1.11.4-r0.log) |
 
 The targets are stock QNX SDP 8.0 QEMU images; [docs/qemu-test-vms.md](../../docs/qemu-test-vms.md) shows how to build the same ones and run the same commands yourself.
 
 ## Versions
 
-This recipe builds **1.11.3**. Every version stays available: packages in `dists/8.0/<arch>/` (`apk add xfce4-screenshooter=<version>`), sources in `ported/xfce4-screenshooter/<version>/`, results per version in `tests/results/`. Newer upstream releases: `scripts/check-updates xfce4-screenshooter`; port one with `scripts/port-update xfce4-screenshooter`.
+This recipe builds **1.11.4**. Kept from earlier: `1.11.3` ([recipe and patches](versions/1.11.3/)). Every version stays available: packages in `dists/8.0/<arch>/` (`apk add xfce4-screenshooter=<version>`), sources in `ported/xfce4-screenshooter/<version>/`, results per version in `tests/results/`. Newer upstream releases: `scripts/check-updates xfce4-screenshooter`; port one with `scripts/port-update xfce4-screenshooter`.
 
 <details><summary>recipe.sh</summary>
 
@@ -226,9 +228,9 @@ This recipe builds **1.11.3**. Every version stays available: packages in `dists
 # plugin. On Wayland it captures through wlr-screencopy (labwc has it, as the
 # QNX screen share webrtc-screencast shows) and selects regions on a
 # layer-shell surface.
-VERSION=1.11.3
-TARBALL=https://archive.xfce.org/src/apps/xfce4-screenshooter/1.11/xfce4-screenshooter-1.11.3.tar.xz
-SHA256=1f6a14f7d1b0c440f31e24a8cc4fe2996185357fa786f0c2cdfe564ef673a710
+VERSION=1.11.4
+TARBALL=https://archive.xfce.org/src/apps/xfce4-screenshooter/1.11/xfce4-screenshooter-1.11.4.tar.xz
+SHA256=20ce209a3d50682a9332ea0cbdd0e5fe41e5f4d30d5c0a07902ff7cc1cb7776a
 DEPS="glib gtk3 libxfce4util libxfce4ui xfconf xfce4-panel exo gtk-layer-shell wayland wayland-protocols"
 RUNTIME_DEPS="libxfce4ui xfconf"
 BUILDSYS=meson

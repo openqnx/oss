@@ -1,0 +1,1 @@
+Minimal low-level HTTP client: connection pooling, HTTP/1.1 (httpx2's core)

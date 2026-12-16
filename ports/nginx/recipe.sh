@@ -4,9 +4,9 @@
 # answer the probes that would run a test program (type sizes and byte
 # order at compile time, run-tests taken from compile-and-link); 0002 is a
 # signedness fix for QNX's unsigned blkcnt_t.
-VERSION=1.31.10
-TARBALL=https://nginx.org/download/nginx-1.31.10.tar.gz
-SHA256=a9b690957fca84abdae8a9b52d66b1bb459282d7f01fe4b94b498ed8e977bdb3
+VERSION=1.31.11
+TARBALL=https://nginx.org/download/nginx-1.31.11.tar.gz
+SHA256=70a9423c0adb82c6092ce2aed7b724c0fb5a50ca15749b1be36f5d76eb19915e
 BUILDSYS=custom
 # libxcrypt: crypt() for auth_basic password files; QNX's libc has none.
 DEPS="openssl pcre2 zlib libxcrypt"

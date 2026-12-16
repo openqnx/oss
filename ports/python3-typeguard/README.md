@@ -1,4 +1,4 @@
-# python3-typeguard 4.6.1
+# python3-typeguard 4.7.0
 
 > Run-time type checking
 
@@ -6,8 +6,8 @@
 
 | | |
 |---|---|
-| Upstream | https://files.pythonhosted.org/packages/04/d5/ab99dd595bd3cc307346c9c644556b627ca0bd273d3ee23041e8ac4f20dd/typeguard-4.6.1-py3-none-any.whl |
-| SHA-256 | `aca1f365124873d5325b18aad1a3689d62f7184abe32d899413562cf51729d02` |
+| Upstream | https://files.pythonhosted.org/packages/d3/1e/c766744774d5cdf7733f183b52941ca80e201e9f523900aceb00d832bdb1/typeguard-4.7.0-py3-none-any.whl |
+| SHA-256 | `18464521f97ed12123218be0feaa0ede5ec4e55c09ee30ebe3ada7b2266d5674` |
 | Build system | custom (see recipe) |
 | QNX patches | 0 |
 | Build dependencies | [`python3`](../python3/) [`python3-typing-extensions`](../python3-typing-extensions/) |
@@ -79,10 +79,10 @@ source ./env.sh aarch64le              # or x86_64; once per shell
 ### 2. Get the upstream source
 
 ```bash
-URL=https://files.pythonhosted.org/packages/04/d5/ab99dd595bd3cc307346c9c644556b627ca0bd273d3ee23041e8ac4f20dd/typeguard-4.6.1-py3-none-any.whl
+URL=https://files.pythonhosted.org/packages/d3/1e/c766744774d5cdf7733f183b52941ca80e201e9f523900aceb00d832bdb1/typeguard-4.7.0-py3-none-any.whl
 mkdir -p dist src/python3-typeguard
 curl -fL -o dist/$(basename $URL) $URL
-echo "aca1f365124873d5325b18aad1a3689d62f7184abe32d899413562cf51729d02  dist/$(basename $URL)" | sha256sum -c -
+echo "18464521f97ed12123218be0feaa0ede5ec4e55c09ee30ebe3ada7b2266d5674  dist/$(basename $URL)" | sha256sum -c -
 tar xf dist/$(basename $URL) -C src/python3-typeguard --strip-components=1
 ```
 
@@ -221,6 +221,9 @@ Results recorded in [`tests/results/`](../../tests/results/) (`scripts/record-re
 | aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | python3-typing-extensions 4.16.0-r1 | ✅ PASS | 2026-11-28 | [log](../../tests/logs/8.0.6/aarch64le/python3-typing-extensions-4.16.0-r1.log) |
 | aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | python3-filelock 4.3.2-r0 | ✅ PASS | 2026-11-29 | [log](../../tests/logs/8.0.6/aarch64le/python3-filelock-4.3.2-r0.log) |
 | aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | python3-platformdirs 4.14.9-r0 | ✅ PASS | 2026-11-29 | [log](../../tests/logs/8.0.6/aarch64le/python3-platformdirs-4.14.9-r0.log) |
+| aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | python3-filelock 4.4.2-r0 | ✅ PASS | 2026-12-12 | [log](../../tests/logs/8.0.6/aarch64le/python3-filelock-4.4.2-r0.log) |
+| aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | python3-platformdirs 4.14.10-r0 | ✅ PASS | 2026-12-12 | [log](../../tests/logs/8.0.6/aarch64le/python3-platformdirs-4.14.10-r0.log) |
+| aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | python3-typeguard 4.7.0-r0 | ✅ PASS | 2026-12-12 | [log](../../tests/logs/8.0.6/aarch64le/python3-typeguard-4.7.0-r0.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image | apk:local-dists | python3-appdirs 1.4.4-r0 | ✅ PASS | 2026-11-05 | [log](../../tests/logs/x86_64/python3-appdirs-1.4.4-r0.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image | apk:local-dists | python3-attrs 26.1.0-r0 | ✅ PASS | 2026-11-05 | [log](../../tests/logs/x86_64/python3-attrs-26.1.0-r0.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image | apk:local-dists | python3-cattrs 26.2.1-r0 | ✅ PASS | 2026-11-05 | [log](../../tests/logs/x86_64/python3-cattrs-26.2.1-r0.log) |
@@ -262,12 +265,15 @@ Results recorded in [`tests/results/`](../../tests/results/) (`scripts/record-re
 | x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | python3-typing-extensions 4.16.0-r1 | ✅ PASS | 2026-11-27 | [log](../../tests/logs/8.0.6/x86_64/python3-typing-extensions-4.16.0-r1.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | python3-filelock 4.3.2-r0 | ✅ PASS | 2026-11-29 | [log](../../tests/logs/8.0.6/x86_64/python3-filelock-4.3.2-r0.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | python3-platformdirs 4.14.9-r0 | ✅ PASS | 2026-11-29 | [log](../../tests/logs/8.0.6/x86_64/python3-platformdirs-4.14.9-r0.log) |
+| x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | python3-filelock 4.4.2-r0 | ✅ PASS | 2026-12-12 | [log](../../tests/logs/8.0.6/x86_64/python3-filelock-4.4.2-r0.log) |
+| x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | python3-platformdirs 4.14.10-r0 | ✅ PASS | 2026-12-12 | [log](../../tests/logs/8.0.6/x86_64/python3-platformdirs-4.14.10-r0.log) |
+| x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | python3-typeguard 4.7.0-r0 | ✅ PASS | 2026-12-12 | [log](../../tests/logs/8.0.6/x86_64/python3-typeguard-4.7.0-r0.log) |
 
 The targets are stock QNX SDP 8.0 QEMU images; [docs/qemu-test-vms.md](../../docs/qemu-test-vms.md) shows how to build the same ones and run the same commands yourself.
 
 ## Versions
 
-This recipe builds **4.6.1**. Kept from earlier: `4.6.0` ([recipe and patches](versions/4.6.0/)). Every version stays available: packages in `dists/8.0/<arch>/` (`apk add python3-typeguard=<version>`), sources in `ported/python3-typeguard/<version>/`, results per version in `tests/results/`. Newer upstream releases: `scripts/check-updates python3-typeguard`; port one with `scripts/port-update python3-typeguard`.
+This recipe builds **4.7.0**. Kept from earlier: `4.6.0` ([recipe and patches](versions/4.6.0/)), `4.6.1` ([recipe and patches](versions/4.6.1/)). Every version stays available: packages in `dists/8.0/<arch>/` (`apk add python3-typeguard=<version>`), sources in `ported/python3-typeguard/<version>/`, results per version in `tests/results/`. Newer upstream releases: `scripts/check-updates python3-typeguard`; port one with `scripts/port-update python3-typeguard`.
 
 <details><summary>recipe.sh</summary>
 
@@ -275,9 +281,9 @@ This recipe builds **4.6.1**. Kept from earlier: `4.6.0` ([recipe and patches](v
 # typeguard: run-time type checking.
 # Pure Python: the published wheel is platform independent, so it is
 # installed as released (see scripts/lib/pywheel.sh).
-VERSION=4.6.1
-TARBALL=https://files.pythonhosted.org/packages/04/d5/ab99dd595bd3cc307346c9c644556b627ca0bd273d3ee23041e8ac4f20dd/typeguard-4.6.1-py3-none-any.whl
-SHA256=aca1f365124873d5325b18aad1a3689d62f7184abe32d899413562cf51729d02
+VERSION=4.7.0
+TARBALL=https://files.pythonhosted.org/packages/d3/1e/c766744774d5cdf7733f183b52941ca80e201e9f523900aceb00d832bdb1/typeguard-4.7.0-py3-none-any.whl
+SHA256=18464521f97ed12123218be0feaa0ede5ec4e55c09ee30ebe3ada7b2266d5674
 DEPS="python3 python3-typing-extensions"
 # Python modules are imported, not linked: what they need is named here.
 RUNTIME_DEPS="python3 python3-typing-extensions"

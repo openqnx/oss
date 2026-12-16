@@ -1,4 +1,4 @@
-# folly 2026.11.23.00
+# folly 2026.12.07.00
 
 > Open-source C++ library developed and used at Facebook
 
@@ -6,9 +6,9 @@
 
 | | |
 |---|---|
-| Upstream | https://github.com/facebook/folly.git (tag `v2026.11.23.00`) |
+| Upstream | https://github.com/facebook/folly.git (tag `v2026.12.07.00`) |
 | Build system | CMake |
-| QNX patches | 6 |
+| QNX patches | 7 |
 | Build dependencies | [`boost`](../boost/) [`fast-float`](../fast-float/) [`fmt`](../fmt/) [`gflags`](../gflags/) [`glog`](../glog/) [`libevent`](../libevent/) [`openssl`](../openssl/) [`zlib`](../zlib/) [`zstd`](../zstd/) [`lz4`](../lz4/) [`xz`](../xz/) [`bzip2`](../bzip2/) [`libsodium`](../libsodium/) |
 | Run-time dependencies | [`boost`](../boost/) [`bzip2`](../bzip2/) [`fmt`](../fmt/) [`gflags`](../gflags/) [`glog`](../glog/) [`libevent`](../libevent/) [`libsodium`](../libsodium/) [`lz4`](../lz4/) [`openssl`](../openssl/) [`xz`](../xz/) [`zlib`](../zlib/) [`zstd`](../zstd/) |
 | Targets | QNX SDP 8.0 — `aarch64le`, `x86_64` |
@@ -81,13 +81,13 @@ source ./env.sh aarch64le              # or x86_64; once per shell
 ### 2. Get the upstream source
 
 ```bash
-git clone --depth 1 -b v2026.11.23.00 --recurse-submodules --shallow-submodules \
+git clone --depth 1 -b v2026.12.07.00 --recurse-submodules --shallow-submodules \
     https://github.com/facebook/folly.git src/folly
 ```
 
 ### 3. Apply the QNX patches
 
-6 patch(es), each a separate file in [`patches/`](patches/), applied in order:
+7 patch(es), each a separate file in [`patches/`](patches/), applied in order:
 
 ```bash
 patch -p1 -d src/folly < ports/folly/patches/0001-qnx-no-syscall.patch
@@ -96,6 +96,7 @@ patch -p1 -d src/folly < ports/folly/patches/0003-qnx-farmhash.patch
 patch -p1 -d src/folly < ports/folly/patches/0004-qnx-simple-math-sse2.patch
 patch -p1 -d src/folly < ports/folly/patches/0005-qnx-cxxabi-supcxx.patch
 patch -p1 -d src/folly < ports/folly/patches/0006-no-installed-certs-dir.patch
+patch -p1 -d src/folly < ports/folly/patches/0007-qnx-libatomic.patch
 ```
 
 **[`0001-qnx-no-syscall.patch`](patches/0001-qnx-no-syscall.patch)** — Build without syscall(2) on QNX.
@@ -185,6 +186,28 @@ Touches: `folly/lang/Exception.cpp` · Upstream status: Pending
 
 Touches: `CMakeLists.txt` · Upstream status: Pending
 
+**[`0007-qnx-libatomic.patch`](patches/0007-qnx-libatomic.patch)** — Link GNU libatomic by path on QNX without exporting the path.
+
+> folly's atomic_shared_ptr keeps its state in a 16-byte std::atomic, and the
+> configure check (FOLLY_CPP_ATOMIC_BUILTIN) now has one too. GCC 12 does not
+> expand 16-byte atomics inline on x86_64 or AArch64: it calls
+> __atomic_load_16 and friends in GNU libatomic. QNX ships that library as a
+> static archive in the compiler's own library directory only
+> (<target>/<cpu>/lib/gcc/<version>/libatomic.a), which find_library() does not
+> search, and a build environment can have another, empty libatomic.a earlier
+> on the link line (a stub that makes "-latomic" a no-op), so linking by name
+> finds no __atomic_*_16 and the configure step stops with "unable to link C++
+> std::atomic code".
+>
+> The recipe passes the archive's path in ATOMIC_LIBRARY. Upstream would put
+> that path in FOLLY_LINK_LIBRARIES, and so in the installed
+> folly-targets.cmake and libfolly.pc. On QNX, for a library given by path:
+> link it by path in the build tree only ($<BUILD_INTERFACE:...>, added after
+> the pkg-config variables are generated) and keep the name "atomic" in the
+> link interface, as upstream does when find_library() finds nothing.
+
+Touches: `CMakeLists.txt`, `cmake/folly-deps.cmake` · Upstream status: Inappropriate [QNX-specific]
+
 ### 4. Configure, build and install into the staging tree
 
 ```bash
@@ -218,31 +241,31 @@ DESTDIR=$STAGE cmake --install build/$QNX_ARCH/folly
 Why the configuration looks like this (from [`recipe.sh`](recipe.sh)):
 
 - folly: Facebook's open source C++ library -- containers (F14 hash maps, small_vector, fbvector, ConcurrentHashMap), futures and executors, coroutines, string formatting and conversion (to/from), dynamic/JSON, synchronization primitives, IOBuf, async I/O on libevent, and more. folly tags a release every week; this is one of them.
-- Not snappy: the snappy component is built without RTTI (as upstream builds it) and folly subclasses snappy::Source, whose typeinfo then does not exist (the same reason as in the rocksdb recipe). Optional dependencies not used: libdwarf/libiberty/libunwind/backtrace (folly's symbolizer and stack traces are written for glibc/Linux ELF introspection), libaio and liburing (Linux-only I/O). libevent is found by library name: the libevent component's CMake package file names /usr/local/lib directly instead of a path relative to itself, which does not exist on the build machine. Run-time probes a cross build cannot run (hazard 20), answered for QNX: unaligned loads work on x86_64 and on ARMv8-A (exit 0); an undefined weak symbol resolves to null as on any ELF system (0); there is no linux-vdso.so.1 (1); wcstol works (0); HAVE_VSNPRINTF_ERRORS is read by a test only (1). Shared libraries (upstream supports them, and recommends static for ABI reasons): the package then carries one libfolly.so instead of an archive that every consumer has to link with folly's dozen dependencies itself. The libraries' version, and so their soname, is folly's PACKAGE_VERSION, which in a source build defaults to "0.58.0-dev" (libfolly.so.0.58.0-dev). The release tag is the version: folly makes no ABI promise between weekly releases, so each one gets a soname of its own. (No double-conversion: this folly converts floating point with fast_float.)
+- Not snappy: the snappy component is built without RTTI (as upstream builds it) and folly subclasses snappy::Source, whose typeinfo then does not exist (the same reason as in the rocksdb recipe). Optional dependencies not used: libdwarf/libiberty/libunwind/backtrace (folly's symbolizer and stack traces are written for glibc/Linux ELF introspection), libaio and liburing (Linux-only I/O). libevent is found by library name: the libevent component's CMake package file names /usr/local/lib directly instead of a path relative to itself, which does not exist on the build machine. Run-time probes a cross build cannot run (hazard 20), answered for QNX: unaligned loads work on x86_64 and on ARMv8-A (exit 0); an undefined weak symbol resolves to null as on any ELF system (0); there is no linux-vdso.so.1 (1); wcstol works (0); HAVE_VSNPRINTF_ERRORS is read by a test only (1). Shared libraries (upstream supports them, and recommends static for ABI reasons): the package then carries one libfolly.so instead of an archive that every consumer has to link with folly's dozen dependencies itself. The libraries' version, and so their soname, is folly's PACKAGE_VERSION, which in a source build defaults to "0.58.0-dev" (libfolly.so.0.58.0-dev). The release tag is the version: folly makes no ABI promise between weekly releases, so each one gets a soname of its own. (No double-conversion: this folly converts floating point with fast_float.) libatomic: atomic_shared_ptr keeps a 16-byte std::atomic, and GCC 12 calls GNU libatomic for those (__atomic_load_16, ...) on both architectures; the configure check FOLLY_CPP_ATOMIC_BUILTIN tests exactly that. The SDP has libatomic as a static archive in the compiler's own library directory only, and the staging tree's empty libatomic.a stub comes first for "-latomic", so the archive is passed by path (patches/0007 keeps the path out of the installed CMake and pkg-config files; they say "atomic").
 
 Or all of steps 2–4 at once: `./scripts/qnxbuild -a $QNX_ARCH folly`.
 
 ### 5. What it installs
 
-1068 files under `/usr/local`: 20 shared-library entries, 1044 headers.
+1066 files under `/usr/local`: 20 shared-library entries, 1042 headers.
 
 ```
 /usr/local/lib/libfolly.so
-/usr/local/lib/libfolly.so.2026.11.23.00
+/usr/local/lib/libfolly.so.2026.12.07.00
 /usr/local/lib/libfolly_benchmark_util.so
-/usr/local/lib/libfolly_benchmark_util.so.2026.11.23.00
+/usr/local/lib/libfolly_benchmark_util.so.2026.12.07.00
 /usr/local/lib/libfolly_crypto_detail_math_operation_avx2_disable.so
-/usr/local/lib/libfolly_crypto_detail_math_operation_avx2_disable.so.2026.11.23.00
+/usr/local/lib/libfolly_crypto_detail_math_operation_avx2_disable.so.2026.12.07.00
 /usr/local/lib/libfolly_crypto_detail_math_operation_sse2_disable.so
-/usr/local/lib/libfolly_crypto_detail_math_operation_sse2_disable.so.2026.11.23.00
+/usr/local/lib/libfolly_crypto_detail_math_operation_sse2_disable.so.2026.12.07.00
 /usr/local/lib/libfolly_crypto_lt_hash_avx2.so
-/usr/local/lib/libfolly_crypto_lt_hash_avx2.so.2026.11.23.00
+/usr/local/lib/libfolly_crypto_lt_hash_avx2.so.2026.12.07.00
 /usr/local/lib/libfolly_crypto_lt_hash_sse2.so
-/usr/local/lib/libfolly_crypto_lt_hash_sse2.so.2026.11.23.00
+/usr/local/lib/libfolly_crypto_lt_hash_sse2.so.2026.12.07.00
 /usr/local/lib/libfolly_memcpy-use.so
-/usr/local/lib/libfolly_memcpy-use.so.2026.11.23.00
+/usr/local/lib/libfolly_memcpy-use.so.2026.12.07.00
 /usr/local/lib/libfolly_memset-use.so
-/usr/local/lib/libfolly_memset-use.so.2026.11.23.00
+/usr/local/lib/libfolly_memset-use.so.2026.12.07.00
 ...
 ```
 
@@ -313,8 +336,9 @@ PASS folly
    - tryTo<int>(\"12x\") reports an error
    - to<uint8_t>(300) throws ConversionError (overflow)
    - split and join
-   - stringPrintf, trimWhitespace
+   - cEscape, cUnescape, trimWhitespace
    - hexlify
+   - atomic_shared_ptr load/store/compare_exchange, 4 reader threads
    - parseJson
    - toJson with sorted keys
    - JSON round trip
@@ -328,8 +352,7 @@ PASS folly
    - get() with a 50 ms timeout throws FutureTimeout
    - coroutine Task: ((1+2)+4)*6 = 42
    - coroutine scheduled on the pool
-   - EventBase timer (30 ms) on its own thread
-   - ... and 6 more
+   - ... and 7 more
 
 Results recorded in [`tests/results/`](../../tests/results/) (`scripts/record-results`, `scripts/verify-on-target`):
 
@@ -342,6 +365,8 @@ Results recorded in [`tests/results/`](../../tests/results/) (`scripts/record-re
 | aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | folly 2026.10.26.00-r3 | ✅ PASS | 2026-11-27 | [log](../../tests/logs/8.0.6/aarch64le/folly-2026.10.26.00-r3.log) |
 | aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | folly 2026.11.23.00-r0 | ✅ PASS | 2026-11-29 | [log](../../tests/logs/8.0.6/aarch64le/folly-2026.11.23.00-r0.log) |
 | aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | folly 2026.11.23.00-r1 | ✅ PASS | 2026-12-08 | [log](../../tests/logs/8.0.6/aarch64le/folly-2026.11.23.00-r1.log) |
+| aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | folly 2026.12.07.00-r0 | ✅ PASS | 2026-12-10 | [log](../../tests/logs/8.0.6/aarch64le/folly-2026.12.07.00-r0.log) |
+| aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | folly 2026.12.07.00-r1 | ✅ PASS | 2026-12-12 | [log](../../tests/logs/8.0.6/aarch64le/folly-2026.12.07.00-r1.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image | apk:local-dists | folly 2026.10.26.00-r1 | ✅ PASS | 2026-11-01 | [log](../../tests/logs/x86_64/folly-2026.10.26.00-r1.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | folly 2026.10.26.00-r0 | ✅ PASS | 2026-11-21 | [log](../../tests/logs/8.0.6/x86_64/folly-2026.10.26.00-r0.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | folly 2026.10.26.00-r1 | ❌ FAIL | 2026-11-24 | [log](../../tests/logs/8.0.6/x86_64/folly-2026.10.26.00-r1.log) |
@@ -349,12 +374,14 @@ Results recorded in [`tests/results/`](../../tests/results/) (`scripts/record-re
 | x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | folly 2026.10.26.00-r3 | ✅ PASS | 2026-11-27 | [log](../../tests/logs/8.0.6/x86_64/folly-2026.10.26.00-r3.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | folly 2026.11.23.00-r0 | ✅ PASS | 2026-11-29 | [log](../../tests/logs/8.0.6/x86_64/folly-2026.11.23.00-r0.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | folly 2026.11.23.00-r1 | ✅ PASS | 2026-12-08 | [log](../../tests/logs/8.0.6/x86_64/folly-2026.11.23.00-r1.log) |
+| x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | folly 2026.12.07.00-r0 | ✅ PASS | 2026-12-10 | [log](../../tests/logs/8.0.6/x86_64/folly-2026.12.07.00-r0.log) |
+| x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | folly 2026.12.07.00-r1 | ✅ PASS | 2026-12-12 | [log](../../tests/logs/8.0.6/x86_64/folly-2026.12.07.00-r1.log) |
 
 The targets are stock QNX SDP 8.0 QEMU images; [docs/qemu-test-vms.md](../../docs/qemu-test-vms.md) shows how to build the same ones and run the same commands yourself.
 
 ## Versions
 
-This recipe builds **2026.11.23.00**. Kept from earlier: `2026.10.26.00` ([recipe and patches](versions/2026.10.26.00/)). Every version stays available: packages in `dists/8.0/<arch>/` (`apk add folly=<version>`), sources in `ported/folly/<version>/`, results per version in `tests/results/`. Newer upstream releases: `scripts/check-updates folly`; port one with `scripts/port-update folly`.
+This recipe builds **2026.12.07.00**. Kept from earlier: `2026.10.26.00` ([recipe and patches](versions/2026.10.26.00/)), `2026.11.23.00` ([recipe and patches](versions/2026.11.23.00/)). Every version stays available: packages in `dists/8.0/<arch>/` (`apk add folly=<version>`), sources in `ported/folly/<version>/`, results per version in `tests/results/`. Newer upstream releases: `scripts/check-updates folly`; port one with `scripts/port-update folly`.
 
 <details><summary>recipe.sh</summary>
 
@@ -364,7 +391,7 @@ This recipe builds **2026.11.23.00**. Kept from earlier: `2026.10.26.00` ([recip
 # coroutines, string formatting and conversion (to/from), dynamic/JSON,
 # synchronization primitives, IOBuf, async I/O on libevent, and more.
 # folly tags a release every week; this is one of them.
-VERSION=2026.11.23.00; GIT=https://github.com/facebook/folly.git; REF=v2026.11.23.00
+VERSION=2026.12.07.00; GIT=https://github.com/facebook/folly.git; REF=v2026.12.07.00
 DEPS="boost fast-float fmt gflags glog libevent openssl zlib zstd lz4 xz bzip2 libsodium"
 # Not snappy: the snappy component is built without RTTI (as upstream builds
 # it) and folly subclasses snappy::Source, whose typeinfo then does not exist
@@ -388,6 +415,13 @@ DEPS="boost fast-float fmt gflags glog libevent openssl zlib zstd lz4 xz bzip2 l
 # The release tag is the version: folly makes no ABI promise between weekly
 # releases, so each one gets a soname of its own.
 # (No double-conversion: this folly converts floating point with fast_float.)
+# libatomic: atomic_shared_ptr keeps a 16-byte std::atomic, and GCC 12 calls
+# GNU libatomic for those (__atomic_load_16, ...) on both architectures; the
+# configure check FOLLY_CPP_ATOMIC_BUILTIN tests exactly that. The SDP has
+# libatomic as a static archive in the compiler's own library directory
+# only, and the staging tree's empty libatomic.a stub comes first for
+# "-latomic", so the archive is passed by path (patches/0007 keeps the path
+# out of the installed CMake and pkg-config files; they say "atomic").
 CMAKE_ARGS_EXTRA=( -DPACKAGE_VERSION=$VERSION -DBUILD_SHARED_LIBS=ON -DBUILD_TESTS=OFF -DBUILD_BENCHMARKS=OFF -DPYTHON_EXTENSIONS=OFF
                    -DCMAKE_POSITION_INDEPENDENT_CODE=ON
                    -DCMAKE_DISABLE_FIND_PACKAGE_LibDwarf=ON -DCMAKE_DISABLE_FIND_PACKAGE_Libiberty=ON
@@ -397,6 +431,9 @@ CMAKE_ARGS_EXTRA=( -DPACKAGE_VERSION=$VERSION -DBUILD_SHARED_LIBS=ON -DBUILD_TES
                    -DFOLLY_HAVE_UNALIGNED_ACCESS_EXITCODE=0 -DFOLLY_HAVE_WEAK_SYMBOLS_EXITCODE=0
                    -DFOLLY_HAVE_LINUX_VDSO_EXITCODE=1 -DFOLLY_HAVE_WCHAR_SUPPORT_EXITCODE=0
                    -DHAVE_VSNPRINTF_ERRORS_EXITCODE=1 )
+_atomic=$(ls "$QNX_TARGET/$QNX_ARCH"/lib/gcc/*/libatomic.a 2>/dev/null | tail -n 1)
+if [ -n "$_atomic" ]; then CMAKE_ARGS_EXTRA+=( -DATOMIC_LIBRARY="$_atomic" ); fi
+unset _atomic
 ```
 </details>
 

@@ -1,0 +1,50 @@
+SA_RESTART is 0 on QNX, which does not restart interrupted calls
+
+QNX 8.0's <signal.h> has SA_RESTART commented out ("not supported yet"),
+so pqsignal.c did not compile. On QNX a system call interrupted by a
+signal fails with EINTR whatever the flags; PostgreSQL retries on EINTR in
+the places a signal can interrupt (file and socket I/O in fd.c, xlog.c,
+pqcomm.c and libpq, the wait event sets), so the flag is defined as 0.
+One place relied on SA_RESTART: pg_basebackup catches SIGCHLD from its WAL
+streaming child and then waits for that child with waitpid(), which the
+same SIGCHLD interrupted ("could not wait for child process: Interrupted
+function call", measured on QNX 8.0). The wait is retried on EINTR.
+
+Upstream-Status: QNX-specific
+
+--- a/src/include/port/qnx.h
++++ b/src/include/port/qnx.h
+@@ -254,3 +254,14 @@
+ 	return name;
+ }
+ #define setlocale(category, locale) pg_qnx_setlocale(category, locale)
++
++/*
++ * QNX's <signal.h> has SA_RESTART commented out ("not supported yet"): an
++ * interrupted system call fails with EINTR whatever the flag.  PostgreSQL
++ * retries on EINTR where a signal can interrupt it (file and socket I/O in
++ * fd.c, xlog.c, pqcomm.c and libpq, the wait event sets), so the flag is
++ * defined as 0.
++ */
++#ifndef SA_RESTART
++#define SA_RESTART 0
++#endif
+--- a/src/bin/pg_basebackup/pg_basebackup.c
++++ b/src/bin/pg_basebackup/pg_basebackup.c
+@@ -2226,8 +2226,14 @@
+ 		if (write(bgpipe[1], xlogend, strlen(xlogend)) != strlen(xlogend))
+ 			pg_fatal("could not send command to background pipe: %m");
+ 
+-		/* Just wait for the background process to exit */
+-		r = waitpid(bgchild, &status, 0);
++		/*
++		 * Just wait for the background process to exit.  Its SIGCHLD can
++		 * interrupt the wait where SA_RESTART is not available (QNX).
++		 */
++		do
++		{
++			r = waitpid(bgchild, &status, 0);
++		} while (r == (pid_t) -1 && errno == EINTR);
+ 		if (r == (pid_t) -1)
+ 			pg_fatal("could not wait for child process: %m");
+ 		if (r != bgchild)

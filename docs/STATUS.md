@@ -5,8 +5,9 @@ current: it is the hand-over, not a history (that is `git log`).
 
 ## Done
 
-- 676 components ported for QNX SDP 8.0, x86_64 and aarch64le; recipes and
-  QNX patches in `ports/`, original + patched sources in `ported/`.
+- 1279 components in `ports/` for QNX SDP 8.0, x86_64 and aarch64le (a few
+  are aarch64le only or meta packages); recipes and QNX patches in `ports/`,
+  original + patched sources in `ported/`.
 - Packages (`dists/8.0/<arch>`, apk v2, signed with `keys/private/openqnx-oss-20261029.rsa`)
   and port tests (`test_suites/8.0/<arch>`); full suites 210/210 on both architectures.
 - Checked on vanilla mkqnximage QEMU images (x86_64 and aarch64le) through apk,
@@ -51,6 +52,61 @@ current: it is the hand-over, not a history (that is `git log`).
   published ros2 r3 with fastcdr 2.5.0 throws BadParamException, because fastdds
   r4 was built for fastcdr 2.2.6 (fastdds 2.14.4-r5 is built for 2.5.0). After a
   library update, re-test the ports that use it but were not rebuilt.
+- **Batch of 2026-12-12..16** (verified, not published yet): 193 new
+  components and 68 version updates, built from clean sources for both
+  architectures, packaged, and tested on QEMU x86_64 and QEMU aarch64.
+  - New: Gazebo Jetty (gz-cmake, gz-utils, gz-math, gz-common, gz-msgs,
+    gz-transport, gz-plugin, gz-fuel-tools, sdformat, gz-physics, gz-rendering,
+    gz-sensors, gz-gui, gz-sim 10.7.0) with ogre-next 2.3.3 (rendering on
+    mesa) and dartsim 6.20.4 (gz-physics' DART engine); openvino 2026.1.2 +
+    python3-openvino; perfetto 52.0; postgresql 19.0 + python3-psycopg 3.3.10
+    (+ python3-psycopg-c); Jupyter (46 components: jupyter-core/-client/
+    -server, ipykernel, ipython, nbformat, nbclient, nbconvert, notebook 7.6.6,
+    jupyterlab 4.6.7 and what they need); python3-torch 2.15.0 (`import torch`
+    on the pytorch component); Python libraries for model services (openai,
+    anthropic, ollama, fastapi, mcp, fastmcp, pydantic, huggingface-hub,
+    tokenizers, safetensors, scikit-learn 1.10.0, jax, sympy, networkx, ...);
+    z3 5.5.0 + python3-z3-solver, gdal 3.13.3, lief 1.0.0 + python3-lief, faiss,
+    radare2, sqlite-vec, ripgrep, patchelf; qnx-sensors 1.0 (temperature
+    sensors as /dev/sensors), qnx-posix-publish-subscribe, python3-qnx-apis.
+  - Updated: pytorch 2.15.0, onnxruntime 1.32.0, hdf5 2.3.0, harfbuzz 15.2.0,
+    fmt 12.2.1, libwebsockets 5.1.0, llama.cpp 1.1.1, lely-core 3.2.0,
+    pandas 3.1.2, pkgconf 3.0.11, onetbb 2023.2.0, nng 2.1.0, neovim 0.13.0,
+    curl 8.24.0, piper 1.9.0, qnx-flutter-wayland 0.3 and about 50 patch-level
+    updates; the old versions' recipes and patches are in
+    `ports/<name>/versions/<old>/`. Ports that use a changed soname were
+    rebuilt.
+  - python3 3.14.0 has patches 0004-0007 (asyncio without siginterrupt,
+    IOV_MAX, QNX's composite locale name, the pipe write end); m4 and tar are
+    built without the fortify `%n` abort.
+  - Fixes found by packaging and by installing on clean targets: mesa /
+    pytorch as explicit run-time dependencies, plugin links, build-workspace
+    paths in installed CMake/pkg-config/-config files (libccd, cups,
+    ros2-rviz) -- hazards 222-224 in docs/porting-hazards.md.
+  - Tests: one per new component (`tests/port-tests.tsv`: 1276 lines), many
+    of them function-by-function unit tests; limits of the slow Python tests
+    scale with `QNX_PORT_TIME_SCALE`, which `scripts/verify-on-target` hands
+    on (hazard 225).
+  - Known and open: test_nng fails with nng 2.1.0: every check passes, then
+    `nng_fini()` does not return. nng 2.x ends its poll thread on POLLHUP of
+    its wake pipe, and a QNX pipe whose write end is closed reports POLLIN
+    only (read returns 0). A patch that ends the thread on a flag is drafted
+    and passed 6 of 6 runs as a preloaded library; it needs a rebuild of the
+    port (next batch). python3-scikit-learn's test needs more than 2 GB of
+    memory on the target; python3-babel needs the time zone data at run time
+    (dependency on tzdata to decide); strongswan's upstream test runner has a
+    fixed 2 s limit per function that one RSA test can exceed on an emulated
+    target (a scale for that limit would need a port patch).
+  - Run again on 2026-12-16, all PASS now: python3-jupyterlab,
+    python3-notebook and python3-jupyter-events (their tests got the
+    `QNX_PORT_TIME_SCALE` limits), python3-jupyter-server (one pyzmq
+    shutdown-race traceback is no longer counted), python3-huggingface-hub,
+    automake, iperf2, strongswan, texinfo.
+  - Verification tooling fixed on the way: `scripts/verify-on-target` no
+    longer takes a target that does not answer `uname` for x86_64 (26 lines
+    recorded under the wrong architecture were removed), and the VM reset
+    before each batch now also removes files that no package owns (a
+    leftover configuration file had made one site fail).
 - **Looked at, not ported:**
   - ndash: the public source (google/ndash, 2017) bundles a 2016 Chromium
     base with much Linux-only code; nothing names it in the SDP.
@@ -62,11 +118,45 @@ current: it is the hand-over, not a history (that is `git log`).
     upstream needs a new OS port.
   - Go / etcd: upstream Go has no QNX target; the one public fork covers
     32-bit QNX 6.5 only. A qnx/amd64 + qnx/arm64 port is several weeks.
-  - Flutter: no public QNX engine/embedder; the Dart VM would need a port.
+  - Flutter: ported (flutter-engine, qnx-flutter-wayland, examples) with CPU
+    rendering on Wayland; GPU rendering and the app build tooling are open.
   - perf: QNX has no perf_event_open. can-utils: the CAN_RAW tools run on
     qnx-socketcan; the CAN_BCM, ISO-TP, J1939 and slcan tools are not built.
 
 ## In progress / next
+
+- **After the batch of 2026-12-12..16** (in this order):
+  1. Publish it: commit, the release checks (clean build with the QNX
+     patches, runs on the targets, the content scans), then the verified,
+     changed packages with `scripts/publish-github-release` when the user
+     says so.
+  2. **Relative paths in installed files** (prepared, not applied):
+     `scripts/lib/fix-install-paths.py` rewrites absolute workspace paths in
+     installed CMake, pkg-config and `*-config` files at the end of
+     `qnxbuild`'s install step, so a staging tree works on any machine
+     (hazard 224 for every port, instead of one `sed` per recipe). To do:
+     wire it into `scripts/qnxbuild` (write the new file, then rename it over
+     the old one, when no build runs), run its self-test and
+     `scripts/check-all`, commit tool and change together; list the two files
+     it cannot rewrite (pcl's `PCLConfig.cmake`, a qt6 `.pri`) in
+     `scripts/lib/hostpath-allow`, then use its `--strict` mode. No port has
+     to be rebuilt for it: ports get the new form when they are next built.
+     Decision open: `*-config` scripts lose the `-I`/`-L` of their
+     dependencies, which changes their output on the target too.
+  3. **The rest of the backlog:** 35 deferred updates whose patches need a
+     rebase (tensorflow-lite 2.22.0 among them; glib, gstreamer, webkitgtk,
+     pango and gdk-pixbuf wait for their next stable release); 92 major
+     updates in rounds of 10-20 with a soname comparison and a rebuild of the
+     users (next: re2, the aws-c-* set, the Vulkan SDK set; held: gdb 14.2,
+     qpdf 12, ggml); new ports: the langchain set, executorch.
+  4. **On python3-torch:** python3-torchvision 0.29.2 and python3-torchaudio
+     2.11.1 -- both run `import torch` in their setup.py, which a cross build
+     cannot do, so they need a CMake build against `opt/pytorch`
+     (`share/cmake/Torch`) or a patched setup.py; pillow, libjpeg-turbo,
+     libpng, libwebp, ffmpeg and soxr are ported. Then python3-transformers
+     5.27.1 (pure Python; huggingface-hub, tokenizers, safetensors, regex,
+     tqdm are here; `typer`, `kernels` and `hf-xet` are not), and accelerate,
+     diffusers, sentence-transformers (`importlib_metadata` is not ported).
 
 - **oss.qnx.com list, first batch** (2026-12-04): the projects QNX's package site
   (oss.qnx.com) has and this repository lacked, easy ones first: libucontext 1.5.2,

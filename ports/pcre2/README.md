@@ -97,6 +97,25 @@ cmake -S src/pcre2 -B build/$QNX_ARCH/pcre2 -G Ninja \
       -DPCRE2_BUILD_PCRE2_32=ON \
       -DPCRE2_BUILD_TESTS=OFF \
       -DPCRE2_BUILD_PCRE2GREP=OFF \
+      # \
+      JIT \
+      (sljit) \
+      supports \
+      x86-64 \
+      and \
+      ARM64; \
+      QNX \
+      allows \
+      PROT_EXEC \
+      # \
+      anonymous \
+      mappings \
+      for \
+      root \
+      and \
+      ordinary \
+      users. \
+      -DPCRE2_SUPPORT_JIT=ON \
       -DCMAKE_POSITION_INDEPENDENT_CODE=ON
 cmake --build build/$QNX_ARCH/pcre2 -j$(nproc)
 DESTDIR=$STAGE cmake --install build/$QNX_ARCH/pcre2
@@ -196,11 +215,13 @@ Results recorded in [`tests/results/`](../../tests/results/) (`scripts/record-re
 | aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | pcre2 10.44-r0 | ✅ PASS | 2026-11-21 | [log](../../tests/logs/8.0.6/aarch64le/pcre2-10.44-r0.log) |
 | aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | pcre2 10.49-r0 | ✅ PASS | 2026-11-24 | [log](../../tests/logs/8.0.6/aarch64le/pcre2-10.49-r0.log) |
 | aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | pcre2 10.49-r1 | ✅ PASS | 2026-11-27 | [log](../../tests/logs/8.0.6/aarch64le/pcre2-10.49-r1.log) |
+| aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | pcre2 10.49-r2 | ✅ PASS | 2026-12-12 | [log](../../tests/logs/8.0.6/aarch64le/pcre2-10.49-r2.log) |
 | x86_64 | QEMU x86_64 (mkqnximage image + SDP runtime libraries) | bundle | – | ✅ PASS | 2026-10-30 | – |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image | apk:local-dists | pcre2 10.44-r0 | ✅ PASS | 2026-11-01 | [log](../../tests/logs/x86_64/pcre2-10.44-r0.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | pcre2 10.44-r0 | ✅ PASS | 2026-11-21 | [log](../../tests/logs/8.0.6/x86_64/pcre2-10.44-r0.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | pcre2 10.49-r0 | ✅ PASS | 2026-11-24 | [log](../../tests/logs/8.0.6/x86_64/pcre2-10.49-r0.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | pcre2 10.49-r1 | ✅ PASS | 2026-11-27 | [log](../../tests/logs/8.0.6/x86_64/pcre2-10.49-r1.log) |
+| x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | pcre2 10.49-r2 | ✅ PASS | 2026-12-12 | [log](../../tests/logs/8.0.6/x86_64/pcre2-10.49-r2.log) |
 
 The targets are stock QNX SDP 8.0 QEMU images; [docs/qemu-test-vms.md](../../docs/qemu-test-vms.md) shows how to build the same ones and run the same commands yourself.
 
@@ -216,6 +237,9 @@ DEPS="zlib bzip2"
 CMAKE_ARGS_EXTRA=( -DBUILD_SHARED_LIBS=ON -DPCRE2_BUILD_PCRE2_8=ON
                    -DPCRE2_BUILD_PCRE2_16=ON -DPCRE2_BUILD_PCRE2_32=ON
                    -DPCRE2_BUILD_TESTS=OFF -DPCRE2_BUILD_PCRE2GREP=OFF
+                   # JIT (sljit) supports x86-64 and ARM64; QNX allows PROT_EXEC
+                   # anonymous mappings for root and ordinary users.
+                   -DPCRE2_SUPPORT_JIT=ON
                    -DCMAKE_POSITION_INDEPENDENT_CODE=ON )
 ```
 </details>

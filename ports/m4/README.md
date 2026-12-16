@@ -98,6 +98,8 @@ CPPFLAGS="-D_QNX_SOURCE -I$STAGE/usr/local/include -I$QNX_TARGET/usr/include" \
 CFLAGS="$CPPFLAGS" CXXFLAGS="$CPPFLAGS" \
 LDFLAGS="-L$STAGE/usr/local/lib -Wl,-rpath-link,$STAGE/usr/local/lib \
          -lsocket -lm -leventfd -lepoll -lsignalfd -ltimerfd -lfsnotify" \
+gl_cv_func_snprintf_retval_c99=yes \
+gl_cv_func_snprintf_truncation_c99=yes \
 $OLDPWD/src/m4/configure --host=$QNX_TRIPLE --prefix=/usr/local \
     --disable-nls
 make -j$(nproc)
@@ -109,6 +111,7 @@ Why the configuration looks like this (from [`recipe.sh`](recipe.sh)):
 
 - GNU m4. Version as in the QNX Everywhere 8.0.4r1 image.
 - Also linked at run time (found by scripts/gen-dependency-index): libiconv
+- gnulib's vasnprintf (behind xprintf, xasprintf and m4's own format) adds a "%n" to the format it hands snprintf unless configure knows that snprintf returns the C99 byte count and always NUL-terminates. A cross build cannot run those checks and guesses "no" for a QNX host. With optimisation (-O2, the autotools default here since 2026-12-11) this package's config.h turns on _FORTIFY_SOURCE=2, and QNX's __snprintf_chk then aborts on the "%n" (__fortify_fail_fmt_n in libc). m4 1.4.21-r3 died that way with "internal error detected ... abort" in "m4 --help" (so autom4te refused it: "need GNU m4 1.4 or later") and under bison. QNX's snprintf is C99 in both respects.
 
 Or all of steps 2–4 at once: `./scripts/qnxbuild -a $QNX_ARCH m4`.
 
@@ -189,12 +192,16 @@ Results recorded in [`tests/results/`](../../tests/results/) (`scripts/record-re
 | aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | m4 1.4.21-r0 | ✅ PASS | 2026-11-24 | [log](../../tests/logs/8.0.6/aarch64le/m4-1.4.21-r0.log) |
 | aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | m4 1.4.21-r1 | ✅ PASS | 2026-11-27 | [log](../../tests/logs/8.0.6/aarch64le/m4-1.4.21-r1.log) |
 | aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | m4 1.4.21-r2 | ✅ PASS | 2026-12-07 | [log](../../tests/logs/8.0.6/aarch64le/m4-1.4.21-r2.log) |
+| aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | m4 1.4.21-r3 | ✅ PASS | 2026-12-12 | [log](../../tests/logs/8.0.6/aarch64le/m4-1.4.21-r3.log) |
+| aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | m4 1.4.21-r4 | ✅ PASS | 2026-12-12 | [log](../../tests/logs/8.0.6/aarch64le/m4-1.4.21-r4.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image | apk:local-dists | m4 1.4.19-r0 | ✅ PASS | 2026-10-31 | [log](../../tests/logs/x86_64/m4-1.4.19-r0.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image | apk:local-dists | m4 1.4.19-r0 | ✅ PASS | 2026-11-01 | [log](../../tests/logs/x86_64/m4-1.4.19-r0.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | m4 1.4.19-r0 | ✅ PASS | 2026-11-21 | [log](../../tests/logs/8.0.6/x86_64/m4-1.4.19-r0.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | m4 1.4.21-r0 | ✅ PASS | 2026-11-24 | [log](../../tests/logs/8.0.6/x86_64/m4-1.4.21-r0.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | m4 1.4.21-r1 | ✅ PASS | 2026-11-27 | [log](../../tests/logs/8.0.6/x86_64/m4-1.4.21-r1.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | m4 1.4.21-r2 | ✅ PASS | 2026-12-07 | [log](../../tests/logs/8.0.6/x86_64/m4-1.4.21-r2.log) |
+| x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | m4 1.4.21-r3 | ✅ PASS | 2026-12-12 | [log](../../tests/logs/8.0.6/x86_64/m4-1.4.21-r3.log) |
+| x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | m4 1.4.21-r4 | ✅ PASS | 2026-12-12 | [log](../../tests/logs/8.0.6/x86_64/m4-1.4.21-r4.log) |
 
 The targets are stock QNX SDP 8.0 QEMU images; [docs/qemu-test-vms.md](../../docs/qemu-test-vms.md) shows how to build the same ones and run the same commands yourself.
 
@@ -213,6 +220,16 @@ TARBALL=https://ftp.gnu.org/gnu/m4/m4-1.4.21.tar.xz
 SHA256=f25c6ab51548a73a75558742fb031e0625d6485fe5f9155949d6486a2408ab66
 BUILDSYS=autotools
 CONF_ARGS_EXTRA=( --disable-nls )
+# gnulib's vasnprintf (behind xprintf, xasprintf and m4's own format) adds a
+# "%n" to the format it hands snprintf unless configure knows that snprintf
+# returns the C99 byte count and always NUL-terminates. A cross build cannot
+# run those checks and guesses "no" for a QNX host. With optimisation (-O2,
+# the autotools default here since 2026-12-11) this package's config.h turns
+# on _FORTIFY_SOURCE=2, and QNX's __snprintf_chk then aborts on the "%n"
+# (__fortify_fail_fmt_n in libc). m4 1.4.21-r3 died that way with "internal
+# error detected ... abort" in "m4 --help" (so autom4te refused it: "need GNU
+# m4 1.4 or later") and under bison. QNX's snprintf is C99 in both respects.
+CONF_ENV=( gl_cv_func_snprintf_retval_c99=yes gl_cv_func_snprintf_truncation_c99=yes )
 ```
 </details>
 

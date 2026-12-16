@@ -1,4 +1,4 @@
-# lame 4.0
+# lame 4.1
 
 > LAME MP3 audio encoder and library
 
@@ -6,8 +6,8 @@
 
 | | |
 |---|---|
-| Upstream | https://downloads.sourceforge.net/lame/lame-4.0.tar.gz |
-| SHA-256 | `3df5124d5ad3a98312ffd7ba6a9b36230e4f8a3e66d3ce0f425e336c32d216eb` |
+| Upstream | https://downloads.sourceforge.net/lame/lame-4.1.tar.gz |
+| SHA-256 | `9e429838b6f7d222c1c8b13aba22adf51a3dbb5e85ef835a1a9dc3d17967bb11` |
 | Build system | GNU Autotools |
 | QNX patches | 0 |
 | Build dependencies | [`mpg123`](../mpg123/) |
@@ -77,10 +77,10 @@ source ./env.sh aarch64le              # or x86_64; once per shell
 ### 2. Get the upstream source
 
 ```bash
-URL=https://downloads.sourceforge.net/lame/lame-4.0.tar.gz
+URL=https://downloads.sourceforge.net/lame/lame-4.1.tar.gz
 mkdir -p dist src/lame
 curl -fL -o dist/$(basename $URL) $URL
-echo "3df5124d5ad3a98312ffd7ba6a9b36230e4f8a3e66d3ce0f425e336c32d216eb  dist/$(basename $URL)" | sha256sum -c -
+echo "9e429838b6f7d222c1c8b13aba22adf51a3dbb5e85ef835a1a9dc3d17967bb11  dist/$(basename $URL)" | sha256sum -c -
 tar xf dist/$(basename $URL) -C src/lame --strip-components=1
 ```
 
@@ -113,7 +113,7 @@ Or all of steps 2–4 at once: `./scripts/qnxbuild -a $QNX_ARCH lame`.
 
 ### 5. What it installs
 
-20 files under `/usr/local`: 3 shared-library entries, 1 headers.
+26 files under `/usr/local`: 3 shared-library entries, 1 headers.
 
 ```
 /usr/local/lib/libmp3lame.so
@@ -197,27 +197,31 @@ Results recorded in [`tests/results/`](../../tests/results/) (`scripts/record-re
 | aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | lame 4.0-r0 | ✅ PASS | 2026-11-24 | [log](../../tests/logs/8.0.6/aarch64le/lame-4.0-r0.log) |
 | aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | lame 4.0-r1 | ✅ PASS | 2026-11-27 | [log](../../tests/logs/8.0.6/aarch64le/lame-4.0-r1.log) |
 | aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | lame 4.0-r2 | ✅ PASS | 2026-12-05 | [log](../../tests/logs/8.0.6/aarch64le/lame-4.0-r2.log) |
+| aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | lame 4.0-r3 | ✅ PASS | 2026-12-12 | [log](../../tests/logs/8.0.6/aarch64le/lame-4.0-r3.log) |
+| aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | lame 4.1-r0 | ✅ PASS | 2026-12-12 | [log](../../tests/logs/8.0.6/aarch64le/lame-4.1-r0.log) |
 | x86_64 | QEMU x86_64 (mkqnximage image + SDP runtime libraries) | bundle | – | ✅ PASS | 2026-10-30 | – |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image | apk:local-dists | lame 3.100-r0 | ✅ PASS | 2026-11-01 | [log](../../tests/logs/x86_64/lame-3.100-r0.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | lame 3.100-r0 | ✅ PASS | 2026-11-21 | [log](../../tests/logs/8.0.6/x86_64/lame-3.100-r0.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | lame 4.0-r0 | ✅ PASS | 2026-11-24 | [log](../../tests/logs/8.0.6/x86_64/lame-4.0-r0.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | lame 4.0-r1 | ✅ PASS | 2026-11-27 | [log](../../tests/logs/8.0.6/x86_64/lame-4.0-r1.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | lame 4.0-r2 | ✅ PASS | 2026-12-05 | [log](../../tests/logs/8.0.6/x86_64/lame-4.0-r2.log) |
+| x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | lame 4.0-r3 | ✅ PASS | 2026-12-12 | [log](../../tests/logs/8.0.6/x86_64/lame-4.0-r3.log) |
+| x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | lame 4.1-r0 | ✅ PASS | 2026-12-12 | [log](../../tests/logs/8.0.6/x86_64/lame-4.1-r0.log) |
 
 The targets are stock QNX SDP 8.0 QEMU images; [docs/qemu-test-vms.md](../../docs/qemu-test-vms.md) shows how to build the same ones and run the same commands yourself.
 
 ## Versions
 
-This recipe builds **4.0**. Kept from earlier: `3.100` ([recipe and patches](versions/3.100/)). Every version stays available: packages in `dists/8.0/<arch>/` (`apk add lame=<version>`), sources in `ported/lame/<version>/`, results per version in `tests/results/`. Newer upstream releases: `scripts/check-updates lame`; port one with `scripts/port-update lame`.
+This recipe builds **4.1**. Kept from earlier: `3.100` ([recipe and patches](versions/3.100/)), `4.0` ([recipe and patches](versions/4.0/)). Every version stays available: packages in `dists/8.0/<arch>/` (`apk add lame=<version>`), sources in `ported/lame/<version>/`, results per version in `tests/results/`. Newer upstream releases: `scripts/check-updates lame`; port one with `scripts/port-update lame`.
 
 <details><summary>recipe.sh</summary>
 
 ```bash
-VERSION=4.0
-TARBALL=https://downloads.sourceforge.net/lame/lame-4.0.tar.gz
-SHA256=3df5124d5ad3a98312ffd7ba6a9b36230e4f8a3e66d3ce0f425e336c32d216eb
+VERSION=4.1
+TARBALL=https://downloads.sourceforge.net/lame/lame-4.1.tar.gz
+SHA256=9e429838b6f7d222c1c8b13aba22adf51a3dbb5e85ef835a1a9dc3d17967bb11
 BUILDSYS=autotools
-DEPS="mpg123"   # lame 4.0 configure requires libmpg123 >= 1.26 (external mp3 decoder)
+DEPS="mpg123"   # lame (4.0 and 4.1) configure requires libmpg123 >= 1.26 (external mp3 decoder)
 CONF_ARGS_EXTRA=( --enable-shared --disable-static --disable-frontend
                   --disable-gtktest --enable-nasm )
 ```

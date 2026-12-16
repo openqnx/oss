@@ -1,0 +1,39 @@
+With OGRE_CONFIG_UNIX_NO_X11, install GLX/OgreTimerImp.h and OgreErrorDialogImp.h.
+
+With OGRE_CONFIG_UNIX_NO_X11, OgreMain's CMakeLists lists the platform
+headers to install as include/GLX/OgreTimer.h and OgreErrorDialog.h, which
+do not exist (the files are OgreTimerImp.h and OgreErrorDialogImp.h), plus
+a source file, and installs them to include/OGRE-Next/ instead of
+include/OGRE-Next/GLX/. So the installed OgreTimer.h includes
+"GLX/OgreTimerImp.h" that was never installed, and every program built
+against the installed OGRE (gz-rendering's ogre2 engine) stops with
+"GLX/OgreTimerImp.h: No such file or directory". OgreMain itself builds
+from the source tree and does not notice. Install the two Imp headers to
+include/OGRE-Next/GLX as the X11 build does. (Upstream master has the same
+lines.)
+
+Upstream-Status: Pending (not QNX-specific: any OGRE_CONFIG_UNIX_NO_X11 install)
+
+--- a/OgreMain/CMakeLists.txt
++++ b/OgreMain/CMakeLists.txt
+@@ -247,9 +247,8 @@
+ 		set(PLATFORM_HEADER_INSTALL "GLX")
+ 	else()
+ 		file(GLOB PLATFORM_HEADERS
+-			"${CMAKE_CURRENT_SOURCE_DIR}/include/GLX/OgreTimer.h"
+-			"${CMAKE_CURRENT_SOURCE_DIR}/include/GLX/OgreErrorDialog.h"
+-			src/OgreSearchOps.cpp)
++			"${CMAKE_CURRENT_SOURCE_DIR}/include/GLX/OgreTimerImp.h"
++			"${CMAKE_CURRENT_SOURCE_DIR}/include/GLX/OgreErrorDialogImp.h")
+ 		file(GLOB PLATFORM_SOURCE_FILES
+ 			"${CMAKE_CURRENT_SOURCE_DIR}/src/GLX/OgreTimer.cpp"
+ 			"${CMAKE_CURRENT_SOURCE_DIR}/src/GLX/OgreErrorDialog.cpp"
+@@ -257,7 +256,7 @@
+ 			src/OgreSearchOps.cpp)
+ 
+ 		set(PLATFORM_LIBS pthread)
+-		set(PLATFORM_HEADER_INSTALL "")
++		set(PLATFORM_HEADER_INSTALL "GLX")
+ 	endif()
+ 	# some platforms require explicit linking to libdl, see if it's available
+ 	find_library(DL_LIBRARY NAMES dl dlsym)

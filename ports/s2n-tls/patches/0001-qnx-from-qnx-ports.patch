@@ -289,9 +289,9 @@ Upstream-Status: QNX-specific (carried in the qnx-ports fork)
   */
 --- a/tls/s2n_psk.c
 +++ b/tls/s2n_psk.c
-@@ -23,6 +23,10 @@
- #include "utils/s2n_mem.h"
- #include "utils/s2n_safety.h"
+@@ -28,6 +28,10 @@
+  */
+ #define TICKET_FRESHNESS_ALLOWANCE_MS 10000
  
 +#if defined(__QNX__)
 +    #define MIN(X,Y) (((X) < (Y)) ? (X) : (Y))
@@ -384,7 +384,7 @@ Upstream-Status: QNX-specific (carried in the qnx-ports fork)
 +++ b/tls/s2n_server_new_session_ticket.c
 @@ -38,6 +38,10 @@
   */
- #define S2N_TLS13_MAX_FIXED_NEW_SESSION_TICKET_SIZE 112
+ #define S2N_TLS13_MAX_FIXED_NEW_SESSION_TICKET_SIZE 104
  
 +#if defined(__QNX__)
 +    #define MIN(X,Y) (((X) < (Y)) ? (X) : (Y))

@@ -1,0 +1,30 @@
+GUI: do not force the X11 (xcb) Qt platform on QNX.
+
+On Linux, gz-sim's GUI switches Qt to the X11 (xcb) platform plugin when it
+sees a Wayland session (XDG_SESSION_TYPE=wayland or WAYLAND_DISPLAY set),
+because its OGRE rendering expects GLX. QNX has no X server and no xcb
+plugin: with WAYLAND_DISPLAY set (Weston, Qt's wayland plugin) the GUI would
+ask for a platform that does not exist and stop. Keep whatever platform Qt
+chose (or QT_QPA_PLATFORM says) on QNX, as the qnx-ports fork does.
+
+Upstream-Status: QNX-specific
+
+--- a/src/gui/Gui.cc
++++ b/src/gui/Gui.cc
+@@ -360,6 +360,8 @@
+   }
+ 
+   // check for wayland and force to use X for rendering
++  // (not on QNX: it has no X server and no xcb platform plugin)
++#ifndef __QNX__
+   if (QString::fromLocal8Bit(qgetenv("XDG_SESSION_TYPE")) == "wayland" ||
+       !QString::fromLocal8Bit(qgetenv("WAYLAND_DISPLAY")).isEmpty())
+   {
+@@ -370,6 +372,7 @@
+       qputenv("QT_QPA_PLATFORM", "xcb");
+     }
+   }
++#endif
+ 
+ 
+   bool isPlayback = (nullptr != _guiConfig &&

@@ -1,0 +1,38 @@
+Hardening link flags in a form q++ accepts.
+
+OpenVINO's sdl.cmake adds "-z noexecstack -z relro -z now" to every link
+with GCC, as separate driver arguments: gcc passes a bare -z on to the
+linker, q++ stops with "cc: unknown option: '-z'" (libopenvino.so did not
+link). Written as -Wl,-z,... they reach the linker with either driver; QNX's
+ld 2.43 takes all three (checked: GNU_STACK without X, GNU_RELRO, BIND_NOW).
+It also adds -pie to executables, which q++ does on its own (its
+gcc_nto*.conf links with -pie unless -nopie is given): not added on QNX.
+In QNX's port this block is never used (q++ is not taken for GCC there);
+here patch 0002 makes it apply, hence this patch.
+
+Upstream-Status: Pending
+
+diff --git a/cmake/developer_package/compile_flags/sdl.cmake b/cmake/developer_package/compile_flags/sdl.cmake
+index b79226b7..be056242 100644
+--- a/cmake/developer_package/compile_flags/sdl.cmake
++++ b/cmake/developer_package/compile_flags/sdl.cmake
+@@ -14,7 +14,8 @@ if(CMAKE_COMPILER_IS_GNUCXX OR OV_COMPILER_IS_CLANG OR (UNIX AND OV_COMPILER_IS_
+             set(OV_C_CXX_FLAGS "${OV_C_CXX_FLAGS} -D_FORTIFY_SOURCE=2")
+         endif()
+     endif()
+-    if(NOT APPLE)
++    # QNX: q++ links executables as PIE by default (and has no -pie option of its own)
++    if(NOT APPLE AND NOT QNX)
+         set(CMAKE_EXE_LINKER_FLAGS_RELEASE "${CMAKE_EXE_LINKER_FLAGS_RELEASE} -pie")
+     endif()
+ 
+@@ -30,7 +31,8 @@ if(CMAKE_COMPILER_IS_GNUCXX OR OV_COMPILER_IS_CLANG OR (UNIX AND OV_COMPILER_IS_
+             set(OV_C_CXX_FLAGS "${OV_C_CXX_FLAGS} -s")
+         endif()
+         if(NOT MINGW AND NOT APPLE)
+-            set(OV_LINKER_FLAGS "${OV_LINKER_FLAGS} -z noexecstack -z relro -z now")
++            # -Wl,: the gcc driver passes a bare -z on to the linker, q++ (QNX) rejects it
++            set(OV_LINKER_FLAGS "${OV_LINKER_FLAGS} -Wl,-z,noexecstack -Wl,-z,relro -Wl,-z,now")
+         endif()
+     elseif(OV_COMPILER_IS_CLANG)
+         if(EMSCRIPTEN)

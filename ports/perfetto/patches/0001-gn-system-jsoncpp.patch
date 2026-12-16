@@ -1,0 +1,53 @@
+gn: option to use the system jsoncpp (perfetto_use_system_jsoncpp)
+
+perfetto's GN build has switches to link the zlib, sqlite and protobuf of the
+system instead of the copies tools/install-build-deps downloads into
+buildtools/ (perfetto_use_system_zlib, ...), but none for jsoncpp, which the
+trace processor uses for JSON traces and JSON export. This adds
+perfetto_use_system_jsoncpp (default false, so nothing changes unless it is
+set): the "jsoncpp" group then links libjsoncpp and takes <json/*.h> from the
+include path, with the same JSON_USE_EXCEPTION=0 and warning setting the
+buildtools copy gets. On QNX the jsoncpp component (ports/jsoncpp) is linked,
+so there is one jsoncpp on the system rather than a second one compiled into
+trace_processor_shell.
+
+Upstream-Status: QNX-specific
+
+--- a/gn/BUILD.gn
++++ b/gn/BUILD.gn
+@@ -393,8 +393,21 @@
+ }
+ 
+ if (enable_perfetto_trace_processor_json) {
++  # perfetto_use_system_jsoncpp: link the jsoncpp the system provides
++  # (headers <json/*.h> on the include path, libjsoncpp) instead of building
++  # the copy in buildtools/jsoncpp.
++  config("system_jsoncpp_config") {
++    defines = [ "JSON_USE_EXCEPTION=0" ]
++    libs = [ "jsoncpp" ]
++    if (!is_win) {
++      cflags = [ "-Wno-deprecated-declarations" ]
++    }
++  }
++
+   group("jsoncpp") {
+-    if (perfetto_root_path == "//") {
++    if (perfetto_use_system_jsoncpp) {
++      public_configs = [ ":system_jsoncpp_config" ]
++    } else if (perfetto_root_path == "//") {
+       public_configs = [ "//buildtools:jsoncpp_config" ]
+       public_deps = [ "//buildtools:jsoncpp" ]
+     } else {
+--- a/gn/perfetto.gni
++++ b/gn/perfetto.gni
+@@ -422,6 +422,10 @@
+   perfetto_use_system_sqlite = false
+ 
+   perfetto_use_system_zlib = false
++
++  # Uses the system jsoncpp (headers and libjsoncpp) instead of the copy in
++  # buildtools/jsoncpp.
++  perfetto_use_system_jsoncpp = false
+ }
+ 
+ if (is_win) {

@@ -2,7 +2,7 @@
 
 > COVESA Diagnostic Log and Trace (DLT) daemon, library and tools
 
-**🔴 Dependent** — Needs other components **to build and at run time**. `oss-get` installs the run-time ones with it.
+**🟡 Runtime-standalone** — Needs other components **to build** (listed below), but what it installs runs on the target **on its own**.
 
 | | |
 |---|---|
@@ -10,7 +10,7 @@
 | Build system | CMake |
 | QNX patches | 3 |
 | Build dependencies | [`zlib`](../zlib/) [`libjson`](../libjson/) |
-| Run-time dependencies | [`libjson`](../libjson/) |
+| Run-time dependencies | none (QNX SDP only) |
 | Targets | QNX SDP 8.0 — `aarch64le`, `x86_64` |
 | On-target test | [`test_dlt_daemon`](../../tests/src/) |
 
@@ -159,7 +159,7 @@ DESTDIR=$STAGE cmake --install build/$QNX_ARCH/dlt-daemon
 
 Why the configuration looks like this (from [`recipe.sh`](recipe.sh)):
 
-- dlt-qnx-system reads its slog2 context map with the libjson port (patch 0002), not with the libjson of QNX: "-ljson" finds the port first, and the ports use ported libraries rather than those of QNX where they can.
+- dlt-qnx-system reads its slog2 context map with the libjson port (patch 0002, linked from its static archive), not with the libjson of QNX: "-ljson" finds the port first, and the ports use ported libraries rather than those of QNX where they can.
 
 Or all of steps 2–4 at once: `./scripts/qnxbuild -a $QNX_ARCH dlt-daemon`.
 
@@ -260,11 +260,13 @@ Results recorded in [`tests/results/`](../../tests/results/) (`scripts/record-re
 | aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | dlt-daemon 2.18.10-r0 | ✅ PASS | 2026-11-21 | [log](../../tests/logs/8.0.6/aarch64le/dlt-daemon-2.18.10-r0.log) |
 | aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | dlt-daemon 3.0.0-r0 | ✅ PASS | 2026-11-24 | [log](../../tests/logs/8.0.6/aarch64le/dlt-daemon-3.0.0-r0.log) |
 | aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | dlt-daemon 3.0.0-r1 | ✅ PASS | 2026-11-27 | [log](../../tests/logs/8.0.6/aarch64le/dlt-daemon-3.0.0-r1.log) |
+| aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | dlt-daemon 3.0.0-r2 | ✅ PASS | 2026-12-11 | [log](../../tests/logs/8.0.6/aarch64le/dlt-daemon-3.0.0-r2.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image | apk:local-dists | dlt-daemon 2.18.10-r0 | ✅ PASS | 2026-10-31 | [log](../../tests/logs/x86_64/dlt-daemon-2.18.10-r0.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image | apk:local-dists | dlt-daemon 2.18.10-r0 | ✅ PASS | 2026-11-01 | [log](../../tests/logs/x86_64/dlt-daemon-2.18.10-r0.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | dlt-daemon 2.18.10-r0 | ✅ PASS | 2026-11-21 | [log](../../tests/logs/8.0.6/x86_64/dlt-daemon-2.18.10-r0.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | dlt-daemon 3.0.0-r0 | ✅ PASS | 2026-11-24 | [log](../../tests/logs/8.0.6/x86_64/dlt-daemon-3.0.0-r0.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | dlt-daemon 3.0.0-r1 | ✅ PASS | 2026-11-27 | [log](../../tests/logs/8.0.6/x86_64/dlt-daemon-3.0.0-r1.log) |
+| x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | dlt-daemon 3.0.0-r2 | ✅ PASS | 2026-12-10 | [log](../../tests/logs/8.0.6/x86_64/dlt-daemon-3.0.0-r2.log) |
 
 The targets are stock QNX SDP 8.0 QEMU images; [docs/qemu-test-vms.md](../../docs/qemu-test-vms.md) shows how to build the same ones and run the same commands yourself.
 
@@ -277,7 +279,7 @@ This recipe builds **3.0.0**. Kept from earlier: `2.18.10` ([recipe and patches]
 ```bash
 VERSION=3.0.0; GIT=https://github.com/COVESA/dlt-daemon.git; REF=v3.0.0
 # dlt-qnx-system reads its slog2 context map with the libjson port (patch
-# 0002), not with the libjson of QNX: "-ljson" finds the port first, and
+# 0002, linked from its static archive), not with the libjson of QNX: "-ljson" finds the port first, and
 # the ports use ported libraries rather than those of QNX where they can.
 DEPS="zlib libjson"
 CMAKE_ARGS_EXTRA=( -DBUILD_SHARED_LIBS=ON -DWITH_DLT_QNX_SYSTEM=ON

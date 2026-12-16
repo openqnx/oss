@@ -1,0 +1,260 @@
+# python3-tokenizers 0.23.3
+
+> Fast tokenizers of Hugging Face (BPE, WordPiece, Unigram, WordLevel): training and encoding
+
+**🟡 Runtime-standalone** — Needs other components **to build** (listed below), but what it installs runs on the target **on its own**.
+
+| | |
+|---|---|
+| Upstream | https://files.pythonhosted.org/packages/e0/7c/2cabb2174e772636683008f2c5621949b645da7d303c596589e84516a184/tokenizers-0.23.3.tar.gz |
+| SHA-256 | `cded33237c77caeef62944d32aa9a7ef42bdce2b3497e18d137e072a8c4be438` |
+| Build system | custom (see recipe) |
+| QNX patches | 0 |
+| Build dependencies | [`python3`](../python3/) [`python3-maturin`](../python3-maturin/) [`rust`](../rust/) |
+| Run-time dependencies | none (QNX SDP only) |
+| Targets | QNX SDP 8.0 — `aarch64le`, `x86_64` |
+| On-target test | [`test_python3_tokenizers`](../../tests/src/) |
+
+## Install and remove on a target
+
+No build needed: prebuilt packages for `x86_64` and `aarch64`, installed under `/data/oss` (with `/usr/local` linked to `/data/oss/usr/local`; [INSTALL.md](../../INSTALL.md) step 1 prepares a target). Package: `python3-tokenizers`.
+
+Each package's page gives the exact file, URL, SHA-256 and dependencies per architecture: [`python3-tokenizers`](https://openqnx.github.io/oss/package/x86_64/python3-tokenizers.html) ([aarch64](https://openqnx.github.io/oss/package/aarch64/python3-tokenizers.html)).
+
+| Method | Install | Remove |
+|---|---|---|
+| **A.** [apk](../../INSTALL.md#2a-install-with-apk) | `apk add python3-tokenizers` (dependencies come along); one version: `apk add python3-tokenizers=<version>` | `apk del python3-tokenizers` (also removes dependencies nothing else needs) |
+| **B-1.** [oss-get](../../target/oss-get) | `oss-get update && oss-get install python3-tokenizers` (dependencies first) | `oss-get remove python3-tokenizers` (its files only: the dependencies stay) |
+| **B-2.** by hand | download, check, save the file list, unpack (below) | delete the listed files (below) |
+
+```sh
+# on the QNX target, as root
+apk add qnx-test-python3-tokenizers && /usr/local/bin/qnx-port-tests/test_python3_tokenizers    # its on-target test, from tests-8.0.6-<arch>-p
+apk del python3-tokenizers qnx-test-python3-tokenizers
+```
+
+By hand (B-2), from the release `packages-8.0.6-<arch>-p`; take `<file>` and `<sha256>` from the package's page (or its release's `INDEX`: `name|version|depends|file|sha256|...`), and install its dependencies first, the same way:
+
+```sh
+GH=https://github.com/openqnx/oss/releases/download
+mkdir -p /data/oss/dl /data/oss/var/lib/manual && cd /data/oss/dl
+curl -fsSLO $GH/packages-8.0.6-<arch>-p/<file>
+[ "$(openssl dgst -sha256 <file> | sed 's/.*= *//')" = <sha256> ] && echo OK || echo BAD
+gzip -dc <file> | tar -tf - | grep -v '/$' > /data/oss/var/lib/manual/python3-tokenizers.list
+gzip -dc <file> | (cd /data/oss && tar -xf -) && rm <file>
+# remove: exactly the files it installed
+cd /data/oss && while read -r f; do rm -f "$f"; done < var/lib/manual/python3-tokenizers.list
+rm var/lib/manual/python3-tokenizers.list
+```
+
+With B-1 and B-2 the dependencies stay installed after a remove: remove them too only if no other installed package needs them (`oss-get remove` refuses one that is still needed). Use one method per `/data/oss`: apk and oss-get do not know about files unpacked by hand. Then `. /data/oss/etc/oss-env.sh` (apk) or `eval $(oss-get env)` sets `PATH` and `LD_LIBRARY_PATH`; [docs/packages.md](../../docs/packages.md) has the details, and your own build can be served from `dists/` ([`scripts/serve-dists`](../../scripts/serve-dists)).
+
+## Build it from upstream
+
+Every step below can be run by hand. `./scripts/qnxbuild python3-tokenizers` performs exactly the same steps (2–5) in one command.
+
+### 1. Build environment
+
+A Linux host with QNX SDP 8.0 installed and licensed — or the container in [`docker/`](../../docs/build-environment.md), which needs only the SDP mounted. Then, from the repository root:
+
+```bash
+export QNX_SDP_ROOT=$HOME/qnx800      # your SDP 8.0 installation
+./scripts/build-host-tools.sh          # once per machine
+source ./env.sh aarch64le              # or x86_64; once per shell
+```
+
+`env.sh` sets up the cross compiler (`qcc`/`q++`), the staging tree `stage/<arch>/usr/local` (= `/usr/local` on the target), pkg-config, and the CMake/Meson toolchain files.
+
+**Build the dependencies first** (17 component(s)), or let `qnxbuild` do it:
+
+```bash
+./scripts/qnxbuild python3 python3-maturin rust
+```
+
+<details><summary>Full build chain (17)</summary>
+
+[`bzip2`](../bzip2/) [`expat`](../expat/) [`gdbm`](../gdbm/) [`gettext`](../gettext/) [`libffi`](../libffi/) [`libiconv`](../libiconv/) [`libunistring`](../libunistring/) [`ncurses`](../ncurses/) [`openssl`](../openssl/) [`python3`](../python3/) [`python3-maturin`](../python3-maturin/) [`readline`](../readline/) [`rust`](../rust/) [`sqlite`](../sqlite/) [`xz`](../xz/) [`zlib`](../zlib/) [`zstd`](../zstd/)
+</details>
+
+### 2. Get the upstream source
+
+```bash
+URL=https://files.pythonhosted.org/packages/e0/7c/2cabb2174e772636683008f2c5621949b645da7d303c596589e84516a184/tokenizers-0.23.3.tar.gz
+mkdir -p dist src/python3-tokenizers
+curl -fL -o dist/$(basename $URL) $URL
+echo "cded33237c77caeef62944d32aa9a7ef42bdce2b3497e18d137e072a8c4be438  dist/$(basename $URL)" | sha256sum -c -
+tar xf dist/$(basename $URL) -C src/python3-tokenizers --strip-components=1
+```
+
+### 3. Apply the QNX patches
+
+None — the upstream source builds for QNX unmodified; everything QNX-specific is in the configuration below and in the shared toolchain files.
+
+More QNX changes, outside the main source tree:
+
+- [`crate-patches/`](crate-patches/) — 1 patches for Rust crates the build uses, each applied to the released crate at the version Cargo.lock pins
+
+### 4. Configure, build and install into the staging tree
+
+This component uses its own build steps (`do_configure`, `do_build`, `do_install`), run with `S` = the source tree, `B` = the build directory:
+
+```bash
+S=src/python3-tokenizers; B=build/$QNX_ARCH/python3-tokenizers; mkdir -p $B
+```
+
+```bash
+do_patch() { qnx_pyrust_crates "$SRCROOT/bindings/python"; }
+```
+
+```bash
+do_configure() { qnx_py_venv; }
+```
+
+```bash
+do_build() { export TARGET_CXXSTDLIB=c++; qnx_maturin_wheel; }
+```
+
+```bash
+do_install() { qnx_py_install; }
+```
+
+Why the configuration looks like this (from [`recipe.sh`](recipe.sh)):
+
+- tokenizers: the Hugging Face tokenizers -- the Tokenizer pipeline (normalizers, pre-tokenizers, models BPE / WordPiece / Unigram / WordLevel, post-processors, decoders), training from files or iterators, encode/decode with offsets, padding and truncation, batch encoding on rayon threads, and tokenizer.json load/save. Tokenizer.from_pretrained() downloads with huggingface_hub (python3-huggingface-hub). A PyO3 extension module (abi3, Python 3.10+) built with maturin for the QNX target (scripts/lib/pyrust.sh); pyproject.toml points maturin at bindings/python, whose Cargo.lock in the source distribution pins the crates (all of them build with ports/rust 1.90: rust-version <= 1.90). Regular expressions of the pre-tokenizers come from the onig crate, which compiles the Oniguruma copy it carries (6.9.10) into the module, as the published wheels do: no run-time dependency on ports/oniguruma, and no cross pkg-config lookup (RUSTONIG_SYSTEM_LIBONIG is not set). Its build script writes a generic Unix config.h; QNX has <alloca.h>, <unistd.h> and <sys/time.h>, as that file assumes. esaxx-rs (the suffix array of the Unigram trainer) compiles its C++ with q++ through the cc crate. tokio (pyo3-async-runtimes; rt, macros and signal, no net) and mio 1.2.3 know target_os "nto"; console 0.16.4 (the progress bars) has its own cfmakeraw replacement for QNX.
+- huggingface_hub is a requirement in the metadata (from_pretrained); numpy only where numpy arrays are passed to encode_batch.
+- libc held at 0.2.186 (the lock has 0.2.189), target-lexicon at 0.13.6 (the lock has 0.13.5) with crate-patches/ (see scripts/lib/pyrust.sh).
+- TARGET_CXXSTDLIB=c++: the cc crate compiles esaxx-rs with q++ -V..._cxx (LLVM libc++ headers) but, left to itself, asks rustc to link "stdc++" for an nto target. The module then had NEEDED libstdc++.so.6 and an unversioned _ZNSt20bad_array_new_lengthC1Ev (defined out of line only in libc++): "import tokenizers" failed on the target with "unknown symbol ... Unresolved symbols" (2026-12-12, x86_64 and aarch64le). TARGET_ applies to the target only; build scripts compiled for the build machine keep their own C++ runtime.
+
+Or all of steps 2–4 at once: `./scripts/qnxbuild -a $QNX_ARCH python3-tokenizers`.
+
+### 5. What it installs
+
+30 files under `/usr/local`.
+
+The complete list is `stage/<arch>/.manifest/python3-tokenizers` after a build.
+
+### 6. Package it for the target
+
+```bash
+./scripts/qnxpkg -a $QNX_ARCH --key keys/private/<key>.rsa python3-tokenizers
+ls dists/8.0/*/ | grep '^python3-tokenizers-'
+```
+
+This writes `python3-tokenizers-<ver>-r0.tar.gz` (run time) and `python3-tokenizers-dev-<ver>-r0.tar.gz` (headers, pkg-config, CMake files, static libraries), the matching `.apk` files, and updates the repository index. The run-time dependencies recorded in the package are computed from the binaries.
+
+## Run it on a target
+
+Serve your build from `dists/` and install it with apk:
+
+```bash
+./scripts/serve-dists &                                  # on the build host: http://<host>:8000
+./scripts/target-bootstrap <target> -r http://<host>:8000  # once per target
+```
+```sh
+# on the target
+. /data/oss/etc/oss-env.sh
+apk update && apk add python3-tokenizers
+```
+
+or copy the tarball and unpack it yourself:
+
+```bash
+scp dists/8.0/aarch64/python3-tokenizers-*-r0.tar.gz root@<target>:/data/
+ssh root@<target> 'mkdir -p /data/oss && cd /data/oss && tar xzf /data/python3-tokenizers-*-r0.tar.gz'
+```
+
+QNX has no `ld.so.conf`; make the libraries findable with `. /data/oss/etc/oss-env.sh` (apk) or `eval $(oss-get env)`.
+
+### Test
+
+[`test_python3_tokenizers`](../../tests/src/) links python3-tokenizers the way an application would and checks its core API on the target. It is a package of its own, `qnx-test-python3-tokenizers`, in the tests repository (`test_suites/8.0/<arch>/`, `scripts/qnxpkg --tests`; on GitHub the release `tests-8.0.6-<arch>-p`), which apk-setup adds next to the package repository:
+
+```sh
+# on the target
+apk add qnx-test-python3-tokenizers
+/usr/local/bin/qnx-port-tests/test_python3_tokenizers
+```
+
+```
+== python3-tokenizers ==
+  ok   ...
+PASS python3-tokenizers
+```
+
+`apk add qnx-port-tests` adds `run-on-target.sh`, which runs every installed test. Without apk: `./tests/build-tests.sh $QNX_ARCH`, copy `stage/$QNX_ARCH/usr/local/bin/qnx-port-tests/test_python3_tokenizers` over and run it with `LD_LIBRARY_PATH=/usr/local/lib`; `./tests/make-bundle.sh && ./tests/deploy-and-run.sh <arch> <target>` runs every test at once.
+
+## How it was verified
+
+1. **Built** from the original source with the patches above for `aarch64le`, `x86_64`, by `scripts/qnxbuild` from a clean build directory.
+2. **Staging audits** (`scripts/check-all`) over what it installs: every undefined symbol resolvable, no library taken from the SDP where this tree builds one, development links present, no duplicate files, no host binaries or build paths, no private copies of libc, every DT_NEEDED a plain soname.
+3. **On the target**: [`test_python3_tokenizers`](../../tests/src/) -- a program linked against python3-tokenizers the way an application would be -- run on QNX 8.0, each check printing `ok`/`FAIL`:
+
+
+Results recorded in [`tests/results/`](../../tests/results/) (`scripts/record-results`, `scripts/verify-on-target`):
+
+| Arch | Target | Installed from | Version | Result | Date | Log |
+|---|---|---|---|---|---|---|
+| aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | python3-tokenizers 0.23.3-r0 | ❌ FAIL | 2026-12-12 | [log](../../tests/logs/8.0.6/aarch64le/python3-tokenizers-0.23.3-r0.log) |
+| aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | python3-tokenizers 0.23.3-r1 | ✅ PASS | 2026-12-12 | [log](../../tests/logs/8.0.6/aarch64le/python3-tokenizers-0.23.3-r1.log) |
+| x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | python3-tokenizers 0.23.3-r0 | ❌ FAIL | 2026-12-12 | [log](../../tests/logs/8.0.6/x86_64/python3-tokenizers-0.23.3-r0.log) |
+| x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | python3-tokenizers 0.23.3-r1 | ✅ PASS | 2026-12-12 | [log](../../tests/logs/8.0.6/x86_64/python3-tokenizers-0.23.3-r1.log) |
+
+The targets are stock QNX SDP 8.0 QEMU images; [docs/qemu-test-vms.md](../../docs/qemu-test-vms.md) shows how to build the same ones and run the same commands yourself.
+
+## Versions
+
+This recipe builds **0.23.3**. Every version stays available: packages in `dists/8.0/<arch>/` (`apk add python3-tokenizers=<version>`), sources in `ported/python3-tokenizers/<version>/`, results per version in `tests/results/`. Newer upstream releases: `scripts/check-updates python3-tokenizers`; port one with `scripts/port-update python3-tokenizers`.
+
+<details><summary>recipe.sh</summary>
+
+```bash
+# tokenizers: the Hugging Face tokenizers -- the Tokenizer pipeline
+# (normalizers, pre-tokenizers, models BPE / WordPiece / Unigram /
+# WordLevel, post-processors, decoders), training from files or iterators,
+# encode/decode with offsets, padding and truncation, batch encoding on
+# rayon threads, and tokenizer.json load/save. Tokenizer.from_pretrained()
+# downloads with huggingface_hub (python3-huggingface-hub).
+# A PyO3 extension module (abi3, Python 3.10+) built with maturin for the
+# QNX target (scripts/lib/pyrust.sh); pyproject.toml points maturin at
+# bindings/python, whose Cargo.lock in the source distribution pins the
+# crates (all of them build with ports/rust 1.90: rust-version <= 1.90).
+# Regular expressions of the pre-tokenizers come from the onig crate, which
+# compiles the Oniguruma copy it carries (6.9.10) into the module, as the
+# published wheels do: no run-time dependency on ports/oniguruma, and no
+# cross pkg-config lookup (RUSTONIG_SYSTEM_LIBONIG is not set). Its build
+# script writes a generic Unix config.h; QNX has <alloca.h>, <unistd.h> and
+# <sys/time.h>, as that file assumes. esaxx-rs (the suffix array of the
+# Unigram trainer) compiles its C++ with q++ through the cc crate.
+# tokio (pyo3-async-runtimes; rt, macros and signal, no net) and mio 1.2.3
+# know target_os "nto"; console 0.16.4 (the progress bars) has its own
+# cfmakeraw replacement for QNX.
+VERSION=0.23.3
+TARBALL=https://files.pythonhosted.org/packages/e0/7c/2cabb2174e772636683008f2c5621949b645da7d303c596589e84516a184/tokenizers-0.23.3.tar.gz
+SHA256=cded33237c77caeef62944d32aa9a7ef42bdce2b3497e18d137e072a8c4be438
+DEPS="python3 python3-maturin rust"
+# huggingface_hub is a requirement in the metadata (from_pretrained);
+# numpy only where numpy arrays are passed to encode_batch.
+RUNTIME_DEPS="python3 python3-huggingface-hub"
+BUILDSYS=custom
+source "$WS/scripts/lib/pyrust.sh"
+# libc held at 0.2.186 (the lock has 0.2.189), target-lexicon at 0.13.6
+# (the lock has 0.13.5) with crate-patches/ (see scripts/lib/pyrust.sh).
+PYRUST_CRATES="libc|0.2.186|- target-lexicon|0.13.6|8c447be3a2abfa84b2d91680c56600bd6b2873866de27b36ec911be705e291da"
+do_fetch() { qnx_py_fetch_sdist; }
+do_patch() { qnx_pyrust_crates "$SRCROOT/bindings/python"; }
+do_configure() { qnx_py_venv; }
+# TARGET_CXXSTDLIB=c++: the cc crate compiles esaxx-rs with q++ -V..._cxx
+# (LLVM libc++ headers) but, left to itself, asks rustc to link "stdc++" for
+# an nto target. The module then had NEEDED libstdc++.so.6 and an
+# unversioned _ZNSt20bad_array_new_lengthC1Ev (defined out of line only in
+# libc++): "import tokenizers" failed on the target with "unknown symbol ...
+# Unresolved symbols" (2026-12-12, x86_64 and aarch64le). TARGET_ applies
+# to the target only; build scripts compiled for the build machine keep
+# their own C++ runtime.
+do_build() { export TARGET_CXXSTDLIB=c++; qnx_maturin_wheel; }
+do_install() { qnx_py_install; }
+```
+</details>
+
+---
+<sub>Generated by <code>scripts/gen-port-docs</code> from <code>recipe.sh</code>, <code>patches/</code> and the build manifest. Edit those, not this file.</sub>

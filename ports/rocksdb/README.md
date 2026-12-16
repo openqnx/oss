@@ -1,4 +1,4 @@
-# rocksdb 11.13.2
+# rocksdb 11.14.0
 
 > Embeddable, persistent key-value store for fast storage
 
@@ -6,7 +6,7 @@
 
 | | |
 |---|---|
-| Upstream | https://github.com/facebook/rocksdb.git (tag `v11.13.2`) |
+| Upstream | https://github.com/facebook/rocksdb.git (tag `v11.14.0`) |
 | Build system | CMake |
 | QNX patches | 1 |
 | Build dependencies | [`lz4`](../lz4/) [`zlib`](../zlib/) [`zstd`](../zstd/) |
@@ -76,7 +76,7 @@ source ./env.sh aarch64le              # or x86_64; once per shell
 ### 2. Get the upstream source
 
 ```bash
-git clone --depth 1 -b v11.13.2 --recurse-submodules --shallow-submodules \
+git clone --depth 1 -b v11.14.0 --recurse-submodules --shallow-submodules \
     https://github.com/facebook/rocksdb.git src/rocksdb
 ```
 
@@ -95,12 +95,14 @@ patch -p1 -d src/rocksdb < ports/rocksdb/patches/0001-qnx-platform.patch
 > to <endian.h>, which QNX does not have. This adds OS_QNX and, under it:
 >  - the byte order from the compiler's __BYTE_ORDER__ (port/port_posix.h);
 >  - fread/fwrite/fflush for the *_unlocked variants, which QNX's libc does
->    not provide (as on the BSDs, macOS, Solaris and AIX);
->  - no O_DIRECT in env/fs_posix.cc: QNX has none (as on macOS, OpenBSD and
->    Solaris); direct I/O requests then open the file normally;
+>    not provide (as on the BSDs, macOS and AIX);
+>  - no O_DIRECT in env/fs_posix.cc: QNX has none (as on macOS and OpenBSD);
+>    direct I/O requests then open the file normally;
 >  - GetChildren() without struct dirent's d_type, which QNX lacks: "." and
 >    ".." are recognised by name, and only the do_not_recurse case asks
 >    stat() whether an entry is a directory.
+>
+> Rebased for 11.14.0: upstream dropped OS_SOLARIS from these conditions.
 
 Touches: `CMakeLists.txt`, `env/fs_posix.cc`, `port/port_posix.h` · Upstream status: QNX-specific
 
@@ -130,12 +132,12 @@ Or all of steps 2–4 at once: `./scripts/qnxbuild -a $QNX_ARCH rocksdb`.
 
 ### 5. What it installs
 
-145 files under `/usr/local`: 3 shared-library entries, 2 programs, 125 headers.
+147 files under `/usr/local`: 3 shared-library entries, 2 programs, 127 headers.
 
 ```
 /usr/local/lib/librocksdb.so
 /usr/local/lib/librocksdb.so.11
-/usr/local/lib/librocksdb.so.11.13.2
+/usr/local/lib/librocksdb.so.11.14.0
 /usr/local/bin/ldb
 /usr/local/bin/sst_dump
 ```
@@ -234,17 +236,19 @@ Results recorded in [`tests/results/`](../../tests/results/) (`scripts/record-re
 | aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | rocksdb 11.13.2-r0 | ✅ PASS | 2026-11-25 | [log](../../tests/logs/8.0.6/aarch64le/rocksdb-11.13.2-r0.log) |
 | aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | rocksdb 11.13.2-r1 | ✅ PASS | 2026-11-28 | [log](../../tests/logs/8.0.6/aarch64le/rocksdb-11.13.2-r1.log) |
 | aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | rocksdb 11.13.2-r2 | ✅ PASS | 2026-12-07 | [log](../../tests/logs/8.0.6/aarch64le/rocksdb-11.13.2-r2.log) |
+| aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | rocksdb 11.14.0-r0 | ✅ PASS | 2026-12-12 | [log](../../tests/logs/8.0.6/aarch64le/rocksdb-11.14.0-r0.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image | apk:local-dists | rocksdb 11.8.1-r0 | ✅ PASS | 2026-11-01 | [log](../../tests/logs/x86_64/rocksdb-11.8.1-r0.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | rocksdb 11.8.1-r0 | ✅ PASS | 2026-11-21 | [log](../../tests/logs/8.0.6/x86_64/rocksdb-11.8.1-r0.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | rocksdb 11.13.2-r0 | ✅ PASS | 2026-11-24 | [log](../../tests/logs/8.0.6/x86_64/rocksdb-11.13.2-r0.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | rocksdb 11.13.2-r1 | ✅ PASS | 2026-11-27 | [log](../../tests/logs/8.0.6/x86_64/rocksdb-11.13.2-r1.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | rocksdb 11.13.2-r2 | ✅ PASS | 2026-12-07 | [log](../../tests/logs/8.0.6/x86_64/rocksdb-11.13.2-r2.log) |
+| x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | rocksdb 11.14.0-r0 | ✅ PASS | 2026-12-13 | [log](../../tests/logs/8.0.6/x86_64/rocksdb-11.14.0-r0.log) |
 
 The targets are stock QNX SDP 8.0 QEMU images; [docs/qemu-test-vms.md](../../docs/qemu-test-vms.md) shows how to build the same ones and run the same commands yourself.
 
 ## Versions
 
-This recipe builds **11.13.2**. Kept from earlier: `11.8.1` ([recipe and patches](versions/11.8.1/)). Every version stays available: packages in `dists/8.0/<arch>/` (`apk add rocksdb=<version>`), sources in `ported/rocksdb/<version>/`, results per version in `tests/results/`. Newer upstream releases: `scripts/check-updates rocksdb`; port one with `scripts/port-update rocksdb`.
+This recipe builds **11.14.0**. Kept from earlier: `11.13.2` ([recipe and patches](versions/11.13.2/)), `11.8.1` ([recipe and patches](versions/11.8.1/)). Every version stays available: packages in `dists/8.0/<arch>/` (`apk add rocksdb=<version>`), sources in `ported/rocksdb/<version>/`, results per version in `tests/results/`. Newer upstream releases: `scripts/check-updates rocksdb`; port one with `scripts/port-update rocksdb`.
 
 <details><summary>recipe.sh</summary>
 
@@ -252,7 +256,7 @@ This recipe builds **11.13.2**. Kept from earlier: `11.8.1` ([recipe and patches
 # RocksDB: embeddable persistent key-value store (LSM tree) for fast storage,
 # with column families, transactions, snapshots, iterators, compaction and
 # backups; plus the ldb and sst_dump tools.
-VERSION=11.13.2; GIT=https://github.com/facebook/rocksdb.git; REF=v11.13.2
+VERSION=11.14.0; GIT=https://github.com/facebook/rocksdb.git; REF=v11.14.0
 # Compression: LZ4, zlib and ZSTD. Not snappy: the snappy component is built
 # as upstream builds it, without RTTI, and RocksDB (built with RTTI, which
 # its users need to derive from its classes) subclasses snappy::Sink, whose

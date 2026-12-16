@@ -1,4 +1,4 @@
-# python3-setuptools_scm 9.2.2
+# python3-setuptools_scm 10.3.4
 
 > Package versions from git/hg metadata
 
@@ -6,11 +6,11 @@
 
 | | |
 |---|---|
-| Upstream | https://files.pythonhosted.org/packages/3d/ea/ac2bf868899d0d2e82ef72d350d97a846110c709bacf2d968431576ca915/setuptools_scm-9.2.2-py3-none-any.whl |
-| SHA-256 | `30e8f84d2ab1ba7cb0e653429b179395d0c33775d54807fc5f1dd6671801aef7` |
+| Upstream | https://files.pythonhosted.org/packages/da/f5/54538a1f17ea753c42b0928dc2e62986d463f8c393340b9a1e602f2d4dd9/setuptools_scm-10.3.4-py3-none-any.whl |
+| SHA-256 | `82f34c3e3084fc2b57d397200637cc13f2338004052d2fee47baa5f0e902464e` |
 | Build system | custom (see recipe) |
 | QNX patches | 0 |
-| Build dependencies | [`python3`](../python3/) [`python3-packaging`](../python3-packaging/) [`python3-setuptools`](../python3-setuptools/) |
+| Build dependencies | [`python3`](../python3/) [`python3-packaging`](../python3-packaging/) [`python3-setuptools`](../python3-setuptools/) [`python3-vcs-versioning`](../python3-vcs-versioning/) |
 | Run-time dependencies | none (QNX SDP only) |
 | Targets | QNX SDP 8.0 — `aarch64le`, `x86_64` |
 | On-target test | [`test_python3_pybuild`](../../tests/src/) |
@@ -65,24 +65,24 @@ source ./env.sh aarch64le              # or x86_64; once per shell
 
 `env.sh` sets up the cross compiler (`qcc`/`q++`), the staging tree `stage/<arch>/usr/local` (= `/usr/local` on the target), pkg-config, and the CMake/Meson toolchain files.
 
-**Build the dependencies first** (17 component(s)), or let `qnxbuild` do it:
+**Build the dependencies first** (18 component(s)), or let `qnxbuild` do it:
 
 ```bash
-./scripts/qnxbuild python3 python3-packaging python3-setuptools
+./scripts/qnxbuild python3 python3-packaging python3-setuptools python3-vcs-versioning
 ```
 
-<details><summary>Full build chain (17)</summary>
+<details><summary>Full build chain (18)</summary>
 
-[`bzip2`](../bzip2/) [`expat`](../expat/) [`gdbm`](../gdbm/) [`gettext`](../gettext/) [`libffi`](../libffi/) [`libiconv`](../libiconv/) [`libunistring`](../libunistring/) [`ncurses`](../ncurses/) [`openssl`](../openssl/) [`python3`](../python3/) [`python3-packaging`](../python3-packaging/) [`python3-setuptools`](../python3-setuptools/) [`readline`](../readline/) [`sqlite`](../sqlite/) [`xz`](../xz/) [`zlib`](../zlib/) [`zstd`](../zstd/)
+[`bzip2`](../bzip2/) [`expat`](../expat/) [`gdbm`](../gdbm/) [`gettext`](../gettext/) [`libffi`](../libffi/) [`libiconv`](../libiconv/) [`libunistring`](../libunistring/) [`ncurses`](../ncurses/) [`openssl`](../openssl/) [`python3`](../python3/) [`python3-packaging`](../python3-packaging/) [`python3-setuptools`](../python3-setuptools/) [`python3-vcs-versioning`](../python3-vcs-versioning/) [`readline`](../readline/) [`sqlite`](../sqlite/) [`xz`](../xz/) [`zlib`](../zlib/) [`zstd`](../zstd/)
 </details>
 
 ### 2. Get the upstream source
 
 ```bash
-URL=https://files.pythonhosted.org/packages/3d/ea/ac2bf868899d0d2e82ef72d350d97a846110c709bacf2d968431576ca915/setuptools_scm-9.2.2-py3-none-any.whl
+URL=https://files.pythonhosted.org/packages/da/f5/54538a1f17ea753c42b0928dc2e62986d463f8c393340b9a1e602f2d4dd9/setuptools_scm-10.3.4-py3-none-any.whl
 mkdir -p dist src/python3-setuptools_scm
 curl -fL -o dist/$(basename $URL) $URL
-echo "30e8f84d2ab1ba7cb0e653429b179395d0c33775d54807fc5f1dd6671801aef7  dist/$(basename $URL)" | sha256sum -c -
+echo "82f34c3e3084fc2b57d397200637cc13f2338004052d2fee47baa5f0e902464e  dist/$(basename $URL)" | sha256sum -c -
 tar xf dist/$(basename $URL) -C src/python3-setuptools_scm --strip-components=1
 ```
 
@@ -108,14 +108,14 @@ do_install() { qnx_py_install_pure && qnx_py_scripts "$SRCROOT"/*.whl; }
 
 Why the configuration looks like this (from [`recipe.sh`](recipe.sh)):
 
-- setuptools-scm: package versions from git/hg metadata. Version 9.2.2 (the version QNX ships): 10 splits the core into vcs-versioning. Pure Python: the published wheel is platform independent, so it is installed as released (see scripts/lib/pywheel.sh). Its console scripts are written as launchers (qnx_py_scripts).
+- setuptools-scm: package versions from git/hg metadata. Version 10 (9.2.2 kept in versions/): the core (version schemes, the git, hg and jj backends, file finders, the command line) moved to vcs-versioning; setuptools-scm keeps the setuptools integration and re-exports the API (get_version, Version). Its setuptools-scm console script runs vcs_versioning._cli. Pure Python: the published wheel is platform independent, so it is installed as released (see scripts/lib/pywheel.sh). Its console scripts are written as launchers (qnx_py_scripts).
 - Python modules are imported, not linked: what they need is named here.
 
 Or all of steps 2–4 at once: `./scripts/qnxbuild -a $QNX_ARCH python3-setuptools_scm`.
 
 ### 5. What it installs
 
-44 files under `/usr/local`, 1 programs.
+32 files under `/usr/local`, 1 programs.
 
 ```
 /usr/local/bin/setuptools-scm
@@ -219,7 +219,6 @@ Results recorded in [`tests/results/`](../../tests/results/) (`scripts/record-re
 | aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | python3-flit-core 4.2.0-r1 | ✅ PASS | 2026-11-28 | [log](../../tests/logs/8.0.6/aarch64le/python3-flit-core-4.2.0-r1.log) |
 | aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | python3-gpep517 23-r1 | ✅ PASS | 2026-11-28 | [log](../../tests/logs/8.0.6/aarch64le/python3-gpep517-23-r1.log) |
 | aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | python3-hatch-fancy-pypi-readme 25.1.0-r1 | ✅ PASS | 2026-11-28 | [log](../../tests/logs/8.0.6/aarch64le/python3-hatch-fancy-pypi-readme-25.1.0-r1.log) |
-| aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | python3-hatch-vcs 0.5.0-r1 | ✅ PASS | 2026-11-28 | [log](../../tests/logs/8.0.6/aarch64le/python3-hatch-vcs-0.5.0-r1.log) |
 | aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | python3-hatchling 1.33.0-r1 | ✅ PASS | 2026-11-28 | [log](../../tests/logs/8.0.6/aarch64le/python3-hatchling-1.33.0-r1.log) |
 | aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | python3-installer 1.1.0-r1 | ✅ PASS | 2026-11-28 | [log](../../tests/logs/8.0.6/aarch64le/python3-installer-1.1.0-r1.log) |
 | aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | python3-meson-python 0.22.1-r1 | ✅ PASS | 2026-11-28 | [log](../../tests/logs/8.0.6/aarch64le/python3-meson-python-0.22.1-r1.log) |
@@ -227,6 +226,8 @@ Results recorded in [`tests/results/`](../../tests/results/) (`scripts/record-re
 | aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | python3-pyproject-metadata 0.12.1-r1 | ✅ PASS | 2026-11-28 | [log](../../tests/logs/8.0.6/aarch64le/python3-pyproject-metadata-0.12.1-r1.log) |
 | aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | python3-scikit-build-core 1.1.2-r1 | ✅ PASS | 2026-11-28 | [log](../../tests/logs/8.0.6/aarch64le/python3-scikit-build-core-1.1.2-r1.log) |
 | aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | python3-setuptools_scm 9.2.2-r1 | ✅ PASS | 2026-11-28 | [log](../../tests/logs/8.0.6/aarch64le/python3-setuptools_scm-9.2.2-r1.log) |
+| aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | python3-hatch-vcs 0.5.0-r1 | ✅ PASS | 2026-12-12 | [log](../../tests/logs/8.0.6/aarch64le/python3-hatch-vcs-0.5.0-r1.log) |
+| aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | python3-setuptools_scm 10.3.4-r0 | ✅ PASS | 2026-12-12 | [log](../../tests/logs/8.0.6/aarch64le/python3-setuptools_scm-10.3.4-r0.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image | apk:local-dists | python3-build 1.6.1-r0 | ✅ PASS | 2026-11-05 | [log](../../tests/logs/x86_64/python3-build-1.6.1-r0.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image | apk:local-dists | python3-calver 2025.10.20-r0 | ✅ PASS | 2026-11-05 | [log](../../tests/logs/x86_64/python3-calver-2025.10.20-r0.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image | apk:local-dists | python3-editables 0.6-r0 | ✅ PASS | 2026-11-05 | [log](../../tests/logs/x86_64/python3-editables-0.6-r0.log) |
@@ -262,7 +263,6 @@ Results recorded in [`tests/results/`](../../tests/results/) (`scripts/record-re
 | x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | python3-flit-core 4.2.0-r1 | ✅ PASS | 2026-11-27 | [log](../../tests/logs/8.0.6/x86_64/python3-flit-core-4.2.0-r1.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | python3-gpep517 23-r1 | ✅ PASS | 2026-11-27 | [log](../../tests/logs/8.0.6/x86_64/python3-gpep517-23-r1.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | python3-hatch-fancy-pypi-readme 25.1.0-r1 | ✅ PASS | 2026-11-27 | [log](../../tests/logs/8.0.6/x86_64/python3-hatch-fancy-pypi-readme-25.1.0-r1.log) |
-| x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | python3-hatch-vcs 0.5.0-r1 | ✅ PASS | 2026-11-27 | [log](../../tests/logs/8.0.6/x86_64/python3-hatch-vcs-0.5.0-r1.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | python3-hatchling 1.33.0-r1 | ✅ PASS | 2026-11-27 | [log](../../tests/logs/8.0.6/x86_64/python3-hatchling-1.33.0-r1.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | python3-installer 1.1.0-r1 | ✅ PASS | 2026-11-27 | [log](../../tests/logs/8.0.6/x86_64/python3-installer-1.1.0-r1.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | python3-meson-python 0.22.1-r1 | ✅ PASS | 2026-11-27 | [log](../../tests/logs/8.0.6/x86_64/python3-meson-python-0.22.1-r1.log) |
@@ -270,27 +270,33 @@ Results recorded in [`tests/results/`](../../tests/results/) (`scripts/record-re
 | x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | python3-pyproject-metadata 0.12.1-r1 | ✅ PASS | 2026-11-27 | [log](../../tests/logs/8.0.6/x86_64/python3-pyproject-metadata-0.12.1-r1.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | python3-scikit-build-core 1.1.2-r1 | ✅ PASS | 2026-11-27 | [log](../../tests/logs/8.0.6/x86_64/python3-scikit-build-core-1.1.2-r1.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | python3-setuptools_scm 9.2.2-r1 | ✅ PASS | 2026-11-27 | [log](../../tests/logs/8.0.6/x86_64/python3-setuptools_scm-9.2.2-r1.log) |
+| x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | python3-hatch-vcs 0.5.0-r1 | ✅ PASS | 2026-12-12 | [log](../../tests/logs/8.0.6/x86_64/python3-hatch-vcs-0.5.0-r1.log) |
+| x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | python3-setuptools_scm 10.3.4-r0 | ✅ PASS | 2026-12-12 | [log](../../tests/logs/8.0.6/x86_64/python3-setuptools_scm-10.3.4-r0.log) |
 
 The targets are stock QNX SDP 8.0 QEMU images; [docs/qemu-test-vms.md](../../docs/qemu-test-vms.md) shows how to build the same ones and run the same commands yourself.
 
 ## Versions
 
-This recipe builds **9.2.2**. Every version stays available: packages in `dists/8.0/<arch>/` (`apk add python3-setuptools_scm=<version>`), sources in `ported/python3-setuptools_scm/<version>/`, results per version in `tests/results/`. Newer upstream releases: `scripts/check-updates python3-setuptools_scm`; port one with `scripts/port-update python3-setuptools_scm`.
+This recipe builds **10.3.4**. Kept from earlier: `9.2.2` ([recipe and patches](versions/9.2.2/)). Every version stays available: packages in `dists/8.0/<arch>/` (`apk add python3-setuptools_scm=<version>`), sources in `ported/python3-setuptools_scm/<version>/`, results per version in `tests/results/`. Newer upstream releases: `scripts/check-updates python3-setuptools_scm`; port one with `scripts/port-update python3-setuptools_scm`.
 
 <details><summary>recipe.sh</summary>
 
 ```bash
 # setuptools-scm: package versions from git/hg metadata.
-# Version 9.2.2 (the version QNX ships): 10 splits the core into vcs-versioning.
+# Version 10 (9.2.2 kept in versions/): the core (version schemes, the git,
+# hg and jj backends, file finders, the command line) moved to
+# vcs-versioning; setuptools-scm keeps the setuptools integration and
+# re-exports the API (get_version, Version). Its setuptools-scm console
+# script runs vcs_versioning._cli.
 # Pure Python: the published wheel is platform independent, so it is
 # installed as released (see scripts/lib/pywheel.sh).
 # Its console scripts are written as launchers (qnx_py_scripts).
-VERSION=9.2.2
-TARBALL=https://files.pythonhosted.org/packages/3d/ea/ac2bf868899d0d2e82ef72d350d97a846110c709bacf2d968431576ca915/setuptools_scm-9.2.2-py3-none-any.whl
-SHA256=30e8f84d2ab1ba7cb0e653429b179395d0c33775d54807fc5f1dd6671801aef7
-DEPS="python3 python3-packaging python3-setuptools"
+VERSION=10.3.4
+TARBALL=https://files.pythonhosted.org/packages/da/f5/54538a1f17ea753c42b0928dc2e62986d463f8c393340b9a1e602f2d4dd9/setuptools_scm-10.3.4-py3-none-any.whl
+SHA256=82f34c3e3084fc2b57d397200637cc13f2338004052d2fee47baa5f0e902464e
+DEPS="python3 python3-packaging python3-setuptools python3-vcs-versioning"
 # Python modules are imported, not linked: what they need is named here.
-RUNTIME_DEPS="python3 python3-packaging python3-setuptools"
+RUNTIME_DEPS="python3 python3-packaging python3-setuptools python3-vcs-versioning"
 BUILDSYS=custom
 source "$WS/scripts/lib/pywheel.sh"
 do_fetch() { qnx_py_fetch_wheel; }

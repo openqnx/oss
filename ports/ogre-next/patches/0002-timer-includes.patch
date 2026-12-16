@@ -1,0 +1,25 @@
+Include <sys/time.h> and <time.h> in the GLX timer header.
+
+OgrePlatform.h has no QNX case, so QNX builds as OGRE_PLATFORM_LINUX and
+OgreMain uses the GLX timer, whose header declares "struct timeval start;"
+and a clock_t member but includes only OgrePrerequisites.h. On Linux,
+glibc's headers bring in struct timeval through other includes; QNX's do
+not, so "struct timeval" names a new, incomplete Ogre::timeval and OgreMain
+does not compile ("field 'start' has incomplete type 'Ogre::timeval'").
+Include <sys/time.h> (struct timeval) and <time.h> (clock_t) where they are
+used. Harmless everywhere.
+
+Upstream-Status: Pending (missing includes, not QNX-specific)
+
+--- a/OgreMain/include/GLX/OgreTimerImp.h
++++ b/OgreMain/include/GLX/OgreTimerImp.h
+@@ -31,6 +31,9 @@
+ 
+ #include "../OgrePrerequisites.h"
+ 
++#include <sys/time.h>
++#include <time.h>
++
+ namespace Ogre
+ {
+     /** Timer class */

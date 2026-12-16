@@ -8,9 +8,9 @@
 |---|---|
 | Upstream | https://github.com/libarchive/libarchive.git (tag `v3.8.11`) |
 | Build system | CMake |
-| QNX patches | 0 |
+| QNX patches | 1 |
 | Build dependencies | [`zlib`](../zlib/) [`bzip2`](../bzip2/) [`xz`](../xz/) [`zstd`](../zstd/) [`openssl`](../openssl/) [`libxml2`](../libxml2/) [`expat`](../expat/) [`lz4`](../lz4/) |
-| Run-time dependencies | [`bzip2`](../bzip2/) [`expat`](../expat/) [`lz4`](../lz4/) [`openssl`](../openssl/) [`xz`](../xz/) [`zlib`](../zlib/) [`zstd`](../zstd/) |
+| Run-time dependencies | [`bzip2`](../bzip2/) [`libb2`](../libb2/) [`libiconv`](../libiconv/) [`libxml2`](../libxml2/) [`lz4`](../lz4/) [`openssl`](../openssl/) [`xz`](../xz/) [`zlib`](../zlib/) [`zstd`](../zstd/) |
 | Targets | QNX SDP 8.0 — `aarch64le`, `x86_64` |
 | On-target test | [`test_libarchive`](../../tests/src/) |
 
@@ -87,7 +87,26 @@ git clone --depth 1 -b v3.8.11 --recurse-submodules --shallow-submodules \
 
 ### 3. Apply the QNX patches
 
-None — the upstream source builds for QNX unmodified; everything QNX-specific is in the configuration below and in the shared toolchain files.
+1 patch(es), each a separate file in [`patches/`](patches/), applied in order:
+
+```bash
+patch -p1 -d src/libarchive < ports/libarchive/patches/0001-qnx-read-disk-directory-fds.patch
+```
+
+**[`0001-qnx-read-disk-directory-fds.patch`](patches/0001-qnx-read-disk-directory-fds.patch)** — libarchive: open directories with O_DIRECTORY for the disk reader on QNX.
+
+> On QNX 8.0.6 a directory opened with plain O_RDONLY cannot be used as the
+> base of fstatat()/openat() or by fchdir() (ENOTDIR), and a directory opened
+> with O_DIRECTORY cannot be used by fstatvfs() (fails, errno not set).
+> archive_read_disk opens its starting directory with O_RDONLY, so every
+> directory walk fails with "Cannot stat: Not a directory": bsdtar -c of a
+> directory, archive_read_disk_open() and archive_read_disk_entry_from_file()
+> on trees do not work at all.
+>
+> Open the walk's base directories with O_DIRECTORY and, on QNX, fall back to
+> statvfs(".") after entering the directory when fstatvfs() fails.
+
+Touches: `libarchive/archive_read_disk_posix.c` · Upstream status: QNX-specific
 
 ### 4. Configure, build and install into the staging tree
 
@@ -102,7 +121,7 @@ cmake -S src/libarchive -B build/$QNX_ARCH/libarchive -G Ninja \
       -DENABLE_CAT=OFF \
       -DENABLE_TAR=ON \
       -DENABLE_ACL=OFF \
-      -DENABLE_ICONV=OFF \
+      -DENABLE_ICONV=ON \
       -DENABLE_PCREPOSIX=OFF \
       -DCMAKE_POSITION_INDEPENDENT_CODE=ON
 cmake --build build/$QNX_ARCH/libarchive -j$(nproc)
@@ -112,6 +131,7 @@ DESTDIR=$STAGE cmake --install build/$QNX_ARCH/libarchive
 Why the configuration looks like this (from [`recipe.sh`](recipe.sh)):
 
 - Also linked at run time (found by scripts/gen-dependency-index): expat lz4
+- iconv: QNX SDP ships libiconv (CP437, CP932, ... verified on the target). Without it libarchive cannot convert archive name charsets (hdrcharset=, non-UTF-8 zip/7z/cpio names) and its CMake also skips libxml2, which leaves the xar writer out ("Xar not supported on this platform").
 
 Or all of steps 2–4 at once: `./scripts/qnxbuild -a $QNX_ARCH libarchive`.
 
@@ -202,11 +222,13 @@ Results recorded in [`tests/results/`](../../tests/results/) (`scripts/record-re
 | aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | libarchive 3.7.7-r0 | ✅ PASS | 2026-11-21 | [log](../../tests/logs/8.0.6/aarch64le/libarchive-3.7.7-r0.log) |
 | aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | libarchive 3.8.11-r0 | ✅ PASS | 2026-11-24 | [log](../../tests/logs/8.0.6/aarch64le/libarchive-3.8.11-r0.log) |
 | aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | libarchive 3.8.11-r1 | ✅ PASS | 2026-12-08 | [log](../../tests/logs/8.0.6/aarch64le/libarchive-3.8.11-r1.log) |
+| aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | libarchive 3.8.11-r2 | ✅ PASS | 2026-12-12 | [log](../../tests/logs/8.0.6/aarch64le/libarchive-3.8.11-r2.log) |
 | x86_64 | QEMU x86_64 (mkqnximage image + SDP runtime libraries) | bundle | – | ✅ PASS | 2026-10-30 | – |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image | apk:local-dists | libarchive 3.7.7-r0 | ✅ PASS | 2026-11-01 | [log](../../tests/logs/x86_64/libarchive-3.7.7-r0.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | libarchive 3.7.7-r0 | ✅ PASS | 2026-11-21 | [log](../../tests/logs/8.0.6/x86_64/libarchive-3.7.7-r0.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | libarchive 3.8.11-r0 | ✅ PASS | 2026-11-24 | [log](../../tests/logs/8.0.6/x86_64/libarchive-3.8.11-r0.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | libarchive 3.8.11-r1 | ✅ PASS | 2026-12-08 | [log](../../tests/logs/8.0.6/x86_64/libarchive-3.8.11-r1.log) |
+| x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | libarchive 3.8.11-r2 | ✅ PASS | 2026-12-12 | [log](../../tests/logs/8.0.6/x86_64/libarchive-3.8.11-r2.log) |
 
 The targets are stock QNX SDP 8.0 QEMU images; [docs/qemu-test-vms.md](../../docs/qemu-test-vms.md) shows how to build the same ones and run the same commands yourself.
 
@@ -220,9 +242,13 @@ This recipe builds **3.8.11**. Kept from earlier: `3.7.7` ([recipe and patches](
 VERSION=3.8.11; GIT=https://github.com/libarchive/libarchive.git; REF=v3.8.11
 # Also linked at run time (found by scripts/gen-dependency-index): expat lz4
 DEPS="zlib bzip2 xz zstd openssl libxml2 expat lz4"
+# iconv: QNX SDP ships libiconv (CP437, CP932, ... verified on the target).
+# Without it libarchive cannot convert archive name charsets (hdrcharset=,
+# non-UTF-8 zip/7z/cpio names) and its CMake also skips libxml2, which leaves
+# the xar writer out ("Xar not supported on this platform").
 CMAKE_ARGS_EXTRA=( -DBUILD_SHARED_LIBS=ON -DENABLE_TEST=OFF -DENABLE_CPIO=OFF
                    -DENABLE_CAT=OFF -DENABLE_TAR=ON -DENABLE_ACL=OFF
-                   -DENABLE_ICONV=OFF -DENABLE_PCREPOSIX=OFF
+                   -DENABLE_ICONV=ON -DENABLE_PCREPOSIX=OFF
                    -DCMAKE_POSITION_INDEPENDENT_CODE=ON )
 ```
 </details>

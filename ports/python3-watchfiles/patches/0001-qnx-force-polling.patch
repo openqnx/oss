@@ -1,0 +1,26 @@
+Force polling on QNX.
+
+notify, the Rust crate under watchfiles, has no native file-watching
+backend for QNX: its RecommendedWatcher there is a PollWatcher with
+notify's default interval of 30 seconds, so changes would be reported up
+to 30 s late and poll_delay_ms would be ignored. watchfiles already forces
+polling where native events do not work (WSL); do the same on QNX, so the
+poll interval is poll_delay_ms (300 ms by default) as documented.
+Setting WATCHFILES_FORCE_POLLING or force_polling=False still overrides it.
+
+Upstream-Status: QNX-specific
+
+--- a/watchfiles/main.py
++++ b/watchfiles/main.py
+@@ -364,6 +364,11 @@
+     import platform
+ 
+     uname = platform.uname()
++    # QNX: notify has no native backend there, so its "recommended" watcher
++    # is a PollWatcher with notify's default 30 s interval; force polling
++    # instead, at poll_delay_ms like everywhere else.
++    if uname.system.lower() == 'qnx':
++        return True
+     return 'microsoft-standard' in uname.release.lower() and uname.system.lower() == 'linux'
+ 
+ 

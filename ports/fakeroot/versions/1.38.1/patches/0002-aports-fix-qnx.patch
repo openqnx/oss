@@ -1,0 +1,65 @@
+QNX change from QNX's aports (core/fakeroot/fix-qnx.patch).
+
+Taken from qnx-ports/aports core/fakeroot -- the APKBUILD the QNX Everywhere 8.0.4r1
+image's package is built from.
+
+Changed here: its message.h hunk (an endian-header case that only exists in
+1.38) is replaced by 0003 for this release.
+
+Upstream-Status: QNX-specific
+
+--- a/communicate.c
++++ b/communicate.c
+@@ -32,6 +32,9 @@
+ # endif
+ #endif
+ 
++# ifdef __QNX__
++#define SOL_TCP 6
++# endif
+ #include "communicate.h"
+ #include <dlfcn.h>
+ #include <stdio.h>
+--- a/faked.c
++++ b/faked.c
+@@ -103,6 +103,7 @@
+ #else /* FAKEROOT_FAKENET */
+ # include <sys/socket.h>
+ # include <sys/param.h>
++# include <sys/select.h>
+ # include <netinet/in.h>
+ # include <netinet/tcp.h>
+ # include <arpa/inet.h>
+@@ -1163,7 +1164,7 @@
+       const int sd = sd_list_index(i);
+ 
+       FD_SET(sd, &readfds);
+-      maxfd = MAX(sd, maxfd);
++      maxfd = max(sd, maxfd);
+     }
+ 
+     count = select(maxfd + 1, &readfds, NULL, NULL, NULL);
+--- a/libfakeroot.c
++++ b/libfakeroot.c
+@@ -1174,7 +1174,7 @@
+ }
+ 
+ #ifdef HAVE_FSTATAT
+-#ifdef HAVE_MKNODAT
++#ifdef NEVER_HAVE_MKNODAT
+ int WRAP_MKNODAT MKNODAT_ARG(int ver UNUSED,
+ 			     int dir_fd,
+ 			     const char *pathname,
+@@ -1552,12 +1552,6 @@
+   return pid;
+ }
+ 
+-pid_t vfork(void)
+-{
+-  /* We can't wrap vfork(2) without breaking everything... */
+-  return fork();
+-}
+-
+ /* Return an error when trying to close the comm_sd file descriptor
+    (pretend that it's closed). */
+ int close(int fd)

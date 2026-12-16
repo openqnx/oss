@@ -1,0 +1,1 @@
+Gazebo plugin library: register plugins in a shared library and load them at run time

@@ -1,0 +1,20 @@
+libwebsockets: QNX has no SA_RESTART.
+
+QNX SDP 8.0.6 <signal.h> leaves SA_RESTART undefined ("not supported yet").
+The stub child's SIGTERM handler (lib/core-net/stub.c) is installed
+without it there; the handler only schedules an orderly exit.
+
+Upstream-Status: QNX-specific
+
+--- a/lib/core-net/stub.c	2026-12-12 00:49:58.373926579 +0900
++++ b/lib/core-net/stub.c	2026-12-12 00:49:58.375045705 +0900
+@@ -720,7 +720,9 @@
+ 		memset(&sa, 0, sizeof(sa));
+ 		sa.sa_handler = lws_stub_child_sigterm_cb;
+ 		sigemptyset(&sa.sa_mask);
++#if defined(SA_RESTART)
+ 		sa.sa_flags = SA_RESTART;
++#endif
+ 		if (sigaction(SIGTERM, &sa, NULL))
+ 			lwsl_warn("%s: stub '%s': can't take SIGTERM, parent "
+ 				  "death will kill us without cleanup\n",

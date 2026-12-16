@@ -32,7 +32,7 @@ Upstream-Status: Pending
      // pidfd_open introduced in linux-5.3 (released 2019-09-15)
      int const fd = to_narrow(linux_syscall(nr_pidfd_open, tid, 0));
      if (-1 == fd) {
-@@ -445,6 +449,7 @@
+@@ -451,6 +455,7 @@
    }
  }
  
@@ -40,7 +40,7 @@ Upstream-Status: Pending
  const char* sigio_reason(int si_code) {
    switch (si_code) {
      case POLL_IN:
-@@ -464,6 +469,12 @@
+@@ -470,6 +475,12 @@
        return generic_sicode_reason(si_code);
    }
  }

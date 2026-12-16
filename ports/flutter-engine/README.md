@@ -1,4 +1,4 @@
-# flutter-engine 3.50.1
+# flutter-engine 3.50.3
 
 > The Flutter engine (embedder API, software rendering) for QNX
 
@@ -6,7 +6,7 @@
 
 | | |
 |---|---|
-| Upstream | https://github.com/flutter/flutter.git (tag `3.50.1`) |
+| Upstream | https://github.com/flutter/flutter.git (tag `3.50.3`) |
 | Build system | custom (see recipe) |
 | QNX patches | 8 |
 | Build dependencies | none |
@@ -72,7 +72,7 @@ No other component has to be built first.
 ### 2. Get the upstream source
 
 ```bash
-git clone --depth 1 -b 3.50.1 --recurse-submodules --shallow-submodules \
+git clone --depth 1 -b 3.50.3 --recurse-submodules --shallow-submodules \
     https://github.com/flutter/flutter.git src/flutter-engine
 ```
 
@@ -178,7 +178,9 @@ do_configure() {
     --no-enable-unittests --no-goma --no-rbe --embedder-for-target --gn-args qnx_use_clang=true \
     --gn-args "qnx_clang_dir=\"$WS/hosttools/qnx-clang\"" \
     --gn-args "qnx_sysroot_$c=\"$B/sysroot\"" \
-    --gn-args shell_enable_vulkan=false --gn-args shell_enable_gl=false --gn-args skia_use_vulkan=false \
+    --gn-args shell_enable_vulkan=false --gn-args skia_use_vulkan=false \
+    --gn-args shell_enable_gl=true --gn-args skia_use_gl=true --gn-args impeller_enable_opengles=true \
+    --gn-args skia_use_egl=false \
     --gn-args skia_enable_ganesh=true --gn-args skia_use_freetype=true \
     --gn-args skia_enable_fontmgr_custom_directory=true --gn-args skia_enable_fontmgr_custom_empty=true
 }
@@ -203,7 +205,7 @@ do_install() {
 
 Why the configuration looks like this (from [`recipe.sh`](recipe.sh)):
 
-- The Flutter engine for QNX: libflutter_engine.so (the embedder API, shell/platform/embedder/embedder.h), release mode, software rendering on the CPU (Skia raster; no GL/Vulkan yet). An embedder -- qnx-flutter-wayland, a Wayland window on labwc -- loads it together with an app's AOT snapshot. Upstream builds the engine only for its own platforms; it knows QNX just for the standalone Impeller library (qcc, arm64). patches/ add the embedder engine and the Dart VM for QNX (each patch says why): a QNX clang toolchain in the engine's GN build, Dart's QNX layer (a poll(2) event handler), the engine's libc++ with a "C"-locale base for QNX, fml's message loop, fonts from /usr/local/share/fonts. The source is Flutter's monorepo at the release tag plus its dependencies (gclient, depot_tools: about 28 GB). It is compiled with a build-host clang that knows QNX -- LLVM with the same qnx-ports patch as ports/llvm, built once into hosttools/qnx-clang -- against a sysroot made of the SDP's target headers and libraries. Snapshots of Dart code use the Linux target ABI, the same as QNX's on x86_64 and aarch64, so app AOT code (libapp.so) comes from this build's gen_snapshot (flutter-counter-example shows how).
+- The Flutter engine for QNX: libflutter_engine.so (the embedder API, shell/platform/embedder/embedder.h), release mode, GLES rendering (Skia GL and Impeller GLES, loaded at run time) with the CPU (Skia raster) as the fallback for targets without GL; no Vulkan yet. An embedder -- qnx-flutter-wayland, a Wayland window on labwc -- loads it together with an app's AOT snapshot. Upstream builds the engine only for its own platforms; it knows QNX just for the standalone Impeller library (qcc, arm64). patches/ add the embedder engine and the Dart VM for QNX (each patch says why): a QNX clang toolchain in the engine's GN build, Dart's QNX layer (a poll(2) event handler), the engine's libc++ with a "C"-locale base for QNX, fml's message loop, fonts from /usr/local/share/fonts. The source is Flutter's monorepo at the release tag plus its dependencies (gclient, depot_tools: about 28 GB). It is compiled with a build-host clang that knows QNX -- LLVM with the same qnx-ports patch as ports/llvm, built once into hosttools/qnx-clang -- against a sysroot made of the SDP's target headers and libraries. Snapshots of Dart code use the Linux target ABI, the same as QNX's on x86_64 and aarch64, so app AOT code (libapp.so) comes from this build's gen_snapshot (flutter-counter-example shows how).
 - A build-host clang/lld with QNX support (qnx-ports), once for all components.
 - The SDP's target headers and libraries in the layout clang's QNX driver expects (<sysroot>/usr/include, <sysroot>/usr/lib), plus the gcc runtime.
 
@@ -292,21 +294,24 @@ Results recorded in [`tests/results/`](../../tests/results/) (`scripts/record-re
 | Arch | Target | Installed from | Version | Result | Date | Log |
 |---|---|---|---|---|---|---|
 | aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | flutter-engine 3.50.1-r0 | ✅ PASS | 2026-11-28 | [log](../../tests/logs/8.0.6/aarch64le/flutter-engine-3.50.1-r0.log) |
+| aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | flutter-engine 3.50.3-r0 | ✅ PASS | 2026-12-12 | [log](../../tests/logs/8.0.6/aarch64le/flutter-engine-3.50.3-r0.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | flutter-engine 3.50.1-r0 | ✅ PASS | 2026-11-28 | [log](../../tests/logs/8.0.6/x86_64/flutter-engine-3.50.1-r0.log) |
+| x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | flutter-engine 3.50.3-r0 | ✅ PASS | 2026-12-12 | [log](../../tests/logs/8.0.6/x86_64/flutter-engine-3.50.3-r0.log) |
 
 The targets are stock QNX SDP 8.0 QEMU images; [docs/qemu-test-vms.md](../../docs/qemu-test-vms.md) shows how to build the same ones and run the same commands yourself.
 
 ## Versions
 
-This recipe builds **3.50.1**. Every version stays available: packages in `dists/8.0/<arch>/` (`apk add flutter-engine=<version>`), sources in `ported/flutter-engine/<version>/`, results per version in `tests/results/`. Newer upstream releases: `scripts/check-updates flutter-engine`; port one with `scripts/port-update flutter-engine`.
+This recipe builds **3.50.3**. Kept from earlier: `3.50.1` ([recipe and patches](versions/3.50.1/)). Every version stays available: packages in `dists/8.0/<arch>/` (`apk add flutter-engine=<version>`), sources in `ported/flutter-engine/<version>/`, results per version in `tests/results/`. Newer upstream releases: `scripts/check-updates flutter-engine`; port one with `scripts/port-update flutter-engine`.
 
 <details><summary>recipe.sh</summary>
 
 ```bash
-VERSION=3.50.1; GIT=https://github.com/flutter/flutter.git; REF=3.50.1
+VERSION=3.50.3; GIT=https://github.com/flutter/flutter.git; REF=3.50.3
 # The Flutter engine for QNX: libflutter_engine.so (the embedder API,
-# shell/platform/embedder/embedder.h), release mode, software rendering on the
-# CPU (Skia raster; no GL/Vulkan yet). An embedder -- qnx-flutter-wayland, a
+# shell/platform/embedder/embedder.h), release mode, GLES rendering (Skia
+# GL and Impeller GLES, loaded at run time) with the CPU (Skia raster) as
+# the fallback for targets without GL; no Vulkan yet. An embedder -- qnx-flutter-wayland, a
 # Wayland window on labwc -- loads it together with an app's AOT snapshot.
 #
 # Upstream builds the engine only for its own platforms; it knows QNX just for
@@ -379,7 +384,9 @@ do_configure() {
     --no-enable-unittests --no-goma --no-rbe --embedder-for-target --gn-args qnx_use_clang=true \
     --gn-args "qnx_clang_dir=\"$WS/hosttools/qnx-clang\"" \
     --gn-args "qnx_sysroot_$c=\"$B/sysroot\"" \
-    --gn-args shell_enable_vulkan=false --gn-args shell_enable_gl=false --gn-args skia_use_vulkan=false \
+    --gn-args shell_enable_vulkan=false --gn-args skia_use_vulkan=false \
+    --gn-args shell_enable_gl=true --gn-args skia_use_gl=true --gn-args impeller_enable_opengles=true \
+    --gn-args skia_use_egl=false \
     --gn-args skia_enable_ganesh=true --gn-args skia_use_freetype=true \
     --gn-args skia_enable_fontmgr_custom_directory=true --gn-args skia_enable_fontmgr_custom_empty=true
 }

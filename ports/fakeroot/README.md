@@ -1,4 +1,4 @@
-# fakeroot 1.38.1
+# fakeroot 2.1.4
 
 > Runs a command in an environment faking root privileges for packaging
 
@@ -6,10 +6,10 @@
 
 | | |
 |---|---|
-| Upstream | https://snapshot.debian.org/archive/debian/20260521T022817Z/pool/main/f/fakeroot/fakeroot_1.38.1.orig.tar.gz |
-| SHA-256 | `37c5063942efe2e2aeefd6e71ae2690bcb9b7d512c53bc6409b54d0730cbdac1` |
+| Upstream | https://snapshot.debian.org/archive/debian/20260710T022047Z/pool/main/f/fakeroot/fakeroot_2.1.4.orig.tar.xz |
+| SHA-256 | `0822bd5a9f0cf19d2ba0546b88b0432d4d3d9917db62c57b74044ccadba06e49` |
 | Build system | GNU Autotools |
-| QNX patches | 3 |
+| QNX patches | 4 |
 | Build dependencies | none |
 | Run-time dependencies | none (QNX SDP only) |
 | Targets | QNX SDP 8.0 — `aarch64le`, `x86_64` |
@@ -73,21 +73,22 @@ No other component has to be built first.
 ### 2. Get the upstream source
 
 ```bash
-URL=https://snapshot.debian.org/archive/debian/20260521T022817Z/pool/main/f/fakeroot/fakeroot_1.38.1.orig.tar.gz
+URL=https://snapshot.debian.org/archive/debian/20260710T022047Z/pool/main/f/fakeroot/fakeroot_2.1.4.orig.tar.xz
 mkdir -p dist src/fakeroot
 curl -fL -o dist/$(basename $URL) $URL
-echo "37c5063942efe2e2aeefd6e71ae2690bcb9b7d512c53bc6409b54d0730cbdac1  dist/$(basename $URL)" | sha256sum -c -
+echo "0822bd5a9f0cf19d2ba0546b88b0432d4d3d9917db62c57b74044ccadba06e49  dist/$(basename $URL)" | sha256sum -c -
 tar xf dist/$(basename $URL) -C src/fakeroot --strip-components=1
 ```
 
 ### 3. Apply the QNX patches
 
-3 patch(es), each a separate file in [`patches/`](patches/), applied in order:
+4 patch(es), each a separate file in [`patches/`](patches/), applied in order:
 
 ```bash
 patch -p1 -d src/fakeroot < ports/fakeroot/patches/0001-aports-fix-chown.patch
 patch -p1 -d src/fakeroot < ports/fakeroot/patches/0002-aports-fix-qnx.patch
 patch -p1 -d src/fakeroot < ports/fakeroot/patches/0003-qnx-byte-order-macros.patch
+patch -p1 -d src/fakeroot < ports/fakeroot/patches/0004-qnx-stat-wrappers-found-only.patch
 ```
 
 **[`0001-aports-fix-chown.patch`](patches/0001-aports-fix-chown.patch)** — QNX change from QNX's aports (core/fakeroot/fix-chown.patch).
@@ -95,7 +96,7 @@ patch -p1 -d src/fakeroot < ports/fakeroot/patches/0003-qnx-byte-order-macros.pa
 > Taken from qnx-ports/aports core/fakeroot -- the APKBUILD the QNX Everywhere 8.0.4r1
 > image's package is built from.
 
-Touches: `fakeroot-1.38.1/libfakeroot.c` · Upstream status: QNX-specific
+Touches: `libfakeroot.c` · Upstream status: QNX-specific
 
 **[`0002-aports-fix-qnx.patch`](patches/0002-aports-fix-qnx.patch)** — QNX change from QNX's aports (core/fakeroot/fix-qnx.patch).
 
@@ -103,7 +104,7 @@ Touches: `fakeroot-1.38.1/libfakeroot.c` · Upstream status: QNX-specific
 > image's package is built from.
 >
 > Changed here: its message.h hunk (an endian-header case that only exists in
-> 1.38) is replaced by 0003 for this release.
+> 1.38 on) is replaced by 0003.
 
 Touches: `communicate.c`, `faked.c`, `libfakeroot.c` · Upstream status: QNX-specific
 
@@ -116,6 +117,22 @@ Touches: `communicate.c`, `faked.c`, `libfakeroot.c` · Upstream status: QNX-spe
 > onto the GCC predefined macros, which every QNX compiler has.
 
 Touches: `message.h` · Upstream status: QNX-specific
+
+**[`0004-qnx-stat-wrappers-found-only.patch`](patches/0004-qnx-stat-wrappers-found-only.patch)** — fakeroot 2.x: leave out the stat wrappers whose function configure did not find.
+
+> 2.0 moved the stat/lstat/fstat/fstatat symbol wrappers and their *64
+> twins out of libfakeroot.c into libfakeroot_time64_entry.c, and lost the
+> __GLIBC__ >= 2.33 guard they had there. Each one is now compiled unless
+> NO_WRAP_<F>_SYMBOL is set, and uses <F>_ARG, which configure writes to
+> fakerootconfig.h only when it found a function to wrap. QNX's libc has
+> stat, lstat, fstat and fstatat (configure sets NO_WRAP_* for those: no
+> extra wrapper) but no stat64 family at all, so neither NO_WRAP_STAT64_SYMBOL
+> nor STAT64_ARG is defined and the file does not compile ("expected ';'
+> before 'STAT64_ARG'"; the config.h template #undefs NO_WRAP_*, so it
+> cannot be set from CFLAGS). Compile each wrapper only when its <F>_ARG
+> exists as well.
+
+Touches: `libfakeroot_time64_entry.c` · Upstream status: Pending
 
 ### 4. Configure, build and install into the staging tree
 
@@ -136,15 +153,15 @@ do_install() {
 
 Why the configuration looks like this (from [`recipe.sh`](recipe.sh)):
 
-- fakeroot (run as fake root for packaging). Version as in the QNX Everywhere 8.0.4r1 image.
-- configure cannot test which IPC works when cross compiling; fakeroot uses its TCP transport on QNX.
-- The wrapper preloads FAKEROOT_LIB=libfakeroot.so, the unversioned name that qnxpkg puts in fakeroot-dev (it is the link-time symlink); the runtime package carries only libfakeroot-0.so (libtool -release 0), so `fakeroot` failed on a target with "preload library not found". Point it at the real file. Its shebang is configure's $SHELL -- the build host's /bin/bash, which a QNX target does not have; the script is POSIX sh (Debian runs it so).
+- fakeroot (run as fake root for packaging). 1.38.1, the version of the QNX Everywhere 8.0.4r1 image, is kept in versions/1.38.1. 2.x: the release tarball no longer carries a generated configure (it has meson.build as well); qnxbuild runs autoreconf -fi on configure.ac, which needs autoconf >= 2.71. New in 2.x: an nftw() wrapper (QNX has nftw), and the stat symbol wrappers moved to libfakeroot_time64_entry.c (patch 0004).
+- configure cannot test which IPC works when cross compiling; fakeroot uses its TCP transport on QNX. --with-sh sets the wrapper's shebang (2.x), which otherwise is the build host's $CONFIG_SHELL or /bin/sh.
+- The wrapper preloads FAKEROOT_LIB=libfakeroot.so, the unversioned name that qnxpkg puts in fakeroot-dev (it is the link-time symlink); the runtime package carries only libfakeroot-0.so (libtool -release 0), so `fakeroot` failed on a target with "preload library not found". Point it at the real file. Its shebang is forced to /bin/sh as well (1.x took configure's $SHELL, the build host's /bin/bash, which a QNX target does not have; the script is POSIX sh, Debian runs it so).
 
 Or all of steps 2–4 at once: `./scripts/qnxbuild -a $QNX_ARCH fakeroot`.
 
 ### 5. What it installs
 
-20 files under `/usr/local`: 2 shared-library entries, 2 programs.
+6 files under `/usr/local`: 2 shared-library entries, 2 programs.
 
 ```
 /usr/local/lib/libfakeroot-0.so
@@ -233,35 +250,44 @@ Results recorded in [`tests/results/`](../../tests/results/) (`scripts/record-re
 | aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | fakeroot 1.37.1.1-r0 | ✅ PASS | 2026-11-24 | [log](../../tests/logs/8.0.6/aarch64le/fakeroot-1.37.1.1-r0.log) |
 | aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | fakeroot 1.37.1.1-r1 | ✅ PASS | 2026-11-27 | [log](../../tests/logs/8.0.6/aarch64le/fakeroot-1.37.1.1-r1.log) |
 | aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | fakeroot 1.38.1-r0 | ✅ PASS | 2026-12-08 | [log](../../tests/logs/8.0.6/aarch64le/fakeroot-1.38.1-r0.log) |
+| aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | fakeroot 2.1.4-r0 | ✅ PASS | 2026-12-12 | [log](../../tests/logs/8.0.6/aarch64le/fakeroot-2.1.4-r0.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image | apk:local-dists | fakeroot 1.37.1.1-r0 | ✅ PASS | 2026-10-31 | [log](../../tests/logs/x86_64/fakeroot-1.37.1.1-r0.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image | apk:local-dists | fakeroot 1.37.1.1-r1 | ✅ PASS | 2026-11-01 | [log](../../tests/logs/x86_64/fakeroot-1.37.1.1-r1.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | fakeroot 1.37.1.1-r0 | ✅ PASS | 2026-11-24 | [log](../../tests/logs/8.0.6/x86_64/fakeroot-1.37.1.1-r0.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | fakeroot 1.37.1.1-r1 | ✅ PASS | 2026-11-27 | [log](../../tests/logs/8.0.6/x86_64/fakeroot-1.37.1.1-r1.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | fakeroot 1.38.1-r0 | ✅ PASS | 2026-12-08 | [log](../../tests/logs/8.0.6/x86_64/fakeroot-1.38.1-r0.log) |
+| x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | fakeroot 2.1.4-r0 | ✅ PASS | 2026-12-12 | [log](../../tests/logs/8.0.6/x86_64/fakeroot-2.1.4-r0.log) |
 
 The targets are stock QNX SDP 8.0 QEMU images; [docs/qemu-test-vms.md](../../docs/qemu-test-vms.md) shows how to build the same ones and run the same commands yourself.
 
 ## Versions
 
-This recipe builds **1.38.1**. Kept from earlier: `1.37.1.1` ([recipe and patches](versions/1.37.1.1/)). Every version stays available: packages in `dists/8.0/<arch>/` (`apk add fakeroot=<version>`), sources in `ported/fakeroot/<version>/`, results per version in `tests/results/`. Newer upstream releases: `scripts/check-updates fakeroot`; port one with `scripts/port-update fakeroot`.
+This recipe builds **2.1.4**. Kept from earlier: `1.37.1.1` ([recipe and patches](versions/1.37.1.1/)), `1.38.1` ([recipe and patches](versions/1.38.1/)). Every version stays available: packages in `dists/8.0/<arch>/` (`apk add fakeroot=<version>`), sources in `ported/fakeroot/<version>/`, results per version in `tests/results/`. Newer upstream releases: `scripts/check-updates fakeroot`; port one with `scripts/port-update fakeroot`.
 
 <details><summary>recipe.sh</summary>
 
 ```bash
-# fakeroot (run as fake root for packaging). Version as in the QNX Everywhere 8.0.4r1 image.
-VERSION=1.38.1
-TARBALL=https://snapshot.debian.org/archive/debian/20260521T022817Z/pool/main/f/fakeroot/fakeroot_1.38.1.orig.tar.gz
-SHA256=37c5063942efe2e2aeefd6e71ae2690bcb9b7d512c53bc6409b54d0730cbdac1
+# fakeroot (run as fake root for packaging). 1.38.1, the version of the QNX
+# Everywhere 8.0.4r1 image, is kept in versions/1.38.1.
+# 2.x: the release tarball no longer carries a generated configure (it has
+# meson.build as well); qnxbuild runs autoreconf -fi on configure.ac, which
+# needs autoconf >= 2.71. New in 2.x: an nftw() wrapper (QNX has nftw), and
+# the stat symbol wrappers moved to libfakeroot_time64_entry.c (patch 0004).
+VERSION=2.1.4
+TARBALL=https://snapshot.debian.org/archive/debian/20260710T022047Z/pool/main/f/fakeroot/fakeroot_2.1.4.orig.tar.xz
+SHA256=0822bd5a9f0cf19d2ba0546b88b0432d4d3d9917db62c57b74044ccadba06e49
 BUILDSYS=autotools
 # configure cannot test which IPC works when cross compiling; fakeroot uses
-# its TCP transport on QNX.
-CONF_ARGS_EXTRA=( --disable-static --with-ipc=tcp )
+# its TCP transport on QNX. --with-sh sets the wrapper's shebang (2.x), which
+# otherwise is the build host's $CONFIG_SHELL or /bin/sh.
+CONF_ARGS_EXTRA=( --disable-static --with-ipc=tcp --with-sh=/bin/sh )
 # The wrapper preloads FAKEROOT_LIB=libfakeroot.so, the unversioned name that
 # qnxpkg puts in fakeroot-dev (it is the link-time symlink); the runtime
 # package carries only libfakeroot-0.so (libtool -release 0), so `fakeroot`
 # failed on a target with "preload library not found". Point it at the real
-# file. Its shebang is configure's $SHELL -- the build host's /bin/bash, which
-# a QNX target does not have; the script is POSIX sh (Debian runs it so).
+# file. Its shebang is forced to /bin/sh as well (1.x took configure's $SHELL,
+# the build host's /bin/bash, which a QNX target does not have; the script is
+# POSIX sh, Debian runs it so).
 do_install() {
   make -C "$B" DESTDIR="$STAGE" install
   sed -i -e 's|^FAKEROOT_LIB=libfakeroot\.so$|FAKEROOT_LIB=libfakeroot-0.so|' \

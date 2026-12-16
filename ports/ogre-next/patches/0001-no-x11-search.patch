@@ -1,0 +1,27 @@
+Do not look for X11 when OGRE_CONFIG_UNIX_NO_X11 is on.
+
+OGRE_CONFIG_UNIX_NO_X11 ("avoid X11 dependencies") builds the OpenGL 3+
+render system with EGL only and takes every GL entry point from
+eglGetProcAddress, but CMake/Dependencies.cmake still looks for X11, Xt and
+Xaw on every Unix and marks all three REQUIRED, so the configure step stops
+with "The following REQUIRED packages could NOT be located" wherever the X11
+client libraries are not installed. QNX has no X server or X11 libraries of
+its own, and this headless build must not need them. Nothing is built
+against X11 when OGRE_CONFIG_UNIX_NO_X11 is on (it switches off the GLX
+windowing and the XCB Vulkan window), so skip the X11 search in that case.
+The option is given on the command line, so it is set when Dependencies.cmake
+runs. (Upstream master still has the unconditional search.)
+
+Upstream-Status: Pending (not QNX-specific: any Unix without the X11 libraries)
+
+--- a/CMake/Dependencies.cmake
++++ b/CMake/Dependencies.cmake
+@@ -95,7 +95,7 @@
+ macro_log_feature(Vulkan_FOUND "vulkan-sdk" "Vulkan SDK" "https://vulkan.lunarg.com/" FALSE "" "")
+ 
+ # Find X11
+-if (UNIX AND NOT APPLE AND NOT ANDROID AND NOT EMSCRIPTEN)
++if (UNIX AND NOT APPLE AND NOT ANDROID AND NOT EMSCRIPTEN AND NOT OGRE_CONFIG_UNIX_NO_X11)
+   find_package(X11)
+   macro_log_feature(X11_FOUND "X11" "X Window system" "http://www.x.org" TRUE "" "")
+   macro_log_feature(X11_Xt_FOUND "Xt" "X Toolkit" "http://www.x.org" TRUE "" "")

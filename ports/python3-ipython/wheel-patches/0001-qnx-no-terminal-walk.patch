@@ -1,0 +1,28 @@
+Do not look for the terminal's process on QNX.
+
+On every interactive start IPython walks its ancestor processes to see
+whether it runs in a terminal that shows images (kitty, iTerm2, WezTerm,
+...). Off Linux it uses psutil, which does not support QNX and is not
+ported, so each start logged "Cannot import `psutil` ... Image rendering is
+disabled." On QNX the walk is skipped: images stay off unless
+IPYTHON_KITTY_GRAPHICS=1 asks for them, as that variable does everywhere.
+
+Applied to the installed wheel (the recipe's do_install), not to a source
+tree.
+
+Upstream-Status: Inappropriate [QNX packaging: psutil not available]
+
+--- a/IPython/core/kitty.py
++++ b/IPython/core/kitty.py
+@@ -109,6 +109,11 @@
+     Everywhere else -- macOS, or a Linux without ``/proc`` -- fall back to
+     psutil, which IPython depends on anyway.
+     """
++    if sys.platform.startswith("qnx"):
++        # QNX: psutil does not support it and /proc/<pid> has no "stat" file,
++        # so the terminal is not looked for (IPYTHON_KITTY_GRAPHICS=1 forces
++        # image output).
++        return
+     if sys.platform in ("linux", "android") and os.path.isdir("/proc/self"):
+         yield from _proc_ancestor_names()
+     else:

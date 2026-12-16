@@ -100,6 +100,11 @@ do_build() {
   for f in $BZ_SRCS; do $CC $CFLAGS -c "$S/$f" -o "${f%.c}.o" || return 1; done
   $CC -shared -Wl,-soname,libbz2.so.1.0 -o libbz2.so.1.0.8 ./*.o || return 1
   "$QNX_HOST/usr/bin/nto${QNX_CPU}-ar" rcs libbz2.a ./*.o || return 1
+  # The programs, linked with the shared library: bzip2 (bunzip2 and bzcat are
+  # links to it) and bzip2recover. Without them xzgrep and the like could not
+  # read .bz2 files (QNX has only toybox bunzip2/bzcat in /usr/bin).
+  $CC $CFLAGS -o bzip2 "$S/bzip2.c" -L. -l:libbz2.so.1.0.8 || return 1
+  $CC $CFLAGS -o bzip2recover "$S/bzip2recover.c" || return 1
   ln -sf libbz2.so.1.0.8 libbz2.so.1.0
   ln -sf libbz2.so.1.0.8 libbz2.so.1
   ln -sf libbz2.so.1.0.8 libbz2.so
@@ -112,6 +117,14 @@ do_install() {
   install -m644 "$B/libbz2.so.1.0.8" "$B/libbz2.a" "$STAGE$PREFIX/lib/"
   cp -a "$B/libbz2.so.1.0" "$B/libbz2.so.1" "$B/libbz2.so" "$STAGE$PREFIX/lib/"
   install -m644 "$S/bzlib.h" "$STAGE$PREFIX/include/"
+  install -d "$STAGE$PREFIX/bin" "$STAGE$PREFIX/share/man/man1"
+  install -m755 "$B/bzip2" "$B/bzip2recover" "$STAGE$PREFIX/bin/"
+  ln -sf bzip2 "$STAGE$PREFIX/bin/bunzip2"
+  ln -sf bzip2 "$STAGE$PREFIX/bin/bzcat"
+  for f in bzgrep bzmore bzdiff; do install -m755 "$S/$f" "$STAGE$PREFIX/bin/" || return 1; done
+  ln -sf bzgrep "$STAGE$PREFIX/bin/bzegrep"; ln -sf bzgrep "$STAGE$PREFIX/bin/bzfgrep"
+  ln -sf bzmore "$STAGE$PREFIX/bin/bzless"; ln -sf bzdiff "$STAGE$PREFIX/bin/bzcmp"
+  install -m644 "$S/bzip2.1" "$S/bzgrep.1" "$S/bzmore.1" "$S/bzdiff.1" "$STAGE$PREFIX/share/man/man1/"
 }
 ```
 
@@ -123,13 +136,24 @@ Or all of steps 2–4 at once: `./scripts/qnxbuild -a $QNX_ARCH bzip2`.
 
 ### 5. What it installs
 
-6 files under `/usr/local`: 4 shared-library entries, 1 headers.
+21 files under `/usr/local`: 4 shared-library entries, 11 programs, 1 headers.
 
 ```
 /usr/local/lib/libbz2.so
 /usr/local/lib/libbz2.so.1
 /usr/local/lib/libbz2.so.1.0
 /usr/local/lib/libbz2.so.1.0.8
+/usr/local/bin/bunzip2
+/usr/local/bin/bzcat
+/usr/local/bin/bzcmp
+/usr/local/bin/bzdiff
+/usr/local/bin/bzegrep
+/usr/local/bin/bzfgrep
+/usr/local/bin/bzgrep
+/usr/local/bin/bzip2
+/usr/local/bin/bzip2recover
+/usr/local/bin/bzless
+/usr/local/bin/bzmore
 ```
 
 The complete list is `stage/<arch>/.manifest/bzip2` after a build.
@@ -205,10 +229,12 @@ Results recorded in [`tests/results/`](../../tests/results/) (`scripts/record-re
 | aarch64le | QEMU aarch64le, vanilla mkqnximage image | apk:local-dists | bzip2 1.0.8-r0 | ✅ PASS | 2026-11-01 | [log](../../tests/logs/aarch64le/bzip2-1.0.8-r0.log) |
 | aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | bzip2 1.0.8-r0 | ✅ PASS | 2026-11-24 | [log](../../tests/logs/8.0.6/aarch64le/bzip2-1.0.8-r0.log) |
 | aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | bzip2 1.0.8-r1 | ✅ PASS | 2026-11-27 | [log](../../tests/logs/8.0.6/aarch64le/bzip2-1.0.8-r1.log) |
+| aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | bzip2 1.0.8-r2 | ✅ PASS | 2026-12-11 | [log](../../tests/logs/8.0.6/aarch64le/bzip2-1.0.8-r2.log) |
 | x86_64 | QEMU x86_64 (mkqnximage image + SDP runtime libraries) | bundle | – | ✅ PASS | 2026-10-30 | – |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image | apk:local-dists | bzip2 1.0.8-r0 | ✅ PASS | 2026-11-01 | [log](../../tests/logs/x86_64/bzip2-1.0.8-r0.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | bzip2 1.0.8-r0 | ✅ PASS | 2026-11-24 | [log](../../tests/logs/8.0.6/x86_64/bzip2-1.0.8-r0.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | bzip2 1.0.8-r1 | ✅ PASS | 2026-11-27 | [log](../../tests/logs/8.0.6/x86_64/bzip2-1.0.8-r1.log) |
+| x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | bzip2 1.0.8-r2 | ✅ PASS | 2026-12-11 | [log](../../tests/logs/8.0.6/x86_64/bzip2-1.0.8-r2.log) |
 
 The targets are stock QNX SDP 8.0 QEMU images; [docs/qemu-test-vms.md](../../docs/qemu-test-vms.md) shows how to build the same ones and run the same commands yourself.
 
@@ -234,6 +260,11 @@ do_build() {
   for f in $BZ_SRCS; do $CC $CFLAGS -c "$S/$f" -o "${f%.c}.o" || return 1; done
   $CC -shared -Wl,-soname,libbz2.so.1.0 -o libbz2.so.1.0.8 ./*.o || return 1
   "$QNX_HOST/usr/bin/nto${QNX_CPU}-ar" rcs libbz2.a ./*.o || return 1
+  # The programs, linked with the shared library: bzip2 (bunzip2 and bzcat are
+  # links to it) and bzip2recover. Without them xzgrep and the like could not
+  # read .bz2 files (QNX has only toybox bunzip2/bzcat in /usr/bin).
+  $CC $CFLAGS -o bzip2 "$S/bzip2.c" -L. -l:libbz2.so.1.0.8 || return 1
+  $CC $CFLAGS -o bzip2recover "$S/bzip2recover.c" || return 1
   ln -sf libbz2.so.1.0.8 libbz2.so.1.0
   ln -sf libbz2.so.1.0.8 libbz2.so.1
   ln -sf libbz2.so.1.0.8 libbz2.so
@@ -244,6 +275,14 @@ do_install() {
   install -m644 "$B/libbz2.so.1.0.8" "$B/libbz2.a" "$STAGE$PREFIX/lib/"
   cp -a "$B/libbz2.so.1.0" "$B/libbz2.so.1" "$B/libbz2.so" "$STAGE$PREFIX/lib/"
   install -m644 "$S/bzlib.h" "$STAGE$PREFIX/include/"
+  install -d "$STAGE$PREFIX/bin" "$STAGE$PREFIX/share/man/man1"
+  install -m755 "$B/bzip2" "$B/bzip2recover" "$STAGE$PREFIX/bin/"
+  ln -sf bzip2 "$STAGE$PREFIX/bin/bunzip2"
+  ln -sf bzip2 "$STAGE$PREFIX/bin/bzcat"
+  for f in bzgrep bzmore bzdiff; do install -m755 "$S/$f" "$STAGE$PREFIX/bin/" || return 1; done
+  ln -sf bzgrep "$STAGE$PREFIX/bin/bzegrep"; ln -sf bzgrep "$STAGE$PREFIX/bin/bzfgrep"
+  ln -sf bzmore "$STAGE$PREFIX/bin/bzless"; ln -sf bzdiff "$STAGE$PREFIX/bin/bzcmp"
+  install -m644 "$S/bzip2.1" "$S/bzgrep.1" "$S/bzmore.1" "$S/bzdiff.1" "$STAGE$PREFIX/share/man/man1/"
 }
 ```
 </details>

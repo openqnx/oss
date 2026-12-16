@@ -1,4 +1,4 @@
-# mpg123 1.33.7
+# mpg123 1.34.1
 
 > MPEG audio (MP3) decoder library and signal synthesis library
 
@@ -6,8 +6,8 @@
 
 | | |
 |---|---|
-| Upstream | https://www.mpg123.de/download/mpg123-1.33.7.tar.bz2 |
-| SHA-256 | `31d0e35a4ca567ec9b5ebda6c3062bb4435d6d3eacd6ef0d95cadd7854dc03ee` |
+| Upstream | https://www.mpg123.de/download/mpg123-1.34.1.tar.bz2 |
+| SHA-256 | `e96ff1978a60511fa2e23c06bcd056d81f57e2a11de7d3dcbbaca71975fcb0ad` |
 | Build system | GNU Autotools |
 | QNX patches | 0 |
 | Build dependencies | none |
@@ -73,10 +73,10 @@ No other component has to be built first.
 ### 2. Get the upstream source
 
 ```bash
-URL=https://www.mpg123.de/download/mpg123-1.33.7.tar.bz2
+URL=https://www.mpg123.de/download/mpg123-1.34.1.tar.bz2
 mkdir -p dist src/mpg123
 curl -fL -o dist/$(basename $URL) $URL
-echo "31d0e35a4ca567ec9b5ebda6c3062bb4435d6d3eacd6ef0d95cadd7854dc03ee  dist/$(basename $URL)" | sha256sum -c -
+echo "e96ff1978a60511fa2e23c06bcd056d81f57e2a11de7d3dcbbaca71975fcb0ad  dist/$(basename $URL)" | sha256sum -c -
 tar xf dist/$(basename $URL) -C src/mpg123 --strip-components=1
 ```
 
@@ -118,7 +118,7 @@ Or all of steps 2–4 at once: `./scripts/qnxbuild -a $QNX_ARCH mpg123`.
 
 ```
 /usr/local/lib/libmpg123.so
-/usr/local/lib/libmpg123.so.49
+/usr/local/lib/libmpg123.so.50
 /usr/local/lib/libsyn123.so
 /usr/local/lib/libsyn123.so.2
 ```
@@ -195,24 +195,28 @@ Results recorded in [`tests/results/`](../../tests/results/) (`scripts/record-re
 | aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | mpg123 1.32.9-r0 | ✅ PASS | 2026-11-21 | [log](../../tests/logs/8.0.6/aarch64le/mpg123-1.32.9-r0.log) |
 | aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | mpg123 1.33.7-r0 | ✅ PASS | 2026-11-24 | [log](../../tests/logs/8.0.6/aarch64le/mpg123-1.33.7-r0.log) |
 | aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | mpg123 1.33.7-r1 | ✅ PASS | 2026-11-27 | [log](../../tests/logs/8.0.6/aarch64le/mpg123-1.33.7-r1.log) |
+| aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | mpg123 1.33.7-r2 | ✅ PASS | 2026-12-12 | [log](../../tests/logs/8.0.6/aarch64le/mpg123-1.33.7-r2.log) |
+| aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | mpg123 1.34.1-r0 | ✅ PASS | 2026-12-12 | [log](../../tests/logs/8.0.6/aarch64le/mpg123-1.34.1-r0.log) |
 | x86_64 | QEMU x86_64 (mkqnximage image + SDP runtime libraries) | bundle | – | ✅ PASS | 2026-10-30 | – |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image | apk:local-dists | mpg123 1.32.9-r0 | ✅ PASS | 2026-11-01 | [log](../../tests/logs/x86_64/mpg123-1.32.9-r0.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | mpg123 1.32.9-r0 | ✅ PASS | 2026-11-21 | [log](../../tests/logs/8.0.6/x86_64/mpg123-1.32.9-r0.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | mpg123 1.33.7-r0 | ✅ PASS | 2026-11-24 | [log](../../tests/logs/8.0.6/x86_64/mpg123-1.33.7-r0.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | mpg123 1.33.7-r1 | ✅ PASS | 2026-11-27 | [log](../../tests/logs/8.0.6/x86_64/mpg123-1.33.7-r1.log) |
+| x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | mpg123 1.33.7-r2 | ✅ PASS | 2026-12-12 | [log](../../tests/logs/8.0.6/x86_64/mpg123-1.33.7-r2.log) |
+| x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | mpg123 1.34.1-r0 | ✅ PASS | 2026-12-12 | [log](../../tests/logs/8.0.6/x86_64/mpg123-1.34.1-r0.log) |
 
 The targets are stock QNX SDP 8.0 QEMU images; [docs/qemu-test-vms.md](../../docs/qemu-test-vms.md) shows how to build the same ones and run the same commands yourself.
 
 ## Versions
 
-This recipe builds **1.33.7**. Kept from earlier: `1.32.9` ([recipe and patches](versions/1.32.9/)). Every version stays available: packages in `dists/8.0/<arch>/` (`apk add mpg123=<version>`), sources in `ported/mpg123/<version>/`, results per version in `tests/results/`. Newer upstream releases: `scripts/check-updates mpg123`; port one with `scripts/port-update mpg123`.
+This recipe builds **1.34.1**. Kept from earlier: `1.32.9` ([recipe and patches](versions/1.32.9/)), `1.33.7` ([recipe and patches](versions/1.33.7/)). Every version stays available: packages in `dists/8.0/<arch>/` (`apk add mpg123=<version>`), sources in `ported/mpg123/<version>/`, results per version in `tests/results/`. Newer upstream releases: `scripts/check-updates mpg123`; port one with `scripts/port-update mpg123`.
 
 <details><summary>recipe.sh</summary>
 
 ```bash
-VERSION=1.33.7
-TARBALL=https://www.mpg123.de/download/mpg123-1.33.7.tar.bz2
-SHA256=31d0e35a4ca567ec9b5ebda6c3062bb4435d6d3eacd6ef0d95cadd7854dc03ee
+VERSION=1.34.1
+TARBALL=https://www.mpg123.de/download/mpg123-1.34.1.tar.bz2
+SHA256=e96ff1978a60511fa2e23c06bcd056d81f57e2a11de7d3dcbbaca71975fcb0ad
 BUILDSYS=autotools
 # The decoder (libmpg123) and resampler (libsyn123) libraries only. QNX audio
 # goes through io-snd/libasound and mpg123 has no output module for it, so

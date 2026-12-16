@@ -1,10 +1,10 @@
-# libical 4.0.8
+# libical 4.0.9
 
 **🔴 Dependent** — Needs other components **to build and at run time**. `oss-get` installs the run-time ones with it.
 
 | | |
 |---|---|
-| Upstream | https://github.com/libical/libical.git (tag `v4.0.8`) |
+| Upstream | https://github.com/libical/libical.git (tag `v4.0.9`) |
 | Build system | CMake |
 | QNX patches | 0 |
 | Build dependencies | none |
@@ -70,7 +70,7 @@ No other component has to be built first.
 ### 2. Get the upstream source
 
 ```bash
-git clone --depth 1 -b v4.0.8 --recurse-submodules --shallow-submodules \
+git clone --depth 1 -b v4.0.9 --recurse-submodules --shallow-submodules \
     https://github.com/libical/libical.git src/libical
 ```
 
@@ -109,19 +109,19 @@ Or all of steps 2–4 at once: `./scripts/qnxbuild -a $QNX_ARCH libical`.
 ```
 /usr/local/lib/libical.so
 /usr/local/lib/libical.so.4.0
-/usr/local/lib/libical.so.4.0.8
+/usr/local/lib/libical.so.4.0.9
 /usr/local/lib/libical_cxx.so
 /usr/local/lib/libical_cxx.so.4.0
-/usr/local/lib/libical_cxx.so.4.0.8
+/usr/local/lib/libical_cxx.so.4.0.9
 /usr/local/lib/libicalss.so
 /usr/local/lib/libicalss.so.4.0
-/usr/local/lib/libicalss.so.4.0.8
+/usr/local/lib/libicalss.so.4.0.9
 /usr/local/lib/libicalss_cxx.so
 /usr/local/lib/libicalss_cxx.so.4.0
-/usr/local/lib/libicalss_cxx.so.4.0.8
+/usr/local/lib/libicalss_cxx.so.4.0.9
 /usr/local/lib/libicalvcal.so
 /usr/local/lib/libicalvcal.so.4.0
-/usr/local/lib/libicalvcal.so.4.0.8
+/usr/local/lib/libicalvcal.so.4.0.9
 /usr/local/lib/libicalvcard.so
 ...
 ```
@@ -203,13 +203,15 @@ Results recorded in [`tests/results/`](../../tests/results/) (`scripts/record-re
 | Arch | Target | Installed from | Version | Result | Date | Log |
 |---|---|---|---|---|---|---|
 | aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | libical 4.0.8-r0 | ✅ PASS | 2026-12-07 | [log](../../tests/logs/8.0.6/aarch64le/libical-4.0.8-r0.log) |
+| aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | libical 4.0.9-r0 | ✅ PASS | 2026-12-12 | [log](../../tests/logs/8.0.6/aarch64le/libical-4.0.9-r0.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | libical 4.0.8-r0 | ✅ PASS | 2026-12-07 | [log](../../tests/logs/8.0.6/x86_64/libical-4.0.8-r0.log) |
+| x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | libical 4.0.9-r0 | ✅ PASS | 2026-12-12 | [log](../../tests/logs/8.0.6/x86_64/libical-4.0.9-r0.log) |
 
 The targets are stock QNX SDP 8.0 QEMU images; [docs/qemu-test-vms.md](../../docs/qemu-test-vms.md) shows how to build the same ones and run the same commands yourself.
 
 ## Versions
 
-This recipe builds **4.0.8**. Every version stays available: packages in `dists/8.0/<arch>/` (`apk add libical=<version>`), sources in `ported/libical/<version>/`, results per version in `tests/results/`. Newer upstream releases: `scripts/check-updates libical`; port one with `scripts/port-update libical`.
+This recipe builds **4.0.9**. Kept from earlier: `4.0.8` ([recipe and patches](versions/4.0.8/)). Every version stays available: packages in `dists/8.0/<arch>/` (`apk add libical=<version>`), sources in `ported/libical/<version>/`, results per version in `tests/results/`. Newer upstream releases: `scripts/check-updates libical`; port one with `scripts/port-update libical`.
 
 <details><summary>recipe.sh</summary>
 
@@ -217,7 +219,7 @@ This recipe builds **4.0.8**. Every version stays available: packages in `dists/
 # libical: iCalendar (RFC 5545) library: parse, build and expand calendar events. Ported by request; see ports/libical/README.md.
 # C and C++ libraries only: no Java, GLib, introspection or Vala bindings and no docs (host tools
 # the cross build lacks). Built-in time zone data: QNX targets usually have no /usr/share/zoneinfo.
-VERSION=4.0.8; GIT=https://github.com/libical/libical.git; REF=v4.0.8
+VERSION=4.0.9; GIT=https://github.com/libical/libical.git; REF=v4.0.9
 DEPS=""            # components it needs first (ports/<name>), space separated
 BUILDSYS=cmake
 CMAKE_ARGS_EXTRA=( -DBUILD_TESTING=OFF -DLIBICAL_JAVA_BINDINGS=False -DLIBICAL_GLIB=False

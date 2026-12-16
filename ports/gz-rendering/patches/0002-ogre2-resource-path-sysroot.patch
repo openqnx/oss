@@ -1,0 +1,29 @@
+Compile the target's OGRE plugin directory into ogre2, not the cross sysroot's.
+
+The ogre2 engine compiles in OGRE2_RESOURCE_PATH, the directory it loads
+OGRE's render system plugin from, which gz-cmake's FindGzOGRE2 takes from
+pkg-config (OGRE-Next.pc's plugindir). When cross-compiling, pkg-config
+puts PKG_CONFIG_SYSROOT_DIR -- the build machine's staging directory -- in
+front of that value, so the engine library carried the build machine's
+path ("<staging>/usr/local/lib/OGRE-Next"), did not find the plugin on the
+target, and leaked the build directory into the package. Remove the sysroot
+prefix from the path that is compiled in. Native builds (no sysroot) are
+unchanged.
+
+Upstream-Status: Pending (cross-compiling fix, not QNX-specific)
+
+--- a/ogre2/src/CMakeLists.txt
++++ b/ogre2/src/CMakeLists.txt
+@@ -23,6 +23,12 @@
+ if(NOT WIN32)
+   string(REPLACE ";" ":" OGRE2_RESOURCE_PATH_STR "${OGRE2_RESOURCE_PATH}")
+ endif()
++# OGRE2_RESOURCE_PATH comes from pkg-config, which puts PKG_CONFIG_SYSROOT_DIR
++# (the cross-compiling sysroot) in front of it; the engine looks for the OGRE
++# plugins on the target, where that prefix does not exist.
++if(NOT "$ENV{PKG_CONFIG_SYSROOT_DIR}" STREQUAL "")
++  string(REPLACE "$ENV{PKG_CONFIG_SYSROOT_DIR}" "" OGRE2_RESOURCE_PATH_STR "${OGRE2_RESOURCE_PATH_STR}")
++endif()
+ 
+ set_property(
+   SOURCE Ogre2RenderEngine.cc

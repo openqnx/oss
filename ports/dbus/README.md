@@ -1,4 +1,4 @@
-# dbus 1.16.4
+# dbus 1.16.6
 
 > D-Bus message bus daemon and library for interprocess communication
 
@@ -6,7 +6,7 @@
 
 | | |
 |---|---|
-| Upstream | https://gitlab.freedesktop.org/dbus/dbus.git (tag `dbus-1.16.4`) |
+| Upstream | https://gitlab.freedesktop.org/dbus/dbus.git (tag `dbus-1.16.6`) |
 | Build system | Meson |
 | QNX patches | 1 |
 | Build dependencies | [`expat`](../expat/) |
@@ -76,7 +76,7 @@ source ./env.sh aarch64le              # or x86_64; once per shell
 ### 2. Get the upstream source
 
 ```bash
-git clone --depth 1 -b dbus-1.16.4 --recurse-submodules --shallow-submodules \
+git clone --depth 1 -b dbus-1.16.6 --recurse-submodules --shallow-submodules \
     https://gitlab.freedesktop.org/dbus/dbus.git src/dbus
 ```
 
@@ -221,6 +221,7 @@ Results recorded in [`tests/results/`](../../tests/results/) (`scripts/record-re
 | aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | dbus 1.16.0-r0 | ✅ PASS | 2026-11-21 | [log](../../tests/logs/8.0.6/aarch64le/dbus-1.16.0-r0.log) |
 | aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | dbus 1.16.4-r0 | ✅ PASS | 2026-11-25 | [log](../../tests/logs/8.0.6/aarch64le/dbus-1.16.4-r0.log) |
 | aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | dbus 1.16.4-r1 | ✅ PASS | 2026-12-08 | [log](../../tests/logs/8.0.6/aarch64le/dbus-1.16.4-r1.log) |
+| aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | dbus 1.16.6-r0 | ✅ PASS | 2026-12-12 | [log](../../tests/logs/8.0.6/aarch64le/dbus-1.16.6-r0.log) |
 | x86_64 | QEMU x86_64 (mkqnximage image + SDP runtime libraries) | bundle | – | ✅ PASS | 2026-10-30 | – |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image | apk:local-dists | dbus 1.16.0-r0 | ✅ PASS | 2026-10-31 | [log](../../tests/logs/x86_64/dbus-1.16.0-r0.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image | apk:local-dists | dbus 1.16.0-r1 | ✅ PASS | 2026-11-01 | [log](../../tests/logs/x86_64/dbus-1.16.0-r1.log) |
@@ -228,17 +229,18 @@ Results recorded in [`tests/results/`](../../tests/results/) (`scripts/record-re
 | x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | dbus 1.16.0-r0 | ✅ PASS | 2026-11-21 | [log](../../tests/logs/8.0.6/x86_64/dbus-1.16.0-r0.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | dbus 1.16.4-r0 | ✅ PASS | 2026-11-25 | [log](../../tests/logs/8.0.6/x86_64/dbus-1.16.4-r0.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | dbus 1.16.4-r1 | ✅ PASS | 2026-12-08 | [log](../../tests/logs/8.0.6/x86_64/dbus-1.16.4-r1.log) |
+| x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | dbus 1.16.6-r0 | ✅ PASS | 2026-12-12 | [log](../../tests/logs/8.0.6/x86_64/dbus-1.16.6-r0.log) |
 
 The targets are stock QNX SDP 8.0 QEMU images; [docs/qemu-test-vms.md](../../docs/qemu-test-vms.md) shows how to build the same ones and run the same commands yourself.
 
 ## Versions
 
-This recipe builds **1.16.4**. Kept from earlier: `1.16.0` ([recipe and patches](versions/1.16.0/)). Every version stays available: packages in `dists/8.0/<arch>/` (`apk add dbus=<version>`), sources in `ported/dbus/<version>/`, results per version in `tests/results/`. Newer upstream releases: `scripts/check-updates dbus`; port one with `scripts/port-update dbus`.
+This recipe builds **1.16.6**. Kept from earlier: `1.16.0` ([recipe and patches](versions/1.16.0/)), `1.16.4` ([recipe and patches](versions/1.16.4/)). Every version stays available: packages in `dists/8.0/<arch>/` (`apk add dbus=<version>`), sources in `ported/dbus/<version>/`, results per version in `tests/results/`. Newer upstream releases: `scripts/check-updates dbus`; port one with `scripts/port-update dbus`.
 
 <details><summary>recipe.sh</summary>
 
 ```bash
-VERSION=1.16.4; GIT=https://gitlab.freedesktop.org/dbus/dbus.git; REF=dbus-1.16.4
+VERSION=1.16.6; GIT=https://gitlab.freedesktop.org/dbus/dbus.git; REF=dbus-1.16.6
 DEPS="expat"
 BUILDSYS=meson
 MESON_ARGS_EXTRA=( -Depoll=disabled -Dsystemd=disabled -Dselinux=disabled -Dapparmor=disabled

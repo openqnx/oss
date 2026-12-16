@@ -1,0 +1,37 @@
+kineto: thread id on QNX
+
+QNX has neither <sys/syscall.h> nor SYS_gettid; systemThreadId() uses
+gettid() of <process.h> there.
+
+This is the kineto change of qnx-ports/build-files
+(ports/pytorch/patches/v2.3.1/kineto.patch). Up to 2.3.1 kineto was a
+submodule and the change was applied inside it; in 2.15 third_party/kineto is
+part of the PyTorch tree, so it is a patch of the tree.
+
+Upstream-Status: QNX-specific (from qnx-ports)
+
+--- a/third_party/kineto/libkineto/src/ThreadUtil.cpp
++++ b/third_party/kineto/libkineto/src/ThreadUtil.cpp
+@@ -10,9 +10,13 @@
+ 
+ #ifndef _WIN32
+ #include <pthread.h>
++#ifdef __QNX__
++#include <process.h>
++#else
+ #ifndef _AIX
+ #include <sys/syscall.h>
+ #endif // _AIX
++#endif // __QNX__
+ #include <unistd.h>
+ #else // _WIN32
+ #include <codecvt>
+@@ -93,6 +97,8 @@
+     syscall(SYS_thr_self, &sysTid);
+ #elif defined _AIX
+     sysTid = pthread_self();
++#elif defined __QNX__
++    sysTid = static_cast<int32_t>(gettid());
+ #else
+     sysTid = static_cast<int32_t>(syscall(SYS_gettid));
+ #endif

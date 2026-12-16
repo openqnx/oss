@@ -1,0 +1,23 @@
+Build the epoll event masks only where select has EPOLLONESHOT
+
+QNX's Python has select.epoll (QNX's epoll emulation) but no
+select.EPOLLONESHOT, so importing psycopg stopped with "module 'select'
+has no attribute 'EPOLLONESHOT'" while building the masks of
+wait_epoll(). That function is used only when asked for
+(PSYCOPG_WAIT_FUNC=wait_epoll); the default wait is wait_poll() here.
+Without the flag the masks are left empty, as on systems without epoll.
+
+Upstream-Status: QNX-specific
+
+--- a/psycopg/waiting.py
++++ b/psycopg/waiting.py
+@@ -494,7 +494,8 @@
+         return rv
+ 
+ 
+-if hasattr(selectors, "EpollSelector"):
++# QNX's select module has epoll (an emulation) but no EPOLLONESHOT.
++if hasattr(selectors, "EpollSelector") and hasattr(select, "EPOLLONESHOT"):
+     _epoll_evmasks = {
+         WAIT_R: select.EPOLLONESHOT | select.EPOLLIN,
+         WAIT_W: select.EPOLLONESHOT | select.EPOLLOUT,

@@ -1,0 +1,78 @@
+CPU plugin (aarch64): link a prebuilt shared Arm Compute Library.
+
+On aarch64 the CPU plugin always uses the Arm Compute Library (oneDNN's
+ACL backend and OpenVINO's ACL executors). With ARM_COMPUTE_LIB_DIR set
+it links a prebuilt one, but looks only for the static archive
+libarm_compute-static.a; otherwise it builds its own copy (v52.8.0) with
+SCons or CMake. The workspace has ComputeLibrary as a component of its
+own (v53.3.2, ported with QNX's changes and tested on its own), which
+installs the shared libarm_compute.so: accept that name too, as an
+imported library of unknown kind, so both forms link. The public headers
+OpenVINO and its oneDNN include (64 of them) are the same in 52.8.0 and
+53.3.2 apart from comments, two added constants in ITensorInfo and a
+std::decay_t in Validate.h's templates. Based on QNX's port
+(qnx-ports/openvino qnx-2026.1.2), which takes libarm_compute on QNX
+and adds the bundled v52.8.0 sources to the include path; here the
+installed 53.3.2 headers are the ones used, matching the library.
+
+oneDNN reads the ACL version from */arm_compute_version.embed under
+ACL_INCLUDE_DIR with a recursive glob; for a prebuilt library that variable
+stays empty, so the glob ran over the whole file system from / (in one
+build the configure step then failed right after it, with "cmListFileCache:
+error can not open file" for oneDNN's own cmake/*.cmake). The version is now
+written to a file of that name in the build tree, from the library's CMake
+package (ArmComputeConfigVersion.cmake), and oneDNN pointed there.
+
+Upstream-Status: Pending
+
+diff --git a/src/plugins/intel_cpu/thirdparty/ACLConfig.cmake b/src/plugins/intel_cpu/thirdparty/ACLConfig.cmake
+index 6a29f07f..37628371 100644
+--- a/src/plugins/intel_cpu/thirdparty/ACLConfig.cmake
++++ b/src/plugins/intel_cpu/thirdparty/ACLConfig.cmake
+@@ -34,16 +34,18 @@ if(ARM_COMPUTE_INCLUDE_DIR OR ARM_COMPUTE_LIB_DIR)
+             endif()
+         endif()
+ 
++        # QNX: the workspace's ComputeLibrary component installs the shared
++        # libarm_compute.so (with its CMake package), no static archive
+         find_library(ARM_COMPUTE_LIB
+-                     NAMES arm_compute-static
++                     NAMES arm_compute-static arm_compute
+                      PATHS ${ARM_COMPUTE_LIB_DIR}
+                      ${extra_args})
+         unset(extra_args)
+ 
+-        message(STATUS "Found arm_compute-static: ${ARM_COMPUTE_LIB}")
++        message(STATUS "Found arm_compute: ${ARM_COMPUTE_LIB}")
+ 
+         # Create imported targets
+-        add_library(arm_compute::arm_compute STATIC IMPORTED GLOBAL)
++        add_library(arm_compute::arm_compute UNKNOWN IMPORTED GLOBAL)
+         set_target_properties(arm_compute::arm_compute PROPERTIES
+             IMPORTED_LOCATION ${ARM_COMPUTE_LIB})
+ 
+@@ -68,6 +70,24 @@ if(ARM_COMPUTE_INCLUDE_DIR OR ARM_COMPUTE_LIB_DIR)
+         set(ACL_INCLUDE_DIR "${ARM_COMPUTE_INCLUDE_DIR}")
+     endif()
+ 
++    # oneDNN finds the ACL version in ${ACL_INCLUDE_DIR}/*/arm_compute_version.embed
++    # with a recursive glob: with ACL_INCLUDE_DIR empty (ARM_COMPUTE_INCLUDE_DIR is
++    # cleared above) that walked the whole file system from /, and an installed
++    # library has no such file anyway. Write one,
++    # with the version of the library's CMake package (ArmComputeConfigVersion.cmake,
++    # next to the library), in a directory of its own, and point oneDNN there.
++    set(_ov_acl_version_cmake "${ARM_COMPUTE_LIB_DIR}/cmake/ArmCompute/ArmComputeConfigVersion.cmake")
++    if(EXISTS "${_ov_acl_version_cmake}")
++        file(STRINGS "${_ov_acl_version_cmake}" _ov_acl_version REGEX "^set\\(PACKAGE_VERSION \"")
++        if(_ov_acl_version MATCHES "\"([0-9]+\\.[0-9]+(\\.[0-9]+)?)\"")
++            set(ACL_INCLUDE_DIR "${CMAKE_BINARY_DIR}/acl-version")
++            file(WRITE "${ACL_INCLUDE_DIR}/build/arm_compute_version.embed"
++                 "\"arm_compute_version=v${CMAKE_MATCH_1}\"")
++        endif()
++    endif()
++    unset(_ov_acl_version_cmake)
++    unset(_ov_acl_version)
++
+ # ------------------------------------------------------------------------------
+ # Mode 2: Build ACL using CMake
+ # ------------------------------------------------------------------------------

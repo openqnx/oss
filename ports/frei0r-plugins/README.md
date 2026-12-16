@@ -1,4 +1,4 @@
-# frei0r-plugins 3.7.1
+# frei0r-plugins 3.8.1
 
 > Minimalistic plugin API and collection of video sources and filters
 
@@ -6,7 +6,7 @@
 
 | | |
 |---|---|
-| Upstream | https://github.com/dyne/frei0r.git (tag `v3.7.1`) |
+| Upstream | https://github.com/dyne/frei0r.git (tag `v3.8.1`) |
 | Build system | CMake |
 | QNX patches | 0 |
 | Build dependencies | [`cairo`](../cairo/) [`opencv`](../opencv/) [`freetype`](../freetype/) |
@@ -81,7 +81,7 @@ source ./env.sh aarch64le              # or x86_64; once per shell
 ### 2. Get the upstream source
 
 ```bash
-git clone --depth 1 -b v3.7.1 --recurse-submodules --shallow-submodules \
+git clone --depth 1 -b v3.8.1 --recurse-submodules --shallow-submodules \
     https://github.com/dyne/frei0r.git src/frei0r-plugins
 ```
 
@@ -111,7 +111,7 @@ Or all of steps 2–4 at once: `./scripts/qnxbuild -a $QNX_ARCH frei0r-plugins`.
 
 ### 5. What it installs
 
-178 files under `/usr/local`, 8 headers.
+179 files under `/usr/local`, 9 headers.
 
 The complete list is `stage/<arch>/.manifest/frei0r-plugins` after a build.
 
@@ -191,17 +191,19 @@ Results recorded in [`tests/results/`](../../tests/results/) (`scripts/record-re
 | aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | frei0r-plugins 3.7.1-r0 | ✅ PASS | 2026-11-24 | [log](../../tests/logs/8.0.6/aarch64le/frei0r-plugins-3.7.1-r0.log) |
 | aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | frei0r-plugins 3.7.1-r1 | ✅ PASS | 2026-11-27 | [log](../../tests/logs/8.0.6/aarch64le/frei0r-plugins-3.7.1-r1.log) |
 | aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | frei0r-plugins 3.7.1-r2 | ✅ PASS | 2026-12-08 | [log](../../tests/logs/8.0.6/aarch64le/frei0r-plugins-3.7.1-r2.log) |
+| aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | frei0r-plugins 3.8.1-r0 | ✅ PASS | 2026-12-12 | [log](../../tests/logs/8.0.6/aarch64le/frei0r-plugins-3.8.1-r0.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image | apk:local-dists | frei0r-plugins 2.4.0-r0 | ✅ PASS | 2026-11-04 | [log](../../tests/logs/x86_64/frei0r-plugins-2.4.0-r0.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | frei0r-plugins 2.4.0-r0 | ✅ PASS | 2026-11-21 | [log](../../tests/logs/8.0.6/x86_64/frei0r-plugins-2.4.0-r0.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | frei0r-plugins 3.7.1-r0 | ✅ PASS | 2026-11-24 | [log](../../tests/logs/8.0.6/x86_64/frei0r-plugins-3.7.1-r0.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | frei0r-plugins 3.7.1-r1 | ✅ PASS | 2026-11-27 | [log](../../tests/logs/8.0.6/x86_64/frei0r-plugins-3.7.1-r1.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | frei0r-plugins 3.7.1-r2 | ✅ PASS | 2026-12-08 | [log](../../tests/logs/8.0.6/x86_64/frei0r-plugins-3.7.1-r2.log) |
+| x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | frei0r-plugins 3.8.1-r0 | ✅ PASS | 2026-12-12 | [log](../../tests/logs/8.0.6/x86_64/frei0r-plugins-3.8.1-r0.log) |
 
 The targets are stock QNX SDP 8.0 QEMU images; [docs/qemu-test-vms.md](../../docs/qemu-test-vms.md) shows how to build the same ones and run the same commands yourself.
 
 ## Versions
 
-This recipe builds **3.7.1**. Kept from earlier: `2.4.0` ([recipe and patches](versions/2.4.0/)). Every version stays available: packages in `dists/8.0/<arch>/` (`apk add frei0r-plugins=<version>`), sources in `ported/frei0r-plugins/<version>/`, results per version in `tests/results/`. Newer upstream releases: `scripts/check-updates frei0r-plugins`; port one with `scripts/port-update frei0r-plugins`.
+This recipe builds **3.8.1**. Kept from earlier: `2.4.0` ([recipe and patches](versions/2.4.0/)), `3.7.1` ([recipe and patches](versions/3.7.1/)). Every version stays available: packages in `dists/8.0/<arch>/` (`apk add frei0r-plugins=<version>`), sources in `ported/frei0r-plugins/<version>/`, results per version in `tests/results/`. Newer upstream releases: `scripts/check-updates frei0r-plugins`; port one with `scripts/port-update frei0r-plugins`.
 
 <details><summary>recipe.sh</summary>
 
@@ -209,7 +211,7 @@ This recipe builds **3.7.1**. Kept from earlier: `2.4.0` ([recipe and patches](v
 # frei0r-plugins: the frei0r video effect plugins (filters, generators, mixers;
 # about 150 .so files in lib/frei0r-1) that ffmpeg, MLT, Kdenlive and
 # GStreamer load through the one-header frei0r API.
-VERSION=3.7.1; GIT=https://github.com/dyne/frei0r.git; REF=v3.7.1
+VERSION=3.8.1; GIT=https://github.com/dyne/frei0r.git; REF=v3.8.1
 DEPS="cairo opencv freetype"
 BUILDSYS=cmake
 # With the cairo plugins (cairogradient, cairoimagegrid, cairoaffineblend ...)

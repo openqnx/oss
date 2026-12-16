@@ -1,0 +1,11 @@
+#!/bin/sh
+# sdl2-config for the cross build: answers for the staging tree ($STAGE$PREFIX).
+p="$STAGE${PREFIX:-/usr/local}"
+for a in "$@"; do
+  case "$a" in
+    --version) sed -n 's/^#define SDL_MAJOR_VERSION *//p;s/^#define SDL_MINOR_VERSION *//p;s/^#define SDL_PATCHLEVEL *//p' "$p/include/SDL2/SDL_version.h" | paste -sd. - ;;
+    --cflags) echo "-I$p/include/SDL2 -D_REENTRANT" ;;
+    --libs|--static-libs) echo "-L$p/lib -lSDL2" ;;
+    --prefix|--exec-prefix) echo "$p" ;;
+  esac
+done

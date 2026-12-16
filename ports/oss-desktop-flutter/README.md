@@ -64,15 +64,15 @@ source ./env.sh aarch64le              # or x86_64; once per shell
 
 `env.sh` sets up the cross compiler (`qcc`/`q++`), the staging tree `stage/<arch>/usr/local` (= `/usr/local` on the target), pkg-config, and the CMake/Meson toolchain files.
 
-**Build the dependencies first** (22 component(s)), or let `qnxbuild` do it:
+**Build the dependencies first** (23 component(s)), or let `qnxbuild` do it:
 
 ```bash
 ./scripts/qnxbuild flutter-engine qnx-flutter-wayland flutter-counter-example flutter-hmi-demo
 ```
 
-<details><summary>Full build chain (22)</summary>
+<details><summary>Full build chain (23)</summary>
 
-[`bzip2`](../bzip2/) [`expat`](../expat/) [`flutter-counter-example`](../flutter-counter-example/) [`flutter-engine`](../flutter-engine/) [`flutter-hmi-demo`](../flutter-hmi-demo/) [`gdbm`](../gdbm/) [`gettext`](../gettext/) [`libffi`](../libffi/) [`libiconv`](../libiconv/) [`libunistring`](../libunistring/) [`libxml2`](../libxml2/) [`ncurses`](../ncurses/) [`openssl`](../openssl/) [`python3`](../python3/) [`qnx-flutter-wayland`](../qnx-flutter-wayland/) [`readline`](../readline/) [`sqlite`](../sqlite/) [`wayland`](../wayland/) [`wayland-protocols`](../wayland-protocols/) [`xz`](../xz/) [`zlib`](../zlib/) [`zstd`](../zstd/)
+[`bzip2`](../bzip2/) [`expat`](../expat/) [`flutter-counter-example`](../flutter-counter-example/) [`flutter-engine`](../flutter-engine/) [`flutter-hmi-demo`](../flutter-hmi-demo/) [`gdbm`](../gdbm/) [`gettext`](../gettext/) [`libffi`](../libffi/) [`libiconv`](../libiconv/) [`libunistring`](../libunistring/) [`libxkbcommon`](../libxkbcommon/) [`libxml2`](../libxml2/) [`ncurses`](../ncurses/) [`openssl`](../openssl/) [`python3`](../python3/) [`qnx-flutter-wayland`](../qnx-flutter-wayland/) [`readline`](../readline/) [`sqlite`](../sqlite/) [`wayland`](../wayland/) [`wayland-protocols`](../wayland-protocols/) [`xz`](../xz/) [`zlib`](../zlib/) [`zstd`](../zstd/)
 </details>
 
 ### 2. Get the upstream source

@@ -1,0 +1,33 @@
+qnx: read decimal strings with strtold(), not strtod().
+
+The strtod() (and atof()) of the QNX 8.0 C library is not correctly rounded.
+Measured on x86_64 and aarch64 against correctly rounded values: 5229 of
+20000 random decimal strings were converted to a neighbour of the nearest
+double (one or two units in the last place), and "1.7976931348623157e308"
+(DBL_MAX) to infinity with ERANGE. So on QNX 0.1 + 0.2 == 0.3 was true,
+sprintf("%.2f", "2.675") gave 2.68 and int("4.35" * 100) gave 435, unlike
+perl on other systems. strtold() of the same library is correctly rounded;
+its result converted to double was wrong for 4 of the 20000 strings on
+x86_64 and for none on aarch64.
+
+Upstream-Status: Inappropriate [works around a QNX C library defect]
+
+--- a/numeric.c
++++ b/numeric.c
+@@ -59,6 +59,16 @@
+     result = strtold(s, e);
+ 
+ #    endif
++#  elif defined(__QNX__) && defined(HAS_STRTOLD) && defined(HAS_LONG_DOUBLE)
++
++    /* The strtod() of QNX 8.0 is not correctly rounded: for about a quarter
++     * of the decimal strings it returns a neighbour of the nearest double
++     * ("0.3" gives 0x1.3333333333334p-2, one unit in the last place too
++     * high; DBL_MAX written with 17 digits gives infinity). Its strtold()
++     * is correctly rounded, and the long double (80 bits on x86_64, 128 on
++     * aarch64) converts to the nearest double. */
++    result = (NV) strtold(s, e);
++
+ #  elif defined(HAS_STRTOD)
+ 
+     result = strtod(s, e);

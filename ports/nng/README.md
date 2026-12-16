@@ -1,4 +1,4 @@
-# nng 1.9.0
+# nng 2.1.0
 
 > nanomsg-next-gen lightweight messaging library (pub/sub, req/rep and more)
 
@@ -6,7 +6,7 @@
 
 | | |
 |---|---|
-| Upstream | https://github.com/nanomsg/nng.git (tag `v1.9.0`) |
+| Upstream | https://github.com/nanomsg/nng.git (tag `v2.1.0`) |
 | Build system | CMake |
 | QNX patches | 1 |
 | Build dependencies | none |
@@ -72,7 +72,7 @@ No other component has to be built first.
 ### 2. Get the upstream source
 
 ```bash
-git clone --depth 1 -b v1.9.0 --recurse-submodules --shallow-submodules \
+git clone --depth 1 -b v2.1.0 --recurse-submodules --shallow-submodules \
     https://github.com/nanomsg/nng.git src/nng
 ```
 
@@ -84,10 +84,11 @@ git clone --depth 1 -b v1.9.0 --recurse-submodules --shallow-submodules \
 patch -p1 -d src/nng < ports/nng/patches/0001-posix-udp-errno-h.patch
 ```
 
-**[`0001-posix-udp-errno-h.patch`](patches/0001-posix-udp-errno-h.patch)** — Include <errno.h>, not <sys/errno.h>.
+**[`0001-posix-udp-errno-h.patch`](patches/0001-posix-udp-errno-h.patch)** — Do not include <sys/errno.h>.
 
 > <sys/errno.h> is a Linux/BSD-internal header; POSIX only specifies <errno.h>
-> and QNX does not ship the other one.
+> and QNX does not ship the other one. posix_udp.c includes <errno.h> a few
+> lines further down, so the line is only dropped.
 
 Touches: `src/platform/posix/posix_udp.c` · Upstream status: QNX-specific
 
@@ -102,25 +103,26 @@ cmake -S src/nng -B build/$QNX_ARCH/nng -G Ninja \
       -DNNG_TESTS=OFF \
       -DNNG_TOOLS=ON \
       -DNNG_ENABLE_NNGCAT=ON \
-      -DNNG_HAVE_EPOLL=OFF
+      -DNNG_HAVE_EPOLL=OFF \
+      -DNNG_POLLQ_POLLER=poll
 cmake --build build/$QNX_ARCH/nng -j$(nproc)
 DESTDIR=$STAGE cmake --install build/$QNX_ARCH/nng
 ```
 
 Why the configuration looks like this (from [`recipe.sh`](recipe.sh)):
 
-- QNX 8 epoll (libepoll) has no EPOLLONESHOT, which nng's epoll poller is built on. nng picks its poller from what it detects, so pre-answer the epoll probe as "absent" and it falls back to the portable poll() poller.
+- nng 2 changes the API (docs/ref/migrate/nng1.md: nng_init() is required, nng_close -> nng_socket_close, NNG_FLAG_ALLOC and the per-protocol headers are gone) and the soname (libnng.so.1 -> libnng.so.2). 1.9.0 is kept in versions/1.9.0; nothing here links nng (nanomq builds its own fork). QNX 8 epoll (libepoll) has no EPOLLONESHOT, which nng's epoll poller is built on. nng picks its poller from what it detects, so pre-answer the epoll probe as "absent" and it falls back to the portable poll() poller. nng 2 also lets the poller be named (NNG_POLLQ_POLLER): poll, said both ways. (QNX has no kqueue either, which 2.x would prefer to epoll.)
 
 Or all of steps 2–4 at once: `./scripts/qnxbuild -a $QNX_ARCH nng`.
 
 ### 5. What it installs
 
-43 files under `/usr/local`: 3 shared-library entries, 1 programs, 35 headers.
+13 files under `/usr/local`: 3 shared-library entries, 1 programs, 3 headers.
 
 ```
 /usr/local/lib/libnng.so
-/usr/local/lib/libnng.so.1
-/usr/local/lib/libnng.so.1.8.0
+/usr/local/lib/libnng.so.2
+/usr/local/lib/libnng.so.2.1.0
 /usr/local/bin/nngcat
 ```
 
@@ -182,8 +184,10 @@ PASS nng
 2. **Staging audits** (`scripts/check-all`) over what it installs: every undefined symbol resolvable, no library taken from the SDP where this tree builds one, development links present, no duplicate files, no host binaries or build paths, no private copies of libc, every DT_NEEDED a plain soname.
 3. **On the target**: [`test_nng`](../../tests/src/) -- a program linked against nng the way an application would be -- run on QNX 8.0, each check printing `ok`/`FAIL`:
 
-   - inproc req/rep
-   - tcp req/rep
+   - nng_init
+   - library and header are nng 2
+   - inproc req/rep (ping, pong)
+   - tcp req/rep (ping, pong)
 
 Results recorded in [`tests/results/`](../../tests/results/) (`scripts/record-results`, `scripts/verify-on-target`):
 
@@ -193,26 +197,34 @@ Results recorded in [`tests/results/`](../../tests/results/) (`scripts/record-re
 | aarch64le | QEMU aarch64le, vanilla mkqnximage image | apk:local-dists | nng 1.9.0-r0 | ✅ PASS | 2026-11-01 | [log](../../tests/logs/aarch64le/nng-1.9.0-r0.log) |
 | aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | nng 1.9.0-r0 | ✅ PASS | 2026-11-24 | [log](../../tests/logs/8.0.6/aarch64le/nng-1.9.0-r0.log) |
 | aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | nng 1.9.0-r1 | ✅ PASS | 2026-11-27 | [log](../../tests/logs/8.0.6/aarch64le/nng-1.9.0-r1.log) |
+| aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | nng 2.1.0-r0 | ❌ FAIL | 2026-12-12 | [log](../../tests/logs/8.0.6/aarch64le/nng-2.1.0-r0.log) |
 | x86_64 | QEMU x86_64 (mkqnximage image + SDP runtime libraries) | bundle | – | ✅ PASS | 2026-10-30 | – |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image | apk:local-dists | nng 1.9.0-r0 | ✅ PASS | 2026-11-01 | [log](../../tests/logs/x86_64/nng-1.9.0-r0.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | nng 1.9.0-r0 | ✅ PASS | 2026-11-24 | [log](../../tests/logs/8.0.6/x86_64/nng-1.9.0-r0.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | nng 1.9.0-r1 | ✅ PASS | 2026-11-27 | [log](../../tests/logs/8.0.6/x86_64/nng-1.9.0-r1.log) |
+| x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | nng 2.1.0-r0 | ❌ FAIL | 2026-12-12 | [log](../../tests/logs/8.0.6/x86_64/nng-2.1.0-r0.log) |
 
 The targets are stock QNX SDP 8.0 QEMU images; [docs/qemu-test-vms.md](../../docs/qemu-test-vms.md) shows how to build the same ones and run the same commands yourself.
 
 ## Versions
 
-This recipe builds **1.9.0**. Every version stays available: packages in `dists/8.0/<arch>/` (`apk add nng=<version>`), sources in `ported/nng/<version>/`, results per version in `tests/results/`. Newer upstream releases: `scripts/check-updates nng`; port one with `scripts/port-update nng`.
+This recipe builds **2.1.0**. Kept from earlier: `1.9.0` ([recipe and patches](versions/1.9.0/)). Every version stays available: packages in `dists/8.0/<arch>/` (`apk add nng=<version>`), sources in `ported/nng/<version>/`, results per version in `tests/results/`. Newer upstream releases: `scripts/check-updates nng`; port one with `scripts/port-update nng`.
 
 <details><summary>recipe.sh</summary>
 
 ```bash
-VERSION=1.9.0; GIT=https://github.com/nanomsg/nng.git; REF=v1.9.0
+VERSION=2.1.0; GIT=https://github.com/nanomsg/nng.git; REF=v2.1.0
+# nng 2 changes the API (docs/ref/migrate/nng1.md: nng_init() is required,
+# nng_close -> nng_socket_close, NNG_FLAG_ALLOC and the per-protocol headers
+# are gone) and the soname (libnng.so.1 -> libnng.so.2). 1.9.0 is kept in
+# versions/1.9.0; nothing here links nng (nanomq builds its own fork).
 # QNX 8 epoll (libepoll) has no EPOLLONESHOT, which nng's epoll poller is
 # built on. nng picks its poller from what it detects, so pre-answer the epoll
-# probe as "absent" and it falls back to the portable poll() poller.
+# probe as "absent" and it falls back to the portable poll() poller. nng 2
+# also lets the poller be named (NNG_POLLQ_POLLER): poll, said both ways.
+# (QNX has no kqueue either, which 2.x would prefer to epoll.)
 CMAKE_ARGS_EXTRA=( -DBUILD_SHARED_LIBS=ON -DNNG_TESTS=OFF -DNNG_TOOLS=ON -DNNG_ENABLE_NNGCAT=ON
-                   -DNNG_HAVE_EPOLL=OFF )
+                   -DNNG_HAVE_EPOLL=OFF -DNNG_POLLQ_POLLER=poll )
 ```
 </details>
 

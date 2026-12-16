@@ -1,0 +1,285 @@
+Locale objects for QNX, which has only the C locale; setlocale() names
+
+QNX 8.0 has no POSIX.1-2008 locale objects: no locale_t, newlocale(),
+uselocale(), freelocale() and none of the *_l() functions, which
+PostgreSQL requires. It also has only the C (POSIX) locale, so a locale
+object can stand for nothing else and each *_l() function is exactly its
+plain counterpart: pg_config_os.h provides them that way. newlocale()
+accepts "C" and "POSIX" and fails with ENOENT for any other name, which
+PostgreSQL reports as missing locale data; other collations come from ICU
+or the builtin provider. mbstowcs_l(), wcstombs_l() and localeconv_l() are
+not defined: PostgreSQL has fallbacks of its own for them.
+
+QNX's setlocale() also keeps a composite state once the categories are
+set one by one, even when they all name the same locale, and answers with
+the whole of it ("collate:C;ctype:C;monetary:C;numeric:C;time:C;messages:C",
+or "POSIX;collate:C" when one differs; measured on QNX 8.0), where POSIX
+specifies the category's own name. initdb recorded that string as the
+database's collation, and the server then failed with 'could not create
+locale "POSIX;collate:C"'. Worse, ICU takes its default locale from libc's
+setlocale(LC_MESSAGES, NULL) and crashes on a composite name in
+uloc_getDefault() (ICU 76; a short C program shows it), so opening any ICU
+collator killed the backend. setlocale() is wrapped: "POSIX", the same
+locale as "C" on QNX, is set as "C", also when it comes from an empty
+environment; once every category names the same locale the state is set
+again with LC_ALL, which QNX keeps as a plain name; and the answer for one
+category is that category's own name, which QNX accepts back. A category
+set to another locale (QNX's "C-TRADITIONAL") still leaves a composite
+state.
+
+Upstream-Status: QNX-specific
+
+--- a/src/include/port/qnx.h
++++ b/src/include/port/qnx.h
+@@ -6,3 +6,251 @@
+  * block synchronously.
+  */
+ #define PLATFORM_DEFAULT_WAL_SYNC_METHOD	WAL_SYNC_METHOD_FDATASYNC
++
++/*
++ * QNX has no POSIX.1-2008 locale objects: no locale_t, newlocale(),
++ * uselocale(), freelocale(), and none of the *_l() functions.  It has only
++ * the C (POSIX) locale, so a locale object can only ever stand for that one,
++ * and every *_l() function is exactly its plain counterpart.  newlocale()
++ * accepts "C" and "POSIX" and fails with ENOENT ("no locale data") for any
++ * other name, which PostgreSQL reports as such; collations other than C come
++ * from ICU or from the builtin provider.  mbstowcs_l(), wcstombs_l() and
++ * localeconv_l() are left out: PostgreSQL has its own fallbacks for them
++ * (HAVE_MBSTOWCS_L and friends), built on uselocale().
++ */
++#include <ctype.h>
++#include <errno.h>
++#include <langinfo.h>
++#include <locale.h>
++#include <string.h>
++#include <time.h>
++#include <wchar.h>
++#include <wctype.h>
++
++#ifndef LC_GLOBAL_LOCALE
++typedef struct pg_qnx_locale *locale_t; /* opaque, never dereferenced */
++
++#define LC_GLOBAL_LOCALE	((locale_t) -1)
++#define PG_QNX_C_LOCALE		((locale_t) 1)
++/* QNX's LC_* category values are bit masks already */
++#define LC_COLLATE_MASK		LC_COLLATE
++#define LC_CTYPE_MASK		LC_CTYPE
++#define LC_MONETARY_MASK	LC_MONETARY
++#define LC_NUMERIC_MASK		LC_NUMERIC
++#define LC_TIME_MASK		LC_TIME
++#define LC_MESSAGES_MASK	LC_MESSAGES
++#define LC_ALL_MASK			LC_ALL
++
++static inline locale_t
++newlocale(int category_mask, const char *locale, locale_t base)
++{
++	(void) category_mask;
++	(void) base;
++	if (locale != NULL &&
++		(strcmp(locale, "C") == 0 || strcmp(locale, "POSIX") == 0))
++		return PG_QNX_C_LOCALE;
++	errno = ENOENT;
++	return (locale_t) 0;
++}
++
++static inline void
++freelocale(locale_t locale)
++{
++	(void) locale;
++}
++
++static inline locale_t
++uselocale(locale_t locale)
++{
++	/* the one locale is always in use */
++	(void) locale;
++	return LC_GLOBAL_LOCALE;
++}
++
++#define PG_QNX_L1(type, name, argtype) \
++	static inline type name##_l(argtype c, locale_t l) { (void) l; return name(c); }
++PG_QNX_L1(int, isalnum, int)
++PG_QNX_L1(int, isalpha, int)
++PG_QNX_L1(int, isdigit, int)
++PG_QNX_L1(int, isgraph, int)
++PG_QNX_L1(int, islower, int)
++PG_QNX_L1(int, isprint, int)
++PG_QNX_L1(int, ispunct, int)
++PG_QNX_L1(int, isspace, int)
++PG_QNX_L1(int, isupper, int)
++PG_QNX_L1(int, isxdigit, int)
++PG_QNX_L1(int, tolower, int)
++PG_QNX_L1(int, toupper, int)
++PG_QNX_L1(int, iswalnum, wint_t)
++PG_QNX_L1(int, iswalpha, wint_t)
++PG_QNX_L1(int, iswdigit, wint_t)
++PG_QNX_L1(int, iswgraph, wint_t)
++PG_QNX_L1(int, iswlower, wint_t)
++PG_QNX_L1(int, iswprint, wint_t)
++PG_QNX_L1(int, iswpunct, wint_t)
++PG_QNX_L1(int, iswspace, wint_t)
++PG_QNX_L1(int, iswupper, wint_t)
++PG_QNX_L1(int, iswxdigit, wint_t)
++PG_QNX_L1(wint_t, towlower, wint_t)
++PG_QNX_L1(wint_t, towupper, wint_t)
++#undef PG_QNX_L1
++
++static inline int
++strcoll_l(const char *a, const char *b, locale_t l)
++{
++	(void) l;
++	return strcoll(a, b);
++}
++
++static inline size_t
++strxfrm_l(char *dst, const char *src, size_t n, locale_t l)
++{
++	(void) l;
++	return strxfrm(dst, src, n);
++}
++
++static inline int
++wcscoll_l(const wchar_t *a, const wchar_t *b, locale_t l)
++{
++	(void) l;
++	return wcscoll(a, b);
++}
++
++static inline char *
++nl_langinfo_l(nl_item item, locale_t l)
++{
++	(void) l;
++	return nl_langinfo(item);
++}
++
++static inline size_t
++strftime_l(char *s, size_t max, const char *fmt, const struct tm *tm,
++		   locale_t l)
++{
++	(void) l;
++	return strftime(s, max, fmt, tm);
++}
++#endif							/* !LC_GLOBAL_LOCALE */
++
++/*
++ * QNX's setlocale() keeps a composite state once the categories were set
++ * one by one -- even when they all name the same locale -- and answers
++ * with the whole of it: "collate:C;ctype:C;monetary:C;numeric:C;time:C;
++ * messages:C", or "POSIX;collate:C" when one category differs from the
++ * rest (measured on QNX 8.0).  POSIX specifies the category's own name.
++ * PostgreSQL sets the categories one by one and records what setlocale()
++ * answers as the category's locale name (initdb, CREATE DATABASE, the lc_*
++ * settings): it then looked for a locale called "POSIX;collate:C".  Worse,
++ * ICU takes its default locale from libc's setlocale(LC_MESSAGES, NULL) and
++ * crashes on a composite name (in uloc_getDefault(), ICU 76), so every ICU
++ * collation killed the backend.  So setlocale() is wrapped:
++ *  - "POSIX", the same locale as "C" on QNX, is set as "C", also when it
++ *    comes from the environment (""), so that the categories stay alike;
++ *  - once every category names the same locale, the state is set again
++ *    with LC_ALL, which QNX keeps as a plain name ("C");
++ *  - the answer for one category is that category's own name ("<cat>:" in
++ *    the composite name, else its unprefixed part).  QNX accepts it back.
++ */
++static inline const char *
++pg_qnx_locale_part(int category, const char *r, size_t *len)
++{
++	const char *key,
++			   *p,
++			   *base = NULL;
++	size_t		klen,
++				n;
++
++	key = category == LC_COLLATE ? "collate" :
++		category == LC_CTYPE ? "ctype" :
++		category == LC_MESSAGES ? "messages" :
++		category == LC_MONETARY ? "monetary" :
++		category == LC_NUMERIC ? "numeric" :
++		category == LC_TIME ? "time" : NULL;
++	klen = key ? strlen(key) : 0;
++	for (p = r; *p; p += n + (p[n] == ';'))
++	{
++		n = strcspn(p, ";");
++		if (key && n > klen && strncmp(p, key, klen) == 0 && p[klen] == ':')
++		{
++			*len = n - klen - 1;
++			return p + klen + 1;
++		}
++		if (base == NULL && memchr(p, ':', n) == NULL)
++			base = p;
++	}
++	if (base == NULL)
++		base = r;
++	*len = strcspn(base, ";");
++	return base;
++}
++
++/* Set the whole state again with LC_ALL when every category names one locale. */
++static inline void
++pg_qnx_locale_collapse(void)
++{
++	char		all[256],
++				first[64];
++	const char *r = setlocale(LC_ALL, NULL),
++			   *p,
++			   *v;
++	size_t		n,
++				vlen,
++				flen = 0;
++
++	if (r == NULL || strchr(r, ';') == NULL || strlen(r) >= sizeof(all))
++		return;
++	strcpy(all, r);
++	for (p = all; *p; p += n + (p[n] == ';'))
++	{
++		n = strcspn(p, ";");
++		v = (const char *) memchr(p, ':', n);
++		v = v ? v + 1 : p;
++		vlen = n - (size_t) (v - p);
++		if (flen == 0)
++		{
++			if (vlen == 0 || vlen >= sizeof(first))
++				return;
++			memcpy(first, v, vlen);
++			first[vlen] = '\0';
++			flen = vlen;
++		}
++		else if (vlen != flen || strncmp(v, first, flen) != 0)
++			return;
++	}
++	if (flen > 0)
++		setlocale(LC_ALL, first);
++}
++
++static inline char *
++pg_qnx_setlocale(int category, const char *locale)
++{
++	static char name[128];
++	const char *r,
++			   *part;
++	size_t		len;
++
++	if (locale != NULL && strcmp(locale, "POSIX") == 0)
++		locale = "C";
++	r = setlocale(category, locale);
++	if (r != NULL && locale != NULL && locale[0] == '\0')
++	{
++		/* from the environment: "POSIX" when nothing in it says otherwise */
++		part = pg_qnx_locale_part(category, r, &len);
++		if (len == 5 && strncmp(part, "POSIX", 5) == 0)
++			r = setlocale(category, "C");
++	}
++	if (r != NULL && locale != NULL)
++	{
++		pg_qnx_locale_collapse();
++		r = setlocale(category, NULL);
++	}
++	if (r == NULL || category == LC_ALL || strchr(r, ';') == NULL)
++		return (char *) r;
++	part = pg_qnx_locale_part(category, r, &len);
++	if (len >= sizeof(name))
++		len = sizeof(name) - 1;
++	memcpy(name, part, len);
++	name[len] = '\0';
++	return name;
++}
++#define setlocale(category, locale) pg_qnx_setlocale(category, locale)

@@ -1,0 +1,36 @@
+QNX: posix_madvise() in the shared MoE layout code
+
+QNX has no madvise() and no MADV_DONTNEED; <sys/mman.h> declares
+posix_madvise() with POSIX_MADV_DONTNEED. Both calls are advice only: the
+first releases resident pages of a read-only file mapping (and is reached
+only where the mapping can be identified, which is Linux), the second is
+part of a self test that works whether or not the pages are dropped.
+
+Upstream-Status: Inappropriate [QNX-specific]
+---
+--- a/onnxruntime/contrib_ops/cpu/moe/qmoe_shared_layout.cc	2026-12-10 21:29:00.742070548 +0900
++++ b/onnxruntime/contrib_ops/cpu/moe/qmoe_shared_layout.cc	2026-12-10 21:29:00.752637492 +0900
+@@ -1976,7 +1976,11 @@
+   const uintptr_t aligned_end = (lo + bytes) & ~(page_size - 1);
+   if (aligned_end <= aligned_start) return 0;
+   const size_t len = static_cast<size_t>(aligned_end - aligned_start);
++#if defined(__QNX__)
++  if (posix_madvise(reinterpret_cast<void*>(aligned_start), len, POSIX_MADV_DONTNEED) != 0) return 0;
++#else
+   if (madvise(reinterpret_cast<void*>(aligned_start), len, MADV_DONTNEED) != 0) return 0;
++#endif
+   return len;
+ #else
+   return 0;
+@@ -3371,7 +3375,11 @@
+ 
+   // Even if the caller's anonymous pages are dropped via madvise(MADV_DONTNEED), FileExpertStore
+   // retains independent resident backing for unresolved heap banks so uncached expert 1 still reads 90.
++#if defined(__QNX__)
++  static_cast<void>(posix_madvise(heap_buf, total_bytes, POSIX_MADV_DONTNEED));
++#else
+   static_cast<void>(madvise(heap_buf, total_bytes, MADV_DONTNEED));
++#endif
+ 
+   ExpertBlockLease lease1{};
+   const bool ok1 = store.AcquireReady(1, &lease1);

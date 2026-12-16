@@ -1,0 +1,40 @@
+Do not let QNX's major()/minor() macros expand in version_t.
+
+QNX's <sys/types.h> defines major(device) and minor(device) as
+function-like macros, as glibc's <sys/sysmacros.h> once did. The
+constructors of runtime::osx::Host::version_t and
+runtime::windows::Host::version_t initialise their members as
+"major(major), minor(minor)", which the preprocessor expands, so
+src/runtime/{osx,windows}/common.cpp (built on every platform) fail with
+"anachronistic old-style base class initializer". Brace initialisation is
+not a macro call; behaviour is unchanged. These headers are installed,
+so applications including LIEF/runtime/*/Host.hpp need it too.
+
+Upstream-Status: QNX-specific
+
+--- a/include/LIEF/runtime/osx/Host.hpp
++++ b/include/LIEF/runtime/osx/Host.hpp
+@@ -32,8 +32,8 @@
+     uint32_t patch = 0;
+ 
+     version_t(uint32_t major, uint32_t minor, uint32_t patch) :
+-      major(major),
+-      minor(minor),
++      major{major},
++      minor{minor},
+       patch(patch) {}
+ 
+     bool operator<=(const version_t& rhs) const;
+--- a/include/LIEF/runtime/windows/Host.hpp
++++ b/include/LIEF/runtime/windows/Host.hpp
+@@ -35,8 +35,8 @@
+     version_t() = default;
+ 
+     version_t(uint32_t major, uint32_t minor, uint32_t build_number) :
+-      major(major),
+-      minor(minor),
++      major{major},
++      minor{minor},
+       build_number(build_number) {}
+ 
+     bool operator<=(const version_t& rhs) const;

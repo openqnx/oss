@@ -1,0 +1,29 @@
+QNX was not one of the platforms CMakeLists.txt knows, so no port directory was chosen and every application failed on a missing bacport.h. QNX has BSD sockets and getifaddrs() and a POSIX clock_gettime(), so it builds the BSD port (ports/bsd, plus ports/posix for files), without the Mach clock the Apple branch selects. MS/TP, ARCNET and Ethernet datalinks are left out as on the other non-Linux ports. (The branch tests if(QNX): CMake defines QNX as a variable on that platform, so ${CMAKE_SYSTEM_NAME} STREQUAL "QNX" would compare 1 with QNX and never match.)
+
+Upstream-Status: QNX-specific
+
+--- a/CMakeLists.txt
++++ b/CMakeLists.txt
+@@ -911,6 +911,22 @@
+     target_sources(${PROJECT_NAME} PRIVATE
+       ports/win32/ethernet.c)
+   endif()
++elseif(QNX)
++  # QNX: BSD sockets and getifaddrs() like the BSDs, monotonic time through
++  # clock_gettime() -- the bsd port without its Mach clock.
++  message(STATUS "BACNET: building for QNX")
++  set(BACNET_PORT_DIRECTORY_PATH ${CMAKE_CURRENT_LIST_DIR}/ports/bsd)
++  add_compile_definitions(BACNET_PORT=bsd)
++  include_directories(ports/posix)
++
++  target_sources(${PROJECT_NAME} PRIVATE
++    ports/bsd/bacport.h
++    ports/posix/bacfile-posix.c
++    ports/posix/bacfile-posix.h
++    $<$<BOOL:${BACDL_BIP}>:ports/bsd/bip-init.c>
++    $<$<BOOL:${BACDL_BIP6}>:ports/bsd/bip6.c>
++    ports/bsd/datetime-init.c
++    ports/bsd/mstimer-init.c)
+ elseif(APPLE)
+   message(STATUS "BACNET: building for APPLE")
+   set(BACNET_PORT_DIRECTORY_PATH ${CMAKE_CURRENT_LIST_DIR}/ports/bsd)

@@ -1,4 +1,4 @@
-# computelibrary 53.3.2
+# computelibrary 53.3.3
 
 > Arm Compute Library of optimized NEON/SVE kernels for Arm CPUs
 
@@ -6,7 +6,7 @@
 
 | | |
 |---|---|
-| Upstream | https://github.com/ARM-software/ComputeLibrary.git (tag `v53.3.2`) |
+| Upstream | https://github.com/ARM-software/ComputeLibrary.git (tag `v53.3.3`) |
 | Build system | CMake |
 | QNX patches | 2 |
 | Build dependencies | [`opencl-headers`](../opencl-headers/) |
@@ -43,7 +43,7 @@ source ./env.sh aarch64le              # or x86_64; once per shell
 ### 2. Get the upstream source
 
 ```bash
-git clone --depth 1 -b v53.3.2 --recurse-submodules --shallow-submodules \
+git clone --depth 1 -b v53.3.3 --recurse-submodules --shallow-submodules \
     https://github.com/ARM-software/ComputeLibrary.git src/computelibrary
 ```
 
@@ -181,17 +181,18 @@ Results recorded in [`tests/results/`](../../tests/results/) (`scripts/record-re
 | aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | computelibrary 53.0.0-r0 | ✅ PASS | 2026-11-21 | [log](../../tests/logs/8.0.6/aarch64le/computelibrary-53.0.0-r0.log) |
 | aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | computelibrary 53.3.2-r0 | ✅ PASS | 2026-11-23 | [log](../../tests/logs/8.0.6/aarch64le/computelibrary-53.3.2-r0.log) |
 | aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | computelibrary 53.3.2-r1 | ✅ PASS | 2026-11-27 | [log](../../tests/logs/8.0.6/aarch64le/computelibrary-53.3.2-r1.log) |
+| aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | computelibrary 53.3.3-r0 | ✅ PASS | 2026-12-17 | [log](../../tests/logs/8.0.6/aarch64le/computelibrary-53.3.3-r0.log) |
 
 The targets are stock QNX SDP 8.0 QEMU images; [docs/qemu-test-vms.md](../../docs/qemu-test-vms.md) shows how to build the same ones and run the same commands yourself.
 
 ## Versions
 
-This recipe builds **53.3.2**. Kept from earlier: `53.0.0` ([recipe and patches](versions/53.0.0/)). Every version stays available: packages in `dists/8.0/<arch>/` (`apk add computelibrary=<version>`), sources in `ported/computelibrary/<version>/`, results per version in `tests/results/`. Newer upstream releases: `scripts/check-updates computelibrary`; port one with `scripts/port-update computelibrary`.
+This recipe builds **53.3.3**. Kept from earlier: `53.0.0` ([recipe and patches](versions/53.0.0/)), `53.3.2` ([recipe and patches](versions/53.3.2/)). Every version stays available: packages in `dists/8.0/<arch>/` (`apk add computelibrary=<version>`), sources in `ported/computelibrary/<version>/`, results per version in `tests/results/`. Newer upstream releases: `scripts/check-updates computelibrary`; port one with `scripts/port-update computelibrary`.
 
 <details><summary>recipe.sh</summary>
 
 ```bash
-VERSION=53.3.2; GIT=https://github.com/ARM-software/ComputeLibrary.git; REF=v53.3.2
+VERSION=53.3.3; GIT=https://github.com/ARM-software/ComputeLibrary.git; REF=v53.3.3
 # Arm Compute Library: NEON/SVE kernels for Arm CPUs -- aarch64 only.
 ARCHES_SUPPORTED="aarch64le"
 CMAKE_ARGS_EXTRA=( -DARM_COMPUTE_BUILD_SHARED_LIB=ON -DARM_COMPUTE_ENABLE_OPENMP=OFF

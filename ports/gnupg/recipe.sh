@@ -1,9 +1,9 @@
 # GnuPG 2.5 (needs libgpg-error >= 1.56, libgcrypt >= 1.12, libassuan 3).
 # patches/0002: gpgtar --extract --directory DIR failed on QNX (its new
 # empty-directory check uses fdopendir(), which failed there).
-VERSION=2.5.24
-TARBALL=https://gnupg.org/ftp/gcrypt/gnupg/gnupg-2.5.24.tar.bz2
-SHA256=bf149d01a2b9fcc0e4589b8ae8697d3d5c557ea48ed95a3fa55dd3b1187e6039
+VERSION=2.5.25
+TARBALL=https://gnupg.org/ftp/gcrypt/gnupg/gnupg-2.5.25.tar.bz2
+SHA256=cb92f9dd4815d2206682a0eb93e9dec884cf9bcead374ae6a7ca91df9f250091
 BUILDSYS=autotools
 DEPS="libgpg-error libgcrypt libassuan libksba npth gnutls sqlite zlib bzip2 readline libiconv"
 # configure probes PATH for gpgrt-config and would otherwise pick up the build

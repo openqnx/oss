@@ -1,4 +1,4 @@
-# libmetal 2026.10.0
+# libmetal 2026.10.1
 
 > Abstraction library for device access, interrupts and shared memory
 
@@ -6,7 +6,7 @@
 
 | | |
 |---|---|
-| Upstream | https://github.com/OpenAMP/libmetal.git (tag `v2026.10.0`) |
+| Upstream | https://github.com/OpenAMP/libmetal.git (tag `v2026.10.1`) |
 | Build system | CMake |
 | QNX patches | 3 |
 | Build dependencies | none |
@@ -69,7 +69,7 @@ No other component has to be built first.
 ### 2. Get the upstream source
 
 ```bash
-git clone --depth 1 -b v2026.10.0 --recurse-submodules --shallow-submodules \
+git clone --depth 1 -b v2026.10.1 --recurse-submodules --shallow-submodules \
     https://github.com/OpenAMP/libmetal.git src/libmetal
 ```
 
@@ -324,22 +324,24 @@ Results recorded in [`tests/results/`](../../tests/results/) (`scripts/record-re
 | aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | libmetal 2024.10.0-r0 | ✅ PASS | 2026-11-21 | [log](../../tests/logs/8.0.6/aarch64le/libmetal-2024.10.0-r0.log) |
 | aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | libmetal 2026.10.0-r0 | ✅ PASS | 2026-11-23 | [log](../../tests/logs/8.0.6/aarch64le/libmetal-2026.10.0-r0.log) |
 | aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | libmetal 2026.10.0-r1 | ✅ PASS | 2026-11-27 | [log](../../tests/logs/8.0.6/aarch64le/libmetal-2026.10.0-r1.log) |
+| aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | libmetal 2026.10.1-r0 | ✅ PASS | 2026-12-17 | [log](../../tests/logs/8.0.6/aarch64le/libmetal-2026.10.1-r0.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image | apk:local-dists | libmetal 2024.10.0-r0 | ✅ PASS | 2026-10-31 | [log](../../tests/logs/x86_64/libmetal-2024.10.0-r0.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image | apk:local-dists | libmetal 2024.10.0-r3 | ✅ PASS | 2026-11-01 | [log](../../tests/logs/x86_64/libmetal-2024.10.0-r3.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | libmetal 2024.10.0-r0 | ✅ PASS | 2026-11-21 | [log](../../tests/logs/8.0.6/x86_64/libmetal-2024.10.0-r0.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | libmetal 2026.10.0-r0 | ✅ PASS | 2026-11-23 | [log](../../tests/logs/8.0.6/x86_64/libmetal-2026.10.0-r0.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | libmetal 2026.10.0-r1 | ✅ PASS | 2026-11-27 | [log](../../tests/logs/8.0.6/x86_64/libmetal-2026.10.0-r1.log) |
+| x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | libmetal 2026.10.1-r0 | ✅ PASS | 2026-12-17 | [log](../../tests/logs/8.0.6/x86_64/libmetal-2026.10.1-r0.log) |
 
 The targets are stock QNX SDP 8.0 QEMU images; [docs/qemu-test-vms.md](../../docs/qemu-test-vms.md) shows how to build the same ones and run the same commands yourself.
 
 ## Versions
 
-This recipe builds **2026.10.0**. Kept from earlier: `2024.10.0` ([recipe and patches](versions/2024.10.0/)). Every version stays available: packages in `dists/8.0/<arch>/` (`apk add libmetal=<version>`), sources in `ported/libmetal/<version>/`, results per version in `tests/results/`. Newer upstream releases: `scripts/check-updates libmetal`; port one with `scripts/port-update libmetal`.
+This recipe builds **2026.10.1**. Kept from earlier: `2024.10.0` ([recipe and patches](versions/2024.10.0/)), `2026.10.0` ([recipe and patches](versions/2026.10.0/)). Every version stays available: packages in `dists/8.0/<arch>/` (`apk add libmetal=<version>`), sources in `ported/libmetal/<version>/`, results per version in `tests/results/`. Newer upstream releases: `scripts/check-updates libmetal`; port one with `scripts/port-update libmetal`.
 
 <details><summary>recipe.sh</summary>
 
 ```bash
-VERSION=2026.10.0; GIT=https://github.com/OpenAMP/libmetal.git; REF=v2026.10.0
+VERSION=2026.10.1; GIT=https://github.com/OpenAMP/libmetal.git; REF=v2026.10.1
 # libmetal builds with -Werror, and inline functions of the QNX system layer
 # leave parameters unused (patches/0002 keeps the calls out of metal_assert()).
 CMAKE_ARGS_EXTRA=( "-DCMAKE_C_FLAGS=-isystem $STAGE$PREFIX/include -Wno-error=unused-parameter" -DCMAKE_INSTALL_INCLUDEDIR=include -DCMAKE_INSTALL_LIBDIR=lib -DCMAKE_INSTALL_BINDIR=bin -DWITH_DOC=OFF -DWITH_EXAMPLES=OFF -DWITH_TESTS=OFF -DWITH_DEFAULT_LOGGER=ON )

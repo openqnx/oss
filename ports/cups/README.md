@@ -1,4 +1,4 @@
-# cups 2.4.20
+# cups 2.4.21
 
 > Standards-based printing system: scheduler, libcups and command-line tools
 
@@ -6,7 +6,7 @@
 
 | | |
 |---|---|
-| Upstream | https://github.com/OpenPrinting/cups.git (tag `v2.4.20`) |
+| Upstream | https://github.com/OpenPrinting/cups.git (tag `v2.4.21`) |
 | Build system | custom (see recipe) |
 | QNX patches | 2 |
 | Build dependencies | [`openssl`](../openssl/) [`zlib`](../zlib/) [`avahi`](../avahi/) [`libiconv`](../libiconv/) [`libxcrypt`](../libxcrypt/) |
@@ -81,7 +81,7 @@ source ./env.sh aarch64le              # or x86_64; once per shell
 ### 2. Get the upstream source
 
 ```bash
-git clone --depth 1 -b v2.4.20 --recurse-submodules --shallow-submodules \
+git clone --depth 1 -b v2.4.21 --recurse-submodules --shallow-submodules \
     https://github.com/OpenPrinting/cups.git src/cups
 ```
 
@@ -264,18 +264,20 @@ Results recorded in [`tests/results/`](../../tests/results/) (`scripts/record-re
 | aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | cups 2.4.20-r0 | ✅ PASS | 2026-11-24 | [log](../../tests/logs/8.0.6/aarch64le/cups-2.4.20-r0.log) |
 | aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | cups 2.4.20-r1 | ✅ PASS | 2026-11-27 | [log](../../tests/logs/8.0.6/aarch64le/cups-2.4.20-r1.log) |
 | aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | cups 2.4.20-r2 | ✅ PASS | 2026-12-15 | [log](../../tests/logs/8.0.6/aarch64le/cups-2.4.20-r2.log) |
+| aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | cups 2.4.21-r0 | ✅ PASS | 2026-12-17 | [log](../../tests/logs/8.0.6/aarch64le/cups-2.4.21-r0.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image | apk:local-dists | cups 2.4.16-r0 | ✅ PASS | 2026-11-01 | [log](../../tests/logs/x86_64/cups-2.4.16-r0.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | cups 2.4.16-r0 | ✅ PASS | 2026-11-21 | [log](../../tests/logs/8.0.6/x86_64/cups-2.4.16-r0.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | cups 2.4.16-r1 | ✅ PASS | 2026-11-22 | [log](../../tests/logs/8.0.6/x86_64/cups-2.4.16-r1.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | cups 2.4.20-r0 | ✅ PASS | 2026-11-24 | [log](../../tests/logs/8.0.6/x86_64/cups-2.4.20-r0.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | cups 2.4.20-r1 | ✅ PASS | 2026-11-27 | [log](../../tests/logs/8.0.6/x86_64/cups-2.4.20-r1.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | cups 2.4.20-r2 | ✅ PASS | 2026-12-15 | [log](../../tests/logs/8.0.6/x86_64/cups-2.4.20-r2.log) |
+| x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | cups 2.4.21-r0 | ✅ PASS | 2026-12-17 | [log](../../tests/logs/8.0.6/x86_64/cups-2.4.21-r0.log) |
 
 The targets are stock QNX SDP 8.0 QEMU images; [docs/qemu-test-vms.md](../../docs/qemu-test-vms.md) shows how to build the same ones and run the same commands yourself.
 
 ## Versions
 
-This recipe builds **2.4.20**. Kept from earlier: `2.4.16` ([recipe and patches](versions/2.4.16/)). Every version stays available: packages in `dists/8.0/<arch>/` (`apk add cups=<version>`), sources in `ported/cups/<version>/`, results per version in `tests/results/`. Newer upstream releases: `scripts/check-updates cups`; port one with `scripts/port-update cups`.
+This recipe builds **2.4.21**. Kept from earlier: `2.4.16` ([recipe and patches](versions/2.4.16/)), `2.4.20` ([recipe and patches](versions/2.4.20/)). Every version stays available: packages in `dists/8.0/<arch>/` (`apk add cups=<version>`), sources in `ported/cups/<version>/`, results per version in `tests/results/`. Newer upstream releases: `scripts/check-updates cups`; port one with `scripts/port-update cups`.
 
 <details><summary>recipe.sh</summary>
 
@@ -287,7 +289,7 @@ This recipe builds **2.4.20**. Kept from earlier: `2.4.16` ([recipe and patches]
 # __u6_addr.__u6_addr32 in QNX's <netinet6/in6.h>, and programs link libcups
 # together with its own libraries); patches/0002 lets cupsd pass
 # LD_LIBRARY_PATH on to its filters and backends (see below).
-VERSION=2.4.20; GIT=https://github.com/OpenPrinting/cups.git; REF=v2.4.20
+VERSION=2.4.21; GIT=https://github.com/OpenPrinting/cups.git; REF=v2.4.21
 # libxcrypt: crypt() for cupsd's Basic authentication against local accounts
 # (configure links -lcrypt, which QNX's libc does not provide).
 DEPS="openssl zlib avahi libiconv libxcrypt"

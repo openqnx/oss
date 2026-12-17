@@ -99,7 +99,44 @@ cmake -S src/flann -B build/$QNX_ARCH/flann -G Ninja \
       -DBUILD_TESTS=OFF \
       -DBUILD_DOC=OFF \
       -DUSE_OPENMP=OFF \
-      -DCMAKE_POSITION_INDEPENDENT_CODE=ON
+      -DCMAKE_POSITION_INDEPENDENT_CODE=ON \
+      # \
+      HDF5 \
+      is \
+      only \
+      used \
+      by \
+      flann's \
+      examples \
+      and \
+      tests \
+      (both \
+      off). \
+      Without \
+      this \
+      the \
+      # \
+      configure \
+      step \
+      reads \
+      a \
+      staged \
+      hdf5-config.cmake \
+      and \
+      fails \
+      on \
+      IN_LIST, \
+      because \
+      # \
+      flann \
+      asks \
+      for \
+      CMake \
+      2.6 \
+      policies \
+      (seen \
+      2026-12-16). \
+      -DCMAKE_DISABLE_FIND_PACKAGE_HDF5=ON
 cmake --build build/$QNX_ARCH/flann -j$(nproc)
 DESTDIR=$STAGE cmake --install build/$QNX_ARCH/flann
 ```
@@ -189,11 +226,11 @@ Results recorded in [`tests/results/`](../../tests/results/) (`scripts/record-re
 | aarch64le | QEMU aarch64 virt (mkqnximage image + SDP runtime libraries) | bundle | – | ✅ PASS | 2026-10-30 | – |
 | aarch64le | QEMU aarch64le, vanilla mkqnximage image | apk:local-dists | flann 1.9.2-r0 | ✅ PASS | 2026-11-01 | [log](../../tests/logs/aarch64le/flann-1.9.2-r0.log) |
 | aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | flann 1.9.2-r0 | ✅ PASS | 2026-11-24 | [log](../../tests/logs/8.0.6/aarch64le/flann-1.9.2-r0.log) |
-| aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | flann 1.9.2-r1 | ✅ PASS | 2026-11-27 | [log](../../tests/logs/8.0.6/aarch64le/flann-1.9.2-r1.log) |
+| aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | flann 1.9.2-r1 | ✅ PASS | 2026-12-17 | [log](../../tests/logs/8.0.6/aarch64le/flann-1.9.2-r1.log) |
 | x86_64 | QEMU x86_64 (mkqnximage image + SDP runtime libraries) | bundle | – | ✅ PASS | 2026-10-30 | – |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image | apk:local-dists | flann 1.9.2-r0 | ✅ PASS | 2026-11-01 | [log](../../tests/logs/x86_64/flann-1.9.2-r0.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | flann 1.9.2-r0 | ✅ PASS | 2026-11-24 | [log](../../tests/logs/8.0.6/x86_64/flann-1.9.2-r0.log) |
-| x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | flann 1.9.2-r1 | ✅ PASS | 2026-11-27 | [log](../../tests/logs/8.0.6/x86_64/flann-1.9.2-r1.log) |
+| x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | flann 1.9.2-r1 | ✅ PASS | 2026-12-17 | [log](../../tests/logs/8.0.6/x86_64/flann-1.9.2-r1.log) |
 
 The targets are stock QNX SDP 8.0 QEMU images; [docs/qemu-test-vms.md](../../docs/qemu-test-vms.md) shows how to build the same ones and run the same commands yourself.
 
@@ -209,7 +246,11 @@ DEPS="lz4"
 CMAKE_ARGS_EXTRA=( -DBUILD_SHARED_LIBS=ON -DBUILD_C_BINDINGS=ON
                    -DBUILD_PYTHON_BINDINGS=OFF -DBUILD_MATLAB_BINDINGS=OFF
                    -DBUILD_EXAMPLES=OFF -DBUILD_TESTS=OFF -DBUILD_DOC=OFF
-                   -DUSE_OPENMP=OFF -DCMAKE_POSITION_INDEPENDENT_CODE=ON )
+                   -DUSE_OPENMP=OFF -DCMAKE_POSITION_INDEPENDENT_CODE=ON
+                   # HDF5 is only used by flann's examples and tests (both off). Without this the
+                   # configure step reads a staged hdf5-config.cmake and fails on IN_LIST, because
+                   # flann asks for CMake 2.6 policies (seen 2026-12-16).
+                   -DCMAKE_DISABLE_FIND_PACKAGE_HDF5=ON )
 ```
 </details>
 

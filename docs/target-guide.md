@@ -368,7 +368,7 @@ Verified: `x86✅` / `a64✅` passed on x86_64 / aarch64 (QEMU) with the version
 | [`ninja`](../ports/ninja/) | Small build system with a focus on speed | 1.13.1 | `apk add ninja` | `qnx-test-ninja` | x86✅ᵛ a64✅ᵛ |
 | [`nlohmann_json`](../ports/nlohmann_json/) | Header-only JSON library for modern C++ | 3.12.0 | `apk add nlohmann_json` | `qnx-test-nlohmann-json` | x86✅ᵛ a64✅ᵛ |
 | [`nlopt`](../ports/nlopt/) | – | 2.11.0 | `apk add nlopt` | `qnx-test-nlopt` | x86✅ᵛ a64✅ᵛ |
-| [`nng`](../ports/nng/) | nanomsg-next-gen lightweight messaging library (pub/sub, req/rep and more) | 2.1.0 | `apk add nng` | `qnx-test-nng` | x86❌ᵛ a64❌ᵛ |
+| [`nng`](../ports/nng/) | nanomsg-next-gen lightweight messaging library (pub/sub, req/rep and more) | 2.1.0 | `apk add nng` | `qnx-test-nng` | x86✅ᵛ a64✅ᵛ |
 | [`npth`](../ports/npth/) | New GNU Portable Threads library | 1.8 | `apk add npth` | `qnx-test-npth` | x86✅ᵛ a64✅ᵛ |
 | [`nspr`](../ports/nspr/) | Netscape Portable Runtime | 4.39 | `apk add nspr` | `qnx-test-nspr` | x86✅ᵛ a64✅ᵛ |
 | [`nsync`](../ports/nsync/) | C library of synchronization primitives (locks, condition variables) | 1.30.0 | `apk add nsync` | `qnx-test-nsync` | x86✅ᵛ a64✅ᵛ |
@@ -1079,8 +1079,8 @@ Verified: `x86✅` / `a64✅` passed on x86_64 / aarch64 (QEMU) with the version
 | [`python3-ipython-pygments-lexers`](../ports/python3-ipython-pygments-lexers/) | Pygments lexers for IPython code and console sessions | 1.2.0 | `apk add python3-ipython-pygments-lexers` | – | python3 python3-pygments | `qnx-test-python3-ipython-pygments-lexers` | x86✅ᵛ a64✅ᵛ |
 | [`python3-isoduration`](../ports/python3-isoduration/) | Operations with ISO 8601 durations | 20.11.0 | `apk add python3-isoduration` | – | python3 python3-arrow | `qnx-test-python3-isoduration` | x86✅ᵛ a64✅ᵛ |
 | [`python3-itsdangerous`](../ports/python3-itsdangerous/) | Signs data so it can be passed through untrusted environments and back | 2.2.0 | `apk add python3-itsdangerous` | – | python3 | `qnx-test-python3-itsdangerous` | x86✅ᵛ a64✅ᵛ |
-| [`python3-jax`](../ports/python3-jax/) | JAX: composable transformations of NumPy programs (grad, jit, vmap), the Python package, with the QNX port from qnx-ports | 0.4.30 | `apk add python3-jax` | – | python3 | – | x86✅ᵛ a64✅ᵛ |
-| [`python3-jaxlib`](../ports/python3-jaxlib/) | jaxlib: XLA compiler and runtime with its Python bindings, the compiled half of JAX, with the QNX port from qnx-ports | 0.4.30 | `apk add python3-jaxlib` | c-ares | python3 numpy c-ares | `qnx-test-python3-jaxlib` | – |
+| [`python3-jax`](../ports/python3-jax/) | JAX: composable transformations of NumPy programs (grad, jit, vmap), the Python package, with the QNX port from qnx-ports | 0.4.30 | `apk add python3-jax` | – | python3 | `qnx-test-python3-jaxlib` | x86✅ᵛ a64✅ᵛ |
+| [`python3-jaxlib`](../ports/python3-jaxlib/) | jaxlib: XLA compiler and runtime with its Python bindings, the compiled half of JAX, with the QNX port from qnx-ports | 0.4.30 | `apk add python3-jaxlib` | c-ares | python3 numpy c-ares | `qnx-test-python3-jaxlib` | x86✅ᵛ a64✅ᵛ |
 | [`python3-jedi`](../ports/python3-jedi/) | Static analysis of Python code: completion, goto, references, signatures | 0.20.2 | `apk add python3-jedi` | – | python3 python3-parso | `qnx-test-python3-jedi` | x86✅ᵛ a64✅ᵛ |
 | [`python3-jinja2`](../ports/python3-jinja2/) | Jinja2 template engine for Python (HTML, configuration and code generation) | 3.1.6 | `apk add python3-jinja2` | – | python3 python3-markupsafe | `qnx-test-python3-jinja2` | x86✅ᵛ a64✅ᵛ |
 | [`python3-jiter`](../ports/python3-jiter/) | Fast iterable JSON parser for Python, written in Rust (partial JSON, big ints, decimals) | 0.19.0 | `apk add python3-jiter` | – | python3 python3-maturin rust | `qnx-test-python3-jiter` | x86✅ᵛ a64✅ᵛ |

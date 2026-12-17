@@ -1,4 +1,4 @@
-# gnupg 2.5.24
+# gnupg 2.5.25
 
 > GNU Privacy Guard 2: OpenPGP and S/MIME encryption and signing tools
 
@@ -6,8 +6,8 @@
 
 | | |
 |---|---|
-| Upstream | https://gnupg.org/ftp/gcrypt/gnupg/gnupg-2.5.24.tar.bz2 |
-| SHA-256 | `bf149d01a2b9fcc0e4589b8ae8697d3d5c557ea48ed95a3fa55dd3b1187e6039` |
+| Upstream | https://gnupg.org/ftp/gcrypt/gnupg/gnupg-2.5.25.tar.bz2 |
+| SHA-256 | `cb92f9dd4815d2206682a0eb93e9dec884cf9bcead374ae6a7ca91df9f250091` |
 | Build system | GNU Autotools |
 | QNX patches | 2 |
 | Build dependencies | [`libgpg-error`](../libgpg-error/) [`libgcrypt`](../libgcrypt/) [`libassuan`](../libassuan/) [`libksba`](../libksba/) [`npth`](../npth/) [`gnutls`](../gnutls/) [`sqlite`](../sqlite/) [`zlib`](../zlib/) [`bzip2`](../bzip2/) [`readline`](../readline/) [`libiconv`](../libiconv/) |
@@ -82,10 +82,10 @@ source ./env.sh aarch64le              # or x86_64; once per shell
 ### 2. Get the upstream source
 
 ```bash
-URL=https://gnupg.org/ftp/gcrypt/gnupg/gnupg-2.5.24.tar.bz2
+URL=https://gnupg.org/ftp/gcrypt/gnupg/gnupg-2.5.25.tar.bz2
 mkdir -p dist src/gnupg
 curl -fL -o dist/$(basename $URL) $URL
-echo "bf149d01a2b9fcc0e4589b8ae8697d3d5c557ea48ed95a3fa55dd3b1187e6039  dist/$(basename $URL)" | sha256sum -c -
+echo "cb92f9dd4815d2206682a0eb93e9dec884cf9bcead374ae6a7ca91df9f250091  dist/$(basename $URL)" | sha256sum -c -
 tar xf dist/$(basename $URL) -C src/gnupg --strip-components=1
 ```
 
@@ -256,6 +256,7 @@ Results recorded in [`tests/results/`](../../tests/results/) (`scripts/record-re
 | aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | gnupg 2.5.24-r2 | ✅ PASS | 2026-12-08 | [log](../../tests/logs/8.0.6/aarch64le/gnupg-2.5.24-r2.log) |
 | aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | gnupg 2.5.24-r3 | ✅ PASS | 2026-12-12 | [log](../../tests/logs/8.0.6/aarch64le/gnupg-2.5.24-r3.log) |
 | aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | gnupg 2.5.24-r4 | ✅ PASS | 2026-12-12 | [log](../../tests/logs/8.0.6/aarch64le/gnupg-2.5.24-r4.log) |
+| aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | gnupg 2.5.25-r0 | ✅ PASS | 2026-12-17 | [log](../../tests/logs/8.0.6/aarch64le/gnupg-2.5.25-r0.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image | apk:local-dists | gnupg 2.4.9-r0 | ✅ PASS | 2026-11-01 | [log](../../tests/logs/x86_64/gnupg-2.4.9-r0.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | gnupg 2.4.9-r0 | ✅ PASS | 2026-11-21 | [log](../../tests/logs/8.0.6/x86_64/gnupg-2.4.9-r0.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | gnupg 2.4.9-r1 | ✅ PASS | 2026-11-22 | [log](../../tests/logs/8.0.6/x86_64/gnupg-2.4.9-r1.log) |
@@ -265,12 +266,13 @@ Results recorded in [`tests/results/`](../../tests/results/) (`scripts/record-re
 | x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | gnupg 2.5.24-r2 | ✅ PASS | 2026-12-08 | [log](../../tests/logs/8.0.6/x86_64/gnupg-2.5.24-r2.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | gnupg 2.5.24-r3 | ✅ PASS | 2026-12-12 | [log](../../tests/logs/8.0.6/x86_64/gnupg-2.5.24-r3.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | gnupg 2.5.24-r4 | ✅ PASS | 2026-12-12 | [log](../../tests/logs/8.0.6/x86_64/gnupg-2.5.24-r4.log) |
+| x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | gnupg 2.5.25-r0 | ✅ PASS | 2026-12-17 | [log](../../tests/logs/8.0.6/x86_64/gnupg-2.5.25-r0.log) |
 
 The targets are stock QNX SDP 8.0 QEMU images; [docs/qemu-test-vms.md](../../docs/qemu-test-vms.md) shows how to build the same ones and run the same commands yourself.
 
 ## Versions
 
-This recipe builds **2.5.24**. Kept from earlier: `2.4.9` ([recipe and patches](versions/2.4.9/)). Every version stays available: packages in `dists/8.0/<arch>/` (`apk add gnupg=<version>`), sources in `ported/gnupg/<version>/`, results per version in `tests/results/`. Newer upstream releases: `scripts/check-updates gnupg`; port one with `scripts/port-update gnupg`.
+This recipe builds **2.5.25**. Kept from earlier: `2.4.9` ([recipe and patches](versions/2.4.9/)), `2.5.24` ([recipe and patches](versions/2.5.24/)). Every version stays available: packages in `dists/8.0/<arch>/` (`apk add gnupg=<version>`), sources in `ported/gnupg/<version>/`, results per version in `tests/results/`. Newer upstream releases: `scripts/check-updates gnupg`; port one with `scripts/port-update gnupg`.
 
 <details><summary>recipe.sh</summary>
 
@@ -278,9 +280,9 @@ This recipe builds **2.5.24**. Kept from earlier: `2.4.9` ([recipe and patches](
 # GnuPG 2.5 (needs libgpg-error >= 1.56, libgcrypt >= 1.12, libassuan 3).
 # patches/0002: gpgtar --extract --directory DIR failed on QNX (its new
 # empty-directory check uses fdopendir(), which failed there).
-VERSION=2.5.24
-TARBALL=https://gnupg.org/ftp/gcrypt/gnupg/gnupg-2.5.24.tar.bz2
-SHA256=bf149d01a2b9fcc0e4589b8ae8697d3d5c557ea48ed95a3fa55dd3b1187e6039
+VERSION=2.5.25
+TARBALL=https://gnupg.org/ftp/gcrypt/gnupg/gnupg-2.5.25.tar.bz2
+SHA256=cb92f9dd4815d2206682a0eb93e9dec884cf9bcead374ae6a7ca91df9f250091
 BUILDSYS=autotools
 DEPS="libgpg-error libgcrypt libassuan libksba npth gnutls sqlite zlib bzip2 readline libiconv"
 # configure probes PATH for gpgrt-config and would otherwise pick up the build

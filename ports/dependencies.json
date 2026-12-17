@@ -3978,7 +3978,7 @@
   "standalone_verified": {},
   "undeclared": [],
   "unresolved": [],
-  "version": "53.3.2"
+  "version": "53.3.3"
  },
  "console_bridge": {
   "build_closure": [],
@@ -4400,7 +4400,7 @@
   "standalone_verified": {},
   "undeclared": [],
   "unresolved": [],
-  "version": "2.4.20"
+  "version": "2.4.21"
  },
  "cups-filters": {
   "build_closure": [
@@ -7575,7 +7575,7 @@
   "standalone_verified": {},
   "undeclared": [],
   "unresolved": [],
-  "version": "2.7.13"
+  "version": "2.7.22"
  },
  "fluent-bit": {
   "build_closure": [
@@ -11369,7 +11369,7 @@
   "standalone_verified": {},
   "undeclared": [],
   "unresolved": [],
-  "version": "2.5.24"
+  "version": "2.5.25"
  },
  "gnutls": {
   "build_closure": [
@@ -12278,7 +12278,7 @@
     "usr/local/bin/unflatten",
     "usr/local/bin/vimdot"
    ],
-   "files": 259,
+   "files": 262,
    "headers": 25,
    "libs": [
     "usr/local/lib/libcdt.so",
@@ -12289,16 +12289,16 @@
     "usr/local/lib/libcgraph.so.10.0.2",
     "usr/local/lib/libgvc.so",
     "usr/local/lib/libgvc.so.7",
-    "usr/local/lib/libgvc.so.7.0.16",
+    "usr/local/lib/libgvc.so.7.0.17",
     "usr/local/lib/libgvpr.so",
     "usr/local/lib/libgvpr.so.2",
-    "usr/local/lib/libgvpr.so.2.0.15",
+    "usr/local/lib/libgvpr.so.2.0.16",
     "usr/local/lib/libpathplan.so",
     "usr/local/lib/libpathplan.so.4",
-    "usr/local/lib/libpathplan.so.4.0.11",
+    "usr/local/lib/libpathplan.so.4.0.12",
     "usr/local/lib/libxdot.so",
     "usr/local/lib/libxdot.so.5",
-    "usr/local/lib/libxdot.so.5.0.0"
+    "usr/local/lib/libxdot.so.5.0.1"
    ]
   },
   "linked_by_dev_name": [],
@@ -12313,6 +12313,7 @@
    "freetype",
    "fribidi",
    "gd",
+   "gdk-pixbuf",
    "gettext",
    "glib",
    "graphite2",
@@ -12326,6 +12327,7 @@
    "libiconv",
    "libjpeg-turbo",
    "libpng",
+   "librsvg",
    "libtiff",
    "libtool",
    "libunistring",
@@ -12336,6 +12338,7 @@
    "libxdmcp",
    "libxext",
    "libxft",
+   "libxml2",
    "libxrender",
    "lzo",
    "ncurses",
@@ -12356,9 +12359,11 @@
    "cairo",
    "expat",
    "gd",
+   "gdk-pixbuf",
    "gettext",
    "glib",
    "harfbuzz",
+   "librsvg",
    "libtool",
    "libwebp",
    "libx11",
@@ -12368,9 +12373,12 @@
    "zlib"
   ],
   "standalone_verified": {},
-  "undeclared": [],
+  "undeclared": [
+   "gdk-pixbuf",
+   "librsvg"
+  ],
   "unresolved": [],
-  "version": "16.1.2"
+  "version": "16.1.3"
  },
  "grep": {
   "build_closure": [
@@ -13997,7 +14005,7 @@
   "standalone_verified": {},
   "undeclared": [],
   "unresolved": [],
-  "version": "1.6.0"
+  "version": "1.6.1"
  },
  "gtk3": {
   "build_closure": [
@@ -21149,7 +21157,7 @@
   "standalone_verified": {},
   "undeclared": [],
   "unresolved": [],
-  "version": "2026.10.0"
+  "version": "2026.10.1"
  },
  "libmicrohttpd": {
   "build_closure": [],
@@ -30534,7 +30542,7 @@
   "standalone_verified": {},
   "undeclared": [],
   "unresolved": [],
-  "version": "2026.10.0"
+  "version": "2026.10.1"
  },
  "open62541": {
   "build_closure": [
@@ -58409,7 +58417,7 @@
   "class": "dependent",
   "installs": {
    "bins": [],
-   "files": 24033,
+   "files": 24252,
    "headers": 0,
    "libs": []
   },
@@ -58526,7 +58534,7 @@
   "class": "dependent",
   "installs": {
    "bins": [],
-   "files": 4759,
+   "files": 4756,
    "headers": 0,
    "libs": []
   },
@@ -63301,7 +63309,7 @@
   "standalone_verified": {},
   "undeclared": [],
   "unresolved": [],
-  "version": "1.26.2"
+  "version": "1.26.3"
  },
  "unibilium": {
   "build_closure": [],
@@ -63998,7 +64006,7 @@
   "standalone_verified": {},
   "undeclared": [],
   "unresolved": [],
-  "version": "9.2.1"
+  "version": "9.2.2"
  },
  "vcstool": {
   "build_closure": [

@@ -1,6 +1,6 @@
 # Component index
 
-1280 components. **1279** build for both `aarch64le` and `x86_64` from upstream source, carrying 834 QNX patches between them.
+1280 components. **1279** build for both `aarch64le` and `x86_64` from upstream source, carrying 835 QNX patches between them.
 
 | Class | | Components |
 |---|---|---|
@@ -101,7 +101,7 @@ Click a component for its source URL, its patches, the exact build commands and 
 | [clinfo](ports/clinfo/README.md) | Prints all properties of the available OpenCL platforms and devices (text, raw or JSON) | 3.1.26.09.26 | custom | github.com | — | 🔴 dependent | 1 | ✅ | ✅ |
 | [cmake](ports/cmake/README.md) | Cross-platform build system generator | 4.5.1 | cmake | gitlab.kitware.com | — | 🔴 dependent | 5 | ✅ | ✅ |
 | [compiler-rt](ports/compiler-rt/README.md) | LLVM compiler runtime: builtins and profiling libraries | 22.1.8 | cmake | github.com | — | 🟢 standalone | — | ✅ | ✅ |
-| [computelibrary](ports/computelibrary/README.md) | Arm Compute Library of optimized NEON/SVE kernels for Arm CPUs | 53.3.2 | cmake | github.com | 2 | 🟡 build-deps only | — | ✅ | n/a |
+| [computelibrary](ports/computelibrary/README.md) | Arm Compute Library of optimized NEON/SVE kernels for Arm CPUs | 53.3.3 | cmake | github.com | 2 | 🟡 build-deps only | — | ✅ | n/a |
 | [console_bridge](ports/console_bridge/README.md) | ROS-independent C++ logging library mirroring rosconsole calls | 1.0.2 | cmake | github.com | — | 🟢 standalone | — | ✅ | ✅ |
 | [coolprop](ports/coolprop/README.md) | — | 8.1.0 | cmake | github.com | — | 🟢 standalone | — | ✅ | ✅ |
 | [coreutils](ports/coreutils/README.md) | GNU coreutils: ls, cp, sort, date and the other basic file, text and shell tools | 9.12 | autotools | ftp.gnu.org | 4 | 🔴 dependent | 2 | ✅ | ✅ |
@@ -111,7 +111,7 @@ Click a component for its source URL, its patches, the exact build commands and 
 | [csmith](ports/csmith/README.md) | Random generator of C programs for testing compilers | 2.3.0 | cmake | github.com | — | 🟢 standalone | — | ✅ | ✅ |
 | [cunit](ports/cunit/README.md) | Unit testing framework for C | 2.1-3 | custom | downloads.sourceforge.net | 1 | 🟢 standalone | — | ✅ | ✅ |
 | [cups-filters](ports/cups-filters/README.md) | OpenPrinting CUPS filters | 1.28.17 | autotools | github.com | 2 | 🔴 dependent | 16 | ✅ | ✅ |
-| [cups](ports/cups/README.md) | Standards-based printing system: scheduler, libcups and command-line tools | 2.4.20 | custom | github.com | 2 | 🔴 dependent | 5 | ✅ | ✅ |
+| [cups](ports/cups/README.md) | Standards-based printing system: scheduler, libcups and command-line tools | 2.4.21 | custom | github.com | 2 | 🔴 dependent | 5 | ✅ | ✅ |
 | [curl](ports/curl/README.md) | Command line tool and library for transferring data with URLs | 8.24.0 | cmake | github.com | — | 🔴 dependent | 7 | ✅ | ✅ |
 | [cxxopts](ports/cxxopts/README.md) | Header-only C++ command line option parser | 3.3.1 | cmake | github.com | — | 🟢 standalone | — | ✅ | ✅ |
 | [cyclonedds](ports/cyclonedds/README.md) | Eclipse Cyclone DDS, an implementation of the OMG DDS standard | 0.10.5 | cmake | github.com | 3 | 🟢 standalone | — | ✅ | ✅ |
@@ -173,7 +173,7 @@ Click a component for its source URL, its patches, the exact build commands and 
 | [flac](ports/flac/README.md) | Free Lossless Audio Codec library and tools | 1.5.0 | cmake | github.com | — | 🔴 dependent | 1 | ✅ | ✅ |
 | [flann](ports/flann/README.md) | Fast Library for Approximate Nearest Neighbors search | 1.9.2 | cmake | github.com | — | 🔴 dependent | 1 | ✅ | ✅ |
 | [flatbuffers](ports/flatbuffers/README.md) | Memory-efficient serialization library and flatc schema compiler | 25.12.19 | cmake | github.com | — | 🟢 standalone | — | ✅ | ✅ |
-| [flex](ports/flex/README.md) | Fast lexical analyser generator (flex) and its libfl | 2.7.13 | autotools | github.com | — | 🟢 standalone | — | ✅ | ✅ |
+| [flex](ports/flex/README.md) | Fast lexical analyser generator (flex) and its libfl | 2.7.22 | autotools | github.com | — | 🟢 standalone | — | ✅ | ✅ |
 | [fluent-bit](ports/fluent-bit/README.md) | — | 5.2.1 | cmake | github.com | 2 | 🔴 dependent | 3 | ✅ | ✅ |
 | [flutter-counter-example](ports/flutter-counter-example/README.md) | Flutter's counter example app for QNX (runs with qnx-flutter-wayland) | 1.0 | custom | custom | — | 🟡 build-deps only | — | ✅ | ✅ |
 | [flutter-engine](ports/flutter-engine/README.md) | The Flutter engine (embedder API, software rendering) for QNX | 3.50.3 | custom | github.com | 8 | 🟢 standalone | — | ✅ | ✅ |
@@ -238,7 +238,7 @@ Click a component for its source URL, its patches, the exact build commands and 
 | [gmp](ports/gmp/README.md) | GNU Multiple Precision arithmetic library | 6.3.0 | autotools | gmplib.org | — | 🟢 standalone | — | ✅ | ✅ |
 | [gnome-keyring](ports/gnome-keyring/README.md) | GNOME Keyring: the session secret store daemon (org.freedesktop.secrets) | 51.1 | meson | download.gnome.org | 2 | 🔴 dependent | 4 | ✅ | ✅ |
 | [gnumeric](ports/gnumeric/README.md) | GNOME spreadsheet: formulas, charts, Excel/OpenDocument/CSV files, ssconvert | 1.12.62 | autotools | download.gnome.org | — | 🔴 dependent | 13 | ✅ | ✅ |
-| [gnupg](ports/gnupg/README.md) | GNU Privacy Guard 2: OpenPGP and S/MIME encryption and signing tools | 2.5.24 | autotools | gnupg.org | 2 | 🔴 dependent | 11 | ✅ | ✅ |
+| [gnupg](ports/gnupg/README.md) | GNU Privacy Guard 2: OpenPGP and S/MIME encryption and signing tools | 2.5.25 | autotools | gnupg.org | 2 | 🔴 dependent | 11 | ✅ | ✅ |
 | [gnutls](ports/gnutls/README.md) | GNU TLS/SSL protocol implementation library | 3.8.14 | autotools | www.gnupg.org | — | 🔴 dependent | 9 | ✅ | ✅ |
 | [gobject-introspection](ports/gobject-introspection/README.md) | GObject Introspection library and tools for API metadata | 1.86.0 | meson | gitlab.gnome.org | — | 🔴 dependent | 2 | ✅ | ✅ |
 | [godot](ports/godot/README.md) | Godot game engine runtime (export templates) for 2D and 3D games | 4.4.1 | custom | github.com | 1 | 🔴 dependent | 17 | ✅ | ✅ |
@@ -250,7 +250,7 @@ Click a component for its source URL, its patches, the exact build commands and 
 | [graphene](ports/graphene/README.md) | Thin layer of math types (vectors, matrices, points) for graphics libraries | 1.10.8 | meson | github.com | — | 🔴 dependent | 1 | ✅ | ✅ |
 | [graphicsmagick](ports/graphicsmagick/README.md) | Image processing tools and libraries (gm, Magick++) | 1.3.46 | autotools | downloads.sourceforge.net | — | 🔴 dependent | 14 | ✅ | ✅ |
 | [graphite2](ports/graphite2/README.md) | Font rendering engine for complex scripts (SIL Graphite smart fonts) | 1.3.15 | cmake | github.com | — | 🟢 standalone | — | ✅ | ✅ |
-| [graphviz](ports/graphviz/README.md) | Graph visualization tools: dot, neato and other layout engines | 16.1.2 | cmake | gitlab.com | 1 | 🔴 dependent | 13 | ✅ | ✅ |
+| [graphviz](ports/graphviz/README.md) | Graph visualization tools: dot, neato and other layout engines | 16.1.3 | cmake | gitlab.com | 1 | 🔴 dependent | 13 | ✅ | ✅ |
 | [grep](ports/grep/README.md) | GNU grep, searches files for lines matching a pattern | 3.12 | autotools | ftp.gnu.org | — | 🔴 dependent | 1 | ✅ | ✅ |
 | [grim](ports/grim/README.md) | Screenshot tool for Wayland compositors (PNG, JPEG, PPM) | 1.5.0 | meson | gitlab.freedesktop.org | — | 🔴 dependent | 4 | ✅ | ✅ |
 | [groff](ports/groff/README.md) | GNU troff document formatting system | 1.25.0 | autotools | ftp.gnu.org | — | 🔴 dependent | 1 | ✅ | ✅ |
@@ -266,7 +266,7 @@ Click a component for its source URL, its patches, the exact build commands and 
 | [gstreamer](ports/gstreamer/README.md) | GStreamer streaming media framework core | 1.26.11 | meson | gitlab.freedesktop.org | 1 | 🔴 dependent | 2 | ✅ | ✅ |
 | [gthumb](ports/gthumb/README.md) | Image viewer and organizer for GNOME | 3.12.12 | meson | download.gnome.org | 4 | 🔴 dependent | 13 | ✅ | ✅ |
 | [gtk-layer-shell](ports/gtk-layer-shell/README.md) | Library for using the Wayland layer shell protocol with GTK 3 | 0.10.1 | meson | github.com | — | 🔴 dependent | 3 | ✅ | ✅ |
-| [gtk-vnc](ports/gtk-vnc/README.md) | VNC client library and GTK 3 widget, with the gvncviewer viewer | 1.6.0 | meson | gitlab.gnome.org | — | 🔴 dependent | 9 | ✅ | ✅ |
+| [gtk-vnc](ports/gtk-vnc/README.md) | VNC client library and GTK 3 widget, with the gvncviewer viewer | 1.6.1 | meson | gitlab.gnome.org | — | 🔴 dependent | 9 | ✅ | ✅ |
 | [gtk3](ports/gtk3/README.md) | GTK 3 multi-platform toolkit for graphical user interfaces | 3.24.52 | meson | gitlab.gnome.org | 1 | 🔴 dependent | 21 | ✅ | ✅ |
 | [gtk4](ports/gtk4/README.md) | GTK 4 multi-platform toolkit for graphical user interfaces | 4.16.13 | meson | download.gnome.org | 1 | 🔴 dependent | 15 | ✅ | ✅ |
 | [gtksourceview4](ports/gtksourceview4/README.md) | GTK 3 source-code editing widget: syntax highlighting, line numbers, search and undo (GtkSourceView 4) | 4.8.4 | meson | download.gnome.org | — | 🔴 dependent | 9 | ✅ | ✅ |
@@ -389,7 +389,7 @@ Click a component for its source URL, its patches, the exact build commands and 
 | [libksba](ports/libksba/README.md) | Library to access X.509 certificates and CMS data | 1.9.2 | autotools | gnupg.org | — | 🔴 dependent | 1 | ✅ | ✅ |
 | [libmavlike](ports/libmavlike/README.md) | MAVLink library with a message set defined at run time (fork of libmav for MAVSDK) | 0.1.0-git-20260928 | cmake | github.com | — | 🟡 build-deps only | — | ✅ | ✅ |
 | [libmd](ports/libmd/README.md) | Message digest functions from BSD systems (MD5, SHA-1, SHA-2, RIPEMD) | 1.3.0 | autotools | libbsd.freedesktop.org | — | 🟢 standalone | — | ✅ | ✅ |
-| [libmetal](ports/libmetal/README.md) | Abstraction library for device access, interrupts and shared memory | 2026.10.0 | cmake | github.com | 3 | 🟢 standalone | — | ✅ | ✅ |
+| [libmetal](ports/libmetal/README.md) | Abstraction library for device access, interrupts and shared memory | 2026.10.1 | cmake | github.com | 3 | 🟢 standalone | — | ✅ | ✅ |
 | [libmicrohttpd](ports/libmicrohttpd/README.md) | GNU C library for embedding an HTTP server | 1.0.11 | autotools | ftp.gnu.org | — | 🟢 standalone | — | ✅ | ✅ |
 | [libmodbus](ports/libmodbus/README.md) | Library for communicating with Modbus devices over serial or TCP | 3.2.0 | autotools | github.com | — | 🟢 standalone | — | ✅ | ✅ |
 | [libmtp](ports/libmtp/README.md) | — | 1.1.23 | autotools | github.com | 1 | 🔴 dependent | 3 | ✅ | ✅ |
@@ -574,7 +574,7 @@ Click a component for its source URL, its patches, the exact build commands and 
 | [ninja](ports/ninja/README.md) | Small build system with a focus on speed | 1.13.1 | cmake | github.com | 2 | 🟢 standalone | — | ✅ | ✅ |
 | [nlohmann_json](ports/nlohmann_json/README.md) | Header-only JSON library for modern C++ | 3.12.0 | cmake | github.com | — | 🟢 standalone | — | ✅ | ✅ |
 | [nlopt](ports/nlopt/README.md) | — | 2.11.0 | cmake | github.com | — | 🟢 standalone | — | ✅ | ✅ |
-| [nng](ports/nng/README.md) | nanomsg-next-gen lightweight messaging library (pub/sub, req/rep and more) | 2.1.0 | cmake | github.com | 1 | 🟢 standalone | — | ✅ | ✅ |
+| [nng](ports/nng/README.md) | nanomsg-next-gen lightweight messaging library (pub/sub, req/rep and more) | 2.1.0 | cmake | github.com | 2 | 🟢 standalone | — | ✅ | ✅ |
 | [nodejs](ports/nodejs/README.md) | Node.js cross-platform JavaScript runtime environment | 24.14.1 | custom | github.com | 10 | 🔴 dependent | 12 | ✅ | ✅ |
 | [npm](ports/npm/README.md) | Package manager for JavaScript and Node.js | 11.11.0 | custom | registry.npmjs.org | 1 | 🟡 build-deps only | — | ✅ | ✅ |
 | [npth](ports/npth/README.md) | New GNU Portable Threads library | 1.8 | autotools | gnupg.org | — | 🟢 standalone | — | ✅ | ✅ |
@@ -595,7 +595,7 @@ Click a component for its source URL, its patches, the exact build commands and 
 | [oniguruma](ports/oniguruma/README.md) | Regular expression library | 6.9.10 | cmake | github.com | — | 🟢 standalone | — | ✅ | ✅ |
 | [onnx](ports/onnx/README.md) | Open Neural Network Exchange (ONNX) format library for AI models | 1.23.2 | cmake | github.com | — | 🔴 dependent | 2 | ✅ | ✅ |
 | [onnxruntime](ports/onnxruntime/README.md) | Cross-platform machine learning inference engine for ONNX models | 1.32.0 | custom | github.com | 5 | 🔴 dependent | 2 | ✅ | ✅ |
-| [open-amp](ports/open-amp/README.md) | OpenAMP framework for asymmetric multiprocessing (remoteproc, RPMsg) | 2026.10.0 | cmake | github.com | — | 🟡 build-deps only | — | ✅ | ✅ |
+| [open-amp](ports/open-amp/README.md) | OpenAMP framework for asymmetric multiprocessing (remoteproc, RPMsg) | 2026.10.1 | cmake | github.com | — | 🟡 build-deps only | — | ✅ | ✅ |
 | [open62541](ports/open62541/README.md) | C implementation of OPC UA (IEC 62541) clients and servers | 1.5.10 | cmake | github.com | 1 | 🔴 dependent | 1 | ✅ | ✅ |
 | [openal-soft](ports/openal-soft/README.md) | Cross-platform 3D audio library implementing the OpenAL API | 1.25.2 | cmake | github.com | 2 | 🟢 standalone | — | ✅ | ✅ |
 | [openblas](ports/openblas/README.md) | Optimized BLAS linear algebra library based on GotoBLAS2 | 0.3.34 | cmake | github.com | 3 | 🟢 standalone | — | ✅ | ✅ |
@@ -1203,7 +1203,7 @@ Click a component for its source URL, its patches, the exact build commands and 
 | [tsl-robin-map](ports/tsl-robin-map/README.md) | tsl::robin_map and tsl::robin_set: fast C++ hash map and set with robin hood hashing, header-only | 1.4.1 | cmake | github.com | — | 🟢 standalone | — | ✅ | ✅ |
 | [tumbler](ports/tumbler/README.md) | D-Bus thumbnailing service for Xfce applications | 4.20.2 | autotools | archive.xfce.org | — | 🔴 dependent | 14 | ✅ | ✅ |
 | [tzdata](ports/tzdata/README.md) | IANA time zone database (zoneinfo TZif files) with zic and zdump | 2026f | custom | data.iana.org | — | 🟢 standalone | — | ✅ | ✅ |
-| [unbound](ports/unbound/README.md) | Validating, recursive and caching DNS resolver and library | 1.26.2 | autotools | github.com | — | 🔴 dependent | 2 | ✅ | ✅ |
+| [unbound](ports/unbound/README.md) | Validating, recursive and caching DNS resolver and library | 1.26.3 | autotools | github.com | — | 🔴 dependent | 2 | ✅ | ✅ |
 | [unibilium](ports/unibilium/README.md) | Basic terminfo library for reading terminfo files and format strings | 2.1.4 | cmake | github.com | — | 🟢 standalone | — | ✅ | ✅ |
 | [unifdef](ports/unifdef/README.md) | Removes preprocessor conditionals from C/C++ source for given symbols | 2.12 | custom | dotat.at | — | 🟢 standalone | — | ✅ | ✅ |
 | [unzip](ports/unzip/README.md) | Info-ZIP UnZip: lists, tests and extracts .zip archives (unzip, zipinfo, funzip, unzipsfx, zipgrep) | 6.0 | custom | downloads.sourceforge.net | 1 | 🟢 standalone | — | ✅ | ✅ |
@@ -1219,7 +1219,7 @@ Click a component for its source URL, its patches, the exact build commands and 
 | [uvgrtp](ports/uvgrtp/README.md) | Open-source RTP library written in C++ (Ultra Video Group) | 4.0.2 | cmake | github.com | 1 | 🟢 standalone | — | ✅ | ✅ |
 | [uxplay](ports/uxplay/README.md) | — | 1.73.7 | cmake | github.com | 1 | 🔴 dependent | 12 | ✅ | ✅ |
 | [vala](ports/vala/README.md) | Vala compiler (valac), translating Vala to C over GLib/GObject | 0.56.19 | autotools | download.gnome.org | — | 🔴 dependent | 2 | ✅ | ✅ |
-| [valkey](ports/valkey/README.md) | High-performance key/value data store forked from Redis (server, client, benchmark) | 9.2.1 | custom | github.com | 9 | 🔴 dependent | 1 | ✅ | ✅ |
+| [valkey](ports/valkey/README.md) | High-performance key/value data store forked from Redis (server, client, benchmark) | 9.2.2 | custom | github.com | 9 | 🔴 dependent | 1 | ✅ | ✅ |
 | [vcstool](ports/vcstool/README.md) | Command-line tool for working with many version-controlled repositories | 0.3.0 | custom | files.pythonhosted.org | — | 🟡 build-deps only | — | ✅ | ✅ |
 | [vidstab](ports/vidstab/README.md) | Video stabilization library for FFmpeg and Transcode | 1.1.2 | cmake | github.com | — | 🟢 standalone | — | ✅ | ✅ |
 | [vim](ports/vim/README.md) | Vi IMproved, a highly configurable text editor | 9.2.1509 | autotools | github.com | — | 🔴 dependent | 11 | ✅ | ✅ |

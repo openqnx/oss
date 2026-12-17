@@ -1,4 +1,4 @@
-# unbound 1.26.2
+# unbound 1.26.3
 
 > Validating, recursive and caching DNS resolver and library
 
@@ -6,7 +6,7 @@
 
 | | |
 |---|---|
-| Upstream | https://github.com/NLnetLabs/unbound.git (tag `release-1.26.2`) |
+| Upstream | https://github.com/NLnetLabs/unbound.git (tag `release-1.26.3`) |
 | Build system | GNU Autotools |
 | QNX patches | 0 |
 | Build dependencies | [`openssl`](../openssl/) [`expat`](../expat/) |
@@ -76,7 +76,7 @@ source ./env.sh aarch64le              # or x86_64; once per shell
 ### 2. Get the upstream source
 
 ```bash
-git clone --depth 1 -b release-1.26.2 --recurse-submodules --shallow-submodules \
+git clone --depth 1 -b release-1.26.3 --recurse-submodules --shallow-submodules \
     https://github.com/NLnetLabs/unbound.git src/unbound
 ```
 
@@ -216,6 +216,7 @@ Results recorded in [`tests/results/`](../../tests/results/) (`scripts/record-re
 | aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | unbound 1.26.2-r1 | ✅ PASS | 2026-11-28 | [log](../../tests/logs/8.0.6/aarch64le/unbound-1.26.2-r1.log) |
 | aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | unbound 1.26.2-r2 | ✅ PASS | 2026-12-08 | [log](../../tests/logs/8.0.6/aarch64le/unbound-1.26.2-r2.log) |
 | aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | unbound 1.26.2-r3 | ✅ PASS | 2026-12-12 | [log](../../tests/logs/8.0.6/aarch64le/unbound-1.26.2-r3.log) |
+| aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | unbound 1.26.3-r0 | ✅ PASS | 2026-12-17 | [log](../../tests/logs/8.0.6/aarch64le/unbound-1.26.3-r0.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image | apk:local-dists | unbound 1.24.1-r0 | ✅ PASS | 2026-10-31 | [log](../../tests/logs/x86_64/unbound-1.24.1-r0.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image | apk:local-dists | unbound 1.24.1-r0 | ✅ PASS | 2026-11-01 | [log](../../tests/logs/x86_64/unbound-1.24.1-r0.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | unbound 1.24.1-r0 | ✅ PASS | 2026-11-21 | [log](../../tests/logs/8.0.6/x86_64/unbound-1.24.1-r0.log) |
@@ -223,17 +224,18 @@ Results recorded in [`tests/results/`](../../tests/results/) (`scripts/record-re
 | x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | unbound 1.26.2-r1 | ✅ PASS | 2026-11-27 | [log](../../tests/logs/8.0.6/x86_64/unbound-1.26.2-r1.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | unbound 1.26.2-r2 | ✅ PASS | 2026-12-08 | [log](../../tests/logs/8.0.6/x86_64/unbound-1.26.2-r2.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | unbound 1.26.2-r3 | ✅ PASS | 2026-12-12 | [log](../../tests/logs/8.0.6/x86_64/unbound-1.26.2-r3.log) |
+| x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | unbound 1.26.3-r0 | ✅ PASS | 2026-12-17 | [log](../../tests/logs/8.0.6/x86_64/unbound-1.26.3-r0.log) |
 
 The targets are stock QNX SDP 8.0 QEMU images; [docs/qemu-test-vms.md](../../docs/qemu-test-vms.md) shows how to build the same ones and run the same commands yourself.
 
 ## Versions
 
-This recipe builds **1.26.2**. Kept from earlier: `1.24.1` ([recipe and patches](versions/1.24.1/)). Every version stays available: packages in `dists/8.0/<arch>/` (`apk add unbound=<version>`), sources in `ported/unbound/<version>/`, results per version in `tests/results/`. Newer upstream releases: `scripts/check-updates unbound`; port one with `scripts/port-update unbound`.
+This recipe builds **1.26.3**. Kept from earlier: `1.24.1` ([recipe and patches](versions/1.24.1/)), `1.26.2` ([recipe and patches](versions/1.26.2/)). Every version stays available: packages in `dists/8.0/<arch>/` (`apk add unbound=<version>`), sources in `ported/unbound/<version>/`, results per version in `tests/results/`. Newer upstream releases: `scripts/check-updates unbound`; port one with `scripts/port-update unbound`.
 
 <details><summary>recipe.sh</summary>
 
 ```bash
-VERSION=1.26.2; GIT=https://github.com/NLnetLabs/unbound.git; REF=release-1.26.2
+VERSION=1.26.3; GIT=https://github.com/NLnetLabs/unbound.git; REF=release-1.26.3
 DEPS="openssl expat"
 BUILDSYS=autotools
 CONF_ARGS_EXTRA=( --with-ssl="$STAGE$PREFIX" --with-libexpat="$STAGE$PREFIX" --disable-static --enable-shared

@@ -1,4 +1,4 @@
-# graphviz 16.1.2
+# graphviz 16.1.3
 
 > Graph visualization tools: dot, neato and other layout engines
 
@@ -6,7 +6,7 @@
 
 | | |
 |---|---|
-| Upstream | https://gitlab.com/graphviz/graphviz.git (tag `16.1.2`) |
+| Upstream | https://gitlab.com/graphviz/graphviz.git (tag `16.1.3`) |
 | Build system | CMake |
 | QNX patches | 1 |
 | Build dependencies | [`gd`](../gd/) [`cairo`](../cairo/) [`pango`](../pango/) [`expat`](../expat/) [`zlib`](../zlib/) [`libtool`](../libtool/) [`freetype`](../freetype/) [`fontconfig`](../fontconfig/) [`libwebp`](../libwebp/) [`poppler`](../poppler/) [`glib`](../glib/) [`libx11`](../libx11/) [`libxrender`](../libxrender/) |
@@ -81,7 +81,7 @@ source ./env.sh aarch64le              # or x86_64; once per shell
 ### 2. Get the upstream source
 
 ```bash
-git clone --depth 1 -b 16.1.2 --recurse-submodules --shallow-submodules \
+git clone --depth 1 -b 16.1.3 --recurse-submodules --shallow-submodules \
     https://gitlab.com/graphviz/graphviz.git src/graphviz
 ```
 
@@ -222,17 +222,19 @@ Results recorded in [`tests/results/`](../../tests/results/) (`scripts/record-re
 | aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | graphviz 13.1.2-r1 | ✅ PASS | 2026-11-21 | [log](../../tests/logs/8.0.6/aarch64le/graphviz-13.1.2-r1.log) |
 | aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | graphviz 16.1.2-r0 | ✅ PASS | 2026-11-24 | [log](../../tests/logs/8.0.6/aarch64le/graphviz-16.1.2-r0.log) |
 | aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | graphviz 16.1.2-r1 | ✅ PASS | 2026-12-08 | [log](../../tests/logs/8.0.6/aarch64le/graphviz-16.1.2-r1.log) |
+| aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | graphviz 16.1.3-r0 | ✅ PASS | 2026-12-17 | [log](../../tests/logs/8.0.6/aarch64le/graphviz-16.1.3-r0.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image | apk:local-dists | graphviz 13.1.2-r0 | ✅ PASS | 2026-11-04 | [log](../../tests/logs/x86_64/graphviz-13.1.2-r0.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | graphviz 13.1.2-r0 | ❌ FAIL | 2026-11-21 | [log](../../tests/logs/8.0.6/x86_64/graphviz-13.1.2-r0.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | graphviz 13.1.2-r1 | ✅ PASS | 2026-11-21 | [log](../../tests/logs/8.0.6/x86_64/graphviz-13.1.2-r1.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | graphviz 16.1.2-r0 | ✅ PASS | 2026-11-24 | [log](../../tests/logs/8.0.6/x86_64/graphviz-16.1.2-r0.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | graphviz 16.1.2-r1 | ✅ PASS | 2026-12-08 | [log](../../tests/logs/8.0.6/x86_64/graphviz-16.1.2-r1.log) |
+| x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | graphviz 16.1.3-r0 | ✅ PASS | 2026-12-17 | [log](../../tests/logs/8.0.6/x86_64/graphviz-16.1.3-r0.log) |
 
 The targets are stock QNX SDP 8.0 QEMU images; [docs/qemu-test-vms.md](../../docs/qemu-test-vms.md) shows how to build the same ones and run the same commands yourself.
 
 ## Versions
 
-This recipe builds **16.1.2**. Kept from earlier: `13.1.2` ([recipe and patches](versions/13.1.2/)). Every version stays available: packages in `dists/8.0/<arch>/` (`apk add graphviz=<version>`), sources in `ported/graphviz/<version>/`, results per version in `tests/results/`. Newer upstream releases: `scripts/check-updates graphviz`; port one with `scripts/port-update graphviz`.
+This recipe builds **16.1.3**. Kept from earlier: `13.1.2` ([recipe and patches](versions/13.1.2/)), `16.1.2` ([recipe and patches](versions/16.1.2/)). Every version stays available: packages in `dists/8.0/<arch>/` (`apk add graphviz=<version>`), sources in `ported/graphviz/<version>/`, results per version in `tests/results/`. Newer upstream releases: `scripts/check-updates graphviz`; port one with `scripts/port-update graphviz`.
 
 <details><summary>recipe.sh</summary>
 
@@ -240,7 +242,7 @@ This recipe builds **16.1.2**. Kept from earlier: `13.1.2` ([recipe and patches]
 # graphviz: graph layout and drawing -- dot, neato, circo, fdp, sfdp, twopi,
 # osage, patchwork and the graph tools (gvpr, gc, acyclic, tred, ccomps ...),
 # with libcgraph/libgvc for programs (doxygen draws its diagrams with dot).
-VERSION=16.1.2; GIT=https://gitlab.com/graphviz/graphviz.git; REF=16.1.2
+VERSION=16.1.3; GIT=https://gitlab.com/graphviz/graphviz.git; REF=16.1.3
 DEPS="gd cairo pango expat zlib libtool freetype fontconfig libwebp poppler glib libx11 libxrender"
 # A font to lay text out with: with no font at all, the pango text layout
 # returns garbage label heights (a 2x32767 PNG of a six-node graph).

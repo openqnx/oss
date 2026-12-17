@@ -103,7 +103,7 @@ Machine-readable: [`ports/dependencies.json`](ports/dependencies.json).
 | [`fftw`](ports/fftw/) | 3.3.10 | autotools | – | 2 |
 | [`findutils`](ports/findutils/) | 4.11.0 | autotools | – | 0 |
 | [`flatbuffers`](ports/flatbuffers/) | 25.12.19 | cmake | – | 1 |
-| [`flex`](ports/flex/) | 2.7.13 | autotools | – | 0 |
+| [`flex`](ports/flex/) | 2.7.22 | autotools | – | 0 |
 | [`flutter-engine`](ports/flutter-engine/) | 3.50.3 | custom | – | 4 |
 | [`fmt`](ports/fmt/) | 12.2.1 | cmake | – | 8 |
 | [`font-cantarell`](ports/font-cantarell/) | 0.303.1 | custom | – | 1 |
@@ -191,7 +191,7 @@ Machine-readable: [`ports/dependencies.json`](ports/dependencies.json).
 | [`libjpeg-turbo`](ports/libjpeg-turbo/) | 3.2.1 | cmake | – | 30 |
 | [`libjson`](ports/libjson/) | 0.8-git-20260512 | custom | – | 1 |
 | [`libmd`](ports/libmd/) | 1.3.0 | autotools | – | 1 |
-| [`libmetal`](ports/libmetal/) | 2026.10.0 | cmake | – | 1 |
+| [`libmetal`](ports/libmetal/) | 2026.10.1 | cmake | – | 1 |
 | [`libmicrohttpd`](ports/libmicrohttpd/) | 1.0.11 | autotools | – | 0 |
 | [`libmodbus`](ports/libmodbus/) | 3.2.0 | autotools | – | 0 |
 | [`libnfc`](ports/libnfc/) | 1.8.0 | cmake | – | 0 |
@@ -412,7 +412,7 @@ Machine-readable: [`ports/dependencies.json`](ports/dependencies.json).
 | [`bazel6`](ports/bazel6/) | 6.5.0 | openjdk25 | 34 |
 | [`candb`](ports/candb/) | 0.1-git-20210625 | tl-expected | 1 |
 | [`cgal`](ports/cgal/) | 6.2.1 | gmp mpfr boost | 10 |
-| [`computelibrary`](ports/computelibrary/) | 53.3.2 | opencl-headers | 1 |
+| [`computelibrary`](ports/computelibrary/) | 53.3.3 | opencl-headers | 1 |
 | [`cppzmq`](ports/cppzmq/) | 4.11.0 | libzmq | 2 |
 | [`cython`](ports/cython/) | 3.3.2 | python3 | 15 |
 | [`dlt-daemon`](ports/dlt-daemon/) | 3.0.0 | zlib libjson | 2 |
@@ -445,7 +445,7 @@ Machine-readable: [`ports/dependencies.json`](ports/dependencies.json).
 | [`native-toolchain`](ports/native-toolchain/) | 1.0 | llvm binutils pkgconf make | 21 |
 | [`nghttp2`](ports/nghttp2/) | 1.71.0 | zlib openssl | 2 |
 | [`npm`](ports/npm/) | 11.11.0 | nodejs | 13 |
-| [`open-amp`](ports/open-amp/) | 2026.10.0 | libmetal | 1 |
+| [`open-amp`](ports/open-amp/) | 2026.10.1 | libmetal | 1 |
 | [`opencl-icd-loader`](ports/opencl-icd-loader/) | 2026.05.29 | opencl-headers | 1 |
 | [`openjpeg`](ports/openjpeg/) | 2.5.4 | zlib libpng libtiff lcms2 | 13 |
 | [`orocos-kdl`](ports/orocos-kdl/) | 1.5.4 | eigen | 1 |
@@ -886,7 +886,7 @@ Machine-readable: [`ports/dependencies.json`](ports/dependencies.json).
 | [`clinfo`](ports/clinfo/) | 3.1.26.09.26 | opencl-headers opencl-icd-loader | opencl-icd-loader | 1 |
 | [`cmake`](ports/cmake/) | 4.5.1 | openssl zlib curl libuv | curl libiconv libuv openssl zlib | 13 |
 | [`coreutils`](ports/coreutils/) | 9.12 | gmp libiconv | gmp libiconv | 2 |
-| [`cups`](ports/cups/) | 2.4.20 | openssl zlib avahi libiconv libxcrypt | avahi libiconv libxcrypt openssl zlib | 8 |
+| [`cups`](ports/cups/) | 2.4.21 | openssl zlib avahi libiconv libxcrypt | avahi libiconv libxcrypt openssl zlib | 8 |
 | [`cups-filters`](ports/cups-filters/) | 1.28.17 | cups poppler qpdf fontconfig freetype lcms2 libjpeg-turbo libpng libtiff zlib glib libexif | avahi cups fontconfig gettext glib lcms2 libexif libiconv libjpeg-turbo libpng libtiff libxcrypt openssl poppler qpdf zlib | 42 |
 | [`curl`](ports/curl/) | 8.24.0 | openssl zlib nghttp2 c-ares brotli zstd | brotli c-ares libidn2 nghttp2 openssl zlib zstd | 11 |
 | [`dartsim`](ports/dartsim/) | 6.20.4 | eigen fmt spdlog libccd fcl octomap assimp ode bullet3 tinyxml2 urdfdom urdfdom_headers console_bridge | assimp bullet3 fcl fmt libccd octomap ode tinyxml2 urdfdom | 11 |
@@ -944,7 +944,7 @@ Machine-readable: [`ports/dependencies.json`](ports/dependencies.json).
 | [`glslang`](ports/glslang/) | 1.4.321.0 | spirv-tools spirv-headers | spirv-tools | 1 |
 | [`gnome-keyring`](ports/gnome-keyring/) | 51.1 | glib gcr libgcrypt libgpg-error p11-kit | gcr gettext glib libgcrypt | 50 |
 | [`gnumeric`](ports/gnumeric/) | 1.12.62 | glib gtk3 goffice libgsf libxml2 pango cairo zlib intltool gettext | at-spi2-core cairo fribidi gdk-pixbuf gettext glib goffice gtk3 harfbuzz libgsf libxml2 pango zlib | 50 |
-| [`gnupg`](ports/gnupg/) | 2.5.24 | libgpg-error libgcrypt libassuan libksba npth gnutls sqlite zlib bzip2 readline libiconv | bzip2 gnutls libassuan libgcrypt libgpg-error libiconv libksba npth readline sqlite zlib | 23 |
+| [`gnupg`](ports/gnupg/) | 2.5.25 | libgpg-error libgcrypt libassuan libksba npth gnutls sqlite zlib bzip2 readline libiconv | bzip2 gnutls libassuan libgcrypt libgpg-error libiconv libksba npth readline sqlite zlib | 23 |
 | [`gnutls`](ports/gnutls/) | 3.8.14 | nettle gmp libtasn1 libunistring libidn2 zlib brotli zstd | brotli gmp libidn2 libtasn1 libunistring nettle unbound zlib zstd | 14 |
 | [`gobject-introspection`](ports/gobject-introspection/) | 1.86.0 | glib libffi python3 | glib libffi | 8 |
 | [`godot`](ports/godot/) | 4.4.1 | freetype harfbuzz graphite2 libogg libtheora libpng libvorbis libwebp opus pcre2 zlib zstd brotli libxkbcommon | brotli bzip2 freetype gettext glib graphite2 harfbuzz libiconv libogg libpng libtheora libvorbis libwebp libxkbcommon pcre2 zlib zstd | 22 |
@@ -953,7 +953,7 @@ Machine-readable: [`ports/dependencies.json`](ports/dependencies.json).
 | [`gpsd`](ports/gpsd/) | 3.28 | ncurses | ncurses | 1 |
 | [`graphene`](ports/graphene/) | 1.10.8 | glib | glib | 8 |
 | [`graphicsmagick`](ports/graphicsmagick/) | 1.3.46 | libpng libjpeg-turbo libtiff libwebp libjxl freetype libxml2 zlib bzip2 xz zstd lcms2 libzip | bzip2 freetype lcms2 libheif libjpeg-turbo libjxl libpng libtiff libwebp libxml2 libzip xz zlib zstd | 25 |
-| [`graphviz`](ports/graphviz/) | 16.1.2 | gd cairo pango expat zlib libtool freetype fontconfig libwebp poppler glib libx11 libxrender | cairo expat gd gettext glib harfbuzz libtool libwebp libx11 libxrender pango poppler zlib | 48 |
+| [`graphviz`](ports/graphviz/) | 16.1.3 | gd cairo pango expat zlib libtool freetype fontconfig libwebp poppler glib libx11 libxrender | cairo expat gd gdk-pixbuf gettext glib harfbuzz librsvg libtool libwebp libx11 libxrender pango poppler zlib | 51 |
 | [`grep`](ports/grep/) | 3.12 | pcre2 libiconv | pcre2 | 1 |
 | [`grim`](ports/grim/) | 1.5.0 | wayland wayland-protocols pixman libpng libjpeg-turbo | libjpeg-turbo libpng pixman wayland | 6 |
 | [`groff`](ports/groff/) | 1.25.0 | libiconv | libiconv | 1 |
@@ -966,7 +966,7 @@ Machine-readable: [`ports/dependencies.json`](ports/dependencies.json).
 | [`gstreamer`](ports/gstreamer/) | 1.26.11 | glib libxml2 | gettext glib | 8 |
 | [`gthumb`](ports/gthumb/) | 3.12.12 | glib gtk3 gdk-pixbuf libjpeg-turbo libpng libtiff libwebp lcms2 exiv2 libsecret json-glib | cairo exiv2 gdk-pixbuf gettext glib gtk3 lcms2 libjpeg-turbo libpng libtiff libwebp pango zlib | 53 |
 | [`gtk-layer-shell`](ports/gtk-layer-shell/) | 0.10.1 | glib gtk3 wayland wayland-protocols | glib gtk3 wayland | 46 |
-| [`gtk-vnc`](ports/gtk-vnc/) | 1.6.0 | glib gtk3 gdk-pixbuf cairo gnutls libgcrypt zlib libx11 | cairo gdk-pixbuf gettext glib gmp gnutls gtk3 libx11 zlib | 54 |
+| [`gtk-vnc`](ports/gtk-vnc/) | 1.6.1 | glib gtk3 gdk-pixbuf cairo gnutls libgcrypt zlib libx11 | cairo gdk-pixbuf gettext glib gmp gnutls gtk3 libx11 zlib | 54 |
 | [`gtk3`](ports/gtk3/) | 3.24.52 | glib cairo pango gdk-pixbuf at-spi2-core libepoxy wayland wayland-protocols libxkbcommon fribidi harfbuzz fontconfig libx11 libxext libxi libxrandr libxcursor libxfixes libxcomposite libxdamage libxinerama | at-spi2-core cairo fontconfig fribidi gdk-pixbuf gettext glib harfbuzz libepoxy libx11 libxcomposite libxcursor libxdamage libxext libxfixes libxi libxinerama libxkbcommon libxrandr pango wayland | 45 |
 | [`gtk4`](ports/gtk4/) | 4.16.13 | glib graphene cairo pango gdk-pixbuf harfbuzz fribidi libepoxy wayland wayland-protocols libxkbcommon libpng libjpeg-turbo libtiff | cairo fontconfig fribidi gdk-pixbuf gettext glib graphene harfbuzz libepoxy libjpeg-turbo libpng libtiff libxkbcommon pango wayland | 40 |
 | [`gtksourceview4`](ports/gtksourceview4/) | 4.8.4 | glib gtk3 libxml2 fribidi pango | at-spi2-core cairo fribidi gdk-pixbuf gettext glib gtk3 libxml2 pango | 46 |
@@ -1277,7 +1277,7 @@ Machine-readable: [`ports/dependencies.json`](ports/dependencies.json).
 | [`thunar`](ports/thunar/) | 4.20.10 | glib gtk3 libxfce4util libxfce4ui xfconf exo pango gdk-pixbuf libnotify libexif pcre2 xfce4-panel | at-spi2-core cairo exo gdk-pixbuf gettext glib gtk3 harfbuzz libexif libice libnotify libsm libx11 libxfce4ui libxfce4util pango pcre2 xfce4-panel xfconf zlib | 58 |
 | [`tmux`](ports/tmux/) | 3.8a | libevent ncurses | libevent ncurses | 3 |
 | [`tumbler`](ports/tumbler/) | 4.20.2 | glib dbus gdk-pixbuf libgsf ffmpegthumbnailer libpng freetype libxfce4util curl gst-plugins-base gstreamer | cairo curl ffmpegthumbnailer freetype gdk-pixbuf gettext glib gst-plugins-base gstreamer libgsf libjpeg-turbo libpng libxfce4util poppler | 58 |
-| [`unbound`](ports/unbound/) | 1.26.2 | openssl expat | expat openssl | 2 |
+| [`unbound`](ports/unbound/) | 1.26.3 | openssl expat | expat openssl | 2 |
 | [`up-core-api`](ports/up-core-api/) | 1.6.0-alpha.7 | protobuf | abseil protobuf | 3 |
 | [`up-cpp`](ports/up-cpp/) | 1.0.1 | protobuf up-core-api | abseil protobuf up-core-api | 4 |
 | [`up-transport-zenoh-cpp`](ports/up-transport-zenoh-cpp/) | 1.0.0-git-20250319 | zenoh-cpp zenoh-c up-cpp up-core-api protobuf spdlog | abseil fmt protobuf spdlog up-core-api up-cpp zenoh-c | 8 |
@@ -1285,7 +1285,7 @@ Machine-readable: [`ports/dependencies.json`](ports/dependencies.json).
 | [`usbmuxd`](ports/usbmuxd/) | 1.1.1 | libusb libplist libimobiledevice-glue libimobiledevice | libimobiledevice libplist libusb | 19 |
 | [`uxplay`](ports/uxplay/) | 1.73.7 | openssl libplist gstreamer gst-plugins-base avahi dbus libx11 libxext libsm libice | avahi dbus gettext glib gst-plugins-base gstreamer libice libplist libsm libx11 libxext openssl | 27 |
 | [`vala`](ports/vala/) | 0.56.19 | glib gettext | gettext glib | 8 |
-| [`valkey`](ports/valkey/) | 9.2.1 | openssl | openssl | 1 |
+| [`valkey`](ports/valkey/) | 9.2.2 | openssl | openssl | 1 |
 | [`vim`](ports/vim/) | 9.2.1509 | ncurses libiconv libsodium | cairo gettext glib harfbuzz libiconv libsodium ncurses pango pixman wayland zlib | 31 |
 | [`virtualgl`](ports/virtualgl/) | 3.1.5 | libx11 libxext libjpeg-turbo | libjpeg-turbo libx11 libxext | 6 |
 | [`vlc`](ports/vlc/) | 3.0.24 | bzip2 libiconv lz4 openssl xz zstd | libiconv xz | 2 |
@@ -1340,6 +1340,7 @@ Machine-readable: [`ports/dependencies.json`](ports/dependencies.json).
 | [`freerdp`](ports/freerdp/) | icu libice libsm uriparser | – | – |
 | [`gnutls`](ports/gnutls/) | unbound | – | – |
 | [`graphicsmagick`](ports/graphicsmagick/) | libheif | – | – |
+| [`graphviz`](ports/graphviz/) | gdk-pixbuf librsvg | – | – |
 | [`gtsam`](ports/gtsam/) | suitesparse | – | – |
 | [`gz-rendering`](ports/gz-rendering/) | – | libEGL_mesa.so.1 libGLESv2_mesa.so.2 | – |
 | [`hidapi`](ports/hidapi/) | libiconv | – | – |

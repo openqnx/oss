@@ -397,6 +397,19 @@ that rule, because the failure it catches is completely silent.
   the archive" dialog although gzip and tar had exited 0
   (ports/xarchiver/patches/0003). Treat EOF as the normal end and only
   `G_IO_ERR`/`G_IO_NVAL` as failure.
+- **The same difference, seen from a `poll()` loop: closing a pipe is not a
+  usable "stop" signal.** A thread that waits in `poll()` on the read end of
+  a wake-up pipe and leaves its loop only on `POLLHUP` never leaves it on
+  QNX 8.0.6: after the write end is closed every `poll()` returns at once
+  with `POLLIN` alone and `read()` returns 0, so the thread spins and the
+  `join` in the shutdown path waits for ever. nng 2.x's poll() poller did
+  exactly that and every program hung in `nng_fini()` (nng 1.x used a flag
+  and was fine); fixed with a flag set under the mutex before the pipe is
+  raised (ports/nng/patches/0002). When a port hangs at exit with one thread
+  in a condvar and one busy in `poll()`, look for `POLLHUP` on a pipe; a
+  `read()` of 0 is the portable end-of-pipe test. The write end has its own
+  difference (it turns "readable" once the reader has read, which asyncio
+  took for the reader closing): ports/python3/patches/0007.
 
 ## Native helper tools
 

@@ -13,7 +13,7 @@
 | Build dependencies | [`python3`](../python3/) |
 | Run-time dependencies | none (QNX SDP only) |
 | Targets | QNX SDP 8.0 — `aarch64le`, `x86_64` |
-| On-target test | none (no run-time code) |
+| On-target test | [`test_python3_jaxlib`](../../tests/src/) |
 
 ## Install and remove on a target
 
@@ -29,7 +29,8 @@ Each package's page gives the exact file, URL, SHA-256 and dependencies per arch
 
 ```sh
 # on the QNX target, as root
-apk del python3-jax
+apk add qnx-test-python3-jaxlib && /usr/local/bin/qnx-port-tests/test_python3_jaxlib    # its on-target test, from tests-8.0.6-<arch>-p
+apk del python3-jax qnx-test-python3-jaxlib
 ```
 
 By hand (B-2), from the release `packages-8.0.6-<arch>-p`; take `<file>` and `<sha256>` from the package's page (or its release's `INDEX`: `name|version|depends|file|sha256|...`), and install its dependencies first, the same way:
@@ -158,10 +159,31 @@ ssh root@<target> 'mkdir -p /data/oss && cd /data/oss && tar xzf /data/python3-j
 
 QNX has no `ld.so.conf`; make the libraries findable with `. /data/oss/etc/oss-env.sh` (apk) or `eval $(oss-get env)`.
 
+### Test
+
+[`test_python3_jaxlib`](../../tests/src/) links python3-jax the way an application would and checks its core API on the target. It is a package of its own, `qnx-test-python3-jaxlib`, in the tests repository (`test_suites/8.0/<arch>/`, `scripts/qnxpkg --tests`; on GitHub the release `tests-8.0.6-<arch>-p`), which apk-setup adds next to the package repository:
+
+```sh
+# on the target
+apk add qnx-test-python3-jaxlib
+/usr/local/bin/qnx-port-tests/test_python3_jaxlib
+```
+
+```
+== python3-jax ==
+  ok   ...
+PASS python3-jax
+```
+
+`apk add qnx-port-tests` adds `run-on-target.sh`, which runs every installed test. Without apk: `./tests/build-tests.sh $QNX_ARCH`, copy `stage/$QNX_ARCH/usr/local/bin/qnx-port-tests/test_python3_jaxlib` over and run it with `LD_LIBRARY_PATH=/usr/local/lib`; `./tests/make-bundle.sh && ./tests/deploy-and-run.sh <arch> <target>` runs every test at once.
+
 ## How it was verified
 
 1. **Built** from the original source with the patches above for `aarch64le`, `x86_64`, by `scripts/qnxbuild` from a clean build directory.
 2. **Staging audits** (`scripts/check-all`) over what it installs: every undefined symbol resolvable, no library taken from the SDP where this tree builds one, development links present, no duplicate files, no host binaries or build paths, no private copies of libc, every DT_NEEDED a plain soname.
+3. **On the target**: [`test_python3_jaxlib`](../../tests/src/) -- a program linked against python3-jax the way an application would be -- run on QNX 8.0, each check printing `ok`/`FAIL`:
+
+
 Results recorded in [`tests/results/`](../../tests/results/) (`scripts/record-results`, `scripts/verify-on-target`):
 
 | Arch | Target | Installed from | Version | Result | Date | Log |

@@ -308,5 +308,28 @@ do_install() {
   echo "$n"
   case "$n" in *libstdc++*) echo "$so is linked to libstdc++: built for the build machine"; return 1 ;; esac
   case "$n" in *libc++*) ;; *) echo "$so is not linked to libc++"; return 1 ;; esac
-  qnx_py_install
+  qnx_py_install || return 1
+  # The MLIR extension modules (_mlir.so, _stablehlo.so, ...) need
+  # libjaxlib_mlir_capi.so, which lies next to them, and Bazel gives them the
+  # run path $ORIGIN (and two $ORIGIN/..._solib_... directories of its own
+  # build tree). QNX's loader does not expand $ORIGIN
+  # (docs/porting-hazards.md, 98): the library was not found, and because
+  # the modules have thread-local storage the failed dlopen() ended Python
+  # ("ldd:FATAL: Could not clean up dynamic TLS memory") at
+  # "import jaxlib.mlir.ir" -- which "import jax" does. They get the absolute
+  # run path of where the package installs, as python3-torch's modules have.
+  # chrpath rewrites the string in place (the new one is shorter).
+  local d="$PREFIX/lib/python$QNX_PYV/site-packages/jaxlib/mlir/_mlir_libs" f c=0
+  for f in "$STAGE$d"/*.so; do
+    "$QNX_HOST/usr/bin/nto$QNX_CPU-readelf" -d "$f" | grep -q 'NEEDED.*\[libjaxlib_mlir_capi\.so\]' || continue
+    chrpath -r "$d" "$f" >/dev/null || { echo "chrpath failed: $f"; return 1; }
+    c=$((c + 1))
+  done
+  [ $c -gt 0 ] || { echo "no MLIR extension module in $STAGE$d"; return 1; }
+  # None of them may be left with a run path the loader cannot use.
+  for f in "$STAGE$d"/*.so; do
+    [ "${f##*/}" != libjaxlib_mlir_capi.so ] || continue
+    if "$QNX_HOST/usr/bin/nto$QNX_CPU-readelf" -d "$f" | grep -E '\((RPATH|RUNPATH)\)' | grep -qF 'ORIGIN'; then echo "$f: run path still has ORIGIN"; return 1; fi
+  done
+  echo "-- absolute run path $d in $c MLIR extension modules"
 }

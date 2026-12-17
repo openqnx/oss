@@ -8,7 +8,7 @@
 |---|---|
 | Upstream | https://github.com/nanomsg/nng.git (tag `v2.1.0`) |
 | Build system | CMake |
-| QNX patches | 1 |
+| QNX patches | 2 |
 | Build dependencies | none |
 | Run-time dependencies | none (QNX SDP only) |
 | Targets | QNX SDP 8.0 — `aarch64le`, `x86_64` |
@@ -78,10 +78,11 @@ git clone --depth 1 -b v2.1.0 --recurse-submodules --shallow-submodules \
 
 ### 3. Apply the QNX patches
 
-1 patch(es), each a separate file in [`patches/`](patches/), applied in order:
+2 patch(es), each a separate file in [`patches/`](patches/), applied in order:
 
 ```bash
 patch -p1 -d src/nng < ports/nng/patches/0001-posix-udp-errno-h.patch
+patch -p1 -d src/nng < ports/nng/patches/0002-qnx-poll-thread-stop-flag.patch
 ```
 
 **[`0001-posix-udp-errno-h.patch`](patches/0001-posix-udp-errno-h.patch)** — Do not include <sys/errno.h>.
@@ -91,6 +92,24 @@ patch -p1 -d src/nng < ports/nng/patches/0001-posix-udp-errno-h.patch
 > lines further down, so the line is only dropped.
 
 Touches: `src/platform/posix/posix_udp.c` · Upstream status: QNX-specific
+
+**[`0002-qnx-poll-thread-stop-flag.patch`](patches/0002-qnx-poll-thread-stop-flag.patch)** — Stop the poll() poller thread with a flag, not only on POLLHUP.
+
+> nni_poll_pq_destroy() writes one byte to the waker pipe, closes the write
+> end and joins the poller thread; the thread leaves its loop only when the
+> read end of the waker pipe shows POLLHUP. POSIX asks for POLLHUP there, but
+> on QNX 8.0.6 a pipe whose write end is closed reports POLLIN only (read()
+> returns 0), also on every later poll(). The thread then spins through
+> poll() -> POLLIN -> empty read and never ends, so nng_fini() never returns
+> from the join: every program that calls nng_fini() hangs at exit.
+>
+> destroy now also sets a flag under the pollq mutex before it raises the
+> pipe, and the thread checks the flag whenever the waker pipe woke it. The
+> POLLHUP path is kept, so nothing changes where the pipe reports it. The
+> flag is a new member: "closed" is not reused because nni_posix_pfd_stop()
+> branches on it. nng 1.x stopped this thread with a flag as well.
+
+Touches: `src/platform/posix/posix_pollq_poll.c` · Upstream status: QNX-specific
 
 ### 4. Configure, build and install into the staging tree
 

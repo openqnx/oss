@@ -1,0 +1,61 @@
+Stop the poll() poller thread with a flag, not only on POLLHUP.
+
+nni_poll_pq_destroy() writes one byte to the waker pipe, closes the write
+end and joins the poller thread; the thread leaves its loop only when the
+read end of the waker pipe shows POLLHUP. POSIX asks for POLLHUP there, but
+on QNX 8.0.6 a pipe whose write end is closed reports POLLIN only (read()
+returns 0), also on every later poll(). The thread then spins through
+poll() -> POLLIN -> empty read and never ends, so nng_fini() never returns
+from the join: every program that calls nng_fini() hangs at exit.
+
+destroy now also sets a flag under the pollq mutex before it raises the
+pipe, and the thread checks the flag whenever the waker pipe woke it. The
+POLLHUP path is kept, so nothing changes where the pipe reports it. The
+flag is a new member: "closed" is not reused because nni_posix_pfd_stop()
+branches on it. nng 1.x stopped this thread with a flag as well.
+
+Upstream-Status: QNX-specific
+
+--- a/src/platform/posix/posix_pollq_poll.c
++++ b/src/platform/posix/posix_pollq_poll.c
+@@ -46,6 +46,7 @@
+ 	nni_posix_pfd **pfds;
+ 	unsigned        nalloc;
+ 	bool            closed;
++	bool            stopping; // set by destroy, protected by mtx
+ 	bool            init;
+ } nni_posix_pollq;
+ 
+@@ -227,6 +228,14 @@
+ 			}
+ 		}
+ 
++		if (update && !stop) {
++			// QNX: a pipe whose write end is closed reports
++			// POLLIN (and read() returns 0), never POLLHUP, so
++			// the waker pipe alone cannot tell us to stop.
++			nni_mtx_lock(&pq->mtx);
++			stop = pq->stopping;
++			nni_mtx_unlock(&pq->mtx);
++		}
+ 		if (stop) {
+ 			break;
+ 		}
+@@ -268,6 +277,9 @@
+ nni_poll_pq_destroy(nni_posix_pollq *pq)
+ {
+ 	if (pq->init) {
++		nni_mtx_lock(&pq->mtx);
++		pq->stopping = true;
++		nni_mtx_unlock(&pq->mtx);
+ 		nni_plat_pipe_raise(pq->wakewfd);
+ 
+ 		(void) close(pq->wakewfd);
+@@ -298,6 +310,7 @@
+ 	nni_cv_init(&pq->cv, &pq->mtx);
+ 	pq->init   = true;
+ 	pq->closed = false;
++	pq->stopping = false;
+ #if NNG_MAX_OPEN
+ 	pq->nalloc = NNG_MAX_OPEN;
+ #else

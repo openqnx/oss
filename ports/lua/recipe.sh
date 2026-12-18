@@ -1,6 +1,6 @@
-VERSION=5.4.7
-TARBALL=https://www.lua.org/ftp/lua-5.4.7.tar.gz
-SHA256=9fbf5e28ef86c69858f6d3d34eccc32e911c1a28b4120ff3e84aaa70cfbf1e30
+VERSION=5.4.9
+TARBALL=https://www.lua.org/ftp/lua-5.4.9.tar.gz
+SHA256=2335b6c582a52654f94612bf10d2f4672805d05329aa6568b1d8cd9e5c6fb8e6
 BUILDSYS=custom
 # Lua ships a plain Makefile with hardcoded platform recipes and no QNX target;
 # build the library directly.

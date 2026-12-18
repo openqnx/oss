@@ -1,4 +1,4 @@
-# gst-plugins-base 1.26.11
+# gst-plugins-base 1.28.10
 
 > Essential GStreamer plugins and helper libraries (base set)
 
@@ -10,7 +10,7 @@
 | Build system | Meson |
 | QNX patches | 0 |
 | Build dependencies | [`gstreamer`](../gstreamer/) [`orc`](../orc/) [`libogg`](../libogg/) [`libvorbis`](../libvorbis/) [`opus`](../opus/) [`libtheora`](../libtheora/) [`zlib`](../zlib/) |
-| Run-time dependencies | [`gettext`](../gettext/) [`glib`](../glib/) [`gstreamer`](../gstreamer/) [`libogg`](../libogg/) [`libtheora`](../libtheora/) [`libvorbis`](../libvorbis/) [`opus`](../opus/) [`zlib`](../zlib/) |
+| Run-time dependencies | [`gettext`](../gettext/) [`glib`](../glib/) [`gstreamer`](../gstreamer/) [`libogg`](../libogg/) [`libtheora`](../libtheora/) [`libvorbis`](../libvorbis/) [`opus`](../opus/) [`orc`](../orc/) [`zlib`](../zlib/) |
 | Targets | QNX SDP 8.0 — `aarch64le`, `x86_64` |
 | On-target test | [`test_gst_plugins_base`](../../tests/src/) |
 
@@ -127,24 +127,24 @@ Or all of steps 2–4 at once: `./scripts/qnxbuild -a $QNX_ARCH gst-plugins-base
 
 ### 5. What it installs
 
-323 files under `/usr/local`: 33 shared-library entries, 3 programs, 136 headers.
+327 files under `/usr/local`: 33 shared-library entries, 3 programs, 138 headers.
 
 ```
 /usr/local/lib/libgstallocators-1.0.so
 /usr/local/lib/libgstallocators-1.0.so.0
-/usr/local/lib/libgstallocators-1.0.so.0.2611.0
+/usr/local/lib/libgstallocators-1.0.so.0.2810.0
 /usr/local/lib/libgstapp-1.0.so
 /usr/local/lib/libgstapp-1.0.so.0
-/usr/local/lib/libgstapp-1.0.so.0.2611.0
+/usr/local/lib/libgstapp-1.0.so.0.2810.0
 /usr/local/lib/libgstaudio-1.0.so
 /usr/local/lib/libgstaudio-1.0.so.0
-/usr/local/lib/libgstaudio-1.0.so.0.2611.0
+/usr/local/lib/libgstaudio-1.0.so.0.2810.0
 /usr/local/lib/libgstfft-1.0.so
 /usr/local/lib/libgstfft-1.0.so.0
-/usr/local/lib/libgstfft-1.0.so.0.2611.0
+/usr/local/lib/libgstfft-1.0.so.0.2810.0
 /usr/local/lib/libgstpbutils-1.0.so
 /usr/local/lib/libgstpbutils-1.0.so.0
-/usr/local/lib/libgstpbutils-1.0.so.0.2611.0
+/usr/local/lib/libgstpbutils-1.0.so.0.2810.0
 /usr/local/lib/libgstriff-1.0.so
 ...
 ```
@@ -244,23 +244,25 @@ Results recorded in [`tests/results/`](../../tests/results/) (`scripts/record-re
 | aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | gst-plugins-base 1.24.10-r1 | ✅ PASS | 2026-11-24 | [log](../../tests/logs/8.0.6/aarch64le/gst-plugins-base-1.24.10-r1.log) |
 | aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | gst-plugins-base 1.24.10-r2 | ✅ PASS | 2026-11-28 | [log](../../tests/logs/8.0.6/aarch64le/gst-plugins-base-1.24.10-r2.log) |
 | aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | gst-plugins-base 1.26.11-r0 | ✅ PASS | 2026-12-08 | [log](../../tests/logs/8.0.6/aarch64le/gst-plugins-base-1.26.11-r0.log) |
+| aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | gst-plugins-base 1.28.10-r0 | ✅ PASS | 2026-12-18 | [log](../../tests/logs/8.0.6/aarch64le/gst-plugins-base-1.28.10-r0.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image | apk:local-dists | gst-plugins-base 1.24.10-r0 | ✅ PASS | 2026-10-31 | [log](../../tests/logs/x86_64/gst-plugins-base-1.24.10-r0.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image | apk:local-dists | gst-plugins-base 1.24.10-r1 | ✅ PASS | 2026-11-01 | [log](../../tests/logs/x86_64/gst-plugins-base-1.24.10-r1.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | gst-plugins-base 1.24.10-r0 | ✅ PASS | 2026-11-21 | [log](../../tests/logs/8.0.6/x86_64/gst-plugins-base-1.24.10-r0.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | gst-plugins-base 1.24.10-r1 | ✅ PASS | 2026-11-24 | [log](../../tests/logs/8.0.6/x86_64/gst-plugins-base-1.24.10-r1.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | gst-plugins-base 1.24.10-r2 | ✅ PASS | 2026-11-27 | [log](../../tests/logs/8.0.6/x86_64/gst-plugins-base-1.24.10-r2.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | gst-plugins-base 1.26.11-r0 | ✅ PASS | 2026-12-08 | [log](../../tests/logs/8.0.6/x86_64/gst-plugins-base-1.26.11-r0.log) |
+| x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | gst-plugins-base 1.28.10-r0 | ✅ PASS | 2026-12-18 | [log](../../tests/logs/8.0.6/x86_64/gst-plugins-base-1.28.10-r0.log) |
 
 The targets are stock QNX SDP 8.0 QEMU images; [docs/qemu-test-vms.md](../../docs/qemu-test-vms.md) shows how to build the same ones and run the same commands yourself.
 
 ## Versions
 
-This recipe builds **1.26.11**. Kept from earlier: `1.24.10` ([recipe and patches](versions/1.24.10/)). Every version stays available: packages in `dists/8.0/<arch>/` (`apk add gst-plugins-base=<version>`), sources in `ported/gst-plugins-base/<version>/`, results per version in `tests/results/`. Newer upstream releases: `scripts/check-updates gst-plugins-base`; port one with `scripts/port-update gst-plugins-base`.
+This recipe builds **1.28.10**. Kept from earlier: `1.24.10` ([recipe and patches](versions/1.24.10/)), `1.26.11` ([recipe and patches](versions/1.26.11/)). Every version stays available: packages in `dists/8.0/<arch>/` (`apk add gst-plugins-base=<version>`), sources in `ported/gst-plugins-base/<version>/`, results per version in `tests/results/`. Newer upstream releases: `scripts/check-updates gst-plugins-base`; port one with `scripts/port-update gst-plugins-base`.
 
 <details><summary>recipe.sh</summary>
 
 ```bash
-VERSION=1.26.11
+VERSION=1.28.10
 SRCROOT="$SRC_DIR/gstreamer"          # same monorepo as the core
 SUBDIR=subprojects/gst-plugins-base
 DEPS="gstreamer orc libogg libvorbis opus libtheora zlib"

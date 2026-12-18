@@ -1,4 +1,4 @@
-# webkitgtk 2.54.3
+# webkitgtk 2.54.5
 
 > WebKitGTK web content engine for GTK applications
 
@@ -6,8 +6,8 @@
 
 | | |
 |---|---|
-| Upstream | https://webkitgtk.org/releases/webkitgtk-2.54.3.tar.xz |
-| SHA-256 | `2779c1b46f88762e8400650271ba14452dc4e30b37059981552d8b562b7d0862` |
+| Upstream | https://webkitgtk.org/releases/webkitgtk-2.54.5.tar.xz |
+| SHA-256 | `006a84c92c71a7f168d4dce7db8b3cbe7bd92fe6cb5c87565cdbfd56aedbd7b1` |
 | Build system | CMake |
 | QNX patches | 11 |
 | Build dependencies | [`gtk3`](../gtk3/) [`glib`](../glib/) [`cairo`](../cairo/) [`fontconfig`](../fontconfig/) [`freetype`](../freetype/) [`libgcrypt`](../libgcrypt/) [`libtasn1`](../libtasn1/) [`harfbuzz`](../harfbuzz/) [`icu`](../icu/) [`libjpeg-turbo`](../libjpeg-turbo/) [`libepoxy`](../libepoxy/) [`libxml2`](../libxml2/) [`libpng`](../libpng/) [`sqlite`](../sqlite/) [`zlib`](../zlib/) [`libwebp`](../libwebp/) [`libxslt`](../libxslt/) [`libsoup`](../libsoup/) [`gstreamer`](../gstreamer/) [`gst-plugins-base`](../gst-plugins-base/) [`hyphen`](../hyphen/) [`woff2`](../woff2/) [`libx11`](../libx11/) [`wayland`](../wayland/) [`wayland-protocols`](../wayland-protocols/) [`libxkbcommon`](../libxkbcommon/) [`at-spi2-core`](../at-spi2-core/) [`gst-plugins-bad`](../gst-plugins-bad/) [`lcms2`](../lcms2/) [`libavif`](../libavif/) [`libjxl`](../libjxl/) [`libsecret`](../libsecret/) [`expat`](../expat/) |
@@ -82,10 +82,10 @@ source ./env.sh aarch64le              # or x86_64; once per shell
 ### 2. Get the upstream source
 
 ```bash
-URL=https://webkitgtk.org/releases/webkitgtk-2.54.3.tar.xz
+URL=https://webkitgtk.org/releases/webkitgtk-2.54.5.tar.xz
 mkdir -p dist src/webkitgtk
 curl -fL -o dist/$(basename $URL) $URL
-echo "2779c1b46f88762e8400650271ba14452dc4e30b37059981552d8b562b7d0862  dist/$(basename $URL)" | sha256sum -c -
+echo "006a84c92c71a7f168d4dce7db8b3cbe7bd92fe6cb5c87565cdbfd56aedbd7b1  dist/$(basename $URL)" | sha256sum -c -
 tar xf dist/$(basename $URL) -C src/webkitgtk --strip-components=1
 ```
 
@@ -317,10 +317,10 @@ Or all of steps 2–4 at once: `./scripts/qnxbuild -a $QNX_ARCH webkitgtk`.
 ```
 /usr/local/lib/libjavascriptcoregtk-4.1.so
 /usr/local/lib/libjavascriptcoregtk-4.1.so.0
-/usr/local/lib/libjavascriptcoregtk-4.1.so.0.11.10
+/usr/local/lib/libjavascriptcoregtk-4.1.so.0.11.12
 /usr/local/lib/libwebkit2gtk-4.1.so
 /usr/local/lib/libwebkit2gtk-4.1.so.0
-/usr/local/lib/libwebkit2gtk-4.1.so.0.24.6
+/usr/local/lib/libwebkit2gtk-4.1.so.0.24.8
 /usr/local/bin/WebKitWebDriver
 ```
 
@@ -382,7 +382,7 @@ PASS webkitgtk
 2. **Staging audits** (`scripts/check-all`) over what it installs: every undefined symbol resolvable, no library taken from the SDP where this tree builds one, development links present, no duplicate files, no host binaries or build paths, no private copies of libc, every DT_NEEDED a plain soname.
 3. **On the target**: [`test_webkitgtk`](../../tests/src/) -- a program linked against webkitgtk the way an application would be -- run on QNX 8.0, each check printing `ok`/`FAIL`:
 
-   - libwebkit2gtk-4.1 is 2.54.3
+   - libwebkit2gtk-4.1 is 2.54.5
    - libjavascriptcoregtk-4.1 is 2.54
    - jsc_context_new
    - 6 * 7 = 42
@@ -420,6 +420,7 @@ Results recorded in [`tests/results/`](../../tests/results/) (`scripts/record-re
 | aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | webkitgtk 2.54.3-r1 | ✅ PASS | 2026-11-28 | [log](../../tests/logs/8.0.6/aarch64le/webkitgtk-2.54.3-r1.log) |
 | aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | webkitgtk 2.54.3-r2 | ✅ PASS | 2026-12-08 | [log](../../tests/logs/8.0.6/aarch64le/webkitgtk-2.54.3-r2.log) |
 | aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | webkitgtk 2.54.3-r3 | ✅ PASS | 2026-12-12 | [log](../../tests/logs/8.0.6/aarch64le/webkitgtk-2.54.3-r3.log) |
+| aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | webkitgtk 2.54.5-r0 | ✅ PASS | 2026-12-18 | [log](../../tests/logs/8.0.6/aarch64le/webkitgtk-2.54.5-r0.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image | apk:local-dists | webkitgtk 2.44.4-r0 | ✅ PASS | 2026-10-31 | [log](../../tests/logs/x86_64/webkitgtk-2.44.4-r0.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image | apk:local-dists | webkitgtk 2.44.4-r0 | ✅ PASS | 2026-11-01 | [log](../../tests/logs/x86_64/webkitgtk-2.44.4-r0.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | webkitgtk 2.44.4-r0 | ✅ PASS | 2026-11-21 | [log](../../tests/logs/8.0.6/x86_64/webkitgtk-2.44.4-r0.log) |
@@ -428,23 +429,24 @@ Results recorded in [`tests/results/`](../../tests/results/) (`scripts/record-re
 | x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | webkitgtk 2.54.3-r1 | ✅ PASS | 2026-11-27 | [log](../../tests/logs/8.0.6/x86_64/webkitgtk-2.54.3-r1.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | webkitgtk 2.54.3-r2 | ✅ PASS | 2026-12-08 | [log](../../tests/logs/8.0.6/x86_64/webkitgtk-2.54.3-r2.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | webkitgtk 2.54.3-r3 | ✅ PASS | 2026-12-12 | [log](../../tests/logs/8.0.6/x86_64/webkitgtk-2.54.3-r3.log) |
+| x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | webkitgtk 2.54.5-r0 | ✅ PASS | 2026-12-18 | [log](../../tests/logs/8.0.6/x86_64/webkitgtk-2.54.5-r0.log) |
 
 The targets are stock QNX SDP 8.0 QEMU images; [docs/qemu-test-vms.md](../../docs/qemu-test-vms.md) shows how to build the same ones and run the same commands yourself.
 
 ## Versions
 
-This recipe builds **2.54.3**. Kept from earlier: `2.44.4` ([recipe and patches](versions/2.44.4/)). Every version stays available: packages in `dists/8.0/<arch>/` (`apk add webkitgtk=<version>`), sources in `ported/webkitgtk/<version>/`, results per version in `tests/results/`. Newer upstream releases: `scripts/check-updates webkitgtk`; port one with `scripts/port-update webkitgtk`.
+This recipe builds **2.54.5**. Kept from earlier: `2.44.4` ([recipe and patches](versions/2.44.4/)), `2.54.3` ([recipe and patches](versions/2.54.3/)). Every version stays available: packages in `dists/8.0/<arch>/` (`apk add webkitgtk=<version>`), sources in `ported/webkitgtk/<version>/`, results per version in `tests/results/`. Newer upstream releases: `scripts/check-updates webkitgtk`; port one with `scripts/port-update webkitgtk`.
 
 <details><summary>recipe.sh</summary>
 
 ```bash
-VERSION=2.54.3
+VERSION=2.54.5
 # Since 2.46 the GTK port renders with Skia, built from the copy in
 # Source/ThirdParty/skia (static, CPU raster here); Cairo is still linked, but
 # only for GTK's own API.  GBM is optional: without it the web process draws
 # into shared-memory buffers (or, with compositing off, paints without it).
-TARBALL=https://webkitgtk.org/releases/webkitgtk-2.54.3.tar.xz
-SHA256=2779c1b46f88762e8400650271ba14452dc4e30b37059981552d8b562b7d0862
+TARBALL=https://webkitgtk.org/releases/webkitgtk-2.54.5.tar.xz
+SHA256=006a84c92c71a7f168d4dce7db8b3cbe7bd92fe6cb5c87565cdbfd56aedbd7b1
 # Also linked at run time (found by scripts/gen-dependency-index): gst-plugins-bad lcms2 libavif libjxl libsecret
 DEPS="gtk3 glib cairo fontconfig freetype libgcrypt libtasn1 harfbuzz icu
       libjpeg-turbo libepoxy libxml2 libpng sqlite zlib libwebp libxslt

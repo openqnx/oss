@@ -1,4 +1,4 @@
-# svt-av1 2.3.0
+# svt-av1 4.3.0
 
 > Scalable Video Technology AV1 encoder library and tool
 
@@ -6,9 +6,9 @@
 
 | | |
 |---|---|
-| Upstream | https://gitlab.com/AOMediaCodec/SVT-AV1.git (tag `v2.3.0`) |
+| Upstream | https://gitlab.com/AOMediaCodec/SVT-AV1.git (tag `v4.3.0`) |
 | Build system | CMake |
-| QNX patches | 2 |
+| QNX patches | 1 |
 | Build dependencies | none |
 | Run-time dependencies | none (QNX SDP only) |
 | Targets | QNX SDP 8.0 — `aarch64le`, `x86_64` |
@@ -72,17 +72,16 @@ No other component has to be built first.
 ### 2. Get the upstream source
 
 ```bash
-git clone --depth 1 -b v2.3.0 --recurse-submodules --shallow-submodules \
+git clone --depth 1 -b v4.3.0 --recurse-submodules --shallow-submodules \
     https://gitlab.com/AOMediaCodec/SVT-AV1.git src/svt-av1
 ```
 
 ### 3. Apply the QNX patches
 
-2 patch(es), each a separate file in [`patches/`](patches/), applied in order:
+1 patch(es), each a separate file in [`patches/`](patches/), applied in order:
 
 ```bash
 patch -p1 -d src/svt-av1 < ports/svt-av1/patches/0001-qnx-wl-z-linker-flags.patch
-patch -p1 -d src/svt-av1 < ports/svt-av1/patches/0002-cpuinfo-qnx-x86-isa-detection.patch
 ```
 
 **[`0001-qnx-wl-z-linker-flags.patch`](patches/0001-qnx-wl-z-linker-flags.patch)** — SVT-AV1: pass -z linker options through -Wl.
@@ -92,13 +91,6 @@ patch -p1 -d src/svt-av1 < ports/svt-av1/patches/0002-cpuinfo-qnx-x86-isa-detect
 > NEON dotprod/i8mm paths.
 
 Touches: `CMakeLists.txt` · Upstream status: Pending
-
-**[`0002-cpuinfo-qnx-x86-isa-detection.patch`](patches/0002-cpuinfo-qnx-x86-isa-detection.patch)** — SVT-AV1's bundled cpuinfo: x86 ISA detection on QNX.
-
-> Use the BSD initialiser, which is pure CPUID, for QNX; otherwise src/x86/isa.c
-> is never compiled and libSvtAv1Enc has an unresolved cpuinfo_isa.
-
-Touches: `third_party/cpuinfo/CMakeLists.txt`, `third_party/cpuinfo/src/init.c` · Upstream status: Pending
 
 ### 4. Configure, build and install into the staging tree
 
@@ -119,12 +111,12 @@ Or all of steps 2–4 at once: `./scripts/qnxbuild -a $QNX_ARCH svt-av1`.
 
 ### 5. What it installs
 
-11 files under `/usr/local`: 3 shared-library entries, 7 headers.
+15 files under `/usr/local`: 3 shared-library entries, 7 headers.
 
 ```
 /usr/local/lib/libSvtAv1Enc.so
-/usr/local/lib/libSvtAv1Enc.so.2
-/usr/local/lib/libSvtAv1Enc.so.2.3.0
+/usr/local/lib/libSvtAv1Enc.so.4
+/usr/local/lib/libSvtAv1Enc.so.4.3.0
 ```
 
 The complete list is `stage/<arch>/.manifest/svt-av1` after a build.
@@ -201,21 +193,23 @@ Results recorded in [`tests/results/`](../../tests/results/) (`scripts/record-re
 | aarch64le | QEMU aarch64le, vanilla mkqnximage image | apk:local-dists | svt-av1 2.3.0-r0 | ✅ PASS | 2026-11-01 | [log](../../tests/logs/aarch64le/svt-av1-2.3.0-r0.log) |
 | aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | svt-av1 2.3.0-r0 | ✅ PASS | 2026-11-25 | [log](../../tests/logs/8.0.6/aarch64le/svt-av1-2.3.0-r0.log) |
 | aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | svt-av1 2.3.0-r1 | ✅ PASS | 2026-11-28 | [log](../../tests/logs/8.0.6/aarch64le/svt-av1-2.3.0-r1.log) |
+| aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | svt-av1 4.3.0-r0 | ✅ PASS | 2026-12-18 | [log](../../tests/logs/8.0.6/aarch64le/svt-av1-4.3.0-r0.log) |
 | x86_64 | QEMU x86_64 (mkqnximage image + SDP runtime libraries) | bundle | – | ✅ PASS | 2026-10-30 | – |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image | apk:local-dists | svt-av1 2.3.0-r0 | ✅ PASS | 2026-11-01 | [log](../../tests/logs/x86_64/svt-av1-2.3.0-r0.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | svt-av1 2.3.0-r0 | ✅ PASS | 2026-11-24 | [log](../../tests/logs/8.0.6/x86_64/svt-av1-2.3.0-r0.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | svt-av1 2.3.0-r1 | ✅ PASS | 2026-11-27 | [log](../../tests/logs/8.0.6/x86_64/svt-av1-2.3.0-r1.log) |
+| x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | svt-av1 4.3.0-r0 | ✅ PASS | 2026-12-18 | [log](../../tests/logs/8.0.6/x86_64/svt-av1-4.3.0-r0.log) |
 
 The targets are stock QNX SDP 8.0 QEMU images; [docs/qemu-test-vms.md](../../docs/qemu-test-vms.md) shows how to build the same ones and run the same commands yourself.
 
 ## Versions
 
-This recipe builds **2.3.0**. Every version stays available: packages in `dists/8.0/<arch>/` (`apk add svt-av1=<version>`), sources in `ported/svt-av1/<version>/`, results per version in `tests/results/`. Newer upstream releases: `scripts/check-updates svt-av1`; port one with `scripts/port-update svt-av1`.
+This recipe builds **4.3.0**. Kept from earlier: `2.3.0` ([recipe and patches](versions/2.3.0/)). Every version stays available: packages in `dists/8.0/<arch>/` (`apk add svt-av1=<version>`), sources in `ported/svt-av1/<version>/`, results per version in `tests/results/`. Newer upstream releases: `scripts/check-updates svt-av1`; port one with `scripts/port-update svt-av1`.
 
 <details><summary>recipe.sh</summary>
 
 ```bash
-VERSION=2.3.0; GIT=https://gitlab.com/AOMediaCodec/SVT-AV1.git; REF=v2.3.0
+VERSION=4.3.0; GIT=https://gitlab.com/AOMediaCodec/SVT-AV1.git; REF=v4.3.0
 BUILDSYS=cmake
 CMAKE_ARGS_EXTRA=( -DBUILD_SHARED_LIBS=ON -DBUILD_TESTING=OFF -DBUILD_APPS=OFF
                    -DENABLE_NASM=ON )

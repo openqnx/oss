@@ -1,4 +1,4 @@
-VERSION=1.26.11
+VERSION=1.28.10
 SRCROOT="$SRC_DIR/gstreamer"
 SUBDIR=subprojects/gst-libav
 DEPS="gst-plugins-base ffmpeg"

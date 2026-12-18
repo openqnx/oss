@@ -1,4 +1,4 @@
-# glib 2.90.1
+# glib 2.90.2
 
 > Low-level core C library of GTK and GNOME: data types, main loop, GIO
 
@@ -6,7 +6,7 @@
 
 | | |
 |---|---|
-| Upstream | https://gitlab.gnome.org/GNOME/glib.git (tag `2.90.1`) |
+| Upstream | https://gitlab.gnome.org/GNOME/glib.git (tag `2.90.2`) |
 | Build system | Meson |
 | QNX patches | 6 |
 | Build dependencies | [`libffi`](../libffi/) [`pcre2`](../pcre2/) [`gettext`](../gettext/) [`zlib`](../zlib/) |
@@ -81,7 +81,7 @@ source ./env.sh aarch64le              # or x86_64; once per shell
 ### 2. Get the upstream source
 
 ```bash
-git clone --depth 1 -b 2.90.1 --recurse-submodules --shallow-submodules \
+git clone --depth 1 -b 2.90.2 --recurse-submodules --shallow-submodules \
     https://gitlab.gnome.org/GNOME/glib.git src/glib
 ```
 
@@ -224,19 +224,19 @@ Or all of steps 2–4 at once: `./scripts/qnxbuild -a $QNX_ARCH glib`.
 ```
 /usr/local/lib/libgio-2.0.so
 /usr/local/lib/libgio-2.0.so.0
-/usr/local/lib/libgio-2.0.so.0.9000.1
+/usr/local/lib/libgio-2.0.so.0.9000.2
 /usr/local/lib/libgirepository-2.0.so
 /usr/local/lib/libgirepository-2.0.so.0
-/usr/local/lib/libgirepository-2.0.so.0.9000.1
+/usr/local/lib/libgirepository-2.0.so.0.9000.2
 /usr/local/lib/libglib-2.0.so
 /usr/local/lib/libglib-2.0.so.0
-/usr/local/lib/libglib-2.0.so.0.9000.1
+/usr/local/lib/libglib-2.0.so.0.9000.2
 /usr/local/lib/libgmodule-2.0.so
 /usr/local/lib/libgmodule-2.0.so.0
-/usr/local/lib/libgmodule-2.0.so.0.9000.1
+/usr/local/lib/libgmodule-2.0.so.0.9000.2
 /usr/local/lib/libgobject-2.0.so
 /usr/local/lib/libgobject-2.0.so.0
-/usr/local/lib/libgobject-2.0.so.0.9000.1
+/usr/local/lib/libgobject-2.0.so.0.9000.2
 /usr/local/lib/libgthread-2.0.so
 ...
 ```
@@ -335,6 +335,7 @@ Results recorded in [`tests/results/`](../../tests/results/) (`scripts/record-re
 | aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | glib 2.90.1-r1 | ✅ PASS | 2026-11-25 | [log](../../tests/logs/8.0.6/aarch64le/glib-2.90.1-r1.log) |
 | aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | glib 2.90.1-r2 | ✅ PASS | 2026-11-25 | [log](../../tests/logs/8.0.6/aarch64le/glib-2.90.1-r2.log) |
 | aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | glib 2.90.1-r3 | ✅ PASS | 2026-11-27 | [log](../../tests/logs/8.0.6/aarch64le/glib-2.90.1-r3.log) |
+| aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | glib 2.90.2-r0 | ✅ PASS | 2026-12-18 | [log](../../tests/logs/8.0.6/aarch64le/glib-2.90.2-r0.log) |
 | x86_64 | QEMU x86_64 (mkqnximage image + SDP runtime libraries) | bundle | – | ✅ PASS | 2026-10-30 | – |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image | apk:local-dists | glib 2.82.4-r0 | ✅ PASS | 2026-10-31 | [log](../../tests/logs/x86_64/glib-2.82.4-r0.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image | apk:local-dists | glib 2.82.4-r1 | ✅ PASS | 2026-11-01 | [log](../../tests/logs/x86_64/glib-2.82.4-r1.log) |
@@ -344,17 +345,18 @@ Results recorded in [`tests/results/`](../../tests/results/) (`scripts/record-re
 | x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | glib 2.90.1-r1 | ✅ PASS | 2026-11-24 | [log](../../tests/logs/8.0.6/x86_64/glib-2.90.1-r1.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | glib 2.90.1-r2 | ✅ PASS | 2026-11-25 | [log](../../tests/logs/8.0.6/x86_64/glib-2.90.1-r2.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | glib 2.90.1-r3 | ✅ PASS | 2026-11-27 | [log](../../tests/logs/8.0.6/x86_64/glib-2.90.1-r3.log) |
+| x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | glib 2.90.2-r0 | ✅ PASS | 2026-12-18 | [log](../../tests/logs/8.0.6/x86_64/glib-2.90.2-r0.log) |
 
 The targets are stock QNX SDP 8.0 QEMU images; [docs/qemu-test-vms.md](../../docs/qemu-test-vms.md) shows how to build the same ones and run the same commands yourself.
 
 ## Versions
 
-This recipe builds **2.90.1**. Kept from earlier: `2.82.4` ([recipe and patches](versions/2.82.4/)). Every version stays available: packages in `dists/8.0/<arch>/` (`apk add glib=<version>`), sources in `ported/glib/<version>/`, results per version in `tests/results/`. Newer upstream releases: `scripts/check-updates glib`; port one with `scripts/port-update glib`.
+This recipe builds **2.90.2**. Kept from earlier: `2.82.4` ([recipe and patches](versions/2.82.4/)), `2.90.1` ([recipe and patches](versions/2.90.1/)). Every version stays available: packages in `dists/8.0/<arch>/` (`apk add glib=<version>`), sources in `ported/glib/<version>/`, results per version in `tests/results/`. Newer upstream releases: `scripts/check-updates glib`; port one with `scripts/port-update glib`.
 
 <details><summary>recipe.sh</summary>
 
 ```bash
-VERSION=2.90.1; GIT=https://gitlab.gnome.org/GNOME/glib.git; REF=2.90.1
+VERSION=2.90.2; GIT=https://gitlab.gnome.org/GNOME/glib.git; REF=2.90.2
 DEPS="libffi pcre2 gettext zlib"
 # apk: compile the GSettings schemas whenever a package changes this directory
 # (ports/glib/apk.trigger; manual installs: docs/packages.md)

@@ -1,4 +1,4 @@
-# gst-libav 1.26.11
+# gst-libav 1.28.10
 
 > GStreamer plugin for FFmpeg (libav) codecs and formats
 
@@ -189,22 +189,24 @@ Results recorded in [`tests/results/`](../../tests/results/) (`scripts/record-re
 | aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | gst-libav 1.24.10-r0 | ✅ PASS | 2026-11-24 | [log](../../tests/logs/8.0.6/aarch64le/gst-libav-1.24.10-r0.log) |
 | aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | gst-libav 1.24.10-r1 | ✅ PASS | 2026-11-27 | [log](../../tests/logs/8.0.6/aarch64le/gst-libav-1.24.10-r1.log) |
 | aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | gst-libav 1.26.11-r0 | ✅ PASS | 2026-12-08 | [log](../../tests/logs/8.0.6/aarch64le/gst-libav-1.26.11-r0.log) |
+| aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | gst-libav 1.28.10-r0 | ✅ PASS | 2026-12-18 | [log](../../tests/logs/8.0.6/aarch64le/gst-libav-1.28.10-r0.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image | apk:local-dists | gst-libav 1.24.10-r0 | ✅ PASS | 2026-10-31 | [log](../../tests/logs/x86_64/gst-libav-1.24.10-r0.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image | apk:local-dists | gst-libav 1.24.10-r0 | ✅ PASS | 2026-11-01 | [log](../../tests/logs/x86_64/gst-libav-1.24.10-r0.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | gst-libav 1.24.10-r0 | ✅ PASS | 2026-11-24 | [log](../../tests/logs/8.0.6/x86_64/gst-libav-1.24.10-r0.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | gst-libav 1.24.10-r1 | ✅ PASS | 2026-11-27 | [log](../../tests/logs/8.0.6/x86_64/gst-libav-1.24.10-r1.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | gst-libav 1.26.11-r0 | ✅ PASS | 2026-12-08 | [log](../../tests/logs/8.0.6/x86_64/gst-libav-1.26.11-r0.log) |
+| x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | gst-libav 1.28.10-r0 | ✅ PASS | 2026-12-18 | [log](../../tests/logs/8.0.6/x86_64/gst-libav-1.28.10-r0.log) |
 
 The targets are stock QNX SDP 8.0 QEMU images; [docs/qemu-test-vms.md](../../docs/qemu-test-vms.md) shows how to build the same ones and run the same commands yourself.
 
 ## Versions
 
-This recipe builds **1.26.11**. Kept from earlier: `1.24.10` ([recipe and patches](versions/1.24.10/)). Every version stays available: packages in `dists/8.0/<arch>/` (`apk add gst-libav=<version>`), sources in `ported/gst-libav/<version>/`, results per version in `tests/results/`. Newer upstream releases: `scripts/check-updates gst-libav`; port one with `scripts/port-update gst-libav`.
+This recipe builds **1.28.10**. Kept from earlier: `1.24.10` ([recipe and patches](versions/1.24.10/)), `1.26.11` ([recipe and patches](versions/1.26.11/)). Every version stays available: packages in `dists/8.0/<arch>/` (`apk add gst-libav=<version>`), sources in `ported/gst-libav/<version>/`, results per version in `tests/results/`. Newer upstream releases: `scripts/check-updates gst-libav`; port one with `scripts/port-update gst-libav`.
 
 <details><summary>recipe.sh</summary>
 
 ```bash
-VERSION=1.26.11
+VERSION=1.28.10
 SRCROOT="$SRC_DIR/gstreamer"
 SUBDIR=subprojects/gst-libav
 DEPS="gst-plugins-base ffmpeg"

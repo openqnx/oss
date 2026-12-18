@@ -16,8 +16,8 @@
 # glibconfig.h gives the GLIB_SYSDEF_* constants (AF_INET6, MSG_*): those are
 # taken from the target's staged glibconfig.h before the .typelibs are
 # compiled (fix-constants.py).
-VERSION=2.90.1
-GIT=https://gitlab.gnome.org/GNOME/glib.git; REF=2.90.1
+VERSION=2.90.2
+GIT=https://gitlab.gnome.org/GNOME/glib.git; REF=2.90.2
 GI_GIT=https://gitlab.gnome.org/GNOME/gobject-introspection.git; GI_REF=1.86.0
 DEPS="glib"
 RUNTIME_DEPS=""

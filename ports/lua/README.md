@@ -1,4 +1,4 @@
-# lua 5.4.7
+# lua 5.4.9
 
 > Lua 5.4 scripting language interpreter and library
 
@@ -6,8 +6,8 @@
 
 | | |
 |---|---|
-| Upstream | https://www.lua.org/ftp/lua-5.4.7.tar.gz |
-| SHA-256 | `9fbf5e28ef86c69858f6d3d34eccc32e911c1a28b4120ff3e84aaa70cfbf1e30` |
+| Upstream | https://www.lua.org/ftp/lua-5.4.9.tar.gz |
+| SHA-256 | `2335b6c582a52654f94612bf10d2f4672805d05329aa6568b1d8cd9e5c6fb8e6` |
 | Build system | custom (see recipe) |
 | QNX patches | 0 |
 | Build dependencies | none |
@@ -73,10 +73,10 @@ No other component has to be built first.
 ### 2. Get the upstream source
 
 ```bash
-URL=https://www.lua.org/ftp/lua-5.4.7.tar.gz
+URL=https://www.lua.org/ftp/lua-5.4.9.tar.gz
 mkdir -p dist src/lua
 curl -fL -o dist/$(basename $URL) $URL
-echo "9fbf5e28ef86c69858f6d3d34eccc32e911c1a28b4120ff3e84aaa70cfbf1e30  dist/$(basename $URL)" | sha256sum -c -
+echo "2335b6c582a52654f94612bf10d2f4672805d05329aa6568b1d8cd9e5c6fb8e6  dist/$(basename $URL)" | sha256sum -c -
 tar xf dist/$(basename $URL) -C src/lua --strip-components=1
 ```
 
@@ -223,24 +223,26 @@ Results recorded in [`tests/results/`](../../tests/results/) (`scripts/record-re
 | aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | lua 5.5.1-r0 | ❌ FAIL | 2026-11-22 | [log](../../tests/logs/8.0.6/aarch64le/lua-5.5.1-r0.log) |
 | aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | lua 5.4.7-r0 | ✅ PASS | 2026-11-24 | [log](../../tests/logs/8.0.6/aarch64le/lua-5.4.7-r0.log) |
 | aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | lua 5.4.7-r1 | ✅ PASS | 2026-11-27 | [log](../../tests/logs/8.0.6/aarch64le/lua-5.4.7-r1.log) |
+| aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | lua 5.4.9-r0 | ✅ PASS | 2026-12-18 | [log](../../tests/logs/8.0.6/aarch64le/lua-5.4.9-r0.log) |
 | x86_64 | QEMU x86_64 (mkqnximage image + SDP runtime libraries) | bundle | – | ✅ PASS | 2026-10-30 | – |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image | apk:local-dists | lua 5.4.7-r0 | ✅ PASS | 2026-11-01 | [log](../../tests/logs/x86_64/lua-5.4.7-r0.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | lua 5.5.1-r0 | ❌ FAIL | 2026-11-22 | [log](../../tests/logs/8.0.6/x86_64/lua-5.5.1-r0.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | lua 5.4.7-r0 | ✅ PASS | 2026-11-24 | [log](../../tests/logs/8.0.6/x86_64/lua-5.4.7-r0.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | lua 5.4.7-r1 | ✅ PASS | 2026-11-27 | [log](../../tests/logs/8.0.6/x86_64/lua-5.4.7-r1.log) |
+| x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | lua 5.4.9-r0 | ✅ PASS | 2026-12-18 | [log](../../tests/logs/8.0.6/x86_64/lua-5.4.9-r0.log) |
 
 The targets are stock QNX SDP 8.0 QEMU images; [docs/qemu-test-vms.md](../../docs/qemu-test-vms.md) shows how to build the same ones and run the same commands yourself.
 
 ## Versions
 
-This recipe builds **5.4.7**. Every version stays available: packages in `dists/8.0/<arch>/` (`apk add lua=<version>`), sources in `ported/lua/<version>/`, results per version in `tests/results/`. Newer upstream releases: `scripts/check-updates lua`; port one with `scripts/port-update lua`.
+This recipe builds **5.4.9**. Kept from earlier: `5.4.7` ([recipe and patches](versions/5.4.7/)). Every version stays available: packages in `dists/8.0/<arch>/` (`apk add lua=<version>`), sources in `ported/lua/<version>/`, results per version in `tests/results/`. Newer upstream releases: `scripts/check-updates lua`; port one with `scripts/port-update lua`.
 
 <details><summary>recipe.sh</summary>
 
 ```bash
-VERSION=5.4.7
-TARBALL=https://www.lua.org/ftp/lua-5.4.7.tar.gz
-SHA256=9fbf5e28ef86c69858f6d3d34eccc32e911c1a28b4120ff3e84aaa70cfbf1e30
+VERSION=5.4.9
+TARBALL=https://www.lua.org/ftp/lua-5.4.9.tar.gz
+SHA256=2335b6c582a52654f94612bf10d2f4672805d05329aa6568b1d8cd9e5c6fb8e6
 BUILDSYS=custom
 # Lua ships a plain Makefile with hardcoded platform recipes and no QNX target;
 # build the library directly.

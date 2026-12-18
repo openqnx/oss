@@ -184,6 +184,11 @@ PASS nano
 2. **Staging audits** (`scripts/check-all`) over what it installs: every undefined symbol resolvable, no library taken from the SDP where this tree builds one, development links present, no duplicate files, no host binaries or build paths, no private copies of libc, every DT_NEEDED a plain soname.
 3. **On the target**: [`test_nano`](../../tests/src/) -- a program linked against nano the way an application would be -- run on QNX 8.0, each check printing `ok`/`FAIL`:
 
+   - --version: …
+   - nano shows the file in its window
+   - Ctrl-O, Ctrl-X: nano saved and exited
+   - file on disk holds both edits
+   - Ctrl-W search scrolled to line 121
 
 Results recorded in [`tests/results/`](../../tests/results/) (`scripts/record-results`, `scripts/verify-on-target`):
 

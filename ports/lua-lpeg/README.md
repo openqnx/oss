@@ -179,6 +179,20 @@ PASS lua-lpeg
 3. **On the target**: [`test_lua_lpeg`](../../tests/src/) -- a program linked against lua-lpeg the way an application would be -- run on QNX 8.0, each check printing `ok`/`FAIL`:
 
    - luajit interpreter found
+   - require 'lpeg' (lpeg.so)
+   - hello world
+   - 3 + 4 * (2 - 1)
+   - 2*(3+4)*5 - -6/3
+   - 2 + * 3
+   - CSV record: 4 fields incl. quoted comma and escaped quote
+   - quick brown fox
+   - require 're' (re.lua)
+   - (… / .)*
+   - [0-9]+
+   - 'o'
+   - re named group captures (2026-10-31)
+   - re grammar parses a list of 3 names
+   - re grammar rejects an empty item
 
 Results recorded in [`tests/results/`](../../tests/results/) (`scripts/record-results`, `scripts/verify-on-target`):
 

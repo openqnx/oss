@@ -174,6 +174,15 @@ PASS python3-pip
 2. **Staging audits** (`scripts/check-all`) over what it installs: every undefined symbol resolvable, no library taken from the SDP where this tree builds one, development links present, no duplicate files, no host binaries or build paths, no private copies of libc, every DT_NEEDED a plain soname.
 3. **On the target**: [`test_python3_pip`](../../tests/src/) -- a program linked against python3-pip the way an application would be -- run on QNX 8.0, each check printing `ok`/`FAIL`:
 
+   - pip --version: pip 26.3.1, python 3.14
+   - pip list (JSON) includes pip 26.3.1 (… distributions)
+   - pip show pip
+   - pip hash: sha256
+   - pip install --no-index --target site qnxdemo-0.1 wheel
+   - the installed package imports: 42 hello qnx
+   - RECORD and INSTALLER written
+   - version
+   - --no-index install of an unknown package fails cleanly
 
 Results recorded in [`tests/results/`](../../tests/results/) (`scripts/record-results`, `scripts/verify-on-target`):
 

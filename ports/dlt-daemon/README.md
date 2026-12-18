@@ -143,15 +143,6 @@ cmake -S src/dlt-daemon -B build/$QNX_ARCH/dlt-daemon -G Ninja \
       -DWITH_DLT_UNIT_TESTS=OFF \
       -DWITH_DLT_INSTALLED_TESTS=OFF \
       -DWITH_DLT_EXAMPLES=OFF \
-      # \
-      upstream \
-      adds \
-      dlt-test-cpp-extension \
-      twice \
-      when \
-      CXX11_EXT \
-      is \
-      on \
       -DWITH_DLT_TESTS=OFF
 cmake --build build/$QNX_ARCH/dlt-daemon -j$(nproc)
 DESTDIR=$STAGE cmake --install build/$QNX_ARCH/dlt-daemon

@@ -212,6 +212,16 @@ PASS graphviz
 2. **Staging audits** (`scripts/check-all`) over what it installs: every undefined symbol resolvable, no library taken from the SDP where this tree builds one, development links present, no duplicate files, no host binaries or build paths, no private copies of libc, every DT_NEEDED a plain soname.
 3. **On the target**: [`test_graphviz`](../../tests/src/) -- a program linked against graphviz the way an application would be -- run on QNX 8.0, each check printing `ok`/`FAIL`:
 
+   - dot -Tsvg: 6 nodes, 6 edges, 1 cluster
+   - SVG with the edge label 'skip'
+   - dot -Tpng: a PNG file (… bytes)
+   - PNG size matches the layout (cairo renderer)
+   - -Tplain: 6 node and 6 edge lines
+   - rankdir=LR: a is left of c
+   - …: 6 nodes
+   - dot -Tgif (the gd renderer)
+   - gc: 6 nodes, 6 edges
+   - acyclic: the cycle is found
 
 Results recorded in [`tests/results/`](../../tests/results/) (`scripts/record-results`, `scripts/verify-on-target`):
 

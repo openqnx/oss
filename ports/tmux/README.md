@@ -208,6 +208,15 @@ PASS tmux
 2. **Staging audits** (`scripts/check-all`) over what it installs: every undefined symbol resolvable, no library taken from the SDP where this tree builds one, development links present, no duplicate files, no host binaries or build paths, no private copies of libc, every DT_NEEDED a plain soname.
 3. **On the target**: [`test_tmux`](../../tests/src/) -- a program linked against tmux the way an application would be -- run on QNX 8.0, each check printing `ok`/`FAIL`:
 
+   - new-session -d (100x30, /bin/sh)
+   - display-message format: …
+   - send-keys ran a command; capture-pane shows sum=42
+   - list-windows: 2
+   - split-window: 2 panes in window 0
+   - second window's command output captured
+   - set-buffer / show-buffer
+   - rename-session / has-session
+   - kill-server
 
 Results recorded in [`tests/results/`](../../tests/results/) (`scripts/record-results`, `scripts/verify-on-target`):
 

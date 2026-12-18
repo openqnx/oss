@@ -195,6 +195,26 @@ PASS python3-h5py
 2. **Staging audits** (`scripts/check-all`) over what it installs: every undefined symbol resolvable, no library taken from the SDP where this tree builds one, development links present, no duplicate files, no host binaries or build paths, no private copies of libc, every DT_NEEDED a plain soname.
 3. **On the target**: [`test_python3_h5py`](../../tests/src/) -- a program linked against python3-h5py the way an application would be -- run on QNX 8.0, each check printing `ok`/`FAIL`:
 
+   - deflate, lzf (32000, h5py's own) and shuffle filters are available
+   - the file starts with the HDF5 signature
+   - sensors
+   - int64 dataset: shape, sum 499500, indexing
+   - float64 2-D slicing with a step
+   - attributes (a UTF-8 string)
+   - fill value and a partial write
+   - a file opened 'r' refuses writes
+   - fixed-length byte strings
+   - a compound type with an array field
+   - float16 (the largest half value 65504)
+   - complex and boolean
+   - gzip + shuffle + fletcher32 dataset properties
+   - compressed datasets read back exactly
+   - compression made them smaller (gzip …, lzf …, raw … bytes)
+   - a resizable dataset grown 5 times
+   - a hard link is the same object
+   - a soft link
+   - an external link into another file
+   - a dangling soft link resolves to nothing
 
 Results recorded in [`tests/results/`](../../tests/results/) (`scripts/record-results`, `scripts/verify-on-target`):
 

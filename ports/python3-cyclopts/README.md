@@ -179,6 +179,17 @@ PASS python3-cyclopts
 2. **Staging audits** (`scripts/check-all`) over what it installs: every undefined symbol resolvable, no library taken from the SDP where this tree builds one, development links present, no duplicate files, no host binaries or build paths, no private copies of libc, every DT_NEEDED a plain soname.
 3. **On the target**: [`test_python3_cyclopts`](../../tests/src/) -- a program linked against python3-cyclopts the way an application would be -- run on QNX 8.0, each check printing `ok`/`FAIL`:
 
+   - add 2 3.5 --scale 3 --verbose: int, float, keyword-only, flag
+   - a default and --no-verbose
+   - enum by name (case-insensitive), a list, a Literal, a Path
+   - a sub-app command
+   - a value from an environment variable
+   - a validator refuses 11
+   - a non-integer for an int: an error naming the type
+   - an unknown enum member
+   - --version
+   - --help lists the commands with their docstrings
+   - add --help shows the parameters' documentation
 
 Results recorded in [`tests/results/`](../../tests/results/) (`scripts/record-results`, `scripts/verify-on-target`):
 

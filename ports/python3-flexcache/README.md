@@ -175,6 +175,32 @@ PASS python3-flexcache
 2. **Staging audits** (`scripts/check-all`) over what it installs: every undefined symbol resolvable, no library taken from the SDP where this tree builds one, development links present, no duplicate files, no host binaries or build paths, no private copies of libc, every DT_NEEDED a plain soname.
 3. **On the target**: [`test_python3_canapps`](../../tests/src/) -- a program linked against python3-flexcache the way an application would be -- run on QNX 8.0, each check printing `ok`/`FAIL`:
 
+   - pint: 100 km/h is 62.137 mph
+   - pint: 3 m + 4 cm is 3040.0 millimeter
+   - pint: metre to second raises DimensionalityError
+   - pint: 25 degC is 298.15 K
+   - pint-convert 100 kph mph prints 62.137...: …
+   - obd: no free pseudo terminal
+   - obd: connection on … reaches …
+   - obd: protocol 6, ISO 15765-4 (CAN 11/500)
+   - SPEED
+   - obd: RPM 2E E0 is 3000 rpm
+   - obd: SPEED 0x64 is 100 km/h, 62.137 mph
+   - obd: COOLANT_TEMP 0x7B is 83 degC
+   - obd: adapter voltage 12.5 V
+   - obd: an unsupported PID gives a null response
+   - ATE0
+   - scapy: CAN 123#010203 builds and dissects
+   - scapy: extended frame 18FECA80 (flag bit 31)
+   - scapy: CAN FD frame with 12 bytes and BRS
+   - scapy: rdcandump reads two frames with their time stamps
+   - scapy: the frames cross a pcap file (LINKTYPE_CAN_SOCKETCAN)
+   - scapy: UDS ReadDataByIdentifier builds 22 F1 90; 62 F1 90 dissects as its positive response
+   - scapy: a 15-byte ISO-TP message fragments into FF 10 0F and two CFs
+   - scapy: CANSocket (python-can, qnx-socketcan) sends and receives 123#010203
+   - scapy: ISOTPSoftSocket pair: UDS request 22 F1 90, segmented 20-byte response
+   - scapy: interfaces …, 127.0.0.1 is routed to lo0
+   - ... and 2 more
 
 Results recorded in [`tests/results/`](../../tests/results/) (`scripts/record-results`, `scripts/verify-on-target`):
 

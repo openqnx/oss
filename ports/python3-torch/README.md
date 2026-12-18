@@ -338,6 +338,32 @@ PASS python3-torch
 2. **Staging audits** (`scripts/check-all`) over what it installs: every undefined symbol resolvable, no library taken from the SDP where this tree builds one, development links present, no duplicate files, no host binaries or build paths, no private copies of libc, every DT_NEEDED a plain soname.
 3. **On the target**: [`test_python3_torch`](../../tests/src/) -- a program linked against python3-torch the way an application would be -- run on QNX 8.0, each check printing `ok`/`FAIL`:
 
+   - torch.__version__ is 2.15.0 (…)
+   - the installed distribution \"torch\" is 2.15.0
+   - torch.__config__.show() describes the build
+   - CPU only: torch.cuda.is_available() is False
+   - built with the numpy bridge
+   - arange(12).reshape(3,4): int64, sum 66
+   - transpose
+   - integer matrix product a @ a.T
+   - broadcasting a row over a matrix
+   - boolean mask and slices
+   - float32 mean 2.5, product 24
+   - exp/log, sqrt, sin^2 + cos^2
+   - std 1.29099 and Frobenius norm sqrt(30)
+   - sort with indices
+   - argmax along a dimension
+   - cat and stack
+   - dtype conversions
+   - round half to even
+   - einsum matrix product
+   - complex tensors
+   - inf and nan
+   - in-place updates
+   - linspace, eye
+   - where and clamp
+   - Storage.byteswap of 16, 32 and 64-bit elements
+   - ... and 57 more
 
 Results recorded in [`tests/results/`](../../tests/results/) (`scripts/record-results`, `scripts/verify-on-target`):
 

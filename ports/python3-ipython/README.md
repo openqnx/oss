@@ -187,6 +187,26 @@ PASS python3-ipython
 2. **Staging audits** (`scripts/check-all`) over what it installs: every undefined symbol resolvable, no library taken from the SDP where this tree builds one, development links present, no duplicate files, no host binaries or build paths, no private copies of libc, every DT_NEEDED a plain soname.
 3. **On the target**: [`test_python3_ipython`](../../tests/src/) -- a program linked against python3-ipython the way an application would be -- run on QNX 8.0, each check printing `ok`/`FAIL`:
 
+   - a cell result is 42 and lands in Out
+   - _ is the previous result
+   - a syntax error is reported before running
+   - top-level await (autoawait)
+   - %…imeit prints a timing: …
+   - %…apture keeps a cell's output
+   - beta
+   - !-style shell commands through getoutput()
+   - standard magics registered
+   - %…ritefile
+   - instance
+   - dictionary key completion: …
+   - len? shows the docstring
+   - the traceback (no colour) marks line 3 of inner(n) and names the error
+   - no escape sequences with colors off
+   - display(HTML(...)) publishes text/html and text/plain
+   - the plain-text formatter (pretty printer)
+   - ipython -c prints 45 and the platform: …
+   - nothing on stderr (no psutil warning): …
+   - QNX patch: the terminal walk yields nothing
 
 Results recorded in [`tests/results/`](../../tests/results/) (`scripts/record-results`, `scripts/verify-on-target`):
 

@@ -175,6 +175,25 @@ PASS python3-semantic-version
 2. **Staging audits** (`scripts/check-all`) over what it installs: every undefined symbol resolvable, no library taken from the SDP where this tree builds one, development links present, no duplicate files, no host binaries or build paths, no private copies of libc, every DT_NEEDED a plain soname.
 3. **On the target**: [`test_python3_semantic_version`](../../tests/src/) -- a program linked against python3-semantic-version the way an application would be -- run on QNX 8.0, each check printing `ok`/`FAIL`:
 
+   - str() gives the text back
+   - … is refused
+   - versions hash by value
+   - the specification's precedence chain alpha < alpha.1 < ... < rc.1 < 1.0.0
+   - numeric fields compare as numbers (1.10.0 > 1.9.0)
+   - 0.9.0
+   - build metadata takes part in equality
+   - precedence_key orders across patch levels
+   - coerce('1'), '1.2.3.4' -> 1.2.3+4
+   - next_patch: a prerelease goes to its release
+   - next_minor, next_major
+   - 1.0.1
+   - SimpleSpec >=1.2.0,<2.0.0
+   - match(); 2.0.0-alpha is below 2.0.0 but excluded as a prerelease of the bound
+   - ~=1.4.2 (compatible release)
+   - ==1.2 matches 1.2.5
+   - NpmSpec ^1.2.3 || ~3.1.0
+   - NpmSpec ^0.2.3: the caret stops at the first non-zero part
+   - 1.3.0-beta
 
 Results recorded in [`tests/results/`](../../tests/results/) (`scripts/record-results`, `scripts/verify-on-target`):
 

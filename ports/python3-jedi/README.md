@@ -175,6 +175,20 @@ PASS python3-jedi
 2. **Staging audits** (`scripts/check-all`) over what it installs: every undefined symbol resolvable, no library taken from the SDP where this tree builds one, development links present, no duplicate files, no host binaries or build paths, no private copies of libc, every DT_NEEDED a plain soname.
 3. **On the target**: [`test_python3_jedi`](../../tests/src/) -- a program linked against python3-jedi the way an application would be -- run on QNX 8.0, each check printing `ok`/`FAIL`:
 
+   - the completion knows it is a function in module sample
+   - dumps
+   - os.path.joi -> join
+   - infer on p.norm: the method
+   - r = p.norm() is a float (the return annotation)
+   - list item is int, dict value is str
+   - goto p.norm jumps to line 6
+   - references of make(): definition and three uses (lines 9, 12, 13, 14)
+   - signature of make( with the current parameter n
+   - help() returns the class docstring
+   - make
+   - rename p -> pt rewrites the definition and the use
+   - get_syntax_errors finds the error on line 1
+   - Interpreter completes on a live object: data['a'].app -> append
 
 Results recorded in [`tests/results/`](../../tests/results/) (`scripts/record-results`, `scripts/verify-on-target`):
 

@@ -179,6 +179,22 @@ PASS python3-python-dotenv
 2. **Staging audits** (`scripts/check-all`) over what it installs: every undefined symbol resolvable, no library taken from the SDP where this tree builds one, development links present, no duplicate files, no host binaries or build paths, no private copies of libc, every DT_NEEDED a plain soname.
 3. **On the target**: [`test_python3_python_dotenv`](../../tests/src/) -- a program linked against python3-python-dotenv the way an application would be -- run on QNX 8.0, each check printing `ok`/`FAIL`:
 
+   - plain and export-prefixed keys
+   - single quotes: no escapes, but … is still expanded (interpolation works on every value)
+   - double quotes: escapes and interpolation
+   - … from the file, the environment and a default
+   - an empty value is \"\", a key without = is None
+   - multi-line quoted value, trailing comment, spaces around
+   - interpolate=False keeps the text
+   - load_dotenv sets new variables and keeps existing ones
+   - override=True replaces them
+   - find_dotenv walks up from deep/er to .env
+   - NEW
+   - the file after editing: …
+   - unset_key removes the line
+   - dotenv get: …
+   - dotenv run passes the variables to a program
+   - MISSING
 
 Results recorded in [`tests/results/`](../../tests/results/) (`scripts/record-results`, `scripts/verify-on-target`):
 

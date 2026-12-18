@@ -182,6 +182,30 @@ PASS python3-regex
 2. **Staging audits** (`scripts/check-all`) over what it installs: every undefined symbol resolvable, no library taken from the SDP where this tree builds one, development links present, no duplicate files, no host binaries or build paths, no private copies of libc, every DT_NEEDED a plain soname.
 3. **On the target**: [`test_python3_regex`](../../tests/src/) -- a program linked against python3-regex the way an application would be -- run on QNX 8.0, each check printing `ok`/`FAIL`:
 
+   - regex._regex is the compiled extension
+   - a compiled pattern survives pickling
+   - a bad pattern raises regex.error
+   - fuzzy …: 'helo' matches 'hello' with one error
+   - heo
+   - fuzzy …: 'hallo' is one substitution
+   - helo
+   - hello
+   - aBcDÉé
+   - abc 한글 def 테스트 123
+   - 漢字 and αβγ and x
+   - a12 b٣٤ c
+   - éa\U0001F1F0\U0001F1F7
+   - stra\N…e
+   - abcd
+   - ababababa
+   - two
+   - xaaab
+   - hello world
+   - abc déf
+   - cat dog bird catfish
+   - a1 b22 c333
+   - 2026-x
+   - (a(b)(c(d)))e
 
 Results recorded in [`tests/results/`](../../tests/results/) (`scripts/record-results`, `scripts/verify-on-target`):
 

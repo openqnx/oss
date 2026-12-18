@@ -175,6 +175,32 @@ PASS python3-werkzeug
 2. **Staging audits** (`scripts/check-all`) over what it installs: every undefined symbol resolvable, no library taken from the SDP where this tree builds one, development links present, no duplicate files, no host binaries or build paths, no private copies of libc, every DT_NEEDED a plain soname.
 3. **On the target**: [`test_python3_werkzeug`](../../tests/src/) -- a program linked against python3-werkzeug the way an application would be -- run on QNX 8.0, each check printing `ok`/`FAIL`:
 
+   - GET /: status, body, content type and length
+   - type
+   - 404 when the converter or no rule matches
+   - 405 with an Allow header for a wrong method
+   - a path converter takes slashes
+   - POST of JSON
+   - ctype
+   - redirect(): 302 with Location
+   - the client follows the redirect
+   - an exception in the application reaches the test client
+   - server: POST of JSON
+   - server: an exception in the application is a 500
+   - server: eight requests at once (threaded)
+   - slug
+   - match: float and any converters
+   - match: uuid converter
+   - build: external URL
+   - match … raises …
+   - http_date and parse_date
+   - image/png
+   - parse_accept_header (plain Accept): */* is no wildcard there
+   - dump_cookie: …
+   - quote_etag, HTTP_STATUS_CODES
+   - parse_range_header
+   - EnvironBuilder -> Request
+   - ... and 7 more
 
 Results recorded in [`tests/results/`](../../tests/results/) (`scripts/record-results`, `scripts/verify-on-target`):
 

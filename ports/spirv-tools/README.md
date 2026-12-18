@@ -191,6 +191,16 @@ PASS spirv-tools
 2. **Staging audits** (`scripts/check-all`) over what it installs: every undefined symbol resolvable, no library taken from the SDP where this tree builds one, development links present, no duplicate files, no host binaries or build paths, no private copies of libc, every DT_NEEDED a plain soname.
 3. **On the target**: [`test_spirv_tools`](../../tests/src/) -- a program linked against spirv-tools the way an application would be -- run on QNX 8.0, each check printing `ok`/`FAIL`:
 
+   - spirv-as assembles the shader
+   - the binary starts with the SPIR-V magic 0x07230203
+   - spirv-val: valid for Vulkan 1.0
+   - spirv-dis: entry point and the 0.5 constant back
+   - spirv-dis names …ain from its OpName
+   - spirv-val rejects a type-mismatched OpStore
+   - spirv-opt -O: still valid (… -> … bytes)
+   - spirv-opt --strip-debug removes OpName
+   - spirv-cfg: a dot graph of the CFG
+   - spirv-link of one module validates
 
 Results recorded in [`tests/results/`](../../tests/results/) (`scripts/record-results`, `scripts/verify-on-target`):
 

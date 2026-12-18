@@ -201,6 +201,20 @@ PASS tar
 2. **Staging audits** (`scripts/check-all`) over what it installs: every undefined symbol resolvable, no library taken from the SDP where this tree builds one, development links present, no duplicate files, no host binaries or build paths, no private copies of libc, every DT_NEEDED a plain soname.
 3. **On the target**: [`test_tar`](../../tests/src/) -- a program linked against tar the way an application would be -- run on QNX 8.0, each check printing `ok`/`FAIL`:
 
+   - -cf created t.tar (… bytes)
+   - -tf lists … members
+   - -xf: extracted tree identical (diff -r)
+   - symlink restored
+   - empty directory restored
+   - -czf: gzip magic
+   - --exclude='*.log' left skip.log out
+   - -xzf: numbers.txt identical
+   - --transform renames members
+   - -rf appended extra.txt
+   - -df: archive matches file system
+   - -df detects the changed file
+   - --format=posix: ustar magic
+   - -xO of a >100-char path
 
 Results recorded in [`tests/results/`](../../tests/results/) (`scripts/record-results`, `scripts/verify-on-target`):
 

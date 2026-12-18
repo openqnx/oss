@@ -113,17 +113,7 @@ $OLDPWD/src/libb2/configure --host=$QNX_TRIPLE --prefix=/usr/local \
     --disable-static \
     --disable-native \
     --disable-openmp \
-    $([ \
-    $QNX_ARCH \
-    = \
-    x86_64 \
-    ] \
-    && \
-    echo \
-    --enable-fat \
-    || \
-    echo \
-    --disable-fat)
+    $([ "$QNX_ARCH" = x86_64 ] && echo --enable-fat || echo --disable-fat)
 make -j$(nproc)
 make DESTDIR=$STAGE install
 cd -

@@ -101,12 +101,8 @@ cmake -S src/cannelloni -B build/$QNX_ARCH/cannelloni -G Ninja \
       -DCMAKE_POLICY_VERSION_MINIMUM=3.5 -DBUILD_TESTING=OFF \
       -DBUILD_TESTING=OFF \
       -DSCTP_SUPPORT=OFF \
-      -DCMAKE_CXX_FLAGS=-I$STAGE$PREFIX/include/qnx-socketcan"
-  "-DCMAKE_CXX_STANDARD_LIBRARIES=-L$STAGE$PREFIX/lib \
-      -lqsocketcan \
-      -lsocket \
-      -ltimerfd \
-      -lsignalfd
+      "-DCMAKE_CXX_FLAGS=-I$STAGE$PREFIX/include/qnx-socketcan" \
+      "-DCMAKE_CXX_STANDARD_LIBRARIES=-L$STAGE$PREFIX/lib -lqsocketcan -lsocket -ltimerfd -lsignalfd"
 cmake --build build/$QNX_ARCH/cannelloni -j$(nproc)
 DESTDIR=$STAGE cmake --install build/$QNX_ARCH/cannelloni
 ```
@@ -184,8 +180,7 @@ PASS cannelloni
 
 1. **Built** from the original source with the patches above for `aarch64le`, `x86_64`, by `scripts/qnxbuild` from a clean build directory.
 2. **Staging audits** (`scripts/check-all`) over what it installs: every undefined symbol resolvable, no library taken from the SDP where this tree builds one, development links present, no duplicate files, no host binaries or build paths, no private copies of libc, every DT_NEEDED a plain soname.
-3. **On the target**: [`test_cannelloni`](../../tests/src/) -- a program linked against cannelloni the way an application would be -- run on QNX 8.0, each check printing `ok`/`FAIL`:
-
+3. **On the target**: [`test_cannelloni`](../../tests/src/) -- a program linked against cannelloni the way an application would be -- run on QNX 8.0, each check printing `ok`/`FAIL`.
 
 Results recorded in [`tests/results/`](../../tests/results/) (`scripts/record-results`, `scripts/verify-on-target`):
 

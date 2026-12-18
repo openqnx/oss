@@ -175,6 +175,21 @@ PASS python3-docstring-parser
 2. **Staging audits** (`scripts/check-all`) over what it installs: every undefined symbol resolvable, no library taken from the SDP where this tree builds one, development links present, no duplicate files, no host binaries or build paths, no private copies of libc, every DT_NEEDED a plain soname.
 3. **On the target**: [`test_python3_docstring_parser`](../../tests/src/) -- a program linked against python3-docstring-parser the way an application would be -- run on QNX 8.0, each check printing `ok`/`FAIL`:
 
+   - AUTO detects the Google style
+   - short and long description
+   - the default value (\"Defaults to 2\") and a description
+   - Returns: type and description
+   - Raises
+   - AUTO detects the NumPy style
+   - list of float
+   - \"by default 1.0\" is the default
+   - Returns and Raises sections
+   - AUTO detects reST
+   - str
+   - :returns:/:rtype:/:raises
+   - Epydoc @param/@type/@return/@rtype
+   - a forced style that does not match yields no parameters
+   - compose() to the Google style: \"path (str): where it is\"
 
 Results recorded in [`tests/results/`](../../tests/results/) (`scripts/record-results`, `scripts/verify-on-target`):
 

@@ -203,6 +203,20 @@ PASS xdg-user-dirs
 2. **Staging audits** (`scripts/check-all`) over what it installs: every undefined symbol resolvable, no library taken from the SDP where this tree builds one, development links present, no duplicate files, no host binaries or build paths, no private copies of libc, every DT_NEEDED a plain soname.
 3. **On the target**: [`test_xdg_user_dirs`](../../tests/src/) -- a program linked against xdg-user-dirs the way an application would be -- run on QNX 8.0, each check printing `ok`/`FAIL`:
 
+   - xdg-user-dirs-update --help: …
+   - user-dirs.defaults, user-dirs.conf and the autostart entry are installed
+   - first run created the 9 folders
+   - user-dirs.dirs has \…-relative entries
+   - user-dirs.locale records the locale (C)
+   - xdg-user-dir DOWNLOAD: …
+   - xdg-user-dir DESKTOP
+   - an unknown name gives the home directory
+   - --set MUSIC: …
+   - --set left the other entries alone
+   - a removed folder is not created again; its entry is the home directory
+   - --dummy-output wrote the list and created nothing
+   - translations installed (de.mo)
+   - German session: Bilder, Dokumente, …
 
 Results recorded in [`tests/results/`](../../tests/results/) (`scripts/record-results`, `scripts/verify-on-target`):
 

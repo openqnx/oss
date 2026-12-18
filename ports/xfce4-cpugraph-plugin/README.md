@@ -204,6 +204,17 @@ PASS xfce4-cpugraph-plugin
 2. **Staging audits** (`scripts/check-all`) over what it installs: every undefined symbol resolvable, no library taken from the SDP where this tree builds one, development links present, no duplicate files, no host binaries or build paths, no private copies of libc, every DT_NEEDED a plain soname.
 3. **On the target**: [`test_xfce4_cpugraph_panel`](../../tests/src/) -- a program linked against xfce4-cpugraph-plugin the way an application would be -- run on QNX 8.0, each check printing `ok`/`FAIL`:
 
+   - libcpugraph.so and cpugraph.desktop installed
+   - cpugraph.desktop names the module
+   - libcpugraph.so loads (ldd)
+   - one idle thread per processor in process 1 (ids 1..…, priority 0)
+   - labwc up (headless)
+   - private D-Bus session bus
+   - panel configuration written to xfconf
+   - xfce4-panel with the plugin running after 6 s
+   - the plugin set up its processors (no \
+   - xfce4-panel --quit
+   - the plugin saved its settings to xfconf (it was loaded and running)
 
 Results recorded in [`tests/results/`](../../tests/results/) (`scripts/record-results`, `scripts/verify-on-target`):
 

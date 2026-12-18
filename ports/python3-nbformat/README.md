@@ -179,6 +179,24 @@ PASS python3-nbformat
 2. **Staging audits** (`scripts/check-all`) over what it installs: every undefined symbol resolvable, no library taken from the SDP where this tree builds one, development links present, no duplicate files, no host binaries or build paths, no private copies of libc, every DT_NEEDED a plain soname.
 3. **On the target**: [`test_python3_nbformat`](../../tests/src/) -- a program linked against python3-nbformat the way an application would be -- run on QNX 8.0, each check printing `ok`/`FAIL`:
 
+   - written as nbformat 4.5 with 4 cells
+   - every cell has an id
+   - outputs read back (attribute access)
+   - metadata, and reads() of the same text
+   - writes() gives the same JSON text
+   - …: a good notebook is valid
+   - …: a cell without source is invalid (…)
+   - …: execution_count must be an integer
+   - the fastjsonschema validator is available: …
+   - v3 code cell and pyout upgraded to v4
+   - v3 heading cell becomes a markdown heading
+   - a 4.4 notebook without ids is valid
+   - an unsigned notebook is not trusted
+   - a signed notebook is trusted
+   - changing an output breaks the signature
+   - jupyter-trust signs a notebook
+   - the QNX Python has sqlite3
+   - jupyter-trust again: already signed (SQLite signature store)
 
 Results recorded in [`tests/results/`](../../tests/results/) (`scripts/record-results`, `scripts/verify-on-target`):
 

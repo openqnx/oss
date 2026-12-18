@@ -175,6 +175,21 @@ PASS python3-joserfc
 2. **Staging audits** (`scripts/check-all`) over what it installs: every undefined symbol resolvable, no library taken from the SDP where this tree builds one, development links present, no duplicate files, no host binaries or build paths, no private copies of libc, every DT_NEEDED a plain soname.
 3. **On the target**: [`test_python3_joserfc`](../../tests/src/) -- a program linked against python3-joserfc the way an application would be -- run on QNX 8.0, each check printing `ok`/`FAIL`:
 
+   - HS256 compact JWS: the signature is HMAC-SHA256 (checked with hmac)
+   - and verifies
+   - a wrong key raises BadSignatureError
+   - …: verified with the public key, rejected with another
+   - JWS JSON serialisation
+   - JWT encode/decode
+   - claims registry: iss and aud match, exp and nbf fine
+   - a wrong audience raises InvalidClaimError
+   - an expired token raises ExpiredTokenError
+   - JWE RSA-OAEP-256/A256GCM (allowed explicitly): five parts, decrypts
+   - RSA-OAEP-256 is refused unless allowed (not in the recommended set)
+   - another RSA key cannot decrypt (…)
+   - JWE dir/A128GCM: empty encrypted key part, decrypts
+   - RFC 7638 thumbprint of an oct key (computed with hashlib)
+   - a KeySet: the key with kid b signs and verifies
 
 Results recorded in [`tests/results/`](../../tests/results/) (`scripts/record-results`, `scripts/verify-on-target`):
 

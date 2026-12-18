@@ -187,6 +187,22 @@ PASS native-toolchain
 2. **Staging audits** (`scripts/check-all`) over what it installs: every undefined symbol resolvable, no library taken from the SDP where this tree builds one, development links present, no duplicate files, no host binaries or build paths, no private copies of libc, every DT_NEEDED a plain soname.
 3. **On the target**: [`test_native_toolchain`](../../tests/src/) -- a program linked against native-toolchain the way an application would be -- run on QNX 8.0, each check printing `ok`/`FAIL`:
 
+   - … is installed
+   - clang reads clang.cfg (…)
+   - …: C with a thread, libm and ClockTime: …
+   - cc -O2 -g -pthread ... -lm: same answer
+   - cc -c, then nm: T main
+   - … -std=c++20: …
+   - the C++ program needs libc++.so.2 (the SDP's libc++)
+   - shared library (-fPIC -shared), linked and loaded: square(12) = 144
+   - static archive (ar rcs), linked: square(12) = 144
+   - cc -fuse-ld=lld links too
+   - pkg-config --cflags --libs fmt: …
+   - a ported C++ library (fmt) through pkg-config: …
+   - make: the built-in rules call cc; the program prints 144
+   - cmake -G Ninja configures (…)
+   - ninja builds a shared library and two programs
+   - the cmake-built programs run: …, …
 
 Results recorded in [`tests/results/`](../../tests/results/) (`scripts/record-results`, `scripts/verify-on-target`):
 

@@ -236,6 +236,19 @@ PASS cups-filters
 2. **Staging audits** (`scripts/check-all`) over what it installs: every undefined symbol resolvable, no library taken from the SDP where this tree builds one, development links present, no duplicate files, no host binaries or build paths, no private copies of libc, every DT_NEEDED a plain soname.
 3. **On the target**: [`test_cups_filters`](../../tests/src/) -- a program linked against cups-filters the way an application would be -- run on QNX 8.0, each check printing `ok`/`FAIL`:
 
+   - 2-page input PDF (qpdf rebuilt its xref)
+   - pdftopdf: 2 pages through
+   - pdftopdf page-ranges=2: only \
+   - pdftopdf number-up=2: both pages on one sheet
+   - pdftops: PostScript, %%Pages: 2
+   - texttopdf: a 1-page PDF with an embedded TrueType font (…)
+   - imagetopdf: PPM image to a 1-page PDF
+   - driverless: PPD generated from the IPP printer's attributes
+   - PPD: the printer's make, QNXTest
+   - PPD: cupsFilter2 image/pwg-raster (the printer's only format)
+   - PPD: page sizes
+   - pdftoraster: CUPS raster (…)
+   - rastertopdf: the raster back to a 2-page PDF
 
 Results recorded in [`tests/results/`](../../tests/results/) (`scripts/record-results`, `scripts/verify-on-target`):
 

@@ -194,6 +194,14 @@ PASS ntp
 2. **Staging audits** (`scripts/check-all`) over what it installs: every undefined symbol resolvable, no library taken from the SDP where this tree builds one, development links present, no duplicate files, no host binaries or build paths, no private copies of libc, every DT_NEEDED a plain soname.
 3. **On the target**: [`test_ntp`](../../tests/src/) -- a program linked against ntp the way an application would be -- run on QNX 8.0, each check printing `ok`/`FAIL`:
 
+   - ntpd --version: 4.2.8p18
+   - ntp-keygen -M: ntp.keys with MD5 key 1
+   - ntpq rv: the server answers mode 6 (version=ntpd 4.2.8p18)
+   - ntpq -p: the local clock 127.127.1.0 .LOCL. stratum 10
+   - ntpdc sysinfo (mode 7)
+   - synchronised to the local clock after … s: stratum 11
+   - system refid: the local clock
+   - ntpdate -q: $(echo
 
 Results recorded in [`tests/results/`](../../tests/results/) (`scripts/record-results`, `scripts/verify-on-target`):
 

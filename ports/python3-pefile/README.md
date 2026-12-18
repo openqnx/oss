@@ -175,6 +175,25 @@ PASS python3-pefile
 2. **Staging audits** (`scripts/check-all`) over what it installs: every undefined symbol resolvable, no library taken from the SDP where this tree builds one, development links present, no duplicate files, no host binaries or build paths, no private copies of libc, every DT_NEEDED a plain soname.
 3. **On the target**: [`test_python3_pefile`](../../tests/src/) -- a program linked against python3-pefile the way an application would be -- run on QNX 8.0, each check printing `ok`/`FAIL`:
 
+   - DOS header (MZ, e_lfanew) and PE signature
+   - COFF header: AMD64, 2 sections, time stamp
+   - characteristics: an executable, not a DLL
+   - optional header: PE32+, image base, entry point
+   - alignments, sizes, console subsystem
+   - 16 data directories, all empty
+   - linker version, DLL characteristics, stack reserve
+   - sections: .text, .data
+   - .text: addresses and sizes
+   - section flags: code is executable, data is writable
+   - section contents
+   - data and a string read by RVA
+   - RVA 0x2010 is file offset 0x410; offset 0x204 is RVA 0x1004
+   - the section holding an RVA
+   - entropy and the text dump
+   - write(): the changed entry point is in the image bytes
+   - the written image parses back with both changes
+   - parsed from a file (memory mapped, fast_load)
+   - PEFormatError for … (…)
 
 Results recorded in [`tests/results/`](../../tests/results/) (`scripts/record-results`, `scripts/verify-on-target`):
 

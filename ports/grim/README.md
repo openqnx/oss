@@ -172,6 +172,17 @@ PASS grim
 2. **Staging audits** (`scripts/check-all`) over what it installs: every undefined symbol resolvable, no library taken from the SDP where this tree builds one, development links present, no duplicate files, no host binaries or build paths, no private copies of libc, every DT_NEEDED a plain soname.
 3. **On the target**: [`test_grim`](../../tests/src/) -- a program linked against grim the way an application would be -- run on QNX 8.0, each check printing `ok`/`FAIL`:
 
+   - labwc up (headless)
+   - -h lists -g, -o and -t
+   - without a compositor: exit …
+   - whole layout: PPM …, every byte accounted for
+   - -o HEADLESS-1: the same …
+   - -g '10,20 300x200': …
+   - -s 2 doubles 100x50 to …
+   - PNG: signature and IHDR …x…
+   - JPEG output starts with ff d8 ff
+   - '-' writes the same image to stdout
+   - unknown output: exit … (…)
 
 Results recorded in [`tests/results/`](../../tests/results/) (`scripts/record-results`, `scripts/verify-on-target`):
 

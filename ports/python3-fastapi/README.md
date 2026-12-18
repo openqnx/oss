@@ -175,6 +175,22 @@ PASS python3-fastapi
 2. **Staging audits** (`scripts/check-all`) over what it installs: every undefined symbol resolvable, no library taken from the SDP where this tree builds one, development links present, no duplicate files, no host binaries or build paths, no private copies of libc, every DT_NEEDED a plain soname.
 3. **On the target**: [`test_python3_fastapi`](../../tests/src/) -- a program linked against python3-fastapi the way an application would be -- run on QNX 8.0, each check printing `ok`/`FAIL`:
 
+   - lifespan startup
+   - price
+   - the yield dependency was cleaned up after the response
+   - item_id
+   - a non-integer path parameter: int_parsing
+   - HTTPException with a header
+   - a custom exception handler
+   - APIRouter with a prefix
+   - filename
+   - OAuth2: no token, 401 with WWW-Authenticate
+   - OAuth2: a good and a bad bearer token
+   - CORS preflight
+   - version
+   - component schemas and the security scheme
+   - /docs serves the Swagger UI page
+   - stop
 
 Results recorded in [`tests/results/`](../../tests/results/) (`scripts/record-results`, `scripts/verify-on-target`):
 

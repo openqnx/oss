@@ -212,6 +212,19 @@ PASS maelstrom
 2. **Staging audits** (`scripts/check-all`) over what it installs: every undefined symbol resolvable, no library taken from the SDP where this tree builds one, development links present, no duplicate files, no host binaries or build paths, no private copies of libc, every DT_NEEDED a plain soname.
 3. **On the target**: [`test_maelstrom`](../../tests/src/) -- a program linked against maelstrom the way an application would be -- run on QNX 8.0, each check printing `ok`/`FAIL`:
 
+   - -version: …
+   - an unknown option: usage with -windowed, -volume and -player, exit 1
+   - -checksum: …
+   - …: its libraries load, libSDL2 and libSDL2_net among them (ldd)
+   - …: checksum and size as upstream (…)
+   - Images: 16 icons and 10 title pictures
+   - license files and the two Ambrosia documents are installed
+   - a new user: …
+   - -volume 3 is saved and read back: …
+   - settings file: …
+   - -printscores: the heading and 10 entries
+   - a score file with one entry: Qnxport, 12345 points, wave 7
+   - Maelstrom-netd is up and waiting for players
 
 Results recorded in [`tests/results/`](../../tests/results/) (`scripts/record-results`, `scripts/verify-on-target`):
 

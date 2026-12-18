@@ -175,6 +175,14 @@ PASS python3-exceptiongroup
 2. **Staging audits** (`scripts/check-all`) over what it installs: every undefined symbol resolvable, no library taken from the SDP where this tree builds one, development links present, no duplicate files, no host binaries or build paths, no private copies of libc, every DT_NEEDED a plain soname.
 3. **On the target**: [`test_python3_exceptiongroup`](../../tests/src/) -- a program linked against python3-exceptiongroup the way an application would be -- run on QNX 8.0, each check printing `ok`/`FAIL`:
 
+   - on Python 3.11+ the names are the built-in classes
+   - split(ValueError): the matching part and the rest, nested groups kept
+   - subgroup(KeyError) keeps the nesting
+   - type
+   - the unhandled part is re-raised
+   - the unhandled part is re-raised as a group
+   - suppress() swallows a group of only KeyErrors
+   - format_exception renders the nested group
 
 Results recorded in [`tests/results/`](../../tests/results/) (`scripts/record-results`, `scripts/verify-on-target`):
 

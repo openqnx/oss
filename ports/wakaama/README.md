@@ -205,6 +205,9 @@ PASS wakaama
 2. **Staging audits** (`scripts/check-all`) over what it installs: every undefined symbol resolvable, no library taken from the SDP where this tree builds one, development links present, no duplicate files, no host binaries or build paths, no private copies of libc, every DT_NEEDED a plain soname.
 3. **On the target**: [`test_wakaama`](../../tests/src/) -- a program linked against wakaama the way an application would be -- run on QNX 8.0, each check printing `ok`/`FAIL`:
 
+   - … is installed
+   - the client registers with the server
+   - the server lists the client's objects
    - replace with a real check
 
 Results recorded in [`tests/results/`](../../tests/results/) (`scripts/record-results`, `scripts/verify-on-target`):

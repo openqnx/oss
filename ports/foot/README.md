@@ -255,6 +255,14 @@ PASS foot
 2. **Staging audits** (`scripts/check-all`) over what it installs: every undefined symbol resolvable, no library taken from the SDP where this tree builds one, development links present, no duplicate files, no host binaries or build paths, no private copies of libc, every DT_NEEDED a plain soname.
 3. **On the target**: [`test_foot`](../../tests/src/) -- a program linked against foot the way an application would be -- run on QNX 8.0, each check printing `ok`/`FAIL`:
 
+   - foot --version: 1.28.0
+   - --check-config accepts a valid file
+   - --check-config rejects an unknown key (names it)
+   - --check-config rejects a non-integer value
+   - labwc up (headless)
+   - foot ran the command in a 100x30 terminal (pty size)
+   - TERM=… inside the terminal
+   - foot exits with the command's status (7)
 
 Results recorded in [`tests/results/`](../../tests/results/) (`scripts/record-results`, `scripts/verify-on-target`):
 

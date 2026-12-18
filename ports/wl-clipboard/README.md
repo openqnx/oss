@@ -173,6 +173,15 @@ PASS wl-clipboard
 2. **Staging audits** (`scripts/check-all`) over what it installs: every undefined symbol resolvable, no library taken from the SDP where this tree builds one, development links present, no duplicate files, no host binaries or build paths, no private copies of libc, every DT_NEEDED a plain soname.
 3. **On the target**: [`test_wl_clipboard`](../../tests/src/) -- a program linked against wl-clipboard the way an application would be -- run on QNX 8.0, each check printing `ok`/`FAIL`:
 
+   - labwc up (headless)
+   - wl-paste without a compositor: exit …
+   - wl-copy <text> -> wl-paste: '…'
+   - two lines on stdin come back unchanged (wl-paste -n, 18 bytes)
+   - wl-paste without -n appends a newline to text (19 bytes)
+   - 512 bytes of binary data (--type) come back unchanged
+   - --list-types: application/x-qnx-test
+   - clipboard '…' and primary selection '…' are separate
+   - --clear: wl-paste says '…'
 
 Results recorded in [`tests/results/`](../../tests/results/) (`scripts/record-results`, `scripts/verify-on-target`):
 

@@ -174,6 +174,13 @@ PASS pkgconf
 2. **Staging audits** (`scripts/check-all`) over what it installs: every undefined symbol resolvable, no library taken from the SDP where this tree builds one, development links present, no duplicate files, no host binaries or build paths, no private copies of libc, every DT_NEEDED a plain soname.
 3. **On the target**: [`test_pkgconf`](../../tests/src/) -- a program linked against pkgconf the way an application would be -- run on QNX 8.0, each check printing `ok`/`FAIL`:
 
+   - --exists qtop
+   - --exists qbase >= 1.4.1
+   - 1.4.2 is not > 1.4.10
+   - --atleast-version=1.4
+   - --max-version=1.4 fails for 1.4.2
+   - missing module: --exists fails
+   - unsatisfied Requires: error names qbase
 
 Results recorded in [`tests/results/`](../../tests/results/) (`scripts/record-results`, `scripts/verify-on-target`):
 

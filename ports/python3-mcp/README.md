@@ -175,6 +175,24 @@ PASS python3-mcp
 2. **Staging audits** (`scripts/check-all`) over what it installs: every undefined symbol resolvable, no library taken from the SDP where this tree builds one, development links present, no duplicate files, no host binaries or build paths, no private copies of libc, every DT_NEEDED a plain soname.
 3. **On the target**: [`test_python3_mcp`](../../tests/src/) -- a program linked against python3-mcp the way an application would be -- run on QNX 8.0, each check printing `ok`/`FAIL`:
 
+   - connected in-process: server name, instructions, protocol 2026-07-28
+   - boom
+   - type
+   - call_tool add: structured … and text 3
+   - temp
+   - a raising tool gives is_error
+   - invalid arguments give is_error with the validation message
+   - a resource template
+   - a static resource returning a dict as JSON
+   - resources and templates listed
+   - a prompt rendered with its argument
+   - stdio: the tool ran in a child process (pid …)
+   - stdio: UTF-8 arguments and results
+   - stdio: a resource read from disk by the child
+   - the child server exited when the client closed
+   - Streamable HTTP on 127.0.0.1:…: add(20, 22) = 42
+   - ten concurrent calls over HTTP
+   - a resource over HTTP
 
 Results recorded in [`tests/results/`](../../tests/results/) (`scripts/record-results`, `scripts/verify-on-target`):
 

@@ -175,6 +175,9 @@ PASS python3-rfc3339-validator
 2. **Staging audits** (`scripts/check-all`) over what it installs: every undefined symbol resolvable, no library taken from the SDP where this tree builds one, development links present, no duplicate files, no host binaries or build paths, no private copies of libc, every DT_NEEDED a plain soname.
 3. **On the target**: [`test_python3_rfc3339_validator`](../../tests/src/) -- a program linked against python3-rfc3339-validator the way an application would be -- run on QNX 8.0, each check printing `ok`/`FAIL`:
 
+   - valid …
+   - invalid …
+   - jsonschema date-time format uses it
 
 Results recorded in [`tests/results/`](../../tests/results/) (`scripts/record-results`, `scripts/verify-on-target`):
 

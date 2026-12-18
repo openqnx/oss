@@ -235,6 +235,14 @@ PASS xfce4-session
 2. **Staging audits** (`scripts/check-all`) over what it installs: every undefined symbol resolvable, no library taken from the SDP where this tree builds one, development links present, no duplicate files, no host binaries or build paths, no private copies of libc, every DT_NEEDED a plain soname.
 3. **On the target**: [`test_xfce4_session`](../../tests/src/) -- a program linked against xfce4-session the way an application would be -- run on QNX 8.0, each check printing `ok`/`FAIL`:
 
+   - xfce4-session-logout --version: …
+   - startxfce4 --help lists --wayland
+   - xflock4 parses (sh -n)
+   - GDBus client authenticated on the session bus (EXTERNAL)
+   - xfconfd activated through D-Bus (ListChannels answered)
+   - xfce4-session --version: …
+   - xfce4-session-settings --version: …
+   - xfce4-session --help
 
 Results recorded in [`tests/results/`](../../tests/results/) (`scripts/record-results`, `scripts/verify-on-target`):
 

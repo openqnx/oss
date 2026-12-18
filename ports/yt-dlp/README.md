@@ -179,6 +179,9 @@ PASS yt-dlp
 2. **Staging audits** (`scripts/check-all`) over what it installs: every undefined symbol resolvable, no library taken from the SDP where this tree builds one, development links present, no duplicate files, no host binaries or build paths, no private copies of libc, every DT_NEEDED a plain soname.
 3. **On the target**: [`test_yt_dlp`](../../tests/src/) -- a program linked against yt-dlp the way an application would be -- run on QNX 8.0, each check printing `ok`/`FAIL`:
 
+   - yt-dlp --version: …
+   - extractors: …, youtube/vimeo/generic among them
+   - generic extractor downloaded http://127.0.0.1/clip.mp4 byte for byte
 
 Results recorded in [`tests/results/`](../../tests/results/) (`scripts/record-results`, `scripts/verify-on-target`):
 

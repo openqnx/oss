@@ -179,6 +179,31 @@ PASS python3-flask
 2. **Staging audits** (`scripts/check-all`) over what it installs: every undefined symbol resolvable, no library taken from the SDP where this tree builds one, development links present, no duplicate files, no host binaries or build paths, no private copies of libc, every DT_NEEDED a plain soname.
 3. **On the target**: [`test_python3_flask`](../../tests/src/) -- a program linked against python3-flask the way an application would be -- run on QNX 8.0, each check printing `ok`/`FAIL`:
 
+   - GET /: body; before_request and after_request ran
+   - double
+   - a Jinja template: autoescaping, a loop with a filter, url_for
+   - detail
+   - an unknown URL goes through it too
+   - 405 for a method the route does not take
+   - an error handler for an exception class
+   - file
+   - a streamed response keeps the request context
+   - the session counts 1, 2, 3 across requests
+   - the session is a signed cookie (HttpOnly)
+   - session_transaction reads and changes it
+   - the cookie verifies and decodes with itsdangerous directly
+   - a cookie with a wrong signature is ignored
+   - a cookie signed with the application's key is accepted
+   - test_request_context
+   - /api/item/9?q=a…
+   - render_template_string: tojson and autoescape
+   - url_map holds the blueprint's and the static rule
+   - webapp
+   - served: the session cookie sent back counts on
+   - python3 -m flask --version: …
+   - GET
+   - flask --help names the run, routes and shell commands
+   - the flask launcher in bin/ runs
 
 Results recorded in [`tests/results/`](../../tests/results/) (`scripts/record-results`, `scripts/verify-on-target`):
 

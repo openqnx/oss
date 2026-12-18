@@ -179,6 +179,24 @@ PASS python3-vcs-versioning
 2. **Staging audits** (`scripts/check-all`) over what it installs: every undefined symbol resolvable, no library taken from the SDP where this tree builds one, development links present, no duplicate files, no host binaries or build paths, no private copies of libc, every DT_NEEDED a plain soname.
 3. **On the target**: [`test_python3_vcs_versioning`](../../tests/src/) -- a program linked against python3-vcs-versioning the way an application would be -- run on QNX 8.0, each check printing `ok`/`FAIL`:
 
+   - no tag, two commits: 0.1.dev2 (got …)
+   - HEAD on tag v1.2.0: 1.2.0
+   - two commits after v1.2.0: 1.2.1.dev2+g<HEAD> (got …)
+   - no-local-version: 1.2.1.dev2
+   - post-release: 1.2.0.post2
+   - no-guess-dev: 1.2.0.post1.dev2
+   - only-version: 1.2.0
+   - dirty-tag on a changed tree: 1.2.1.dev2+dirty (got …)
+   - node-and-date on a changed tree: +g<HEAD>.d<today> (got …)
+   - custom tag regex release-2.0.0rc1: 2.0.0rc1 (got …)
+   - one commit after a pre-release tag: 2.0.0rc2.dev1 (got …)
+   - a v-prefixed tag on HEAD wins: 3.0.0
+   - python -m vcs_versioning --root repo: 3.0.0 (…)
+   - python -m setuptools_scm --root repo: 3.0.0 (…)
+   - git file finder: tracked files, not untracked.txt
+   - write_to _version.py: version and version tuple
+   - Version normalizes, NonNormalizedVersion keeps the text
+   - setuptools_scm re-exports vcs_versioning's Version
 
 Results recorded in [`tests/results/`](../../tests/results/) (`scripts/record-results`, `scripts/verify-on-target`):
 

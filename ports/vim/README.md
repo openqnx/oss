@@ -187,6 +187,11 @@ PASS vim
 2. **Staging audits** (`scripts/check-all`) over what it installs: every undefined symbol resolvable, no library taken from the SDP where this tree builds one, development links present, no duplicate files, no host binaries or build paths, no private copies of libc, every DT_NEEDED a plain soname.
 3. **On the target**: [`test_vim`](../../tests/src/) -- a program linked against vim the way an application would be -- run on QNX 8.0, each check printing `ok`/`FAIL`:
 
+   - vim -es: substitute, :g delete, append, sort, write
+   - Vim script: map/range, recursion, dict, printf, writefile
+   - xxd -p: 514e5801ff
+   - xxd -r -p restores the bytes
+   - xxd dump line
 
 Results recorded in [`tests/results/`](../../tests/results/) (`scripts/record-results`, `scripts/verify-on-target`):
 

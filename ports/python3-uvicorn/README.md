@@ -179,6 +179,26 @@ PASS python3-uvicorn
 2. **Staging audits** (`scripts/check-all`) over what it installs: every undefined symbol resolvable, no library taken from the SDP where this tree builds one, development links present, no duplicate files, no host binaries or build paths, no private copies of libc, every DT_NEEDED a plain soname.
 3. **On the target**: [`test_python3_uvicorn`](../../tests/src/) -- a program linked against python3-uvicorn the way an application would be -- run on QNX 8.0, each check printing `ok`/`FAIL`:
 
+   - the server started in a thread (… s)
+   - lifespan startup was delivered before serving
+   - GET /: body, Server and Date headers, HTTP/1.1
+   - two requests on one keep-alive connection
+   - sha
+   - a response without Content-Length is sent chunked
+   - HEAD: headers only
+   - 404 from the application
+   - an exception in the application is a 500
+   - eight clients at once
+   - a malformed request is answered with 400
+   - the server still answers after the bad requests
+   - shutdown
+   - the port is closed after shutdown
+   - python3 -m uvicorn --version: …
+   - --help lists the options
+   - the uvicorn launcher in bin/ runs
+   - an application that cannot be imported: error, non-zero exit
+   - python3 -m uvicorn asgiapp:app serves a request (… s after start)
+   - SIGTERM: graceful shutdown, then the process ends (exit …)
 
 Results recorded in [`tests/results/`](../../tests/results/) (`scripts/record-results`, `scripts/verify-on-target`):
 

@@ -175,6 +175,14 @@ PASS python3-flake8-docstrings
 2. **Staging audits** (`scripts/check-all`) over what it installs: every undefined symbol resolvable, no library taken from the SDP where this tree builds one, development links present, no duplicate files, no host binaries or build paths, no private copies of libc, every DT_NEEDED a plain soname.
 3. **On the target**: [`test_python3_flake8`](../../tests/src/) -- a program linked against python3-flake8-docstrings the way an application would be -- run on QNX 8.0, each check printing `ok`/`FAIL`:
 
+   - flake8 exits 1 on a file with errors
+   - flake8 reports exactly the 21 known errors (all checkers and plugins)
+   - F821 message text
+   - a clean file: no output, exit 0
+   - pyflakes command: 5 messages
+   - pycodestyle command: E722 E741
+   - pydocstyle command: D101 and D103
+   - snowballstemmer: english and german stems
 
 Results recorded in [`tests/results/`](../../tests/results/) (`scripts/record-results`, `scripts/verify-on-target`):
 

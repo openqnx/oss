@@ -186,6 +186,11 @@ PASS mousepad
 2. **Staging audits** (`scripts/check-all`) over what it installs: every undefined symbol resolvable, no library taken from the SDP where this tree builds one, development links present, no duplicate files, no host binaries or build paths, no private copies of libc, every DT_NEEDED a plain soname.
 3. **On the target**: [`test_mousepad`](../../tests/src/) -- a program linked against mousepad the way an application would be -- run on QNX 8.0, each check printing `ok`/`FAIL`:
 
+   - desktop entry runs mousepad
+   - schemas compile
+   - --version: …
+   - GTK window with a C file ran 6 s on broadway display …
+   - the opened file is unchanged
 
 Results recorded in [`tests/results/`](../../tests/results/) (`scripts/record-results`, `scripts/verify-on-target`):
 

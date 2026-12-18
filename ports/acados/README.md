@@ -103,18 +103,9 @@ cmake -S src/acados -B build/$QNX_ARCH/acados -G Ninja \
       -DACADOS_EXAMPLES=OFF \
       -DACADOS_WITH_OPENMP=OFF \
       -DBLASFEO_EXAMPLES=OFF \
-      -DBLASFEO_TARGET=$( \
-      [ \
-      $QNX_ARCH \
-      = \
-      aarch64le \
-      ] \
-      && \
-      echo \
-      ARMV8A_ARM_CORTEX_A57 \
-      || \
-      echo \
-      X64_INTEL_CORE
+      -DBLASFEO_TARGET=$( [ "$QNX_ARCH" = aarch64le ] && echo ARMV8A_ARM_CORTEX_A57 || echo X64_INTEL_CORE ) \
+      -DHPIPM_TARGET=GENERIC \
+      -DBUILD_SHARED_LIBS=ON
 cmake --build build/$QNX_ARCH/acados -j$(nproc)
 DESTDIR=$STAGE cmake --install build/$QNX_ARCH/acados
 ```

@@ -181,6 +181,11 @@ PASS intltool
 2. **Staging audits** (`scripts/check-all`) over what it installs: every undefined symbol resolvable, no library taken from the SDP where this tree builds one, development links present, no duplicate files, no host binaries or build paths, no private copies of libc, every DT_NEEDED a plain soname.
 3. **On the target**: [`test_intltool`](../../tests/src/) -- a program linked against intltool the way an application would be -- run on QNX 8.0, each check printing `ok`/`FAIL`:
 
+   - -d: hello.desktop with Name[de]=Hallo Welt and Comment[de]
+   - -x (XML::Parser): <name xml:lang=\
+   - intltool-extract: app.xml.in.h with N_(\
+   - intltoolize: po/Makefile.in.in installed
+   - aclocal found IT_PROG_INTLTOOL (share/aclocal/intltool.m4)
 
 Results recorded in [`tests/results/`](../../tests/results/) (`scripts/record-results`, `scripts/verify-on-target`):
 

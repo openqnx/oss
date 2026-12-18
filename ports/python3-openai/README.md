@@ -175,6 +175,24 @@ PASS python3-openai
 2. **Staging audits** (`scripts/check-all`) over what it installs: every undefined symbol resolvable, no library taken from the SDP where this tree builds one, development links present, no duplicate files, no host binaries or build paths, no private copies of libc, every DT_NEEDED a plain soname.
 3. **On the target**: [`test_python3_openai`](../../tests/src/) -- a program linked against python3-openai the way an application would be -- run on QNX 8.0, each check printing `ok`/`FAIL`:
 
+   - chat.completions.create: the typed response
+   - messages
+   - headers: bearer key, organization, user agent
+   - platform headers: x-stainless-os=…
+   - with_raw_response: headers and parse()
+   - the stream helper assembles the final message
+   - unit
+   - posix
+   - year
+   - Responses API: output_text joins the text parts
+   - embeddings
+   - m-b
+   - 401 raises AuthenticationError with code and message
+   - 429 then 200: retried once (retry count header 1), … s
+   - 400: BadRequestError, not retried
+   - a closed port raises APIConnectionError
+   - AsyncOpenAI: five concurrent requests
+   - async streaming
 
 Results recorded in [`tests/results/`](../../tests/results/) (`scripts/record-results`, `scripts/verify-on-target`):
 

@@ -250,6 +250,22 @@ PASS fastfetch
 2. **Staging audits** (`scripts/check-all`) over what it installs: every undefined symbol resolvable, no library taken from the SDP where this tree builds one, development links present, no duplicate files, no host binaries or build paths, no private copies of libc, every DT_NEEDED a plain soname.
 3. **On the target**: [`test_fastfetch`](../../tests/src/) -- a program linked against fastfetch the way an application would be -- run on QNX 8.0, each check printing `ok`/`FAIL`:
 
+   - fastfetch --version: 2.66.1
+   - JSON output written
+   - OS: QNX …
+   - OS build: …
+   - Kernel release …
+   - CPU: … logical cores, as pidin
+   - CPU: base frequency … MHz, as pidin
+   - Memory: total … MB, as pidin
+   - Memory: used is between 0 and the total
+   - Uptime: …) s since boot
+   - Processes: … (/proc has …)
+   - Disk /: … KB total, as df -k
+   - Disk: mount point /
+   - Local IP: lo0 127.0.0.1/8
+   - Shell: … (the shell running this test)
+   - text output with a format string: …
 
 Results recorded in [`tests/results/`](../../tests/results/) (`scripts/record-results`, `scripts/verify-on-target`):
 

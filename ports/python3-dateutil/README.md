@@ -175,6 +175,25 @@ PASS python3-dateutil
 2. **Staging audits** (`scripts/check-all`) over what it installs: every undefined symbol resolvable, no library taken from the SDP where this tree builds one, development links present, no duplicate files, no host binaries or build paths, no private copies of libc, every DT_NEEDED a plain soname.
 3. **On the target**: [`test_python3_dateutil`](../../tests/src/) -- a program linked against python3-dateutil the way an application would be -- run on QNX 8.0, each check printing `ok`/`FAIL`:
 
+   - ISO 8601 with +05:30
+   - \"March 5, 2021 4pm\"
+   - dayfirst 05/04/2021 -> 5 April
+   - RFC 2822 date with GMT
+   - isoparse ISO week date 2024-W10-3
+   - Jan 31 + 1 month = Feb 29 (2024)
+   - Jan 31 + 1 month = Feb 28 (2023)
+   - relativedelta between dates: 34y 4m 16d
+   - next Friday
+   - weekly on Mon/Thu: Jan 1, 4, 8, 11
+   - last day of month: 31, 29, 31
+   - rrulestr FREQ=DAILY;INTERVAL=10
+   - Easter 2024, 2025
+   - tzoffset -02:00
+   - UTC
+   - bundled zoneinfo: Europe/Paris among … zones
+   - Paris in July: +02:00
+   - Paris in January: +01:00
+   - 02:30 on 2024-03-31 does not exist in Paris (DST gap)
 
 Results recorded in [`tests/results/`](../../tests/results/) (`scripts/record-results`, `scripts/verify-on-target`):
 

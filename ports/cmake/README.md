@@ -188,6 +188,14 @@ PASS cmake
 2. **Staging audits** (`scripts/check-all`) over what it installs: every undefined symbol resolvable, no library taken from the SDP where this tree builds one, development links present, no duplicate files, no host binaries or build paths, no private copies of libc, every DT_NEEDED a plain soname.
 3. **On the target**: [`test_cmake`](../../tests/src/) -- a program linked against cmake the way an application would be -- run on QNX 8.0, each check printing `ok`/`FAIL`:
 
+   - cmake -P: list/string/math/regex/JSON/SHA256/file
+   - cmake -E sha256sum
+   - cmake -E tar czf/xzf round trip
+   - configure (… generator, LANGUAGES NONE)
+   - build: custom command made gen.txt
+   - ctest: 2 tests, 100% passed (one WILL_FAIL)
+   - cmake --install
+   - cpack -G TGZ: package holds share/qnxdemo/gen.txt
 
 Results recorded in [`tests/results/`](../../tests/results/) (`scripts/record-results`, `scripts/verify-on-target`):
 

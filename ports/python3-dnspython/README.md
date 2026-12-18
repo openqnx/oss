@@ -175,6 +175,25 @@ PASS python3-dnspython
 2. **Staging audits** (`scripts/check-all`) over what it installs: every undefined symbol resolvable, no library taken from the SDP where this tree builds one, development links present, no duplicate files, no host binaries or build paths, no private copies of libc, every DT_NEEDED a plain soname.
 3. **On the target**: [`test_python3_dnspython`](../../tests/src/) -- a program linked against python3-dnspython the way an application would be -- run on QNX 8.0, each check printing `ok`/`FAIL`:
 
+   - case kept, compared case-insensitively
+   - subdomain, relativize, label count with the root
+   - IDNA encoding and back
+   - DNSSEC canonical ordering
+   - a query to wire format: …
+   - parsed back
+   - rdata from text: A, AAAA (compressed), MX, TXT, SRV, CAA
+   - rdata to wire and text
+   - reverse names for IPv4 and IPv6
+   - SOA serial and minimum
+   - mail.example.test.
+   - TXT
+   - 16 records in the zone
+   - dns.query.udp: an authoritative A answer
+   - dns.query.tcp: AAAA
+   - Resolver follows the CNAME to www (ttl 300)
+   - a missing name raises NXDOMAIN
+   - a 1.3 kB TXT answer: truncated over UDP, retried over TCP (… records)
+   - over UDP alone the answer has the TC bit
 
 Results recorded in [`tests/results/`](../../tests/results/) (`scripts/record-results`, `scripts/verify-on-target`):
 

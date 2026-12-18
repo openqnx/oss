@@ -175,6 +175,19 @@ PASS python3-arrow
 2. **Staging audits** (`scripts/check-all`) over what it installs: every undefined symbol resolvable, no library taken from the SDP where this tree builds one, development links present, no duplicate files, no host binaries or build paths, no private copies of libc, every DT_NEEDED a plain soname.
 3. **On the target**: [`test_python3_arrow`](../../tests/src/) -- a program linked against python3-arrow the way an application would be -- run on QNX 8.0, each check printing `ok`/`FAIL`:
 
+   - ISO 8601 with an offset
+   - custom format in Asia/Seoul: …
+   - a Unix timestamp
+   - before the DST change: +01:00
+   - after it: +02:00 (02:xx skipped)
+   - shift a month from Jan 31 -> Feb 28
+   - New York summer time is UTC-4
+   - format tokens: …
+   - humanize
+   - humanize in German
+   - 02-28
+   - the week span (Monday to Sunday)
+   - timestamp round trip and comparison
 
 Results recorded in [`tests/results/`](../../tests/results/) (`scripts/record-results`, `scripts/verify-on-target`):
 

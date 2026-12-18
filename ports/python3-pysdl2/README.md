@@ -193,6 +193,28 @@ PASS python3-pysdl2
 2. **Staging audits** (`scripts/check-all`) over what it installs: every undefined symbol resolvable, no library taken from the SDP where this tree builds one, development links present, no duplicate files, no host binaries or build paths, no private copies of libc, every DT_NEEDED a plain soname.
 3. **On the target**: [`test_python3_pysdl2`](../../tests/src/) -- a program linked against python3-pysdl2 the way an application would be -- run on QNX 8.0, each check printing `ok`/`FAIL`:
 
+   - PySDL2 0.9.17
+   - libSDL2 loaded without PYSDL2_DLL_PATH; SDL_GetVersion: ….….…
+   - SDL_Init(VIDEO | TIMER)
+   - the video driver is …
+   - a 16x8 ARGB8888 surface: pitch 64, 4 bytes per pixel
+   - SDL_MapRGBA: 0x%08X and 0x%08X
+   - SDL_FillRect: all, then the rectangle (2,1) 3x2
+   - pixels outside the rectangle keep the first colour
+   - pixels inside it have the second
+   - 6 of the 128 pixels changed (…)
+   - SDL_GetRGBA: AA BB CC, alpha 80
+   - converted to RGB24 (3 bytes per pixel)
+   - its bytes: AA BB CC at (2,1), 12 34 56 at (0,0)
+   - SDL_LoadBMP: 16x8
+   - all 128 pixels of the loaded picture are the saved ones
+   - SDL_CreateWindow (hidden, 64x48)
+   - its size and title read back
+   - its surface is filled and updated
+   - a user event with code 4242 comes back from SDL_PollEvent
+   - SDL_Delay(60): SDL_GetTicks advanced by … ms
+   - sdl2.ext.Color(255, 128, 0): alpha 255
+   - sdl2.ext.fill and PixelView: view[y][x] reads the pixels
 
 Results recorded in [`tests/results/`](../../tests/results/) (`scripts/record-results`, `scripts/verify-on-target`):
 

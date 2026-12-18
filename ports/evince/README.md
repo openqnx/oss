@@ -210,6 +210,21 @@ PASS evince
 2. **Staging audits** (`scripts/check-all`) over what it installs: every undefined symbol resolvable, no library taken from the SDP where this tree builds one, development links present, no duplicate files, no host binaries or build paths, no private copies of libc, every DT_NEEDED a plain soname.
 3. **On the target**: [`test_evince`](../../tests/src/) -- a program linked against evince the way an application would be -- run on QNX 8.0, each check printing `ok`/`FAIL`:
 
+   - evince --version: 48.5
+   - PDF, TIFF and comics backends installed, modules load (ldd)
+   - GSettings schema org.gnome.Evince is compiled in
+   - evince-thumbnailer: page 1 as a …x… PNG
+   - rendered page: black rectangle upper left, white upper right
+   - thumbnailer refuses a file that is not a PDF
+   - comics backend: thumbnail of a .cbz (libarchive)
+   - labwc up (headless)
+   - private D-Bus session bus
+   - evince --help lists --page-index and --presentation
+   - evinced (D-Bus activated) knows the open document: owner …
+   - the viewer has one window: $(echo
+   - org.gnome.evince.Window exported for the document (loaded)
+   - a second evince with the same file is handed to the running one
+   - evince still running with the document
 
 Results recorded in [`tests/results/`](../../tests/results/) (`scripts/record-results`, `scripts/verify-on-target`):
 

@@ -493,6 +493,26 @@ PASS perfetto
 2. **Staging audits** (`scripts/check-all`) over what it installs: every undefined symbol resolvable, no library taken from the SDP where this tree builds one, development links present, no duplicate files, no host binaries or build paths, no private copies of libc, every DT_NEEDED a plain soname.
 3. **On the target**: [`test_perfetto_tools`](../../tests/src/) -- a program linked against perfetto the way an application would be -- run on QNX 8.0, each check printing `ok`/`FAIL`:
 
+   - … --version: …
+   - perfetto --help lists --config and --txt
+   - trace_processor_shell --help lists --query-file
+   - traceconv usage lists the conversion modes
+   - traced_qnx_probes --help names its data source qnx.kernel
+   - traced_qnx_probes --version: …
+   - test_perfetto wrote an in-process trace ($(sz
+   - traceconv json: 1000 tick events, outer's arguments
+   - traceconv text: the packets as protobuf text
+   - traced listens on its producer and consumer sockets
+   - perfetto --query: the producer's track_event data source (categories qnxtest)
+   - perfetto --txt -c: a 3 s session written ($(sz
+   - the producer saw the session and emitted its events
+   - traced_qnx_probes registered qnx.kernel
+   - perfetto recorded a 2 s qnx.kernel session ($(sz
+   - SQL: thread_state has … scheduling states
+   - SQL: … of them Running
+   - SQL: states of … threads
+   - SQL: … named processes
+   - SQL: the busy-loop shell (pid …) has … states
 
 Results recorded in [`tests/results/`](../../tests/results/) (`scripts/record-results`, `scripts/verify-on-target`):
 

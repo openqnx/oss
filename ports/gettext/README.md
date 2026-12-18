@@ -219,6 +219,13 @@ PASS gettext
 2. **Staging audits** (`scripts/check-all`) over what it installs: every undefined symbol resolvable, no library taken from the SDP where this tree builds one, development links present, no duplicate files, no host binaries or build paths, no private copies of libc, every DT_NEEDED a plain soname.
 3. **On the target**: [`test_gettext`](../../tests/src/) -- a program linked against gettext the way an application would be -- run on QNX 8.0, each check printing `ok`/`FAIL`:
 
+   - msgfmt --version: 0.22.5
+   - xgettext: 3 messages extracted (one plural)
+   - msgfmt: .mo written into loc/de/LC_MESSAGES (… bytes)
+   - msgfmt -o into the current directory: same .mo
+   - mo magic …
+   - msgunfmt: translations recovered
+   - msgmerge: translations kept against the .pot
 
 Results recorded in [`tests/results/`](../../tests/results/) (`scripts/record-results`, `scripts/verify-on-target`):
 

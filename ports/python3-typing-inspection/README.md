@@ -175,6 +175,20 @@ PASS python3-typing-inspection
 2. **Staging audits** (`scripts/check-all`) over what it installs: every undefined symbol resolvable, no library taken from the SDP where this tree builds one, development links present, no duplicate files, no host binaries or build paths, no private copies of libc, every DT_NEEDED a plain soname.
 3. **On the target**: [`test_python3_typing_inspection`](../../tests/src/) -- a program linked against python3-typing-inspection the way an application would be -- run on QNX 8.0, each check printing `ok`/`FAIL`:
 
+   - is_literal, is_classvar, is_final
+   - is_typevar, is_paramspec, is_newtype
+   - is_namedtuple: a NamedTuple class, not tuple
+   - is_any, is_never, is_noreturn
+   - is_required, is_notrequired, is_readonly
+   - is_union_origin: typing.Union, X | Y, Optional
+   - nested Literal is flattened
+   - Final[Annotated[int, 'unit', 3]]: type int, qualifier final, metadata
+   - ClassVar[str] in a class
+   - read_only
+   - a bare Final: type unknown
+   - ClassVar in a function annotation raises ForbiddenQualifier('class_var')
+   - Required in a plain class is forbidden ('required')
+   - Final in a TypedDict is forbidden ('final')
 
 Results recorded in [`tests/results/`](../../tests/results/) (`scripts/record-results`, `scripts/verify-on-target`):
 

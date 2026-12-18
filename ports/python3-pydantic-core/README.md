@@ -187,6 +187,27 @@ PASS python3-pydantic-core
 2. **Staging audits** (`scripts/check-all`) over what it installs: every undefined symbol resolvable, no library taken from the SDP where this tree builds one, development links present, no duplicate files, no host binaries or build paths, no private copies of libc, every DT_NEEDED a plain soname.
 3. **On the target**: [`test_python3_pydantic_core`](../../tests/src/) -- a program linked against python3-pydantic-core the way an application would be -- run on QNX 8.0, each check printing `ok`/`FAIL`:
 
+   - age
+   - three errors with their types and locations: …
+   - a missing required field
+   - strict mode refuses the string '42'
+   - multiple_of=0.5 refuses 0.3
+   - broken JSON is a json_invalid error
+   - error_count() and the message
+   - union int|str keeps the matching type
+   - literal schema
+   - datetime with fraction and +05:30 (a leap day); tzinfo is TzInfo
+   - 2023-02-29 is not a date
+   - a Unix timestamp 1700000000 -> 2023-11-14 22:13:20 UTC
+   - decimal with max_digits=5, decimal_places=2
+   - blob
+   - bytes_mode base64 and hex
+   - indent
+   - from_json(allow_partial=True) of a truncated document
+   - user
+   - a bare host gets '/'; the default port is reported
+   - IDNA host: xn--bcher-kva, as the standard idna codec gives
+   - a relative string is not a Url
 
 Results recorded in [`tests/results/`](../../tests/results/) (`scripts/record-results`, `scripts/verify-on-target`):
 

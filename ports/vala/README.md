@@ -192,6 +192,12 @@ PASS vala
 2. **Staging audits** (`scripts/check-all`) over what it installs: every undefined symbol resolvable, no library taken from the SDP where this tree builds one, development links present, no duplicate files, no host binaries or build paths, no private copies of libc, every DT_NEEDED a plain soname.
 3. **On the target**: [`test_vala`](../../tests/src/) -- a program linked against vala the way an application would be -- run on QNX 8.0, each check printing `ok`/`FAIL`:
 
+   - valac -C --header --vapi demo.vala (rc 0, no diagnostics)
+   - demo.c has: …
+   - demo.h declares demo_shape_area and demo_rect_new
+   - demo.vapi describes class Rect
+   - --pkg gio-2.0 (installed gio-2.0.vapi): g_file_new_for_path
+   - a type error: position, message, exit 1
 
 Results recorded in [`tests/results/`](../../tests/results/) (`scripts/record-results`, `scripts/verify-on-target`):
 

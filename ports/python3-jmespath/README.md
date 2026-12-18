@@ -175,6 +175,28 @@ PASS python3-jmespath
 2. **Staging audits** (`scripts/check-all`) over what it installs: every undefined symbol resolvable, no library taken from the SDP where this tree builds one, development links present, no duplicate files, no host binaries or build paths, no private copies of libc, every DT_NEEDED a plain soname.
 3. **On the target**: [`test_python3_boto3`](../../tests/src/) -- a program linked against python3-jmespath the way an application would be -- run on QNX 8.0, each check printing `ok`/`FAIL`:
 
+   - … imported from site-packages
+   - put_object: ETag is the MD5 of the body
+   - head_object: length and user metadata
+   - LastModified parsed to an aware datetime (dateutil)
+   - get_object returns the bytes and content type
+   - ranged get_object: 206 with bytes 6-9
+   - every request signed with SigV4 (… requests)
+   - missing key: ClientError NoSuchKey (404)
+   - paginator: 7 keys in pages of 3, 3, 1
+   - list/item05
+   - delete_object removes the key
+   - upload_file: 6 MiB multipart upload stored intact
+   - multipart upload completed (no upload left open)
+   - resource API: Bucket.objects.filter
+   - Stubber: canned list_buckets response
+   - Stubber: canned ClientError
+   - Stubber: every queued response consumed
+   - service models load (dynamodb client built from botocore data)
+   - jmespath filter
+   - jmespath functions
+   - urllib3 PoolManager GET (connection reused)
+   - urllib3: 404 status
 
 Results recorded in [`tests/results/`](../../tests/results/) (`scripts/record-results`, `scripts/verify-on-target`):
 

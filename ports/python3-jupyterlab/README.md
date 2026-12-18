@@ -182,6 +182,18 @@ PASS python3-jupyterlab
 2. **Staging audits** (`scripts/check-all`) over what it installs: every undefined symbol resolvable, no library taken from the SDP where this tree builds one, development links present, no duplicate files, no host binaries or build paths, no private copies of libc, every DT_NEEDED a plain soname.
 3. **On the target**: [`test_python3_jupyterlab`](../../tests/src/) -- a program linked against python3-jupyterlab the way an application would be -- run on QNX 8.0, each check printing `ok`/`FAIL`:
 
+   - /lab page with appVersion …
+   - the main script is served: … (… bytes)
+   - @jupyterlab/console-extension:tracker
+   - the light theme CSS is served
+   - needed
+   - a notebook kernel runs code (…)
+   - /api/sessions/
+   - jupyter lab --version
+   - jupyter
+   - jupyter labextension list shows the prebuilt extensions
+   - shut down
+   - no traceback in the log
 
 Results recorded in [`tests/results/`](../../tests/results/) (`scripts/record-results`, `scripts/verify-on-target`):
 

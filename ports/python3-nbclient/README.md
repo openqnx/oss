@@ -179,6 +179,16 @@ PASS python3-nbclient
 2. **Staging audits** (`scripts/check-all`) over what it installs: every undefined symbol resolvable, no library taken from the SDP where this tree builds one, development links present, no duplicate files, no host binaries or build paths, no private copies of libc, every DT_NEEDED a plain soname.
 3. **On the target**: [`test_python3_nbclient`](../../tests/src/) -- a program linked against python3-nbclient the way an application would be -- run on QNX 8.0, each check printing `ok`/`FAIL`:
 
+   - stdout and a result, state kept between cells
+   - rich display output
+   - execution counts 1..5
+   - cells run in the notebook's directory
+   - execution timing recorded in cell metadata
+   - CellExecutionError, later cells not run
+   - allow_errors: error recorded, run goes on
+   - a raises-exception tag lets the run go on
+   - a cell over the timeout raises CellTimeoutError
+   - jupyter-execute --inplace stores the outputs
 
 Results recorded in [`tests/results/`](../../tests/results/) (`scripts/record-results`, `scripts/verify-on-target`):
 

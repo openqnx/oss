@@ -181,6 +181,29 @@ PASS python3-jupyter-client
 2. **Staging audits** (`scripts/check-all`) over what it installs: every undefined symbol resolvable, no library taken from the SDP where this tree builds one, development links present, no duplicate files, no host binaries or build paths, no private copies of libc, every DT_NEEDED a plain soname.
 3. **On the target**: [`test_python3_jupyter_client`](../../tests/src/) -- a program linked against python3-jupyter-client the way an application would be -- run on QNX 8.0, each check printing `ok`/`FAIL`:
 
+   - the python3 kernel spec is found: …
+   - python3 spec runs ipykernel_launcher
+   - jupyter kernelspec list --json
+   - install_kernel_spec into the user data directory
+   - connection file: tcp on 127.0.0.1
+   - kernel_info: python, protocol …
+   - execute: stdout and the result (…)
+   - execute_reply ok
+   - an exception comes back as an error message
+   - is_complete: an open for loop is incomplete
+   - complete: os.pa -> path (…)
+   - inspect len
+   - input() asks on the stdin channel
+   - the input reply reaches the kernel
+   - interrupt_kernel stops a running cell
+   - restart: a new process with a fresh namespace
+   - shutdown_kernel ends the kernel
+   - async manager and execute_interactive: …
+   - two kernels
+   - 'B'
+   - shutdown_all
+   - a signed message round trip
+   - jupyter-run runs a file in a new kernel: …
 
 Results recorded in [`tests/results/`](../../tests/results/) (`scripts/record-results`, `scripts/verify-on-target`):
 

@@ -218,6 +218,32 @@ PASS python3-scikit-learn
 2. **Staging audits** (`scripts/check-all`) over what it installs: every undefined symbol resolvable, no library taken from the SDP where this tree builds one, development links present, no duplicate files, no host binaries or build paths, no private copies of libc, every DT_NEEDED a plain soname.
 3. **On the target**: [`test_python3_scikit_learn`](../../tests/src/) -- a program linked against python3-scikit-learn the way an application would be -- run on QNX 8.0, each check printing `ok`/`FAIL`:
 
+   - built with OpenMP
+   - OpenMP threads available: … (cpu_count …)
+   - threadpoolctl sees the OpenMP runtime: …
+   - threadpool_limits(1) reaches OpenMP
+   - show_versions dependency table
+   - LinearRegression recovers 3, -2 and intercept 5
+   - Ridge equals (X'X + aI)^-1 X'y
+   - LogisticRegression separates two blobs
+   - SVC (libsvm) separates them
+   - a decision tree learns XOR in depth 2 with 4 leaves
+   - export_text
+   - random forest: held-out accuracy …, importance on the two used features
+   - HistGradientBoostingRegressor (OpenMP) R^2 …
+   - k-means puts each blob of 100 in its own cluster
+   - the centers are the blob means
+   - 1 and 4 OpenMP threads give the same clustering
+   - DBSCAN finds three clusters
+   - pairwise_distances_argmin (OpenMP Cython) equals brute force
+   - kd-tree k-NN equals brute force
+   - ball tree agrees
+   - PCA explained variances equal the squared singular values / (n-1)
+   - StandardScaler: mean 0, std 1
+   - MinMaxScaler
+   - OneHotEncoder
+   - dog
+   - ... and 12 more
 
 Results recorded in [`tests/results/`](../../tests/results/) (`scripts/record-results`, `scripts/verify-on-target`):
 

@@ -182,6 +182,16 @@ PASS bison
 2. **Staging audits** (`scripts/check-all`) over what it installs: every undefined symbol resolvable, no library taken from the SDP where this tree builds one, development links present, no duplicate files, no host binaries or build paths, no private copies of libc, every DT_NEEDED a plain soname.
 3. **On the target**: [`test_bison`](../../tests/src/) -- a program linked against bison the way an application would be -- run on QNX 8.0, each check printing `ok`/`FAIL`:
 
+   - generated parser: precedence, right-assoc ^, unary minus
+   - semantic action error (YYERROR)
+   - syntax error reported
+   - bison generated calc.c (its skeletons expanded by m4)
+   - made by GNU Bison 3.8.2
+   - table sizes: YYFINAL 8, YYLAST 33, 13 tokens, 11 rules, 22 states
+   - yytable identical to the build-time parser's
+   - --report=state: 22 states in calc.output
+   - ambiguous grammar: 1 shift/reduce conflict reported
+   - a malformed grammar fails with a located error
 
 Results recorded in [`tests/results/`](../../tests/results/) (`scripts/record-results`, `scripts/verify-on-target`):
 

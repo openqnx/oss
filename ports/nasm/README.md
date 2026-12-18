@@ -183,6 +183,13 @@ PASS nasm
 2. **Staging audits** (`scripts/check-all`) over what it installs: every undefined symbol resolvable, no library taken from the SDP where this tree builds one, development links present, no duplicate files, no host binaries or build paths, no private copies of libc, every DT_NEEDED a plain soname.
 3. **On the target**: [`test_nasm`](../../tests/src/) -- a program linked against nasm the way an application would be -- run on QNX 8.0, each check printing `ok`/`FAIL`:
 
+   - nasm -v: 2.16.03
+   - -f bin: the 39 bytes are exactly the expected encoding
+   - listing file written (-l)
+   - ndisasm -b 64: the six instructions back
+   - -f elf64: ELF64 relocatable, machine x86-64 (62)
+   - ELF object identical to the build machine's nasm output (cksum …)
+   - syntax error at bad.asm:2 (exit …)
 
 Results recorded in [`tests/results/`](../../tests/results/) (`scripts/record-results`, `scripts/verify-on-target`):
 

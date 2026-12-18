@@ -167,6 +167,11 @@ PASS adwaita-icon-theme
 2. **Staging audits** (`scripts/check-all`) over what it installs: every undefined symbol resolvable, no library taken from the SDP where this tree builds one, development links present, no duplicate files, no host binaries or build paths, no private copies of libc, every DT_NEEDED a plain soname.
 3. **On the target**: [`test_adwaita`](../../tests/src/) -- a program linked against adwaita-icon-theme the way an application would be -- run on QNX 8.0, each check printing `ok`/`FAIL`:
 
+   - index.theme: Adwaita, inherits hicolor
+   - symbolic/….svg
+   - … SVG icons
+   - cursor …
+   - icons are SVG documents
 
 Results recorded in [`tests/results/`](../../tests/results/) (`scripts/record-results`, `scripts/verify-on-target`):
 

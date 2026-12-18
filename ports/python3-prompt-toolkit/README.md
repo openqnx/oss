@@ -175,6 +175,22 @@ PASS python3-prompt-toolkit
 2. **Staging audits** (`scripts/check-all`) over what it installs: every undefined symbol resolvable, no library taken from the SDP where this tree builds one, development links present, no duplicate files, no host binaries or build paths, no private copies of libc, every DT_NEEDED a plain soname.
 3. **On the target**: [`test_python3_prompt_toolkit`](../../tests/src/) -- a program linked against python3-prompt-toolkit the way an application would be -- run on QNX 8.0, each check printing `ok`/`FAIL`:
 
+   - a typed line is accepted on Enter
+   - Ctrl-A goes to the line start
+   - Ctrl-F twice then Ctrl-K kills the rest
+   - backspace
+   - up-arrow twice recalls the older history entry
+   - WordCompleter: 'ap' -> apple, apricot replacing 2 characters
+   - a validator: the line is accepted once valid
+   - default text
+   - multiline: Enter adds a line, Esc-Enter accepts
+   - a custom key binding (Ctrl-T)
+   - Document: line, row/column, word before the cursor
+   - word motions and line count
+   - Buffer editing: delete before the cursor and insert
+   - index <-> (row, column)
+   - bold
+   - cell widths from wcwidth: a=1, CJK and Hangul=2, combining=0
 
 Results recorded in [`tests/results/`](../../tests/results/) (`scripts/record-results`, `scripts/verify-on-target`):
 

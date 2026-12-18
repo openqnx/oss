@@ -183,6 +183,32 @@ PASS python3-sympy
 2. **Staging audits** (`scripts/check-all`) over what it installs: every undefined symbol resolvable, no library taken from the SDP where this tree builds one, development links present, no duplicate files, no host binaries or build paths, no private copies of libc, every DT_NEEDED a plain soname.
 3. **On the target**: [`test_python3_sympy`](../../tests/src/) -- a program linked against python3-sympy the way an application would be -- run on QNX 8.0, each check printing `ok`/`FAIL`:
 
+   - integral of x^2 over [0, 1] = 1/3
+   - integral of exp(-x^2) over the real line = sqrt(pi)
+   - antiderivatives: atan(x), (x - 1) exp(x)
+   - integral of sin^2 over [0, pi] = pi/2
+   - derivatives (product rule, third derivative)
+   - limits: sin(x)/x -> 1, (1 + 1/x)^x -> e
+   - series of cos(x) to x^4
+   - sums: Basel problem pi^2/6, 1 + ... + 100 = 5050
+   - ODE f' = f: f(x) = C1 exp(x)
+   - factor(x^4 - 1) = (x - 1)(x + 1)(x^2 + 1)
+   - factor and expand in two variables
+   - x^2 - 5x + 6 = 0: x = 2, 3
+   - complex and irrational roots
+   - a linear system: x = 2, y = 1
+   - simplify: sin^2 + cos^2 = 1, (x^2 - 1)/(x - 1) = x + 1
+   - partial fractions, polynomial gcd
+   - roots of a cubic polynomial: 1, 2, 3
+   - 2x2 matrix: determinant 5, exact inverse
+   - eigenvalues, rank
+   - transpose and product
+   - 30 digits of pi
+   - 25 digits of sqrt(2)
+   - factorint(2^32 + 1) = 641 * 6700417; 2^61 - 1 is prime
+   - exact rationals and big integers
+   - exp(i pi) = -1, complex arithmetic
+   - ... and 3 more
 
 Results recorded in [`tests/results/`](../../tests/results/) (`scripts/record-results`, `scripts/verify-on-target`):
 

@@ -175,6 +175,18 @@ PASS python3-httpcore
 2. **Staging audits** (`scripts/check-all`) over what it installs: every undefined symbol resolvable, no library taken from the SDP where this tree builds one, development links present, no duplicate files, no host binaries or build paths, no private copies of libc, every DT_NEEDED a plain soname.
 3. **On the target**: [`test_python3_httpcore`](../../tests/src/) -- a program linked against python3-httpcore the way an application would be -- run on QNX 8.0, each check printing `ok`/`FAIL`:
 
+   - GET: status 200, path and header seen by the server
+   - GET: the Host header is added
+   - GET: response headers, HTTP/1.1
+   - POST: body sent with its Content-Length
+   - the kept-alive connection is reused (one connection in the pool)
+   - a 404 is an ordinary response
+   - a 102400-byte body streamed in … piece(s)
+   - a read timeout raises ReadTimeout
+   - a refused connection raises ConnectError
+   - httpcore.request() without a pool
+   - URL: scheme, host, port, target
+   - an unsupported scheme raises UnsupportedProtocol
 
 Results recorded in [`tests/results/`](../../tests/results/) (`scripts/record-results`, `scripts/verify-on-target`):
 

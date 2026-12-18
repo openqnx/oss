@@ -175,6 +175,13 @@ PASS python3-uncalled-for
 2. **Staging audits** (`scripts/check-all`) over what it installs: every undefined symbol resolvable, no library taken from the SDP where this tree builds one, development links present, no duplicate files, no host binaries or build paths, no private copies of libc, every DT_NEEDED a plain soname.
 3. **On the target**: [`test_python3_uncalled_for`](../../tests/src/) -- a program linked against python3-uncalled-for the way an application would be -- run on QNX 8.0, each check printing `ok`/`FAIL`:
 
+   - the wrapper's signature has only user_id: …
+   - DB:1
+   - cfg is used twice but resolved once per call
+   - context managers are closed after the call, in reverse order: …
+   - each call resolves its own dependencies
+   - a keyword argument overrides a dependency, which is then not resolved
+   - CallArgument naming a parameter the function does not have adds it to the wrapper
 
 Results recorded in [`tests/results/`](../../tests/results/) (`scripts/record-results`, `scripts/verify-on-target`):
 

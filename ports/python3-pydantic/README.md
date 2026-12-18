@@ -175,6 +175,19 @@ PASS python3-pydantic
 2. **Staging audits** (`scripts/check-all`) over what it installs: every undefined symbol resolvable, no library taken from the SDP where this tree builds one, development links present, no duplicate files, no host binaries or build paths, no private copies of libc, every DT_NEEDED a plain soname.
 3. **On the target**: [`test_python3_pydantic`](../../tests/src/) -- a program linked against python3-pydantic the way an application would be -- run on QNX 8.0, each check printing `ok`/`FAIL`:
 
+   - coercion, a field validator, date and Enum values
+   - nested model by alias, computed field, default_factory
+   - name
+   - JSON round trip gives an equal model
+   - model_copy(update=...)
+   - the model validator's error has an empty location
+   - pattern constraint on an aliased field
+   - Literal field
+   - strict and extra='forbid'
+   - TypeAdapter for list[Annotated[int, Ge(0)]]
+   - validate_call coerces and checks arguments
+   - model_json_schema equals the expected JSON Schema
+   - pydantic-core is the release pydantic … requires (2.50.5)
 
 Results recorded in [`tests/results/`](../../tests/results/) (`scripts/record-results`, `scripts/verify-on-target`):
 

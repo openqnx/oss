@@ -190,6 +190,12 @@ PASS qt6-quickeffectmaker
 2. **Staging audits** (`scripts/check-all`) over what it installs: every undefined symbol resolvable, no library taken from the SDP where this tree builds one, development links present, no duplicate files, no host binaries or build paths, no private copies of libc, every DT_NEEDED a plain soname.
 3. **On the target**: [`test_qt6_quickeffectmaker`](../../tests/src/) -- a program linked against qt6-quickeffectmaker the way an application would be -- run on QNX 8.0, each check printing `ok`/`FAIL`:
 
+   - qqem installed
+   - --version: Qt Quick Effect Maker 0.44
+   - --help lists --exportpath and --create
+   - effect nodes installed (40+)
+   - node descriptions (Vignette, FastBlur)
+   - blur shader pair (.qsb)
 
 Results recorded in [`tests/results/`](../../tests/results/) (`scripts/record-results`, `scripts/verify-on-target`):
 

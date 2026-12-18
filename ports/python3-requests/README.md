@@ -175,6 +175,16 @@ PASS python3-requests
 2. **Staging audits** (`scripts/check-all`) over what it installs: every undefined symbol resolvable, no library taken from the SDP where this tree builds one, development links present, no duplicate files, no host binaries or build paths, no private copies of libc, every DT_NEEDED a plain soname.
 3. **On the target**: [`test_python3_requests`](../../tests/src/) -- a program linked against python3-requests the way an application would be -- run on QNX 8.0, each check printing `ok`/`FAIL`:
 
+   - requests: GET with parameters and headers, JSON answer
+   - requests: a redirect is followed
+   - requests: POST of a JSON body
+   - requests: POST of a form
+   - requests: a text body is decoded with its charset
+   - requests: raise_for_status on a 404
+   - requests: a session keeps and sends a cookie
+   - requests: a read timeout is raised
+   - requests: a refused connection is a ConnectionError
+   - requests: verifies TLS with certifi's bundle
 
 Results recorded in [`tests/results/`](../../tests/results/) (`scripts/record-results`, `scripts/verify-on-target`):
 

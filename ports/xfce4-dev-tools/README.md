@@ -217,6 +217,13 @@ PASS xfce4-dev-tools
 2. **Staging audits** (`scripts/check-all`) over what it installs: every undefined symbol resolvable, no library taken from the SDP where this tree builds one, development links present, no duplicate files, no host binaries or build paths, no private copies of libc, every DT_NEEDED a plain soname.
 3. **On the target**: [`test_xfce4_dev_tools`](../../tests/src/) -- a program linked against xfce4-dev-tools the way an application would be -- run on QNX 8.0, each check printing `ok`/`FAIL`:
 
+   - xdt-csource --static: the array, escaped quotes/tab/newline, qnx_data_length = 17u
+   - aclocal copied XDT_* macros from share/aclocal/xdt-*.m4
+   - autoconf: XDT_VERSION_INIT and XDT_CHECK_PACKAGE expanded
+   - XDT_CHECK_PACKAGE: glib-2.0 … found by pkgconf
+   - XDT_VERSION_INIT: version 4.21.7, minor 21 (m4 esyscmd through the target's sh)
+   - a missing package: configure stops naming no-such-package-qnx (exit …)
+   - xdt-autogen: configure and Makefile.in generated
 
 Results recorded in [`tests/results/`](../../tests/results/) (`scripts/record-results`, `scripts/verify-on-target`):
 

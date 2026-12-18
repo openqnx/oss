@@ -194,6 +194,24 @@ PASS python3-soundfile
 2. **Staging audits** (`scripts/check-all`) over what it installs: every undefined symbol resolvable, no library taken from the SDP where this tree builds one, development links present, no duplicate files, no host binaries or build paths, no private copies of libc, every DT_NEEDED a plain soname.
 3. **On the target**: [`test_python3_soundfile`](../../tests/src/) -- a program linked against python3-soundfile the way an application would be -- run on QNX 8.0, each check printing `ok`/`FAIL`:
 
+   - libsndfile loaded: version …
+   - 16-bit stereo WAV: 8000 frames written and read back identical
+   - WAV
+   - the standard wave module reads the same header and samples
+   - a WAV written by the wave module is read by soundfile
+   - default read: float64, the integers divided by 32768
+   - partial reads: start/frames, a negative start
+   - blocks(): seven blocks of 1024 frames and one of 832
+   - 32-bit float WAV: samples exact
+   - 24-bit WAV holds the 16-bit samples
+   - an in-memory file object (virtual I/O callbacks)
+   - SoundFile object: two writes, seek, read to the end
+   - PCM_16
+   - FLAC: lossless, and smaller than the WAV
+   - Ogg Vorbis: written and its header read back
+   - a missing file raises LibsndfileError (…)
+   - a file that is not audio raises LibsndfileError
+   - an impossible format/subtype pair is refused
 
 Results recorded in [`tests/results/`](../../tests/results/) (`scripts/record-results`, `scripts/verify-on-target`):
 

@@ -175,6 +175,24 @@ PASS python3-h11
 2. **Staging audits** (`scripts/check-all`) over what it installs: every undefined symbol resolvable, no library taken from the SDP where this tree builds one, development links present, no duplicate files, no host binaries or build paths, no private copies of libc, every DT_NEEDED a plain soname.
 3. **On the target**: [`test_python3_h11`](../../tests/src/) -- a program linked against python3-h11 the way an application would be -- run on QNX 8.0, each check printing `ok`/`FAIL`:
 
+   - server: NEED_DATA after a partial request line
+   - Data
+   - server: method, target, HTTP version parsed
+   - server: header names lower-cased, values kept
+   - server: the 5 body bytes
+   - server: client DONE, server SEND_RESPONSE
+   - server: a chunked response serialised
+   - client: Response 200 ... EndOfMessage
+   - client: the chunks decoded to the body
+   - both sides DONE
+   - keep-alive: a new cycle starts IDLE
+   - EndOfMessage
+   - Connection: close leaves the peer in MUST_CLOSE
+   - end of input is a ConnectionClosed event
+   - a malformed request line raises RemoteProtocolError
+   - the connection is in the ERROR state afterwards
+   - a client sending a Response raises LocalProtocolError
+   - an HTTP/1.1 request without Host is refused
 
 Results recorded in [`tests/results/`](../../tests/results/) (`scripts/record-results`, `scripts/verify-on-target`):
 

@@ -188,6 +188,17 @@ PASS python3-safetensors
 2. **Staging audits** (`scripts/check-all`) over what it installs: every undefined symbol resolvable, no library taken from the SDP where this tree builds one, development links present, no duplicate files, no host binaries or build paths, no private copies of libc, every DT_NEEDED a plain soname.
 3. **On the target**: [`test_python3_safetensors`](../../tests/src/) -- a program linked against python3-safetensors the way an application would be -- run on QNX 8.0, each check printing `ok`/`FAIL`:
 
+   - ids
+   - load: F32 2x2 values
+   - I64, U8 2x3 and BOOL
+   - safe_open(…): keys, metadata, get_tensor, get_slice[1:, 1:]
+   - save(): the header length is a multiple of 8, metadata kept
+   - save(): dtypes and shapes in the header
+   - save(): the int32 data are little-endian in the file
+   - save(): the float64 data
+   - save_file and load_file round trip
+   - a 1 MiB tensor: a slice read through the memory map
+   - refused: …
 
 Results recorded in [`tests/results/`](../../tests/results/) (`scripts/record-results`, `scripts/verify-on-target`):
 

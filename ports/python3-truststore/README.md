@@ -175,6 +175,19 @@ PASS python3-truststore
 2. **Staging audits** (`scripts/check-all`) over what it installs: every undefined symbol resolvable, no library taken from the SDP where this tree builds one, development links present, no duplicate files, no host binaries or build paths, no private copies of libc, every DT_NEEDED a plain soname.
 3. **On the target**: [`test_python3_truststore`](../../tests/src/) -- a program linked against python3-truststore the way an application would be -- run on QNX 8.0, each check printing `ok`/`FAIL`:
 
+   - truststore.SSLContext(PROTOCOL_TLS_CLIENT): an ssl.SSLContext that verifies and checks the host name
+   - TLSv1.2
+   - the certificate's IP address entry is accepted
+   - minimum_version is passed through: TLSv1.3
+   - wrong.test
+   - SSL_CERT_FILE names the test CA as the default certificate file
+   - a context with nothing loaded verifies the server through it
+   - asyncio (wrap_bio) with a truststore context
+   - asyncio: a wrong host name is refused
+   - inject_into_ssl(): ssl.SSLContext is truststore's, create_default_context() returns one
+   - urllib fetches https://localhost:…/ with no context given
+   - extract_from_ssl(): the standard class is back
+   - without SSL_CERT_FILE urllib refuses the server again
 
 Results recorded in [`tests/results/`](../../tests/results/) (`scripts/record-results`, `scripts/verify-on-target`):
 

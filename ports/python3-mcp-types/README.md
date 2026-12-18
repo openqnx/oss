@@ -175,6 +175,16 @@ PASS python3-mcp-types
 2. **Staging audits** (`scripts/check-all`) over what it installs: every undefined symbol resolvable, no library taken from the SDP where this tree builds one, development links present, no duplicate files, no host binaries or build paths, no private copies of libc, every DT_NEEDED a plain soname.
 3. **On the target**: [`test_python3_mcp_types`](../../tests/src/) -- a program linked against python3-mcp-types the way an application would be -- run on QNX 8.0, each check printing `ok`/`FAIL`:
 
+   - 2025-03-26
+   - JSON-RPC 2.0 error codes
+   - JSONRPCResponse
+   - the error's code, message and id
+   - a boolean id is rejected (strict int)
+   - jsonrpc 1.0 is rejected
+   - description
+   - text
+   - and parsed back (snake_case attributes in Python)
+   - a content block of type image is ImageContent
 
 Results recorded in [`tests/results/`](../../tests/results/) (`scripts/record-results`, `scripts/verify-on-target`):
 

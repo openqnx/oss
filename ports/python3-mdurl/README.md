@@ -175,6 +175,14 @@ PASS python3-mdurl
 2. **Staging audits** (`scripts/check-all`) over what it installs: every undefined symbol resolvable, no library taken from the SDP where this tree builds one, development links present, no duplicate files, no host binaries or build paths, no private copies of libc, every DT_NEEDED a plain soname.
 3. **On the target**: [`test_python3_mdurl`](../../tests/src/) -- a program linked against python3-mdurl the way an application would be -- run on QNX 8.0, each check printing `ok`/`FAIL`:
 
+   - user:pw
+   - format() puts them back
+   - protocol-relative URL with slashes_denote_host
+   - someone
+   - encode(): UTF-8 percent escapes, reserved characters kept
+   - an existing escape is kept, a broken one encoded
+   - an empty exclusion set encodes reserved characters
+   - decode(), with an exclusion set
 
 Results recorded in [`tests/results/`](../../tests/results/) (`scripts/record-results`, `scripts/verify-on-target`):
 

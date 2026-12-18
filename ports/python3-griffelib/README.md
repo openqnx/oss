@@ -175,6 +175,17 @@ PASS python3-griffelib
 2. **Staging audits** (`scripts/check-all`) over what it installs: every undefined symbol resolvable, no library taken from the SDP where this tree builds one, development links present, no duplicate files, no host binaries or build paths, no private copies of libc, every DT_NEEDED a plain soname.
 3. **On the target**: [`test_python3_griffelib`](../../tests/src/) -- a program linked against python3-griffelib the way an application would be -- run on QNX 8.0, each check printing `ok`/`FAIL`:
 
+   - Shape
+   - float
+   - return annotation and line number
+   - parameters
+   - The width.
+   - Raises section
+   - kinds
+   - attribute values and annotations
+   - a package from disk: an alias resolved to its target
+   - submodules and __all__
+   - Public object was removed
 
 Results recorded in [`tests/results/`](../../tests/results/) (`scripts/record-results`, `scripts/verify-on-target`):
 

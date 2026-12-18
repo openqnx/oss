@@ -175,6 +175,31 @@ PASS python3-httpcore2
 2. **Staging audits** (`scripts/check-all`) over what it installs: every undefined symbol resolvable, no library taken from the SDP where this tree builds one, development links present, no duplicate files, no host binaries or build paths, no private copies of libc, every DT_NEEDED a plain soname.
 3. **On the target**: [`test_python3_httpcore2`](../../tests/src/) -- a program linked against python3-httpcore2 the way an application would be -- run on QNX 8.0, each check printing `ok`/`FAIL`:
 
+   - GET: status 200, path and header seen by the server
+   - GET: the Host header is added
+   - GET: response headers, HTTP/1.1
+   - POST: body sent with its Content-Length
+   - the kept-alive connection is reused (one connection in the pool)
+   - a 404 is an ordinary response
+   - a 102400-byte body streamed in … piece(s)
+   - a read timeout raises ReadTimeout
+   - a refused connection raises ConnectError
+   - httpcore2.request() without a pool
+   - AsyncConnectionPool: five concurrent GETs
+   - AsyncConnectionPool: POST
+   - AsyncConnectionPool: a streamed body
+   - AsyncConnectionPool: a read timeout raises ReadTimeout
+   - AsyncConnectionPool: HTTPS with the test CA
+   - HTTPS: verified with a context that holds the test CA
+   - HTTPS: the TLS connection is reused
+   - HTTPS: a 102400-byte body
+   - default_ssl_context(): verifies, checks host names, strict X.509
+   - the default context holds the system CA certificates (ca-certificates)
+   - HTTPS: the default context does not know the test CA (ConnectError: certificate verify failed)
+   - HTTPS: a host name the certificate does not carry is refused
+   - HTTPS: SSL_CERT_FILE naming the test CA makes the default context accept the server
+   - URL: scheme, host, port, target
+   - an unsupported scheme raises UnsupportedProtocol
 
 Results recorded in [`tests/results/`](../../tests/results/) (`scripts/record-results`, `scripts/verify-on-target`):
 

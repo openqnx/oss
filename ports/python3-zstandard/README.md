@@ -183,6 +183,22 @@ PASS python3-zstandard
 2. **Staging audits** (`scripts/check-all`) over what it installs: every undefined symbol resolvable, no library taken from the SDP where this tree builds one, development links present, no duplicate files, no host binaries or build paths, no private copies of libc, every DT_NEEDED a plain soname.
 3. **On the target**: [`test_python3_msgpack_zstandard`](../../tests/src/) -- a program linked against python3-zstandard the way an application would be -- run on QNX 8.0, each check printing `ok`/`FAIL`:
 
+   - msgpack uses the C extension (_cmsgpack)
+   - packb(…) == 81 a1 61 01
+   - fixint, negative fixint, uint16, uint64, nil, true
+   - float64 and bin8 encodings
+   - nested data round trips
+   - ext type round trips
+   - Unpacker streams 1000 objects
+   - truncated input raises ValueError
+   - zstandard uses the C extension backend
+   - frame starts with the zstd magic 28 b5 2f fd
+   - frame records the content size
+   - one-shot round trip, compressed below 10%
+   - round trip at level …
+   - streaming compress and decompress
+   - dictionary trained, round trips with it
+   - corrupt frame raises ZstdError
 
 Results recorded in [`tests/results/`](../../tests/results/) (`scripts/record-results`, `scripts/verify-on-target`):
 

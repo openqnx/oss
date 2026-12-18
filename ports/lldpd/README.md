@@ -308,6 +308,20 @@ PASS lldpd
 2. **Staging audits** (`scripts/check-all`) over what it installs: every undefined symbol resolvable, no library taken from the SDP where this tree builds one, development links present, no duplicate files, no host binaries or build paths, no private copies of libc, every DT_NEEDED a plain soname.
 3. **On the target**: [`test_lldpd`](../../tests/src/) -- a program linked against lldpd the way an application would be -- run on QNX 8.0, each check printing `ok`/`FAIL`:
 
+   - lldpd -v: 1.0.23
+   - lldpcli -v: 1.0.23
+   - lldpd -vv: built without privilege separation
+   - start-up configuration applied (after …s)
+   - control socket created at -u path
+   - keyvalue: description=QNX port test
+   - keyvalue: tx-interval 45 -> tx-delay=45
+   - keyvalue: iface-pattern=qnxnone0 (-I)
+   - json: local chassis named qnxtest-lldp, descr QNX port test
+   - run-time change: platform=QNXTEST
+   - no neighbours (no interface in use)
+   - lldpcli without a daemon: refused
+   - lldpd stopped on SIGTERM
+   - control socket removed at exit
 
 Results recorded in [`tests/results/`](../../tests/results/) (`scripts/record-results`, `scripts/verify-on-target`):
 

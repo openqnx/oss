@@ -189,6 +189,20 @@ PASS asciidoc
 2. **Staging audits** (`scripts/check-all`) over what it installs: every undefined symbol resolvable, no library taken from the SDP where this tree builds one, development links present, no duplicate files, no host binaries or build paths, no private copies of libc, every DT_NEEDED a plain soname.
 3. **On the target**: [`test_asciidoc`](../../tests/src/) -- a program linked against asciidoc the way an application would be -- run on QNX 8.0, each check printing `ok`/`FAIL`:
 
+   - asciidoc --version: 10.2.1
+   - html5 backend: doc.html written
+   - HTML <title>
+   - section heading with its id
+   - attribute … substituted
+   - two list items
+   - table: header cell and body cell
+   - listing block HTML-escaped
+   - docbook45 backend: article, section title, itemizedlist
+   - DocBook output is well-formed XML (xmllint)
+   - stdin to stdout, no header (-s): *QNX* -> <strong>
+   - a2x -f manpage: qnxtool.1 written
+   - man page .TH \
+   - man page NAME section
 
 Results recorded in [`tests/results/`](../../tests/results/) (`scripts/record-results`, `scripts/verify-on-target`):
 

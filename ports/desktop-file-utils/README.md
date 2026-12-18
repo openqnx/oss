@@ -175,6 +175,13 @@ PASS desktop-file-utils
 2. **Staging audits** (`scripts/check-all`) over what it installs: every undefined symbol resolvable, no library taken from the SDP where this tree builds one, development links present, no duplicate files, no host binaries or build paths, no private copies of libc, every DT_NEEDED a plain soname.
 3. **On the target**: [`test_desktop_file_utils`](../../tests/src/) -- a program linked against desktop-file-utils the way an application would be -- run on QNX 8.0, each check printing `ok`/`FAIL`:
 
+   - validate: correct file accepted
+   - validate: missing Type rejected
+   - validate: unregistered category reported
+   - install: copied with --set-name, --add-category, --remove-key
+   - edit: Terminal=true set in place
+   - edited file still validates
+   - update-desktop-database: mimeinfo.cache maps both MIME types
 
 Results recorded in [`tests/results/`](../../tests/results/) (`scripts/record-results`, `scripts/verify-on-target`):
 

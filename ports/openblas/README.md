@@ -143,8 +143,7 @@ cmake -S src/openblas -B build/$QNX_ARCH/openblas -G Ninja \
       -DUSE_THREAD=1 \
       -DNUM_THREADS=64 \
       -DBUILD_TESTING=OFF \
-      -DTARGET=$([ \
-      $QNX_ARCH" = aarch64le ] && echo ARMV8 || echo HASWELL)"
+      "-DTARGET=$([ "$QNX_ARCH" = aarch64le ] && echo ARMV8 || echo HASWELL)"
 cmake --build build/$QNX_ARCH/openblas -j$(nproc)
 DESTDIR=$STAGE cmake --install build/$QNX_ARCH/openblas
 ```

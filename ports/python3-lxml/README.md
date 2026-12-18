@@ -182,6 +182,27 @@ PASS python3-lxml
 2. **Staging audits** (`scripts/check-all`) over what it installs: every undefined symbol resolvable, no library taken from the SDP where this tree builds one, development links present, no duplicate files, no host binaries or build paths, no private copies of libc, every DT_NEEDED a plain soname.
 3. **On the target**: [`test_python3_lxml`](../../tests/src/) -- a program linked against python3-lxml the way an application would be -- run on QNX 8.0, each check printing `ok`/`FAIL`:
 
+   - root tag with namespace, attribute
+   - UTF-8 text decoded
+   - tail text
+   - XPath sum(@qty) = 14
+   - XPath sum(price) = 12.85
+   - nut
+   - compiled XPath object
+   - XSLT output root and attribute value template
+   - EXSLT math:max
+   - 1.00
+   - build and serialise a tree
+   - pretty_print
+   - canonical XML (C14N)
+   - UTF-8 output with declaration
+   - twolink
+   - HTML attribute without quotes
+   - XML Schema accepts a valid document
+   - XML Schema rejects an invalid one, with an error log
+   - objectify: typed child values
+   - malformed XML raises XMLSyntaxError
+   - malformed XML raises XMLSyntaxError at line 3
 
 Results recorded in [`tests/results/`](../../tests/results/) (`scripts/record-results`, `scripts/verify-on-target`):
 

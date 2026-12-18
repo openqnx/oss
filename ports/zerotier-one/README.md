@@ -214,6 +214,22 @@ PASS zerotier-one
 2. **Staging audits** (`scripts/check-all`) over what it installs: every undefined symbol resolvable, no library taken from the SDP where this tree builds one, development links present, no duplicate files, no host binaries or build paths, no private copies of libc, every DT_NEEDED a plain soname.
 3. **On the target**: [`test_zerotier_one`](../../tests/src/) -- a program linked against zerotier-one the way an application would be -- run on QNX 8.0, each check printing `ok`/`FAIL`:
 
+   - zerotier-one -v: 1.16.2
+   - getpublic: the known public identity (address …)
+   - validate: the public identity is valid
+   - validate: a corrupted key fails (rc=…)
+   - sign: the known Ed25519 signature of msg.txt
+   - verify: signature valid for msg.txt
+   - verify: the same signature fails for another file
+   - generate: a 10-hex-digit address
+   - generate: getpublic of the new secret is the new public
+   - generate: the new identity validates
+   - zerotier-cli info: …
+   - the service wrote its API token (authtoken.secret)
+   - zerotier-cli -j info: JSON with the public identity
+   - listnetworks: no networks joined
+   - listpeers answered ($(($(echo
+   - a wrong API token is refused (401)
 
 Results recorded in [`tests/results/`](../../tests/results/) (`scripts/record-results`, `scripts/verify-on-target`):
 

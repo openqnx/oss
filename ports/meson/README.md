@@ -181,6 +181,16 @@ PASS meson
 2. **Staging audits** (`scripts/check-all`) over what it installs: every undefined symbol resolvable, no library taken from the SDP where this tree builds one, development links present, no duplicate files, no host binaries or build paths, no private copies of libc, every DT_NEEDED a plain soname.
 3. **On the target**: [`test_meson`](../../tests/src/) -- a program linked against meson the way an application would be -- run on QNX 8.0, each check printing `ok`/`FAIL`:
 
+   - meson --version: 1.12.1
+   - meson setup --backend=none (no compiler needed)
+   - config.h: ANSWER 42 (run_command), FLAVOUR \"plain\", NWORDS 3
+   - configure_file substitution: hello ALPHA-BETA-GAMMA
+   - introspect --projectinfo: qnxdemo 1.2.3
+   - spicy
+   - default buildtype debug
+   - meson configure -Dflavour=spicy
+   - reconfigured: config.h has FLAVOUR \"spicy\"
+   - a value outside the combo is rejected
 
 Results recorded in [`tests/results/`](../../tests/results/) (`scripts/record-results`, `scripts/verify-on-target`):
 

@@ -175,6 +175,31 @@ PASS python3-wrapt
 2. **Staging audits** (`scripts/check-all`) over what it installs: every undefined symbol resolvable, no library taken from the SDP where this tree builds one, development links present, no duplicate files, no host binaries or build paths, no private copies of libc, every DT_NEEDED a plain soname.
 3. **On the target**: [`test_python3_can`](../../tests/src/) -- a program linked against python3-wrapt the way an application would be -- run on QNX 8.0, each check printing `ok`/`FAIL`:
 
+   - Message: id, dlc, data, equals()
+   - CAN FD: 64 data bytes are DLC 15, DLC 13 is 32 bytes
+   - virtual interface: a frame crosses between two buses
+   - CanutilsLogWriter writes candump's log format
+   - CanutilsLogReader reads the same four messages back
+   - … log round trips three frames
+   - socketcan without qcand fails (…)
+   - can.Bus('vcan0', interface='socketcan') opens (SocketcanBus, fd …)
+   - a frame sent on vcan0 arrives on another vcan0 bus
+   - its receive time is now (… s off)
+   - nothing arrives on vcan1
+   - the sender does not receive its own frame
+   - receive_own_messages=True: the sender receives it
+   - an extended frame arrives as sent
+   - a remote frame arrives with its DLC
+   - a CAN FD frame with 64 bytes and BRS arrives as sent
+   - a CAN FD frame does not pass the classic bus vcan1
+   - filter 100/7F0 standard passes 100 and 10F only: …
+   - set_filters: the extended 105 passes, the standard 105 does not
+   - recv(0.3) on a silent bus returns None after … s
+   - send_periodic at 50 ms for 0.5 s sends about 10 frames (…)
+   - a Notifier delivers five frames to a listener in order
+   - vcan1
+   - an unknown interface raises OSError (…)
+   - vcan0 701#0101
 
 Results recorded in [`tests/results/`](../../tests/results/) (`scripts/record-results`, `scripts/verify-on-target`):
 

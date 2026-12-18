@@ -182,6 +182,10 @@ PASS mkfontscale
 2. **Staging audits** (`scripts/check-all`) over what it installs: every undefined symbol resolvable, no library taken from the SDP where this tree builds one, development links present, no duplicate files, no host binaries or build paths, no private copies of libc, every DT_NEEDED a plain soname.
 3. **On the target**: [`test_mkfontscale`](../../tests/src/) -- a program linked against mkfontscale the way an application would be -- run on QNX 8.0, each check printing `ok`/`FAIL`:
 
+   - mkfontdir wrote fonts.dir
+   - fonts.dir: 2 entries
+   - fonts.dir lists qnxone.bdf and qnxtwo.bdf.gz with their XLFDs
+   - mkfontscale: fonts.scale with 0 scalable fonts
 
 Results recorded in [`tests/results/`](../../tests/results/) (`scripts/record-results`, `scripts/verify-on-target`):
 

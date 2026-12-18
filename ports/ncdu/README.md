@@ -180,6 +180,24 @@ PASS ncdu
 2. **Staging audits** (`scripts/check-all`) over what it installs: every undefined symbol resolvable, no library taken from the SDP where this tree builds one, development links present, no duplicate files, no host binaries or build paths, no private copies of libc, every DT_NEEDED a plain soname.
 3. **On the target**: [`test_ncdu`](../../tests/src/) -- a program linked against ncdu the way an application would be -- run on QNX 8.0, each check printing `ok`/`FAIL`:
 
+   - --version: …
+   - --help lists -o, -f and --exclude ($(echo
+   - its libraries load, libncursesw among them (ldd)
+   - scan exported with -0 -o (… bytes)
+   - header: format 1.2, progname ncdu, progver 1.22, a timestamp
+   - the root item is the tree's absolute path
+   - the export is closed (]])
+   - apparent size: …
+   - directories sub and deep open nested arrays
+   - the empty file is listed without a size
+   - the symbolic link is marked notreg
+   - the hard-linked file: hlnkc with nlink 2, under both names
+   - … items: the root, 2 directories and …) entries
+   - -o - writes the same export to stdout
+   - --exclude '*.tmp': skip.tmp is excluded by pattern, without a size
+   - -e adds mode and mtime
+   - -f reads the export back: the same names and sizes come out again
+   - a directory that does not exist: reported (…), nothing exported
 
 Results recorded in [`tests/results/`](../../tests/results/) (`scripts/record-results`, `scripts/verify-on-target`):
 

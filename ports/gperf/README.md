@@ -172,6 +172,16 @@ PASS gperf
 2. **Staging audits** (`scripts/check-all`) over what it installs: every undefined symbol resolvable, no library taken from the SDP where this tree builds one, development links present, no duplicate files, no host binaries or build paths, no private copies of libc, every DT_NEEDED a plain soname.
 3. **On the target**: [`test_gperf`](../../tests/src/) -- a program linked against gperf the way an application would be -- run on QNX 8.0, each check printing `ok`/`FAIL`:
 
+   - generated kw.c (… lines)
+   - lookup function qnx_lookup (ANSI-C prototype)
+   - hash function qnx_hash
+   - TOTAL_KEYWORDS 6
+   - MIN_WORD_LENGTH 4
+   - MAX_WORD_LENGTH 8
+   - all 6 keyword entries in the table
+   - duplicate key refused without -D
+   - -D accepts duplicates
+   - keywords from stdin, -N is_colour
 
 Results recorded in [`tests/results/`](../../tests/results/) (`scripts/record-results`, `scripts/verify-on-target`):
 

@@ -180,6 +180,15 @@ PASS shared-mime-info
 2. **Staging audits** (`scripts/check-all`) over what it installs: every undefined symbol resolvable, no library taken from the SDP where this tree builds one, development links present, no duplicate files, no host binaries or build paths, no private copies of libc, every DT_NEEDED a plain soname.
 3. **On the target**: [`test_shared_mime_info`](../../tests/src/) -- a program linked against shared-mime-info the way an application would be -- run on QNX 8.0, each check printing `ok`/`FAIL`:
 
+   - update-mime-database on a custom package
+   - globs2: *.qnxt -> application/x-qnx-test
+   - magic: MIME-Magic file with the QNXTEST rule
+   - subclasses: x-qnx-test is text/plain
+   - per-type XML with the comment
+   - mime.cache: version 1.2 header
+   - full database from freedesktop.org.xml
+   - well-known globs: *.png, *.pdf
+   - types: … MIME types
 
 Results recorded in [`tests/results/`](../../tests/results/) (`scripts/record-results`, `scripts/verify-on-target`):
 

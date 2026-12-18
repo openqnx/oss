@@ -281,6 +281,14 @@ PASS ros2-rviz
 2. **Staging audits** (`scripts/check-all`) over what it installs: every undefined symbol resolvable, no library taken from the SDP where this tree builds one, development links present, no duplicate files, no host binaries or build paths, no private copies of libc, every DT_NEEDED a plain soname.
 3. **On the target**: [`test_ros2_rviz`](../../tests/src/) -- a program linked against ros2-rviz the way an application would be -- run on QNX 8.0, each check printing `ok`/`FAIL`:
 
+   - setup.sh puts OGRE's libraries on LD_LIBRARY_PATH
+   - ament index has …
+   - rviz2 --help lists --display-config and --fixed-frame
+   - plugin … described
+   - librviz_default_plugins.so installed
+   - OGRE RenderSystem_GLES2 installed
+   - RTShader library installed
+   - no second libOgreMain in …/lib
 
 Results recorded in [`tests/results/`](../../tests/results/) (`scripts/record-results`, `scripts/verify-on-target`):
 

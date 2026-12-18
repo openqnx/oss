@@ -191,6 +191,19 @@ PASS python3-debugpy
 2. **Staging audits** (`scripts/check-all`) over what it installs: every undefined symbol resolvable, no library taken from the SDP where this tree builds one, development links present, no duplicate files, no host binaries or build paths, no private copies of libc, every DT_NEEDED a plain soname.
 3. **On the target**: [`test_python3_debugpy`](../../tests/src/) -- a program linked against python3-debugpy the way an application would be -- run on QNX 8.0, each check printing `ok`/`FAIL`:
 
+   - pydevd's Cython speed-ups are compiled: …
+   - initialize: capabilities
+   - breakpoint at line 5 verified
+   - configurationDone
+   - attach
+   - stopped at the breakpoint
+   - threads lists the stopped thread
+   - stack: work() at line 5 called from line 6
+   - locals n, total, label: …
+   - evaluate in the frame: …
+   - continue
+   - terminated event when the program ends
+   - program finished: rc …, output …
 
 Results recorded in [`tests/results/`](../../tests/results/) (`scripts/record-results`, `scripts/verify-on-target`):
 

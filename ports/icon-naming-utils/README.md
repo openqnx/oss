@@ -179,6 +179,12 @@ PASS icon-naming-utils
 2. **Staging audits** (`scripts/check-all`) over what it installs: every undefined symbol resolvable, no library taken from the SDP where this tree builds one, development links present, no duplicate files, no host binaries or build paths, no private copies of libc, every DT_NEEDED a plain soname.
 3. **On the target**: [`test_icon_naming_utils`](../../tests/src/) -- a program linked against icon-naming-utils the way an application would be -- run on QNX 8.0, each check printing `ok`/`FAIL`:
 
+   - icon-name-mapping -c actions ran
+   - gtk-new.png, stock_new-text.png, filenew.png -> document-new.png
+   - gtk-copy.svg -> edit-copy.svg (SVG icons too)
+   - no links for document-open (no icon)
+   - places: gnome-fs-directory.png -> folder.png
+   - no -c: usage, exit …
    - replace with a real check
 
 Results recorded in [`tests/results/`](../../tests/results/) (`scripts/record-results`, `scripts/verify-on-target`):

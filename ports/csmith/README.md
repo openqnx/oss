@@ -87,10 +87,7 @@ cmake -S src/csmith -B build/$QNX_ARCH/csmith -G Ninja \
       -DCMAKE_TOOLCHAIN_FILE=$PWD/toolchain/qnx-$QNX_ARCH.cmake \
       -DCMAKE_BUILD_TYPE=Release -DCMAKE_INSTALL_PREFIX=/usr/local \
       -DCMAKE_POLICY_VERSION_MINIMUM=3.5 -DBUILD_TESTING=OFF \
-      -DCMAKE_CXX_FLAGS=-std=gnu++17 \
-      -isystem \
-      $STAGE$PREFIX/include \
-      -D_LIBCPP_ENABLE_CXX17_REMOVED_BINDERS
+      "-DCMAKE_CXX_FLAGS=-std=gnu++17 -isystem $STAGE$PREFIX/include -D_LIBCPP_ENABLE_CXX17_REMOVED_BINDERS"
 cmake --build build/$QNX_ARCH/csmith -j$(nproc)
 DESTDIR=$STAGE cmake --install build/$QNX_ARCH/csmith
 ```
@@ -173,6 +170,23 @@ PASS csmith
 2. **Staging audits** (`scripts/check-all`) over what it installs: every undefined symbol resolvable, no library taken from the SDP where this tree builds one, development links present, no duplicate files, no host binaries or build paths, no private copies of libc, every DT_NEEDED a plain soname.
 3. **On the target**: [`test_csmith`](../../tests/src/) -- a program linked against csmith the way an application would be -- run on QNX 8.0, each check printing `ok`/`FAIL`:
 
+   - csmith --version: csmith 2.3.0
+   - three programs generated (…, … lines)
+   - same seed -> identical program
+   - different seed -> different program
+   - header records the seed
+   - header names the generator
+   - includes csmith.h
+   - defines main
+   - main prints the checksum
+   - defines func_1
+   - braces balanced (… pairs)
+   - --output writes the file
+   - header lists the options
+   - --no-pointers: no pointer variables
+   - --max-funcs 2: … function prototype(s)
+   - --nomain: no main()
+   - unknown option rejected
 
 Results recorded in [`tests/results/`](../../tests/results/) (`scripts/record-results`, `scripts/verify-on-target`):
 

@@ -221,6 +221,19 @@ PASS ntttcp-for-linux
 2. **Staging audits** (`scripts/check-all`) over what it installs: every undefined symbol resolvable, no library taken from the SDP where this tree builds one, development links present, no duplicate files, no host binaries or build paths, no private copies of libc, every DT_NEEDED a plain soname.
 3. **On the target**: [`test_ntttcp_for_linux`](../../tests/src/) -- a program linked against ntttcp-for-linux the way an application would be -- run on QNX 8.0, each check printing `ok`/`FAIL`:
 
+   - ntttcp -h: …
+   - TCP sender exited 0
+   - TCP receiver finished the test and exited 0 by itself
+   - sender pinned to CPU 0 (-m 2,0,...)
+   - TCP: the receiver got data, never more than the sender sent
+   - TCP: 4 connections tested (2 ports x 2 threads)
+   - both sides report … CPU core(s)
+   - JSON: computername is …
+   - JSON: port …, runTime 2
+   - JSON: totalBytes … MB = … bytes
+   - XML: ntttcpr result for …
+   - UDP: sender and receiver exited 0
+   - UDP: -B 8M limited 2 s to … bytes (<= 2.6 MB)
 
 Results recorded in [`tests/results/`](../../tests/results/) (`scripts/record-results`, `scripts/verify-on-target`):
 

@@ -183,6 +183,29 @@ PASS python3-jax
 2. **Staging audits** (`scripts/check-all`) over what it installs: every undefined symbol resolvable, no library taken from the SDP where this tree builds one, development links present, no duplicate files, no host binaries or build paths, no private copies of libc, every DT_NEEDED a plain soname.
 3. **On the target**: [`test_python3_jaxlib`](../../tests/src/) -- a program linked against python3-jax the way an application would be -- run on QNX 8.0, each check printing `ok`/`FAIL`:
 
+   - jaxlib version 0.4.30
+   - XLA CPU client: platform cpu, … device(s)
+   - jax version 0.4.30 on the CPU backend
+   - sum of squares 0..9 = 285
+   - matrix product
+   - 64-bit mode: float64 and int64 arrays
+   - jit: sin^2 + cos^2 = 1
+   - jit: traced once for two calls of the same shape
+   - grad(x^3 + 2x)(2) = 14
+   - second derivative = 12
+   - vmap(grad): [2, 5, 14]
+   - jacfwd of (xy, x+y) at (3, 4)
+   - while_loop: 2^10 = 1024
+   - scan: running sums 1 3 6 10 15
+   - cond
+   - solve: A x = b
+   - cholesky: L L^T = A
+   - eigh: eigenvalues as numpy's
+   - svd: singular values as numpy's
+   - det = 43
+   - random: the same key gives the same numbers
+   - random.normal: mean near 0, deviation near 1
+   - 0x483df7a0
 
 Results recorded in [`tests/results/`](../../tests/results/) (`scripts/record-results`, `scripts/verify-on-target`):
 

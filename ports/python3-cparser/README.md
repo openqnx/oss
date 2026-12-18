@@ -175,6 +175,18 @@ PASS python3-cparser
 2. **Staging audits** (`scripts/check-all`) over what it installs: every undefined symbol resolvable, no library taken from the SDP where this tree builds one, development links present, no duplicate files, no host binaries or build paths, no private copies of libc, every DT_NEEDED a plain soname.
 3. **On the target**: [`test_python3_cffi`](../../tests/src/) -- a program linked against python3-cparser the way an application would be -- run on QNX 8.0, each check printing `ok`/`FAIL`:
 
+   - _cffi_backend is the compiled extension
+   - strlen() through ABI mode
+   - abs()
+   - snprintf() with varargs
+   - qsort() with a Python callback
+   - div() returns a struct by value
+   - struct size and type name
+   - ffi.new allocates, ffi.cast to integer
+   - bad cdef raises CDefError
+   - Decl
+   - pycparser: operator precedence in the AST
+   - pycparser: C regenerated from the AST
 
 Results recorded in [`tests/results/`](../../tests/results/) (`scripts/record-results`, `scripts/verify-on-target`):
 

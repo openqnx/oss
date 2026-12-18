@@ -180,6 +180,23 @@ PASS clinfo
 2. **Staging audits** (`scripts/check-all`) over what it installs: every undefined symbol resolvable, no library taken from the SDP where this tree builds one, development links present, no duplicate files, no host binaries or build paths, no private copies of libc, every DT_NEEDED a plain soname.
 3. **On the target**: [`test_clinfo`](../../tests/src/) -- a program linked against clinfo the way an application would be -- run on QNX 8.0, each check printing `ok`/`FAIL`:
 
+   - --version: …
+   - --help: usage with --json and --list
+   - no platform: exit status 0
+   - no platform: \
+   - ICD loader properties: Khronos OpenCL ICD Loader, Khronos Group
+   - ICD loader profile: …
+   - --raw: #PLATFORMS 0 and [OCLICD/*] CL_ICDL_NAME
+   - --json: empty platforms array and the icd_loader object
+   - --list: nothing to list
+   - an unknown option is reported and ignored
+   - pocl: --list shows … and…
+   - pocl: --raw CL_PLATFORM_NAME
+   - pocl: the device is CL_DEVICE_TYPE_CPU
+   - pocl: CL_DEVICE_MAX_COMPUTE_UNITS …
+   - pocl: …  *\(.*\)/\1 \2/p' praw.txt | head -n 1)
+   - pocl: --json has the platform and its device
+   - pocl: --prop CL_DEVICE_TYPE prints that property only
 
 Results recorded in [`tests/results/`](../../tests/results/) (`scripts/record-results`, `scripts/verify-on-target`):
 

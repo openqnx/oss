@@ -175,6 +175,21 @@ PASS python3-annotated-types
 2. **Staging audits** (`scripts/check-all`) over what it installs: every undefined symbol resolvable, no library taken from the SDP where this tree builds one, development links present, no duplicate files, no host binaries or build paths, no private copies of libc, every DT_NEEDED a plain soname.
 3. **On the target**: [`test_python3_annotated_types`](../../tests/src/) -- a program linked against python3-annotated-types the way an application would be -- run on QNX 8.0, each check printing `ok`/`FAIL`:
 
+   - Annotated[int, Gt(0), Le(10)] carries the two markers
+   - Interval(ge=1, lt=5) iterates as Ge(1), Lt(5) (GroupedMetadata)
+   - an Interval yields only the bounds given
+   - markers compare and hash by value (frozen dataclasses)
+   - Len(2, 5) is MinLen(2) and MaxLen(5); Len(3) has no maximum
+   - MultipleOf, Unit
+   - Timezone: any (...), by name, a tzinfo
+   - MinLen found among the Annotated metadata
+   - LowerCase[str] is Predicate(str.islower)
+   - IsDigit (and its old plural IsDigits)
+   - IsFinite / IsNotFinite (a Not() predicate)
+   - IsNan, IsInfinite
+   - a user Predicate
+   - a predicate's repr names the function: …
+   - a percentage type 0..100 checked through the metadata
 
 Results recorded in [`tests/results/`](../../tests/results/) (`scripts/record-results`, `scripts/verify-on-target`):
 

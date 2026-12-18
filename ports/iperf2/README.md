@@ -172,6 +172,15 @@ PASS iperf2
 2. **Staging audits** (`scripts/check-all`) over what it installs: every undefined symbol resolvable, no library taken from the SDP where this tree builds one, development links present, no duplicate files, no host binaries or build paths, no private copies of libc, every DT_NEEDED a plain soname.
 3. **On the target**: [`test_iperf2`](../../tests/src/) -- a program linked against iperf2 the way an application would be -- run on QNX 8.0, each check printing `ok`/`FAIL`:
 
+   - iperf -v: 2.2.2
+   - TCP client run completed (after … retries)
+   - TCP: client sent exactly 2097152 bytes
+   - reverse (-R): the server sent 1048576 bytes to the client
+   - full duplex: 1048576 bytes in each direction (… lines)
+   - parallel (-P 2): stream bytes … + … = sum line …
+   - UDP: client sent 263168 bytes (257 datagrams of 1024)
+   - TCP: server received exactly 2097152 bytes
+   - UDP: server counted 257 datagrams, 263168 bytes (lost …)
 
 Results recorded in [`tests/results/`](../../tests/results/) (`scripts/record-results`, `scripts/verify-on-target`):
 

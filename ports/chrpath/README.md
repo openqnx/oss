@@ -211,6 +211,17 @@ PASS chrpath
 2. **Staging audits** (`scripts/check-all`) over what it installs: every undefined symbol resolvable, no library taken from the SDP where this tree builds one, development links present, no duplicate files, no host binaries or build paths, no private copies of libc, every DT_NEEDED a plain soname.
 3. **On the target**: [`test_chrpath`](../../tests/src/) -- a program linked against chrpath the way an application would be -- run on QNX 8.0, each check printing `ok`/`FAIL`:
 
+   - chrpath -v: 0.18
+   - -l: RPATH=/opt/qnx-chrpath-test/lib:/usr/local/lib
+   - -r /usr/local/lib: replaced
+   - -l after -r: RPATH=/usr/local/lib
+   - the edited program loads and runs
+   - a longer path is refused (exit …): $(echo
+   - -c: converted to RUNPATH
+   - the program runs with DT_RUNPATH
+   - -d: path deleted (-l: no rpath or runpath tag found)
+   - the program runs without a path
+   - a non-ELF file is an error (exit …): …
 
 Results recorded in [`tests/results/`](../../tests/results/) (`scripts/record-results`, `scripts/verify-on-target`):
 

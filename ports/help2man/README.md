@@ -173,6 +173,12 @@ PASS help2man
 2. **Staging audits** (`scripts/check-all`) over what it installs: every undefined symbol resolvable, no library taken from the SDP where this tree builds one, development links present, no duplicate files, no host binaries or build paths, no private copies of libc, every DT_NEEDED a plain soname.
 3. **On the target**: [`test_help2man`](../../tests/src/) -- a program linked against help2man the way an application would be -- run on QNX 8.0, each check printing `ok`/`FAIL`:
 
+   - help2man --version: 1.49.3
+   - man page identical to the build machine's help2man output (cksum …)
+   - .TH: name, section, date, version
+   - option -n, --name=NAME as a .TP entry
+   - -n description and -i [EXAMPLES] include (cksum …)
+   - a program that cannot run: error (exit …)
 
 Results recorded in [`tests/results/`](../../tests/results/) (`scripts/record-results`, `scripts/verify-on-target`):
 

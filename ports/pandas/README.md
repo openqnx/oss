@@ -182,6 +182,31 @@ PASS pandas
 2. **Staging audits** (`scripts/check-all`) over what it installs: every undefined symbol resolvable, no library taken from the SDP where this tree builds one, development links present, no duplicate files, no host binaries or build paths, no private copies of libc, every DT_NEEDED a plain soname.
 3. **On the target**: [`test_pandas`](../../tests/src/) -- a program linked against pandas the way an application would be -- run on QNX 8.0, each check printing `ok`/`FAIL`:
 
+   - Paris
+   - sort_values
+   - sales
+   - left merge: Tokyo has no country
+   - units
+   - concat
+   - date_range across Feb 29 2024
+   - hourly series resampled to daily sums
+   - UTC 12:00 -> New York 08:00 (EDT)
+   - Europe/Paris in January: +01:00
+   - to_datetime: 2024-03-10 is a Sunday
+   - timedelta: February 2024 has 29 days
+   - NEUTRINO
+   - missing value: isna, fillna
+   - NaN skipped by mean; interpolated
+   - ordered categorical
+   - to_csv / read_csv round trip
+   - to_json / read_json
+   - default string dtype is str; None is missing
+   - Copy-on-Write: changing a selected column leaves the frame alone
+   - time zones are zoneinfo.ZoneInfo (EDT -04:00)
+   - skew 1.6970563, kurtosis 3.152
+   - variance 12.5, std sqrt(12.5)
+   - symmetric data with a NaN skipped: skew 0
+   - 1..1000: skew 0, kurtosis equals the numpy formula (…)
 
 Results recorded in [`tests/results/`](../../tests/results/) (`scripts/record-results`, `scripts/verify-on-target`):
 

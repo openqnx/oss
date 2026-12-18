@@ -233,6 +233,12 @@ PASS wv
 2. **Staging audits** (`scripts/check-all`) over what it installs: every undefined symbol resolvable, no library taken from the SDP where this tree builds one, development links present, no duplicate files, no host binaries or build paths, no private copies of libc, every DT_NEEDED a plain soname.
 3. **On the target**: [`test_wv`](../../tests/src/) -- a program linked against wv the way an application would be -- run on QNX 8.0, each check printing `ok`/`FAIL`:
 
+   - test document: 20992 bytes
+   - wvVersion: …
+   - wvText: \
+   - wvHtml: an HTML page with the text
+   - wvSummary: … document properties
+   - a non-Word file is refused (exit …)
 
 Results recorded in [`tests/results/`](../../tests/results/) (`scripts/record-results`, `scripts/verify-on-target`):
 

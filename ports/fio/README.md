@@ -216,6 +216,14 @@ PASS fio
 2. **Staging audits** (`scripts/check-all`) over what it installs: every undefined symbol resolvable, no library taken from the SDP where this tree builds one, development links present, no duplicate files, no host binaries or build paths, no private copies of libc, every DT_NEEDED a plain soname.
 3. **On the target**: [`test_fio`](../../tests/src/) -- a program linked against fio the way an application would be -- run on QNX 8.0, each check printing `ok`/`FAIL`:
 
+   - sequential write + read with verify=crc32c: exit 0
+   - report: seqwrite wrote 2048 KiB (and read them back to verify), seqread read 2048 KiB, error 0
+   - report: 32 I/Os of 64 KiB per direction
+   - fio.dat is 2097152 bytes
+   - blocks start with the verify header magic 0xacca
+   - a corrupted byte: crc32c verify failure at offset 196608 (exit …)
+   - verify=pattern: the 64 KiB file is 0x5aa5c33c repeated, verified
+   - posixaio random writes (iodepth 8) and mmap reads, md5-verified: 1024 KiB each
 
 Results recorded in [`tests/results/`](../../tests/results/) (`scripts/record-results`, `scripts/verify-on-target`):
 

@@ -175,6 +175,14 @@ PASS python3-terminado
 2. **Staging audits** (`scripts/check-all`) over what it installs: every undefined symbol resolvable, no library taken from the SDP where this tree builds one, development links present, no duplicate files, no host binaries or build paths, no private copies of libc, every DT_NEEDED a plain soname.
 3. **On the target**: [`test_python3_terminado`](../../tests/src/) -- a program linked against python3-terminado the way an application would be -- run on QNX 8.0, each check printing `ok`/`FAIL`:
 
+   - the server says setup first
+   - a command typed on stdin runs; its output comes on stdout
+   - set_size reaches the pseudo-terminal (rows, columns: 33 101)
+   - exit ends the terminal (disconnect)
+   - two named terminals: …
+   - two clients of one named terminal both see its output
+   - terminate removes one
+   - shutdown kills the rest
 
 Results recorded in [`tests/results/`](../../tests/results/) (`scripts/record-results`, `scripts/verify-on-target`):
 

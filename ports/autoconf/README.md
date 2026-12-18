@@ -200,6 +200,16 @@ PASS autoconf
 2. **Staging audits** (`scripts/check-all`) over what it installs: every undefined symbol resolvable, no library taken from the SDP where this tree builds one, development links present, no duplicate files, no host binaries or build paths, no private copies of libc, every DT_NEEDED a plain soname.
 3. **On the target**: [`test_autoconf`](../../tests/src/) -- a program linked against autoconf the way an application would be -- run on QNX 8.0, each check printing `ok`/`FAIL`:
 
+   - perl: …
+   - autoconf --version (its own #! line): …
+   - autoconf generated configure (… lines)
+   - autoheader: config.h.in has #undef HAVE_TURBO
+   - configure --version: …
+   - configure ran on this sh
+   - info.txt substituted
+   - config.h: HAVE_TURBO 1, FLAVOUR_NAME \
+   - defaults: no turbo, flavour=plain
+   - a configure stopped by AC_MSG_ERROR exits non-zero (…)
 
 Results recorded in [`tests/results/`](../../tests/results/) (`scripts/record-results`, `scripts/verify-on-target`):
 

@@ -245,6 +245,32 @@ PASS strongswan
 2. **Staging audits** (`scripts/check-all`) over what it installs: every undefined symbol resolvable, no library taken from the SDP where this tree builds one, development links present, no duplicate files, no host binaries or build paths, no private copies of libc, every DT_NEEDED a plain soname.
 3. **On the target**: [`test_strongswan`](../../tests/src/) -- a program linked against strongswan the way an application would be -- run on QNX 8.0, each check printing `ok`/`FAIL`:
 
+   - …: all … suites passed ($*)
+   - … (… suite) passed on its own
+   - pki --help: strongSwan 6.2.0 PKI tool
+   - pki --gen: ECDSA 256 key (PEM)
+   - pki --print key: ECDSA 256 bits
+   - pki --self: CA certificate
+   - CA subject: …
+   - CA issuer = subject
+   - CA serial 01:02:03:04:05
+   - CA flags:$(echo
+   - CA pubkey: ECDSA 256 bits
+   - CA name constraint: permitted qnx.test
+   - pki --gen: RSA 2048 key
+   - pki --pub: public key extracted
+   - pki --issue: end-entity certificate
+   - EE subject: …
+   - EE issuer: the CA
+   - EE altNames: moon.qnx.test
+   - EE flags: serverAuth, not CA
+   - EE pubkey: RSA 2048 bits
+   - pki --verify: …
+   - pki --verify: CA against itself trusted
+   - pki --verify against another CA: untrusted (rc 1)
+   - pki --verify: SAN outside the CA's name constraint untrusted (constraints plugin)
+   - charon started (pid …), answering over vici after …s
+   - ... and 8 more
 
 Results recorded in [`tests/results/`](../../tests/results/) (`scripts/record-results`, `scripts/verify-on-target`):
 

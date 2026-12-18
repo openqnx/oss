@@ -203,6 +203,9 @@ PASS tzdata
 2. **Staging audits** (`scripts/check-all`) over what it installs: every undefined symbol resolvable, no library taken from the SDP where this tree builds one, development links present, no duplicate files, no host binaries or build paths, no private copies of libc, every DT_NEEDED a plain soname.
 3. **On the target**: [`test_tzdata_tools`](../../tests/src/) -- a program linked against tzdata the way an application would be -- run on QNX 8.0, each check printing `ok`/`FAIL`:
 
+   - zdump installed
+   - zic compiles a zone source
+   - its POSIX footer <+0330>-3:30<+0430>,M4.1.0,M10.1.0
 
 Results recorded in [`tests/results/`](../../tests/results/) (`scripts/record-results`, `scripts/verify-on-target`):
 

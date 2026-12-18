@@ -188,6 +188,20 @@ PASS python3-sentencepiece
 2. **Staging audits** (`scripts/check-all`) over what it installs: every undefined symbol resolvable, no library taken from the SDP where this tree builds one, development links present, no duplicate files, no host binaries or build paths, no private copies of libc, every DT_NEEDED a plain soname.
 3. **On the target**: [`test_python3_sentencepiece`](../../tests/src/) -- a program linked against python3-sentencepiece the way an application would be -- run on QNX 8.0, each check printing `ok`/`FAIL`:
 
+   - sentencepiece 0.2.1
+   - a BPE model trained from an iterator of 40 sentences (… bytes)
+   - 64 pieces
+   - <unk> <s> </s> are 0 1 2
+   - ick
+   - ids …
+   - pieces and ids map to each other
+   - decode from ids and from pieces
+   - round trip: \"…\" -> … ids -> \"…\"
+   - a brown fox
+   - add_bos and add_eos: …
+   - the model serialized again encodes alike
+   - training to files: m.model and m.vocab
+   - the model file encodes like the first; m.vocab lists the 64 pieces
 
 Results recorded in [`tests/results/`](../../tests/results/) (`scripts/record-results`, `scripts/verify-on-target`):
 

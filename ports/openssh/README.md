@@ -212,6 +212,18 @@ PASS openssh
 2. **Staging audits** (`scripts/check-all`) over what it installs: every undefined symbol resolvable, no library taken from the SDP where this tree builds one, development links present, no duplicate files, no host binaries or build paths, no private copies of libc, every DT_NEEDED a plain soname.
 3. **On the target**: [`test_openssh`](../../tests/src/) -- a program linked against openssh the way an application would be -- run on QNX 8.0, each check printing `ok`/`FAIL`:
 
+   - ssh-keygen -t ed25519
+   - fingerprint: …
+   - private and public key fingerprints agree
+   - ssh-keygen -y re-derives the public key
+   - ssh-keygen -t rsa -b 2048
+   - -Y sign: msg.txt.sig
+   - -Y verify: good signature
+   - -Y verify rejects a tampered file
+   - sshd -t: configuration valid
+   - ssh to 127.0.0.1:… ran a command (key auth): …
+   - host key recorded in known_hosts
+   - scp (SFTP) copied a file
 
 Results recorded in [`tests/results/`](../../tests/results/) (`scripts/record-results`, `scripts/verify-on-target`):
 

@@ -189,6 +189,25 @@ PASS python3-tiktoken
 2. **Staging audits** (`scripts/check-all`) over what it installs: every undefined symbol resolvable, no library taken from the SDP where this tree builds one, development links present, no duplicate files, no host binaries or build paths, no private copies of libc, every DT_NEEDED a plain soname.
 3. **On the target**: [`test_python3_tiktoken`](../../tests/src/) -- a program linked against python3-tiktoken the way an application would be -- run on QNX 8.0, each check printing `ok`/`FAIL`:
 
+   - merges: 'abc' -> [257], 'abab' -> [256, 256], 'cab' -> [99, 256]
+   - the split pattern keeps words and spaces apart (no merge across them)
+   - a merged UTF-8 pair: 'é' (c3 a9) -> 258
+   - merge priority: 'bc' (rank 256) before 'ab' (257): 'abc' -> [97, 256]
+   - 'abcd': ab first, then ab+c -> [258, 100]
+   - n_vocab is the highest token + 1
+   - an allowed special token is one token
+   - <|pad|>
+   - a special token in the text is refused by default (ValueError)
+   - disallowed_special=() and encode_ordinary encode it as plain text
+   - is_special_token, decoding a special token
+   - decode() and decode_bytes() give the text back
+   - decode_with_offsets: one character offset per token, increasing
+   - single tokens both ways
+   - U+D55C is [258, 0x9c]; its first token alone decodes to U+FFFD
+   - encode_batch / decode_batch (threads) agree with single calls
+   - an Encoding survives pickling
+   - 60 kB of text: … tokens, round trip
+   - list_encoding_names
 
 Results recorded in [`tests/results/`](../../tests/results/) (`scripts/record-results`, `scripts/verify-on-target`):
 

@@ -211,6 +211,18 @@ PASS socat
 2. **Staging audits** (`scripts/check-all`) over what it installs: every undefined symbol resolvable, no library taken from the SDP where this tree builds one, development links present, no duplicate files, no host binaries or build paths, no private copies of libc, every DT_NEEDED a plain soname.
 3. **On the target**: [`test_socat`](../../tests/src/) -- a program linked against socat the way an application would be -- run on QNX 8.0, each check printing `ok`/`FAIL`:
 
+   - socat -V: version 1.8.1.3
+   - built with OpenSSL
+   - built with readline
+   - TCP relay through tr: HELLO FROM QNX
+   - 1 MiB file through TCP: identical
+   - UNIX socket relay through tr (rot13): nopqrs
+   - UDP: 3 datagrams received in order
+   - OpenSSL: verified TLS connection (pinned certificate), TLS SECRET
+   - OpenSSL: a wrong commonname is refused
+   - EXEC:cat on a pseudo-terminal
+   - procan: reports the process id
+   - filan: fd 0 (/dev/null) is a character device
 
 Results recorded in [`tests/results/`](../../tests/results/) (`scripts/record-results`, `scripts/verify-on-target`):
 

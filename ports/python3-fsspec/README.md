@@ -175,6 +175,32 @@ PASS python3-fsspec
 2. **Staging audits** (`scripts/check-all`) over what it installs: every undefined symbol resolvable, no library taken from the SDP where this tree builds one, development links present, no duplicate files, no host binaries or build paths, no private copies of libc, every DT_NEEDED a plain soname.
 3. **On the target**: [`test_python3_fsspec`](../../tests/src/) -- a program linked against python3-fsspec the way an application would be -- run on QNX 8.0, each check printing `ok`/`FAIL`:
 
+   - filesystem('file') is the (cached) LocalFileSystem instance
+   - cat, a byte range, head and tail
+   - seek and read in an opened file
+   - info: name, size, type
+   - b.txt
+   - glob
+   - du, exists, isdir, isfile
+   - write_text / read_text (UTF-8, 12 bytes)
+   - modified() is the file's time
+   - copy and mv
+   - c.txt
+   - rm of a file and of a directory tree
+   - a missing file raises FileNotFoundError
+   - filesystem('memory')
+   - /d/deep
+   - line 2\n
+   - rm(recursive) in memory
+   - two
+   - deleting a key removes the file
+   - compression=…: the file is real … data (… bytes), read back with compression='infer'
+   - infer_compression
+   - dir/blob.bin
+   - a chained URL: zip://dir/a.txt::file://<archive>
+   - k.txt
+   - url_to_fs('memory://bucket/key.txt')
+   - ... and 5 more
 
 Results recorded in [`tests/results/`](../../tests/results/) (`scripts/record-results`, `scripts/verify-on-target`):
 

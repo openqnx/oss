@@ -88,11 +88,7 @@ cmake -S src/coolprop -B build/$QNX_ARCH/coolprop -G Ninja \
       -DBUILD_TESTING=OFF \
       -DCOOLPROP_SHARED_LIBRARY=ON \
       -DCOOLPROP_USE_CCACHE=OFF \
-      -DCMAKE_CXX_FLAGS=-std=gnu++17 \
-      -isystem \
-      $STAGE$PREFIX/include \
-      -Wa,-I$SRC_DIR/coolprop/dev \
-      $QNX_PREFIX_MAP_FLAGS
+      "-DCMAKE_CXX_FLAGS=-std=gnu++17 -isystem $STAGE$PREFIX/include -Wa,-I$SRC_DIR/coolprop/dev $QNX_PREFIX_MAP_FLAGS"
 cmake --build build/$QNX_ARCH/coolprop -j$(nproc)
 DESTDIR=$STAGE cmake --install build/$QNX_ARCH/coolprop
 ```

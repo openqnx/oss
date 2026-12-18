@@ -99,24 +99,11 @@ meson setup build/$QNX_ARCH/gst-plugins-good src/gst-plugins-good/subprojects/gs
       -Dexamples=disabled \
       -Ddoc=disabled \
       -Dnls=enabled \
-      # \
-      ported \
-      and \
-      enabled \
       -Dflac=enabled \
       -Dpng=enabled \
       -Djpeg=enabled \
       -Dvpx=enabled \
       -Dlame=enabled \
-      # \
-      Linux-kernel \
-      or \
-      desktop-only \
-      subsystems \
-      QNX \
-      does \
-      not \
-      have \
       -Dv4l2=disabled \
       -Doss=disabled \
       -Doss4=disabled \
@@ -130,10 +117,21 @@ meson setup build/$QNX_ARCH/gst-plugins-good src/gst-plugins-good/subprojects/gs
       -Ddirectsound=disabled \
       -Dosxaudio=disabled \
       -Dosxvideo=disabled \
-      # \
-      not \
-      ported \
-      (yet
+      -Dcairo=enabled \
+      -Dsoup=enabled \
+      -Dwavpack=disabled \
+      -Dspeex=disabled \
+      -Dtaglib=disabled \
+      -Dtwolame=disabled \
+      -Dmpg123=disabled \
+      -Dshout2=disabled \
+      -Ddv=disabled \
+      -Ddv1394=disabled \
+      -Daalib=disabled \
+      -Dlibcaca=disabled \
+      -Dgdk-pixbuf=enabled \
+      -Dbz2=enabled \
+      -Dadaptivedemux2=disabled
 ninja -C build/$QNX_ARCH/gst-plugins-good
 DESTDIR=$STAGE ninja -C build/$QNX_ARCH/gst-plugins-good install
 ```

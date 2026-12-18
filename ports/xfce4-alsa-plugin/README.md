@@ -195,6 +195,16 @@ PASS xfce4-alsa-plugin
 2. **Staging audits** (`scripts/check-all`) over what it installs: every undefined symbol resolvable, no library taken from the SDP where this tree builds one, development links present, no duplicate files, no host binaries or build paths, no private copies of libc, every DT_NEEDED a plain soname.
 3. **On the target**: [`test_xfce4_alsa_plugin`](../../tests/src/) -- a program linked against xfce4-alsa-plugin the way an application would be -- run on QNX 8.0, each check printing `ok`/`FAIL`:
 
+   - libalsa.so and alsa.desktop installed
+   - alsa.desktop names the module
+   - libalsa.so loads (ldd), with libasound.so.5
+   - the no-card message is built in (patches/0002)
+   - labwc up (headless)
+   - private D-Bus session bus
+   - panel configuration written to xfconf
+   - xfce4-panel with the plugin running after 6 s
+   - the panel loaded the plugin (libalsa.so mapped)
+   - xfce4-panel --quit
 
 Results recorded in [`tests/results/`](../../tests/results/) (`scripts/record-results`, `scripts/verify-on-target`):
 

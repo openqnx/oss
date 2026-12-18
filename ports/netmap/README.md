@@ -217,6 +217,15 @@ PASS netmap
 2. **Staging audits** (`scripts/check-all`) over what it installs: every undefined symbol resolvable, no library taken from the SDP where this tree builds one, development links present, no duplicate files, no host binaries or build paths, no private copies of libc, every DT_NEEDED a plain soname.
 3. **On the target**: [`test_netmap`](../../tests/src/) -- a program linked against netmap the way an application would be -- run on QNX 8.0, each check printing `ok`/`FAIL`:
 
+   - /dev/netmap (io-sock netmap)
+   - VALE: sent 1000 x 60 bytes
+   - VALE: received 1000 packets, 60000 bytes
+   - pipe: received 5000 packets, 640000 bytes
+   - txseq -> rxseq: … packets
+   - rxseq: no sequence gap or reordering
+   - pcap file: 5724 bytes (24 + 50 x (16 + 98))
+   - nmreplay: … frames, all of 98 bytes
+   - missing interface: refused (No such device)
 
 Results recorded in [`tests/results/`](../../tests/results/) (`scripts/record-results`, `scripts/verify-on-target`):
 

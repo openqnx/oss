@@ -175,6 +175,32 @@ PASS python3-itsdangerous
 2. **Staging audits** (`scripts/check-all`) over what it installs: every undefined symbol resolvable, no library taken from the SDP where this tree builds one, development links present, no duplicate files, no host binaries or build paths, no private copies of libc, every DT_NEEDED a plain soname.
 3. **On the target**: [`test_python3_itsdangerous`](../../tests/src/) -- a program linked against python3-itsdangerous the way an application would be -- run on QNX 8.0, each check printing `ok`/`FAIL`:
 
+   - Signer.sign: value.HMAC-SHA1 as computed with hashlib/hmac
+   - unsign returns the value
+   - … is refused (BadSignature)
+   - another secret key does not validate it
+   - the salt separates two uses of one key
+   - SHA-512 as the digest method (86 base64 characters)
+   - key_derivation='hmac'
+   - key rotation: a value signed with the old key still verifies
+   - key rotation: new values are signed with the newest key
+   - the new key alone refuses the old signature
+   - TimestampSigner: value.timestamp.signature
+   - the timestamp is the current time (…)
+   - its signature covers value and timestamp (known answer)
+   - unsign(max_age=60, return_timestamp=True)
+   - a 100 s old signature passes max_age=1000
+   - a 100 s old signature fails max_age=10 (SignatureExpired with payload and date)
+   - a signature without timestamp is refused (BadTimeSignature)
+   - Serializer: JSON round trip
+   - URLSafeSerializer.dumps(…) = eyJhIjoxfQ.<known signature>
+   - URL-safe characters only; round trip
+   - a long payload is zlib compressed (marked by a leading '.')
+   - a tampered token is refused
+   - loads_unsafe returns (False, payload) for a bad signature
+   - another salt does not load it
+   - URLSafeTimedSerializer: round trip with max_age and timestamp
+   - ... and 2 more
 
 Results recorded in [`tests/results/`](../../tests/results/) (`scripts/record-results`, `scripts/verify-on-target`):
 

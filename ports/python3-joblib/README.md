@@ -175,6 +175,17 @@ PASS python3-joblib
 2. **Staging audits** (`scripts/check-all`) over what it installs: every undefined symbol resolvable, no library taken from the SDP where this tree builds one, development links present, no duplicate files, no host binaries or build paths, no private copies of libc, every DT_NEEDED a plain soname.
 3. **On the target**: [`test_python3_joblib`](../../tests/src/) -- a program linked against python3-joblib the way an application would be -- run on QNX 8.0, each check printing `ok`/`FAIL`:
 
+   - threading backend: Parallel(n_jobs=2), results in input order
+   - threading backend: four 0.2 s sleeps ran on … threads (… s)
+   - n_jobs=1 runs in the caller
+   - a worker's exception reaches the caller
+   - process pool: Parallel(n_jobs=2) did not finish within 300 s
+   - process pool (default backend): Parallel(n_jobs=2), results in input order
+   - o.pkl
+   - compressed dump is smaller and loads back equal
+   - a NumPy array: dump, load, and load memory-mapped
+   - joblib.hash of arrays
+   - joblib.hash: equal objects, equal hashes
 
 Results recorded in [`tests/results/`](../../tests/results/) (`scripts/record-results`, `scripts/verify-on-target`):
 

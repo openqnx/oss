@@ -169,6 +169,18 @@ PASS wlr-randr
 2. **Staging audits** (`scripts/check-all`) over what it installs: every undefined symbol resolvable, no library taken from the SDP where this tree builds one, development links present, no duplicate files, no host binaries or build paths, no private copies of libc, every DT_NEEDED a plain soname.
 3. **On the target**: [`test_wlr_randr`](../../tests/src/) -- a program linked against wlr-randr the way an application would be -- run on QNX 8.0, each check printing `ok`/`FAIL`:
 
+   - labwc up (headless)
+   - without a compositor: exit …
+   - --help lists --output, --scale and --transform
+   - lists HEADLESS-1, enabled
+   - current mode:…
+   - scale 2 applied
+   - transform 90 applied
+   - --json names HEADLESS-1 with transform 90
+   - custom mode 800x600 is current
+   - --off disables the output
+   - --on enables it again
+   - unknown output: exit … (…)
 
 Results recorded in [`tests/results/`](../../tests/results/) (`scripts/record-results`, `scripts/verify-on-target`):
 

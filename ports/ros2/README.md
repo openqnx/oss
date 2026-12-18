@@ -286,6 +286,14 @@ PASS ros2
 2. **Staging audits** (`scripts/check-all`) over what it installs: every undefined symbol resolvable, no library taken from the SDP where this tree builds one, development links present, no duplicate files, no host binaries or build paths, no private copies of libc, every DT_NEEDED a plain soname.
 3. **On the target**: [`test_ros2`](../../tests/src/) -- a program linked against ros2 the way an application would be -- run on QNX 8.0, each check printing `ok`/`FAIL`:
 
+   - import rclpy, std_msgs/geometry_msgs messages, tf2_py, tf2_ros (with yaml, numpy)
+   - imports: …
+   - PoseWithCovariance.covariance is a 36-element NumPy array
+   - tf2_py BufferCore: world->b = (1, 2, 0), 90 deg about z (got (…, …, …))
+   - tf2_py BufferCore: b->world = (-2, 1, 0) (got (…, …, …))
+   - rclpy: String published by one node received by another (…)
+   - tf2_ros: world->tool = (1, 2, 0.5), 90 deg about z (got (…, …, …) q.z …)
+   - tf2_ros: no world->tool transform within 20 s (frames: …)
 
 Results recorded in [`tests/results/`](../../tests/results/) (`scripts/record-results`, `scripts/verify-on-target`):
 

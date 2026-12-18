@@ -175,6 +175,19 @@ PASS python3-jupyterlab-server
 2. **Staging audits** (`scripts/check-all`) over what it installs: every undefined symbol resolvable, no library taken from the SDP where this tree builds one, development links present, no duplicate files, no host binaries or build paths, no private copies of libc, every DT_NEEDED a plain soname.
 3. **On the target**: [`test_python3_jupyterlab_server`](../../tests/src/) -- a program linked against python3-jupyterlab-server the way an application would be -- run on QNX 8.0, each check printing `ok`/`FAIL`:
 
+   - python -m jupyterlab_server answers on /api/status
+   - settings list: … schemas
+   - overrides.json sets the schema default
+   - PUT a user setting (JSON5 with a comment and a trailing comma)
+   - returned parsed and raw
+   - stored as …
+   - a value against the schema is refused: …
+   - two workspaces from the directory: …
+   - PUT and GET a workspace
+   - /lab/api/workspaces/qnx
+   - translations list English
+   - /lab renders the page with its config (HTTP …, appName …, mode …, workspace …)
+   - shut down
 
 Results recorded in [`tests/results/`](../../tests/results/) (`scripts/record-results`, `scripts/verify-on-target`):
 

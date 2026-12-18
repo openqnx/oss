@@ -191,6 +191,19 @@ PASS python3-pyzmq
 2. **Staging audits** (`scripts/check-all`) over what it installs: every undefined symbol resolvable, no library taken from the SDP where this tree builds one, development links present, no duplicate files, no host binaries or build paths, no private copies of libc, every DT_NEEDED a plain soname.
 3. **On the target**: [`test_python3_pyzmq`](../../tests/src/) -- a program linked against python3-pyzmq the way an application would be -- run on QNX 8.0, each check printing `ok`/`FAIL`:
 
+   - pyzmq and libzmq 4.x
+   - libzmq has CURVE (libsodium)
+   - the Cython backend is used: …
+   - Z85 encode (RFC 32 test vector)
+   - Z85 decode
+   - SUB receives only its topic (… messages)
+   - a 1 MiB multipart message, zero-copy frames
+   - ROUTER sees each DEALER identity
+   - replies routed back by identity
+   - curve_keypair and curve_public agree
+   - CURVE-encrypted request arrives
+   - CURVE-encrypted reply
+   - asyncio PAIR echo, 5 messages
 
 Results recorded in [`tests/results/`](../../tests/results/) (`scripts/record-results`, `scripts/verify-on-target`):
 

@@ -175,6 +175,13 @@ PASS python3-annotated-doc
 2. **Staging audits** (`scripts/check-all`) over what it installs: every undefined symbol resolvable, no library taken from the SDP where this tree builds one, development links present, no duplicate files, no host binaries or build paths, no private copies of libc, every DT_NEEDED a plain soname.
 3. **On the target**: [`test_python3_annotated_doc`](../../tests/src/) -- a program linked against python3-annotated-doc the way an application would be -- run on QNX 8.0, each check printing `ok`/`FAIL`:
 
+   - documentation attribute and repr
+   - equality and hashing by the text
+   - comparison with a non-Doc is NotImplemented
+   - the argument is positional-only
+   - Doc found in the Annotated metadata of parameters and return value
+   - the annotated type stays int; without extras the metadata is stripped
+   - the annotated function runs unchanged
 
 Results recorded in [`tests/results/`](../../tests/results/) (`scripts/record-results`, `scripts/verify-on-target`):
 

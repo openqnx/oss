@@ -178,6 +178,16 @@ PASS ninja
 2. **Staging audits** (`scripts/check-all`) over what it installs: every undefined symbol resolvable, no library taken from the SDP where this tree builds one, development links present, no duplicate files, no host binaries or build paths, no private copies of libc, every DT_NEEDED a plain soname.
 3. **On the target**: [`test_ninja`](../../tests/src/) -- a program linked against ninja the way an application would be -- run on QNX 8.0, each check printing `ok`/`FAIL`:
 
+   - first build
+   - all.txt = QNX ONE TWO
+   - second run: no work to do
+   - implicit dependency hdr.txt rebuilt b.up
+   - a.up left alone
+   - -t targets all
+   - -t query all.txt (inputs and outputs)
+   - -t commands a.up
+   - -t clean removed outputs
+   - -n dry run builds nothing
 
 Results recorded in [`tests/results/`](../../tests/results/) (`scripts/record-results`, `scripts/verify-on-target`):
 

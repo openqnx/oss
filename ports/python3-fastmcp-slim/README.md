@@ -179,6 +179,20 @@ PASS python3-fastmcp-slim
 2. **Staging audits** (`scripts/check-all`) over what it installs: every undefined symbol resolvable, no library taken from the SDP where this tree builds one, development links present, no duplicate files, no host binaries or build paths, no private copies of libc, every DT_NEEDED a plain soname.
 3. **On the target**: [`test_python3_fastmcp_slim`](../../tests/src/) -- a program linked against python3-fastmcp-slim the way an application would be -- run on QNX 8.0, each check printing `ok`/`FAIL`:
 
+   - steps
+   - minimum
+   - mul(6, 7) = 42 (data and structured content)
+   - a default argument
+   - b=-1 raises ToolError with the validation message
+   - progress notifications 1/3, 2/3, 3/3
+   - a log message from ctx.info reached the client
+   - square
+   - a prompt
+   - a tool of the mounted server
+   - mul
+   - an RS256 JWT
+   - HTTP with a valid bearer token: the tool answers
+   - a token for another audience is refused
 
 Results recorded in [`tests/results/`](../../tests/results/) (`scripts/record-results`, `scripts/verify-on-target`):
 

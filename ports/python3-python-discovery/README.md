@@ -175,6 +175,25 @@ PASS python3-python-discovery
 2. **Staging audits** (`scripts/check-all`) over what it installs: every undefined symbol resolvable, no library taken from the SDP where this tree builds one, development links present, no duplicate files, no host binaries or build paths, no private copies of libc, every DT_NEEDED a plain soname.
 3. **On the target**: [`test_python3_python_discovery`](../../tests/src/) -- a program linked against python3-python-discovery the way an application would be -- run on QNX 8.0, each check printing `ok`/`FAIL`:
 
+   - cpython3.14-64: implementation, 3.14, 64-bit
+   - python3: any implementation, major 3
+   - >=3.10,<4 is a specifier set
+   - an absolute path is kept as a path spec
+   - current_system: CPython ….….…
+   - version_release_str and python_name
+   - 64-bit interpreter
+   - system_prefix is sys.base_prefix
+   - spec string CPythonX.Y.Z-64-<machine>
+   - to_json / from_json round trip
+   - from_exe runs the interpreter as a child and reads it back
+   - DiskCache wrote the probe result
+   - a second probe comes back the same (from the cache)
+   - get_interpreter by absolute path
+   - get_interpreter python….… from PATH
+   - a list of specs: the first that exists wins (python2.1 skipped)
+   - python2.1 does not exist: None
+   - SimpleSpecifierSet >=3.10,!=3.12.*
+   - 3.14.0rc2 < 3.14.0
 
 Results recorded in [`tests/results/`](../../tests/results/) (`scripts/record-results`, `scripts/verify-on-target`):
 

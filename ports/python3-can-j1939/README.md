@@ -175,6 +175,32 @@ PASS python3-can-j1939
 2. **Staging audits** (`scripts/check-all`) over what it installs: every undefined symbol resolvable, no library taken from the SDP where this tree builds one, development links present, no duplicate files, no host binaries or build paths, no private copies of libc, every DT_NEEDED a plain soname.
 3. **On the target**: [`test_python3_canlibs`](../../tests/src/) -- a program linked against python3-can-j1939 the way an application would be -- run on QNX 8.0, each check printing `ok`/`FAIL`:
 
+   - bitstruct: pack('u1u3u4s16', 1, 2, 3, -4) is a3fffc (Python and C)
+   - bitstruct: unpack gives (1, 2, 3, -4)
+   - bitstruct: float, text and raw fields; byteswap; calcsize
+   - crccheck: CRC-32 cbf43926, CRC-16/CCITT-FALSE 29b1, CRC-8 f4, CRC-16/MODBUS 4b37
+   - crccheck: incremental CRC, calcbytes, 8-bit checksum 221
+   - argparse_addons: Integer(0, 255) parses 0x10
+   - textparser: 'Hello, World!' parses into its tokens: …
+   - ExtMsg
+   - cantools: EngineData encodes to e02e82372f123400
+   - cantools: and decodes back (3000 rpm, 90 degC, -100.5 Nm, Second, 0x1234)
+   - cantools: raw values 12000, 130, -201, 2
+   - ValueA
+   - cantools: ExtMsg 3930 is 1234.5 l
+   - cantools decode prints the decoded candump line
+   - cantools: a KCD dump loads again and encodes the same bytes
+   - canmatrix: the DBC loads: 3 frames, EngineSpeed 16 bits factor 0.25 rpm, Gear 15 = Reverse
+   - canmatrix: EngineData encodes (raw values) to e02e82372f123400
+   - canmatrix: and decodes (3000.0, raw torque -201, Second)
+   - canconvert DBC -> SYM and back keeps Torque (12 bits, signed, factor 0.5)
+   - cancompare reports the changed CoolantTemp only
+   - isotp: 7 bytes cross as one single frame 7E0#0701020304050607
+   - isotp: a 300-byte message is reassembled
+   - isotp: on the wire: first frame 11 2C, 42 consecutive frames (21, 22, ...), 6 flow controls 30 08 01 (…/…)
+   - isotp: and 100 bytes the other way
+   - isotp: with CAN FD the 300 bytes take 5 frames of up to 64 bytes (…)
+   - ... and 20 more
 
 Results recorded in [`tests/results/`](../../tests/results/) (`scripts/record-results`, `scripts/verify-on-target`):
 

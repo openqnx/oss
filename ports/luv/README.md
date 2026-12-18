@@ -180,6 +180,25 @@ PASS luv
 3. **On the target**: [`test_luv`](../../tests/src/) -- a program linked against luv the way an application would be -- run on QNX 8.0, each check printing `ok`/`FAIL`:
 
    - luajit interpreter found
+   - package.loadlib libluv.so luaopen_luv
+   - luv module table
+   - libuv >= 1.44 (
+   - tcp bind 127.0.0.1:0
+   - tcp listening port assigned
+   - fs_open for writing in /tmp
+   - fs_read returns the same 4096 bytes
+   - uv.spawn /bin/sh
+   - loop finished before the 15 s guard
+   - hrtime is monotonic
+   - timers fired in timeout order (10 ms before 60 ms)
+   - repeating timer fired 3 times
+   - idle handle ran
+   - tcp client connected over loopback
+   - tcp echo reply upper-cased by the server
+   - async fs_stat reports 4096 bytes
+   - child stdout read through a pipe
+   - child exit status 3
+   - fs_unlink removed the file
 
 Results recorded in [`tests/results/`](../../tests/results/) (`scripts/record-results`, `scripts/verify-on-target`):
 

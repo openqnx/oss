@@ -181,6 +181,23 @@ PASS python3-nbconvert
 2. **Staging audits** (`scripts/check-all`) over what it installs: every undefined symbol resolvable, no library taken from the SDP where this tree builds one, development links present, no duplicate files, no host binaries or build paths, no private copies of libc, every DT_NEEDED a plain soname.
 3. **On the target**: [`test_python3_nbconvert`](../../tests/src/) -- a program linked against python3-nbconvert the way an application would be -- run on QNX 8.0, each check printing `ok`/`FAIL`:
 
+   - lab HTML: Markdown rendered (heading, bold, table)
+   - code highlighted by Pygments
+   - + PNG in body and
+   - the lab template with JupyterLab CSS variables (jupyterlab_pygments style)
+   - classic template
+   - ANSI colours become HTML spans
+   - Markdown export
+   - Python script export
+   - TagRemovePreprocessor drops the tagged cell
+   - outputs
+   - SanitizeHTML (turbohtml) removes the script: …
+   - strip_ansi filter
+   - markdown2html filter (mistune)
+   - ExecutePreprocessor runs the notebook
+   - jupyter nbconvert --to html --execute writes live.html
+   - --to script --stdout
+   - a custom Jinja2 template: …
 
 Results recorded in [`tests/results/`](../../tests/results/) (`scripts/record-results`, `scripts/verify-on-target`):
 

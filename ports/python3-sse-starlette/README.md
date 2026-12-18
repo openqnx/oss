@@ -175,6 +175,14 @@ PASS python3-sse-starlette
 2. **Staging audits** (`scripts/check-all`) over what it installs: every undefined symbol resolvable, no library taken from the SDP where this tree builds one, development links present, no duplicate files, no host binaries or build paths, no private copies of libc, every DT_NEEDED a plain soname.
 3. **On the target**: [`test_python3_sse_starlette`](../../tests/src/) -- a program linked against python3-sse-starlette the way an application would be -- run on QNX 8.0, each check printing `ok`/`FAIL`:
 
+   - ServerSentEvent.encode: id, event, multi-line data, retry, CRLF line ends: …
+   - sep=\"\\n\" for LF line ends
+   - a comment and a bare data event
+   - CRLF in the data splits lines too
+   - status, content type, no-store and X-Accel-Buffering
+   - event
+   - ping comments while the generator waits (…), then the event
+   - data: 1
 
 Results recorded in [`tests/results/`](../../tests/results/) (`scripts/record-results`, `scripts/verify-on-target`):
 

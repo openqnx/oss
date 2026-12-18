@@ -280,6 +280,15 @@ PASS gdb
 2. **Staging audits** (`scripts/check-all`) over what it installs: every undefined symbol resolvable, no library taken from the SDP where this tree builds one, development links present, no duplicate files, no host binaries or build paths, no private copies of libc, every DT_NEEDED a plain soname.
 3. **On the target**: [`test_gdb`](../../tests/src/) -- a program linked against gdb the way an application would be -- run on QNX 8.0, each check printing `ok`/`FAIL`:
 
+   - info functions finds expand_input (symbol table)
+   - info address main
+   - x/3i main disassembles
+   - breakpoint set on expand_input
+   - run: stopped at the breakpoint
+   - bt: expand_input ... main
+   - program output after continue: forty-two
+   - inferior exited normally
+   - expression evaluator (print 6*7, print/x 255)
 
 Results recorded in [`tests/results/`](../../tests/results/) (`scripts/record-results`, `scripts/verify-on-target`):
 

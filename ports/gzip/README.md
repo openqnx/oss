@@ -189,6 +189,18 @@ PASS gzip
 2. **Staging audits** (`scripts/check-all`) over what it installs: every undefined symbol resolvable, no library taken from the SDP where this tree builds one, development links present, no duplicate files, no host binaries or build paths, no private copies of libc, every DT_NEEDED a plain soname.
 3. **On the target**: [`test_gzip`](../../tests/src/) -- a program linked against gzip the way an application would be -- run on QNX 8.0, each check printing `ok`/`FAIL`:
 
+   - gzip replaces the file with .gz
+   - compressed to under a fifth (… -> … bytes)
+   - -t: the file is intact
+   - -d gives the original back
+   - -k keeps the input; -9 (…) is not larger than -1 (…)
+   - -dc to stdout
+   - zcat
+   - gunzip
+   - -S sets the suffix
+   - zdiff: compressed and plain file are equal
+   - a truncated file is detected
+   - a damaged file is detected
 
 Results recorded in [`tests/results/`](../../tests/results/) (`scripts/record-results`, `scripts/verify-on-target`):
 

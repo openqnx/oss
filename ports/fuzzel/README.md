@@ -218,6 +218,16 @@ PASS fuzzel
 2. **Staging audits** (`scripts/check-all`) over what it installs: every undefined symbol resolvable, no library taken from the SDP where this tree builds one, development links present, no duplicate files, no host binaries or build paths, no private copies of libc, every DT_NEEDED a plain soname.
 3. **On the target**: [`test_fuzzel`](../../tests/src/) -- a program linked against fuzzel the way an application would be -- run on QNX 8.0, each check printing `ok`/`FAIL`:
 
+   - fuzzel --version: 1.15.0
+   - built with PNG (libpng) and SVG (nanosvg) icons, without cairo
+   - --help: usage with --dmenu, --config and --check-config ($(echo
+   - every library fuzzel needs loads (ldd: … libraries)
+   - --check-config accepts a valid fuzzel.ini
+   - --check-config rejects an unknown key (names it)
+   - without a compositor: exit …
+   - labwc up (headless)
+   - dmenu mode, --auto-select: the single entry is printed, exit 0
+   - dmenu mode: fuzzel stays up on the headless compositor until stopped (no seat to select with)
 
 Results recorded in [`tests/results/`](../../tests/results/) (`scripts/record-results`, `scripts/verify-on-target`):
 

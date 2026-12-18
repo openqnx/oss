@@ -179,6 +179,32 @@ PASS python3-jupyter-server
 2. **Staging audits** (`scripts/check-all`) over what it installs: every undefined symbol resolvable, no library taken from the SDP where this tree builds one, development links present, no duplicate files, no host binaries or build paths, no private copies of libc, every DT_NEEDED a plain soname.
 3. **On the target**: [`test_python3_jupyter_server`](../../tests/src/) -- a program linked against python3-jupyter-server the way an application would be -- run on QNX 8.0, each check printing `ok`/`FAIL`:
 
+   - /api reports version …
+   - /api/status
+   - /api/contents
+   - a.ipynb
+   - GET a text file
+   - GET the notebook back
+   - b.ipynb
+   - POST copy_from: …
+   - a checkpoint
+   - t.txt
+   - kernel specs
+   - the kernel logo is served
+   - POST /api/kernels starts a kernel
+   - code runs over the kernel websocket
+   - /api/kernels/…/interrupt
+   - restart
+   - after the restart the namespace is fresh
+   - status counts one kernel
+   - /api/kernels/…
+   - a session starts its kernel
+   - the kernel runs in the root directory
+   - /api/sessions
+   - /api/sessions/…
+   - Prometheus /metrics
+   - qnx-secret
+   - ... and 3 more
 
 Results recorded in [`tests/results/`](../../tests/results/) (`scripts/record-results`, `scripts/verify-on-target`):
 

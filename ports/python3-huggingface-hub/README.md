@@ -179,6 +179,32 @@ PASS python3-huggingface-hub
 2. **Staging audits** (`scripts/check-all`) over what it installs: every undefined symbol resolvable, no library taken from the SDP where this tree builds one, development links present, no duplicate files, no host binaries or build paths, no private copies of libc, every DT_NEEDED a plain soname.
 3. **On the target**: [`test_python3_huggingface_hub`](../../tests/src/) -- a program linked against python3-huggingface-hub the way an application would be -- run on QNX 8.0, each check printing `ok`/`FAIL`:
 
+   - HF_ENDPOINT and HF_HOME are taken from the environment
+   - config.json
+   - hf_xet is not installed and the library knows it (plain HTTP transfer)
+   - hf_hub_download returns <cache>/models--qnx--tiny/snapshots/<commit>/config.json
+   - hidden_size
+   - the cache holds refs/main with the commit and the blob named by its ETag
+   - a second call returns the cached file: no further GET
+   - a 307200-byte file arrives complete (by commit id)
+   - local_files_only=True: served from the cache without any request
+   - local_files_only for a file not in the cache raises LocalEntryNotFoundError
+   - a file the repository lacks raises EntryNotFoundError
+   - a repository that does not exist raises RepositoryNotFoundError
+   - an invalid repository id is refused before any request (…)
+   - test
+   - /api/models/qnx/tiny
+   - model_info of a missing repository raises RepositoryNotFoundError
+   - docs/README.md
+   - scan_cache_dir: one repository, 3 files, … bytes
+   - scan_cache_dir: one revision, referred to by main
+   - fsspec.filesystem('hf') is HfFileSystem
+   - hf://qnx/tiny/config.json read through fsspec
+   - tags
+   - RepoCard: changed metadata is written back as YAML
+   - with telemetry disabled the library never asked for the agent harness registry
+   - hf version: …
+   - ... and 4 more
 
 Results recorded in [`tests/results/`](../../tests/results/) (`scripts/record-results`, `scripts/verify-on-target`):
 

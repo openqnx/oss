@@ -213,6 +213,17 @@ PASS ripgrep
 2. **Staging audits** (`scripts/check-all`) over what it installs: every undefined symbol resolvable, no library taken from the SDP where this tree builds one, development links present, no duplicate files, no host binaries or build paths, no private copies of libc, every DT_NEEDED a plain soname.
 3. **On the target**: [`test_ripgrep`](../../tests/src/) -- a program linked against ripgrep the way an application would be -- run on QNX 8.0, each check printing `ok`/`FAIL`:
 
+   - --version: …
+   - its libraries load (ldd)
+   - exit status 0 with matches
+   - no match: exit status 1, nothing printed
+   - a pattern that does not parse: exit status 2, 'regex parse error'
+   - --type-list: …
+   - --json: a match record for line 5 with its text, and a summary
+   - --mmap and --no-mmap both count 2
+   - a file with NUL bytes: …
+   - -a searches it as text: 1 matching line
+   - 200 files in 10 directories: 50 contain the word, the same list with -j 1
 
 Results recorded in [`tests/results/`](../../tests/results/) (`scripts/record-results`, `scripts/verify-on-target`):
 

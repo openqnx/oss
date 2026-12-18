@@ -163,6 +163,15 @@ PASS ros2-jazzy-moveit2
 2. **Staging audits** (`scripts/check-all`) over what it installs: every undefined symbol resolvable, no library taken from the SDP where this tree builds one, development links present, no duplicate files, no host binaries or build paths, no private copies of libc, every DT_NEEDED a plain soname.
 3. **On the target**: [`test_ros2_jazzy_moveit2`](../../tests/src/) -- a program linked against ros2-jazzy-moveit2 the way an application would be -- run on QNX 8.0, each check printing `ok`/`FAIL`:
 
+   - ament index has …
+   - move_group is up; a 0.4 m box added at (1.5, 0, 0)
+   - check_state_validity: (0, 0) collides with the box
+   - check_state_validity: (0, pi/2) is collision-free
+   - Pilz PTP (0,0) -> (pi/2,0): … s (trapezoid pi/2 + 1 = … s), error code …
+   - OMPL RRTConnect found a plan around the box (… points, error code …, attempt … of 3)
+   - it ends at the goal (1.2, 0) (got (…, …))
+   - every trajectory point is collision-free (… checked)
+   - it is time-parameterised: … s >= the 3.4 s straight-line minimum
 
 Results recorded in [`tests/results/`](../../tests/results/) (`scripts/record-results`, `scripts/verify-on-target`):
 

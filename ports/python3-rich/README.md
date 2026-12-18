@@ -175,6 +175,20 @@ PASS python3-rich
 2. **Staging audits** (`scripts/check-all`) over what it installs: every undefined symbol resolvable, no library taken from the SDP where this tree builds one, development links present, no duplicate files, no host binaries or build paths, no private copies of libc, every DT_NEEDED a plain soname.
 3. **On the target**: [`test_python3_rich`](../../tests/src/) -- a program linked against python3-rich the way an application would be -- run on QNX 8.0, each check printing `ok`/`FAIL`:
 
+   - markup [bold red] to ANSI SGR 1;31: …
+   - bold
+   - from_markup and from_ansi
+   - cell width: Hangul and CJK take two cells
+   - an ASCII table, right-justified column, every line 13 cells with the wide characters
+   - a Panel with a title
+   - Syntax with line numbers
+   - Markdown: heading, bullets, code
+   - a Tree with guides
+   - Pretty of a dict
+   - an emoji code
+   - export_html: a class with font-weight bold
+   - a Progress task reaches 100%
+   - print_exception renders the traceback
 
 Results recorded in [`tests/results/`](../../tests/results/) (`scripts/record-results`, `scripts/verify-on-target`):
 

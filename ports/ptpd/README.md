@@ -223,6 +223,13 @@ PASS ptpd
 2. **Staging audits** (`scripts/check-all`) over what it installs: every undefined symbol resolvable, no library taken from the SDP where this tree builds one, development links present, no duplicate files, no host binaries or build paths, no private copies of libc, every DT_NEEDED a plain soname.
 3. **On the target**: [`test_ptpd`](../../tests/src/) -- a program linked against ptpd the way an application would be -- run on QNX 8.0, each check printing `ok`/`FAIL`:
 
+   - ptpd2 -v: version 2.3.1
+   - -O: default configuration (domain 0, multicast)
+   - -e ptpengine:domain: setting help
+   - -k: domain 500 rejected (allowed 0..127)
+   - -k: the unicast master configuration on … is OK
+   - ptpd2 running: port in PTP_MASTER state after … s (status file)
+   - status: IPv4 unicast transport
 
 Results recorded in [`tests/results/`](../../tests/results/) (`scripts/record-results`, `scripts/verify-on-target`):
 

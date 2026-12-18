@@ -181,6 +181,17 @@ PASS python3-jupyter-core
 2. **Staging audits** (`scripts/check-all`) over what it installs: every undefined symbol resolvable, no library taken from the SDP where this tree builds one, development links present, no duplicate files, no host binaries or build paths, no private copies of libc, every DT_NEEDED a plain soname.
 3. **On the target**: [`test_python3_jupyter_core`](../../tests/src/) -- a program linked against python3-jupyter-core the way an application would be -- run on QNX 8.0, each check printing `ok`/`FAIL`:
 
+   - jupyter --version lists jupyter_core …
+   - cfg
+   - share
+   - jupyter hello runs jupyter-hello with its arguments and exit code
+   - an unknown subcommand is an error naming it
+   - jupyter without arguments lists the subcommands it found
+   - from-config
+   - a command-line option overrides the config file
+   - rt2
+   - secure_write makes a file only its owner can read
+   - jupyter troubleshoot reports the interpreter
 
 Results recorded in [`tests/results/`](../../tests/results/) (`scripts/record-results`, `scripts/verify-on-target`):
 

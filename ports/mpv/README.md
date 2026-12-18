@@ -263,6 +263,25 @@ PASS mpv
 2. **Staging audits** (`scripts/check-all`) over what it installs: every undefined symbol resolvable, no library taken from the SDP where this tree builds one, development links present, no duplicate files, no host binaries or build paths, no private copies of libc, every DT_NEEDED a plain soname.
 3. **On the target**: [`test_mpv`](../../tests/src/) -- a program linked against mpv the way an application would be -- run on QNX 8.0, each check printing `ok`/`FAIL`:
 
+   - --version: mpv v0.42.0
+   - runs on libplacebo v7.387.0
+   - $(echo
+   - --help prints the usage text
+   - --list-options: … lines
+   - video output: …
+   - audio output: …
+   - protocols: file:// and https://
+   - ffmpeg made the clip (… bytes)
+   - --vo=null --ao=null: played to the end, exit 0
+   - a file that is not there: exit 2
+   - --vo=image --frames=3: 3 PNG files
+   - each frame: PNG signature, IHDR 160x120
+   - --ao=pcm: a RIFF/WAVE file
+   - the WAV file holds the two seconds (… bytes)
+   - Lua script: …
+   - labwc up (headless)
+   - --vo=wlshm: …
+   - --vo=wlshm: 20 frames into wl_shm buffers, exit 0
 
 Results recorded in [`tests/results/`](../../tests/results/) (`scripts/record-results`, `scripts/verify-on-target`):
 

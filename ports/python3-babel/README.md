@@ -179,6 +179,20 @@ PASS python3-babel
 2. **Staging audits** (`scripts/check-all`) over what it installs: every undefined symbol resolvable, no library taken from the SDP where this tree builds one, development links present, no duplicate files, no host binaries or build paths, no private copies of libc, every DT_NEEDED a plain soname.
 3. **On the target**: [`test_python3_babel`](../../tests/src/) -- a program linked against python3-babel the way an application would be -- run on QNX 8.0, each check printing `ok`/`FAIL`:
 
+   - locale names
+   - full
+   - long
+   - yyyy-MM-dd HH:mm zzzz
+   - timedelta formatting
+   - decimal grouping per locale
+   - EUR
+   - percent and compact
+   - parsing numbers
+   - few
+   - Bye
+   - .po written and read back
+   - compiled .mo used by gettext
+   - pybabel extract
 
 Results recorded in [`tests/results/`](../../tests/results/) (`scripts/record-results`, `scripts/verify-on-target`):
 

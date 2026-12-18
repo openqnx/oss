@@ -246,6 +246,20 @@ PASS avahi
 2. **Staging audits** (`scripts/check-all`) over what it installs: every undefined symbol resolvable, no library taken from the SDP where this tree builds one, development links present, no duplicate files, no host binaries or build paths, no private copies of libc, every DT_NEEDED a plain soname.
 3. **On the target**: [`test_avahi`](../../tests/src/) -- a program linked against avahi the way an application would be -- run on QNX 8.0, each check printing `ok`/`FAIL`:
 
+   - avahi D-Bus policy installed
+   - private D-Bus system bus listening
+   - avahi-daemon started: …
+   - joined the mDNS group on lo0 (127.0.0.1)
+   - client tools version 0.9-rc5
+   - avahi-publish-service: service established
+   - avahi-browse -r: QNX Test Service at ….local 127.0.0.1:4242
+   - TXT record board=qemu sdp=8.0
+   - own host name resolves to 127.0.0.1 over mDNS
+   - avahi-resolve -a 127.0.0.1 -> ….local
+   - published address record qnx-extra-$$.local resolves
+   - avahi-daemon exited cleanly on SIGTERM
+   - PID file removed
+   - avahi-publish-service quit cleanly on SIGTERM
 
 Results recorded in [`tests/results/`](../../tests/results/) (`scripts/record-results`, `scripts/verify-on-target`):
 

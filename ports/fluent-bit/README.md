@@ -201,6 +201,12 @@ PASS fluent-bit
 2. **Staging audits** (`scripts/check-all`) over what it installs: every undefined symbol resolvable, no library taken from the SDP where this tree builds one, development links present, no duplicate files, no host binaries or build paths, no private copies of libc, every DT_NEEDED a plain soname.
 3. **On the target**: [`test_fluent_bit`](../../tests/src/) -- a program linked against fluent-bit the way an application would be -- run on QNX 8.0, each check printing `ok`/`FAIL`:
 
+   - version 5.2.1
+   - --help lists the options
+   - dummy input: 3 records
+   - modify filter added os=QNX
+   - tail + grep: the 2 ERROR lines
+   - INFO lines filtered out
 
 Results recorded in [`tests/results/`](../../tests/results/) (`scripts/record-results`, `scripts/verify-on-target`):
 

@@ -175,6 +175,12 @@ PASS python3-executing
 2. **Staging audits** (`scripts/check-all`) over what it installs: every undefined symbol resolvable, no library taken from the SDP where this tree builds one, development links present, no duplicate files, no host binaries or build paths, no private copies of libc, every DT_NEEDED a plain soname.
 3. **On the target**: [`test_python3_executing`](../../tests/src/) -- a program linked against python3-executing the way an application would be -- run on QNX 8.0, each check printing `ok`/`FAIL`:
 
+   - the running call: …
+   - two calls on one line are told apart
+   - __getattr__ finds the attribute node: …
+   - __add__ finds the BinOp node: …
+   - the executing statement is an Assign
+   - Source.for_filename parses the file
 
 Results recorded in [`tests/results/`](../../tests/results/) (`scripts/record-results`, `scripts/verify-on-target`):
 

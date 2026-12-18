@@ -182,6 +182,16 @@ PASS zip
 2. **Staging audits** (`scripts/check-all`) over what it installs: every undefined symbol resolvable, no library taken from the SDP where this tree builds one, development links present, no duplicate files, no host binaries or build paths, no private copies of libc, every DT_NEEDED a plain soname.
 3. **On the target**: [`test_zip`](../../tests/src/) -- a program linked against zip the way an application would be -- run on QNX 8.0, each check printing `ok`/`FAIL`:
 
+   - zip -v: Zip 3.0
+   - built with LARGE_FILE_SUPPORT and ZIP64_SUPPORT
+   - stored abc.txt: PK\\3\\4 header, CRC-32 352441c2 in it
+   - stored (-0): the data is in the archive verbatim
+   - deflate -9: two 37 KiB text files, archive … bytes ($(echo
+   - -sf lists abc.txt rep.txt sub/ sub/inner.txt sub/rep2.txt
+   - -d removes rep.txt
+   - -u: abc.txt updated
+   - zipnote -w: entry and archive comments written and read back
+   - zipsplit -n 40000: … parts, largest … bytes
 
 Results recorded in [`tests/results/`](../../tests/results/) (`scripts/record-results`, `scripts/verify-on-target`):
 

@@ -174,6 +174,21 @@ PASS python3-packaging
 2. **Staging audits** (`scripts/check-all`) over what it installs: every undefined symbol resolvable, no library taken from the SDP where this tree builds one, development links present, no duplicate files, no host binaries or build paths, no private copies of libc, every DT_NEEDED a plain soname.
 3. **On the target**: [`test_python3_packaging`](../../tests/src/) -- a program linked against python3-packaging the way an application would be -- run on QNX 8.0, each check printing `ok`/`FAIL`:
 
+   - 1.10.0 > 1.9.9; 2.0 == 2.0.0
+   - dev < alpha < beta < rc < final < post
+   - 2.4.1rc2+qnx.8: pre-release, local qnx.8
+   - >=1.0,<2.0,!=1.5.*
+   - 1.2
+   - compatible release ~=1.4.0
+   - 2.0rc1
+   - an unparsable version is not contained (26.0: no exception)
+   - socks
+   - marker python_version >= 3.8 true here
+   - markers for this platform
+   - none
+   - first tag is for this CPython
+   - canonicalize_name
+   - parse_sdist_filename
 
 Results recorded in [`tests/results/`](../../tests/results/) (`scripts/record-results`, `scripts/verify-on-target`):
 

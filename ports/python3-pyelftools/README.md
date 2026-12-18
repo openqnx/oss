@@ -180,6 +180,21 @@ PASS python3-pyelftools
 2. **Staging audits** (`scripts/check-all`) over what it installs: every undefined symbol resolvable, no library taken from the SDP where this tree builds one, development links present, no duplicate files, no host binaries or build paths, no private copies of libc, every DT_NEEDED a plain soname.
 3. **On the target**: [`test_python3_pyelftools`](../../tests/src/) -- a program linked against python3-pyelftools the way an application would be -- run on QNX 8.0, each check printing `ok`/`FAIL`:
 
+   - the Python executable is 64-bit little-endian ELF
+   - EM_AARCH64
+   - … program headers, … PT_LOAD, one executable
+   - PT_INTERP names the QNX run-time linker: …
+   - DT_NEEDED lists libc.so.6
+   - section .text: PROGBITS, executable, … bytes
+   - no libc.so.6 found in /proc/boot, /usr/lib, /lib, /system/lib
+   - …: a shared object for the same machine as Python
+   - it has a PT_DYNAMIC segment
+   - DT_SONAME is libc.so.6
+   - dynamic tags: string table, symbol table, hash table
+   - printf, malloc, pthread_create and open are dynamic symbols
+   - each is a defined function with an address
+   - bytes that are not ELF raise ELFError
+   - readelf-style descriptions
 
 Results recorded in [`tests/results/`](../../tests/results/) (`scripts/record-results`, `scripts/verify-on-target`):
 

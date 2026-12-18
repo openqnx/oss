@@ -179,6 +179,18 @@ PASS python3-virtualenv
 2. **Staging audits** (`scripts/check-all`) over what it installs: every undefined symbol resolvable, no library taken from the SDP where this tree builds one, development links present, no duplicate files, no host binaries or build paths, no private copies of libc, every DT_NEEDED a plain soname.
 3. **On the target**: [`test_python3_virtualenv`](../../tests/src/) -- a program linked against python3-virtualenv the way an application would be -- run on QNX 8.0, each check printing `ok`/`FAIL`:
 
+   - virtualenv env1 created (rc 0, bin/python)
+   - env python: sys.prefix is env1, base_prefix the installation, Python 3.14
+   - env pip is the environment's own: …
+   - env does not see the installation's site-packages (filelock)
+   - env pip installs a local wheel into the environment
+   - the package stays in the environment (the installation does not see it)
+   - bin/activate: python and VIRTUAL_ENV point at env1
+   - --system-site-packages: the installation's filelock is visible
+   - --without-pip: no pip in env2
+   - -p <absolute path> found by python-discovery
+   - -p python3 found on PATH
+   - -p python2.1 (absent) fails and names the spec (rc …)
 
 Results recorded in [`tests/results/`](../../tests/results/) (`scripts/record-results`, `scripts/verify-on-target`):
 

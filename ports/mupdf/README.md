@@ -199,6 +199,14 @@ PASS mupdf
 2. **Staging audits** (`scripts/check-all`) over what it installs: every undefined symbol resolvable, no library taken from the SDP where this tree builds one, development links present, no duplicate files, no host binaries or build paths, no private copies of libc, every DT_NEEDED a plain soname.
 3. **On the target**: [`test_mupdf`](../../tests/src/) -- a program linked against mupdf the way an application would be -- run on QNX 8.0, each check printing `ok`/`FAIL`:
 
+   - create: a PDF is written
+   - info: 1 page
+   - pages: media box 200x100
+   - draw -F txt: text extracted
+   - render at 72 dpi: 200x100 PNM
+   - render at 144 dpi: 400x200 PNG
+   - rendering contains the blue rectangle
+   - mutool run: JavaScript reads the document
 
 Results recorded in [`tests/results/`](../../tests/results/) (`scripts/record-results`, `scripts/verify-on-target`):
 

@@ -165,41 +165,8 @@ cmake -S src/gdal -B build/$QNX_ARCH/gdal -G Ninja \
       -DGDAL_USE_CURL=ON \
       -DGDAL_USE_GEOTIFF_INTERNAL=ON \
       -DGDAL_USE_ICONV=OFF \
-      # \
-      json-c's \
-      own \
-      directory: \
-      FindJSONC \
-      would \
-      otherwise \
-      take \
-      the \
-      json.h \
-      of \
-      # \
-      the \
-      libjson \
-      port \
-      in \
-      include/ \
-      and \
-      the \
-      build \
-      fails \
-      on \
-      json_object \
       -DJSONC_INCLUDE_DIR="$STAGE$PREFIX/include/json-c" \
-      # \
-      ... \
-      and \
-      as \
-      -isystem", ahead of the toolchain's -isystem for include/
-                   # (CMake 3.28 gives qcc "-Wp,-isystem, \
-      , \
-      which \
-      goes \
-      after \
-      it
+      -DCMAKE_USER_MAKE_RULES_OVERRIDE="$RECIPE_DIR/gdal/files/qcc-isystem.cmake"
 cmake --build build/$QNX_ARCH/gdal -j$(nproc)
 DESTDIR=$STAGE cmake --install build/$QNX_ARCH/gdal
 ```

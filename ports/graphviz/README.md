@@ -9,8 +9,8 @@
 | Upstream | https://gitlab.com/graphviz/graphviz.git (tag `16.1.3`) |
 | Build system | CMake |
 | QNX patches | 1 |
-| Build dependencies | [`gd`](../gd/) [`cairo`](../cairo/) [`pango`](../pango/) [`expat`](../expat/) [`zlib`](../zlib/) [`libtool`](../libtool/) [`freetype`](../freetype/) [`fontconfig`](../fontconfig/) [`libwebp`](../libwebp/) [`poppler`](../poppler/) [`glib`](../glib/) [`libx11`](../libx11/) [`libxrender`](../libxrender/) |
-| Run-time dependencies | [`cairo`](../cairo/) [`expat`](../expat/) [`gd`](../gd/) [`gettext`](../gettext/) [`glib`](../glib/) [`harfbuzz`](../harfbuzz/) [`libtool`](../libtool/) [`libwebp`](../libwebp/) [`libx11`](../libx11/) [`libxrender`](../libxrender/) [`pango`](../pango/) [`poppler`](../poppler/) [`zlib`](../zlib/) |
+| Build dependencies | [`gd`](../gd/) [`cairo`](../cairo/) [`pango`](../pango/) [`expat`](../expat/) [`zlib`](../zlib/) [`libtool`](../libtool/) [`freetype`](../freetype/) [`fontconfig`](../fontconfig/) [`libwebp`](../libwebp/) [`poppler`](../poppler/) [`glib`](../glib/) [`libx11`](../libx11/) [`libxrender`](../libxrender/) [`gdk-pixbuf`](../gdk-pixbuf/) [`librsvg`](../librsvg/) |
+| Run-time dependencies | [`cairo`](../cairo/) [`expat`](../expat/) [`gd`](../gd/) [`gdk-pixbuf`](../gdk-pixbuf/) [`gettext`](../gettext/) [`glib`](../glib/) [`harfbuzz`](../harfbuzz/) [`librsvg`](../librsvg/) [`libtool`](../libtool/) [`libwebp`](../libwebp/) [`libx11`](../libx11/) [`libxrender`](../libxrender/) [`pango`](../pango/) [`poppler`](../poppler/) [`zlib`](../zlib/) |
 | Targets | QNX SDP 8.0 — `aarch64le`, `x86_64` |
 | On-target test | [`test_graphviz`](../../tests/src/) |
 
@@ -67,15 +67,15 @@ source ./env.sh aarch64le              # or x86_64; once per shell
 
 `env.sh` sets up the cross compiler (`qcc`/`q++`), the staging tree `stage/<arch>/usr/local` (= `/usr/local` on the target), pkg-config, and the CMake/Meson toolchain files.
 
-**Build the dependencies first** (53 component(s)), or let `qnxbuild` do it:
+**Build the dependencies first** (62 component(s)), or let `qnxbuild` do it:
 
 ```bash
-./scripts/qnxbuild gd cairo pango expat zlib libtool freetype fontconfig libwebp poppler glib libx11 libxrender
+./scripts/qnxbuild gd cairo pango expat zlib libtool freetype fontconfig libwebp poppler glib libx11 libxrender gdk-pixbuf librsvg
 ```
 
-<details><summary>Full build chain (53)</summary>
+<details><summary>Full build chain (62)</summary>
 
-[`aom`](../aom/) [`brotli`](../brotli/) [`bzip2`](../bzip2/) [`cairo`](../cairo/) [`dav1d`](../dav1d/) [`expat`](../expat/) [`fontconfig`](../fontconfig/) [`freetype`](../freetype/) [`fribidi`](../fribidi/) [`gd`](../gd/) [`gettext`](../gettext/) [`giflib`](../giflib/) [`glib`](../glib/) [`graphite2`](../graphite2/) [`harfbuzz`](../harfbuzz/) [`icu`](../icu/) [`lcms2`](../lcms2/) [`libavif`](../libavif/) [`libde265`](../libde265/) [`libffi`](../libffi/) [`libheif`](../libheif/) [`libiconv`](../libiconv/) [`libjpeg-turbo`](../libjpeg-turbo/) [`libpng`](../libpng/) [`libtiff`](../libtiff/) [`libtool`](../libtool/) [`libunistring`](../libunistring/) [`libwebp`](../libwebp/) [`libx11`](../libx11/) [`libxau`](../libxau/) [`libxcb`](../libxcb/) [`libxdmcp`](../libxdmcp/) [`libxext`](../libxext/) [`libxft`](../libxft/) [`libxrender`](../libxrender/) [`libyuv`](../libyuv/) [`lzo`](../lzo/) [`ncurses`](../ncurses/) [`openh264`](../openh264/) [`openjpeg`](../openjpeg/) [`openjph`](../openjph/) [`pango`](../pango/) [`pcre2`](../pcre2/) [`pixman`](../pixman/) [`poppler`](../poppler/) [`pthread-stubs`](../pthread-stubs/) [`x265`](../x265/) [`xcb-proto`](../xcb-proto/) [`xorgproto`](../xorgproto/) [`xtrans`](../xtrans/) [`xz`](../xz/) [`zlib`](../zlib/) [`zstd`](../zstd/)
+[`aom`](../aom/) [`brotli`](../brotli/) [`bzip2`](../bzip2/) [`cairo`](../cairo/) [`dav1d`](../dav1d/) [`expat`](../expat/) [`fontconfig`](../fontconfig/) [`freetype`](../freetype/) [`fribidi`](../fribidi/) [`gd`](../gd/) [`gdbm`](../gdbm/) [`gdk-pixbuf`](../gdk-pixbuf/) [`gettext`](../gettext/) [`giflib`](../giflib/) [`glib`](../glib/) [`graphite2`](../graphite2/) [`harfbuzz`](../harfbuzz/) [`icu`](../icu/) [`lcms2`](../lcms2/) [`libavif`](../libavif/) [`libde265`](../libde265/) [`libffi`](../libffi/) [`libheif`](../libheif/) [`libiconv`](../libiconv/) [`libjpeg-turbo`](../libjpeg-turbo/) [`libpng`](../libpng/) [`librsvg`](../librsvg/) [`libtiff`](../libtiff/) [`libtool`](../libtool/) [`libunistring`](../libunistring/) [`libwebp`](../libwebp/) [`libx11`](../libx11/) [`libxau`](../libxau/) [`libxcb`](../libxcb/) [`libxdmcp`](../libxdmcp/) [`libxext`](../libxext/) [`libxft`](../libxft/) [`libxml2`](../libxml2/) [`libxrender`](../libxrender/) [`libyuv`](../libyuv/) [`lzo`](../lzo/) [`ncurses`](../ncurses/) [`openh264`](../openh264/) [`openjpeg`](../openjpeg/) [`openjph`](../openjph/) [`openssl`](../openssl/) [`pango`](../pango/) [`pcre2`](../pcre2/) [`pixman`](../pixman/) [`poppler`](../poppler/) [`pthread-stubs`](../pthread-stubs/) [`python3`](../python3/) [`readline`](../readline/) [`rust`](../rust/) [`sqlite`](../sqlite/) [`x265`](../x265/) [`xcb-proto`](../xcb-proto/) [`xorgproto`](../xorgproto/) [`xtrans`](../xtrans/) [`xz`](../xz/) [`zlib`](../zlib/) [`zstd`](../zstd/)
 </details>
 
 ### 2. Get the upstream source
@@ -125,14 +125,14 @@ Why the configuration looks like this (from [`recipe.sh`](recipe.sh)):
 
 - graphviz: graph layout and drawing -- dot, neato, circo, fdp, sfdp, twopi, osage, patchwork and the graph tools (gvpr, gc, acyclic, tred, ccomps ...), with libcgraph/libgvc for programs (doxygen draws its diagrams with dot).
 - A font to lay text out with: with no font at all, the pango text layout returns garbage label heights (a 2x32767 PNG of a six-node graph).
-- Renderers: cairo/pango (PNG, SVG, PDF, PS), gd (GIF, JPEG, ...), webp, PDF input (poppler), the X11 window output (-Txlib, Xwayland), and the core ones (SVG, dot, json, plain). Plugins are loaded with libltdl (libtool) from lib/graphviz, listed in its config file: `dot -c` writes that file on the target -- the apk trigger (apk.trigger) does it whenever a package changes lib/graphviz; after an oss-get install, run `dot -c` once. No GUIs (smyrna, gvedit: GTK2/Qt+OpenGL), no GDK plugin, no language bindings (SWIG, Tcl ...). Python runs the build's generator scripts.
+- Renderers: cairo/pango (PNG, SVG, PDF, PS), gd (GIF, JPEG, ...), webp, PDF input (poppler), SVG images in graphs (rsvg plugin: librsvg, gdk-pixbuf), the X11 window output (-Txlib, Xwayland), and the core ones (SVG, dot, json, plain). Plugins are loaded with libltdl (libtool) from lib/graphviz, listed in its config file: `dot -c` writes that file on the target -- the apk trigger (apk.trigger) does it whenever a package changes lib/graphviz; after an oss-get install, run `dot -c` once. No GUIs (smyrna, gvedit: GTK2/Qt+OpenGL), no GDK plugin, no language bindings (SWIG, Tcl ...). Python runs the build's generator scripts.
 - libgvc reaches libpathplan and libxdot through a static helper library, so CMake does not pass their build directories to the linker as -rpath-link, and the cross linker (which does not follow libgvc's DT_RPATH, as a native one would) cannot resolve libgvc's references when it links dot, gvpr ...: "libgvc.so: undefined reference to `Pshortestpath'". Name every library directory of the build tree for it (LDFLAGS from the environment goes in front of the toolchain's linker flags). Otherwise qnxbuild's own configure.
 
 Or all of steps 2–4 at once: `./scripts/qnxbuild -a $QNX_ARCH graphviz`.
 
 ### 5. What it installs
 
-259 files under `/usr/local`: 18 shared-library entries, 37 programs, 25 headers.
+262 files under `/usr/local`: 18 shared-library entries, 37 programs, 25 headers.
 
 ```
 /usr/local/lib/libcdt.so
@@ -143,13 +143,13 @@ Or all of steps 2–4 at once: `./scripts/qnxbuild -a $QNX_ARCH graphviz`.
 /usr/local/lib/libcgraph.so.10.0.2
 /usr/local/lib/libgvc.so
 /usr/local/lib/libgvc.so.7
-/usr/local/lib/libgvc.so.7.0.16
+/usr/local/lib/libgvc.so.7.0.17
 /usr/local/lib/libgvpr.so
 /usr/local/lib/libgvpr.so.2
-/usr/local/lib/libgvpr.so.2.0.15
+/usr/local/lib/libgvpr.so.2.0.16
 /usr/local/lib/libpathplan.so
 /usr/local/lib/libpathplan.so.4
-/usr/local/lib/libpathplan.so.4.0.11
+/usr/local/lib/libpathplan.so.4.0.12
 /usr/local/lib/libxdot.so
 ...
 ```
@@ -222,13 +222,13 @@ Results recorded in [`tests/results/`](../../tests/results/) (`scripts/record-re
 | aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | graphviz 13.1.2-r1 | ✅ PASS | 2026-11-21 | [log](../../tests/logs/8.0.6/aarch64le/graphviz-13.1.2-r1.log) |
 | aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | graphviz 16.1.2-r0 | ✅ PASS | 2026-11-24 | [log](../../tests/logs/8.0.6/aarch64le/graphviz-16.1.2-r0.log) |
 | aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | graphviz 16.1.2-r1 | ✅ PASS | 2026-12-08 | [log](../../tests/logs/8.0.6/aarch64le/graphviz-16.1.2-r1.log) |
-| aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | graphviz 16.1.3-r0 | ✅ PASS | 2026-12-17 | [log](../../tests/logs/8.0.6/aarch64le/graphviz-16.1.3-r0.log) |
+| aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | graphviz 16.1.3-r0 | ✅ PASS | 2026-12-18 | [log](../../tests/logs/8.0.6/aarch64le/graphviz-16.1.3-r0.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image | apk:local-dists | graphviz 13.1.2-r0 | ✅ PASS | 2026-11-04 | [log](../../tests/logs/x86_64/graphviz-13.1.2-r0.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | graphviz 13.1.2-r0 | ❌ FAIL | 2026-11-21 | [log](../../tests/logs/8.0.6/x86_64/graphviz-13.1.2-r0.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | graphviz 13.1.2-r1 | ✅ PASS | 2026-11-21 | [log](../../tests/logs/8.0.6/x86_64/graphviz-13.1.2-r1.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | graphviz 16.1.2-r0 | ✅ PASS | 2026-11-24 | [log](../../tests/logs/8.0.6/x86_64/graphviz-16.1.2-r0.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | graphviz 16.1.2-r1 | ✅ PASS | 2026-12-08 | [log](../../tests/logs/8.0.6/x86_64/graphviz-16.1.2-r1.log) |
-| x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | graphviz 16.1.3-r0 | ✅ PASS | 2026-12-17 | [log](../../tests/logs/8.0.6/x86_64/graphviz-16.1.3-r0.log) |
+| x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | graphviz 16.1.3-r0 | ✅ PASS | 2026-12-18 | [log](../../tests/logs/8.0.6/x86_64/graphviz-16.1.3-r0.log) |
 
 The targets are stock QNX SDP 8.0 QEMU images; [docs/qemu-test-vms.md](../../docs/qemu-test-vms.md) shows how to build the same ones and run the same commands yourself.
 
@@ -243,13 +243,14 @@ This recipe builds **16.1.3**. Kept from earlier: `13.1.2` ([recipe and patches]
 # osage, patchwork and the graph tools (gvpr, gc, acyclic, tred, ccomps ...),
 # with libcgraph/libgvc for programs (doxygen draws its diagrams with dot).
 VERSION=16.1.3; GIT=https://gitlab.com/graphviz/graphviz.git; REF=16.1.3
-DEPS="gd cairo pango expat zlib libtool freetype fontconfig libwebp poppler glib libx11 libxrender"
+DEPS="gd cairo pango expat zlib libtool freetype fontconfig libwebp poppler glib libx11 libxrender gdk-pixbuf librsvg"
 # A font to lay text out with: with no font at all, the pango text layout
 # returns garbage label heights (a 2x32767 PNG of a six-node graph).
 RUNTIME_DEPS="font-dejavu"
 BUILDSYS=cmake
 # Renderers: cairo/pango (PNG, SVG, PDF, PS), gd (GIF, JPEG, ...), webp, PDF
-# input (poppler), the X11 window output (-Txlib, Xwayland), and
+# input (poppler), SVG images in graphs (rsvg plugin: librsvg, gdk-pixbuf),
+# the X11 window output (-Txlib, Xwayland), and
 # the core ones (SVG, dot, json, plain). Plugins are loaded with libltdl
 # (libtool) from lib/graphviz, listed in its config file: `dot -c` writes that
 # file on the target -- the apk trigger (apk.trigger) does it whenever a

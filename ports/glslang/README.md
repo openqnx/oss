@@ -1,4 +1,4 @@
-# glslang 1.4.321.0
+# glslang 1.4.363.0
 
 > Khronos reference front end for GLSL, ESSL and HLSL, and SPIR-V generator
 
@@ -6,7 +6,7 @@
 
 | | |
 |---|---|
-| Upstream | https://github.com/KhronosGroup/glslang.git (tag `vulkan-sdk-1.4.321.0`) |
+| Upstream | https://github.com/KhronosGroup/glslang.git (tag `vulkan-sdk-1.4.363.0`) |
 | Build system | CMake |
 | QNX patches | 0 |
 | Build dependencies | [`spirv-tools`](../spirv-tools/) [`spirv-headers`](../spirv-headers/) |
@@ -76,7 +76,7 @@ source ./env.sh aarch64le              # or x86_64; once per shell
 ### 2. Get the upstream source
 
 ```bash
-git clone --depth 1 -b vulkan-sdk-1.4.321.0 --recurse-submodules --shallow-submodules \
+git clone --depth 1 -b vulkan-sdk-1.4.363.0 --recurse-submodules --shallow-submodules \
     https://github.com/KhronosGroup/glslang.git src/glslang
 ```
 
@@ -107,31 +107,27 @@ DESTDIR=$STAGE cmake --install build/$QNX_ARCH/glslang
 
 Why the configuration looks like this (from [`recipe.sh`](recipe.sh)):
 
-- glslang: the Khronos reference GLSL/ESSL (and HLSL) front end and SPIR-V generator -- glslangValidator (glslang) and spirv-remap, and the libraries shaderc and Vulkan applications compile shaders with.
+- glslang: the Khronos reference GLSL/ESSL (and HLSL) front end and SPIR-V generator -- glslangValidator (glslang) and the libraries shaderc and Vulkan applications compile shaders with. glslang 16 removed spirv-remap and libSPVRemapper (now spirv-opt's --canonicalize-ids pass, in spirv-tools).
 - - the staged SPIRV-Tools (the same Vulkan SDK release) for -O/-Os, instead of a copy checked out into External/; - shared libraries, HLSL input on, no tests; Python runs the build-info generator on the build machine.
 
 Or all of steps 2–4 at once: `./scripts/qnxbuild -a $QNX_ARCH glslang`.
 
 ### 5. What it installs
 
-34 files under `/usr/local`: 12 shared-library entries, 3 programs, 15 headers.
+29 files under `/usr/local`: 9 shared-library entries, 2 programs, 14 headers.
 
 ```
 /usr/local/lib/libSPIRV.so
-/usr/local/lib/libSPIRV.so.15
-/usr/local/lib/libSPIRV.so.15.4.0
-/usr/local/lib/libSPVRemapper.so
-/usr/local/lib/libSPVRemapper.so.15
-/usr/local/lib/libSPVRemapper.so.15.4.0
+/usr/local/lib/libSPIRV.so.16
+/usr/local/lib/libSPIRV.so.16.6.0
 /usr/local/lib/libglslang-default-resource-limits.so
-/usr/local/lib/libglslang-default-resource-limits.so.15
-/usr/local/lib/libglslang-default-resource-limits.so.15.4.0
+/usr/local/lib/libglslang-default-resource-limits.so.16
+/usr/local/lib/libglslang-default-resource-limits.so.16.6.0
 /usr/local/lib/libglslang.so
-/usr/local/lib/libglslang.so.15
-/usr/local/lib/libglslang.so.15.4.0
+/usr/local/lib/libglslang.so.16
+/usr/local/lib/libglslang.so.16.6.0
 /usr/local/bin/glslang
 /usr/local/bin/glslangValidator
-/usr/local/bin/spirv-remap
 ```
 
 The complete list is `stage/<arch>/.manifest/glslang` after a build.
@@ -200,23 +196,26 @@ Results recorded in [`tests/results/`](../../tests/results/) (`scripts/record-re
 | aarch64le | QEMU aarch64le, vanilla mkqnximage image | apk:local-dists | glslang 1.4.321.0-r0 | ✅ PASS | 2026-11-05 | [log](../../tests/logs/aarch64le/glslang-1.4.321.0-r0.log) |
 | aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | glslang 1.4.321.0-r0 | ✅ PASS | 2026-11-24 | [log](../../tests/logs/8.0.6/aarch64le/glslang-1.4.321.0-r0.log) |
 | aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | glslang 1.4.321.0-r1 | ✅ PASS | 2026-11-27 | [log](../../tests/logs/8.0.6/aarch64le/glslang-1.4.321.0-r1.log) |
+| aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | glslang 1.4.363.0-r0 | ✅ PASS | 2026-12-18 | [log](../../tests/logs/8.0.6/aarch64le/glslang-1.4.363.0-r0.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image | apk:local-dists | glslang 1.4.321.0-r0 | ✅ PASS | 2026-11-04 | [log](../../tests/logs/x86_64/glslang-1.4.321.0-r0.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | glslang 1.4.321.0-r0 | ✅ PASS | 2026-11-24 | [log](../../tests/logs/8.0.6/x86_64/glslang-1.4.321.0-r0.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | glslang 1.4.321.0-r1 | ✅ PASS | 2026-11-27 | [log](../../tests/logs/8.0.6/x86_64/glslang-1.4.321.0-r1.log) |
+| x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | glslang 1.4.363.0-r0 | ✅ PASS | 2026-12-18 | [log](../../tests/logs/8.0.6/x86_64/glslang-1.4.363.0-r0.log) |
 
 The targets are stock QNX SDP 8.0 QEMU images; [docs/qemu-test-vms.md](../../docs/qemu-test-vms.md) shows how to build the same ones and run the same commands yourself.
 
 ## Versions
 
-This recipe builds **1.4.321.0**. Every version stays available: packages in `dists/8.0/<arch>/` (`apk add glslang=<version>`), sources in `ported/glslang/<version>/`, results per version in `tests/results/`. Newer upstream releases: `scripts/check-updates glslang`; port one with `scripts/port-update glslang`.
+This recipe builds **1.4.363.0**. Kept from earlier: `1.4.321.0` ([recipe and patches](versions/1.4.321.0/)). Every version stays available: packages in `dists/8.0/<arch>/` (`apk add glslang=<version>`), sources in `ported/glslang/<version>/`, results per version in `tests/results/`. Newer upstream releases: `scripts/check-updates glslang`; port one with `scripts/port-update glslang`.
 
 <details><summary>recipe.sh</summary>
 
 ```bash
 # glslang: the Khronos reference GLSL/ESSL (and HLSL) front end and SPIR-V
-# generator -- glslangValidator (glslang) and spirv-remap, and the libraries
-# shaderc and Vulkan applications compile shaders with.
-VERSION=1.4.321.0; GIT=https://github.com/KhronosGroup/glslang.git; REF=vulkan-sdk-1.4.321.0
+# generator -- glslangValidator (glslang) and the libraries shaderc and Vulkan
+# applications compile shaders with. glslang 16 removed spirv-remap and
+# libSPVRemapper (now spirv-opt's --canonicalize-ids pass, in spirv-tools).
+VERSION=1.4.363.0; GIT=https://github.com/KhronosGroup/glslang.git; REF=vulkan-sdk-1.4.363.0
 DEPS="spirv-tools spirv-headers"
 BUILDSYS=cmake
 # - the staged SPIRV-Tools (the same Vulkan SDK release) for -O/-Os, instead

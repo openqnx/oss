@@ -1,4 +1,4 @@
-# s2n-tls 1.7.15
+# s2n-tls 1.7.16
 
 > Small, fast C99 implementation of the TLS/SSL protocols from AWS
 
@@ -6,7 +6,7 @@
 
 | | |
 |---|---|
-| Upstream | https://github.com/aws/s2n-tls.git (tag `v1.7.15`) |
+| Upstream | https://github.com/aws/s2n-tls.git (tag `v1.7.16`) |
 | Build system | CMake |
 | QNX patches | 2 |
 | Build dependencies | [`openssl`](../openssl/) |
@@ -76,7 +76,7 @@ source ./env.sh aarch64le              # or x86_64; once per shell
 ### 2. Get the upstream source
 
 ```bash
-git clone --depth 1 -b v1.7.15 --recurse-submodules --shallow-submodules \
+git clone --depth 1 -b v1.7.16 --recurse-submodules --shallow-submodules \
     https://github.com/aws/s2n-tls.git src/s2n-tls
 ```
 
@@ -155,7 +155,7 @@ DESTDIR=$STAGE cmake --install build/$QNX_ARCH/s2n-tls
 
 Why the configuration looks like this (from [`recipe.sh`](recipe.sh)):
 
-- The release aws-crt-cpp v0.38.5 pins as its submodule.
+- The release aws-crt-cpp v0.44.9 pins as its submodule.
 
 Or all of steps 2–4 at once: `./scripts/qnxbuild -a $QNX_ARCH s2n-tls`.
 
@@ -253,24 +253,26 @@ Results recorded in [`tests/results/`](../../tests/results/) (`scripts/record-re
 | aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | s2n-tls 1.7.14-r0 | ✅ PASS | 2026-11-25 | [log](../../tests/logs/8.0.6/aarch64le/s2n-tls-1.7.14-r0.log) |
 | aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | s2n-tls 1.7.14-r1 | ✅ PASS | 2026-11-28 | [log](../../tests/logs/8.0.6/aarch64le/s2n-tls-1.7.14-r1.log) |
 | aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | s2n-tls 1.7.15-r0 | ✅ PASS | 2026-12-12 | [log](../../tests/logs/8.0.6/aarch64le/s2n-tls-1.7.15-r0.log) |
+| aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | s2n-tls 1.7.16-r0 | ✅ PASS | 2026-12-18 | [log](../../tests/logs/8.0.6/aarch64le/s2n-tls-1.7.16-r0.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image | apk:local-dists | s2n-tls 1.7.0-r0 | ✅ PASS | 2026-10-31 | [log](../../tests/logs/x86_64/s2n-tls-1.7.0-r0.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image | apk:local-dists | s2n-tls 1.7.0-r0 | ✅ PASS | 2026-11-01 | [log](../../tests/logs/x86_64/s2n-tls-1.7.0-r0.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | s2n-tls 1.7.0-r0 | ✅ PASS | 2026-11-21 | [log](../../tests/logs/8.0.6/x86_64/s2n-tls-1.7.0-r0.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | s2n-tls 1.7.14-r0 | ✅ PASS | 2026-11-24 | [log](../../tests/logs/8.0.6/x86_64/s2n-tls-1.7.14-r0.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | s2n-tls 1.7.14-r1 | ✅ PASS | 2026-11-27 | [log](../../tests/logs/8.0.6/x86_64/s2n-tls-1.7.14-r1.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | s2n-tls 1.7.15-r0 | ✅ PASS | 2026-12-12 | [log](../../tests/logs/8.0.6/x86_64/s2n-tls-1.7.15-r0.log) |
+| x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | s2n-tls 1.7.16-r0 | ✅ PASS | 2026-12-18 | [log](../../tests/logs/8.0.6/x86_64/s2n-tls-1.7.16-r0.log) |
 
 The targets are stock QNX SDP 8.0 QEMU images; [docs/qemu-test-vms.md](../../docs/qemu-test-vms.md) shows how to build the same ones and run the same commands yourself.
 
 ## Versions
 
-This recipe builds **1.7.15**. Kept from earlier: `1.7.0` ([recipe and patches](versions/1.7.0/)), `1.7.14` ([recipe and patches](versions/1.7.14/)). Every version stays available: packages in `dists/8.0/<arch>/` (`apk add s2n-tls=<version>`), sources in `ported/s2n-tls/<version>/`, results per version in `tests/results/`. Newer upstream releases: `scripts/check-updates s2n-tls`; port one with `scripts/port-update s2n-tls`.
+This recipe builds **1.7.16**. Kept from earlier: `1.7.0` ([recipe and patches](versions/1.7.0/)), `1.7.14` ([recipe and patches](versions/1.7.14/)), `1.7.15` ([recipe and patches](versions/1.7.15/)). Every version stays available: packages in `dists/8.0/<arch>/` (`apk add s2n-tls=<version>`), sources in `ported/s2n-tls/<version>/`, results per version in `tests/results/`. Newer upstream releases: `scripts/check-updates s2n-tls`; port one with `scripts/port-update s2n-tls`.
 
 <details><summary>recipe.sh</summary>
 
 ```bash
-# The release aws-crt-cpp v0.38.5 pins as its submodule.
-VERSION=1.7.15; GIT=https://github.com/aws/s2n-tls.git; REF=v1.7.15
+# The release aws-crt-cpp v0.44.9 pins as its submodule.
+VERSION=1.7.16; GIT=https://github.com/aws/s2n-tls.git; REF=v1.7.16
 DEPS="openssl"
 CMAKE_ARGS_EXTRA=( -DBUILD_SHARED_LIBS=ON -DUNSAFE_TREAT_WARNINGS_AS_ERRORS=OFF -DBUILD_TESTING=OFF )
 ```

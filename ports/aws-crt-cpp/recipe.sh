@@ -1,4 +1,4 @@
-VERSION=0.38.5; GIT=https://github.com/awslabs/aws-crt-cpp.git; REF=v0.38.5
+VERSION=0.44.9; GIT=https://github.com/awslabs/aws-crt-cpp.git; REF=v0.44.9
 DEPS="aws-c-auth aws-c-mqtt aws-c-event-stream aws-c-s3"
 # BUILD_DEPS=OFF: build against the separately packaged aws-c-* components
 # instead of the copies in crt/ (whose submodules are therefore not needed).

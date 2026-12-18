@@ -14,11 +14,9 @@ Upstream-Status: QNX-specific (carried in the qnx-ports fork)
  source/s2n/s2n_tls_channel_handler.c | 16 ++++++++++++++--
  5 files changed, 40 insertions(+), 7 deletions(-)
 
-diff --git a/CMakeLists.txt b/CMakeLists.txt
-index 191d1b6ed..3d9b3407f 100644
 --- a/CMakeLists.txt
 +++ b/CMakeLists.txt
-@@ -127,6 +127,18 @@ elseif (CMAKE_SYSTEM_NAME STREQUAL "FreeBSD" OR CMAKE_SYSTEM_NAME STREQUAL "NetB
+@@ -154,6 +154,18 @@
      list(APPEND EVENT_LOOP_DEFINES "KQUEUE")
      set(USE_S2N ON)
  
@@ -37,7 +35,7 @@ index 191d1b6ed..3d9b3407f 100644
  endif()
  
  if (BYO_CRYPTO)
-@@ -255,7 +267,7 @@ install(FILES "${CMAKE_CURRENT_BINARY_DIR}/${PROJECT_NAME}-config.cmake"
+@@ -297,7 +309,7 @@
          DESTINATION "${CMAKE_INSTALL_LIBDIR}/cmake/${PROJECT_NAME}/"
          COMPONENT Development)
  
@@ -46,11 +44,9 @@ index 191d1b6ed..3d9b3407f 100644
      if (BUILD_TESTING)
         add_subdirectory(tests)
      endif()
-diff --git a/source/linux/epoll_event_loop.c b/source/linux/epoll_event_loop.c
-index 849550d12..7e77a20cf 100644
 --- a/source/linux/epoll_event_loop.c
 +++ b/source/linux/epoll_event_loop.c
-@@ -43,6 +43,9 @@
+@@ -65,6 +65,9 @@
  #ifndef EPOLLRDHUP
  #    define EPOLLRDHUP 0x2000
  #endif
@@ -60,7 +56,7 @@ index 849550d12..7e77a20cf 100644
  
  static void s_start_destroy(struct aws_event_loop *event_loop);
  static void s_complete_destroy(struct aws_event_loop *event_loop);
-@@ -381,6 +384,9 @@ static void s_schedule_task_cross_thread(
+@@ -435,6 +438,9 @@
  static void s_schedule_task_common(struct aws_event_loop *event_loop, struct aws_task *task, uint64_t run_at_nanos) {
      struct epoll_loop *epoll_loop = event_loop->impl_data;
  
@@ -70,11 +66,9 @@ index 849550d12..7e77a20cf 100644
      /* if event loop and the caller are the same thread, just schedule and be done with it. */
      if (s_is_on_callers_thread(event_loop)) {
          AWS_LOGF_TRACE(
-diff --git a/source/posix/host_resolver.c b/source/posix/host_resolver.c
-index e4aafb838..112426507 100644
 --- a/source/posix/host_resolver.c
 +++ b/source/posix/host_resolver.c
-@@ -38,9 +38,9 @@ int aws_default_dns_resolve(
+@@ -38,9 +38,9 @@
      AWS_ZERO_STRUCT(hints);
      hints.ai_family = AF_UNSPEC;
      hints.ai_socktype = SOCK_STREAM;
@@ -86,11 +80,9 @@ index e4aafb838..112426507 100644
  
      int err_code = getaddrinfo(hostname_cstr, NULL, &hints, &result);
  #endif
-diff --git a/source/posix/socket.c b/source/posix/socket.c
-index 22cd1fc80..aee7b740d 100644
 --- a/source/posix/socket.c
 +++ b/source/posix/socket.c
-@@ -780,6 +780,9 @@ static int s_socket_connect(struct aws_socket *socket, struct aws_socket_connect
+@@ -780,6 +780,9 @@
  
      socket_impl->connect_args->task.fn = s_handle_socket_timeout;
      socket_impl->connect_args->task.arg = socket_impl->connect_args;
@@ -100,7 +92,7 @@ index 22cd1fc80..aee7b740d 100644
  
      int error_code = connect(socket->io_handle.data.fd, (struct sockaddr *)&address.sock_addr_types, sock_size);
      socket->event_loop = event_loop;
-@@ -1466,7 +1469,7 @@ static int s_socket_set_options(struct aws_socket *socket, const struct aws_sock
+@@ -1480,7 +1483,7 @@
              }
          }
  
@@ -109,7 +101,7 @@ index 22cd1fc80..aee7b740d 100644
          if (socket->options.keep_alive_interval_sec && socket->options.keep_alive_timeout_sec) {
              int ival_in_secs = socket->options.keep_alive_interval_sec;
              if (AWS_UNLIKELY(setsockopt(
-@@ -1506,7 +1509,7 @@ static int s_socket_set_options(struct aws_socket *socket, const struct aws_sock
+@@ -1520,7 +1523,7 @@
                      errno_value);
              }
          }
@@ -118,19 +110,17 @@ index 22cd1fc80..aee7b740d 100644
      }
  
      return AWS_OP_SUCCESS;
-diff --git a/source/s2n/s2n_tls_channel_handler.c b/source/s2n/s2n_tls_channel_handler.c
-index 563ab26b6..dd32fbcaa 100644
 --- a/source/s2n/s2n_tls_channel_handler.c
 +++ b/source/s2n/s2n_tls_channel_handler.c
-@@ -106,6 +106,7 @@ AWS_STATIC_STRING_FROM_LITERAL(s_rhel_path, "/etc/pki/tls/certs");
+@@ -111,6 +111,7 @@
  AWS_STATIC_STRING_FROM_LITERAL(s_android_path, "/system/etc/security/cacerts");
  AWS_STATIC_STRING_FROM_LITERAL(s_free_bsd_path, "/usr/local/share/certs");
  AWS_STATIC_STRING_FROM_LITERAL(s_net_bsd_path, "/etc/openssl/certs");
 +AWS_STATIC_STRING_FROM_LITERAL(s_qnx_path, "/data/var/etc/ssl/certs");
  
- AWS_IO_API const char *aws_determine_default_pki_dir(void) {
-     /* debian variants; OpenBSD (although the directory doesn't exist by default) */
-@@ -133,6 +134,11 @@ AWS_IO_API const char *aws_determine_default_pki_dir(void) {
+ #    include "s2n_apple_keychain.h"
+ 
+@@ -190,6 +191,11 @@
          return aws_string_c_str(s_net_bsd_path);
      }
  
@@ -142,15 +132,15 @@ index 563ab26b6..dd32fbcaa 100644
      return NULL;
  }
  
-@@ -142,6 +148,7 @@ AWS_STATIC_STRING_FROM_LITERAL(s_open_suse_ca_file_path, "/etc/ssl/ca-bundle.pem
+@@ -199,6 +205,7 @@
  AWS_STATIC_STRING_FROM_LITERAL(s_open_elec_ca_file_path, "/etc/pki/tls/cacert.pem");
  AWS_STATIC_STRING_FROM_LITERAL(s_modern_rhel_ca_file_path, "/etc/pki/ca-trust/extracted/pem/tls-ca-bundle.pem");
  AWS_STATIC_STRING_FROM_LITERAL(s_openbsd_ca_file_path, "/etc/ssl/cert.pem");
 +AWS_STATIC_STRING_FROM_LITERAL(s_qnx_ca_file_path, "/data/var/etc/ssl/cert.pem");
  
- AWS_IO_API const char *aws_determine_default_pki_ca_file(void) {
+ const char *aws_determine_default_pki_ca_file(void) {
      /* debian variants */
-@@ -174,6 +181,11 @@ AWS_IO_API const char *aws_determine_default_pki_ca_file(void) {
+@@ -231,6 +238,11 @@
          return aws_string_c_str(s_openbsd_ca_file_path);
      }
  
@@ -162,7 +152,7 @@ index 563ab26b6..dd32fbcaa 100644
      return NULL;
  }
  
-@@ -240,8 +252,8 @@ void aws_tls_init_static_state(struct aws_allocator *alloc) {
+@@ -297,8 +309,8 @@
          AWS_LOGF_DEBUG(
              AWS_LS_IO_TLS,
              "ctx: Based on OS, we detected the default PKI path as %s, and ca file as %s",

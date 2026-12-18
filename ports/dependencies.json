@@ -1451,11 +1451,12 @@
   "class": "dependent",
   "installs": {
    "bins": [],
-   "files": 13,
+   "files": 14,
    "headers": 8,
    "libs": [
     "usr/local/lib/libaws-c-auth.so",
-    "usr/local/lib/libaws-c-auth.so.1.0.0"
+    "usr/local/lib/libaws-c-auth.so.1.2",
+    "usr/local/lib/libaws-c-auth.so.1.2.1"
    ]
   },
   "linked_by_dev_name": [],
@@ -1482,7 +1483,7 @@
   "standalone_verified": {},
   "undeclared": [],
   "unresolved": [],
-  "version": "0.10.1"
+  "version": "1.2.1"
  },
  "aws-c-cal": {
   "build_closure": [
@@ -1501,10 +1502,11 @@
   "class": "dependent",
   "installs": {
    "bins": [],
-   "files": 15,
+   "files": 16,
    "headers": 9,
    "libs": [
     "usr/local/lib/libaws-c-cal.so",
+    "usr/local/lib/libaws-c-cal.so.1.0",
     "usr/local/lib/libaws-c-cal.so.1.0.0"
    ]
   },
@@ -1520,7 +1522,7 @@
   "standalone_verified": {},
   "undeclared": [],
   "unresolved": [],
-  "version": "0.9.13"
+  "version": "1.0.0"
  },
  "aws-c-common": {
   "build_closure": [],
@@ -1533,12 +1535,12 @@
   "class": "standalone",
   "installs": {
    "bins": [],
-   "files": 101,
-   "headers": 85,
+   "files": 104,
+   "headers": 87,
    "libs": [
     "usr/local/lib/libaws-c-common.so",
-    "usr/local/lib/libaws-c-common.so.1",
-    "usr/local/lib/libaws-c-common.so.1.0.0"
+    "usr/local/lib/libaws-c-common.so.1.0",
+    "usr/local/lib/libaws-c-common.so.1.0.8"
    ]
   },
   "linked_by_dev_name": [],
@@ -1547,7 +1549,7 @@
   "standalone_verified": {},
   "undeclared": [],
   "unresolved": [],
-  "version": "0.12.6"
+  "version": "1.0.8"
  },
  "aws-c-compression": {
   "build_closure": [
@@ -1564,10 +1566,11 @@
   "class": "dependent",
   "installs": {
    "bins": [],
-   "files": 8,
+   "files": 9,
    "headers": 3,
    "libs": [
     "usr/local/lib/libaws-c-compression.so",
+    "usr/local/lib/libaws-c-compression.so.1.0",
     "usr/local/lib/libaws-c-compression.so.1.0.0"
    ]
   },
@@ -1581,7 +1584,7 @@
   "standalone_verified": {},
   "undeclared": [],
   "unresolved": [],
-  "version": "0.3.2"
+  "version": "1.0.0"
  },
  "aws-c-event-stream": {
   "build_closure": [
@@ -1604,10 +1607,11 @@
   "class": "dependent",
   "installs": {
    "bins": [],
-   "files": 11,
+   "files": 12,
    "headers": 6,
    "libs": [
     "usr/local/lib/libaws-c-event-stream.so",
+    "usr/local/lib/libaws-c-event-stream.so.1.0",
     "usr/local/lib/libaws-c-event-stream.so.1.0.0"
    ]
   },
@@ -1631,7 +1635,7 @@
   "standalone_verified": {},
   "undeclared": [],
   "unresolved": [],
-  "version": "0.7.0"
+  "version": "1.0.0"
  },
  "aws-c-http": {
   "build_closure": [
@@ -1654,11 +1658,12 @@
   "class": "dependent",
   "installs": {
    "bins": [],
-   "files": 16,
+   "files": 17,
    "headers": 11,
    "libs": [
     "usr/local/lib/libaws-c-http.so",
-    "usr/local/lib/libaws-c-http.so.1.0.0"
+    "usr/local/lib/libaws-c-http.so.1.3",
+    "usr/local/lib/libaws-c-http.so.1.3.2"
    ]
   },
   "linked_by_dev_name": [],
@@ -1681,7 +1686,7 @@
   "standalone_verified": {},
   "undeclared": [],
   "unresolved": [],
-  "version": "0.10.14"
+  "version": "1.3.2"
  },
  "aws-c-io": {
   "build_closure": [
@@ -1703,11 +1708,12 @@
   "class": "dependent",
   "installs": {
    "bins": [],
-   "files": 30,
-   "headers": 25,
+   "files": 36,
+   "headers": 30,
    "libs": [
     "usr/local/lib/libaws-c-io.so",
-    "usr/local/lib/libaws-c-io.so.1.0.0"
+    "usr/local/lib/libaws-c-io.so.1.1",
+    "usr/local/lib/libaws-c-io.so.1.1.4"
    ]
   },
   "linked_by_dev_name": [],
@@ -1726,7 +1732,7 @@
   "standalone_verified": {},
   "undeclared": [],
   "unresolved": [],
-  "version": "0.26.1"
+  "version": "1.1.4"
  },
  "aws-c-mqtt": {
   "build_closure": [
@@ -1749,11 +1755,12 @@
   "class": "dependent",
   "installs": {
    "bins": [],
-   "files": 14,
+   "files": 15,
    "headers": 9,
    "libs": [
     "usr/local/lib/libaws-c-mqtt.so",
-    "usr/local/lib/libaws-c-mqtt.so.1.0.0"
+    "usr/local/lib/libaws-c-mqtt.so.1.1",
+    "usr/local/lib/libaws-c-mqtt.so.1.1.5"
    ]
   },
   "linked_by_dev_name": [],
@@ -1778,7 +1785,7 @@
   "standalone_verified": {},
   "undeclared": [],
   "unresolved": [],
-  "version": "0.15.2"
+  "version": "1.1.5"
  },
  "aws-c-s3": {
   "build_closure": [
@@ -1809,8 +1816,8 @@
    "headers": 6,
    "libs": [
     "usr/local/lib/libaws-c-s3.so",
-    "usr/local/lib/libaws-c-s3.so.0unstable",
-    "usr/local/lib/libaws-c-s3.so.1.0.0"
+    "usr/local/lib/libaws-c-s3.so.1.5",
+    "usr/local/lib/libaws-c-s3.so.1.5.3"
    ]
   },
   "linked_by_dev_name": [],
@@ -1841,7 +1848,7 @@
   "standalone_verified": {},
   "undeclared": [],
   "unresolved": [],
-  "version": "0.12.2"
+  "version": "1.5.3"
  },
  "aws-c-sdkutils": {
   "build_closure": [
@@ -1858,11 +1865,12 @@
   "class": "dependent",
   "installs": {
    "bins": [],
-   "files": 11,
-   "headers": 6,
+   "files": 14,
+   "headers": 8,
    "libs": [
     "usr/local/lib/libaws-c-sdkutils.so",
-    "usr/local/lib/libaws-c-sdkutils.so.1.0.0"
+    "usr/local/lib/libaws-c-sdkutils.so.1.0",
+    "usr/local/lib/libaws-c-sdkutils.so.1.0.1"
    ]
   },
   "linked_by_dev_name": [],
@@ -1875,7 +1883,7 @@
   "standalone_verified": {},
   "undeclared": [],
   "unresolved": [],
-  "version": "0.2.4"
+  "version": "1.0.1"
  },
  "aws-checksums": {
   "build_closure": [
@@ -1892,11 +1900,12 @@
   "class": "dependent",
   "installs": {
    "bins": [],
-   "files": 9,
+   "files": 10,
    "headers": 4,
    "libs": [
     "usr/local/lib/libaws-checksums.so",
-    "usr/local/lib/libaws-checksums.so.1.0.0"
+    "usr/local/lib/libaws-checksums.so.1.0",
+    "usr/local/lib/libaws-checksums.so.1.0.1"
    ]
   },
   "linked_by_dev_name": [],
@@ -1909,7 +1918,7 @@
   "standalone_verified": {},
   "undeclared": [],
   "unresolved": [],
-  "version": "0.2.10"
+  "version": "1.0.1"
  },
  "aws-crt-cpp": {
   "build_closure": [
@@ -1941,8 +1950,8 @@
   "class": "dependent",
   "installs": {
    "bins": [],
-   "files": 58,
-   "headers": 53,
+   "files": 68,
+   "headers": 63,
    "libs": [
     "usr/local/lib/libaws-crt-cpp.so"
    ]
@@ -1981,7 +1990,7 @@
   "standalone_verified": {},
   "undeclared": [],
   "unresolved": [],
-  "version": "0.38.5"
+  "version": "0.44.9"
  },
  "azure-iot-sdk-c": {
   "build_closure": [
@@ -10870,24 +10879,20 @@
   "installs": {
    "bins": [
     "usr/local/bin/glslang",
-    "usr/local/bin/glslangValidator",
-    "usr/local/bin/spirv-remap"
+    "usr/local/bin/glslangValidator"
    ],
-   "files": 34,
-   "headers": 15,
+   "files": 29,
+   "headers": 14,
    "libs": [
     "usr/local/lib/libSPIRV.so",
-    "usr/local/lib/libSPIRV.so.15",
-    "usr/local/lib/libSPIRV.so.15.4.0",
-    "usr/local/lib/libSPVRemapper.so",
-    "usr/local/lib/libSPVRemapper.so.15",
-    "usr/local/lib/libSPVRemapper.so.15.4.0",
+    "usr/local/lib/libSPIRV.so.16",
+    "usr/local/lib/libSPIRV.so.16.6.0",
     "usr/local/lib/libglslang-default-resource-limits.so",
-    "usr/local/lib/libglslang-default-resource-limits.so.15",
-    "usr/local/lib/libglslang-default-resource-limits.so.15.4.0",
+    "usr/local/lib/libglslang-default-resource-limits.so.16",
+    "usr/local/lib/libglslang-default-resource-limits.so.16.6.0",
     "usr/local/lib/libglslang.so",
-    "usr/local/lib/libglslang.so.15",
-    "usr/local/lib/libglslang.so.15.4.0"
+    "usr/local/lib/libglslang.so.16",
+    "usr/local/lib/libglslang.so.16.6.0"
    ]
   },
   "linked_by_dev_name": [],
@@ -10900,7 +10905,7 @@
   "standalone_verified": {},
   "undeclared": [],
   "unresolved": [],
-  "version": "1.4.321.0"
+  "version": "1.4.363.0"
  },
  "gmp": {
   "build_closure": [],
@@ -12173,6 +12178,8 @@
    "freetype",
    "fribidi",
    "gd",
+   "gdbm",
+   "gdk-pixbuf",
    "gettext",
    "giflib",
    "glib",
@@ -12187,6 +12194,7 @@
    "libiconv",
    "libjpeg-turbo",
    "libpng",
+   "librsvg",
    "libtiff",
    "libtool",
    "libunistring",
@@ -12197,6 +12205,7 @@
    "libxdmcp",
    "libxext",
    "libxft",
+   "libxml2",
    "libxrender",
    "libyuv",
    "lzo",
@@ -12204,11 +12213,16 @@
    "openh264",
    "openjpeg",
    "openjph",
+   "openssl",
    "pango",
    "pcre2",
    "pixman",
    "poppler",
    "pthread-stubs",
+   "python3",
+   "readline",
+   "rust",
+   "sqlite",
    "x265",
    "xcb-proto",
    "xorgproto",
@@ -12230,7 +12244,9 @@
    "poppler",
    "glib",
    "libx11",
-   "libxrender"
+   "libxrender",
+   "gdk-pixbuf",
+   "librsvg"
   ],
   "buildsys": "cmake",
   "built": {
@@ -12373,10 +12389,7 @@
    "zlib"
   ],
   "standalone_verified": {},
-  "undeclared": [
-   "gdk-pixbuf",
-   "librsvg"
-  ],
+  "undeclared": [],
   "unresolved": [],
   "version": "16.1.3"
  },
@@ -57887,7 +57900,7 @@
   "standalone_verified": {},
   "undeclared": [],
   "unresolved": [],
-  "version": "2025-11-05"
+  "version": "2026-12-08"
  },
  "readline": {
   "build_closure": [
@@ -59721,7 +59734,7 @@
   "standalone_verified": {},
   "undeclared": [],
   "unresolved": [],
-  "version": "1.7.15"
+  "version": "1.7.16"
  },
  "samba": {
   "build_closure": [
@@ -61191,8 +61204,8 @@
   "class": "standalone",
   "installs": {
    "bins": [],
-   "files": 78,
-   "headers": 75,
+   "files": 87,
+   "headers": 84,
    "libs": []
   },
   "linked_by_dev_name": [],
@@ -61201,7 +61214,7 @@
   "standalone_verified": {},
   "undeclared": [],
   "unresolved": [],
-  "version": "1.4.321.0"
+  "version": "1.4.363.0"
  },
  "spirv-tools": {
   "build_closure": [
@@ -61220,6 +61233,7 @@
    "bins": [
     "usr/local/bin/spirv-as",
     "usr/local/bin/spirv-cfg",
+    "usr/local/bin/spirv-diff",
     "usr/local/bin/spirv-dis",
     "usr/local/bin/spirv-lesspipe.sh",
     "usr/local/bin/spirv-link",
@@ -61229,7 +61243,7 @@
     "usr/local/bin/spirv-reduce",
     "usr/local/bin/spirv-val"
    ],
-   "files": 44,
+   "files": 45,
    "headers": 4,
    "libs": [
     "usr/local/lib/libSPIRV-Tools-diff.so",
@@ -61247,7 +61261,7 @@
   "standalone_verified": {},
   "undeclared": [],
   "unresolved": [],
-  "version": "1.4.321.0"
+  "version": "1.4.363.0"
  },
  "sqlite": {
   "build_closure": [
@@ -61477,7 +61491,7 @@
     "usr/local/bin/vici_tests",
     "usr/local/sbin/swanctl"
    ],
-   "files": 108,
+   "files": 110,
    "headers": 0,
    "libs": []
   },
@@ -61491,7 +61505,7 @@
   "standalone_verified": {},
   "undeclared": [],
   "unresolved": [],
-  "version": "6.1.0"
+  "version": "6.2.0"
  },
  "sudo": {
   "build_closure": [

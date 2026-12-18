@@ -1,4 +1,4 @@
-# aws-c-compression 0.3.2
+# aws-c-compression 1.0.0
 
 > C library of compression algorithms for the AWS SDK (Huffman coding)
 
@@ -6,7 +6,7 @@
 
 | | |
 |---|---|
-| Upstream | https://github.com/awslabs/aws-c-compression.git (tag `v0.3.2`) |
+| Upstream | https://github.com/awslabs/aws-c-compression.git (tag `v1.0.0`) |
 | Build system | CMake |
 | QNX patches | 0 |
 | Build dependencies | [`aws-c-common`](../aws-c-common/) |
@@ -76,7 +76,7 @@ source ./env.sh aarch64le              # or x86_64; once per shell
 ### 2. Get the upstream source
 
 ```bash
-git clone --depth 1 -b v0.3.2 --recurse-submodules --shallow-submodules \
+git clone --depth 1 -b v1.0.0 --recurse-submodules --shallow-submodules \
     https://github.com/awslabs/aws-c-compression.git src/aws-c-compression
 ```
 
@@ -100,16 +100,17 @@ DESTDIR=$STAGE cmake --install build/$QNX_ARCH/aws-c-compression
 
 Why the configuration looks like this (from [`recipe.sh`](recipe.sh)):
 
-- The release aws-crt-cpp v0.38.5 pins as its submodule, so the whole AWS C runtime is one consistent set.
+- The release aws-crt-cpp v0.44.9 pins as its submodule, so the whole AWS C runtime is one consistent set.
 
 Or all of steps 2–4 at once: `./scripts/qnxbuild -a $QNX_ARCH aws-c-compression`.
 
 ### 5. What it installs
 
-8 files under `/usr/local`: 2 shared-library entries, 3 headers.
+9 files under `/usr/local`: 3 shared-library entries, 3 headers.
 
 ```
 /usr/local/lib/libaws-c-compression.so
+/usr/local/lib/libaws-c-compression.so.1.0
 /usr/local/lib/libaws-c-compression.so.1.0.0
 ```
 
@@ -189,23 +190,25 @@ Results recorded in [`tests/results/`](../../tests/results/) (`scripts/record-re
 | aarch64le | QEMU aarch64le, vanilla mkqnximage image | apk:local-dists | aws-c-compression 0.3.2-r0 | ✅ PASS | 2026-11-01 | [log](../../tests/logs/aarch64le/aws-c-compression-0.3.2-r0.log) |
 | aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | aws-c-compression 0.3.2-r0 | ✅ PASS | 2026-11-24 | [log](../../tests/logs/8.0.6/aarch64le/aws-c-compression-0.3.2-r0.log) |
 | aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | aws-c-compression 0.3.2-r1 | ✅ PASS | 2026-11-27 | [log](../../tests/logs/8.0.6/aarch64le/aws-c-compression-0.3.2-r1.log) |
+| aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | aws-c-compression 1.0.0-r0 | ✅ PASS | 2026-12-18 | [log](../../tests/logs/8.0.6/aarch64le/aws-c-compression-1.0.0-r0.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image | apk:local-dists | aws-c-compression 0.3.2-r0 | ✅ PASS | 2026-10-31 | [log](../../tests/logs/x86_64/aws-c-compression-0.3.2-r0.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image | apk:local-dists | aws-c-compression 0.3.2-r0 | ✅ PASS | 2026-11-01 | [log](../../tests/logs/x86_64/aws-c-compression-0.3.2-r0.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | aws-c-compression 0.3.2-r0 | ✅ PASS | 2026-11-24 | [log](../../tests/logs/8.0.6/x86_64/aws-c-compression-0.3.2-r0.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | aws-c-compression 0.3.2-r1 | ✅ PASS | 2026-11-27 | [log](../../tests/logs/8.0.6/x86_64/aws-c-compression-0.3.2-r1.log) |
+| x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | aws-c-compression 1.0.0-r0 | ✅ PASS | 2026-12-18 | [log](../../tests/logs/8.0.6/x86_64/aws-c-compression-1.0.0-r0.log) |
 
 The targets are stock QNX SDP 8.0 QEMU images; [docs/qemu-test-vms.md](../../docs/qemu-test-vms.md) shows how to build the same ones and run the same commands yourself.
 
 ## Versions
 
-This recipe builds **0.3.2**. Every version stays available: packages in `dists/8.0/<arch>/` (`apk add aws-c-compression=<version>`), sources in `ported/aws-c-compression/<version>/`, results per version in `tests/results/`. Newer upstream releases: `scripts/check-updates aws-c-compression`; port one with `scripts/port-update aws-c-compression`.
+This recipe builds **1.0.0**. Kept from earlier: `0.3.2` ([recipe and patches](versions/0.3.2/)). Every version stays available: packages in `dists/8.0/<arch>/` (`apk add aws-c-compression=<version>`), sources in `ported/aws-c-compression/<version>/`, results per version in `tests/results/`. Newer upstream releases: `scripts/check-updates aws-c-compression`; port one with `scripts/port-update aws-c-compression`.
 
 <details><summary>recipe.sh</summary>
 
 ```bash
-# The release aws-crt-cpp v0.38.5 pins as its submodule, so the
+# The release aws-crt-cpp v0.44.9 pins as its submodule, so the
 # whole AWS C runtime is one consistent set.
-VERSION=0.3.2; GIT=https://github.com/awslabs/aws-c-compression.git; REF=v0.3.2
+VERSION=1.0.0; GIT=https://github.com/awslabs/aws-c-compression.git; REF=v1.0.0
 DEPS="aws-c-common"
 CMAKE_ARGS_EXTRA=( -DBUILD_SHARED_LIBS=ON -DCMAKE_PREFIX_PATH="$STAGE$PREFIX" -DAWS_WARNINGS_ARE_ERRORS=OFF  )
 ```

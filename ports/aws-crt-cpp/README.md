@@ -1,4 +1,4 @@
-# aws-crt-cpp 0.38.5
+# aws-crt-cpp 0.44.9
 
 > C++ wrapper around the AWS Common Runtime (aws-c-*) libraries
 
@@ -6,7 +6,7 @@
 
 | | |
 |---|---|
-| Upstream | https://github.com/awslabs/aws-crt-cpp.git (tag `v0.38.5`) |
+| Upstream | https://github.com/awslabs/aws-crt-cpp.git (tag `v0.44.9`) |
 | Build system | CMake |
 | QNX patches | 1 |
 | Build dependencies | [`aws-c-auth`](../aws-c-auth/) [`aws-c-mqtt`](../aws-c-mqtt/) [`aws-c-event-stream`](../aws-c-event-stream/) [`aws-c-s3`](../aws-c-s3/) |
@@ -81,7 +81,7 @@ source ./env.sh aarch64le              # or x86_64; once per shell
 ### 2. Get the upstream source
 
 ```bash
-git clone --depth 1 -b v0.38.5 --recurse-submodules --shallow-submodules \
+git clone --depth 1 -b v0.44.9 --recurse-submodules --shallow-submodules \
     https://github.com/awslabs/aws-crt-cpp.git src/aws-crt-cpp
 ```
 
@@ -96,15 +96,11 @@ patch -p1 -d src/aws-crt-cpp < ports/aws-crt-cpp/patches/0001-qnx-from-qnx-ports
 **[`0001-qnx-from-qnx-ports.patch`](patches/0001-qnx-from-qnx-ports.patch)** — Add QNX support
 
 > Imported from qnx-ports/aws-crt-cpp (v0.30.1...qnx-0.30.1).
->
-> ---
->  CMakeLists.txt                    | 10 +++++++++-
->  bin/elasticurl_cpp/CMakeLists.txt |  2 ++
->  bin/mqtt5_app/CMakeLists.txt      |  2 ++
->  bin/mqtt5_canary/CMakeLists.txt   |  2 ++
->  4 files changed, 15 insertions(+), 1 deletion(-)
+> The bin/ (elasticurl_cpp, mqtt5_app, mqtt5_canary) sections, which only dropped
+> -Werror on QNX, were removed for v0.44.9: upstream now adds -Werror only with
+> AWS_WARNINGS_ARE_ERRORS, which the recipe turns off.
 
-Touches: `CMakeLists.txt`, `bin/elasticurl_cpp/CMakeLists.txt`, `bin/mqtt5_app/CMakeLists.txt`, `bin/mqtt5_canary/CMakeLists.txt` · Upstream status: QNX-specific (carried in the qnx-ports fork)
+Touches: `CMakeLists.txt` · Upstream status: QNX-specific (carried in the qnx-ports fork)
 
 ### 4. Configure, build and install into the staging tree
 
@@ -129,7 +125,7 @@ Or all of steps 2–4 at once: `./scripts/qnxbuild -a $QNX_ARCH aws-crt-cpp`.
 
 ### 5. What it installs
 
-58 files under `/usr/local`: 1 shared-library entries, 53 headers.
+68 files under `/usr/local`: 1 shared-library entries, 63 headers.
 
 ```
 /usr/local/lib/libaws-crt-cpp.so
@@ -221,21 +217,23 @@ Results recorded in [`tests/results/`](../../tests/results/) (`scripts/record-re
 | aarch64le | QEMU aarch64le, vanilla mkqnximage image | apk:local-dists | aws-crt-cpp 0.38.5-r0 | ✅ PASS | 2026-11-01 | [log](../../tests/logs/aarch64le/aws-crt-cpp-0.38.5-r0.log) |
 | aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | aws-crt-cpp 0.38.5-r0 | ✅ PASS | 2026-11-24 | [log](../../tests/logs/8.0.6/aarch64le/aws-crt-cpp-0.38.5-r0.log) |
 | aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | aws-crt-cpp 0.38.5-r1 | ✅ PASS | 2026-11-27 | [log](../../tests/logs/8.0.6/aarch64le/aws-crt-cpp-0.38.5-r1.log) |
+| aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | aws-crt-cpp 0.44.9-r0 | ✅ PASS | 2026-12-18 | [log](../../tests/logs/8.0.6/aarch64le/aws-crt-cpp-0.44.9-r0.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image | apk:local-dists | aws-crt-cpp 0.38.5-r0 | ✅ PASS | 2026-10-31 | [log](../../tests/logs/x86_64/aws-crt-cpp-0.38.5-r0.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image | apk:local-dists | aws-crt-cpp 0.38.5-r0 | ✅ PASS | 2026-11-01 | [log](../../tests/logs/x86_64/aws-crt-cpp-0.38.5-r0.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | aws-crt-cpp 0.38.5-r0 | ✅ PASS | 2026-11-24 | [log](../../tests/logs/8.0.6/x86_64/aws-crt-cpp-0.38.5-r0.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | aws-crt-cpp 0.38.5-r1 | ✅ PASS | 2026-11-27 | [log](../../tests/logs/8.0.6/x86_64/aws-crt-cpp-0.38.5-r1.log) |
+| x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | aws-crt-cpp 0.44.9-r0 | ✅ PASS | 2026-12-18 | [log](../../tests/logs/8.0.6/x86_64/aws-crt-cpp-0.44.9-r0.log) |
 
 The targets are stock QNX SDP 8.0 QEMU images; [docs/qemu-test-vms.md](../../docs/qemu-test-vms.md) shows how to build the same ones and run the same commands yourself.
 
 ## Versions
 
-This recipe builds **0.38.5**. Every version stays available: packages in `dists/8.0/<arch>/` (`apk add aws-crt-cpp=<version>`), sources in `ported/aws-crt-cpp/<version>/`, results per version in `tests/results/`. Newer upstream releases: `scripts/check-updates aws-crt-cpp`; port one with `scripts/port-update aws-crt-cpp`.
+This recipe builds **0.44.9**. Kept from earlier: `0.38.5` ([recipe and patches](versions/0.38.5/)). Every version stays available: packages in `dists/8.0/<arch>/` (`apk add aws-crt-cpp=<version>`), sources in `ported/aws-crt-cpp/<version>/`, results per version in `tests/results/`. Newer upstream releases: `scripts/check-updates aws-crt-cpp`; port one with `scripts/port-update aws-crt-cpp`.
 
 <details><summary>recipe.sh</summary>
 
 ```bash
-VERSION=0.38.5; GIT=https://github.com/awslabs/aws-crt-cpp.git; REF=v0.38.5
+VERSION=0.44.9; GIT=https://github.com/awslabs/aws-crt-cpp.git; REF=v0.44.9
 DEPS="aws-c-auth aws-c-mqtt aws-c-event-stream aws-c-s3"
 # BUILD_DEPS=OFF: build against the separately packaged aws-c-* components
 # instead of the copies in crt/ (whose submodules are therefore not needed).

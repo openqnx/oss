@@ -1,3 +1,3 @@
-VERSION=2025-11-05; GIT=https://github.com/google/re2.git; REF=2025-11-05
+VERSION=2026-12-08; GIT=https://github.com/google/re2.git; REF=2026-12-08
 DEPS="abseil"
 CMAKE_ARGS_EXTRA=( -DBUILD_SHARED_LIBS=ON -DRE2_BUILD_TESTING=OFF )

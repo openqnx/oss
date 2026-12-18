@@ -2,13 +2,14 @@
 # osage, patchwork and the graph tools (gvpr, gc, acyclic, tred, ccomps ...),
 # with libcgraph/libgvc for programs (doxygen draws its diagrams with dot).
 VERSION=16.1.3; GIT=https://gitlab.com/graphviz/graphviz.git; REF=16.1.3
-DEPS="gd cairo pango expat zlib libtool freetype fontconfig libwebp poppler glib libx11 libxrender"
+DEPS="gd cairo pango expat zlib libtool freetype fontconfig libwebp poppler glib libx11 libxrender gdk-pixbuf librsvg"
 # A font to lay text out with: with no font at all, the pango text layout
 # returns garbage label heights (a 2x32767 PNG of a six-node graph).
 RUNTIME_DEPS="font-dejavu"
 BUILDSYS=cmake
 # Renderers: cairo/pango (PNG, SVG, PDF, PS), gd (GIF, JPEG, ...), webp, PDF
-# input (poppler), the X11 window output (-Txlib, Xwayland), and
+# input (poppler), SVG images in graphs (rsvg plugin: librsvg, gdk-pixbuf),
+# the X11 window output (-Txlib, Xwayland), and
 # the core ones (SVG, dot, json, plain). Plugins are loaded with libltdl
 # (libtool) from lib/graphviz, listed in its config file: `dot -c` writes that
 # file on the target -- the apk trigger (apk.trigger) does it whenever a

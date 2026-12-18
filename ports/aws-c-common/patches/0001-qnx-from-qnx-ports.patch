@@ -15,11 +15,9 @@ remove space
  CMakeLists.txt | 10 ++++++++--
  1 file changed, 8 insertions(+), 2 deletions(-)
 
-diff --git a/CMakeLists.txt b/CMakeLists.txt
-index 2be49eb27..8541616a7 100644
 --- a/CMakeLists.txt
 +++ b/CMakeLists.txt
-@@ -97,7 +97,7 @@ else ()
+@@ -107,7 +107,7 @@
  
          if (NOT ANDROID AND NOT CMAKE_THREAD_LIBS_INIT)
              check_symbol_exists(pthread_mutexattr_init "<pthread.h>" HAVE_PTHREAD_MUTEXATTR_INIT)
@@ -28,7 +26,7 @@ index 2be49eb27..8541616a7 100644
                  # fsanitize=... results in GLIBC library to provide some pthread APIs but not all
                  list(APPEND PLATFORM_LIBS pthread)
              endif()
-@@ -202,7 +202,7 @@ aws_check_headers(${PROJECT_NAME} ${HEADERS_TO_CHECK})
+@@ -218,7 +218,7 @@
  
  #apple source already includes the definitions we want, and setting this posix source
  #version causes it to revert to an older version. So don't turn it on there, we don't need it.
@@ -37,7 +35,7 @@ index 2be49eb27..8541616a7 100644
      #this only gets applied to aws-c-common (not its consumers).
      target_compile_definitions(${PROJECT_NAME} PRIVATE -D_POSIX_C_SOURCE=200809L -D_XOPEN_SOURCE=500)
  endif()
-@@ -225,9 +225,15 @@ set_target_properties(${PROJECT_NAME} PROPERTIES SOVERSION 1)
+@@ -245,9 +245,15 @@
  # To make these paths work, add the location we're storing them as a search path.
  target_include_directories(${PROJECT_NAME} PRIVATE
          ${CMAKE_CURRENT_SOURCE_DIR}/source/external/libcbor)

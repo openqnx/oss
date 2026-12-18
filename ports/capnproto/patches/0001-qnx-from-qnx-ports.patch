@@ -41,6 +41,21 @@ Folded commits (same patch):
      add_compile_options(-pthread)
    endif()
  endif()
+--- a/c++/src/CMakeLists.txt
++++ b/c++/src/CMakeLists.txt
+@@ -5,8 +5,10 @@
+   include(CTest)
+ 
+   if(EXTERNAL_CAPNP)
+-    # Set up CAPNP_GENERATE_CPP for compiling test schemas
+-    find_package(CapnProto CONFIG QUIET)
++    if(NOT DEFINED ENV{CAPNP})
++      # Set up CAPNP_GENERATE_CPP for compiling test schemas
++      find_package(CapnProto CONFIG QUIET)
++    endif()
+     if(NOT CapnProto_FOUND)
+       # No working installation of Cap'n Proto found, so fall back to searching the environment.
+       #
 --- a/c++/src/capnp/CMakeLists.txt
 +++ b/c++/src/capnp/CMakeLists.txt
 @@ -277,6 +277,9 @@
@@ -63,21 +78,51 @@ Folded commits (same patch):
    endif()  # NOT CAPNP_LITE
  endif()  # BUILD_TESTING
  
---- a/c++/src/CMakeLists.txt
-+++ b/c++/src/CMakeLists.txt
-@@ -5,8 +5,10 @@
-   include(CTest)
+--- a/c++/src/kj/CMakeLists.txt
++++ b/c++/src/kj/CMakeLists.txt
+@@ -78,9 +78,12 @@
+ add_library(CapnProto::kj ALIAS kj)
+ target_compile_features(kj PUBLIC cxx_std_17)
  
-   if(EXTERNAL_CAPNP)
--    # Set up CAPNP_GENERATE_CPP for compiling test schemas
--    find_package(CapnProto CONFIG QUIET)
-+    if(NOT DEFINED ENV{CAPNP})
-+      # Set up CAPNP_GENERATE_CPP for compiling test schemas
-+      find_package(CapnProto CONFIG QUIET)
+-if(UNIX AND NOT ANDROID)
++if(UNIX AND NOT (ANDROID OR QNX))
+   target_link_libraries(kj PUBLIC pthread)
+ endif()
++if(QNX)
++  target_link_libraries(kj PUBLIC socket)
++endif()
+ 
+ include(CheckCXXSourceCompiles)
+ check_cxx_source_compiles("#include <atomic>
+@@ -163,7 +166,7 @@
+     target_compile_definitions(kj-async PUBLIC KJ_USE_FIBERS=0)
+   endif()
+ 
+-  if(UNIX)
++  if(UNIX AND NOT QNX)
+     # external clients of this library need to link to pthreads
+     target_compile_options(kj-async INTERFACE "-pthread")
+   elseif(WIN32)
+@@ -274,6 +277,10 @@
+   target_link_libraries(kj-tests kj-test kj)
+   add_dependencies(check kj-tests)
+   add_test(NAME kj-tests-run COMMAND kj-tests)
++  if(INSTALL_TESTS)
++    install(TARGETS kj-tests DESTINATION bin/)
++  endif()
++
+ 
+   if(NOT CAPNP_LITE)
+     add_executable(kj-heavy-tests
+@@ -323,5 +330,8 @@
+     endif()
+     add_dependencies(check kj-heavy-tests)
+     add_test(NAME kj-heavy-tests-run COMMAND kj-heavy-tests)
++    if(INSTALL_TESTS)
++      install(TARGETS kj-heavy-tests DESTINATION bin/)
 +    endif()
-     if(NOT CapnProto_FOUND)
-       # No working installation of Cap'n Proto found, so fall back to searching the environment.
-       #
+   endif()  # NOT CAPNP_LITE
+ endif()  # BUILD_TESTING
 --- a/c++/src/kj/async-io-test.c++
 +++ b/c++/src/kj/async-io-test.c++
 @@ -378,11 +378,13 @@
@@ -94,7 +139,7 @@ Folded commits (same patch):
    hints.ai_protocol = 0;
    hints.ai_canonname = nullptr;
    hints.ai_addr = nullptr;
-@@ -2921,6 +2923,7 @@
+@@ -3015,6 +3017,7 @@
  
  #if !_WIN32  // We don't currently support detecting disconnect with IOCP.
  #if !__CYGWIN__  // TODO(someday): Figure out why whenWriteDisconnected() doesn't work on Cygwin.
@@ -102,7 +147,7 @@ Folded commits (same patch):
  
  KJ_TEST("OS OneWayPipe whenWriteDisconnected()") {
    auto io = setupAsyncIo();
-@@ -2960,6 +2963,7 @@
+@@ -3054,6 +3057,7 @@
  
    // Note: Reading any further in pipe.ends[0] would throw "connection reset".
  }
@@ -122,17 +167,18 @@ Folded commits (same patch):
        hints.ai_flags = AI_V4MAPPED | AI_ADDRCONFIG;
  #endif
        struct addrinfo* list;
-@@ -1357,8 +1358,8 @@
+@@ -1369,9 +1370,9 @@
                ownFd.get(), IPPROTO_TCP, TCP_NODELAY, (char*)&one, sizeof(one))) {
            case EOPNOTSUPP:
            case ENOPROTOOPT: // (returned for AF_UNIX in cygwin)
--#if __FreeBSD__
--          case EINVAL: // (returned for AF_UNIX in FreeBSD)
-+#if __FreeBSD__ || __QNX__
-+          case EINVAL: // (returned for AF_UNIX in FreeBSD and QNX)
+-#if __APPLE__ || __FreeBSD__
++#if __APPLE__ || __FreeBSD__ || __QNX__
+           case EINVAL:
+-            // On FreeBSD, EINVAL is returned for AF_UNIX sockets.
++            // On FreeBSD and QNX, EINVAL is returned for AF_UNIX sockets.
+             // On macOS, EINVAL may be returned for sockets that are already dead (due to a race with RST).
  #endif
              break;
-           default:
 --- a/c++/src/kj/async-unix-test.c++
 +++ b/c++/src/kj/async-unix-test.c++
 @@ -573,6 +573,17 @@
@@ -179,51 +225,6 @@ Folded commits (same patch):
  #endif
  
  KJ_TEST("UnixEventPort poll for signals") {
---- a/c++/src/kj/CMakeLists.txt
-+++ b/c++/src/kj/CMakeLists.txt
-@@ -78,9 +78,12 @@
- add_library(CapnProto::kj ALIAS kj)
- target_compile_features(kj PUBLIC cxx_std_17)
- 
--if(UNIX AND NOT ANDROID)
-+if(UNIX AND NOT (ANDROID OR QNX))
-   target_link_libraries(kj PUBLIC pthread)
- endif()
-+if(QNX)
-+  target_link_libraries(kj PUBLIC socket)
-+endif()
- 
- include(CheckCXXSourceCompiles)
- check_cxx_source_compiles("#include <atomic>
-@@ -163,7 +166,7 @@
-     target_compile_definitions(kj-async PUBLIC KJ_USE_FIBERS=0)
-   endif()
- 
--  if(UNIX)
-+  if(UNIX AND NOT QNX)
-     # external clients of this library need to link to pthreads
-     target_compile_options(kj-async INTERFACE "-pthread")
-   elseif(WIN32)
-@@ -274,6 +277,10 @@
-   target_link_libraries(kj-tests kj-test kj)
-   add_dependencies(check kj-tests)
-   add_test(NAME kj-tests-run COMMAND kj-tests)
-+  if(INSTALL_TESTS)
-+    install(TARGETS kj-tests DESTINATION bin/)
-+  endif()
-+
- 
-   if(NOT CAPNP_LITE)
-     add_executable(kj-heavy-tests
-@@ -323,5 +330,8 @@
-     endif()
-     add_dependencies(check kj-heavy-tests)
-     add_test(NAME kj-heavy-tests-run COMMAND kj-heavy-tests)
-+    if(INSTALL_TESTS)
-+      install(TARGETS kj-heavy-tests DESTINATION bin/)
-+    endif()
-   endif()  # NOT CAPNP_LITE
- endif()  # BUILD_TESTING
 --- a/c++/src/kj/exception.c++
 +++ b/c++/src/kj/exception.c++
 @@ -49,6 +49,9 @@

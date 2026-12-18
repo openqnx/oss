@@ -1,4 +1,4 @@
-# pango 1.56.4
+# pango 1.58.3
 
 > Library for layout and rendering of internationalized text
 
@@ -6,7 +6,7 @@
 
 | | |
 |---|---|
-| Upstream | https://gitlab.gnome.org/GNOME/pango.git (tag `1.56.4`) |
+| Upstream | https://gitlab.gnome.org/GNOME/pango.git (tag `1.58.3`) |
 | Build system | Meson |
 | QNX patches | 0 |
 | Build dependencies | [`glib`](../glib/) [`harfbuzz`](../harfbuzz/) [`fribidi`](../fribidi/) [`cairo`](../cairo/) [`fontconfig`](../fontconfig/) [`freetype`](../freetype/) [`libxft`](../libxft/) |
@@ -81,7 +81,7 @@ source ./env.sh aarch64le              # or x86_64; once per shell
 ### 2. Get the upstream source
 
 ```bash
-git clone --depth 1 -b 1.56.4 --recurse-submodules --shallow-submodules \
+git clone --depth 1 -b 1.58.3 --recurse-submodules --shallow-submodules \
     https://gitlab.gnome.org/GNOME/pango.git src/pango
 ```
 
@@ -122,16 +122,16 @@ Or all of steps 2–4 at once: `./scripts/qnxbuild -a $QNX_ARCH pango`.
 ```
 /usr/local/lib/libpango-1.0.so
 /usr/local/lib/libpango-1.0.so.0
-/usr/local/lib/libpango-1.0.so.0.5600.4
+/usr/local/lib/libpango-1.0.so.0.5800.3
 /usr/local/lib/libpangocairo-1.0.so
 /usr/local/lib/libpangocairo-1.0.so.0
-/usr/local/lib/libpangocairo-1.0.so.0.5600.4
+/usr/local/lib/libpangocairo-1.0.so.0.5800.3
 /usr/local/lib/libpangoft2-1.0.so
 /usr/local/lib/libpangoft2-1.0.so.0
-/usr/local/lib/libpangoft2-1.0.so.0.5600.4
+/usr/local/lib/libpangoft2-1.0.so.0.5800.3
 /usr/local/lib/libpangoxft-1.0.so
 /usr/local/lib/libpangoxft-1.0.so.0
-/usr/local/lib/libpangoxft-1.0.so.0.5600.4
+/usr/local/lib/libpangoxft-1.0.so.0.5800.3
 /usr/local/bin/pango-list
 /usr/local/bin/pango-segmentation
 /usr/local/bin/pango-view
@@ -224,22 +224,24 @@ Results recorded in [`tests/results/`](../../tests/results/) (`scripts/record-re
 | aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | pango 1.54.0-r0 | ✅ PASS | 2026-11-21 | [log](../../tests/logs/8.0.6/aarch64le/pango-1.54.0-r0.log) |
 | aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | pango 1.56.4-r0 | ✅ PASS | 2026-11-24 | [log](../../tests/logs/8.0.6/aarch64le/pango-1.56.4-r0.log) |
 | aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | pango 1.56.4-r1 | ✅ PASS | 2026-11-27 | [log](../../tests/logs/8.0.6/aarch64le/pango-1.56.4-r1.log) |
+| aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | pango 1.58.3-r0 | ✅ PASS | 2026-12-18 | [log](../../tests/logs/8.0.6/aarch64le/pango-1.58.3-r0.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image | apk:local-dists | pango 1.54.0-r0 | ✅ PASS | 2026-10-31 | [log](../../tests/logs/x86_64/pango-1.54.0-r0.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image | apk:local-dists | pango 1.54.0-r0 | ✅ PASS | 2026-11-01 | [log](../../tests/logs/x86_64/pango-1.54.0-r0.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | pango 1.54.0-r0 | ✅ PASS | 2026-11-21 | [log](../../tests/logs/8.0.6/x86_64/pango-1.54.0-r0.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | pango 1.56.4-r0 | ✅ PASS | 2026-11-24 | [log](../../tests/logs/8.0.6/x86_64/pango-1.56.4-r0.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | pango 1.56.4-r1 | ✅ PASS | 2026-11-27 | [log](../../tests/logs/8.0.6/x86_64/pango-1.56.4-r1.log) |
+| x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | pango 1.58.3-r0 | ✅ PASS | 2026-12-18 | [log](../../tests/logs/8.0.6/x86_64/pango-1.58.3-r0.log) |
 
 The targets are stock QNX SDP 8.0 QEMU images; [docs/qemu-test-vms.md](../../docs/qemu-test-vms.md) shows how to build the same ones and run the same commands yourself.
 
 ## Versions
 
-This recipe builds **1.56.4**. Kept from earlier: `1.54.0` ([recipe and patches](versions/1.54.0/)). Every version stays available: packages in `dists/8.0/<arch>/` (`apk add pango=<version>`), sources in `ported/pango/<version>/`, results per version in `tests/results/`. Newer upstream releases: `scripts/check-updates pango`; port one with `scripts/port-update pango`.
+This recipe builds **1.58.3**. Kept from earlier: `1.54.0` ([recipe and patches](versions/1.54.0/)), `1.56.4` ([recipe and patches](versions/1.56.4/)). Every version stays available: packages in `dists/8.0/<arch>/` (`apk add pango=<version>`), sources in `ported/pango/<version>/`, results per version in `tests/results/`. Newer upstream releases: `scripts/check-updates pango`; port one with `scripts/port-update pango`.
 
 <details><summary>recipe.sh</summary>
 
 ```bash
-VERSION=1.56.4; GIT=https://gitlab.gnome.org/GNOME/pango.git; REF=1.56.4
+VERSION=1.58.3; GIT=https://gitlab.gnome.org/GNOME/pango.git; REF=1.58.3
 # Also linked at run time (found by scripts/gen-dependency-index): libxft
 DEPS="glib harfbuzz fribidi cairo fontconfig freetype libxft"
 BUILDSYS=meson

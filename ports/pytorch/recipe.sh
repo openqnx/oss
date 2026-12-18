@@ -43,7 +43,8 @@ do_patch() {
 # Like TFLite, PyTorch installs the third_party libraries it builds (cpuinfo,
 # fmt, sleef, XNNPACK, pthreadpool, fp16, FXdiv headers) next to itself, over
 # the components of those names; it gets its own prefix,
-# /usr/local/opt/pytorch (its libraries already carry $ORIGIN as run path).
+# /usr/local/opt/pytorch. Its libraries find each other there by an absolute
+# run path, set in do_install.
 PT_PREFIX="$PREFIX/opt/pytorch"
 do_configure() {
   local H="$BUILD_DIR/host/pytorch-$VERSION"
@@ -53,7 +54,7 @@ do_configure() {
   fi
   [ -x "$BUILD_DIR/host/protobuf/protoc" ] || { echo "no host protoc: build the protobuf component first"; return 1; }
   rm -rf "$B/xnnpack-include" && cp -a "$S/third_party/XNNPACK/include" "$B/xnnpack-include" || return 1
-  CFLAGS="-I$B/xnnpack-include" CXXFLAGS="-I$B/xnnpack-include" \
+  CFLAGS="-I$B/xnnpack-include" CXXFLAGS="-I$B/xnnpack-include" LDFLAGS="-Wl,-rpath,$PT_PREFIX/lib" \
   cmake -S "$S" -B "$B" -G Ninja -DCMAKE_TOOLCHAIN_FILE="$TOOLCHAIN_DIR/qnx-$QNX_ARCH.cmake" \
     -DCMAKE_BUILD_TYPE=Release -DCMAKE_INSTALL_PREFIX="$PT_PREFIX" -DCMAKE_POLICY_VERSION_MINIMUM=3.5 \
     -DCMAKE_POSITION_INDEPENDENT_CODE=ON -DBUILD_SHARED_LIBS=ON \
@@ -109,4 +110,30 @@ _pt_noavx() {
   done; done; done
 }
 do_build() { cmake --build "$B" -j"$(nproc)"; }
-do_install() { DESTDIR="$STAGE" cmake --install "$B"; }
+# Run path. PyTorch's CMakeLists sets CMAKE_INSTALL_RPATH to $ORIGIN itself
+# (a -D is overridden), and QNX's loader does not expand $ORIGIN: libtorch.so
+# found libtorch_cpu.so and libc10.so, and libtorch_cpu.so libc10.so, only
+# when something else had already loaded them or LD_LIBRARY_PATH named
+# opt/pytorch/lib. So each library gets the absolute run path of where the
+# package installs, $PT_PREFIX/lib. chrpath (the build image's) rewrites the
+# string in place and cannot make it longer than "$ORIGIN"; the
+# -Wl,-rpath,$PT_PREFIX/lib in do_configure's LDFLAGS gives every library
+# that path at link time (CMake keeps it when it swaps its build run path for
+# $ORIGIN at install), so the string has room, and chrpath then leaves that
+# path alone: no $ORIGIN and no build-machine path. The other libraries they
+# need (openblas, protobuf, abseil) are in $PREFIX/lib, the loader's own path.
+do_install() {
+  DESTDIR="$STAGE" cmake --install "$B" || return 1
+  local re="$QNX_HOST/usr/bin/nto$QNX_CPU-readelf" d="$PT_PREFIX/lib" f rp c=0
+  for f in "$STAGE$d"/*.so*; do
+    [ -f "$f" ] && [ ! -L "$f" ] && "$re" -h "$f" >/dev/null 2>&1 || continue
+    chrpath -r "$d" "$f" >/dev/null || { echo "chrpath failed: $f"; return 1; }
+    rp=$("$re" -d "$f" | sed -n 's/.*(R\(UN\)\{0,1\}PATH).*\[\(.*\)\]/\2/p')
+    [ "$rp" = "$d" ] || { echo "$f: run path '$rp', not $d"; return 1; }
+    c=$((c + 1))
+  done
+  for f in libtorch.so libtorch_cpu.so libc10.so; do
+    [ -f "$STAGE$d/$f" ] || { echo "no $f in $STAGE$d"; return 1; }
+  done
+  echo "-- absolute run path $d in $c libraries"
+}

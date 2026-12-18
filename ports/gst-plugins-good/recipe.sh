@@ -1,4 +1,4 @@
-VERSION=1.26.11
+VERSION=1.28.10
 SRCROOT="$SRC_DIR/gstreamer"
 SUBDIR=subprojects/gst-plugins-good
 DEPS="gst-plugins-base flac libpng libjpeg-turbo libvpx lame zlib cairo libsoup gdk-pixbuf bzip2 gtk3"
@@ -7,6 +7,7 @@ MESON_ARGS_EXTRA=(
   -Dtests=disabled -Dexamples=disabled -Ddoc=disabled -Dnls=enabled
   # ported and enabled
   -Dflac=enabled -Dpng=enabled -Djpeg=enabled -Dvpx=enabled -Dlame=enabled
+  -Dy4m=enabled                       # moved here from gst-plugins-bad in 1.28
   # Linux-kernel or desktop-only subsystems QNX does not have
   -Dv4l2=disabled -Doss=disabled -Doss4=disabled -Dpulse=disabled
   -Djack=disabled -Dximagesrc=disabled -Dgtk3=enabled -Dqt5=disabled -Dqt6=disabled

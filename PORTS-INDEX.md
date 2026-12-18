@@ -1,6 +1,6 @@
 # Component index
 
-1280 components. **1279** build for both `aarch64le` and `x86_64` from upstream source, carrying 834 QNX patches between them.
+1280 components. **1279** build for both `aarch64le` and `x86_64` from upstream source, carrying 833 QNX patches between them.
 
 | Class | | Components |
 |---|---|---|
@@ -81,7 +81,7 @@ Click a component for its source URL, its patches, the exact build commands and 
 | [canopennode](ports/canopennode/README.md) | CANopen protocol stack with the canopend device and the cocomm command client (CiA 301, 305, 309-3) | 4.0 | custom | github.com | 1 | 🔴 dependent | 1 | ✅ | ✅ |
 | [capicxx-core-runtime](ports/capicxx-core-runtime/README.md) | COVESA CommonAPI C++ core runtime for IPC interfaces | 3.2.4 | cmake | github.com | 1 | 🟢 standalone | — | ✅ | ✅ |
 | [capicxx-someip-runtime](ports/capicxx-someip-runtime/README.md) | COVESA CommonAPI C++ SOME/IP binding runtime | 3.2.4 | cmake | github.com | 2 | 🔴 dependent | 2 | ✅ | ✅ |
-| [capnproto](ports/capnproto/README.md) | Cap'n Proto data serialization format and capability-based RPC system | 1.5.0 | cmake | github.com | 1 | 🔴 dependent | 2 | ✅ | ✅ |
+| [capnproto](ports/capnproto/README.md) | Cap'n Proto data serialization format and capability-based RPC system | 1.6.1 | cmake | github.com | 1 | 🔴 dependent | 2 | ✅ | ✅ |
 | [capstone](ports/capstone/README.md) | Multi-architecture disassembly framework | 5.0.9 | cmake | github.com | — | 🟢 standalone | — | ✅ | ✅ |
 | [cartographer](ports/cartographer/README.md) | Real-time 2D and 3D SLAM library across multiple platforms and sensors | 2.0.0 | cmake | github.com | 3 | 🔴 dependent | 8 | ✅ | ✅ |
 | [casadi](ports/casadi/README.md) | CasADi: symbolic framework for nonlinear optimisation and algorithmic differentiation | 3.8.2 | cmake | github.com | — | 🟢 standalone | — | ✅ | ✅ |
@@ -229,8 +229,8 @@ Click a component for its source URL, its patches, the exact build commands and 
 | [gklib](ports/gklib/README.md) | Helper routines library used by METIS and related software | 5.1.1-git-20230326 | cmake | github.com | 2 | 🟢 standalone | — | ✅ | ✅ |
 | [glfw](ports/glfw/README.md) | Multi-platform library for OpenGL, OpenGL ES and Vulkan windowing | 3.5.1 | cmake | github.com | 1 | 🟡 build-deps only | — | ✅ | ✅ |
 | [glib-networking](ports/glib-networking/README.md) | TLS (GnuTLS) and proxy support modules for GLib's GIO | 2.90.1 | meson | gitlab.gnome.org | — | 🔴 dependent | 4 | ✅ | ✅ |
-| [glib-typelibs](ports/glib-typelibs/README.md) | GObject introspection data (typelibs and GIR files) of the ported GLib, for PyGObject | 2.90.1 | custom | gitlab.gnome.org | — | 🟡 build-deps only | — | ✅ | ✅ |
-| [glib](ports/glib/README.md) | Low-level core C library of GTK and GNOME: data types, main loop, GIO | 2.90.1 | meson | gitlab.gnome.org | 6 | 🔴 dependent | 5 | ✅ | ✅ |
+| [glib-typelibs](ports/glib-typelibs/README.md) | GObject introspection data (typelibs and GIR files) of the ported GLib, for PyGObject | 2.90.2 | custom | gitlab.gnome.org | — | 🟡 build-deps only | — | ✅ | ✅ |
+| [glib](ports/glib/README.md) | Low-level core C library of GTK and GNOME: data types, main loop, GIO | 2.90.2 | meson | gitlab.gnome.org | 6 | 🔴 dependent | 5 | ✅ | ✅ |
 | [glm](ports/glm/README.md) | Header-only C++ mathematics library for graphics based on GLSL | 1.0.3 | cmake | github.com | — | 🟢 standalone | — | ✅ | ✅ |
 | [glog](ports/glog/README.md) | Google's C++ application-level logging library | 0.7.1 | cmake | github.com | 1 | 🔴 dependent | 1 | ✅ | ✅ |
 | [gloo](ports/gloo/README.md) | Gloo collective communications library (allreduce, broadcast, barrier) with the TCP transport | 0_git20261104 | cmake | github.com | 1 | 🟢 standalone | — | ✅ | ✅ |
@@ -258,12 +258,12 @@ Click a component for its source URL, its patches, the exact build commands and 
 | [gsettings-desktop-schemas](ports/gsettings-desktop-schemas/README.md) | GSettings schemas for settings shared by desktop components | 51.0 | meson | gitlab.gnome.org | — | 🟡 build-deps only | — | ✅ | ✅ |
 | [gsl](ports/gsl/README.md) | GNU Scientific Library: numerical routines for C | 2.9 | autotools | ftp.gnu.org | — | 🟢 standalone | — | ✅ | ✅ |
 | [gsm](ports/gsm/README.md) | GSM 06.10 lossy speech compression library | 1.0.24 | custom | www.quut.com | — | 🟢 standalone | — | ✅ | ✅ |
-| [gst-libav](ports/gst-libav/README.md) | GStreamer plugin for FFmpeg (libav) codecs and formats | 1.26.11 | meson | custom | — | 🔴 dependent | 4 | ✅ | ✅ |
-| [gst-plugins-bad](ports/gst-plugins-bad/README.md) | GStreamer plugins of lesser quality or maturity (bad set) | 1.26.11 | meson | custom | — | 🔴 dependent | 12 | ✅ | ✅ |
-| [gst-plugins-base](ports/gst-plugins-base/README.md) | Essential GStreamer plugins and helper libraries (base set) | 1.26.11 | meson | custom | — | 🔴 dependent | 8 | ✅ | ✅ |
-| [gst-plugins-good](ports/gst-plugins-good/README.md) | Well-supported GStreamer plugins under preferred licenses (good set) | 1.26.11 | meson | custom | — | 🔴 dependent | 14 | ✅ | ✅ |
-| [gst-plugins-ugly](ports/gst-plugins-ugly/README.md) | Quality GStreamer plugins with possible licensing issues (ugly set) | 1.26.11 | meson | custom | — | 🔴 dependent | 5 | ✅ | ✅ |
-| [gstreamer](ports/gstreamer/README.md) | GStreamer streaming media framework core | 1.26.11 | meson | gitlab.freedesktop.org | 1 | 🔴 dependent | 2 | ✅ | ✅ |
+| [gst-libav](ports/gst-libav/README.md) | GStreamer plugin for FFmpeg (libav) codecs and formats | 1.28.10 | meson | custom | — | 🔴 dependent | 4 | ✅ | ✅ |
+| [gst-plugins-bad](ports/gst-plugins-bad/README.md) | GStreamer plugins of lesser quality or maturity (bad set) | 1.28.10 | meson | custom | — | 🔴 dependent | 10 | ✅ | ✅ |
+| [gst-plugins-base](ports/gst-plugins-base/README.md) | Essential GStreamer plugins and helper libraries (base set) | 1.28.10 | meson | custom | — | 🔴 dependent | 9 | ✅ | ✅ |
+| [gst-plugins-good](ports/gst-plugins-good/README.md) | Well-supported GStreamer plugins under preferred licenses (good set) | 1.28.10 | meson | custom | — | 🔴 dependent | 15 | ✅ | ✅ |
+| [gst-plugins-ugly](ports/gst-plugins-ugly/README.md) | Quality GStreamer plugins with possible licensing issues (ugly set) | 1.28.10 | meson | custom | — | 🔴 dependent | 5 | ✅ | ✅ |
+| [gstreamer](ports/gstreamer/README.md) | GStreamer streaming media framework core | 1.28.10 | meson | gitlab.freedesktop.org | 1 | 🔴 dependent | 2 | ✅ | ✅ |
 | [gthumb](ports/gthumb/README.md) | Image viewer and organizer for GNOME | 3.12.12 | meson | download.gnome.org | 4 | 🔴 dependent | 13 | ✅ | ✅ |
 | [gtk-layer-shell](ports/gtk-layer-shell/README.md) | Library for using the Wayland layer shell protocol with GTK 3 | 0.10.1 | meson | github.com | — | 🔴 dependent | 3 | ✅ | ✅ |
 | [gtk-vnc](ports/gtk-vnc/README.md) | VNC client library and GTK 3 widget, with the gvncviewer viewer | 1.6.1 | meson | gitlab.gnome.org | — | 🔴 dependent | 9 | ✅ | ✅ |
@@ -317,7 +317,7 @@ Click a component for its source URL, its patches, the exact build commands and 
 | [jansson](ports/jansson/README.md) | C library for encoding, decoding and manipulating JSON data | 2.15.1 | cmake | github.com | 1 | 🟢 standalone | — | ✅ | ✅ |
 | [java-cacerts](ports/java-cacerts/README.md) | Java trust store (JKS cacerts) of the Mozilla CA certificates from ca-certificates | 1.1 | custom | custom | — | 🟡 build-deps only | — | ✅ | ✅ |
 | [java-common](ports/java-common/README.md) | Links java and the other JDK programs into /usr/local/bin for the Java in use (default-jvm) | 1.0 | custom | custom | — | 🟢 standalone | — | ✅ | ✅ |
-| [javascriptcore](ports/javascriptcore/README.md) | WebKit's JavaScriptCore JavaScript engine (standalone JSCOnly port) | 2.54.3 | cmake | webkitgtk.org | 6 | 🔴 dependent | 1 | ✅ | ✅ |
+| [javascriptcore](ports/javascriptcore/README.md) | WebKit's JavaScriptCore JavaScript engine (standalone JSCOnly port) | 2.54.5 | cmake | webkitgtk.org | 6 | 🔴 dependent | 1 | ✅ | ✅ |
 | [jq](ports/jq/README.md) | Command line JSON processor and libjq library | 1.8.2 | autotools | github.com | 1 | 🔴 dependent | 1 | ✅ | ✅ |
 | [json-c](ports/json-c/README.md) | JSON implementation in C | 0.19-20260627 | cmake | github.com | — | 🟢 standalone | — | ✅ | ✅ |
 | [json-glib](ports/json-glib/README.md) | JSON parser and generator library for GLib | 1.10.8 | meson | gitlab.gnome.org | — | 🔴 dependent | 2 | ✅ | ✅ |
@@ -505,7 +505,7 @@ Click a component for its source URL, its patches, the exact build commands and 
 | [log4cxx](ports/log4cxx/README.md) | C++ logging framework modeled after Apache log4j | 1.8.0 | cmake | github.com | — | 🔴 dependent | 4 | ✅ | ✅ |
 | [lua-compat53](ports/lua-compat53/README.md) | Lua 5.3-style standard library functions for Lua 5.1, 5.2 and LuaJIT | 0.15.1 | custom | github.com | — | 🟡 build-deps only | — | ✅ | ✅ |
 | [lua-lpeg](ports/lua-lpeg/README.md) | Parsing Expression Grammars (LPeg) module for Lua | 1.1.0 | custom | www.inf.puc-rio.br | — | 🟡 build-deps only | — | ✅ | ✅ |
-| [lua](ports/lua/README.md) | Lua 5.4 scripting language interpreter and library | 5.4.7 | custom | www.lua.org | — | 🟢 standalone | — | ✅ | ✅ |
+| [lua](ports/lua/README.md) | Lua 5.4 scripting language interpreter and library | 5.4.9 | custom | www.lua.org | — | 🟢 standalone | — | ✅ | ✅ |
 | [lua5.1](ports/lua5.1/README.md) | Lua 5.1 scripting language interpreter and library | 5.1.5 | custom | www.lua.org | 1 | 🟢 standalone | — | ✅ | ✅ |
 | [lua5.2](ports/lua5.2/README.md) | Lua 5.2 scripting language interpreter and library | 5.2.4 | custom | www.lua.org | — | 🟢 standalone | — | ✅ | ✅ |
 | [lua5.3](ports/lua5.3/README.md) | Lua 5.3 scripting language interpreter and library | 5.3.6 | custom | www.lua.org | 1 | 🟢 standalone | — | ✅ | ✅ |
@@ -531,7 +531,7 @@ Click a component for its source URL, its patches, the exact build commands and 
 | [mcap-cpp](ports/mcap-cpp/README.md) | Header-only C++ library for the MCAP robotics message log format | 2.1.3 | custom | github.com | — | 🟡 build-deps only | — | ✅ | ✅ |
 | [md4c](ports/md4c/README.md) | CommonMark Markdown parser in C, with Markdown-to-HTML library and md2html | 0.6.0 | cmake | github.com | — | 🟢 standalone | — | ✅ | ✅ |
 | [mender](ports/mender/README.md) | — | 5.2.1 | cmake | github.com | 1 | 🔴 dependent | 5 | ✅ | ✅ |
-| [mesa](ports/mesa/README.md) | Mesa 3D: software OpenGL, GLES, EGL (llvmpipe) and Vulkan (lavapipe) | 26.3.1 | meson | archive.mesa3d.org | 6 | 🔴 dependent | 6 | ✅ | ✅ |
+| [mesa](ports/mesa/README.md) | Mesa 3D: software OpenGL, GLES, EGL (llvmpipe) and Vulkan (lavapipe) | 26.3.2 | meson | archive.mesa3d.org | 6 | 🔴 dependent | 6 | ✅ | ✅ |
 | [meson](ports/meson/README.md) | Meson build system | 1.12.1 | custom | files.pythonhosted.org | — | 🟡 build-deps only | — | ✅ | ✅ |
 | [metis](ports/metis/README.md) | Programs and library for partitioning graphs and finite element meshes | 5.2.1 | cmake | github.com | 3 | 🔴 dependent | 1 | ✅ | ✅ |
 | [micro-xrce-dds-agent](ports/micro-xrce-dds-agent/README.md) | — | 3.0.2 | cmake | github.com | 1 | 🔴 dependent | 3 | ✅ | ✅ |
@@ -642,7 +642,7 @@ Click a component for its source URL, its patches, the exact build commands and 
 | [paho.mqtt.c](ports/paho.mqtt.c/README.md) | Eclipse Paho MQTT client library for C | 1.3.16 | cmake | github.com | 1 | 🔴 dependent | 1 | ✅ | ✅ |
 | [paho.mqtt.cpp](ports/paho.mqtt.cpp/README.md) | Eclipse Paho MQTT client library for C++ | 1.6.0 | cmake | github.com | — | 🔴 dependent | 2 | ✅ | ✅ |
 | [pandas](ports/pandas/README.md) | Python data analysis library with labeled data structures | 3.1.2 | custom | github.com | — | 🔴 dependent | 1 | ✅ | ✅ |
-| [pango](ports/pango/README.md) | Library for layout and rendering of internationalized text | 1.56.4 | meson | gitlab.gnome.org | — | 🔴 dependent | 9 | ✅ | ✅ |
+| [pango](ports/pango/README.md) | Library for layout and rendering of internationalized text | 1.58.3 | meson | gitlab.gnome.org | — | 🔴 dependent | 9 | ✅ | ✅ |
 | [parole](ports/parole/README.md) | Xfce media player (GTK 3, GStreamer) | 4.20.0 | meson | archive.xfce.org | 1 | 🔴 dependent | 14 | ✅ | ✅ |
 | [patch](ports/patch/README.md) | GNU patch, applies diff files to original files | 2.8.1 | autotools | ftp.gnu.org | — | 🟢 standalone | — | ✅ | ✅ |
 | [patchelf](ports/patchelf/README.md) | Modifies the dynamic loader, RPATH, needed libraries and soname of ELF binaries | 0.19.3 | autotools | github.com | 3 | 🟢 standalone | — | ✅ | ✅ |
@@ -1161,7 +1161,7 @@ Click a component for its source URL, its patches, the exact build commands and 
 | [strongswan](ports/strongswan/README.md) | IPsec-based VPN solution | 6.2.0 | autotools | github.com | 2 | 🔴 dependent | 1 | ✅ | ✅ |
 | [sudo](ports/sudo/README.md) | Runs commands with the privileges of another user | 1.9.17p2 | autotools | www.sudo.ws | 3 | 🔴 dependent | 3 | ✅ | ✅ |
 | [suitesparse](ports/suitesparse/README.md) | Suite of sparse matrix algorithms and factorization libraries | 7.14.1 | cmake | github.com | 1 | 🔴 dependent | 1 | ✅ | ✅ |
-| [svt-av1](ports/svt-av1/README.md) | Scalable Video Technology AV1 encoder library and tool | 2.3.0 | cmake | gitlab.com | 2 | 🟢 standalone | — | ✅ | ✅ |
+| [svt-av1](ports/svt-av1/README.md) | Scalable Video Technology AV1 encoder library and tool | 4.3.0 | cmake | gitlab.com | 1 | 🟢 standalone | — | ✅ | ✅ |
 | [swaybg](ports/swaybg/README.md) | Wallpaper utility for wlroots-based Wayland compositors | 1.2.2 | meson | github.com | 1 | 🔴 dependent | 4 | ✅ | ✅ |
 | [swayidle](ports/swayidle/README.md) | Idle management daemon for wlroots Wayland compositors (runs commands on idle and resume) | 1.9.1 | meson | github.com | 1 | 🔴 dependent | 1 | ✅ | ✅ |
 | [swaylock](ports/swaylock/README.md) | Screen locker for wlroots Wayland compositors (ext-session-lock, PAM) | 1.8.6 | meson | github.com | 3 | 🔴 dependent | 6 | ✅ | ✅ |
@@ -1231,7 +1231,7 @@ Click a component for its source URL, its patches, the exact build commands and 
 | [wayland-protocols](ports/wayland-protocols/README.md) | Extension protocol definitions for Wayland (XML files) | 1.50 | meson | gitlab.freedesktop.org | — | 🟡 build-deps only | — | ✅ | ✅ |
 | [wayland](ports/wayland/README.md) | Wayland display protocol client and server libraries | 1.26.0 | meson | gitlab.freedesktop.org | 1 | 🔴 dependent | 1 | ✅ | ✅ |
 | [wayvnc](ports/wayvnc/README.md) | VNC server for wlroots-based Wayland compositors (labwc, sway) | 0.10.2 | meson | github.com | 2 | 🔴 dependent | 6 | ✅ | ✅ |
-| [webkitgtk](ports/webkitgtk/README.md) | WebKitGTK web content engine for GTK applications | 2.54.3 | cmake | webkitgtk.org | 11 | 🔴 dependent | 31 | ✅ | ✅ |
+| [webkitgtk](ports/webkitgtk/README.md) | WebKitGTK web content engine for GTK applications | 2.54.5 | cmake | webkitgtk.org | 11 | 🔴 dependent | 31 | ✅ | ✅ |
 | [webrtc-screencast](ports/webrtc-screencast/README.md) | Watch the desktop in a web browser over WebRTC (view only) | 1.1 | custom | custom | — | 🔴 dependent | 2 | ✅ | ✅ |
 | [webrtc](ports/webrtc/README.md) | WebRTC native C++ library for real-time audio, video and data | m132-afaf497 | custom | webrtc.googlesource.com | — | 🟢 standalone | — | ✅ | ✅ |
 | [weston](ports/weston/README.md) | Weston, the reference Wayland compositor | 13.0.3 | — | gitlab.freedesktop.org | — | ⛔ blocked | — | — | — |

@@ -1,4 +1,4 @@
-VERSION=1.56.4; GIT=https://gitlab.gnome.org/GNOME/pango.git; REF=1.56.4
+VERSION=1.58.3; GIT=https://gitlab.gnome.org/GNOME/pango.git; REF=1.58.3
 # Also linked at run time (found by scripts/gen-dependency-index): libxft
 DEPS="glib harfbuzz fribidi cairo fontconfig freetype libxft"
 BUILDSYS=meson

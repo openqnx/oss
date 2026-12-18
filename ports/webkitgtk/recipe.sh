@@ -1,10 +1,10 @@
-VERSION=2.54.3
+VERSION=2.54.5
 # Since 2.46 the GTK port renders with Skia, built from the copy in
 # Source/ThirdParty/skia (static, CPU raster here); Cairo is still linked, but
 # only for GTK's own API.  GBM is optional: without it the web process draws
 # into shared-memory buffers (or, with compositing off, paints without it).
-TARBALL=https://webkitgtk.org/releases/webkitgtk-2.54.3.tar.xz
-SHA256=2779c1b46f88762e8400650271ba14452dc4e30b37059981552d8b562b7d0862
+TARBALL=https://webkitgtk.org/releases/webkitgtk-2.54.5.tar.xz
+SHA256=006a84c92c71a7f168d4dce7db8b3cbe7bd92fe6cb5c87565cdbfd56aedbd7b1
 # Also linked at run time (found by scripts/gen-dependency-index): gst-plugins-bad lcms2 libavif libjxl libsecret
 DEPS="gtk3 glib cairo fontconfig freetype libgcrypt libtasn1 harfbuzz icu
       libjpeg-turbo libepoxy libxml2 libpng sqlite zlib libwebp libxslt

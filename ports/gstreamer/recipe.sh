@@ -1,4 +1,4 @@
-VERSION=1.26.11; GIT=https://gitlab.freedesktop.org/gstreamer/gstreamer.git; REF=1.26.11
+VERSION=1.28.10; GIT=https://gitlab.freedesktop.org/gstreamer/gstreamer.git; REF=1.28.10
 DEPS="glib libxml2"
 SUBDIR=subprojects/gstreamer
 BUILDSYS=meson

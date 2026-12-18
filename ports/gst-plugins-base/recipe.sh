@@ -1,4 +1,4 @@
-VERSION=1.26.11
+VERSION=1.28.10
 SRCROOT="$SRC_DIR/gstreamer"          # same monorepo as the core
 SUBDIR=subprojects/gst-plugins-base
 DEPS="gstreamer orc libogg libvorbis opus libtheora zlib"

@@ -1,4 +1,4 @@
-# gstreamer 1.26.11
+# gstreamer 1.28.10
 
 > GStreamer streaming media framework core
 
@@ -6,7 +6,7 @@
 
 | | |
 |---|---|
-| Upstream | https://gitlab.freedesktop.org/gstreamer/gstreamer.git (tag `1.26.11`) |
+| Upstream | https://gitlab.freedesktop.org/gstreamer/gstreamer.git (tag `1.28.10`) |
 | Build system | Meson |
 | QNX patches | 1 |
 | Build dependencies | [`glib`](../glib/) [`libxml2`](../libxml2/) |
@@ -81,7 +81,7 @@ source ./env.sh aarch64le              # or x86_64; once per shell
 ### 2. Get the upstream source
 
 ```bash
-git clone --depth 1 -b 1.26.11 --recurse-submodules --shallow-submodules \
+git clone --depth 1 -b 1.28.10 --recurse-submodules --shallow-submodules \
     https://gitlab.freedesktop.org/gstreamer/gstreamer.git src/gstreamer
 ```
 
@@ -140,24 +140,24 @@ Or all of steps 2–4 at once: `./scripts/qnxbuild -a $QNX_ARCH gstreamer`.
 
 ### 5. What it installs
 
-215 files under `/usr/local`: 15 shared-library entries, 4 programs, 125 headers.
+219 files under `/usr/local`: 15 shared-library entries, 4 programs, 127 headers.
 
 ```
 /usr/local/lib/libgstbase-1.0.so
 /usr/local/lib/libgstbase-1.0.so.0
-/usr/local/lib/libgstbase-1.0.so.0.2611.0
+/usr/local/lib/libgstbase-1.0.so.0.2810.0
 /usr/local/lib/libgstcheck-1.0.so
 /usr/local/lib/libgstcheck-1.0.so.0
-/usr/local/lib/libgstcheck-1.0.so.0.2611.0
+/usr/local/lib/libgstcheck-1.0.so.0.2810.0
 /usr/local/lib/libgstcontroller-1.0.so
 /usr/local/lib/libgstcontroller-1.0.so.0
-/usr/local/lib/libgstcontroller-1.0.so.0.2611.0
+/usr/local/lib/libgstcontroller-1.0.so.0.2810.0
 /usr/local/lib/libgstnet-1.0.so
 /usr/local/lib/libgstnet-1.0.so.0
-/usr/local/lib/libgstnet-1.0.so.0.2611.0
+/usr/local/lib/libgstnet-1.0.so.0.2810.0
 /usr/local/lib/libgstreamer-1.0.so
 /usr/local/lib/libgstreamer-1.0.so.0
-/usr/local/lib/libgstreamer-1.0.so.0.2611.0
+/usr/local/lib/libgstreamer-1.0.so.0.2810.0
 /usr/local/bin/gst-inspect-1.0
 ...
 ```
@@ -245,23 +245,25 @@ Results recorded in [`tests/results/`](../../tests/results/) (`scripts/record-re
 | aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | gstreamer 1.24.10-r0 | ✅ PASS | 2026-11-24 | [log](../../tests/logs/8.0.6/aarch64le/gstreamer-1.24.10-r0.log) |
 | aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | gstreamer 1.24.10-r1 | ✅ PASS | 2026-11-27 | [log](../../tests/logs/8.0.6/aarch64le/gstreamer-1.24.10-r1.log) |
 | aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | gstreamer 1.26.11-r0 | ✅ PASS | 2026-12-08 | [log](../../tests/logs/8.0.6/aarch64le/gstreamer-1.26.11-r0.log) |
+| aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | gstreamer 1.28.10-r0 | ✅ PASS | 2026-12-18 | [log](../../tests/logs/8.0.6/aarch64le/gstreamer-1.28.10-r0.log) |
 | x86_64 | QEMU x86_64 (mkqnximage image + SDP runtime libraries) | bundle | – | ✅ PASS | 2026-10-30 | – |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image | apk:local-dists | – | ✅ PASS | 2026-10-30 | – |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image | apk:local-dists | gstreamer 1.24.10-r0 | ✅ PASS | 2026-11-01 | [log](../../tests/logs/x86_64/gstreamer-1.24.10-r0.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | gstreamer 1.24.10-r0 | ✅ PASS | 2026-11-24 | [log](../../tests/logs/8.0.6/x86_64/gstreamer-1.24.10-r0.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | gstreamer 1.24.10-r1 | ✅ PASS | 2026-11-27 | [log](../../tests/logs/8.0.6/x86_64/gstreamer-1.24.10-r1.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | gstreamer 1.26.11-r0 | ✅ PASS | 2026-12-08 | [log](../../tests/logs/8.0.6/x86_64/gstreamer-1.26.11-r0.log) |
+| x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | gstreamer 1.28.10-r0 | ✅ PASS | 2026-12-18 | [log](../../tests/logs/8.0.6/x86_64/gstreamer-1.28.10-r0.log) |
 
 The targets are stock QNX SDP 8.0 QEMU images; [docs/qemu-test-vms.md](../../docs/qemu-test-vms.md) shows how to build the same ones and run the same commands yourself.
 
 ## Versions
 
-This recipe builds **1.26.11**. Kept from earlier: `1.24.10` ([recipe and patches](versions/1.24.10/)). Every version stays available: packages in `dists/8.0/<arch>/` (`apk add gstreamer=<version>`), sources in `ported/gstreamer/<version>/`, results per version in `tests/results/`. Newer upstream releases: `scripts/check-updates gstreamer`; port one with `scripts/port-update gstreamer`.
+This recipe builds **1.28.10**. Kept from earlier: `1.24.10` ([recipe and patches](versions/1.24.10/)), `1.26.11` ([recipe and patches](versions/1.26.11/)). Every version stays available: packages in `dists/8.0/<arch>/` (`apk add gstreamer=<version>`), sources in `ported/gstreamer/<version>/`, results per version in `tests/results/`. Newer upstream releases: `scripts/check-updates gstreamer`; port one with `scripts/port-update gstreamer`.
 
 <details><summary>recipe.sh</summary>
 
 ```bash
-VERSION=1.26.11; GIT=https://gitlab.freedesktop.org/gstreamer/gstreamer.git; REF=1.26.11
+VERSION=1.28.10; GIT=https://gitlab.freedesktop.org/gstreamer/gstreamer.git; REF=1.28.10
 DEPS="glib libxml2"
 SUBDIR=subprojects/gstreamer
 BUILDSYS=meson

@@ -215,6 +215,22 @@ PASS 7zip
 2. **Staging audits** (`scripts/check-all`) over what it installs: every undefined symbol resolvable, no library taken from the SDP where this tree builds one, development links present, no duplicate files, no host binaries or build paths, no private copies of libc, every DT_NEEDED a plain soname.
 3. **On the target**: [`test_7zip`](../../tests/src/) -- a program linked against 7zip the way an application would be -- run on QNX 8.0, each check printing `ok`/`FAIL`:
 
+   - 7zz version 26.06
+   - RAM size … MB, as pidin
+   - CRC32(123456789) = CBF43926
+   - SHA-256(123456789)
+   - 7z archive created (LZMA2, 4 threads)
+   - 7z compresses the repetitive text more than 20x
+   - 7z listing: sub/bigger.txt, … bytes
+   - 7z listing: method LZMA2
+   - 7z integrity test
+   - 7z extracted byte for byte
+   - 7z keeps the symlink (-snl)
+   - …: created and extracted byte for byte
+   - xz: compress and decompress to stdout
+   - encrypted 7z: entries marked encrypted
+   - wrong password rejected
+   - right password: extracted byte for byte
 
 Results recorded in [`tests/results/`](../../tests/results/) (`scripts/record-results`, `scripts/verify-on-target`):
 

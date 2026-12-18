@@ -174,6 +174,17 @@ PASS python3-tzdata
 2. **Staging audits** (`scripts/check-all`) over what it installs: every undefined symbol resolvable, no library taken from the SDP where this tree builds one, development links present, no duplicate files, no host binaries or build paths, no private copies of libc, every DT_NEEDED a plain soname.
 3. **On the target**: [`test_python3_tzdata`](../../tests/src/) -- a program linked against python3-tzdata the way an application would be -- run on QNX 8.0, each check printing `ok`/`FAIL`:
 
+   - zoneinfo/Europe/Berlin is TZif data (v…)
+   - IANA release 2026f
+   - … zones listed
+   - Berlin in January: +01:00 (CET)
+   - Berlin in July: CEST
+   - DST starts 2024-03-31 01:00 UTC (01:30 -> 03:30 local)
+   - Tokyo +09:00, no DST
+   - Kathmandu +05:45
+   - London 1970: +01:00 (British Standard Time)
+   - New York fold=1 at 01:30 on 2024-11-03 is EST
+   - available_timezones() from tzdata
 
 Results recorded in [`tests/results/`](../../tests/results/) (`scripts/record-results`, `scripts/verify-on-target`):
 

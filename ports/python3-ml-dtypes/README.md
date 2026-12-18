@@ -210,6 +210,29 @@ PASS python3-ml-dtypes
 2. **Staging audits** (`scripts/check-all`) over what it installs: every undefined symbol resolvable, no library taken from the SDP where this tree builds one, development links present, no duplicate files, no host binaries or build paths, no private copies of libc, every DT_NEEDED a plain soname.
 3. **On the target**: [`test_python3_ml_dtypes`](../../tests/src/) -- a program linked against python3-ml-dtypes the way an application would be -- run on QNX 8.0, each check printing `ok`/`FAIL`:
 
+   - bfloat16 rounding: 3.14159 -> 3.140625, 65504 -> 65536
+   - finfo(bfloat16): eps 2^-7, max 3.3895e38
+   - bfloat16 array multiply: 256 x 0.5 sums to 128
+   - bfloat16 overflow to inf
+   - dtype name bfloat16, 2 bytes
+   - float8 max: e4m3fn 448, e5m2 57344
+   - inf: e4m3fn has none (nan), e5m2 keeps it
+   - e4m3fn(0.3) = 0.3125
+   - fnuz variants: e4m3b11fnuz max 30
+   - float8 array addition
+   - float4_e2m1fn: the 15 representable values
+   - float6 max: e2m3fn 7.5, e3m2fn 28
+   - int4 -8..7, uint4 0..15
+   - int4 addition: 7+1 and -8-1 wrap around, 3+4 = 7
+   - uint4 sum, 1 byte per element
+   - int2 -2..1, uint2 0..3
+   - float64 -> bfloat16 -> float8_e5m2 -> float64
+   - bfloat16 -> int4 truncates
+   - sqrt on bfloat16
+   - sqrt(-1) is nan in bfloat16
+   - max, min, argmax
+   - bfloat16 matrix product
+   - nextafter(1, 2) = 1.0078125
 
 Results recorded in [`tests/results/`](../../tests/results/) (`scripts/record-results`, `scripts/verify-on-target`):
 

@@ -120,13 +120,12 @@ cmake -S src/faiss -B build/$QNX_ARCH/faiss -G Ninja \
       -DFAISS_ENABLE_C_API=OFF \
       -DFAISS_ENABLE_EXTRAS=OFF \
       -DFAISS_USE_LTO=OFF \
-      -DFAISS_OPT_LEVEL=$([ \
-      $QNX_ARCH" = x86_64 ] && echo dd || echo generic)" \
-      -DBLAS_LIBRARIES=$STAGE$PREFIX/lib/libopenblas.so"
-  "-DLAPACK_LIBRARIES=$STAGE$PREFIX/lib/libopenblas.so \
+      "-DFAISS_OPT_LEVEL=$([ "$QNX_ARCH" = x86_64 ] && echo dd || echo generic)" \
+      "-DBLAS_LIBRARIES=$STAGE$PREFIX/lib/libopenblas.so" \
+      "-DLAPACK_LIBRARIES=$STAGE$PREFIX/lib/libopenblas.so" \
       -DOpenMP_CXX_FLAGS=-fopenmp \
       -DOpenMP_CXX_LIB_NAMES=omp \
-      -DOpenMP_omp_LIBRARY=$STAGE$PREFIX/lib/libomp.so
+      "-DOpenMP_omp_LIBRARY=$STAGE$PREFIX/lib/libomp.so"
 cmake --build build/$QNX_ARCH/faiss -j$(nproc)
 DESTDIR=$STAGE cmake --install build/$QNX_ARCH/faiss
 ```

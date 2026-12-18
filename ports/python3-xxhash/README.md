@@ -183,6 +183,21 @@ PASS python3-xxhash
 2. **Staging audits** (`scripts/check-all`) over what it installs: every undefined symbol resolvable, no library taken from the SDP where this tree builds one, development links present, no duplicate files, no host binaries or build paths, no private copies of libc, every DT_NEEDED a plain soname.
 3. **On the target**: [`test_python3_xxhash`](../../tests/src/) -- a program linked against python3-xxhash the way an application would be -- run on QNX 8.0, each check printing `ok`/`FAIL`:
 
+   - empty input: XXH32 02cc5d05, XXH64 ef46db3751d8e999
+   - empty input: XXH3-64, XXH3-128
+   - XXH32 of a sentence: e2293b2f
+   - XXH64 seeds
+   - update() in two parts; digest is the big-endian integer
+   - XXH64 object: digest, digest_size, name
+   - one-shot functions agree with the objects
+   - copy() forks the state
+   - reset(); XXH3-128 is 16 bytes and also named xxh128
+   - xxh64
+   - bytes-like input accepted, str refused
+   - …: 1 MiB streamed in pieces equals the one-shot digest
+   - deterministic, and sensitive to the length
+   - the extension names libxxhash.so as a needed library
+   - built against the libxxhash 0.8.4 headers
 
 Results recorded in [`tests/results/`](../../tests/results/) (`scripts/record-results`, `scripts/verify-on-target`):
 

@@ -175,6 +175,16 @@ PASS python3-fastmcp
 2. **Staging audits** (`scripts/check-all`) over what it installs: every undefined symbol resolvable, no library taken from the SDP where this tree builds one, development links present, no duplicate files, no host binaries or build paths, no private copies of libc, every DT_NEEDED a plain soname.
 3. **On the target**: [`test_python3_fastmcp`](../../tests/src/) -- a program linked against python3-fastmcp the way an application would be -- run on QNX 8.0, each check printing `ok`/`FAIL`:
 
+   - fastmcp requires fastmcp-slim[client,server] of the same version: …
+   - the fastmcp distribution holds only its metadata
+   - import fastmcp gives fastmcp-slim's code, version …
+   - fastmcp version: FastMCP and MCP versions
+   - fastmcp inspect --format mcp: server name, tools, instructions
+   - fastmcp list --json (the server started by \"fastmcp run\" over stdio)
+   - fastmcp call server.py mul a=6 b=7: 42
+   - square
+   - a bad argument makes the command fail
+   - a Client on server.py over stdio
 
 Results recorded in [`tests/results/`](../../tests/results/) (`scripts/record-results`, `scripts/verify-on-target`):
 

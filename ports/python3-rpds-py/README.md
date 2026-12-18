@@ -187,6 +187,22 @@ PASS python3-rpds-py
 2. **Staging audits** (`scripts/check-all`) over what it installs: every undefined symbol resolvable, no library taken from the SDP where this tree builds one, development links present, no duplicate files, no host binaries or build paths, no private copies of libc, every DT_NEEDED a plain soname.
 3. **On the target**: [`test_python3_rpds_py`](../../tests/src/) -- a program linked against python3-rpds-py the way an application would be -- run on QNX 8.0, each check printing `ok`/`FAIL`:
 
+   - rpds.rpds is the compiled extension module
+   - len, item access, get with default, in
+   - remove of a missing key raises KeyError
+   - discard, update with a mapping and keywords
+   - fromkeys
+   - 20000 inserts: length and the sum of the values
+   - two keys with the same hash stay apart
+   - pickle round trip
+   - insert/remove give new sets
+   - union, intersection, difference, symmetric difference
+   - equality, hash, discard, subset
+   - List: push_front, first, rest, drop_first
+   - List: reversed, equality, len
+   - Queue: enqueue at the back, peek and dequeue at the front
+   - Queue.is_empty()
+   - Stack: push, peek and pop at the top
 
 Results recorded in [`tests/results/`](../../tests/results/) (`scripts/record-results`, `scripts/verify-on-target`):
 

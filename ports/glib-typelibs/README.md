@@ -190,6 +190,18 @@ PASS glib-typelibs
 2. **Staging audits** (`scripts/check-all`) over what it installs: every undefined symbol resolvable, no library taken from the SDP where this tree builds one, development links present, no duplicate files, no host binaries or build paths, no private copies of libc, every DT_NEEDED a plain soname.
 3. **On the target**: [`test_python3_gobject3`](../../tests/src/) -- a program linked against glib-typelibs the way an application would be -- run on QNX 8.0, each check printing `ok`/`FAIL`:
 
+   - GLib typelib ….….… is the loaded libglib's version
+   - GLib.IOCondition values are the target's poll() bits
+   - Gio.SocketFamily.IPV6 is the target's AF_INET6
+   - timeout
+   - GObject subclass: own signal with an int argument
+   - value
+   - the subclass is a registered GType
+   - GVariant print and unpack
+   - GLib.markup_escape_text
+   - Gio.File.load_contents
+   - abc
+   - cairo foreign struct support: …
 
 Results recorded in [`tests/results/`](../../tests/results/) (`scripts/record-results`, `scripts/verify-on-target`):
 

@@ -175,6 +175,16 @@ PASS python3-opentelemetry-semantic-conventions
 2. **Staging audits** (`scripts/check-all`) over what it installs: every undefined symbol resolvable, no library taken from the SDP where this tree builds one, development links present, no duplicate files, no host binaries or build paths, no private copies of libc, every DT_NEEDED a plain soname.
 3. **On the target**: [`test_python3_opentelemetry_semantic_conventions`](../../tests/src/) -- a program linked against python3-opentelemetry-semantic-conventions the way an application would be -- run on QNX 8.0, each check printing `ok`/`FAIL`:
 
+   - service.name, service.version
+   - HTTP attributes
+   - server and url attributes
+   - error and exception attributes
+   - stable HTTP metric names
+   - the older ResourceAttributes class
+   - DELETE
+   - error.type _OTHER
+   - Schemas: … schema URLs, newest …
+   - … stable attribute names, all dotted lower case…
 
 Results recorded in [`tests/results/`](../../tests/results/) (`scripts/record-results`, `scripts/verify-on-target`):
 

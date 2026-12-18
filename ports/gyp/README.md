@@ -179,6 +179,16 @@ PASS gyp
 2. **Staging audits** (`scripts/check-all`) over what it installs: every undefined symbol resolvable, no library taken from the SDP where this tree builds one, development links present, no duplicate files, no host binaries or build paths, no private copies of libc, every DT_NEEDED a plain soname.
 3. **On the target**: [`test_python3_buildtools`](../../tests/src/) -- a program linked against gyp the way an application would be -- run on QNX 8.0, each check printing `ok`/`FAIL`:
 
+   - scons builds app from two sources with the fake compiler
+   - scons ran each step once
+   - second scons run: up to date, nothing run
+   - a changed source rebuilds exactly its object and the link
+   - scons -c removes the targets
+   - gyp --format=ninja: sources, define and the executable
+   - gyp --format=make: Makefile and hello.target.mk
+   - pythran -E translates the kernel to C++
+   - the kernel itself runs as Python (32.0)
+   - pythran-config --cflags names the installed headers
 
 Results recorded in [`tests/results/`](../../tests/results/) (`scripts/record-results`, `scripts/verify-on-target`):
 

@@ -175,6 +175,24 @@ PASS python3-anyio
 2. **Staging audits** (`scripts/check-all`) over what it installs: every undefined symbol resolvable, no library taken from the SDP where this tree builds one, development links present, no duplicate files, no host binaries or build paths, no private copies of libc, every DT_NEEDED a plain soname.
 3. **On the target**: [`test_python3_anyio`](../../tests/src/) -- a program linked against python3-anyio the way an application would be -- run on QNX 8.0, each check printing `ok`/`FAIL`:
 
+   - task group: three tasks finish in the order of their delays
+   - task group: they ran concurrently (… s, not 1.0 s)
+   - the backend is asyncio
+   - a failing task raises an exception group
+   - a failing task raises an exception group holding its ValueError
+   - the failing task's sibling was cancelled
+   - tg.start() returns what the task reported with task_status.started()
+   - move_on_after: the block is left after the deadline
+   - move_on_after: no cancellation when the block finishes in time
+   - fail_after raises TimeoutError
+   - CapacityLimiter(2): at most two of six tasks inside at once
+   - Event: set() wakes the waiter
+   - memory object stream: ten items through a buffer of two, then end of stream
+   - to_thread.run_sync: blocking code runs in a worker thread
+   - from_thread.run: a worker thread calls a coroutine in the event loop thread
+   - TCP on 127.0.0.1: an echo server and two client connections
+   - line 2
+   - anyio.Path: unlink
 
 Results recorded in [`tests/results/`](../../tests/results/) (`scripts/record-results`, `scripts/verify-on-target`):
 

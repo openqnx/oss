@@ -215,6 +215,32 @@ PASS python3-opencv
 2. **Staging audits** (`scripts/check-all`) over what it installs: every undefined symbol resolvable, no library taken from the SDP where this tree builds one, development links present, no duplicate files, no host binaries or build paths, no private copies of libc, every DT_NEEDED a plain soname.
 3. **On the target**: [`test_python3_opencv`](../../tests/src/) -- a program linked against python3-opencv the way an application would be -- run on QNX 8.0, each check printing `ok`/`FAIL`:
 
+   - version 4.12.0 and constants
+   - MatLike
+   - rectangle (10,10)-(30,30) filled: 441 pixels set
+   - its corners are where they were asked
+   - line and filled circle drawn into a BGR array in place
+   - putText draws glyphs
+   - BGR2GRAY: blue 29, green 150, red 76, white 255 (0.114, 0.587, 0.299)
+   - BGR2HSV: hue 120, 60, 0 (halved degrees); white has no saturation
+   - BGR2RGB equals reversing the channel axis in numpy
+   - split and merge
+   - cv2.add saturates at 255 where numpy wraps to 44
+   - subtract (saturating), absdiff, addWeighted
+   - bitwise_and, bitwise_not
+   - norm([3,4]) = 5, L1 = 7
+   - invert [[4,7],[2,6]] = [[0.6,-0.7],[-0.2,0.4]]
+   - solve [[3,1],[1,2]] x = [9,8] -> [2,3]
+   - minMaxLoc (locations are x, y) and mean
+   - threshold at 127: the 128 values above it become 255
+   - Otsu's threshold separates a two-level image
+   - findContours: one contour of 4 points, area 400, perimeter 80, bounding box (10,10,21,21)
+   - moments: mass 441, centroid (20, 20)
+   - connectedComponentsWithStats: background and two blobs of 200 and 441 pixels
+   - dilate 23x23, erode 19x19, opening leaves the square
+   - calcHist: 441 at 255, 9559 at 0
+   - integral image
+   - ... and 25 more
 
 Results recorded in [`tests/results/`](../../tests/results/) (`scripts/record-results`, `scripts/verify-on-target`):
 

@@ -187,6 +187,27 @@ PASS python3-jiter
 2. **Staging audits** (`scripts/check-all`) over what it installs: every undefined symbol resolvable, no library taken from the SDP where this tree builds one, development links present, no duplicate files, no host binaries or build paths, no private copies of libc, every DT_NEEDED a plain soname.
 3. **On the target**: [`test_python3_jiter`](../../tests/src/) -- a program linked against python3-jiter the way an application would be -- run on QNX 8.0, each check printing `ok`/`FAIL`:
 
+   - a mixed document equals json.loads(): escapes, a surrogate pair, UTF-8 text
+   - integers beyond 64 bits are exact Python ints
+   - 600 random doubles (shortest repr) parse bit-exactly, as Python's float() does
+   - hard cases: subnormal boundary, 1e23, 2^53+1, max/min double
+   - 200 levels of nested arrays
+   - whitespace around a scalar; empty array and object
+   - unterminated list: …
+   - an invalid value is reported at line 3 column 8: …
+   - trailing characters: …
+   - 10000 open brackets stop with a recursion limit, not a crash: …
+   - NaN and +/-Infinity are accepted by default
+   - allow_inf_nan=False refuses NaN
+   - a truncated document is an error by default
+   - partial_mode=True drops the unfinished string
+   - foo
+   - every prefix of a document parses in partial mode
+   - catch_duplicate_keys reports it: …
+   - float_mode='decimal': exact Decimals, integers stay int
+   - LosslessFloat keeps the text; float() rounds it
+   - string cache: keys and values 3, keys only 2, none 0 (got …)
+   - 4 threads parse the same document 50 times each with the shared cache
 
 Results recorded in [`tests/results/`](../../tests/results/) (`scripts/record-results`, `scripts/verify-on-target`):
 

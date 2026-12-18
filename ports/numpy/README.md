@@ -209,6 +209,28 @@ PASS numpy
 2. **Staging audits** (`scripts/check-all`) over what it installs: every undefined symbol resolvable, no library taken from the SDP where this tree builds one, development links present, no duplicate files, no host binaries or build paths, no private copies of libc, every DT_NEEDED a plain soname.
 3. **On the target**: [`test_numpy`](../../tests/src/) -- a program linked against numpy the way an application would be -- run on QNX 8.0, each check printing `ok`/`FAIL`:
 
+   - solve [[3,1],[1,2]] x = [9,8] -> [2,3]
+   - det [[1,2],[3,4]] = -2
+   - inv(M) @ M = I
+   - eigenvalues of [[2,1],[1,2]] = 1, 3
+   - singular values of diag(3,-4) = 4, 3
+   - least squares fit of y = 2.5x - 1
+   - 60x60 random matrix times its inverse = I
+   - fft of an impulse is flat
+   - fft [0,1,0,-1] = [0,-2j,0,2j]
+   - a 10-cycle sine peaks in bin 10
+   - ifft(fft(x)) = x
+   - reshape, transpose, sum over an axis
+   - broadcasting (3,1) x (4,) -> (3,4)
+   - int8 array summed as int64: 300
+   - uint8 arrays wrap around: 250 + 10 = 4
+   - float16: max 65504, 65520 overflows
+   - einsum matrix product
+   - median, std
+   - structured dtype
+   - standard normal: mean 0, std 1 (200k samples)
+   - same seed, same stream
+   - np.save / np.load round trip
 
 Results recorded in [`tests/results/`](../../tests/results/) (`scripts/record-results`, `scripts/verify-on-target`):
 

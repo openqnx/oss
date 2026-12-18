@@ -207,6 +207,22 @@ PASS python3-scipy
 2. **Staging audits** (`scripts/check-all`) over what it installs: every undefined symbol resolvable, no library taken from the SDP where this tree builds one, development links present, no duplicate files, no host binaries or build paths, no private copies of libc, every DT_NEEDED a plain soname.
 3. **On the target**: [`test_python3_scipy`](../../tests/src/) -- a program linked against python3-scipy the way an application would be -- run on QNX 8.0, each check printing `ok`/`FAIL`:
 
+   - linalg.solve: (1, -2, -2)
+   - linalg.eigh: 2-sqrt2, 2, 2+sqrt2
+   - linalg.lu and det
+   - optimize.minimize (BFGS) of Rosenbrock reaches (1, 1)
+   - optimize.minimize (L-BFGS-B, the C translation) reaches (1, 1)
+   - optimize.brentq: sqrt(2)
+   - fft of a cosine: peaks n/2 at bins 5 and n-5
+   - ifft inverts fft
+   - integrate.quad: sqrt(pi)
+   - integrate.solve_ivp: y' = -y gives exp(-2)
+   - special.gamma(5) = 24, erf(1)
+   - sparse CSR matrix-vector product
+   - sparse.linalg.spsolve (SuperLU)
+   - stats.norm.cdf(1.96)
+   - interpolate.CubicSpline of x^3
+   - a Pythran-built module loads (optimize._group_columns)
 
 Results recorded in [`tests/results/`](../../tests/results/) (`scripts/record-results`, `scripts/verify-on-target`):
 

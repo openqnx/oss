@@ -176,6 +176,15 @@ PASS flex
 2. **Staging audits** (`scripts/check-all`) over what it installs: every undefined symbol resolvable, no library taken from the SDP where this tree builds one, development links present, no duplicate files, no host binaries or build paths, no private copies of libc, every DT_NEEDED a plain soname.
 3. **On the target**: [`test_flex`](../../tests/src/) -- a program linked against flex the way an application would be -- run on QNX 8.0, each check printing `ok`/`FAIL`:
 
+   - generated scanner self-check (libfl yywrap)
+   - tokens, line numbers, comment state, escaped string, summary
+   - flex generated scan.c (skeleton through m4)
+   - flex --version agrees with the generated scanner (YY_FLEX_*_VERSION …)
+   - 13 rules, 47 DFA states
+   - DFA tables identical to the build-time scanner's (cksum 1013081650 1694)
+   - flex -+: C++ yyFlexLexer scanner
+   - FlexLexer.h installed (flex-dev)
+   - unterminated action: bad.l:4 error, exit …
 
 Results recorded in [`tests/results/`](../../tests/results/) (`scripts/record-results`, `scripts/verify-on-target`):
 

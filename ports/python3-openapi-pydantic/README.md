@@ -175,6 +175,14 @@ PASS python3-openapi-pydantic
 2. **Staging audits** (`scripts/check-all`) over what it installs: every undefined symbol resolvable, no library taken from the SDP where this tree builds one, development links present, no duplicate files, no host binaries or build paths, no private copies of libc, every DT_NEEDED a plain soname.
 3. **On the target**: [`test_python3_openapi_pydantic`](../../tests/src/) -- a program linked against python3-openapi-pydantic the way an application would be -- run on QNX 8.0, each check printing `ok`/`FAIL`:
 
+   - parse_obj picks the 3.1 model
+   - operation and its path parameter
+   - a … in a response schema
+   - component schema
+   - serialised with \"in\" and \"…\" aliases
+   - openapi 3.0.3 gives the 3.0 model
+   - PydanticSchema replaced by a …
+   - the pydantic model became a component schema
 
 Results recorded in [`tests/results/`](../../tests/results/) (`scripts/record-results`, `scripts/verify-on-target`):
 

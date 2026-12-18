@@ -186,6 +186,16 @@ PASS python3-cairo
 2. **Staging audits** (`scripts/check-all`) over what it installs: every undefined symbol resolvable, no library taken from the SDP where this tree builds one, development links present, no duplicate files, no host binaries or build paths, no private copies of libc, every DT_NEEDED a plain soname.
 3. **On the target**: [`test_python3_cairo`](../../tests/src/) -- a program linked against python3-cairo the way an application would be -- run on QNX 8.0, each check printing `ok`/`FAIL`:
 
+   - linked against the ported cairo 1.18.6
+   - cairo._cairo is the compiled extension
+   - stride and size
+   - opaque red pixels
+   - half transparent blue, premultiplied
+   - PNG read back has the same pixels
+   - Matrix.transform_point
+   - Matrix.invert
+   - path extents
+   - CAPI
 
 Results recorded in [`tests/results/`](../../tests/results/) (`scripts/record-results`, `scripts/verify-on-target`):
 

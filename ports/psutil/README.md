@@ -226,6 +226,32 @@ PASS psutil
 2. **Staging audits** (`scripts/check-all`) over what it installs: every undefined symbol resolvable, no library taken from the SDP where this tree builds one, development links present, no duplicate files, no host binaries or build paths, no private copies of libc, every DT_NEEDED a plain soname.
 3. **On the target**: [`test_psutil`](../../tests/src/) -- a program linked against psutil the way an application would be -- run on QNX 8.0, each check printing `ok`/`FAIL`:
 
+   - cpu_count() = os.cpu_count() = …
+   - cpu_count(logical=False) = …
+   - boot_time() is in the past
+   - virtual_memory(): total > 64 MiB, 0 < available <= total
+   - swap_memory(): QNX has no swap
+   - cpu_freq(): one entry per CPU
+   - cpu_times(): idle + busy within uptime x CPUs
+   - disk_usage('/') total = statvfs blocks x frsize
+   - net_if_addrs(): 127.0.0.1 on …
+   - net_io_counters(): counters for the loopback
+   - net_if_stats(): loopback is up, MTU …
+   - Process(): pid and ppid match os
+   - uids()/gids() match os
+   - exe() is the Python interpreter
+   - name() is the executable's base name
+   - qnx-arg
+   - create_time() within the last 2 minutes
+   - ready
+   - num_threads() … -> … with one more thread; threads() lists …
+   - memory_info(): rss grows by ~64 MiB for a 64 MiB buffer
+   - memory_percent()
+   - child's ppid() is this process
+   - child in pids(), pid_exists()
+   - Process().children() lists it
+   - terminate() + wait(): exit status …, gone
+   - ... and 2 more
 
 Results recorded in [`tests/results/`](../../tests/results/) (`scripts/record-results`, `scripts/verify-on-target`):
 

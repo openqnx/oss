@@ -189,6 +189,22 @@ PASS python3-turbohtml
 2. **Staging audits** (`scripts/check-all`) over what it installs: every undefined symbol resolvable, no library taken from the SDP where this tree builds one, development links present, no duplicate files, no host binaries or build paths, no private copies of libc, every DT_NEEDED a plain soname.
 3. **On the target**: [`test_python3_turbohtml`](../../tests/src/) -- a program linked against python3-turbohtml the way an application would be -- run on QNX 8.0, each check printing `ok`/`FAIL`:
 
+   - the C module is loaded: …
+   - CSS child selector and text (entity decoded)
+   - serialize an element
+   - attributes and classes
+   - class list and the head
+   - a fragment closes open elements
+   - script text is raw text
+   - escape
+   - unescape named and numeric references
+   - disallowed tags are escaped as text, no live script or handler: …
+   - https link kept, javascript: link dropped
+   - a custom policy: …
+   - Markdown with bold, link and table
+   - plain text with list bullets
+   - minify collapses spaces, drops comments
+   - a 20000-row table parsed 8 times on 4 threads: …
 
 Results recorded in [`tests/results/`](../../tests/results/) (`scripts/record-results`, `scripts/verify-on-target`):
 

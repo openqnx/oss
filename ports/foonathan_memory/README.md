@@ -90,14 +90,6 @@ cmake -S src/foonathan_memory -B build/$QNX_ARCH/foonathan_memory -G Ninja \
       -DBUILD_SHARED_LIBS=ON \
       -DFOONATHAN_MEMORY_BUILD_EXAMPLES=OFF \
       -DFOONATHAN_MEMORY_BUILD_TESTS=OFF \
-      # \
-      nodesize_dbg \
-      links \
-      -static; \
-      QNX \
-      ships \
-      no \
-      libsocket.a \
       -DFOONATHAN_MEMORY_BUILD_TOOLS=OFF \
       -DCMAKE_POSITION_INDEPENDENT_CODE=ON
 cmake --build build/$QNX_ARCH/foonathan_memory -j$(nproc)

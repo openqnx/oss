@@ -186,6 +186,26 @@ PASS xfce4-notifyd
 2. **Staging audits** (`scripts/check-all`) over what it installs: every undefined symbol resolvable, no library taken from the SDP where this tree builds one, development links present, no duplicate files, no host binaries or build paths, no private copies of libc, every DT_NEEDED a plain soname.
 3. **On the target**: [`test_xfce4_notifyd`](../../tests/src/) -- a program linked against xfce4-notifyd the way an application would be -- run on QNX 8.0, each check printing `ok`/`FAIL`:
 
+   - labwc up (headless)
+   - xfce4-notifyd --version: …
+   - D-Bus activation files and XDG autostart entry
+   - private D-Bus session bus
+   - xfconf: log-level always
+   - started by the bus; GetServerInformation: Xfce Notify Daemon 0.9.7
+   - GetCapabilities lists actions and body
+   - notify-send delivered a notification (id …)
+   - Notify with an action and a hint: id …
+   - replaces_id keeps the id
+   - CloseNotification -> NotificationClosed (reason 3)
+   - labwc still running with the pop-ups (layer-shell surfaces)
+   - log database …
+   - org.xfce.Notifyd.Log.List returns the logged notification
+   - Log.HasUnread: true
+   - Log.MarkAllRead
+   - do-not-disturb: the notification went to the log, unread
+   - xfce4-notifyd-config --help
+   - panel plugin libnotification-plugin.so loads (ldd)
+   - org.xfce.Notifyd.Quit ended the daemon
 
 Results recorded in [`tests/results/`](../../tests/results/) (`scripts/record-results`, `scripts/verify-on-target`):
 

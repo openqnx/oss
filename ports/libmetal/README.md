@@ -206,9 +206,7 @@ cmake -S src/libmetal -B build/$QNX_ARCH/libmetal -G Ninja \
       -DCMAKE_TOOLCHAIN_FILE=$PWD/toolchain/qnx-$QNX_ARCH.cmake \
       -DCMAKE_BUILD_TYPE=Release -DCMAKE_INSTALL_PREFIX=/usr/local \
       -DCMAKE_POLICY_VERSION_MINIMUM=3.5 -DBUILD_TESTING=OFF \
-      -DCMAKE_C_FLAGS=-isystem \
-      $STAGE$PREFIX/include \
-      -Wno-error=unused-parameter \
+      "-DCMAKE_C_FLAGS=-isystem $STAGE$PREFIX/include -Wno-error=unused-parameter" \
       -DCMAKE_INSTALL_INCLUDEDIR=include \
       -DCMAKE_INSTALL_LIBDIR=lib \
       -DCMAKE_INSTALL_BINDIR=bin \

@@ -213,6 +213,10 @@ PASS mate-calc
 2. **Staging audits** (`scripts/check-all`) over what it installs: every undefined symbol resolvable, no library taken from the SDP where this tree builds one, development links present, no duplicate files, no host binaries or build paths, no private copies of libc, every DT_NEEDED a plain soname.
 3. **On the target**: [`test_mate_calc`](../../tests/src/) -- a program linked against mate-calc the way an application would be -- run on QNX 8.0, each check printing `ok`/`FAIL`:
 
+   - mate-calc-cmd from stdin: 42 65536
+   - --version: …
+   - --solve '…' = …
+   - GTK window ran 5 s on broadway display …
 
 Results recorded in [`tests/results/`](../../tests/results/) (`scripts/record-results`, `scripts/verify-on-target`):
 

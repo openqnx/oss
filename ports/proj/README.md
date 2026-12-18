@@ -95,7 +95,7 @@ cmake -S src/proj -B build/$QNX_ARCH/proj -G Ninja \
       -DCMAKE_BUILD_TYPE=Release -DCMAKE_INSTALL_PREFIX=/usr/local \
       -DCMAKE_POLICY_VERSION_MINIMUM=3.5 -DBUILD_TESTING=OFF \
       -DBUILD_TESTING=OFF \
-      -DEXE_SQLITE3=$RECIPE_DIR/proj/files/host-sqlite3
+      "-DEXE_SQLITE3=$RECIPE_DIR/proj/files/host-sqlite3"
 cmake --build build/$QNX_ARCH/proj -j$(nproc)
 DESTDIR=$STAGE cmake --install build/$QNX_ARCH/proj
 ```

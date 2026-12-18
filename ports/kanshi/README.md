@@ -185,6 +185,14 @@ PASS kanshi
 2. **Staging audits** (`scripts/check-all`) over what it installs: every undefined symbol resolvable, no library taken from the SDP where this tree builds one, development links present, no duplicate files, no host binaries or build paths, no private copies of libc, every DT_NEEDED a plain soname.
 3. **On the target**: [`test_kanshi`](../../tests/src/) -- a program linked against kanshi the way an application would be -- run on QNX 8.0, each check printing `ok`/`FAIL`:
 
+   - without a compositor: exit …
+   - labwc up (headless)
+   - a configuration with a syntax error is refused: …
+   - kanshi is running
+   - profile applied: scale 2, transform 90
+   - exec ran with 2 arguments: 'two words' and \
+   - SIGHUP: changed configuration applied (scale 1, transform normal)
+   - kanshi ended on SIGTERM
 
 Results recorded in [`tests/results/`](../../tests/results/) (`scripts/record-results`, `scripts/verify-on-target`):
 

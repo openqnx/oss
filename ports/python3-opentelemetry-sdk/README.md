@@ -175,6 +175,22 @@ PASS python3-opentelemetry-sdk
 2. **Staging audits** (`scripts/check-all`) over what it installs: every undefined symbol resolvable, no library taken from the SDP where this tree builds one, development links present, no duplicate files, no host binaries or build paths, no private copies of libc, every DT_NEEDED a plain soname.
 3. **On the target**: [`test_python3_opentelemetry_sdk`](../../tests/src/) -- a program linked against python3-opentelemetry-sdk the way an application would be -- run on QNX 8.0, each check printing `ok`/`FAIL`:
 
+   - fails
+   - children share the parent's trace ID and point to it
+   - attributes and events
+   - an exception sets ERROR and is recorded as an event
+   - the resource, with the SDK's own attributes
+   - timestamps nest
+   - random non-zero IDs
+   - TraceIdRatioBased(…): … of 20 spans kept
+   - span limits drop and count the excess
+   - the batch processor's worker thread exports 100 spans
+   - histogram: count, sum, min, max, buckets
+   - default bucket bounds 0, 5, 10, 25, ...; 1 and 4 fall in (0, 5]
+   - up-down counter 5 - 3 = 2
+   - ConsoleSpanExporter writes the span as JSON
+   - a log record emitted through the SDK LoggerProvider is exported
+   - the record carries the trace ID of the span it was emitted in
 
 Results recorded in [`tests/results/`](../../tests/results/) (`scripts/record-results`, `scripts/verify-on-target`):
 

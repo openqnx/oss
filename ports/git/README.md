@@ -200,6 +200,22 @@ PASS git
 2. **Staging audits** (`scripts/check-all`) over what it installs: every undefined symbol resolvable, no library taken from the SDP where this tree builds one, development links present, no duplicate files, no host binaries or build paths, no private copies of libc, every DT_NEEDED a plain soname.
 3. **On the target**: [`test_git`](../../tests/src/) -- a program linked against git the way an application would be -- run on QNX 8.0, each check printing `ok`/`FAIL`:
 
+   - hash-object of 'hello' = ce01362
+   - init
+   - commit 1
+   - diff --stat: 1 insertion
+   - commit -a
+   - branch feature + commit
+   - merge --no-ff
+   - annotated tag, describe = v1.0
+   - log --first-parent: merge, second, first
+   - rev-list --count = 4
+   - show HEAD~1:a.txt (3 lines)
+   - fsck --strict
+   - clone (local, via upload-pack)
+   - push back to the origin (receive-pack)
+   - archive of v1.0
+   - gc packed the objects
 
 Results recorded in [`tests/results/`](../../tests/results/) (`scripts/record-results`, `scripts/verify-on-target`):
 

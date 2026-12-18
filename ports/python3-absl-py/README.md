@@ -175,6 +175,23 @@ PASS python3-absl-py
 2. **Staging audits** (`scripts/check-all`) over what it installs: every undefined symbol resolvable, no library taken from the SDP where this tree builds one, development links present, no duplicate files, no host binaries or build paths, no private copies of libc, every DT_NEEDED a plain soname.
 3. **On the target**: [`test_python3_pylibs_b`](../../tests/src/) -- a program linked against python3-absl-py the way an application would be -- run on QNX 8.0, each check printing `ok`/`FAIL`:
 
+   - qnx
+   - absl.flags rejects a bad integer
+   - absl.logging verbosity
+   - gast: arguments are gast.Name nodes
+   - gast round trip through unparse
+   - file1.h
+   - b1x
+   - cppy
+   - /a/data.bin
+   - fs: file size from getinfo
+   - fs: copy_fs to an OS directory
+   - fs: TarFS written and read back
+   - opt_einsum: optimal path of a matrix chain
+   - opt_einsum: optimised FLOP count 400000
+   - opt_einsum.contract with numpy arrays: exact result
+   - py.path.local reads a file
+   - distro answers (no os-release on QNX)
 
 Results recorded in [`tests/results/`](../../tests/results/) (`scripts/record-results`, `scripts/verify-on-target`):
 

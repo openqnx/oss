@@ -245,6 +245,23 @@ PASS pygame
 2. **Staging audits** (`scripts/check-all`) over what it installs: every undefined symbol resolvable, no library taken from the SDP where this tree builds one, development links present, no duplicate files, no host binaries or build paths, no private copies of libc, every DT_NEEDED a plain soname.
 3. **On the target**: [`test_pygame`](../../tests/src/) -- a program linked against pygame the way an application would be -- run on QNX 8.0, each check printing `ok`/`FAIL`:
 
+   - display.set_mode on the dummy driver: 64x48
+   - drawn rect on the display surface
+   - circle: centre blue, corner white
+   - line on the last row
+   - blit at an offset
+   - mask of the blue circle: … pixels (~pi*10^2)
+   - … save/load exact
+   - image.get_extended(): SDL_image formats available
+   - pygame.font (SDL_ttf): text size
+   - pygame.font render (anti-aliased, with alpha)
+   - pygame.freetype render
+   - mixer on the dummy audio driver: 22050 Hz mono
+   - Sound from a buffer: 0.5 s, raw samples kept
+   - Rect collide, clip, union
+   - event post/get
+   - time.wait(50)
+   - Color names, HSV
 
 Results recorded in [`tests/results/`](../../tests/results/) (`scripts/record-results`, `scripts/verify-on-target`):
 

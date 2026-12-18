@@ -181,6 +181,18 @@ PASS python3-markupsafe
 2. **Staging audits** (`scripts/check-all`) over what it installs: every undefined symbol resolvable, no library taken from the SDP where this tree builds one, development links present, no duplicate files, no host binaries or build paths, no private copies of libc, every DT_NEEDED a plain soname.
 3. **On the target**: [`test_python3_jinja2`](../../tests/src/) -- a program linked against python3-markupsafe the way an application would be -- run on QNX 8.0, each check printing `ok`/`FAIL`:
 
+   - markupsafe._speedups is the compiled extension
+   - escape() uses the C speedups
+   - escape() of HTML special characters
+   - Markup is left alone, formatting escapes
+   - striptags() unescapes
+   - inheritance, macro, sort/map/sum filters and autoescape render the expected page
+   - select/join/format filters and method calls
+   - StrictUndefined raises UndefinedError
+   - syntax error raises TemplateSyntaxError
+   - syntax error raises TemplateSyntaxError at line 1
+   - sandbox refuses __class__
+   - autoescape of a plain variable
 
 Results recorded in [`tests/results/`](../../tests/results/) (`scripts/record-results`, `scripts/verify-on-target`):
 

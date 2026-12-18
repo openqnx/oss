@@ -193,6 +193,32 @@ PASS qnx-flutter-wayland
 2. **Staging audits** (`scripts/check-all`) over what it installs: every undefined symbol resolvable, no library taken from the SDP where this tree builds one, development links present, no duplicate files, no host binaries or build paths, no private copies of libc, every DT_NEEDED a plain soname.
 3. **On the target**: [`test_qnx_flutter_wayland`](../../tests/src/) -- a program linked against qnx-flutter-wayland the way an application would be -- run on QNX 8.0, each check printing `ok`/`FAIL`:
 
+   - --help: usage with the bundle layout
+   - --help names --size, --title and --app-id
+   - --help names keyboard input and QNX_FLUTTER_SCALE
+   - --help names --renderer, --impeller/--no-impeller and QNX_FLUTTER_RENDERER
+   - --renderer vulkan is refused (rc 2)
+   - QNX_FLUTTER_IMPELLER=yes is refused (rc 2)
+   - wl-type helper installed (--help)
+   - QNX_FLUTTER_SCALE=9 is refused (rc 2)
+   - a window size out of range is refused (rc 2)
+   - a missing bundle (or no display) is refused (rc …)
+   - labwc up (headless)
+   - the app runs: $(grep -m 1
+   - still running 5 s later (frames on the headless output)
+   - renderer auto: the software renderer, GL not tried
+   - the window has the keyboard focus
+   - key a: down, physical 0x70004 (KeyA), logical 0x61, char a
+   - key a: up
+   - Tab: physical 0x7002b, logical 0x100000009
+   - the app answered all … key messages (key event and flutter/keyevent)
+   - Shift+b: logical 0x62, char B
+   - a key held 1.5 s repeats (… repeat events)
+   - SIGTERM: clean exit (rc 0) after … s
+   - --renderer gl: runs with OpenGL ES (…)
+   - --renderer gl without GL: rc 1 in … s, …
+   - GL read-back with Mesa (…): 4 known pixels right, top row first
+   - ... and 9 more
 
 Results recorded in [`tests/results/`](../../tests/results/) (`scripts/record-results`, `scripts/verify-on-target`):
 

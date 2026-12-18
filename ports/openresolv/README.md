@@ -175,6 +175,23 @@ PASS openresolv
 2. **Staging audits** (`scripts/check-all`) over what it installs: every undefined symbol resolvable, no library taken from the SDP where this tree builds one, development links present, no duplicate files, no host binaries or build paths, no private copies of libc, every DT_NEEDED a plain soname.
 3. **On the target**: [`test_openresolv`](../../tests/src/) -- a program linked against openresolv the way an application would be -- run on QNX 8.0, each check printing `ok`/`FAIL`:
 
+   - installed resolvconf + … subscribers copied into the scratch root
+   - resolvconf -a wm0
+   - resolvconf -a tap0
+   - resolv.conf written in the scratch root, with its header
+   - both nameservers merged
+   - interface_order: tap0's server first
+   - search merged: …
+   - -i lists tap0 wm0 (in order)
+   - -l wm0 shows its configuration
+   - unbound subscriber: forward-zone for vpn.example
+   - -x (exclusive) ppp0: only its server
+   - -d ppp0: the others come back
+   - -d tap0 removes its server
+   - -u regenerates resolv.conf
+   - /etc/resolv.conf untouched
+   - a hand-written resolv.conf is left alone (signature mismatch)
+   - the hand-written file is unchanged
 
 Results recorded in [`tests/results/`](../../tests/results/) (`scripts/record-results`, `scripts/verify-on-target`):
 

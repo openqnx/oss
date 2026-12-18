@@ -180,6 +180,23 @@ PASS python3-hypothesis
 3. **On the target**: [`test_python3_hypothesis`](../../tests/src/) -- a program linked against python3-hypothesis the way an application would be -- run on QNX 8.0, each check printing `ok`/`FAIL`:
 
    - the hypothesis command asks for the click package
+   - hypothesis 6.155.7
+   - a true property ran on … generated pairs (max_examples=100)
+   - the pairs vary: … different, negative and large values among them
+   - derandomize: a second run generates the same examples
+   - a false property fails with the minimal counterexample
+   - find: the smallest integer above 100 is 101
+   - find: the simplest list with a sum of at least 10 is [10]
+   - find: the simplest text of 3 characters is '000'
+   - find: the simplest list with a duplicate is [0, 0]
+   - find: NoSuchExample when no value satisfies the condition
+   - @example(777) runs before the … generated examples
+   - assume(): only the … pairs that satisfy it reach the test body
+   - dict
+   - from_regex: … different strings, all matching (e.g. …)
+   - a state machine that agrees with its model passes (… steps run)
+   - a planted bug is found, with the steps that reach it (… lines)
+   - installed as a distribution, with its pytest plugin entry point
 
 Results recorded in [`tests/results/`](../../tests/results/) (`scripts/record-results`, `scripts/verify-on-target`):
 

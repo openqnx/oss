@@ -175,6 +175,15 @@ PASS python3-aiofile
 2. **Staging audits** (`scripts/check-all`) over what it installs: every undefined symbol resolvable, no library taken from the SDP where this tree builds one, development links present, no duplicate files, no host binaries or build paths, no private copies of libc, every DT_NEEDED a plain soname.
 3. **On the target**: [`test_python3_aiofile`](../../tests/src/) -- a program linked against python3-aiofile the way an application would be -- run on QNX 8.0, each check printing `ok`/`FAIL`:
 
+   - write three lines, read them back (UTF-8)
+   - второй ряд\n
+   - seek/read/tell
+   - append mode
+   - a 300000-byte binary write
+   - Reader in 64 KiB chunks: 5 chunks, same bytes
+   - AIOFile.read at an offset
+   - LineReader with odd chunks: 5000 lines, multibyte characters split across chunks kept whole
+   - 40 files written and read concurrently
 
 Results recorded in [`tests/results/`](../../tests/results/) (`scripts/record-results`, `scripts/verify-on-target`):
 

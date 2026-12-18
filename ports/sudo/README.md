@@ -215,6 +215,15 @@ PASS sudo
 2. **Staging audits** (`scripts/check-all`) over what it installs: every undefined symbol resolvable, no library taken from the SDP where this tree builds one, development links present, no duplicate files, no host binaries or build paths, no private copies of libc, every DT_NEEDED a plain soname.
 3. **On the target**: [`test_sudo`](../../tests/src/) -- a program linked against sudo the way an application would be -- run on QNX 8.0, each check printing `ok`/`FAIL`:
 
+   - sudo -V: …
+   - sudoers installed at …/etc/sudoers
+   - visudo -c: good sudoers parsed OK
+   - visudo -c: broken sudoers rejected ($(echo
+   - cvtsudoers -f json
+   - JSON holds User_Specs, the command alias and the users
+   - cvtsudoers -f ldif: sudoRole entries
+   - cvtsudoers -m user=bob filters to bob's rules
+   - sudo -n id -u: 0 (the system sudoers allows this user)
 
 Results recorded in [`tests/results/`](../../tests/results/) (`scripts/record-results`, `scripts/verify-on-target`):
 

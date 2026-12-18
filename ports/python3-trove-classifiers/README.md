@@ -179,6 +179,32 @@ PASS python3-trove-classifiers
 2. **Staging audits** (`scripts/check-all`) over what it installs: every undefined symbol resolvable, no library taken from the SDP where this tree builds one, development links present, no duplicate files, no host binaries or build paths, no private copies of libc, every DT_NEEDED a plain soname.
 3. **On the target**: [`test_python3_pylibs`](../../tests/src/) -- a program linked against python3-trove-classifiers the way an application would be -- run on QNX 8.0, each check printing `ok`/`FAIL`:
 
+   - lark …: tree shape sub(mul(..), neg(..))
+   - lark …: 2*(3+4)--1 evaluates to 15
+   - lark: UnexpectedInput at column 5
+   - PLUS
+   - ply.yacc: precedence, 12+3*(4+1) = 27
+   - tomli: offset date-time
+   - tomli: duplicate key raises TOMLDecodeError
+   - build/x.c
+   - trove-classifiers: real classifiers listed
+   - trove-classifiers: invented one absent, > 800 known
+   - typing_extensions: TypedDict with NotRequired
+   - typing_extensions: runtime-checkable Protocol
+   - 1.5.6
+   - version
+   - attrs: validator rejects -1
+   - attrs: frozen instance refuses assignment
+   - cattrs: structure back to equal objects
+   - size
+   - IterableValidationError
+   - typeguard: check_type passes a List[int]
+   - typeguard: Dict[str, int] with a str value raises TypeCheckError
+   - typeguard: @typechecked accepts valid calls
+   - typeguard: @typechecked rejects a float argument
+   - platformdirs: XDG config and cache directories
+   - platformdirs: user data directory
+   - ... and 7 more
 
 Results recorded in [`tests/results/`](../../tests/results/) (`scripts/record-results`, `scripts/verify-on-target`):
 

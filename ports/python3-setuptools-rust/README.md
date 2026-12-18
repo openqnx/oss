@@ -175,6 +175,16 @@ PASS python3-setuptools-rust
 2. **Staging audits** (`scripts/check-all`) over what it installs: every undefined symbol resolvable, no library taken from the SDP where this tree builds one, development links present, no duplicate files, no host binaries or build paths, no private copies of libc, every DT_NEEDED a plain soname.
 3. **On the target**: [`test_python3_setuptools_rust`](../../tests/src/) -- a program linked against python3-setuptools-rust the way an application would be -- run on QNX 8.0, each check printing `ok`/`FAIL`:
 
+   - Cargo.toml
+   - features, binding, strip
+   - rust_version '>=1.70' is a SimpleSpec: 1.90.0 meets it, 1.69.0 does not
+   - RustBin: the Exec binding, no limited API
+   - RustCPython
+   - build_rust and clean_rust are distutils commands
+   - rust_extensions is a setup() keyword
+   - a Distribution with rust_extensions knows build_rust and has extension modules
+   - [tool.setuptools-rust] in pyproject.toml becomes one RustExtension and one RustBin: …
+   - build_rust without a Rust toolchain fails: can't find Rust compiler (…)
 
 Results recorded in [`tests/results/`](../../tests/results/) (`scripts/record-results`, `scripts/verify-on-target`):
 

@@ -203,6 +203,14 @@ PASS xdg-utils
 2. **Staging audits** (`scripts/check-all`) over what it installs: every undefined symbol resolvable, no library taken from the SDP where this tree builds one, development links present, no duplicate files, no host binaries or build paths, no private copies of libc, every DT_NEEDED a plain soname.
 3. **On the target**: [`test_xdg_utils`](../../tests/src/) -- a program linked against xdg-utils the way an application would be -- run on QNX 8.0, each check printing `ok`/`FAIL`:
 
+   - xdg-open --version: …
+   - xdg-mime default: mimeapps.list has text/x-qnx=qnxview.desktop
+   - xdg-mime query default text/x-qnx: …
+   - query default for an unknown type: empty
+   - xdg-mime install --mode user: package copied
+   - xdg-icon-resource: hicolor/16x16/apps/qnxicon.png
+   - xdg-desktop-menu install: entry in applications/
+   - xdg-desktop-menu uninstall
 
 Results recorded in [`tests/results/`](../../tests/results/) (`scripts/record-results`, `scripts/verify-on-target`):
 

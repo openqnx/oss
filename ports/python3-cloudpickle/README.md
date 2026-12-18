@@ -175,6 +175,13 @@ PASS python3-cloudpickle
 2. **Staging audits** (`scripts/check-all`) over what it installs: every undefined symbol resolvable, no library taken from the SDP where this tree builds one, development links present, no duplicate files, no host binaries or build paths, no private copies of libc, every DT_NEEDED a plain soname.
 3. **On the target**: [`test_python3_cloudpickle`](../../tests/src/) -- a program linked against python3-cloudpickle the way an application would be -- run on QNX 8.0, each check printing `ok`/`FAIL`:
 
+   - the standard pickle refuses a lambda
+   - a lambda: pickled by value, loaded with pickle.loads
+   - a closure keeps its captured state, as a copy
+   - a class from __main__ loads back as the same class object in the same process
+   - a nested function keeps its defaults
+   - a lambda that uses an imported module
+   - another interpreter loads the lambda, closure, instance and class: …
 
 Results recorded in [`tests/results/`](../../tests/results/) (`scripts/record-results`, `scripts/verify-on-target`):
 

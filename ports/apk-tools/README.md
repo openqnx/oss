@@ -202,6 +202,23 @@ PASS apk-tools
 2. **Staging audits** (`scripts/check-all`) over what it installs: every undefined symbol resolvable, no library taken from the SDP where this tree builds one, development links present, no duplicate files, no host binaries or build paths, no private copies of libc, every DT_NEEDED a plain soname.
 3. **On the target**: [`test_apk_tools`](../../tests/src/) -- a program linked against apk-tools the way an application would be -- run on QNX 8.0, each check printing `ok`/`FAIL`:
 
+   - apk --version: 3.0.8
+   - apk --help: usage and the command list
+   - apk add --help
+   - apk version -t …: …
+   - mkpkg qnxtest-hello
+   - mkpkg qnxtest-meta (depends on qnxtest-hello)
+   - adbdump package: name, version and hello.txt
+   - mkndx: index written
+   - adbdump index: lists both packages
+   - apk add qnxtest-meta from the local index
+   - dependency qnxtest-hello installed its file
+   - world file records qnxtest-meta
+   - apk info lists both packages
+   - apk info -L qnxtest-hello lists hello.txt
+   - apk info -e: qnxtest-meta installed
+   - apk info -e: absent package is absent
+   - apk del qnxtest-meta removes the now unneeded dependency too
 
 Results recorded in [`tests/results/`](../../tests/results/) (`scripts/record-results`, `scripts/verify-on-target`):
 

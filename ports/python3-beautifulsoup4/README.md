@@ -175,6 +175,17 @@ PASS python3-beautifulsoup4
 2. **Staging audits** (`scripts/check-all`) over what it installs: every undefined symbol resolvable, no library taken from the SDP where this tree builds one, development links present, no duplicate files, no host binaries or build paths, no private copies of libc, every DT_NEEDED a plain soname.
 3. **On the target**: [`test_python3_beautifulsoup4`](../../tests/src/) -- a program linked against python3-beautifulsoup4 the way an application would be -- run on QNX 8.0, each check printing `ok`/`FAIL`:
 
+   - big
+   - unclosed <p> repaired
+   - body
+   - find by attribute and by a function
+   - get_text with separator and strip
+   - next_element and siblings
+   - tree changes: …
+   - prettify
+   - html.parser
+   - UnicodeDammit detects UTF-8
+   - a declared charset is honoured
 
 Results recorded in [`tests/results/`](../../tests/results/) (`scripts/record-results`, `scripts/verify-on-target`):
 

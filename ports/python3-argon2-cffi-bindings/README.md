@@ -188,6 +188,14 @@ PASS python3-argon2-cffi-bindings
 2. **Staging audits** (`scripts/check-all`) over what it installs: every undefined symbol resolvable, no library taken from the SDP where this tree builds one, development links present, no duplicate files, no host binaries or build paths, no private copies of libc, every DT_NEEDED a plain soname.
 3. **On the target**: [`test_python3_argon2_cffi_bindings`](../../tests/src/) -- a program linked against python3-argon2-cffi-bindings the way an application would be -- run on QNX 8.0, each check printing `ok`/`FAIL`:
 
+   - the CFFI module is a compiled extension: …
+   - argon2i t=2 m=64MiB known answer
+   - argon2id t=2 m=64MiB known answer
+   - RFC 9106 … vector (4 lanes, 4 threads)
+   - encoded hash string
+   - argon2_verify accepts the password
+   - argon2_verify rejects another
+   - error code and message for t=0
 
 Results recorded in [`tests/results/`](../../tests/results/) (`scripts/record-results`, `scripts/verify-on-target`):
 

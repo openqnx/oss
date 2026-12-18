@@ -105,12 +105,6 @@ cmake -S src/x265/source -B build/$QNX_ARCH/x265 -G Ninja \
       -DENABLE_CLI=OFF \
       -DENABLE_TESTS=OFF \
       -DENABLE_ASSEMBLY=OFF \
-      # \
-      nasm/yasm \
-      absent \
-      on \
-      this \
-      host \
       -DCMAKE_POSITION_INDEPENDENT_CODE=ON
 cmake --build build/$QNX_ARCH/x265 -j$(nproc)
 DESTDIR=$STAGE cmake --install build/$QNX_ARCH/x265

@@ -175,6 +175,19 @@ PASS python3-referencing
 2. **Staging audits** (`scripts/check-all`) over what it installs: every undefined symbol resolvable, no library taken from the SDP where this tree builds one, development links present, no duplicate files, no host binaries or build paths, no private copies of libc, every DT_NEEDED a plain soname.
 3. **On the target**: [`test_python3_referencing`](../../tests/src/) -- a program linked against python3-referencing the way an application would be -- run on QNX 8.0, each check printing `ok`/`FAIL`:
 
+   - from_contents detects draft 2020-12 from … and reads …
+   - draft-07 detected
+   - no …: CannotDetermineSpecification
+   - a default specification is taken when … is missing
+   - a registry of two resources
+   - title
+   - a relative reference to another resource; the resolver moves to its base URI
+   - a missing pointer raises PointerToNowhere
+   - an unknown URI raises Unresolvable (NoSuchResource)
+   - positive
+   - retrieve is called for an unknown URI
+   - the retrieved resource is kept in the returned resolver's registry
+   - with_contents and a URN
 
 Results recorded in [`tests/results/`](../../tests/results/) (`scripts/record-results`, `scripts/verify-on-target`):
 

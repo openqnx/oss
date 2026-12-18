@@ -217,6 +217,28 @@ PASS python3-lief
 2. **Staging audits** (`scripts/check-all`) over what it installs: every undefined symbol resolvable, no library taken from the SDP where this tree builds one, development links present, no duplicate files, no host binaries or build paths, no private copies of libc, every DT_NEEDED a plain soname.
 3. **On the target**: [`test_python3_lief`](../../tests/src/) -- a program linked against python3-lief the way an application would be -- run on QNX 8.0, each check printing `ok`/`FAIL`:
 
+   - binding version 1.0.0 (…)
+   - extension module _lief.so (…)
+   - hand-made ELF is 129 bytes
+   - detected as ELF, not PE
+   - it parses
+   - header: x86-64, EXEC
+   - entry point 0x400078
+   - one PT_LOAD segment at 0x400000 covering the file
+   - no sections
+   - 0x400078 is file offset 120
+   - code read back by virtual address
+   - entry point changed to 0x40007d, written and parsed again
+   - e_entry in the written file is 0x40007d
+   - 256 bytes of junk are not ELF, PE or Mach-O
+   - lief.parse of junk returns None
+   - the Python interpreter's ELF parses (…)
+   - machine is the target's
+   - interpreter is QNX's ldqnx (…)
+   - libc.so.* among its libraries (…)
+   - _lief.so is a shared object
+   - it exports PyInit__lief
+   - it does not link libpython (…)
 
 Results recorded in [`tests/results/`](../../tests/results/) (`scripts/record-results`, `scripts/verify-on-target`):
 

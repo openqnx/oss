@@ -177,6 +177,17 @@ PASS libxml2-utils
 2. **Staging audits** (`scripts/check-all`) over what it installs: every undefined symbol resolvable, no library taken from the SDP where this tree builds one, development links present, no duplicate files, no host binaries or build paths, no private copies of libc, every DT_NEEDED a plain soname.
 3. **On the target**: [`test_libxml2_utils`](../../tests/src/) -- a program linked against libxml2-utils the way an application would be -- run on QNX 8.0, each check printing `ok`/`FAIL`:
 
+   - xmllint uses libxml2 2.15.4
+   - malformed document: tag mismatch reported
+   - --valid: valid document accepted
+   - --valid: arch=mips rejected
+   - --schema: 7 valid, 70 above maxInclusive rejected
+   - --xpath count(//port) = 2
+   - --xpath string(//port[@arch=aarch64le]) = avahi
+   - --format indents children
+   - --c14n: sorted attributes, explicit end tag
+   - xmlcatalog: rewriteURI added and resolved
+   - xmllint --nonet reads the entity http://example.org/qnx/flat.xml through the catalog
 
 Results recorded in [`tests/results/`](../../tests/results/) (`scripts/record-results`, `scripts/verify-on-target`):
 

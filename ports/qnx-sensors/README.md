@@ -175,6 +175,30 @@ PASS qnx-sensors
 2. **Staging audits** (`scripts/check-all`) over what it installs: every undefined symbol resolvable, no library taken from the SDP where this tree builds one, development links present, no duplicate files, no host binaries or build paths, no private copies of libc, every DT_NEEDED a plain soname.
 3. **On the target**: [`test_qnx_sensors`](../../tests/src/) -- a program linked against qnx-sensors the way an application would be -- run on QNX 8.0, each check printing `ok`/`FAIL`:
 
+   - qnx-sensors --help: options, sensorsd, exit status
+   - sensorsd --help: the files and how to stop it
+   - qnx-sensors -Z is refused (rc 2)
+   - sensorsd -i -5 is refused (rc 2)
+   - sensorsd without sensors: says so, rc 1
+   - direct read (-d -j): rc 0
+   - JSON: …]}, … sensor(s)
+   - JSON parses with python3's json module
+   - … = … C (crit …): in 5..105, below crit
+   - x86_64: CPU/GPU/Super I/O sensors found
+   - aarch64: the SoC sensor found
+   - … read 5 times, 1 s apart:… (within 15 C)
+   - -x with every backend: none found (rc 1)
+   - sensorsd -f -d …: files there
+   - one file per sensor: …
+   - …/all: … line(s) of 6 tab separated fields
+   - cat …/…: …
+   - qnx-sensors -p: through sensorsd, the same sensors
+   - readable output: chips with Adapter lines
+   - qnx-sensors -p …: just the value (…)
+   - an unknown name: rc 1
+   - writes are refused
+   - 20 quick reads all answered
+   - kill <pid>: the files are gone
 
 Results recorded in [`tests/results/`](../../tests/results/) (`scripts/record-results`, `scripts/verify-on-target`):
 

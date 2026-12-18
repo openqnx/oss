@@ -175,6 +175,15 @@ PASS python3-decorator
 2. **Staging audits** (`scripts/check-all`) over what it installs: every undefined symbol resolvable, no library taken from the SDP where this tree builds one, development links present, no duplicate files, no host binaries or build paths, no private copies of libc, every DT_NEEDED a plain soname.
 3. **On the target**: [`test_python3_decorator`](../../tests/src/) -- a program linked against python3-decorator the way an application would be -- run on QNX 8.0, each check printing `ok`/`FAIL`:
 
+   - name, doc and exact signature kept
+   - calls go through
+   - the caller sees arguments with defaults filled in: …
+   - a missing argument raises TypeError before the caller runs
+   - __wrapped__ is the original
+   - a decorator factory with a parameter n=3
+   - a coroutine caller gives a coroutine function with the same signature
+   - dispatch_on chooses by type with inheritance
+   - body
 
 Results recorded in [`tests/results/`](../../tests/results/) (`scripts/record-results`, `scripts/verify-on-target`):
 

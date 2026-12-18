@@ -193,6 +193,16 @@ PASS swayidle
 2. **Staging audits** (`scripts/check-all`) over what it installs: every undefined symbol resolvable, no library taken from the SDP where this tree builds one, development links present, no duplicate files, no host binaries or build paths, no private copies of libc, every DT_NEEDED a plain soname.
 3. **On the target**: [`test_swayidle`](../../tests/src/) -- a program linked against swayidle the way an application would be -- run on QNX 8.0, each check printing `ok`/`FAIL`:
 
+   - swayidle -h prints the usage
+   - without a compositor: exit … (…)
+   - labwc up (headless)
+   - swayidle running (ext-idle-notify-v1 bound)
+   - after 2 s: the 1 s timeout ran, the 3 s one not yet
+   - the 3 s timeout ran after it
+   - SIGTERM ran the pending resume command
+   - swayidle ended with status 0
+   - configuration file read; the one-hour timeout is waiting
+   - SIGUSR1 ran the timeout command at once
 
 Results recorded in [`tests/results/`](../../tests/results/) (`scripts/record-results`, `scripts/verify-on-target`):
 

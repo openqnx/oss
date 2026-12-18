@@ -186,6 +186,20 @@ PASS python3-pillow
 2. **Staging audits** (`scripts/check-all`) over what it installs: every undefined symbol resolvable, no library taken from the SDP where this tree builds one, development links present, no duplicate files, no host binaries or build paths, no private copies of libc, every DT_NEEDED a plain soname.
 3. **On the target**: [`test_python3_pillow`](../../tests/src/) -- a program linked against python3-pillow the way an application would be -- run on QNX 8.0, each check printing `ok`/`FAIL`:
 
+   - feature … compiled in
+   - WebP module
+   - drawn pixels
+   - line on the last row
+   - … round trip is exact
+   - GIF round trip keeps the palette colours
+   - JPEG round trip close to the original
+   - resize (nearest)
+   - mirror
+   - RGB red to L: 76 (ITU-R 601)
+   - RGB to CMYK
+   - LittleCMS: sRGB white -> L*=100, a*=b*=0
+   - text drawn
+   - text length doubles with the string
 
 Results recorded in [`tests/results/`](../../tests/results/) (`scripts/record-results`, `scripts/verify-on-target`):
 

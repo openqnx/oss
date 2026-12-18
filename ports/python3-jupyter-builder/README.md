@@ -180,6 +180,10 @@ PASS python3-jupyter-builder
 2. **Staging audits** (`scripts/check-all`) over what it installs: every undefined symbol resolvable, no library taken from the SDP where this tree builds one, development links present, no duplicate files, no host binaries or build paths, no private copies of libc, every DT_NEEDED a plain soname.
 3. **On the target**: [`test_python3_jupyter_builder`](../../tests/src/) -- a program linked against python3-jupyter-builder the way an application would be -- run on QNX 8.0, each check printing `ok`/`FAIL`:
 
+   - jupyter-builder --version: …
+   - jupyter-builder --help lists build and develop
+   - the bundled yarn for jlpm is installed: …
+   - jlpm without Node.js says so: …
 
 Results recorded in [`tests/results/`](../../tests/results/) (`scripts/record-results`, `scripts/verify-on-target`):
 

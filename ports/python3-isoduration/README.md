@@ -175,6 +175,13 @@ PASS python3-isoduration
 2. **Staging audits** (`scripts/check-all`) over what it installs: every undefined symbol resolvable, no library taken from the SDP where this tree builds one, development links present, no duplicate files, no host binaries or build paths, no private copies of libc, every DT_NEEDED a plain soname.
 3. **On the target**: [`test_python3_isoduration`](../../tests/src/) -- a program linked against python3-isoduration the way an application would be -- run on QNX 8.0, each check printing `ok`/`FAIL`:
 
+   - all the parts
+   - weeks and a fraction
+   - format back
+   - Jan 31 + 1 month = Feb 29 (leap year)
+   - +1 year 1 month = Feb 28
+   - +36 hours
+   - equality is by components
 
 Results recorded in [`tests/results/`](../../tests/results/) (`scripts/record-results`, `scripts/verify-on-target`):
 

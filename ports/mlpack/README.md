@@ -240,6 +240,13 @@ PASS mlpack
 2. **Staging audits** (`scripts/check-all`) over what it installs: every undefined symbol resolvable, no library taken from the SDP where this tree builds one, development links present, no duplicate files, no host binaries or build paths, no private copies of libc, every DT_NEEDED a plain soname.
 3. **On the target**: [`test_mlpack_cli`](../../tests/src/) -- a program linked against mlpack the way an application would be -- run on QNX 8.0, each check printing `ok`/`FAIL`:
 
+   - --version: …
+   - mlpack_kmeans --help lists --clusters
+   - linear regression trained, model saved
+   - model loaded, predictions 1 6 15
+   - k-means: each group in one cluster, two clusters
+   - centroids …
+   - kNN: neighbours 12,13 at 0.1, 0.9
 
 Results recorded in [`tests/results/`](../../tests/results/) (`scripts/record-results`, `scripts/verify-on-target`):
 

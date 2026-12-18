@@ -213,6 +213,18 @@ PASS gnome-keyring
 2. **Staging audits** (`scripts/check-all`) over what it installs: every undefined symbol resolvable, no library taken from the SDP where this tree builds one, development links present, no duplicate files, no host binaries or build paths, no private copies of libc, every DT_NEEDED a plain soname.
 3. **On the target**: [`test_gnome_keyring`](../../tests/src/) -- a program linked against gnome-keyring the way an application would be -- run on QNX 8.0, each check printing `ok`/`FAIL`:
 
+   - private dbus-daemon
+   - gnome-keyring-daemon owns org.freedesktop.secrets
+   - secret-tool store (label, two attributes)
+   - secret-tool lookup returns the password
+   - lookup with another attribute value finds nothing
+   - secret-tool search: label and attributes
+   - keyring file written: …
+   - the keyring file holds no plain-text password
+   - --start reaches the running daemon over its control socket
+   - the daemon accepted the peer's SCM_CREDS credentials
+   - control socket in \…/keyring
+   - secret-tool clear removes the item
 
 Results recorded in [`tests/results/`](../../tests/results/) (`scripts/record-results`, `scripts/verify-on-target`):
 

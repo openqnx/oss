@@ -201,6 +201,16 @@ PASS sshpass
 2. **Staging audits** (`scripts/check-all`) over what it installs: every undefined symbol resolvable, no library taken from the SDP where this tree builds one, development links present, no duplicate files, no host binaries or build paths, no private copies of libc, every DT_NEEDED a plain soname.
 3. **On the target**: [`test_sshpass`](../../tests/src/) -- a program linked against sshpass the way an application would be -- run on QNX 8.0, each check printing `ok`/`FAIL`:
 
+   - sshpass -V: …
+   - -p: password answered on the pty, accepted
+   - -f: password from a file
+   - -e: password from SSHPASS
+   - -d 3: password from a descriptor
+   - wrong password: prompted again, sshpass exits 5
+   - -P PIN: a custom prompt matched
+   - unknown host key question: sshpass exits 6
+   - the program's exit status (3) is passed through
+   - two password sources: exit 2 (conflicting arguments)
 
 Results recorded in [`tests/results/`](../../tests/results/) (`scripts/record-results`, `scripts/verify-on-target`):
 

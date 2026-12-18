@@ -224,6 +224,27 @@ PASS can-utils
 2. **Staging audits** (`scripts/check-all`) over what it installs: every undefined symbol resolvable, no library taken from the SDP where this tree builds one, development links present, no duplicate files, no host binaries or build paths, no private copies of libc, every DT_NEEDED a plain soname.
 3. **On the target**: [`test_can_utils`](../../tests/src/) -- a program linked against can-utils the way an application would be -- run on QNX 8.0, each check printing `ok`/`FAIL`:
 
+   - log2long: 5 frames in long form (standard, extended, remote, FD, error)
+   - log2asc: 5 frames in Vector ASC
+   - log2asc: ASC header (hex, absolute timestamps)
+   - asc2log: the 5 frames back
+   - asc2log: first to last frame 40 ms apart
+   - bit timing: MCP2515, 8 MHz, 500 kbit/s -> CNF 0x00 0xb5 0x01, sample point 87.5%
+   - bit timing: MCP2518FD, 80 MHz, 1 Mbit/s + 5 Mbit/s data -> 0x003a1309 / 0x000a0301
+   - bit timing: 37 known controllers
+   - bit timing: unknown controller refused
+   - cansend without qcand fails (rc=…: …)
+   - qcand is up
+   - candump receives on vcan0
+   - cansend: classic, extended, remote and CAN FD frames sent
+   - candump -L: the 4 frames, as sent
+   - candump vcan0 does not see vcan1 frames
+   - cansend: a CAN FD frame is refused on the classic bus vcan1
+   - candump filters: 300:700 on vcan0 and 321:7FF on vcan1 pass 345 and 321 only
+   - cangen: 20 frames on ID 042 received
+   - cangen -D i: the payload counts 0000 .. 1300 in order
+   - canplayer: the log replayed on vcan1, 20 frames in order
+   - cansequence: 50 frames sent and received in sequence
 
 Results recorded in [`tests/results/`](../../tests/results/) (`scripts/record-results`, `scripts/verify-on-target`):
 

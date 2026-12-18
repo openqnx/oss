@@ -175,6 +175,16 @@ PASS python3-cachetools
 2. **Staging audits** (`scripts/check-all`) over what it installs: every undefined symbol resolvable, no library taken from the SDP where this tree builds one, development links present, no duplicate files, no host binaries or build paths, no private copies of libc, every DT_NEEDED a plain soname.
 3. **On the target**: [`test_python3_cachetools`](../../tests/src/) -- a program linked against python3-cachetools the way an application would be -- run on QNX 8.0, each check printing `ok`/`FAIL`:
 
+   - a value larger than maxsize raises ValueError
+   - both alive at t=3
+   - a expired at t=6 (ttl 5), b alive
+   - TLRU: a per-item time to use
+   - @cached fib(80) = 23416728348467685, each n computed once
+   - cache_info: 81 misses, 78 hits
+   - cache_clear starts over
+   - a key function that ignores b
+   - @cachedmethod caches per instance
+   - hashkey and typedkey
 
 Results recorded in [`tests/results/`](../../tests/results/) (`scripts/record-results`, `scripts/verify-on-target`):
 

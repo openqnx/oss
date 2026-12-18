@@ -222,6 +222,25 @@ PASS patchelf
 2. **Staging audits** (`scripts/check-all`) over what it installs: every undefined symbol resolvable, no library taken from the SDP where this tree builds one, development links present, no duplicate files, no host binaries or build paths, no private copies of libc, every DT_NEEDED a plain soname.
 3. **On the target**: [`test_patchelf`](../../tests/src/) -- a program linked against patchelf the way an application would be -- run on QNX 8.0, each check printing `ok`/`FAIL`:
 
+   - --version: …
+   - --help lists --set-rpath, --print-soname and --replace-needed ($(echo
+   - --print-interpreter: …
+   - --print-needed lists libc.so.6 (…)
+   - --set-rpath, then --print-rpath: …
+   - the edited program loads and runs
+   - --add-rpath appends /opt/qnxport-more
+   - --output: a …-character rpath goes to the new file, the input is unchanged
+   - a …-character rpath is stored in place (… -> … bytes)
+   - the program with the long rpath loads and runs
+   - --remove-rpath: no rpath left
+   - the program without rpath loads and runs
+   - --add-needed …: listed by --print-needed
+   - the loader now refuses the program (exit …): $(echo
+   - --remove-needed …: gone
+   - the program loads and runs again
+   - --print-soname on a copy of …: …
+   - --set-soname, then --print-soname: …
+   - a text file is refused (exit …): …
 
 Results recorded in [`tests/results/`](../../tests/results/) (`scripts/record-results`, `scripts/verify-on-target`):
 

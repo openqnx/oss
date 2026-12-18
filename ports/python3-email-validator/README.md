@@ -179,6 +179,19 @@ PASS python3-email-validator
 2. **Staging audits** (`scripts/check-all`) over what it installs: every undefined symbol resolvable, no library taken from the SDP where this tree builds one, development links present, no duplicate files, no host binaries or build paths, no private copies of libc, every DT_NEEDED a plain soname.
 3. **On the target**: [`test_python3_email_validator`](../../tests/src/) -- a program linked against python3-email-validator the way an application would be -- run on QNX 8.0, each check printing `ok`/`FAIL`:
 
+   - normalised: domain lower-case, local part kept
+   - no SMTPUTF8 needed
+   - an internationalised domain and its IDNA form
+   - a UTF-8 local part needs SMTPUTF8, has no ASCII form
+   - a quoted local part when allowed
+   - a display name when allowed
+   - rejected: …
+   - rejected: … (…)
+   - error hierarchy
+   - pydantic EmailStr and NameEmail use it
+   - pydantic rejects a bad address
+   - the email_validator command prints the normalised address
+   - and reports a bad one
 
 Results recorded in [`tests/results/`](../../tests/results/) (`scripts/record-results`, `scripts/verify-on-target`):
 

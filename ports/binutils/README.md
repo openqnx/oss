@@ -403,6 +403,23 @@ PASS binutils
 2. **Staging audits** (`scripts/check-all`) over what it installs: every undefined symbol resolvable, no library taken from the SDP where this tree builds one, development links present, no duplicate files, no host binaries or build paths, no private copies of libc, every DT_NEEDED a plain soname.
 3. **On the target**: [`test_binutils`](../../tests/src/) -- a program linked against binutils the way an application would be -- run on QNX 8.0, each check printing `ok`/`FAIL`:
 
+   - as (…): t.o assembled
+   - nm: T qnx_add
+   - nm: D qnx_msg
+   - objdump -d: <qnx_add> with '…'
+   - readelf -h: relocatable
+   - readelf -s: qnx_add FUNC GLOBAL
+   - size: text = … bytes
+   - strings finds the marker
+   - objcopy -O binary: machine code …
+   - addr2line 0 -> t.s:…
+   - ar rc / ranlib / ar t
+   - nm -s: archive index has qnx_add
+   - ld -shared: libq.so
+   - libq.so exports qnx_add
+   - strip: smaller, dynamic symbols kept
+   - c++filt: …
+   - readelf -l on objdump: QNX interpreter (ldqnx)
 
 Results recorded in [`tests/results/`](../../tests/results/) (`scripts/record-results`, `scripts/verify-on-target`):
 

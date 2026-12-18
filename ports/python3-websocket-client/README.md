@@ -179,6 +179,11 @@ PASS python3-websocket-client
 2. **Staging audits** (`scripts/check-all`) over what it installs: every undefined symbol resolvable, no library taken from the SDP where this tree builds one, development links present, no duplicate files, no host binaries or build paths, no private copies of libc, every DT_NEEDED a plain soname.
 3. **On the target**: [`test_python3_websocket_client`](../../tests/src/) -- a program linked against python3-websocket-client the way an application would be -- run on QNX 8.0, each check printing `ok`/`FAIL`:
 
+   - custom header reached the server
+   - ping answered by pong
+   - server close with 4001 ends the connection
+   - WebSocketApp callbacks
+   - wsdump sends stdin and prints the echo: …
 
 Results recorded in [`tests/results/`](../../tests/results/) (`scripts/record-results`, `scripts/verify-on-target`):
 

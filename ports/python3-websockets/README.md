@@ -179,6 +179,17 @@ PASS python3-websockets
 2. **Staging audits** (`scripts/check-all`) over what it installs: every undefined symbol resolvable, no library taken from the SDP where this tree builds one, development links present, no duplicate files, no host binaries or build paths, no private copies of libc, every DT_NEEDED a plain soname.
 3. **On the target**: [`test_python3_websockets`](../../tests/src/) -- a program linked against python3-websockets the way an application would be -- run on QNX 8.0, each check printing `ok`/`FAIL`:
 
+   - text and binary echo
+   - proto
+   - a 1 MiB binary message
+   - a message sent in three fragments arrives whole
+   - ping answered by pong (… ms)
+   - close code 4001 and its reason
+   - a 403 handshake is refused
+   - process_request refuses the handshake with HTTP 403
+   - the threading API: server and client
+   - RFC 6455 example: unmasking 7f9f4d5158 with 37fa213d gives Hello
+   - Frame defaults: FIN set; opcodes
 
 Results recorded in [`tests/results/`](../../tests/results/) (`scripts/record-results`, `scripts/verify-on-target`):
 

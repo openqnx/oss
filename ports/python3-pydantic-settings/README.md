@@ -175,6 +175,16 @@ PASS python3-pydantic-settings
 2. **Staging audits** (`scripts/check-all`) over what it installs: every undefined symbol resolvable, no library taken from the SDP where this tree builds one, development links present, no duplicate files, no host binaries or build paths, no private copies of libc, every DT_NEEDED a plain soname.
 3. **On the target**: [`test_python3_pydantic_settings`](../../tests/src/) -- a program linked against python3-pydantic-settings the way an application would be -- run on QNX 8.0, each check printing `ok`/`FAIL`:
 
+   - environment: prefix, bool \"yes\", JSON list
+   - nested field through QNXT_DB__PORT
+   - an alias choice
+   - init arguments beat the environment
+   - a bad bool raises ValidationError at debug
+   - values from the .env file, nested too; unknown keys ignored
+   - a secret from the secrets directory, hidden in str()
+   - the environment beats the .env file
+   - a value outside the Literal: literal_error
+   - JSON before TOML by settings_customise_sources; the rest from TOML
 
 Results recorded in [`tests/results/`](../../tests/results/) (`scripts/record-results`, `scripts/verify-on-target`):
 

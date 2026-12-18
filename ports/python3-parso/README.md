@@ -175,6 +175,17 @@ PASS python3-parso
 2. **Staging audits** (`scripts/check-all`) over what it installs: every undefined symbol resolvable, no library taken from the SDP where this tree builds one, development links present, no duplicate files, no host binaries or build paths, no private copies of libc, every DT_NEEDED a plain soname.
 3. **On the target**: [`test_python3_parso`](../../tests/src/) -- a program linked against python3-parso the way an application would be -- run on QNX 8.0, each check printing `ok`/`FAIL`:
 
+   - round trip gives the source back exactly
+   - iter_funcdefs / iter_classdefs
+   - function position (line 3) and docstring node
+   - import defines 'os'
+   - the leaf at line 5 column 13 is '+' in an arith_expr
+   - used names: 'i' twice, 'range'
+   - broken code still round-trips (error recovery)
+   - iter_errors reports the syntax error on line 1 (… errors)
+   - valid code has no errors
+   - ':=' is an error in the 3.6 grammar, fine in 3.8
+   - renaming name leaves changes the produced code
 
 Results recorded in [`tests/results/`](../../tests/results/) (`scripts/record-results`, `scripts/verify-on-target`):
 

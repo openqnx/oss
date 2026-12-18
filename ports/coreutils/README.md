@@ -258,6 +258,16 @@ PASS coreutils
 2. **Staging audits** (`scripts/check-all`) over what it installs: every undefined symbol resolvable, no library taken from the SDP where this tree builds one, development links present, no duplicate files, no host binaries or build paths, no private copies of libc, every DT_NEEDED a plain soname.
 3. **On the target**: [`test_coreutils`](../../tests/src/) -- a program linked against coreutils the way an application would be -- run on QNX 8.0, each check printing `ok`/`FAIL`:
 
+   - cat of the pieces is the file again
+   - sha256sum -c accepts the file
+   - mkdir -p
+   - rm -rf
+   - mktemp
+   - df (QNX mount list) knows the root file system
+   - df lists … mounted file systems
+   - test
+   - sleep 0.3 took … ms (date +%N)
+   - nproc: …
 
 Results recorded in [`tests/results/`](../../tests/results/) (`scripts/record-results`, `scripts/verify-on-target`):
 

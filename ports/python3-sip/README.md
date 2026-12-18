@@ -184,6 +184,10 @@ PASS python3-sip
 2. **Staging audits** (`scripts/check-all`) over what it installs: every undefined symbol resolvable, no library taken from the SDP where this tree builds one, development links present, no duplicate files, no host binaries or build paths, no private copies of libc, every DT_NEEDED a plain soname.
 3. **On the target**: [`test_python3_sip`](../../tests/src/) -- a program linked against python3-sip the way an application would be -- run on QNX 8.0, each check printing `ok`/`FAIL`:
 
+   - sip-module --sip-h writes sip.h
+   - sip.h defines the ABI version and sipAPIDef
+   - sip-module --sdist builds the PyQt6.sip source package
+   - sip-build --version prints …
 
 Results recorded in [`tests/results/`](../../tests/results/) (`scripts/record-results`, `scripts/verify-on-target`):
 

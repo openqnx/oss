@@ -175,6 +175,19 @@ PASS python3-wcwidth
 2. **Staging audits** (`scripts/check-all`) over what it installs: every undefined symbol resolvable, no library taken from the SDP where this tree builds one, development links present, no duplicate files, no host binaries or build paths, no private copies of libc, every DT_NEEDED a plain soname.
 3. **On the target**: [`test_python3_wcwidth`](../../tests/src/) -- a program linked against python3-wcwidth the way an application would be -- run on QNX 8.0, each check printing `ok`/`FAIL`:
 
+   - ASCII printable characters are 1 cell
+   - CJK, Hangul syllable, Hiragana, fullwidth A are 2 cells
+   - an emoji (U+1F600) is 2 cells
+   - a combining accent, ZWSP and a Hangul medial vowel are 0 cells
+   - control characters are -1, NUL is 0
+   - Latin-1, Cyrillic and Greek letters are 1 cell
+   - wcswidth: ASCII, Hangul, a base letter with a combining accent
+   - wcswidth is -1 when a control character is in the string
+   - width() skips SGR escape sequences
+   - a ZWJ family emoji is one grapheme of 2 cells
+   - ljust/rjust/center pad by cells, not characters
+   - wrap at 4 cells puts two wide characters on each line
+   - clip to 3 cells never splits a wide character (…)
 
 Results recorded in [`tests/results/`](../../tests/results/) (`scripts/record-results`, `scripts/verify-on-target`):
 

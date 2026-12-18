@@ -165,6 +165,14 @@ PASS ros2-jazzy-control
 2. **Staging audits** (`scripts/check-all`) over what it installs: every undefined symbol resolvable, no library taken from the SDP where this tree builds one, development links present, no duplicate files, no host binaries or build paths, no private copies of libc, every DT_NEEDED a plain soname.
 3. **On the target**: [`test_ros2_jazzy_control`](../../tests/src/) -- a program linked against ros2-jazzy-control the way an application would be -- run on QNX 8.0, each check printing `ok`/`FAIL`:
 
+   - ament index has …
+   - spawner loaded and activated joint_state_broadcaster and forward_position_controller
+   - load_controller + configure_controller: joint_trajectory_controller (inactive)
+   - /joint_states reports joint1 at its initial 0.0
+   - forward command 0.5 -> joint1 at …
+   - switch_controller: forward_position_controller -> joint_trajectory_controller
+   - FollowJointTrajectory goal to -0.8 rad in 1 s succeeded
+   - joint_trajectory_controller -> joint1 at … (-0.8)
 
 Results recorded in [`tests/results/`](../../tests/results/) (`scripts/record-results`, `scripts/verify-on-target`):
 

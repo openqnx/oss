@@ -253,6 +253,27 @@ PASS cups
 2. **Staging audits** (`scripts/check-all`) over what it installs: every undefined symbol resolvable, no library taken from the SDP where this tree builds one, development links present, no duplicate files, no host binaries or build paths, no private copies of libc, every DT_NEEDED a plain soname.
 3. **On the target**: [`test_cups`](../../tests/src/) -- a program linked against cups the way an application would be -- run on QNX 8.0, each check printing `ok`/`FAIL`:
 
+   - cupsd running (…)
+   - lpadmin: raw queue qnxq on file://…/out/out.prn
+   - lpstat -p: qnxq idle, enabled
+   - lpstat -v: device URI
+   - lpstat -a: accepting
+   - lp: job … queued (2 files)
+   - job printed: output file is both documents byte for byte
+   - lpstat -W completed lists …
+   - held job … listed as pending
+   - cancel …
+   - cupsreject: not accepting
+   - rejecting queue refuses lp
+   - cupsaccept: accepting again
+   - cupsdisable: stopped
+   - cupsenable: enabled
+   - lpoptions: media=A4 stored
+   - lpstat -d: qnxq is the default
+   - ipptool over IPP (HTTP on 127.0.0.1): printer attributes and the completed 2-document job, 2 tests PASS
+   - cupsctl reads the server settings
+   - lpadmin -x: queue removed
+   - cupsd shut down on SIGTERM
 
 Results recorded in [`tests/results/`](../../tests/results/) (`scripts/record-results`, `scripts/verify-on-target`):
 

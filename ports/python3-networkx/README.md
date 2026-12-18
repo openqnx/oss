@@ -175,6 +175,23 @@ PASS python3-networkx
 2. **Staging audits** (`scripts/check-all`) over what it installs: every undefined symbol resolvable, no library taken from the SDP where this tree builds one, development links present, no duplicate files, no host binaries or build paths, no private copies of libc, every DT_NEEDED a plain soname.
 3. **On the target**: [`test_python3_networkx`](../../tests/src/) -- a program linked against python3-networkx the way an application would be -- run on QNX 8.0, each check printing `ok`/`FAIL`:
 
+   - graph built: 6 nodes, 9 edges, degree(C) = 4
+   - minimum spanning tree: 5 edges, weight 33
+   - no path raises NetworkXNoPath
+   - strongly connected components: …, …, …
+   - bridges and articulation points
+   - topological order respects every edge
+   - jacket
+   - shirt
+   - topological sort of a cyclic graph raises NetworkXUnfeasible
+   - maximum flow = minimum cut = 5
+   - density of K5, diameter and radius of a path
+   - betweenness and degree centrality
+   - bipartite test, triangles
+   - clustering, maximal cliques
+   - greedy colouring of C5 uses 3 colours; a perfect matching of P4
+   - a seeded random graph is reproducible (… edges)
+   - edge list text round trip; isomorphism after relabelling
 
 Results recorded in [`tests/results/`](../../tests/results/) (`scripts/record-results`, `scripts/verify-on-target`):
 

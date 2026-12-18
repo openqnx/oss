@@ -175,6 +175,11 @@ PASS mate-common
 3. **On the target**: [`test_mate_common`](../../tests/src/) -- a program linked against mate-common the way an application would be -- run on QNX 8.0, each check printing `ok`/`FAIL`:
 
    - replace with a real check
+   - aclocal copied MATE_* macros from share/aclocal/mate-common.m4
+   - autoconf: MATE_MAINTAINER_MODE_DEFINES expanded
+   - maintainer mode: DISABLE_DEPRECATED has -DGTK_DISABLE_DEPRECATED ... -DMATE_DISABLE_DEPRECATED
+   - --disable-maintainer-mode: DISABLE_DEPRECATED empty
+   - mate-autogen: configure and Makefile.in generated
 
 Results recorded in [`tests/results/`](../../tests/results/) (`scripts/record-results`, `scripts/verify-on-target`):
 

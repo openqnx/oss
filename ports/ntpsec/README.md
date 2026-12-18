@@ -250,6 +250,24 @@ PASS ntpsec
 2. **Staging audits** (`scripts/check-all`) over what it installs: every undefined symbol resolvable, no library taken from the SDP where this tree builds one, development links present, no duplicate files, no host binaries or build paths, no private copies of libc, every DT_NEEDED a plain soname.
 3. **On the target**: [`test_ntpsec`](../../tests/src/) -- a program linked against ntpsec the way an application would be -- run on QNX 8.0, each check printing `ok`/`FAIL`:
 
+   - libntpc loaded through ctypes; version matches the module
+   - statustoa (system status word)
+   - statustoa (peer status word)
+   - lfptofloat 0xcfba1ce0.80000000 = 1276092000.5
+   - prettydate -> 2010-06-09T14:00:00.500Z
+   - MD5
+   - SHA1
+   - AES
+   - aes-128
+   - checkname: AES known, NOPE not
+   - ntpkeygen wrote a key file and the ntp.keys link
+   - Authenticator loads 20 AES-128 keys
+   - packet signed with key 11 verifies (48 + 4 + 16 bytes)
+   - a flipped MAC bit does not
+   - ntpd --version: ntpsec-1.2.6
+   - ntpdig against the loopback server: offset +100 s, stratum 2
+   - the server verifies ntpdig's AES-CMAC request MAC (key 11)
+   - ntpdig -a 11 -k ntp.keys: AES-CMAC authenticated reply accepted
 
 Results recorded in [`tests/results/`](../../tests/results/) (`scripts/record-results`, `scripts/verify-on-target`):
 

@@ -175,6 +175,19 @@ PASS python3-opentelemetry-api
 2. **Staging audits** (`scripts/check-all`) over what it installs: every undefined symbol resolvable, no library taken from the SDP where this tree builds one, development links present, no duplicate files, no host binaries or build paths, no private copies of libc, every DT_NEEDED a plain soname.
 3. **On the target**: [`test_python3_opentelemetry_api`](../../tests/src/) -- a program linked against python3-opentelemetry-api the way an application would be -- run on QNX 8.0, each check printing `ok`/`FAIL`:
 
+   - no SDK: spans do not record, the context is invalid, the span is current
+   - after the with block no span is current
+   - no-op instruments accept measurements
+   - trace and span IDs as 32 and 16 lower-case hex digits
+   - a SpanContext with zero trace ID is invalid
+   - a context value is visible here, not in a new thread
+   - detach restores the previous context
+   - region
+   - inject: the W3C traceparent header (version 00, flags 01)
+   - extract: IDs, remote, not sampled, tracestate
+   - an all-zero trace ID is ignored
+   - baggage header, value percent-encoded: …
+   - traceparent
 
 Results recorded in [`tests/results/`](../../tests/results/) (`scripts/record-results`, `scripts/verify-on-target`):
 

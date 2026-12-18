@@ -196,6 +196,21 @@ PASS ccache
 2. **Staging audits** (`scripts/check-all`) over what it installs: every undefined symbol resolvable, no library taken from the SDP where this tree builds one, development links present, no duplicate files, no host binaries or build paths, no private copies of libc, every DT_NEEDED a plain soname.
 3. **On the target**: [`test_ccache`](../../tests/src/) -- a program linked against ccache the way an application would be -- run on QNX 8.0, each check printing `ok`/`FAIL`:
 
+   - ccache --version: …
+   - first compile: a miss, the compiler ran once
+   - same compile again: served from the cache (compiler not run), same object
+   - stats: 1 direct hit, 1 miss
+   - other options (-O3): a miss, the compiler ran
+   - changed source: a miss, a new object
+   - preprocessor mode (CCACHE_NODIRECT): a preprocessed hit, compiler not run
+   - cache directory: … result files under \…
+   - -o max_files=1234: in \…/ccache.conf, --get-config reads it back
+   - -x: compression statistics (zstd)
+   - -z: statistics zeroed
+   - -C: cache cleared, the next compile is a miss
+   - --hash-file: equal for equal content, different for different
+   - --hash-file / --checksum-file: the known values
+   - CCACHE_DISABLE: the compiler runs directly
 
 Results recorded in [`tests/results/`](../../tests/results/) (`scripts/record-results`, `scripts/verify-on-target`):
 

@@ -175,6 +175,14 @@ PASS python3-colcon-library-path
 2. **Staging audits** (`scripts/check-all`) over what it installs: every undefined symbol resolvable, no library taken from the SDP where this tree builds one, development links present, no duplicate files, no host binaries or build paths, no private copies of libc, every DT_NEEDED a plain soname.
 3. **On the target**: [`test_python3_colcon_common_extensions`](../../tests/src/) -- a program linked against python3-colcon-library-path the way an application would be -- run on QNX 8.0, each check printing `ok`/`FAIL`:
 
+   - --fo
+   - --format
+   - docutils: reStructuredText to HTML
+   - empy: expression and conditional
+   - distlib: version order, markers
+   - catkin_pkg: name and version from package.xml
+   - catkin_pkg: conditional dependency, license
+   - pytest plugins import: repeat, rerunfailures, cov
 
 Results recorded in [`tests/results/`](../../tests/results/) (`scripts/record-results`, `scripts/verify-on-target`):
 

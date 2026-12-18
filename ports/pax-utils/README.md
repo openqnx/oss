@@ -202,6 +202,14 @@ PASS pax-utils
 2. **Staging audits** (`scripts/check-all`) over what it installs: every undefined symbol resolvable, no library taken from the SDP where this tree builds one, development links present, no duplicate files, no host binaries or build paths, no private copies of libc, every DT_NEEDED a plain soname.
 3. **On the target**: [`test_pax_utils`](../../tests/src/) -- a program linked against pax-utils the way an application would be -- run on QNX 8.0, each check printing `ok`/`FAIL`:
 
+   - scanelf type: …
+   - NEEDED of scanelf includes libc (…)
+   - interpreter: …
+   - soname of $(basename
+   - symbol search: inflate found in libz
+   - recursive scan finds 2 ELF files, skips text
+   - dumpelf: Elf64_Ehdr with e_ident
+   - scanelf -e: no executable stack in scanelf
 
 Results recorded in [`tests/results/`](../../tests/results/) (`scripts/record-results`, `scripts/verify-on-target`):
 

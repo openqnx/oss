@@ -187,6 +187,18 @@ PASS man-db
 2. **Staging audits** (`scripts/check-all`) over what it installs: every undefined symbol resolvable, no library taken from the SDP where this tree builds one, development links present, no duplicate files, no host binaries or build paths, no private copies of libc, every DT_NEEDED a plain soname.
 3. **On the target**: [`test_man_db`](../../tests/src/) -- a program linked against man-db the way an application would be -- run on QNX 8.0, each check printing `ok`/`FAIL`:
 
+   - man --version: 2.13.3
+   - lexgrog parses the NAME section
+   - lexgrog -w: whatis info found
+   - mandb -c: index database created (…)
+   - whatis from the index
+   - apropos 'port test'
+   - whatis of a missing page fails
+   - man -w locates the page
+   - man -w 1 qnxtest (by section)
+   - man -w 8 qnxtest: not found
+   - manpath honours MANPATH
+   - man -l formats the page through nroff ($(echo
 
 Results recorded in [`tests/results/`](../../tests/results/) (`scripts/record-results`, `scripts/verify-on-target`):
 

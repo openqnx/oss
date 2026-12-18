@@ -175,6 +175,23 @@ PASS python3-pyjwt
 2. **Staging audits** (`scripts/check-all`) over what it installs: every undefined symbol resolvable, no library taken from the SDP where this tree builds one, development links present, no duplicate files, no host binaries or build paths, no private copies of libc, every DT_NEEDED a plain soname.
 3. **On the target**: [`test_python3_pyjwt`](../../tests/src/) -- a program linked against python3-pyjwt the way an application would be -- run on QNX 8.0, each check printing `ok`/`FAIL`:
 
+   - HS256 encodes to the known token
+   - the signature is HMAC-SHA256 over header.payload (computed with hmac)
+   - secret-key-of-32-bytes-or-longer!
+   - typ
+   - a wrong key raises InvalidSignatureError
+   - an algorithm not in the allowed list is refused
+   - an alg=none token is refused when HS256 is required
+   - an expired token raises ExpiredSignatureError
+   - leeway accepts it
+   - a not-yet-valid token raises ImmatureSignatureError
+   - svc-b
+   - … raised
+   - MissingRequiredClaimError for a required exp
+   - …: signed with the private key, verified with the public key, rejected with another key
+   - a PEM public key works as the key
+   - PyJWK from an oct JWK: the key bytes, kid and alg
+   - PyJWKSet: the key chosen by kid verifies an ES256 token
 
 Results recorded in [`tests/results/`](../../tests/results/) (`scripts/record-results`, `scripts/verify-on-target`):
 

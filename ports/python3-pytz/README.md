@@ -174,6 +174,17 @@ PASS python3-pytz
 2. **Staging audits** (`scripts/check-all`) over what it installs: every undefined symbol resolvable, no library taken from the SDP where this tree builds one, development links present, no duplicate files, no host binaries or build paths, no private copies of libc, every DT_NEEDED a plain soname.
 3. **On the target**: [`test_python3_pytz`](../../tests/src/) -- a program linked against python3-pytz the way an application would be -- run on QNX 8.0, each check printing `ok`/`FAIL`:
 
+   - New York in July: EDT -04:00
+   - New York in January: EST -05:00
+   - 12:00 EDT = 16:00 UTC
+   - -> London 17:00 BST
+   - UTC midnight = 05:30 in Kolkata
+   - Lord Howe: +11:00 summer, +10:30 winter (half-hour DST)
+   - normalize across spring forward: 01:30 EST + 1h = 03:30 EDT
+   - the two 01:30s are an hour apart
+   - … zones, … common
+   - country_timezones, country_names
+   - FixedOffset(+330 min)
 
 Results recorded in [`tests/results/`](../../tests/results/) (`scripts/record-results`, `scripts/verify-on-target`):
 

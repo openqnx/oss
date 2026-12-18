@@ -242,6 +242,26 @@ PASS gnupg
 2. **Staging audits** (`scripts/check-all`) over what it installs: every undefined symbol resolvable, no library taken from the SDP where this tree builds one, development links present, no duplicate files, no host binaries or build paths, no private copies of libc, every DT_NEEDED a plain soname.
 3. **On the target**: [`test_gnupg`](../../tests/src/) -- a program linked against gnupg the way an application would be -- run on QNX 8.0, each check printing `ok`/`FAIL`:
 
+   - gpg 2.5.25 on libgcrypt 1.12.5
+   - SHA256(\
+   - symmetric AES256 encrypt/decrypt round trip
+   - wrong passphrase refused: Bad session key
+   - gpg-agent answers GETINFO version over Assuan: 2.5.25
+   - ed25519 primary key generated (no passphrase)
+   - cv25519 encryption subkey added
+   - key listing: pub ed25519 (algo 22), ultimately trusted
+   - key listing: sub cv25519 (algo 18) for encryption
+   - key listing: user id
+   - public-key encrypt to cv25519 subkey / decrypt round trip
+   - decryption reports the ECDH/cv25519 key
+   - clear-signed message verifies: Good signature
+   - detached signature verifies
+   - tampered file: BAD signature
+   - gpgv verifies with the exported public key
+   - gpgtar create/extract round trip
+   - gpgsm: certificate imported, serial 1234ABCD
+   - gpgsm: subject CN=ksba.test,O=QNX Port Test,C=CA
+   - gpgsm: SHA-1 fingerprint CE6A7713...E89E232B
 
 Results recorded in [`tests/results/`](../../tests/results/) (`scripts/record-results`, `scripts/verify-on-target`):
 

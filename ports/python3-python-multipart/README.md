@@ -175,6 +175,25 @@ PASS python3-python-multipart
 2. **Staging audits** (`scripts/check-all`) over what it installs: every undefined symbol resolvable, no library taken from the SDP where this tree builds one, development links present, no duplicate files, no host binaries or build paths, no private copies of libc, every DT_NEEDED a plain soname.
 3. **On the target**: [`test_python3_python_multipart`](../../tests/src/) -- a program linked against python3-python-multipart the way an application would be -- run on QNX 8.0, each check printing `ok`/`FAIL`:
 
+   - 한글 메모
+   - application/octet-stream
+   - a base64 part is decoded
+   - on_end is called once
+   - the same result when the body arrives in chunks of … byte(s)
+   - a file over MAX_MEMORY_FILE_SIZE is moved to a file on disk
+   - the temporary upload file is gone after close()
+   - MultipartParser: begin, header field/value, headers finished, data, part end, end
+   - FormParser, urlencoded: four fields in order (a name twice)
+   - QuerystringParser events for a=1&b=two
+   - parse_form reads a stream in 97-byte chunks
+   - parse_form stops at Content-Length
+   - parse_options_header: content type and boundary
+   - parse_options_header: quoted file name with escaped quotes
+   - parse_options_header: no options, no header
+   - a body that does not start with the boundary is refused (MultipartParseError)
+   - invalid base64 in a part is refused (DecodeError)
+   - an unknown content type is refused
+   - no Content-Type header is refused
 
 Results recorded in [`tests/results/`](../../tests/results/) (`scripts/record-results`, `scripts/verify-on-target`):
 

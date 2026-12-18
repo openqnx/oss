@@ -211,6 +211,13 @@ PASS xfce4-terminal
 2. **Staging audits** (`scripts/check-all`) over what it installs: every undefined symbol resolvable, no library taken from the SDP where this tree builds one, development links present, no duplicate files, no host binaries or build paths, no private copies of libc, every DT_NEEDED a plain soname.
 3. **On the target**: [`test_xfce4_terminal`](../../tests/src/) -- a program linked against xfce4-terminal the way an application would be -- run on QNX 8.0, each check printing `ok`/`FAIL`:
 
+   - GDBus client authenticated on the session bus (EXTERNAL)
+   - xfconfd activated through D-Bus (ListChannels answered)
+   - --version: …
+   - --help lists --disable-server
+   - command ran inside the terminal: …
+   - child had a pseudo-terminal
+   - window closed when the command ended (rc=…)
 
 Results recorded in [`tests/results/`](../../tests/results/) (`scripts/record-results`, `scripts/verify-on-target`):
 

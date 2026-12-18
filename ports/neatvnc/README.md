@@ -125,7 +125,7 @@ meson setup build/$QNX_ARCH/neatvnc src/neatvnc \
       -Dnettle=enabled \
       -Dgbm=disabled \
       -Dh264=disabled \
-      -Ddrm_include_path=$STAGE$PREFIX/include/libdrm-uapi \
+      "-Ddrm_include_path=$STAGE$PREFIX/include/libdrm-uapi" \
       -Dtests=false \
       -Dexamples=false \
       -Dbenchmarks=false

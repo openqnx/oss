@@ -191,6 +191,12 @@ PASS python3-sounddevice
 2. **Staging audits** (`scripts/check-all`) over what it installs: every undefined symbol resolvable, no library taken from the SDP where this tree builds one, development links present, no duplicate files, no host binaries or build paths, no private copies of libc, every DT_NEEDED a plain soname.
 3. **On the target**: [`test_python3_sounddevice`](../../tests/src/) -- a program linked against python3-sounddevice the way an application would be -- run on QNX 8.0, each check printing `ok`/`FAIL`:
 
+   - PortAudio 19.7.0
+   - the ALSA host API
+   - query_devices() answers
+   - a missing device index is an error
+   - 0.2 s of silence on output device …
+   - check_output_settings without a device is refused
 
 Results recorded in [`tests/results/`](../../tests/results/) (`scripts/record-results`, `scripts/verify-on-target`):
 

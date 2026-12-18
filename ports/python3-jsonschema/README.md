@@ -179,6 +179,19 @@ PASS python3-jsonschema
 2. **Staging audits** (`scripts/check-all`) over what it installs: every undefined symbol resolvable, no library taken from the SDP where this tree builds one, development links present, no duplicate files, no host binaries or build paths, no private copies of libc, every DT_NEEDED a plain soname.
 3. **On the target**: [`test_python3_jsonschema`](../../tests/src/) -- a program linked against python3-jsonschema the way an application would be -- run on QNX 8.0, each check printing `ok`/`FAIL`:
 
+   - a valid instance validates
+   - every error with its path: …
+   - the failing keyword of each
+   - message and JSON path of an error
+   - a missing required property raises ValidationError
+   - age
+   - validator_for picks the draft from …
+   - exclusiveMinimum as a number (draft 7) and as a boolean (draft 4)
+   - check_schema rejects an unknown type name
+   - next
+   - without a format checker formats are annotations only
+   - a custom keyword through validators.extend
+   - the jsonschema command: exit 0 for a valid file, 1 and the message for an invalid one
 
 Results recorded in [`tests/results/`](../../tests/results/) (`scripts/record-results`, `scripts/verify-on-target`):
 

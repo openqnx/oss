@@ -173,6 +173,12 @@ PASS font-util
 2. **Staging audits** (`scripts/check-all`) over what it installs: every undefined symbol resolvable, no library taken from the SDP where this tree builds one, development links present, no duplicate files, no host binaries or build paths, no private copies of libc, every DT_NEEDED a plain soname.
 3. **On the target**: [`test_font_util`](../../tests/src/) -- a program linked against font-util the way an application would be -- run on QNX 8.0, each check printing `ok`/`FAIL`:
 
+   - ucs2any wrote … and …
+   - ISO8859-1: registry and XLFD rewritten
+   - ISO8859-1: A and eacute kept (233), Lstroke dropped
+   - ISO8859-2: Lstroke (U+0141) renumbered to 0xA3
+   - bdftruncate 0x3200: glyphs >= U+3200 unencoded (-1), the rest kept
+   - truncated font is complete (ENDFONT)
 
 Results recorded in [`tests/results/`](../../tests/results/) (`scripts/record-results`, `scripts/verify-on-target`):
 

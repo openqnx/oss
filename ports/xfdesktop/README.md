@@ -205,6 +205,24 @@ PASS xfdesktop
 2. **Staging audits** (`scripts/check-all`) over what it installs: every undefined symbol resolvable, no library taken from the SDP where this tree builds one, development links present, no duplicate files, no host binaries or build paths, no private copies of libc, every DT_NEEDED a plain soname.
 3. **On the target**: [`test_xfdesktop`](../../tests/src/) -- a program linked against xfdesktop the way an application would be -- run on QNX 8.0, each check printing `ok`/`FAIL`:
 
+   - labwc up (headless)
+   - private D-Bus session bus
+   - xfdesktop --version: 4.20.3
+   - xfdesktop --help lists --reload, --arrange and --quit
+   - default background … is an SVG and renders (librsvg)
+   - xfdesktop owns org.xfce.xfdesktop on the session bus
+   - xfdesktop running on the layer-shell background surface
+   - labwc still running
+   - xfconf channel xfce4-desktop
+   - xfdesktop --reload
+   - xfdesktop --next
+   - xfdesktop --arrange
+   - icon positions saved as YAML, with both files of ~/Desktop
+   - background image set through xfconf
+   - backdrop setting written through xfconf
+   - xfdesktop took the change and is still running
+   - xfdesktop --quit ended it
+   - xfdesktop-settings --help
 
 Results recorded in [`tests/results/`](../../tests/results/) (`scripts/record-results`, `scripts/verify-on-target`):
 

@@ -182,6 +182,17 @@ PASS rsync
 2. **Staging audits** (`scripts/check-all`) over what it installs: every undefined symbol resolvable, no library taken from the SDP where this tree builds one, development links present, no duplicate files, no host binaries or build paths, no private copies of libc, every DT_NEEDED a plain soname.
 3. **On the target**: [`test_rsync`](../../tests/src/) -- a program linked against rsync the way an application would be -- run on QNX 8.0, each check printing `ok`/`FAIL`:
 
+   - -a copy: tree identical (diff -r)
+   - symlink preserved
+   - incremental: only a.txt transferred
+   - a.txt updated
+   - dry run itemizes the deletion
+   - dry run changed nothing
+   - --delete removed b.txt, --exclude kept junk.tmp untouched
+   - --exclude='*.tmp' on a fresh copy
+   - --checksum finds same-size same-mtime change
+   - daemon on 127.0.0.1:… lists module qnx
+   - pull over rsync:// (big.txt identical)
 
 Results recorded in [`tests/results/`](../../tests/results/) (`scripts/record-results`, `scripts/verify-on-target`):
 

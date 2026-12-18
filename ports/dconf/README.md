@@ -198,6 +198,29 @@ PASS dconf
 2. **Staging audits** (`scripts/check-all`) over what it installs: every undefined symbol resolvable, no library taken from the SDP where this tree builds one, development links present, no duplicate files, no host binaries or build paths, no private copies of libc, every DT_NEEDED a plain soname.
 3. **On the target**: [`test_dconf`](../../tests/src/) -- a program linked against dconf the way an application would be -- run on QNX 8.0, each check printing `ok`/`FAIL`:
 
+   - dconf help lists watch, compile and dump
+   - dconf-service and its D-Bus activation file are installed
+   - private D-Bus session bus
+   - dconf write (dconf-service started by the bus)
+   - read back int32 42
+   - read back a string
+   - read back a string array
+   - a malformed value is refused
+   - database … is a GVariant database ($(wc -c <
+   - shm flag file in \…/dconf
+   - dconf list: …
+   - dconf dump writes the keyfile form
+   - dconf load: uint32 and boolean keys
+   - dconf watch reported the change
+   - reset removed the key
+   - reset -f removed a directory
+   - dconf compile built a database from keyfiles
+   - profile: default from the compiled database
+   - profile: the user's value overrides, read -d still gives the default
+   - GIO module libdconfsettings.so installed
+   - gsettings get: the schema default
+   - gsettings set is stored in dconf (backend loaded)
+   - gsettings get reads it back from dconf
 
 Results recorded in [`tests/results/`](../../tests/results/) (`scripts/record-results`, `scripts/verify-on-target`):
 

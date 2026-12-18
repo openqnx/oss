@@ -224,6 +224,15 @@ PASS python3-tflite-runtime
 2. **Staging audits** (`scripts/check-all`) over what it installs: every undefined symbol resolvable, no library taken from the SDP where this tree builds one, development links present, no duplicate files, no host binaries or build paths, no private copies of libc, every DT_NEEDED a plain soname.
 3. **On the target**: [`test_python3_tflite_runtime`](../../tests/src/) -- a program linked against python3-tflite-runtime the way an application would be -- run on QNX 8.0, each check printing `ok`/`FAIL`:
 
+   - tflite_runtime.__version__ is a 2.x release
+   - the test model: 432 bytes, identifier TFL3
+   - one input: float32 [1,4]
+   - one output: y, [1,4]
+   - ADD(x, …) with x = … -> …
+   - a second invoke with new input -> …
+   - loaded from a file (model_path, 2 threads): ones -> …
+   - a non-model is refused
+   - a non-model is refused (ValueError)
 
 Results recorded in [`tests/results/`](../../tests/results/) (`scripts/record-results`, `scripts/verify-on-target`):
 

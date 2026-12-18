@@ -196,6 +196,16 @@ PASS tcpdump
 2. **Staging audits** (`scripts/check-all`) over what it installs: every undefined symbol resolvable, no library taken from the SDP where this tree builds one, development links present, no duplicate files, no host binaries or build paths, no private copies of libc, every DT_NEEDED a plain soname.
 3. **On the target**: [`test_tcpdump`](../../tests/src/) -- a program linked against tcpdump the way an application would be -- run on QNX 8.0, each check printing `ok`/`FAIL`:
 
+   - capture file written (… bytes)
+   - three packets decoded: DNS A? qnx.example., ICMP echo, TCP SYN
+   - -vv: IP header fields, UDP and TCP checksums verified
+   - filter 'icmp': one packet
+   - filter on TCP flags and port
+   - -w: filtered capture written and read back
+   - -X hex dump of the TCP packet
+   - -e link-level header, -c 1
+   - -d: BPF program compiled
+   - missing file: error
 
 Results recorded in [`tests/results/`](../../tests/results/) (`scripts/record-results`, `scripts/verify-on-target`):
 

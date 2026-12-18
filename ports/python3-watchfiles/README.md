@@ -208,6 +208,14 @@ PASS python3-watchfiles
 2. **Staging audits** (`scripts/check-all`) over what it installs: every undefined symbol resolvable, no library taken from the SDP where this tree builds one, development links present, no duplicate files, no host binaries or build paths, no private copies of libc, every DT_NEEDED a plain soname.
 3. **On the target**: [`test_python3_watchfiles`](../../tests/src/) -- a program linked against python3-watchfiles the way an application would be -- run on QNX 8.0, each check printing `ok`/`FAIL`:
 
+   - force polling by default: … on …
+   - an explicit force_polling wins
+   - a.txt
+   - …: the default filter hid __pycache__ and .swp files
+   - m.py
+   - /x/.git/index
+   - /x/a.py
+   - the watchfiles command: --version
 
 Results recorded in [`tests/results/`](../../tests/results/) (`scripts/record-results`, `scripts/verify-on-target`):
 

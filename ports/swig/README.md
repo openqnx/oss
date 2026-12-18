@@ -186,6 +186,15 @@ PASS swig
 2. **Staging audits** (`scripts/check-all`) over what it installs: every undefined symbol resolvable, no library taken from the SDP where this tree builds one, development links present, no duplicate files, no host binaries or build paths, no private copies of libc, every DT_NEEDED a plain soname.
 3. **On the target**: [`test_swig`](../../tests/src/) -- a program linked against swig the way an application would be -- run on QNX 8.0, each check printing `ok`/`FAIL`:
 
+   - swig -version: 4.5.1
+   - built with PCRE2 (+pcre)
+   - swig library: …
+   - swig -python: py_wrap.c and qnxswig.py
+   - swig -c (experimental C target): c_wrap.c and c_wrap.h
+   - … identical to the build machine's swig output (cksum …)
+   - PCRE2 …ename: qs_gcd is qnxswig_gcd (C) and gcd (Python)
+   - python3: the target-generated qnxswig.py over _qnxswig.so: gcd 21, crc8, reverse, struct, cvar
+   - syntax error reported at bad.i:2 (exit …)
 
 Results recorded in [`tests/results/`](../../tests/results/) (`scripts/record-results`, `scripts/verify-on-target`):
 

@@ -175,6 +175,22 @@ PASS python3-pyproject-metadata
 2. **Staging audits** (`scripts/check-all`) over what it installs: every undefined symbol resolvable, no library taken from the SDP where this tree builds one, development links present, no duplicate files, no host binaries or build paths, no private copies of libc, every DT_NEEDED a plain soname.
 3. **On the target**: [`test_python3_pybuild`](../../tests/src/) -- a program linked against python3-pyproject-metadata the way an application would be -- run on QNX 8.0, each check printing `ok`/`FAIL`:
 
+   - …: build makes $(basename
+   - flit-core: version and summary from the module
+   - installer: package and RECORD under the destination's site-packages
+   - installer: installed package imports, its metadata reads 1.2.0
+   - gpep517 + hatchling: version 2.5.1 from the git tag (hatch-vcs, setuptools-scm)
+   - hatch-fancy-pypi-readme: README from a text and a file fragment, with substitution
+   - hatchling: package from src/ in the wheel
+   - setuptools-scm: one commit after v2.5.1 is …
+   - meson-python: source installed by meson is in the wheel
+   - scikit-build-core: file installed by CMake and the Python package in the wheel
+   - pyproject-metadata: canonical name and version
+   - pyproject-metadata: Requires-Dist, extras, Requires-Python in core metadata
+   - pyproject-metadata: License-Expression and Keywords
+   - pyproject-metadata: missing version is an error
+   - _editable_impl_qnxed.py
+   - editables: the package imports from its source tree
 
 Results recorded in [`tests/results/`](../../tests/results/) (`scripts/record-results`, `scripts/verify-on-target`):
 

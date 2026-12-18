@@ -205,6 +205,18 @@ PASS python3-capstone
 2. **Staging audits** (`scripts/check-all`) over what it installs: every undefined symbol resolvable, no library taken from the SDP where this tree builds one, development links present, no duplicate files, no host binaries or build paths, no private copies of libc, every DT_NEEDED a plain soname.
 3. **On the target**: [`test_python3_capstone`](../../tests/src/) -- a program linked against python3-capstone the way an application would be -- run on QNX 8.0, each check printing `ok`/`FAIL`:
 
+   - library and binding are capstone 5.0 (…)
+   - the binding loaded the system library by name: …
+   - the library supports x86, AArch64, Arm, RISC-V
+   - x86-64 prologue, RIP-relative load, call to the next instruction
+   - movq
+   - mov
+   - nop
+   - rsp
+   - regs_access: reads rsp, writes rbp
+   - call: CALL group, immediate target 0x2005, 5 bytes
+   - memory operand: base rip, displacement 0x13b8, 8 bytes
+   - an unknown architecture raises CsError(CS_ERR_ARCH)
 
 Results recorded in [`tests/results/`](../../tests/results/) (`scripts/record-results`, `scripts/verify-on-target`):
 

@@ -220,6 +220,24 @@ PASS python3-qnx-apis
 2. **Staging audits** (`scripts/check-all`) over what it installs: every undefined symbol resolvable, no library taken from the SDP where this tree builds one, development links present, no duplicate files, no host binaries or build paths, no private copies of libc, every DT_NEEDED a plain soname.
 3. **On the target**: [`test_python3_qnx_apis`](../../tests/src/) -- a program linked against python3-qnx-apis the way an application would be -- run on QNX 8.0, each check printing `ok`/`FAIL`:
 
+   - qnx_apis exports VideoCapture and the six window functions
+   - the extension _qnx_apis_impl exports its 3 classes and 9 functions
+   - CameraInfoImpl fields hold what is stored (C++ struct through pybind11)
+   - a string for an integer field raises TypeError
+   - a released (or never opened) capture: isOpened() and grab() are False
+   - read() on a closed capture returns (False, empty array)
+   - retrieve() too
+   - default properties: 30 frames/s, 480 x 640
+   - set() of frame rate, width and height before opening
+   - get() returns the new values as floats
+   - a property it does not have: set() False, get() -1
+   - getBackendName() is libcamapi; exceptions off by default
+   - in exception mode … on a closed capture raises cv2.error
+   - waitAny() raises cv2.error (not supported)
+   - release() of a closed capture, twice, is harmless
+   - a camera is present: two frames read as BGR uint8 arrays (…)
+   - the camera process: exit …, …
+   - Screen is running: an image shown in a window, keys polled (…), window destroyed
 
 Results recorded in [`tests/results/`](../../tests/results/) (`scripts/record-results`, `scripts/verify-on-target`):
 

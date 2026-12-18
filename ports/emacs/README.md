@@ -244,6 +244,10 @@ PASS emacs
 2. **Staging audits** (`scripts/check-all`) over what it installs: every undefined symbol resolvable, no library taken from the SDP where this tree builds one, development links present, no duplicate files, no host binaries or build paths, no private copies of libc, every DT_NEEDED a plain soname.
 3. **On the target**: [`test_emacs`](../../tests/src/) -- a program linked against emacs the way an application would be -- run on QNX 8.0, each check printing `ok`/`FAIL`:
 
+   - --version: …
+   - batch edit: replace-match, sort-lines, save-buffer
+   - Emacs Lisp: bignum recursion, mapcar, regexp, native JSON, floats
+   - etags indexed qnx_add and helper
 
 Results recorded in [`tests/results/`](../../tests/results/) (`scripts/record-results`, `scripts/verify-on-target`):
 

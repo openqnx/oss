@@ -175,6 +175,13 @@ PASS python3-pytest-xdist
 2. **Staging audits** (`scripts/check-all`) over what it installs: every undefined symbol resolvable, no library taken from the SDP where this tree builds one, development links present, no duplicate files, no host binaries or build paths, no private copies of libc, every DT_NEEDED a plain soname.
 3. **On the target**: [`test_python3_pytest_plugins`](../../tests/src/) -- a program linked against python3-pytest-xdist the way an application would be -- run on QNX 8.0, each check printing `ok`/`FAIL`:
 
+   - pytest -n 2 exits 0
+   - pytest-xdist created 2 workers
+   - 13 passed (8 parametrized, 2 mocker, 2 time-machine, 1 flaky)
+   - tests ran on both gw0 and gw1
+   - flaky reran the failing test once (2 runs)
+   - flaky report names the rerun test
+   - execnet: a popen gateway computes sum(range(101)) = 5050 in another process
 
 Results recorded in [`tests/results/`](../../tests/results/) (`scripts/record-results`, `scripts/verify-on-target`):
 

@@ -175,6 +175,32 @@ PASS python3-starlette
 2. **Staging audits** (`scripts/check-all`) over what it installs: every undefined symbol resolvable, no library taken from the SDP where this tree builds one, development links present, no duplicate files, no host binaries or build paths, no private copies of libc, every DT_NEEDED a plain soname.
 3. **On the target**: [`test_python3_starlette`](../../tests/src/) -- a program linked against python3-starlette the way an application would be -- run on QNX 8.0, each check printing `ok`/`FAIL`:
 
+   - raw ASGI call: one response.start with status, content type and length
+   - double
+   - lifespan: startup ran when the client was entered
+   - GET /
+   - 404 when the converter or no route matches
+   - 405 for a method the route does not take
+   - ctype
+   - name
+   - SessionMiddleware: a signed cookie counts 1, 2, 3
+   - a session cookie with a wrong signature is ignored
+   - RedirectResponse: 307 with Location
+   - the client follows the redirect
+   - HTTPException(403) with its detail
+   - an exception handler for an exception class
+   - StreamingResponse from an async generator
+   - a BackgroundTask runs after the response
+   - Mount and url_path_for
+   - GZipMiddleware compresses a 5000-byte body (… bytes sent)
+   - a body under minimum_size is not compressed
+   - StaticFiles serves a file from disk with ETag and Last-Modified
+   - If-None-Match with its ETag: 304
+   - a byte range of the file: 206
+   - StaticFiles: 404 for a missing file and for a path outside the directory
+   - ws-closed
+   - URL components
+   - ... and 2 more
 
 Results recorded in [`tests/results/`](../../tests/results/) (`scripts/record-results`, `scripts/verify-on-target`):
 

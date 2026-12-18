@@ -191,6 +191,16 @@ PASS texinfo
 2. **Staging audits** (`scripts/check-all`) over what it installs: every undefined symbol resolvable, no library taken from the SDP where this tree builds one, development links present, no duplicate files, no host binaries or build paths, no private copies of libc, every DT_NEEDED a plain soname.
 3. **On the target**: [`test_texinfo`](../../tests/src/) -- a program linked against texinfo the way an application would be -- run on QNX 8.0, each check printing `ok`/`FAIL`:
 
+   - makeinfo --version: texi2any (GNU texinfo) 7.3
+   - makeinfo t.texi: t.info
+   - produced by makeinfo version 7.3
+   - Info: node headers, menu, @code/@var, *Note, example, list, index menu, tag table
+   - --plaintext: numbered, underlined chapter
+   - --html: chapter headings with ids
+   - reference to a missing node: t2.texi:25 error (exit …)
+   - install-info: dir entry under Testing
+   - info -n Second -o -: the node printed
+   - texindex: sorted, case-folded, with initials
 
 Results recorded in [`tests/results/`](../../tests/results/) (`scripts/record-results`, `scripts/verify-on-target`):
 

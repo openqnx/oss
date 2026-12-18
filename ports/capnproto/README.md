@@ -214,6 +214,21 @@ PASS capnproto
 2. **Staging audits** (`scripts/check-all`) over what it installs: every undefined symbol resolvable, no library taken from the SDP where this tree builds one, development links present, no duplicate files, no host binaries or build paths, no private copies of libc, every DT_NEEDED a plain soname.
 3. **On the target**: [`test_capnproto`](../../tests/src/) -- a program linked against capnproto the way an application would be -- run on QNX 8.0, each check printing `ok`/`FAIL`:
 
+   - capnp --version: 1.5.0
+   - eval origin: (x = 3, y = -4)
+   - eval greeting: \
+   - eval square.points: 4 points
+   - eval -o json: {\
+   - encode: exact 24-byte message
+   - decode: (x = 1, y = 2)
+   - convert binary:json
+   - convert json:text
+   - packed encode/decode round trip of a struct with text and a list
+   - default value: closed = true
+   - capnp id: …
+   - compile -oc++: s.capnp.h / s.capnp.c++ with Point and Shape
+   - compile -ocapnp echoes the schema
+   - invalid schema rejected: …
 
 Results recorded in [`tests/results/`](../../tests/results/) (`scripts/record-results`, `scripts/verify-on-target`):
 

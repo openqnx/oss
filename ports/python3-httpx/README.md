@@ -175,6 +175,32 @@ PASS python3-httpx
 2. **Staging audits** (`scripts/check-all`) over what it installs: every undefined symbol resolvable, no library taken from the SDP where this tree builds one, development links present, no duplicate files, no host binaries or build paths, no private copies of libc, every DT_NEEDED a plain soname.
 3. **On the target**: [`test_python3_httpx`](../../tests/src/) -- a program linked against python3-httpx the way an application would be -- run on QNX 8.0, each check printing `ok`/`FAIL`:
 
+   - GET with parameters and headers, JSON answer
+   - HTTP/1.1, case-insensitive response headers
+   - a redirect is not followed by default
+   - follow_redirects=True follows it
+   - POST of a JSON body
+   - POST of a form
+   - POST of raw bytes
+   - a text body is decoded with its charset
+   - raise_for_status on a 404
+   - Client: base_url and default headers
+   - Client: a cookie is kept and sent back
+   - Client: a 76800-byte body streamed
+   - a read timeout raises ReadTimeout
+   - a refused connection raises ConnectError
+   - method
+   - MockTransport: POST body reaches the handler
+   - MockTransport: 404 from the handler
+   - AsyncClient: five concurrent GETs
+   - AsyncClient: POST of a JSON body
+   - AsyncClient: a streamed body
+   - AsyncClient: a read timeout raises ReadTimeout
+   - AsyncClient with MockTransport
+   - URL: scheme, host, port, path, query, fragment
+   - URL: join and copy_with
+   - Request: compact JSON body, Content-Length and Host headers
+   - ... and 1 more
 
 Results recorded in [`tests/results/`](../../tests/results/) (`scripts/record-results`, `scripts/verify-on-target`):
 

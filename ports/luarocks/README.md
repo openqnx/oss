@@ -194,6 +194,11 @@ PASS luarocks
 2. **Staging audits** (`scripts/check-all`) over what it installs: every undefined symbol resolvable, no library taken from the SDP where this tree builds one, development links present, no duplicate files, no host binaries or build paths, no private copies of libc, every DT_NEEDED a plain soname.
 3. **On the target**: [`test_luarocks`](../../tests/src/) -- a program linked against luarocks the way an application would be -- run on QNX 8.0, each check printing `ok`/`FAIL`:
 
+   - luarocks list (system tree, rc 0)
+   - luarocks install from a local rockspec + .tar.gz: modules in share/lua/5.3
+   - luarocks show qnxhello
+   - luarocks remove: files and manifest entry gone
+   - --lua-version=5.2 install: share/lua/5.2
 
 Results recorded in [`tests/results/`](../../tests/results/) (`scripts/record-results`, `scripts/verify-on-target`):
 

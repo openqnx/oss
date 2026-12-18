@@ -177,6 +177,18 @@ PASS oss-desktop-applications
 2. **Staging audits** (`scripts/check-all`) over what it installs: every undefined symbol resolvable, no library taken from the SDP where this tree builds one, development links present, no duplicate files, no host binaries or build paths, no private copies of libc, every DT_NEEDED a plain soname.
 3. **On the target**: [`test_oss_desktop`](../../tests/src/) -- a program linked against oss-desktop-applications the way an application would be -- run on QNX 8.0, each check printing `ok`/`FAIL`:
 
+   - oss-desktop lists its 9 groups
+   - apk: oss-desktop is installed
+   - …: … loads (ldd)
+   - …: … is executable
+   - …: … is there
+   - …: python3 imports …
+   - apk: oss-desktop-… and its … members are installed
+   - all members listed (…)
+   - sh -n …
+   - oss-desktop-start is executable
+   - oss-desktop-start --help names --install-hook and --check
+   - rc.local.sample calls oss-desktop-start
 
 Results recorded in [`tests/results/`](../../tests/results/) (`scripts/record-results`, `scripts/verify-on-target`):
 

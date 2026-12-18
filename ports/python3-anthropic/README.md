@@ -175,6 +175,19 @@ PASS python3-anthropic
 2. **Staging audits** (`scripts/check-all`) over what it installs: every undefined symbol resolvable, no library taken from the SDP where this tree builds one, development links present, no duplicate files, no host binaries or build paths, no private copies of libc, every DT_NEEDED a plain soname.
 3. **On the target**: [`test_python3_anthropic`](../../tests/src/) -- a program linked against python3-anthropic the way an application would be -- run on QNX 8.0, each check printing `ok`/`FAIL`:
 
+   - messages.create: the typed Message
+   - max_tokens
+   - headers: the key as a bearer token, anthropic-version 2026-10-21, user agent
+   - the request id from the response headers
+   - unit
+   - content_block_start
+   - count_tokens
+   - fake-b
+   - 529 overloaded, then retried once
+   - 400: BadRequestError with the request id, not retried
+   - a 0.5 s timeout raises APITimeoutError
+   - AsyncAnthropic: five concurrent requests
+   - async stream: get_final_text
 
 Results recorded in [`tests/results/`](../../tests/results/) (`scripts/record-results`, `scripts/verify-on-target`):
 

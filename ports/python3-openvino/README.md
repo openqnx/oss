@@ -204,6 +204,21 @@ PASS python3-openvino
 2. **Staging audits** (`scripts/check-all`) over what it installs: every undefined symbol resolvable, no library taken from the SDP where this tree builds one, development links present, no duplicate files, no host binaries or build paths, no private copies of libc, every DT_NEEDED a plain soname.
 3. **On the target**: [`test_python3_openvino`](../../tests/src/) -- a program linked against python3-openvino the way an application would be -- run on QNX 8.0, each check printing `ok`/`FAIL`:
 
+   - version 2026.1
+   - CPU is an available device (…)
+   - OPTIMIZATION_CAPABILITIES
+   - compiled with f32 inference precision
+   - MatMul + Add + Relu gives [[0,5.5],[5,11.5]]
+   - infer request with a named input
+   - 3x3 convolution sums the windows: 45 54 81 90
+   - softmax(1,2,3) = …
+   - i32 Add is exact
+   - dynamic batch dimension (1 and 4 rows)
+   - AsyncInferQueue: eight requests on two streams, each with its own answer
+   - save_model writes .xml and a .bin of the 8 weights
+   - CPU
+   - ONNX MatMul 17x33x9 matches numpy
+   - a broken IR file raises an exception
 
 Results recorded in [`tests/results/`](../../tests/results/) (`scripts/record-results`, `scripts/verify-on-target`):
 

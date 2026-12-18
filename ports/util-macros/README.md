@@ -170,6 +170,13 @@ PASS util-macros
 3. **On the target**: [`test_util_macros`](../../tests/src/) -- a program linked against util-macros the way an application would be -- run on QNX 8.0, each check printing `ok`/`FAIL`:
 
    - replace with a real check
+   - aclocal copied the XORG_* macros from share/aclocal/xorg-macros.m4
+   - autoconf: every XORG_* macro expanded
+   - configure: PACKAGE_VERSION_MAJOR=3 MINOR=14 PATCHLEVEL=15
+   - XORG_ENABLE_DOCS: --disable-docs honoured
+   - XORG_WITH_PERL found …
+   - XORG_MACROS_VERSION(1.99): stops with 'version 1.99 or higher is required but 1.20.2 found'
+   - pkgconf: xorg-macros 1.20.2
 
 Results recorded in [`tests/results/`](../../tests/results/) (`scripts/record-results`, `scripts/verify-on-target`):
 

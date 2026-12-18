@@ -166,6 +166,15 @@ PASS ros2-jazzy-nav2
 2. **Staging audits** (`scripts/check-all`) over what it installs: every undefined symbol resolvable, no library taken from the SDP where this tree builds one, development links present, no duplicate files, no host binaries or build paths, no private copies of libc, every DT_NEEDED a plain soname.
 3. **On the target**: [`test_ros2_jazzy_nav2`](../../tests/src/) -- a program linked against ros2-jazzy-nav2 the way an application would be -- run on QNX 8.0, each check printing `ok`/`FAIL`:
 
+   - ament index has …
+   - the navigator's default behaviour tree (BT.CPP 4 format) is installed
+   - lifecycle_manager brought map_server and planner_server up
+   - compute_path_to_pose action server is there
+   - a path was planned (… poses)
+   - it starts at (1, 1) and ends at (4, 1) (got (…, …) .. (…, …))
+   - it goes over the wall (highest y … m > 4)
+   - no pose inside the wall
+   - length … m >= the shortest way round, … m
 
 Results recorded in [`tests/results/`](../../tests/results/) (`scripts/record-results`, `scripts/verify-on-target`):
 

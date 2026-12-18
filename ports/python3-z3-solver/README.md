@@ -197,6 +197,27 @@ PASS python3-z3-solver
 2. **Staging audits** (`scripts/check-all`) over what it installs: every undefined symbol resolvable, no library taken from the SDP where this tree builds one, development links present, no duplicate files, no host binaries or build paths, no private copies of libc, every DT_NEEDED a plain soname.
 3. **On the target**: [`test_python3_z3_solver`](../../tests/src/) -- a program linked against python3-z3-solver the way an application would be -- run on QNX 8.0, each check printing `ok`/`FAIL`:
 
+   - library version 5.5 (…)
+   - the binding loaded the system library by soname: …
+   - package metadata names z3-solver 5.5.0.0
+   - x + y = 10, x - y = 2 is sat
+   - model x = 6, y = 4
+   - x > 0 and x < 0 is unsat
+   - push/pop: unsat inside the scope, sat after pop
+   - 3r = 1 gives exactly 1/3
+   - 1/4 + 1/4 simplifies to 1/2
+   - 8-bit 0xff + 1 wraps to 0
+   - 8-bit 3v = 1 -> v = 171
+   - logical vs arithmetic shift right of 0x80
+   - maximum of 2x + y is 7
+   - at x = 3, y = 1
+   - ForAll a, b > 0: a + b > 1 is valid (negation unsat)
+   - uninterpreted function: f(a) != f(b) with a = b is unsat
+   - arrays: Store then Select reads 42
+   - Float32: fx + 1.0 = 3.5 has the one solution fx = 2.5
+   - 0.0 / 0.0 is NaN
+   - SMT-LIB 2 parse: 10 < q < 12 -> q = 11
+   - a malformed SMT-LIB 2 string raises Z3Exception
 
 Results recorded in [`tests/results/`](../../tests/results/) (`scripts/record-results`, `scripts/verify-on-target`):
 

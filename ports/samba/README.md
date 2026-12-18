@@ -321,6 +321,20 @@ PASS samba
 2. **Staging audits** (`scripts/check-all`) over what it installs: every undefined symbol resolvable, no library taken from the SDP where this tree builds one, development links present, no duplicate files, no host binaries or build paths, no private copies of libc, every DT_NEEDED a plain soname.
 3. **On the target**: [`test_samba`](../../tests/src/) -- a program linked against samba the way an application would be -- run on QNX 8.0, each check printing `ok`/`FAIL`:
 
+   - testparm accepts smb.conf
+   - smbpasswd -a: tdbsam user root
+   - smbd answers on 127.0.0.1:4455
+   - smbclient ls: hello.txt
+   - smbclient -L lists [pub] with its comment
+   - get: the same bytes
+   - put 512 KiB: lands in the share intact
+   - mkdir, listed
+   - del removes the file
+   - wrong password: NT_STATUS_LOGON_FAILURE
+   - SMB3 with encryption required (--client-protection=encrypt): get
+   - smbget smb://127.0.0.1:4455/pub/hello.txt
+   - smbstatus -b
+   - nmblookup -U … QNXTEST: nmbd answers with …
 
 Results recorded in [`tests/results/`](../../tests/results/) (`scripts/record-results`, `scripts/verify-on-target`):
 

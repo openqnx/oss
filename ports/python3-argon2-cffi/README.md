@@ -175,6 +175,13 @@ PASS python3-argon2-cffi
 2. **Staging audits** (`scripts/check-all`) over what it installs: every undefined symbol resolvable, no library taken from the SDP where this tree builds one, development links present, no duplicate files, no host binaries or build paths, no private copies of libc, every DT_NEEDED a plain soname.
 3. **On the target**: [`test_python3_argon2_cffi`](../../tests/src/) -- a program linked against python3-argon2-cffi the way an application would be -- run on QNX 8.0, each check printing `ok`/`FAIL`:
 
+   - default hash is argon2id m=64MiB t=3 p=4: …
+   - correct horse
+   - same parameters: no rehash
+   - RFC 9106 low-memory profile; another time cost needs rehash
+   - extract_parameters
+   - hash_secret_raw argon2i known answer
+   - verify_secret of the reference encoded hash
 
 Results recorded in [`tests/results/`](../../tests/results/) (`scripts/record-results`, `scripts/verify-on-target`):
 

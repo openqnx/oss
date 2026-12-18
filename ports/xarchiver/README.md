@@ -242,6 +242,14 @@ PASS xarchiver
 2. **Staging audits** (`scripts/check-all`) over what it installs: every undefined symbol resolvable, no library taken from the SDP where this tree builds one, development links present, no duplicate files, no host binaries or build paths, no private copies of libc, every DT_NEEDED a plain soname.
 3. **On the target**: [`test_xarchiver`](../../tests/src/) -- a program linked against xarchiver the way an application would be -- run on QNX 8.0, each check printing `ok`/`FAIL`:
 
+   - labwc up (headless)
+   - xarchiver --version: 0.5.4.27
+   - xarchiver --help lists --extract-to, --ensure-directory and --compress
+   - xarchiver --info: tar archives are handled
+   - --extract-to: … unpacked, contents match, exit 0
+   - --ensure-directory: extracted into …
+   - desktop entry lists the archive MIME types
+   - Thunar archive plugin script installed
 
 Results recorded in [`tests/results/`](../../tests/results/) (`scripts/record-results`, `scripts/verify-on-target`):
 

@@ -171,6 +171,18 @@ PASS xfce4-genmon-plugin
 2. **Staging audits** (`scripts/check-all`) over what it installs: every undefined symbol resolvable, no library taken from the SDP where this tree builds one, development links present, no duplicate files, no host binaries or build paths, no private copies of libc, every DT_NEEDED a plain soname.
 3. **On the target**: [`test_xfce4_genmon_plugin`](../../tests/src/) -- a program linked against xfce4-genmon-plugin the way an application would be -- run on QNX 8.0, each check printing `ok`/`FAIL`:
 
+   - libgenmon.so and genmon.desktop installed
+   - genmon.desktop names the module
+   - libgenmon.so loads (ldd)
+   - example scripts installed
+   - labwc up (headless)
+   - private D-Bus session bus
+   - panel configuration written to xfconf
+   - the panel loaded the plugin and it ran the command
+   - the command is run periodically (update period 1 s)
+   - xfce4-panel running
+   - a command changed in xfconf is taken over by the running plugin
+   - xfce4-panel --quit
 
 Results recorded in [`tests/results/`](../../tests/results/) (`scripts/record-results`, `scripts/verify-on-target`):
 

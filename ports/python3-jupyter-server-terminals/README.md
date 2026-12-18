@@ -176,6 +176,13 @@ PASS python3-jupyter-server-terminals
 2. **Staging audits** (`scripts/check-all`) over what it installs: every undefined symbol resolvable, no library taken from the SDP where this tree builds one, development links present, no duplicate files, no host binaries or build paths, no private copies of libc, every DT_NEEDED a plain soname.
 3. **On the target**: [`test_python3_jupyter_server_terminals`](../../tests/src/) -- a program linked against python3-jupyter-server-terminals the way an application would be -- run on QNX 8.0, each check printing `ok`/`FAIL`:
 
+   - enabled by its jupyter_server_config.d file
+   - POST /api/terminals: …
+   - /api/terminals
+   - a command runs in the terminal
+   - the size set over the websocket (30 90)
+   - /api/terminals/
+   - server shut down
 
 Results recorded in [`tests/results/`](../../tests/results/) (`scripts/record-results`, `scripts/verify-on-target`):
 

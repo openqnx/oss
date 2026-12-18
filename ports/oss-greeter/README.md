@@ -182,6 +182,14 @@ PASS oss-greeter
 2. **Staging audits** (`scripts/check-all`) over what it installs: every undefined symbol resolvable, no library taken from the SDP where this tree builds one, development links present, no duplicate files, no host binaries or build paths, no private copies of libc, every DT_NEEDED a plain soname.
 3. **On the target**: [`test_oss_greeter`](../../tests/src/) -- a program linked against oss-greeter the way an application would be -- run on QNX 8.0, each check printing `ok`/`FAIL`:
 
+   - oss-greeter and oss-greeter-session installed
+   - oss-greeter loads (ldd), with OpenPAM and gtk-layer-shell
+   - PAM policy: pam_qnx.so by absolute path for auth, account, session, password
+   - greeter's labwc: one inert key and mouse binding, no Execute/ShowMenu/default bindings
+   - oss-desktop-start knows DESKTOP_GREETER
+   - the greeter runs on its labwc (headless) after …+4 s
+   - on the layer shell (overlay, full screen)
+   - no answer written while nobody logs in
 
 Results recorded in [`tests/results/`](../../tests/results/) (`scripts/record-results`, `scripts/verify-on-target`):
 

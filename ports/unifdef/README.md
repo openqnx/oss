@@ -182,6 +182,12 @@ PASS unifdef
 2. **Staging audits** (`scripts/check-all`) over what it installs: every undefined symbol resolvable, no library taken from the SDP where this tree builds one, development links present, no duplicate files, no host binaries or build paths, no private copies of libc, every DT_NEEDED a plain soname.
 3. **On the target**: [`test_unifdef`](../../tests/src/) -- a program linked against unifdef the way an application would be -- run on QNX 8.0, each check printing `ok`/`FAIL`:
 
+   - -DQNX -UDEBUG: #ifdef taken, #if/#elif reduced to the #elif VERBOSE branch, exit 1
+   - -UQNX -DDEBUG -DLEVEL=3: #else branch, defined(DEBUG) && LEVEL > 2 true
+   - -s: the five symbols in order
+   - a symbol the file does not use: output unchanged, exit 0
+   - unterminated #if: Premature EOF, exit 2
+   - -f defs.h: A defined, B undefined, both conditionals resolved
 
 Results recorded in [`tests/results/`](../../tests/results/) (`scripts/record-results`, `scripts/verify-on-target`):
 

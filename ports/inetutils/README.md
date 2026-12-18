@@ -217,6 +217,12 @@ PASS inetutils
 2. **Staging audits** (`scripts/check-all`) over what it installs: every undefined symbol resolvable, no library taken from the SDP where this tree builds one, development links present, no duplicate files, no host binaries or build paths, no private copies of libc, every DT_NEEDED a plain soname.
 3. **On the target**: [`test_inetutils`](../../tests/src/) -- a program linked against inetutils the way an application would be -- run on QNX 8.0, each check printing `ok`/`FAIL`:
 
+   - telnet, ftp, ping, traceroute, hostname, whois, logger, telnetd, ftpd: GNU inetutils 2.8
+   - hostname = uname -n (…)
+   - telnet connected to telnetd on 127.0.0.1:…
+   - a command typed into telnet ran in telnetd's pty shell (echo TEL\
+   - ping -c 2 127.0.0.1: 2 transmitted, 2 received
+   - traceroute 127.0.0.1: hop 1 is 127.0.0.1
 
 Results recorded in [`tests/results/`](../../tests/results/) (`scripts/record-results`, `scripts/verify-on-target`):
 

@@ -186,6 +186,14 @@ PASS iperf3
 2. **Staging audits** (`scripts/check-all`) over what it installs: every undefined symbol resolvable, no library taken from the SDP where this tree builds one, development links present, no duplicate files, no host binaries or build paths, no private copies of libc, every DT_NEEDED a plain soname.
 3. **On the target**: [`test_iperf3`](../../tests/src/) -- a program linked against iperf3 the way an application would be -- run on QNX 8.0, each check printing `ok`/`FAIL`:
 
+   - …/bin/iperf3 --version: …
+   - TCP client run completed (after … retries)
+   - TCP: sum_sent is exactly 2097152 bytes
+   - TCP: sum_received is exactly 2097152 bytes
+   - TCP: JSON reports protocol TCP
+   - reverse mode (-R): server sent 1048576 bytes to the client
+   - UDP: -n 256K sent … datagrams, every one 1024 bytes
+   - UDP: the receiver accounted for all … datagrams
 
 Results recorded in [`tests/results/`](../../tests/results/) (`scripts/record-results`, `scripts/verify-on-target`):
 

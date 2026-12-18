@@ -186,6 +186,19 @@ PASS oss-network-plugin
 2. **Staging audits** (`scripts/check-all`) over what it installs: every undefined symbol resolvable, no library taken from the SDP where this tree builds one, development links present, no duplicate files, no host binaries or build paths, no private copies of libc, every DT_NEEDED a plain soname.
 3. **On the target**: [`test_oss_network_plugin`](../../tests/src/) -- a program linked against oss-network-plugin the way an application would be -- run on QNX 8.0, each check printing `ok`/`FAIL`:
 
+   - liboss-network.so, oss-network.desktop and oss-network-info installed
+   - oss-network.desktop names the module
+   - liboss-network.so loads (ldd)
+   - default route … via …, as route shows it
+   - status connected, on …
+   - IPv4 …/… on …, as ifconfig shows it
+   - MAC …, as ifconfig shows it
+   - … up, running, link up
+   - no default route, and it says so
+   - routing messages seen for an address added to and removed from lo0 (…)
+   - xfce4-panel with the plugin running after 6 s
+   - the panel loaded the plugin (liboss-network.so mapped)
+   - xfce4-panel --quit
 
 Results recorded in [`tests/results/`](../../tests/results/) (`scripts/record-results`, `scripts/verify-on-target`):
 

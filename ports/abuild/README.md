@@ -224,6 +224,17 @@ PASS abuild
 2. **Staging audits** (`scripts/check-all`) over what it installs: every undefined symbol resolvable, no library taken from the SDP where this tree builds one, development links present, no duplicate files, no host binaries or build paths, no private copies of libc, every DT_NEEDED a plain soname.
 3. **On the target**: [`test_abuild`](../../tests/src/) -- a program linked against abuild the way an application would be -- run on QNX 8.0, each check printing `ok`/`FAIL`:
 
+   - abuild-tar --hash: output grew by the PAX records
+   - PAX record APK-TOOLS.checksum.SHA1 present
+   - file data carried through
+   - abuild-tar --cut: end-of-archive removed (… -> … bytes)
+   - abuild-gzsplit: control.tar.gz and data.tar.gz split exactly
+   - abuild-rm -rf: tree with read-only directories removed, symlink target kept
+   - abuild-rm -rf: missing path is not an error
+   - abuild-rm without -rf: refused (rc=…), nothing removed
+   - abuild -V: …
+   - abuild -A: …
+   - newapkbuild -a: APKBUILD with name, version, description, license, url, autotools package()
 
 Results recorded in [`tests/results/`](../../tests/results/) (`scripts/record-results`, `scripts/verify-on-target`):
 

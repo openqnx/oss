@@ -175,6 +175,15 @@ PASS python3-narwhals
 2. **Staging audits** (`scripts/check-all`) over what it installs: every undefined symbol resolvable, no library taken from the SDP where this tree builds one, development links present, no duplicate files, no host binaries or build paths, no private copies of libc, every DT_NEEDED a plain soname.
 3. **On the target**: [`test_python3_narwhals`](../../tests/src/) -- a program linked against python3-narwhals the way an application would be -- run on QNX 8.0, each check printing `ok`/`FAIL`:
 
+   - a dict is not a dataframe and passes through
+   - from_native of a dict raises TypeError
+   - expressions are built without a backend: …
+   - dtypes compare and classify
+   - with_columns, fill_null, filter, sort -> pandas: …
+   - Series: null_count, sum, to_list
+   - to_numpy
+   - stable.v2 narwhalify: pandas in, pandas out
+   - from_native of a Series
 
 Results recorded in [`tests/results/`](../../tests/results/) (`scripts/record-results`, `scripts/verify-on-target`):
 

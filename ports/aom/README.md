@@ -95,19 +95,7 @@ cmake -S src/aom -B build/$QNX_ARCH/aom -G Ninja \
       -DCONFIG_PIC=1 \
       -DENABLE_NASM=ON \
       -DCONFIG_RUNTIME_CPU_DETECT=0 \
-      -DAOM_TARGET_CPU=$( \
-      [ \
-      $QNX_ARCH \
-      = \
-      aarch64le \
-      ] \
-      && \
-      echo \
-      arm64 \
-      || \
-      echo \
-      x86_64 \
-      )
+      -DAOM_TARGET_CPU=$( [ "$QNX_ARCH" = aarch64le ] && echo arm64 || echo x86_64 )
 cmake --build build/$QNX_ARCH/aom -j$(nproc)
 DESTDIR=$STAGE cmake --install build/$QNX_ARCH/aom
 ```

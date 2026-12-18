@@ -193,6 +193,32 @@ PASS python3-cryptography
 2. **Staging audits** (`scripts/check-all`) over what it installs: every undefined symbol resolvable, no library taken from the SDP where this tree builds one, development links present, no duplicate files, no host binaries or build paths, no private copies of libc, every DT_NEEDED a plain soname.
 3. **On the target**: [`test_python3_cryptography`](../../tests/src/) -- a program linked against python3-cryptography the way an application would be -- run on QNX 8.0, each check printing `ok`/`FAIL`:
 
+   - SHA-256('abc') (FIPS 180-2)
+   - SHA-512('')
+   - SHA3-256('abc') (FIPS 202)
+   - BLAKE2b-512('abc') (RFC 7693)
+   - HMAC-SHA256, RFC 4231 test case 2
+   - HMAC verify() refuses a wrong tag
+   - AES-128 block (FIPS-197 appendix C.1)
+   - AES-256 block (FIPS-197 appendix C.3)
+   - AES-128-GCM, test case 2 of the GCM specification (ciphertext and tag)
+   - …: round trip; a changed byte or other associated data is refused
+   - AES-CBC: first block of zeros under a zero key is 66e94bd4...
+   - PBKDF2-HMAC-SHA256, 1 iteration
+   - PBKDF2-HMAC-SHA256, 4096 iterations
+   - HKDF-SHA256, RFC 5869 test case 1
+   - scrypt N=1024 r=8 p=16, RFC 7914
+   - Ed25519, RFC 8032 test 1: public key and signature
+   - Ed25519 verify() refuses another message
+   - X25519 shared secret, RFC 7748 section 6.1
+   - ECDH on P-256: both sides get the same secret
+   - ECDSA P-256: a signature verifies, and not for other data
+   - RSA-2048 key generation
+   - RSA PSS signature (256 bytes) and OAEP encryption
+   - an encrypted PKCS#8 PEM loads back to the same key
+   - a wrong password is refused
+   - Fernet round trip, within a ttl
+   - ... and 8 more
 
 Results recorded in [`tests/results/`](../../tests/results/) (`scripts/record-results`, `scripts/verify-on-target`):
 

@@ -183,6 +183,10 @@ PASS bc
 2. **Staging audits** (`scripts/check-all`) over what it installs: every undefined symbol resolvable, no library taken from the SDP where this tree builds one, development links present, no duplicate files, no host binaries or build paths, no private copies of libc, every DT_NEEDED a plain soname.
 3. **On the target**: [`test_bc`](../../tests/src/) -- a program linked against bc the way an application would be -- run on QNX 8.0, each check printing `ok`/`FAIL`:
 
+   - bc: … = …
+   - dc: 2 64 ^ = …
+   - dc: stack sum 1..5 = 15
+   - dc: precision 10, 1/3 = …
 
 Results recorded in [`tests/results/`](../../tests/results/) (`scripts/record-results`, `scripts/verify-on-target`):
 

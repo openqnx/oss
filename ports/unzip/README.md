@@ -207,6 +207,11 @@ PASS unzip
 2. **Staging audits** (`scripts/check-all`) over what it installs: every undefined symbol resolvable, no library taken from the SDP where this tree builds one, development links present, no duplicate files, no host binaries or build paths, no private copies of libc, every DT_NEEDED a plain soname.
 3. **On the target**: [`test_unzip`](../../tests/src/) -- a program linked against unzip the way an application would be -- run on QNX 8.0, each check printing `ok`/`FAIL`:
 
+   - -t: all members pass their CRC
+   - -d: extracts into a directory, with the sub-directory
+   - -x excludes a member
+   - -j junks the paths
+   - a damaged member is detected
 
 Results recorded in [`tests/results/`](../../tests/results/) (`scripts/record-results`, `scripts/verify-on-target`):
 

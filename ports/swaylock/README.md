@@ -224,6 +224,23 @@ PASS swaylock
 2. **Staging audits** (`scripts/check-all`) over what it installs: every undefined symbol resolvable, no library taken from the SDP where this tree builds one, development links present, no duplicate files, no host binaries or build paths, no private copies of libc, every DT_NEEDED a plain soname.
 3. **On the target**: [`test_swaylock`](../../tests/src/) -- a program linked against swaylock the way an application would be -- run on QNX 8.0, each check printing `ok`/`FAIL`:
 
+   - swaylock --help lists --daemonize, --image and --ready-fd
+   - PAM policy …/etc/pam.d/swaylock: $(grep -m1 '^auth'
+   - the policy's module … is on the target, root's, not group/world-writable
+   - the policy covers auth, account, session and password
+   - without a compositor: exit …
+   - labwc up (headless)
+   - session locked (compositor sent ext_session_lock_v1.locked)
+   - swaylock keeps running while locked
+   - labwc running with the lock surfaces
+   - a second swaylock is turned away while locked (exit …)
+   - SIGUSR1 unlocked; swaylock ended with status 0
+   - an invalid colour still locks the session
+   - the invalid colour is reported: …
+   - still locked with the invalid colour
+   - unlocked after the invalid-colour lock
+   - locked again, with an image background
+   - unlocked again
 
 Results recorded in [`tests/results/`](../../tests/results/) (`scripts/record-results`, `scripts/verify-on-target`):
 

@@ -179,6 +179,27 @@ PASS python3-fonttools
 2. **Staging audits** (`scripts/check-all`) over what it installs: every undefined symbol resolvable, no library taken from the SDP where this tree builds one, development links present, no duplicate files, no host binaries or build paths, no private copies of libc, every DT_NEEDED a plain soname.
 3. **On the target**: [`test_python3_matplotlib`](../../tests/src/) -- a program linked against python3-fonttools the way an application would be -- run on QNX 8.0, each check printing `ok`/`FAIL`:
 
+   - 4x3 in at 50 dpi -> 200x150 PNG
+   - left half red, right half blue
+   - line plot with title to PNG
+   - bundled DejaVu Sans found
+   - text extent grows with the string
+   - rendered text has dark pixels
+   - mathtext rendered
+   - … output
+   - Delaunay of a square + centre: 4 triangles, 8 edges (Qhull)
+   - linear interpolation on the triangulation
+   - contourpy: one closed line at z = 0.25
+   - contourpy: the line is the circle r = 0.5
+   - contourpy: filled contour 0..0.25
+   - ax.contour levels
+   - kiwisolver: a+b=10, a-b=4 -> 7, 3
+   - kiwisolver: weak x == 2 loses to required x >= 5
+   - constrained layout separates the axes
+   - #abcdef
+   - fontTools: DejaVu Sans, 2048 units/em
+   - fontTools: cmap and advance of 'A'
+   - matplotlib.dates epoch
 
 Results recorded in [`tests/results/`](../../tests/results/) (`scripts/record-results`, `scripts/verify-on-target`):
 

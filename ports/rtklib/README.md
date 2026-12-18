@@ -180,6 +180,10 @@ PASS rtklib
 3. **On the target**: [`test_rtklib`](../../tests/src/) -- a program linked against rtklib the way an application would be -- run on QNX 8.0, each check printing `ok`/`FAIL`:
 
    - replace with a real check
+   - … starts and prints its usage
+   - pos2kml writes sol.kml
+   - the KML holds both positions (longitude,latitude)
+   - str2str copies a file stream unchanged
 
 Results recorded in [`tests/results/`](../../tests/results/) (`scripts/record-results`, `scripts/verify-on-target`):
 

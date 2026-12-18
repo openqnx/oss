@@ -183,6 +183,13 @@ PASS less
 2. **Staging audits** (`scripts/check-all`) over what it installs: every undefined symbol resolvable, no library taken from the SDP where this tree builds one, development links present, no duplicate files, no host binaries or build paths, no private copies of libc, every DT_NEEDED a plain soname.
 3. **On the target**: [`test_less`](../../tests/src/) -- a program linked against less the way an application would be -- run on QNX 8.0, each check printing `ok`/`FAIL`:
 
+   - filter mode: output identical to input
+   - lesskey: compiled file with magic 00 4d 2b 47
+   - lessecho quoting
+   - pager: first screen with line numbers
+   - /needle: match at the top of the screen
+   - G: end of file
+   - q quits
 
 Results recorded in [`tests/results/`](../../tests/results/) (`scripts/record-results`, `scripts/verify-on-target`):
 

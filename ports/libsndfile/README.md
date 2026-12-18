@@ -98,28 +98,6 @@ cmake -S src/libsndfile -B build/$QNX_ARCH/libsndfile -G Ninja \
       -DENABLE_EXTERNAL_LIBS=ON \
       -DENABLE_MPEG=OFF \
       -DCMAKE_POSITION_INDEPENDENT_CODE=ON \
-      # \
-      the \
-      build \
-      machine's \
-      Python \
-      makes \
-      the \
-      symbol \
-      files; \
-      SDP \
-      8.0.6 \
-      # \
-      has \
-      a \
-      python3 \
-      for \
-      the \
-      target, \
-      which \
-      cmake \
-      found \
-      instead \
       -DPYTHON_EXECUTABLE=/usr/bin/python3
 cmake --build build/$QNX_ARCH/libsndfile -j$(nproc)
 DESTDIR=$STAGE cmake --install build/$QNX_ARCH/libsndfile

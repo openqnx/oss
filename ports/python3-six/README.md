@@ -174,6 +174,16 @@ PASS python3-six
 2. **Staging audits** (`scripts/check-all`) over what it installs: every undefined symbol resolvable, no library taken from the SDP where this tree builds one, development links present, no duplicate files, no host binaries or build paths, no private copies of libc, every DT_NEEDED a plain soname.
 3. **On the target**: [`test_python3_six`](../../tests/src/) -- a program linked against python3-six the way an application would be -- run on QNX 8.0, each check printing `ok`/`FAIL`:
 
+   - PY3, string_types, integer_types
+   - text_type, binary_type
+   - ensure_binary/text/str (UTF-8)
+   - b, u, int2byte, byte2int
+   - six.moves.urllib.parse
+   - six.moves range, reduce
+   - six.moves.cPickle
+   - add_metaclass, with_metaclass
+   - python_2_unicode_compatible
+   - raise_from keeps the cause
 
 Results recorded in [`tests/results/`](../../tests/results/) (`scripts/record-results`, `scripts/verify-on-target`):
 

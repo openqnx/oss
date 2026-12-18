@@ -179,6 +179,23 @@ PASS python3-tqdm
 2. **Staging audits** (`scripts/check-all`) over what it installs: every undefined symbol resolvable, no library taken from the SDP where this tree builds one, development links present, no duplicate files, no host binaries or build paths, no private copies of libc, every DT_NEEDED a plain soname.
 3. **On the target**: [`test_python3_tqdm`](../../tests/src/) -- a program linked against python3-tqdm the way an application would be -- run on QNX 8.0, each check printing `ok`/`FAIL`:
 
+   - the wrapped loop saw all 50 items
+   - first frame: 0%, 0/50
+   - last frame: 100%, 50/50, a rate
+   - one frame per item (…), none wider than ncols
+   - an ASCII bar is drawn
+   - trange(10)
+   - update(): n is 50, then 200 of 200
+   - frames for 25% and 100%, description and unit shown
+   - an iterator without a length: counted, no percentage
+   - disable=True prints nothing
+   - tqdm.write()
+   - format_interval: 1:01:01, 00:59
+   - format_sizeof: 1.23M, 999, 2.00k
+   - format_meter(5 of 10 in 2 s): …
+   - python3 -m tqdm passes standard input through
+   - and reports 3/3 lines on standard error
+   - the tqdm command prints its version
 
 Results recorded in [`tests/results/`](../../tests/results/) (`scripts/record-results`, `scripts/verify-on-target`):
 

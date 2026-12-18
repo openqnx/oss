@@ -176,6 +176,20 @@ PASS python3-ipykernel
 2. **Staging audits** (`scripts/check-all`) over what it installs: every undefined symbol resolvable, no library taken from the SDP where this tree builds one, development links present, no duplicate files, no host binaries or build paths, no private copies of libc, every DT_NEEDED a plain soname.
 3. **On the target**: [`test_python3_ipykernel`](../../tests/src/) -- a program linked against python3-ipykernel the way an application would be -- run on QNX 8.0, each check printing `ok`/`FAIL`:
 
+   - ipykernel_launcher
+   - ipykernel install --prefix writes a spec running this interpreter
+   - share
+   - kernel_info: ipython implementation
+   - update_display_data
+   - the update names display d1
+   - magic, top-level await and !shell in one cell: …
+   - history_request returns earlier cells (SQLite history)
+   - the QNX Python has sqlite3
+   - comm open/msg/close from the kernel: …
+   - debug_request debugInfo answered (debugpy is there)
+   - create_subshell_request gives a subshell id
+   - a subshell cell runs while the parent's cell waits for it: …
+   - kernel shut down
 
 Results recorded in [`tests/results/`](../../tests/results/) (`scripts/record-results`, `scripts/verify-on-target`):
 

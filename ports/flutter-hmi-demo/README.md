@@ -194,6 +194,14 @@ PASS flutter-hmi-demo
 2. **Staging audits** (`scripts/check-all`) over what it installs: every undefined symbol resolvable, no library taken from the SDP where this tree builds one, development links present, no duplicate files, no host binaries or build paths, no private copies of libc, every DT_NEEDED a plain soname.
 3. **On the target**: [`test_flutter_hmi_demo`](../../tests/src/) -- a program linked against flutter-hmi-demo the way an application would be -- run on QNX 8.0, each check printing `ok`/`FAIL`:
 
+   - flutter-hmi-demo and the app bundle installed
+   - libapp.so is AOT code for … (e_machine 0x…)
+   - assets: Material icons font listed and present
+   - menu entry: Vehicle HMI Demo, Exec=flutter-hmi-demo
+   - labwc up (headless)
+   - flutter-hmi-demo runs the app without LD_LIBRARY_PATH: …
+   - still running 8 s later (animated screens on the headless output)
+   - SIGTERM: clean exit (rc 0)
 
 Results recorded in [`tests/results/`](../../tests/results/) (`scripts/record-results`, `scripts/verify-on-target`):
 

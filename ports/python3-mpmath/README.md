@@ -175,6 +175,24 @@ PASS python3-mpmath
 2. **Staging audits** (`scripts/check-all`) over what it installs: every undefined symbol resolvable, no library taken from the SDP where this tree builds one, development links present, no duplicate files, no host binaries or build paths, no private copies of libc, every DT_NEEDED a plain soname.
 3. **On the target**: [`test_python3_mpmath`](../../tests/src/) -- a program linked against python3-mpmath the way an application would be -- run on QNX 8.0, each check printing `ok`/`FAIL`:
 
+   - pi to 30 digits
+   - e to 30 digits
+   - pi: the first 48 digits at 50 digits of precision
+   - precision follows mp.dps (15 against 60 digits)
+   - decimal strings are exact to the working precision
+   - quad: the Gaussian integral = sqrt(pi) to 40 digits
+   - quad: integral of 4/(1 + t^2) over [0, 1] = pi
+   - zeta(2) = pi^2/6, zeta(4) = pi^4/90
+   - findroot: cos x = 0 at pi/2
+   - numerical derivative of sin at 0
+   - gamma(1/2)^2 = pi, erf(inf) = 1
+   - the first zero of the Bessel function J0
+   - complex: exp(i pi) = -1
+   - 25! and C(40, 20) exactly
+   - sqrt(2) and ln 2 to 20 digits
+   - lu_solve and det of a 2x2 system
+   - polyroots: x^3 - 6x^2 + 11x - 6 has the roots 1, 2, 3
+   - mpmathify of a fraction and a complex number
 
 Results recorded in [`tests/results/`](../../tests/results/) (`scripts/record-results`, `scripts/verify-on-target`):
 

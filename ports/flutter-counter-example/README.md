@@ -194,6 +194,14 @@ PASS flutter-counter-example
 2. **Staging audits** (`scripts/check-all`) over what it installs: every undefined symbol resolvable, no library taken from the SDP where this tree builds one, development links present, no duplicate files, no host binaries or build paths, no private copies of libc, every DT_NEEDED a plain soname.
 3. **On the target**: [`test_flutter_counter_example`](../../tests/src/) -- a program linked against flutter-counter-example the way an application would be -- run on QNX 8.0, each check printing `ok`/`FAIL`:
 
+   - flutter-counter and the app bundle installed
+   - libapp.so is AOT code for … (e_machine 0x…)
+   - assets: Material icons font listed and present
+   - menu entry: Flutter Counter, Exec=flutter-counter
+   - labwc up (headless)
+   - flutter-counter runs the app without LD_LIBRARY_PATH: …
+   - still running 3 s later
+   - SIGTERM: clean exit (rc 0)
 
 Results recorded in [`tests/results/`](../../tests/results/) (`scripts/record-results`, `scripts/verify-on-target`):
 

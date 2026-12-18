@@ -175,6 +175,17 @@ PASS python3-blinker
 2. **Staging audits** (`scripts/check-all`) over what it installs: every undefined symbol resolvable, no library taken from the SDP where this tree builds one, development links present, no duplicate files, no host binaries or build paths, no private copies of libc, every DT_NEEDED a plain soname.
 3. **On the target**: [`test_python3_blinker`](../../tests/src/) -- a program linked against python3-blinker the way an application would be -- run on QNX 8.0, each check printing `ok`/`FAIL`:
 
+   - signal(name) is one object per name
+   - text
+   - receivers / has_receivers_for
+   - after disconnect the receiver is not called
+   - receivers_for(sender)
+   - connected_to connects for the block only, muted() silences the signal
+   - via:src
+   - a garbage collected receiver is dropped (weak reference)
+   - weak=False keeps a receiver that nothing else refers to
+   - a Namespace has signals of its own
+   - send() refuses an async receiver without a wrapper
 
 Results recorded in [`tests/results/`](../../tests/results/) (`scripts/record-results`, `scripts/verify-on-target`):
 

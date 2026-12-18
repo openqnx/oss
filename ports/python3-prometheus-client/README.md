@@ -175,6 +175,10 @@ PASS python3-prometheus-client
 2. **Staging audits** (`scripts/check-all`) over what it installs: every undefined symbol resolvable, no library taken from the SDP where this tree builds one, development links present, no duplicate files, no host binaries or build paths, no private copies of libc, every DT_NEEDED a plain soname.
 3. **On the target**: [`test_python3_prometheus_client`](../../tests/src/) -- a program linked against python3-prometheus-client the way an application would be -- run on QNX 8.0, each check printing `ok`/`FAIL`:
 
+   - exposition line: …
+   - parsed back: counter total 4
+   - scraped over HTTP
+   - the default registry has python_info
 
 Results recorded in [`tests/results/`](../../tests/results/) (`scripts/record-results`, `scripts/verify-on-target`):
 

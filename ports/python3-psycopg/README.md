@@ -202,6 +202,31 @@ PASS python3-psycopg
 3. **On the target**: [`test_python3_psycopg`](../../tests/src/) -- a program linked against python3-psycopg the way an application would be -- run on QNX 8.0, each check printing `ok`/`FAIL`:
 
    - server started
+   - the … implementation
+   - psycopg_c …, the same version as psycopg
+   - libpq 19 or later
+   - connect: server 19, UTF-8
+   - hi!
+   - round trip: Decimal, float, bool, UTF-8 text, bytea, date, interval, UUID, int[] and text[] with NULL
+   - jsonb
+   - timestamptz: the same instant
+   - timestamptz in the session time zone Asia/Seoul (+09:00)
+   - an aware datetime parameter
+   - executemany: rowcount 3
+   - fetchall and description
+   - an exception in transaction() rolls it back
+   - transaction() commits
+   - a UNIQUE violation raises UniqueViolation
+   - a UNIQUE violation raises UniqueViolation, SQLSTATE 23505
+   - sql.SQL / sql.Identifier composition
+   - autocommit: visible to another connection
+   - COPY FROM STDIN: 1000 rows with write_row
+   - row 0 한
+   - COPY TO STDOUT: raw blocks
+   - a server-side (named) cursor iterated in batches of 100
+   - prepare=True: a prepared statement on the server
+   - pipeline mode: five queries
+   - ... and 3 more
 
 Results recorded in [`tests/results/`](../../tests/results/) (`scripts/record-results`, `scripts/verify-on-target`):
 

@@ -175,6 +175,15 @@ PASS python3-caio
 2. **Staging audits** (`scripts/check-all`) over what it installs: every undefined symbol resolvable, no library taken from the SDP where this tree builds one, development links present, no duplicate files, no host binaries or build paths, no private copies of libc, every DT_NEEDED a plain soname.
 3. **On the target**: [`test_python3_caio`](../../tests/src/) -- a program linked against python3-caio the way an application would be -- run on QNX 8.0, each check printing `ok`/`FAIL`:
 
+   - only the pure-Python implementation: python_aio
+   - variants: python_aio
+   - CAIO_IMPL=linux is refused with a warning
+   - 64 concurrent 4 KiB writes at their offsets, fsync, fdsync
+   - the file has the 64 blocks in order
+   - read 10 bytes inside block 7
+   - 64 concurrent reads in reverse order
+   - a read past the end is short, beyond it empty
+   - write returns the byte count
 
 Results recorded in [`tests/results/`](../../tests/results/) (`scripts/record-results`, `scripts/verify-on-target`):
 

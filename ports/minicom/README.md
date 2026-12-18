@@ -190,6 +190,14 @@ PASS minicom
 2. **Staging audits** (`scripts/check-all`) over what it installs: every undefined symbol resolvable, no library taken from the SDP where this tree builds one, development links present, no duplicate files, no host binaries or build paths, no private copies of libc, every DT_NEEDED a plain soname.
 3. **On the target**: [`test_minicom`](../../tests/src/) -- a program linked against minicom the way an application would be -- run on QNX 8.0, each check printing `ok`/`FAIL`:
 
+   - --version: …
+   - runscript: expect matched OK, took the good branch
+   - runscript: send wrote ATZ to the line
+   - runscript: timeout branch when the modem never says OK
+   - ascii-xfr -s: LF sent as CR LF
+   - minicom started on … (welcome banner)
+   - text from the line shown in the minicom window
+   - keys typed in minicom reached the line
 
 Results recorded in [`tests/results/`](../../tests/results/) (`scripts/record-results`, `scripts/verify-on-target`):
 

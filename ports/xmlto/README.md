@@ -193,6 +193,19 @@ PASS xmlto
 2. **Staging audits** (`scripts/check-all`) over what it installs: every undefined symbol resolvable, no library taken from the SDP where this tree builds one, development links present, no duplicate files, no host binaries or build paths, no private copies of libc, every DT_NEEDED a plain soname.
 3. **On the target**: [`test_xmlto`](../../tests/src/) -- a program linked against xmlto the way an application would be -- run on QNX 8.0, each check printing `ok`/`FAIL`:
 
+   - DocBook XSL stylesheets at …
+   - xmlto --version: 0.0.29
+   - xmlto man: man/qnxdemo.8 written
+   - .TH \
+   - NAME: qnxdemo \\- show xmlto working on QNX
+   - OPTIONS section with -v
+   - unprofiled: both conditional paragraphs
+   - profiling (profile.condition=arm): only the aarch64 paragraph
+   - xmlto xhtml-nochunks: $(basename
+   - XHTML: <title>qnxdemo</title>, option text
+   - unknown format refused
+   - xmlif condition=pdf: elif branch
+   - xmlif condition=foo: else branch
 
 Results recorded in [`tests/results/`](../../tests/results/) (`scripts/record-results`, `scripts/verify-on-target`):
 

@@ -169,6 +169,23 @@ PASS osmium-tool
 2. **Staging audits** (`scripts/check-all`) over what it installs: every undefined symbol resolvable, no library taken from the SDP where this tree builds one, development links present, no duplicate files, no host binaries or build paths, no private copies of libc, every DT_NEEDED a plain soname.
 3. **On the target**: [`test_osmium_tool`](../../tests/src/) -- a program linked against osmium-tool the way an application would be -- run on QNX 8.0, each check printing `ok`/`FAIL`:
 
+   - --version: …
+   - help lists the commands
+   - fileinfo: 4 nodes
+   - fileinfo: 1 way
+   - fileinfo: 1 relation
+   - fileinfo: bounding box
+   - fileinfo -j: JSON output
+   - fileinfo: input not ordered
+   - XML -> PBF (zlib)
+   - XML -> PBF (lz4)
+   - XML -> XML.bz2
+   - PBF (zlib) has the same objects
+   - PBF (lz4) has the same objects
+   - XML.bz2 has the same objects
+   - sort: objects ordered
+   - tags-filter: only the cafe
+   - tags-filter: the way and its 2 nodes
 
 Results recorded in [`tests/results/`](../../tests/results/) (`scripts/record-results`, `scripts/verify-on-target`):
 

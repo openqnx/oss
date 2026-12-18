@@ -181,6 +181,17 @@ PASS python3-protobuf
 2. **Staging audits** (`scripts/check-all`) over what it installs: every undefined symbol resolvable, no library taken from the SDP where this tree builds one, development links present, no duplicate files, no host binaries or build paths, no private copies of libc, every DT_NEEDED a plain soname.
 3. **On the target**: [`test_python3_protobuf`](../../tests/src/) -- a program linked against python3-protobuf the way an application would be -- run on QNX 8.0, each check printing `ok`/`FAIL`:
 
+   - runtime version 5.29.3 (protobuf 29.3)
+   - the upb C extension is in use
+   - serialised bytes are exactly the wire format
+   - parses back to an equal message
+   - int32 -1 is a ten-byte varint
+   - name
+   - values
+   - text format
+   - Timestamp to RFC 3339
+   - protoc-generated qnx_pb2 imports and gives the same bytes
+   - protoc --python_out generated qnx_pb2.py
 
 Results recorded in [`tests/results/`](../../tests/results/) (`scripts/record-results`, `scripts/verify-on-target`):
 

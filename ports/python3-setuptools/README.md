@@ -174,6 +174,18 @@ PASS python3-setuptools
 2. **Staging audits** (`scripts/check-all`) over what it installs: every undefined symbol resolvable, no library taken from the SDP where this tree builds one, development links present, no duplicate files, no host binaries or build paths, no private copies of libc, every DT_NEEDED a plain soname.
 3. **On the target**: [`test_python3_setuptools`](../../tests/src/) -- a program linked against python3-setuptools the way an application would be -- run on QNX 8.0, each check printing `ok`/`FAIL`:
 
+   - setuptools 80.8.0 (importlib.metadata agrees)
+   - qnxdemo.sub
+   - 1.2.3
+   - shutil.rmtree removes a directory tree (used by bdist_wheel)
+   - setup.py build: packages and package data in build/lib
+   - sdist qnxdemo-1.2.3.tar.gz with setup.py, PKG-INFO
+   - bdist_wheel: qnxdemo-1.2.3-py3-none-any.whl
+   - wheel holds package data and RECORD
+   - METADATA: name, Requires-Dist, Requires-Python
+   - WHEEL tag py3-none-any
+   - pkg_resources.Requirement.parse
+   - parse_version ordering
 
 Results recorded in [`tests/results/`](../../tests/results/) (`scripts/record-results`, `scripts/verify-on-target`):
 

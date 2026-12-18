@@ -246,6 +246,32 @@ PASS toybox
 2. **Staging audits** (`scripts/check-all`) over what it installs: every undefined symbol resolvable, no library taken from the SDP where this tree builds one, development links present, no duplicate files, no host binaries or build paths, no private copies of libc, every DT_NEEDED a plain soname.
 3. **On the target**: [`test_toybox`](../../tests/src/) -- a program linked against toybox the way an application would be -- run on QNX 8.0, each check printing `ok`/`FAIL`:
 
+   - toybox --version: 0.8.15
+   - … applets in the multicall binary
+   - printf: 03.14|ff|qnx|Z
+   - seq -s: 1 3 7
+   - sort -n | uniq -c
+   - sed: s///g and a back-reference
+   - cut -d: -f2 | wc -c = 9
+   - grep -c
+   - od -tx1
+   - xxd -p
+   - base64 foobar
+   - base64 -d
+   - md5sum abc (RFC 1321)
+   - sha256sum abc (FIPS 180-2)
+   - factor 360 1000003
+   - date -u -d @86400
+   - test 12 -gt 9, ! test -z x
+   - find -name (directory walk)
+   - find -type l (entry types without dirent d_type)
+   - ln -s / readlink
+   - realpath through .. and subdirectories
+   - ls -1
+   - cp -r (symlink kept)
+   - stat -c '… %F'
+   - stat -f: filesystem type …
+   - ... and 3 more
 
 Results recorded in [`tests/results/`](../../tests/results/) (`scripts/record-results`, `scripts/verify-on-target`):
 

@@ -198,6 +198,14 @@ PASS python3-netifaces
 2. **Staging audits** (`scripts/check-all`) over what it installs: every undefined symbol resolvable, no library taken from the SDP where this tree builds one, development links present, no duplicate files, no host binaries or build paths, no private copies of libc, every DT_NEEDED a plain soname.
 3. **On the target**: [`test_python3_netifaces`](../../tests/src/) -- a program linked against python3-netifaces the way an application would be -- run on QNX 8.0, each check printing `ok`/`FAIL`:
 
+   - interfaces() lists lo0
+   - AF_INET/AF_INET6 match the socket module
+   - lo0 has 127.0.0.1
+   - lo0 127.0.0.1 has netmask 255.0.0.0
+   - lo0 has ::1
+   - ifaddresses() answers for every interface
+   - unknown interface raises ValueError
+   - gateways() returns …, family: [...]}
 
 Results recorded in [`tests/results/`](../../tests/results/) (`scripts/record-results`, `scripts/verify-on-target`):
 

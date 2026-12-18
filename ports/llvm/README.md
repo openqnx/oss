@@ -234,6 +234,24 @@ PASS llvm
 2. **Staging audits** (`scripts/check-all`) over what it installs: every undefined symbol resolvable, no library taken from the SDP where this tree builds one, development links present, no duplicate files, no host binaries or build paths, no private copies of libc, every DT_NEEDED a plain soname.
 3. **On the target**: [`test_llvm`](../../tests/src/) -- a program linked against llvm the way an application would be -- run on QNX 8.0, each check printing `ok`/`FAIL`:
 
+   - llvm-config --version is 22.1.x
+   - targets built include AArch64 and X86
+   - llvm-as: bitcode written (BC magic)
+   - llvm-dis: round trip keeps @add
+   - lli -force-interpreter: main() returns 42
+   - lli (JIT): main() returns 42
+   - opt instcombine folds 6*7 to ret i32 42
+   - llc …: ELF object
+   - llvm-nm …: T add / answer / main
+   - llvm-objdump -d …: …, <add> disassembled
+   - llvm-readelf -h: Machine AArch64
+   - llc wasm32: \\0asm object
+   - llc: x86_64 assembly text
+   - llvm-mc assembles the llc output
+   - clang -c: sum_squares (T) and qnx_banner (R)
+   - llvm-strings finds the banner
+   - clang -emit-llvm
+   - llvm-ar: archive with 2 members
 
 Results recorded in [`tests/results/`](../../tests/results/) (`scripts/record-results`, `scripts/verify-on-target`):
 

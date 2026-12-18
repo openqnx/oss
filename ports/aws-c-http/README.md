@@ -1,4 +1,4 @@
-# aws-c-http 0.10.14
+# aws-c-http 1.3.2
 
 > C implementation of HTTP/1.1 and HTTP/2 for the AWS SDK
 
@@ -6,7 +6,7 @@
 
 | | |
 |---|---|
-| Upstream | https://github.com/awslabs/aws-c-http.git (tag `v0.10.14`) |
+| Upstream | https://github.com/awslabs/aws-c-http.git (tag `v1.3.2`) |
 | Build system | CMake |
 | QNX patches | 0 |
 | Build dependencies | [`aws-c-io`](../aws-c-io/) [`aws-c-compression`](../aws-c-compression/) |
@@ -81,7 +81,7 @@ source ./env.sh aarch64le              # or x86_64; once per shell
 ### 2. Get the upstream source
 
 ```bash
-git clone --depth 1 -b v0.10.14 --recurse-submodules --shallow-submodules \
+git clone --depth 1 -b v1.3.2 --recurse-submodules --shallow-submodules \
     https://github.com/awslabs/aws-c-http.git src/aws-c-http
 ```
 
@@ -105,17 +105,18 @@ DESTDIR=$STAGE cmake --install build/$QNX_ARCH/aws-c-http
 
 Why the configuration looks like this (from [`recipe.sh`](recipe.sh)):
 
-- The release aws-crt-cpp v0.38.5 pins as its submodule, so the whole AWS C runtime is one consistent set.
+- The release aws-crt-cpp v0.44.9 pins as its submodule, so the whole AWS C runtime is one consistent set.
 
 Or all of steps 2–4 at once: `./scripts/qnxbuild -a $QNX_ARCH aws-c-http`.
 
 ### 5. What it installs
 
-16 files under `/usr/local`: 2 shared-library entries, 11 headers.
+17 files under `/usr/local`: 3 shared-library entries, 11 headers.
 
 ```
 /usr/local/lib/libaws-c-http.so
-/usr/local/lib/libaws-c-http.so.1.0.0
+/usr/local/lib/libaws-c-http.so.1.3
+/usr/local/lib/libaws-c-http.so.1.3.2
 ```
 
 The complete list is `stage/<arch>/.manifest/aws-c-http` after a build.
@@ -201,23 +202,25 @@ Results recorded in [`tests/results/`](../../tests/results/) (`scripts/record-re
 | aarch64le | QEMU aarch64le, vanilla mkqnximage image | apk:local-dists | aws-c-http 0.10.14-r0 | ✅ PASS | 2026-11-01 | [log](../../tests/logs/aarch64le/aws-c-http-0.10.14-r0.log) |
 | aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | aws-c-http 0.10.14-r0 | ✅ PASS | 2026-11-24 | [log](../../tests/logs/8.0.6/aarch64le/aws-c-http-0.10.14-r0.log) |
 | aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | aws-c-http 0.10.14-r1 | ✅ PASS | 2026-11-27 | [log](../../tests/logs/8.0.6/aarch64le/aws-c-http-0.10.14-r1.log) |
+| aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | aws-c-http 1.3.2-r0 | ✅ PASS | 2026-12-18 | [log](../../tests/logs/8.0.6/aarch64le/aws-c-http-1.3.2-r0.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image | apk:local-dists | aws-c-http 0.10.14-r0 | ✅ PASS | 2026-10-31 | [log](../../tests/logs/x86_64/aws-c-http-0.10.14-r0.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image | apk:local-dists | aws-c-http 0.10.14-r0 | ✅ PASS | 2026-11-01 | [log](../../tests/logs/x86_64/aws-c-http-0.10.14-r0.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | aws-c-http 0.10.14-r0 | ✅ PASS | 2026-11-24 | [log](../../tests/logs/8.0.6/x86_64/aws-c-http-0.10.14-r0.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | aws-c-http 0.10.14-r1 | ✅ PASS | 2026-11-27 | [log](../../tests/logs/8.0.6/x86_64/aws-c-http-0.10.14-r1.log) |
+| x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | aws-c-http 1.3.2-r0 | ✅ PASS | 2026-12-18 | [log](../../tests/logs/8.0.6/x86_64/aws-c-http-1.3.2-r0.log) |
 
 The targets are stock QNX SDP 8.0 QEMU images; [docs/qemu-test-vms.md](../../docs/qemu-test-vms.md) shows how to build the same ones and run the same commands yourself.
 
 ## Versions
 
-This recipe builds **0.10.14**. Every version stays available: packages in `dists/8.0/<arch>/` (`apk add aws-c-http=<version>`), sources in `ported/aws-c-http/<version>/`, results per version in `tests/results/`. Newer upstream releases: `scripts/check-updates aws-c-http`; port one with `scripts/port-update aws-c-http`.
+This recipe builds **1.3.2**. Kept from earlier: `0.10.14` ([recipe and patches](versions/0.10.14/)). Every version stays available: packages in `dists/8.0/<arch>/` (`apk add aws-c-http=<version>`), sources in `ported/aws-c-http/<version>/`, results per version in `tests/results/`. Newer upstream releases: `scripts/check-updates aws-c-http`; port one with `scripts/port-update aws-c-http`.
 
 <details><summary>recipe.sh</summary>
 
 ```bash
-# The release aws-crt-cpp v0.38.5 pins as its submodule, so the
+# The release aws-crt-cpp v0.44.9 pins as its submodule, so the
 # whole AWS C runtime is one consistent set.
-VERSION=0.10.14; GIT=https://github.com/awslabs/aws-c-http.git; REF=v0.10.14
+VERSION=1.3.2; GIT=https://github.com/awslabs/aws-c-http.git; REF=v1.3.2
 DEPS="aws-c-io aws-c-compression"
 CMAKE_ARGS_EXTRA=( -DBUILD_SHARED_LIBS=ON -DCMAKE_PREFIX_PATH="$STAGE$PREFIX" -DAWS_WARNINGS_ARE_ERRORS=OFF  )
 ```

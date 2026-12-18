@@ -1,4 +1,4 @@
-# aws-c-s3 0.12.2
+# aws-c-s3 1.5.3
 
 > Asynchronous high-throughput AWS S3 client library in C
 
@@ -6,7 +6,7 @@
 
 | | |
 |---|---|
-| Upstream | https://github.com/awslabs/aws-c-s3.git (tag `v0.12.2`) |
+| Upstream | https://github.com/awslabs/aws-c-s3.git (tag `v1.5.3`) |
 | Build system | CMake |
 | QNX patches | 0 |
 | Build dependencies | [`aws-c-auth`](../aws-c-auth/) [`aws-checksums`](../aws-checksums/) |
@@ -81,7 +81,7 @@ source ./env.sh aarch64le              # or x86_64; once per shell
 ### 2. Get the upstream source
 
 ```bash
-git clone --depth 1 -b v0.12.2 --recurse-submodules --shallow-submodules \
+git clone --depth 1 -b v1.5.3 --recurse-submodules --shallow-submodules \
     https://github.com/awslabs/aws-c-s3.git src/aws-c-s3
 ```
 
@@ -105,7 +105,7 @@ DESTDIR=$STAGE cmake --install build/$QNX_ARCH/aws-c-s3
 
 Why the configuration looks like this (from [`recipe.sh`](recipe.sh)):
 
-- The release aws-crt-cpp v0.38.5 pins as its submodule, so the whole AWS C runtime is one consistent set.
+- The release aws-crt-cpp v0.44.9 pins as its submodule, so the whole AWS C runtime is one consistent set.
 
 Or all of steps 2–4 at once: `./scripts/qnxbuild -a $QNX_ARCH aws-c-s3`.
 
@@ -115,8 +115,8 @@ Or all of steps 2–4 at once: `./scripts/qnxbuild -a $QNX_ARCH aws-c-s3`.
 
 ```
 /usr/local/lib/libaws-c-s3.so
-/usr/local/lib/libaws-c-s3.so.0unstable
-/usr/local/lib/libaws-c-s3.so.1.0.0
+/usr/local/lib/libaws-c-s3.so.1.5
+/usr/local/lib/libaws-c-s3.so.1.5.3
 ```
 
 The complete list is `stage/<arch>/.manifest/aws-c-s3` after a build.
@@ -197,23 +197,25 @@ Results recorded in [`tests/results/`](../../tests/results/) (`scripts/record-re
 | aarch64le | QEMU aarch64le, vanilla mkqnximage image | apk:local-dists | aws-c-s3 0.12.2-r0 | ✅ PASS | 2026-11-01 | [log](../../tests/logs/aarch64le/aws-c-s3-0.12.2-r0.log) |
 | aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | aws-c-s3 0.12.2-r0 | ✅ PASS | 2026-11-24 | [log](../../tests/logs/8.0.6/aarch64le/aws-c-s3-0.12.2-r0.log) |
 | aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | aws-c-s3 0.12.2-r1 | ✅ PASS | 2026-11-27 | [log](../../tests/logs/8.0.6/aarch64le/aws-c-s3-0.12.2-r1.log) |
+| aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | aws-c-s3 1.5.3-r0 | ✅ PASS | 2026-12-18 | [log](../../tests/logs/8.0.6/aarch64le/aws-c-s3-1.5.3-r0.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image | apk:local-dists | aws-c-s3 0.12.2-r0 | ✅ PASS | 2026-10-31 | [log](../../tests/logs/x86_64/aws-c-s3-0.12.2-r0.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image | apk:local-dists | aws-c-s3 0.12.2-r0 | ✅ PASS | 2026-11-01 | [log](../../tests/logs/x86_64/aws-c-s3-0.12.2-r0.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | aws-c-s3 0.12.2-r0 | ✅ PASS | 2026-11-24 | [log](../../tests/logs/8.0.6/x86_64/aws-c-s3-0.12.2-r0.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | aws-c-s3 0.12.2-r1 | ✅ PASS | 2026-11-27 | [log](../../tests/logs/8.0.6/x86_64/aws-c-s3-0.12.2-r1.log) |
+| x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | aws-c-s3 1.5.3-r0 | ✅ PASS | 2026-12-18 | [log](../../tests/logs/8.0.6/x86_64/aws-c-s3-1.5.3-r0.log) |
 
 The targets are stock QNX SDP 8.0 QEMU images; [docs/qemu-test-vms.md](../../docs/qemu-test-vms.md) shows how to build the same ones and run the same commands yourself.
 
 ## Versions
 
-This recipe builds **0.12.2**. Every version stays available: packages in `dists/8.0/<arch>/` (`apk add aws-c-s3=<version>`), sources in `ported/aws-c-s3/<version>/`, results per version in `tests/results/`. Newer upstream releases: `scripts/check-updates aws-c-s3`; port one with `scripts/port-update aws-c-s3`.
+This recipe builds **1.5.3**. Kept from earlier: `0.12.2` ([recipe and patches](versions/0.12.2/)). Every version stays available: packages in `dists/8.0/<arch>/` (`apk add aws-c-s3=<version>`), sources in `ported/aws-c-s3/<version>/`, results per version in `tests/results/`. Newer upstream releases: `scripts/check-updates aws-c-s3`; port one with `scripts/port-update aws-c-s3`.
 
 <details><summary>recipe.sh</summary>
 
 ```bash
-# The release aws-crt-cpp v0.38.5 pins as its submodule, so the
+# The release aws-crt-cpp v0.44.9 pins as its submodule, so the
 # whole AWS C runtime is one consistent set.
-VERSION=0.12.2; GIT=https://github.com/awslabs/aws-c-s3.git; REF=v0.12.2
+VERSION=1.5.3; GIT=https://github.com/awslabs/aws-c-s3.git; REF=v1.5.3
 DEPS="aws-c-auth aws-checksums"
 CMAKE_ARGS_EXTRA=( -DBUILD_SHARED_LIBS=ON -DCMAKE_PREFIX_PATH="$STAGE$PREFIX" -DAWS_WARNINGS_ARE_ERRORS=OFF  )
 ```

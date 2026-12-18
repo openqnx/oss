@@ -1,4 +1,4 @@
-# spirv-headers 1.4.321.0
+# spirv-headers 1.4.363.0
 
 > Machine-readable headers and grammar files for the SPIR-V registry
 
@@ -6,7 +6,7 @@
 
 | | |
 |---|---|
-| Upstream | https://github.com/KhronosGroup/SPIRV-Headers.git (tag `vulkan-sdk-1.4.321.0`) |
+| Upstream | https://github.com/KhronosGroup/SPIRV-Headers.git (tag `vulkan-sdk-1.4.363.0`) |
 | Build system | CMake |
 | QNX patches | 0 |
 | Build dependencies | none |
@@ -69,7 +69,7 @@ No other component has to be built first.
 ### 2. Get the upstream source
 
 ```bash
-git clone --depth 1 -b vulkan-sdk-1.4.321.0 --recurse-submodules --shallow-submodules \
+git clone --depth 1 -b vulkan-sdk-1.4.363.0 --recurse-submodules --shallow-submodules \
     https://github.com/KhronosGroup/SPIRV-Headers.git src/spirv-headers
 ```
 
@@ -98,7 +98,7 @@ Or all of steps 2–4 at once: `./scripts/qnxbuild -a $QNX_ARCH spirv-headers`.
 
 ### 5. What it installs
 
-78 files under `/usr/local`, 75 headers.
+87 files under `/usr/local`, 84 headers.
 
 The complete list is `stage/<arch>/.manifest/spirv-headers` after a build.
 
@@ -174,15 +174,17 @@ Results recorded in [`tests/results/`](../../tests/results/) (`scripts/record-re
 | aarch64le | QEMU aarch64le, vanilla mkqnximage image | apk:local-dists | spirv-headers 1.4.321.0-r0 | ✅ PASS | 2026-11-05 | [log](../../tests/logs/aarch64le/spirv-headers-1.4.321.0-r0.log) |
 | aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | spirv-headers 1.4.321.0-r0 | ✅ PASS | 2026-11-21 | [log](../../tests/logs/8.0.6/aarch64le/spirv-headers-1.4.321.0-r0.log) |
 | aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | spirv-headers 1.4.321.0-r1 | ✅ PASS | 2026-11-28 | [log](../../tests/logs/8.0.6/aarch64le/spirv-headers-1.4.321.0-r1.log) |
+| aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | spirv-headers 1.4.363.0-r0 | ✅ PASS | 2026-12-18 | [log](../../tests/logs/8.0.6/aarch64le/spirv-headers-1.4.363.0-r0.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image | apk:local-dists | spirv-headers 1.4.321.0-r0 | ✅ PASS | 2026-11-04 | [log](../../tests/logs/x86_64/spirv-headers-1.4.321.0-r0.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | spirv-headers 1.4.321.0-r0 | ✅ PASS | 2026-11-21 | [log](../../tests/logs/8.0.6/x86_64/spirv-headers-1.4.321.0-r0.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | spirv-headers 1.4.321.0-r1 | ✅ PASS | 2026-11-27 | [log](../../tests/logs/8.0.6/x86_64/spirv-headers-1.4.321.0-r1.log) |
+| x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | spirv-headers 1.4.363.0-r0 | ✅ PASS | 2026-12-18 | [log](../../tests/logs/8.0.6/x86_64/spirv-headers-1.4.363.0-r0.log) |
 
 The targets are stock QNX SDP 8.0 QEMU images; [docs/qemu-test-vms.md](../../docs/qemu-test-vms.md) shows how to build the same ones and run the same commands yourself.
 
 ## Versions
 
-This recipe builds **1.4.321.0**. Every version stays available: packages in `dists/8.0/<arch>/` (`apk add spirv-headers=<version>`), sources in `ported/spirv-headers/<version>/`, results per version in `tests/results/`. Newer upstream releases: `scripts/check-updates spirv-headers`; port one with `scripts/port-update spirv-headers`.
+This recipe builds **1.4.363.0**. Kept from earlier: `1.4.321.0` ([recipe and patches](versions/1.4.321.0/)). Every version stays available: packages in `dists/8.0/<arch>/` (`apk add spirv-headers=<version>`), sources in `ported/spirv-headers/<version>/`, results per version in `tests/results/`. Newer upstream releases: `scripts/check-updates spirv-headers`; port one with `scripts/port-update spirv-headers`.
 
 <details><summary>recipe.sh</summary>
 
@@ -191,7 +193,7 @@ This recipe builds **1.4.321.0**. Every version stays available: packages in `di
 # spirv.hpp, the JSON grammars) that SPIRV-Tools, glslang and shaderc are built
 # from. Header and data only. The tag is the Vulkan SDK release the rest of the
 # shader toolchain (spirv-tools, glslang) is pinned to.
-VERSION=1.4.321.0; GIT=https://github.com/KhronosGroup/SPIRV-Headers.git; REF=vulkan-sdk-1.4.321.0
+VERSION=1.4.363.0; GIT=https://github.com/KhronosGroup/SPIRV-Headers.git; REF=vulkan-sdk-1.4.363.0
 DEPS=""
 BUILDSYS=cmake
 CMAKE_ARGS_EXTRA=( -DBUILD_TESTING=OFF -DSPIRV_HEADERS_ENABLE_TESTS=OFF )

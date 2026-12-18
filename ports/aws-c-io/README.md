@@ -1,4 +1,4 @@
-# aws-c-io 0.26.1
+# aws-c-io 1.1.4
 
 > Event-driven I/O and TLS library for the AWS SDK for C
 
@@ -6,7 +6,7 @@
 
 | | |
 |---|---|
-| Upstream | https://github.com/awslabs/aws-c-io.git (tag `v0.26.1`) |
+| Upstream | https://github.com/awslabs/aws-c-io.git (tag `v1.1.4`) |
 | Build system | CMake |
 | QNX patches | 1 |
 | Build dependencies | [`aws-c-common`](../aws-c-common/) [`aws-c-cal`](../aws-c-cal/) [`s2n-tls`](../s2n-tls/) |
@@ -81,7 +81,7 @@ source ./env.sh aarch64le              # or x86_64; once per shell
 ### 2. Get the upstream source
 
 ```bash
-git clone --depth 1 -b v0.26.1 --recurse-submodules --shallow-submodules \
+git clone --depth 1 -b v1.1.4 --recurse-submodules --shallow-submodules \
     https://github.com/awslabs/aws-c-io.git src/aws-c-io
 ```
 
@@ -123,17 +123,18 @@ DESTDIR=$STAGE cmake --install build/$QNX_ARCH/aws-c-io
 
 Why the configuration looks like this (from [`recipe.sh`](recipe.sh)):
 
-- The release aws-crt-cpp v0.38.5 pins as its submodule, so the whole AWS C runtime is one consistent set.
+- The release aws-crt-cpp v0.44.9 pins as its submodule, so the whole AWS C runtime is one consistent set.
 
 Or all of steps 2–4 at once: `./scripts/qnxbuild -a $QNX_ARCH aws-c-io`.
 
 ### 5. What it installs
 
-30 files under `/usr/local`: 2 shared-library entries, 25 headers.
+36 files under `/usr/local`: 3 shared-library entries, 30 headers.
 
 ```
 /usr/local/lib/libaws-c-io.so
-/usr/local/lib/libaws-c-io.so.1.0.0
+/usr/local/lib/libaws-c-io.so.1.1
+/usr/local/lib/libaws-c-io.so.1.1.4
 ```
 
 The complete list is `stage/<arch>/.manifest/aws-c-io` after a build.
@@ -221,23 +222,25 @@ Results recorded in [`tests/results/`](../../tests/results/) (`scripts/record-re
 | aarch64le | QEMU aarch64le, vanilla mkqnximage image | apk:local-dists | aws-c-io 0.26.1-r0 | ✅ PASS | 2026-11-01 | [log](../../tests/logs/aarch64le/aws-c-io-0.26.1-r0.log) |
 | aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | aws-c-io 0.26.1-r0 | ✅ PASS | 2026-11-24 | [log](../../tests/logs/8.0.6/aarch64le/aws-c-io-0.26.1-r0.log) |
 | aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | aws-c-io 0.26.1-r1 | ✅ PASS | 2026-11-27 | [log](../../tests/logs/8.0.6/aarch64le/aws-c-io-0.26.1-r1.log) |
+| aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | aws-c-io 1.1.4-r0 | ✅ PASS | 2026-12-18 | [log](../../tests/logs/8.0.6/aarch64le/aws-c-io-1.1.4-r0.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image | apk:local-dists | aws-c-io 0.26.1-r0 | ✅ PASS | 2026-10-31 | [log](../../tests/logs/x86_64/aws-c-io-0.26.1-r0.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image | apk:local-dists | aws-c-io 0.26.1-r0 | ✅ PASS | 2026-11-01 | [log](../../tests/logs/x86_64/aws-c-io-0.26.1-r0.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | aws-c-io 0.26.1-r0 | ✅ PASS | 2026-11-24 | [log](../../tests/logs/8.0.6/x86_64/aws-c-io-0.26.1-r0.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | aws-c-io 0.26.1-r1 | ✅ PASS | 2026-11-27 | [log](../../tests/logs/8.0.6/x86_64/aws-c-io-0.26.1-r1.log) |
+| x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | aws-c-io 1.1.4-r0 | ✅ PASS | 2026-12-18 | [log](../../tests/logs/8.0.6/x86_64/aws-c-io-1.1.4-r0.log) |
 
 The targets are stock QNX SDP 8.0 QEMU images; [docs/qemu-test-vms.md](../../docs/qemu-test-vms.md) shows how to build the same ones and run the same commands yourself.
 
 ## Versions
 
-This recipe builds **0.26.1**. Every version stays available: packages in `dists/8.0/<arch>/` (`apk add aws-c-io=<version>`), sources in `ported/aws-c-io/<version>/`, results per version in `tests/results/`. Newer upstream releases: `scripts/check-updates aws-c-io`; port one with `scripts/port-update aws-c-io`.
+This recipe builds **1.1.4**. Kept from earlier: `0.26.1` ([recipe and patches](versions/0.26.1/)). Every version stays available: packages in `dists/8.0/<arch>/` (`apk add aws-c-io=<version>`), sources in `ported/aws-c-io/<version>/`, results per version in `tests/results/`. Newer upstream releases: `scripts/check-updates aws-c-io`; port one with `scripts/port-update aws-c-io`.
 
 <details><summary>recipe.sh</summary>
 
 ```bash
-# The release aws-crt-cpp v0.38.5 pins as its submodule, so the
+# The release aws-crt-cpp v0.44.9 pins as its submodule, so the
 # whole AWS C runtime is one consistent set.
-VERSION=0.26.1; GIT=https://github.com/awslabs/aws-c-io.git; REF=v0.26.1
+VERSION=1.1.4; GIT=https://github.com/awslabs/aws-c-io.git; REF=v1.1.4
 DEPS="aws-c-common aws-c-cal s2n-tls"
 CMAKE_ARGS_EXTRA=( -DBUILD_SHARED_LIBS=ON -DCMAKE_PREFIX_PATH="$STAGE$PREFIX" -DAWS_WARNINGS_ARE_ERRORS=OFF  )
 ```

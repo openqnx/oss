@@ -1,4 +1,4 @@
-# aws-c-common 0.12.6
+# aws-c-common 1.0.8
 
 > Core C library of the AWS SDK: primitives, data structures, errors
 
@@ -6,7 +6,7 @@
 
 | | |
 |---|---|
-| Upstream | https://github.com/awslabs/aws-c-common.git (tag `v0.12.6`) |
+| Upstream | https://github.com/awslabs/aws-c-common.git (tag `v1.0.8`) |
 | Build system | CMake |
 | QNX patches | 1 |
 | Build dependencies | none |
@@ -72,7 +72,7 @@ No other component has to be built first.
 ### 2. Get the upstream source
 
 ```bash
-git clone --depth 1 -b v0.12.6 --recurse-submodules --shallow-submodules \
+git clone --depth 1 -b v1.0.8 --recurse-submodules --shallow-submodules \
     https://github.com/awslabs/aws-c-common.git src/aws-c-common
 ```
 
@@ -115,18 +115,18 @@ DESTDIR=$STAGE cmake --install build/$QNX_ARCH/aws-c-common
 
 Why the configuration looks like this (from [`recipe.sh`](recipe.sh)):
 
-- The release aws-crt-cpp v0.38.5 pins as its submodule, so the whole AWS C runtime is one consistent set.
+- The release aws-crt-cpp v0.44.9 pins as its submodule, so the whole AWS C runtime is one consistent set.
 
 Or all of steps 2–4 at once: `./scripts/qnxbuild -a $QNX_ARCH aws-c-common`.
 
 ### 5. What it installs
 
-101 files under `/usr/local`: 3 shared-library entries, 85 headers.
+104 files under `/usr/local`: 3 shared-library entries, 87 headers.
 
 ```
 /usr/local/lib/libaws-c-common.so
-/usr/local/lib/libaws-c-common.so.1
-/usr/local/lib/libaws-c-common.so.1.0.0
+/usr/local/lib/libaws-c-common.so.1.0
+/usr/local/lib/libaws-c-common.so.1.0.8
 ```
 
 The complete list is `stage/<arch>/.manifest/aws-c-common` after a build.
@@ -219,23 +219,25 @@ Results recorded in [`tests/results/`](../../tests/results/) (`scripts/record-re
 | aarch64le | QEMU aarch64le, vanilla mkqnximage image | apk:local-dists | aws-c-common 0.12.6-r0 | ✅ PASS | 2026-11-01 | [log](../../tests/logs/aarch64le/aws-c-common-0.12.6-r0.log) |
 | aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | aws-c-common 0.12.6-r0 | ✅ PASS | 2026-11-24 | [log](../../tests/logs/8.0.6/aarch64le/aws-c-common-0.12.6-r0.log) |
 | aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | aws-c-common 0.12.6-r1 | ✅ PASS | 2026-11-27 | [log](../../tests/logs/8.0.6/aarch64le/aws-c-common-0.12.6-r1.log) |
+| aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | aws-c-common 1.0.8-r0 | ✅ PASS | 2026-12-18 | [log](../../tests/logs/8.0.6/aarch64le/aws-c-common-1.0.8-r0.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image | apk:local-dists | aws-c-common 0.12.6-r0 | ✅ PASS | 2026-10-31 | [log](../../tests/logs/x86_64/aws-c-common-0.12.6-r0.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image | apk:local-dists | aws-c-common 0.12.6-r0 | ✅ PASS | 2026-11-01 | [log](../../tests/logs/x86_64/aws-c-common-0.12.6-r0.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | aws-c-common 0.12.6-r0 | ✅ PASS | 2026-11-24 | [log](../../tests/logs/8.0.6/x86_64/aws-c-common-0.12.6-r0.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | aws-c-common 0.12.6-r1 | ✅ PASS | 2026-11-27 | [log](../../tests/logs/8.0.6/x86_64/aws-c-common-0.12.6-r1.log) |
+| x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | aws-c-common 1.0.8-r0 | ✅ PASS | 2026-12-18 | [log](../../tests/logs/8.0.6/x86_64/aws-c-common-1.0.8-r0.log) |
 
 The targets are stock QNX SDP 8.0 QEMU images; [docs/qemu-test-vms.md](../../docs/qemu-test-vms.md) shows how to build the same ones and run the same commands yourself.
 
 ## Versions
 
-This recipe builds **0.12.6**. Every version stays available: packages in `dists/8.0/<arch>/` (`apk add aws-c-common=<version>`), sources in `ported/aws-c-common/<version>/`, results per version in `tests/results/`. Newer upstream releases: `scripts/check-updates aws-c-common`; port one with `scripts/port-update aws-c-common`.
+This recipe builds **1.0.8**. Kept from earlier: `0.12.6` ([recipe and patches](versions/0.12.6/)). Every version stays available: packages in `dists/8.0/<arch>/` (`apk add aws-c-common=<version>`), sources in `ported/aws-c-common/<version>/`, results per version in `tests/results/`. Newer upstream releases: `scripts/check-updates aws-c-common`; port one with `scripts/port-update aws-c-common`.
 
 <details><summary>recipe.sh</summary>
 
 ```bash
-# The release aws-crt-cpp v0.38.5 pins as its submodule, so the
+# The release aws-crt-cpp v0.44.9 pins as its submodule, so the
 # whole AWS C runtime is one consistent set.
-VERSION=0.12.6; GIT=https://github.com/awslabs/aws-c-common.git; REF=v0.12.6
+VERSION=1.0.8; GIT=https://github.com/awslabs/aws-c-common.git; REF=v1.0.8
 DEPS=""
 CMAKE_ARGS_EXTRA=( -DBUILD_SHARED_LIBS=ON -DCMAKE_PREFIX_PATH="$STAGE$PREFIX" -DAWS_WARNINGS_ARE_ERRORS=OFF  )
 ```

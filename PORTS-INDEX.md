@@ -1,6 +1,6 @@
 # Component index
 
-1280 components. **1279** build for both `aarch64le` and `x86_64` from upstream source, carrying 835 QNX patches between them.
+1280 components. **1279** build for both `aarch64le` and `x86_64` from upstream source, carrying 834 QNX patches between them.
 
 | Class | | Components |
 |---|---|---|
@@ -43,18 +43,18 @@ Click a component for its source URL, its patches, the exact build commands and 
 | [automake](ports/automake/README.md) | GNU tool for generating portable Makefile.in files | 1.20 | autotools | ftp.gnu.org | — | 🟢 standalone | — | ✅ | ✅ |
 | [avahi](ports/avahi/README.md) | Multicast/unicast DNS-SD framework (mDNS daemon, client library and tools) | 0.9-rc5 | autotools | github.com | 4 | 🔴 dependent | 3 | ✅ | ✅ |
 | [avro-cpp](ports/avro-cpp/README.md) | C++ library for Apache Avro, a data serialization system | 1.12.2 | cmake | github.com | — | 🔴 dependent | 3 | ✅ | ✅ |
-| [aws-c-auth](ports/aws-c-auth/README.md) | C library for AWS client-side authentication: credentials and signing | 0.10.1 | cmake | github.com | — | 🔴 dependent | 8 | ✅ | ✅ |
-| [aws-c-cal](ports/aws-c-cal/README.md) | AWS crypto abstraction layer, C wrapper for cryptography primitives | 0.9.13 | cmake | github.com | 1 | 🔴 dependent | 2 | ✅ | ✅ |
-| [aws-c-common](ports/aws-c-common/README.md) | Core C library of the AWS SDK: primitives, data structures, errors | 0.12.6 | cmake | github.com | 1 | 🟢 standalone | — | ✅ | ✅ |
-| [aws-c-compression](ports/aws-c-compression/README.md) | C library of compression algorithms for the AWS SDK (Huffman coding) | 0.3.2 | cmake | github.com | — | 🔴 dependent | 1 | ✅ | ✅ |
-| [aws-c-event-stream](ports/aws-c-event-stream/README.md) | C implementation of the AWS event-stream message encoding | 0.7.0 | cmake | github.com | — | 🔴 dependent | 6 | ✅ | ✅ |
-| [aws-c-http](ports/aws-c-http/README.md) | C implementation of HTTP/1.1 and HTTP/2 for the AWS SDK | 0.10.14 | cmake | github.com | — | 🔴 dependent | 6 | ✅ | ✅ |
-| [aws-c-io](ports/aws-c-io/README.md) | Event-driven I/O and TLS library for the AWS SDK for C | 0.26.1 | cmake | github.com | 1 | 🔴 dependent | 4 | ✅ | ✅ |
-| [aws-c-mqtt](ports/aws-c-mqtt/README.md) | C implementation of the MQTT 3.1.1 and MQTT 5 protocols for AWS | 0.15.2 | cmake | github.com | — | 🔴 dependent | 7 | ✅ | ✅ |
-| [aws-c-s3](ports/aws-c-s3/README.md) | Asynchronous high-throughput AWS S3 client library in C | 0.12.2 | cmake | github.com | — | 🔴 dependent | 10 | ✅ | ✅ |
-| [aws-c-sdkutils](ports/aws-c-sdkutils/README.md) | C library of AWS SDK utilities: ARN parsing, AWS profile reading | 0.2.4 | cmake | github.com | — | 🔴 dependent | 1 | ✅ | ✅ |
-| [aws-checksums](ports/aws-checksums/README.md) | Hardware-accelerated CRC32 and CRC32C checksum library for the AWS SDK | 0.2.10 | cmake | github.com | — | 🔴 dependent | 1 | ✅ | ✅ |
-| [aws-crt-cpp](ports/aws-crt-cpp/README.md) | C++ wrapper around the AWS Common Runtime (aws-c-*) libraries | 0.38.5 | cmake | github.com | 1 | 🔴 dependent | 13 | ✅ | ✅ |
+| [aws-c-auth](ports/aws-c-auth/README.md) | C library for AWS client-side authentication: credentials and signing | 1.2.1 | cmake | github.com | — | 🔴 dependent | 8 | ✅ | ✅ |
+| [aws-c-cal](ports/aws-c-cal/README.md) | AWS crypto abstraction layer, C wrapper for cryptography primitives | 1.0.0 | cmake | github.com | — | 🔴 dependent | 2 | ✅ | ✅ |
+| [aws-c-common](ports/aws-c-common/README.md) | Core C library of the AWS SDK: primitives, data structures, errors | 1.0.8 | cmake | github.com | 1 | 🟢 standalone | — | ✅ | ✅ |
+| [aws-c-compression](ports/aws-c-compression/README.md) | C library of compression algorithms for the AWS SDK (Huffman coding) | 1.0.0 | cmake | github.com | — | 🔴 dependent | 1 | ✅ | ✅ |
+| [aws-c-event-stream](ports/aws-c-event-stream/README.md) | C implementation of the AWS event-stream message encoding | 1.0.0 | cmake | github.com | — | 🔴 dependent | 6 | ✅ | ✅ |
+| [aws-c-http](ports/aws-c-http/README.md) | C implementation of HTTP/1.1 and HTTP/2 for the AWS SDK | 1.3.2 | cmake | github.com | — | 🔴 dependent | 6 | ✅ | ✅ |
+| [aws-c-io](ports/aws-c-io/README.md) | Event-driven I/O and TLS library for the AWS SDK for C | 1.1.4 | cmake | github.com | 1 | 🔴 dependent | 4 | ✅ | ✅ |
+| [aws-c-mqtt](ports/aws-c-mqtt/README.md) | C implementation of the MQTT 3.1.1 and MQTT 5 protocols for AWS | 1.1.5 | cmake | github.com | — | 🔴 dependent | 7 | ✅ | ✅ |
+| [aws-c-s3](ports/aws-c-s3/README.md) | Asynchronous high-throughput AWS S3 client library in C | 1.5.3 | cmake | github.com | — | 🔴 dependent | 10 | ✅ | ✅ |
+| [aws-c-sdkutils](ports/aws-c-sdkutils/README.md) | C library of AWS SDK utilities: ARN parsing, AWS profile reading | 1.0.1 | cmake | github.com | — | 🔴 dependent | 1 | ✅ | ✅ |
+| [aws-checksums](ports/aws-checksums/README.md) | Hardware-accelerated CRC32 and CRC32C checksum library for the AWS SDK | 1.0.1 | cmake | github.com | — | 🔴 dependent | 1 | ✅ | ✅ |
+| [aws-crt-cpp](ports/aws-crt-cpp/README.md) | C++ wrapper around the AWS Common Runtime (aws-c-*) libraries | 0.44.9 | cmake | github.com | 1 | 🔴 dependent | 13 | ✅ | ✅ |
 | [azure-iot-sdk-c](ports/azure-iot-sdk-c/README.md) | C SDK for connecting devices to Azure IoT Hub and Device Provisioning | LTS_08_2024 | cmake | github.com | 2 | 🔴 dependent | 2 | ✅ | ✅ |
 | [bacnet-stack](ports/bacnet-stack/README.md) | — | 1.8.0 | cmake | github.com | 2 | 🟢 standalone | — | ✅ | ✅ |
 | [bash-completion](ports/bash-completion/README.md) | Programmable command-line completion for bash | 2.19.0 | autotools | github.com | — | 🟢 standalone | — | ✅ | ✅ |
@@ -234,7 +234,7 @@ Click a component for its source URL, its patches, the exact build commands and 
 | [glm](ports/glm/README.md) | Header-only C++ mathematics library for graphics based on GLSL | 1.0.3 | cmake | github.com | — | 🟢 standalone | — | ✅ | ✅ |
 | [glog](ports/glog/README.md) | Google's C++ application-level logging library | 0.7.1 | cmake | github.com | 1 | 🔴 dependent | 1 | ✅ | ✅ |
 | [gloo](ports/gloo/README.md) | Gloo collective communications library (allreduce, broadcast, barrier) with the TCP transport | 0_git20261104 | cmake | github.com | 1 | 🟢 standalone | — | ✅ | ✅ |
-| [glslang](ports/glslang/README.md) | Khronos reference front end for GLSL, ESSL and HLSL, and SPIR-V generator | 1.4.321.0 | cmake | github.com | — | 🔴 dependent | 1 | ✅ | ✅ |
+| [glslang](ports/glslang/README.md) | Khronos reference front end for GLSL, ESSL and HLSL, and SPIR-V generator | 1.4.363.0 | cmake | github.com | — | 🔴 dependent | 1 | ✅ | ✅ |
 | [gmp](ports/gmp/README.md) | GNU Multiple Precision arithmetic library | 6.3.0 | autotools | gmplib.org | — | 🟢 standalone | — | ✅ | ✅ |
 | [gnome-keyring](ports/gnome-keyring/README.md) | GNOME Keyring: the session secret store daemon (org.freedesktop.secrets) | 51.1 | meson | download.gnome.org | 2 | 🔴 dependent | 4 | ✅ | ✅ |
 | [gnumeric](ports/gnumeric/README.md) | GNOME spreadsheet: formulas, charts, Excel/OpenDocument/CSV files, ssconvert | 1.12.62 | autotools | download.gnome.org | — | 🔴 dependent | 13 | ✅ | ✅ |
@@ -250,7 +250,7 @@ Click a component for its source URL, its patches, the exact build commands and 
 | [graphene](ports/graphene/README.md) | Thin layer of math types (vectors, matrices, points) for graphics libraries | 1.10.8 | meson | github.com | — | 🔴 dependent | 1 | ✅ | ✅ |
 | [graphicsmagick](ports/graphicsmagick/README.md) | Image processing tools and libraries (gm, Magick++) | 1.3.46 | autotools | downloads.sourceforge.net | — | 🔴 dependent | 14 | ✅ | ✅ |
 | [graphite2](ports/graphite2/README.md) | Font rendering engine for complex scripts (SIL Graphite smart fonts) | 1.3.15 | cmake | github.com | — | 🟢 standalone | — | ✅ | ✅ |
-| [graphviz](ports/graphviz/README.md) | Graph visualization tools: dot, neato and other layout engines | 16.1.3 | cmake | gitlab.com | 1 | 🔴 dependent | 13 | ✅ | ✅ |
+| [graphviz](ports/graphviz/README.md) | Graph visualization tools: dot, neato and other layout engines | 16.1.3 | cmake | gitlab.com | 1 | 🔴 dependent | 15 | ✅ | ✅ |
 | [grep](ports/grep/README.md) | GNU grep, searches files for lines matching a pattern | 3.12 | autotools | ftp.gnu.org | — | 🔴 dependent | 1 | ✅ | ✅ |
 | [grim](ports/grim/README.md) | Screenshot tool for Wayland compositors (PNG, JPEG, PPM) | 1.5.0 | meson | gitlab.freedesktop.org | — | 🔴 dependent | 4 | ✅ | ✅ |
 | [groff](ports/groff/README.md) | GNU troff document formatting system | 1.25.0 | autotools | ftp.gnu.org | — | 🔴 dependent | 1 | ✅ | ✅ |
@@ -1095,7 +1095,7 @@ Click a component for its source URL, its patches, the exact build commands and 
 | [radare2](ports/radare2/README.md) | Reverse engineering framework: disassembler, analysis, binary inspection and patching (r2, rabin2, rasm2, rax2, ...) | 6.2.6 | meson | github.com | 1 | 🔴 dependent | 2 | ✅ | ✅ |
 | [rapidjson](ports/rapidjson/README.md) | Header-only fast JSON parser and generator for C++ (SAX and DOM APIs) | 1.1.0-24b5e7a | cmake | github.com | — | 🟢 standalone | — | ✅ | ✅ |
 | [raylib](ports/raylib/README.md) | Simple and easy-to-use library to enjoy videogames programming | 6.2 | cmake | github.com | 2 | 🔴 dependent | 1 | ✅ | ✅ |
-| [re2](ports/re2/README.md) | Fast, safe, thread-friendly regular expression library | 2025-11-05 | cmake | github.com | — | 🔴 dependent | 1 | ✅ | ✅ |
+| [re2](ports/re2/README.md) | Fast, safe, thread-friendly regular expression library | 2026-12-08 | cmake | github.com | — | 🔴 dependent | 1 | ✅ | ✅ |
 | [readline](ports/readline/README.md) | GNU Readline library for command line editing and history | 8.3.001 | autotools | ftp.gnu.org | 3 | 🔴 dependent | 1 | ✅ | ✅ |
 | [redis](ports/redis/README.md) | Advanced key-value store (server and command-line client) | 8.12.2 | custom | github.com | 5 | 🔴 dependent | 1 | ✅ | ✅ |
 | [restbed](ports/restbed/README.md) | C++ framework for building HTTP and HTTPS client and server applications | 5.0.0 | cmake | github.com | 2 | 🔴 dependent | 1 | ✅ | ✅ |
@@ -1117,7 +1117,7 @@ Click a component for its source URL, its patches, the exact build commands and 
 | [ruckig](ports/ruckig/README.md) | Ruckig: time-optimal, jerk-limited online trajectory generation for robots | 0.19.4 | cmake | github.com | — | 🟢 standalone | — | ✅ | ✅ |
 | [rust](ports/rust/README.md) | Rust cross toolchain: rustc and cargo for the host, std for the targets | 1.90.0 | custom | static.rust-lang.org | 1 | 🟢 standalone | — | ✅ | ✅ |
 | [ruy](ports/ruy/README.md) | Matrix multiplication library for neural network inference | 0-git-20240321 | cmake | github.com | 1 | 🟡 build-deps only | — | ✅ | ✅ |
-| [s2n-tls](ports/s2n-tls/README.md) | Small, fast C99 implementation of the TLS/SSL protocols from AWS | 1.7.15 | cmake | github.com | 2 | 🔴 dependent | 1 | ✅ | ✅ |
+| [s2n-tls](ports/s2n-tls/README.md) | Small, fast C99 implementation of the TLS/SSL protocols from AWS | 1.7.16 | cmake | github.com | 2 | 🔴 dependent | 1 | ✅ | ✅ |
 | [samba](ports/samba/README.md) | SMB/CIFS file sharing: client tools, libsmbclient and the smbd/nmbd server | 4.25.2 | custom | download.samba.org | 7 | 🔴 dependent | 6 | ✅ | ✅ |
 | [sassc](ports/sassc/README.md) | SassC, the command-line Sass (SCSS) to CSS compiler over LibSass | 3.6.2 | autotools | github.com | 1 | 🔴 dependent | 1 | ✅ | ✅ |
 | [scdoc](ports/scdoc/README.md) | Man page generator: scdoc markup to roff | 1.11.3 | custom | git.sr.ht | — | 🟢 standalone | — | ✅ | ✅ |
@@ -1149,8 +1149,8 @@ Click a component for its source URL, its patches, the exact build commands and 
 | [soxr](ports/soxr/README.md) | SoX Resampler, high quality one-dimensional sample-rate conversion library | 0.1.3 | cmake | github.com | — | 🟢 standalone | — | ✅ | ✅ |
 | [spdlog](ports/spdlog/README.md) | Fast C++ logging library | 1.17.0 | cmake | github.com | — | 🔴 dependent | 1 | ✅ | ✅ |
 | [speexdsp](ports/speexdsp/README.md) | Speech processing DSP library for the Speex codec | 1.2.1 | autotools | github.com | — | 🟢 standalone | — | ✅ | ✅ |
-| [spirv-headers](ports/spirv-headers/README.md) | Machine-readable headers and grammar files for the SPIR-V registry | 1.4.321.0 | cmake | github.com | — | 🟢 standalone | — | ✅ | ✅ |
-| [spirv-tools](ports/spirv-tools/README.md) | SPIR-V assembler, disassembler, validator, optimizer and linker | 1.4.321.0 | cmake | github.com | — | 🟡 build-deps only | — | ✅ | ✅ |
+| [spirv-headers](ports/spirv-headers/README.md) | Machine-readable headers and grammar files for the SPIR-V registry | 1.4.363.0 | cmake | github.com | — | 🟢 standalone | — | ✅ | ✅ |
+| [spirv-tools](ports/spirv-tools/README.md) | SPIR-V assembler, disassembler, validator, optimizer and linker | 1.4.363.0 | cmake | github.com | — | 🟡 build-deps only | — | ✅ | ✅ |
 | [sqlite-vec](ports/sqlite-vec/README.md) | Vector search SQLite extension: vec0 virtual tables (KNN, metadata, partition keys) and vector SQL functions | 0.1.9 | custom | github.com | 1 | 🟡 build-deps only | — | ✅ | ✅ |
 | [sqlite](ports/sqlite/README.md) | SQLite embedded SQL database engine and command line shell | 3.51.3 | autotools | www.sqlite.org | — | 🔴 dependent | 1 | ✅ | ✅ |
 | [sqlite_orm](ports/sqlite_orm/README.md) | Header-only SQLite ORM library for modern C++ | 1.9.1 | cmake | github.com | — | 🟡 build-deps only | — | ✅ | ✅ |
@@ -1158,7 +1158,7 @@ Click a component for its source URL, its patches, the exact build commands and 
 | [sshpass](ports/sshpass/README.md) | Noninteractive ssh password auth | 1.10 | autotools | downloads.sourceforge.net | 2 | 🟢 standalone | — | ✅ | ✅ |
 | [stable-diffusion.cpp](ports/stable-diffusion.cpp/README.md) | Stable Diffusion and FLUX image generation inference in C/C++ | 0_git20260601 | cmake | github.com | 1 | 🟢 standalone | — | ✅ | ✅ |
 | [stringencoders](ports/stringencoders/README.md) | Fast C string encoders and decoders (base64, base85, URL, JSON, ...) | 3.10.3-git-20180306 | autotools | github.com | 2 | 🟢 standalone | — | ✅ | ✅ |
-| [strongswan](ports/strongswan/README.md) | IPsec-based VPN solution | 6.1.0 | autotools | github.com | 2 | 🔴 dependent | 1 | ✅ | ✅ |
+| [strongswan](ports/strongswan/README.md) | IPsec-based VPN solution | 6.2.0 | autotools | github.com | 2 | 🔴 dependent | 1 | ✅ | ✅ |
 | [sudo](ports/sudo/README.md) | Runs commands with the privileges of another user | 1.9.17p2 | autotools | www.sudo.ws | 3 | 🔴 dependent | 3 | ✅ | ✅ |
 | [suitesparse](ports/suitesparse/README.md) | Suite of sparse matrix algorithms and factorization libraries | 7.14.1 | cmake | github.com | 1 | 🔴 dependent | 1 | ✅ | ✅ |
 | [svt-av1](ports/svt-av1/README.md) | Scalable Video Technology AV1 encoder library and tool | 2.3.0 | cmake | gitlab.com | 2 | 🟢 standalone | — | ✅ | ✅ |

@@ -1,7 +1,8 @@
 # glslang: the Khronos reference GLSL/ESSL (and HLSL) front end and SPIR-V
-# generator -- glslangValidator (glslang) and spirv-remap, and the libraries
-# shaderc and Vulkan applications compile shaders with.
-VERSION=1.4.321.0; GIT=https://github.com/KhronosGroup/glslang.git; REF=vulkan-sdk-1.4.321.0
+# generator -- glslangValidator (glslang) and the libraries shaderc and Vulkan
+# applications compile shaders with. glslang 16 removed spirv-remap and
+# libSPVRemapper (now spirv-opt's --canonicalize-ids pass, in spirv-tools).
+VERSION=1.4.363.0; GIT=https://github.com/KhronosGroup/glslang.git; REF=vulkan-sdk-1.4.363.0
 DEPS="spirv-tools spirv-headers"
 BUILDSYS=cmake
 # - the staged SPIRV-Tools (the same Vulkan SDK release) for -O/-Os, instead

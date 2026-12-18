@@ -43,7 +43,7 @@ Machine-readable: [`ports/dependencies.json`](ports/dependencies.json).
 | [`asio`](ports/asio/) | 1-39-0 | custom | – | 2 |
 | [`autoconf`](ports/autoconf/) | 2.73 | autotools | – | 0 |
 | [`automake`](ports/automake/) | 1.20 | autotools | – | 0 |
-| [`aws-c-common`](ports/aws-c-common/) | 0.12.6 | cmake | – | 5 |
+| [`aws-c-common`](ports/aws-c-common/) | 1.0.8 | cmake | – | 5 |
 | [`bacnet-stack`](ports/bacnet-stack/) | 1.8.0 | cmake | – | 0 |
 | [`bash-completion`](ports/bash-completion/) | 2.19.0 | autotools | – | 1 |
 | [`benchmark`](ports/benchmark/) | 1.10.0 | cmake | – | 1 |
@@ -330,7 +330,7 @@ Machine-readable: [`ports/dependencies.json`](ports/dependencies.json).
 | [`soapysdr`](ports/soapysdr/) | soapy-sdr-0.9.0 | cmake | – | 0 |
 | [`soxr`](ports/soxr/) | 0.1.3 | cmake | – | 0 |
 | [`speexdsp`](ports/speexdsp/) | 1.2.1 | autotools | – | 0 |
-| [`spirv-headers`](ports/spirv-headers/) | 1.4.321.0 | cmake | – | 3 |
+| [`spirv-headers`](ports/spirv-headers/) | 1.4.363.0 | cmake | – | 3 |
 | [`sshpass`](ports/sshpass/) | 1.10 | autotools | – | 0 |
 | [`stable-diffusion.cpp`](ports/stable-diffusion.cpp/) | 0_git20260601 | cmake | – | 0 |
 | [`stringencoders`](ports/stringencoders/) | 3.10.3-git-20180306 | autotools | – | 0 |
@@ -826,7 +826,7 @@ Machine-readable: [`ports/dependencies.json`](ports/dependencies.json).
 | [`scons`](ports/scons/) | 4.11.1 | python3 | 15 |
 | [`sdl2-compat`](ports/sdl2-compat/) | 2.32.74 | sdl3 | 34 |
 | [`sophus`](ports/sophus/) | 1.24.6 | eigen | 1 |
-| [`spirv-tools`](ports/spirv-tools/) | 1.4.321.0 | spirv-headers | 1 |
+| [`spirv-tools`](ports/spirv-tools/) | 1.4.363.0 | spirv-headers | 1 |
 | [`sqlite-vec`](ports/sqlite-vec/) | 0.1.9 | sqlite | 2 |
 | [`sqlite_orm`](ports/sqlite_orm/) | 1.9.1 | sqlite | 2 |
 | [`vcstool`](ports/vcstool/) | 0.3.0 | python3 python3-pyyaml python3-setuptools | 17 |
@@ -855,17 +855,17 @@ Machine-readable: [`ports/dependencies.json`](ports/dependencies.json).
 | [`at-spi2-core`](ports/at-spi2-core/) | 2.58.9 | glib dbus libxml2 libx11 libxtst | dbus gettext glib libx11 libxi libxtst | 17 |
 | [`avahi`](ports/avahi/) | 0.9-rc5 | dbus expat libdaemon gobject-introspection | dbus expat libdaemon | 3 |
 | [`avro-cpp`](ports/avro-cpp/) | 1.12.2 | fmt zlib snappy zstd | snappy zlib zstd | 3 |
-| [`aws-c-auth`](ports/aws-c-auth/) | 0.10.1 | aws-c-http aws-c-sdkutils | aws-c-cal aws-c-common aws-c-compression aws-c-http aws-c-io aws-c-sdkutils openssl s2n-tls | 8 |
-| [`aws-c-cal`](ports/aws-c-cal/) | 0.9.13 | aws-c-common openssl | aws-c-common openssl | 2 |
-| [`aws-c-compression`](ports/aws-c-compression/) | 0.3.2 | aws-c-common | aws-c-common | 1 |
-| [`aws-c-event-stream`](ports/aws-c-event-stream/) | 0.7.0 | aws-c-io aws-checksums | aws-c-cal aws-c-common aws-c-io aws-checksums openssl s2n-tls | 6 |
-| [`aws-c-http`](ports/aws-c-http/) | 0.10.14 | aws-c-io aws-c-compression | aws-c-cal aws-c-common aws-c-compression aws-c-io openssl s2n-tls | 6 |
-| [`aws-c-io`](ports/aws-c-io/) | 0.26.1 | aws-c-common aws-c-cal s2n-tls | aws-c-cal aws-c-common openssl s2n-tls | 4 |
-| [`aws-c-mqtt`](ports/aws-c-mqtt/) | 0.15.2 | aws-c-http | aws-c-cal aws-c-common aws-c-compression aws-c-http aws-c-io openssl s2n-tls | 7 |
-| [`aws-c-s3`](ports/aws-c-s3/) | 0.12.2 | aws-c-auth aws-checksums | aws-c-auth aws-c-cal aws-c-common aws-c-compression aws-c-http aws-c-io aws-c-sdkutils aws-checksums openssl s2n-tls | 10 |
-| [`aws-c-sdkutils`](ports/aws-c-sdkutils/) | 0.2.4 | aws-c-common | aws-c-common | 1 |
-| [`aws-checksums`](ports/aws-checksums/) | 0.2.10 | aws-c-common | aws-c-common | 1 |
-| [`aws-crt-cpp`](ports/aws-crt-cpp/) | 0.38.5 | aws-c-auth aws-c-mqtt aws-c-event-stream aws-c-s3 | aws-c-auth aws-c-cal aws-c-common aws-c-compression aws-c-event-stream aws-c-http aws-c-io aws-c-mqtt aws-c-s3 aws-c-sdkutils aws-checksums openssl s2n-tls | 13 |
+| [`aws-c-auth`](ports/aws-c-auth/) | 1.2.1 | aws-c-http aws-c-sdkutils | aws-c-cal aws-c-common aws-c-compression aws-c-http aws-c-io aws-c-sdkutils openssl s2n-tls | 8 |
+| [`aws-c-cal`](ports/aws-c-cal/) | 1.0.0 | aws-c-common openssl | aws-c-common openssl | 2 |
+| [`aws-c-compression`](ports/aws-c-compression/) | 1.0.0 | aws-c-common | aws-c-common | 1 |
+| [`aws-c-event-stream`](ports/aws-c-event-stream/) | 1.0.0 | aws-c-io aws-checksums | aws-c-cal aws-c-common aws-c-io aws-checksums openssl s2n-tls | 6 |
+| [`aws-c-http`](ports/aws-c-http/) | 1.3.2 | aws-c-io aws-c-compression | aws-c-cal aws-c-common aws-c-compression aws-c-io openssl s2n-tls | 6 |
+| [`aws-c-io`](ports/aws-c-io/) | 1.1.4 | aws-c-common aws-c-cal s2n-tls | aws-c-cal aws-c-common openssl s2n-tls | 4 |
+| [`aws-c-mqtt`](ports/aws-c-mqtt/) | 1.1.5 | aws-c-http | aws-c-cal aws-c-common aws-c-compression aws-c-http aws-c-io openssl s2n-tls | 7 |
+| [`aws-c-s3`](ports/aws-c-s3/) | 1.5.3 | aws-c-auth aws-checksums | aws-c-auth aws-c-cal aws-c-common aws-c-compression aws-c-http aws-c-io aws-c-sdkutils aws-checksums openssl s2n-tls | 10 |
+| [`aws-c-sdkutils`](ports/aws-c-sdkutils/) | 1.0.1 | aws-c-common | aws-c-common | 1 |
+| [`aws-checksums`](ports/aws-checksums/) | 1.0.1 | aws-c-common | aws-c-common | 1 |
+| [`aws-crt-cpp`](ports/aws-crt-cpp/) | 0.44.9 | aws-c-auth aws-c-mqtt aws-c-event-stream aws-c-s3 | aws-c-auth aws-c-cal aws-c-common aws-c-compression aws-c-event-stream aws-c-http aws-c-io aws-c-mqtt aws-c-s3 aws-c-sdkutils aws-checksums openssl s2n-tls | 13 |
 | [`azure-iot-sdk-c`](ports/azure-iot-sdk-c/) | LTS_08_2024 | openssl curl | curl openssl | 12 |
 | [`bash`](ports/bash/) | 5.3.9 | ncurses readline libiconv | libiconv ncurses readline | 3 |
 | [`bc`](ports/bc/) | 1.08.2 | readline | ncurses readline | 2 |
@@ -941,7 +941,7 @@ Machine-readable: [`ports/dependencies.json`](ports/dependencies.json).
 | [`glib`](ports/glib/) | 2.90.1 | libffi pcre2 gettext zlib | gettext libffi libiconv pcre2 zlib | 7 |
 | [`glib-networking`](ports/glib-networking/) | 2.90.1 | glib gnutls libproxy | gettext glib gnutls libproxy | 22 |
 | [`glog`](ports/glog/) | 0.7.1 | gflags | gflags | 1 |
-| [`glslang`](ports/glslang/) | 1.4.321.0 | spirv-tools spirv-headers | spirv-tools | 1 |
+| [`glslang`](ports/glslang/) | 1.4.363.0 | spirv-tools spirv-headers | spirv-tools | 1 |
 | [`gnome-keyring`](ports/gnome-keyring/) | 51.1 | glib gcr libgcrypt libgpg-error p11-kit | gcr gettext glib libgcrypt | 50 |
 | [`gnumeric`](ports/gnumeric/) | 1.12.62 | glib gtk3 goffice libgsf libxml2 pango cairo zlib intltool gettext | at-spi2-core cairo fribidi gdk-pixbuf gettext glib goffice gtk3 harfbuzz libgsf libxml2 pango zlib | 50 |
 | [`gnupg`](ports/gnupg/) | 2.5.25 | libgpg-error libgcrypt libassuan libksba npth gnutls sqlite zlib bzip2 readline libiconv | bzip2 gnutls libassuan libgcrypt libgpg-error libiconv libksba npth readline sqlite zlib | 23 |
@@ -953,7 +953,7 @@ Machine-readable: [`ports/dependencies.json`](ports/dependencies.json).
 | [`gpsd`](ports/gpsd/) | 3.28 | ncurses | ncurses | 1 |
 | [`graphene`](ports/graphene/) | 1.10.8 | glib | glib | 8 |
 | [`graphicsmagick`](ports/graphicsmagick/) | 1.3.46 | libpng libjpeg-turbo libtiff libwebp libjxl freetype libxml2 zlib bzip2 xz zstd lcms2 libzip | bzip2 freetype lcms2 libheif libjpeg-turbo libjxl libpng libtiff libwebp libxml2 libzip xz zlib zstd | 25 |
-| [`graphviz`](ports/graphviz/) | 16.1.3 | gd cairo pango expat zlib libtool freetype fontconfig libwebp poppler glib libx11 libxrender | cairo expat gd gdk-pixbuf gettext glib harfbuzz librsvg libtool libwebp libx11 libxrender pango poppler zlib | 51 |
+| [`graphviz`](ports/graphviz/) | 16.1.3 | gd cairo pango expat zlib libtool freetype fontconfig libwebp poppler glib libx11 libxrender gdk-pixbuf librsvg | cairo expat gd gdk-pixbuf gettext glib harfbuzz librsvg libtool libwebp libx11 libxrender pango poppler zlib | 51 |
 | [`grep`](ports/grep/) | 3.12 | pcre2 libiconv | pcre2 | 1 |
 | [`grim`](ports/grim/) | 1.5.0 | wayland wayland-protocols pixman libpng libjpeg-turbo | libjpeg-turbo libpng pixman wayland | 6 |
 | [`groff`](ports/groff/) | 1.25.0 | libiconv | libiconv | 1 |
@@ -1224,7 +1224,7 @@ Machine-readable: [`ports/dependencies.json`](ports/dependencies.json).
 | [`rabbitmq-c`](ports/rabbitmq-c/) | 0.18.1 | – | openssl | 1 |
 | [`radare2`](ports/radare2/) | 6.2.6 | zlib lz4 xxhash | lz4 xxhash | 2 |
 | [`raylib`](ports/raylib/) | 6.2 | sdl2 | sdl2 | 2 |
-| [`re2`](ports/re2/) | 2025-11-05 | abseil | abseil | 1 |
+| [`re2`](ports/re2/) | 2026-12-08 | abseil | abseil | 1 |
 | [`readline`](ports/readline/) | 8.3.001 | ncurses | ncurses | 1 |
 | [`redis`](ports/redis/) | 8.12.2 | openssl | openssl | 1 |
 | [`restbed`](ports/restbed/) | 5.0.0 | openssl asio | openssl | 1 |
@@ -1239,7 +1239,7 @@ Machine-readable: [`ports/dependencies.json`](ports/dependencies.json).
 | [`rsync`](ports/rsync/) | 3.5.2 | zstd lz4 xxhash openssl | libiconv libidn2 lz4 openssl xxhash zstd | 9 |
 | [`rtl-sdr`](ports/rtl-sdr/) | 2.0.3 | libusb | libusb | 1 |
 | [`ruby`](ports/ruby/) | 3.4.13 | zlib openssl libyaml libffi gmp libxcrypt | gmp libffi libxcrypt libyaml openssl zlib | 6 |
-| [`s2n-tls`](ports/s2n-tls/) | 1.7.15 | openssl | openssl | 1 |
+| [`s2n-tls`](ports/s2n-tls/) | 1.7.16 | openssl | openssl | 1 |
 | [`samba`](ports/samba/) | 4.25.2 | gnutls tdb libiconv icu zlib libxcrypt | gnutls icu libiconv libxcrypt tdb zlib | 18 |
 | [`sassc`](ports/sassc/) | 3.6.2 | libsass | libsass | 1 |
 | [`sdformat`](ports/sdformat/) | 16.1.0 | gz-cmake gz-utils gz-math tinyxml2 urdfdom urdfdom_headers | gz-math gz-utils tinyxml2 urdfdom | 7 |
@@ -1259,7 +1259,7 @@ Machine-readable: [`ports/dependencies.json`](ports/dependencies.json).
 | [`spdlog`](ports/spdlog/) | 1.17.0 | fmt | fmt | 1 |
 | [`sqlite`](ports/sqlite/) | 3.51.3 | zlib | zlib | 1 |
 | [`sscep`](ports/sscep/) | 0.10.0 | openssl | openssl | 1 |
-| [`strongswan`](ports/strongswan/) | 6.1.0 | openssl | openssl | 1 |
+| [`strongswan`](ports/strongswan/) | 6.2.0 | openssl | openssl | 1 |
 | [`sudo`](ports/sudo/) | 1.9.17p2 | libxcrypt openssl zlib | libxcrypt openssl zlib | 3 |
 | [`suitesparse`](ports/suitesparse/) | 7.14.1 | openblas | openblas | 1 |
 | [`swaybg`](ports/swaybg/) | 1.2.2 | wayland wayland-protocols cairo gdk-pixbuf glib | cairo gdk-pixbuf glib wayland | 26 |
@@ -1340,7 +1340,6 @@ Machine-readable: [`ports/dependencies.json`](ports/dependencies.json).
 | [`freerdp`](ports/freerdp/) | icu libice libsm uriparser | – | – |
 | [`gnutls`](ports/gnutls/) | unbound | – | – |
 | [`graphicsmagick`](ports/graphicsmagick/) | libheif | – | – |
-| [`graphviz`](ports/graphviz/) | gdk-pixbuf librsvg | – | – |
 | [`gtsam`](ports/gtsam/) | suitesparse | – | – |
 | [`gz-rendering`](ports/gz-rendering/) | – | libEGL_mesa.so.1 libGLESv2_mesa.so.2 | – |
 | [`hidapi`](ports/hidapi/) | libiconv | – | – |

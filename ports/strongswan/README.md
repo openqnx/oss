@@ -1,4 +1,4 @@
-# strongswan 6.1.0
+# strongswan 6.2.0
 
 > IPsec-based VPN solution
 
@@ -6,7 +6,7 @@
 
 | | |
 |---|---|
-| Upstream | https://github.com/strongswan/strongswan.git (tag `6.1.0`) |
+| Upstream | https://github.com/strongswan/strongswan.git (tag `6.2.0`) |
 | Build system | GNU Autotools |
 | QNX patches | 2 |
 | Build dependencies | [`openssl`](../openssl/) |
@@ -76,7 +76,7 @@ source ./env.sh aarch64le              # or x86_64; once per shell
 ### 2. Get the upstream source
 
 ```bash
-git clone --depth 1 -b 6.1.0 --recurse-submodules --shallow-submodules \
+git clone --depth 1 -b 6.2.0 --recurse-submodules --shallow-submodules \
     https://github.com/strongswan/strongswan.git src/strongswan
 ```
 
@@ -159,7 +159,8 @@ $OLDPWD/src/strongswan/configure --host=$QNX_TRIPLE --prefix=/usr/local \
     --with-capabilities=no \
     --enable-pki \
     --enable-constraints \
-    --enable-revocation
+    --enable-revocation \
+    --disable-warnings
 make -j$(nproc)
 make DESTDIR=$STAGE install
 cd -
@@ -167,14 +168,14 @@ cd -
 
 Why the configuration looks like this (from [`recipe.sh`](recipe.sh)):
 
-- GCC 12 reports a false -Wmaybe-uninitialized in utils/backtrace.c, which the build turns into an error.
+- Built from the git tag, configure turns on extended warnings with -Werror (only for builds from the repository, not from release tarballs), and GCC 12 false positives stop the build: -Wmaybe-uninitialized in utils/backtrace.c, and in 6.2.0's unit tests -Warray-bounds (memset_noop with a zero length in test_bio_reader.c) and -Wuse-after-free (test_chunk.c reads freed memory on purpose to check that chunk_clear wiped it). --disable-warnings builds it as the release tarball does.
 - --disable-defaults also drops three defaults that matter: * pki, the certificate tool (keys, CSRs, self-signed and issued certs); * constraints, which enforces X.509 name/path-length/policy constraints -- without it charon trusts a chain that violates its CA's name constraints, and libstrongswan_tests' certnames suite fails 0/10; * revocation (CRL/OCSP checking of peer certificates).
 
 Or all of steps 2–4 at once: `./scripts/qnxbuild -a $QNX_ARCH strongswan`.
 
 ### 5. What it installs
 
-108 files under `/usr/local`, 7 programs.
+110 files under `/usr/local`, 7 programs.
 
 ```
 /usr/local/bin/exchange_tests
@@ -256,6 +257,7 @@ Results recorded in [`tests/results/`](../../tests/results/) (`scripts/record-re
 | aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | strongswan 6.0.6-r0 | ✅ PASS | 2026-11-21 | [log](../../tests/logs/8.0.6/aarch64le/strongswan-6.0.6-r0.log) |
 | aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | strongswan 6.1.0-r0 | ✅ PASS | 2026-11-25 | [log](../../tests/logs/8.0.6/aarch64le/strongswan-6.1.0-r0.log) |
 | aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | strongswan 6.1.0-r1 | ✅ PASS | 2026-12-16 | [log](../../tests/logs/8.0.6/aarch64le/strongswan-6.1.0-r1.log) |
+| aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | strongswan 6.2.0-r0 | ✅ PASS | 2026-12-18 | [log](../../tests/logs/8.0.6/aarch64le/strongswan-6.2.0-r0.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image | apk:local-dists | strongswan 6.0.6-r0 | ✅ PASS | 2026-10-31 | [log](../../tests/logs/x86_64/strongswan-6.0.6-r0.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image | apk:local-dists | strongswan 6.0.6-r1 | ✅ PASS | 2026-11-01 | [log](../../tests/logs/x86_64/strongswan-6.0.6-r1.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image | apk:local-dists | strongswan 6.0.6-r2 | ✅ PASS | 2026-11-01 | [log](../../tests/logs/x86_64/strongswan-6.0.6-r2.log) |
@@ -263,21 +265,27 @@ Results recorded in [`tests/results/`](../../tests/results/) (`scripts/record-re
 | x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | strongswan 6.0.6-r0 | ✅ PASS | 2026-11-21 | [log](../../tests/logs/8.0.6/x86_64/strongswan-6.0.6-r0.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | strongswan 6.1.0-r0 | ✅ PASS | 2026-11-24 | [log](../../tests/logs/8.0.6/x86_64/strongswan-6.1.0-r0.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | strongswan 6.1.0-r1 | ✅ PASS | 2026-12-12 | [log](../../tests/logs/8.0.6/x86_64/strongswan-6.1.0-r1.log) |
+| x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | strongswan 6.2.0-r0 | ✅ PASS | 2026-12-18 | [log](../../tests/logs/8.0.6/x86_64/strongswan-6.2.0-r0.log) |
 
 The targets are stock QNX SDP 8.0 QEMU images; [docs/qemu-test-vms.md](../../docs/qemu-test-vms.md) shows how to build the same ones and run the same commands yourself.
 
 ## Versions
 
-This recipe builds **6.1.0**. Kept from earlier: `6.0.6` ([recipe and patches](versions/6.0.6/)). Every version stays available: packages in `dists/8.0/<arch>/` (`apk add strongswan=<version>`), sources in `ported/strongswan/<version>/`, results per version in `tests/results/`. Newer upstream releases: `scripts/check-updates strongswan`; port one with `scripts/port-update strongswan`.
+This recipe builds **6.2.0**. Kept from earlier: `6.0.6` ([recipe and patches](versions/6.0.6/)), `6.1.0` ([recipe and patches](versions/6.1.0/)). Every version stays available: packages in `dists/8.0/<arch>/` (`apk add strongswan=<version>`), sources in `ported/strongswan/<version>/`, results per version in `tests/results/`. Newer upstream releases: `scripts/check-updates strongswan`; port one with `scripts/port-update strongswan`.
 
 <details><summary>recipe.sh</summary>
 
 ```bash
-VERSION=6.1.0; GIT=https://github.com/strongswan/strongswan.git; REF=6.1.0
+VERSION=6.2.0; GIT=https://github.com/strongswan/strongswan.git; REF=6.2.0
 DEPS="openssl"
 BUILDSYS=autotools
-# GCC 12 reports a false -Wmaybe-uninitialized in utils/backtrace.c, which the
-# build turns into an error.
+# Built from the git tag, configure turns on extended warnings with -Werror
+# (only for builds from the repository, not from release tarballs), and GCC 12
+# false positives stop the build: -Wmaybe-uninitialized in utils/backtrace.c,
+# and in 6.2.0's unit tests -Warray-bounds (memset_noop with a zero length in
+# test_bio_reader.c) and -Wuse-after-free (test_chunk.c reads freed memory on
+# purpose to check that chunk_clear wiped it). --disable-warnings builds it as
+# the release tarball does.
 CFLAGS_APPEND="-Wno-error=maybe-uninitialized"
 # --disable-defaults also drops three defaults that matter:
 #  * pki, the certificate tool (keys, CSRs, self-signed and issued certs);
@@ -290,7 +298,7 @@ CONF_ARGS_EXTRA=( --disable-kernel-netlink --enable-kernel-pfkey --enable-kernel
                   --enable-ikev2 --enable-nonce --enable-random --enable-pem --enable-pkcs1 --enable-pkcs8 --enable-x509
                   --enable-pubkey --enable-sha2 --enable-hmac --enable-socket-default --enable-vici --enable-updown
                   --enable-kdf --with-capabilities=no
-                  --enable-pki --enable-constraints --enable-revocation )
+                  --enable-pki --enable-constraints --enable-revocation --disable-warnings )
 ```
 </details>
 

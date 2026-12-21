@@ -1,0 +1,35 @@
+Treat q++ (CMake compiler id "QCC") as the GCC it drives.
+
+CMake identifies QNX's q++ as "QCC", not "GNU", so CMAKE_COMPILER_IS_GNUCXX
+is unset and OpenVINO's build takes its "unsupported compiler" branches
+everywhere it asks (53 places): no -msse4.2/-mavx2/-mavx512f for the
+x86-64 kernels that need them, no -fsigned-char (OpenVINO assumes a signed
+char; it is unsigned on aarch64), none of the GCC warning switches, the
+hardening flags or the native-compile flags for the host tools. q++ is a
+driver for GCC 12, so set the variable for QCC once, where OpenVINO
+detects its compiler, and every GCC branch applies. (QNX's own port adds
+"QCC" to the three SIMD-flag macros only.) It is set as a cache entry as
+well, so the bundled projects (oneDNN, MLAS, ...) see it after their own
+project() calls.
+
+Upstream-Status: Pending
+
+diff --git a/cmake/developer_package/target_flags.cmake b/cmake/developer_package/target_flags.cmake
+index 8263f5e4..a0067008 100644
+--- a/cmake/developer_package/target_flags.cmake
++++ b/cmake/developer_package/target_flags.cmake
+@@ -115,6 +115,14 @@ if(CMAKE_CXX_COMPILER_ID STREQUAL "IntelLLVM")
+     set(OV_COMPILER_IS_INTEL_LLVM ON)
+ endif()
+ 
++# QNX: CMake names q++ "QCC", so CMAKE_COMPILER_IS_GNUCXX stays unset and every
++# GCC branch of this build (SIMD and -march flags, -fsigned-char, warnings,
++# hardening) is skipped. q++ is a driver for GCC: take those branches.
++if(CMAKE_CXX_COMPILER_ID STREQUAL "QCC")
++    set(CMAKE_COMPILER_IS_GNUCXX ON)
++    set(CMAKE_COMPILER_IS_GNUCXX ON CACHE INTERNAL "q++ is GCC")
++endif()
++
+ get_property(OV_GENERATOR_MULTI_CONFIG GLOBAL PROPERTY GENERATOR_IS_MULTI_CONFIG)
+ 
+ function(ov_detect_libc_type)

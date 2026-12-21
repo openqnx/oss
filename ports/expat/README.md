@@ -1,4 +1,4 @@
-# expat 2.7.5
+# expat 2.11.0
 
 > Stream-oriented XML parser library in C
 
@@ -6,7 +6,7 @@
 
 | | |
 |---|---|
-| Upstream | https://github.com/libexpat/libexpat.git (tag `R_2_7_5`) |
+| Upstream | https://github.com/libexpat/libexpat.git (tag `R_2_11_0`) |
 | Build system | CMake |
 | QNX patches | 0 |
 | Build dependencies | none |
@@ -72,7 +72,7 @@ No other component has to be built first.
 ### 2. Get the upstream source
 
 ```bash
-git clone --depth 1 -b R_2_7_5 --recurse-submodules --shallow-submodules \
+git clone --depth 1 -b R_2_11_0 --recurse-submodules --shallow-submodules \
     https://github.com/libexpat/libexpat.git src/expat
 ```
 
@@ -93,7 +93,8 @@ cmake -S src/expat/expat -B build/$QNX_ARCH/expat -G Ninja \
       -DEXPAT_BUILD_EXAMPLES=OFF \
       -DEXPAT_BUILD_TOOLS=OFF \
       -DEXPAT_SHARED_LIBS=ON \
-      -DCMAKE_POSITION_INDEPENDENT_CODE=ON
+      -DCMAKE_POSITION_INDEPENDENT_CODE=ON \
+      -DEXPAT_DEV_URANDOM=ON
 cmake --build build/$QNX_ARCH/expat -j$(nproc)
 DESTDIR=$STAGE cmake --install build/$QNX_ARCH/expat
 ```
@@ -107,7 +108,7 @@ Or all of steps 2–4 at once: `./scripts/qnxbuild -a $QNX_ARCH expat`.
 ```
 /usr/local/lib/libexpat.so
 /usr/local/lib/libexpat.so.1
-/usr/local/lib/libexpat.so.1.11.3
+/usr/local/lib/libexpat.so.1.14.0
 ```
 
 The complete list is `stage/<arch>/.manifest/expat` after a build.
@@ -184,26 +185,34 @@ Results recorded in [`tests/results/`](../../tests/results/) (`scripts/record-re
 | aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | expat 2.6.4-r0 | ✅ PASS | 2026-11-24 | [log](../../tests/logs/8.0.6/aarch64le/expat-2.6.4-r0.log) |
 | aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | expat 2.6.4-r1 | ✅ PASS | 2026-11-27 | [log](../../tests/logs/8.0.6/aarch64le/expat-2.6.4-r1.log) |
 | aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | expat 2.7.5-r0 | ✅ PASS | 2026-12-08 | [log](../../tests/logs/8.0.6/aarch64le/expat-2.7.5-r0.log) |
+| aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | expat 2.11.0-r0 | ✅ PASS | 2026-12-21 | [log](../../tests/logs/8.0.6/aarch64le/expat-2.11.0-r0.log) |
 | x86_64 | QEMU x86_64 (mkqnximage image + SDP runtime libraries) | bundle | – | ✅ PASS | 2026-10-30 | – |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image | apk:local-dists | expat 2.6.4-r0 | ✅ PASS | 2026-11-01 | [log](../../tests/logs/x86_64/expat-2.6.4-r0.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | expat 2.6.4-r0 | ✅ PASS | 2026-11-24 | [log](../../tests/logs/8.0.6/x86_64/expat-2.6.4-r0.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | expat 2.6.4-r1 | ✅ PASS | 2026-11-27 | [log](../../tests/logs/8.0.6/x86_64/expat-2.6.4-r1.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | expat 2.7.5-r0 | ✅ PASS | 2026-12-08 | [log](../../tests/logs/8.0.6/x86_64/expat-2.7.5-r0.log) |
+| x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | expat 2.11.0-r0 | ✅ PASS | 2026-12-21 | [log](../../tests/logs/8.0.6/x86_64/expat-2.11.0-r0.log) |
 
 The targets are stock QNX SDP 8.0 QEMU images; [docs/qemu-test-vms.md](../../docs/qemu-test-vms.md) shows how to build the same ones and run the same commands yourself.
 
 ## Versions
 
-This recipe builds **2.7.5**. Kept from earlier: `2.6.4` ([recipe and patches](versions/2.6.4/)). Every version stays available: packages in `dists/8.0/<arch>/` (`apk add expat=<version>`), sources in `ported/expat/<version>/`, results per version in `tests/results/`. Newer upstream releases: `scripts/check-updates expat`; port one with `scripts/port-update expat`.
+This recipe builds **2.11.0**. Kept from earlier: `2.6.4` ([recipe and patches](versions/2.6.4/)), `2.7.5` ([recipe and patches](versions/2.7.5/)). Every version stays available: packages in `dists/8.0/<arch>/` (`apk add expat=<version>`), sources in `ported/expat/<version>/`, results per version in `tests/results/`. Newer upstream releases: `scripts/check-updates expat`; port one with `scripts/port-update expat`.
 
 <details><summary>recipe.sh</summary>
 
 ```bash
-VERSION=2.7.5; GIT=https://github.com/libexpat/libexpat.git; REF=R_2_7_5
+VERSION=2.11.0; GIT=https://github.com/libexpat/libexpat.git; REF=R_2_11_0
 SUBDIR=expat
 CMAKE_ARGS_EXTRA=( -DEXPAT_BUILD_TESTS=OFF -DEXPAT_BUILD_EXAMPLES=OFF
                    -DEXPAT_BUILD_TOOLS=OFF -DEXPAT_SHARED_LIBS=ON
-                   -DCMAKE_POSITION_INDEPENDENT_CODE=ON )
+                   -DCMAKE_POSITION_INDEPENDENT_CODE=ON
+                   # Hash salt entropy: QNX's libc has no getrandom, getentropy or
+                   # arc4random, but has /dev/urandom (the random service). Expat
+                   # 2.10 stopped reading /dev/urandom by default and then refuses
+                   # to build ("no sources of high quality entropy"): turn it on,
+                   # as it was by default up to 2.7.x.
+                   -DEXPAT_DEV_URANDOM=ON )
 ```
 </details>
 

@@ -1,4 +1,4 @@
-# python3-soupsieve 4.1.4
+# python3-soupsieve 4.1.5
 
 > A CSS selector library for Beautiful Soup
 
@@ -6,8 +6,8 @@
 
 | | |
 |---|---|
-| Upstream | https://files.pythonhosted.org/packages/e6/50/3ff53ec2d16bac3a7b21def7c2773a32a5aebe45d01c6adf96b685cb6504/soupsieve-4.1.4-py3-none-any.whl |
-| SHA-256 | `03bbb16915c1e13a4746fdc84a97e5999888aae3208516604d7bfc786aba0aef` |
+| Upstream | https://files.pythonhosted.org/packages/c5/3b/91a60d8304276888a5f4cbf0430de9d8fe68e5ac15e0721f858d368c4011/soupsieve-4.1.5-py3-none-any.whl |
+| SHA-256 | `dc826c879da19a5f4bac5bc326dbf02972eaae9fb63da33737ffa176112e073e` |
 | Build system | custom (see recipe) |
 | QNX patches | 0 |
 | Build dependencies | [`python3`](../python3/) |
@@ -79,10 +79,10 @@ source ./env.sh aarch64le              # or x86_64; once per shell
 ### 2. Get the upstream source
 
 ```bash
-URL=https://files.pythonhosted.org/packages/e6/50/3ff53ec2d16bac3a7b21def7c2773a32a5aebe45d01c6adf96b685cb6504/soupsieve-4.1.4-py3-none-any.whl
+URL=https://files.pythonhosted.org/packages/c5/3b/91a60d8304276888a5f4cbf0430de9d8fe68e5ac15e0721f858d368c4011/soupsieve-4.1.5-py3-none-any.whl
 mkdir -p dist src/python3-soupsieve
 curl -fL -o dist/$(basename $URL) $URL
-echo "03bbb16915c1e13a4746fdc84a97e5999888aae3208516604d7bfc786aba0aef  dist/$(basename $URL)" | sha256sum -c -
+echo "dc826c879da19a5f4bac5bc326dbf02972eaae9fb63da33737ffa176112e073e  dist/$(basename $URL)" | sha256sum -c -
 tar xf dist/$(basename $URL) -C src/python3-soupsieve --strip-components=1
 ```
 
@@ -187,13 +187,15 @@ Results recorded in [`tests/results/`](../../tests/results/) (`scripts/record-re
 | Arch | Target | Installed from | Version | Result | Date | Log |
 |---|---|---|---|---|---|---|
 | aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | python3-soupsieve 4.1.4-r0 | ✅ PASS | 2026-12-12 | [log](../../tests/logs/8.0.6/aarch64le/python3-soupsieve-4.1.4-r0.log) |
+| aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | python3-soupsieve 4.1.5-r0 | ✅ PASS | 2026-12-22 | [log](../../tests/logs/8.0.6/aarch64le/python3-soupsieve-4.1.5-r0.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | python3-soupsieve 4.1.4-r0 | ✅ PASS | 2026-12-13 | [log](../../tests/logs/8.0.6/x86_64/python3-soupsieve-4.1.4-r0.log) |
+| x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | python3-soupsieve 4.1.5-r0 | ✅ PASS | 2026-12-21 | [log](../../tests/logs/8.0.6/x86_64/python3-soupsieve-4.1.5-r0.log) |
 
 The targets are stock QNX SDP 8.0 QEMU images; [docs/qemu-test-vms.md](../../docs/qemu-test-vms.md) shows how to build the same ones and run the same commands yourself.
 
 ## Versions
 
-This recipe builds **4.1.4**. Every version stays available: packages in `dists/8.0/<arch>/` (`apk add python3-soupsieve=<version>`), sources in `ported/python3-soupsieve/<version>/`, results per version in `tests/results/`. Newer upstream releases: `scripts/check-updates python3-soupsieve`; port one with `scripts/port-update python3-soupsieve`.
+This recipe builds **4.1.5**. Kept from earlier: `4.1.4` ([recipe and patches](versions/4.1.4/)). Every version stays available: packages in `dists/8.0/<arch>/` (`apk add python3-soupsieve=<version>`), sources in `ported/python3-soupsieve/<version>/`, results per version in `tests/results/`. Newer upstream releases: `scripts/check-updates python3-soupsieve`; port one with `scripts/port-update python3-soupsieve`.
 
 <details><summary>recipe.sh</summary>
 
@@ -201,9 +203,9 @@ This recipe builds **4.1.4**. Every version stays available: packages in `dists/
 # soupsieve: CSS selectors for Beautiful Soup (select, match, filter).
 # Pure Python: the published wheel is platform independent, so it is
 # installed as released (see scripts/lib/pywheel.sh).
-VERSION=4.1.4
-TARBALL=https://files.pythonhosted.org/packages/e6/50/3ff53ec2d16bac3a7b21def7c2773a32a5aebe45d01c6adf96b685cb6504/soupsieve-4.1.4-py3-none-any.whl
-SHA256=03bbb16915c1e13a4746fdc84a97e5999888aae3208516604d7bfc786aba0aef
+VERSION=4.1.5
+TARBALL=https://files.pythonhosted.org/packages/c5/3b/91a60d8304276888a5f4cbf0430de9d8fe68e5ac15e0721f858d368c4011/soupsieve-4.1.5-py3-none-any.whl
+SHA256=dc826c879da19a5f4bac5bc326dbf02972eaae9fb63da33737ffa176112e073e
 DEPS="python3"
 # Python modules are imported, not linked: what they need is named here.
 RUNTIME_DEPS="python3"

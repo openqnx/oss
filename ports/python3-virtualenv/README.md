@@ -1,4 +1,4 @@
-# python3-virtualenv 21.17.3
+# python3-virtualenv 21.19.0
 
 > Isolated Python environments
 
@@ -6,8 +6,8 @@
 
 | | |
 |---|---|
-| Upstream | https://files.pythonhosted.org/packages/16/83/2823838178d413f0df94897a26da827f539fbb40b139f86c6fcbb17d3d09/virtualenv-21.17.3-py3-none-any.whl |
-| SHA-256 | `f5b1a2beba2fcb0c0c2a2eed7ba25af330f213d67b31eb6ffca64a3151fe7997` |
+| Upstream | https://files.pythonhosted.org/packages/03/a2/03d05e41314b1367e214637e4a0fd1d9da95f419fe79207302cb6f5635ea/virtualenv-21.19.0-py3-none-any.whl |
+| SHA-256 | `184ab6a8b4653ad148ab9bedab2c8b5c79c83736b3a7ece1d5c629780cccbb5b` |
 | Build system | custom (see recipe) |
 | QNX patches | 0 |
 | Build dependencies | [`python3`](../python3/) [`python3-distlib`](../python3-distlib/) [`python3-filelock`](../python3-filelock/) [`python3-platformdirs`](../python3-platformdirs/) [`python3-packaging`](../python3-packaging/) [`python3-python-discovery`](../python3-python-discovery/) |
@@ -79,10 +79,10 @@ source ./env.sh aarch64le              # or x86_64; once per shell
 ### 2. Get the upstream source
 
 ```bash
-URL=https://files.pythonhosted.org/packages/16/83/2823838178d413f0df94897a26da827f539fbb40b139f86c6fcbb17d3d09/virtualenv-21.17.3-py3-none-any.whl
+URL=https://files.pythonhosted.org/packages/03/a2/03d05e41314b1367e214637e4a0fd1d9da95f419fe79207302cb6f5635ea/virtualenv-21.19.0-py3-none-any.whl
 mkdir -p dist src/python3-virtualenv
 curl -fL -o dist/$(basename $URL) $URL
-echo "f5b1a2beba2fcb0c0c2a2eed7ba25af330f213d67b31eb6ffca64a3151fe7997  dist/$(basename $URL)" | sha256sum -c -
+echo "184ab6a8b4653ad148ab9bedab2c8b5c79c83736b3a7ece1d5c629780cccbb5b  dist/$(basename $URL)" | sha256sum -c -
 tar xf dist/$(basename $URL) -C src/python3-virtualenv --strip-components=1
 ```
 
@@ -200,16 +200,18 @@ Results recorded in [`tests/results/`](../../tests/results/) (`scripts/record-re
 | aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | python3-virtualenv 20.39.1-r0 | ✅ PASS | 2026-11-25 | [log](../../tests/logs/8.0.6/aarch64le/python3-virtualenv-20.39.1-r0.log) |
 | aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | python3-virtualenv 20.39.1-r1 | ✅ PASS | 2026-11-28 | [log](../../tests/logs/8.0.6/aarch64le/python3-virtualenv-20.39.1-r1.log) |
 | aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | python3-virtualenv 21.17.3-r0 | ✅ PASS | 2026-12-12 | [log](../../tests/logs/8.0.6/aarch64le/python3-virtualenv-21.17.3-r0.log) |
+| aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | python3-virtualenv 21.19.0-r0 | ✅ PASS | 2026-12-22 | [log](../../tests/logs/8.0.6/aarch64le/python3-virtualenv-21.19.0-r0.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image | apk:local-dists | python3-virtualenv 20.39.1-r0 | ✅ PASS | 2026-11-04 | [log](../../tests/logs/x86_64/python3-virtualenv-20.39.1-r0.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | python3-virtualenv 20.39.1-r0 | ✅ PASS | 2026-11-24 | [log](../../tests/logs/8.0.6/x86_64/python3-virtualenv-20.39.1-r0.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | python3-virtualenv 20.39.1-r1 | ✅ PASS | 2026-11-27 | [log](../../tests/logs/8.0.6/x86_64/python3-virtualenv-20.39.1-r1.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | python3-virtualenv 21.17.3-r0 | ✅ PASS | 2026-12-12 | [log](../../tests/logs/8.0.6/x86_64/python3-virtualenv-21.17.3-r0.log) |
+| x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | python3-virtualenv 21.19.0-r0 | ✅ PASS | 2026-12-21 | [log](../../tests/logs/8.0.6/x86_64/python3-virtualenv-21.19.0-r0.log) |
 
 The targets are stock QNX SDP 8.0 QEMU images; [docs/qemu-test-vms.md](../../docs/qemu-test-vms.md) shows how to build the same ones and run the same commands yourself.
 
 ## Versions
 
-This recipe builds **21.17.3**. Kept from earlier: `20.39.1` ([recipe and patches](versions/20.39.1/)). Every version stays available: packages in `dists/8.0/<arch>/` (`apk add python3-virtualenv=<version>`), sources in `ported/python3-virtualenv/<version>/`, results per version in `tests/results/`. Newer upstream releases: `scripts/check-updates python3-virtualenv`; port one with `scripts/port-update python3-virtualenv`.
+This recipe builds **21.19.0**. Kept from earlier: `20.39.1` ([recipe and patches](versions/20.39.1/)), `21.17.3` ([recipe and patches](versions/21.17.3/)). Every version stays available: packages in `dists/8.0/<arch>/` (`apk add python3-virtualenv=<version>`), sources in `ported/python3-virtualenv/<version>/`, results per version in `tests/results/`. Newer upstream releases: `scripts/check-updates python3-virtualenv`; port one with `scripts/port-update python3-virtualenv`.
 
 <details><summary>recipe.sh</summary>
 
@@ -222,9 +224,9 @@ This recipe builds **21.17.3**. Kept from earlier: `20.39.1` ([recipe and patche
 # Pure Python: the published wheel is platform independent, so it is
 # installed as released (see scripts/lib/pywheel.sh).
 # Its console scripts are written as launchers (qnx_py_scripts).
-VERSION=21.17.3
-TARBALL=https://files.pythonhosted.org/packages/16/83/2823838178d413f0df94897a26da827f539fbb40b139f86c6fcbb17d3d09/virtualenv-21.17.3-py3-none-any.whl
-SHA256=f5b1a2beba2fcb0c0c2a2eed7ba25af330f213d67b31eb6ffca64a3151fe7997
+VERSION=21.19.0
+TARBALL=https://files.pythonhosted.org/packages/03/a2/03d05e41314b1367e214637e4a0fd1d9da95f419fe79207302cb6f5635ea/virtualenv-21.19.0-py3-none-any.whl
+SHA256=184ab6a8b4653ad148ab9bedab2c8b5c79c83736b3a7ece1d5c629780cccbb5b
 DEPS="python3 python3-distlib python3-filelock python3-platformdirs python3-packaging python3-python-discovery"
 # Python modules are imported, not linked: what they need is named here.
 RUNTIME_DEPS="python3 python3-distlib python3-filelock python3-platformdirs python3-packaging python3-python-discovery"

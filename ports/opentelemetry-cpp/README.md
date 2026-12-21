@@ -67,15 +67,15 @@ source ./env.sh aarch64le              # or x86_64; once per shell
 
 `env.sh` sets up the cross compiler (`qcc`/`q++`), the staging tree `stage/<arch>/usr/local` (= `/usr/local` on the target), pkg-config, and the CMake/Meson toolchain files.
 
-**Build the dependencies first** (12 component(s)), or let `qnxbuild` do it:
+**Build the dependencies first** (14 component(s)), or let `qnxbuild` do it:
 
 ```bash
 ./scripts/qnxbuild protobuf grpc abseil curl nlohmann_json zlib openssl c-ares re2
 ```
 
-<details><summary>Full build chain (12)</summary>
+<details><summary>Full build chain (14)</summary>
 
-[`abseil`](../abseil/) [`brotli`](../brotli/) [`c-ares`](../c-ares/) [`curl`](../curl/) [`grpc`](../grpc/) [`nghttp2`](../nghttp2/) [`nlohmann_json`](../nlohmann_json/) [`openssl`](../openssl/) [`protobuf`](../protobuf/) [`re2`](../re2/) [`zlib`](../zlib/) [`zstd`](../zstd/)
+[`abseil`](../abseil/) [`brotli`](../brotli/) [`c-ares`](../c-ares/) [`curl`](../curl/) [`grpc`](../grpc/) [`nghttp2`](../nghttp2/) [`nghttp3`](../nghttp3/) [`ngtcp2`](../ngtcp2/) [`nlohmann_json`](../nlohmann_json/) [`openssl`](../openssl/) [`protobuf`](../protobuf/) [`re2`](../re2/) [`zlib`](../zlib/) [`zstd`](../zstd/)
 </details>
 
 ### 2. Get the upstream source
@@ -139,7 +139,7 @@ DESTDIR=$STAGE cmake --install build/$QNX_ARCH/opentelemetry-cpp
 
 Why the configuration looks like this (from [`recipe.sh`](recipe.sh)):
 
-- opentelemetry-cpp: the OpenTelemetry C++ client -- the tracing, metrics and logs API, the SDK behind it, and exporters. Built (shared libraries): API, SDK, the ostream and in-memory exporters, and the OTLP exporters over HTTP (curl, protobuf, nlohmann_json), over gRPC (the ported grpc/protobuf/abseil) and to files; gzip compression of OTLP/HTTP requests (zlib). Left out: Prometheus, Zipkin, Elasticsearch, the OpenTracing shim and the YAML configuration (each needs a library that is not ported), examples, tests and benchmarks. The OTLP protocol classes are generated at build time from the opentelemetry-proto submodule, so protoc and grpc_cpp_plugin must be build machine programs: the ones the protobuf and grpc recipes built for themselves (build/host/protobuf, build/host/grpc).  protobuf 29 gencode only compiles against the exact runtime version, which is why it has to be that protoc (29.3) and not any other one on the PATH.
+- opentelemetry-cpp: the OpenTelemetry C++ client -- the tracing, metrics and logs API, the SDK behind it, and exporters. Built (shared libraries): API, SDK, the ostream and in-memory exporters, and the OTLP exporters over HTTP (curl, protobuf, nlohmann_json), over gRPC (the ported grpc/protobuf/abseil) and to files; gzip compression of OTLP/HTTP requests (zlib). Left out: Prometheus, Zipkin, Elasticsearch, the OpenTracing shim and the YAML configuration (each needs a library that is not ported), examples, tests and benchmarks. The OTLP protocol classes are generated at build time from the opentelemetry-proto submodule, so protoc and grpc_cpp_plugin must be build machine programs: the ones the protobuf and grpc recipes built for themselves (build/host/protobuf, build/host/grpc).  protobuf 29 gencode only compiles against the exact runtime version, which is why it has to be that protoc (29.6) and not any other one on the PATH.
 
 Or all of steps 2–4 at once: `./scripts/qnxbuild -a $QNX_ARCH opentelemetry-cpp`.
 
@@ -261,11 +261,13 @@ Results recorded in [`tests/results/`](../../tests/results/) (`scripts/record-re
 | aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | opentelemetry-cpp 1.30.0-r1 | ✅ PASS | 2026-11-25 | [log](../../tests/logs/8.0.6/aarch64le/opentelemetry-cpp-1.30.0-r1.log) |
 | aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | opentelemetry-cpp 1.30.0-r2 | ✅ PASS | 2026-11-27 | [log](../../tests/logs/8.0.6/aarch64le/opentelemetry-cpp-1.30.0-r2.log) |
 | aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | opentelemetry-cpp 1.30.0-r3 | ✅ PASS | 2026-12-08 | [log](../../tests/logs/8.0.6/aarch64le/opentelemetry-cpp-1.30.0-r3.log) |
+| aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | opentelemetry-cpp 1.30.0-r4 | ✅ PASS | 2026-12-21 | [log](../../tests/logs/8.0.6/aarch64le/opentelemetry-cpp-1.30.0-r4.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image | apk:local-dists | opentelemetry-cpp 1.30.0-r0 | ✅ PASS | 2026-11-13 | [log](../../tests/logs/x86_64/opentelemetry-cpp-1.30.0-r0.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | opentelemetry-cpp 1.30.0-r0 | ✅ PASS | 2026-11-21 | [log](../../tests/logs/8.0.6/x86_64/opentelemetry-cpp-1.30.0-r0.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | opentelemetry-cpp 1.30.0-r1 | ✅ PASS | 2026-11-24 | [log](../../tests/logs/8.0.6/x86_64/opentelemetry-cpp-1.30.0-r1.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | opentelemetry-cpp 1.30.0-r2 | ✅ PASS | 2026-11-27 | [log](../../tests/logs/8.0.6/x86_64/opentelemetry-cpp-1.30.0-r2.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | opentelemetry-cpp 1.30.0-r3 | ✅ PASS | 2026-12-08 | [log](../../tests/logs/8.0.6/x86_64/opentelemetry-cpp-1.30.0-r3.log) |
+| x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | opentelemetry-cpp 1.30.0-r4 | ✅ PASS | 2026-12-21 | [log](../../tests/logs/8.0.6/x86_64/opentelemetry-cpp-1.30.0-r4.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6), devc-pty as root | apk:local-dists | opentelemetry-cpp 1.30.0-r0 | ✅ PASS | 2026-11-21 | [log](../../tests/logs/8.0.6/x86_64/opentelemetry-cpp-1.30.0-r0.log) |
 
 The targets are stock QNX SDP 8.0 QEMU images; [docs/qemu-test-vms.md](../../docs/qemu-test-vms.md) shows how to build the same ones and run the same commands yourself.
@@ -293,7 +295,7 @@ This recipe builds **1.30.0**. Every version stays available: packages in `dists
 # machine programs: the ones the protobuf and grpc recipes built for
 # themselves (build/host/protobuf, build/host/grpc).  protobuf 29 gencode only
 # compiles against the exact runtime version, which is why it has to be that
-# protoc (29.3) and not any other one on the PATH.
+# protoc (29.6) and not any other one on the PATH.
 VERSION=1.30.0; GIT=https://github.com/open-telemetry/opentelemetry-cpp.git; REF=v1.30.0
 DEPS="protobuf grpc abseil curl nlohmann_json zlib openssl c-ares re2"
 BUILDSYS=cmake

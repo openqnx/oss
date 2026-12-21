@@ -1,0 +1,32 @@
+Fast DDS: the bundled Asio without SA_RESTART on QNX.
+
+In 2.14.8 the thirdparty/asio submodule is Asio 1.34.2 (another commit than
+2.14.4's, which built here), and the sources that include <asio.hpp> stop at
+signal_set_base, whose flags use SA_RESTART. QNX 8.0 does not implement
+SA_RESTART (its <signal.h> leaves it out as "not supported yet"). Define the
+flag as 0 there, as ports/boost does for Boost.Asio: a zero bit means "do not
+request restart", which is the behaviour QNX has.
+
+Upstream-Status: QNX-specific
+
+diff --git a/thirdparty/asio/asio/include/asio/detail/socket_types.hpp b/thirdparty/asio/asio/include/asio/detail/socket_types.hpp
+index c1be377..af9a2f3 100644
+--- a/thirdparty/asio/asio/include/asio/detail/socket_types.hpp
++++ b/thirdparty/asio/asio/include/asio/detail/socket_types.hpp
+@@ -411,7 +411,15 @@ const int max_iov_len = IOV_MAX;
+ // POSIX platforms are not required to define IOV_MAX.
+ const int max_iov_len = 16;
+ # endif
+-# define ASIO_OS_DEF_SA_RESTART SA_RESTART
++# if defined(__QNXNTO__) && !defined(SA_RESTART)
++// QNX 8.0 does not implement SA_RESTART -- <signal.h> keeps the definition
++// commented out as "not supported yet". Map it to 0 so signal_set_base::flags
++// still compiles; a zero bit simply means "do not request restart", which is
++// exactly the behaviour QNX provides.
++#  define ASIO_OS_DEF_SA_RESTART 0
++# else
++#  define ASIO_OS_DEF_SA_RESTART SA_RESTART
++# endif
+ # define ASIO_OS_DEF_SA_NOCLDSTOP SA_NOCLDSTOP
+ # define ASIO_OS_DEF_SA_NOCLDWAIT SA_NOCLDWAIT
+ #endif

@@ -1,0 +1,23 @@
+configure.ac: use the BPF link layer on QNX, whose network stack is FreeBSD's.
+
+QNX 8's network stack, io-sock, is FreeBSD's: link-level addresses are
+struct sockaddr_dl, the interface list comes from sysctl(CTL_NET, PF_ROUTE,
+..., NET_RT_IFLIST) (libsocket has sysctl), and raw frames go through
+/dev/bpf, which libpcap's BPF capture uses. arp-scan's link-bpf.c reads the
+interface's MAC address exactly that way, so QNX takes the BSD branch.
+Without it configure stops with "Host operating system nto-qnx8.0.0 is not
+supported".
+
+Upstream-Status: QNX-specific
+
+--- a/configure.ac
++++ b/configure.ac
+@@ -113,7 +113,7 @@
+       AC_CHECK_HEADERS([netpacket/packet.h net/if.h])
+       AC_LIBOBJ([link-packet-socket])
+       ;;
+-   *freebsd* | *darwin* | *openbsd* | *netbsd* | *dragonfly* )
++   *freebsd* | *darwin* | *openbsd* | *netbsd* | *dragonfly* | *nto-qnx* )
+       AC_MSG_NOTICE([Using BPF link layer implementation.])
+ dnl We need to specify additional headers to include here, because several
+ dnl BSD variants require certain headers to be included before others will

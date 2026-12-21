@@ -1,0 +1,56 @@
+Use the BSD routing-socket code for the default interface and gateway on QNX.
+
+QNX 8's network stack, io-sock, is FreeBSD's: the interface list and the
+route to an address come from the routing socket and sysctl(NET_RT_IFLIST)
+as on the BSDs (struct rt_msghdr followed by sockaddrs with sa_len, link
+addresses as struct sockaddr_dl). masscan's BSD code for the default
+interface and gateway is therefore right for QNX, but it is selected by
+__FreeBSD__ and friends only, so on QNX neither function was compiled and
+masscan could not find the adapter or the router. The sockaddrs in a route
+message are padded to a long (SA_SIZE() in QNX's <net/route.h>), which is
+what ROUNDUP must step over.
+
+Upstream-Status: QNX-specific
+
+--- a/src/rawsock-getif.c
++++ b/src/rawsock-getif.c
+@@ -9,7 +9,7 @@
+ #include "util-malloc.h"
+ #include "logger.h"
+ 
+-#if defined(__APPLE__) || defined(__FreeBSD__) || defined(__NetBSD__) || defined(__OpenBSD__) || defined(__sun__)
++#if defined(__APPLE__) || defined(__FreeBSD__) || defined(__NetBSD__) || defined(__OpenBSD__) || defined(__sun__) || defined(__QNXNTO__)
+ #include <unistd.h>
+ #include <sys/socket.h>
+ #include <net/route.h>
+@@ -27,6 +27,9 @@
+ # define ROUNDUP(a)           ROUNDUP2((a), sizeof(int))
+ #elif defined(__OpenBSD__)
+ # define ROUNDUP(a)           ROUNDUP2((a), sizeof(int))
++#elif defined(__QNXNTO__)
++/* io-sock (FreeBSD's stack): SA_SIZE() in <net/route.h> pads to a long */
++# define ROUNDUP(a)           ROUNDUP2((a), sizeof(long))
+ #else
+ # error unknown platform
+ #endif
+--- a/src/rawsock-getroute.c
++++ b/src/rawsock-getroute.c
+@@ -10,7 +10,7 @@
+ #include "massip-parse.h"
+ #include "logger.h"
+ 
+-#if defined(__APPLE__) || defined(__FreeBSD__) || defined(__NetBSD__) || defined(__OpenBSD__) || defined(__sun__)
++#if defined(__APPLE__) || defined(__FreeBSD__) || defined(__NetBSD__) || defined(__OpenBSD__) || defined(__sun__) || defined(__QNXNTO__)
+ #include <unistd.h>
+ #include <sys/socket.h>
+ #include <net/route.h>
+@@ -28,6 +28,9 @@
+ # define ROUNDUP(a)           ROUNDUP2((a), sizeof(int))
+ #elif defined(__OpenBSD__)
+ # define ROUNDUP(a)           ROUNDUP2((a), sizeof(int))
++#elif defined(__QNXNTO__)
++/* io-sock (FreeBSD's stack): SA_SIZE() in <net/route.h> pads to a long */
++# define ROUNDUP(a)           ROUNDUP2((a), sizeof(long))
+ #else
+ # error unknown platform
+ #endif

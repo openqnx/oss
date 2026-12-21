@@ -1,0 +1,29 @@
+Derive Leptonica_INCLUDE_DIRS from the installed config file's location.
+
+LeptonicaConfig.cmake sets Leptonica_INCLUDE_DIRS to the absolute install
+prefix (/usr/local/include and /usr/local/include/leptonica). In a cross
+build the package is found in the staging tree, but those paths name the
+build machine's own /usr/local: Tesseract, which uses the variable, then
+fails with "allheaders.h: No such file or directory". The directories are
+now derived from the location of the installed file itself, as CMake's
+own generated LeptonicaTargets.cmake does for the imported target; for a
+normal installation the result is the same path.
+
+Upstream-Status: Pending
+
+--- a/cmake/templates/LeptonicaConfig.cmake.in
++++ b/cmake/templates/LeptonicaConfig.cmake.in
+@@ -43,8 +43,11 @@
+ # Include directories to add to the user project:
+ # ======================================================
+ 
+-# Provide the include directories to the caller
+-set(Leptonica_INCLUDE_DIRS      "@INCLUDE_DIR@")
++# Provide the include directories to the caller: found from where this file
++# is installed ($prefix/lib/cmake/leptonica), so that a staged or relocated
++# installation names its own headers, not the configured install prefix.
++get_filename_component(_leptonica_prefix "${CMAKE_CURRENT_LIST_DIR}/../../.." ABSOLUTE)
++set(Leptonica_INCLUDE_DIRS      "${_leptonica_prefix}/include;${_leptonica_prefix}/include/leptonica")
+ 
+ # ====================================================================
+ # Link libraries:

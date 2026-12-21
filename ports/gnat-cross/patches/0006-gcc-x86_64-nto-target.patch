@@ -1,0 +1,155 @@
+Why: GCC has no x86-64 QNX Neutrino compiler target either (config.gcc's
+i[34567]86-*-nto-qnx* is the 32-bit QNX 6 one). This adds x86_64-*-nto-qnx*
+with the specs, predefined macros (__X86_64__, __LITTLEENDIAN__,
+__PRAGMA_PACK_PUSH_POP__ ...) and <stdint.h> types of the QNX SDP 8.0
+x86_64-pc-nto-qnx8.0.0 compiler (gcc 12.2 -dumpspecs / -dM -E), 64-bit only;
+libraries in <sysroot>/x86_64/{lib,usr/lib}. As in the SDP compiler, the
+unwinder is linked statically (libgcc_eh) unless -shared-libgcc is given.
+
+--- a/gcc/config.gcc
++++ b/gcc/config.gcc
+@@ -1968,6 +1968,14 @@
+ i[34567]86-*-freebsd*)
+ 	tm_file="${tm_file} i386/unix.h i386/att.h elfos.h ${fbsd_tm_file} i386/freebsd.h"
+ 	;;
++x86_64-*-nto-qnx*)
++	# QNX Neutrino (SDP 8.0), 64-bit: see i386/x86_64-nto.h.
++	tm_file="${tm_file} i386/unix.h i386/att.h elfos.h i386/x86-64.h i386/x86_64-nto.h"
++	thread_file='posix'
++	default_gnu_indirect_function=yes
++	gnu_ld=yes
++	gas=yes
++	;;
+ x86_64-*-freebsd*)
+ 	tm_file="${tm_file} i386/unix.h i386/att.h elfos.h ${fbsd_tm_file} i386/x86-64.h i386/freebsd.h i386/freebsd64.h"
+ 	;;
+--- /dev/null
++++ b/gcc/config/i386/x86_64-nto.h
+@@ -0,0 +1,127 @@
++/* Definitions for x86-64 running QNX Neutrino (SDP 8.0).
++   Copyright (C) 2026 Free Software Foundation, Inc.
++
++   This file is part of GCC.
++
++   GCC is free software; you can redistribute it and/or modify it
++   under the terms of the GNU General Public License as published by
++   the Free Software Foundation; either version 3, or (at your option)
++   any later version.
++
++   GCC is distributed in the hope that it will be useful, but
++   WITHOUT ANY WARRANTY; without even the implied warranty of
++   MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the GNU
++   General Public License for more details.
++
++   You should have received a copy of the GNU General Public License
++   along with GCC; see the file COPYING3.  If not see
++   <http://www.gnu.org/licenses/>.  */
++
++/* As aarch64/aarch64-nto.h: the values follow the QNX SDP 8.0 compiler
++   (x86_64-pc-nto-qnx8.0.0-gcc 12.2, "-dumpspecs" and "-dM -E"), 64-bit
++   only (the SDP's -m32 multilib is not provided).  The sysroot
++   (--with-sysroot=<SDP>/target/qnx) takes the place of $QNX_TARGET.  */
++
++#ifndef GCC_X86_64_NTO_H
++#define GCC_X86_64_NTO_H
++
++#undef  TARGET_OS_CPP_BUILTINS
++#define TARGET_OS_CPP_BUILTINS()		\
++  do						\
++    {						\
++      builtin_define ("__QNXNTO__");		\
++      builtin_define ("__QNX__=800");		\
++      builtin_define ("__ELF__");		\
++      builtin_define ("__X86_64__");		\
++      builtin_define ("__LITTLEENDIAN__");	\
++      /* <_pack64.h>: "#pragma pack(push, 0)", natural alignment.  */ \
++      builtin_define ("__PRAGMA_PACK_PUSH_POP__");	\
++      builtin_assert ("system=qnx");		\
++      builtin_assert ("system=qnxnto");		\
++      builtin_assert ("system=nto");		\
++      builtin_assert ("system=unix");		\
++    }						\
++  while (0)
++
++#undef  CPP_SPEC
++#define CPP_SPEC "%{posix:-D_POSIX_SOURCE} %{pthread:}"
++
++#undef  STANDARD_STARTFILE_PREFIX_1
++#define STANDARD_STARTFILE_PREFIX_1 "/x86_64/lib/"
++#undef  STANDARD_STARTFILE_PREFIX_2
++#define STANDARD_STARTFILE_PREFIX_2 "/x86_64/usr/lib/"
++
++#undef  STARTFILE_SPEC
++#define STARTFILE_SPEC \
++  "%{!shared: %{!symbolic: %{pg|p:mcrt1.o%s;:crt1.o%s}}} crti.o%s crtbegin.o%s"
++
++#undef  ENDFILE_SPEC
++#define ENDFILE_SPEC "crtend.o%s crtn.o%s"
++
++#define NTO_DYNAMIC_LINKER "/usr/lib/ldqnx-64.so.2"
++
++#undef  LINK_SPEC
++#define LINK_SPEC \
++  "%{!static:--eh-frame-hdr} -m elf_x86_64 %{h*} %{v:-V} %{b} \
++   %{!r:--build-id=md5} --warn-shared-textrel -zrelro -znow \
++   %{shared:-shared} %{symbolic:-Bsymbolic} %{G:-G} \
++   %{!shared: %{!static: %{rdynamic:-export-dynamic} \
++     -dynamic-linker " NTO_DYNAMIC_LINKER "} %{static:-static}} \
++   %{!static:-rpath-link %R/x86_64/lib:%R/x86_64/usr/lib}"
++
++#undef  LIB_SPEC
++#define LIB_SPEC \
++  "%{!symbolic: -lc %{shared:-lcS} %{!no-pie:-lcS} %{no-pie:-lc}}"
++
++/* The SDP x86-64 compiler links the unwinder statically unless
++   -shared-libgcc is given.  */
++#undef  REAL_LIBGCC_SPEC
++#define REAL_LIBGCC_SPEC \
++  "%{static|static-libgcc:-lgcc -lgcc_eh}%{!static:%{!static-libgcc:\
++   %{!shared:%{!shared-libgcc:-lgcc -lgcc_eh}%{shared-libgcc:-lgcc_s -lgcc}}\
++   %{shared:%{shared-libgcc:-lgcc_s}%{!shared-libgcc:-lgcc}}}}"
++
++#undef  THREAD_MODEL_SPEC
++#define THREAD_MODEL_SPEC "posix"
++
++#undef  WCHAR_TYPE
++#define WCHAR_TYPE "unsigned int"
++#undef  WCHAR_TYPE_SIZE
++#define WCHAR_TYPE_SIZE 32
++#undef  WINT_TYPE
++#define WINT_TYPE "int"
++
++#undef  SIZE_TYPE
++#define SIZE_TYPE "long unsigned int"
++#undef  PTRDIFF_TYPE
++#define PTRDIFF_TYPE "long int"
++
++#define SIG_ATOMIC_TYPE "int"
++#define INT8_TYPE "signed char"
++#define INT16_TYPE "short int"
++#define INT32_TYPE "int"
++#define INT64_TYPE "long int"
++#define UINT8_TYPE "unsigned char"
++#define UINT16_TYPE "short unsigned int"
++#define UINT32_TYPE "unsigned int"
++#define UINT64_TYPE "long unsigned int"
++#define INT_LEAST8_TYPE "signed char"
++#define INT_LEAST16_TYPE "short int"
++#define INT_LEAST32_TYPE "int"
++#define INT_LEAST64_TYPE "long int"
++#define UINT_LEAST8_TYPE "unsigned char"
++#define UINT_LEAST16_TYPE "short unsigned int"
++#define UINT_LEAST32_TYPE "unsigned int"
++#define UINT_LEAST64_TYPE "long unsigned int"
++#define INT_FAST8_TYPE "signed char"
++#define INT_FAST16_TYPE "short int"
++#define INT_FAST32_TYPE "int"
++#define INT_FAST64_TYPE "long int"
++#define UINT_FAST8_TYPE "unsigned char"
++#define UINT_FAST16_TYPE "short unsigned int"
++#define UINT_FAST32_TYPE "unsigned int"
++#define UINT_FAST64_TYPE "long unsigned int"
++#define INTPTR_TYPE "long int"
++#define UINTPTR_TYPE "long unsigned int"
++
++#endif /* GCC_X86_64_NTO_H */

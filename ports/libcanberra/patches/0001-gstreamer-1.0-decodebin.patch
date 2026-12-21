@@ -1,0 +1,44 @@
+GStreamer driver: use GStreamer 1.0's decodebin and its pad-added signal
+
+libcanberra 0.30 was moved to the GStreamer 1.0 API (gstreamer-1.0 in
+configure.ac) but its playback pipeline still asked for two GStreamer 0.10
+names: the element "decodebin2" and its "new-decoded-pad" signal. GStreamer
+1.x has neither -- decodebin2 was renamed decodebin and the signal is the
+generic GstElement "pad-added", whose handler takes no "last" argument -- so
+every sound failed at gst_element_factory_make() with CA_ERROR_OOM and
+nothing played. Not specific to QNX: any GStreamer 1.x build of 0.30 has it.
+With it the GStreamer driver plays through decodebin, audioconvert,
+audioresample and autoaudiosink (QNX's sink, or fakesink when the target has
+no sound device).
+
+Upstream-Status: Pending (generic GStreamer 1.0 fix; upstream has had no release since 0.30)
+
+--- a/src/gstreamer.c
++++ b/src/gstreamer.c
+@@ -297,7 +297,7 @@
+         return CA_SUCCESS;
+ }
+ 
+-static void on_pad_added(GstElement *element, GstPad *pad, gboolean arg1, gpointer data)
++static void on_pad_added(GstElement *element, GstPad *pad, gpointer data)
+ {
+         GstStructure *structure;
+         GstElement *sinkelement;
+@@ -433,7 +433,7 @@
+         out->context = c;
+ 
+         if (!(out->pipeline = gst_pipeline_new(NULL))
+-            || !(decodebin = gst_element_factory_make("decodebin2", NULL))
++            || !(decodebin = gst_element_factory_make("decodebin", NULL))
+             || !(audioconvert = gst_element_factory_make("audioconvert", NULL))
+             || !(audioresample = gst_element_factory_make("audioresample", NULL))
+             || !(sink = gst_element_factory_make("autoaudiosink", NULL))
+@@ -463,7 +463,7 @@
+         gst_bus_set_sync_handler(bus, bus_cb, out, NULL);
+         gst_object_unref(bus);
+ 
+-        g_signal_connect(decodebin, "new-decoded-pad",
++        g_signal_connect(decodebin, "pad-added",
+                          G_CALLBACK (on_pad_added), abin);
+         gst_bin_add_many(GST_BIN (abin), audioconvert, audioresample, sink, NULL);
+         gst_element_link_many(audioconvert, audioresample, sink, NULL);

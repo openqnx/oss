@@ -7,7 +7,7 @@ BUILDSYS=custom
 #
 # protobuf, abseil and c-ares come from their own recipes (PROVIDER=package).
 # With PROVIDER=module gRPC installed its bundled copies over the tree: a second
-# protobuf (29.0 beside 29.3), a second abseil, and c-ares's libcares.pc and
+# protobuf (29.0 beside 29.6), a second abseil, and c-ares's libcares.pc and
 # libcares.a overwritten by the bundled c-ares.  re2 likewise comes from its
 # own recipe: as a module, gRPC installed its bundled re2's headers over it.
 _HB() { echo "$BUILD_DIR/host/grpc"; }
@@ -27,7 +27,7 @@ do_configure() {
   fi
   local HOST_PROTOC HOST_PLUGIN
   # The protoc that matches the staged runtime -- the protobuf recipe's host
-  # build (29.3), not the one bundled with gRPC (29.0).  protobuf 29 gencode
+  # build (29.6), not the one bundled with gRPC (29.0).  protobuf 29 gencode
   # #errors unless PROTOBUF_VERSION matches exactly.
   HOST_PROTOC=$(find "$BUILD_DIR/host/protobuf" \( -type f -o -type l \) -name protoc | head -1)
   HOST_PLUGIN=$(find "$HB" \( -type f -o -type l \) -name grpc_cpp_plugin | head -1)

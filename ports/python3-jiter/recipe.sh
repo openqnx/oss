@@ -6,9 +6,9 @@
 # A PyO3 extension module built with maturin for the QNX target
 # (scripts/lib/pyrust.sh); Cargo.lock in the source distribution pins the
 # crates.
-VERSION=0.19.0
-TARBALL=https://files.pythonhosted.org/packages/67/de/8dfd06a2153d8ab6a83a8ca8f8ae3ff860ce2fe324ee6a5d05294b621c2a/jiter-0.19.0.tar.gz
-SHA256=ba3064f8be276d7cfb83c2fb85c858be533da2c2f80f9b048c3781b45a57a195
+VERSION=0.21.0
+TARBALL=https://files.pythonhosted.org/packages/9a/20/8c1f26cf52b727ffa85be9d914f43ddc99c9480a92730590e558968ce637/jiter-0.21.0.tar.gz
+SHA256=7c16b3907517644790b72a5c1616096caf355a018ef4431273b15493ce0b1eb8
 DEPS="python3 python3-maturin rust"
 RUNTIME_DEPS="python3"
 BUILDSYS=custom

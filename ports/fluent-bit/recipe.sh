@@ -1,5 +1,5 @@
 # fluent-bit: log and metrics processor and forwarder (inputs: tail, syslog, TCP, HTTP, CPU/memory ...; outputs: HTTP, Elasticsearch/OpenSearch, Loki, Prometheus, file, stdout ...). Ported by request; see ports/fluent-bit/README.md.
-VERSION=5.2.1; GIT=https://github.com/fluent/fluent-bit.git; REF=v5.2.1
+VERSION=5.2.2; GIT=https://github.com/fluent/fluent-bit.git; REF=v5.2.2
 # OpenSSL for TLS; c-ares (DNS) from its own port, which carries the QNX
 # epoll fix the bundled copy lacks (FLB_PREFER_SYSTEM_LIB_CARES). The other
 # libraries it uses (msgpack, monkey, nghttp2, sqlite, zstd, ...) are bundled

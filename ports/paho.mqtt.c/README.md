@@ -1,4 +1,4 @@
-# paho.mqtt.c 1.3.16
+# paho.mqtt.c 1.3.17
 
 > Eclipse Paho MQTT client library for C
 
@@ -6,7 +6,7 @@
 
 | | |
 |---|---|
-| Upstream | https://github.com/eclipse-paho/paho.mqtt.c.git (tag `v1.3.16`) |
+| Upstream | https://github.com/eclipse-paho/paho.mqtt.c.git (tag `v1.3.17`) |
 | Build system | CMake |
 | QNX patches | 1 |
 | Build dependencies | [`openssl`](../openssl/) |
@@ -76,7 +76,7 @@ source ./env.sh aarch64le              # or x86_64; once per shell
 ### 2. Get the upstream source
 
 ```bash
-git clone --depth 1 -b v1.3.16 --recurse-submodules --shallow-submodules \
+git clone --depth 1 -b v1.3.17 --recurse-submodules --shallow-submodules \
     https://github.com/eclipse-paho/paho.mqtt.c.git src/paho.mqtt.c
 ```
 
@@ -121,16 +121,16 @@ Or all of steps 2–4 at once: `./scripts/qnxbuild -a $QNX_ARCH paho.mqtt.c`.
 ```
 /usr/local/lib/libpaho-mqtt3a.so
 /usr/local/lib/libpaho-mqtt3a.so.1
-/usr/local/lib/libpaho-mqtt3a.so.1.3.16
+/usr/local/lib/libpaho-mqtt3a.so.1.3.17
 /usr/local/lib/libpaho-mqtt3as.so
 /usr/local/lib/libpaho-mqtt3as.so.1
-/usr/local/lib/libpaho-mqtt3as.so.1.3.16
+/usr/local/lib/libpaho-mqtt3as.so.1.3.17
 /usr/local/lib/libpaho-mqtt3c.so
 /usr/local/lib/libpaho-mqtt3c.so.1
-/usr/local/lib/libpaho-mqtt3c.so.1.3.16
+/usr/local/lib/libpaho-mqtt3c.so.1.3.17
 /usr/local/lib/libpaho-mqtt3cs.so
 /usr/local/lib/libpaho-mqtt3cs.so.1
-/usr/local/lib/libpaho-mqtt3cs.so.1.3.16
+/usr/local/lib/libpaho-mqtt3cs.so.1.3.17
 /usr/local/bin/MQTTVersion
 ```
 
@@ -216,7 +216,7 @@ PASS paho.mqtt.c
    - broker: clients acknowledged the QoS 1 echoes
    - broker: topic and payload bytes as sent
    - broker: clean DISCONNECTs, no malformed packets
-   - MQTTVersion reports 1.3.16
+   - MQTTVersion reports 1.3.17
 
 Results recorded in [`tests/results/`](../../tests/results/) (`scripts/record-results`, `scripts/verify-on-target`):
 
@@ -228,23 +228,25 @@ Results recorded in [`tests/results/`](../../tests/results/) (`scripts/record-re
 | aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | paho.mqtt.c 1.3.14-r0 | ✅ PASS | 2026-11-21 | [log](../../tests/logs/8.0.6/aarch64le/paho.mqtt.c-1.3.14-r0.log) |
 | aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | paho.mqtt.c 1.3.16-r0 | ✅ PASS | 2026-11-24 | [log](../../tests/logs/8.0.6/aarch64le/paho.mqtt.c-1.3.16-r0.log) |
 | aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | paho.mqtt.c 1.3.16-r1 | ✅ PASS | 2026-11-27 | [log](../../tests/logs/8.0.6/aarch64le/paho.mqtt.c-1.3.16-r1.log) |
+| aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | paho.mqtt.c 1.3.17-r0 | ✅ PASS | 2026-12-22 | [log](../../tests/logs/8.0.6/aarch64le/paho.mqtt.c-1.3.17-r0.log) |
 | x86_64 | QEMU x86_64 (mkqnximage image + SDP runtime libraries) | bundle | – | ✅ PASS | 2026-10-30 | – |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image | apk:local-dists | paho.mqtt.c 1.3.14-r0 | ✅ PASS | 2026-10-31 | [log](../../tests/logs/x86_64/paho.mqtt.c-1.3.14-r0.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image | apk:local-dists | paho.mqtt.c 1.3.14-r0 | ✅ PASS | 2026-11-01 | [log](../../tests/logs/x86_64/paho.mqtt.c-1.3.14-r0.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | paho.mqtt.c 1.3.14-r0 | ✅ PASS | 2026-11-21 | [log](../../tests/logs/8.0.6/x86_64/paho.mqtt.c-1.3.14-r0.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | paho.mqtt.c 1.3.16-r0 | ✅ PASS | 2026-11-24 | [log](../../tests/logs/8.0.6/x86_64/paho.mqtt.c-1.3.16-r0.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | paho.mqtt.c 1.3.16-r1 | ✅ PASS | 2026-11-27 | [log](../../tests/logs/8.0.6/x86_64/paho.mqtt.c-1.3.16-r1.log) |
+| x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | paho.mqtt.c 1.3.17-r0 | ✅ PASS | 2026-12-21 | [log](../../tests/logs/8.0.6/x86_64/paho.mqtt.c-1.3.17-r0.log) |
 
 The targets are stock QNX SDP 8.0 QEMU images; [docs/qemu-test-vms.md](../../docs/qemu-test-vms.md) shows how to build the same ones and run the same commands yourself.
 
 ## Versions
 
-This recipe builds **1.3.16**. Kept from earlier: `1.3.14` ([recipe and patches](versions/1.3.14/)). Every version stays available: packages in `dists/8.0/<arch>/` (`apk add paho.mqtt.c=<version>`), sources in `ported/paho.mqtt.c/<version>/`, results per version in `tests/results/`. Newer upstream releases: `scripts/check-updates paho.mqtt.c`; port one with `scripts/port-update paho.mqtt.c`.
+This recipe builds **1.3.17**. Kept from earlier: `1.3.14` ([recipe and patches](versions/1.3.14/)), `1.3.16` ([recipe and patches](versions/1.3.16/)). Every version stays available: packages in `dists/8.0/<arch>/` (`apk add paho.mqtt.c=<version>`), sources in `ported/paho.mqtt.c/<version>/`, results per version in `tests/results/`. Newer upstream releases: `scripts/check-updates paho.mqtt.c`; port one with `scripts/port-update paho.mqtt.c`.
 
 <details><summary>recipe.sh</summary>
 
 ```bash
-VERSION=1.3.16; GIT=https://github.com/eclipse-paho/paho.mqtt.c.git; REF=v1.3.16
+VERSION=1.3.17; GIT=https://github.com/eclipse-paho/paho.mqtt.c.git; REF=v1.3.17
 DEPS="openssl"
 CMAKE_ARGS_EXTRA=( -DPAHO_BUILD_SHARED=ON -DPAHO_BUILD_STATIC=ON
                    -DPAHO_WITH_SSL=ON -DPAHO_BUILD_SAMPLES=OFF

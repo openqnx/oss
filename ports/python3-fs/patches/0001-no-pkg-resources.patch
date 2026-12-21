@@ -1,0 +1,73 @@
+fs: namespace packages and opener entry points without pkg_resources
+
+PyFilesystem2 used pkg_resources in three places: fs/__init__.py and
+fs/opener/__init__.py declare namespace packages with
+pkg_resources.declare_namespace, and fs/opener/registry.py imports it to
+look up the "fs.opener" entry points of extensions. setuptools 82 removed
+pkg_resources (we ship setuptools 84), so "import fs" itself failed with
+"No module named 'pkg_resources'". The namespace declarations become
+pkgutil.extend_path (the standard library's form of the same thing: other
+distributions' fs.* packages on sys.path are still found) and the entry
+point lookups importlib.metadata.entry_points(group="fs.opener"[, name=]),
+whose entry points have the same .name and .load(). fs 2.4.16 (2022) is
+the latest release; upstream issues #577, #589 and #590 are still open.
+
+Upstream-Status: Pending
+
+diff --git a/fs/__init__.py b/fs/__init__.py
+index 97dc55b..9b64da6 100644
+--- a/fs/__init__.py
++++ b/fs/__init__.py
+@@ -1,7 +1,7 @@
+ """Python filesystem abstraction layer.
+ """
+ 
+-__import__("pkg_resources").declare_namespace(__name__)  # type: ignore
++__path__ = __import__("pkgutil").extend_path(__path__, __name__)  # type: ignore
+ 
+ from . import path
+ from ._fscompat import fsdecode, fsencode
+diff --git a/fs/opener/__init__.py b/fs/opener/__init__.py
+index 651a630..60822c4 100644
+--- a/fs/opener/__init__.py
++++ b/fs/opener/__init__.py
+@@ -3,7 +3,7 @@
+ """
+ 
+ # Declare fs.opener as a namespace package
+-__import__("pkg_resources").declare_namespace(__name__)  # type: ignore
++__path__ = __import__("pkgutil").extend_path(__path__, __name__)  # type: ignore
+ 
+ # Import opener modules so that `registry.install` if called on each opener
+ from . import appfs, ftpfs, memoryfs, osfs, tarfs, tempfs, zipfs
+diff --git a/fs/opener/registry.py b/fs/opener/registry.py
+index 1954723..71b9c2e 100644
+--- a/fs/opener/registry.py
++++ b/fs/opener/registry.py
+@@ -8,7 +8,7 @@ import typing
+ 
+ import collections
+ import contextlib
+-import pkg_resources
++from importlib.metadata import entry_points
+ 
+ from ..errors import ResourceReadOnly
+ from .base import Opener
+@@ -76,7 +76,7 @@ class Registry(object):
+         if self.load_extern:
+             _protocols.extend(
+                 entry_point.name
+-                for entry_point in pkg_resources.iter_entry_points("fs.opener")
++                for entry_point in entry_points(group="fs.opener")
+             )
+             _protocols = list(collections.OrderedDict.fromkeys(_protocols))
+         return _protocols
+@@ -103,7 +103,7 @@ class Registry(object):
+ 
+         if self.load_extern:
+             entry_point = next(
+-                pkg_resources.iter_entry_points("fs.opener", protocol), None
++                iter(entry_points(group="fs.opener", name=protocol)), None
+             )
+         else:
+             entry_point = None

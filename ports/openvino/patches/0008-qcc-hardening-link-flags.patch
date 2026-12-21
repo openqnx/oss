@@ -12,11 +12,9 @@ here patch 0002 makes it apply, hence this patch.
 
 Upstream-Status: Pending
 
-diff --git a/cmake/developer_package/compile_flags/sdl.cmake b/cmake/developer_package/compile_flags/sdl.cmake
-index b79226b7..be056242 100644
 --- a/cmake/developer_package/compile_flags/sdl.cmake
 +++ b/cmake/developer_package/compile_flags/sdl.cmake
-@@ -14,7 +14,8 @@ if(CMAKE_COMPILER_IS_GNUCXX OR OV_COMPILER_IS_CLANG OR (UNIX AND OV_COMPILER_IS_
+@@ -14,7 +14,8 @@
              set(OV_C_CXX_FLAGS "${OV_C_CXX_FLAGS} -D_FORTIFY_SOURCE=2")
          endif()
      endif()
@@ -26,8 +24,8 @@ index b79226b7..be056242 100644
          set(CMAKE_EXE_LINKER_FLAGS_RELEASE "${CMAKE_EXE_LINKER_FLAGS_RELEASE} -pie")
      endif()
  
-@@ -30,7 +31,8 @@ if(CMAKE_COMPILER_IS_GNUCXX OR OV_COMPILER_IS_CLANG OR (UNIX AND OV_COMPILER_IS_
-             set(OV_C_CXX_FLAGS "${OV_C_CXX_FLAGS} -s")
+@@ -30,7 +31,8 @@
+             set(OV_LINKER_FLAGS "${OV_LINKER_FLAGS} -s")
          endif()
          if(NOT MINGW AND NOT APPLE)
 -            set(OV_LINKER_FLAGS "${OV_LINKER_FLAGS} -z noexecstack -z relro -z now")

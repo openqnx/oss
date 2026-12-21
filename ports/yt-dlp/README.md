@@ -1,4 +1,4 @@
-# yt-dlp 2026.12.6
+# yt-dlp 2026.12.12
 
 > Download or stream video and audio from YouTube and other sites
 
@@ -6,8 +6,8 @@
 
 | | |
 |---|---|
-| Upstream | https://files.pythonhosted.org/packages/0c/76/fe095c284a3f5e2e58d13e3df86a9b0469685e1807472d23a3e8891b7ded/yt_dlp-2026.12.6-py3-none-any.whl |
-| SHA-256 | `68889fa4cd4a5fc89487cd0c53bb7e33ec1ec8213df249604a6a6bb7adde1992` |
+| Upstream | https://files.pythonhosted.org/packages/c8/b0/648ddb4e9c0a03af66f85e363f8034def1ca281c48e73118238e00676299/yt_dlp-2026.12.12-py3-none-any.whl |
+| SHA-256 | `76b13e5485f34841bf10807be1103bb9d8e0551c0aef9aedbfd0e8eb69d9d974` |
 | Build system | custom (see recipe) |
 | QNX patches | 0 |
 | Build dependencies | [`python3`](../python3/) |
@@ -79,10 +79,10 @@ source ./env.sh aarch64le              # or x86_64; once per shell
 ### 2. Get the upstream source
 
 ```bash
-URL=https://files.pythonhosted.org/packages/0c/76/fe095c284a3f5e2e58d13e3df86a9b0469685e1807472d23a3e8891b7ded/yt_dlp-2026.12.6-py3-none-any.whl
+URL=https://files.pythonhosted.org/packages/c8/b0/648ddb4e9c0a03af66f85e363f8034def1ca281c48e73118238e00676299/yt_dlp-2026.12.12-py3-none-any.whl
 mkdir -p dist src/yt-dlp
 curl -fL -o dist/$(basename $URL) $URL
-echo "68889fa4cd4a5fc89487cd0c53bb7e33ec1ec8213df249604a6a6bb7adde1992  dist/$(basename $URL)" | sha256sum -c -
+echo "76b13e5485f34841bf10807be1103bb9d8e0551c0aef9aedbfd0e8eb69d9d974  dist/$(basename $URL)" | sha256sum -c -
 tar xf dist/$(basename $URL) -C src/yt-dlp --strip-components=1
 ```
 
@@ -115,7 +115,7 @@ Or all of steps 2–4 at once: `./scripts/qnxbuild -a $QNX_ARCH yt-dlp`.
 
 ### 5. What it installs
 
-1058 files under `/usr/local`, 1 programs.
+1059 files under `/usr/local`, 1 programs.
 
 ```
 /usr/local/bin/yt-dlp
@@ -192,17 +192,19 @@ Results recorded in [`tests/results/`](../../tests/results/) (`scripts/record-re
 | aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | yt-dlp 2026.10.26-r1 | ✅ PASS | 2026-11-28 | [log](../../tests/logs/8.0.6/aarch64le/yt-dlp-2026.10.26-r1.log) |
 | aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | yt-dlp 2026.11.23-r0 | ✅ PASS | 2026-12-10 | [log](../../tests/logs/8.0.6/aarch64le/yt-dlp-2026.11.23-r0.log) |
 | aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | yt-dlp 2026.12.6-r0 | ✅ PASS | 2026-12-12 | [log](../../tests/logs/8.0.6/aarch64le/yt-dlp-2026.12.6-r0.log) |
+| aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | yt-dlp 2026.12.12-r0 | ✅ PASS | 2026-12-22 | [log](../../tests/logs/8.0.6/aarch64le/yt-dlp-2026.12.12-r0.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | yt-dlp 2026.10.26-r0 | ✅ PASS | 2026-11-23 | [log](../../tests/logs/8.0.6/x86_64/yt-dlp-2026.10.26-r0.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | yt-dlp 2026.10.26-r0 | ✅ PASS | 2026-11-24 | [log](../../tests/logs/8.0.6/x86_64/yt-dlp-2026.10.26-r0.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | yt-dlp 2026.10.26-r1 | ✅ PASS | 2026-11-28 | [log](../../tests/logs/8.0.6/x86_64/yt-dlp-2026.10.26-r1.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | yt-dlp 2026.11.23-r0 | ✅ PASS | 2026-12-10 | [log](../../tests/logs/8.0.6/x86_64/yt-dlp-2026.11.23-r0.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | yt-dlp 2026.12.6-r0 | ✅ PASS | 2026-12-12 | [log](../../tests/logs/8.0.6/x86_64/yt-dlp-2026.12.6-r0.log) |
+| x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | yt-dlp 2026.12.12-r0 | ✅ PASS | 2026-12-22 | [log](../../tests/logs/8.0.6/x86_64/yt-dlp-2026.12.12-r0.log) |
 
 The targets are stock QNX SDP 8.0 QEMU images; [docs/qemu-test-vms.md](../../docs/qemu-test-vms.md) shows how to build the same ones and run the same commands yourself.
 
 ## Versions
 
-This recipe builds **2026.12.6**. Kept from earlier: `2026.10.26` ([recipe and patches](versions/2026.10.26/)), `2026.11.23` ([recipe and patches](versions/2026.11.23/)). Every version stays available: packages in `dists/8.0/<arch>/` (`apk add yt-dlp=<version>`), sources in `ported/yt-dlp/<version>/`, results per version in `tests/results/`. Newer upstream releases: `scripts/check-updates yt-dlp`; port one with `scripts/port-update yt-dlp`.
+This recipe builds **2026.12.12**. Kept from earlier: `2026.10.26` ([recipe and patches](versions/2026.10.26/)), `2026.11.23` ([recipe and patches](versions/2026.11.23/)), `2026.12.6` ([recipe and patches](versions/2026.12.6/)). Every version stays available: packages in `dists/8.0/<arch>/` (`apk add yt-dlp=<version>`), sources in `ported/yt-dlp/<version>/`, results per version in `tests/results/`. Newer upstream releases: `scripts/check-updates yt-dlp`; port one with `scripts/port-update yt-dlp`.
 
 <details><summary>recipe.sh</summary>
 
@@ -215,9 +217,9 @@ This recipe builds **2026.12.6**. Kept from earlier: `2026.10.26` ([recipe and p
 # video and audio streams and converts formats when it is installed.
 # It plays nothing itself: hand its stream URL to a player (parole, vlc).
 # No DRM: sites protected by Widevine (Netflix and the like) are not supported.
-VERSION=2026.12.6
-TARBALL=https://files.pythonhosted.org/packages/0c/76/fe095c284a3f5e2e58d13e3df86a9b0469685e1807472d23a3e8891b7ded/yt_dlp-2026.12.6-py3-none-any.whl
-SHA256=68889fa4cd4a5fc89487cd0c53bb7e33ec1ec8213df249604a6a6bb7adde1992
+VERSION=2026.12.12
+TARBALL=https://files.pythonhosted.org/packages/c8/b0/648ddb4e9c0a03af66f85e363f8034def1ca281c48e73118238e00676299/yt_dlp-2026.12.12-py3-none-any.whl
+SHA256=76b13e5485f34841bf10807be1103bb9d8e0551c0aef9aedbfd0e8eb69d9d974
 DEPS="python3"
 # Python modules are imported, not linked: what they need is named here.
 RUNTIME_DEPS="python3"

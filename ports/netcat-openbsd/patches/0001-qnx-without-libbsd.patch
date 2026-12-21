@@ -1,0 +1,216 @@
+Build without libbsd on QNX: the BSD functions it would supply come from QNX's libc, libsocket and a small header.
+
+Debian's port-to-linux-with-libbsd.patch takes strtonum, readpassphrase,
+strlcpy/strlcat, arc4random_uniform and explicit_bzero from libbsd, which
+has no QNX port. QNX's libc already has strlcpy, strlcat, reallocarray,
+err/errx and getprogname, and libsocket has accept4 and b64_ntop, so only
+strtonum, readpassphrase (used for the SOCKS/HTTP proxy password),
+arc4random_uniform (-r, random port order) and explicit_bzero are missing:
+qnx-compat.h implements them the way OpenBSD documents them (strtonum's
+error strings, arc4random_uniform's unbiased rejection, with the random
+numbers read from /dev/urandom). QNX's <netinet/ip.h> calls the "minimise
+cost" TOS bit IPTOS_MINCOST only; IPTOS_LOWCOST is the same value (0x02).
+Linux and the other systems keep libbsd: the includes change on __QNXNTO__
+only.
+
+Upstream-Status: QNX-specific
+
+--- a/netcat.c
++++ b/netcat.c
+@@ -46,7 +46,7 @@
+ #ifdef __linux__
+ # include <linux/in6.h>
+ #endif
+-#if defined(TCP_MD5SIG_EXT) && defined(TCP_MD5SIG_MAXKEYLEN)
++#if defined(TCP_MD5SIG_EXT) && defined(TCP_MD5SIG_MAXKEYLEN) && !defined(__QNXNTO__)
+ # include <bsd/readpassphrase.h>
+ #endif
+ 
+@@ -108,8 +108,12 @@
+ # include <tls.h>
+ #endif
+ #include <unistd.h>
+-#include <bsd/stdlib.h>
+-#include <bsd/string.h>
++#ifdef __QNXNTO__
++# include "qnx-compat.h"
++#else
++# include <bsd/stdlib.h>
++# include <bsd/string.h>
++#endif
+ 
+ #include "atomicio.h"
+ 
+--- a/qnx-compat.h
++++ b/qnx-compat.h
+@@ -0,0 +1,155 @@
++/*
++ * The few BSD functions netcat takes from libbsd on Linux that QNX's libc
++ * does not have: strtonum(3), readpassphrase(3) and arc4random_uniform(3).
++ * strlcpy, strlcat, reallocarray, err/errx and getprogname are in QNX's libc;
++ * b64_ntop and accept4 are in libsocket.
++ */
++#ifndef QNX_COMPAT_H
++#define QNX_COMPAT_H
++
++#include <errno.h>
++#include <fcntl.h>
++#include <limits.h>
++#include <signal.h>
++#include <stdint.h>
++#include <stdlib.h>
++#include <string.h>
++#include <termios.h>
++#include <unistd.h>
++
++/* strtonum(3), as in OpenBSD: a long long within [minval, maxval], or 0 with
++ * *errstrp set to "invalid", "too small" or "too large". */
++static inline long long
++strtonum(const char *numstr, long long minval, long long maxval,
++    const char **errstrp)
++{
++	long long ll = 0;
++	int error = 0;
++	char *ep;
++	struct errval {
++		const char *errstr;
++		int err;
++	} ev[4] = {
++		{ NULL,		0 },
++		{ "invalid",	EINVAL },
++		{ "too small",	ERANGE },
++		{ "too large",	ERANGE },
++	};
++
++	ev[0].err = errno;
++	errno = 0;
++	if (minval > maxval) {
++		error = 1;
++	} else {
++		ll = strtoll(numstr, &ep, 10);
++		if (numstr == ep || *ep != '\0')
++			error = 1;
++		else if ((ll == LLONG_MIN && errno == ERANGE) || ll < minval)
++			error = 2;
++		else if ((ll == LLONG_MAX && errno == ERANGE) || ll > maxval)
++			error = 3;
++	}
++	if (errstrp != NULL)
++		*errstrp = ev[error].errstr;
++	errno = ev[error].err;
++	if (error)
++		ll = 0;
++	return ll;
++}
++
++/* readpassphrase(3), the part netcat uses: prompt on the controlling
++ * terminal and read a line without echo (RPP_REQUIRE_TTY: fail without a
++ * terminal). */
++#define RPP_ECHO_OFF	0x00
++#define RPP_REQUIRE_TTY	0x02
++
++static inline char *
++readpassphrase(const char *prompt, char *buf, size_t bufsiz, int flags)
++{
++	struct termios old, noecho;
++	size_t n = 0;
++	char c;
++	int fd, echo_changed = 0;
++
++	if (bufsiz == 0) {
++		errno = EINVAL;
++		return NULL;
++	}
++	if ((fd = open("/dev/tty", O_RDWR)) == -1) {
++		if (flags & RPP_REQUIRE_TTY) {
++			errno = ENOTTY;
++			return NULL;
++		}
++		fd = STDIN_FILENO;
++	}
++	if (tcgetattr(fd, &old) == 0) {
++		noecho = old;
++		noecho.c_lflag &= ~(ECHO | ECHONL);
++		if (tcsetattr(fd, TCSAFLUSH, &noecho) == 0)
++			echo_changed = 1;
++	}
++	(void)write(fd == STDIN_FILENO ? STDERR_FILENO : fd, prompt,
++	    strlen(prompt));
++	while (read(fd, &c, 1) == 1 && c != '\n' && c != '\r') {
++		if (n < bufsiz - 1)
++			buf[n++] = c;
++	}
++	buf[n] = '\0';
++	if (echo_changed) {
++		(void)tcsetattr(fd, TCSAFLUSH, &old);
++		(void)write(fd == STDIN_FILENO ? STDERR_FILENO : fd, "\n", 1);
++	}
++	if (fd != STDIN_FILENO)
++		close(fd);
++	return buf;
++}
++
++/* arc4random_uniform(3): a uniform value below upper_bound, from the
++ * kernel's random device (QNX: /dev/urandom, served by random(8)); rejects
++ * the values that would bias the modulo, as OpenBSD's does. Falls back to
++ * random(3) when the device cannot be read. */
++static inline uint32_t
++qnx_compat_random32(void)
++{
++	static int fd = -2;
++	uint32_t r;
++
++	if (fd == -2)
++		fd = open("/dev/urandom", O_RDONLY | O_CLOEXEC);
++	if (fd >= 0 && read(fd, &r, sizeof(r)) == (ssize_t)sizeof(r))
++		return r;
++	return ((uint32_t)random() << 16) ^ (uint32_t)random();
++}
++
++static inline uint32_t
++arc4random_uniform(uint32_t upper_bound)
++{
++	uint32_t r, min;
++
++	if (upper_bound < 2)
++		return 0;
++	min = -upper_bound % upper_bound;
++	for (;;) {
++		r = qnx_compat_random32();
++		if (r >= min)
++			break;
++	}
++	return r % upper_bound;
++}
++
++/* explicit_bzero(3): a memset the compiler cannot drop (socks.c wipes the
++ * proxy password with it). */
++static inline void
++explicit_bzero(void *buf, size_t len)
++{
++	volatile unsigned char *p = buf;
++
++	while (len--)
++		*p++ = 0;
++}
++
++#if defined(IPTOS_MINCOST) && !defined(IPTOS_LOWCOST)
++# define IPTOS_LOWCOST IPTOS_MINCOST
++#endif
++
++#endif /* QNX_COMPAT_H */
+--- a/socks.c
++++ b/socks.c
+@@ -38,7 +38,11 @@
+ #include <string.h>
+ #include <unistd.h>
+ #include <resolv.h>
+-#include <bsd/readpassphrase.h>
++#ifdef __QNXNTO__
++# include "qnx-compat.h"
++#else
++# include <bsd/readpassphrase.h>
++#endif
+ #include "atomicio.h"
+ 
+ #define SOCKS_PORT	"1080"

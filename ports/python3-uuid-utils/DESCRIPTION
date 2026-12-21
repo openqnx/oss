@@ -1,0 +1,1 @@
+Fast UUID generation in Rust: uuid1 to uuid8, a drop-in for the uuid module

@@ -13,8 +13,8 @@ Upstream-Status: QNX-specific
 
 --- a/cmake/OpenCVDetectFlatbuffers.cmake
 +++ b/cmake/OpenCVDetectFlatbuffers.cmake
-@@ -3,6 +3,9 @@
-   set(flatbuffers_VERSION "23.5.9")
+@@ -3,6 +3,9 @@ if(WITH_FLATBUFFERS)
+   set(flatbuffers_VERSION "25.9.23")
    ocv_install_3rdparty_licenses(flatbuffers "${OpenCV_SOURCE_DIR}/3rdparty/flatbuffers/LICENSE.txt")
    ocv_add_external_target(flatbuffers "${OpenCV_SOURCE_DIR}/3rdparty/flatbuffers/include" "" "HAVE_FLATBUFFERS=1")
 +  # Not a system directory: it has to be searched before the install prefix,

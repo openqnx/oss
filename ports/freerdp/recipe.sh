@@ -1,5 +1,5 @@
 # freerdp: Remote Desktop Protocol (RDP) client library and the X11 client xfreerdp. Ported by request; see ports/freerdp/README.md.
-VERSION=3.34.2; GIT=https://github.com/FreeRDP/FreeRDP.git; REF=3.34.2
+VERSION=3.35.0; GIT=https://github.com/FreeRDP/FreeRDP.git; REF=3.35.0
 # OpenSSL (TLS, NTLM, crypto), zlib, FFmpeg (H.264 for the graphics
 # pipeline, audio codecs), jansson (WinPR JSON: Azure AD sign-in), libjpeg;
 # for xfreerdp the X11 libraries with the extensions it uses (keyboard map,

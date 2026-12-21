@@ -1,0 +1,22 @@
+iothub_client_core_ll.c: do not free IoTHubName twice when malloc fails.
+
+In initialize_iothub_client (the upload-to-blob path), when the malloc for
+IoTHubSuffix fails, IoTHubName is freed and left pointing at the freed block;
+the common cleanup at the end of the function frees it again. GCC 12 (qcc,
+-O3) reports it as "pointer 'IoTHubName' used after 'free'
+[-Werror=use-after-free]" and the SDK builds with -Werror. Setting the pointer
+to NULL after the first free removes the double free (only reachable when
+memory runs out); nothing else changes. A real defect, not QNX-specific.
+
+Upstream-Status: Pending
+
+--- a/iothub_client/src/iothub_client_core_ll.c
++++ b/iothub_client/src/iothub_client_core_ll.c
+@@ -1032,6 +1032,7 @@
+                             LogError("unable to malloc");
+                             IoTHubClient_Auth_Destroy(result->authorization_module);
+                             free(IoTHubName);
++                            IoTHubName = NULL;
+                             free(result);
+                             result = NULL;
+                         }

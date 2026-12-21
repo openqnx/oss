@@ -1,4 +1,4 @@
-# gyp 0.22.4
+# gyp 0.23.0
 
 > GYP meta-build system: generates Makefiles and Ninja files from .gyp files
 
@@ -6,8 +6,8 @@
 
 | | |
 |---|---|
-| Upstream | https://files.pythonhosted.org/packages/dc/d9/bcd41b8aae1bb78735c13438b1a2e10b1b1129f28ec31da6f808d3fd3fc4/gyp_next-0.22.4-py3-none-any.whl |
-| SHA-256 | `303f2f8f6db31465562eeb519d10eceaf44eef55a58ed304e76e44f5b1433d9a` |
+| Upstream | https://files.pythonhosted.org/packages/34/fd/92a782d70ad64ced3c3701053064a8e3c2f75d850bb39e2163ba51951a13/gyp_next-0.23.0-py3-none-any.whl |
+| SHA-256 | `641e81217fa992f572e5248ea70142900e518948adb71ca338bb01654e6aa921` |
 | Build system | custom (see recipe) |
 | QNX patches | 0 |
 | Build dependencies | [`python3`](../python3/) [`python3-packaging`](../python3-packaging/) [`python3-setuptools`](../python3-setuptools/) |
@@ -79,10 +79,10 @@ source ./env.sh aarch64le              # or x86_64; once per shell
 ### 2. Get the upstream source
 
 ```bash
-URL=https://files.pythonhosted.org/packages/dc/d9/bcd41b8aae1bb78735c13438b1a2e10b1b1129f28ec31da6f808d3fd3fc4/gyp_next-0.22.4-py3-none-any.whl
+URL=https://files.pythonhosted.org/packages/34/fd/92a782d70ad64ced3c3701053064a8e3c2f75d850bb39e2163ba51951a13/gyp_next-0.23.0-py3-none-any.whl
 mkdir -p dist src/gyp
 curl -fL -o dist/$(basename $URL) $URL
-echo "303f2f8f6db31465562eeb519d10eceaf44eef55a58ed304e76e44f5b1433d9a  dist/$(basename $URL)" | sha256sum -c -
+echo "641e81217fa992f572e5248ea70142900e518948adb71ca338bb01654e6aa921  dist/$(basename $URL)" | sha256sum -c -
 tar xf dist/$(basename $URL) -C src/gyp --strip-components=1
 ```
 
@@ -115,7 +115,7 @@ Or all of steps 2–4 at once: `./scripts/qnxbuild -a $QNX_ARCH gyp`.
 
 ### 5. What it installs
 
-50 files under `/usr/local`, 1 programs.
+52 files under `/usr/local`, 1 programs.
 
 ```
 /usr/local/bin/gyp
@@ -203,6 +203,7 @@ Results recorded in [`tests/results/`](../../tests/results/) (`scripts/record-re
 | aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | gyp 0.22.4-r1 | ✅ PASS | 2026-11-27 | [log](../../tests/logs/8.0.6/aarch64le/gyp-0.22.4-r1.log) |
 | aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | pythran 0.19.0-r1 | ✅ PASS | 2026-11-28 | [log](../../tests/logs/8.0.6/aarch64le/pythran-0.19.0-r1.log) |
 | aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | scons 4.11.1-r1 | ✅ PASS | 2026-11-28 | [log](../../tests/logs/8.0.6/aarch64le/scons-4.11.1-r1.log) |
+| aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | gyp 0.23.0-r0 | ✅ PASS | 2026-12-21 | [log](../../tests/logs/8.0.6/aarch64le/gyp-0.23.0-r0.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image | apk:local-dists | gyp 0.22.4-r0 | ✅ PASS | 2026-11-05 | [log](../../tests/logs/x86_64/gyp-0.22.4-r0.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image | apk:local-dists | pythran 0.19.0-r1 | ✅ PASS | 2026-11-05 | [log](../../tests/logs/x86_64/pythran-0.19.0-r1.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image | apk:local-dists | scons 4.11.1-r0 | ✅ PASS | 2026-11-05 | [log](../../tests/logs/x86_64/scons-4.11.1-r0.log) |
@@ -212,12 +213,13 @@ Results recorded in [`tests/results/`](../../tests/results/) (`scripts/record-re
 | x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | gyp 0.22.4-r1 | ✅ PASS | 2026-11-27 | [log](../../tests/logs/8.0.6/x86_64/gyp-0.22.4-r1.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | pythran 0.19.0-r1 | ✅ PASS | 2026-11-27 | [log](../../tests/logs/8.0.6/x86_64/pythran-0.19.0-r1.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | scons 4.11.1-r1 | ✅ PASS | 2026-11-27 | [log](../../tests/logs/8.0.6/x86_64/scons-4.11.1-r1.log) |
+| x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | gyp 0.23.0-r0 | ✅ PASS | 2026-12-21 | [log](../../tests/logs/8.0.6/x86_64/gyp-0.23.0-r0.log) |
 
 The targets are stock QNX SDP 8.0 QEMU images; [docs/qemu-test-vms.md](../../docs/qemu-test-vms.md) shows how to build the same ones and run the same commands yourself.
 
 ## Versions
 
-This recipe builds **0.22.4**. Every version stays available: packages in `dists/8.0/<arch>/` (`apk add gyp=<version>`), sources in `ported/gyp/<version>/`, results per version in `tests/results/`. Newer upstream releases: `scripts/check-updates gyp`; port one with `scripts/port-update gyp`.
+This recipe builds **0.23.0**. Kept from earlier: `0.22.4` ([recipe and patches](versions/0.22.4/)). Every version stays available: packages in `dists/8.0/<arch>/` (`apk add gyp=<version>`), sources in `ported/gyp/<version>/`, results per version in `tests/results/`. Newer upstream releases: `scripts/check-updates gyp`; port one with `scripts/port-update gyp`.
 
 <details><summary>recipe.sh</summary>
 
@@ -227,9 +229,9 @@ This recipe builds **0.22.4**. Every version stays available: packages in `dists
 # Pure Python: the published wheel is platform independent, so it is
 # installed as released (see scripts/lib/pywheel.sh).
 # Its console scripts are written as launchers in bin/ (qnx_py_scripts).
-VERSION=0.22.4
-TARBALL=https://files.pythonhosted.org/packages/dc/d9/bcd41b8aae1bb78735c13438b1a2e10b1b1129f28ec31da6f808d3fd3fc4/gyp_next-0.22.4-py3-none-any.whl
-SHA256=303f2f8f6db31465562eeb519d10eceaf44eef55a58ed304e76e44f5b1433d9a
+VERSION=0.23.0
+TARBALL=https://files.pythonhosted.org/packages/34/fd/92a782d70ad64ced3c3701053064a8e3c2f75d850bb39e2163ba51951a13/gyp_next-0.23.0-py3-none-any.whl
+SHA256=641e81217fa992f572e5248ea70142900e518948adb71ca338bb01654e6aa921
 DEPS="python3 python3-packaging python3-setuptools"
 # Python modules are imported, not linked: what they need is named here.
 RUNTIME_DEPS="python3 python3-packaging python3-setuptools"

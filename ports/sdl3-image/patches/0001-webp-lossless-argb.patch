@@ -1,0 +1,30 @@
+Lossless WebP saving: import the surface as ARGB, not YUV
+
+IMG_SaveWEBP() and IMG_SaveWEBP_IO() select lossless WebP at quality 100
+(config.lossless), but import the surface with WebPPictureImportRGBA() on a
+picture whose use_argb is 0. libwebp then stores the picture as YUV 4:2:0,
+and the lossless encoder works from that already-subsampled copy: a
+"lossless" file that does not give back the pixels it was made from (seen
+in the SDL3_image test: 1682 of 3072 pixels changed, black became 75,0,0).
+The animation encoder in the same file already sets use_argb from
+config.lossless; this does the same for single images, and sets exact so
+that lossless also keeps the colour of fully transparent pixels. Lossy
+encoding (quality < 100) is unchanged.
+
+Upstream-Status: Pending (upstream main has the same code, checked 2026-12-20)
+
+--- a/src/IMG_webp.c
++++ b/src/IMG_webp.c
+@@ -794,6 +794,12 @@
+ 
+     pic.width = surface->w;
+     pic.height = surface->h;
++    // Lossless encoding needs the ARGB picture: imported without use_argb,
++    // the pixels are converted to YUV 4:2:0 first and the "lossless" file
++    // carries that lossy conversion. exact keeps the RGB values of fully
++    // transparent pixels, which lossless would otherwise change.
++    pic.use_argb = config.lossless;
++    config.exact = config.lossless;
+ 
+     if (surface->format != SDL_PIXELFORMAT_RGBA32) {
+         converted_surface = SDL_ConvertSurface(surface, SDL_PIXELFORMAT_RGBA32);

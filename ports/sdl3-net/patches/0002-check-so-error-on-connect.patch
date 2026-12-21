@@ -1,0 +1,31 @@
+Check SO_ERROR before taking a writable socket as connected
+
+NET_WaitUntilInputAvailable() takes POLLOUT on a pending stream socket as a
+completed connection unless POLLERR/POLLHUP/POLLNVAL came with it. A
+non-blocking connect() to a closed port on QNX's io-sock can come back
+writable alone, so NET_WaitUntilConnected() reported NET_SUCCESS for a
+refused connection (test_sdl3_net "connecting to a closed port fails",
+seen in most test runs). POSIX says the result of a non-blocking
+connect is read with getsockopt(SO_ERROR) once the socket is writable:
+do that, as the POLLERR branch above already does.
+
+Upstream-Status: Pending
+--- a/src/SDL_net.c	2026-12-21 11:01:17.118534477 +0900
++++ b/src/SDL_net.c	2026-12-21 11:01:17.128899477 +0900
+@@ -2585,7 +2585,15 @@
+                             getsockopt(pfd->fd, SOL_SOCKET, SO_ERROR, (char*)&err, &errsize);
+                             sock->stream.status = (NET_Status) SetSocketError("Socket failed to connect", err);
+                         } else if (writable) {
+-                            sock->stream.status = NET_SUCCESS;
++                            /* A refused non-blocking connect() can be reported as writable
++                               without POLLERR/POLLHUP (QNX io-sock): the outcome is in SO_ERROR. */
++                            int err = 0;
++                            SockLen errsize = sizeof (err);
++                            if ((getsockopt(pfd->fd, SOL_SOCKET, SO_ERROR, (char*)&err, &errsize) == 0) && (err != 0)) {
++                                sock->stream.status = (NET_Status) SetSocketError("Socket failed to connect", err);
++                            } else {
++                                sock->stream.status = NET_SUCCESS;
++                            }
+                             count_it = true;
+                         }
+                     } else if (writable) {

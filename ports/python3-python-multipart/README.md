@@ -1,4 +1,4 @@
-# python3-python-multipart 0.0.34
+# python3-python-multipart 0.0.37
 
 > Streaming multipart/form-data and urlencoded form parser for Python
 
@@ -6,8 +6,8 @@
 
 | | |
 |---|---|
-| Upstream | https://files.pythonhosted.org/packages/f5/0e/090c52b122d8ec5fa37942c1410fea9cf04ce98bca0c84dde7f0aa11594d/python_multipart-0.0.34-py3-none-any.whl |
-| SHA-256 | `ebacd224bd686eee2f9aa1066a657affe07435a185834e05e5235e2e59173e91` |
+| Upstream | https://files.pythonhosted.org/packages/ba/0c/7cac656d268ae5b1c7626759d5481e1235656c6dfd21db32d0c8cdd9f066/python_multipart-0.0.37-py3-none-any.whl |
+| SHA-256 | `d5b93904aa435d764f9fe8136daf870671aeaba51655be8c1112131bfe8369cd` |
 | Build system | custom (see recipe) |
 | QNX patches | 0 |
 | Build dependencies | [`python3`](../python3/) |
@@ -79,10 +79,10 @@ source ./env.sh aarch64le              # or x86_64; once per shell
 ### 2. Get the upstream source
 
 ```bash
-URL=https://files.pythonhosted.org/packages/f5/0e/090c52b122d8ec5fa37942c1410fea9cf04ce98bca0c84dde7f0aa11594d/python_multipart-0.0.34-py3-none-any.whl
+URL=https://files.pythonhosted.org/packages/ba/0c/7cac656d268ae5b1c7626759d5481e1235656c6dfd21db32d0c8cdd9f066/python_multipart-0.0.37-py3-none-any.whl
 mkdir -p dist src/python3-python-multipart
 curl -fL -o dist/$(basename $URL) $URL
-echo "ebacd224bd686eee2f9aa1066a657affe07435a185834e05e5235e2e59173e91  dist/$(basename $URL)" | sha256sum -c -
+echo "d5b93904aa435d764f9fe8136daf870671aeaba51655be8c1112131bfe8369cd  dist/$(basename $URL)" | sha256sum -c -
 tar xf dist/$(basename $URL) -C src/python3-python-multipart --strip-components=1
 ```
 
@@ -115,7 +115,7 @@ Or all of steps 2–4 at once: `./scripts/qnxbuild -a $QNX_ARCH python3-python-m
 
 ### 5. What it installs
 
-13 files under `/usr/local`.
+14 files under `/usr/local`.
 
 The complete list is `stage/<arch>/.manifest/python3-python-multipart` after a build.
 
@@ -190,7 +190,8 @@ PASS python3-python-multipart
    - parse_options_header: content type and boundary
    - parse_options_header: quoted file name with escaped quotes
    - parse_options_header: no options, no header
-   - a body that does not start with the boundary is refused (MultipartParseError)
+   - a body without the boundary is refused
+   - a body without the boundary is refused at finalize (MultipartParseError: …)
    - invalid base64 in a part is refused (DecodeError)
    - an unknown content type is refused
    - no Content-Type header is refused
@@ -200,13 +201,15 @@ Results recorded in [`tests/results/`](../../tests/results/) (`scripts/record-re
 | Arch | Target | Installed from | Version | Result | Date | Log |
 |---|---|---|---|---|---|---|
 | aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | python3-python-multipart 0.0.34-r0 | ✅ PASS | 2026-12-11 | [log](../../tests/logs/8.0.6/aarch64le/python3-python-multipart-0.0.34-r0.log) |
+| aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | python3-python-multipart 0.0.37-r0 | ✅ PASS | 2026-12-21 | [log](../../tests/logs/8.0.6/aarch64le/python3-python-multipart-0.0.37-r0.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | python3-python-multipart 0.0.34-r0 | ✅ PASS | 2026-12-11 | [log](../../tests/logs/8.0.6/x86_64/python3-python-multipart-0.0.34-r0.log) |
+| x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | python3-python-multipart 0.0.37-r0 | ✅ PASS | 2026-12-21 | [log](../../tests/logs/8.0.6/x86_64/python3-python-multipart-0.0.37-r0.log) |
 
 The targets are stock QNX SDP 8.0 QEMU images; [docs/qemu-test-vms.md](../../docs/qemu-test-vms.md) shows how to build the same ones and run the same commands yourself.
 
 ## Versions
 
-This recipe builds **0.0.34**. Every version stays available: packages in `dists/8.0/<arch>/` (`apk add python3-python-multipart=<version>`), sources in `ported/python3-python-multipart/<version>/`, results per version in `tests/results/`. Newer upstream releases: `scripts/check-updates python3-python-multipart`; port one with `scripts/port-update python3-python-multipart`.
+This recipe builds **0.0.37**. Kept from earlier: `0.0.34` ([recipe and patches](versions/0.0.34/)). Every version stays available: packages in `dists/8.0/<arch>/` (`apk add python3-python-multipart=<version>`), sources in `ported/python3-python-multipart/<version>/`, results per version in `tests/results/`. Newer upstream releases: `scripts/check-updates python3-python-multipart`; port one with `scripts/port-update python3-python-multipart`.
 
 <details><summary>recipe.sh</summary>
 
@@ -218,9 +221,9 @@ This recipe builds **0.0.34**. Every version stays available: packages in `dists
 # warns and forwards to it.
 # Pure Python: the published wheel is platform independent, so it is
 # installed as released (see scripts/lib/pywheel.sh).
-VERSION=0.0.34
-TARBALL=https://files.pythonhosted.org/packages/f5/0e/090c52b122d8ec5fa37942c1410fea9cf04ce98bca0c84dde7f0aa11594d/python_multipart-0.0.34-py3-none-any.whl
-SHA256=ebacd224bd686eee2f9aa1066a657affe07435a185834e05e5235e2e59173e91
+VERSION=0.0.37
+TARBALL=https://files.pythonhosted.org/packages/ba/0c/7cac656d268ae5b1c7626759d5481e1235656c6dfd21db32d0c8cdd9f066/python_multipart-0.0.37-py3-none-any.whl
+SHA256=d5b93904aa435d764f9fe8136daf870671aeaba51655be8c1112131bfe8369cd
 DEPS="python3"
 # Python modules are imported, not linked: what they need is named here.
 RUNTIME_DEPS="python3"

@@ -1,0 +1,46 @@
+vcstool: console script lookup with importlib.metadata, not pkg_resources
+
+"vcs <command>" and "vcs help <command>" find the console script
+vcs-<command> with pkg_resources.load_entry_point, and vcs.py imports this
+module first, so every vcs command failed with "No module named
+'pkg_resources'" once setuptools 82 removed pkg_resources (we ship
+setuptools 84). importlib.metadata (standard library since Python 3.8)
+reads the same entry_points.txt: take vcstool's console_scripts entry point
+of that name and load it. vcstool 0.3.0 (2021) is the latest release;
+upstream issue #292 is still open.
+
+Upstream-Status: Pending
+
+diff --git a/vcstool/commands/help.py b/vcstool/commands/help.py
+index ec7b469..8bfec93 100644
+--- a/vcstool/commands/help.py
++++ b/vcstool/commands/help.py
+@@ -1,7 +1,7 @@
+ import argparse
+ import sys
+ 
+-from pkg_resources import load_entry_point
++from importlib.metadata import entry_points
+ from vcstool.clients import vcstool_clients
+ from vcstool.commands import vcstool_commands
+ from vcstool.streams import set_streams
+@@ -86,8 +86,17 @@ def get_entrypoint(command):
+                 file=sys.stderr)
+         return None
+ 
+-    return load_entry_point(
+-        'vcstool', 'console_scripts', 'vcs-' + commands[0])
++    # vcstool's own console script for the command, from its installed
++    # metadata (pkg_resources.load_entry_point did this; setuptools 82
++    # removed pkg_resources)
++    name = 'vcs-' + commands[0]
++    eps = [
++        ep for ep in entry_points(group='console_scripts', name=name)
++        if ep.dist is None or ep.dist.name.lower() == 'vcstool']
++    if not eps:
++        raise ImportError(
++            "Entry point ('console_scripts', '%s') not found" % name)
++    return eps[0].load()
+ 
+ 
+ def get_parser_with_command_only():

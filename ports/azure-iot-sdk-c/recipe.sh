@@ -1,4 +1,4 @@
-VERSION=LTS_08_2024; GIT=https://github.com/Azure/azure-iot-sdk-c.git; REF=LTS_08_2024
+VERSION=LTS_10_2026; GIT=https://github.com/Azure/azure-iot-sdk-c.git; REF=LTS_10_2026
 DEPS="openssl curl"
 CMAKE_ARGS_EXTRA=( -Duse_openssl=ON -Duse_mqtt=ON -Duse_amqp=ON -Duse_http=ON -Dskip_samples=ON -Drun_unittests=OFF
                    -Drun_e2e_tests=OFF -Duse_prov_client=OFF -Dbuild_service_client=OFF -Dbuild_provisioning_service_client=OFF

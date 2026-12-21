@@ -1,0 +1,15 @@
+The ARMv8 LU kernel included blasfeo_target.h as ../../include/blasfeo_target.h, relative to the source tree, but CMake generates that header in the build tree (build/include, which is on the include path); an out-of-source build therefore failed on aarch64. Include it by name, as every other BLASFEO file does.
+
+Upstream-Status: QNX-specific
+
+--- a/external/blasfeo/kernel/armv8a/kernel_dgetrf_pivot_lib4.c
++++ b/external/blasfeo/kernel/armv8a/kernel_dgetrf_pivot_lib4.c
+@@ -37,7 +37,7 @@
+ #include <stdio.h>
+ 
+ 
+-#include "../../include/blasfeo_target.h"
++#include "blasfeo_target.h"
+ #include "../../include/blasfeo_common.h"
+ #include "../../include/blasfeo_d_aux.h"
+ #include "../../include/blasfeo_d_kernel.h"

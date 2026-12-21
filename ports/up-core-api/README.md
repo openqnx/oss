@@ -128,7 +128,7 @@ do_configure() {
 Why the configuration looks like this (from [`recipe.sh`](recipe.sh)):
 
 - The uProtocol data model (UUri, UUID, UAttributes, UMessage, UStatus) and core service interfaces (uSubscription, uDiscovery, uTwin) as Protocol Buffers, compiled for C++: the "up-core-api" library up-cpp builds on. The up-spec repository has only the .proto files; uProtocol's Conan recipe (github.com/eclipse-uprotocol/up-conan-recipes, which qnx-ports' up-conan-recipes follows) supplies the CMakeLists.txt -- patches/0001, here also a shared library and the CMake package (up-core-api::up-core-api) Conan would otherwise generate. 1.6.0-alpha2 is the version that recipe pairs with up-cpp 1.0.1.
-- The .pb.cc files are generated with the protobuf component's build-machine protoc (29.3, the runtime's version: protobuf 29 gencode compiles only against its own runtime); the staged protoc is a QNX program.
+- The .pb.cc files are generated with the protobuf component's build-machine protoc (29.6, the runtime's version: protobuf 29 gencode compiles only against its own runtime); the staged protoc is a QNX program.
 
 Or all of steps 2–4 at once: `./scripts/qnxbuild -a $QNX_ARCH up-core-api`.
 
@@ -221,12 +221,14 @@ Results recorded in [`tests/results/`](../../tests/results/) (`scripts/record-re
 | aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | up-core-api 1.6.0_git-r0 | ✅ PASS | 2026-11-25 | [log](../../tests/logs/8.0.6/aarch64le/up-core-api-1.6.0_git-r0.log) |
 | aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | up-core-api 1.6.0_git-r1 | ✅ PASS | 2026-11-28 | [log](../../tests/logs/8.0.6/aarch64le/up-core-api-1.6.0_git-r1.log) |
 | aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | up-core-api 1.6.0_git-r2 | ✅ PASS | 2026-12-05 | [log](../../tests/logs/8.0.6/aarch64le/up-core-api-1.6.0_git-r2.log) |
+| aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | up-core-api 1.6.0_git-r3 | ✅ PASS | 2026-12-22 | [log](../../tests/logs/8.0.6/aarch64le/up-core-api-1.6.0_git-r3.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image | apk:local-dists | up-core-api 1.6.0_alpha2-r0 | ✅ PASS | 2026-11-01 | [log](../../tests/logs/x86_64/up-core-api-1.6.0_alpha2-r0.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image | apk:local-dists | up-core-api 1.6.0_alpha2-r1 | ✅ PASS | 2026-11-03 | [log](../../tests/logs/x86_64/up-core-api-1.6.0_alpha2-r1.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | up-core-api 1.6.0_alpha2-r0 | ✅ PASS | 2026-11-21 | [log](../../tests/logs/8.0.6/x86_64/up-core-api-1.6.0_alpha2-r0.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | up-core-api 1.6.0_git-r0 | ✅ PASS | 2026-11-24 | [log](../../tests/logs/8.0.6/x86_64/up-core-api-1.6.0_git-r0.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | up-core-api 1.6.0_git-r1 | ✅ PASS | 2026-11-27 | [log](../../tests/logs/8.0.6/x86_64/up-core-api-1.6.0_git-r1.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | up-core-api 1.6.0_git-r2 | ✅ PASS | 2026-12-05 | [log](../../tests/logs/8.0.6/x86_64/up-core-api-1.6.0_git-r2.log) |
+| x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | up-core-api 1.6.0_git-r3 | ✅ PASS | 2026-12-21 | [log](../../tests/logs/8.0.6/x86_64/up-core-api-1.6.0_git-r3.log) |
 
 The targets are stock QNX SDP 8.0 QEMU images; [docs/qemu-test-vms.md](../../docs/qemu-test-vms.md) shows how to build the same ones and run the same commands yourself.
 
@@ -249,7 +251,7 @@ VERSION=1.6.0-alpha.7; GIT=https://github.com/eclipse-uprotocol/up-spec.git; REF
 # pairs with up-cpp 1.0.1.
 DEPS="protobuf"
 # The .pb.cc files are generated with the protobuf component's build-machine
-# protoc (29.3, the runtime's version: protobuf 29 gencode compiles only
+# protoc (29.6, the runtime's version: protobuf 29 gencode compiles only
 # against its own runtime); the staged protoc is a QNX program.
 do_configure() {
   local HOST_PROTOC

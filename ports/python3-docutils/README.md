@@ -1,4 +1,4 @@
-# python3-docutils 0.23.1
+# python3-docutils 0.23.2
 
 > Python documentation utilities (reStructuredText processing)
 
@@ -6,8 +6,8 @@
 
 | | |
 |---|---|
-| Upstream | https://files.pythonhosted.org/packages/be/fd/feddc9e9b09e73ae49bca0e684b3ac24527e8d14b19acdebb5d9ca25599d/docutils-0.23.1-py3-none-any.whl |
-| SHA-256 | `08633ce67a7bf227823a363043f0b0e7b6d731e473276349f3a44f5cba39b0e4` |
+| Upstream | https://files.pythonhosted.org/packages/47/c2/147f3302953496a8cd6e4ae53f51b8d1633e684f3bf2f298507a7e9cf5eb/docutils-0.23.2-py3-none-any.whl |
+| SHA-256 | `6a1fd7a2f948c0f79c004e7667a1e33a7bd201c3eacdcdede797bf5d5ac23d57` |
 | Build system | custom (see recipe) |
 | QNX patches | 0 |
 | Build dependencies | [`python3`](../python3/) |
@@ -79,10 +79,10 @@ source ./env.sh aarch64le              # or x86_64; once per shell
 ### 2. Get the upstream source
 
 ```bash
-URL=https://files.pythonhosted.org/packages/be/fd/feddc9e9b09e73ae49bca0e684b3ac24527e8d14b19acdebb5d9ca25599d/docutils-0.23.1-py3-none-any.whl
+URL=https://files.pythonhosted.org/packages/47/c2/147f3302953496a8cd6e4ae53f51b8d1633e684f3bf2f298507a7e9cf5eb/docutils-0.23.2-py3-none-any.whl
 mkdir -p dist src/python3-docutils
 curl -fL -o dist/$(basename $URL) $URL
-echo "08633ce67a7bf227823a363043f0b0e7b6d731e473276349f3a44f5cba39b0e4  dist/$(basename $URL)" | sha256sum -c -
+echo "6a1fd7a2f948c0f79c004e7667a1e33a7bd201c3eacdcdede797bf5d5ac23d57  dist/$(basename $URL)" | sha256sum -c -
 tar xf dist/$(basename $URL) -C src/python3-docutils --strip-components=1
 ```
 
@@ -286,6 +286,10 @@ Results recorded in [`tests/results/`](../../tests/results/) (`scripts/record-re
 | aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | python3-colcon-core 0.21.4-r0 | ✅ PASS | 2026-12-12 | [log](../../tests/logs/8.0.6/aarch64le/python3-colcon-core-0.21.4-r0.log) |
 | aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | python3-distlib 0.4.5-r0 | ✅ PASS | 2026-12-12 | [log](../../tests/logs/8.0.6/aarch64le/python3-distlib-0.4.5-r0.log) |
 | aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | python3-docutils 0.23.1-r0 | ✅ PASS | 2026-12-12 | [log](../../tests/logs/8.0.6/aarch64le/python3-docutils-0.23.1-r0.log) |
+| aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | python3-pyparsing 3.3.4-r0 | ✅ PASS | 2026-12-21 | [log](../../tests/logs/8.0.6/aarch64le/python3-pyparsing-3.3.4-r0.log) |
+| aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | python3-pyyaml 6.0.5-r0 | ✅ PASS | 2026-12-21 | [log](../../tests/logs/8.0.6/aarch64le/python3-pyyaml-6.0.5-r0.log) |
+| aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | python3-argcomplete 3.9.1-r0 | ✅ PASS | 2026-12-22 | [log](../../tests/logs/8.0.6/aarch64le/python3-argcomplete-3.9.1-r0.log) |
+| aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | python3-docutils 0.23.2-r0 | ✅ PASS | 2026-12-22 | [log](../../tests/logs/8.0.6/aarch64le/python3-docutils-0.23.2-r0.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image | apk:local-dists | python3-argcomplete 3.7.2-r0 | ✅ PASS | 2026-11-01 | [log](../../tests/logs/x86_64/python3-argcomplete-3.7.2-r0.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image | apk:local-dists | python3-catkin-pkg 1.1.1-r0 | ✅ PASS | 2026-11-01 | [log](../../tests/logs/x86_64/python3-catkin-pkg-1.1.1-r0.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image | apk:local-dists | python3-colcon-argcomplete 0.3.3-r0 | ✅ PASS | 2026-11-01 | [log](../../tests/logs/x86_64/python3-colcon-argcomplete-0.3.3-r0.log) |
@@ -384,12 +388,16 @@ Results recorded in [`tests/results/`](../../tests/results/) (`scripts/record-re
 | x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | python3-colcon-core 0.21.4-r0 | ✅ PASS | 2026-12-12 | [log](../../tests/logs/8.0.6/x86_64/python3-colcon-core-0.21.4-r0.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | python3-distlib 0.4.5-r0 | ✅ PASS | 2026-12-12 | [log](../../tests/logs/8.0.6/x86_64/python3-distlib-0.4.5-r0.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | python3-docutils 0.23.1-r0 | ✅ PASS | 2026-12-12 | [log](../../tests/logs/8.0.6/x86_64/python3-docutils-0.23.1-r0.log) |
+| x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | python3-argcomplete 3.9.1-r0 | ✅ PASS | 2026-12-21 | [log](../../tests/logs/8.0.6/x86_64/python3-argcomplete-3.9.1-r0.log) |
+| x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | python3-docutils 0.23.2-r0 | ✅ PASS | 2026-12-21 | [log](../../tests/logs/8.0.6/x86_64/python3-docutils-0.23.2-r0.log) |
+| x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | python3-pyparsing 3.3.4-r0 | ✅ PASS | 2026-12-21 | [log](../../tests/logs/8.0.6/x86_64/python3-pyparsing-3.3.4-r0.log) |
+| x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | python3-pyyaml 6.0.5-r0 | ✅ PASS | 2026-12-21 | [log](../../tests/logs/8.0.6/x86_64/python3-pyyaml-6.0.5-r0.log) |
 
 The targets are stock QNX SDP 8.0 QEMU images; [docs/qemu-test-vms.md](../../docs/qemu-test-vms.md) shows how to build the same ones and run the same commands yourself.
 
 ## Versions
 
-This recipe builds **0.23.1**. Kept from earlier: `0.23` ([recipe and patches](versions/0.23/)). Every version stays available: packages in `dists/8.0/<arch>/` (`apk add python3-docutils=<version>`), sources in `ported/python3-docutils/<version>/`, results per version in `tests/results/`. Newer upstream releases: `scripts/check-updates python3-docutils`; port one with `scripts/port-update python3-docutils`.
+This recipe builds **0.23.2**. Kept from earlier: `0.23` ([recipe and patches](versions/0.23/)), `0.23.1` ([recipe and patches](versions/0.23.1/)). Every version stays available: packages in `dists/8.0/<arch>/` (`apk add python3-docutils=<version>`), sources in `ported/python3-docutils/<version>/`, results per version in `tests/results/`. Newer upstream releases: `scripts/check-updates python3-docutils`; port one with `scripts/port-update python3-docutils`.
 
 <details><summary>recipe.sh</summary>
 
@@ -397,9 +405,9 @@ This recipe builds **0.23.1**. Kept from earlier: `0.23` ([recipe and patches](v
 # docutils: Python documentation utilities.
 # Pure Python: the published wheel is platform independent, so it is
 # installed as released (see scripts/lib/pywheel.sh).
-VERSION=0.23.1
-TARBALL=https://files.pythonhosted.org/packages/be/fd/feddc9e9b09e73ae49bca0e684b3ac24527e8d14b19acdebb5d9ca25599d/docutils-0.23.1-py3-none-any.whl
-SHA256=08633ce67a7bf227823a363043f0b0e7b6d731e473276349f3a44f5cba39b0e4
+VERSION=0.23.2
+TARBALL=https://files.pythonhosted.org/packages/47/c2/147f3302953496a8cd6e4ae53f51b8d1633e684f3bf2f298507a7e9cf5eb/docutils-0.23.2-py3-none-any.whl
+SHA256=6a1fd7a2f948c0f79c004e7667a1e33a7bd201c3eacdcdede797bf5d5ac23d57
 DEPS="python3"
 # Python modules are imported, not linked: what they need is named here.
 RUNTIME_DEPS="python3"

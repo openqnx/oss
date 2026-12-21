@@ -1,4 +1,4 @@
-# python3-uncalled-for 0.6.4
+# python3-uncalled-for 0.7.0
 
 > Async dependency injection for Python functions
 
@@ -6,8 +6,8 @@
 
 | | |
 |---|---|
-| Upstream | https://files.pythonhosted.org/packages/eb/cd/e1ebea64d24b2a487d1d5954299814be0385cea4b8bd8ac8da2fb086a7b5/uncalled_for-0.6.4-py3-none-any.whl |
-| SHA-256 | `41967c9b51d67f50e98331fe137fe4d7d6143498c0da666c4b76e1f1a90fdcd4` |
+| Upstream | https://files.pythonhosted.org/packages/87/72/12d38c126874d030323bb747946348e0d6252ddc3155ee8c82ae9b61fc57/uncalled_for-0.7.0-py3-none-any.whl |
+| SHA-256 | `9fd20178d7b485c753b2ea72387e10c23256feefd852ac7e6474d53bd01d718d` |
 | Build system | custom (see recipe) |
 | QNX patches | 0 |
 | Build dependencies | [`python3`](../python3/) |
@@ -79,10 +79,10 @@ source ./env.sh aarch64le              # or x86_64; once per shell
 ### 2. Get the upstream source
 
 ```bash
-URL=https://files.pythonhosted.org/packages/eb/cd/e1ebea64d24b2a487d1d5954299814be0385cea4b8bd8ac8da2fb086a7b5/uncalled_for-0.6.4-py3-none-any.whl
+URL=https://files.pythonhosted.org/packages/87/72/12d38c126874d030323bb747946348e0d6252ddc3155ee8c82ae9b61fc57/uncalled_for-0.7.0-py3-none-any.whl
 mkdir -p dist src/python3-uncalled-for
 curl -fL -o dist/$(basename $URL) $URL
-echo "41967c9b51d67f50e98331fe137fe4d7d6143498c0da666c4b76e1f1a90fdcd4  dist/$(basename $URL)" | sha256sum -c -
+echo "9fd20178d7b485c753b2ea72387e10c23256feefd852ac7e6474d53bd01d718d  dist/$(basename $URL)" | sha256sum -c -
 tar xf dist/$(basename $URL) -C src/python3-uncalled-for --strip-components=1
 ```
 
@@ -188,13 +188,15 @@ Results recorded in [`tests/results/`](../../tests/results/) (`scripts/record-re
 | Arch | Target | Installed from | Version | Result | Date | Log |
 |---|---|---|---|---|---|---|
 | aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | python3-uncalled-for 0.6.4-r0 | ✅ PASS | 2026-12-12 | [log](../../tests/logs/8.0.6/aarch64le/python3-uncalled-for-0.6.4-r0.log) |
+| aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | python3-uncalled-for 0.7.0-r0 | ✅ PASS | 2026-12-22 | [log](../../tests/logs/8.0.6/aarch64le/python3-uncalled-for-0.7.0-r0.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | python3-uncalled-for 0.6.4-r0 | ✅ PASS | 2026-12-13 | [log](../../tests/logs/8.0.6/x86_64/python3-uncalled-for-0.6.4-r0.log) |
+| x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | python3-uncalled-for 0.7.0-r0 | ✅ PASS | 2026-12-21 | [log](../../tests/logs/8.0.6/x86_64/python3-uncalled-for-0.7.0-r0.log) |
 
 The targets are stock QNX SDP 8.0 QEMU images; [docs/qemu-test-vms.md](../../docs/qemu-test-vms.md) shows how to build the same ones and run the same commands yourself.
 
 ## Versions
 
-This recipe builds **0.6.4**. Every version stays available: packages in `dists/8.0/<arch>/` (`apk add python3-uncalled-for=<version>`), sources in `ported/python3-uncalled-for/<version>/`, results per version in `tests/results/`. Newer upstream releases: `scripts/check-updates python3-uncalled-for`; port one with `scripts/port-update python3-uncalled-for`.
+This recipe builds **0.7.0**. Kept from earlier: `0.6.4` ([recipe and patches](versions/0.6.4/)). Every version stays available: packages in `dists/8.0/<arch>/` (`apk add python3-uncalled-for=<version>`), sources in `ported/python3-uncalled-for/<version>/`, results per version in `tests/results/`. Newer upstream releases: `scripts/check-updates python3-uncalled-for`; port one with `scripts/port-update python3-uncalled-for`.
 
 <details><summary>recipe.sh</summary>
 
@@ -204,9 +206,9 @@ This recipe builds **0.6.4**. Every version stays available: packages in `dists/
 # when the function is called. Used by FastMCP.
 # Pure Python: the published wheel is platform independent, so it is
 # installed as released (see scripts/lib/pywheel.sh).
-VERSION=0.6.4
-TARBALL=https://files.pythonhosted.org/packages/eb/cd/e1ebea64d24b2a487d1d5954299814be0385cea4b8bd8ac8da2fb086a7b5/uncalled_for-0.6.4-py3-none-any.whl
-SHA256=41967c9b51d67f50e98331fe137fe4d7d6143498c0da666c4b76e1f1a90fdcd4
+VERSION=0.7.0
+TARBALL=https://files.pythonhosted.org/packages/87/72/12d38c126874d030323bb747946348e0d6252ddc3155ee8c82ae9b61fc57/uncalled_for-0.7.0-py3-none-any.whl
+SHA256=9fd20178d7b485c753b2ea72387e10c23256feefd852ac7e6474d53bd01d718d
 DEPS="python3"
 # Python modules are imported, not linked: what they need is named here.
 RUNTIME_DEPS="python3"

@@ -6,10 +6,10 @@
 
 | | |
 |---|---|
-| Upstream | https://files.pythonhosted.org/packages/b9/5c/a3d95dc1ec6cdeb032d789b552ecc76effa3557ea9186e1566df6aac18df/fs-2.4.16-py2.py3-none-any.whl |
-| SHA-256 | `660064febbccda264ae0b6bace80a8d1be9e089e0a5eb2427b7d517f9a91545c` |
+| Upstream | https://files.pythonhosted.org/packages/5d/a9/af5bfd5a92592c16cdae5c04f68187a309be8a146b528eac3c6e30edbad2/fs-2.4.16.tar.gz |
+| SHA-256 | `ae97c7d51213f4b70b6a958292530289090de3a7e15841e108fbe144f069d313` |
 | Build system | custom (see recipe) |
-| QNX patches | 0 |
+| QNX patches | 1 |
 | Build dependencies | [`python3`](../python3/) [`python3-appdirs`](../python3-appdirs/) [`python3-setuptools`](../python3-setuptools/) [`python3-six`](../python3-six/) |
 | Run-time dependencies | none (QNX SDP only) |
 | Targets | QNX SDP 8.0 — `aarch64le`, `x86_64` |
@@ -79,16 +79,36 @@ source ./env.sh aarch64le              # or x86_64; once per shell
 ### 2. Get the upstream source
 
 ```bash
-URL=https://files.pythonhosted.org/packages/b9/5c/a3d95dc1ec6cdeb032d789b552ecc76effa3557ea9186e1566df6aac18df/fs-2.4.16-py2.py3-none-any.whl
+URL=https://files.pythonhosted.org/packages/5d/a9/af5bfd5a92592c16cdae5c04f68187a309be8a146b528eac3c6e30edbad2/fs-2.4.16.tar.gz
 mkdir -p dist src/python3-fs
 curl -fL -o dist/$(basename $URL) $URL
-echo "660064febbccda264ae0b6bace80a8d1be9e089e0a5eb2427b7d517f9a91545c  dist/$(basename $URL)" | sha256sum -c -
+echo "ae97c7d51213f4b70b6a958292530289090de3a7e15841e108fbe144f069d313  dist/$(basename $URL)" | sha256sum -c -
 tar xf dist/$(basename $URL) -C src/python3-fs --strip-components=1
 ```
 
 ### 3. Apply the QNX patches
 
-None — the upstream source builds for QNX unmodified; everything QNX-specific is in the configuration below and in the shared toolchain files.
+1 patch(es), each a separate file in [`patches/`](patches/), applied in order:
+
+```bash
+patch -p1 -d src/python3-fs < ports/python3-fs/patches/0001-no-pkg-resources.patch
+```
+
+**[`0001-no-pkg-resources.patch`](patches/0001-no-pkg-resources.patch)** — fs: namespace packages and opener entry points without pkg_resources
+
+> PyFilesystem2 used pkg_resources in three places: fs/__init__.py and
+> fs/opener/__init__.py declare namespace packages with
+> pkg_resources.declare_namespace, and fs/opener/registry.py imports it to
+> look up the "fs.opener" entry points of extensions. setuptools 82 removed
+> pkg_resources (we ship setuptools 84), so "import fs" itself failed with
+> "No module named 'pkg_resources'". The namespace declarations become
+> pkgutil.extend_path (the standard library's form of the same thing: other
+> distributions' fs.* packages on sys.path are still found) and the entry
+> point lookups importlib.metadata.entry_points(group="fs.opener"[, name=]),
+> whose entry points have the same .name and .load(). fs 2.4.16 (2022) is
+> the latest release; upstream issues #577, #589 and #590 are still open.
+
+Touches: `fs/__init__.py`, `fs/opener/__init__.py`, `fs/opener/registry.py` · Upstream status: Pending
 
 ### 4. Configure, build and install into the staging tree
 
@@ -99,17 +119,17 @@ S=src/python3-fs; B=build/$QNX_ARCH/python3-fs; mkdir -p $B
 ```
 
 ```bash
-do_build() { :; }
+do_build() { qnx_py_wheel_pure; }
 ```
 
 ```bash
-do_install() { qnx_py_install_pure; }
+do_install() { qnx_py_install; }
 ```
 
 Why the configuration looks like this (from [`recipe.sh`](recipe.sh)):
 
-- PyFilesystem2: one API for files in memory, on disk, in archives (fs.memoryfs, fs.osfs, fs.tarfs, fs.zipfs, ...). Pure Python: the published wheel is platform independent, so it is installed as released (see scripts/lib/pywheel.sh).
-- Python modules are imported, not linked: what they need is named here.
+- PyFilesystem2: one API for files in memory, on disk, in archives (fs.memoryfs, fs.osfs, fs.tarfs, fs.zipfs, ...). Pure Python, built from the source distribution so the patch can be applied (see scripts/lib/pywheel.sh). patches/0001: "import fs" needed pkg_resources (namespace packages, opener entry points), which setuptools 82 removed; pkgutil and importlib.metadata do it now.
+- Python modules are imported, not linked: what they need is named here (setuptools: fs's metadata still requires it).
 
 Or all of steps 2–4 at once: `./scripts/qnxbuild -a $QNX_ARCH python3-fs`.
 
@@ -187,6 +207,10 @@ PASS python3-fs
    - fs: file size from getinfo
    - fs: copy_fs to an OS directory
    - fs: TarFS written and read back
+   - osfs
+   - fs: open_fs('tar://t.tar.gz')
+   - fs: open_fs('osfs://osdir')
+   - fs: unknown protocol raises UnsupportedProtocol
    - opt_einsum: optimal path of a matrix chain
    - opt_einsum: optimised FLOP count 400000
    - opt_einsum.contract with numpy arrays: exact result
@@ -226,6 +250,8 @@ Results recorded in [`tests/results/`](../../tests/results/) (`scripts/record-re
 | aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | python3-gast 0.7.0-r1 | ✅ PASS | 2026-11-28 | [log](../../tests/logs/8.0.6/aarch64le/python3-gast-0.7.0-r1.log) |
 | aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | python3-opt-einsum 3.4.0-r1 | ✅ PASS | 2026-11-28 | [log](../../tests/logs/8.0.6/aarch64le/python3-opt-einsum-3.4.0-r1.log) |
 | aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | python3-py 1.11.0-r1 | ✅ PASS | 2026-11-28 | [log](../../tests/logs/8.0.6/aarch64le/python3-py-1.11.0-r1.log) |
+| aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | python3-bracex 3.3-r0 | ✅ PASS | 2026-12-21 | [log](../../tests/logs/8.0.6/aarch64le/python3-bracex-3.3-r0.log) |
+| aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | python3-fs 2.4.16-r2 | ✅ PASS | 2026-12-21 | [log](../../tests/logs/8.0.6/aarch64le/python3-fs-2.4.16-r2.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image | apk:local-dists | python3-absl-py 2.5.1-r0 | ✅ PASS | 2026-11-05 | [log](../../tests/logs/x86_64/python3-absl-py-2.5.1-r0.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image | apk:local-dists | python3-beniget 0.5.0-r0 | ✅ PASS | 2026-11-05 | [log](../../tests/logs/x86_64/python3-beniget-0.5.0-r0.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image | apk:local-dists | python3-bracex 3.2.1-r0 | ✅ PASS | 2026-11-05 | [log](../../tests/logs/x86_64/python3-bracex-3.2.1-r0.log) |
@@ -255,6 +281,8 @@ Results recorded in [`tests/results/`](../../tests/results/) (`scripts/record-re
 | x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | python3-gast 0.7.0-r1 | ✅ PASS | 2026-11-27 | [log](../../tests/logs/8.0.6/x86_64/python3-gast-0.7.0-r1.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | python3-opt-einsum 3.4.0-r1 | ✅ PASS | 2026-11-27 | [log](../../tests/logs/8.0.6/x86_64/python3-opt-einsum-3.4.0-r1.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | python3-py 1.11.0-r1 | ✅ PASS | 2026-11-27 | [log](../../tests/logs/8.0.6/x86_64/python3-py-1.11.0-r1.log) |
+| x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | python3-bracex 3.3-r0 | ✅ PASS | 2026-12-21 | [log](../../tests/logs/8.0.6/x86_64/python3-bracex-3.3-r0.log) |
+| x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | python3-fs 2.4.16-r2 | ✅ PASS | 2026-12-21 | [log](../../tests/logs/8.0.6/x86_64/python3-fs-2.4.16-r2.log) |
 
 The targets are stock QNX SDP 8.0 QEMU images; [docs/qemu-test-vms.md](../../docs/qemu-test-vms.md) shows how to build the same ones and run the same commands yourself.
 
@@ -267,19 +295,22 @@ This recipe builds **2.4.16**. Every version stays available: packages in `dists
 ```bash
 # PyFilesystem2: one API for files in memory, on disk, in archives
 # (fs.memoryfs, fs.osfs, fs.tarfs, fs.zipfs, ...).
-# Pure Python: the published wheel is platform independent, so it is
-# installed as released (see scripts/lib/pywheel.sh).
+# Pure Python, built from the source distribution so the patch can be applied
+# (see scripts/lib/pywheel.sh). patches/0001: "import fs" needed
+# pkg_resources (namespace packages, opener entry points), which setuptools
+# 82 removed; pkgutil and importlib.metadata do it now.
 VERSION=2.4.16
-TARBALL=https://files.pythonhosted.org/packages/b9/5c/a3d95dc1ec6cdeb032d789b552ecc76effa3557ea9186e1566df6aac18df/fs-2.4.16-py2.py3-none-any.whl
-SHA256=660064febbccda264ae0b6bace80a8d1be9e089e0a5eb2427b7d517f9a91545c
+TARBALL=https://files.pythonhosted.org/packages/5d/a9/af5bfd5a92592c16cdae5c04f68187a309be8a146b528eac3c6e30edbad2/fs-2.4.16.tar.gz
+SHA256=ae97c7d51213f4b70b6a958292530289090de3a7e15841e108fbe144f069d313
 DEPS="python3 python3-appdirs python3-setuptools python3-six"
-# Python modules are imported, not linked: what they need is named here.
+# Python modules are imported, not linked: what they need is named here
+# (setuptools: fs's metadata still requires it).
 RUNTIME_DEPS="python3 python3-appdirs python3-setuptools python3-six"
 BUILDSYS=custom
 source "$WS/scripts/lib/pywheel.sh"
-do_fetch() { qnx_py_fetch_wheel; }
-do_build() { :; }
-do_install() { qnx_py_install_pure; }
+do_fetch() { qnx_py_fetch_sdist; }
+do_build() { qnx_py_wheel_pure; }
+do_install() { qnx_py_install; }
 ```
 </details>
 

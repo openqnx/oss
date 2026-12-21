@@ -2,9 +2,9 @@
 # (pyqt-bundle, the pyqtbuild sip project type). Ported by request.
 # Pure Python: the published wheel is platform independent, so it is
 # installed as released (see scripts/lib/pywheel.sh).
-VERSION=1.21.0
-TARBALL=https://files.pythonhosted.org/packages/f3/d8/2a70fabebb7d84a0a94dca13e8102090042593d34125343f2e9d806e63de/pyqt_builder-1.21.0-py3-none-any.whl
-SHA256=c36aafc1230e278caf1b28271b9964e85397a5092cc51f3c1c090d7c037edc7f
+VERSION=1.22.0
+TARBALL=https://files.pythonhosted.org/packages/8f/7a/8db0e5590c47f79806f3c14cb653bd551fab9088b816eb72ee97a8ab239f/pyqt_builder-1.22.0-py3-none-any.whl
+SHA256=6262feb2898311555bc742c59f5c29647daa80abd4d669061dc6eb4d3f551903
 DEPS="python3 python3-packaging python3-sip"
 RUNTIME_DEPS="python3 python3-packaging python3-sip"
 BUILDSYS=custom

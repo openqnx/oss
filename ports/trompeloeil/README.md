@@ -1,4 +1,4 @@
-# trompeloeil 49
+# trompeloeil 50
 
 > Header-only C++14 mocking framework
 
@@ -6,7 +6,7 @@
 
 | | |
 |---|---|
-| Upstream | https://github.com/rollbear/trompeloeil.git (tag `v49`) |
+| Upstream | https://github.com/rollbear/trompeloeil.git (tag `v50`) |
 | Build system | CMake |
 | QNX patches | 0 |
 | Build dependencies | none |
@@ -69,7 +69,7 @@ No other component has to be built first.
 ### 2. Get the upstream source
 
 ```bash
-git clone --depth 1 -b v49 --recurse-submodules --shallow-submodules \
+git clone --depth 1 -b v50 --recurse-submodules --shallow-submodules \
     https://github.com/rollbear/trompeloeil.git src/trompeloeil
 ```
 
@@ -153,6 +153,8 @@ PASS trompeloeil
 2. **Staging audits** (`scripts/check-all`) over what it installs: every undefined symbol resolvable, no library taken from the SDP where this tree builds one, development links present, no duplicate files, no host binaries or build paths, no private copies of libc, every DT_NEEDED a plain soname.
 3. **On the target**: [`test_trompeloeil`](../../tests/src/) -- a program linked against trompeloeil the way an application would be -- run on QNX 8.0, each check printing `ok`/`FAIL`:
 
+   - *gt(5) on std::optional<int>: 7 and 6 match, nullopt and 3 do not
+   - trompeloeil 50 (these headers are older: *matcher on std::optional missing)
    - REQUIRE_CALL get(3) returns _1*2, twice
    - expectation met: no violation
    - sequence a, b with side effects; ALLOW_CALL
@@ -171,22 +173,24 @@ Results recorded in [`tests/results/`](../../tests/results/) (`scripts/record-re
 | aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | trompeloeil 48-r0 | ✅ PASS | 2026-11-21 | [log](../../tests/logs/8.0.6/aarch64le/trompeloeil-48-r0.log) |
 | aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | trompeloeil 49-r0 | ✅ PASS | 2026-11-23 | [log](../../tests/logs/8.0.6/aarch64le/trompeloeil-49-r0.log) |
 | aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | trompeloeil 49-r1 | ✅ PASS | 2026-11-28 | [log](../../tests/logs/8.0.6/aarch64le/trompeloeil-49-r1.log) |
+| aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | trompeloeil 50-r0 | ✅ PASS | 2026-12-22 | [log](../../tests/logs/8.0.6/aarch64le/trompeloeil-50-r0.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image | apk:local-dists | trompeloeil 48-r0 | ✅ PASS | 2026-10-31 | [log](../../tests/logs/x86_64/trompeloeil-48-r0.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image | apk:local-dists | trompeloeil 48-r0 | ✅ PASS | 2026-11-01 | [log](../../tests/logs/x86_64/trompeloeil-48-r0.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | trompeloeil 48-r0 | ✅ PASS | 2026-11-21 | [log](../../tests/logs/8.0.6/x86_64/trompeloeil-48-r0.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | trompeloeil 49-r0 | ✅ PASS | 2026-11-23 | [log](../../tests/logs/8.0.6/x86_64/trompeloeil-49-r0.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | trompeloeil 49-r1 | ✅ PASS | 2026-11-27 | [log](../../tests/logs/8.0.6/x86_64/trompeloeil-49-r1.log) |
+| x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | trompeloeil 50-r0 | ✅ PASS | 2026-12-21 | [log](../../tests/logs/8.0.6/x86_64/trompeloeil-50-r0.log) |
 
 The targets are stock QNX SDP 8.0 QEMU images; [docs/qemu-test-vms.md](../../docs/qemu-test-vms.md) shows how to build the same ones and run the same commands yourself.
 
 ## Versions
 
-This recipe builds **49**. Kept from earlier: `48` ([recipe and patches](versions/48/)). Every version stays available: packages in `dists/8.0/<arch>/` (`apk add trompeloeil=<version>`), sources in `ported/trompeloeil/<version>/`, results per version in `tests/results/`. Newer upstream releases: `scripts/check-updates trompeloeil`; port one with `scripts/port-update trompeloeil`.
+This recipe builds **50**. Kept from earlier: `48` ([recipe and patches](versions/48/)), `49` ([recipe and patches](versions/49/)). Every version stays available: packages in `dists/8.0/<arch>/` (`apk add trompeloeil=<version>`), sources in `ported/trompeloeil/<version>/`, results per version in `tests/results/`. Newer upstream releases: `scripts/check-updates trompeloeil`; port one with `scripts/port-update trompeloeil`.
 
 <details><summary>recipe.sh</summary>
 
 ```bash
-VERSION=49; GIT=https://github.com/rollbear/trompeloeil.git; REF=v49
+VERSION=50; GIT=https://github.com/rollbear/trompeloeil.git; REF=v50
 CMAKE_ARGS_EXTRA=( -DTROMPELOEIL_BUILD_TESTS=OFF )
 ```
 </details>

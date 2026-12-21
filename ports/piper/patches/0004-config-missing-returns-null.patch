@@ -4,7 +4,7 @@ Upstream-Status: QNX-specific
 
 --- a/libpiper/src/piper.cpp
 +++ b/libpiper/src/piper.cpp
-@@ -89,7 +89,10 @@
+@@ -151,7 +151,10 @@
    }
  
    std::ifstream config_stream(config_path_str);

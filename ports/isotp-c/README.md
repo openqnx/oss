@@ -1,4 +1,4 @@
-# isotp-c 1.9.3
+# isotp-c 1.9.6
 
 > ISO 15765-2 (ISO-TP) transport protocol for CAN in C: segmentation, flow control, CAN FD
 
@@ -6,7 +6,7 @@
 
 | | |
 |---|---|
-| Upstream | https://github.com/SimonCahill/isotp-c.git (tag `v1.9.3`) |
+| Upstream | https://github.com/SimonCahill/isotp-c.git (tag `v1.9.6`) |
 | Build system | custom (see recipe) |
 | QNX patches | 0 |
 | Build dependencies | none |
@@ -72,7 +72,7 @@ No other component has to be built first.
 ### 2. Get the upstream source
 
 ```bash
-git clone --depth 1 -b v1.9.3 --recurse-submodules --shallow-submodules \
+git clone --depth 1 -b v1.9.6 --recurse-submodules --shallow-submodules \
     https://github.com/SimonCahill/isotp-c.git src/isotp-c
 ```
 
@@ -217,15 +217,17 @@ Results recorded in [`tests/results/`](../../tests/results/) (`scripts/record-re
 | aarch64le | QEMU aarch64le, vanilla mkqnximage image | apk:local-dists | isotp-c 1.9.3-r0 | ✅ PASS | 2026-11-12 | [log](../../tests/logs/aarch64le/isotp-c-1.9.3-r0.log) |
 | aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | isotp-c 1.9.3-r0 | ✅ PASS | 2026-11-24 | [log](../../tests/logs/8.0.6/aarch64le/isotp-c-1.9.3-r0.log) |
 | aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | isotp-c 1.9.3-r1 | ✅ PASS | 2026-11-27 | [log](../../tests/logs/8.0.6/aarch64le/isotp-c-1.9.3-r1.log) |
+| aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | isotp-c 1.9.6-r0 | ✅ PASS | 2026-12-21 | [log](../../tests/logs/8.0.6/aarch64le/isotp-c-1.9.6-r0.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image | apk:local-dists | isotp-c 1.9.3-r0 | ✅ PASS | 2026-11-12 | [log](../../tests/logs/x86_64/isotp-c-1.9.3-r0.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | isotp-c 1.9.3-r0 | ✅ PASS | 2026-11-24 | [log](../../tests/logs/8.0.6/x86_64/isotp-c-1.9.3-r0.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | isotp-c 1.9.3-r1 | ✅ PASS | 2026-11-27 | [log](../../tests/logs/8.0.6/x86_64/isotp-c-1.9.3-r1.log) |
+| x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | isotp-c 1.9.6-r0 | ✅ PASS | 2026-12-21 | [log](../../tests/logs/8.0.6/x86_64/isotp-c-1.9.6-r0.log) |
 
 The targets are stock QNX SDP 8.0 QEMU images; [docs/qemu-test-vms.md](../../docs/qemu-test-vms.md) shows how to build the same ones and run the same commands yourself.
 
 ## Versions
 
-This recipe builds **1.9.3**. Every version stays available: packages in `dists/8.0/<arch>/` (`apk add isotp-c=<version>`), sources in `ported/isotp-c/<version>/`, results per version in `tests/results/`. Newer upstream releases: `scripts/check-updates isotp-c`; port one with `scripts/port-update isotp-c`.
+This recipe builds **1.9.6**. Kept from earlier: `1.9.3` ([recipe and patches](versions/1.9.3/)). Every version stays available: packages in `dists/8.0/<arch>/` (`apk add isotp-c=<version>`), sources in `ported/isotp-c/<version>/`, results per version in `tests/results/`. Newer upstream releases: `scripts/check-updates isotp-c`; port one with `scripts/port-update isotp-c`.
 
 <details><summary>recipe.sh</summary>
 
@@ -247,7 +249,7 @@ This recipe builds **1.9.3**. Every version stays available: packages in `dists/
 # (isotp_set_tx_dl() changes it per link), padding with 0xAA, and
 # isotp_user_send_can(id, data, size, flags, arg) with the frame flags and
 # the per-link argument (isotp_init_link(); link->user_send_can_arg).
-VERSION=1.9.3; GIT=https://github.com/SimonCahill/isotp-c.git; REF=v1.9.3
+VERSION=1.9.6; GIT=https://github.com/SimonCahill/isotp-c.git; REF=v1.9.6
 DEPS=""
 BUILDSYS=custom
 ISOTP_DEFS="-DISO_TP_MAX_CAN_FRAME_SIZE=64 -DISO_TP_DEFAULT_TX_DL=8 -DISO_TP_FRAME_PADDING -DISO_TP_FRAME_PADDING_VALUE=0xAA -DISO_TP_USER_SEND_CAN_ARG -DISO_TP_USER_SEND_CAN_FLAGS"

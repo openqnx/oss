@@ -1,4 +1,4 @@
-# python3-jupyter-server 2.21.2
+# python3-jupyter-server 2.21.3
 
 > The back end for Jupyter web applications
 
@@ -6,8 +6,8 @@
 
 | | |
 |---|---|
-| Upstream | https://files.pythonhosted.org/packages/79/70/390817391fe888b54364fbeba07531199059e371190cd962a01b4992030c/jupyter_server-2.21.2-py3-none-any.whl |
-| SHA-256 | `233951885b2dc78dc7fc7bb1be9729ba7008d8209f8e0fd131b212c46746ed15` |
+| Upstream | https://files.pythonhosted.org/packages/22/b7/cd30a75e0f97cb4a330183a6718d4c38e62c9e7d9ae9374f910f10016354/jupyter_server-2.21.3-py3-none-any.whl |
+| SHA-256 | `17e617482e7fa17ca3ee3dd1604ba0643c89b2c7eb93a25927fbc3ee36b51e03` |
 | Build system | custom (see recipe) |
 | QNX patches | 0 |
 | Build dependencies | [`python3`](../python3/) [`python3-anyio`](../python3-anyio/) [`python3-argon2-cffi`](../python3-argon2-cffi/) [`python3-jinja2`](../python3-jinja2/) [`python3-jupyter-client`](../python3-jupyter-client/) [`python3-jupyter-core`](../python3-jupyter-core/) [`python3-jupyter-events`](../python3-jupyter-events/) [`python3-jupyter-server-terminals`](../python3-jupyter-server-terminals/) [`python3-nbconvert`](../python3-nbconvert/) [`python3-nbformat`](../python3-nbformat/) [`python3-packaging`](../python3-packaging/) [`python3-prometheus-client`](../python3-prometheus-client/) [`python3-pyzmq`](../python3-pyzmq/) [`python3-send2trash`](../python3-send2trash/) [`python3-terminado`](../python3-terminado/) [`python3-tornado`](../python3-tornado/) [`python3-traitlets`](../python3-traitlets/) [`python3-websocket-client`](../python3-websocket-client/) |
@@ -79,10 +79,10 @@ source ./env.sh aarch64le              # or x86_64; once per shell
 ### 2. Get the upstream source
 
 ```bash
-URL=https://files.pythonhosted.org/packages/79/70/390817391fe888b54364fbeba07531199059e371190cd962a01b4992030c/jupyter_server-2.21.2-py3-none-any.whl
+URL=https://files.pythonhosted.org/packages/22/b7/cd30a75e0f97cb4a330183a6718d4c38e62c9e7d9ae9374f910f10016354/jupyter_server-2.21.3-py3-none-any.whl
 mkdir -p dist src/python3-jupyter-server
 curl -fL -o dist/$(basename $URL) $URL
-echo "233951885b2dc78dc7fc7bb1be9729ba7008d8209f8e0fd131b212c46746ed15  dist/$(basename $URL)" | sha256sum -c -
+echo "17e617482e7fa17ca3ee3dd1604ba0643c89b2c7eb93a25927fbc3ee36b51e03  dist/$(basename $URL)" | sha256sum -c -
 tar xf dist/$(basename $URL) -C src/python3-jupyter-server --strip-components=1
 ```
 
@@ -211,13 +211,15 @@ Results recorded in [`tests/results/`](../../tests/results/) (`scripts/record-re
 | Arch | Target | Installed from | Version | Result | Date | Log |
 |---|---|---|---|---|---|---|
 | aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | python3-jupyter-server 2.21.2-r0 | ✅ PASS | 2026-12-16 | [log](../../tests/logs/8.0.6/aarch64le/python3-jupyter-server-2.21.2-r0.log) |
+| aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | python3-jupyter-server 2.21.3-r0 | ✅ PASS | 2026-12-22 | [log](../../tests/logs/8.0.6/aarch64le/python3-jupyter-server-2.21.3-r0.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | python3-jupyter-server 2.21.2-r0 | ✅ PASS | 2026-12-16 | [log](../../tests/logs/8.0.6/x86_64/python3-jupyter-server-2.21.2-r0.log) |
+| x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | python3-jupyter-server 2.21.3-r0 | ✅ PASS | 2026-12-21 | [log](../../tests/logs/8.0.6/x86_64/python3-jupyter-server-2.21.3-r0.log) |
 
 The targets are stock QNX SDP 8.0 QEMU images; [docs/qemu-test-vms.md](../../docs/qemu-test-vms.md) shows how to build the same ones and run the same commands yourself.
 
 ## Versions
 
-This recipe builds **2.21.2**. Every version stays available: packages in `dists/8.0/<arch>/` (`apk add python3-jupyter-server=<version>`), sources in `ported/python3-jupyter-server/<version>/`, results per version in `tests/results/`. Newer upstream releases: `scripts/check-updates python3-jupyter-server`; port one with `scripts/port-update python3-jupyter-server`.
+This recipe builds **2.21.3**. Kept from earlier: `2.21.2` ([recipe and patches](versions/2.21.2/)). Every version stays available: packages in `dists/8.0/<arch>/` (`apk add python3-jupyter-server=<version>`), sources in `ported/python3-jupyter-server/<version>/`, results per version in `tests/results/`. Newer upstream releases: `scripts/check-updates python3-jupyter-server`; port one with `scripts/port-update python3-jupyter-server`.
 
 <details><summary>recipe.sh</summary>
 
@@ -228,9 +230,9 @@ This recipe builds **2.21.2**. Every version stays available: packages in `dists
 # Its console script is written as a launcher in bin/ (qnx_py_scripts).
 # Pure Python: the published wheel is platform independent, so it is
 # installed as released (see scripts/lib/pywheel.sh).
-VERSION=2.21.2
-TARBALL=https://files.pythonhosted.org/packages/79/70/390817391fe888b54364fbeba07531199059e371190cd962a01b4992030c/jupyter_server-2.21.2-py3-none-any.whl
-SHA256=233951885b2dc78dc7fc7bb1be9729ba7008d8209f8e0fd131b212c46746ed15
+VERSION=2.21.3
+TARBALL=https://files.pythonhosted.org/packages/22/b7/cd30a75e0f97cb4a330183a6718d4c38e62c9e7d9ae9374f910f10016354/jupyter_server-2.21.3-py3-none-any.whl
+SHA256=17e617482e7fa17ca3ee3dd1604ba0643c89b2c7eb93a25927fbc3ee36b51e03
 DEPS="python3 python3-anyio python3-argon2-cffi python3-jinja2 python3-jupyter-client python3-jupyter-core python3-jupyter-events python3-jupyter-server-terminals python3-nbconvert python3-nbformat python3-packaging python3-prometheus-client python3-pyzmq python3-send2trash python3-terminado python3-tornado python3-traitlets python3-websocket-client"
 # Python modules are imported, not linked: what they need is named here.
 RUNTIME_DEPS="python3 python3-anyio python3-argon2-cffi python3-jinja2 python3-jupyter-client python3-jupyter-core python3-jupyter-events python3-jupyter-server-terminals python3-nbconvert python3-nbformat python3-packaging python3-prometheus-client python3-pyzmq python3-send2trash python3-terminado python3-tornado python3-traitlets python3-websocket-client"

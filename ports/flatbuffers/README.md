@@ -1,4 +1,4 @@
-# flatbuffers 25.12.19
+# flatbuffers 26.12.11
 
 > Memory-efficient serialization library and flatc schema compiler
 
@@ -6,7 +6,7 @@
 
 | | |
 |---|---|
-| Upstream | https://github.com/google/flatbuffers.git (tag `v25.12.19`) |
+| Upstream | https://github.com/google/flatbuffers.git (tag `v26.12.11`) |
 | Build system | CMake |
 | QNX patches | 0 |
 | Build dependencies | none |
@@ -72,7 +72,7 @@ No other component has to be built first.
 ### 2. Get the upstream source
 
 ```bash
-git clone --depth 1 -b v25.12.19 --recurse-submodules --shallow-submodules \
+git clone --depth 1 -b v26.12.11 --recurse-submodules --shallow-submodules \
     https://github.com/google/flatbuffers.git src/flatbuffers
 ```
 
@@ -107,7 +107,7 @@ Or all of steps 2–4 at once: `./scripts/qnxbuild -a $QNX_ARCH flatbuffers`.
 
 ```
 /usr/local/lib/libflatbuffers.so
-/usr/local/lib/libflatbuffers.so.25.12.19
+/usr/local/lib/libflatbuffers.so.26.12.11
 /usr/local/bin/flatc
 ```
 
@@ -169,6 +169,7 @@ PASS flatbuffers
 2. **Staging audits** (`scripts/check-all`) over what it installs: every undefined symbol resolvable, no library taken from the SDP where this tree builds one, development links present, no duplicate files, no host binaries or build paths, no private copies of libc, every DT_NEEDED a plain soname.
 3. **On the target**: [`test_flatbuffers`](../../tests/src/) -- a program linked against flatbuffers the way an application would be -- run on QNX 8.0, each check printing `ok`/`FAIL`:
 
+   - FlatBuffers 26.12.11
    - int field
    - string field
    - vector field
@@ -183,22 +184,24 @@ Results recorded in [`tests/results/`](../../tests/results/) (`scripts/record-re
 | aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | flatbuffers 24.3.25-r0 | ✅ PASS | 2026-11-24 | [log](../../tests/logs/8.0.6/aarch64le/flatbuffers-24.3.25-r0.log) |
 | aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | flatbuffers 24.3.25-r1 | ✅ PASS | 2026-11-27 | [log](../../tests/logs/8.0.6/aarch64le/flatbuffers-24.3.25-r1.log) |
 | aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | flatbuffers 25.12.19-r0 | ✅ PASS | 2026-12-12 | [log](../../tests/logs/8.0.6/aarch64le/flatbuffers-25.12.19-r0.log) |
+| aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | flatbuffers 26.12.11-r0 | ✅ PASS | 2026-12-21 | [log](../../tests/logs/8.0.6/aarch64le/flatbuffers-26.12.11-r0.log) |
 | x86_64 | QEMU x86_64 (mkqnximage image + SDP runtime libraries) | bundle | – | ✅ PASS | 2026-10-30 | – |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image | apk:local-dists | flatbuffers 24.3.25-r0 | ✅ PASS | 2026-11-01 | [log](../../tests/logs/x86_64/flatbuffers-24.3.25-r0.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | flatbuffers 24.3.25-r0 | ✅ PASS | 2026-11-24 | [log](../../tests/logs/8.0.6/x86_64/flatbuffers-24.3.25-r0.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | flatbuffers 24.3.25-r1 | ✅ PASS | 2026-11-27 | [log](../../tests/logs/8.0.6/x86_64/flatbuffers-24.3.25-r1.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | flatbuffers 25.12.19-r0 | ✅ PASS | 2026-12-12 | [log](../../tests/logs/8.0.6/x86_64/flatbuffers-25.12.19-r0.log) |
+| x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | flatbuffers 26.12.11-r0 | ✅ PASS | 2026-12-21 | [log](../../tests/logs/8.0.6/x86_64/flatbuffers-26.12.11-r0.log) |
 
 The targets are stock QNX SDP 8.0 QEMU images; [docs/qemu-test-vms.md](../../docs/qemu-test-vms.md) shows how to build the same ones and run the same commands yourself.
 
 ## Versions
 
-This recipe builds **25.12.19**. Kept from earlier: `24.3.25` ([recipe and patches](versions/24.3.25/)). Every version stays available: packages in `dists/8.0/<arch>/` (`apk add flatbuffers=<version>`), sources in `ported/flatbuffers/<version>/`, results per version in `tests/results/`. Newer upstream releases: `scripts/check-updates flatbuffers`; port one with `scripts/port-update flatbuffers`.
+This recipe builds **26.12.11**. Kept from earlier: `24.3.25` ([recipe and patches](versions/24.3.25/)), `25.12.19` ([recipe and patches](versions/25.12.19/)). Every version stays available: packages in `dists/8.0/<arch>/` (`apk add flatbuffers=<version>`), sources in `ported/flatbuffers/<version>/`, results per version in `tests/results/`. Newer upstream releases: `scripts/check-updates flatbuffers`; port one with `scripts/port-update flatbuffers`.
 
 <details><summary>recipe.sh</summary>
 
 ```bash
-VERSION=25.12.19; GIT=https://github.com/google/flatbuffers.git; REF=v25.12.19
+VERSION=26.12.11; GIT=https://github.com/google/flatbuffers.git; REF=v26.12.11
 # flatc is built for the target too: schemas can then be compiled on the board.
 # Generate code on the host with a native flatc of the same version.
 CMAKE_ARGS_EXTRA=( -DFLATBUFFERS_BUILD_TESTS=OFF -DFLATBUFFERS_BUILD_FLATHASH=OFF

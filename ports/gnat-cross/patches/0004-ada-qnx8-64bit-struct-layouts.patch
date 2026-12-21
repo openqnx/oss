@@ -1,0 +1,62 @@
+Why: three records in System.OS_Interface for QNX do not match the 64-bit
+QNX 8.0 (SDP 8.0.6) headers (checked with sizeof/offsetof from the SDP compiler):
+- struct sched_param is 48 bytes (its reserved union holds two struct
+  timespec), the record was 40: pthread_getschedparam in Write_Lock
+  (Ceiling_Locking) wrote 8 bytes past it on the stack;
+- stack_t is ss_sp, ss_size, ss_flags (the record had ss_flags second);
+- siginfo_t is 48 bytes, the record was 40.
+--- a/gcc/ada/libgnarl/s-osinte__qnx.ads
++++ b/gcc/ada/libgnarl/s-osinte__qnx.ads
+@@ -161,12 +161,13 @@
+    function sigemptyset (set : access sigset_t) return int;
+    pragma Import (C, sigemptyset, "sigemptyset");
+ 
+-   type pad7 is array (1 .. 7) of int;
++   --  siginfo_t is 48 bytes on 64-bit QNX (12 ints): 3 named + 9
++   type pad9 is array (1 .. 9) of int;
+    type siginfo_t is record
+       si_signo : int;
+       si_code  : int;
+       si_errno : int;
+-      X_data   : pad7;
++      X_data   : pad9;
+    end record;
+    pragma Convention (C, siginfo_t);
+ 
+@@ -292,10 +293,11 @@
+    -- Stack --
+    -----------
+ 
++   --  QNX <sys/target_nto.h>: ss_sp, ss_size, ss_flags (in this order)
+    type stack_t is record
+       ss_sp    : System.Address;
+-      ss_flags : int;
+       ss_size  : size_t;
++      ss_flags : int;
+    end record;
+    pragma Convention (C, stack_t);
+ 
+@@ -451,15 +453,20 @@
+       prioceiling : access int) return int;
+    pragma Import (C, pthread_mutex_getprioceiling);
+ 
+-   type pad8 is array (1 .. 8) of int;
+-   pragma Convention (C, pad8);
++   --  On 64-bit QNX the reserved part is a union holding two struct
++   --  timespec (sporadic server parameters): 40 bytes aligned on 8, so the
++   --  structure is 48 bytes, not 40.  pthread_getschedparam writes all of
++   --  it.
++   type pad10 is array (1 .. 10) of int;
++   pragma Convention (C, pad10);
+ 
+    type struct_sched_param is record
+       sched_priority    : int := 0;  --  scheduling priority
+       sched_curpriority : int := 0;
+-      reserved          : pad8 := (others => 0);
++      reserved          : pad10 := (others => 0);
+    end record;
+    pragma Convention (C, struct_sched_param);
++   for struct_sched_param'Alignment use 8;
+ 
+    function pthread_setschedparam
+      (thread : pthread_t;

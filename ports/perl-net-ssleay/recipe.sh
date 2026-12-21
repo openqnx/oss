@@ -6,9 +6,9 @@
 # died in the staging tree's lib/): include/ and lib/ link to the staging
 # tree, and bin/openssl is a script that prints the staged headers'
 # OPENSSL_VERSION_TEXT (what the target's openssl version prints).
-VERSION=1.97_01
-TARBALL=https://cpan.metacpan.org/authors/id/C/CH/CHRISN/Net-SSLeay-1.97_01.tar.gz
-SHA256=1b6463d0a5b736ecda393310c5e4bd05508314937117b7f49b4c90ecf1a46cde
+VERSION=2.00
+TARBALL=https://cpan.metacpan.org/authors/id/C/CH/CHRISN/Net-SSLeay-2.00.tar.gz
+SHA256=627696f75665d85f6ad0a1b46bbe1e2aec0d4e6a194d9b7168c81f477df8923f
 DEPS="perl openssl zlib"
 RUNTIME_DEPS="perl openssl"
 BUILDSYS=custom

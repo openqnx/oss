@@ -2,7 +2,7 @@
 # the library and its model compiler; no simulate viewer (needs GLFW/OpenGL).
 # Its dependencies (tinyxml2, qhull, ccd, lodepng, ...) are fetched at configure
 # time at the versions MuJoCo pins, and linked in statically.
-VERSION=3.10.0; GIT=https://github.com/google-deepmind/mujoco.git; REF=3.10.0
+VERSION=4.2.0; GIT=https://github.com/google-deepmind/mujoco.git; REF=4.2.0
 DEPS=""
 BUILDSYS=cmake
 # Link-time optimisation is on by default for release builds and CMake has no

@@ -1,4 +1,4 @@
-# python3-gobject3 3.58.1
+# python3-gobject3 3.58.2
 
 > Python bindings for GObject-based libraries through GObject introspection (PyGObject)
 
@@ -6,8 +6,8 @@
 
 | | |
 |---|---|
-| Upstream | https://files.pythonhosted.org/packages/65/1e/d590f82e14db75945b03f6b63e0f19662e0340babd8f574fdb1bb5a015e2/pygobject-3.58.1.tar.gz |
-| SHA-256 | `4c80598ade17fbaa7798e01a25d0bf29ce109740786026a074c5c62bb3e79d23` |
+| Upstream | https://files.pythonhosted.org/packages/1b/88/24aad4769bf866b5c408963912bfe79ddc9455c99c6489eb7ee2c17380bf/pygobject-3.58.2.tar.gz |
+| SHA-256 | `8247a76cf09b259e604d2d57320aecd5f4e904c20ce85604030f8678e3ea49e9` |
 | Build system | custom (see recipe) |
 | QNX patches | 0 |
 | Build dependencies | [`python3`](../python3/) [`glib`](../glib/) [`libffi`](../libffi/) [`cairo`](../cairo/) [`python3-cairo`](../python3-cairo/) [`glib-typelibs`](../glib-typelibs/) |
@@ -79,10 +79,10 @@ source ./env.sh aarch64le              # or x86_64; once per shell
 ### 2. Get the upstream source
 
 ```bash
-URL=https://files.pythonhosted.org/packages/65/1e/d590f82e14db75945b03f6b63e0f19662e0340babd8f574fdb1bb5a015e2/pygobject-3.58.1.tar.gz
+URL=https://files.pythonhosted.org/packages/1b/88/24aad4769bf866b5c408963912bfe79ddc9455c99c6489eb7ee2c17380bf/pygobject-3.58.2.tar.gz
 mkdir -p dist src/python3-gobject3
 curl -fL -o dist/$(basename $URL) $URL
-echo "4c80598ade17fbaa7798e01a25d0bf29ce109740786026a074c5c62bb3e79d23  dist/$(basename $URL)" | sha256sum -c -
+echo "8247a76cf09b259e604d2d57320aecd5f4e904c20ce85604030f8678e3ea49e9  dist/$(basename $URL)" | sha256sum -c -
 tar xf dist/$(basename $URL) -C src/python3-gobject3 --strip-components=1
 ```
 
@@ -220,6 +220,7 @@ Results recorded in [`tests/results/`](../../tests/results/) (`scripts/record-re
 | aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | python3-gobject3 3.58.1-r2 | ✅ PASS | 2026-11-28 | [log](../../tests/logs/8.0.6/aarch64le/python3-gobject3-3.58.1-r2.log) |
 | aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | python3-gobject3 3.58.1-r3 | ✅ PASS | 2026-12-07 | [log](../../tests/logs/8.0.6/aarch64le/python3-gobject3-3.58.1-r3.log) |
 | aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | glib-typelibs 2.90.2-r0 | ✅ PASS | 2026-12-18 | [log](../../tests/logs/8.0.6/aarch64le/glib-typelibs-2.90.2-r0.log) |
+| aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | python3-gobject3 3.58.2-r0 | ✅ PASS | 2026-12-21 | [log](../../tests/logs/8.0.6/aarch64le/python3-gobject3-3.58.2-r0.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image | apk:local-dists | glib-typelibs 2.82.4-r0 | ✅ PASS | 2026-11-05 | [log](../../tests/logs/x86_64/glib-typelibs-2.82.4-r0.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image | apk:local-dists | python3-gobject3 3.58.1-r0 | ✅ PASS | 2026-11-05 | [log](../../tests/logs/x86_64/python3-gobject3-3.58.1-r0.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | glib-typelibs 2.82.4-r0 | ✅ PASS | 2026-11-21 | [log](../../tests/logs/8.0.6/x86_64/glib-typelibs-2.82.4-r0.log) |
@@ -230,12 +231,13 @@ Results recorded in [`tests/results/`](../../tests/results/) (`scripts/record-re
 | x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | python3-gobject3 3.58.1-r2 | ✅ PASS | 2026-11-27 | [log](../../tests/logs/8.0.6/x86_64/python3-gobject3-3.58.1-r2.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | python3-gobject3 3.58.1-r3 | ✅ PASS | 2026-12-07 | [log](../../tests/logs/8.0.6/x86_64/python3-gobject3-3.58.1-r3.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | glib-typelibs 2.90.2-r0 | ✅ PASS | 2026-12-18 | [log](../../tests/logs/8.0.6/x86_64/glib-typelibs-2.90.2-r0.log) |
+| x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | python3-gobject3 3.58.2-r0 | ✅ PASS | 2026-12-21 | [log](../../tests/logs/8.0.6/x86_64/python3-gobject3-3.58.2-r0.log) |
 
 The targets are stock QNX SDP 8.0 QEMU images; [docs/qemu-test-vms.md](../../docs/qemu-test-vms.md) shows how to build the same ones and run the same commands yourself.
 
 ## Versions
 
-This recipe builds **3.58.1**. Every version stays available: packages in `dists/8.0/<arch>/` (`apk add python3-gobject3=<version>`), sources in `ported/python3-gobject3/<version>/`, results per version in `tests/results/`. Newer upstream releases: `scripts/check-updates python3-gobject3`; port one with `scripts/port-update python3-gobject3`.
+This recipe builds **3.58.2**. Kept from earlier: `3.58.1` ([recipe and patches](versions/3.58.1/)). Every version stays available: packages in `dists/8.0/<arch>/` (`apk add python3-gobject3=<version>`), sources in `ported/python3-gobject3/<version>/`, results per version in `tests/results/`. Newer upstream releases: `scripts/check-updates python3-gobject3`; port one with `scripts/port-update python3-gobject3`.
 
 <details><summary>recipe.sh</summary>
 
@@ -251,9 +253,9 @@ This recipe builds **3.58.1**. Every version stays available: packages in `dists
 # build machine's Python for the cairo module, finds nothing in the venv,
 # and the build requirement pycairo is not installed there (-x: the build
 # machine's pycairo would be a build of the build machine's cairo).
-VERSION=3.58.1
-TARBALL=https://files.pythonhosted.org/packages/65/1e/d590f82e14db75945b03f6b63e0f19662e0340babd8f574fdb1bb5a015e2/pygobject-3.58.1.tar.gz
-SHA256=4c80598ade17fbaa7798e01a25d0bf29ce109740786026a074c5c62bb3e79d23
+VERSION=3.58.2
+TARBALL=https://files.pythonhosted.org/packages/1b/88/24aad4769bf866b5c408963912bfe79ddc9455c99c6489eb7ee2c17380bf/pygobject-3.58.2.tar.gz
+SHA256=8247a76cf09b259e604d2d57320aecd5f4e904c20ce85604030f8678e3ea49e9
 DEPS="python3 glib libffi cairo python3-cairo glib-typelibs"
 RUNTIME_DEPS="python3 python3-cairo glib-typelibs"
 BUILDSYS=custom

@@ -1,0 +1,34 @@
+KleidiAI without GCC 12's loop vectorizer on QNX (internal compiler error).
+
+QNX SDP 8.0.6's GCC 12.2 stops on KleidiAI's
+kai_lhs_quant_pack_qai8dxp_bf16_neon.c at -O3 with "internal compiler
+error: in vect_transform_reduction, at tree-vect-loop.cc:7457" (aarch64;
+reproduced with ntoaarch64-gcc-12.2.0 on that file alone; with
+-fno-tree-loop-vectorize or -fno-tree-vectorize it compiles). The loop
+vectorizer is turned off for the KleidiAI library only: its kernels are
+NEON/SVE intrinsics and assembly already, and the straight-line (SLP)
+vectorizer stays on.
+Source: QNX's port (github.com/qnx-ports/openvino, branch qnx-2026.1.2,
+commit 4f30f4c0) has the same workaround wider: -fno-tree-vectorize for
+every third-party library of the CPU plugin (oneDNN, MLAS, KleidiAI, ...).
+
+Upstream-Status: Inappropriate [compiler bug workaround]
+
+diff --git a/src/plugins/intel_cpu/thirdparty/CMakeLists.txt b/src/plugins/intel_cpu/thirdparty/CMakeLists.txt
+index 550b4c49..84cbc200 100644
+--- a/src/plugins/intel_cpu/thirdparty/CMakeLists.txt
++++ b/src/plugins/intel_cpu/thirdparty/CMakeLists.txt
+@@ -32,6 +32,13 @@ function(ov_build_kleidiai_static)
+     set(BUILD_SHARED_LIBS OFF)
+     set(KLEIDIAI_BUILD_TESTS OFF CACHE BOOL "" FORCE)
+     add_subdirectory(kleidiai EXCLUDE_FROM_ALL)
++    # QNX SDP 8.0.6's GCC 12.2 (q++, CMake id QCC) stops with an internal
++    # compiler error in its loop vectorizer (vect_transform_reduction) on
++    # kai_lhs_quant_pack_qai8dxp_bf16_neon.c at -O3. KleidiAI's kernels are
++    # written with NEON/SVE intrinsics and assembly already.
++    if(CMAKE_C_COMPILER_ID STREQUAL "QCC")
++        target_compile_options(kleidiai PRIVATE -fno-tree-loop-vectorize)
++    endif()
+ endfunction()
+ 
+ function(ov_add_onednn)

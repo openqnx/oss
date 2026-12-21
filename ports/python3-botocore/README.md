@@ -1,4 +1,4 @@
-# python3-botocore 1.44.22
+# python3-botocore 1.45.5
 
 > Low-level, data-driven core of boto 3
 
@@ -6,8 +6,8 @@
 
 | | |
 |---|---|
-| Upstream | https://files.pythonhosted.org/packages/86/20/8221d03c7af7a8f8a6f323858938fdcd63ec81cbff7de9409a360f3b1834/botocore-1.44.22-py3-none-any.whl |
-| SHA-256 | `fa327eefd8859c23fd0c0bc9868044f7ae60c180044c88fca077f54d37679d54` |
+| Upstream | https://files.pythonhosted.org/packages/0b/39/c2b410dfe5b0dec393efd422091fa9c92000ac1b75a4e9489c44e1e8c011/botocore-1.45.5-py3-none-any.whl |
+| SHA-256 | `61c8dfd2c779b772305c3abb41f070424215eec602fb6ef2449ae5843982c3e4` |
 | Build system | custom (see recipe) |
 | QNX patches | 0 |
 | Build dependencies | [`python3`](../python3/) [`python3-jmespath`](../python3-jmespath/) [`python3-dateutil`](../python3-dateutil/) [`python3-urllib3`](../python3-urllib3/) |
@@ -73,16 +73,16 @@ source ./env.sh aarch64le              # or x86_64; once per shell
 
 <details><summary>Full build chain (19)</summary>
 
-[`bzip2`](../bzip2/) [`expat`](../expat/) [`gdbm`](../gdbm/) [`gettext`](../gettext/) [`libffi`](../libffi/) [`libiconv`](../libiconv/) [`libunistring`](../libunistring/) [`ncurses`](../ncurses/) [`openssl`](../openssl/) [`python3`](../python3/) [`python3-dateutil`](../python3-dateutil/) [`python3-jmespath`](../python3-jmespath/) [`python3-six`](../python3-six/) [`python3-urllib3`](../python3-urllib3/) [`readline`](../readline/) [`sqlite`](../sqlite/) [`xz`](../xz/) [`zlib`](../zlib/) [`zstd`](../zstd/)
+[`bzip2`](../bzip2/) [`expat`](../expat/) [`gdbm`](../gdbm/) [`gettext`](../gettext/) [`libffi`](../libffi/) [`libiconv`](../libiconv/) [`libunistring`](../libunistring/) [`ncurses`](../ncurses/) [`openssl`](../openssl/) [`python3`](../python3/) [`python3-dateutil`](../python3-dateutil/) [`python3-jmespath`](../python3-jmespath/) [`python3-tzdata`](../python3-tzdata/) [`python3-urllib3`](../python3-urllib3/) [`readline`](../readline/) [`sqlite`](../sqlite/) [`xz`](../xz/) [`zlib`](../zlib/) [`zstd`](../zstd/)
 </details>
 
 ### 2. Get the upstream source
 
 ```bash
-URL=https://files.pythonhosted.org/packages/86/20/8221d03c7af7a8f8a6f323858938fdcd63ec81cbff7de9409a360f3b1834/botocore-1.44.22-py3-none-any.whl
+URL=https://files.pythonhosted.org/packages/0b/39/c2b410dfe5b0dec393efd422091fa9c92000ac1b75a4e9489c44e1e8c011/botocore-1.45.5-py3-none-any.whl
 mkdir -p dist src/python3-botocore
 curl -fL -o dist/$(basename $URL) $URL
-echo "fa327eefd8859c23fd0c0bc9868044f7ae60c180044c88fca077f54d37679d54  dist/$(basename $URL)" | sha256sum -c -
+echo "61c8dfd2c779b772305c3abb41f070424215eec602fb6ef2449ae5843982c3e4  dist/$(basename $URL)" | sha256sum -c -
 tar xf dist/$(basename $URL) -C src/python3-botocore --strip-components=1
 ```
 
@@ -115,7 +115,7 @@ Or all of steps 2–4 at once: `./scripts/qnxbuild -a $QNX_ARCH python3-botocore
 
 ### 5. What it installs
 
-2104 files under `/usr/local`.
+2113 files under `/usr/local`.
 
 The complete list is `stage/<arch>/.manifest/python3-botocore` after a build.
 
@@ -225,6 +225,10 @@ Results recorded in [`tests/results/`](../../tests/results/) (`scripts/record-re
 | aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | python3-botocore 1.44.16-r0 | ✅ PASS | 2026-12-01 | [log](../../tests/logs/8.0.6/aarch64le/python3-botocore-1.44.16-r0.log) |
 | aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | python3-boto3 1.44.22-r0 | ✅ PASS | 2026-12-12 | [log](../../tests/logs/8.0.6/aarch64le/python3-boto3-1.44.22-r0.log) |
 | aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | python3-botocore 1.44.22-r0 | ✅ PASS | 2026-12-12 | [log](../../tests/logs/8.0.6/aarch64le/python3-botocore-1.44.22-r0.log) |
+| aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | python3-botocore 1.45.5-r0 | ✅ PASS | 2026-12-21 | [log](../../tests/logs/8.0.6/aarch64le/python3-botocore-1.45.5-r0.log) |
+| aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | python3-s3transfer 0.19.4-r0 | ✅ PASS | 2026-12-21 | [log](../../tests/logs/8.0.6/aarch64le/python3-s3transfer-0.19.4-r0.log) |
+| aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | python3-urllib3 2.8.1-r0 | ✅ PASS | 2026-12-21 | [log](../../tests/logs/8.0.6/aarch64le/python3-urllib3-2.8.1-r0.log) |
+| aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | python3-boto3 1.45.5-r0 | ✅ PASS | 2026-12-22 | [log](../../tests/logs/8.0.6/aarch64le/python3-boto3-1.45.5-r0.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image | apk:local-dists | python3-boto3 1.43.123-r0 | ✅ PASS | 2026-11-01 | [log](../../tests/logs/x86_64/python3-boto3-1.43.123-r0.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image | apk:local-dists | python3-botocore 1.43.123-r0 | ✅ PASS | 2026-11-01 | [log](../../tests/logs/x86_64/python3-botocore-1.43.123-r0.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image | apk:local-dists | python3-jmespath 1.1.0-r0 | ✅ PASS | 2026-11-01 | [log](../../tests/logs/x86_64/python3-jmespath-1.1.0-r0.log) |
@@ -248,12 +252,16 @@ Results recorded in [`tests/results/`](../../tests/results/) (`scripts/record-re
 | x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | python3-botocore 1.44.16-r0 | ✅ PASS | 2026-12-01 | [log](../../tests/logs/8.0.6/x86_64/python3-botocore-1.44.16-r0.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | python3-boto3 1.44.22-r0 | ✅ PASS | 2026-12-12 | [log](../../tests/logs/8.0.6/x86_64/python3-boto3-1.44.22-r0.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | python3-botocore 1.44.22-r0 | ✅ PASS | 2026-12-12 | [log](../../tests/logs/8.0.6/x86_64/python3-botocore-1.44.22-r0.log) |
+| x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | python3-boto3 1.45.5-r0 | ✅ PASS | 2026-12-21 | [log](../../tests/logs/8.0.6/x86_64/python3-boto3-1.45.5-r0.log) |
+| x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | python3-botocore 1.45.5-r0 | ✅ PASS | 2026-12-21 | [log](../../tests/logs/8.0.6/x86_64/python3-botocore-1.45.5-r0.log) |
+| x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | python3-s3transfer 0.19.4-r0 | ✅ PASS | 2026-12-21 | [log](../../tests/logs/8.0.6/x86_64/python3-s3transfer-0.19.4-r0.log) |
+| x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | python3-urllib3 2.8.1-r0 | ✅ PASS | 2026-12-21 | [log](../../tests/logs/8.0.6/x86_64/python3-urllib3-2.8.1-r0.log) |
 
 The targets are stock QNX SDP 8.0 QEMU images; [docs/qemu-test-vms.md](../../docs/qemu-test-vms.md) shows how to build the same ones and run the same commands yourself.
 
 ## Versions
 
-This recipe builds **1.44.22**. Kept from earlier: `1.43.123` ([recipe and patches](versions/1.43.123/)), `1.44.13` ([recipe and patches](versions/1.44.13/)), `1.44.16` ([recipe and patches](versions/1.44.16/)), `1.44.9` ([recipe and patches](versions/1.44.9/)). Every version stays available: packages in `dists/8.0/<arch>/` (`apk add python3-botocore=<version>`), sources in `ported/python3-botocore/<version>/`, results per version in `tests/results/`. Newer upstream releases: `scripts/check-updates python3-botocore`; port one with `scripts/port-update python3-botocore`.
+This recipe builds **1.45.5**. Kept from earlier: `1.43.123` ([recipe and patches](versions/1.43.123/)), `1.44.13` ([recipe and patches](versions/1.44.13/)), `1.44.16` ([recipe and patches](versions/1.44.16/)), `1.44.22` ([recipe and patches](versions/1.44.22/)), `1.44.9` ([recipe and patches](versions/1.44.9/)). Every version stays available: packages in `dists/8.0/<arch>/` (`apk add python3-botocore=<version>`), sources in `ported/python3-botocore/<version>/`, results per version in `tests/results/`. Newer upstream releases: `scripts/check-updates python3-botocore`; port one with `scripts/port-update python3-botocore`.
 
 <details><summary>recipe.sh</summary>
 
@@ -261,9 +269,9 @@ This recipe builds **1.44.22**. Kept from earlier: `1.43.123` ([recipe and patch
 # botocore: the low-level, data-driven core of the AWS SDK for Python. Without the optional awscrt extra (the AWS Common Runtime bindings).
 # Pure Python: the published wheel is platform independent, so it is
 # installed as released (see scripts/lib/pywheel.sh).
-VERSION=1.44.22
-TARBALL=https://files.pythonhosted.org/packages/86/20/8221d03c7af7a8f8a6f323858938fdcd63ec81cbff7de9409a360f3b1834/botocore-1.44.22-py3-none-any.whl
-SHA256=fa327eefd8859c23fd0c0bc9868044f7ae60c180044c88fca077f54d37679d54
+VERSION=1.45.5
+TARBALL=https://files.pythonhosted.org/packages/0b/39/c2b410dfe5b0dec393efd422091fa9c92000ac1b75a4e9489c44e1e8c011/botocore-1.45.5-py3-none-any.whl
+SHA256=61c8dfd2c779b772305c3abb41f070424215eec602fb6ef2449ae5843982c3e4
 DEPS="python3 python3-jmespath python3-dateutil python3-urllib3"
 # Python modules are imported, not linked: what they need is named here.
 RUNTIME_DEPS="python3 python3-jmespath python3-dateutil python3-urllib3"

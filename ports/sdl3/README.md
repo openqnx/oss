@@ -8,7 +8,7 @@
 |---|---|
 | Upstream | https://github.com/libsdl-org/SDL.git (tag `release-3.4.22`) |
 | Build system | CMake |
-| QNX patches | 1 |
+| QNX patches | 4 |
 | Build dependencies | [`libx11`](../libx11/) [`libxext`](../libxext/) [`libxcursor`](../libxcursor/) [`libxi`](../libxi/) [`libxfixes`](../libxfixes/) [`libxrandr`](../libxrandr/) [`libxrender`](../libxrender/) [`libxscrnsaver`](../libxscrnsaver/) [`libxkbcommon`](../libxkbcommon/) [`libiconv`](../libiconv/) [`libxtst`](../libxtst/) |
 | Run-time dependencies | [`libiconv`](../libiconv/) [`libx11`](../libx11/) [`libxcursor`](../libxcursor/) [`libxext`](../libxext/) [`libxfixes`](../libxfixes/) [`libxi`](../libxi/) [`libxrandr`](../libxrandr/) [`libxrender`](../libxrender/) [`libxscrnsaver`](../libxscrnsaver/) [`libxtst`](../libxtst/) |
 | Targets | QNX SDP 8.0 — `aarch64le`, `x86_64` |
@@ -87,10 +87,13 @@ git clone --depth 1 -b release-3.4.22 --recurse-submodules --shallow-submodules 
 
 ### 3. Apply the QNX patches
 
-1 patch(es), each a separate file in [`patches/`](patches/), applied in order:
+4 patch(es), each a separate file in [`patches/`](patches/), applied in order:
 
 ```bash
 patch -p1 -d src/sdl3 < ports/sdl3/patches/0001-qnx8-use-alsa-not-qsa.patch
+patch -p1 -d src/sdl3 < ports/sdl3/patches/0002-qnx-screen-video-driver.patch
+patch -p1 -d src/sdl3 < ports/sdl3/patches/0003-qnx-screen-before-x11.patch
+patch -p1 -d src/sdl3 < ports/sdl3/patches/0004-x11-no-egl-on-qnx.patch
 ```
 
 **[`0001-qnx8-use-alsa-not-qsa.patch`](patches/0001-qnx8-use-alsa-not-qsa.patch)** — QNX 8.0 has alsa-lib, not QSA -- do not force the QSA audio backend.
@@ -110,6 +113,76 @@ patch -p1 -d src/sdl3 < ports/sdl3/patches/0001-qnx8-use-alsa-not-qsa.patch
 
 Touches: `CMakeLists.txt` · Upstream status: QNX-specific
 
+**[`0002-qnx-screen-video-driver.patch`](patches/0002-qnx-screen-video-driver.patch)** — SDL3: make the QNX Screen video driver build and work on QNX 8.0
+
+> Why: SDL3's QNX Screen driver (src/video/qnx, contributed by BlackBerry in
+> 2017 and only renamed for SDL3) does not compile against SDL3 3.4 and could
+> not carry an application if it did. SDL_qnx.h declares glDeleteContext() as
+> void while SDL_qnxgl.c defines it bool; window->internal is a window_impl_t,
+> not the SDL_WindowData SDL3 stores; glGetConfig() returns bool but is
+> tested "< 0", so a failure went unnoticed. Behind that are the defects the
+> SDL2 port fixed for QNX 8.0 (ports/sdl2 patch 0002): no display mode (the
+> display is 0x0, so fullscreen and window placement fail), keyboard events
+> only (no pointer, wheel, touch, close or focus), letters missing from the
+> key map and no text input, a software buffer that never follows a resize,
+> and an OpenGL ES path the SDP 8 EGL rejects -- a window format derived from
+> bit depths instead of the config's native visual (EGL_BAD_NATIVE_WINDOW),
+> the first config taken (a 10-bit one with some drivers, which Screen cannot
+> allocate), SDL_GL_SetAttribute() ignored, and core GLES functions looked up
+> through eglGetProcAddress() only. It also always created a Screen context
+> in VideoInit, so a target without Screen failed SDL_Init(VIDEO) instead of
+> moving on to the next driver.
+>
+> This carries the SDL2 driver's fixes over to SDL3's video device
+> interface: the Screen context is probed in createDevice (no Screen: NULL,
+> SDL tries the next driver); one display with the size Screen reports, as
+> desktop and fullscreen mode; a keyboard and a mouse; pointer, touch (as the
+> left button), wheel, close (SDL_EVENT_WINDOW_CLOSE_REQUESTED) and focus
+> events; key caps for all PC keys and text input from the symbol; window
+> position, title (ID string), size with RESIZED/MOVED events as SDL3 expects
+> from SetWindowSize/SetWindowPosition, fullscreen by covering the display;
+> software buffers reallocated at the new size, GLES buffers and the EGL
+> surface rebuilt; EGL configs chosen with the GL attributes, 8 bits per
+> channel first, in their native visual; GLES 1/2/3 contexts by the requested
+> version, shared contexts, desktop GL refused (ES only); libGLESv2.so.1
+> opened for the core functions (SDL_OPENGL_LIBRARY overrides it); the EGL
+> surface exposed through GL_GetEGLSurface; errors reported through
+> SDL_SetError. Window data is struct SDL_WindowData, the SDL3 convention.
+
+Touches: `src/video/qnx/SDL_qnx.h`, `src/video/qnx/SDL_qnxgl.c`, `src/video/qnx/SDL_qnxkeyboard.c`, `src/video/qnx/SDL_qnxvideo.c` · Upstream status: QNX-specific
+
+**[`0003-qnx-screen-before-x11.patch`](patches/0003-qnx-screen-before-x11.patch)** — SDL3: try the QNX Screen video driver before X11
+
+> Why: on QNX this SDL3 is built with two window systems, the QNX Screen
+> driver and X11 (kept for programs that run under an X server). SDL tries
+> drivers in the order of its bootstrap table, where X11 comes first and QNX
+> near the end: wherever DISPLAY is set (an X server or Xwayland running on
+> top of Screen), every SDL3 program -- and every SDL2 program through
+> sdl2-compat -- would open an X11 window, without OpenGL ES (QNX's EGL
+> cannot take an X11 window) and differently from the SDL2 port, which uses
+> Screen. Screen is QNX's native window system; it is tried first now. With
+> no Screen running the qnx driver steps aside and X11 is next, so a headless
+> or X-only setup behaves as before; SDL_VIDEO_DRIVER=x11 picks X11 on
+> purpose.
+
+Touches: `src/video/SDL_video.c` · Upstream status: QNX-specific
+
+**[`0004-x11-no-egl-on-qnx.patch`](patches/0004-x11-no-egl-on-qnx.patch)** — SDL3: no EGL for the X11 driver on QNX
+
+> Why: building the QNX Screen driver needs SDL_OPENGLES=ON, which defines
+> SDL_VIDEO_OPENGL_EGL for the whole library, and SDL3's X11 driver then
+> offers OpenGL ES through EGL: SDL_EGL_LoadLibrary() opens libEGL.so.1 --
+> on QNX that is Screen's EGL -- and hands it the X11 Display pointer as the
+> native display. QNX's EGL knows Screen displays and windows only; what it
+> does with an Xlib pointer is undefined (at best EGL_NO_DISPLAY, at worst a
+> crash inside libEGL), and SDL's renderer probes it on every X11 window
+> (the GLES2 renderer is tried before the software one). This keeps X11 on
+> QNX as it was built before (no GL): without GL entry points SDL refuses an
+> OpenGL window up front, and the renderer falls back to software without
+> tearing down the window. OpenGL ES on QNX is the qnx (Screen) driver's.
+
+Touches: `src/video/x11/SDL_x11video.c` · Upstream status: QNX-specific
+
 ### 4. Configure, build and install into the staging tree
 
 ```bash
@@ -128,7 +201,7 @@ cmake -S src/sdl3 -B build/$QNX_ARCH/sdl3 -G Ninja \
       -DSDL_KMSDRM=OFF \
       -DSDL_RPI=OFF \
       -DSDL_OPENGL=OFF \
-      -DSDL_OPENGLES=OFF \
+      -DSDL_OPENGLES=ON \
       -DSDL_VULKAN=OFF \
       -DSDL_PULSEAUDIO=OFF \
       -DSDL_ALSA=ON \
@@ -146,7 +219,7 @@ DESTDIR=$STAGE cmake --install build/$QNX_ARCH/sdl3
 Why the configuration looks like this (from [`recipe.sh`](recipe.sh)):
 
 - Also linked at run time (found by scripts/gen-dependency-index): libiconv libxtst
-- X11, not Wayland -- the opposite of the SDL2 recipe here, and not a preference.  SDL3's Wayland check requires "wayland-egl" and "egl" in its pkg-config spec unconditionally (cmake/sdlchecks.cmake, CheckWayland), and there is no EGL in this tree: QNX has no Mesa, and its own EGL belongs to Screen, which is exactly the kind of SDP prebuilt this workspace must not link.  SDL3's X11 backend has no such requirement, and the full X11 client stack is staged -- so X11 is the backend that can actually be built from source here.  GL/GLES/Vulkan stay off for the same EGL reason; SDL3 keeps its software renderer, which is what runs.
+- Video: SDL's QNX Screen driver ("qnx") first, with OpenGL ES through the SDP's EGL/GLESv2 -- the SDL2 recipe's driver (patch 0002 brings its fixes to SDL3's driver interface; as shipped, src/video/qnx does not even compile against SDL3). CheckQNXScreen needs EGL, so SDL_OPENGLES=ON: it finds the SDP's <EGL/egl.h>, <GLES2/gl2.h> and <screen/screen.h>, and libSDL3 links libscreen.so.1 and libEGL.so.1 and opens libGLESv2.so.1 at run time (QNX OS libraries: Screen images have them in /system/lib, target-bootstrap copies them to vanilla ones; scripts/check-sdp-leak allows them). It also builds SDL3's GLES2 renderer. X11 stays built, after Screen (patch 0003 moves "qnx" ahead of "x11" in SDL's driver list): with no Screen running the qnx driver steps aside and X11 is next, and SDL_VIDEO_DRIVER=x11 picks it on purpose (programs under an X server). Its windows have no OpenGL ES -- QNX's EGL takes Screen windows only -- so X11 draws with the software renderer, as before. Wayland stays off: SDL3's Wayland check requires "wayland-egl" and an EGL that presents on a wl_display, which the SDP's Screen-only EGL cannot do (and Mesa's EGL is kept out of library paths, ports/mesa/README.md). Desktop GL and Vulkan stay off. Headless: SDL_VIDEO_DRIVER=dummy|offscreen.
 
 Or all of steps 2–4 at once: `./scripts/qnxbuild -a $QNX_ARCH sdl3`.
 
@@ -218,6 +291,24 @@ PASS sdl3
 2. **Staging audits** (`scripts/check-all`) over what it installs: every undefined symbol resolvable, no library taken from the SDP where this tree builds one, development links present, no duplicate files, no host binaries or build paths, no private copies of libc, every DT_NEEDED a plain soname.
 3. **On the target**: [`test_sdl3`](../../tests/src/) -- a program linked against sdl3 the way an application would be -- run on QNX 8.0, each check printing `ok`/`FAIL`:
 
+   - Screen: video driver is qnx
+   - Screen: the display has a desktop mode
+   - Screen: software window created
+   - Screen: window shown event pumped
+   - Screen: window surface 96x64
+   - Screen: window surface posted
+   - Screen: SDL_SetWindowSize
+   - Screen: resize reallocates the buffer
+   - Screen: resized surface posted
+   - Screen: OpenGL ES window created
+   - Screen: GLES 2 context created
+   - Screen: core GLES functions resolved
+   - Screen: GLES clear colour read back
+   - Screen: SDL_GL_SwapWindow
+   - Screen: swap interval 1
+   - Screen: window + renderer
+   - Screen: renderer pixels read back
+   - Screen: SDL_RenderPresent
    - SDL major version 3
    - set video driver hint
    - SDL_Init(EVENTS)
@@ -225,21 +316,7 @@ PASS sdl3
    - SDL_PushEvent
    - user event polled back with its payload
    - properties set/get (number, string, float, bool, default)
-   - hint round trip
-   - SDL_crc32 check value
-   - SDL_CreateSurface 32x16 RGBA8888
-   - fill rect + read pixels inside and outside
-   - scaled blit 2x, format conversion
-   - scaled pixel lands at 2x position
-   - SaveBMP into dynamic memory
-   - LoadBMP back (BM magic, 32x16)
-   - BMP round-trip pixel
-   - SDL_CreateAudioStream S16 mono -> F32 stereo
-   - sample values converted and duplicated
-   - two threads, return codes, atomic sum 2000
-   - video subsystem on the dummy driver
-   - window + renderer
-   - rendered pixels read back
+   - ... and 17 more
 
 Results recorded in [`tests/results/`](../../tests/results/) (`scripts/record-results`, `scripts/verify-on-target`):
 
@@ -251,12 +328,14 @@ Results recorded in [`tests/results/`](../../tests/results/) (`scripts/record-re
 | aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | sdl3 3.4.20-r0 | ✅ PASS | 2026-11-25 | [log](../../tests/logs/8.0.6/aarch64le/sdl3-3.4.20-r0.log) |
 | aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | sdl3 3.4.20-r1 | ✅ PASS | 2026-11-28 | [log](../../tests/logs/8.0.6/aarch64le/sdl3-3.4.20-r1.log) |
 | aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | sdl3 3.4.22-r0 | ✅ PASS | 2026-12-08 | [log](../../tests/logs/8.0.6/aarch64le/sdl3-3.4.22-r0.log) |
+| aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | sdl3 3.4.22-r1 | ✅ PASS | 2026-12-21 | [log](../../tests/logs/8.0.6/aarch64le/sdl3-3.4.22-r1.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image | apk:local-dists | sdl3 3.4.18-r0 | ✅ PASS | 2026-10-31 | [log](../../tests/logs/x86_64/sdl3-3.4.18-r0.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image | apk:local-dists | sdl3 3.4.18-r0 | ✅ PASS | 2026-11-01 | [log](../../tests/logs/x86_64/sdl3-3.4.18-r0.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | sdl3 3.4.18-r0 | ✅ PASS | 2026-11-21 | [log](../../tests/logs/8.0.6/x86_64/sdl3-3.4.18-r0.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | sdl3 3.4.20-r0 | ✅ PASS | 2026-11-24 | [log](../../tests/logs/8.0.6/x86_64/sdl3-3.4.20-r0.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | sdl3 3.4.20-r1 | ✅ PASS | 2026-11-27 | [log](../../tests/logs/8.0.6/x86_64/sdl3-3.4.20-r1.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | sdl3 3.4.22-r0 | ✅ PASS | 2026-12-08 | [log](../../tests/logs/8.0.6/x86_64/sdl3-3.4.22-r0.log) |
+| x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | sdl3 3.4.22-r1 | ✅ PASS | 2026-12-21 | [log](../../tests/logs/8.0.6/x86_64/sdl3-3.4.22-r1.log) |
 
 The targets are stock QNX SDP 8.0 QEMU images; [docs/qemu-test-vms.md](../../docs/qemu-test-vms.md) shows how to build the same ones and run the same commands yourself.
 
@@ -271,20 +350,29 @@ VERSION=3.4.22; GIT=https://github.com/libsdl-org/SDL.git; REF=release-3.4.22
 # Also linked at run time (found by scripts/gen-dependency-index): libiconv libxtst
 DEPS="libx11 libxext libxcursor libxi libxfixes libxrandr libxrender libxscrnsaver libxkbcommon libiconv libxtst"
 BUILDSYS=cmake
-# X11, not Wayland -- the opposite of the SDL2 recipe here, and not a
-# preference.  SDL3's Wayland check requires "wayland-egl" and "egl" in its
-# pkg-config spec unconditionally (cmake/sdlchecks.cmake, CheckWayland), and
-# there is no EGL in this tree: QNX has no Mesa, and its own EGL belongs to
-# Screen, which is exactly the kind of SDP prebuilt this workspace must not
-# link.  SDL3's X11 backend has no such requirement, and the full X11 client
-# stack is staged -- so X11 is the backend that can actually be built from
-# source here.  GL/GLES/Vulkan stay off for the same EGL reason; SDL3 keeps
-# its software renderer, which is what runs.
+# Video: SDL's QNX Screen driver ("qnx") first, with OpenGL ES through the
+# SDP's EGL/GLESv2 -- the SDL2 recipe's driver (patch 0002 brings its fixes
+# to SDL3's driver interface; as shipped, src/video/qnx does not even
+# compile against SDL3). CheckQNXScreen needs EGL, so SDL_OPENGLES=ON: it
+# finds the SDP's <EGL/egl.h>, <GLES2/gl2.h> and <screen/screen.h>, and
+# libSDL3 links libscreen.so.1 and libEGL.so.1 and opens libGLESv2.so.1 at
+# run time (QNX OS libraries: Screen images have them in /system/lib,
+# target-bootstrap copies them to vanilla ones; scripts/check-sdp-leak
+# allows them). It also builds SDL3's GLES2 renderer.
+# X11 stays built, after Screen (patch 0003 moves "qnx" ahead of "x11" in
+# SDL's driver list): with no Screen running the qnx driver steps aside and
+# X11 is next, and SDL_VIDEO_DRIVER=x11 picks it on purpose (programs under
+# an X server). Its windows have no OpenGL ES -- QNX's EGL takes Screen
+# windows only -- so X11 draws with the software renderer, as before.
+# Wayland stays off: SDL3's Wayland check requires "wayland-egl" and an EGL
+# that presents on a wl_display, which the SDP's Screen-only EGL cannot do
+# (and Mesa's EGL is kept out of library paths, ports/mesa/README.md).
+# Desktop GL and Vulkan stay off. Headless: SDL_VIDEO_DRIVER=dummy|offscreen.
 CMAKE_ARGS_EXTRA=( -DSDL_SHARED=ON -DSDL_STATIC=OFF
                    -DSDL_TEST_LIBRARY=OFF -DSDL_TESTS=OFF -DSDL_EXAMPLES=OFF
                    -DSDL_X11=ON -DSDL_X11_SHARED=OFF -DSDL_WAYLAND=OFF
                    -DSDL_KMSDRM=OFF -DSDL_RPI=OFF
-                   -DSDL_OPENGL=OFF -DSDL_OPENGLES=OFF -DSDL_VULKAN=OFF
+                   -DSDL_OPENGL=OFF -DSDL_OPENGLES=ON -DSDL_VULKAN=OFF
                    -DSDL_PULSEAUDIO=OFF -DSDL_ALSA=ON -DSDL_ALSA_SHARED=OFF
                    -DSDL_JACK=OFF -DSDL_PIPEWIRE=OFF -DSDL_SNDIO=OFF
                    -DSDL_LIBUDEV=OFF -DSDL_DBUS=OFF -DSDL_IBUS=OFF )

@@ -1,12 +1,12 @@
 # opentelemetry-semantic-conventions: the generated constants of the
 # OpenTelemetry semantic conventions (attribute, metric and resource names
 # such as "service.name" and "http.request.method"). Released together with
-# opentelemetry-sdk, which requires exactly this version (0.67b1).
+# opentelemetry-sdk, which requires exactly this version (0.67b2).
 # Pure Python: the published wheel is platform independent, so it is
 # installed as released (see scripts/lib/pywheel.sh).
-VERSION=0.67b1
-TARBALL=https://files.pythonhosted.org/packages/86/79/f9dd026aae9d361774fcf697c8494dd89f9817636bbccb23bc884ef92f02/opentelemetry_semantic_conventions-0.67b1-py3-none-any.whl
-SHA256=d791e8a68949c606b1e47c0eaadca2ea7e100923852e7cd0d2957f5c6b46b19c
+VERSION=0.67b2
+TARBALL=https://files.pythonhosted.org/packages/2b/49/509e73f2c0836283e7b10257b5d1bc700e932b0ed6cf260db4586509bc1d/opentelemetry_semantic_conventions-0.67b2-py3-none-any.whl
+SHA256=aae493a3c8c5947a905bc4ed4983b2a38d149f312e5cf43098bb697abcb3d8c5
 DEPS="python3 python3-opentelemetry-api python3-typing-extensions"
 # Python modules are imported, not linked: what they need is named here.
 RUNTIME_DEPS="python3 python3-opentelemetry-api python3-typing-extensions"

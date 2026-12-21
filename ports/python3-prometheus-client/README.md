@@ -1,4 +1,4 @@
-# python3-prometheus-client 0.26.0
+# python3-prometheus-client 0.27.0
 
 > Python client for the Prometheus monitoring system
 
@@ -6,8 +6,8 @@
 
 | | |
 |---|---|
-| Upstream | https://files.pythonhosted.org/packages/eb/a3/b69efbf4143b5b9859b977770bbbabcc2796b702fa69dc40271e45cd5a56/prometheus_client-0.26.0-py3-none-any.whl |
-| SHA-256 | `fa93d06737aa02bacd05794768508bb97d2fbee28cb3bca04eaae92f0ca953d6` |
+| Upstream | https://files.pythonhosted.org/packages/05/34/796475cef46aab6d8090366a4a1518d3c4c4c468eeb1623c080198499603/prometheus_client-0.27.0-py3-none-any.whl |
+| SHA-256 | `1698cdc725dec6256cc9e7080217907ac8dd6cc7fa580eefd11af72c9db10b78` |
 | Build system | custom (see recipe) |
 | QNX patches | 0 |
 | Build dependencies | [`python3`](../python3/) |
@@ -79,10 +79,10 @@ source ./env.sh aarch64le              # or x86_64; once per shell
 ### 2. Get the upstream source
 
 ```bash
-URL=https://files.pythonhosted.org/packages/eb/a3/b69efbf4143b5b9859b977770bbbabcc2796b702fa69dc40271e45cd5a56/prometheus_client-0.26.0-py3-none-any.whl
+URL=https://files.pythonhosted.org/packages/05/34/796475cef46aab6d8090366a4a1518d3c4c4c468eeb1623c080198499603/prometheus_client-0.27.0-py3-none-any.whl
 mkdir -p dist src/python3-prometheus-client
 curl -fL -o dist/$(basename $URL) $URL
-echo "fa93d06737aa02bacd05794768508bb97d2fbee28cb3bca04eaae92f0ca953d6  dist/$(basename $URL)" | sha256sum -c -
+echo "1698cdc725dec6256cc9e7080217907ac8dd6cc7fa580eefd11af72c9db10b78  dist/$(basename $URL)" | sha256sum -c -
 tar xf dist/$(basename $URL) -C src/python3-prometheus-client --strip-components=1
 ```
 
@@ -185,13 +185,15 @@ Results recorded in [`tests/results/`](../../tests/results/) (`scripts/record-re
 | Arch | Target | Installed from | Version | Result | Date | Log |
 |---|---|---|---|---|---|---|
 | aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | python3-prometheus-client 0.26.0-r0 | ✅ PASS | 2026-12-13 | [log](../../tests/logs/8.0.6/aarch64le/python3-prometheus-client-0.26.0-r0.log) |
+| aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | python3-prometheus-client 0.27.0-r0 | ✅ PASS | 2026-12-21 | [log](../../tests/logs/8.0.6/aarch64le/python3-prometheus-client-0.27.0-r0.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | python3-prometheus-client 0.26.0-r0 | ✅ PASS | 2026-12-13 | [log](../../tests/logs/8.0.6/x86_64/python3-prometheus-client-0.26.0-r0.log) |
+| x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | python3-prometheus-client 0.27.0-r0 | ✅ PASS | 2026-12-21 | [log](../../tests/logs/8.0.6/x86_64/python3-prometheus-client-0.27.0-r0.log) |
 
 The targets are stock QNX SDP 8.0 QEMU images; [docs/qemu-test-vms.md](../../docs/qemu-test-vms.md) shows how to build the same ones and run the same commands yourself.
 
 ## Versions
 
-This recipe builds **0.26.0**. Every version stays available: packages in `dists/8.0/<arch>/` (`apk add python3-prometheus-client=<version>`), sources in `ported/python3-prometheus-client/<version>/`, results per version in `tests/results/`. Newer upstream releases: `scripts/check-updates python3-prometheus-client`; port one with `scripts/port-update python3-prometheus-client`.
+This recipe builds **0.27.0**. Kept from earlier: `0.26.0` ([recipe and patches](versions/0.26.0/)). Every version stays available: packages in `dists/8.0/<arch>/` (`apk add python3-prometheus-client=<version>`), sources in `ported/python3-prometheus-client/<version>/`, results per version in `tests/results/`. Newer upstream releases: `scripts/check-updates python3-prometheus-client`; port one with `scripts/port-update python3-prometheus-client`.
 
 <details><summary>recipe.sh</summary>
 
@@ -201,9 +203,9 @@ This recipe builds **0.26.0**. Every version stays available: packages in `dists
 # with it.
 # Pure Python: the published wheel is platform independent, so it is
 # installed as released (see scripts/lib/pywheel.sh).
-VERSION=0.26.0
-TARBALL=https://files.pythonhosted.org/packages/eb/a3/b69efbf4143b5b9859b977770bbbabcc2796b702fa69dc40271e45cd5a56/prometheus_client-0.26.0-py3-none-any.whl
-SHA256=fa93d06737aa02bacd05794768508bb97d2fbee28cb3bca04eaae92f0ca953d6
+VERSION=0.27.0
+TARBALL=https://files.pythonhosted.org/packages/05/34/796475cef46aab6d8090366a4a1518d3c4c4c468eeb1623c080198499603/prometheus_client-0.27.0-py3-none-any.whl
+SHA256=1698cdc725dec6256cc9e7080217907ac8dd6cc7fa580eefd11af72c9db10b78
 DEPS="python3"
 # Python modules are imported, not linked: what they need is named here.
 RUNTIME_DEPS="python3"

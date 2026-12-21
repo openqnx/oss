@@ -9,8 +9,8 @@
 | Upstream | https://github.com/libsdl-org/SDL_mixer.git (tag `release-2.8.2`) |
 | Build system | CMake |
 | QNX patches | 0 |
-| Build dependencies | [`sdl2`](../sdl2/) [`opusfile`](../opusfile/) |
-| Run-time dependencies | [`opusfile`](../opusfile/) [`sdl2`](../sdl2/) |
+| Build dependencies | [`sdl2`](../sdl2/) [`opusfile`](../opusfile/) [`wavpack`](../wavpack/) |
+| Run-time dependencies | [`opusfile`](../opusfile/) [`sdl2`](../sdl2/) [`wavpack`](../wavpack/) |
 | Targets | QNX SDP 8.0 — `aarch64le`, `x86_64` |
 | On-target test | [`test_sdl2_mixer`](../../tests/src/) |
 
@@ -67,15 +67,15 @@ source ./env.sh aarch64le              # or x86_64; once per shell
 
 `env.sh` sets up the cross compiler (`qcc`/`q++`), the staging tree `stage/<arch>/usr/local` (= `/usr/local` on the target), pkg-config, and the CMake/Meson toolchain files.
 
-**Build the dependencies first** (6 component(s)), or let `qnxbuild` do it:
+**Build the dependencies first** (7 component(s)), or let `qnxbuild` do it:
 
 ```bash
-./scripts/qnxbuild sdl2 opusfile
+./scripts/qnxbuild sdl2 opusfile wavpack
 ```
 
-<details><summary>Full build chain (6)</summary>
+<details><summary>Full build chain (7)</summary>
 
-[`libiconv`](../libiconv/) [`libogg`](../libogg/) [`openssl`](../openssl/) [`opus`](../opus/) [`opusfile`](../opusfile/) [`sdl2`](../sdl2/)
+[`libiconv`](../libiconv/) [`libogg`](../libogg/) [`openssl`](../openssl/) [`opus`](../opus/) [`opusfile`](../opusfile/) [`sdl2`](../sdl2/) [`wavpack`](../wavpack/)
 </details>
 
 ### 2. Get the upstream source
@@ -110,7 +110,7 @@ cmake -S src/sdl2-mixer -B build/$QNX_ARCH/sdl2-mixer -G Ninja \
       -DSDL2MIXER_OPUS=ON \
       -DSDL2MIXER_MOD=OFF \
       -DSDL2MIXER_GME=OFF \
-      -DSDL2MIXER_WAVPACK=OFF \
+      -DSDL2MIXER_WAVPACK=ON \
       -DSDL2MIXER_MIDI=ON \
       -DSDL2MIXER_MIDI_TIMIDITY=ON \
       -DSDL2MIXER_MIDI_FLUIDSYNTH=OFF
@@ -120,7 +120,7 @@ DESTDIR=$STAGE cmake --install build/$QNX_ARCH/sdl2-mixer
 
 Why the configuration looks like this (from [`recipe.sh`](recipe.sh)):
 
-- SDL_mixer 2: multi-channel audio mixing and music playback on SDL2 (needed by pygame.mixer). Decoders: WAV/AIFF/VOC (built in), FLAC (dr_flac), MP3 (minimp3), Ogg Vorbis (stb_vorbis), MIDI (Timidity) -- all bundled with SDL_mixer, no library needed -- and Opus through the ported opusfile, linked rather than dlopened (SDL2MIXER_DEPS_SHARED=OFF: what is loaded at run time is invisible to the package's dependencies). MOD (libxmp), WavPack and game-music-emu are off: not ported here.
+- SDL_mixer 2: multi-channel audio mixing and music playback on SDL2 (needed by pygame.mixer). Decoders: WAV/AIFF/VOC (built in), FLAC (dr_flac), MP3 (minimp3), Ogg Vorbis (stb_vorbis), MIDI (Timidity) -- all bundled with SDL_mixer, no library needed -- and Opus through the ported opusfile, and WavPack through the ported wavpack, both linked rather than dlopened (SDL2MIXER_DEPS_SHARED=OFF: what is loaded at run time is invisible to the package's dependencies). MOD (libxmp) and game-music-emu are off: not ported here.
 - Against the sdl2 component's own headers and CMake package (its package root), not whatever is in staging: sdl2-compat installs the same files, with a newer version number, over sdl2's there, and a program built against them refuses to run on the sdl2 it is packaged with ("SDL downgrade").
 
 Or all of steps 2–4 at once: `./scripts/qnxbuild -a $QNX_ARCH sdl2-mixer`.
@@ -211,6 +211,10 @@ PASS sdl2-mixer
    - WAV loaded as music: MUS_WAV
    - music duration 0.5 s
    - Mix_PlayMusic
+   - WavPack support initialised
+   - music decoder WAVPACK
+   - a WavPack stream (made with libwavpack) loads as music: MUS_WAVPACK
+   - Mix_PlayMusic of the WavPack stream
    - 16 mixing channels
 
 Results recorded in [`tests/results/`](../../tests/results/) (`scripts/record-results`, `scripts/verify-on-target`):
@@ -220,9 +224,11 @@ Results recorded in [`tests/results/`](../../tests/results/) (`scripts/record-re
 | aarch64le | QEMU aarch64le, vanilla mkqnximage image | apk:local-dists | sdl2-mixer 2.8.2-r1 | ✅ PASS | 2026-11-01 | [log](../../tests/logs/aarch64le/sdl2-mixer-2.8.2-r1.log) |
 | aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | sdl2-mixer 2.8.2-r0 | ✅ PASS | 2026-11-25 | [log](../../tests/logs/8.0.6/aarch64le/sdl2-mixer-2.8.2-r0.log) |
 | aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | sdl2-mixer 2.8.2-r1 | ✅ PASS | 2026-11-28 | [log](../../tests/logs/8.0.6/aarch64le/sdl2-mixer-2.8.2-r1.log) |
+| aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | sdl2-mixer 2.8.2-r2 | ✅ PASS | 2026-12-22 | [log](../../tests/logs/8.0.6/aarch64le/sdl2-mixer-2.8.2-r2.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image | apk:local-dists | sdl2-mixer 2.8.2-r1 | ✅ PASS | 2026-11-01 | [log](../../tests/logs/x86_64/sdl2-mixer-2.8.2-r1.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | sdl2-mixer 2.8.2-r0 | ✅ PASS | 2026-11-24 | [log](../../tests/logs/8.0.6/x86_64/sdl2-mixer-2.8.2-r0.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | sdl2-mixer 2.8.2-r1 | ✅ PASS | 2026-11-27 | [log](../../tests/logs/8.0.6/x86_64/sdl2-mixer-2.8.2-r1.log) |
+| x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | sdl2-mixer 2.8.2-r2 | ✅ PASS | 2026-12-21 | [log](../../tests/logs/8.0.6/x86_64/sdl2-mixer-2.8.2-r2.log) |
 
 The targets are stock QNX SDP 8.0 QEMU images; [docs/qemu-test-vms.md](../../docs/qemu-test-vms.md) shows how to build the same ones and run the same commands yourself.
 
@@ -237,18 +243,19 @@ This recipe builds **2.8.2**. Every version stays available: packages in `dists/
 # by pygame.mixer). Decoders: WAV/AIFF/VOC (built in), FLAC (dr_flac), MP3
 # (minimp3), Ogg Vorbis (stb_vorbis), MIDI (Timidity) -- all bundled with
 # SDL_mixer, no library needed -- and Opus through the ported opusfile,
-# linked rather than dlopened (SDL2MIXER_DEPS_SHARED=OFF: what is loaded at
-# run time is invisible to the package's dependencies). MOD (libxmp),
-# WavPack and game-music-emu are off: not ported here.
+# and WavPack through the ported wavpack, both linked rather than dlopened
+# (SDL2MIXER_DEPS_SHARED=OFF: what is loaded at run time is invisible to the
+# package's dependencies). MOD (libxmp) and game-music-emu are off: not
+# ported here.
 VERSION=2.8.2; GIT=https://github.com/libsdl-org/SDL_mixer.git; REF=release-2.8.2
 SRCROOT="$SRC_DIR/sdl2-mixer"
-DEPS="sdl2 opusfile"
+DEPS="sdl2 opusfile wavpack"
 CMAKE_ARGS_EXTRA=( -DBUILD_SHARED_LIBS=ON -DSDL2MIXER_SAMPLES=OFF -DSDL2MIXER_VENDORED=OFF
                    -DSDL2MIXER_DEPS_SHARED=OFF
                    -DSDL2MIXER_FLAC=ON -DSDL2MIXER_FLAC_DRFLAC=ON -DSDL2MIXER_FLAC_LIBFLAC=OFF
                    -DSDL2MIXER_MP3=ON -DSDL2MIXER_MP3_MINIMP3=ON -DSDL2MIXER_MP3_MPG123=OFF
                    -DSDL2MIXER_VORBIS=STB -DSDL2MIXER_OPUS=ON
-                   -DSDL2MIXER_MOD=OFF -DSDL2MIXER_GME=OFF -DSDL2MIXER_WAVPACK=OFF
+                   -DSDL2MIXER_MOD=OFF -DSDL2MIXER_GME=OFF -DSDL2MIXER_WAVPACK=ON
                    -DSDL2MIXER_MIDI=ON -DSDL2MIXER_MIDI_TIMIDITY=ON -DSDL2MIXER_MIDI_FLUIDSYNTH=OFF )
 # Against the sdl2 component's own headers and CMake package (its package
 # root), not whatever is in staging: sdl2-compat installs the same files,

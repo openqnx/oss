@@ -1,0 +1,27 @@
+from_pretrained: use kernels by default only where the package is installed
+
+from_pretrained() defaults to use_kernels=True whenever USE_HUB_KERNELS is
+not set to a false value, and set_use_kernels(True) raises "Kernels are not
+available" when the kernels package is not installed: without kernels, no
+model could be loaded at all (AutoModel.from_pretrained of a local directory
+included). kernels is a Rust extension that fetches compute kernels from the
+Hub and has no QNX build, so it is not installed here. With this change the
+default (use_kernels not given) is is_kernels_available(); an explicit
+use_kernels=True still raises without the package, and USE_HUB_KERNELS=NO
+still turns kernels off. Where kernels is installed nothing changes.
+
+Upstream-Status: Pending (affects any system without the kernels package)
+
+--- a/src/transformers/modeling_utils.py
++++ b/src/transformers/modeling_utils.py
+@@ -4421,7 +4421,9 @@
+                 )
+             use_kernels = False
+         elif use_kernels is None:
+-            use_kernels = True
++            # Not asked for: use kernels where the package is installed. Defaulting to True made
++            # every from_pretrained() raise "Kernels are not available" without it.
++            use_kernels = is_kernels_available()
+ 
+         # Kernel patches: single-layer replacement (stateful __init__) then fusions.
+         if use_kernels and kernel_config is not None:

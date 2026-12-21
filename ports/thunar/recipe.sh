@@ -1,6 +1,6 @@
-VERSION=4.20.10
-TARBALL=https://archive.xfce.org/src/xfce/thunar/4.20/thunar-4.20.10.tar.bz2
-SHA256=a5a32b51028dc821155e44cdec025fe70398bae193c619ae6ba8b1babf6f49f1
+VERSION=4.20.11
+TARBALL=https://archive.xfce.org/src/xfce/thunar/4.20/thunar-4.20.11.tar.bz2
+SHA256=fcd1f843f2d7eb3b0cd78dbf08fde6ce7f3b637472ed48a091a865e44b799c89
 DEPS="glib gtk3 libxfce4util libxfce4ui xfconf exo pango gdk-pixbuf libnotify libexif pcre2 xfce4-panel"
 BUILDSYS=autotools
 # The Xfce file manager, and the thunarx extension library that its plugins

@@ -10,8 +10,8 @@
 | SHA-256 | `170d18fd5f40cce823ffc7ae3d7e21644007c3f45808ab4835f0401d21b3516a` |
 | Build system | Meson |
 | QNX patches | 0 |
-| Build dependencies | [`glib`](../glib/) [`gtk3`](../gtk3/) [`libxfce4util`](../libxfce4util/) [`libxfce4ui`](../libxfce4ui/) [`xfconf`](../xfconf/) [`xfce4-panel`](../xfce4-panel/) [`libnotify`](../libnotify/) [`sqlite`](../sqlite/) [`gtk-layer-shell`](../gtk-layer-shell/) [`wayland`](../wayland/) |
-| Run-time dependencies | [`at-spi2-core`](../at-spi2-core/) [`cairo`](../cairo/) [`gdk-pixbuf`](../gdk-pixbuf/) [`gettext`](../gettext/) [`glib`](../glib/) [`gtk-layer-shell`](../gtk-layer-shell/) [`gtk3`](../gtk3/) [`libnotify`](../libnotify/) [`libxfce4ui`](../libxfce4ui/) [`libxfce4util`](../libxfce4util/) [`sqlite`](../sqlite/) [`xfce4-panel`](../xfce4-panel/) [`xfconf`](../xfconf/) |
+| Build dependencies | [`glib`](../glib/) [`gtk3`](../gtk3/) [`libxfce4util`](../libxfce4util/) [`libxfce4ui`](../libxfce4ui/) [`xfconf`](../xfconf/) [`xfce4-panel`](../xfce4-panel/) [`libnotify`](../libnotify/) [`sqlite`](../sqlite/) [`gtk-layer-shell`](../gtk-layer-shell/) [`wayland`](../wayland/) [`libcanberra`](../libcanberra/) |
+| Run-time dependencies | [`at-spi2-core`](../at-spi2-core/) [`cairo`](../cairo/) [`gdk-pixbuf`](../gdk-pixbuf/) [`gettext`](../gettext/) [`glib`](../glib/) [`gtk-layer-shell`](../gtk-layer-shell/) [`gtk3`](../gtk3/) [`libcanberra`](../libcanberra/) [`libnotify`](../libnotify/) [`libxfce4ui`](../libxfce4ui/) [`libxfce4util`](../libxfce4util/) [`sqlite`](../sqlite/) [`xfce4-panel`](../xfce4-panel/) [`xfconf`](../xfconf/) |
 | Targets | QNX SDP 8.0 — `aarch64le`, `x86_64` |
 | On-target test | [`test_xfce4_notifyd`](../../tests/src/) |
 
@@ -68,15 +68,15 @@ source ./env.sh aarch64le              # or x86_64; once per shell
 
 `env.sh` sets up the cross compiler (`qcc`/`q++`), the staging tree `stage/<arch>/usr/local` (= `/usr/local` on the target), pkg-config, and the CMake/Meson toolchain files.
 
-**Build the dependencies first** (67 component(s)), or let `qnxbuild` do it:
+**Build the dependencies first** (76 component(s)), or let `qnxbuild` do it:
 
 ```bash
-./scripts/qnxbuild glib gtk3 libxfce4util libxfce4ui xfconf xfce4-panel libnotify sqlite gtk-layer-shell wayland
+./scripts/qnxbuild glib gtk3 libxfce4util libxfce4ui xfconf xfce4-panel libnotify sqlite gtk-layer-shell wayland libcanberra
 ```
 
-<details><summary>Full build chain (67)</summary>
+<details><summary>Full build chain (76)</summary>
 
-[`at-spi2-core`](../at-spi2-core/) [`brotli`](../brotli/) [`bzip2`](../bzip2/) [`cairo`](../cairo/) [`dbus`](../dbus/) [`exo`](../exo/) [`expat`](../expat/) [`fontconfig`](../fontconfig/) [`freetype`](../freetype/) [`fribidi`](../fribidi/) [`garcon`](../garcon/) [`gdbm`](../gdbm/) [`gdk-pixbuf`](../gdk-pixbuf/) [`gettext`](../gettext/) [`glib`](../glib/) [`graphite2`](../graphite2/) [`gtk-layer-shell`](../gtk-layer-shell/) [`gtk3`](../gtk3/) [`harfbuzz`](../harfbuzz/) [`icu`](../icu/) [`libepoxy`](../libepoxy/) [`libffi`](../libffi/) [`libiconv`](../libiconv/) [`libjpeg-turbo`](../libjpeg-turbo/) [`libnotify`](../libnotify/) [`libpng`](../libpng/) [`libunistring`](../libunistring/) [`libx11`](../libx11/) [`libxau`](../libxau/) [`libxcb`](../libxcb/) [`libxcomposite`](../libxcomposite/) [`libxcursor`](../libxcursor/) [`libxdamage`](../libxdamage/) [`libxdmcp`](../libxdmcp/) [`libxext`](../libxext/) [`libxfce4ui`](../libxfce4ui/) [`libxfce4util`](../libxfce4util/) [`libxfce4windowing`](../libxfce4windowing/) [`libxfixes`](../libxfixes/) [`libxft`](../libxft/) [`libxi`](../libxi/) [`libxinerama`](../libxinerama/) [`libxkbcommon`](../libxkbcommon/) [`libxml2`](../libxml2/) [`libxrandr`](../libxrandr/) [`libxrender`](../libxrender/) [`libxtst`](../libxtst/) [`lzo`](../lzo/) [`ncurses`](../ncurses/) [`openssl`](../openssl/) [`pango`](../pango/) [`pcre2`](../pcre2/) [`pixman`](../pixman/) [`pthread-stubs`](../pthread-stubs/) [`python3`](../python3/) [`readline`](../readline/) [`sqlite`](../sqlite/) [`wayland`](../wayland/) [`wayland-protocols`](../wayland-protocols/) [`xcb-proto`](../xcb-proto/) [`xfce4-panel`](../xfce4-panel/) [`xfconf`](../xfconf/) [`xorgproto`](../xorgproto/) [`xtrans`](../xtrans/) [`xz`](../xz/) [`zlib`](../zlib/) [`zstd`](../zstd/)
+[`at-spi2-core`](../at-spi2-core/) [`brotli`](../brotli/) [`bzip2`](../bzip2/) [`cairo`](../cairo/) [`dbus`](../dbus/) [`exo`](../exo/) [`expat`](../expat/) [`fontconfig`](../fontconfig/) [`freetype`](../freetype/) [`fribidi`](../fribidi/) [`garcon`](../garcon/) [`gdbm`](../gdbm/) [`gdk-pixbuf`](../gdk-pixbuf/) [`gettext`](../gettext/) [`glib`](../glib/) [`graphite2`](../graphite2/) [`gst-plugins-base`](../gst-plugins-base/) [`gstreamer`](../gstreamer/) [`gtk-layer-shell`](../gtk-layer-shell/) [`gtk3`](../gtk3/) [`harfbuzz`](../harfbuzz/) [`icu`](../icu/) [`libcanberra`](../libcanberra/) [`libepoxy`](../libepoxy/) [`libffi`](../libffi/) [`libiconv`](../libiconv/) [`libjpeg-turbo`](../libjpeg-turbo/) [`libnotify`](../libnotify/) [`libogg`](../libogg/) [`libpng`](../libpng/) [`libtheora`](../libtheora/) [`libtool`](../libtool/) [`libunistring`](../libunistring/) [`libvorbis`](../libvorbis/) [`libx11`](../libx11/) [`libxau`](../libxau/) [`libxcb`](../libxcb/) [`libxcomposite`](../libxcomposite/) [`libxcursor`](../libxcursor/) [`libxdamage`](../libxdamage/) [`libxdmcp`](../libxdmcp/) [`libxext`](../libxext/) [`libxfce4ui`](../libxfce4ui/) [`libxfce4util`](../libxfce4util/) [`libxfce4windowing`](../libxfce4windowing/) [`libxfixes`](../libxfixes/) [`libxft`](../libxft/) [`libxi`](../libxi/) [`libxinerama`](../libxinerama/) [`libxkbcommon`](../libxkbcommon/) [`libxml2`](../libxml2/) [`libxrandr`](../libxrandr/) [`libxrender`](../libxrender/) [`libxtst`](../libxtst/) [`lzo`](../lzo/) [`ncurses`](../ncurses/) [`openssl`](../openssl/) [`opus`](../opus/) [`orc`](../orc/) [`pango`](../pango/) [`pcre2`](../pcre2/) [`pixman`](../pixman/) [`pthread-stubs`](../pthread-stubs/) [`python3`](../python3/) [`readline`](../readline/) [`sqlite`](../sqlite/) [`wayland`](../wayland/) [`wayland-protocols`](../wayland-protocols/) [`xcb-proto`](../xcb-proto/) [`xfce4-panel`](../xfce4-panel/) [`xfconf`](../xfconf/) [`xorgproto`](../xorgproto/) [`xtrans`](../xtrans/) [`xz`](../xz/) [`zlib`](../zlib/) [`zstd`](../zstd/)
 </details>
 
 ### 2. Get the upstream source
@@ -102,7 +102,7 @@ meson setup build/$QNX_ARCH/xfce4-notifyd src/xfce4-notifyd \
       --prefix=/usr/local --buildtype=release --default-library=both \
       -Dx11=disabled \
       -Dwayland=enabled \
-      -Dsound=disabled \
+      -Dsound=enabled \
       -Dsystemd=disabled \
       -Ddbus-start-daemon=true \
       -Dxdg-autostart=true \
@@ -115,8 +115,9 @@ Why the configuration looks like this (from [`recipe.sh`](recipe.sh)):
 
 - xfce4-notifyd: the Xfce notification daemon -- the org.freedesktop.Notifications service that shows the pop-ups programs send with libnotify/notify-send, keeps a log of them (SQLite, ~/.cache/xfce4/notifyd/log.sqlite), a settings dialog (xfce4-notifyd-config) and a panel plugin with the recent notifications and a "do not disturb" switch. The session bus starts it on the first notification (share/dbus-1/services), and etc/xdg/autostart starts it with the session.
 - Release tarball, as for every Xfce package here: it carries the generated sources a git checkout makes with xfce4-dev-tools.
+- libcanberra: the notification sounds (libcanberra-gtk3).
 - dbus: the daemon is a session-bus service; xfconf: its settings (xfconfd).
-- - Wayland only, as the rest of this Xfce (libxfce4windowing --disable-x11): the pop-ups are wlr-layer-shell surfaces (gtk-layer-shell) on labwc; - no notification sounds: they need libcanberra, which is not ported; - no systemd user unit (QNX has no systemd): the D-Bus activation files and the XDG autostart entry start the daemon.
+- - Wayland only, as the rest of this Xfce (libxfce4windowing --disable-x11): the pop-ups are wlr-layer-shell surfaces (gtk-layer-shell) on labwc; - notification sounds through libcanberra: a notification's "sound-file" or "sound-name" hint is played (GStreamer output), unless the notification has "suppress-sound" or the settings mute sounds (/mute-sounds in xfconf); a sound name needs a sound theme installed; - no systemd user unit (QNX has no systemd): the D-Bus activation files and the XDG autostart entry start the daemon.
 
 Or all of steps 2–4 at once: `./scripts/qnxbuild -a $QNX_ARCH xfce4-notifyd`.
 
@@ -198,6 +199,8 @@ PASS xfce4-notifyd
    - replaces_id keeps the id
    - CloseNotification -> NotificationClosed (reason 3)
    - labwc still running with the pop-ups (layer-shell surfaces)
+   - sound-file hint: libcanberra opened the file and read the whole WAV
+   - suppress-sound: the sound file was not opened
    - log database …
    - org.xfce.Notifyd.Log.List returns the logged notification
    - Log.HasUnread: true
@@ -213,8 +216,10 @@ Results recorded in [`tests/results/`](../../tests/results/) (`scripts/record-re
 |---|---|---|---|---|---|---|
 | aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | xfce4-notifyd 0.9.7-r0 | ✅ PASS | 2026-11-25 | [log](../../tests/logs/8.0.6/aarch64le/xfce4-notifyd-0.9.7-r0.log) |
 | aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | xfce4-notifyd 0.9.7-r1 | ✅ PASS | 2026-12-08 | [log](../../tests/logs/8.0.6/aarch64le/xfce4-notifyd-0.9.7-r1.log) |
+| aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | xfce4-notifyd 0.9.7-r2 | ✅ PASS | 2026-12-22 | [log](../../tests/logs/8.0.6/aarch64le/xfce4-notifyd-0.9.7-r2.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | xfce4-notifyd 0.9.7-r0 | ✅ PASS | 2026-11-25 | [log](../../tests/logs/8.0.6/x86_64/xfce4-notifyd-0.9.7-r0.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | xfce4-notifyd 0.9.7-r1 | ✅ PASS | 2026-12-08 | [log](../../tests/logs/8.0.6/x86_64/xfce4-notifyd-0.9.7-r1.log) |
+| x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | xfce4-notifyd 0.9.7-r2 | ✅ PASS | 2026-12-22 | [log](../../tests/logs/8.0.6/x86_64/xfce4-notifyd-0.9.7-r2.log) |
 
 The targets are stock QNX SDP 8.0 QEMU images; [docs/qemu-test-vms.md](../../docs/qemu-test-vms.md) shows how to build the same ones and run the same commands yourself.
 
@@ -236,16 +241,20 @@ VERSION=0.9.7
 # sources a git checkout makes with xfce4-dev-tools.
 TARBALL=https://archive.xfce.org/src/apps/xfce4-notifyd/0.9/xfce4-notifyd-0.9.7.tar.bz2
 SHA256=170d18fd5f40cce823ffc7ae3d7e21644007c3f45808ab4835f0401d21b3516a
-DEPS="glib gtk3 libxfce4util libxfce4ui xfconf xfce4-panel libnotify sqlite gtk-layer-shell wayland"
+# libcanberra: the notification sounds (libcanberra-gtk3).
+DEPS="glib gtk3 libxfce4util libxfce4ui xfconf xfce4-panel libnotify sqlite gtk-layer-shell wayland libcanberra"
 # dbus: the daemon is a session-bus service; xfconf: its settings (xfconfd).
 RUNTIME_DEPS="dbus xfconf"
 BUILDSYS=meson
 # - Wayland only, as the rest of this Xfce (libxfce4windowing --disable-x11):
 #   the pop-ups are wlr-layer-shell surfaces (gtk-layer-shell) on labwc;
-# - no notification sounds: they need libcanberra, which is not ported;
+# - notification sounds through libcanberra: a notification's "sound-file"
+#   or "sound-name" hint is played (GStreamer output), unless the
+#   notification has "suppress-sound" or the settings mute sounds
+#   (/mute-sounds in xfconf); a sound name needs a sound theme installed;
 # - no systemd user unit (QNX has no systemd): the D-Bus activation files and
 #   the XDG autostart entry start the daemon.
-MESON_ARGS_EXTRA=( -Dx11=disabled -Dwayland=enabled -Dsound=disabled -Dsystemd=disabled
+MESON_ARGS_EXTRA=( -Dx11=disabled -Dwayland=enabled -Dsound=enabled -Dsystemd=disabled
                    -Ddbus-start-daemon=true -Dxdg-autostart=true -Dtests=false )
 ```
 </details>

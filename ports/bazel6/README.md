@@ -1,4 +1,4 @@
-# bazel6 6.5.0
+# bazel6 6.6.0
 
 > Fast, scalable build and test tool (Bazel 6, the bazel command) with the QNX port from qnx-ports
 
@@ -6,8 +6,8 @@
 
 | | |
 |---|---|
-| Upstream | https://github.com/bazelbuild/bazel/releases/download/6.5.0/bazel-6.5.0-dist.zip |
-| SHA-256 | `fc89da919415289f29e4ff18a5e01270ece9a6fe83cb60967218bac4a3bb3ed2` |
+| Upstream | https://github.com/bazelbuild/bazel/releases/download/6.6.0/bazel-6.6.0-dist.zip |
+| SHA-256 | `276c395ab589d36317b52d3cddf70c026a975793c53f3e855c4f104e10da7fcd` |
 | Build system | custom (see recipe) |
 | QNX patches | 6 |
 | Build dependencies | [`openjdk25`](../openjdk25/) |
@@ -79,10 +79,10 @@ source ./env.sh aarch64le              # or x86_64; once per shell
 ### 2. Get the upstream source
 
 ```bash
-URL=https://github.com/bazelbuild/bazel/releases/download/6.5.0/bazel-6.5.0-dist.zip
+URL=https://github.com/bazelbuild/bazel/releases/download/6.6.0/bazel-6.6.0-dist.zip
 mkdir -p dist src/bazel6
 curl -fL -o dist/$(basename $URL) $URL
-echo "fc89da919415289f29e4ff18a5e01270ece9a6fe83cb60967218bac4a3bb3ed2  dist/$(basename $URL)" | sha256sum -c -
+echo "276c395ab589d36317b52d3cddf70c026a975793c53f3e855c4f104e10da7fcd  dist/$(basename $URL)" | sha256sum -c -
 tar xf dist/$(basename $URL) -C src/bazel6 --strip-components=1
 ```
 
@@ -99,7 +99,7 @@ patch -p1 -d src/bazel6 < ports/bazel6/patches/0005-qnx-newlocale-throws.patch
 patch -p1 -d src/bazel6 < ports/bazel6/patches/0006-qnx-dirent-type-of-symlinks.patch
 ```
 
-**[`0001-qnx-support.patch`](patches/0001-qnx-support.patch)** — QNX's own port of Bazel 6.5.0 (qnx-ports/aports, extra/bazel6, its qnx.patch on the upstream 6.5.0 distribution archive; the bazel6 package oss.qnx.com ships): QNX as an operating system Bazel knows -- OS.QNX in the server (shell, platform and CPU detection: @platforms//os:qnx, the CPU values qnx_x64 and qnx_arm64, the JNI library name), the //src/conditions:qnx settings and what they select (the BSD variants of the client's and the JNI library's system code, -lsocket for the client, no Linux sandbox, the JDK's include/qnx/jni_md.h), the system calls QNX does differently (statvfs() for the file system type, no d_type in struct dirent: the type comes from the dirent's stat extension or fstatat(); fchmod() on a directory answers ENOSYS: fchmodat() on "."; st_mtim instead of st_mtimespec; no /proc/thread-self/children; <gulliver.h> for the little-endian conversions; no mapping past the end of a file), the automatic C++ toolchain for a compiler on QNX itself (libc++, -D_QNX_SOURCE, no module maps, no layering check), unzip called with -d before the archive (QNX's busybox unzip), javac's -proc:full and --add-opens for JDK 25 in the bootstrap, and protobuf 3.19.6, gRPC 1.47.0 and Abseil 20230802.0 taken from QNX's forks of them (github.com/qnx-ports, tags qnx-v3.19.6, qnx-v1.47.0, qnx-20230802.0) instead of the copies in the archive's derived/distdir. Unchanged from QNX's file.
+**[`0001-qnx-support.patch`](patches/0001-qnx-support.patch)** — QNX's own port of Bazel 6.5.0 (qnx-ports/aports, extra/bazel6, its qnx.patch on the upstream 6.5.0 distribution archive; the bazel6 package oss.qnx.com ships): QNX as an operating system Bazel knows -- OS.QNX in the server (shell, platform and CPU detection: @platforms//os:qnx, the CPU values qnx_x64 and qnx_arm64, the JNI library name), the //src/conditions:qnx settings and what they select (the BSD variants of the client's and the JNI library's system code, -lsocket for the client, no Linux sandbox, the JDK's include/qnx/jni_md.h), the system calls QNX does differently (statvfs() for the file system type, no d_type in struct dirent: the type comes from the dirent's stat extension or fstatat(); fchmod() on a directory answers ENOSYS: fchmodat() on "."; st_mtim instead of st_mtimespec; no /proc/thread-self/children; <gulliver.h> for the little-endian conversions; no mapping past the end of a file), the automatic C++ toolchain for a compiler on QNX itself (libc++, -D_QNX_SOURCE, no module maps, no layering check), unzip called with -d before the archive (QNX's busybox unzip), javac's -proc:full for JDK 25 in the bootstrap (6.6.0 has the --add-opens of QNX's file upstream, so that hunk is dropped), and protobuf 3.19.6, gRPC 1.47.0 and Abseil 20230802.0 taken from QNX's forks of them (github.com/qnx-ports, tags qnx-v3.19.6, qnx-v1.47.0, qnx-20230802.0) instead of the copies in the archive's derived/distdir. Otherwise unchanged from QNX's file.
 
 Touches: `distdir_deps.bzl`, `scripts/bootstrap/compile.sh`, `scripts/packages/template_bin.sh`, `src/conditions/BUILD`, `src/conditions/BUILD.tools`, `src/main/cpp/BUILD` … · Upstream status: QNX-specific (from qnx-ports)
 
@@ -329,7 +329,7 @@ do_install() {
 
 Why the configuration looks like this (from [`recipe.sh`](recipe.sh)):
 
-- Bazel 6.5.0 (the bazel command: the C++ client with the Java server and the embedded tools appended to it as a zip archive), installed as /usr/local/bin/bazel. Carries QNX's own port: qnx-ports/aports extra/bazel6, the bazel6 6.5.0 package oss.qnx.com ships -- its qnx.patch on upstream's distribution archive is patches/0001, unchanged. The server runs on the openjdk25 package (patches/0002: its place under /usr/local, and bash's). Built here as a cross build from Linux; QNX builds its package on QNX, with Bazel bootstrapping itself there. Upstream's compile.sh does it in two steps, and both run on the build machine: 1. javac compiles Bazel's Java sources into a bootstrap Bazel (a jar, no native code), run by the build machine's JDK: BOOT_JDK, or hosttools/boot-jdk (the boot JDK of the openjdk25 recipe), or the Linux JDK that recipe builds. A JDK 21 or later (-proc:full); QNX builds with 25. 2. that Bazel builds //src:bazel_nojdk. The server jar is the same for every platform; the client, the JNI library (libunix_jni.so), process-wrapper, build-runfiles and daemonize are C++ and are built for QNX: the target platform is //qnx_cross:target (@platforms//os:qnx + the CPU; patches/0004 lets compile.sh take it), and the C++ toolchain for it is the SDP's gcc, described in qnx_cross/BUILD, which do_configure writes because it holds this machine's SDP paths. The tools the build itself runs (protoc, the gRPC plugins, singlejar, ijar) are built for the build machine by Bazel's own automatic toolchain (gcc/g++ on PATH). --cpu=qnx_x64 / qnx_arm64 is what Bazel on QNX detects for itself: with the build machine's value (k8) Abseil's BUILD files would add x86 options (-maes -msse4.1) to an aarch64 build. libunix_jni.so includes the JDK's jni_md.h for the *target*, which the patched BUILD files take from the JDK Bazel runs on (include/qnx/jni_md.h): a Linux JDK has include/linux only. do_configure makes a directory of links to the build JDK with the staged openjdk25's include/qnx added, and that is JAVA_HOME for the build; hence openjdk25 in DEPS. protobuf, gRPC and Abseil: patches/0001 replaces the copies in the archive's derived/distdir by QNX's forks (they carry the QNX source changes). do_fetch downloads the three with pinned checksums into derived/distdir, so the build takes them from there (--distdir) and needs no network. The installed file is not stripped: stripping cuts off the appended archive. No bash completion: generating it runs the built bazel.
+- Bazel 6.6.0 (the bazel command: the C++ client with the Java server and the embedded tools appended to it as a zip archive), installed as /usr/local/bin/bazel. Carries QNX's own port: qnx-ports/aports extra/bazel6, the bazel6 6.5.0 package oss.qnx.com ships -- its qnx.patch on upstream's distribution archive is patches/0001 (on 6.6.0 without its --add-opens hunk, upstream now). The server runs on the openjdk25 package (patches/0002: its place under /usr/local, and bash's). Built here as a cross build from Linux; QNX builds its package on QNX, with Bazel bootstrapping itself there. Upstream's compile.sh does it in two steps, and both run on the build machine: 1. javac compiles Bazel's Java sources into a bootstrap Bazel (a jar, no native code), run by the build machine's JDK: BOOT_JDK, or hosttools/boot-jdk (the boot JDK of the openjdk25 recipe), or the Linux JDK that recipe builds. A JDK 21 or later (-proc:full); QNX builds with 25. 2. that Bazel builds //src:bazel_nojdk. The server jar is the same for every platform; the client, the JNI library (libunix_jni.so), process-wrapper, build-runfiles and daemonize are C++ and are built for QNX: the target platform is //qnx_cross:target (@platforms//os:qnx + the CPU; patches/0004 lets compile.sh take it), and the C++ toolchain for it is the SDP's gcc, described in qnx_cross/BUILD, which do_configure writes because it holds this machine's SDP paths. The tools the build itself runs (protoc, the gRPC plugins, singlejar, ijar) are built for the build machine by Bazel's own automatic toolchain (gcc/g++ on PATH). --cpu=qnx_x64 / qnx_arm64 is what Bazel on QNX detects for itself: with the build machine's value (k8) Abseil's BUILD files would add x86 options (-maes -msse4.1) to an aarch64 build. libunix_jni.so includes the JDK's jni_md.h for the *target*, which the patched BUILD files take from the JDK Bazel runs on (include/qnx/jni_md.h): a Linux JDK has include/linux only. do_configure makes a directory of links to the build JDK with the staged openjdk25's include/qnx added, and that is JAVA_HOME for the build; hence openjdk25 in DEPS. protobuf, gRPC and Abseil: patches/0001 replaces the copies in the archive's derived/distdir by QNX's forks (they carry the QNX source changes). do_fetch downloads the three with pinned checksums into derived/distdir, so the build takes them from there (--distdir) and needs no network. The installed file is not stripped: stripping cuts off the appended archive. No bash completion: generating it runs the built bazel.
 - The server is started with openjdk25's java, genrules and tests with bash (patches/0002): programs Bazel executes, no DT_NEEDED names them.
 - QNX's forks, as patches/0001 names them in distdir_deps.bzl: URL, SHA-256.
 - A zip archive without a top-level directory: the default fetch (tar, --strip-components=1) cannot unpack it.
@@ -410,23 +410,25 @@ Results recorded in [`tests/results/`](../../tests/results/) (`scripts/record-re
 | Arch | Target | Installed from | Version | Result | Date | Log |
 |---|---|---|---|---|---|---|
 | aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | bazel6 6.5.0-r1 | ✅ PASS | 2026-12-11 | [log](../../tests/logs/8.0.6/aarch64le/bazel6-6.5.0-r1.log) |
+| aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | bazel6 6.6.0-r0 | ✅ PASS | 2026-12-21 | [log](../../tests/logs/8.0.6/aarch64le/bazel6-6.6.0-r0.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | bazel6 6.5.0-r0 | ❌ FAIL | 2026-12-10 | – |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | bazel6 6.5.0-r1 | ✅ PASS | 2026-12-11 | [log](../../tests/logs/8.0.6/x86_64/bazel6-6.5.0-r1.log) |
+| x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | bazel6 6.6.0-r0 | ✅ PASS | 2026-12-21 | [log](../../tests/logs/8.0.6/x86_64/bazel6-6.6.0-r0.log) |
 
 The targets are stock QNX SDP 8.0 QEMU images; [docs/qemu-test-vms.md](../../docs/qemu-test-vms.md) shows how to build the same ones and run the same commands yourself.
 
 ## Versions
 
-This recipe builds **6.5.0**. Every version stays available: packages in `dists/8.0/<arch>/` (`apk add bazel6=<version>`), sources in `ported/bazel6/<version>/`, results per version in `tests/results/`. Newer upstream releases: `scripts/check-updates bazel6`; port one with `scripts/port-update bazel6`.
+This recipe builds **6.6.0**. Kept from earlier: `6.5.0` ([recipe and patches](versions/6.5.0/)). Every version stays available: packages in `dists/8.0/<arch>/` (`apk add bazel6=<version>`), sources in `ported/bazel6/<version>/`, results per version in `tests/results/`. Newer upstream releases: `scripts/check-updates bazel6`; port one with `scripts/port-update bazel6`.
 
 <details><summary>recipe.sh</summary>
 
 ```bash
-# Bazel 6.5.0 (the bazel command: the C++ client with the Java server and the
+# Bazel 6.6.0 (the bazel command: the C++ client with the Java server and the
 # embedded tools appended to it as a zip archive), installed as
 # /usr/local/bin/bazel. Carries QNX's own port: qnx-ports/aports extra/bazel6,
 # the bazel6 6.5.0 package oss.qnx.com ships -- its qnx.patch on upstream's
-# distribution archive is patches/0001, unchanged. The server runs on the
+# distribution archive is patches/0001 (on 6.6.0 without its --add-opens hunk, upstream now). The server runs on the
 # openjdk25 package (patches/0002: its place under /usr/local, and bash's).
 #
 # Built here as a cross build from Linux; QNX builds its package on QNX, with
@@ -462,9 +464,9 @@ This recipe builds **6.5.0**. Every version stays available: packages in `dists/
 #
 # The installed file is not stripped: stripping cuts off the appended archive.
 # No bash completion: generating it runs the built bazel.
-VERSION=6.5.0
-TARBALL=https://github.com/bazelbuild/bazel/releases/download/6.5.0/bazel-6.5.0-dist.zip
-SHA256=fc89da919415289f29e4ff18a5e01270ece9a6fe83cb60967218bac4a3bb3ed2
+VERSION=6.6.0
+TARBALL=https://github.com/bazelbuild/bazel/releases/download/6.6.0/bazel-6.6.0-dist.zip
+SHA256=276c395ab589d36317b52d3cddf70c026a975793c53f3e855c4f104e10da7fcd
 DEPS="openjdk25"
 # The server is started with openjdk25's java, genrules and tests with bash
 # (patches/0002): programs Bazel executes, no DT_NEEDED names them.

@@ -1,4 +1,4 @@
-# openvino 2026.1.2
+# openvino 2026.5.1
 
 > Intel OpenVINO runtime with CPU plugin and IR/ONNX/TensorFlow/TFLite/PaddlePaddle model readers
 
@@ -6,9 +6,9 @@
 
 | | |
 |---|---|
-| Upstream | https://github.com/openvinotoolkit/openvino.git (tag `2026.1.2`) |
+| Upstream | https://github.com/openvinotoolkit/openvino.git (tag `2026.5.1`) |
 | Build system | custom (see recipe) |
-| QNX patches | 11 |
+| QNX patches | 13 |
 | Build dependencies | [`onetbb`](../onetbb/) [`protobuf`](../protobuf/) [`onnx`](../onnx/) [`flatbuffers`](../flatbuffers/) [`pugixml`](../pugixml/) [`snappy`](../snappy/) [`nlohmann_json`](../nlohmann_json/) [`gflags`](../gflags/) [`zlib`](../zlib/) [`computelibrary`](../computelibrary/) |
 | Run-time dependencies | [`abseil`](../abseil/) [`computelibrary`](../computelibrary/) [`gflags`](../gflags/) [`onetbb`](../onetbb/) [`onnx`](../onnx/) [`protobuf`](../protobuf/) [`pugixml`](../pugixml/) [`snappy`](../snappy/) |
 | Targets | QNX SDP 8.0 — `aarch64le`, `x86_64` |
@@ -81,13 +81,13 @@ source ./env.sh aarch64le              # or x86_64; once per shell
 ### 2. Get the upstream source
 
 ```bash
-git clone --depth 1 -b 2026.1.2 --recurse-submodules --shallow-submodules \
+git clone --depth 1 -b 2026.5.1 --recurse-submodules --shallow-submodules \
     https://github.com/openvinotoolkit/openvino.git src/openvino
 ```
 
 ### 3. Apply the QNX patches
 
-11 patch(es), each a separate file in [`patches/`](patches/), applied in order:
+13 patch(es), each a separate file in [`patches/`](patches/), applied in order:
 
 ```bash
 patch -p1 -d src/openvino < ports/openvino/patches/0001-qnx-from-qnx-ports.patch
@@ -101,6 +101,8 @@ patch -p1 -d src/openvino < ports/openvino/patches/0008-qcc-hardening-link-flags
 patch -p1 -d src/openvino < ports/openvino/patches/0009-kleidiai-qnx-gcc12-ice.patch
 patch -p1 -d src/openvino < ports/openvino/patches/0010-pkgconfig-validate-without-sysroot.patch
 patch -p1 -d src/openvino < ports/openvino/patches/0011-cpu-plugin-onednn-includes-first.patch
+patch -p1 -d src/openvino < ports/openvino/patches/0012-protobuf-release-version-check.patch
+patch -p1 -d src/openvino < ports/openvino/patches/0013-qnx-posix-madvise.patch
 ```
 
 **[`0001-qnx-from-qnx-ports.patch`](patches/0001-qnx-from-qnx-ports.patch)** — OpenVINO on QNX, from QNX's port (github.com/qnx-ports/openvino, branch
@@ -162,6 +164,14 @@ patch -p1 -d src/openvino < ports/openvino/patches/0011-cpu-plugin-onednn-includ
 >   it is a prebuilt Linux download); the QNX branch of the protobuf lookup
 >   (upstream's finds protobuf 29.3 by version); the GPU plugin, test,
 >   Python packaging (setup.py, wheel) changes.
+>
+> Moved to 2026.5.1: the inference library lists its OS sources in
+> sources.cmake and adds them with target_sources(), so QNX adds
+> os/qnx/qnx_system_conf.cpp the same way; the process affinity mask is
+> now a baseline snapshotted in CPU::CPU() (query_process_mask(),
+> query_thread_mask(), get_process_mask() returning a copy of it), so the
+> QNX runmask code serves query_thread_mask()/query_process_mask() and the
+> QNX CPU::CPU() takes the snapshot, as Linux and Windows do.
 
 Touches: `cmake/developer_package/target_flags.cmake`, `cmake/features.cmake`, `src/common/util/src/file_util.cpp`, `src/core/include/openvino/core/type/float16.hpp`, `src/core/src/any.cpp`, `src/core/src/constant_fold_utils.cpp` … · Upstream status: Inappropriate [QNX's port, kept as QNX published it]
 
@@ -256,8 +266,10 @@ Touches: `src/plugins/intel_cpu/thirdparty/ACLConfig.cmake` · Upstream status: 
 > _syspage_ptr->num_cpu the core count, and the cacheattr entries reached
 > from cpuinfo.ins_cache/data_cache the cache hierarchy. util_impl_qnx.h
 > (new) reads those; it is the one ports/onednn uses for the standalone
-> oneDNN 3.14.2, fitted to this older Xbyak_aarch64 (no SME length; the SVE
-> vector length is read with one CNTB, run only when SVE is reported).
+> oneDNN 3.14.2, fitted to this Xbyak_aarch64 (Cpu holds its CpuInfo in a
+> std::unique_ptr since OpenVINO 2026.5's oneDNN; the SVE vector length is
+> read with one CNTB, run only when SVE is reported; setSmeLen() is called
+> as on Linux and does nothing, since QNX reports no SME).
 > When the startup code describes no caches (QEMU's virt machine), 64 KiB L1
 > caches and a shared 1 MiB L2 are assumed for oneDNN's blocking.
 >
@@ -371,6 +383,34 @@ Touches: `src/cmake/openvino.cmake` · Upstream status: Pending
 
 Touches: `src/plugins/intel_cpu/CMakeLists.txt` · Upstream status: Inappropriate [workaround for this workspace's toolchain file]
 
+**[`0012-protobuf-release-version-check.patch`](patches/0012-protobuf-release-version-check.patch)** — Protobuf version check: accept the release number as the CMake package's version.
+
+> OpenVINO 2026.5 checks a system protobuf (ENABLE_SYSTEM_PROTOBUF) with
+> "Protobuf_VERSION_MINOR VERSION_LESS 26", expecting the C++ library's
+> version form, where release 29.3 is 5.29.3. protobuf's own CMake package
+> built from the v29.3 tag (the protobuf component, as staged here:
+> protobuf-config-version.cmake says 29.3.0) carries the release number
+> itself, so the minor is 3 and configure stops with "Protobuf 26 (5.26) or
+> newer is required, but 29.3.0 is found" (OpenVINO 2026.1.2 configured
+> with the same protobuf). A major of 22 or more is now taken
+> as the release number (protobuf's C++ versions have majors 3 to 6); the
+> 5.x/6.x form is checked as before, so the minimum (release 26) is
+> unchanged.
+
+Touches: `thirdparty/dependencies.cmake` · Upstream status: Pending
+
+**[`0013-qnx-posix-madvise.patch`](patches/0013-qnx-posix-madvise.patch)** — Use posix_madvise() on QNX for the memory hints new in 2026.5.
+
+> openvino_util's Linux memory code (src/os/lin, also built for QNX) now
+> gives the kernel paging hints with madvise() and MADV_SEQUENTIAL,
+> MADV_WILLNEED and MADV_DONTNEED. QNX 8.0's <sys/mman.h> has no madvise()
+> and no MADV_* names; it has the POSIX form, posix_madvise() with
+> POSIX_MADV_SEQUENTIAL, POSIX_MADV_WILLNEED and POSIX_MADV_DONTNEED. The
+> calls are hints whose results are ignored (hint_evict, madvise_hint), so
+> on QNX they go to posix_madvise() with the same advice.
+
+Touches: `src/common/util/src/os/lin/lin_memory.cpp`, `src/common/util/src/os/lin/lin_mmap_object.cpp` · Upstream status: QNX-specific
+
 ### 4. Configure, build and install into the staging tree
 
 This component uses its own build steps (`do_configure`, `do_build`, `do_install`), run with `S` = the source tree, `B` = the build directory:
@@ -417,10 +457,10 @@ do_install() {
 
 Why the configuration looks like this (from [`recipe.sh`](recipe.sh)):
 
-- OpenVINO: Intel's toolkit for running neural networks -- the runtime (libopenvino), the CPU plugin, the model readers (IR, ONNX, TensorFlow, TensorFlow Lite, PaddlePaddle and PyTorch front ends; the PyTorch one takes models traced in Python), the C API and benchmark_app. The JAX reader is for Python only (OpenVINO installs it only with the Python package): python3-openvino has it. QNX's port is github.com/qnx-ports/openvino (branch qnx-2026.1.2) with its forks of the CPU plugin's oneDNN and MLAS; what was taken from it and what was changed is in the patches (0001, 0004, 0005: QNX's; the rest ours) and in the port notes.
+- OpenVINO: Intel's toolkit for running neural networks -- the runtime (libopenvino), the CPU plugin, the model readers (IR, ONNX, TensorFlow, TensorFlow Lite, PaddlePaddle, PyTorch and GGUF front ends; the PyTorch one takes models traced in Python, the GGUF one -- llama.cpp's files, built since 2026.5 -- is loaded by name only), the C API and benchmark_app. The JAX reader is for Python only (OpenVINO installs it only with the Python package): python3-openvino has it. QNX's port is github.com/qnx-ports/openvino (branch qnx-2026.1.2) with its forks of the CPU plugin's oneDNN and MLAS; what was taken from it and what was changed is in the patches (0001, 0004, 0005: QNX's; the rest ours) and in the port notes.
 - onetbb: the threading runtime (THREADING=TBB). protobuf + onnx: the ONNX, TensorFlow and PaddlePaddle readers (ONNX's own library, not the bundled copy). pugixml: the IR reader. snappy: compressed TensorFlow checkpoints. flatbuffers: the TensorFlow Lite reader (headers only). nlohmann_json, gflags, zlib: the runtime's JSON and the samples. computelibrary (aarch64 only; nothing to do on x86_64): the CPU plugin's Arm kernels, which it cannot do without on aarch64.
 - What stays bundled (the git submodules of the tag), and why: - the CPU plugin's oneDNN is OpenVINO's fork (openvinotoolkit/oneDNN), with API the plugin needs that the oneDNN component does not have; it is linked statically into libopenvino_intel_cpu_plugin.so under its own library name and with hidden symbols. - MLAS (openvinotoolkit/mlas), KleidiAI (aarch64) and Xbyak (x86-64, header-only): the plugin's kernels, not separate components here. Not built: the GPU and NPU plugins (Intel graphics and NPUs, OpenCL and Level Zero; none on QNX), Python and JavaScript bindings (Python: the python3-openvino component), tests, ITT tracing (Intel VTune).
-- ONNX, TensorFlow and PaddlePaddle readers compile their .proto files during the build with protoc, which must run on the build machine and be exactly the staged protobuf's version (29.3): protobuf's generated code compiles only against the same runtime. Built like the onnx component's, in the same place, so the two share it.
+- ONNX, TensorFlow and PaddlePaddle readers compile their .proto files during the build with protoc, which must run on the build machine and be exactly the staged protobuf's version (29.6): protobuf's generated code compiles only against the same runtime. Built like the onnx component's, in the same place, so the two share it.
 - The TensorFlow Lite reader compiles its schema with flatc, which must run on the build machine and be the version of the flatbuffers headers it is compiled against: the flatbuffers component's (the toolchain puts the staged headers first, so OpenVINO's bundled 24.3.25 cannot be used: its generated code stops on "Non-compatible flatbuffers version included"). So flatc and the CMake package of that same version are built for the build machine, in the build directory, and OpenVINO is pointed at them (ENABLE_SYSTEM_FLATBUFFERS; it takes the include directory and flatc from them, no library). Nothing of it is installed.
 - The CMake arguments, as a function that fills OV_ARGS: python3-openvino configures this same tree with them (plus its Python options).
 - -k 0: one pass shows every file that fails to compile (the build still fails).
@@ -429,25 +469,25 @@ Or all of steps 2–4 at once: `./scripts/qnxbuild -a $QNX_ARCH openvino`.
 
 ### 5. What it installs
 
-536 files under `/usr/local`: 23 shared-library entries, 2 programs, 493 headers.
+572 files under `/usr/local`: 26 shared-library entries, 2 programs, 526 headers.
 
 ```
 /usr/local/lib/libopenvino.so
-/usr/local/lib/libopenvino.so.2026.1.2
-/usr/local/lib/libopenvino.so.2612
+/usr/local/lib/libopenvino.so.2026.5.1
+/usr/local/lib/libopenvino.so.2651
 /usr/local/lib/libopenvino_c.so
-/usr/local/lib/libopenvino_c.so.2026.1.2
-/usr/local/lib/libopenvino_c.so.2612
-/usr/local/lib/libopenvino_ir_frontend.so.2026.1.2
-/usr/local/lib/libopenvino_ir_frontend.so.2612
+/usr/local/lib/libopenvino_c.so.2026.5.1
+/usr/local/lib/libopenvino_c.so.2651
+/usr/local/lib/libopenvino_gguf_frontend.so
+/usr/local/lib/libopenvino_gguf_frontend.so.2026.5.1
+/usr/local/lib/libopenvino_gguf_frontend.so.2651
+/usr/local/lib/libopenvino_ir_frontend.so.2026.5.1
+/usr/local/lib/libopenvino_ir_frontend.so.2651
 /usr/local/lib/libopenvino_onnx_frontend.so
-/usr/local/lib/libopenvino_onnx_frontend.so.2026.1.2
-/usr/local/lib/libopenvino_onnx_frontend.so.2612
+/usr/local/lib/libopenvino_onnx_frontend.so.2026.5.1
+/usr/local/lib/libopenvino_onnx_frontend.so.2651
 /usr/local/lib/libopenvino_paddle_frontend.so
-/usr/local/lib/libopenvino_paddle_frontend.so.2026.1.2
-/usr/local/lib/libopenvino_paddle_frontend.so.2612
-/usr/local/lib/libopenvino_pytorch_frontend.so
-/usr/local/lib/libopenvino_pytorch_frontend.so.2026.1.2
+/usr/local/lib/libopenvino_paddle_frontend.so.2026.5.1
 ...
 ```
 
@@ -509,8 +549,8 @@ PASS openvino
 2. **Staging audits** (`scripts/check-all`) over what it installs: every undefined symbol resolvable, no library taken from the SDP where this tree builds one, development links present, no duplicate files, no host binaries or build paths, no private copies of libc, every DT_NEEDED a plain soname.
 3. **On the target**: [`test_openvino`](../../tests/src/) -- a program linked against openvino the way an application would be -- run on QNX 8.0, each check printing `ok`/`FAIL`:
 
-   - runtime version is 2026.1
-   - headers are 2026.1
+   - runtime version is 2026.5
+   - headers are 2026.5
    - CPU is an available device
    - CPU full device name
    - CPU capabilities include FP32
@@ -539,28 +579,33 @@ Results recorded in [`tests/results/`](../../tests/results/) (`scripts/record-re
 | Arch | Target | Installed from | Version | Result | Date | Log |
 |---|---|---|---|---|---|---|
 | aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | openvino 2026.1.2-r0 | ✅ PASS | 2026-12-16 | [log](../../tests/logs/8.0.6/aarch64le/openvino-2026.1.2-r0.log) |
+| aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | openvino 2026.5.1-r0 | ✅ PASS | 2026-12-20 | [log](../../tests/logs/8.0.6/aarch64le/openvino-2026.5.1-r0.log) |
+| aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | openvino 2026.5.1-r1 | ✅ PASS | 2026-12-21 | [log](../../tests/logs/8.0.6/aarch64le/openvino-2026.5.1-r1.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | openvino 2026.1.2-r0 | ✅ PASS | 2026-12-16 | [log](../../tests/logs/8.0.6/x86_64/openvino-2026.1.2-r0.log) |
+| x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | openvino 2026.5.1-r0 | ✅ PASS | 2026-12-20 | [log](../../tests/logs/8.0.6/x86_64/openvino-2026.5.1-r0.log) |
+| x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | openvino 2026.5.1-r1 | ✅ PASS | 2026-12-21 | [log](../../tests/logs/8.0.6/x86_64/openvino-2026.5.1-r1.log) |
 
 The targets are stock QNX SDP 8.0 QEMU images; [docs/qemu-test-vms.md](../../docs/qemu-test-vms.md) shows how to build the same ones and run the same commands yourself.
 
 ## Versions
 
-This recipe builds **2026.1.2**. Every version stays available: packages in `dists/8.0/<arch>/` (`apk add openvino=<version>`), sources in `ported/openvino/<version>/`, results per version in `tests/results/`. Newer upstream releases: `scripts/check-updates openvino`; port one with `scripts/port-update openvino`.
+This recipe builds **2026.5.1**. Kept from earlier: `2026.1.2` ([recipe and patches](versions/2026.1.2/)). Every version stays available: packages in `dists/8.0/<arch>/` (`apk add openvino=<version>`), sources in `ported/openvino/<version>/`, results per version in `tests/results/`. Newer upstream releases: `scripts/check-updates openvino`; port one with `scripts/port-update openvino`.
 
 <details><summary>recipe.sh</summary>
 
 ```bash
 # OpenVINO: Intel's toolkit for running neural networks -- the runtime
 # (libopenvino), the CPU plugin, the model readers (IR, ONNX, TensorFlow,
-# TensorFlow Lite, PaddlePaddle and PyTorch front ends; the PyTorch one takes
-# models traced in Python), the C API and benchmark_app. The JAX reader is
+# TensorFlow Lite, PaddlePaddle, PyTorch and GGUF front ends; the PyTorch one
+# takes models traced in Python, the GGUF one -- llama.cpp's files, built since
+# 2026.5 -- is loaded by name only), the C API and benchmark_app. The JAX reader is
 # for Python only (OpenVINO installs it only with the Python package):
 # python3-openvino has it.
 # QNX's port is github.com/qnx-ports/openvino (branch qnx-2026.1.2) with its
 # forks of the CPU plugin's oneDNN and MLAS; what was taken from it and what
 # was changed is in the patches (0001, 0004, 0005: QNX's; the rest ours) and
 # in the port notes.
-VERSION=2026.1.2; GIT=https://github.com/openvinotoolkit/openvino.git; REF=2026.1.2
+VERSION=2026.5.1; GIT=https://github.com/openvinotoolkit/openvino.git; REF=2026.5.1
 # onetbb: the threading runtime (THREADING=TBB). protobuf + onnx: the ONNX,
 # TensorFlow and PaddlePaddle readers (ONNX's own library, not the bundled
 # copy). pugixml: the IR reader. snappy: compressed TensorFlow checkpoints.
@@ -584,7 +629,7 @@ BUILDSYS=custom
 
 # ONNX, TensorFlow and PaddlePaddle readers compile their .proto files during
 # the build with protoc, which must run on the build machine and be exactly
-# the staged protobuf's version (29.3): protobuf's generated code compiles
+# the staged protobuf's version (29.6): protobuf's generated code compiles
 # only against the same runtime. Built like the onnx component's, in the same
 # place, so the two share it.
 _host_protoc() {
@@ -592,7 +637,7 @@ _host_protoc() {
   p=$(find "$HB" -maxdepth 1 -name 'protoc*' -type f -perm -u+x 2>/dev/null | head -1)
   if [ -z "$p" ]; then
     local PS="$SRC_DIR/protobuf"
-    [ -d "$PS" ] || git clone -q --depth 1 -b v29.3 --recurse-submodules https://github.com/protocolbuffers/protobuf.git "$PS"
+    [ -d "$PS" ] || git clone -q --depth 1 -b v29.6 --recurse-submodules https://github.com/protocolbuffers/protobuf.git "$PS"
     cmake -S "$PS" -B "$HB" -G Ninja -DCMAKE_BUILD_TYPE=Release -Dprotobuf_BUILD_TESTS=OFF \
       -Dprotobuf_ABSL_PROVIDER=module -DBUILD_SHARED_LIBS=OFF >&2 && cmake --build "$HB" --target protoc >&2
     p=$(find "$HB" -maxdepth 1 -name 'protoc*' -type f -perm -u+x | head -1)
@@ -659,7 +704,7 @@ _ov_args() {
     -DENABLE_SYSTEM_FLATBUFFERS=ON -DFlatbuffers_DIR="$fbdir"
     -DENABLE_OV_ONNX_FRONTEND=ON -DENABLE_OV_IR_FRONTEND=ON -DENABLE_OV_TF_FRONTEND=ON
     -DENABLE_OV_TF_LITE_FRONTEND=ON -DENABLE_OV_PADDLE_FRONTEND=ON
-    -DENABLE_OV_PYTORCH_FRONTEND=ON -DENABLE_OV_JAX_FRONTEND=ON
+    -DENABLE_OV_PYTORCH_FRONTEND=ON -DENABLE_OV_JAX_FRONTEND=ON -DENABLE_OV_GGUF_FRONTEND=ON
     -DENABLE_PROFILING_ITT=OFF -DENABLE_PROFILING_FIRST_INFERENCE=OFF
     -DENABLE_NCC_STYLE=OFF -DENABLE_CLANG_FORMAT=OFF -DCMAKE_DISABLE_FIND_PACKAGE_OpenCV=ON )
   # aarch64: the CPU plugin links the ComputeLibrary component's shared

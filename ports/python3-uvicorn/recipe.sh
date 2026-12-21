@@ -7,9 +7,9 @@
 # Its console script is written as a launcher in bin/ (qnx_py_scripts).
 # Pure Python: the published wheel is platform independent, so it is
 # installed as released (see scripts/lib/pywheel.sh).
-VERSION=0.56.0
-TARBALL=https://files.pythonhosted.org/packages/89/03/e02c59c64b5e225d7a277e10586ac3e60ddb3c9ee839ce201313520d914a/uvicorn-0.56.0-py3-none-any.whl
-SHA256=978b4f27e7959078085df9213cc290aa1e3eb03de47dbee9dc3522dbd861827d
+VERSION=0.58.0
+TARBALL=https://files.pythonhosted.org/packages/0c/91/6f86d2781c752382f77f9b7f1dbbbaafd5172e9cc7b36a9804f99a0d9007/uvicorn-0.58.0-py3-none-any.whl
+SHA256=438461e63406d4d7688c70cfe5b83ac9bbb3dae0554e653fe4d154c64665603e
 DEPS="python3 python3-click python3-h11"
 # Python modules are imported, not linked: what they need is named here.
 RUNTIME_DEPS="python3 python3-click python3-h11"

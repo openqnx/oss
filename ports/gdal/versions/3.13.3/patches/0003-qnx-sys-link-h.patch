@@ -1,0 +1,36 @@
+gdal: QNX declares dl_iterate_phdr() in <sys/link.h>.
+
+apps/gdalgetgdalpath.cpp finds libgdal.so with dl_iterate_phdr() when
+CMake detects it (HAVE_DL_ITERATE_PHDR), and includes <link.h> for it.
+QNX has the function and struct dl_phdr_info, declared in <sys/link.h>;
+there is no <link.h>, and the callback takes a const struct dl_phdr_info *.
+
+Upstream-Status: Pending
+
+--- a/apps/gdalgetgdalpath.cpp
++++ b/apps/gdalgetgdalpath.cpp
+@@ -16,7 +16,11 @@
+ #if !defined(_GNU_SOURCE)
+ #define _GNU_SOURCE
+ #endif
++#if defined(__QNX__)
++#include <sys/link.h>
++#else
+ #include <link.h>
++#endif
+ 
+ #elif defined(__MACH__) && defined(__APPLE__)
+ #include <mach-o/dyld.h>
+@@ -36,7 +40,12 @@
+ 
+ #if HAVE_DL_ITERATE_PHDR && !defined(STATIC_BUILD)
+ 
++#if defined(__QNX__)
++/* QNX: the callback takes a const struct dl_phdr_info * */
++static int GDALGetGDALPathDLIterateCbk(const struct dl_phdr_info *info,
++#else
+ static int GDALGetGDALPathDLIterateCbk(struct dl_phdr_info *info,
++#endif
+                                        size_t /*size*/, void *data)
+ {
+     if (info->dlpi_name && strstr(info->dlpi_name, "/libgdal.so."))

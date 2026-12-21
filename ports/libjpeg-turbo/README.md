@@ -1,4 +1,4 @@
-# libjpeg-turbo 3.2.1
+# libjpeg-turbo 3.2.2
 
 > SIMD-accelerated JPEG codec library and tools (libjpeg, TurboJPEG APIs)
 
@@ -6,7 +6,7 @@
 
 | | |
 |---|---|
-| Upstream | https://github.com/libjpeg-turbo/libjpeg-turbo.git (tag `3.2.1`) |
+| Upstream | https://github.com/libjpeg-turbo/libjpeg-turbo.git (tag `3.2.2`) |
 | Build system | CMake |
 | QNX patches | 0 |
 | Build dependencies | none |
@@ -72,7 +72,7 @@ No other component has to be built first.
 ### 2. Get the upstream source
 
 ```bash
-git clone --depth 1 -b 3.2.1 --recurse-submodules --shallow-submodules \
+git clone --depth 1 -b 3.2.2 --recurse-submodules --shallow-submodules \
     https://github.com/libjpeg-turbo/libjpeg-turbo.git src/libjpeg-turbo
 ```
 
@@ -208,22 +208,24 @@ Results recorded in [`tests/results/`](../../tests/results/) (`scripts/record-re
 | aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | libjpeg-turbo 3.0.4-r0 | ✅ PASS | 2026-11-21 | [log](../../tests/logs/8.0.6/aarch64le/libjpeg-turbo-3.0.4-r0.log) |
 | aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | libjpeg-turbo 3.2.1-r0 | ✅ PASS | 2026-11-24 | [log](../../tests/logs/8.0.6/aarch64le/libjpeg-turbo-3.2.1-r0.log) |
 | aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | libjpeg-turbo 3.2.1-r1 | ✅ PASS | 2026-11-27 | [log](../../tests/logs/8.0.6/aarch64le/libjpeg-turbo-3.2.1-r1.log) |
+| aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | libjpeg-turbo 3.2.2-r0 | ✅ PASS | 2026-12-21 | [log](../../tests/logs/8.0.6/aarch64le/libjpeg-turbo-3.2.2-r0.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image | apk:local-dists | libjpeg-turbo 3.0.4-r0 | ✅ PASS | 2026-10-31 | [log](../../tests/logs/x86_64/libjpeg-turbo-3.0.4-r0.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image | apk:local-dists | libjpeg-turbo 3.0.4-r0 | ✅ PASS | 2026-11-01 | [log](../../tests/logs/x86_64/libjpeg-turbo-3.0.4-r0.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | libjpeg-turbo 3.0.4-r0 | ✅ PASS | 2026-11-21 | [log](../../tests/logs/8.0.6/x86_64/libjpeg-turbo-3.0.4-r0.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | libjpeg-turbo 3.2.1-r0 | ✅ PASS | 2026-11-24 | [log](../../tests/logs/8.0.6/x86_64/libjpeg-turbo-3.2.1-r0.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | libjpeg-turbo 3.2.1-r1 | ✅ PASS | 2026-11-27 | [log](../../tests/logs/8.0.6/x86_64/libjpeg-turbo-3.2.1-r1.log) |
+| x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | libjpeg-turbo 3.2.2-r0 | ✅ PASS | 2026-12-21 | [log](../../tests/logs/8.0.6/x86_64/libjpeg-turbo-3.2.2-r0.log) |
 
 The targets are stock QNX SDP 8.0 QEMU images; [docs/qemu-test-vms.md](../../docs/qemu-test-vms.md) shows how to build the same ones and run the same commands yourself.
 
 ## Versions
 
-This recipe builds **3.2.1**. Kept from earlier: `3.0.4` ([recipe and patches](versions/3.0.4/)). Every version stays available: packages in `dists/8.0/<arch>/` (`apk add libjpeg-turbo=<version>`), sources in `ported/libjpeg-turbo/<version>/`, results per version in `tests/results/`. Newer upstream releases: `scripts/check-updates libjpeg-turbo`; port one with `scripts/port-update libjpeg-turbo`.
+This recipe builds **3.2.2**. Kept from earlier: `3.0.4` ([recipe and patches](versions/3.0.4/)), `3.2.1` ([recipe and patches](versions/3.2.1/)). Every version stays available: packages in `dists/8.0/<arch>/` (`apk add libjpeg-turbo=<version>`), sources in `ported/libjpeg-turbo/<version>/`, results per version in `tests/results/`. Newer upstream releases: `scripts/check-updates libjpeg-turbo`; port one with `scripts/port-update libjpeg-turbo`.
 
 <details><summary>recipe.sh</summary>
 
 ```bash
-VERSION=3.2.1; GIT=https://github.com/libjpeg-turbo/libjpeg-turbo.git; REF=3.2.1
+VERSION=3.2.2; GIT=https://github.com/libjpeg-turbo/libjpeg-turbo.git; REF=3.2.2
 CMAKE_ARGS_EXTRA=( -DENABLE_SHARED=ON -DENABLE_STATIC=ON -DWITH_TURBOJPEG=ON
                    -DWITH_JAVA=OFF -DCMAKE_POSITION_INDEPENDENT_CODE=ON )
 ```

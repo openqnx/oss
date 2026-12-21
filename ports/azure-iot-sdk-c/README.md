@@ -1,4 +1,4 @@
-# azure-iot-sdk-c LTS_08_2024
+# azure-iot-sdk-c LTS_10_2026
 
 > C SDK for connecting devices to Azure IoT Hub and Device Provisioning
 
@@ -6,9 +6,9 @@
 
 | | |
 |---|---|
-| Upstream | https://github.com/Azure/azure-iot-sdk-c.git (tag `LTS_08_2024`) |
+| Upstream | https://github.com/Azure/azure-iot-sdk-c.git (tag `LTS_10_2026`) |
 | Build system | CMake |
-| QNX patches | 2 |
+| QNX patches | 5 |
 | Build dependencies | [`openssl`](../openssl/) [`curl`](../curl/) |
 | Run-time dependencies | [`curl`](../curl/) [`openssl`](../openssl/) |
 | Targets | QNX SDP 8.0 — `aarch64le`, `x86_64` |
@@ -67,31 +67,34 @@ source ./env.sh aarch64le              # or x86_64; once per shell
 
 `env.sh` sets up the cross compiler (`qcc`/`q++`), the staging tree `stage/<arch>/usr/local` (= `/usr/local` on the target), pkg-config, and the CMake/Meson toolchain files.
 
-**Build the dependencies first** (7 component(s)), or let `qnxbuild` do it:
+**Build the dependencies first** (9 component(s)), or let `qnxbuild` do it:
 
 ```bash
 ./scripts/qnxbuild openssl curl
 ```
 
-<details><summary>Full build chain (7)</summary>
+<details><summary>Full build chain (9)</summary>
 
-[`brotli`](../brotli/) [`c-ares`](../c-ares/) [`curl`](../curl/) [`nghttp2`](../nghttp2/) [`openssl`](../openssl/) [`zlib`](../zlib/) [`zstd`](../zstd/)
+[`brotli`](../brotli/) [`c-ares`](../c-ares/) [`curl`](../curl/) [`nghttp2`](../nghttp2/) [`nghttp3`](../nghttp3/) [`ngtcp2`](../ngtcp2/) [`openssl`](../openssl/) [`zlib`](../zlib/) [`zstd`](../zstd/)
 </details>
 
 ### 2. Get the upstream source
 
 ```bash
-git clone --depth 1 -b LTS_08_2024 --recurse-submodules --shallow-submodules \
+git clone --depth 1 -b LTS_10_2026 --recurse-submodules --shallow-submodules \
     https://github.com/Azure/azure-iot-sdk-c.git src/azure-iot-sdk-c
 ```
 
 ### 3. Apply the QNX patches
 
-2 patch(es), each a separate file in [`patches/`](patches/), applied in order:
+5 patch(es), each a separate file in [`patches/`](patches/), applied in order:
 
 ```bash
 patch -p1 -d src/azure-iot-sdk-c < ports/azure-iot-sdk-c/patches/0001-qnx-from-qnx-ports.patch
 patch -p1 -d src/azure-iot-sdk-c < ports/azure-iot-sdk-c/patches/0002-c-utility-qnx-from-qnx-ports-build-files.patch
+patch -p1 -d src/azure-iot-sdk-c < ports/azure-iot-sdk-c/patches/0003-c-logging-qnx-get-thread-stack.patch
+patch -p1 -d src/azure-iot-sdk-c < ports/azure-iot-sdk-c/patches/0004-qcc-gcc-warning-flags.patch
+patch -p1 -d src/azure-iot-sdk-c < ports/azure-iot-sdk-c/patches/0005-iothub-client-double-free.patch
 ```
 
 **[`0001-qnx-from-qnx-ports.patch`](patches/0001-qnx-from-qnx-ports.patch)** — Add QNX support
@@ -112,6 +115,43 @@ Touches: `CMakeLists.txt`, `serializer/tests/serializer_e2e/CMakeLists.txt`, `te
 > paths rebased onto the top-level tree (the submodule lives in c-utility/).
 
 Touches: `c-utility/CMakeLists.txt`, `c-utility/adapters/socketio_berkeley.c`, `c-utility/configs/azure_c_shared_utilityFunctions.cmake`, `c-utility/configs/azure_iot_build_rules.cmake`, `c-utility/testtools/micromock/CMakeLists.txt` · Upstream status: QNX-specific
+
+**[`0003-c-logging-qnx-get-thread-stack.patch`](patches/0003-c-logging-qnx-get-thread-stack.patch)** — QNX: use the Linux/macOS branch of c-logging v2 get_thread_stack.
+
+> LTS_10_2026 builds deps/c-logging v2, whose get_thread_stack.h and
+> get_thread_stack.c know only _MSC_VER and __linux__/__APPLE__ and stop with
+> "#error no other platform supported" elsewhere. The Linux/macOS branch is
+> portable POSIX (pthread_t in the prototype, init/refresh/deinit no-ops, and
+> get_thread_stack writes "currently running platform not supported."): upstream
+> has no stack walker outside Windows, and logging_stacktrace.c already returns
+> an empty stack on every non-Windows platform. QNX takes the same branch, so
+> the logger behaves exactly as on Linux.
+
+Touches: `deps/c-logging/v2/inc/c_logging/get_thread_stack.h`, `deps/c-logging/v2/src/get_thread_stack.c` · Upstream status: QNX-specific
+
+**[`0004-qcc-gcc-warning-flags.patch`](patches/0004-qcc-gcc-warning-flags.patch)** — QNX: treat qcc as GCC for the SDK-wide warning suppressions.
+
+> LTS_10_2026 turns off -Wstrict-aliasing, -Warray-bounds and other warnings
+> that fire on its type-punned casts (umock_c_internal.h, uamqp amqpvalue.c
+> encode_float_value/encode_double_value ...) only when CMAKE_C_COMPILER_ID is
+> "GNU". CMake identifies qcc (the QNX GCC driver, GCC 12.2) as "QCC", so with
+> the SDK's -Werror the build stopped in uamqp/src/amqpvalue.c with
+> "dereferencing type-punned pointer will break strict-aliasing rules". qcc gets
+> the same options as GCC on Linux.
+
+Touches: `CMakeLists.txt` · Upstream status: QNX-specific
+
+**[`0005-iothub-client-double-free.patch`](patches/0005-iothub-client-double-free.patch)** — iothub_client_core_ll.c: do not free IoTHubName twice when malloc fails.
+
+> In initialize_iothub_client (the upload-to-blob path), when the malloc for
+> IoTHubSuffix fails, IoTHubName is freed and left pointing at the freed block;
+> the common cleanup at the end of the function frees it again. GCC 12 (qcc,
+> -O3) reports it as "pointer 'IoTHubName' used after 'free'
+> [-Werror=use-after-free]" and the SDK builds with -Werror. Setting the pointer
+> to NULL after the first free removes the double free (only reachable when
+> memory runs out); nothing else changes. A real defect, not QNX-specific.
+
+Touches: `iothub_client/src/iothub_client_core_ll.c` · Upstream status: Pending
 
 ### 4. Configure, build and install into the staging tree
 
@@ -144,16 +184,18 @@ Or all of steps 2–4 at once: `./scripts/qnxbuild -a $QNX_ARCH azure-iot-sdk-c`
 
 ### 5. What it installs
 
-286 files under `/usr/local`: 7 shared-library entries, 238 headers.
+343 files under `/usr/local`: 9 shared-library entries, 291 headers.
 
 ```
 /usr/local/lib/libaziotsharedutil_dll.so
+/usr/local/lib/libaziotsharedutil_dll.so.1
+/usr/local/lib/libaziotsharedutil_dll.so.1.1.12
 /usr/local/lib/libiothub_client.so
 /usr/local/lib/libiothub_client.so.1
-/usr/local/lib/libiothub_client.so.1.13.0
+/usr/local/lib/libiothub_client.so.1.15.0
 /usr/local/lib/libserializer.so
 /usr/local/lib/libserializer.so.1
-/usr/local/lib/libserializer.so.1.13.0
+/usr/local/lib/libserializer.so.1.15.0
 ```
 
 The complete list is `stage/<arch>/.manifest/azure-iot-sdk-c` after a build.
@@ -214,6 +256,7 @@ PASS azure-iot-sdk-c
 2. **Staging audits** (`scripts/check-all`) over what it installs: every undefined symbol resolvable, no library taken from the SDP where this tree builds one, development links present, no duplicate files, no host binaries or build paths, no private copies of libc, every DT_NEEDED a plain soname.
 3. **On the target**: [`test_azure_iot_sdk_c`](../../tests/src/) -- a program linked against azure-iot-sdk-c the way an application would be -- run on QNX 8.0, each check printing `ok`/`FAIL`:
 
+   - SDK version 1.15.0 (LTS_10_2026), library and header
    - platform_init
    - Base64 encode
    - Base64 decode
@@ -239,21 +282,23 @@ Results recorded in [`tests/results/`](../../tests/results/) (`scripts/record-re
 | aarch64le | QEMU aarch64le, vanilla mkqnximage image | apk:local-dists | azure-iot-sdk-c 0_git-r0 | ✅ PASS | 2026-11-01 | [log](../../tests/logs/aarch64le/azure-iot-sdk-c-0_git-r0.log) |
 | aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | azure-iot-sdk-c 0_git-r0 | ✅ PASS | 2026-11-24 | [log](../../tests/logs/8.0.6/aarch64le/azure-iot-sdk-c-0_git-r0.log) |
 | aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | azure-iot-sdk-c 0_git-r1 | ✅ PASS | 2026-11-27 | [log](../../tests/logs/8.0.6/aarch64le/azure-iot-sdk-c-0_git-r1.log) |
+| aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | azure-iot-sdk-c 0_git-r2 | ✅ PASS | 2026-12-21 | [log](../../tests/logs/8.0.6/aarch64le/azure-iot-sdk-c-0_git-r2.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image | apk:local-dists | azure-iot-sdk-c 0_git-r0 | ✅ PASS | 2026-10-31 | [log](../../tests/logs/x86_64/azure-iot-sdk-c-0_git-r0.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image | apk:local-dists | azure-iot-sdk-c 0_git-r0 | ✅ PASS | 2026-11-01 | [log](../../tests/logs/x86_64/azure-iot-sdk-c-0_git-r0.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | azure-iot-sdk-c 0_git-r0 | ✅ PASS | 2026-11-24 | [log](../../tests/logs/8.0.6/x86_64/azure-iot-sdk-c-0_git-r0.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | azure-iot-sdk-c 0_git-r1 | ✅ PASS | 2026-11-27 | [log](../../tests/logs/8.0.6/x86_64/azure-iot-sdk-c-0_git-r1.log) |
+| x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | azure-iot-sdk-c 0_git-r2 | ✅ PASS | 2026-12-21 | [log](../../tests/logs/8.0.6/x86_64/azure-iot-sdk-c-0_git-r2.log) |
 
 The targets are stock QNX SDP 8.0 QEMU images; [docs/qemu-test-vms.md](../../docs/qemu-test-vms.md) shows how to build the same ones and run the same commands yourself.
 
 ## Versions
 
-This recipe builds **LTS_08_2024**. Every version stays available: packages in `dists/8.0/<arch>/` (`apk add azure-iot-sdk-c=<version>`), sources in `ported/azure-iot-sdk-c/<version>/`, results per version in `tests/results/`. Newer upstream releases: `scripts/check-updates azure-iot-sdk-c`; port one with `scripts/port-update azure-iot-sdk-c`.
+This recipe builds **LTS_10_2026**. Kept from earlier: `LTS_08_2024` ([recipe and patches](versions/LTS_08_2024/)). Every version stays available: packages in `dists/8.0/<arch>/` (`apk add azure-iot-sdk-c=<version>`), sources in `ported/azure-iot-sdk-c/<version>/`, results per version in `tests/results/`. Newer upstream releases: `scripts/check-updates azure-iot-sdk-c`; port one with `scripts/port-update azure-iot-sdk-c`.
 
 <details><summary>recipe.sh</summary>
 
 ```bash
-VERSION=LTS_08_2024; GIT=https://github.com/Azure/azure-iot-sdk-c.git; REF=LTS_08_2024
+VERSION=LTS_10_2026; GIT=https://github.com/Azure/azure-iot-sdk-c.git; REF=LTS_10_2026
 DEPS="openssl curl"
 CMAKE_ARGS_EXTRA=( -Duse_openssl=ON -Duse_mqtt=ON -Duse_amqp=ON -Duse_http=ON -Dskip_samples=ON -Drun_unittests=OFF
                    -Drun_e2e_tests=OFF -Duse_prov_client=OFF -Dbuild_service_client=OFF -Dbuild_provisioning_service_client=OFF

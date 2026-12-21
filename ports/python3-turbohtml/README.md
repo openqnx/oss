@@ -1,4 +1,4 @@
-# python3-turbohtml 1.16.5
+# python3-turbohtml 1.17.4
 
 > Fast HTML5 toolkit with a C core: parser, DOM, CSS selectors, sanitizer
 
@@ -6,8 +6,8 @@
 
 | | |
 |---|---|
-| Upstream | https://files.pythonhosted.org/packages/1c/01/26e22b3c8ee5d42ff39c6d1a70bfd3529baed3c99991ac4e67e9e9a0e165/turbohtml-1.16.5.tar.gz |
-| SHA-256 | `2d098eb40fceaa7db0e1b32bdf816d08b693d20c75cea2a0eb97adc0179148b0` |
+| Upstream | https://files.pythonhosted.org/packages/48/fe/e9d769fe5575ba4273a813293e8669c95be624a4dbcf88657191cb3094c5/turbohtml-1.17.4.tar.gz |
+| SHA-256 | `4903a7674fa59a09fd319919c8ce6aa5bc27dd75e9154edf68f439de40dcaee9` |
 | Build system | custom (see recipe) |
 | QNX patches | 0 |
 | Build dependencies | [`python3`](../python3/) |
@@ -79,10 +79,10 @@ source ./env.sh aarch64le              # or x86_64; once per shell
 ### 2. Get the upstream source
 
 ```bash
-URL=https://files.pythonhosted.org/packages/1c/01/26e22b3c8ee5d42ff39c6d1a70bfd3529baed3c99991ac4e67e9e9a0e165/turbohtml-1.16.5.tar.gz
+URL=https://files.pythonhosted.org/packages/48/fe/e9d769fe5575ba4273a813293e8669c95be624a4dbcf88657191cb3094c5/turbohtml-1.17.4.tar.gz
 mkdir -p dist src/python3-turbohtml
 curl -fL -o dist/$(basename $URL) $URL
-echo "2d098eb40fceaa7db0e1b32bdf816d08b693d20c75cea2a0eb97adc0179148b0  dist/$(basename $URL)" | sha256sum -c -
+echo "4903a7674fa59a09fd319919c8ce6aa5bc27dd75e9154edf68f439de40dcaee9  dist/$(basename $URL)" | sha256sum -c -
 tar xf dist/$(basename $URL) -C src/python3-turbohtml --strip-components=1
 ```
 
@@ -100,7 +100,7 @@ S=src/python3-turbohtml; B=build/$QNX_ARCH/python3-turbohtml; mkdir -p $B
 
 ```bash
 do_configure() {
-  qnx_py_venv "meson>=1.12.1" "meson-python>=0.22.1" "ninja>=1.13.2" "patchelf>=0.11" "python-sbom>=0.2" || return 1
+  qnx_py_venv "meson>=1.12.1" "meson-python>=0.22.1" "ninja>=1.13.2" "patchelf>=0.11" "python-sbom>=0.6" "python-sbom-backend>=0.1" || return 1
   qnx_py_crossfile
 }
 ```
@@ -121,7 +121,7 @@ do_install() {
 
 Why the configuration looks like this (from [`recipe.sh`](recipe.sh)):
 
-- turbohtml: an HTML5 toolkit with a C core -- the WHATWG parser and tokenizer, a DOM with CSS selectors and XPath, serialisation, escaping, the allow-list sanitizer (turbohtml.clean, with a bleach-compatible migration layer), minifying, Markdown and text extraction, encoding and language detection. nbconvert 7.18 sanitises and strips HTML with it. Its extension module turbohtml/_html is compiled for the QNX target by meson-python (behind the python-sbom build back end) with the cross file of scripts/lib/pywheel.sh, as numpy is; the SSE2 scan loops on x86_64, NEON on aarch64le.
+- turbohtml: an HTML5 toolkit with a C core -- the WHATWG parser and tokenizer, a DOM with CSS selectors and XPath, serialisation, escaping, the allow-list sanitizer (turbohtml.clean, with a bleach-compatible migration layer), minifying, Markdown and text extraction, encoding and language detection. nbconvert 7.18 sanitises and strips HTML with it. Its extension module turbohtml/_html is compiled for the QNX target by meson-python (behind the python-sbom-backend build back end) with the cross file of scripts/lib/pywheel.sh, as numpy is; the SSE2 scan loops on x86_64, NEON on aarch64le.
 - The build requirements of pyproject.toml (patchelf only because the build machine is Linux: "python -m build --no-isolation" checks them).
 - strip=true: the module is linked with --strip-all, as upstream's release wheels are (meson-python packs the build directory and never strips).
 
@@ -211,13 +211,15 @@ Results recorded in [`tests/results/`](../../tests/results/) (`scripts/record-re
 | Arch | Target | Installed from | Version | Result | Date | Log |
 |---|---|---|---|---|---|---|
 | aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | python3-turbohtml 1.16.5-r0 | ✅ PASS | 2026-12-12 | [log](../../tests/logs/8.0.6/aarch64le/python3-turbohtml-1.16.5-r0.log) |
+| aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | python3-turbohtml 1.17.4-r0 | ✅ PASS | 2026-12-22 | [log](../../tests/logs/8.0.6/aarch64le/python3-turbohtml-1.17.4-r0.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | python3-turbohtml 1.16.5-r0 | ✅ PASS | 2026-12-13 | [log](../../tests/logs/8.0.6/x86_64/python3-turbohtml-1.16.5-r0.log) |
+| x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | python3-turbohtml 1.17.4-r0 | ✅ PASS | 2026-12-21 | [log](../../tests/logs/8.0.6/x86_64/python3-turbohtml-1.17.4-r0.log) |
 
 The targets are stock QNX SDP 8.0 QEMU images; [docs/qemu-test-vms.md](../../docs/qemu-test-vms.md) shows how to build the same ones and run the same commands yourself.
 
 ## Versions
 
-This recipe builds **1.16.5**. Every version stays available: packages in `dists/8.0/<arch>/` (`apk add python3-turbohtml=<version>`), sources in `ported/python3-turbohtml/<version>/`, results per version in `tests/results/`. Newer upstream releases: `scripts/check-updates python3-turbohtml`; port one with `scripts/port-update python3-turbohtml`.
+This recipe builds **1.17.4**. Kept from earlier: `1.16.5` ([recipe and patches](versions/1.16.5/)). Every version stays available: packages in `dists/8.0/<arch>/` (`apk add python3-turbohtml=<version>`), sources in `ported/python3-turbohtml/<version>/`, results per version in `tests/results/`. Newer upstream releases: `scripts/check-updates python3-turbohtml`; port one with `scripts/port-update python3-turbohtml`.
 
 <details><summary>recipe.sh</summary>
 
@@ -228,12 +230,12 @@ This recipe builds **1.16.5**. Every version stays available: packages in `dists
 # migration layer), minifying, Markdown and text extraction, encoding and
 # language detection. nbconvert 7.18 sanitises and strips HTML with it.
 # Its extension module turbohtml/_html is compiled for the QNX target by
-# meson-python (behind the python-sbom build back end) with the cross file
+# meson-python (behind the python-sbom-backend build back end) with the cross file
 # of scripts/lib/pywheel.sh, as numpy is; the SSE2 scan loops on x86_64,
 # NEON on aarch64le.
-VERSION=1.16.5
-TARBALL=https://files.pythonhosted.org/packages/1c/01/26e22b3c8ee5d42ff39c6d1a70bfd3529baed3c99991ac4e67e9e9a0e165/turbohtml-1.16.5.tar.gz
-SHA256=2d098eb40fceaa7db0e1b32bdf816d08b693d20c75cea2a0eb97adc0179148b0
+VERSION=1.17.4
+TARBALL=https://files.pythonhosted.org/packages/48/fe/e9d769fe5575ba4273a813293e8669c95be624a4dbcf88657191cb3094c5/turbohtml-1.17.4.tar.gz
+SHA256=4903a7674fa59a09fd319919c8ce6aa5bc27dd75e9154edf68f439de40dcaee9
 DEPS="python3"
 RUNTIME_DEPS="python3"
 BUILDSYS=custom
@@ -242,7 +244,7 @@ do_fetch() { qnx_py_fetch_sdist; }
 # The build requirements of pyproject.toml (patchelf only because the build
 # machine is Linux: "python -m build --no-isolation" checks them).
 do_configure() {
-  qnx_py_venv "meson>=1.12.1" "meson-python>=0.22.1" "ninja>=1.13.2" "patchelf>=0.11" "python-sbom>=0.2" || return 1
+  qnx_py_venv "meson>=1.12.1" "meson-python>=0.22.1" "ninja>=1.13.2" "patchelf>=0.11" "python-sbom>=0.6" "python-sbom-backend>=0.1" || return 1
   qnx_py_crossfile
 }
 # strip=true: the module is linked with --strip-all, as upstream's release

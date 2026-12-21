@@ -73,7 +73,7 @@ source ./env.sh aarch64le              # or x86_64; once per shell
 
 <details><summary>Full build chain (25)</summary>
 
-[`bzip2`](../bzip2/) [`expat`](../expat/) [`gdbm`](../gdbm/) [`gettext`](../gettext/) [`libffi`](../libffi/) [`libiconv`](../libiconv/) [`libunistring`](../libunistring/) [`ncurses`](../ncurses/) [`openssl`](../openssl/) [`python3`](../python3/) [`python3-catkin-pkg`](../python3-catkin-pkg/) [`python3-dateutil`](../python3-dateutil/) [`python3-distro`](../python3-distro/) [`python3-docutils`](../python3-docutils/) [`python3-packaging`](../python3-packaging/) [`python3-pyparsing`](../python3-pyparsing/) [`python3-pyyaml`](../python3-pyyaml/) [`python3-rospkg`](../python3-rospkg/) [`python3-setuptools`](../python3-setuptools/) [`python3-six`](../python3-six/) [`readline`](../readline/) [`sqlite`](../sqlite/) [`xz`](../xz/) [`zlib`](../zlib/) [`zstd`](../zstd/)
+[`bzip2`](../bzip2/) [`expat`](../expat/) [`gdbm`](../gdbm/) [`gettext`](../gettext/) [`libffi`](../libffi/) [`libiconv`](../libiconv/) [`libunistring`](../libunistring/) [`ncurses`](../ncurses/) [`openssl`](../openssl/) [`python3`](../python3/) [`python3-catkin-pkg`](../python3-catkin-pkg/) [`python3-dateutil`](../python3-dateutil/) [`python3-distro`](../python3-distro/) [`python3-docutils`](../python3-docutils/) [`python3-packaging`](../python3-packaging/) [`python3-pyparsing`](../python3-pyparsing/) [`python3-pyyaml`](../python3-pyyaml/) [`python3-rospkg`](../python3-rospkg/) [`python3-setuptools`](../python3-setuptools/) [`python3-tzdata`](../python3-tzdata/) [`readline`](../readline/) [`sqlite`](../sqlite/) [`xz`](../xz/) [`zlib`](../zlib/) [`zstd`](../zstd/)
 </details>
 
 ### 2. Get the upstream source
@@ -186,6 +186,8 @@ PASS python3-rosdistro
    - vcs import clones the repository
    - vcs export --exact gives the commit
    - vcs status shows the modified file
+   - vcs help imp gives the help of vcs import
+   - vcs help of an unknown command fails with a message
    - rosdistro: index with one ros2 distribution
    - demo_b
    - rosdistro: source repository and status
@@ -205,6 +207,7 @@ Results recorded in [`tests/results/`](../../tests/results/) (`scripts/record-re
 | aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | python3-rosdistro 1.1.0-r1 | ✅ PASS | 2026-11-28 | [log](../../tests/logs/8.0.6/aarch64le/python3-rosdistro-1.1.0-r1.log) |
 | aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | python3-rospkg 1.6.3-r1 | ✅ PASS | 2026-11-28 | [log](../../tests/logs/8.0.6/aarch64le/python3-rospkg-1.6.3-r1.log) |
 | aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | vcstool 0.3.0-r1 | ✅ PASS | 2026-11-28 | [log](../../tests/logs/8.0.6/aarch64le/vcstool-0.3.0-r1.log) |
+| aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | vcstool 0.3.0-r2 | ✅ PASS | 2026-12-22 | [log](../../tests/logs/8.0.6/aarch64le/vcstool-0.3.0-r2.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image | apk:local-dists | python3-rosdistro 1.1.0-r0 | ✅ PASS | 2026-11-05 | [log](../../tests/logs/x86_64/python3-rosdistro-1.1.0-r0.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image | apk:local-dists | python3-rospkg 1.6.3-r0 | ✅ PASS | 2026-11-05 | [log](../../tests/logs/x86_64/python3-rospkg-1.6.3-r0.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image | apk:local-dists | vcstool 0.3.0-r0 | ✅ PASS | 2026-11-05 | [log](../../tests/logs/x86_64/vcstool-0.3.0-r0.log) |
@@ -214,6 +217,7 @@ Results recorded in [`tests/results/`](../../tests/results/) (`scripts/record-re
 | x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | python3-rosdistro 1.1.0-r1 | ✅ PASS | 2026-11-27 | [log](../../tests/logs/8.0.6/x86_64/python3-rosdistro-1.1.0-r1.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | python3-rospkg 1.6.3-r1 | ✅ PASS | 2026-11-27 | [log](../../tests/logs/8.0.6/x86_64/python3-rospkg-1.6.3-r1.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | vcstool 0.3.0-r1 | ✅ PASS | 2026-11-27 | [log](../../tests/logs/8.0.6/x86_64/vcstool-0.3.0-r1.log) |
+| x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | vcstool 0.3.0-r2 | ✅ PASS | 2026-12-21 | [log](../../tests/logs/8.0.6/x86_64/vcstool-0.3.0-r2.log) |
 
 The targets are stock QNX SDP 8.0 QEMU images; [docs/qemu-test-vms.md](../../docs/qemu-test-vms.md) shows how to build the same ones and run the same commands yourself.
 

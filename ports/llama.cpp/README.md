@@ -1,4 +1,4 @@
-# llama.cpp 1.1.1
+# llama.cpp 1.2.0
 
 > LLM inference in C/C++
 
@@ -6,7 +6,7 @@
 
 | | |
 |---|---|
-| Upstream | https://github.com/ggml-org/llama.cpp.git (tag `v1.1.1`) |
+| Upstream | https://github.com/ggml-org/llama.cpp.git (tag `v1.2.0`) |
 | Build system | CMake |
 | QNX patches | 3 |
 | Build dependencies | none |
@@ -69,7 +69,7 @@ No other component has to be built first.
 ### 2. Get the upstream source
 
 ```bash
-git clone --depth 1 -b v1.1.1 --recurse-submodules --shallow-submodules \
+git clone --depth 1 -b v1.2.0 --recurse-submodules --shallow-submodules \
     https://github.com/ggml-org/llama.cpp.git src/llama.cpp
 ```
 
@@ -126,7 +126,7 @@ S=src/llama.cpp; B=build/$QNX_ARCH/llama.cpp; mkdir -p $B
 
 ```bash
 do_patch() {
-  local t="$WS/dist/llama.cpp-ui-b12977-dist.tar.gz" d="$SRCROOT/ui/apps/chat/dist"
+  local t="$WS/dist/llama.cpp-ui-b13368-dist.tar.gz" d="$SRCROOT/ui/apps/chat/dist"
   mkdir -p "$WS/dist"
   [ -f "$t" ] || curl -fsSL --retry 3 -o "$t" "$LLAMA_UI_URL" || { rm -f "$t"; return 1; }
   echo "$LLAMA_UI_SHA256  $t" | sha256sum -c --status || { echo "checksum mismatch: $t"; rm -f "$t"; return 1; }
@@ -144,9 +144,9 @@ do_install() {
 
 Why the configuration looks like this (from [`recipe.sh`](recipe.sh)):
 
-- llama.cpp: LLM inference in C/C++ on ggml -- the llama library, llama-cli, llama-server, llama-quantize and the other tools, CPU inference. Upstream now tags releases v<major>.<minor>.<patch> next to the build tags bNNNN: v1.1.1 is b12977 (the same commit). The version is the v-tag; the build number is still given (LLAMA_BUILD_NUMBER), as the tools report it and the web UI below is named by it. b9006 (the base of QNX's own port, github.com/qnx-ports/llama.cpp) is kept in versions/0_b9006; its Vulkan patch is gone with the code it changed (not built here anyway).
+- llama.cpp: LLM inference in C/C++ on ggml -- the llama library, llama-cli, llama-server, llama-quantize and the other tools, CPU inference. Upstream now tags releases v<major>.<minor>.<patch> next to the build tags bNNNN: v1.2.0 is b13368 (the same commit). The version is the v-tag; the build number is still given (LLAMA_BUILD_NUMBER), as the tools report it and the web UI below is named by it. b9006 (the base of QNX's own port, github.com/qnx-ports/llama.cpp) is kept in versions/0_b9006; its Vulkan patch is gone with the code it changed (not built here anyway).
 - It carries its own ggml (libggml*.so, ggml.h), as stable-diffusion.cpp and whisper.cpp each do, in versions that are not interchangeable: each gets a prefix of its own, /usr/local/opt/llama.cpp, its commands linked into bin/. The run path is that prefix's lib/, absolute: QNX's loader does not expand $ORIGIN (docs/porting-hazards.md). No libcurl (models are given as files, not downloaded), no OpenMP (QNX's GCC has no OpenMP runtime: ggml's own thread pool), no Vulkan (not in the SDP).
-- llama-server's web UI is no longer in the source tree: upstream builds it with npm or downloads it from a Hugging Face bucket while building, by build number, falling back to "latest". Neither is wanted in a build here (no network while building, the same files every time): the bucket's archive for b12977 is fetched with the source, checked against its SHA-256 and unpacked where the build takes prebuilt assets first (ui/apps/chat/dist, scripts/ui-assets.cmake), and both other ways are switched off above.
+- llama-server's web UI is no longer in the source tree: upstream builds it with npm or downloads it from a Hugging Face bucket while building, by build number, falling back to "latest". Neither is wanted in a build here (no network while building, the same files every time): the bucket's archive for b13368 is fetched with the source, checked against its SHA-256 and unpacked where the build takes prebuilt assets first (ui/apps/chat/dist, scripts/ui-assets.cmake), and both other ways are switched off above.
 - The commands go to the prefix's bin/ and are linked into bin/: the llama-* tools and "llama", one program with the main tools as subcommands (app/).
 
 Or all of steps 2–4 at once: `./scripts/qnxbuild -a $QNX_ARCH llama.cpp`.
@@ -253,16 +253,18 @@ Results recorded in [`tests/results/`](../../tests/results/) (`scripts/record-re
 | aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | llama.cpp 0_git-r0 | ✅ PASS | 2026-11-24 | [log](../../tests/logs/8.0.6/aarch64le/llama.cpp-0_git-r0.log) |
 | aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | llama.cpp 0_git-r1 | ✅ PASS | 2026-11-27 | [log](../../tests/logs/8.0.6/aarch64le/llama.cpp-0_git-r1.log) |
 | aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | llama.cpp 1.1.1-r0 | ✅ PASS | 2026-12-12 | [log](../../tests/logs/8.0.6/aarch64le/llama.cpp-1.1.1-r0.log) |
+| aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | llama.cpp 1.2.0-r0 | ✅ PASS | 2026-12-21 | [log](../../tests/logs/8.0.6/aarch64le/llama.cpp-1.2.0-r0.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image | apk:local-dists | llama.cpp 0_git-r0 | ✅ PASS | 2026-11-01 | [log](../../tests/logs/x86_64/llama.cpp-0_git-r0.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | llama.cpp 0_git-r0 | ✅ PASS | 2026-11-24 | [log](../../tests/logs/8.0.6/x86_64/llama.cpp-0_git-r0.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | llama.cpp 0_git-r1 | ✅ PASS | 2026-11-27 | [log](../../tests/logs/8.0.6/x86_64/llama.cpp-0_git-r1.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | llama.cpp 1.1.1-r0 | ✅ PASS | 2026-12-12 | [log](../../tests/logs/8.0.6/x86_64/llama.cpp-1.1.1-r0.log) |
+| x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | llama.cpp 1.2.0-r0 | ✅ PASS | 2026-12-21 | [log](../../tests/logs/8.0.6/x86_64/llama.cpp-1.2.0-r0.log) |
 
 The targets are stock QNX SDP 8.0 QEMU images; [docs/qemu-test-vms.md](../../docs/qemu-test-vms.md) shows how to build the same ones and run the same commands yourself.
 
 ## Versions
 
-This recipe builds **1.1.1**. Kept from earlier: `0_b9006` ([recipe and patches](versions/0_b9006/)). Every version stays available: packages in `dists/8.0/<arch>/` (`apk add llama.cpp=<version>`), sources in `ported/llama.cpp/<version>/`, results per version in `tests/results/`. Newer upstream releases: `scripts/check-updates llama.cpp`; port one with `scripts/port-update llama.cpp`.
+This recipe builds **1.2.0**. Kept from earlier: `0_b9006` ([recipe and patches](versions/0_b9006/)), `1.1.1` ([recipe and patches](versions/1.1.1/)). Every version stays available: packages in `dists/8.0/<arch>/` (`apk add llama.cpp=<version>`), sources in `ported/llama.cpp/<version>/`, results per version in `tests/results/`. Newer upstream releases: `scripts/check-updates llama.cpp`; port one with `scripts/port-update llama.cpp`.
 
 <details><summary>recipe.sh</summary>
 
@@ -270,12 +272,12 @@ This recipe builds **1.1.1**. Kept from earlier: `0_b9006` ([recipe and patches]
 # llama.cpp: LLM inference in C/C++ on ggml -- the llama library, llama-cli,
 # llama-server, llama-quantize and the other tools, CPU inference.
 # Upstream now tags releases v<major>.<minor>.<patch> next to the
-# build tags bNNNN: v1.1.1 is b12977 (the same commit). The version is the
+# build tags bNNNN: v1.2.0 is b13368 (the same commit). The version is the
 # v-tag; the build number is still given (LLAMA_BUILD_NUMBER), as the tools
 # report it and the web UI below is named by it. b9006 (the base of QNX's own
 # port, github.com/qnx-ports/llama.cpp) is kept in versions/0_b9006; its
 # Vulkan patch is gone with the code it changed (not built here anyway).
-VERSION=1.1.1; GIT=https://github.com/ggml-org/llama.cpp.git; REF=v1.1.1
+VERSION=1.2.0; GIT=https://github.com/ggml-org/llama.cpp.git; REF=v1.2.0
 DEPS=""
 BUILDSYS=cmake
 # It carries its own ggml (libggml*.so, ggml.h), as stable-diffusion.cpp and
@@ -288,19 +290,19 @@ BUILDSYS=cmake
 OPT="$PREFIX/opt/llama.cpp"
 CMAKE_ARGS_EXTRA=( -DCMAKE_INSTALL_PREFIX="$OPT" -DCMAKE_INSTALL_RPATH="$OPT/lib" -DCMAKE_BUILD_WITH_INSTALL_RPATH=ON -DBUILD_SHARED_LIBS=ON
                    -DLLAMA_BUILD_TESTS=OFF -DLLAMA_BUILD_EXAMPLES=OFF -DLLAMA_BUILD_TOOLS=ON -DLLAMA_BUILD_SERVER=ON
-                   -DGGML_NATIVE=OFF -DGGML_OPENMP=OFF -DGGML_VULKAN=OFF -DGGML_BACKEND_DL=OFF -DLLAMA_BUILD_NUMBER=12977
+                   -DGGML_NATIVE=OFF -DGGML_OPENMP=OFF -DGGML_VULKAN=OFF -DGGML_BACKEND_DL=OFF -DLLAMA_BUILD_NUMBER=13368
                    -DLLAMA_BUILD_UI=OFF -DLLAMA_USE_PREBUILT_UI=OFF )
 # llama-server's web UI is no longer in the source tree: upstream builds it
 # with npm or downloads it from a Hugging Face bucket while building, by build
 # number, falling back to "latest". Neither is wanted in a build here (no
 # network while building, the same files every time): the bucket's archive for
-# b12977 is fetched with the source, checked against its SHA-256 and unpacked
+# b13368 is fetched with the source, checked against its SHA-256 and unpacked
 # where the build takes prebuilt assets first (ui/apps/chat/dist,
 # scripts/ui-assets.cmake), and both other ways are switched off above.
-LLAMA_UI_URL="https://huggingface.co/buckets/ggml-org/llama-ui/resolve/b12977/dist.tar.gz?download=true"
-LLAMA_UI_SHA256=854a2ba30cb0f650c493ba1bac2e326047a5a3beeef8e1b2580f0a32ce5d2b1a
+LLAMA_UI_URL="https://huggingface.co/buckets/ggml-org/llama-ui/resolve/b13368/dist.tar.gz?download=true"
+LLAMA_UI_SHA256=6362dd4391467b2fa53f2bfa4a4784cf248aab5c0f3c4a5240d76bcf4c25873e
 do_patch() {
-  local t="$WS/dist/llama.cpp-ui-b12977-dist.tar.gz" d="$SRCROOT/ui/apps/chat/dist"
+  local t="$WS/dist/llama.cpp-ui-b13368-dist.tar.gz" d="$SRCROOT/ui/apps/chat/dist"
   mkdir -p "$WS/dist"
   [ -f "$t" ] || curl -fsSL --retry 3 -o "$t" "$LLAMA_UI_URL" || { rm -f "$t"; return 1; }
   echo "$LLAMA_UI_SHA256  $t" | sha256sum -c --status || { echo "checksum mismatch: $t"; rm -f "$t"; return 1; }

@@ -1,0 +1,27 @@
+Test the C library before using its version macro.
+
+test-ev-backends.c (new in 48.6) writes
+"#if defined (__GLIBC__) && __GLIBC_PREREQ (2, 33)". The preprocessor
+parses the whole line even when __GLIBC__ is not defined, and where
+__GLIBC_PREREQ does not exist (QNX's libc) "__GLIBC_PREREQ (2, 33)" is
+an error: "missing binary operator before token "("". The check is
+split into two nested #if lines; with glibc it means the same.
+
+Upstream-Status: Pending
+
+--- a/test/test-ev-backends.c
++++ b/test/test-ev-backends.c
+@@ -19,10 +19,12 @@
+ 
+ #include "ev-test-utils.h"
+ 
+-#if defined (__GLIBC__) && __GLIBC_PREREQ (2, 33)
++#if defined (__GLIBC__)
++#if __GLIBC_PREREQ (2, 33)
+ #include <malloc.h>
+ #define HAVE_MALLINFO2 1
+ #endif
++#endif
+ 
+ #define RED   0xff0000
+ #define GREEN 0x00ff00

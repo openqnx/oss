@@ -73,7 +73,7 @@ source ./env.sh aarch64le              # or x86_64; once per shell
 
 <details><summary>Full build chain (25)</summary>
 
-[`bzip2`](../bzip2/) [`expat`](../expat/) [`gdbm`](../gdbm/) [`gettext`](../gettext/) [`libffi`](../libffi/) [`libiconv`](../libiconv/) [`libsodium`](../libsodium/) [`libunistring`](../libunistring/) [`libzmq`](../libzmq/) [`ncurses`](../ncurses/) [`openssl`](../openssl/) [`python3`](../python3/) [`python3-dateutil`](../python3-dateutil/) [`python3-jupyter-core`](../python3-jupyter-core/) [`python3-platformdirs`](../python3-platformdirs/) [`python3-pyzmq`](../python3-pyzmq/) [`python3-six`](../python3-six/) [`python3-tornado`](../python3-tornado/) [`python3-traitlets`](../python3-traitlets/) [`python3-typing-extensions`](../python3-typing-extensions/) [`readline`](../readline/) [`sqlite`](../sqlite/) [`xz`](../xz/) [`zlib`](../zlib/) [`zstd`](../zstd/)
+[`bzip2`](../bzip2/) [`expat`](../expat/) [`gdbm`](../gdbm/) [`gettext`](../gettext/) [`libffi`](../libffi/) [`libiconv`](../libiconv/) [`libsodium`](../libsodium/) [`libunistring`](../libunistring/) [`libzmq`](../libzmq/) [`ncurses`](../ncurses/) [`openssl`](../openssl/) [`python3`](../python3/) [`python3-dateutil`](../python3-dateutil/) [`python3-jupyter-core`](../python3-jupyter-core/) [`python3-platformdirs`](../python3-platformdirs/) [`python3-pyzmq`](../python3-pyzmq/) [`python3-tornado`](../python3-tornado/) [`python3-traitlets`](../python3-traitlets/) [`python3-typing-extensions`](../python3-typing-extensions/) [`python3-tzdata`](../python3-tzdata/) [`readline`](../readline/) [`sqlite`](../sqlite/) [`xz`](../xz/) [`zlib`](../zlib/) [`zstd`](../zstd/)
 </details>
 
 ### 2. Get the upstream source

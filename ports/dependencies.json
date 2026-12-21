@@ -526,8 +526,8 @@
   "class": "standalone",
   "installs": {
    "bins": [],
-   "files": 241,
-   "headers": 226,
+   "files": 243,
+   "headers": 228,
    "libs": [
     "usr/local/lib/libacados.so",
     "usr/local/lib/libblasfeo.so",
@@ -542,7 +542,7 @@
   "standalone_verified": {},
   "undeclared": [],
   "unresolved": [],
-  "version": "0.6.1"
+  "version": "0.6.2"
  },
  "ada": {
   "build_closure": [],
@@ -771,6 +771,8 @@
    "libxmlb",
    "ncurses",
    "nghttp2",
+   "nghttp3",
+   "ngtcp2",
    "openssl",
    "pcre2",
    "python3",
@@ -825,6 +827,8 @@
    "libxmlb",
    "ncurses",
    "nghttp2",
+   "nghttp3",
+   "ngtcp2",
    "openssl",
    "pcre2",
    "xz",
@@ -984,7 +988,7 @@
    "libs": [
     "usr/local/lib/libarmadillo.so",
     "usr/local/lib/libarmadillo.so.15",
-    "usr/local/lib/libarmadillo.so.15.8.0"
+    "usr/local/lib/libarmadillo.so.15.8.1"
    ]
   },
   "linked_by_dev_name": [],
@@ -997,7 +1001,43 @@
   "standalone_verified": {},
   "undeclared": [],
   "unresolved": [],
-  "version": "15.8.0"
+  "version": "15.8.1"
+ },
+ "arp-scan": {
+  "build_closure": [
+   "libpcap"
+  ],
+  "build_deps": [
+   "libpcap"
+  ],
+  "buildsys": "autotools",
+  "built": {
+   "aarch64le": true,
+   "x86_64": true
+  },
+  "class": "dependent",
+  "installs": {
+   "bins": [
+    "usr/local/bin/arp-fingerprint",
+    "usr/local/bin/arp-scan",
+    "usr/local/bin/get-iab",
+    "usr/local/bin/get-oui"
+   ],
+   "files": 10,
+   "headers": 0,
+   "libs": []
+  },
+  "linked_by_dev_name": [],
+  "runtime_closure": [
+   "libpcap"
+  ],
+  "runtime_deps": [
+   "libpcap"
+  ],
+  "standalone_verified": {},
+  "undeclared": [],
+  "unresolved": [],
+  "version": "1.10.0"
  },
  "asciidoc": {
   "build_closure": [
@@ -1111,6 +1151,34 @@
   "undeclared": [],
   "unresolved": [],
   "version": "0.60.8.1"
+ },
+ "aspell-en": {
+  "build_closure": [
+   "aspell",
+   "ncurses"
+  ],
+  "build_deps": [
+   "aspell"
+  ],
+  "buildsys": "custom",
+  "built": {
+   "aarch64le": true,
+   "x86_64": true
+  },
+  "class": "runtime-standalone",
+  "installs": {
+   "bins": [],
+   "files": 91,
+   "headers": 0,
+   "libs": []
+  },
+  "linked_by_dev_name": [],
+  "runtime_closure": [],
+  "runtime_deps": [],
+  "standalone_verified": {},
+  "undeclared": [],
+  "unresolved": [],
+  "version": "2026.02.25"
  },
  "assimp": {
   "build_closure": [
@@ -1998,6 +2066,8 @@
    "c-ares",
    "curl",
    "nghttp2",
+   "nghttp3",
+   "ngtcp2",
    "openssl",
    "zlib",
    "zstd"
@@ -2014,16 +2084,18 @@
   "class": "dependent",
   "installs": {
    "bins": [],
-   "files": 286,
-   "headers": 238,
+   "files": 343,
+   "headers": 291,
    "libs": [
     "usr/local/lib/libaziotsharedutil_dll.so",
+    "usr/local/lib/libaziotsharedutil_dll.so.1",
+    "usr/local/lib/libaziotsharedutil_dll.so.1.1.12",
     "usr/local/lib/libiothub_client.so",
     "usr/local/lib/libiothub_client.so.1",
-    "usr/local/lib/libiothub_client.so.1.13.0",
+    "usr/local/lib/libiothub_client.so.1.15.0",
     "usr/local/lib/libserializer.so",
     "usr/local/lib/libserializer.so.1",
-    "usr/local/lib/libserializer.so.1.13.0"
+    "usr/local/lib/libserializer.so.1.15.0"
    ]
   },
   "linked_by_dev_name": [],
@@ -2037,6 +2109,8 @@
    "libunistring",
    "ncurses",
    "nghttp2",
+   "nghttp3",
+   "ngtcp2",
    "openssl",
    "zlib",
    "zstd"
@@ -2048,7 +2122,7 @@
   "standalone_verified": {},
   "undeclared": [],
   "unresolved": [],
-  "version": "LTS_08_2024"
+  "version": "LTS_10_2026"
  },
  "bacnet-stack": {
   "build_closure": [],
@@ -2251,7 +2325,7 @@
   "standalone_verified": {},
   "undeclared": [],
   "unresolved": [],
-  "version": "6.5.0"
+  "version": "6.6.0"
  },
  "bc": {
   "build_closure": [
@@ -3048,7 +3122,7 @@
   "standalone_verified": {},
   "undeclared": [],
   "unresolved": [],
-  "version": "2.1.2"
+  "version": "2.1.3"
  },
  "canopennode": {
   "build_closure": [
@@ -3880,6 +3954,8 @@
    "curl",
    "libuv",
    "nghttp2",
+   "nghttp3",
+   "ngtcp2",
    "openssl",
    "zlib",
    "zstd"
@@ -3918,6 +3994,8 @@
    "libuv",
    "ncurses",
    "nghttp2",
+   "nghttp3",
+   "ngtcp2",
    "openssl",
    "zlib",
    "zstd"
@@ -3934,7 +4012,7 @@
    "libiconv"
   ],
   "unresolved": [],
-  "version": "4.5.1"
+  "version": "4.5.2"
  },
  "compiler-rt": {
   "build_closure": [],
@@ -4492,7 +4570,7 @@
     "usr/local/bin/driverless-fax",
     "usr/local/sbin/cups-browsed"
    ],
-   "files": 91,
+   "files": 97,
    "headers": 13,
    "libs": [
     "usr/local/lib/libcupsfilters.so",
@@ -4574,6 +4652,8 @@
    "brotli",
    "c-ares",
    "nghttp2",
+   "nghttp3",
+   "ngtcp2",
    "openssl",
    "zlib",
    "zstd"
@@ -4584,7 +4664,9 @@
    "nghttp2",
    "c-ares",
    "brotli",
-   "zstd"
+   "zstd",
+   "nghttp3",
+   "ngtcp2"
   ],
   "buildsys": "cmake",
   "built": {
@@ -4614,6 +4696,8 @@
    "libunistring",
    "ncurses",
    "nghttp2",
+   "nghttp3",
+   "ngtcp2",
    "openssl",
    "zlib",
    "zstd"
@@ -4623,6 +4707,8 @@
    "c-ares",
    "libidn2",
    "nghttp2",
+   "nghttp3",
+   "ngtcp2",
    "openssl",
    "zlib",
    "zstd"
@@ -4688,6 +4774,54 @@
   "undeclared": [],
   "unresolved": [],
   "version": "0.10.5"
+ },
+ "cyrus-sasl": {
+  "build_closure": [
+   "gdbm",
+   "libxcrypt",
+   "openssl"
+  ],
+  "build_deps": [
+   "openssl",
+   "gdbm",
+   "libxcrypt"
+  ],
+  "buildsys": "autotools",
+  "built": {
+   "aarch64le": true,
+   "x86_64": true
+  },
+  "class": "dependent",
+  "installs": {
+   "bins": [
+    "usr/local/sbin/pluginviewer",
+    "usr/local/sbin/saslauthd",
+    "usr/local/sbin/sasldblistusers2",
+    "usr/local/sbin/saslpasswd2",
+    "usr/local/sbin/testsaslauthd"
+   ],
+   "files": 79,
+   "headers": 7,
+   "libs": [
+    "usr/local/lib/libsasl2.so",
+    "usr/local/lib/libsasl2.so.3"
+   ]
+  },
+  "linked_by_dev_name": [],
+  "runtime_closure": [
+   "gdbm",
+   "libxcrypt",
+   "openssl"
+  ],
+  "runtime_deps": [
+   "gdbm",
+   "libxcrypt",
+   "openssl"
+  ],
+  "standalone_verified": {},
+  "undeclared": [],
+  "unresolved": [],
+  "version": "2.1.28"
  },
  "cython": {
   "build_closure": [
@@ -5139,6 +5273,44 @@
   "undeclared": [],
   "unresolved": [],
   "version": "10.5.3"
+ },
+ "dialog": {
+  "build_closure": [
+   "ncurses"
+  ],
+  "build_deps": [
+   "ncurses"
+  ],
+  "buildsys": "autotools",
+  "built": {
+   "aarch64le": true,
+   "x86_64": true
+  },
+  "class": "dependent",
+  "installs": {
+   "bins": [
+    "usr/local/bin/dialog",
+    "usr/local/bin/dialog-config"
+   ],
+   "files": 12,
+   "headers": 4,
+   "libs": [
+    "usr/local/lib/libdialog.so",
+    "usr/local/lib/libdialog.so.1.3",
+    "usr/local/lib/libdialog.so.15.0.0"
+   ]
+  },
+  "linked_by_dev_name": [],
+  "runtime_closure": [
+   "ncurses"
+  ],
+  "runtime_deps": [
+   "ncurses"
+  ],
+  "standalone_verified": {},
+  "undeclared": [],
+  "unresolved": [],
+  "version": "1.3-20260721"
  },
  "diffutils": {
   "build_closure": [],
@@ -5776,6 +5948,8 @@
    "nanosvg",
    "ncurses",
    "nghttp2",
+   "nghttp3",
+   "ngtcp2",
    "openssl",
    "pugixml",
    "rapidjson",
@@ -5824,6 +5998,8 @@
    "libunistring",
    "ncurses",
    "nghttp2",
+   "nghttp3",
+   "ngtcp2",
    "openssl",
    "pugixml",
    "sdl2",
@@ -5908,11 +6084,12 @@
     "usr/local/bin/enchant-2",
     "usr/local/bin/enchant-lsmod-2"
    ],
-   "files": 12,
+   "files": 13,
    "headers": 2,
    "libs": [
     "usr/local/lib/libenchant-2.so",
-    "usr/local/lib/libenchant-2.so.10"
+    "usr/local/lib/libenchant-2.so.2",
+    "usr/local/lib/libenchant-2.so.2.8.22"
    ]
   },
   "linked_by_dev_name": [],
@@ -5935,7 +6112,7 @@
   "standalone_verified": {},
   "undeclared": [],
   "unresolved": [],
-  "version": "2.8.21"
+  "version": "2.8.22"
  },
  "encodings": {
   "build_closure": [],
@@ -6041,6 +6218,7 @@
    "libpsl",
    "libsecret",
    "libsoup",
+   "libsrtp",
    "libtasn1",
    "libtheora",
    "libunistring",
@@ -6272,9 +6450,11 @@
  "evince": {
   "build_closure": [
    "at-spi2-core",
+   "avahi",
    "brotli",
    "bzip2",
    "cairo",
+   "cups",
    "dbus",
    "expat",
    "fontconfig",
@@ -6283,8 +6463,10 @@
    "gdbm",
    "gdk-pixbuf",
    "gettext",
+   "ghostscript",
    "giflib",
    "glib",
+   "gobject-introspection",
    "graphite2",
    "gsettings-desktop-schemas",
    "gtk3",
@@ -6292,6 +6474,7 @@
    "icu",
    "lcms2",
    "libarchive",
+   "libdaemon",
    "libepoxy",
    "libffi",
    "libgcrypt",
@@ -6299,8 +6482,10 @@
    "libhandy",
    "libiconv",
    "libjpeg-turbo",
+   "libpaper",
    "libpng",
    "libsecret",
+   "libspectre",
    "libtiff",
    "libunistring",
    "libwebp",
@@ -6308,6 +6493,7 @@
    "libxau",
    "libxcb",
    "libxcomposite",
+   "libxcrypt",
    "libxcursor",
    "libxdamage",
    "libxdmcp",
@@ -6356,7 +6542,8 @@
    "libsecret",
    "dbus",
    "gsettings-desktop-schemas",
-   "zlib"
+   "zlib",
+   "libspectre"
   ],
   "buildsys": "meson",
   "built": {
@@ -6370,8 +6557,8 @@
     "usr/local/bin/evince-previewer",
     "usr/local/bin/evince-thumbnailer"
    ],
-   "files": 225,
-   "headers": 50,
+   "files": 230,
+   "headers": 52,
    "libs": [
     "usr/local/lib/libevdocument3.so",
     "usr/local/lib/libevdocument3.so.4",
@@ -6384,9 +6571,11 @@
   "linked_by_dev_name": [],
   "runtime_closure": [
    "at-spi2-core",
+   "avahi",
    "brotli",
    "bzip2",
    "cairo",
+   "cups",
    "dbus",
    "expat",
    "fontconfig",
@@ -6394,6 +6583,7 @@
    "fribidi",
    "gdk-pixbuf",
    "gettext",
+   "ghostscript",
    "glib",
    "graphite2",
    "gtk3",
@@ -6402,6 +6592,7 @@
    "lcms2",
    "libarchive",
    "libb2",
+   "libdaemon",
    "libepoxy",
    "libffi",
    "libgcrypt",
@@ -6409,8 +6600,10 @@
    "libhandy",
    "libiconv",
    "libjpeg-turbo",
+   "libpaper",
    "libpng",
    "libsecret",
+   "libspectre",
    "libtiff",
    "libunistring",
    "libwebp",
@@ -6418,6 +6611,7 @@
    "libxau",
    "libxcb",
    "libxcomposite",
+   "libxcrypt",
    "libxcursor",
    "libxdamage",
    "libxdmcp",
@@ -6455,6 +6649,7 @@
    "libarchive",
    "libhandy",
    "libsecret",
+   "libspectre",
    "libtiff",
    "libxml2",
    "pango",
@@ -6464,7 +6659,7 @@
   "standalone_verified": {},
   "undeclared": [],
   "unresolved": [],
-  "version": "48.5"
+  "version": "48.6"
  },
  "exiv2": {
   "build_closure": [
@@ -6691,7 +6886,7 @@
    "libs": [
     "usr/local/lib/libexpat.so",
     "usr/local/lib/libexpat.so.1",
-    "usr/local/lib/libexpat.so.1.11.3"
+    "usr/local/lib/libexpat.so.1.14.0"
    ]
   },
   "linked_by_dev_name": [],
@@ -6700,7 +6895,7 @@
   "standalone_verified": {},
   "undeclared": [],
   "unresolved": [],
-  "version": "2.7.5"
+  "version": "2.11.0"
  },
  "faiss": {
   "build_closure": [
@@ -6817,7 +7012,7 @@
   "standalone_verified": {},
   "undeclared": [],
   "unresolved": [],
-  "version": "8.4.0"
+  "version": "9.0.1"
  },
  "fastcdr": {
   "build_closure": [],
@@ -6877,7 +7072,7 @@
    "libs": [
     "usr/local/lib/libfastrtps.so",
     "usr/local/lib/libfastrtps.so.2.14",
-    "usr/local/lib/libfastrtps.so.2.14.4"
+    "usr/local/lib/libfastrtps.so.2.14.8"
    ]
   },
   "linked_by_dev_name": [],
@@ -6896,7 +7091,7 @@
   "standalone_verified": {},
   "undeclared": [],
   "unresolved": [],
-  "version": "2.14.4"
+  "version": "2.14.8"
  },
  "fastfetch": {
   "build_closure": [],
@@ -7546,7 +7741,7 @@
    "headers": 32,
    "libs": [
     "usr/local/lib/libflatbuffers.so",
-    "usr/local/lib/libflatbuffers.so.25.12.19"
+    "usr/local/lib/libflatbuffers.so.26.12.11"
    ]
   },
   "linked_by_dev_name": [],
@@ -7555,7 +7750,7 @@
   "standalone_verified": {},
   "undeclared": [],
   "unresolved": [],
-  "version": "25.12.19"
+  "version": "26.12.11"
  },
  "flex": {
   "build_closure": [],
@@ -7606,8 +7801,8 @@
    "bins": [
     "usr/local/bin/fluent-bit"
    ],
-   "files": 215,
-   "headers": 210,
+   "files": 216,
+   "headers": 211,
    "libs": []
   },
   "linked_by_dev_name": [],
@@ -7626,7 +7821,7 @@
    "libyaml"
   ],
   "unresolved": [],
-  "version": "5.2.1"
+  "version": "5.2.2"
  },
  "flutter-counter-example": {
   "build_closure": [
@@ -7823,29 +8018,29 @@
   "class": "dependent",
   "installs": {
    "bins": [],
-   "files": 1066,
-   "headers": 1042,
+   "files": 1073,
+   "headers": 1049,
    "libs": [
     "usr/local/lib/libfolly.so",
-    "usr/local/lib/libfolly.so.2026.12.07.00",
+    "usr/local/lib/libfolly.so.2026.12.14.00",
     "usr/local/lib/libfolly_benchmark_util.so",
-    "usr/local/lib/libfolly_benchmark_util.so.2026.12.07.00",
+    "usr/local/lib/libfolly_benchmark_util.so.2026.12.14.00",
     "usr/local/lib/libfolly_crypto_detail_math_operation_avx2_disable.so",
-    "usr/local/lib/libfolly_crypto_detail_math_operation_avx2_disable.so.2026.12.07.00",
+    "usr/local/lib/libfolly_crypto_detail_math_operation_avx2_disable.so.2026.12.14.00",
     "usr/local/lib/libfolly_crypto_detail_math_operation_sse2_disable.so",
-    "usr/local/lib/libfolly_crypto_detail_math_operation_sse2_disable.so.2026.12.07.00",
+    "usr/local/lib/libfolly_crypto_detail_math_operation_sse2_disable.so.2026.12.14.00",
     "usr/local/lib/libfolly_crypto_lt_hash_avx2.so",
-    "usr/local/lib/libfolly_crypto_lt_hash_avx2.so.2026.12.07.00",
+    "usr/local/lib/libfolly_crypto_lt_hash_avx2.so.2026.12.14.00",
     "usr/local/lib/libfolly_crypto_lt_hash_sse2.so",
-    "usr/local/lib/libfolly_crypto_lt_hash_sse2.so.2026.12.07.00",
+    "usr/local/lib/libfolly_crypto_lt_hash_sse2.so.2026.12.14.00",
     "usr/local/lib/libfolly_memcpy-use.so",
-    "usr/local/lib/libfolly_memcpy-use.so.2026.12.07.00",
+    "usr/local/lib/libfolly_memcpy-use.so.2026.12.14.00",
     "usr/local/lib/libfolly_memset-use.so",
-    "usr/local/lib/libfolly_memset-use.so.2026.12.07.00",
+    "usr/local/lib/libfolly_memset-use.so.2026.12.14.00",
     "usr/local/lib/libfolly_test_util.so",
-    "usr/local/lib/libfolly_test_util.so.2026.12.07.00",
+    "usr/local/lib/libfolly_test_util.so.2026.12.14.00",
     "usr/local/lib/libfollybenchmark.so",
-    "usr/local/lib/libfollybenchmark.so.2026.12.07.00"
+    "usr/local/lib/libfollybenchmark.so.2026.12.14.00"
    ]
   },
   "linked_by_dev_name": [],
@@ -7881,7 +8076,7 @@
   "standalone_verified": {},
   "undeclared": [],
   "unresolved": [],
-  "version": "2026.12.07.00"
+  "version": "2026.12.14.00"
  },
  "font-cantarell": {
   "build_closure": [],
@@ -8555,21 +8750,21 @@
     "usr/local/bin/winpr-makecert",
     "usr/local/bin/xfreerdp"
    ],
-   "files": 310,
-   "headers": 275,
+   "files": 312,
+   "headers": 277,
    "libs": [
     "usr/local/lib/libfreerdp-client3.so",
     "usr/local/lib/libfreerdp-client3.so.3",
-    "usr/local/lib/libfreerdp-client3.so.3.34.2",
+    "usr/local/lib/libfreerdp-client3.so.3.35.0",
     "usr/local/lib/libfreerdp3.so",
     "usr/local/lib/libfreerdp3.so.3",
-    "usr/local/lib/libfreerdp3.so.3.34.2",
+    "usr/local/lib/libfreerdp3.so.3.35.0",
     "usr/local/lib/libwinpr-tools3.so",
     "usr/local/lib/libwinpr-tools3.so.3",
-    "usr/local/lib/libwinpr-tools3.so.3.34.2",
+    "usr/local/lib/libwinpr-tools3.so.3.35.0",
     "usr/local/lib/libwinpr3.so",
     "usr/local/lib/libwinpr3.so.3",
-    "usr/local/lib/libwinpr3.so.3.34.2"
+    "usr/local/lib/libwinpr3.so.3.35.0"
    ]
   },
   "linked_by_dev_name": [],
@@ -8636,7 +8831,7 @@
    "uriparser"
   ],
   "unresolved": [],
-  "version": "3.34.2"
+  "version": "3.35.0"
  },
  "freetype": {
   "build_closure": [
@@ -8730,8 +8925,8 @@
   "class": "dependent",
   "installs": {
    "bins": [],
-   "files": 179,
-   "headers": 9,
+   "files": 178,
+   "headers": 8,
    "libs": []
   },
   "linked_by_dev_name": [],
@@ -8771,7 +8966,7 @@
   "standalone_verified": {},
   "undeclared": [],
   "unresolved": [],
-  "version": "3.8.1"
+  "version": "3.9.1"
  },
  "fribidi": {
   "build_closure": [],
@@ -9448,6 +9643,152 @@
   "unresolved": [],
   "version": "3.41.2"
  },
+ "gcr4": {
+  "build_closure": [
+   "brotli",
+   "bzip2",
+   "cairo",
+   "expat",
+   "fontconfig",
+   "freetype",
+   "fribidi",
+   "gdbm",
+   "gdk-pixbuf",
+   "gettext",
+   "giflib",
+   "glib",
+   "graphene",
+   "graphite2",
+   "gtk4",
+   "harfbuzz",
+   "icu",
+   "libepoxy",
+   "libffi",
+   "libgcrypt",
+   "libgpg-error",
+   "libiconv",
+   "libjpeg-turbo",
+   "libpng",
+   "libtasn1",
+   "libtiff",
+   "libunistring",
+   "libwebp",
+   "libx11",
+   "libxau",
+   "libxcb",
+   "libxdmcp",
+   "libxext",
+   "libxft",
+   "libxkbcommon",
+   "libxml2",
+   "libxrender",
+   "lzo",
+   "ncurses",
+   "openssl",
+   "p11-kit",
+   "pango",
+   "pcre2",
+   "pixman",
+   "pthread-stubs",
+   "python3",
+   "readline",
+   "sqlite",
+   "wayland",
+   "wayland-protocols",
+   "xcb-proto",
+   "xorgproto",
+   "xtrans",
+   "xz",
+   "zlib",
+   "zstd"
+  ],
+  "build_deps": [
+   "glib",
+   "libgcrypt",
+   "p11-kit",
+   "gtk4"
+  ],
+  "buildsys": "meson",
+  "built": {
+   "aarch64le": true,
+   "x86_64": true
+  },
+  "class": "dependent",
+  "installs": {
+   "bins": [
+    "usr/local/bin/gcr-viewer-gtk4"
+   ],
+   "files": 136,
+   "headers": 34,
+   "libs": [
+    "usr/local/lib/libgck-2.so",
+    "usr/local/lib/libgck-2.so.2",
+    "usr/local/lib/libgck-2.so.2.4.1",
+    "usr/local/lib/libgcr-4.so",
+    "usr/local/lib/libgcr-4.so.4",
+    "usr/local/lib/libgcr-4.so.4.4.1"
+   ]
+  },
+  "linked_by_dev_name": [],
+  "runtime_closure": [
+   "brotli",
+   "bzip2",
+   "cairo",
+   "expat",
+   "fontconfig",
+   "freetype",
+   "fribidi",
+   "gdk-pixbuf",
+   "gettext",
+   "glib",
+   "graphene",
+   "graphite2",
+   "gtk4",
+   "harfbuzz",
+   "icu",
+   "libepoxy",
+   "libffi",
+   "libgcrypt",
+   "libgpg-error",
+   "libiconv",
+   "libjpeg-turbo",
+   "libpng",
+   "libtiff",
+   "libunistring",
+   "libwebp",
+   "libx11",
+   "libxau",
+   "libxcb",
+   "libxdmcp",
+   "libxext",
+   "libxft",
+   "libxkbcommon",
+   "libxml2",
+   "libxrender",
+   "lzo",
+   "ncurses",
+   "p11-kit",
+   "pango",
+   "pcre2",
+   "pixman",
+   "wayland",
+   "xz",
+   "zlib",
+   "zstd"
+  ],
+  "runtime_deps": [
+   "gettext",
+   "glib",
+   "gtk4",
+   "libgcrypt",
+   "p11-kit",
+   "pango"
+  ],
+  "standalone_verified": {},
+  "undeclared": [],
+  "unresolved": [],
+  "version": "4.4.1"
+ },
  "gd": {
   "build_closure": [
    "aom",
@@ -9583,6 +9924,8 @@
    "libwebp",
    "ncurses",
    "nghttp2",
+   "nghttp3",
+   "ngtcp2",
    "openssl",
    "proj",
    "sqlite",
@@ -9644,12 +9987,12 @@
     "usr/local/bin/ogrtindex",
     "usr/local/bin/sozip"
    ],
-   "files": 501,
+   "files": 503,
    "headers": 102,
    "libs": [
     "usr/local/lib/libgdal.so",
     "usr/local/lib/libgdal.so.39",
-    "usr/local/lib/libgdal.so.39.3.13.3"
+    "usr/local/lib/libgdal.so.39.3.13.4"
    ]
   },
   "linked_by_dev_name": [],
@@ -9671,6 +10014,8 @@
    "libwebp",
    "ncurses",
    "nghttp2",
+   "nghttp3",
+   "ngtcp2",
    "openssl",
    "proj",
    "sqlite",
@@ -9696,7 +10041,7 @@
   "standalone_verified": {},
   "undeclared": [],
   "unresolved": [],
-  "version": "3.13.3"
+  "version": "3.13.4"
  },
  "gdb": {
   "build_closure": [
@@ -10398,6 +10743,146 @@
   "unresolved": [],
   "version": "2.3.1"
  },
+ "ghostscript": {
+  "build_closure": [
+   "avahi",
+   "brotli",
+   "bzip2",
+   "cups",
+   "dbus",
+   "expat",
+   "fontconfig",
+   "freetype",
+   "gdbm",
+   "gettext",
+   "giflib",
+   "glib",
+   "gobject-introspection",
+   "lcms2",
+   "libdaemon",
+   "libffi",
+   "libiconv",
+   "libjpeg-turbo",
+   "libpaper",
+   "libpng",
+   "libtiff",
+   "libunistring",
+   "libwebp",
+   "libxcrypt",
+   "ncurses",
+   "openjpeg",
+   "openssl",
+   "pcre2",
+   "python3",
+   "readline",
+   "sqlite",
+   "xz",
+   "zlib",
+   "zstd"
+  ],
+  "build_deps": [
+   "freetype",
+   "libpng",
+   "libjpeg-turbo",
+   "libtiff",
+   "openjpeg",
+   "zlib",
+   "brotli",
+   "fontconfig",
+   "cups",
+   "libpaper"
+  ],
+  "buildsys": "autotools",
+  "built": {
+   "aarch64le": true,
+   "x86_64": true
+  },
+  "class": "dependent",
+  "installs": {
+   "bins": [
+    "usr/local/bin/dvipdf",
+    "usr/local/bin/eps2eps",
+    "usr/local/bin/gs",
+    "usr/local/bin/gsbj",
+    "usr/local/bin/gsdj",
+    "usr/local/bin/gsdj500",
+    "usr/local/bin/gslj",
+    "usr/local/bin/gslp",
+    "usr/local/bin/gsnd",
+    "usr/local/bin/lprsetup.sh",
+    "usr/local/bin/pdf2dsc",
+    "usr/local/bin/pdf2ps",
+    "usr/local/bin/pf2afm",
+    "usr/local/bin/pfbtopfa",
+    "usr/local/bin/pphs",
+    "usr/local/bin/printafm",
+    "usr/local/bin/ps2ascii",
+    "usr/local/bin/ps2epsi",
+    "usr/local/bin/ps2pdf",
+    "usr/local/bin/ps2pdf12",
+    "usr/local/bin/ps2pdf13",
+    "usr/local/bin/ps2pdf14",
+    "usr/local/bin/ps2pdfwr",
+    "usr/local/bin/ps2ps",
+    "usr/local/bin/ps2ps2",
+    "usr/local/bin/unix-lpr.sh"
+   ],
+   "files": 215,
+   "headers": 4,
+   "libs": [
+    "usr/local/lib/libgs.so",
+    "usr/local/lib/libgs.so.10",
+    "usr/local/lib/libgs.so.10.08"
+   ]
+  },
+  "linked_by_dev_name": [],
+  "runtime_closure": [
+   "avahi",
+   "brotli",
+   "bzip2",
+   "cups",
+   "dbus",
+   "expat",
+   "fontconfig",
+   "freetype",
+   "gettext",
+   "libdaemon",
+   "libiconv",
+   "libjpeg-turbo",
+   "libpaper",
+   "libpng",
+   "libtiff",
+   "libunistring",
+   "libwebp",
+   "libxcrypt",
+   "ncurses",
+   "openjpeg",
+   "openssl",
+   "xz",
+   "zlib",
+   "zstd"
+  ],
+  "runtime_deps": [
+   "avahi",
+   "brotli",
+   "cups",
+   "fontconfig",
+   "freetype",
+   "libiconv",
+   "libjpeg-turbo",
+   "libpaper",
+   "libpng",
+   "libtiff",
+   "libxcrypt",
+   "openjpeg",
+   "openssl",
+   "zlib"
+  ],
+  "standalone_verified": {},
+  "undeclared": [],
+  "unresolved": [],
+  "version": "10.08.1"
+ },
  "giflib": {
   "build_closure": [],
   "build_deps": [],
@@ -10435,6 +10920,8 @@
    "libiconv",
    "libxcrypt",
    "nghttp2",
+   "nghttp3",
+   "ngtcp2",
    "openssl",
    "pcre2",
    "perl",
@@ -10484,6 +10971,8 @@
    "libunistring",
    "ncurses",
    "nghttp2",
+   "nghttp3",
+   "ngtcp2",
    "openssl",
    "pcre2",
    "zlib",
@@ -10686,6 +11175,8 @@
    "ncurses",
    "nettle",
    "nghttp2",
+   "nghttp3",
+   "ngtcp2",
    "openssl",
    "pcre2",
    "zlib",
@@ -10727,6 +11218,8 @@
    "ncurses",
    "nettle",
    "nghttp2",
+   "nghttp3",
+   "ngtcp2",
    "openssl",
    "pcre2",
    "unbound",
@@ -10887,13 +11380,13 @@
    "libs": [
     "usr/local/lib/libSPIRV.so",
     "usr/local/lib/libSPIRV.so.16",
-    "usr/local/lib/libSPIRV.so.16.6.0",
+    "usr/local/lib/libSPIRV.so.16.7.0",
     "usr/local/lib/libglslang-default-resource-limits.so",
     "usr/local/lib/libglslang-default-resource-limits.so.16",
-    "usr/local/lib/libglslang-default-resource-limits.so.16.6.0",
+    "usr/local/lib/libglslang-default-resource-limits.so.16.7.0",
     "usr/local/lib/libglslang.so",
     "usr/local/lib/libglslang.so.16",
-    "usr/local/lib/libglslang.so.16.6.0"
+    "usr/local/lib/libglslang.so.16.7.0"
    ]
   },
   "linked_by_dev_name": [],
@@ -10906,7 +11399,7 @@
   "standalone_verified": {},
   "undeclared": [],
   "unresolved": [],
-  "version": "1.4.363.0"
+  "version": "1.4.370.0"
  },
  "gmp": {
   "build_closure": [],
@@ -10935,6 +11428,50 @@
   "undeclared": [],
   "unresolved": [],
   "version": "6.3.0"
+ },
+ "gnat-cross": {
+  "build_closure": [],
+  "build_deps": [],
+  "buildsys": "custom",
+  "built": {
+   "aarch64le": false,
+   "x86_64": false
+  },
+  "class": "unknown",
+  "installs": {},
+  "linked_by_dev_name": [],
+  "runtime_closure": [],
+  "runtime_deps": [],
+  "standalone_verified": {},
+  "undeclared": [],
+  "unresolved": [],
+  "version": "14.3.0"
+ },
+ "gnat-runtime": {
+  "build_closure": [],
+  "build_deps": [],
+  "buildsys": "custom",
+  "built": {
+   "aarch64le": true,
+   "x86_64": true
+  },
+  "class": "standalone",
+  "installs": {
+   "bins": [],
+   "files": 2,
+   "headers": 0,
+   "libs": [
+    "usr/local/lib/libgnarl-14.so",
+    "usr/local/lib/libgnat-14.so"
+   ]
+  },
+  "linked_by_dev_name": [],
+  "runtime_closure": [],
+  "runtime_deps": [],
+  "standalone_verified": {},
+  "undeclared": [],
+  "unresolved": [],
+  "version": "14.3.0"
  },
  "gnome-keyring": {
   "build_closure": [
@@ -12783,6 +13320,156 @@
   "unresolved": [],
   "version": "1.0.24"
  },
+ "gspell": {
+  "build_closure": [
+   "aspell",
+   "at-spi2-core",
+   "brotli",
+   "bzip2",
+   "cairo",
+   "dbus",
+   "enchant",
+   "expat",
+   "fontconfig",
+   "freetype",
+   "fribidi",
+   "gdbm",
+   "gdk-pixbuf",
+   "gettext",
+   "glib",
+   "graphite2",
+   "gtk3",
+   "harfbuzz",
+   "icu",
+   "libepoxy",
+   "libffi",
+   "libiconv",
+   "libjpeg-turbo",
+   "libpng",
+   "libunistring",
+   "libx11",
+   "libxau",
+   "libxcb",
+   "libxcomposite",
+   "libxcursor",
+   "libxdamage",
+   "libxdmcp",
+   "libxext",
+   "libxfixes",
+   "libxft",
+   "libxi",
+   "libxinerama",
+   "libxkbcommon",
+   "libxml2",
+   "libxrandr",
+   "libxrender",
+   "libxtst",
+   "lzo",
+   "ncurses",
+   "openssl",
+   "pango",
+   "pcre2",
+   "pixman",
+   "pthread-stubs",
+   "python3",
+   "readline",
+   "sqlite",
+   "wayland",
+   "wayland-protocols",
+   "xcb-proto",
+   "xorgproto",
+   "xtrans",
+   "xz",
+   "zlib",
+   "zstd"
+  ],
+  "build_deps": [
+   "glib",
+   "gtk3",
+   "enchant",
+   "icu"
+  ],
+  "buildsys": "meson",
+  "built": {
+   "aarch64le": true,
+   "x86_64": true
+  },
+  "class": "dependent",
+  "installs": {
+   "bins": [
+    "usr/local/bin/gspell-app1"
+   ],
+   "files": 87,
+   "headers": 14,
+   "libs": [
+    "usr/local/lib/libgspell-1.so",
+    "usr/local/lib/libgspell-1.so.3"
+   ]
+  },
+  "linked_by_dev_name": [],
+  "runtime_closure": [
+   "aspell",
+   "at-spi2-core",
+   "brotli",
+   "bzip2",
+   "cairo",
+   "dbus",
+   "enchant",
+   "expat",
+   "fontconfig",
+   "freetype",
+   "fribidi",
+   "gdk-pixbuf",
+   "gettext",
+   "glib",
+   "graphite2",
+   "gtk3",
+   "harfbuzz",
+   "icu",
+   "libepoxy",
+   "libffi",
+   "libiconv",
+   "libjpeg-turbo",
+   "libpng",
+   "libunistring",
+   "libx11",
+   "libxau",
+   "libxcb",
+   "libxcomposite",
+   "libxcursor",
+   "libxdamage",
+   "libxdmcp",
+   "libxext",
+   "libxfixes",
+   "libxft",
+   "libxi",
+   "libxinerama",
+   "libxkbcommon",
+   "libxml2",
+   "libxrandr",
+   "libxrender",
+   "libxtst",
+   "lzo",
+   "ncurses",
+   "pango",
+   "pcre2",
+   "pixman",
+   "wayland",
+   "zlib"
+  ],
+  "runtime_deps": [
+   "enchant",
+   "gettext",
+   "glib",
+   "gtk3",
+   "icu",
+   "pango"
+  ],
+  "standalone_verified": {},
+  "undeclared": [],
+  "unresolved": [],
+  "version": "1.14.6"
+ },
  "gst-libav": {
   "build_closure": [
    "bzip2",
@@ -12900,6 +13587,7 @@
    "libjpeg-turbo",
    "libogg",
    "libpng",
+   "libsrtp",
    "libtheora",
    "libunistring",
    "libvorbis",
@@ -12949,7 +13637,8 @@
    "cairo",
    "wayland",
    "wayland-protocols",
-   "libdrm-headers"
+   "libdrm-headers",
+   "libsrtp"
   ],
   "buildsys": "meson",
   "built": {
@@ -12959,7 +13648,7 @@
   "class": "dependent",
   "installs": {
    "bins": [],
-   "files": 398,
+   "files": 401,
    "headers": 117,
    "libs": [
     "usr/local/lib/libgstadaptivedemux-1.0.so",
@@ -13028,12 +13717,14 @@
    "libffi",
    "libiconv",
    "libogg",
+   "libsrtp",
    "libtheora",
    "libunistring",
    "libvorbis",
    "libwebp",
    "ncurses",
    "openh264",
+   "openssl",
    "opus",
    "orc",
    "pcre2",
@@ -13048,6 +13739,7 @@
    "glib",
    "gst-plugins-base",
    "gstreamer",
+   "libsrtp",
    "libwebp",
    "openh264",
    "svt-av1",
@@ -13201,6 +13893,7 @@
    "harfbuzz",
    "icu",
    "lame",
+   "libcaca",
    "libepoxy",
    "libffi",
    "libiconv",
@@ -13244,7 +13937,11 @@
    "pthread-stubs",
    "python3",
    "readline",
+   "speex",
+   "speexdsp",
    "sqlite",
+   "taglib",
+   "wavpack",
    "wayland",
    "wayland-protocols",
    "xcb-proto",
@@ -13266,7 +13963,12 @@
    "libsoup",
    "gdk-pixbuf",
    "bzip2",
-   "gtk3"
+   "gtk3",
+   "taglib",
+   "mpg123",
+   "libcaca",
+   "speex",
+   "wavpack"
   ],
   "buildsys": "meson",
   "built": {
@@ -13276,7 +13978,7 @@
   "class": "dependent",
   "installs": {
    "bins": [],
-   "files": 218,
+   "files": 233,
    "headers": 0,
    "libs": []
   },
@@ -13302,6 +14004,7 @@
    "harfbuzz",
    "icu",
    "lame",
+   "libcaca",
    "libepoxy",
    "libffi",
    "libiconv",
@@ -13337,6 +14040,10 @@
    "pango",
    "pcre2",
    "pixman",
+   "speex",
+   "speexdsp",
+   "taglib",
+   "wavpack",
    "wayland",
    "zlib"
   ],
@@ -13351,10 +14058,15 @@
    "gstreamer",
    "gtk3",
    "lame",
+   "libcaca",
    "libjpeg-turbo",
    "libpng",
    "libvpx",
+   "mpg123",
    "orc",
+   "speex",
+   "taglib",
+   "wavpack",
    "zlib"
   ],
   "standalone_verified": {},
@@ -13432,6 +14144,81 @@
    "gst-plugins-base",
    "gstreamer",
    "x264"
+  ],
+  "standalone_verified": {},
+  "undeclared": [],
+  "unresolved": [],
+  "version": "1.28.10"
+ },
+ "gst-rtsp-server": {
+  "build_closure": [
+   "bzip2",
+   "expat",
+   "gdbm",
+   "gettext",
+   "glib",
+   "gst-plugins-base",
+   "gstreamer",
+   "libffi",
+   "libiconv",
+   "libogg",
+   "libtheora",
+   "libunistring",
+   "libvorbis",
+   "libxml2",
+   "ncurses",
+   "openssl",
+   "opus",
+   "orc",
+   "pcre2",
+   "python3",
+   "readline",
+   "sqlite",
+   "xz",
+   "zlib",
+   "zstd"
+  ],
+  "build_deps": [
+   "gst-plugins-base"
+  ],
+  "buildsys": "meson",
+  "built": {
+   "aarch64le": true,
+   "x86_64": true
+  },
+  "class": "dependent",
+  "installs": {
+   "bins": [],
+   "files": 33,
+   "headers": 25,
+   "libs": [
+    "usr/local/lib/libgstrtspserver-1.0.so",
+    "usr/local/lib/libgstrtspserver-1.0.so.0",
+    "usr/local/lib/libgstrtspserver-1.0.so.0.2810.0"
+   ]
+  },
+  "linked_by_dev_name": [],
+  "runtime_closure": [
+   "gettext",
+   "glib",
+   "gst-plugins-base",
+   "gstreamer",
+   "libffi",
+   "libiconv",
+   "libogg",
+   "libtheora",
+   "libunistring",
+   "libvorbis",
+   "ncurses",
+   "opus",
+   "orc",
+   "pcre2",
+   "zlib"
+  ],
+  "runtime_deps": [
+   "glib",
+   "gst-plugins-base",
+   "gstreamer"
   ],
   "standalone_verified": {},
   "undeclared": [],
@@ -14623,7 +15410,7 @@
    "bins": [
     "usr/local/bin/gyp"
    ],
-   "files": 50,
+   "files": 52,
    "headers": 0,
    "libs": []
   },
@@ -14633,7 +15420,7 @@
   "standalone_verified": {},
   "undeclared": [],
   "unresolved": [],
-  "version": "0.22.4"
+  "version": "0.23.0"
  },
  "gz-cmake": {
   "build_closure": [],
@@ -14695,6 +15482,8 @@
    "mpg123",
    "ncurses",
    "nghttp2",
+   "nghttp3",
+   "ngtcp2",
    "openh264",
    "openssl",
    "opus",
@@ -14790,6 +15579,8 @@
    "mpg123",
    "ncurses",
    "nghttp2",
+   "nghttp3",
+   "ngtcp2",
    "openh264",
    "openssl",
    "opus",
@@ -14863,6 +15654,8 @@
    "mpg123",
    "ncurses",
    "nghttp2",
+   "nghttp3",
+   "ngtcp2",
    "openh264",
    "openssl",
    "opus",
@@ -14945,6 +15738,8 @@
    "mpg123",
    "ncurses",
    "nghttp2",
+   "nghttp3",
+   "ngtcp2",
    "openh264",
    "openssl",
    "opus",
@@ -15033,6 +15828,7 @@
    "libogg",
    "libpng",
    "libsodium",
+   "libsrtp",
    "libtheora",
    "libtiff",
    "libunistring",
@@ -15056,6 +15852,8 @@
    "mpg123",
    "ncurses",
    "nghttp2",
+   "nghttp3",
+   "ngtcp2",
    "ogre-next",
    "openh264",
    "openssl",
@@ -15160,6 +15958,7 @@
    "libogg",
    "libpng",
    "libsodium",
+   "libsrtp",
    "libtheora",
    "libtiff",
    "libunistring",
@@ -15173,6 +15972,8 @@
    "mpg123",
    "ncurses",
    "nghttp2",
+   "nghttp3",
+   "ngtcp2",
    "ogre-next",
    "openh264",
    "openssl",
@@ -15366,6 +16167,8 @@
    "mpg123",
    "ncurses",
    "nghttp2",
+   "nghttp3",
+   "ngtcp2",
    "octomap",
    "ode",
    "openh264",
@@ -15467,6 +16270,8 @@
    "mpg123",
    "ncurses",
    "nghttp2",
+   "nghttp3",
+   "ngtcp2",
    "octomap",
    "ode",
    "openh264",
@@ -15600,6 +16405,8 @@
    "mpg123",
    "ncurses",
    "nghttp2",
+   "nghttp3",
+   "ngtcp2",
    "ogre-next",
    "openh264",
    "openssl",
@@ -15686,6 +16493,8 @@
    "mpg123",
    "ncurses",
    "nghttp2",
+   "nghttp3",
+   "ngtcp2",
    "ogre-next",
    "openh264",
    "openssl",
@@ -15772,6 +16581,8 @@
    "mpg123",
    "ncurses",
    "nghttp2",
+   "nghttp3",
+   "ngtcp2",
    "ogre-next",
    "openh264",
    "openssl",
@@ -15928,6 +16739,8 @@
    "mpg123",
    "ncurses",
    "nghttp2",
+   "nghttp3",
+   "ngtcp2",
    "ogre-next",
    "openh264",
    "openssl",
@@ -16028,6 +16841,7 @@
    "libogg",
    "libpng",
    "libsodium",
+   "libsrtp",
    "libtheora",
    "libtiff",
    "libunistring",
@@ -16054,6 +16868,8 @@
    "mpg123",
    "ncurses",
    "nghttp2",
+   "nghttp3",
+   "ngtcp2",
    "octomap",
    "ode",
    "ogre-next",
@@ -16413,6 +17229,7 @@
    "libogg",
    "libpng",
    "libsodium",
+   "libsrtp",
    "libtheora",
    "libtiff",
    "libunistring",
@@ -16429,6 +17246,8 @@
    "mpg123",
    "ncurses",
    "nghttp2",
+   "nghttp3",
+   "ngtcp2",
    "octomap",
    "ode",
    "ogre-next",
@@ -17176,6 +17995,29 @@
   "unresolved": [],
   "version": "1.7.6"
  },
+ "hunspell-en": {
+  "build_closure": [],
+  "build_deps": [],
+  "buildsys": "custom",
+  "built": {
+   "aarch64le": true,
+   "x86_64": true
+  },
+  "class": "standalone",
+  "installs": {
+   "bins": [],
+   "files": 15,
+   "headers": 0,
+   "libs": []
+  },
+  "linked_by_dev_name": [],
+  "runtime_closure": [],
+  "runtime_deps": [],
+  "standalone_verified": {},
+  "undeclared": [],
+  "unresolved": [],
+  "version": "2026.02.25"
+ },
  "hwdata": {
   "build_closure": [],
   "build_deps": [],
@@ -17647,7 +18489,7 @@
   "standalone_verified": {},
   "undeclared": [],
   "unresolved": [],
-  "version": "1.9.3"
+  "version": "1.9.6"
  },
  "itstool": {
   "build_closure": [
@@ -18283,6 +19125,8 @@
    "lz4",
    "ncurses",
    "nghttp2",
+   "nghttp3",
+   "ngtcp2",
    "numpy",
    "openblas",
    "opencv",
@@ -18462,6 +19306,74 @@
   "unresolved": [],
   "version": "3.2.0"
  },
+ "leptonica": {
+  "build_closure": [
+   "gettext",
+   "giflib",
+   "lcms2",
+   "libiconv",
+   "libjpeg-turbo",
+   "libpng",
+   "libtiff",
+   "libunistring",
+   "libwebp",
+   "ncurses",
+   "openjpeg",
+   "xz",
+   "zlib",
+   "zstd"
+  ],
+  "build_deps": [
+   "zlib",
+   "libpng",
+   "libjpeg-turbo",
+   "libtiff",
+   "giflib",
+   "libwebp",
+   "openjpeg"
+  ],
+  "buildsys": "cmake",
+  "built": {
+   "aarch64le": true,
+   "x86_64": true
+  },
+  "class": "dependent",
+  "installs": {
+   "bins": [],
+   "files": 44,
+   "headers": 36,
+   "libs": [
+    "usr/local/lib/libleptonica.so",
+    "usr/local/lib/libleptonica.so.6",
+    "usr/local/lib/libleptonica.so.6.0.0"
+   ]
+  },
+  "linked_by_dev_name": [],
+  "runtime_closure": [
+   "giflib",
+   "libjpeg-turbo",
+   "libpng",
+   "libtiff",
+   "libwebp",
+   "openjpeg",
+   "xz",
+   "zlib",
+   "zstd"
+  ],
+  "runtime_deps": [
+   "giflib",
+   "libjpeg-turbo",
+   "libpng",
+   "libtiff",
+   "libwebp",
+   "openjpeg",
+   "zlib"
+  ],
+  "standalone_verified": {},
+  "undeclared": [],
+  "unresolved": [],
+  "version": "1.87.0"
+ },
  "less": {
   "build_closure": [
    "ncurses"
@@ -18577,6 +19489,8 @@
    "lzo",
    "ncurses",
    "nghttp2",
+   "nghttp3",
+   "ngtcp2",
    "openssl",
    "pango",
    "pcre2",
@@ -18658,6 +19572,8 @@
    "lzo",
    "ncurses",
    "nghttp2",
+   "nghttp3",
+   "ngtcp2",
    "openssl",
    "pango",
    "pcre2",
@@ -19116,6 +20032,177 @@
   "undeclared": [],
   "unresolved": [],
   "version": "5.0.0"
+ },
+ "libcanberra": {
+  "build_closure": [
+   "at-spi2-core",
+   "brotli",
+   "bzip2",
+   "cairo",
+   "dbus",
+   "expat",
+   "fontconfig",
+   "freetype",
+   "fribidi",
+   "gdbm",
+   "gdk-pixbuf",
+   "gettext",
+   "glib",
+   "graphite2",
+   "gst-plugins-base",
+   "gstreamer",
+   "gtk3",
+   "harfbuzz",
+   "icu",
+   "libepoxy",
+   "libffi",
+   "libiconv",
+   "libjpeg-turbo",
+   "libogg",
+   "libpng",
+   "libtheora",
+   "libtool",
+   "libunistring",
+   "libvorbis",
+   "libx11",
+   "libxau",
+   "libxcb",
+   "libxcomposite",
+   "libxcursor",
+   "libxdamage",
+   "libxdmcp",
+   "libxext",
+   "libxfixes",
+   "libxft",
+   "libxi",
+   "libxinerama",
+   "libxkbcommon",
+   "libxml2",
+   "libxrandr",
+   "libxrender",
+   "libxtst",
+   "lzo",
+   "ncurses",
+   "openssl",
+   "opus",
+   "orc",
+   "pango",
+   "pcre2",
+   "pixman",
+   "pthread-stubs",
+   "python3",
+   "readline",
+   "sqlite",
+   "wayland",
+   "wayland-protocols",
+   "xcb-proto",
+   "xorgproto",
+   "xtrans",
+   "xz",
+   "zlib",
+   "zstd"
+  ],
+  "build_deps": [
+   "glib",
+   "libtool",
+   "libvorbis",
+   "libogg",
+   "gstreamer",
+   "gst-plugins-base",
+   "gtk3",
+   "libx11"
+  ],
+  "buildsys": "autotools",
+  "built": {
+   "aarch64le": true,
+   "x86_64": true
+  },
+  "class": "dependent",
+  "installs": {
+   "bins": [
+    "usr/local/bin/canberra-gtk-play"
+   ],
+   "files": 21,
+   "headers": 2,
+   "libs": [
+    "usr/local/lib/libcanberra-gtk3.so",
+    "usr/local/lib/libcanberra-gtk3.so.1",
+    "usr/local/lib/libcanberra.so",
+    "usr/local/lib/libcanberra.so.2"
+   ]
+  },
+  "linked_by_dev_name": [],
+  "runtime_closure": [
+   "at-spi2-core",
+   "brotli",
+   "bzip2",
+   "cairo",
+   "dbus",
+   "expat",
+   "fontconfig",
+   "freetype",
+   "fribidi",
+   "gdk-pixbuf",
+   "gettext",
+   "glib",
+   "graphite2",
+   "gstreamer",
+   "gtk3",
+   "harfbuzz",
+   "icu",
+   "libepoxy",
+   "libffi",
+   "libiconv",
+   "libjpeg-turbo",
+   "libogg",
+   "libpng",
+   "libtool",
+   "libunistring",
+   "libvorbis",
+   "libx11",
+   "libxau",
+   "libxcb",
+   "libxcomposite",
+   "libxcursor",
+   "libxdamage",
+   "libxdmcp",
+   "libxext",
+   "libxfixes",
+   "libxft",
+   "libxi",
+   "libxinerama",
+   "libxkbcommon",
+   "libxml2",
+   "libxrandr",
+   "libxrender",
+   "libxtst",
+   "lzo",
+   "ncurses",
+   "pango",
+   "pcre2",
+   "pixman",
+   "wayland",
+   "zlib"
+  ],
+  "runtime_deps": [
+   "at-spi2-core",
+   "cairo",
+   "gdk-pixbuf",
+   "gettext",
+   "glib",
+   "gstreamer",
+   "gtk3",
+   "harfbuzz",
+   "libtool",
+   "libvorbis",
+   "libx11",
+   "pango",
+   "zlib"
+  ],
+  "standalone_verified": {},
+  "undeclared": [],
+  "unresolved": [],
+  "version": "0.30"
  },
  "libcbor": {
   "build_closure": [],
@@ -20579,7 +21666,7 @@
   "standalone_verified": {},
   "undeclared": [],
   "unresolved": [],
-  "version": "1.8.7"
+  "version": "1.8.8"
  },
  "libical": {
   "build_closure": [],
@@ -20750,6 +21837,8 @@
    "libusbmuxd",
    "ncurses",
    "nghttp2",
+   "nghttp3",
+   "ngtcp2",
    "openssl",
    "readline",
    "zlib",
@@ -20816,6 +21905,8 @@
    "libusbmuxd",
    "ncurses",
    "nghttp2",
+   "nghttp3",
+   "ngtcp2",
    "openssl",
    "readline",
    "zlib",
@@ -20931,7 +22022,7 @@
   "standalone_verified": {},
   "undeclared": [],
   "unresolved": [],
-  "version": "3.2.1"
+  "version": "3.2.2"
  },
  "libjson": {
   "build_closure": [],
@@ -21484,6 +22575,8 @@
    "lzo",
    "ncurses",
    "nghttp2",
+   "nghttp3",
+   "ngtcp2",
    "openssl",
    "pango",
    "pcre2",
@@ -21566,6 +22659,8 @@
    "lzo",
    "ncurses",
    "nghttp2",
+   "nghttp3",
+   "ngtcp2",
    "openssl",
    "pango",
    "pcre2",
@@ -21931,6 +23026,8 @@
    "libunistring",
    "ncurses",
    "nghttp2",
+   "nghttp3",
+   "ngtcp2",
    "openssl",
    "pcre2",
    "zlib",
@@ -21971,6 +23068,8 @@
    "libunistring",
    "ncurses",
    "nghttp2",
+   "nghttp3",
+   "ngtcp2",
    "openssl",
    "pcre2",
    "zlib",
@@ -22111,6 +23210,8 @@
    "curl",
    "lz4",
    "nghttp2",
+   "nghttp3",
+   "ngtcp2",
    "openssl",
    "zlib",
    "zstd"
@@ -22151,6 +23252,8 @@
    "lz4",
    "ncurses",
    "nghttp2",
+   "nghttp3",
+   "ngtcp2",
    "openssl",
    "zlib",
    "zstd"
@@ -22970,6 +24073,132 @@
   "unresolved": [],
   "version": "3.8.1"
  },
+ "libspectre": {
+  "build_closure": [
+   "avahi",
+   "brotli",
+   "bzip2",
+   "cups",
+   "dbus",
+   "expat",
+   "fontconfig",
+   "freetype",
+   "gdbm",
+   "gettext",
+   "ghostscript",
+   "giflib",
+   "glib",
+   "gobject-introspection",
+   "lcms2",
+   "libdaemon",
+   "libffi",
+   "libiconv",
+   "libjpeg-turbo",
+   "libpaper",
+   "libpng",
+   "libtiff",
+   "libunistring",
+   "libwebp",
+   "libxcrypt",
+   "ncurses",
+   "openjpeg",
+   "openssl",
+   "pcre2",
+   "python3",
+   "readline",
+   "sqlite",
+   "xz",
+   "zlib",
+   "zstd"
+  ],
+  "build_deps": [
+   "ghostscript"
+  ],
+  "buildsys": "autotools",
+  "built": {
+   "aarch64le": true,
+   "x86_64": true
+  },
+  "class": "dependent",
+  "installs": {
+   "bins": [],
+   "files": 11,
+   "headers": 8,
+   "libs": [
+    "usr/local/lib/libspectre.so",
+    "usr/local/lib/libspectre.so.2"
+   ]
+  },
+  "linked_by_dev_name": [],
+  "runtime_closure": [
+   "avahi",
+   "brotli",
+   "bzip2",
+   "cups",
+   "dbus",
+   "expat",
+   "fontconfig",
+   "freetype",
+   "gettext",
+   "ghostscript",
+   "libdaemon",
+   "libiconv",
+   "libjpeg-turbo",
+   "libpaper",
+   "libpng",
+   "libtiff",
+   "libunistring",
+   "libwebp",
+   "libxcrypt",
+   "ncurses",
+   "openjpeg",
+   "openssl",
+   "xz",
+   "zlib",
+   "zstd"
+  ],
+  "runtime_deps": [
+   "ghostscript"
+  ],
+  "standalone_verified": {},
+  "undeclared": [],
+  "unresolved": [],
+  "version": "0.2.12"
+ },
+ "libsrtp": {
+  "build_closure": [
+   "openssl"
+  ],
+  "build_deps": [
+   "openssl"
+  ],
+  "buildsys": "meson",
+  "built": {
+   "aarch64le": true,
+   "x86_64": true
+  },
+  "class": "dependent",
+  "installs": {
+   "bins": [],
+   "files": 8,
+   "headers": 4,
+   "libs": [
+    "usr/local/lib/libsrtp2.so",
+    "usr/local/lib/libsrtp2.so.1"
+   ]
+  },
+  "linked_by_dev_name": [],
+  "runtime_closure": [
+   "openssl"
+  ],
+  "runtime_deps": [
+   "openssl"
+  ],
+  "standalone_verified": {},
+  "undeclared": [],
+  "unresolved": [],
+  "version": "2.8.3"
+ },
  "libssh": {
   "build_closure": [
    "openssl",
@@ -23085,6 +24314,8 @@
    "curl",
    "libplist",
    "nghttp2",
+   "nghttp3",
+   "ngtcp2",
    "openssl",
    "zlib",
    "zstd"
@@ -23120,6 +24351,8 @@
    "libunistring",
    "ncurses",
    "nghttp2",
+   "nghttp3",
+   "ngtcp2",
    "openssl",
    "zlib",
    "zstd"
@@ -24077,6 +25310,73 @@
   "unresolved": [],
   "version": "1.0.12"
  },
+ "libxaw": {
+  "build_closure": [
+   "libice",
+   "libsm",
+   "libx11",
+   "libxau",
+   "libxcb",
+   "libxdmcp",
+   "libxext",
+   "libxmu",
+   "libxpm",
+   "libxt",
+   "pthread-stubs",
+   "xcb-proto",
+   "xorgproto",
+   "xtrans"
+  ],
+  "build_deps": [
+   "libx11",
+   "libxext",
+   "libxt",
+   "libxmu",
+   "libxpm",
+   "xorgproto"
+  ],
+  "buildsys": "autotools",
+  "built": {
+   "aarch64le": true,
+   "x86_64": true
+  },
+  "class": "dependent",
+  "installs": {
+   "bins": [],
+   "files": 77,
+   "headers": 71,
+   "libs": [
+    "usr/local/lib/libXaw.so",
+    "usr/local/lib/libXaw.so.7",
+    "usr/local/lib/libXaw7.so",
+    "usr/local/lib/libXaw7.so.7"
+   ]
+  },
+  "linked_by_dev_name": [],
+  "runtime_closure": [
+   "libice",
+   "libsm",
+   "libx11",
+   "libxau",
+   "libxcb",
+   "libxdmcp",
+   "libxext",
+   "libxmu",
+   "libxpm",
+   "libxt"
+  ],
+  "runtime_deps": [
+   "libx11",
+   "libxext",
+   "libxmu",
+   "libxpm",
+   "libxt"
+  ],
+  "standalone_verified": {},
+  "undeclared": [],
+  "unresolved": [],
+  "version": "1.0.16"
+ },
  "libxcb": {
   "build_closure": [
    "libxau",
@@ -24530,7 +25830,7 @@
    "bins": [
     "usr/local/bin/xfce4-about"
    ],
-   "files": 104,
+   "files": 106,
    "headers": 17,
    "libs": [
     "usr/local/lib/libxfce4kbd-private-3.so",
@@ -24608,7 +25908,7 @@
   "standalone_verified": {},
   "undeclared": [],
   "unresolved": [],
-  "version": "4.20.2"
+  "version": "4.20.3"
  },
  "libxfce4util": {
   "build_closure": [
@@ -25473,6 +26773,67 @@
   "unresolved": [],
   "version": "2.3.0"
  },
+ "libxpm": {
+  "build_closure": [
+   "libice",
+   "libsm",
+   "libx11",
+   "libxau",
+   "libxcb",
+   "libxdmcp",
+   "libxext",
+   "libxt",
+   "pthread-stubs",
+   "xcb-proto",
+   "xorgproto",
+   "xtrans"
+  ],
+  "build_deps": [
+   "libx11",
+   "libxext",
+   "libxt",
+   "xorgproto"
+  ],
+  "buildsys": "autotools",
+  "built": {
+   "aarch64le": true,
+   "x86_64": true
+  },
+  "class": "dependent",
+  "installs": {
+   "bins": [
+    "usr/local/bin/cxpm",
+    "usr/local/bin/sxpm"
+   ],
+   "files": 50,
+   "headers": 1,
+   "libs": [
+    "usr/local/lib/libXpm.so",
+    "usr/local/lib/libXpm.so.4",
+    "usr/local/lib/libXpm.so.4.11.0"
+   ]
+  },
+  "linked_by_dev_name": [],
+  "runtime_closure": [
+   "libice",
+   "libsm",
+   "libx11",
+   "libxau",
+   "libxcb",
+   "libxdmcp",
+   "libxext",
+   "libxt"
+  ],
+  "runtime_deps": [
+   "libx11",
+   "libxext",
+   "libxt"
+  ],
+  "standalone_verified": {},
+  "undeclared": [],
+  "unresolved": [],
+  "version": "3.5.20"
+ },
  "libxrandr": {
   "build_closure": [
    "libx11",
@@ -26182,7 +27543,7 @@
    "openssl"
   ],
   "unresolved": [],
-  "version": "1.1.1"
+  "version": "1.2.0"
  },
  "lldpd": {
   "build_closure": [
@@ -27241,6 +28602,31 @@
   "unresolved": [],
   "version": "2.13.3"
  },
+ "masscan": {
+  "build_closure": [],
+  "build_deps": [],
+  "buildsys": "custom",
+  "built": {
+   "aarch64le": true,
+   "x86_64": true
+  },
+  "class": "standalone",
+  "installs": {
+   "bins": [
+    "usr/local/bin/masscan"
+   ],
+   "files": 2,
+   "headers": 0,
+   "libs": []
+  },
+  "linked_by_dev_name": [],
+  "runtime_closure": [],
+  "runtime_deps": [],
+  "standalone_verified": {},
+  "undeclared": [],
+  "unresolved": [],
+  "version": "1.3.2"
+ },
  "mate-calc": {
   "build_closure": [
    "at-spi2-core",
@@ -27465,6 +28851,8 @@
    "mavlink",
    "ncurses",
    "nghttp2",
+   "nghttp3",
+   "ngtcp2",
    "nlohmann_json",
    "openssl",
    "picosha2",
@@ -27493,12 +28881,12 @@
   "class": "dependent",
   "installs": {
    "bins": [],
-   "files": 547,
-   "headers": 539,
+   "files": 548,
+   "headers": 540,
    "libs": [
     "usr/local/lib/libmavsdk.so",
     "usr/local/lib/libmavsdk.so.4",
-    "usr/local/lib/libmavsdk.so.4.4.0"
+    "usr/local/lib/libmavsdk.so.4.6.0"
    ]
   },
   "linked_by_dev_name": [],
@@ -27513,6 +28901,8 @@
    "libunistring",
    "ncurses",
    "nghttp2",
+   "nghttp3",
+   "ngtcp2",
    "openssl",
    "tinyxml2",
    "xz",
@@ -27528,7 +28918,7 @@
   "standalone_verified": {},
   "undeclared": [],
   "unresolved": [],
-  "version": "4.4.0"
+  "version": "4.6.0"
  },
  "mbedtls": {
   "build_closure": [],
@@ -27541,18 +28931,21 @@
   "class": "standalone",
   "installs": {
    "bins": [],
-   "files": 135,
-   "headers": 114,
+   "files": 137,
+   "headers": 109,
    "libs": [
     "usr/local/lib/libmbedcrypto.so",
-    "usr/local/lib/libmbedcrypto.so.16",
-    "usr/local/lib/libmbedcrypto.so.3.6.2",
+    "usr/local/lib/libmbedcrypto.so.18",
+    "usr/local/lib/libmbedcrypto.so.4.3.0",
     "usr/local/lib/libmbedtls.so",
-    "usr/local/lib/libmbedtls.so.21",
-    "usr/local/lib/libmbedtls.so.3.6.2",
+    "usr/local/lib/libmbedtls.so.24",
+    "usr/local/lib/libmbedtls.so.4.3.0",
     "usr/local/lib/libmbedx509.so",
-    "usr/local/lib/libmbedx509.so.3.6.2",
-    "usr/local/lib/libmbedx509.so.7"
+    "usr/local/lib/libmbedx509.so.4.3.0",
+    "usr/local/lib/libmbedx509.so.9",
+    "usr/local/lib/libtfpsacrypto.so",
+    "usr/local/lib/libtfpsacrypto.so.1.3.0",
+    "usr/local/lib/libtfpsacrypto.so.2"
    ]
   },
   "linked_by_dev_name": [],
@@ -27561,7 +28954,7 @@
   "standalone_verified": {},
   "undeclared": [],
   "unresolved": [],
-  "version": "3.6.2"
+  "version": "4.3.0"
  },
  "mcap-cpp": {
   "build_closure": [
@@ -28273,11 +29666,13 @@
  },
  "mousepad": {
   "build_closure": [
+   "aspell",
    "at-spi2-core",
    "brotli",
    "bzip2",
    "cairo",
    "dbus",
+   "enchant",
    "expat",
    "fontconfig",
    "freetype",
@@ -28287,6 +29682,7 @@
    "gettext",
    "glib",
    "graphite2",
+   "gspell",
    "gtk3",
    "gtksourceview4",
    "harfbuzz",
@@ -28340,7 +29736,8 @@
    "glib",
    "gtk3",
    "gtksourceview4",
-   "libxfce4ui"
+   "libxfce4ui",
+   "gspell"
   ],
   "buildsys": "meson",
   "built": {
@@ -28352,7 +29749,7 @@
    "bins": [
     "usr/local/bin/mousepad"
    ],
-   "files": 71,
+   "files": 73,
    "headers": 0,
    "libs": [
     "usr/local/lib/libmousepad.so",
@@ -28362,11 +29759,13 @@
   },
   "linked_by_dev_name": [],
   "runtime_closure": [
+   "aspell",
    "at-spi2-core",
    "brotli",
    "bzip2",
    "cairo",
    "dbus",
+   "enchant",
    "expat",
    "fontconfig",
    "freetype",
@@ -28375,6 +29774,7 @@
    "gettext",
    "glib",
    "graphite2",
+   "gspell",
    "gtk3",
    "gtksourceview4",
    "harfbuzz",
@@ -28416,6 +29816,7 @@
   "runtime_deps": [
    "gettext",
    "glib",
+   "gspell",
    "gtk3",
    "gtksourceview4",
    "libxfce4ui",
@@ -28565,6 +29966,8 @@
    "mpg123",
    "ncurses",
    "nghttp2",
+   "nghttp3",
+   "ngtcp2",
    "openh264",
    "openssl",
    "opus",
@@ -28655,6 +30058,8 @@
    "mpg123",
    "ncurses",
    "nghttp2",
+   "nghttp3",
+   "ngtcp2",
    "openh264",
    "openssl",
    "opus",
@@ -28726,11 +30131,11 @@
   "class": "standalone",
   "installs": {
    "bins": [],
-   "files": 199,
-   "headers": 16,
+   "files": 286,
+   "headers": 17,
    "libs": [
     "usr/local/lib/libmujoco.so",
-    "usr/local/lib/libmujoco.so.3.10.0"
+    "usr/local/lib/libmujoco.so.4.2.0"
    ]
   },
   "linked_by_dev_name": [],
@@ -28739,7 +30144,7 @@
   "standalone_verified": {},
   "undeclared": [],
   "unresolved": [],
-  "version": "3.10.0"
+  "version": "4.2.0"
  },
  "mupdf": {
   "build_closure": [],
@@ -28897,7 +30302,7 @@
   "standalone_verified": {},
   "undeclared": [],
   "unresolved": [],
-  "version": "2.0.2"
+  "version": "2.1.0"
  },
  "nanomq": {
   "build_closure": [],
@@ -29386,6 +30791,31 @@
   "unresolved": [],
   "version": "0.13.0"
  },
+ "netcat-openbsd": {
+  "build_closure": [],
+  "build_deps": [],
+  "buildsys": "custom",
+  "built": {
+   "aarch64le": true,
+   "x86_64": true
+  },
+  "class": "standalone",
+  "installs": {
+   "bins": [
+    "usr/local/bin/nc"
+   ],
+   "files": 2,
+   "headers": 0,
+   "libs": []
+  },
+  "linked_by_dev_name": [],
+  "runtime_closure": [],
+  "runtime_deps": [],
+  "standalone_verified": {},
+  "undeclared": [],
+  "unresolved": [],
+  "version": "1.239"
+ },
  "netmap": {
   "build_closure": [],
   "build_deps": [],
@@ -29492,6 +30922,33 @@
   "unresolved": [],
   "version": "1.71.0"
  },
+ "nghttp3": {
+  "build_closure": [],
+  "build_deps": [],
+  "buildsys": "cmake",
+  "built": {
+   "aarch64le": true,
+   "x86_64": true
+  },
+  "class": "standalone",
+  "installs": {
+   "bins": [],
+   "files": 11,
+   "headers": 2,
+   "libs": [
+    "usr/local/lib/libnghttp3.so",
+    "usr/local/lib/libnghttp3.so.9",
+    "usr/local/lib/libnghttp3.so.9.10.0"
+   ]
+  },
+  "linked_by_dev_name": [],
+  "runtime_closure": [],
+  "runtime_deps": [],
+  "standalone_verified": {},
+  "undeclared": [],
+  "unresolved": [],
+  "version": "1.20.0"
+ },
  "nginx": {
   "build_closure": [
    "bzip2",
@@ -29538,6 +30995,44 @@
   "unresolved": [],
   "version": "1.31.11"
  },
+ "ngtcp2": {
+  "build_closure": [
+   "openssl"
+  ],
+  "build_deps": [
+   "openssl"
+  ],
+  "buildsys": "cmake",
+  "built": {
+   "aarch64le": true,
+   "x86_64": true
+  },
+  "class": "dependent",
+  "installs": {
+   "bins": [],
+   "files": 17,
+   "headers": 4,
+   "libs": [
+    "usr/local/lib/libngtcp2.so",
+    "usr/local/lib/libngtcp2.so.16",
+    "usr/local/lib/libngtcp2.so.16.13.0",
+    "usr/local/lib/libngtcp2_crypto_ossl.so",
+    "usr/local/lib/libngtcp2_crypto_ossl.so.0",
+    "usr/local/lib/libngtcp2_crypto_ossl.so.0.3.3"
+   ]
+  },
+  "linked_by_dev_name": [],
+  "runtime_closure": [
+   "openssl"
+  ],
+  "runtime_deps": [
+   "openssl"
+  ],
+  "standalone_verified": {},
+  "undeclared": [],
+  "unresolved": [],
+  "version": "1.27.0"
+ },
  "ninja": {
   "build_closure": [],
   "build_deps": [],
@@ -29561,7 +31056,7 @@
   "standalone_verified": {},
   "undeclared": [],
   "unresolved": [],
-  "version": "1.13.1"
+  "version": "1.13.2"
  },
  "nlohmann_json": {
   "build_closure": [],
@@ -30429,8 +31924,8 @@
   "class": "dependent",
   "installs": {
    "bins": [],
-   "files": 117,
-   "headers": 111,
+   "files": 125,
+   "headers": 119,
    "libs": [
     "usr/local/lib/libonnx.so",
     "usr/local/lib/libonnx_proto.so"
@@ -30449,7 +31944,7 @@
   "standalone_verified": {},
   "undeclared": [],
   "unresolved": [],
-  "version": "1.23.2"
+  "version": "1.24.0"
  },
  "onnxruntime": {
   "build_closure": [
@@ -30686,54 +32181,54 @@
    "bins": [
     "usr/local/bin/setup_vars_opencv4.sh"
    ],
-   "files": 433,
-   "headers": 348,
+   "files": 439,
+   "headers": 351,
    "libs": [
     "usr/local/lib/libopencv_calib3d.so",
-    "usr/local/lib/libopencv_calib3d.so.4.12.0",
-    "usr/local/lib/libopencv_calib3d.so.412",
+    "usr/local/lib/libopencv_calib3d.so.4.14.0",
+    "usr/local/lib/libopencv_calib3d.so.414",
     "usr/local/lib/libopencv_core.so",
-    "usr/local/lib/libopencv_core.so.4.12.0",
-    "usr/local/lib/libopencv_core.so.412",
+    "usr/local/lib/libopencv_core.so.4.14.0",
+    "usr/local/lib/libopencv_core.so.414",
     "usr/local/lib/libopencv_dnn.so",
-    "usr/local/lib/libopencv_dnn.so.4.12.0",
-    "usr/local/lib/libopencv_dnn.so.412",
+    "usr/local/lib/libopencv_dnn.so.4.14.0",
+    "usr/local/lib/libopencv_dnn.so.414",
     "usr/local/lib/libopencv_features2d.so",
-    "usr/local/lib/libopencv_features2d.so.4.12.0",
-    "usr/local/lib/libopencv_features2d.so.412",
+    "usr/local/lib/libopencv_features2d.so.4.14.0",
+    "usr/local/lib/libopencv_features2d.so.414",
     "usr/local/lib/libopencv_flann.so",
-    "usr/local/lib/libopencv_flann.so.4.12.0",
-    "usr/local/lib/libopencv_flann.so.412",
+    "usr/local/lib/libopencv_flann.so.4.14.0",
+    "usr/local/lib/libopencv_flann.so.414",
     "usr/local/lib/libopencv_gapi.so",
-    "usr/local/lib/libopencv_gapi.so.4.12.0",
-    "usr/local/lib/libopencv_gapi.so.412",
+    "usr/local/lib/libopencv_gapi.so.4.14.0",
+    "usr/local/lib/libopencv_gapi.so.414",
     "usr/local/lib/libopencv_highgui.so",
-    "usr/local/lib/libopencv_highgui.so.4.12.0",
-    "usr/local/lib/libopencv_highgui.so.412",
+    "usr/local/lib/libopencv_highgui.so.4.14.0",
+    "usr/local/lib/libopencv_highgui.so.414",
     "usr/local/lib/libopencv_imgcodecs.so",
-    "usr/local/lib/libopencv_imgcodecs.so.4.12.0",
-    "usr/local/lib/libopencv_imgcodecs.so.412",
+    "usr/local/lib/libopencv_imgcodecs.so.4.14.0",
+    "usr/local/lib/libopencv_imgcodecs.so.414",
     "usr/local/lib/libopencv_imgproc.so",
-    "usr/local/lib/libopencv_imgproc.so.4.12.0",
-    "usr/local/lib/libopencv_imgproc.so.412",
+    "usr/local/lib/libopencv_imgproc.so.4.14.0",
+    "usr/local/lib/libopencv_imgproc.so.414",
     "usr/local/lib/libopencv_ml.so",
-    "usr/local/lib/libopencv_ml.so.4.12.0",
-    "usr/local/lib/libopencv_ml.so.412",
+    "usr/local/lib/libopencv_ml.so.4.14.0",
+    "usr/local/lib/libopencv_ml.so.414",
     "usr/local/lib/libopencv_objdetect.so",
-    "usr/local/lib/libopencv_objdetect.so.4.12.0",
-    "usr/local/lib/libopencv_objdetect.so.412",
+    "usr/local/lib/libopencv_objdetect.so.4.14.0",
+    "usr/local/lib/libopencv_objdetect.so.414",
     "usr/local/lib/libopencv_photo.so",
-    "usr/local/lib/libopencv_photo.so.4.12.0",
-    "usr/local/lib/libopencv_photo.so.412",
+    "usr/local/lib/libopencv_photo.so.4.14.0",
+    "usr/local/lib/libopencv_photo.so.414",
     "usr/local/lib/libopencv_stitching.so",
-    "usr/local/lib/libopencv_stitching.so.4.12.0",
-    "usr/local/lib/libopencv_stitching.so.412",
+    "usr/local/lib/libopencv_stitching.so.4.14.0",
+    "usr/local/lib/libopencv_stitching.so.414",
     "usr/local/lib/libopencv_video.so",
-    "usr/local/lib/libopencv_video.so.4.12.0",
-    "usr/local/lib/libopencv_video.so.412",
+    "usr/local/lib/libopencv_video.so.4.14.0",
+    "usr/local/lib/libopencv_video.so.414",
     "usr/local/lib/libopencv_videoio.so",
-    "usr/local/lib/libopencv_videoio.so.4.12.0",
-    "usr/local/lib/libopencv_videoio.so.412"
+    "usr/local/lib/libopencv_videoio.so.4.14.0",
+    "usr/local/lib/libopencv_videoio.so.414"
    ]
   },
   "linked_by_dev_name": [],
@@ -30752,7 +32247,7 @@
    "libavif"
   ],
   "unresolved": [],
-  "version": "4.12.0"
+  "version": "4.14.0"
  },
  "openexr": {
   "build_closure": [
@@ -31055,6 +32550,78 @@
   "unresolved": [],
   "version": "0.33.0"
  },
+ "openldap": {
+  "build_closure": [
+   "cyrus-sasl",
+   "gdbm",
+   "libxcrypt",
+   "openssl"
+  ],
+  "build_deps": [
+   "openssl",
+   "cyrus-sasl",
+   "libxcrypt"
+  ],
+  "buildsys": "autotools",
+  "built": {
+   "aarch64le": true,
+   "x86_64": true
+  },
+  "class": "dependent",
+  "installs": {
+   "bins": [
+    "usr/local/bin/ldapadd",
+    "usr/local/bin/ldapcompare",
+    "usr/local/bin/ldapdelete",
+    "usr/local/bin/ldapexop",
+    "usr/local/bin/ldapmodify",
+    "usr/local/bin/ldapmodrdn",
+    "usr/local/bin/ldappasswd",
+    "usr/local/bin/ldapsearch",
+    "usr/local/bin/ldapurl",
+    "usr/local/bin/ldapvc",
+    "usr/local/bin/ldapwhoami",
+    "usr/local/sbin/slapacl",
+    "usr/local/sbin/slapadd",
+    "usr/local/sbin/slapauth",
+    "usr/local/sbin/slapcat",
+    "usr/local/sbin/slapdn",
+    "usr/local/sbin/slapindex",
+    "usr/local/sbin/slapmodify",
+    "usr/local/sbin/slappasswd",
+    "usr/local/sbin/slapschema",
+    "usr/local/sbin/slaptest"
+   ],
+   "files": 333,
+   "headers": 10,
+   "libs": [
+    "usr/local/lib/liblber.so",
+    "usr/local/lib/liblber.so.2",
+    "usr/local/lib/libldap.so",
+    "usr/local/lib/libldap.so.2"
+   ]
+  },
+  "linked_by_dev_name": [],
+  "runtime_closure": [
+   "cyrus-sasl",
+   "gdbm",
+   "libuuid",
+   "libxcrypt",
+   "openssl"
+  ],
+  "runtime_deps": [
+   "cyrus-sasl",
+   "libuuid",
+   "libxcrypt",
+   "openssl"
+  ],
+  "standalone_verified": {},
+  "undeclared": [
+   "libuuid"
+  ],
+  "unresolved": [],
+  "version": "2.6.16"
+ },
  "openmp": {
   "build_closure": [],
   "build_deps": [],
@@ -31254,7 +32821,7 @@
   "standalone_verified": {},
   "undeclared": [],
   "unresolved": [],
-  "version": "3.5.1"
+  "version": "3.5.10"
  },
  "opentelemetry-cpp": {
   "build_closure": [
@@ -31264,6 +32831,8 @@
    "curl",
    "grpc",
    "nghttp2",
+   "nghttp3",
+   "ngtcp2",
    "nlohmann_json",
    "openssl",
    "protobuf",
@@ -31355,6 +32924,8 @@
    "libunistring",
    "ncurses",
    "nghttp2",
+   "nghttp3",
+   "ngtcp2",
    "openssl",
    "protobuf",
    "re2",
@@ -31392,6 +32963,8 @@
    "lzo",
    "ncurses",
    "nghttp2",
+   "nghttp3",
+   "ngtcp2",
    "openssl",
    "sdl2",
    "xz",
@@ -31438,6 +33011,8 @@
    "lzo",
    "ncurses",
    "nghttp2",
+   "nghttp3",
+   "ngtcp2",
    "openssl",
    "opus",
    "opusfile",
@@ -31574,32 +33149,35 @@
     "usr/local/bin/benchmark_app",
     "usr/local/bin/hello_query_device"
    ],
-   "files": 536,
-   "headers": 493,
+   "files": 572,
+   "headers": 526,
    "libs": [
     "usr/local/lib/libopenvino.so",
-    "usr/local/lib/libopenvino.so.2026.1.2",
-    "usr/local/lib/libopenvino.so.2612",
+    "usr/local/lib/libopenvino.so.2026.5.1",
+    "usr/local/lib/libopenvino.so.2651",
     "usr/local/lib/libopenvino_c.so",
-    "usr/local/lib/libopenvino_c.so.2026.1.2",
-    "usr/local/lib/libopenvino_c.so.2612",
-    "usr/local/lib/libopenvino_ir_frontend.so.2026.1.2",
-    "usr/local/lib/libopenvino_ir_frontend.so.2612",
+    "usr/local/lib/libopenvino_c.so.2026.5.1",
+    "usr/local/lib/libopenvino_c.so.2651",
+    "usr/local/lib/libopenvino_gguf_frontend.so",
+    "usr/local/lib/libopenvino_gguf_frontend.so.2026.5.1",
+    "usr/local/lib/libopenvino_gguf_frontend.so.2651",
+    "usr/local/lib/libopenvino_ir_frontend.so.2026.5.1",
+    "usr/local/lib/libopenvino_ir_frontend.so.2651",
     "usr/local/lib/libopenvino_onnx_frontend.so",
-    "usr/local/lib/libopenvino_onnx_frontend.so.2026.1.2",
-    "usr/local/lib/libopenvino_onnx_frontend.so.2612",
+    "usr/local/lib/libopenvino_onnx_frontend.so.2026.5.1",
+    "usr/local/lib/libopenvino_onnx_frontend.so.2651",
     "usr/local/lib/libopenvino_paddle_frontend.so",
-    "usr/local/lib/libopenvino_paddle_frontend.so.2026.1.2",
-    "usr/local/lib/libopenvino_paddle_frontend.so.2612",
+    "usr/local/lib/libopenvino_paddle_frontend.so.2026.5.1",
+    "usr/local/lib/libopenvino_paddle_frontend.so.2651",
     "usr/local/lib/libopenvino_pytorch_frontend.so",
-    "usr/local/lib/libopenvino_pytorch_frontend.so.2026.1.2",
-    "usr/local/lib/libopenvino_pytorch_frontend.so.2612",
+    "usr/local/lib/libopenvino_pytorch_frontend.so.2026.5.1",
+    "usr/local/lib/libopenvino_pytorch_frontend.so.2651",
     "usr/local/lib/libopenvino_tensorflow_frontend.so",
-    "usr/local/lib/libopenvino_tensorflow_frontend.so.2026.1.2",
-    "usr/local/lib/libopenvino_tensorflow_frontend.so.2612",
+    "usr/local/lib/libopenvino_tensorflow_frontend.so.2026.5.1",
+    "usr/local/lib/libopenvino_tensorflow_frontend.so.2651",
     "usr/local/lib/libopenvino_tensorflow_lite_frontend.so",
-    "usr/local/lib/libopenvino_tensorflow_lite_frontend.so.2026.1.2",
-    "usr/local/lib/libopenvino_tensorflow_lite_frontend.so.2612"
+    "usr/local/lib/libopenvino_tensorflow_lite_frontend.so.2026.5.1",
+    "usr/local/lib/libopenvino_tensorflow_lite_frontend.so.2651"
    ]
   },
   "linked_by_dev_name": [],
@@ -31627,7 +33205,7 @@
   "standalone_verified": {},
   "undeclared": [],
   "unresolved": [],
-  "version": "2026.1.2"
+  "version": "2026.5.1"
  },
  "opus": {
   "build_closure": [],
@@ -31908,6 +33486,7 @@
    "geany",
    "geany-plugins",
    "gettext",
+   "ghostscript",
    "giflib",
    "git",
    "glib",
@@ -31921,6 +33500,7 @@
    "graphene",
    "graphite2",
    "gsettings-desktop-schemas",
+   "gspell",
    "gst-libav",
    "gst-plugins-bad",
    "gst-plugins-base",
@@ -31948,6 +33528,8 @@
    "lcms2",
    "libarchive",
    "libavif",
+   "libcaca",
+   "libcanberra",
    "libdaemon",
    "libdazzle",
    "libdrm-headers",
@@ -31977,9 +33559,12 @@
    "libsfdo",
    "libsm",
    "libsoup",
+   "libspectre",
+   "libsrtp",
    "libtasn1",
    "libtheora",
    "libtiff",
+   "libtool",
    "libunistring",
    "libusb",
    "libuv",
@@ -32035,6 +33620,8 @@
    "ncurses",
    "nettle",
    "nghttp2",
+   "nghttp3",
+   "ngtcp2",
    "ninja",
    "nodejs",
    "npm",
@@ -32092,6 +33679,8 @@
    "shared-mime-info",
    "simdjson",
    "simdutf",
+   "speex",
+   "speexdsp",
    "sqlite",
    "sudo",
    "svt-av1",
@@ -32103,6 +33692,7 @@
    "tumbler",
    "tzdata",
    "vte",
+   "wavpack",
    "wayland",
    "wayland-protocols",
    "webkitgtk",
@@ -32240,6 +33830,7 @@
    "librsvg",
    "libsecret",
    "libsoup",
+   "libsrtp",
    "libtasn1",
    "libtheora",
    "libunistring",
@@ -32376,6 +33967,7 @@
    "labwc",
    "lame",
    "lcms2",
+   "libcanberra",
    "libdrm-headers",
    "libepoxy",
    "libexif",
@@ -32397,6 +33989,7 @@
    "libtasn1",
    "libtheora",
    "libtiff",
+   "libtool",
    "libunistring",
    "libvorbis",
    "libvpx",
@@ -32434,6 +34027,8 @@
    "ncurses",
    "nettle",
    "nghttp2",
+   "nghttp3",
+   "ngtcp2",
    "openh264",
    "openpam",
    "openssl",
@@ -32592,6 +34187,8 @@
    "native-toolchain",
    "ncurses",
    "nghttp2",
+   "nghttp3",
+   "ngtcp2",
    "ninja",
    "nodejs",
    "npm",
@@ -32623,6 +34220,7 @@
    "simdjson",
    "simdutf",
    "sqlite",
+   "wavpack",
    "xxhash",
    "xz",
    "zlib",
@@ -32850,6 +34448,7 @@
    "harfbuzz",
    "icu",
    "lame",
+   "libcaca",
    "libdrm-headers",
    "libepoxy",
    "libffi",
@@ -32860,6 +34459,7 @@
    "libpng",
    "libpsl",
    "libsoup",
+   "libsrtp",
    "libtheora",
    "libunistring",
    "libvorbis",
@@ -32898,8 +34498,12 @@
    "pthread-stubs",
    "python3",
    "readline",
+   "speex",
+   "speexdsp",
    "sqlite",
    "svt-av1",
+   "taglib",
+   "wavpack",
    "wayland",
    "wayland-protocols",
    "x264",
@@ -33092,12 +34696,16 @@
  "oss-desktop-utilities": {
   "build_closure": [
    "7zip",
+   "aspell",
    "at-spi2-core",
+   "avahi",
    "brotli",
    "bzip2",
    "cairo",
+   "cups",
    "dav1d",
    "dbus",
+   "enchant",
    "evince",
    "exiv2",
    "exo",
@@ -33113,11 +34721,14 @@
    "gdk-pixbuf",
    "geany",
    "gettext",
+   "ghostscript",
    "giflib",
    "glib",
    "gmp",
+   "gobject-introspection",
    "graphite2",
    "gsettings-desktop-schemas",
+   "gspell",
    "gthumb",
    "gtk-layer-shell",
    "gtk3",
@@ -33130,6 +34741,7 @@
    "lame",
    "lcms2",
    "libarchive",
+   "libdaemon",
    "libepoxy",
    "libffi",
    "libgcrypt",
@@ -33140,9 +34752,11 @@
    "libinih",
    "libjpeg-turbo",
    "libogg",
+   "libpaper",
    "libpng",
    "libsecret",
    "libsm",
+   "libspectre",
    "libtheora",
    "libtiff",
    "libunistring",
@@ -33153,6 +34767,7 @@
    "libxau",
    "libxcb",
    "libxcomposite",
+   "libxcrypt",
    "libxcursor",
    "libxdamage",
    "libxdmcp",
@@ -33774,16 +35389,16 @@
    "libs": [
     "usr/local/lib/libpaho-mqtt3a.so",
     "usr/local/lib/libpaho-mqtt3a.so.1",
-    "usr/local/lib/libpaho-mqtt3a.so.1.3.16",
+    "usr/local/lib/libpaho-mqtt3a.so.1.3.17",
     "usr/local/lib/libpaho-mqtt3as.so",
     "usr/local/lib/libpaho-mqtt3as.so.1",
-    "usr/local/lib/libpaho-mqtt3as.so.1.3.16",
+    "usr/local/lib/libpaho-mqtt3as.so.1.3.17",
     "usr/local/lib/libpaho-mqtt3c.so",
     "usr/local/lib/libpaho-mqtt3c.so.1",
-    "usr/local/lib/libpaho-mqtt3c.so.1.3.16",
+    "usr/local/lib/libpaho-mqtt3c.so.1.3.17",
     "usr/local/lib/libpaho-mqtt3cs.so",
     "usr/local/lib/libpaho-mqtt3cs.so.1",
-    "usr/local/lib/libpaho-mqtt3cs.so.1.3.16"
+    "usr/local/lib/libpaho-mqtt3cs.so.1.3.17"
    ]
   },
   "linked_by_dev_name": [],
@@ -33796,7 +35411,7 @@
   "standalone_verified": {},
   "undeclared": [],
   "unresolved": [],
-  "version": "1.3.16"
+  "version": "1.3.17"
  },
  "paho.mqtt.cpp": {
   "build_closure": [
@@ -33819,7 +35434,7 @@
    "libs": [
     "usr/local/lib/libpaho-mqttpp3.so",
     "usr/local/lib/libpaho-mqttpp3.so.1",
-    "usr/local/lib/libpaho-mqttpp3.so.1.6.0"
+    "usr/local/lib/libpaho-mqttpp3.so.1.7.0"
    ]
   },
   "linked_by_dev_name": [],
@@ -33834,7 +35449,7 @@
   "standalone_verified": {},
   "undeclared": [],
   "unresolved": [],
-  "version": "1.6.0"
+  "version": "1.7.0"
  },
  "pandas": {
   "build_closure": [
@@ -33851,7 +35466,6 @@
    "openssl",
    "python3",
    "python3-dateutil",
-   "python3-six",
    "python3-tzdata",
    "readline",
    "sqlite",
@@ -34450,21 +36064,21 @@
    "bins": [
     "usr/local/bin/pcre2-config"
    ],
-   "files": 242,
+   "files": 267,
    "headers": 2,
    "libs": [
     "usr/local/lib/libpcre2-16.so",
     "usr/local/lib/libpcre2-16.so.0",
-    "usr/local/lib/libpcre2-16.so.0.16.1",
+    "usr/local/lib/libpcre2-16.so.0.17.0",
     "usr/local/lib/libpcre2-32.so",
     "usr/local/lib/libpcre2-32.so.0",
-    "usr/local/lib/libpcre2-32.so.0.16.1",
+    "usr/local/lib/libpcre2-32.so.0.17.0",
     "usr/local/lib/libpcre2-8.so",
     "usr/local/lib/libpcre2-8.so.0",
-    "usr/local/lib/libpcre2-8.so.0.16.1",
+    "usr/local/lib/libpcre2-8.so.0.17.0",
     "usr/local/lib/libpcre2-posix.so",
     "usr/local/lib/libpcre2-posix.so.3",
-    "usr/local/lib/libpcre2-posix.so.3.0.9"
+    "usr/local/lib/libpcre2-posix.so.3.0.10"
    ]
   },
   "linked_by_dev_name": [],
@@ -34473,7 +36087,7 @@
   "standalone_verified": {},
   "undeclared": [],
   "unresolved": [],
-  "version": "10.49"
+  "version": "10.50"
  },
  "pdfium": {
   "build_closure": [],
@@ -34690,7 +36304,7 @@
   "standalone_verified": {},
   "undeclared": [],
   "unresolved": [],
-  "version": "0.51"
+  "version": "0.53"
  },
  "perl-cpan-requirements-dynamic": {
   "build_closure": [
@@ -35481,7 +37095,7 @@
   "standalone_verified": {},
   "undeclared": [],
   "unresolved": [],
-  "version": "20261105"
+  "version": "20261204"
  },
  "perl-net-http": {
   "build_closure": [
@@ -35531,7 +37145,7 @@
   "class": "dependent",
   "installs": {
    "bins": [],
-   "files": 82,
+   "files": 6,
    "headers": 0,
    "libs": []
   },
@@ -35547,7 +37161,7 @@
   "standalone_verified": {},
   "undeclared": [],
   "unresolved": [],
-  "version": "1.97_01"
+  "version": "2.00"
  },
  "perl-protocol-websocket": {
   "build_closure": [
@@ -36052,15 +37666,15 @@
   "class": "dependent",
   "installs": {
    "bins": [],
-   "files": 444,
-   "headers": 429,
+   "files": 698,
+   "headers": 684,
    "libs": [
     "usr/local/lib/libpinocchio_default.so",
-    "usr/local/lib/libpinocchio_default.so.3.9.0",
+    "usr/local/lib/libpinocchio_default.so.4.1.0",
     "usr/local/lib/libpinocchio_parsers.so",
-    "usr/local/lib/libpinocchio_parsers.so.3.9.0",
+    "usr/local/lib/libpinocchio_parsers.so.4.1.0",
     "usr/local/lib/libpinocchio_visualizers.so",
-    "usr/local/lib/libpinocchio_visualizers.so.3.9.0"
+    "usr/local/lib/libpinocchio_visualizers.so.4.1.0"
    ]
   },
   "linked_by_dev_name": [],
@@ -36081,7 +37695,7 @@
   "standalone_verified": {},
   "undeclared": [],
   "unresolved": [],
-  "version": "3.9.0"
+  "version": "4.1.0"
  },
  "piper": {
   "build_closure": [
@@ -36125,7 +37739,7 @@
   "standalone_verified": {},
   "undeclared": [],
   "unresolved": [],
-  "version": "1.9.0"
+  "version": "1.9.2"
  },
  "piper-voice-en-us-joe": {
   "build_closure": [],
@@ -36883,6 +38497,8 @@
    "libwebp",
    "ncurses",
    "nghttp2",
+   "nghttp3",
+   "ngtcp2",
    "openssl",
    "sqlite",
    "xz",
@@ -36917,7 +38533,7 @@
    "libs": [
     "usr/local/lib/libproj.so",
     "usr/local/lib/libproj.so.25",
-    "usr/local/lib/libproj.so.25.9.9.0"
+    "usr/local/lib/libproj.so.25.9.9.1"
    ]
   },
   "linked_by_dev_name": [],
@@ -36934,6 +38550,8 @@
    "libwebp",
    "ncurses",
    "nghttp2",
+   "nghttp3",
+   "ngtcp2",
    "openssl",
    "sqlite",
    "xz",
@@ -36948,7 +38566,7 @@
   "standalone_verified": {},
   "undeclared": [],
   "unresolved": [],
-  "version": "9.9.0"
+  "version": "9.9.1"
  },
  "protobuf": {
   "build_closure": [
@@ -36968,23 +38586,23 @@
   "installs": {
    "bins": [
     "usr/local/bin/protoc",
-    "usr/local/bin/protoc-29.3.0",
+    "usr/local/bin/protoc-29.6.0",
     "usr/local/bin/protoc-gen-upb",
-    "usr/local/bin/protoc-gen-upb-29.3.0",
+    "usr/local/bin/protoc-gen-upb-29.6.0",
     "usr/local/bin/protoc-gen-upb_minitable",
-    "usr/local/bin/protoc-gen-upb_minitable-29.3.0",
+    "usr/local/bin/protoc-gen-upb_minitable-29.6.0",
     "usr/local/bin/protoc-gen-upbdefs",
-    "usr/local/bin/protoc-gen-upbdefs-29.3.0"
+    "usr/local/bin/protoc-gen-upbdefs-29.6.0"
    ],
    "files": 410,
    "headers": 379,
    "libs": [
     "usr/local/lib/libprotobuf-lite.so",
-    "usr/local/lib/libprotobuf-lite.so.29.3.0",
+    "usr/local/lib/libprotobuf-lite.so.29.6.0",
     "usr/local/lib/libprotobuf.so",
-    "usr/local/lib/libprotobuf.so.29.3.0",
+    "usr/local/lib/libprotobuf.so.29.6.0",
     "usr/local/lib/libprotoc.so",
-    "usr/local/lib/libprotoc.so.29.3.0",
+    "usr/local/lib/libprotoc.so.29.6.0",
     "usr/local/lib/libutf8_range.so",
     "usr/local/lib/libutf8_validity.so"
    ]
@@ -37001,7 +38619,7 @@
   "standalone_verified": {},
   "undeclared": [],
   "unresolved": [],
-  "version": "29.3"
+  "version": "29.6"
  },
  "protobuf-c": {
   "build_closure": [],
@@ -37311,6 +38929,7 @@
    "sdl2-mixer",
    "sdl2-ttf",
    "sqlite",
+   "wavpack",
    "xz",
    "zlib",
    "zstd"
@@ -37368,6 +38987,7 @@
    "sdl2-image",
    "sdl2-mixer",
    "sdl2-ttf",
+   "wavpack",
    "xz",
    "zlib",
    "zstd"
@@ -37522,6 +39142,90 @@
   "unresolved": [],
   "version": "2.5.1"
  },
+ "python3-accelerate": {
+  "build_closure": [
+   "abseil",
+   "bzip2",
+   "expat",
+   "gdbm",
+   "gettext",
+   "libffi",
+   "libiconv",
+   "libunistring",
+   "ncurses",
+   "numpy",
+   "openblas",
+   "openssl",
+   "protobuf",
+   "psutil",
+   "python3",
+   "python3-anyio",
+   "python3-click",
+   "python3-filelock",
+   "python3-fsspec",
+   "python3-h11",
+   "python3-httpcore2",
+   "python3-httpx2",
+   "python3-huggingface-hub",
+   "python3-idna",
+   "python3-jinja2",
+   "python3-markupsafe",
+   "python3-maturin",
+   "python3-mpmath",
+   "python3-networkx",
+   "python3-packaging",
+   "python3-pyyaml",
+   "python3-safetensors",
+   "python3-setuptools",
+   "python3-sympy",
+   "python3-torch",
+   "python3-tqdm",
+   "python3-truststore",
+   "python3-typing-extensions",
+   "pytorch",
+   "readline",
+   "rust",
+   "sqlite",
+   "xz",
+   "zlib",
+   "zstd"
+  ],
+  "build_deps": [
+   "python3",
+   "numpy",
+   "python3-packaging",
+   "psutil",
+   "python3-pyyaml",
+   "python3-torch",
+   "python3-huggingface-hub",
+   "python3-safetensors"
+  ],
+  "buildsys": "custom",
+  "built": {
+   "aarch64le": true,
+   "x86_64": true
+  },
+  "class": "runtime-standalone",
+  "installs": {
+   "bins": [
+    "usr/local/bin/accelerate",
+    "usr/local/bin/accelerate-config",
+    "usr/local/bin/accelerate-estimate-memory",
+    "usr/local/bin/accelerate-launch",
+    "usr/local/bin/accelerate-merge-weights"
+   ],
+   "files": 93,
+   "headers": 0,
+   "libs": []
+  },
+  "linked_by_dev_name": [],
+  "runtime_closure": [],
+  "runtime_deps": [],
+  "standalone_verified": {},
+  "undeclared": [],
+  "unresolved": [],
+  "version": "1.16.0"
+ },
  "python3-aiofile": {
   "build_closure": [
    "bzip2",
@@ -37535,7 +39239,9 @@
    "openssl",
    "python3",
    "python3-caio",
+   "python3-maturin",
    "readline",
+   "rust",
    "sqlite",
    "xz",
    "zlib",
@@ -37563,7 +39269,7 @@
   "standalone_verified": {},
   "undeclared": [],
   "unresolved": [],
-  "version": "3.12.3"
+  "version": "3.14.0"
  },
  "python3-aiosqlite": {
   "build_closure": [
@@ -37742,7 +39448,7 @@
   "class": "runtime-standalone",
   "installs": {
    "bins": [],
-   "files": 3566,
+   "files": 3717,
    "headers": 0,
    "libs": []
   },
@@ -37752,7 +39458,7 @@
   "standalone_verified": {},
   "undeclared": [],
   "unresolved": [],
-  "version": "2.20.0"
+  "version": "2.23.0"
  },
  "python3-anyio": {
   "build_closure": [
@@ -37879,7 +39585,7 @@
   "standalone_verified": {},
   "undeclared": [],
   "unresolved": [],
-  "version": "3.8.0"
+  "version": "3.9.1"
  },
  "python3-argon2-cffi": {
   "build_closure": [
@@ -38024,7 +39730,6 @@
    "openssl",
    "python3",
    "python3-dateutil",
-   "python3-six",
    "python3-tzdata",
    "readline",
    "sqlite",
@@ -38532,7 +40237,7 @@
    "python3-dateutil",
    "python3-jmespath",
    "python3-s3transfer",
-   "python3-six",
+   "python3-tzdata",
    "python3-urllib3",
    "readline",
    "sqlite",
@@ -38564,7 +40269,7 @@
   "standalone_verified": {},
   "undeclared": [],
   "unresolved": [],
-  "version": "1.44.22"
+  "version": "1.45.5"
  },
  "python3-botocore": {
   "build_closure": [
@@ -38580,7 +40285,7 @@
    "python3",
    "python3-dateutil",
    "python3-jmespath",
-   "python3-six",
+   "python3-tzdata",
    "python3-urllib3",
    "readline",
    "sqlite",
@@ -38602,7 +40307,7 @@
   "class": "runtime-standalone",
   "installs": {
    "bins": [],
-   "files": 2104,
+   "files": 2113,
    "headers": 0,
    "libs": []
   },
@@ -38612,7 +40317,7 @@
   "standalone_verified": {},
   "undeclared": [],
   "unresolved": [],
-  "version": "1.44.22"
+  "version": "1.45.5"
  },
  "python3-bracex": {
   "build_closure": [
@@ -38653,7 +40358,7 @@
   "standalone_verified": {},
   "undeclared": [],
   "unresolved": [],
-  "version": "3.2.4"
+  "version": "3.3"
  },
  "python3-build": {
   "build_closure": [
@@ -38755,14 +40460,18 @@
    "ncurses",
    "openssl",
    "python3",
+   "python3-maturin",
    "readline",
+   "rust",
    "sqlite",
    "xz",
    "zlib",
    "zstd"
   ],
   "build_deps": [
-   "python3"
+   "python3",
+   "python3-maturin",
+   "rust"
   ],
   "buildsys": "custom",
   "built": {
@@ -38772,7 +40481,7 @@
   "class": "runtime-standalone",
   "installs": {
    "bins": [],
-   "files": 20,
+   "files": 24,
    "headers": 0,
    "libs": []
   },
@@ -38782,7 +40491,7 @@
   "standalone_verified": {},
   "undeclared": [],
   "unresolved": [],
-  "version": "0.12.10"
+  "version": "1.0.0"
  },
  "python3-cairo": {
   "build_closure": [
@@ -39176,7 +40885,7 @@
   "standalone_verified": {},
   "undeclared": [],
   "unresolved": [],
-  "version": "45.3.1"
+  "version": "46.0.0"
  },
  "python3-capstone": {
   "build_closure": [
@@ -39237,7 +40946,7 @@
    "python3-docutils",
    "python3-packaging",
    "python3-pyparsing",
-   "python3-six",
+   "python3-tzdata",
    "readline",
    "sqlite",
    "xz",
@@ -39810,7 +41519,7 @@
    "python3-pytest-rerunfailures",
    "python3-pyyaml",
    "python3-setuptools",
-   "python3-six",
+   "python3-tzdata",
    "readline",
    "sqlite",
    "xz",
@@ -40680,7 +42389,7 @@
    "python3-pytest-repeat",
    "python3-pytest-rerunfailures",
    "python3-setuptools",
-   "python3-six",
+   "python3-tzdata",
    "readline",
    "sqlite",
    "xz",
@@ -41282,7 +42991,7 @@
   "standalone_verified": {},
   "undeclared": [],
   "unresolved": [],
-  "version": "5.7.5"
+  "version": "5.8.1"
  },
  "python3-dateutil": {
   "build_closure": [
@@ -41296,7 +43005,7 @@
    "ncurses",
    "openssl",
    "python3",
-   "python3-six",
+   "python3-tzdata",
    "readline",
    "sqlite",
    "xz",
@@ -41305,7 +43014,7 @@
   ],
   "build_deps": [
    "python3",
-   "python3-six"
+   "python3-tzdata"
   ],
   "buildsys": "custom",
   "built": {
@@ -41315,7 +43024,7 @@
   "class": "runtime-standalone",
   "installs": {
    "bins": [],
-   "files": 25,
+   "files": 26,
    "headers": 0,
    "libs": []
   },
@@ -41325,7 +43034,7 @@
   "standalone_verified": {},
   "undeclared": [],
   "unresolved": [],
-  "version": "2.9.0.post0"
+  "version": "4.0.0"
  },
  "python3-dbus": {
   "build_closure": [
@@ -41482,6 +43191,101 @@
   "unresolved": [],
   "version": "5.3.2"
  },
+ "python3-deepagents": {
+  "build_closure": [
+   "bzip2",
+   "expat",
+   "gdbm",
+   "gettext",
+   "libffi",
+   "libiconv",
+   "libunistring",
+   "ncurses",
+   "openssl",
+   "python3",
+   "python3-annotated-types",
+   "python3-anthropic",
+   "python3-anyio",
+   "python3-bracex",
+   "python3-certifi",
+   "python3-distro",
+   "python3-docstring-parser",
+   "python3-h11",
+   "python3-httpcore",
+   "python3-httpcore2",
+   "python3-httpx",
+   "python3-httpx2",
+   "python3-idna",
+   "python3-jiter",
+   "python3-jsonpatch",
+   "python3-jsonpointer",
+   "python3-langchain",
+   "python3-langchain-anthropic",
+   "python3-langchain-core",
+   "python3-langchain-protocol",
+   "python3-langgraph",
+   "python3-langgraph-checkpoint",
+   "python3-langgraph-prebuilt",
+   "python3-langgraph-sdk",
+   "python3-langsmith",
+   "python3-maturin",
+   "python3-meteorjson",
+   "python3-opentelemetry-api",
+   "python3-ormsgpack",
+   "python3-packaging",
+   "python3-pydantic",
+   "python3-pydantic-core",
+   "python3-pyyaml",
+   "python3-requests",
+   "python3-requests-toolbelt",
+   "python3-sniffio",
+   "python3-tenacity",
+   "python3-truststore",
+   "python3-typing-extensions",
+   "python3-typing-inspection",
+   "python3-uuid-utils",
+   "python3-wcmatch",
+   "python3-websockets",
+   "python3-xxhash",
+   "python3-zstandard",
+   "readline",
+   "rust",
+   "sqlite",
+   "xxhash",
+   "xz",
+   "zlib",
+   "zstd"
+  ],
+  "build_deps": [
+   "python3",
+   "python3-langchain",
+   "python3-langchain-anthropic",
+   "python3-langchain-core",
+   "python3-langgraph",
+   "python3-langsmith",
+   "python3-packaging",
+   "python3-wcmatch"
+  ],
+  "buildsys": "custom",
+  "built": {
+   "aarch64le": true,
+   "x86_64": true
+  },
+  "class": "runtime-standalone",
+  "installs": {
+   "bins": [],
+   "files": 67,
+   "headers": 0,
+   "libs": []
+  },
+  "linked_by_dev_name": [],
+  "runtime_closure": [],
+  "runtime_deps": [],
+  "standalone_verified": {},
+  "undeclared": [],
+  "unresolved": [],
+  "version": "0.7.53"
+ },
  "python3-defusedxml": {
   "build_closure": [
    "bzip2",
@@ -41522,6 +43326,94 @@
   "undeclared": [],
   "unresolved": [],
   "version": "0.7.1"
+ },
+ "python3-diffusers": {
+  "build_closure": [
+   "brotli",
+   "bzip2",
+   "expat",
+   "freetype",
+   "fribidi",
+   "gdbm",
+   "gettext",
+   "giflib",
+   "glib",
+   "graphite2",
+   "harfbuzz",
+   "icu",
+   "lcms2",
+   "libffi",
+   "libiconv",
+   "libjpeg-turbo",
+   "libpng",
+   "libraqm",
+   "libtiff",
+   "libunistring",
+   "libwebp",
+   "ncurses",
+   "numpy",
+   "openblas",
+   "openjpeg",
+   "openssl",
+   "pcre2",
+   "python3",
+   "python3-anyio",
+   "python3-click",
+   "python3-filelock",
+   "python3-fsspec",
+   "python3-h11",
+   "python3-httpcore2",
+   "python3-httpx2",
+   "python3-huggingface-hub",
+   "python3-idna",
+   "python3-maturin",
+   "python3-packaging",
+   "python3-pillow",
+   "python3-pyyaml",
+   "python3-regex",
+   "python3-requests",
+   "python3-safetensors",
+   "python3-tqdm",
+   "python3-truststore",
+   "python3-typing-extensions",
+   "readline",
+   "rust",
+   "sqlite",
+   "xz",
+   "zlib",
+   "zstd"
+  ],
+  "build_deps": [
+   "python3",
+   "python3-filelock",
+   "python3-huggingface-hub",
+   "numpy",
+   "python3-regex",
+   "python3-requests",
+   "python3-safetensors",
+   "python3-pillow"
+  ],
+  "buildsys": "custom",
+  "built": {
+   "aarch64le": true,
+   "x86_64": true
+  },
+  "class": "runtime-standalone",
+  "installs": {
+   "bins": [
+    "usr/local/bin/diffusers-cli"
+   ],
+   "files": 1162,
+   "headers": 0,
+   "libs": []
+  },
+  "linked_by_dev_name": [],
+  "runtime_closure": [],
+  "runtime_deps": [],
+  "standalone_verified": {},
+  "undeclared": [],
+  "unresolved": [],
+  "version": "0.43.0"
  },
  "python3-distlib": {
   "build_closure": [
@@ -41728,7 +43620,7 @@
   "standalone_verified": {},
   "undeclared": [],
   "unresolved": [],
-  "version": "0.23.1"
+  "version": "0.23.2"
  },
  "python3-editables": {
   "build_closure": [
@@ -42220,7 +44112,7 @@
   "standalone_verified": {},
   "undeclared": [],
   "unresolved": [],
-  "version": "4.2.8"
+  "version": "4.2.10"
  },
  "python3-fastmcp-slim": {
   "build_closure": [
@@ -42282,7 +44174,7 @@
    "bins": [
     "usr/local/bin/fastmcp"
    ],
-   "files": 292,
+   "files": 295,
    "headers": 0,
    "libs": []
   },
@@ -42292,7 +44184,7 @@
   "standalone_verified": {},
   "undeclared": [],
   "unresolved": [],
-  "version": "4.2.8"
+  "version": "4.2.10"
  },
  "python3-filelock": {
   "build_closure": [
@@ -42333,7 +44225,7 @@
   "standalone_verified": {},
   "undeclared": [],
   "unresolved": [],
-  "version": "4.4.2"
+  "version": "4.7.0"
  },
  "python3-flake8": {
   "build_closure": [
@@ -43302,7 +45194,7 @@
   "standalone_verified": {},
   "undeclared": [],
   "unresolved": [],
-  "version": "3.58.1"
+  "version": "3.58.2"
  },
  "python3-gpep517": {
   "build_closure": [
@@ -43879,7 +45771,7 @@
    "bins": [
     "usr/local/bin/hf"
    ],
-   "files": 181,
+   "files": 182,
    "headers": 0,
    "libs": []
   },
@@ -43889,7 +45781,7 @@
   "standalone_verified": {},
   "undeclared": [],
   "unresolved": [],
-  "version": "2.7.0"
+  "version": "2.8.0"
  },
  "python3-hypothesis": {
   "build_closure": [
@@ -43975,7 +45867,7 @@
   "standalone_verified": {},
   "undeclared": [],
   "unresolved": [],
-  "version": "3.21"
+  "version": "3.22"
  },
  "python3-iniconfig": {
   "build_closure": [
@@ -44095,11 +45987,11 @@
    "python3-pure-eval",
    "python3-pygments",
    "python3-pyzmq",
-   "python3-six",
    "python3-stack-data",
    "python3-tornado",
    "python3-traitlets",
    "python3-typing-extensions",
+   "python3-tzdata",
    "python3-wcwidth",
    "readline",
    "sqlite",
@@ -44266,7 +46158,6 @@
    "python3",
    "python3-arrow",
    "python3-dateutil",
-   "python3-six",
    "python3-tzdata",
    "readline",
    "sqlite",
@@ -44559,7 +46450,7 @@
   "standalone_verified": {},
   "undeclared": [],
   "unresolved": [],
-  "version": "0.19.0"
+  "version": "0.21.0"
  },
  "python3-jmespath": {
   "build_closure": [
@@ -44734,6 +46625,52 @@
   "undeclared": [],
   "unresolved": [],
   "version": "0.17.3"
+ },
+ "python3-jsonpatch": {
+  "build_closure": [
+   "bzip2",
+   "expat",
+   "gdbm",
+   "gettext",
+   "libffi",
+   "libiconv",
+   "libunistring",
+   "ncurses",
+   "openssl",
+   "python3",
+   "python3-jsonpointer",
+   "readline",
+   "sqlite",
+   "xz",
+   "zlib",
+   "zstd"
+  ],
+  "build_deps": [
+   "python3",
+   "python3-jsonpointer"
+  ],
+  "buildsys": "custom",
+  "built": {
+   "aarch64le": true,
+   "x86_64": true
+  },
+  "class": "runtime-standalone",
+  "installs": {
+   "bins": [
+    "usr/local/bin/jsondiff",
+    "usr/local/bin/jsonpatch"
+   ],
+   "files": 11,
+   "headers": 0,
+   "libs": []
+  },
+  "linked_by_dev_name": [],
+  "runtime_closure": [],
+  "runtime_deps": [],
+  "standalone_verified": {},
+  "undeclared": [],
+  "unresolved": [],
+  "version": "1.49"
  },
  "python3-jsonpointer": {
   "build_closure": [
@@ -45008,7 +46945,7 @@
     "usr/local/bin/jlpm",
     "usr/local/bin/jupyter-builder"
    ],
-   "files": 29,
+   "files": 30,
    "headers": 0,
    "libs": []
   },
@@ -45018,7 +46955,7 @@
   "standalone_verified": {},
   "undeclared": [],
   "unresolved": [],
-  "version": "1.3.1"
+  "version": "1.4.0"
  },
  "python3-jupyter-client": {
   "build_closure": [
@@ -45038,10 +46975,10 @@
    "python3-jupyter-core",
    "python3-platformdirs",
    "python3-pyzmq",
-   "python3-six",
    "python3-tornado",
    "python3-traitlets",
    "python3-typing-extensions",
+   "python3-tzdata",
    "readline",
    "sqlite",
    "xz",
@@ -45447,7 +47384,7 @@
   "standalone_verified": {},
   "undeclared": [],
   "unresolved": [],
-  "version": "2.21.2"
+  "version": "2.21.3"
  },
  "python3-jupyter-server-terminals": {
   "build_closure": [
@@ -45842,6 +47779,938 @@
   "unresolved": [],
   "version": "1.5.1"
  },
+ "python3-langchain": {
+  "build_closure": [
+   "bzip2",
+   "expat",
+   "gdbm",
+   "gettext",
+   "libffi",
+   "libiconv",
+   "libunistring",
+   "ncurses",
+   "openssl",
+   "python3",
+   "python3-annotated-types",
+   "python3-anyio",
+   "python3-certifi",
+   "python3-distro",
+   "python3-h11",
+   "python3-httpcore",
+   "python3-httpcore2",
+   "python3-httpx",
+   "python3-httpx2",
+   "python3-idna",
+   "python3-jsonpatch",
+   "python3-jsonpointer",
+   "python3-langchain-core",
+   "python3-langchain-protocol",
+   "python3-langgraph",
+   "python3-langgraph-checkpoint",
+   "python3-langgraph-prebuilt",
+   "python3-langgraph-sdk",
+   "python3-langsmith",
+   "python3-maturin",
+   "python3-meteorjson",
+   "python3-ormsgpack",
+   "python3-packaging",
+   "python3-pydantic",
+   "python3-pydantic-core",
+   "python3-pyyaml",
+   "python3-requests",
+   "python3-requests-toolbelt",
+   "python3-sniffio",
+   "python3-tenacity",
+   "python3-truststore",
+   "python3-typing-extensions",
+   "python3-typing-inspection",
+   "python3-uuid-utils",
+   "python3-websockets",
+   "python3-xxhash",
+   "python3-zstandard",
+   "readline",
+   "rust",
+   "sqlite",
+   "xxhash",
+   "xz",
+   "zlib",
+   "zstd"
+  ],
+  "build_deps": [
+   "python3",
+   "python3-langchain-core",
+   "python3-langgraph",
+   "python3-pydantic"
+  ],
+  "buildsys": "custom",
+  "built": {
+   "aarch64le": true,
+   "x86_64": true
+  },
+  "class": "runtime-standalone",
+  "installs": {
+   "bins": [],
+   "files": 49,
+   "headers": 0,
+   "libs": []
+  },
+  "linked_by_dev_name": [],
+  "runtime_closure": [],
+  "runtime_deps": [],
+  "standalone_verified": {},
+  "undeclared": [],
+  "unresolved": [],
+  "version": "1.7.0"
+ },
+ "python3-langchain-anthropic": {
+  "build_closure": [
+   "bzip2",
+   "expat",
+   "gdbm",
+   "gettext",
+   "libffi",
+   "libiconv",
+   "libunistring",
+   "ncurses",
+   "openssl",
+   "python3",
+   "python3-annotated-types",
+   "python3-anthropic",
+   "python3-anyio",
+   "python3-certifi",
+   "python3-distro",
+   "python3-docstring-parser",
+   "python3-h11",
+   "python3-httpcore",
+   "python3-httpcore2",
+   "python3-httpx",
+   "python3-httpx2",
+   "python3-idna",
+   "python3-jiter",
+   "python3-jsonpatch",
+   "python3-jsonpointer",
+   "python3-langchain-core",
+   "python3-langchain-protocol",
+   "python3-langsmith",
+   "python3-maturin",
+   "python3-meteorjson",
+   "python3-opentelemetry-api",
+   "python3-packaging",
+   "python3-pydantic",
+   "python3-pydantic-core",
+   "python3-pyyaml",
+   "python3-requests",
+   "python3-requests-toolbelt",
+   "python3-sniffio",
+   "python3-tenacity",
+   "python3-truststore",
+   "python3-typing-extensions",
+   "python3-typing-inspection",
+   "python3-uuid-utils",
+   "python3-websockets",
+   "python3-xxhash",
+   "python3-zstandard",
+   "readline",
+   "rust",
+   "sqlite",
+   "xxhash",
+   "xz",
+   "zlib",
+   "zstd"
+  ],
+  "build_deps": [
+   "python3",
+   "python3-anthropic",
+   "python3-langchain-core",
+   "python3-pydantic"
+  ],
+  "buildsys": "custom",
+  "built": {
+   "aarch64le": true,
+   "x86_64": true
+  },
+  "class": "runtime-standalone",
+  "installs": {
+   "bins": [],
+   "files": 24,
+   "headers": 0,
+   "libs": []
+  },
+  "linked_by_dev_name": [],
+  "runtime_closure": [],
+  "runtime_deps": [],
+  "standalone_verified": {},
+  "undeclared": [],
+  "unresolved": [],
+  "version": "1.9.1"
+ },
+ "python3-langchain-core": {
+  "build_closure": [
+   "bzip2",
+   "expat",
+   "gdbm",
+   "gettext",
+   "libffi",
+   "libiconv",
+   "libunistring",
+   "ncurses",
+   "openssl",
+   "python3",
+   "python3-annotated-types",
+   "python3-anyio",
+   "python3-certifi",
+   "python3-distro",
+   "python3-h11",
+   "python3-httpcore",
+   "python3-httpcore2",
+   "python3-httpx",
+   "python3-httpx2",
+   "python3-idna",
+   "python3-jsonpatch",
+   "python3-jsonpointer",
+   "python3-langchain-protocol",
+   "python3-langsmith",
+   "python3-maturin",
+   "python3-meteorjson",
+   "python3-packaging",
+   "python3-pydantic",
+   "python3-pydantic-core",
+   "python3-pyyaml",
+   "python3-requests",
+   "python3-requests-toolbelt",
+   "python3-sniffio",
+   "python3-tenacity",
+   "python3-truststore",
+   "python3-typing-extensions",
+   "python3-typing-inspection",
+   "python3-uuid-utils",
+   "python3-websockets",
+   "python3-xxhash",
+   "python3-zstandard",
+   "readline",
+   "rust",
+   "sqlite",
+   "xxhash",
+   "xz",
+   "zlib",
+   "zstd"
+  ],
+  "build_deps": [
+   "python3",
+   "python3-certifi",
+   "python3-httpx",
+   "python3-jsonpatch",
+   "python3-jsonpointer",
+   "python3-langchain-protocol",
+   "python3-langsmith",
+   "python3-packaging",
+   "python3-pydantic",
+   "python3-pyyaml",
+   "python3-tenacity",
+   "python3-typing-extensions",
+   "python3-uuid-utils"
+  ],
+  "buildsys": "custom",
+  "built": {
+   "aarch64le": true,
+   "x86_64": true
+  },
+  "class": "runtime-standalone",
+  "installs": {
+   "bins": [],
+   "files": 193,
+   "headers": 0,
+   "libs": []
+  },
+  "linked_by_dev_name": [],
+  "runtime_closure": [],
+  "runtime_deps": [],
+  "standalone_verified": {},
+  "undeclared": [],
+  "unresolved": [],
+  "version": "1.9.5"
+ },
+ "python3-langchain-ollama": {
+  "build_closure": [
+   "bzip2",
+   "expat",
+   "gdbm",
+   "gettext",
+   "libffi",
+   "libiconv",
+   "libunistring",
+   "ncurses",
+   "openssl",
+   "python3",
+   "python3-annotated-types",
+   "python3-anyio",
+   "python3-certifi",
+   "python3-distro",
+   "python3-h11",
+   "python3-httpcore",
+   "python3-httpcore2",
+   "python3-httpx",
+   "python3-httpx2",
+   "python3-idna",
+   "python3-jsonpatch",
+   "python3-jsonpointer",
+   "python3-langchain-core",
+   "python3-langchain-protocol",
+   "python3-langsmith",
+   "python3-maturin",
+   "python3-meteorjson",
+   "python3-ollama",
+   "python3-packaging",
+   "python3-pydantic",
+   "python3-pydantic-core",
+   "python3-pyyaml",
+   "python3-requests",
+   "python3-requests-toolbelt",
+   "python3-sniffio",
+   "python3-tenacity",
+   "python3-truststore",
+   "python3-typing-extensions",
+   "python3-typing-inspection",
+   "python3-uuid-utils",
+   "python3-websockets",
+   "python3-xxhash",
+   "python3-zstandard",
+   "readline",
+   "rust",
+   "sqlite",
+   "xxhash",
+   "xz",
+   "zlib",
+   "zstd"
+  ],
+  "build_deps": [
+   "python3",
+   "python3-langchain-core",
+   "python3-ollama"
+  ],
+  "buildsys": "custom",
+  "built": {
+   "aarch64le": true,
+   "x86_64": true
+  },
+  "class": "runtime-standalone",
+  "installs": {
+   "bins": [],
+   "files": 12,
+   "headers": 0,
+   "libs": []
+  },
+  "linked_by_dev_name": [],
+  "runtime_closure": [],
+  "runtime_deps": [],
+  "standalone_verified": {},
+  "undeclared": [],
+  "unresolved": [],
+  "version": "1.2.0"
+ },
+ "python3-langchain-openai": {
+  "build_closure": [
+   "bzip2",
+   "expat",
+   "gdbm",
+   "gettext",
+   "libffi",
+   "libiconv",
+   "libunistring",
+   "ncurses",
+   "openssl",
+   "python3",
+   "python3-annotated-types",
+   "python3-anyio",
+   "python3-certifi",
+   "python3-distro",
+   "python3-h11",
+   "python3-httpcore",
+   "python3-httpcore2",
+   "python3-httpx",
+   "python3-httpx2",
+   "python3-idna",
+   "python3-jiter",
+   "python3-jsonpatch",
+   "python3-jsonpointer",
+   "python3-langchain-core",
+   "python3-langchain-protocol",
+   "python3-langsmith",
+   "python3-maturin",
+   "python3-meteorjson",
+   "python3-openai",
+   "python3-packaging",
+   "python3-pydantic",
+   "python3-pydantic-core",
+   "python3-pyyaml",
+   "python3-regex",
+   "python3-requests",
+   "python3-requests-toolbelt",
+   "python3-sniffio",
+   "python3-tenacity",
+   "python3-tiktoken",
+   "python3-truststore",
+   "python3-typing-extensions",
+   "python3-typing-inspection",
+   "python3-uuid-utils",
+   "python3-websockets",
+   "python3-xxhash",
+   "python3-zstandard",
+   "readline",
+   "rust",
+   "sqlite",
+   "xxhash",
+   "xz",
+   "zlib",
+   "zstd"
+  ],
+  "build_deps": [
+   "python3",
+   "python3-certifi",
+   "python3-langchain-core",
+   "python3-openai",
+   "python3-tiktoken"
+  ],
+  "buildsys": "custom",
+  "built": {
+   "aarch64le": true,
+   "x86_64": true
+  },
+  "class": "runtime-standalone",
+  "installs": {
+   "bins": [],
+   "files": 40,
+   "headers": 0,
+   "libs": []
+  },
+  "linked_by_dev_name": [],
+  "runtime_closure": [],
+  "runtime_deps": [],
+  "standalone_verified": {},
+  "undeclared": [],
+  "unresolved": [],
+  "version": "1.8.11"
+ },
+ "python3-langchain-protocol": {
+  "build_closure": [
+   "bzip2",
+   "expat",
+   "gdbm",
+   "gettext",
+   "libffi",
+   "libiconv",
+   "libunistring",
+   "ncurses",
+   "openssl",
+   "python3",
+   "python3-typing-extensions",
+   "readline",
+   "sqlite",
+   "xz",
+   "zlib",
+   "zstd"
+  ],
+  "build_deps": [
+   "python3",
+   "python3-typing-extensions"
+  ],
+  "buildsys": "custom",
+  "built": {
+   "aarch64le": true,
+   "x86_64": true
+  },
+  "class": "runtime-standalone",
+  "installs": {
+   "bins": [],
+   "files": 7,
+   "headers": 0,
+   "libs": []
+  },
+  "linked_by_dev_name": [],
+  "runtime_closure": [],
+  "runtime_deps": [],
+  "standalone_verified": {},
+  "undeclared": [],
+  "unresolved": [],
+  "version": "0.0.22"
+ },
+ "python3-langchain-text-splitters": {
+  "build_closure": [
+   "bzip2",
+   "expat",
+   "gdbm",
+   "gettext",
+   "libffi",
+   "libiconv",
+   "libunistring",
+   "ncurses",
+   "openssl",
+   "python3",
+   "python3-annotated-types",
+   "python3-anyio",
+   "python3-certifi",
+   "python3-distro",
+   "python3-h11",
+   "python3-httpcore",
+   "python3-httpcore2",
+   "python3-httpx",
+   "python3-httpx2",
+   "python3-idna",
+   "python3-jsonpatch",
+   "python3-jsonpointer",
+   "python3-langchain-core",
+   "python3-langchain-protocol",
+   "python3-langsmith",
+   "python3-maturin",
+   "python3-meteorjson",
+   "python3-packaging",
+   "python3-pydantic",
+   "python3-pydantic-core",
+   "python3-pyyaml",
+   "python3-requests",
+   "python3-requests-toolbelt",
+   "python3-sniffio",
+   "python3-tenacity",
+   "python3-truststore",
+   "python3-typing-extensions",
+   "python3-typing-inspection",
+   "python3-uuid-utils",
+   "python3-websockets",
+   "python3-xxhash",
+   "python3-zstandard",
+   "readline",
+   "rust",
+   "sqlite",
+   "xxhash",
+   "xz",
+   "zlib",
+   "zstd"
+  ],
+  "build_deps": [
+   "python3",
+   "python3-langchain-core"
+  ],
+  "buildsys": "custom",
+  "built": {
+   "aarch64le": true,
+   "x86_64": true
+  },
+  "class": "runtime-standalone",
+  "installs": {
+   "bins": [],
+   "files": 19,
+   "headers": 0,
+   "libs": []
+  },
+  "linked_by_dev_name": [],
+  "runtime_closure": [],
+  "runtime_deps": [],
+  "standalone_verified": {},
+  "undeclared": [],
+  "unresolved": [],
+  "version": "1.2.0"
+ },
+ "python3-langgraph": {
+  "build_closure": [
+   "bzip2",
+   "expat",
+   "gdbm",
+   "gettext",
+   "libffi",
+   "libiconv",
+   "libunistring",
+   "ncurses",
+   "openssl",
+   "python3",
+   "python3-annotated-types",
+   "python3-anyio",
+   "python3-certifi",
+   "python3-distro",
+   "python3-h11",
+   "python3-httpcore",
+   "python3-httpcore2",
+   "python3-httpx",
+   "python3-httpx2",
+   "python3-idna",
+   "python3-jsonpatch",
+   "python3-jsonpointer",
+   "python3-langchain-core",
+   "python3-langchain-protocol",
+   "python3-langgraph-checkpoint",
+   "python3-langgraph-prebuilt",
+   "python3-langgraph-sdk",
+   "python3-langsmith",
+   "python3-maturin",
+   "python3-meteorjson",
+   "python3-ormsgpack",
+   "python3-packaging",
+   "python3-pydantic",
+   "python3-pydantic-core",
+   "python3-pyyaml",
+   "python3-requests",
+   "python3-requests-toolbelt",
+   "python3-sniffio",
+   "python3-tenacity",
+   "python3-truststore",
+   "python3-typing-extensions",
+   "python3-typing-inspection",
+   "python3-uuid-utils",
+   "python3-websockets",
+   "python3-xxhash",
+   "python3-zstandard",
+   "readline",
+   "rust",
+   "sqlite",
+   "xxhash",
+   "xz",
+   "zlib",
+   "zstd"
+  ],
+  "build_deps": [
+   "python3",
+   "python3-langchain-core",
+   "python3-langgraph-checkpoint",
+   "python3-langgraph-prebuilt",
+   "python3-langgraph-sdk",
+   "python3-pydantic",
+   "python3-xxhash"
+  ],
+  "buildsys": "custom",
+  "built": {
+   "aarch64le": true,
+   "x86_64": true
+  },
+  "class": "runtime-standalone",
+  "installs": {
+   "bins": [],
+   "files": 85,
+   "headers": 0,
+   "libs": []
+  },
+  "linked_by_dev_name": [],
+  "runtime_closure": [],
+  "runtime_deps": [],
+  "standalone_verified": {},
+  "undeclared": [],
+  "unresolved": [],
+  "version": "1.3.5"
+ },
+ "python3-langgraph-checkpoint": {
+  "build_closure": [
+   "bzip2",
+   "expat",
+   "gdbm",
+   "gettext",
+   "libffi",
+   "libiconv",
+   "libunistring",
+   "ncurses",
+   "openssl",
+   "python3",
+   "python3-annotated-types",
+   "python3-anyio",
+   "python3-certifi",
+   "python3-distro",
+   "python3-h11",
+   "python3-httpcore",
+   "python3-httpcore2",
+   "python3-httpx",
+   "python3-httpx2",
+   "python3-idna",
+   "python3-jsonpatch",
+   "python3-jsonpointer",
+   "python3-langchain-core",
+   "python3-langchain-protocol",
+   "python3-langsmith",
+   "python3-maturin",
+   "python3-meteorjson",
+   "python3-ormsgpack",
+   "python3-packaging",
+   "python3-pydantic",
+   "python3-pydantic-core",
+   "python3-pyyaml",
+   "python3-requests",
+   "python3-requests-toolbelt",
+   "python3-sniffio",
+   "python3-tenacity",
+   "python3-truststore",
+   "python3-typing-extensions",
+   "python3-typing-inspection",
+   "python3-uuid-utils",
+   "python3-websockets",
+   "python3-xxhash",
+   "python3-zstandard",
+   "readline",
+   "rust",
+   "sqlite",
+   "xxhash",
+   "xz",
+   "zlib",
+   "zstd"
+  ],
+  "build_deps": [
+   "python3",
+   "python3-langchain-core",
+   "python3-ormsgpack"
+  ],
+  "buildsys": "custom",
+  "built": {
+   "aarch64le": true,
+   "x86_64": true
+  },
+  "class": "runtime-standalone",
+  "installs": {
+   "bins": [],
+   "files": 27,
+   "headers": 0,
+   "libs": []
+  },
+  "linked_by_dev_name": [],
+  "runtime_closure": [],
+  "runtime_deps": [],
+  "standalone_verified": {},
+  "undeclared": [],
+  "unresolved": [],
+  "version": "4.4.1"
+ },
+ "python3-langgraph-prebuilt": {
+  "build_closure": [
+   "bzip2",
+   "expat",
+   "gdbm",
+   "gettext",
+   "libffi",
+   "libiconv",
+   "libunistring",
+   "ncurses",
+   "openssl",
+   "python3",
+   "python3-annotated-types",
+   "python3-anyio",
+   "python3-certifi",
+   "python3-distro",
+   "python3-h11",
+   "python3-httpcore",
+   "python3-httpcore2",
+   "python3-httpx",
+   "python3-httpx2",
+   "python3-idna",
+   "python3-jsonpatch",
+   "python3-jsonpointer",
+   "python3-langchain-core",
+   "python3-langchain-protocol",
+   "python3-langgraph-checkpoint",
+   "python3-langsmith",
+   "python3-maturin",
+   "python3-meteorjson",
+   "python3-ormsgpack",
+   "python3-packaging",
+   "python3-pydantic",
+   "python3-pydantic-core",
+   "python3-pyyaml",
+   "python3-requests",
+   "python3-requests-toolbelt",
+   "python3-sniffio",
+   "python3-tenacity",
+   "python3-truststore",
+   "python3-typing-extensions",
+   "python3-typing-inspection",
+   "python3-uuid-utils",
+   "python3-websockets",
+   "python3-xxhash",
+   "python3-zstandard",
+   "readline",
+   "rust",
+   "sqlite",
+   "xxhash",
+   "xz",
+   "zlib",
+   "zstd"
+  ],
+  "build_deps": [
+   "python3",
+   "python3-langchain-core",
+   "python3-langgraph-checkpoint"
+  ],
+  "buildsys": "custom",
+  "built": {
+   "aarch64le": true,
+   "x86_64": true
+  },
+  "class": "runtime-standalone",
+  "installs": {
+   "bins": [],
+   "files": 12,
+   "headers": 0,
+   "libs": []
+  },
+  "linked_by_dev_name": [],
+  "runtime_closure": [],
+  "runtime_deps": [],
+  "standalone_verified": {},
+  "undeclared": [],
+  "unresolved": [],
+  "version": "1.2.0"
+ },
+ "python3-langgraph-sdk": {
+  "build_closure": [
+   "bzip2",
+   "expat",
+   "gdbm",
+   "gettext",
+   "libffi",
+   "libiconv",
+   "libunistring",
+   "ncurses",
+   "openssl",
+   "python3",
+   "python3-annotated-types",
+   "python3-anyio",
+   "python3-certifi",
+   "python3-distro",
+   "python3-h11",
+   "python3-httpcore",
+   "python3-httpcore2",
+   "python3-httpx",
+   "python3-httpx2",
+   "python3-idna",
+   "python3-jsonpatch",
+   "python3-jsonpointer",
+   "python3-langchain-core",
+   "python3-langchain-protocol",
+   "python3-langsmith",
+   "python3-maturin",
+   "python3-meteorjson",
+   "python3-packaging",
+   "python3-pydantic",
+   "python3-pydantic-core",
+   "python3-pyyaml",
+   "python3-requests",
+   "python3-requests-toolbelt",
+   "python3-sniffio",
+   "python3-tenacity",
+   "python3-truststore",
+   "python3-typing-extensions",
+   "python3-typing-inspection",
+   "python3-uuid-utils",
+   "python3-websockets",
+   "python3-xxhash",
+   "python3-zstandard",
+   "readline",
+   "rust",
+   "sqlite",
+   "xxhash",
+   "xz",
+   "zlib",
+   "zstd"
+  ],
+  "build_deps": [
+   "python3",
+   "python3-httpx",
+   "python3-langchain-core",
+   "python3-langchain-protocol",
+   "python3-meteorjson",
+   "python3-websockets"
+  ],
+  "buildsys": "custom",
+  "built": {
+   "aarch64le": true,
+   "x86_64": true
+  },
+  "class": "runtime-standalone",
+  "installs": {
+   "bins": [],
+   "files": 53,
+   "headers": 0,
+   "libs": []
+  },
+  "linked_by_dev_name": [],
+  "runtime_closure": [],
+  "runtime_deps": [],
+  "standalone_verified": {},
+  "undeclared": [],
+  "unresolved": [],
+  "version": "0.4.17"
+ },
+ "python3-langsmith": {
+  "build_closure": [
+   "bzip2",
+   "expat",
+   "gdbm",
+   "gettext",
+   "libffi",
+   "libiconv",
+   "libunistring",
+   "ncurses",
+   "openssl",
+   "python3",
+   "python3-annotated-types",
+   "python3-anyio",
+   "python3-distro",
+   "python3-h11",
+   "python3-httpcore2",
+   "python3-httpx2",
+   "python3-idna",
+   "python3-maturin",
+   "python3-meteorjson",
+   "python3-packaging",
+   "python3-pydantic",
+   "python3-pydantic-core",
+   "python3-requests",
+   "python3-requests-toolbelt",
+   "python3-sniffio",
+   "python3-truststore",
+   "python3-typing-extensions",
+   "python3-typing-inspection",
+   "python3-uuid-utils",
+   "python3-websockets",
+   "python3-xxhash",
+   "python3-zstandard",
+   "readline",
+   "rust",
+   "sqlite",
+   "xxhash",
+   "xz",
+   "zlib",
+   "zstd"
+  ],
+  "build_deps": [
+   "python3",
+   "python3-anyio",
+   "python3-distro",
+   "python3-httpx2",
+   "python3-meteorjson",
+   "python3-packaging",
+   "python3-pydantic",
+   "python3-requests",
+   "python3-requests-toolbelt",
+   "python3-sniffio",
+   "python3-typing-extensions",
+   "python3-uuid-utils",
+   "python3-websockets",
+   "python3-xxhash",
+   "python3-zstandard"
+  ],
+  "buildsys": "custom",
+  "built": {
+   "aarch64le": true,
+   "x86_64": true
+  },
+  "class": "runtime-standalone",
+  "installs": {
+   "bins": [],
+   "files": 563,
+   "headers": 0,
+   "libs": []
+  },
+  "linked_by_dev_name": [],
+  "runtime_closure": [],
+  "runtime_deps": [],
+  "standalone_verified": {},
+  "undeclared": [],
+  "unresolved": [],
+  "version": "0.18.0"
+ },
  "python3-lark": {
   "build_closure": [
    "bzip2",
@@ -46064,7 +48933,7 @@
   "standalone_verified": {},
   "undeclared": [],
   "unresolved": [],
-  "version": "4.3.0"
+  "version": "4.4.0"
  },
  "python3-markupsafe": {
   "build_closure": [
@@ -46145,7 +49014,7 @@
    "python3-packaging",
    "python3-pillow",
    "python3-pyparsing",
-   "python3-six",
+   "python3-tzdata",
    "qhull",
    "readline",
    "sqlite",
@@ -46403,7 +49272,7 @@
   "class": "runtime-standalone",
   "installs": {
    "bins": [],
-   "files": 130,
+   "files": 191,
    "headers": 0,
    "libs": []
   },
@@ -46413,7 +49282,7 @@
   "standalone_verified": {},
   "undeclared": [],
   "unresolved": [],
-  "version": "2.3.0"
+  "version": "2.4.0"
  },
  "python3-mcp-types": {
   "build_closure": [
@@ -46463,7 +49332,7 @@
   "standalone_verified": {},
   "undeclared": [],
   "unresolved": [],
-  "version": "2.3.0"
+  "version": "2.4.0"
  },
  "python3-mdurl": {
   "build_closure": [
@@ -46552,6 +49421,51 @@
   "undeclared": [],
   "unresolved": [],
   "version": "0.22.1"
+ },
+ "python3-meteorjson": {
+  "build_closure": [
+   "bzip2",
+   "expat",
+   "gdbm",
+   "gettext",
+   "libffi",
+   "libiconv",
+   "libunistring",
+   "ncurses",
+   "openssl",
+   "python3",
+   "python3-maturin",
+   "readline",
+   "rust",
+   "sqlite",
+   "xz",
+   "zlib",
+   "zstd"
+  ],
+  "build_deps": [
+   "python3",
+   "python3-maturin",
+   "rust"
+  ],
+  "buildsys": "custom",
+  "built": {
+   "aarch64le": true,
+   "x86_64": true
+  },
+  "class": "runtime-standalone",
+  "installs": {
+   "bins": [],
+   "files": 10,
+   "headers": 0,
+   "libs": []
+  },
+  "linked_by_dev_name": [],
+  "runtime_closure": [],
+  "runtime_deps": [],
+  "standalone_verified": {},
+  "undeclared": [],
+  "unresolved": [],
+  "version": "3.13.0"
  },
  "python3-mistune": {
   "build_closure": [
@@ -46830,10 +49744,10 @@
    "python3-pyzmq",
    "python3-referencing",
    "python3-rpds-py",
-   "python3-six",
    "python3-tornado",
    "python3-traitlets",
    "python3-typing-extensions",
+   "python3-tzdata",
    "readline",
    "rust",
    "sqlite",
@@ -46907,12 +49821,12 @@
    "python3-pyzmq",
    "python3-referencing",
    "python3-rpds-py",
-   "python3-six",
    "python3-soupsieve",
    "python3-tornado",
    "python3-traitlets",
    "python3-turbohtml",
    "python3-typing-extensions",
+   "python3-tzdata",
    "readline",
    "rust",
    "sqlite",
@@ -47545,7 +50459,7 @@
   "class": "runtime-standalone",
   "installs": {
    "bins": [],
-   "files": 2146,
+   "files": 2384,
    "headers": 0,
    "libs": []
   },
@@ -47555,7 +50469,7 @@
   "standalone_verified": {},
   "undeclared": [],
   "unresolved": [],
-  "version": "3.66.0"
+  "version": "3.74.1"
  },
  "python3-openapi-pydantic": {
   "build_closure": [
@@ -47641,7 +50555,7 @@
   "class": "dependent",
   "installs": {
    "bins": [],
-   "files": 58,
+   "files": 60,
    "headers": 0,
    "libs": []
   },
@@ -47675,7 +50589,7 @@
   "standalone_verified": {},
   "undeclared": [],
   "unresolved": [],
-  "version": "4.12.0"
+  "version": "4.14.0"
  },
  "python3-opentelemetry-api": {
   "build_closure": [
@@ -47718,7 +50632,7 @@
   "standalone_verified": {},
   "undeclared": [],
   "unresolved": [],
-  "version": "1.46.1"
+  "version": "1.46.2"
  },
  "python3-opentelemetry-sdk": {
   "build_closure": [
@@ -47765,7 +50679,7 @@
   "standalone_verified": {},
   "undeclared": [],
   "unresolved": [],
-  "version": "1.46.1"
+  "version": "1.46.2"
  },
  "python3-opentelemetry-semantic-conventions": {
   "build_closure": [
@@ -47810,7 +50724,7 @@
   "standalone_verified": {},
   "undeclared": [],
   "unresolved": [],
-  "version": "0.67b1"
+  "version": "0.67b2"
  },
  "python3-openvino": {
   "build_closure": [
@@ -47859,11 +50773,11 @@
   "class": "dependent",
   "installs": {
    "bins": [],
-   "files": 222,
+   "files": 230,
    "headers": 0,
    "libs": [
-    "usr/local/lib/libopenvino_jax_frontend.so.2026.1.2",
-    "usr/local/lib/libopenvino_jax_frontend.so.2612"
+    "usr/local/lib/libopenvino_jax_frontend.so.2026.5.1",
+    "usr/local/lib/libopenvino_jax_frontend.so.2651"
    ]
   },
   "linked_by_dev_name": [],
@@ -47887,7 +50801,7 @@
   "standalone_verified": {},
   "undeclared": [],
   "unresolved": [],
-  "version": "2026.1.2"
+  "version": "2026.5.1"
  },
  "python3-opt-einsum": {
   "build_closure": [
@@ -47930,6 +50844,51 @@
   "unresolved": [],
   "version": "3.4.0"
  },
+ "python3-ormsgpack": {
+  "build_closure": [
+   "bzip2",
+   "expat",
+   "gdbm",
+   "gettext",
+   "libffi",
+   "libiconv",
+   "libunistring",
+   "ncurses",
+   "openssl",
+   "python3",
+   "python3-maturin",
+   "readline",
+   "rust",
+   "sqlite",
+   "xz",
+   "zlib",
+   "zstd"
+  ],
+  "build_deps": [
+   "python3",
+   "python3-maturin",
+   "rust"
+  ],
+  "buildsys": "custom",
+  "built": {
+   "aarch64le": true,
+   "x86_64": true
+  },
+  "class": "runtime-standalone",
+  "installs": {
+   "bins": [],
+   "files": 12,
+   "headers": 0,
+   "libs": []
+  },
+  "linked_by_dev_name": [],
+  "runtime_closure": [],
+  "runtime_deps": [],
+  "standalone_verified": {},
+  "undeclared": [],
+  "unresolved": [],
+  "version": "1.13.1"
+ },
  "python3-packaging": {
   "build_closure": [
    "bzip2",
@@ -47970,6 +50929,47 @@
   "undeclared": [],
   "unresolved": [],
   "version": "26.4"
+ },
+ "python3-paho-mqtt": {
+  "build_closure": [
+   "bzip2",
+   "expat",
+   "gdbm",
+   "gettext",
+   "libffi",
+   "libiconv",
+   "libunistring",
+   "ncurses",
+   "openssl",
+   "python3",
+   "readline",
+   "sqlite",
+   "xz",
+   "zlib",
+   "zstd"
+  ],
+  "build_deps": [
+   "python3"
+  ],
+  "buildsys": "custom",
+  "built": {
+   "aarch64le": true,
+   "x86_64": true
+  },
+  "class": "runtime-standalone",
+  "installs": {
+   "bins": [],
+   "files": 20,
+   "headers": 0,
+   "libs": []
+  },
+  "linked_by_dev_name": [],
+  "runtime_closure": [],
+  "runtime_deps": [],
+  "standalone_verified": {},
+  "undeclared": [],
+  "unresolved": [],
+  "version": "2.2.0"
  },
  "python3-pandocfilters": {
   "build_closure": [
@@ -48490,7 +51490,7 @@
   "standalone_verified": {},
   "undeclared": [],
   "unresolved": [],
-  "version": "4.14.10"
+  "version": "4.16.0"
  },
  "python3-pluggy": {
   "build_closure": [
@@ -48654,7 +51654,7 @@
   "standalone_verified": {},
   "undeclared": [],
   "unresolved": [],
-  "version": "0.26.0"
+  "version": "0.27.0"
  },
  "python3-prompt-toolkit": {
   "build_closure": [
@@ -48738,7 +51738,7 @@
   "standalone_verified": {},
   "undeclared": [],
   "unresolved": [],
-  "version": "5.29.3"
+  "version": "5.29.6"
  },
  "python3-psycopg": {
   "build_closure": [
@@ -49522,7 +52522,7 @@
   "standalone_verified": {},
   "undeclared": [],
   "unresolved": [],
-  "version": "3.3.3"
+  "version": "3.3.4"
  },
  "python3-pyperclip": {
   "build_closure": [
@@ -49686,7 +52686,7 @@
     "usr/local/bin/pyqt-bundle",
     "usr/local/bin/pyqt-qt-wheel"
    ],
-   "files": 79,
+   "files": 78,
    "headers": 0,
    "libs": []
   },
@@ -49696,7 +52696,7 @@
   "standalone_verified": {},
   "undeclared": [],
   "unresolved": [],
-  "version": "1.21.0"
+  "version": "1.22.0"
  },
  "python3-pysdl2": {
   "build_closure": [
@@ -50122,7 +53122,7 @@
   "standalone_verified": {},
   "undeclared": [],
   "unresolved": [],
-  "version": "3.8.0"
+  "version": "3.9.0"
  },
  "python3-python-discovery": {
   "build_closure": [
@@ -50165,7 +53165,7 @@
   "standalone_verified": {},
   "undeclared": [],
   "unresolved": [],
-  "version": "1.9.11"
+  "version": "1.9.15"
  },
  "python3-python-dotenv": {
   "build_closure": [
@@ -50282,7 +53282,7 @@
   "class": "runtime-standalone",
   "installs": {
    "bins": [],
-   "files": 13,
+   "files": 14,
    "headers": 0,
    "libs": []
   },
@@ -50292,7 +53292,7 @@
   "standalone_verified": {},
   "undeclared": [],
   "unresolved": [],
-  "version": "0.0.34"
+  "version": "0.0.37"
  },
  "python3-pytokens": {
   "build_closure": [
@@ -50415,7 +53415,7 @@
   "standalone_verified": {},
   "undeclared": [],
   "unresolved": [],
-  "version": "6.0.4"
+  "version": "6.0.5"
  },
  "python3-pyzmq": {
   "build_closure": [
@@ -50501,7 +53501,7 @@
    "aarch64le": true,
    "x86_64": true
   },
-  "class": "dependent",
+  "class": "runtime-standalone",
   "installs": {
    "bins": [],
    "files": 9,
@@ -50509,19 +53509,14 @@
    "libs": []
   },
   "linked_by_dev_name": [],
-  "runtime_closure": [
-   "aom",
-   "dav1d",
-   "libavif",
-   "opencv",
-   "zlib"
-  ],
-  "runtime_deps": [
-   "opencv"
-  ],
+  "runtime_closure": [],
+  "runtime_deps": [],
   "standalone_verified": {},
   "undeclared": [],
-  "unresolved": [],
+  "unresolved": [
+   "libopencv_core.so.412",
+   "libopencv_imgproc.so.412"
+  ],
   "version": "0.0.1"
  },
  "python3-referencing": {
@@ -50610,7 +53605,7 @@
   "standalone_verified": {},
   "undeclared": [],
   "unresolved": [],
-  "version": "2026.12.8"
+  "version": "2026.12.10"
  },
  "python3-requests": {
   "build_closure": [
@@ -50652,6 +53647,49 @@
   "undeclared": [],
   "unresolved": [],
   "version": "2.34.2"
+ },
+ "python3-requests-toolbelt": {
+  "build_closure": [
+   "bzip2",
+   "expat",
+   "gdbm",
+   "gettext",
+   "libffi",
+   "libiconv",
+   "libunistring",
+   "ncurses",
+   "openssl",
+   "python3",
+   "python3-requests",
+   "readline",
+   "sqlite",
+   "xz",
+   "zlib",
+   "zstd"
+  ],
+  "build_deps": [
+   "python3",
+   "python3-requests"
+  ],
+  "buildsys": "custom",
+  "built": {
+   "aarch64le": true,
+   "x86_64": true
+  },
+  "class": "runtime-standalone",
+  "installs": {
+   "bins": [],
+   "files": 40,
+   "headers": 0,
+   "libs": []
+  },
+  "linked_by_dev_name": [],
+  "runtime_closure": [],
+  "runtime_deps": [],
+  "standalone_verified": {},
+  "undeclared": [],
+  "unresolved": [],
+  "version": "1.0.0"
  },
  "python3-rfc3339-validator": {
   "build_closure": [
@@ -50894,7 +53932,7 @@
    "python3-pyyaml",
    "python3-rospkg",
    "python3-setuptools",
-   "python3-six",
+   "python3-tzdata",
    "readline",
    "sqlite",
    "xz",
@@ -50954,7 +53992,7 @@
    "python3-packaging",
    "python3-pyparsing",
    "python3-pyyaml",
-   "python3-six",
+   "python3-tzdata",
    "readline",
    "sqlite",
    "xz",
@@ -51049,7 +54087,7 @@
    "python3-botocore",
    "python3-dateutil",
    "python3-jmespath",
-   "python3-six",
+   "python3-tzdata",
    "python3-urllib3",
    "readline",
    "sqlite",
@@ -51079,7 +54117,7 @@
   "standalone_verified": {},
   "undeclared": [],
   "unresolved": [],
-  "version": "0.19.3"
+  "version": "0.19.4"
  },
  "python3-safetensors": {
   "build_closure": [
@@ -51264,7 +54302,7 @@
   "standalone_verified": {},
   "undeclared": [],
   "unresolved": [],
-  "version": "1.1.2"
+  "version": "1.2.1"
  },
  "python3-scikit-learn": {
   "build_closure": [
@@ -51489,6 +54527,107 @@
   "unresolved": [],
   "version": "2.2.0"
  },
+ "python3-sentence-transformers": {
+  "build_closure": [
+   "abseil",
+   "bzip2",
+   "expat",
+   "gdbm",
+   "gettext",
+   "libffi",
+   "libiconv",
+   "libunistring",
+   "ncurses",
+   "numpy",
+   "openblas",
+   "openmp",
+   "openssl",
+   "protobuf",
+   "pybind11",
+   "python3",
+   "python3-annotated-doc",
+   "python3-annotated-types",
+   "python3-anyio",
+   "python3-beniget",
+   "python3-click",
+   "python3-filelock",
+   "python3-fsspec",
+   "python3-gast",
+   "python3-h11",
+   "python3-httpcore2",
+   "python3-httpx2",
+   "python3-huggingface-hub",
+   "python3-idna",
+   "python3-jinja2",
+   "python3-markdown-it-py",
+   "python3-markupsafe",
+   "python3-maturin",
+   "python3-mdurl",
+   "python3-mpmath",
+   "python3-networkx",
+   "python3-packaging",
+   "python3-ply",
+   "python3-pydantic",
+   "python3-pydantic-core",
+   "python3-pygments",
+   "python3-pyyaml",
+   "python3-regex",
+   "python3-rich",
+   "python3-safetensors",
+   "python3-scikit-learn",
+   "python3-scipy",
+   "python3-setuptools",
+   "python3-shellingham",
+   "python3-sympy",
+   "python3-tokenizers",
+   "python3-torch",
+   "python3-tqdm",
+   "python3-transformers",
+   "python3-truststore",
+   "python3-typer",
+   "python3-typing-extensions",
+   "python3-typing-inspection",
+   "pythran",
+   "pytorch",
+   "readline",
+   "rust",
+   "sqlite",
+   "xz",
+   "zlib",
+   "zstd"
+  ],
+  "build_deps": [
+   "python3",
+   "python3-transformers",
+   "python3-tokenizers",
+   "python3-huggingface-hub",
+   "python3-torch",
+   "numpy",
+   "python3-scikit-learn",
+   "python3-scipy",
+   "python3-typing-extensions",
+   "python3-tqdm"
+  ],
+  "buildsys": "custom",
+  "built": {
+   "aarch64le": true,
+   "x86_64": true
+  },
+  "class": "runtime-standalone",
+  "installs": {
+   "bins": [],
+   "files": 228,
+   "headers": 0,
+   "libs": []
+  },
+  "linked_by_dev_name": [],
+  "runtime_closure": [],
+  "runtime_deps": [],
+  "standalone_verified": {},
+  "undeclared": [],
+  "unresolved": [],
+  "version": "6.3.0"
+ },
  "python3-sentencepiece": {
   "build_closure": [
    "abseil",
@@ -51570,7 +54709,7 @@
   "class": "runtime-standalone",
   "installs": {
    "bins": [],
-   "files": 512,
+   "files": 348,
    "headers": 0,
    "libs": []
   },
@@ -51580,7 +54719,7 @@
   "standalone_verified": {},
   "undeclared": [],
   "unresolved": [],
-  "version": "80.8.0"
+  "version": "84.2.1"
  },
  "python3-setuptools-rust": {
   "build_closure": [
@@ -51625,7 +54764,7 @@
   "standalone_verified": {},
   "undeclared": [],
   "unresolved": [],
-  "version": "1.13.0"
+  "version": "1.14.0"
  },
  "python3-setuptools_scm": {
   "build_closure": [
@@ -51676,6 +54815,47 @@
   "unresolved": [],
   "version": "10.3.4"
  },
+ "python3-shellingham": {
+  "build_closure": [
+   "bzip2",
+   "expat",
+   "gdbm",
+   "gettext",
+   "libffi",
+   "libiconv",
+   "libunistring",
+   "ncurses",
+   "openssl",
+   "python3",
+   "readline",
+   "sqlite",
+   "xz",
+   "zlib",
+   "zstd"
+  ],
+  "build_deps": [
+   "python3"
+  ],
+  "buildsys": "custom",
+  "built": {
+   "aarch64le": true,
+   "x86_64": true
+  },
+  "class": "runtime-standalone",
+  "installs": {
+   "bins": [],
+   "files": 13,
+   "headers": 0,
+   "libs": []
+  },
+  "linked_by_dev_name": [],
+  "runtime_closure": [],
+  "runtime_deps": [],
+  "standalone_verified": {},
+  "undeclared": [],
+  "unresolved": [],
+  "version": "1.5.4"
+ },
  "python3-sip": {
   "build_closure": [
    "bzip2",
@@ -51716,7 +54896,7 @@
     "usr/local/bin/sip-sdist",
     "usr/local/bin/sip-wheel"
    ],
-   "files": 679,
+   "files": 678,
    "headers": 0,
    "libs": []
   },
@@ -51726,7 +54906,7 @@
   "standalone_verified": {},
   "undeclared": [],
   "unresolved": [],
-  "version": "6.17.3"
+  "version": "6.17.4"
  },
  "python3-six": {
   "build_closure": [
@@ -52032,7 +55212,7 @@
   "standalone_verified": {},
   "undeclared": [],
   "unresolved": [],
-  "version": "4.1.4"
+  "version": "4.1.5"
  },
  "python3-sse-starlette": {
   "build_closure": [
@@ -52079,7 +55259,7 @@
   "standalone_verified": {},
   "undeclared": [],
   "unresolved": [],
-  "version": "3.7.1"
+  "version": "4.0.1"
  },
  "python3-stack-data": {
   "build_closure": [
@@ -52161,7 +55341,7 @@
   "class": "runtime-standalone",
   "installs": {
    "bins": [],
-   "files": 41,
+   "files": 42,
    "headers": 0,
    "libs": []
   },
@@ -52171,7 +55351,7 @@
   "standalone_verified": {},
   "undeclared": [],
   "unresolved": [],
-  "version": "1.10.0"
+  "version": "1.11.1"
  },
  "python3-sympy": {
   "build_closure": [
@@ -52217,6 +55397,47 @@
   "undeclared": [],
   "unresolved": [],
   "version": "1.14.0"
+ },
+ "python3-tenacity": {
+  "build_closure": [
+   "bzip2",
+   "expat",
+   "gdbm",
+   "gettext",
+   "libffi",
+   "libiconv",
+   "libunistring",
+   "ncurses",
+   "openssl",
+   "python3",
+   "readline",
+   "sqlite",
+   "xz",
+   "zlib",
+   "zstd"
+  ],
+  "build_deps": [
+   "python3"
+  ],
+  "buildsys": "custom",
+  "built": {
+   "aarch64le": true,
+   "x86_64": true
+  },
+  "class": "runtime-standalone",
+  "installs": {
+   "bins": [],
+   "files": 18,
+   "headers": 0,
+   "libs": []
+  },
+  "linked_by_dev_name": [],
+  "runtime_closure": [],
+  "runtime_deps": [],
+  "standalone_verified": {},
+  "undeclared": [],
+  "unresolved": [],
+  "version": "9.2.1"
  },
  "python3-terminado": {
   "build_closure": [
@@ -52655,6 +55876,161 @@
   ],
   "version": "2.15.0"
  },
+ "python3-torchaudio": {
+  "build_closure": [
+   "abseil",
+   "bzip2",
+   "expat",
+   "gdbm",
+   "gettext",
+   "libffi",
+   "libiconv",
+   "libunistring",
+   "ncurses",
+   "numpy",
+   "openblas",
+   "openssl",
+   "protobuf",
+   "python3",
+   "python3-filelock",
+   "python3-fsspec",
+   "python3-jinja2",
+   "python3-markupsafe",
+   "python3-mpmath",
+   "python3-networkx",
+   "python3-setuptools",
+   "python3-sympy",
+   "python3-torch",
+   "python3-typing-extensions",
+   "pytorch",
+   "readline",
+   "sqlite",
+   "xz",
+   "zlib",
+   "zstd"
+  ],
+  "build_deps": [
+   "python3-torch",
+   "pytorch",
+   "python3"
+  ],
+  "buildsys": "custom",
+  "built": {
+   "aarch64le": true,
+   "x86_64": true
+  },
+  "class": "runtime-standalone",
+  "installs": {
+   "bins": [],
+   "files": 85,
+   "headers": 0,
+   "libs": []
+  },
+  "linked_by_dev_name": [],
+  "runtime_closure": [],
+  "runtime_deps": [],
+  "standalone_verified": {},
+  "undeclared": [],
+  "unresolved": [
+   "libc10.so",
+   "libtorch.so",
+   "libtorch_cpu.so"
+  ],
+  "version": "2.11.1"
+ },
+ "python3-torchvision": {
+  "build_closure": [
+   "abseil",
+   "brotli",
+   "bzip2",
+   "expat",
+   "freetype",
+   "fribidi",
+   "gdbm",
+   "gettext",
+   "giflib",
+   "glib",
+   "graphite2",
+   "harfbuzz",
+   "icu",
+   "lcms2",
+   "libffi",
+   "libiconv",
+   "libjpeg-turbo",
+   "libpng",
+   "libraqm",
+   "libtiff",
+   "libunistring",
+   "libwebp",
+   "ncurses",
+   "numpy",
+   "openblas",
+   "openjpeg",
+   "openssl",
+   "pcre2",
+   "protobuf",
+   "python3",
+   "python3-filelock",
+   "python3-fsspec",
+   "python3-jinja2",
+   "python3-markupsafe",
+   "python3-mpmath",
+   "python3-networkx",
+   "python3-pillow",
+   "python3-setuptools",
+   "python3-sympy",
+   "python3-torch",
+   "python3-typing-extensions",
+   "pytorch",
+   "readline",
+   "sqlite",
+   "xz",
+   "zlib",
+   "zstd"
+  ],
+  "build_deps": [
+   "python3-torch",
+   "pytorch",
+   "python3",
+   "numpy",
+   "python3-pillow",
+   "libpng",
+   "libjpeg-turbo",
+   "libwebp"
+  ],
+  "buildsys": "custom",
+  "built": {
+   "aarch64le": true,
+   "x86_64": true
+  },
+  "class": "dependent",
+  "installs": {
+   "bins": [],
+   "files": 192,
+   "headers": 0,
+   "libs": []
+  },
+  "linked_by_dev_name": [],
+  "runtime_closure": [
+   "libjpeg-turbo",
+   "libpng",
+   "libwebp",
+   "zlib"
+  ],
+  "runtime_deps": [
+   "libjpeg-turbo",
+   "libpng",
+   "libwebp"
+  ],
+  "standalone_verified": {},
+  "undeclared": [],
+  "unresolved": [
+   "libc10.so",
+   "libtorch.so",
+   "libtorch_cpu.so"
+  ],
+  "version": "0.29.2"
+ },
  "python3-tornado": {
   "build_closure": [
    "bzip2",
@@ -52737,7 +56113,7 @@
   "standalone_verified": {},
   "undeclared": [],
   "unresolved": [],
-  "version": "4.70.1"
+  "version": "4.70.2"
  },
  "python3-traitlets": {
   "build_closure": [
@@ -52779,6 +56155,90 @@
   "undeclared": [],
   "unresolved": [],
   "version": "5.16.1"
+ },
+ "python3-transformers": {
+  "build_closure": [
+   "bzip2",
+   "expat",
+   "gdbm",
+   "gettext",
+   "libffi",
+   "libiconv",
+   "libunistring",
+   "ncurses",
+   "numpy",
+   "openblas",
+   "openssl",
+   "python3",
+   "python3-annotated-doc",
+   "python3-annotated-types",
+   "python3-anyio",
+   "python3-click",
+   "python3-filelock",
+   "python3-fsspec",
+   "python3-h11",
+   "python3-httpcore2",
+   "python3-httpx2",
+   "python3-huggingface-hub",
+   "python3-idna",
+   "python3-markdown-it-py",
+   "python3-maturin",
+   "python3-mdurl",
+   "python3-packaging",
+   "python3-pydantic",
+   "python3-pydantic-core",
+   "python3-pygments",
+   "python3-pyyaml",
+   "python3-regex",
+   "python3-rich",
+   "python3-safetensors",
+   "python3-shellingham",
+   "python3-tokenizers",
+   "python3-tqdm",
+   "python3-truststore",
+   "python3-typer",
+   "python3-typing-extensions",
+   "python3-typing-inspection",
+   "readline",
+   "rust",
+   "sqlite",
+   "xz",
+   "zlib",
+   "zstd"
+  ],
+  "build_deps": [
+   "python3",
+   "python3-huggingface-hub",
+   "numpy",
+   "python3-packaging",
+   "python3-pyyaml",
+   "python3-regex",
+   "python3-tokenizers",
+   "python3-typer",
+   "python3-safetensors",
+   "python3-tqdm"
+  ],
+  "buildsys": "custom",
+  "built": {
+   "aarch64le": true,
+   "x86_64": true
+  },
+  "class": "runtime-standalone",
+  "installs": {
+   "bins": [
+    "usr/local/bin/transformers"
+   ],
+   "files": 2991,
+   "headers": 0,
+   "libs": []
+  },
+  "linked_by_dev_name": [],
+  "runtime_closure": [],
+  "runtime_deps": [],
+  "standalone_verified": {},
+  "undeclared": [],
+  "unresolved": [],
+  "version": "5.27.1"
  },
  "python3-trove-classifiers": {
   "build_closure": [
@@ -52922,7 +56382,7 @@
   "standalone_verified": {},
   "undeclared": [],
   "unresolved": [],
-  "version": "1.16.5"
+  "version": "1.17.4"
  },
  "python3-typeguard": {
   "build_closure": [
@@ -52966,6 +56426,66 @@
   "undeclared": [],
   "unresolved": [],
   "version": "4.7.0"
+ },
+ "python3-typer": {
+  "build_closure": [
+   "bzip2",
+   "expat",
+   "gdbm",
+   "gettext",
+   "libffi",
+   "libiconv",
+   "libunistring",
+   "ncurses",
+   "openssl",
+   "python3",
+   "python3-annotated-doc",
+   "python3-annotated-types",
+   "python3-markdown-it-py",
+   "python3-maturin",
+   "python3-mdurl",
+   "python3-pydantic",
+   "python3-pydantic-core",
+   "python3-pygments",
+   "python3-rich",
+   "python3-shellingham",
+   "python3-typing-extensions",
+   "python3-typing-inspection",
+   "readline",
+   "rust",
+   "sqlite",
+   "xz",
+   "zlib",
+   "zstd"
+  ],
+  "build_deps": [
+   "python3",
+   "python3-pydantic",
+   "python3-shellingham",
+   "python3-rich",
+   "python3-annotated-doc"
+  ],
+  "buildsys": "custom",
+  "built": {
+   "aarch64le": true,
+   "x86_64": true
+  },
+  "class": "runtime-standalone",
+  "installs": {
+   "bins": [
+    "usr/local/bin/typer"
+   ],
+   "files": 45,
+   "headers": 0,
+   "libs": []
+  },
+  "linked_by_dev_name": [],
+  "runtime_closure": [],
+  "runtime_deps": [],
+  "standalone_verified": {},
+  "undeclared": [],
+  "unresolved": [],
+  "version": "0.29.5"
  },
  "python3-typing-extensions": {
   "build_closure": [
@@ -53179,7 +56699,7 @@
   "standalone_verified": {},
   "undeclared": [],
   "unresolved": [],
-  "version": "0.6.4"
+  "version": "0.7.0"
  },
  "python3-uri-template": {
   "build_closure": [
@@ -53261,7 +56781,52 @@
   "standalone_verified": {},
   "undeclared": [],
   "unresolved": [],
-  "version": "2.8.0"
+  "version": "2.8.1"
+ },
+ "python3-uuid-utils": {
+  "build_closure": [
+   "bzip2",
+   "expat",
+   "gdbm",
+   "gettext",
+   "libffi",
+   "libiconv",
+   "libunistring",
+   "ncurses",
+   "openssl",
+   "python3",
+   "python3-maturin",
+   "readline",
+   "rust",
+   "sqlite",
+   "xz",
+   "zlib",
+   "zstd"
+  ],
+  "build_deps": [
+   "python3",
+   "python3-maturin",
+   "rust"
+  ],
+  "buildsys": "custom",
+  "built": {
+   "aarch64le": true,
+   "x86_64": true
+  },
+  "class": "runtime-standalone",
+  "installs": {
+   "bins": [],
+   "files": 10,
+   "headers": 0,
+   "libs": []
+  },
+  "linked_by_dev_name": [],
+  "runtime_closure": [],
+  "runtime_deps": [],
+  "standalone_verified": {},
+  "undeclared": [],
+  "unresolved": [],
+  "version": "1.3.0"
  },
  "python3-uvicorn": {
   "build_closure": [
@@ -53308,7 +56873,7 @@
   "standalone_verified": {},
   "undeclared": [],
   "unresolved": [],
-  "version": "0.56.0"
+  "version": "0.58.0"
  },
  "python3-vcs-versioning": {
   "build_closure": [
@@ -53447,7 +57012,7 @@
   "standalone_verified": {},
   "undeclared": [],
   "unresolved": [],
-  "version": "21.17.3"
+  "version": "21.19.0"
  },
  "python3-watchfiles": {
   "build_closure": [
@@ -53495,6 +57060,49 @@
   "undeclared": [],
   "unresolved": [],
   "version": "1.3.0"
+ },
+ "python3-wcmatch": {
+  "build_closure": [
+   "bzip2",
+   "expat",
+   "gdbm",
+   "gettext",
+   "libffi",
+   "libiconv",
+   "libunistring",
+   "ncurses",
+   "openssl",
+   "python3",
+   "python3-bracex",
+   "readline",
+   "sqlite",
+   "xz",
+   "zlib",
+   "zstd"
+  ],
+  "build_deps": [
+   "python3",
+   "python3-bracex"
+  ],
+  "buildsys": "custom",
+  "built": {
+   "aarch64le": true,
+   "x86_64": true
+  },
+  "class": "runtime-standalone",
+  "installs": {
+   "bins": [],
+   "files": 15,
+   "headers": 0,
+   "libs": []
+  },
+  "linked_by_dev_name": [],
+  "runtime_closure": [],
+  "runtime_deps": [],
+  "standalone_verified": {},
+  "undeclared": [],
+  "unresolved": [],
+  "version": "13.0.2"
  },
  "python3-wcwidth": {
   "build_closure": [
@@ -54068,6 +57676,7 @@
    "libjpeg-turbo",
    "libogg",
    "libpng",
+   "libsrtp",
    "libtheora",
    "libtiff",
    "libunistring",
@@ -54156,6 +57765,7 @@
    "libjpeg-turbo",
    "libogg",
    "libpng",
+   "libsrtp",
    "libtheora",
    "libtiff",
    "libunistring",
@@ -54470,6 +58080,8 @@
    "libuv",
    "ncurses",
    "nghttp2",
+   "nghttp3",
+   "ngtcp2",
    "openssl",
    "opentelemetry-cpp",
    "protobuf",
@@ -54522,6 +58134,7 @@
    "libjpeg-turbo",
    "libogg",
    "libpng",
+   "libsrtp",
    "libtheora",
    "libtiff",
    "libunistring",
@@ -54904,6 +58517,7 @@
    "libjpeg-turbo",
    "libogg",
    "libpng",
+   "libsrtp",
    "libtheora",
    "libtiff",
    "libunistring",
@@ -54985,6 +58599,7 @@
    "libjpeg-turbo",
    "libogg",
    "libpng",
+   "libsrtp",
    "libtheora",
    "libtiff",
    "libunistring",
@@ -55108,6 +58723,7 @@
    "libjpeg-turbo",
    "libogg",
    "libpng",
+   "libsrtp",
    "libtheora",
    "libtiff",
    "libunistring",
@@ -55172,6 +58788,7 @@
    "libjpeg-turbo",
    "libogg",
    "libpng",
+   "libsrtp",
    "libtheora",
    "libtiff",
    "libunistring",
@@ -55262,6 +58879,7 @@
    "libjpeg-turbo",
    "libogg",
    "libpng",
+   "libsrtp",
    "libtheora",
    "libtiff",
    "libunistring",
@@ -55325,6 +58943,7 @@
    "libjpeg-turbo",
    "libogg",
    "libpng",
+   "libsrtp",
    "libtheora",
    "libtiff",
    "libunistring",
@@ -55415,6 +59034,7 @@
    "libjpeg-turbo",
    "libogg",
    "libpng",
+   "libsrtp",
    "libtheora",
    "libtiff",
    "libunistring",
@@ -55479,6 +59099,7 @@
    "libjpeg-turbo",
    "libogg",
    "libpng",
+   "libsrtp",
    "libtheora",
    "libtiff",
    "libunistring",
@@ -55566,6 +59187,7 @@
    "libjpeg-turbo",
    "libogg",
    "libpng",
+   "libsrtp",
    "libtheora",
    "libtiff",
    "libunistring",
@@ -55629,6 +59251,7 @@
    "libjpeg-turbo",
    "libogg",
    "libpng",
+   "libsrtp",
    "libtheora",
    "libtiff",
    "libunistring",
@@ -55718,6 +59341,7 @@
    "libjpeg-turbo",
    "libogg",
    "libpng",
+   "libsrtp",
    "libtheora",
    "libtiff",
    "libunistring",
@@ -55784,6 +59408,7 @@
    "libjpeg-turbo",
    "libogg",
    "libpng",
+   "libsrtp",
    "libtheora",
    "libtiff",
    "libunistring",
@@ -55871,6 +59496,7 @@
    "libjpeg-turbo",
    "libogg",
    "libpng",
+   "libsrtp",
    "libtheora",
    "libtiff",
    "libunistring",
@@ -55935,6 +59561,7 @@
    "libjpeg-turbo",
    "libogg",
    "libpng",
+   "libsrtp",
    "libtheora",
    "libtiff",
    "libunistring",
@@ -56022,6 +59649,7 @@
    "libjpeg-turbo",
    "libogg",
    "libpng",
+   "libsrtp",
    "libtheora",
    "libtiff",
    "libunistring",
@@ -56085,6 +59713,7 @@
    "libjpeg-turbo",
    "libogg",
    "libpng",
+   "libsrtp",
    "libtheora",
    "libtiff",
    "libunistring",
@@ -56172,6 +59801,7 @@
    "libjpeg-turbo",
    "libogg",
    "libpng",
+   "libsrtp",
    "libtheora",
    "libtiff",
    "libunistring",
@@ -56235,6 +59865,7 @@
    "libjpeg-turbo",
    "libogg",
    "libpng",
+   "libsrtp",
    "libtheora",
    "libtiff",
    "libunistring",
@@ -56325,6 +59956,7 @@
    "libjpeg-turbo",
    "libogg",
    "libpng",
+   "libsrtp",
    "libtheora",
    "libtiff",
    "libunistring",
@@ -56389,6 +60021,7 @@
    "libjpeg-turbo",
    "libogg",
    "libpng",
+   "libsrtp",
    "libtheora",
    "libtiff",
    "libunistring",
@@ -56474,6 +60107,7 @@
    "libjpeg-turbo",
    "libogg",
    "libpng",
+   "libsrtp",
    "libtheora",
    "libtiff",
    "libunistring",
@@ -56538,6 +60172,7 @@
    "libjpeg-turbo",
    "libogg",
    "libpng",
+   "libsrtp",
    "libtheora",
    "libtiff",
    "libunistring",
@@ -56628,6 +60263,7 @@
    "libjpeg-turbo",
    "libogg",
    "libpng",
+   "libsrtp",
    "libtheora",
    "libtiff",
    "libunistring",
@@ -56691,6 +60327,7 @@
    "libjpeg-turbo",
    "libogg",
    "libpng",
+   "libsrtp",
    "libtheora",
    "libtiff",
    "libunistring",
@@ -56787,6 +60424,7 @@
    "libjpeg-turbo",
    "libogg",
    "libpng",
+   "libsrtp",
    "libtheora",
    "libtiff",
    "libunistring",
@@ -56851,6 +60489,7 @@
    "libjpeg-turbo",
    "libogg",
    "libpng",
+   "libsrtp",
    "libtheora",
    "libtiff",
    "libunistring",
@@ -56941,6 +60580,7 @@
    "libjpeg-turbo",
    "libogg",
    "libpng",
+   "libsrtp",
    "libtheora",
    "libtiff",
    "libunistring",
@@ -57004,6 +60644,7 @@
    "libjpeg-turbo",
    "libogg",
    "libpng",
+   "libsrtp",
    "libtheora",
    "libtiff",
    "libunistring",
@@ -57100,6 +60741,7 @@
    "libjpeg-turbo",
    "libogg",
    "libpng",
+   "libsrtp",
    "libtheora",
    "libtiff",
    "libunistring",
@@ -57194,6 +60836,7 @@
    "libjpeg-turbo",
    "libogg",
    "libpng",
+   "libsrtp",
    "libtheora",
    "libtiff",
    "libunistring",
@@ -57259,6 +60902,7 @@
    "libjpeg-turbo",
    "libogg",
    "libpng",
+   "libsrtp",
    "libtheora",
    "libtiff",
    "libunistring",
@@ -57349,6 +60993,7 @@
    "libjpeg-turbo",
    "libogg",
    "libpng",
+   "libsrtp",
    "libtheora",
    "libtiff",
    "libunistring",
@@ -57914,6 +61559,8 @@
    "nanosvg",
    "ncurses",
    "nghttp2",
+   "nghttp3",
+   "ngtcp2",
    "openssl",
    "openttd",
    "pcre2",
@@ -57993,7 +61640,7 @@
   "standalone_verified": {},
   "undeclared": [],
   "unresolved": [],
-  "version": "1.4.6"
+  "version": "1.4.7"
  },
  "riegeli": {
   "build_closure": [
@@ -58170,6 +61817,8 @@
    "lz4",
    "ncurses",
    "nghttp2",
+   "nghttp3",
+   "ngtcp2",
    "numpy",
    "openblas",
    "opencv",
@@ -58213,7 +61862,6 @@
   },
   "linked_by_dev_name": [],
   "runtime_closure": [
-   "aom",
    "benchmark",
    "brotli",
    "bzip2",
@@ -58221,14 +61869,12 @@
    "console_bridge",
    "curl",
    "cyclonedds",
-   "dav1d",
    "expat",
    "fastcdr",
    "fastdds",
    "foonathan_memory",
    "gdbm",
    "gettext",
-   "libavif",
    "libffi",
    "libiconv",
    "libidn2",
@@ -58237,7 +61883,8 @@
    "lz4",
    "ncurses",
    "nghttp2",
-   "opencv",
+   "nghttp3",
+   "ngtcp2",
    "openssl",
    "python3",
    "readline",
@@ -58256,7 +61903,6 @@
    "fastcdr",
    "fastdds",
    "lz4",
-   "opencv",
    "python3",
    "sqlite",
    "tinyxml2",
@@ -58265,7 +61911,14 @@
   ],
   "standalone_verified": {},
   "undeclared": [],
-  "unresolved": [],
+  "unresolved": [
+   "libopencv_calib3d.so.412",
+   "libopencv_core.so.412",
+   "libopencv_highgui.so.412",
+   "libopencv_imgcodecs.so.412",
+   "libopencv_imgproc.so.412",
+   "libopencv_videoio.so.412"
+  ],
   "version": "jazzy"
  },
  "ros2-jazzy-control": {
@@ -58293,6 +61946,8 @@
    "lz4",
    "ncurses",
    "nghttp2",
+   "nghttp3",
+   "ngtcp2",
    "numpy",
    "openblas",
    "opencv",
@@ -58347,6 +62002,8 @@
    "libuuid",
    "ncurses",
    "nghttp2",
+   "nghttp3",
+   "ngtcp2",
    "openssl",
    "orocos-kdl",
    "python3",
@@ -58498,6 +62155,8 @@
    "lz4",
    "ncurses",
    "nghttp2",
+   "nghttp3",
+   "ngtcp2",
    "numpy",
    "octomap",
    "ompl",
@@ -58756,6 +62415,8 @@
    "nanoflann",
    "ncurses",
    "nghttp2",
+   "nghttp3",
+   "ngtcp2",
    "nlohmann_json",
    "numpy",
    "ompl",
@@ -58833,7 +62494,6 @@
    "graphicsmagick",
    "highway",
    "lcms2",
-   "libavif",
    "libde265",
    "libffi",
    "libheif",
@@ -58851,7 +62511,6 @@
    "libzmq",
    "ncurses",
    "ompl",
-   "opencv",
    "openh264",
    "openjpeg",
    "openjph",
@@ -58878,7 +62537,6 @@
    "libuuid",
    "libzmq",
    "ompl",
-   "opencv",
    "orocos-kdl",
    "python3",
    "sqlite",
@@ -58932,6 +62590,9 @@
    "libnav_msgs__rosidl_typesupport_fastrtps_cpp.so",
    "libnav_msgs__rosidl_typesupport_introspection_c.so",
    "libnav_msgs__rosidl_typesupport_introspection_cpp.so",
+   "libopencv_core.so.412",
+   "libopencv_imgcodecs.so.412",
+   "libopencv_imgproc.so.412",
    "librcl.so",
    "librcl_action.so",
    "librcl_interfaces__rosidl_typesupport_cpp.so",
@@ -59022,6 +62683,7 @@
    "libjpeg-turbo",
    "libogg",
    "libpng",
+   "libsrtp",
    "libtheora",
    "libtiff",
    "libunistring",
@@ -59043,6 +62705,8 @@
    "mpg123",
    "ncurses",
    "nghttp2",
+   "nghttp3",
+   "ngtcp2",
    "numpy",
    "openblas",
    "opencv",
@@ -59123,6 +62787,7 @@
    "libjpeg-turbo",
    "libogg",
    "libpng",
+   "libsrtp",
    "libtheora",
    "libtiff",
    "libunistring",
@@ -59642,6 +63307,7 @@
    "ncurses",
    "nettle",
    "openssl",
+   "readline",
    "tdb",
    "unbound",
    "zlib",
@@ -59652,13 +63318,16 @@
    "icu",
    "libiconv",
    "libxcrypt",
+   "readline",
    "tdb",
    "zlib"
   ],
   "standalone_verified": {},
-  "undeclared": [],
+  "undeclared": [
+   "readline"
+  ],
   "unresolved": [],
-  "version": "4.25.2"
+  "version": "4.25.4"
  },
  "sassc": {
   "build_closure": [
@@ -59915,7 +63584,7 @@
    "libs": [
     "usr/local/lib/libSDL2-2.0.so",
     "usr/local/lib/libSDL2-2.0.so.0",
-    "usr/local/lib/libSDL2-2.0.so.0.3200.74",
+    "usr/local/lib/libSDL2-2.0.so.0.3200.76",
     "usr/local/lib/libSDL2.so"
    ]
   },
@@ -59925,7 +63594,7 @@
   "standalone_verified": {},
   "undeclared": [],
   "unresolved": [],
-  "version": "2.32.74"
+  "version": "2.32.76"
  },
  "sdl2-image": {
   "build_closure": [
@@ -59973,7 +63642,7 @@
    "libs": [
     "usr/local/lib/libSDL2_image-2.0.so",
     "usr/local/lib/libSDL2_image-2.0.so.0",
-    "usr/local/lib/libSDL2_image-2.0.so.0.800.8",
+    "usr/local/lib/libSDL2_image-2.0.so.0.800.12",
     "usr/local/lib/libSDL2_image.so"
    ]
   },
@@ -60000,7 +63669,7 @@
   "standalone_verified": {},
   "undeclared": [],
   "unresolved": [],
-  "version": "2.8.8"
+  "version": "2.8.12"
  },
  "sdl2-mixer": {
   "build_closure": [
@@ -60009,11 +63678,13 @@
    "openssl",
    "opus",
    "opusfile",
-   "sdl2"
+   "sdl2",
+   "wavpack"
   ],
   "build_deps": [
    "sdl2",
-   "opusfile"
+   "opusfile",
+   "wavpack"
   ],
   "buildsys": "cmake",
   "built": {
@@ -60039,11 +63710,13 @@
    "openssl",
    "opus",
    "opusfile",
-   "sdl2"
+   "sdl2",
+   "wavpack"
   ],
   "runtime_deps": [
    "opusfile",
-   "sdl2"
+   "sdl2",
+   "wavpack"
   ],
   "standalone_verified": {},
   "undeclared": [],
@@ -60071,7 +63744,7 @@
    "libs": [
     "usr/local/lib/libSDL2_net-2.0.so",
     "usr/local/lib/libSDL2_net-2.0.so.0",
-    "usr/local/lib/libSDL2_net-2.0.so.0.200.0",
+    "usr/local/lib/libSDL2_net-2.0.so.0.400.0",
     "usr/local/lib/libSDL2_net.so"
    ]
   },
@@ -60086,7 +63759,7 @@
   "standalone_verified": {},
   "undeclared": [],
   "unresolved": [],
-  "version": "2.2.0"
+  "version": "2.4.0"
  },
  "sdl2-ttf": {
   "build_closure": [
@@ -60255,6 +63928,409 @@
   "undeclared": [],
   "unresolved": [],
   "version": "3.4.22"
+ },
+ "sdl3-image": {
+  "build_closure": [
+   "aom",
+   "brotli",
+   "bzip2",
+   "dav1d",
+   "expat",
+   "gdbm",
+   "gettext",
+   "giflib",
+   "highway",
+   "lcms2",
+   "libavif",
+   "libffi",
+   "libiconv",
+   "libjpeg-turbo",
+   "libjxl",
+   "libpng",
+   "libtiff",
+   "libunistring",
+   "libwebp",
+   "libx11",
+   "libxau",
+   "libxcb",
+   "libxcursor",
+   "libxdmcp",
+   "libxext",
+   "libxfixes",
+   "libxi",
+   "libxkbcommon",
+   "libxml2",
+   "libxrandr",
+   "libxrender",
+   "libxscrnsaver",
+   "libxtst",
+   "libyuv",
+   "ncurses",
+   "openssl",
+   "pthread-stubs",
+   "python3",
+   "readline",
+   "sdl3",
+   "sqlite",
+   "xcb-proto",
+   "xorgproto",
+   "xtrans",
+   "xz",
+   "zlib",
+   "zstd"
+  ],
+  "build_deps": [
+   "sdl3",
+   "libpng",
+   "libjpeg-turbo",
+   "libtiff",
+   "libwebp",
+   "libavif",
+   "libjxl"
+  ],
+  "buildsys": "cmake",
+  "built": {
+   "aarch64le": true,
+   "x86_64": true
+  },
+  "class": "dependent",
+  "installs": {
+   "bins": [],
+   "files": 12,
+   "headers": 1,
+   "libs": [
+    "usr/local/lib/libSDL3_image.so",
+    "usr/local/lib/libSDL3_image.so.0",
+    "usr/local/lib/libSDL3_image.so.0.4.10"
+   ]
+  },
+  "linked_by_dev_name": [],
+  "runtime_closure": [
+   "aom",
+   "brotli",
+   "dav1d",
+   "highway",
+   "lcms2",
+   "libavif",
+   "libiconv",
+   "libjpeg-turbo",
+   "libjxl",
+   "libpng",
+   "libtiff",
+   "libwebp",
+   "libx11",
+   "libxau",
+   "libxcb",
+   "libxcursor",
+   "libxdmcp",
+   "libxext",
+   "libxfixes",
+   "libxi",
+   "libxrandr",
+   "libxrender",
+   "libxscrnsaver",
+   "libxtst",
+   "sdl3",
+   "xz",
+   "zlib",
+   "zstd"
+  ],
+  "runtime_deps": [
+   "libavif",
+   "libjpeg-turbo",
+   "libjxl",
+   "libpng",
+   "libtiff",
+   "libwebp",
+   "sdl3",
+   "zlib"
+  ],
+  "standalone_verified": {},
+  "undeclared": [],
+  "unresolved": [],
+  "version": "3.4.10"
+ },
+ "sdl3-mixer": {
+  "build_closure": [
+   "bzip2",
+   "expat",
+   "gdbm",
+   "gettext",
+   "libffi",
+   "libiconv",
+   "libogg",
+   "libunistring",
+   "libx11",
+   "libxau",
+   "libxcb",
+   "libxcursor",
+   "libxdmcp",
+   "libxext",
+   "libxfixes",
+   "libxi",
+   "libxkbcommon",
+   "libxml2",
+   "libxrandr",
+   "libxrender",
+   "libxscrnsaver",
+   "libxtst",
+   "ncurses",
+   "openssl",
+   "opus",
+   "opusfile",
+   "pthread-stubs",
+   "python3",
+   "readline",
+   "sdl3",
+   "sqlite",
+   "wavpack",
+   "xcb-proto",
+   "xorgproto",
+   "xtrans",
+   "xz",
+   "zlib",
+   "zstd"
+  ],
+  "build_deps": [
+   "sdl3",
+   "opusfile",
+   "wavpack"
+  ],
+  "buildsys": "cmake",
+  "built": {
+   "aarch64le": true,
+   "x86_64": true
+  },
+  "class": "dependent",
+  "installs": {
+   "bins": [],
+   "files": 23,
+   "headers": 1,
+   "libs": [
+    "usr/local/lib/libSDL3_mixer.so",
+    "usr/local/lib/libSDL3_mixer.so.0",
+    "usr/local/lib/libSDL3_mixer.so.0.2.6"
+   ]
+  },
+  "linked_by_dev_name": [],
+  "runtime_closure": [
+   "libiconv",
+   "libogg",
+   "libx11",
+   "libxau",
+   "libxcb",
+   "libxcursor",
+   "libxdmcp",
+   "libxext",
+   "libxfixes",
+   "libxi",
+   "libxrandr",
+   "libxrender",
+   "libxscrnsaver",
+   "libxtst",
+   "openssl",
+   "opus",
+   "opusfile",
+   "sdl3",
+   "wavpack"
+  ],
+  "runtime_deps": [
+   "opusfile",
+   "sdl3",
+   "wavpack"
+  ],
+  "standalone_verified": {},
+  "undeclared": [],
+  "unresolved": [],
+  "version": "3.2.6"
+ },
+ "sdl3-net": {
+  "build_closure": [
+   "bzip2",
+   "expat",
+   "gdbm",
+   "gettext",
+   "libffi",
+   "libiconv",
+   "libunistring",
+   "libx11",
+   "libxau",
+   "libxcb",
+   "libxcursor",
+   "libxdmcp",
+   "libxext",
+   "libxfixes",
+   "libxi",
+   "libxkbcommon",
+   "libxml2",
+   "libxrandr",
+   "libxrender",
+   "libxscrnsaver",
+   "libxtst",
+   "ncurses",
+   "openssl",
+   "pthread-stubs",
+   "python3",
+   "readline",
+   "sdl3",
+   "sqlite",
+   "xcb-proto",
+   "xorgproto",
+   "xtrans",
+   "xz",
+   "zlib",
+   "zstd"
+  ],
+  "build_deps": [
+   "sdl3"
+  ],
+  "buildsys": "cmake",
+  "built": {
+   "aarch64le": true,
+   "x86_64": true
+  },
+  "class": "dependent",
+  "installs": {
+   "bins": [],
+   "files": 10,
+   "headers": 1,
+   "libs": [
+    "usr/local/lib/libSDL3_net.so",
+    "usr/local/lib/libSDL3_net.so.0",
+    "usr/local/lib/libSDL3_net.so.0.2.0"
+   ]
+  },
+  "linked_by_dev_name": [],
+  "runtime_closure": [
+   "libiconv",
+   "libx11",
+   "libxau",
+   "libxcb",
+   "libxcursor",
+   "libxdmcp",
+   "libxext",
+   "libxfixes",
+   "libxi",
+   "libxrandr",
+   "libxrender",
+   "libxscrnsaver",
+   "libxtst",
+   "sdl3"
+  ],
+  "runtime_deps": [
+   "sdl3"
+  ],
+  "standalone_verified": {},
+  "undeclared": [],
+  "unresolved": [],
+  "version": "3.2.0"
+ },
+ "sdl3-ttf": {
+  "build_closure": [
+   "brotli",
+   "bzip2",
+   "expat",
+   "freetype",
+   "gdbm",
+   "gettext",
+   "glib",
+   "graphite2",
+   "harfbuzz",
+   "icu",
+   "libffi",
+   "libiconv",
+   "libpng",
+   "libunistring",
+   "libx11",
+   "libxau",
+   "libxcb",
+   "libxcursor",
+   "libxdmcp",
+   "libxext",
+   "libxfixes",
+   "libxi",
+   "libxkbcommon",
+   "libxml2",
+   "libxrandr",
+   "libxrender",
+   "libxscrnsaver",
+   "libxtst",
+   "ncurses",
+   "openssl",
+   "pcre2",
+   "pthread-stubs",
+   "python3",
+   "readline",
+   "sdl3",
+   "sqlite",
+   "xcb-proto",
+   "xorgproto",
+   "xtrans",
+   "xz",
+   "zlib",
+   "zstd"
+  ],
+  "build_deps": [
+   "sdl3",
+   "freetype",
+   "harfbuzz"
+  ],
+  "buildsys": "cmake",
+  "built": {
+   "aarch64le": true,
+   "x86_64": true
+  },
+  "class": "dependent",
+  "installs": {
+   "bins": [],
+   "files": 15,
+   "headers": 2,
+   "libs": [
+    "usr/local/lib/libSDL3_ttf.so",
+    "usr/local/lib/libSDL3_ttf.so.0",
+    "usr/local/lib/libSDL3_ttf.so.0.2.2"
+   ]
+  },
+  "linked_by_dev_name": [],
+  "runtime_closure": [
+   "brotli",
+   "bzip2",
+   "freetype",
+   "gettext",
+   "glib",
+   "graphite2",
+   "harfbuzz",
+   "icu",
+   "libffi",
+   "libiconv",
+   "libpng",
+   "libunistring",
+   "libx11",
+   "libxau",
+   "libxcb",
+   "libxcursor",
+   "libxdmcp",
+   "libxext",
+   "libxfixes",
+   "libxi",
+   "libxrandr",
+   "libxrender",
+   "libxscrnsaver",
+   "libxtst",
+   "ncurses",
+   "pcre2",
+   "sdl3",
+   "zlib"
+  ],
+  "runtime_deps": [
+   "freetype",
+   "harfbuzz",
+   "sdl3"
+  ],
+  "standalone_verified": {},
+  "undeclared": [],
+  "unresolved": [],
+  "version": "3.2.2"
  },
  "sed": {
   "build_closure": [],
@@ -60933,6 +65009,47 @@
   "unresolved": [],
   "version": "1.17.0"
  },
+ "speex": {
+  "build_closure": [
+   "libogg",
+   "speexdsp"
+  ],
+  "build_deps": [
+   "libogg",
+   "speexdsp"
+  ],
+  "buildsys": "autotools",
+  "built": {
+   "aarch64le": true,
+   "x86_64": true
+  },
+  "class": "dependent",
+  "installs": {
+   "bins": [
+    "usr/local/bin/speexdec",
+    "usr/local/bin/speexenc"
+   ],
+   "files": 16,
+   "headers": 7,
+   "libs": [
+    "usr/local/lib/libspeex.so",
+    "usr/local/lib/libspeex.so.6"
+   ]
+  },
+  "linked_by_dev_name": [],
+  "runtime_closure": [
+   "libogg",
+   "speexdsp"
+  ],
+  "runtime_deps": [
+   "libogg",
+   "speexdsp"
+  ],
+  "standalone_verified": {},
+  "undeclared": [],
+  "unresolved": [],
+  "version": "1.2.1"
+ },
  "speexdsp": {
   "build_closure": [],
   "build_deps": [],
@@ -60980,7 +65097,7 @@
   "standalone_verified": {},
   "undeclared": [],
   "unresolved": [],
-  "version": "1.4.363.0"
+  "version": "1.4.370.0"
  },
  "spirv-tools": {
   "build_closure": [
@@ -61009,8 +65126,8 @@
     "usr/local/bin/spirv-reduce",
     "usr/local/bin/spirv-val"
    ],
-   "files": 45,
-   "headers": 4,
+   "files": 46,
+   "headers": 5,
    "libs": [
     "usr/local/lib/libSPIRV-Tools-diff.so",
     "usr/local/lib/libSPIRV-Tools-link.so",
@@ -61027,7 +65144,7 @@
   "standalone_verified": {},
   "undeclared": [],
   "unresolved": [],
-  "version": "1.4.363.0"
+  "version": "1.4.370.0"
  },
  "sqlite": {
   "build_closure": [
@@ -61981,6 +66098,110 @@
   "unresolved": [],
   "version": "2.16.1"
  },
+ "tesseract": {
+  "build_closure": [
+   "bzip2",
+   "expat",
+   "gdbm",
+   "gettext",
+   "giflib",
+   "lcms2",
+   "leptonica",
+   "libarchive",
+   "libffi",
+   "libiconv",
+   "libjpeg-turbo",
+   "libpng",
+   "libtiff",
+   "libunistring",
+   "libwebp",
+   "libxml2",
+   "lz4",
+   "ncurses",
+   "openjpeg",
+   "openssl",
+   "python3",
+   "readline",
+   "sqlite",
+   "xz",
+   "zlib",
+   "zstd"
+  ],
+  "build_deps": [
+   "leptonica",
+   "libarchive",
+   "libtiff"
+  ],
+  "buildsys": "cmake",
+  "built": {
+   "aarch64le": true,
+   "x86_64": true
+  },
+  "class": "dependent",
+  "installs": {
+   "bins": [
+    "usr/local/bin/tesseract"
+   ],
+   "files": 54,
+   "headers": 12,
+   "libs": [
+    "usr/local/lib/libtesseract.so",
+    "usr/local/lib/libtesseract.so.5.5",
+    "usr/local/lib/libtesseract.so.5.5.5"
+   ]
+  },
+  "linked_by_dev_name": [],
+  "runtime_closure": [
+   "bzip2",
+   "giflib",
+   "leptonica",
+   "libarchive",
+   "libb2",
+   "libiconv",
+   "libjpeg-turbo",
+   "libpng",
+   "libtiff",
+   "libwebp",
+   "libxml2",
+   "lz4",
+   "openjpeg",
+   "openssl",
+   "xz",
+   "zlib",
+   "zstd"
+  ],
+  "runtime_deps": [
+   "leptonica",
+   "libarchive"
+  ],
+  "standalone_verified": {},
+  "undeclared": [],
+  "unresolved": [],
+  "version": "5.5.5"
+ },
+ "tesseract-data-eng": {
+  "build_closure": [],
+  "build_deps": [],
+  "buildsys": "custom",
+  "built": {
+   "aarch64le": true,
+   "x86_64": true
+  },
+  "class": "standalone",
+  "installs": {
+   "bins": [],
+   "files": 1,
+   "headers": 0,
+   "libs": []
+  },
+  "linked_by_dev_name": [],
+  "runtime_closure": [],
+  "runtime_deps": [],
+  "standalone_verified": {},
+  "undeclared": [],
+  "unresolved": [],
+  "version": "4.1.0"
+ },
  "texinfo": {
   "build_closure": [
    "ncurses"
@@ -62296,7 +66517,7 @@
    "libsm"
   ],
   "unresolved": [],
-  "version": "4.20.10"
+  "version": "4.20.11"
  },
  "time": {
   "build_closure": [],
@@ -62833,7 +67054,7 @@
   "standalone_verified": {},
   "undeclared": [],
   "unresolved": [],
-  "version": "49"
+  "version": "50"
  },
  "tsl-robin-map": {
   "build_closure": [],
@@ -62892,6 +67113,8 @@
    "mpg123",
    "ncurses",
    "nghttp2",
+   "nghttp3",
+   "ngtcp2",
    "openh264",
    "openssl",
    "opus",
@@ -62983,6 +67206,8 @@
    "mpg123",
    "ncurses",
    "nghttp2",
+   "nghttp3",
+   "ngtcp2",
    "openh264",
    "openjpeg",
    "openssl",
@@ -63390,7 +67615,7 @@
   "standalone_verified": {},
   "undeclared": [],
   "unresolved": [],
-  "version": "1.1.2"
+  "version": "1.1.3"
  },
  "uriparser": {
   "build_closure": [],
@@ -63421,6 +67646,29 @@
   "unresolved": [],
   "version": "1.0.3"
  },
+ "urw-base35-fonts": {
+  "build_closure": [],
+  "build_deps": [],
+  "buildsys": "custom",
+  "built": {
+   "aarch64le": true,
+   "x86_64": true
+  },
+  "class": "standalone",
+  "installs": {
+   "bins": [],
+   "files": 61,
+   "headers": 0,
+   "libs": []
+  },
+  "linked_by_dev_name": [],
+  "runtime_closure": [],
+  "runtime_deps": [],
+  "standalone_verified": {},
+  "undeclared": [],
+  "unresolved": [],
+  "version": "20200910"
+ },
  "usbmuxd": {
   "build_closure": [
    "brotli",
@@ -63434,6 +67682,8 @@
    "libusbmuxd",
    "ncurses",
    "nghttp2",
+   "nghttp3",
+   "ngtcp2",
    "openssl",
    "readline",
    "zlib",
@@ -63476,6 +67726,8 @@
    "libusbmuxd",
    "ncurses",
    "nghttp2",
+   "nghttp3",
+   "ngtcp2",
    "openssl",
    "readline",
    "zlib",
@@ -63841,7 +68093,7 @@
     "usr/local/bin/vcs-svn",
     "usr/local/bin/vcs-validate"
    ],
-   "files": 56,
+   "files": 55,
    "headers": 0,
    "libs": []
   },
@@ -63970,7 +68222,7 @@
    "zlib"
   ],
   "unresolved": [],
-  "version": "9.2.1509"
+  "version": "9.2.1547"
  },
  "virtualgl": {
   "build_closure": [
@@ -64342,6 +68594,44 @@
   "unresolved": [],
   "version": "20260526"
  },
+ "wavpack": {
+  "build_closure": [],
+  "build_deps": [],
+  "buildsys": "cmake",
+  "built": {
+   "aarch64le": true,
+   "x86_64": true
+  },
+  "class": "dependent",
+  "installs": {
+   "bins": [
+    "usr/local/bin/wavpack",
+    "usr/local/bin/wvgain",
+    "usr/local/bin/wvtag",
+    "usr/local/bin/wvunpack"
+   ],
+   "files": 13,
+   "headers": 1,
+   "libs": [
+    "usr/local/lib/libwavpack.so",
+    "usr/local/lib/libwavpack.so.1",
+    "usr/local/lib/libwavpack.so.1.2.8"
+   ]
+  },
+  "linked_by_dev_name": [],
+  "runtime_closure": [
+   "libiconv"
+  ],
+  "runtime_deps": [
+   "libiconv"
+  ],
+  "standalone_verified": {},
+  "undeclared": [
+   "libiconv"
+  ],
+  "unresolved": [],
+  "version": "5.9.0"
+ },
  "wayland": {
   "build_closure": [
    "bzip2",
@@ -64590,6 +68880,7 @@
    "libpsl",
    "libsecret",
    "libsoup",
+   "libsrtp",
    "libtasn1",
    "libtheora",
    "libunistring",
@@ -64808,6 +69099,65 @@
   "undeclared": [],
   "unresolved": [],
   "version": "2.54.5"
+ },
+ "webp-pixbuf-loader": {
+  "build_closure": [
+   "bzip2",
+   "gdk-pixbuf",
+   "gettext",
+   "giflib",
+   "glib",
+   "libffi",
+   "libiconv",
+   "libjpeg-turbo",
+   "libpng",
+   "libunistring",
+   "libwebp",
+   "ncurses",
+   "pcre2",
+   "zlib"
+  ],
+  "build_deps": [
+   "glib",
+   "gdk-pixbuf",
+   "libwebp"
+  ],
+  "buildsys": "meson",
+  "built": {
+   "aarch64le": true,
+   "x86_64": true
+  },
+  "class": "dependent",
+  "installs": {
+   "bins": [],
+   "files": 2,
+   "headers": 0,
+   "libs": []
+  },
+  "linked_by_dev_name": [],
+  "runtime_closure": [
+   "gdk-pixbuf",
+   "gettext",
+   "glib",
+   "libffi",
+   "libiconv",
+   "libjpeg-turbo",
+   "libpng",
+   "libunistring",
+   "libwebp",
+   "ncurses",
+   "pcre2",
+   "zlib"
+  ],
+  "runtime_deps": [
+   "gdk-pixbuf",
+   "glib",
+   "libwebp"
+  ],
+  "standalone_verified": {},
+  "undeclared": [],
+  "unresolved": [],
+  "version": "0.2.7"
  },
  "webrtc": {
   "build_closure": [],
@@ -65230,7 +69580,7 @@
   "standalone_verified": {},
   "undeclared": [],
   "unresolved": [],
-  "version": "0.20.2"
+  "version": "0.20.3"
  },
  "woff2": {
   "build_closure": [
@@ -65385,6 +69735,126 @@
   "undeclared": [],
   "unresolved": [],
   "version": "1.2.9"
+ },
+ "wvkbd": {
+  "build_closure": [
+   "brotli",
+   "bzip2",
+   "cairo",
+   "expat",
+   "fontconfig",
+   "freetype",
+   "fribidi",
+   "gdbm",
+   "gettext",
+   "glib",
+   "graphite2",
+   "harfbuzz",
+   "icu",
+   "libffi",
+   "libiconv",
+   "libpng",
+   "libunistring",
+   "libx11",
+   "libxau",
+   "libxcb",
+   "libxdmcp",
+   "libxext",
+   "libxft",
+   "libxkbcommon",
+   "libxml2",
+   "libxrender",
+   "linux-headers-input-codes",
+   "lzo",
+   "ncurses",
+   "openssl",
+   "pango",
+   "pcre2",
+   "pixman",
+   "pthread-stubs",
+   "python3",
+   "readline",
+   "sqlite",
+   "wayland",
+   "wayland-protocols",
+   "xcb-proto",
+   "xorgproto",
+   "xtrans",
+   "xz",
+   "zlib",
+   "zstd"
+  ],
+  "build_deps": [
+   "wayland",
+   "wayland-protocols",
+   "libxkbcommon",
+   "cairo",
+   "pango",
+   "linux-headers-input-codes"
+  ],
+  "buildsys": "custom",
+  "built": {
+   "aarch64le": true,
+   "x86_64": true
+  },
+  "class": "dependent",
+  "installs": {
+   "bins": [
+    "usr/local/bin/wvkbd-deskintl",
+    "usr/local/bin/wvkbd-mobintl"
+   ],
+   "files": 3,
+   "headers": 0,
+   "libs": []
+  },
+  "linked_by_dev_name": [],
+  "runtime_closure": [
+   "brotli",
+   "bzip2",
+   "cairo",
+   "expat",
+   "fontconfig",
+   "freetype",
+   "fribidi",
+   "gettext",
+   "glib",
+   "graphite2",
+   "harfbuzz",
+   "icu",
+   "libffi",
+   "libiconv",
+   "libpng",
+   "libunistring",
+   "libx11",
+   "libxau",
+   "libxcb",
+   "libxdmcp",
+   "libxext",
+   "libxft",
+   "libxkbcommon",
+   "libxml2",
+   "libxrender",
+   "lzo",
+   "ncurses",
+   "pango",
+   "pcre2",
+   "pixman",
+   "wayland",
+   "zlib"
+  ],
+  "runtime_deps": [
+   "cairo",
+   "gettext",
+   "glib",
+   "harfbuzz",
+   "libxkbcommon",
+   "pango",
+   "wayland"
+  ],
+  "standalone_verified": {},
+  "undeclared": [],
+  "unresolved": [],
+  "version": "0.21.1"
  },
  "x264": {
   "build_closure": [],
@@ -66428,17 +70898,24 @@
    "gettext",
    "glib",
    "graphite2",
+   "gst-plugins-base",
+   "gstreamer",
    "gtk-layer-shell",
    "gtk3",
    "harfbuzz",
    "icu",
+   "libcanberra",
    "libepoxy",
    "libffi",
    "libiconv",
    "libjpeg-turbo",
    "libnotify",
+   "libogg",
    "libpng",
+   "libtheora",
+   "libtool",
    "libunistring",
+   "libvorbis",
    "libx11",
    "libxau",
    "libxcb",
@@ -66462,6 +70939,8 @@
    "lzo",
    "ncurses",
    "openssl",
+   "opus",
+   "orc",
    "pango",
    "pcre2",
    "pixman",
@@ -66490,7 +70969,8 @@
    "libnotify",
    "sqlite",
    "gtk-layer-shell",
-   "wayland"
+   "wayland",
+   "libcanberra"
   ],
   "buildsys": "meson",
   "built": {
@@ -66523,17 +71003,22 @@
    "gettext",
    "glib",
    "graphite2",
+   "gstreamer",
    "gtk-layer-shell",
    "gtk3",
    "harfbuzz",
    "icu",
+   "libcanberra",
    "libepoxy",
    "libffi",
    "libiconv",
    "libjpeg-turbo",
    "libnotify",
+   "libogg",
    "libpng",
+   "libtool",
    "libunistring",
+   "libvorbis",
    "libx11",
    "libxau",
    "libxcb",
@@ -66573,6 +71058,7 @@
    "glib",
    "gtk-layer-shell",
    "gtk3",
+   "libcanberra",
    "libnotify",
    "libxfce4ui",
    "libxfce4util",
@@ -66679,7 +71165,7 @@
     "usr/local/bin/xfce4-popup-directorymenu",
     "usr/local/bin/xfce4-popup-windowmenu"
    ],
-   "files": 208,
+   "files": 209,
    "headers": 10,
    "libs": [
     "usr/local/lib/libxfce4panel-2.0.so",
@@ -66763,7 +71249,7 @@
   "standalone_verified": {},
   "undeclared": [],
   "unresolved": [],
-  "version": "4.20.8"
+  "version": "4.20.9"
  },
  "xfce4-screenshooter": {
   "build_closure": [
@@ -67102,7 +71588,7 @@
   "standalone_verified": {},
   "undeclared": [],
   "unresolved": [],
-  "version": "4.20.4"
+  "version": "4.20.5"
  },
  "xfce4-settings": {
   "build_closure": [
@@ -68138,6 +72624,116 @@
   "unresolved": [],
   "version": "0.27.2"
  },
+ "xterm": {
+  "build_closure": [
+   "brotli",
+   "bzip2",
+   "expat",
+   "fontconfig",
+   "freetype",
+   "libice",
+   "libpng",
+   "libsm",
+   "libx11",
+   "libxau",
+   "libxaw",
+   "libxcb",
+   "libxdmcp",
+   "libxext",
+   "libxft",
+   "libxinerama",
+   "libxmu",
+   "libxpm",
+   "libxrender",
+   "libxt",
+   "ncurses",
+   "pthread-stubs",
+   "xcb-proto",
+   "xorgproto",
+   "xtrans",
+   "zlib"
+  ],
+  "build_deps": [
+   "libx11",
+   "libxt",
+   "libxmu",
+   "libxaw",
+   "libxpm",
+   "libxft",
+   "libxext",
+   "libxrender",
+   "libxinerama",
+   "libice",
+   "libsm",
+   "fontconfig",
+   "freetype",
+   "ncurses",
+   "xorgproto"
+  ],
+  "buildsys": "autotools",
+  "built": {
+   "aarch64le": true,
+   "x86_64": true
+  },
+  "class": "dependent",
+  "installs": {
+   "bins": [
+    "usr/local/bin/koi8rxterm",
+    "usr/local/bin/resize",
+    "usr/local/bin/uxterm",
+    "usr/local/bin/xterm"
+   ],
+   "files": 28,
+   "headers": 0,
+   "libs": []
+  },
+  "linked_by_dev_name": [],
+  "runtime_closure": [
+   "brotli",
+   "bzip2",
+   "expat",
+   "fontconfig",
+   "freetype",
+   "gettext",
+   "libice",
+   "libiconv",
+   "libpng",
+   "libsm",
+   "libunistring",
+   "libx11",
+   "libxau",
+   "libxaw",
+   "libxcb",
+   "libxdmcp",
+   "libxext",
+   "libxft",
+   "libxinerama",
+   "libxmu",
+   "libxpm",
+   "libxrender",
+   "libxt",
+   "ncurses",
+   "zlib"
+  ],
+  "runtime_deps": [
+   "fontconfig",
+   "freetype",
+   "libice",
+   "libx11",
+   "libxaw",
+   "libxext",
+   "libxft",
+   "libxinerama",
+   "libxmu",
+   "libxpm",
+   "libxt",
+   "ncurses"
+  ],
+  "standalone_verified": {},
+  "undeclared": [],
+  "unresolved": [],
+  "version": "414"
+ },
  "xtl": {
   "build_closure": [],
   "build_deps": [],
@@ -68315,7 +72911,7 @@
   "standalone_verified": {},
   "undeclared": [],
   "unresolved": [],
-  "version": "24.1.14"
+  "version": "26.1.0"
  },
  "xxhash": {
   "build_closure": [],
@@ -68460,7 +73056,7 @@
    "bins": [
     "usr/local/bin/yt-dlp"
    ],
-   "files": 1058,
+   "files": 1059,
    "headers": 0,
    "libs": []
   },
@@ -68470,7 +73066,7 @@
   "standalone_verified": {},
   "undeclared": [],
   "unresolved": [],
-  "version": "2026.12.6"
+  "version": "2026.12.12"
  },
  "yubico-c-client": {
   "build_closure": [
@@ -68478,6 +73074,8 @@
    "c-ares",
    "curl",
    "nghttp2",
+   "nghttp3",
+   "ngtcp2",
    "openssl",
    "zlib",
    "zstd"
@@ -68513,6 +73111,8 @@
    "libunistring",
    "ncurses",
    "nghttp2",
+   "nghttp3",
+   "ngtcp2",
    "openssl",
    "zlib",
    "zstd"
@@ -68553,6 +73153,157 @@
   "undeclared": [],
   "unresolved": [],
   "version": "5.5.0"
+ },
+ "zenity": {
+  "build_closure": [
+   "appstream",
+   "bash-completion",
+   "brotli",
+   "bzip2",
+   "c-ares",
+   "cairo",
+   "curl",
+   "expat",
+   "fontconfig",
+   "freetype",
+   "fribidi",
+   "gdbm",
+   "gdk-pixbuf",
+   "gettext",
+   "giflib",
+   "glib",
+   "graphene",
+   "graphite2",
+   "gtk4",
+   "harfbuzz",
+   "icu",
+   "libadwaita",
+   "libepoxy",
+   "libffi",
+   "libfyaml",
+   "libiconv",
+   "libjpeg-turbo",
+   "libpng",
+   "libtiff",
+   "libunistring",
+   "libwebp",
+   "libx11",
+   "libxau",
+   "libxcb",
+   "libxdmcp",
+   "libxext",
+   "libxft",
+   "libxkbcommon",
+   "libxml2",
+   "libxmlb",
+   "libxrender",
+   "lzo",
+   "ncurses",
+   "nghttp2",
+   "nghttp3",
+   "ngtcp2",
+   "openssl",
+   "pango",
+   "pcre2",
+   "pixman",
+   "pthread-stubs",
+   "python3",
+   "readline",
+   "sqlite",
+   "wayland",
+   "wayland-protocols",
+   "xcb-proto",
+   "xorgproto",
+   "xtrans",
+   "xz",
+   "zlib",
+   "zstd"
+  ],
+  "build_deps": [
+   "glib",
+   "gtk4",
+   "libadwaita"
+  ],
+  "buildsys": "meson",
+  "built": {
+   "aarch64le": true,
+   "x86_64": true
+  },
+  "class": "dependent",
+  "installs": {
+   "bins": [
+    "usr/local/bin/zenity"
+   ],
+   "files": 923,
+   "headers": 0,
+   "libs": []
+  },
+  "linked_by_dev_name": [],
+  "runtime_closure": [
+   "appstream",
+   "brotli",
+   "bzip2",
+   "c-ares",
+   "cairo",
+   "curl",
+   "expat",
+   "fontconfig",
+   "freetype",
+   "fribidi",
+   "gdk-pixbuf",
+   "gettext",
+   "glib",
+   "graphene",
+   "graphite2",
+   "gtk4",
+   "harfbuzz",
+   "icu",
+   "libadwaita",
+   "libepoxy",
+   "libffi",
+   "libfyaml",
+   "libiconv",
+   "libidn2",
+   "libjpeg-turbo",
+   "libpng",
+   "libtiff",
+   "libunistring",
+   "libwebp",
+   "libx11",
+   "libxau",
+   "libxcb",
+   "libxdmcp",
+   "libxext",
+   "libxft",
+   "libxkbcommon",
+   "libxml2",
+   "libxmlb",
+   "libxrender",
+   "lzo",
+   "ncurses",
+   "nghttp2",
+   "nghttp3",
+   "ngtcp2",
+   "openssl",
+   "pango",
+   "pcre2",
+   "pixman",
+   "wayland",
+   "xz",
+   "zlib",
+   "zstd"
+  ],
+  "runtime_deps": [
+   "gettext",
+   "glib",
+   "gtk4",
+   "libadwaita",
+   "pango"
+  ],
+  "standalone_verified": {},
+  "undeclared": [],
+  "unresolved": [],
+  "version": "4.2.2"
  },
  "zenoh-c": {
   "build_closure": [
@@ -68813,8 +73564,8 @@
   "class": "standalone",
   "installs": {
    "bins": [],
-   "files": 82,
-   "headers": 81,
+   "files": 84,
+   "headers": 83,
    "libs": []
   },
   "linked_by_dev_name": [],
@@ -68823,7 +73574,7 @@
   "standalone_verified": {},
   "undeclared": [],
   "unresolved": [],
-  "version": "2.20.0"
+  "version": "2.20.1"
  },
  "zsh": {
   "build_closure": [
@@ -68893,5 +73644,32 @@
   "undeclared": [],
   "unresolved": [],
   "version": "1.6.0"
+ },
+ "zxing-cpp": {
+  "build_closure": [],
+  "build_deps": [],
+  "buildsys": "cmake",
+  "built": {
+   "aarch64le": true,
+   "x86_64": true
+  },
+  "class": "standalone",
+  "installs": {
+   "bins": [],
+   "files": 26,
+   "headers": 18,
+   "libs": [
+    "usr/local/lib/libZXing.so",
+    "usr/local/lib/libZXing.so.3.2.2",
+    "usr/local/lib/libZXing.so.4"
+   ]
+  },
+  "linked_by_dev_name": [],
+  "runtime_closure": [],
+  "runtime_deps": [],
+  "standalone_verified": {},
+  "undeclared": [],
+  "unresolved": [],
+  "version": "3.2.2"
  }
 }

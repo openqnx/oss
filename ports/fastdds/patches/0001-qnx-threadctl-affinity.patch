@@ -1,50 +1,43 @@
-Fast DDS: CPU count and thread affinity on QNX.
+Fast DDS: thread affinity on QNX.
 
-The pthread threading code uses glibc's <sys/sysinfo.h> and cpu_set_t. On QNX
-the CPU count comes from sysconf() and affinity is set with ThreadCtl(); the
-Linux-only SCHED_BATCH and SCHED_IDLE policies map to SCHED_OTHER.
+In 2.14.8 the pthread threading code has its own QNX branches: it leaves
+out glibc's <sys/sysinfo.h> and the Linux-only SCHED_BATCH/SCHED_IDLE, and it
+only logs "Setting thread affinity not supported on QNX" when an affinity
+mask is configured. QNX does support it: a thread's affinity is its runmask,
+a plain bitmask of CPUs set with ThreadCtl(_NTO_TCTL_RUNMASK) -- the same
+shape as Fast DDS's affinity_mask, so the mask maps across directly. The CPU
+count for the validity check comes from sysconf(_SC_NPROCESSORS_CONF).
+(Rebased onto 2.14.8: the include and SCHED_* parts of the 2.14.4 patch are
+upstream now.)
 
 Upstream-Status: QNX-specific
 
+diff --git a/src/cpp/utils/threading/threading_pthread.ipp b/src/cpp/utils/threading/threading_pthread.ipp
+index 12b5097..e326c2d 100644
 --- a/src/cpp/utils/threading/threading_pthread.ipp
 +++ b/src/cpp/utils/threading/threading_pthread.ipp
-@@ -19,7 +19,25 @@
- 
- #include <pthread.h>
+@@ -21,6 +21,11 @@
  #include <sys/resource.h>
-+#if defined(__QNXNTO__)
-+// <sys/sysinfo.h> is a glibc header. On QNX the CPU count comes from sysconf()
-+// and thread affinity is set through ThreadCtl() rather than cpu_set_t.
+ #if !defined(__QNX__)
+ #include <sys/sysinfo.h>
++#else
++// QNX: the CPU count comes from sysconf() and thread affinity is set with
++// ThreadCtl() (see configure_current_thread_affinity below).
 +#include <unistd.h>
 +#include <sys/neutrino.h>
-+#include <sched.h>
-+// QNX implements SCHED_FIFO / SCHED_RR / SCHED_OTHER / SCHED_SPORADIC only; the
-+// Linux-only BATCH and IDLE classes have no counterpart. Fold them onto
-+// SCHED_OTHER so the policy comparisons below stay well-formed -- they then
-+// simply never select a class QNX cannot honour.
-+#ifndef SCHED_BATCH
-+#define SCHED_BATCH SCHED_OTHER
-+#endif
-+#ifndef SCHED_IDLE
-+#define SCHED_IDLE  SCHED_OTHER
-+#endif
-+#else
- #include <sys/sysinfo.h>
-+#endif
+ #endif  //!defined(__QNX__)
  #include <sys/time.h>
  #include <sys/types.h>
- 
-@@ -145,6 +163,39 @@
-         const char* thread_name,
+@@ -152,9 +157,35 @@ static void configure_current_thread_affinity(
          uint64_t affinity_mask)
  {
-+#if defined(__QNXNTO__)
+ #if defined(__QNX__)
+-    if (affinity_mask > 0)
 +    //
 +    // QNX expresses thread affinity as a "runmask": a plain bitmask of CPUs,
 +    // applied with ThreadCtl(_NTO_TCTL_RUNMASK). That is the same shape as the
 +    // affinity_mask passed in, so the mask maps across directly -- no cpu_set_t
-+    // round trip is needed. _GET_AND_SET_INHERIT also makes threads created by
-+    // this one inherit the mask, matching pthread_setaffinity_np's semantics.
++    // round trip is needed.
 +    //
 +    long cpu_count = sysconf(_SC_NPROCESSORS_CONF);
 +    if (cpu_count < 1)
@@ -57,8 +50,9 @@ Upstream-Status: QNX-specific
 +            : ((UINT64_C(1) << cpu_count) - 1);
 +
 +    if (0 != (affinity_mask & ~valid_cpus))
-+    {
-+        EPROSIMA_LOG_ERROR(SYSTEM, "Affinity mask has more processors than the ones present in the system");
+     {
+-        THREAD_EPROSIMA_LOG_ERROR(thread_name, "Setting thread affinity not supported on QNX");
++        THREAD_EPROSIMA_LOG_ERROR(thread_name, "Affinity mask has more processors than the ones present in the system");
 +    }
 +
 +    unsigned runmask = static_cast<unsigned>(affinity_mask & valid_cpus);
@@ -66,19 +60,9 @@ Upstream-Status: QNX-specific
 +    {
 +        if (-1 == ThreadCtl(_NTO_TCTL_RUNMASK, reinterpret_cast<void*>(static_cast<uintptr_t>(runmask))))
 +        {
-+            EPROSIMA_LOG_ERROR(SYSTEM, "Problem to set affinity of thread [" << thread_name << "] to value " << affinity_mask << ". Error '" << strerror(
++            THREAD_EPROSIMA_LOG_ERROR(thread_name, "Problem to set affinity of thread [" << thread_name << "] to value " << affinity_mask << ". Error '" << strerror(
 +                        errno) << "'");
 +        }
-+    }
-+#else
-     int a;
-     int result;
-     int cpu_count;
-@@ -195,6 +246,7 @@
-         EPROSIMA_LOG_ERROR(SYSTEM, "Problem to set affinity of thread with id [" << self_tid << "," << thread_name << "] to value " << affinity_mask << ". Error '" << strerror(
-                     result) << "'");
      }
-+#endif // defined(__QNXNTO__)
- }
- 
- void apply_thread_settings_to_current_thread(
+ #else
+     int a;

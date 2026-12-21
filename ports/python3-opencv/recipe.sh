@@ -1,4 +1,4 @@
-VERSION=4.12.0; GIT=https://github.com/opencv/opencv.git; REF=4.12.0
+VERSION=4.14.0; GIT=https://github.com/opencv/opencv.git; REF=4.14.0
 # cv2, OpenCV's Python bindings, for the ported python3 and numpy -- as a
 # component of its own, so that the opencv component (the C++ libraries)
 # does not come to depend on python3, numpy and openblas.
@@ -10,7 +10,7 @@ VERSION=4.12.0; GIT=https://github.com/opencv/opencv.git; REF=4.12.0
 # copied -- plus the Python options, builds the one target opencv_python3
 # (the libraries it links are compiled again in this build directory and
 # stay there), and installs the "python" install component only: the cv2
-# package in site-packages. The cv2 extension then needs libopencv_*.so.412
+# package in site-packages. The cv2 extension then needs libopencv_*.so.414
 # by soname, which the opencv component provides.
 #
 # Same tree and patches as the opencv component (the VERSION/GIT/REF line

@@ -1,4 +1,4 @@
-QNX's own port of Bazel 6.5.0 (qnx-ports/aports, extra/bazel6, its qnx.patch on the upstream 6.5.0 distribution archive; the bazel6 package oss.qnx.com ships): QNX as an operating system Bazel knows -- OS.QNX in the server (shell, platform and CPU detection: @platforms//os:qnx, the CPU values qnx_x64 and qnx_arm64, the JNI library name), the //src/conditions:qnx settings and what they select (the BSD variants of the client's and the JNI library's system code, -lsocket for the client, no Linux sandbox, the JDK's include/qnx/jni_md.h), the system calls QNX does differently (statvfs() for the file system type, no d_type in struct dirent: the type comes from the dirent's stat extension or fstatat(); fchmod() on a directory answers ENOSYS: fchmodat() on "."; st_mtim instead of st_mtimespec; no /proc/thread-self/children; <gulliver.h> for the little-endian conversions; no mapping past the end of a file), the automatic C++ toolchain for a compiler on QNX itself (libc++, -D_QNX_SOURCE, no module maps, no layering check), unzip called with -d before the archive (QNX's busybox unzip), javac's -proc:full and --add-opens for JDK 25 in the bootstrap, and protobuf 3.19.6, gRPC 1.47.0 and Abseil 20230802.0 taken from QNX's forks of them (github.com/qnx-ports, tags qnx-v3.19.6, qnx-v1.47.0, qnx-20230802.0) instead of the copies in the archive's derived/distdir. Unchanged from QNX's file.
+QNX's own port of Bazel 6.5.0 (qnx-ports/aports, extra/bazel6, its qnx.patch on the upstream 6.5.0 distribution archive; the bazel6 package oss.qnx.com ships): QNX as an operating system Bazel knows -- OS.QNX in the server (shell, platform and CPU detection: @platforms//os:qnx, the CPU values qnx_x64 and qnx_arm64, the JNI library name), the //src/conditions:qnx settings and what they select (the BSD variants of the client's and the JNI library's system code, -lsocket for the client, no Linux sandbox, the JDK's include/qnx/jni_md.h), the system calls QNX does differently (statvfs() for the file system type, no d_type in struct dirent: the type comes from the dirent's stat extension or fstatat(); fchmod() on a directory answers ENOSYS: fchmodat() on "."; st_mtim instead of st_mtimespec; no /proc/thread-self/children; <gulliver.h> for the little-endian conversions; no mapping past the end of a file), the automatic C++ toolchain for a compiler on QNX itself (libc++, -D_QNX_SOURCE, no module maps, no layering check), unzip called with -d before the archive (QNX's busybox unzip), javac's -proc:full for JDK 25 in the bootstrap (6.6.0 has the --add-opens of QNX's file upstream, so that hunk is dropped), and protobuf 3.19.6, gRPC 1.47.0 and Abseil 20230802.0 taken from QNX's forks of them (github.com/qnx-ports, tags qnx-v3.19.6, qnx-v1.47.0, qnx-20230802.0) instead of the copies in the archive's derived/distdir. Otherwise unchanged from QNX's file.
 
 Upstream-Status: QNX-specific (from qnx-ports)
 
@@ -81,14 +81,6 @@ index 8528e431fc..b95b4f0e5b 100755
    done
  }
  
-@@ -447,6 +447,7 @@ function run_bazel_jar() {
-       -XX:+HeapDumpOnOutOfMemoryError -Xverify:none -Dfile.encoding=ISO-8859-1 \
-       -XX:HeapDumpPath=${OUTPUT_DIR} \
-       -Djava.util.logging.config.file=${OUTPUT_DIR}/javalog.properties \
-+      --add-opens=java.base/java.lang=ALL-UNNAMED \
-       ${JNI_FLAGS} \
-       -jar ${ARCHIVE_DIR}/libblaze.jar \
-       --batch \
 diff --git a/scripts/packages/template_bin.sh b/scripts/packages/template_bin.sh
 index 974a19bf01..a3a5d64267 100755
 --- a/scripts/packages/template_bin.sh

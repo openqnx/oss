@@ -1,13 +1,16 @@
 # python-dateutil (run-time dependency of pandas).
 # Pure Python: the published wheel is platform independent, so it is
 # installed as released (see scripts/lib/pywheel.sh).
-VERSION=2.9.0.post0
-TARBALL=https://files.pythonhosted.org/packages/ec/57/56b9bcc3c9c6a792fcbaf139543cee77261f3651ca9da0c93f5c1221264b/python_dateutil-2.9.0.post0-py2.py3-none-any.whl
-SHA256=a8b2bc7bffae282281c8140a97d3aa9c14da0b136dfe83f850eea9a5f7470427
-DEPS="python3 python3-six"
-# dateutil imports six at run time (dateutil/parser); pure Python, so no
+# 4.0: no six any more. Since 3.0 dateutil carries no time zone database:
+# tz.gettz() reads the system's (dateutil.tz.TZPATH) and then the tzdata
+# package -- a QNX target has no /usr/share/zoneinfo, so tzdata it is.
+VERSION=4.0.0
+TARBALL=https://files.pythonhosted.org/packages/2f/a9/52b89563d154433d79b51ed1eb4842bf7334cb2696891a7fe135618853d7/python_dateutil-4.0.0-py3-none-any.whl
+SHA256=a5e246f79eb80475e691bf93862cead98decd8a498cf53ba0516fcdc0f50dc1c
+DEPS="python3 python3-tzdata"
+# tzdata is imported at run time (dateutil.tz); pure Python, so no
 # DT_NEEDED shows it.
-RUNTIME_DEPS="python3 python3-six"
+RUNTIME_DEPS="python3 python3-tzdata"
 BUILDSYS=custom
 source "$WS/scripts/lib/pywheel.sh"
 do_fetch() { qnx_py_fetch_wheel; }

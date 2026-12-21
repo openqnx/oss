@@ -1,4 +1,4 @@
-# cmake 4.5.1
+# cmake 4.5.2
 
 > Cross-platform build system generator
 
@@ -6,7 +6,7 @@
 
 | | |
 |---|---|
-| Upstream | https://gitlab.kitware.com/cmake/cmake.git (tag `v4.5.1`) |
+| Upstream | https://gitlab.kitware.com/cmake/cmake.git (tag `v4.5.2`) |
 | Build system | CMake |
 | QNX patches | 0 |
 | Build dependencies | [`openssl`](../openssl/) [`zlib`](../zlib/) [`curl`](../curl/) [`libuv`](../libuv/) |
@@ -67,21 +67,21 @@ source ./env.sh aarch64le              # or x86_64; once per shell
 
 `env.sh` sets up the cross compiler (`qcc`/`q++`), the staging tree `stage/<arch>/usr/local` (= `/usr/local` on the target), pkg-config, and the CMake/Meson toolchain files.
 
-**Build the dependencies first** (8 component(s)), or let `qnxbuild` do it:
+**Build the dependencies first** (10 component(s)), or let `qnxbuild` do it:
 
 ```bash
 ./scripts/qnxbuild openssl zlib curl libuv
 ```
 
-<details><summary>Full build chain (8)</summary>
+<details><summary>Full build chain (10)</summary>
 
-[`brotli`](../brotli/) [`c-ares`](../c-ares/) [`curl`](../curl/) [`libuv`](../libuv/) [`nghttp2`](../nghttp2/) [`openssl`](../openssl/) [`zlib`](../zlib/) [`zstd`](../zstd/)
+[`brotli`](../brotli/) [`c-ares`](../c-ares/) [`curl`](../curl/) [`libuv`](../libuv/) [`nghttp2`](../nghttp2/) [`nghttp3`](../nghttp3/) [`ngtcp2`](../ngtcp2/) [`openssl`](../openssl/) [`zlib`](../zlib/) [`zstd`](../zstd/)
 </details>
 
 ### 2. Get the upstream source
 
 ```bash
-git clone --depth 1 -b v4.5.1 --recurse-submodules --shallow-submodules \
+git clone --depth 1 -b v4.5.2 --recurse-submodules --shallow-submodules \
     https://gitlab.kitware.com/cmake/cmake.git src/cmake
 ```
 
@@ -206,17 +206,19 @@ Results recorded in [`tests/results/`](../../tests/results/) (`scripts/record-re
 | aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | cmake 4.1.1-r0 | ✅ PASS | 2026-11-21 | [log](../../tests/logs/8.0.6/aarch64le/cmake-4.1.1-r0.log) |
 | aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | cmake 4.5.1-r0 | ✅ PASS | 2026-11-24 | [log](../../tests/logs/8.0.6/aarch64le/cmake-4.5.1-r0.log) |
 | aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | cmake 4.5.1-r1 | ✅ PASS | 2026-11-27 | [log](../../tests/logs/8.0.6/aarch64le/cmake-4.5.1-r1.log) |
+| aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | cmake 4.5.2-r0 | ✅ PASS | 2026-12-21 | [log](../../tests/logs/8.0.6/aarch64le/cmake-4.5.2-r0.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image | apk:local-dists | cmake 4.1.1-r0 | ✅ PASS | 2026-10-31 | [log](../../tests/logs/x86_64/cmake-4.1.1-r0.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image | apk:local-dists | cmake 4.1.1-r1 | ✅ PASS | 2026-11-01 | [log](../../tests/logs/x86_64/cmake-4.1.1-r1.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | cmake 4.1.1-r0 | ✅ PASS | 2026-11-21 | [log](../../tests/logs/8.0.6/x86_64/cmake-4.1.1-r0.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | cmake 4.5.1-r0 | ✅ PASS | 2026-11-24 | [log](../../tests/logs/8.0.6/x86_64/cmake-4.5.1-r0.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | cmake 4.5.1-r1 | ✅ PASS | 2026-11-27 | [log](../../tests/logs/8.0.6/x86_64/cmake-4.5.1-r1.log) |
+| x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | cmake 4.5.2-r0 | ✅ PASS | 2026-12-21 | [log](../../tests/logs/8.0.6/x86_64/cmake-4.5.2-r0.log) |
 
 The targets are stock QNX SDP 8.0 QEMU images; [docs/qemu-test-vms.md](../../docs/qemu-test-vms.md) shows how to build the same ones and run the same commands yourself.
 
 ## Versions
 
-This recipe builds **4.5.1**. Kept from earlier: `4.1.1` ([recipe and patches](versions/4.1.1/)). Every version stays available: packages in `dists/8.0/<arch>/` (`apk add cmake=<version>`), sources in `ported/cmake/<version>/`, results per version in `tests/results/`. Newer upstream releases: `scripts/check-updates cmake`; port one with `scripts/port-update cmake`.
+This recipe builds **4.5.2**. Kept from earlier: `4.1.1` ([recipe and patches](versions/4.1.1/)), `4.5.1` ([recipe and patches](versions/4.5.1/)). Every version stays available: packages in `dists/8.0/<arch>/` (`apk add cmake=<version>`), sources in `ported/cmake/<version>/`, results per version in `tests/results/`. Newer upstream releases: `scripts/check-updates cmake`; port one with `scripts/port-update cmake`.
 
 <details><summary>recipe.sh</summary>
 
@@ -224,7 +226,7 @@ This recipe builds **4.5.1**. Kept from earlier: `4.1.1` ([recipe and patches](v
 # CMake for the target (to build software on the board). Built with the host
 # CMake and the QNX toolchain file; its bundled third-party libraries are used
 # except where this tree provides them. Version as in the QNX Everywhere image.
-VERSION=4.5.1; GIT=https://gitlab.kitware.com/cmake/cmake.git; REF=v4.5.1
+VERSION=4.5.2; GIT=https://gitlab.kitware.com/cmake/cmake.git; REF=v4.5.2
 DEPS="openssl zlib curl libuv"
 # CMake's own C++ feature probes treat any compiler output as failure, and
 # qcc always prints "cc: warning - lang-c++ is deprecated" (CMake's QCC module

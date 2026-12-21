@@ -1,4 +1,4 @@
-# onnx 1.23.2
+# onnx 1.24.0
 
 > Open Neural Network Exchange (ONNX) format library for AI models
 
@@ -6,7 +6,7 @@
 
 | | |
 |---|---|
-| Upstream | https://github.com/onnx/onnx.git (tag `v1.23.2`) |
+| Upstream | https://github.com/onnx/onnx.git (tag `v1.24.0`) |
 | Build system | CMake |
 | QNX patches | 0 |
 | Build dependencies | [`protobuf`](../protobuf/) |
@@ -81,7 +81,7 @@ source ./env.sh aarch64le              # or x86_64; once per shell
 ### 2. Get the upstream source
 
 ```bash
-git clone --depth 1 -b v1.23.2 --recurse-submodules --shallow-submodules \
+git clone --depth 1 -b v1.24.0 --recurse-submodules --shallow-submodules \
     https://github.com/onnx/onnx.git src/onnx
 ```
 
@@ -117,13 +117,13 @@ do_install() { DESTDIR="$STAGE" cmake --install "$B"; }
 
 Why the configuration looks like this (from [`recipe.sh`](recipe.sh)):
 
-- ONNX generates its schema sources with protoc while it builds, so it needs a protoc that runs on the build host -- and protobuf 29 gencode compiles only against the exact same runtime version, so it must be the host protoc the protobuf recipe builds (29.3), not a distribution one. The code generator scripts are Python and need the host interpreter, which the QNX toolchain file would otherwise look for in the target sysroot.
+- ONNX generates its schema sources with protoc while it builds, so it needs a protoc that runs on the build host -- and protobuf 29 gencode compiles only against the exact same runtime version, so it must be the host protoc the protobuf recipe builds (29.6), not a distribution one. The code generator scripts are Python and need the host interpreter, which the QNX toolchain file would otherwise look for in the target sysroot.
 
 Or all of steps 2–4 at once: `./scripts/qnxbuild -a $QNX_ARCH onnx`.
 
 ### 5. What it installs
 
-117 files under `/usr/local`: 2 shared-library entries, 111 headers.
+125 files under `/usr/local`: 2 shared-library entries, 119 headers.
 
 ```
 /usr/local/lib/libonnx.so
@@ -211,28 +211,32 @@ Results recorded in [`tests/results/`](../../tests/results/) (`scripts/record-re
 | aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | onnx 1.17.0-r0 | ✅ PASS | 2026-11-21 | [log](../../tests/logs/8.0.6/aarch64le/onnx-1.17.0-r0.log) |
 | aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | onnx 1.23.2-r0 | ✅ PASS | 2026-11-24 | [log](../../tests/logs/8.0.6/aarch64le/onnx-1.23.2-r0.log) |
 | aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | onnx 1.23.2-r1 | ✅ PASS | 2026-11-27 | [log](../../tests/logs/8.0.6/aarch64le/onnx-1.23.2-r1.log) |
+| aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | onnx 1.24.0-r0 | ✅ PASS | 2026-12-20 | [log](../../tests/logs/8.0.6/aarch64le/onnx-1.24.0-r0.log) |
+| aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | onnx 1.24.0-r1 | ✅ PASS | 2026-12-21 | [log](../../tests/logs/8.0.6/aarch64le/onnx-1.24.0-r1.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image | apk:local-dists | onnx 1.17.0-r0 | ✅ PASS | 2026-10-31 | [log](../../tests/logs/x86_64/onnx-1.17.0-r0.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image | apk:local-dists | onnx 1.17.0-r0 | ✅ PASS | 2026-11-01 | [log](../../tests/logs/x86_64/onnx-1.17.0-r0.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image | apk:local-dists | onnx 1.17.0-r1 | ✅ PASS | 2026-11-03 | [log](../../tests/logs/x86_64/onnx-1.17.0-r1.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | onnx 1.17.0-r0 | ✅ PASS | 2026-11-21 | [log](../../tests/logs/8.0.6/x86_64/onnx-1.17.0-r0.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | onnx 1.23.2-r0 | ✅ PASS | 2026-11-24 | [log](../../tests/logs/8.0.6/x86_64/onnx-1.23.2-r0.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | onnx 1.23.2-r1 | ✅ PASS | 2026-11-27 | [log](../../tests/logs/8.0.6/x86_64/onnx-1.23.2-r1.log) |
+| x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | onnx 1.24.0-r0 | ✅ PASS | 2026-12-20 | [log](../../tests/logs/8.0.6/x86_64/onnx-1.24.0-r0.log) |
+| x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | onnx 1.24.0-r1 | ✅ PASS | 2026-12-21 | [log](../../tests/logs/8.0.6/x86_64/onnx-1.24.0-r1.log) |
 
 The targets are stock QNX SDP 8.0 QEMU images; [docs/qemu-test-vms.md](../../docs/qemu-test-vms.md) shows how to build the same ones and run the same commands yourself.
 
 ## Versions
 
-This recipe builds **1.23.2**. Kept from earlier: `1.17.0` ([recipe and patches](versions/1.17.0/)). Every version stays available: packages in `dists/8.0/<arch>/` (`apk add onnx=<version>`), sources in `ported/onnx/<version>/`, results per version in `tests/results/`. Newer upstream releases: `scripts/check-updates onnx`; port one with `scripts/port-update onnx`.
+This recipe builds **1.24.0**. Kept from earlier: `1.17.0` ([recipe and patches](versions/1.17.0/)), `1.23.2` ([recipe and patches](versions/1.23.2/)). Every version stays available: packages in `dists/8.0/<arch>/` (`apk add onnx=<version>`), sources in `ported/onnx/<version>/`, results per version in `tests/results/`. Newer upstream releases: `scripts/check-updates onnx`; port one with `scripts/port-update onnx`.
 
 <details><summary>recipe.sh</summary>
 
 ```bash
-VERSION=1.23.2; GIT=https://github.com/onnx/onnx.git; REF=v1.23.2
+VERSION=1.24.0; GIT=https://github.com/onnx/onnx.git; REF=v1.24.0
 DEPS="protobuf"
 # ONNX generates its schema sources with protoc while it builds, so it needs a
 # protoc that runs on the build host -- and protobuf 29 gencode compiles only
 # against the exact same runtime version, so it must be the host protoc the
-# protobuf recipe builds (29.3), not a distribution one. The code generator
+# protobuf recipe builds (29.6), not a distribution one. The code generator
 # scripts are Python and need the host interpreter, which the QNX toolchain
 # file would otherwise look for in the target sysroot.
 _host_protoc() {
@@ -240,7 +244,7 @@ _host_protoc() {
   p=$(find "$HB" -maxdepth 1 -name 'protoc*' -type f -perm -u+x 2>/dev/null | head -1)
   if [ -z "$p" ]; then
     local PS="$SRC_DIR/protobuf"
-    [ -d "$PS" ] || git clone -q --depth 1 -b v29.3 --recurse-submodules https://github.com/protocolbuffers/protobuf.git "$PS"
+    [ -d "$PS" ] || git clone -q --depth 1 -b v29.6 --recurse-submodules https://github.com/protocolbuffers/protobuf.git "$PS"
     cmake -S "$PS" -B "$HB" -G Ninja -DCMAKE_BUILD_TYPE=Release -Dprotobuf_BUILD_TESTS=OFF \
       -Dprotobuf_ABSL_PROVIDER=module -DBUILD_SHARED_LIBS=OFF >&2 && cmake --build "$HB" --target protoc >&2
     p=$(find "$HB" -maxdepth 1 -name 'protoc*' -type f -perm -u+x | head -1)

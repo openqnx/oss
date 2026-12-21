@@ -4,9 +4,9 @@
 # Its console scripts are written as launchers in bin/ (qnx_py_scripts).
 # Pure Python: the published wheel is platform independent, so it is
 # installed as released (see scripts/lib/pywheel.sh).
-VERSION=1.3.1
-TARBALL=https://files.pythonhosted.org/packages/01/ad/15231771ae8631f4ce56830fba6f9a4c36428e5818121e14f1587dc5b88a/jupyter_builder-1.3.1-py3-none-any.whl
-SHA256=710eb748e5c95d0436ee6854f5e3817db56b6e9976a4c6a1fd155908c7d093f3
+VERSION=1.4.0
+TARBALL=https://files.pythonhosted.org/packages/09/6b/387457a46899524d2fb8ed7f03972b2037b37c34746dc84e7a58d78e539d/jupyter_builder-1.4.0-py3-none-any.whl
+SHA256=ccf76aec76d30e3d70c959364a5827efeb027997caa24056f9746cae05d22d8a
 DEPS="python3 python3-jupyter-core python3-traitlets"
 # Python modules are imported, not linked: what they need is named here.
 RUNTIME_DEPS="python3 python3-jupyter-core python3-traitlets"

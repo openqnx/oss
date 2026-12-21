@@ -1,14 +1,15 @@
 # OpenVINO: Intel's toolkit for running neural networks -- the runtime
 # (libopenvino), the CPU plugin, the model readers (IR, ONNX, TensorFlow,
-# TensorFlow Lite, PaddlePaddle and PyTorch front ends; the PyTorch one takes
-# models traced in Python), the C API and benchmark_app. The JAX reader is
+# TensorFlow Lite, PaddlePaddle, PyTorch and GGUF front ends; the PyTorch one
+# takes models traced in Python, the GGUF one -- llama.cpp's files, built since
+# 2026.5 -- is loaded by name only), the C API and benchmark_app. The JAX reader is
 # for Python only (OpenVINO installs it only with the Python package):
 # python3-openvino has it.
 # QNX's port is github.com/qnx-ports/openvino (branch qnx-2026.1.2) with its
 # forks of the CPU plugin's oneDNN and MLAS; what was taken from it and what
 # was changed is in the patches (0001, 0004, 0005: QNX's; the rest ours) and
 # in the port notes.
-VERSION=2026.1.2; GIT=https://github.com/openvinotoolkit/openvino.git; REF=2026.1.2
+VERSION=2026.5.1; GIT=https://github.com/openvinotoolkit/openvino.git; REF=2026.5.1
 # onetbb: the threading runtime (THREADING=TBB). protobuf + onnx: the ONNX,
 # TensorFlow and PaddlePaddle readers (ONNX's own library, not the bundled
 # copy). pugixml: the IR reader. snappy: compressed TensorFlow checkpoints.
@@ -32,7 +33,7 @@ BUILDSYS=custom
 
 # ONNX, TensorFlow and PaddlePaddle readers compile their .proto files during
 # the build with protoc, which must run on the build machine and be exactly
-# the staged protobuf's version (29.3): protobuf's generated code compiles
+# the staged protobuf's version (29.6): protobuf's generated code compiles
 # only against the same runtime. Built like the onnx component's, in the same
 # place, so the two share it.
 _host_protoc() {
@@ -40,7 +41,7 @@ _host_protoc() {
   p=$(find "$HB" -maxdepth 1 -name 'protoc*' -type f -perm -u+x 2>/dev/null | head -1)
   if [ -z "$p" ]; then
     local PS="$SRC_DIR/protobuf"
-    [ -d "$PS" ] || git clone -q --depth 1 -b v29.3 --recurse-submodules https://github.com/protocolbuffers/protobuf.git "$PS"
+    [ -d "$PS" ] || git clone -q --depth 1 -b v29.6 --recurse-submodules https://github.com/protocolbuffers/protobuf.git "$PS"
     cmake -S "$PS" -B "$HB" -G Ninja -DCMAKE_BUILD_TYPE=Release -Dprotobuf_BUILD_TESTS=OFF \
       -Dprotobuf_ABSL_PROVIDER=module -DBUILD_SHARED_LIBS=OFF >&2 && cmake --build "$HB" --target protoc >&2
     p=$(find "$HB" -maxdepth 1 -name 'protoc*' -type f -perm -u+x | head -1)
@@ -107,7 +108,7 @@ _ov_args() {
     -DENABLE_SYSTEM_FLATBUFFERS=ON -DFlatbuffers_DIR="$fbdir"
     -DENABLE_OV_ONNX_FRONTEND=ON -DENABLE_OV_IR_FRONTEND=ON -DENABLE_OV_TF_FRONTEND=ON
     -DENABLE_OV_TF_LITE_FRONTEND=ON -DENABLE_OV_PADDLE_FRONTEND=ON
-    -DENABLE_OV_PYTORCH_FRONTEND=ON -DENABLE_OV_JAX_FRONTEND=ON
+    -DENABLE_OV_PYTORCH_FRONTEND=ON -DENABLE_OV_JAX_FRONTEND=ON -DENABLE_OV_GGUF_FRONTEND=ON
     -DENABLE_PROFILING_ITT=OFF -DENABLE_PROFILING_FIRST_INFERENCE=OFF
     -DENABLE_NCC_STYLE=OFF -DENABLE_CLANG_FORMAT=OFF -DCMAKE_DISABLE_FIND_PACKAGE_OpenCV=ON )
   # aarch64: the CPU plugin links the ComputeLibrary component's shared

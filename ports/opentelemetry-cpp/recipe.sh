@@ -14,7 +14,7 @@
 # machine programs: the ones the protobuf and grpc recipes built for
 # themselves (build/host/protobuf, build/host/grpc).  protobuf 29 gencode only
 # compiles against the exact runtime version, which is why it has to be that
-# protoc (29.3) and not any other one on the PATH.
+# protoc (29.6) and not any other one on the PATH.
 VERSION=1.30.0; GIT=https://github.com/open-telemetry/opentelemetry-cpp.git; REF=v1.30.0
 DEPS="protobuf grpc abseil curl nlohmann_json zlib openssl c-ares re2"
 BUILDSYS=cmake

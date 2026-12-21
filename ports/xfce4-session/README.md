@@ -1,4 +1,4 @@
-# xfce4-session 4.20.4
+# xfce4-session 4.20.5
 
 > Xfce session manager
 
@@ -6,8 +6,8 @@
 
 | | |
 |---|---|
-| Upstream | https://archive.xfce.org/src/xfce/xfce4-session/4.20/xfce4-session-4.20.4.tar.bz2 |
-| SHA-256 | `805c373378d080754d69dd2f20db95cdc066c89a4f024a41435ca0d66571c402` |
+| Upstream | https://archive.xfce.org/src/xfce/xfce4-session/4.20/xfce4-session-4.20.5.tar.bz2 |
+| SHA-256 | `822164c8619f9fcf23e07f6a0141da5b34b93238cf176bd4c4e35b1eb1ecb119` |
 | Build system | GNU Autotools |
 | QNX patches | 3 |
 | Build dependencies | [`glib`](../glib/) [`gtk3`](../gtk3/) [`libxfce4util`](../libxfce4util/) [`libxfce4ui`](../libxfce4ui/) [`xfconf`](../xfconf/) [`libxfce4windowing`](../libxfce4windowing/) [`gtk-layer-shell`](../gtk-layer-shell/) |
@@ -82,10 +82,10 @@ source ./env.sh aarch64le              # or x86_64; once per shell
 ### 2. Get the upstream source
 
 ```bash
-URL=https://archive.xfce.org/src/xfce/xfce4-session/4.20/xfce4-session-4.20.4.tar.bz2
+URL=https://archive.xfce.org/src/xfce/xfce4-session/4.20/xfce4-session-4.20.5.tar.bz2
 mkdir -p dist src/xfce4-session
 curl -fL -o dist/$(basename $URL) $URL
-echo "805c373378d080754d69dd2f20db95cdc066c89a4f024a41435ca0d66571c402  dist/$(basename $URL)" | sha256sum -c -
+echo "822164c8619f9fcf23e07f6a0141da5b34b93238cf176bd4c4e35b1eb1ecb119  dist/$(basename $URL)" | sha256sum -c -
 tar xf dist/$(basename $URL) -C src/xfce4-session --strip-components=1
 ```
 
@@ -254,18 +254,20 @@ Results recorded in [`tests/results/`](../../tests/results/) (`scripts/record-re
 | aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | xfce4-session 4.20.4-r0 | ✅ PASS | 2026-11-25 | [log](../../tests/logs/8.0.6/aarch64le/xfce4-session-4.20.4-r0.log) |
 | aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | xfce4-session 4.20.4-r1 | ✅ PASS | 2026-12-08 | [log](../../tests/logs/8.0.6/aarch64le/xfce4-session-4.20.4-r1.log) |
 | aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | xfce4-session 4.20.4-r2 | ✅ PASS | 2026-12-12 | [log](../../tests/logs/8.0.6/aarch64le/xfce4-session-4.20.4-r2.log) |
+| aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | xfce4-session 4.20.5-r0 | ✅ PASS | 2026-12-22 | [log](../../tests/logs/8.0.6/aarch64le/xfce4-session-4.20.5-r0.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image | apk:local-dists | xfce4-session 4.20.2-r0 | ✅ PASS | 2026-10-31 | [log](../../tests/logs/x86_64/xfce4-session-4.20.2-r0.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image | apk:local-dists | xfce4-session 4.20.2-r0 | ✅ PASS | 2026-11-01 | [log](../../tests/logs/x86_64/xfce4-session-4.20.2-r0.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | xfce4-session 4.20.2-r0 | ✅ PASS | 2026-11-21 | [log](../../tests/logs/8.0.6/x86_64/xfce4-session-4.20.2-r0.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | xfce4-session 4.20.4-r0 | ✅ PASS | 2026-11-25 | [log](../../tests/logs/8.0.6/x86_64/xfce4-session-4.20.4-r0.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | xfce4-session 4.20.4-r1 | ✅ PASS | 2026-12-08 | [log](../../tests/logs/8.0.6/x86_64/xfce4-session-4.20.4-r1.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | xfce4-session 4.20.4-r2 | ✅ PASS | 2026-12-12 | [log](../../tests/logs/8.0.6/x86_64/xfce4-session-4.20.4-r2.log) |
+| x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | xfce4-session 4.20.5-r0 | ✅ PASS | 2026-12-22 | [log](../../tests/logs/8.0.6/x86_64/xfce4-session-4.20.5-r0.log) |
 
 The targets are stock QNX SDP 8.0 QEMU images; [docs/qemu-test-vms.md](../../docs/qemu-test-vms.md) shows how to build the same ones and run the same commands yourself.
 
 ## Versions
 
-This recipe builds **4.20.4**. Kept from earlier: `4.20.2` ([recipe and patches](versions/4.20.2/)). Every version stays available: packages in `dists/8.0/<arch>/` (`apk add xfce4-session=<version>`), sources in `ported/xfce4-session/<version>/`, results per version in `tests/results/`. Newer upstream releases: `scripts/check-updates xfce4-session`; port one with `scripts/port-update xfce4-session`.
+This recipe builds **4.20.5**. Kept from earlier: `4.20.2` ([recipe and patches](versions/4.20.2/)), `4.20.4` ([recipe and patches](versions/4.20.4/)). Every version stays available: packages in `dists/8.0/<arch>/` (`apk add xfce4-session=<version>`), sources in `ported/xfce4-session/<version>/`, results per version in `tests/results/`. Newer upstream releases: `scripts/check-updates xfce4-session`; port one with `scripts/port-update xfce4-session`.
 
 <details><summary>recipe.sh</summary>
 
@@ -273,9 +275,9 @@ This recipe builds **4.20.4**. Kept from earlier: `4.20.2` ([recipe and patches]
 # xfce4-session: session manager.
 # The QNX Everywhere 8.0.4r1 image has the 4.21 development snapshot; the
 # 4.20 release is used here to match the Xfce 4.20 libraries in this tree.
-VERSION=4.20.4
-TARBALL=https://archive.xfce.org/src/xfce/xfce4-session/4.20/xfce4-session-4.20.4.tar.bz2
-SHA256=805c373378d080754d69dd2f20db95cdc066c89a4f024a41435ca0d66571c402
+VERSION=4.20.5
+TARBALL=https://archive.xfce.org/src/xfce/xfce4-session/4.20/xfce4-session-4.20.5.tar.bz2
+SHA256=822164c8619f9fcf23e07f6a0141da5b34b93238cf176bd4c4e35b1eb1ecb119
 # Also linked at run time (found by scripts/gen-dependency-index): gtk-layer-shell
 DEPS="glib gtk3 libxfce4util libxfce4ui xfconf libxfce4windowing gtk-layer-shell"
 BUILDSYS=autotools

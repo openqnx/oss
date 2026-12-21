@@ -1,4 +1,4 @@
-VERSION=29.3; GIT=https://github.com/protocolbuffers/protobuf.git; REF=v29.3
+VERSION=29.6; GIT=https://github.com/protocolbuffers/protobuf.git; REF=v29.6
 DEPS="zlib abseil"
 # protoc must run on the *host* during the build, so a native protoc is built
 # first and handed to the cross build via protobuf_PROTOC_EXE.
@@ -15,6 +15,14 @@ _common=( -DBUILD_SHARED_LIBS=ON -Dprotobuf_BUILD_TESTS=OFF
           -DCMAKE_POSITION_INDEPENDENT_CODE=ON )
 do_configure() {
   local HB="$BUILD_DIR/host/protobuf"
+  # The host protoc stays in build/host/protobuf between builds (the other
+  # components take it from there), so it is rebuilt when it is not this
+  # VERSION: a protoc 29.3 left from before made 29.3 gencode that the 29.6
+  # headers reject ("Protobuf C++ gencode is built with an incompatible
+  # version").
+  if [ -x "$HB/protoc" ] && [ "$("$HB/protoc" --version 2>/dev/null)" != "libprotoc $VERSION" ]; then
+    rm -rf "$HB"
+  fi
   if [ ! -x "$HB/protoc" ]; then
     mkdir -p "$HB"
     cmake -S "$S" -B "$HB" -G Ninja -DCMAKE_BUILD_TYPE=Release \

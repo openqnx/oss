@@ -8,7 +8,7 @@
 # (zserio.jar, from the release or `pip install zserio`); it is not part of
 # this package, and code generated with the same zserio release compiles
 # against these headers.
-VERSION=2.20.0; GIT=https://github.com/ndsev/zserio.git; REF=v2.20.0
+VERSION=2.20.1; GIT=https://github.com/ndsev/zserio.git; REF=v2.20.1
 SUBDIR=compiler/extensions/cpp/runtime/src
 # Upstream builds the runtime as a static library and has no install rules
 # for it (its own "install" copies the sources). The archive is built with

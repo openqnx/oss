@@ -1,4 +1,4 @@
-# glslang 1.4.363.0
+# glslang 1.4.370.0
 
 > Khronos reference front end for GLSL, ESSL and HLSL, and SPIR-V generator
 
@@ -6,7 +6,7 @@
 
 | | |
 |---|---|
-| Upstream | https://github.com/KhronosGroup/glslang.git (tag `vulkan-sdk-1.4.363.0`) |
+| Upstream | https://github.com/KhronosGroup/glslang.git (tag `vulkan-sdk-1.4.370.0`) |
 | Build system | CMake |
 | QNX patches | 0 |
 | Build dependencies | [`spirv-tools`](../spirv-tools/) [`spirv-headers`](../spirv-headers/) |
@@ -76,7 +76,7 @@ source ./env.sh aarch64le              # or x86_64; once per shell
 ### 2. Get the upstream source
 
 ```bash
-git clone --depth 1 -b vulkan-sdk-1.4.363.0 --recurse-submodules --shallow-submodules \
+git clone --depth 1 -b vulkan-sdk-1.4.370.0 --recurse-submodules --shallow-submodules \
     https://github.com/KhronosGroup/glslang.git src/glslang
 ```
 
@@ -119,13 +119,13 @@ Or all of steps 2–4 at once: `./scripts/qnxbuild -a $QNX_ARCH glslang`.
 ```
 /usr/local/lib/libSPIRV.so
 /usr/local/lib/libSPIRV.so.16
-/usr/local/lib/libSPIRV.so.16.6.0
+/usr/local/lib/libSPIRV.so.16.7.0
 /usr/local/lib/libglslang-default-resource-limits.so
 /usr/local/lib/libglslang-default-resource-limits.so.16
-/usr/local/lib/libglslang-default-resource-limits.so.16.6.0
+/usr/local/lib/libglslang-default-resource-limits.so.16.7.0
 /usr/local/lib/libglslang.so
 /usr/local/lib/libglslang.so.16
-/usr/local/lib/libglslang.so.16.6.0
+/usr/local/lib/libglslang.so.16.7.0
 /usr/local/bin/glslang
 /usr/local/bin/glslangValidator
 ```
@@ -207,16 +207,18 @@ Results recorded in [`tests/results/`](../../tests/results/) (`scripts/record-re
 | aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | glslang 1.4.321.0-r0 | ✅ PASS | 2026-11-24 | [log](../../tests/logs/8.0.6/aarch64le/glslang-1.4.321.0-r0.log) |
 | aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | glslang 1.4.321.0-r1 | ✅ PASS | 2026-11-27 | [log](../../tests/logs/8.0.6/aarch64le/glslang-1.4.321.0-r1.log) |
 | aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | glslang 1.4.363.0-r0 | ✅ PASS | 2026-12-18 | [log](../../tests/logs/8.0.6/aarch64le/glslang-1.4.363.0-r0.log) |
+| aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | glslang 1.4.370.0-r0 | ✅ PASS | 2026-12-21 | [log](../../tests/logs/8.0.6/aarch64le/glslang-1.4.370.0-r0.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image | apk:local-dists | glslang 1.4.321.0-r0 | ✅ PASS | 2026-11-04 | [log](../../tests/logs/x86_64/glslang-1.4.321.0-r0.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | glslang 1.4.321.0-r0 | ✅ PASS | 2026-11-24 | [log](../../tests/logs/8.0.6/x86_64/glslang-1.4.321.0-r0.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | glslang 1.4.321.0-r1 | ✅ PASS | 2026-11-27 | [log](../../tests/logs/8.0.6/x86_64/glslang-1.4.321.0-r1.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | glslang 1.4.363.0-r0 | ✅ PASS | 2026-12-18 | [log](../../tests/logs/8.0.6/x86_64/glslang-1.4.363.0-r0.log) |
+| x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | glslang 1.4.370.0-r0 | ✅ PASS | 2026-12-21 | [log](../../tests/logs/8.0.6/x86_64/glslang-1.4.370.0-r0.log) |
 
 The targets are stock QNX SDP 8.0 QEMU images; [docs/qemu-test-vms.md](../../docs/qemu-test-vms.md) shows how to build the same ones and run the same commands yourself.
 
 ## Versions
 
-This recipe builds **1.4.363.0**. Kept from earlier: `1.4.321.0` ([recipe and patches](versions/1.4.321.0/)). Every version stays available: packages in `dists/8.0/<arch>/` (`apk add glslang=<version>`), sources in `ported/glslang/<version>/`, results per version in `tests/results/`. Newer upstream releases: `scripts/check-updates glslang`; port one with `scripts/port-update glslang`.
+This recipe builds **1.4.370.0**. Kept from earlier: `1.4.321.0` ([recipe and patches](versions/1.4.321.0/)), `1.4.363.0` ([recipe and patches](versions/1.4.363.0/)). Every version stays available: packages in `dists/8.0/<arch>/` (`apk add glslang=<version>`), sources in `ported/glslang/<version>/`, results per version in `tests/results/`. Newer upstream releases: `scripts/check-updates glslang`; port one with `scripts/port-update glslang`.
 
 <details><summary>recipe.sh</summary>
 
@@ -225,7 +227,7 @@ This recipe builds **1.4.363.0**. Kept from earlier: `1.4.321.0` ([recipe and pa
 # generator -- glslangValidator (glslang) and the libraries shaderc and Vulkan
 # applications compile shaders with. glslang 16 removed spirv-remap and
 # libSPVRemapper (now spirv-opt's --canonicalize-ids pass, in spirv-tools).
-VERSION=1.4.363.0; GIT=https://github.com/KhronosGroup/glslang.git; REF=vulkan-sdk-1.4.363.0
+VERSION=1.4.370.0; GIT=https://github.com/KhronosGroup/glslang.git; REF=vulkan-sdk-1.4.370.0
 DEPS="spirv-tools spirv-headers"
 BUILDSYS=cmake
 # - the staged SPIRV-Tools (the same Vulkan SDK release) for -O/-Os, instead

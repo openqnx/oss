@@ -8,7 +8,7 @@ BUILDSYS=custom
 # The messages are generated at build time by protoc with gz-msgs' own protoc
 # plugin (gz-msgs_protoc_plugin) and two Python scripts, so all three must run
 # on the build machine:
-#   protoc   the protobuf recipe's host build (29.3, the version of the
+#   protoc   the protobuf recipe's host build (its VERSION, the version of the
 #            staged runtime: protobuf 29 gencode compiles only against the
 #            exact runtime version), wrapped to also search the staged
 #            include directory for google/protobuf/any.proto -- a protoc

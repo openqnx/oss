@@ -1,4 +1,4 @@
-# python3-opencv 4.12.0
+# python3-opencv 4.14.0
 
 > OpenCV Python bindings (the cv2 module) for the ported python3 and numpy
 
@@ -6,7 +6,7 @@
 
 | | |
 |---|---|
-| Upstream | https://github.com/opencv/opencv.git (tag `4.12.0`) |
+| Upstream | https://github.com/opencv/opencv.git (tag `4.14.0`) |
 | Build system | custom (see recipe) |
 | QNX patches | 0 |
 | Build dependencies | [`opencv`](../opencv/) [`python3`](../python3/) [`numpy`](../numpy/) |
@@ -78,7 +78,7 @@ source ./env.sh aarch64le              # or x86_64; once per shell
 ### 2. Get the upstream source
 
 ```bash
-git clone --depth 1 -b 4.12.0 --recurse-submodules --shallow-submodules \
+git clone --depth 1 -b 4.14.0 --recurse-submodules --shallow-submodules \
     https://github.com/opencv/opencv.git src/python3-opencv
 ```
 
@@ -147,7 +147,7 @@ do_install() {
 
 Why the configuration looks like this (from [`recipe.sh`](recipe.sh)):
 
-- cv2, OpenCV's Python bindings, for the ported python3 and numpy -- as a component of its own, so that the opencv component (the C++ libraries) does not come to depend on python3, numpy and openblas. OpenCV builds cv2 only as part of its own tree (its "standalone" mode for modules/python still needs the build directory of a full OpenCV build with the bindings generator run). So this recipe configures the same source tree with the configuration of ports/opencv -- read from that recipe, not copied -- plus the Python options, builds the one target opencv_python3 (the libraries it links are compiled again in this build directory and stay there), and installs the "python" install component only: the cv2 package in site-packages. The cv2 extension then needs libopencv_*.so.412 by soname, which the opencv component provides. Same tree and patches as the opencv component (the VERSION/GIT/REF line above must be the one of ports/opencv/recipe.sh: qnxbuild takes a tree fetched for anything else for a stale one). Fetched here only when it is not there yet.
+- cv2, OpenCV's Python bindings, for the ported python3 and numpy -- as a component of its own, so that the opencv component (the C++ libraries) does not come to depend on python3, numpy and openblas. OpenCV builds cv2 only as part of its own tree (its "standalone" mode for modules/python still needs the build directory of a full OpenCV build with the bindings generator run). So this recipe configures the same source tree with the configuration of ports/opencv -- read from that recipe, not copied -- plus the Python options, builds the one target opencv_python3 (the libraries it links are compiled again in this build directory and stay there), and installs the "python" install component only: the cv2 package in site-packages. The cv2 extension then needs libopencv_*.so.414 by soname, which the opencv component provides. Same tree and patches as the opencv component (the VERSION/GIT/REF line above must be the one of ports/opencv/recipe.sh: qnxbuild takes a tree fetched for anything else for a stale one). Fetched here only when it is not there yet.
 - cv2 imports numpy when it is loaded; libopencv_* and libpython are found from the extension's DT_NEEDED.
 - Only the "python" component: the libraries, headers and CMake files of this build are the opencv component's files.
 
@@ -155,7 +155,7 @@ Or all of steps 2–4 at once: `./scripts/qnxbuild -a $QNX_ARCH python3-opencv`.
 
 ### 5. What it installs
 
-58 files under `/usr/local`.
+60 files under `/usr/local`.
 
 The complete list is `stage/<arch>/.manifest/python3-opencv` after a build.
 
@@ -215,7 +215,7 @@ PASS python3-opencv
 2. **Staging audits** (`scripts/check-all`) over what it installs: every undefined symbol resolvable, no library taken from the SDP where this tree builds one, development links present, no duplicate files, no host binaries or build paths, no private copies of libc, every DT_NEEDED a plain soname.
 3. **On the target**: [`test_python3_opencv`](../../tests/src/) -- a program linked against python3-opencv the way an application would be -- run on QNX 8.0, each check printing `ok`/`FAIL`:
 
-   - version 4.12.0 and constants
+   - version 4.14.0 and constants
    - MatLike
    - rectangle (10,10)-(30,30) filled: 441 pixels set
    - its corners are where they were asked
@@ -247,18 +247,20 @@ Results recorded in [`tests/results/`](../../tests/results/) (`scripts/record-re
 | Arch | Target | Installed from | Version | Result | Date | Log |
 |---|---|---|---|---|---|---|
 | aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | python3-opencv 4.12.0-r0 | ✅ PASS | 2026-12-11 | [log](../../tests/logs/8.0.6/aarch64le/python3-opencv-4.12.0-r0.log) |
+| aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | python3-opencv 4.14.0-r0 | ✅ PASS | 2026-12-21 | [log](../../tests/logs/8.0.6/aarch64le/python3-opencv-4.14.0-r0.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | python3-opencv 4.12.0-r0 | ✅ PASS | 2026-12-11 | [log](../../tests/logs/8.0.6/x86_64/python3-opencv-4.12.0-r0.log) |
+| x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | python3-opencv 4.14.0-r0 | ✅ PASS | 2026-12-21 | [log](../../tests/logs/8.0.6/x86_64/python3-opencv-4.14.0-r0.log) |
 
 The targets are stock QNX SDP 8.0 QEMU images; [docs/qemu-test-vms.md](../../docs/qemu-test-vms.md) shows how to build the same ones and run the same commands yourself.
 
 ## Versions
 
-This recipe builds **4.12.0**. Every version stays available: packages in `dists/8.0/<arch>/` (`apk add python3-opencv=<version>`), sources in `ported/python3-opencv/<version>/`, results per version in `tests/results/`. Newer upstream releases: `scripts/check-updates python3-opencv`; port one with `scripts/port-update python3-opencv`.
+This recipe builds **4.14.0**. Kept from earlier: `4.12.0` ([recipe and patches](versions/4.12.0/)). Every version stays available: packages in `dists/8.0/<arch>/` (`apk add python3-opencv=<version>`), sources in `ported/python3-opencv/<version>/`, results per version in `tests/results/`. Newer upstream releases: `scripts/check-updates python3-opencv`; port one with `scripts/port-update python3-opencv`.
 
 <details><summary>recipe.sh</summary>
 
 ```bash
-VERSION=4.12.0; GIT=https://github.com/opencv/opencv.git; REF=4.12.0
+VERSION=4.14.0; GIT=https://github.com/opencv/opencv.git; REF=4.14.0
 # cv2, OpenCV's Python bindings, for the ported python3 and numpy -- as a
 # component of its own, so that the opencv component (the C++ libraries)
 # does not come to depend on python3, numpy and openblas.
@@ -270,7 +272,7 @@ VERSION=4.12.0; GIT=https://github.com/opencv/opencv.git; REF=4.12.0
 # copied -- plus the Python options, builds the one target opencv_python3
 # (the libraries it links are compiled again in this build directory and
 # stay there), and installs the "python" install component only: the cv2
-# package in site-packages. The cv2 extension then needs libopencv_*.so.412
+# package in site-packages. The cv2 extension then needs libopencv_*.so.414
 # by soname, which the opencv component provides.
 #
 # Same tree and patches as the opencv component (the VERSION/GIT/REF line

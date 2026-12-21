@@ -1,4 +1,4 @@
-# urdfdom_headers 1.1.2
+# urdfdom_headers 1.1.3
 
 > Header-only C++ data structures for the Unified Robot Description Format
 
@@ -6,7 +6,7 @@
 
 | | |
 |---|---|
-| Upstream | https://github.com/ros/urdfdom_headers.git (tag `1.1.2`) |
+| Upstream | https://github.com/ros/urdfdom_headers.git (tag `1.1.3`) |
 | Build system | CMake |
 | QNX patches | 0 |
 | Build dependencies | none |
@@ -69,7 +69,7 @@ No other component has to be built first.
 ### 2. Get the upstream source
 
 ```bash
-git clone --depth 1 -b 1.1.2 --recurse-submodules --shallow-submodules \
+git clone --depth 1 -b 1.1.3 --recurse-submodules --shallow-submodules \
     https://github.com/ros/urdfdom_headers.git src/urdfdom_headers
 ```
 
@@ -175,21 +175,23 @@ Results recorded in [`tests/results/`](../../tests/results/) (`scripts/record-re
 | aarch64le | QEMU aarch64le, vanilla mkqnximage image | apk:local-dists | urdfdom_headers 1.1.2-r0 | ✅ PASS | 2026-11-01 | [log](../../tests/logs/aarch64le/urdfdom_headers-1.1.2-r0.log) |
 | aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | urdfdom_headers 1.1.2-r0 | ✅ PASS | 2026-11-21 | [log](../../tests/logs/8.0.6/aarch64le/urdfdom_headers-1.1.2-r0.log) |
 | aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | urdfdom_headers 1.1.2-r1 | ✅ PASS | 2026-11-28 | [log](../../tests/logs/8.0.6/aarch64le/urdfdom_headers-1.1.2-r1.log) |
+| aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | urdfdom_headers 1.1.3-r0 | ✅ PASS | 2026-12-22 | [log](../../tests/logs/8.0.6/aarch64le/urdfdom_headers-1.1.3-r0.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image | apk:local-dists | urdfdom_headers 1.1.2-r0 | ✅ PASS | 2026-10-31 | [log](../../tests/logs/x86_64/urdfdom_headers-1.1.2-r0.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image | apk:local-dists | urdfdom_headers 1.1.2-r0 | ✅ PASS | 2026-11-01 | [log](../../tests/logs/x86_64/urdfdom_headers-1.1.2-r0.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | urdfdom_headers 1.1.2-r0 | ✅ PASS | 2026-11-21 | [log](../../tests/logs/8.0.6/x86_64/urdfdom_headers-1.1.2-r0.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | urdfdom_headers 1.1.2-r1 | ✅ PASS | 2026-11-27 | [log](../../tests/logs/8.0.6/x86_64/urdfdom_headers-1.1.2-r1.log) |
+| x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | urdfdom_headers 1.1.3-r0 | ✅ PASS | 2026-12-21 | [log](../../tests/logs/8.0.6/x86_64/urdfdom_headers-1.1.3-r0.log) |
 
 The targets are stock QNX SDP 8.0 QEMU images; [docs/qemu-test-vms.md](../../docs/qemu-test-vms.md) shows how to build the same ones and run the same commands yourself.
 
 ## Versions
 
-This recipe builds **1.1.2**. Every version stays available: packages in `dists/8.0/<arch>/` (`apk add urdfdom_headers=<version>`), sources in `ported/urdfdom_headers/<version>/`, results per version in `tests/results/`. Newer upstream releases: `scripts/check-updates urdfdom_headers`; port one with `scripts/port-update urdfdom_headers`.
+This recipe builds **1.1.3**. Kept from earlier: `1.1.2` ([recipe and patches](versions/1.1.2/)). Every version stays available: packages in `dists/8.0/<arch>/` (`apk add urdfdom_headers=<version>`), sources in `ported/urdfdom_headers/<version>/`, results per version in `tests/results/`. Newer upstream releases: `scripts/check-updates urdfdom_headers`; port one with `scripts/port-update urdfdom_headers`.
 
 <details><summary>recipe.sh</summary>
 
 ```bash
-VERSION=1.1.2; GIT=https://github.com/ros/urdfdom_headers.git; REF=1.1.2
+VERSION=1.1.3; GIT=https://github.com/ros/urdfdom_headers.git; REF=1.1.3
 CMAKE_ARGS_EXTRA=( )
 ```
 </details>

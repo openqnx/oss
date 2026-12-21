@@ -1,4 +1,4 @@
-# pcre2 10.49
+# pcre2 10.50
 
 > Perl compatible regular expressions library (PCRE2 API)
 
@@ -6,7 +6,7 @@
 
 | | |
 |---|---|
-| Upstream | https://github.com/PCRE2Project/pcre2.git (tag `pcre2-10.49`) |
+| Upstream | https://github.com/PCRE2Project/pcre2.git (tag `pcre2-10.50`) |
 | Build system | CMake |
 | QNX patches | 0 |
 | Build dependencies | [`zlib`](../zlib/) [`bzip2`](../bzip2/) |
@@ -76,7 +76,7 @@ source ./env.sh aarch64le              # or x86_64; once per shell
 ### 2. Get the upstream source
 
 ```bash
-git clone --depth 1 -b pcre2-10.49 --recurse-submodules --shallow-submodules \
+git clone --depth 1 -b pcre2-10.50 --recurse-submodules --shallow-submodules \
     https://github.com/PCRE2Project/pcre2.git src/pcre2
 ```
 
@@ -107,21 +107,21 @@ Or all of steps 2–4 at once: `./scripts/qnxbuild -a $QNX_ARCH pcre2`.
 
 ### 5. What it installs
 
-242 files under `/usr/local`: 12 shared-library entries, 1 programs, 2 headers.
+267 files under `/usr/local`: 12 shared-library entries, 1 programs, 2 headers.
 
 ```
 /usr/local/lib/libpcre2-16.so
 /usr/local/lib/libpcre2-16.so.0
-/usr/local/lib/libpcre2-16.so.0.16.1
+/usr/local/lib/libpcre2-16.so.0.17.0
 /usr/local/lib/libpcre2-32.so
 /usr/local/lib/libpcre2-32.so.0
-/usr/local/lib/libpcre2-32.so.0.16.1
+/usr/local/lib/libpcre2-32.so.0.17.0
 /usr/local/lib/libpcre2-8.so
 /usr/local/lib/libpcre2-8.so.0
-/usr/local/lib/libpcre2-8.so.0.16.1
+/usr/local/lib/libpcre2-8.so.0.17.0
 /usr/local/lib/libpcre2-posix.so
 /usr/local/lib/libpcre2-posix.so.3
-/usr/local/lib/libpcre2-posix.so.3.0.9
+/usr/local/lib/libpcre2-posix.so.3.0.10
 /usr/local/bin/pcre2-config
 ```
 
@@ -198,23 +198,25 @@ Results recorded in [`tests/results/`](../../tests/results/) (`scripts/record-re
 | aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | pcre2 10.49-r0 | ✅ PASS | 2026-11-24 | [log](../../tests/logs/8.0.6/aarch64le/pcre2-10.49-r0.log) |
 | aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | pcre2 10.49-r1 | ✅ PASS | 2026-11-27 | [log](../../tests/logs/8.0.6/aarch64le/pcre2-10.49-r1.log) |
 | aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | pcre2 10.49-r2 | ✅ PASS | 2026-12-12 | [log](../../tests/logs/8.0.6/aarch64le/pcre2-10.49-r2.log) |
+| aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | pcre2 10.50-r0 | ✅ PASS | 2026-12-21 | [log](../../tests/logs/8.0.6/aarch64le/pcre2-10.50-r0.log) |
 | x86_64 | QEMU x86_64 (mkqnximage image + SDP runtime libraries) | bundle | – | ✅ PASS | 2026-10-30 | – |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image | apk:local-dists | pcre2 10.44-r0 | ✅ PASS | 2026-11-01 | [log](../../tests/logs/x86_64/pcre2-10.44-r0.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | pcre2 10.44-r0 | ✅ PASS | 2026-11-21 | [log](../../tests/logs/8.0.6/x86_64/pcre2-10.44-r0.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | pcre2 10.49-r0 | ✅ PASS | 2026-11-24 | [log](../../tests/logs/8.0.6/x86_64/pcre2-10.49-r0.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | pcre2 10.49-r1 | ✅ PASS | 2026-11-27 | [log](../../tests/logs/8.0.6/x86_64/pcre2-10.49-r1.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | pcre2 10.49-r2 | ✅ PASS | 2026-12-12 | [log](../../tests/logs/8.0.6/x86_64/pcre2-10.49-r2.log) |
+| x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | pcre2 10.50-r0 | ✅ PASS | 2026-12-21 | [log](../../tests/logs/8.0.6/x86_64/pcre2-10.50-r0.log) |
 
 The targets are stock QNX SDP 8.0 QEMU images; [docs/qemu-test-vms.md](../../docs/qemu-test-vms.md) shows how to build the same ones and run the same commands yourself.
 
 ## Versions
 
-This recipe builds **10.49**. Kept from earlier: `10.44` ([recipe and patches](versions/10.44/)). Every version stays available: packages in `dists/8.0/<arch>/` (`apk add pcre2=<version>`), sources in `ported/pcre2/<version>/`, results per version in `tests/results/`. Newer upstream releases: `scripts/check-updates pcre2`; port one with `scripts/port-update pcre2`.
+This recipe builds **10.50**. Kept from earlier: `10.44` ([recipe and patches](versions/10.44/)), `10.49` ([recipe and patches](versions/10.49/)). Every version stays available: packages in `dists/8.0/<arch>/` (`apk add pcre2=<version>`), sources in `ported/pcre2/<version>/`, results per version in `tests/results/`. Newer upstream releases: `scripts/check-updates pcre2`; port one with `scripts/port-update pcre2`.
 
 <details><summary>recipe.sh</summary>
 
 ```bash
-VERSION=10.49; GIT=https://github.com/PCRE2Project/pcre2.git; REF=pcre2-10.49
+VERSION=10.50; GIT=https://github.com/PCRE2Project/pcre2.git; REF=pcre2-10.50
 DEPS="zlib bzip2"
 CMAKE_ARGS_EXTRA=( -DBUILD_SHARED_LIBS=ON -DPCRE2_BUILD_PCRE2_8=ON
                    -DPCRE2_BUILD_PCRE2_16=ON -DPCRE2_BUILD_PCRE2_32=ON

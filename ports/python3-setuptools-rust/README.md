@@ -1,4 +1,4 @@
-# python3-setuptools-rust 1.13.0
+# python3-setuptools-rust 1.14.0
 
 > setuptools plugin for Rust extension modules (PyO3, cffi) and Rust programs
 
@@ -6,8 +6,8 @@
 
 | | |
 |---|---|
-| Upstream | https://files.pythonhosted.org/packages/0b/80/909e46e684e47b116ed145bf2a1a8f5f7c9d90e8c3f8f7fce6a529c0068d/setuptools_rust-1.13.0-py3-none-any.whl |
-| SHA-256 | `666439c4d90e968bb625bcf87ec0aa02b4f49e599d2f5dc255c633a04e8eca99` |
+| Upstream | https://files.pythonhosted.org/packages/46/bc/5f817f9dda733e4d6d99e7890fdb9027779ec04e4f6581e0dc1d3a04b139/setuptools_rust-1.14.0-py3-none-any.whl |
+| SHA-256 | `b5b593a58a716797b097e4a6097d1d202170327e38697721e2a335c826cbea51` |
 | Build system | custom (see recipe) |
 | QNX patches | 0 |
 | Build dependencies | [`python3`](../python3/) [`python3-setuptools`](../python3-setuptools/) [`python3-semantic-version`](../python3-semantic-version/) |
@@ -79,10 +79,10 @@ source ./env.sh aarch64le              # or x86_64; once per shell
 ### 2. Get the upstream source
 
 ```bash
-URL=https://files.pythonhosted.org/packages/0b/80/909e46e684e47b116ed145bf2a1a8f5f7c9d90e8c3f8f7fce6a529c0068d/setuptools_rust-1.13.0-py3-none-any.whl
+URL=https://files.pythonhosted.org/packages/46/bc/5f817f9dda733e4d6d99e7890fdb9027779ec04e4f6581e0dc1d3a04b139/setuptools_rust-1.14.0-py3-none-any.whl
 mkdir -p dist src/python3-setuptools-rust
 curl -fL -o dist/$(basename $URL) $URL
-echo "666439c4d90e968bb625bcf87ec0aa02b4f49e599d2f5dc255c633a04e8eca99  dist/$(basename $URL)" | sha256sum -c -
+echo "b5b593a58a716797b097e4a6097d1d202170327e38697721e2a335c826cbea51  dist/$(basename $URL)" | sha256sum -c -
 tar xf dist/$(basename $URL) -C src/python3-setuptools-rust --strip-components=1
 ```
 
@@ -108,7 +108,7 @@ do_install() { qnx_py_install_pure; }
 
 Why the configuration looks like this (from [`recipe.sh`](recipe.sh)):
 
-- setuptools-rust: the setuptools plugin that builds Rust extension modules (PyO3, rust-cpython, cffi) and Rust programs with cargo, declared as RustExtension/RustBin in setup.py or [tool.setuptools-rust] in pyproject.toml. On QNX it needs cargo, which is not ported for QNX yet: the package is what the cross builds' venv runs on the build machine (python3-tiktoken) and what a native build would use. 1.13.0, not 1.14.0: 1.14.0 requires setuptools >= 83 and ports/python3-setuptools is 80.8.0. Pure Python: the published wheel is platform independent, so it is installed as released (see scripts/lib/pywheel.sh).
+- setuptools-rust: the setuptools plugin that builds Rust extension modules (PyO3, rust-cpython, cffi) and Rust programs with cargo, declared as RustExtension/RustBin in setup.py or [tool.setuptools-rust] in pyproject.toml. On QNX it needs cargo, which is not ported for QNX yet: the package is what the cross builds' venv runs on the build machine (python3-tiktoken) and what a native build would use. 1.14.0 requires setuptools >= 83 (ports/python3-setuptools is 84.2.1). Pure Python: the published wheel is platform independent, so it is installed as released (see scripts/lib/pywheel.sh).
 - Python modules are imported, not linked: what they need is named here.
 
 Or all of steps 2–4 at once: `./scripts/qnxbuild -a $QNX_ARCH python3-setuptools-rust`.
@@ -191,13 +191,15 @@ Results recorded in [`tests/results/`](../../tests/results/) (`scripts/record-re
 | Arch | Target | Installed from | Version | Result | Date | Log |
 |---|---|---|---|---|---|---|
 | aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | python3-setuptools-rust 1.13.0-r0 | ✅ PASS | 2026-12-12 | [log](../../tests/logs/8.0.6/aarch64le/python3-setuptools-rust-1.13.0-r0.log) |
+| aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | python3-setuptools-rust 1.14.0-r0 | ✅ PASS | 2026-12-21 | [log](../../tests/logs/8.0.6/aarch64le/python3-setuptools-rust-1.14.0-r0.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | python3-setuptools-rust 1.13.0-r0 | ✅ PASS | 2026-12-12 | [log](../../tests/logs/8.0.6/x86_64/python3-setuptools-rust-1.13.0-r0.log) |
+| x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | python3-setuptools-rust 1.14.0-r0 | ✅ PASS | 2026-12-21 | [log](../../tests/logs/8.0.6/x86_64/python3-setuptools-rust-1.14.0-r0.log) |
 
 The targets are stock QNX SDP 8.0 QEMU images; [docs/qemu-test-vms.md](../../docs/qemu-test-vms.md) shows how to build the same ones and run the same commands yourself.
 
 ## Versions
 
-This recipe builds **1.13.0**. Every version stays available: packages in `dists/8.0/<arch>/` (`apk add python3-setuptools-rust=<version>`), sources in `ported/python3-setuptools-rust/<version>/`, results per version in `tests/results/`. Newer upstream releases: `scripts/check-updates python3-setuptools-rust`; port one with `scripts/port-update python3-setuptools-rust`.
+This recipe builds **1.14.0**. Kept from earlier: `1.13.0` ([recipe and patches](versions/1.13.0/)). Every version stays available: packages in `dists/8.0/<arch>/` (`apk add python3-setuptools-rust=<version>`), sources in `ported/python3-setuptools-rust/<version>/`, results per version in `tests/results/`. Newer upstream releases: `scripts/check-updates python3-setuptools-rust`; port one with `scripts/port-update python3-setuptools-rust`.
 
 <details><summary>recipe.sh</summary>
 
@@ -208,13 +210,12 @@ This recipe builds **1.13.0**. Every version stays available: packages in `dists
 # pyproject.toml. On QNX it needs cargo, which is not ported for QNX yet:
 # the package is what the cross builds' venv runs on the build machine
 # (python3-tiktoken) and what a native build would use.
-# 1.13.0, not 1.14.0: 1.14.0 requires setuptools >= 83 and
-# ports/python3-setuptools is 80.8.0.
+# 1.14.0 requires setuptools >= 83 (ports/python3-setuptools is 84.2.1).
 # Pure Python: the published wheel is platform independent, so it is
 # installed as released (see scripts/lib/pywheel.sh).
-VERSION=1.13.0
-TARBALL=https://files.pythonhosted.org/packages/0b/80/909e46e684e47b116ed145bf2a1a8f5f7c9d90e8c3f8f7fce6a529c0068d/setuptools_rust-1.13.0-py3-none-any.whl
-SHA256=666439c4d90e968bb625bcf87ec0aa02b4f49e599d2f5dc255c633a04e8eca99
+VERSION=1.14.0
+TARBALL=https://files.pythonhosted.org/packages/46/bc/5f817f9dda733e4d6d99e7890fdb9027779ec04e4f6581e0dc1d3a04b139/setuptools_rust-1.14.0-py3-none-any.whl
+SHA256=b5b593a58a716797b097e4a6097d1d202170327e38697721e2a335c826cbea51
 DEPS="python3 python3-setuptools python3-semantic-version"
 # Python modules are imported, not linked: what they need is named here.
 RUNTIME_DEPS="python3 python3-setuptools python3-semantic-version"

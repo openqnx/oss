@@ -1,4 +1,4 @@
-# mbedtls 3.6.2
+# mbedtls 4.3.0
 
 > Small C library for cryptography, X.509 and TLS/DTLS
 
@@ -6,10 +6,10 @@
 
 | | |
 |---|---|
-| Upstream | https://github.com/Mbed-TLS/mbedtls/releases/download/mbedtls-3.6.2/mbedtls-3.6.2.tar.bz2 |
-| SHA-256 | `8b54fb9bcf4d5a7078028e0520acddefb7900b3e66fec7f7175bb5b7d85ccdca` |
+| Upstream | https://github.com/Mbed-TLS/mbedtls/releases/download/mbedtls-4.3.0/mbedtls-4.3.0.tar.bz2 |
+| SHA-256 | `1c87cba094cb40f097ebe0eba440a74939b71dab4e1d0d566bc90749ff381d18` |
 | Build system | CMake |
-| QNX patches | 0 |
+| QNX patches | 1 |
 | Build dependencies | none |
 | Run-time dependencies | none (QNX SDP only) |
 | Targets | QNX SDP 8.0 — `aarch64le`, `x86_64` |
@@ -73,49 +73,86 @@ No other component has to be built first.
 ### 2. Get the upstream source
 
 ```bash
-URL=https://github.com/Mbed-TLS/mbedtls/releases/download/mbedtls-3.6.2/mbedtls-3.6.2.tar.bz2
+URL=https://github.com/Mbed-TLS/mbedtls/releases/download/mbedtls-4.3.0/mbedtls-4.3.0.tar.bz2
 mkdir -p dist src/mbedtls
 curl -fL -o dist/$(basename $URL) $URL
-echo "8b54fb9bcf4d5a7078028e0520acddefb7900b3e66fec7f7175bb5b7d85ccdca  dist/$(basename $URL)" | sha256sum -c -
+echo "1c87cba094cb40f097ebe0eba440a74939b71dab4e1d0d566bc90749ff381d18  dist/$(basename $URL)" | sha256sum -c -
 tar xf dist/$(basename $URL) -C src/mbedtls --strip-components=1
 ```
 
 ### 3. Apply the QNX patches
 
-None — the upstream source builds for QNX unmodified; everything QNX-specific is in the configuration below and in the shared toolchain files.
+1 patch(es), each a separate file in [`patches/`](patches/), applied in order:
+
+```bash
+patch -p1 -d src/mbedtls < ports/mbedtls/patches/0001-qnx-aesce-runtime-detection.patch
+```
+
+**[`0001-qnx-aesce-runtime-detection.patch`](patches/0001-qnx-aesce-runtime-detection.patch)** — Detect the Armv8 AES/PMULL extensions on QNX from the system page
+
+> TF-PSA-Crypto 1.x (mbedtls 4.3.0) builds the AESCE code (MBEDTLS_AESCE_C,
+> on by default) for every Armv8-A target, but detects the CPU feature at run
+> time on Linux only (getauxval). On any other system it assumes the
+> extensions are there (aesce.h: MBEDTLS_AESCE_HAS_SUPPORT() 1), so on a core
+> without them -- the Raspberry Pi 4's Cortex-A72 (BCM2711) -- the first AES
+> or GCM operation executes AESE/PMULL and dies with SIGILL (test_mbedtls
+> ended with rc=132). QNX's startup records the crypto
+> extensions in the system page (SYSPAGE_ENTRY(cpuinfo)->flags,
+> AARCH64_CPU_FLAG_AES/_PMULL), readable by every process without a kernel
+> call (as ports/boringssl patch 0002 does): use them, and fall back to the
+> portable C code when they are missing. Cores with the extensions (Pi 5,
+> QEMU -cpu max) keep the hardware path.
+
+Touches: `tf-psa-crypto/drivers/builtin/src/aesce.c`, `tf-psa-crypto/drivers/builtin/src/aesce.h` · Upstream status: Pending
 
 ### 4. Configure, build and install into the staging tree
 
+This component uses its own build steps (`do_install`), run with `S` = the source tree, `B` = the build directory:
+
 ```bash
-cmake -S src/mbedtls -B build/$QNX_ARCH/mbedtls -G Ninja \
-      -DCMAKE_TOOLCHAIN_FILE=$PWD/toolchain/qnx-$QNX_ARCH.cmake \
-      -DCMAKE_BUILD_TYPE=Release -DCMAKE_INSTALL_PREFIX=/usr/local \
-      -DCMAKE_POLICY_VERSION_MINIMUM=3.5 -DBUILD_TESTING=OFF \
-      -DUSE_SHARED_MBEDTLS_LIBRARY=ON \
-      -DUSE_STATIC_MBEDTLS_LIBRARY=ON \
-      -DENABLE_TESTING=OFF \
-      -DENABLE_PROGRAMS=OFF \
-      -DCMAKE_POSITION_INDEPENDENT_CODE=ON
-cmake --build build/$QNX_ARCH/mbedtls -j$(nproc)
-DESTDIR=$STAGE cmake --install build/$QNX_ARCH/mbedtls
+S=src/mbedtls; B=build/$QNX_ARCH/mbedtls; mkdir -p $B
 ```
+
+```bash
+do_install() {
+  DESTDIR="$STAGE" cmake --install "$B" || return 1
+  # Upstream installs libmbedcrypto.so.<version> and libmbedcrypto.a, the
+  # historical names, as byte copies of libtfpsacrypto -- the shared one
+  # keeps the soname libtfpsacrypto.so.2. A program that reaches the library
+  # by both names (dlopen of libmbedcrypto.so.18 next to a DT_NEEDED
+  # libtfpsacrypto.so.2) could map two copies, each with its own PSA key
+  # store and RNG state: make the old names links to the one library.
+  local l="$STAGE$PREFIX/lib" t
+  t=$(cd "$l" && ls libtfpsacrypto.so.*.*.* | head -n 1)
+  [ -n "$t" ] && [ -f "$l/libmbedcrypto.so.$VERSION" ] && ln -sf "$t" "$l/libmbedcrypto.so.$VERSION"
+  [ -f "$l/libmbedcrypto.a" ] && ln -sf libtfpsacrypto.a "$l/libmbedcrypto.a"
+  return 0
+}
+```
+
+Why the configuration looks like this (from [`recipe.sh`](recipe.sh)):
+
+- mbedtls 4.x: TLS and X.509 (libmbedtls, libmbedx509) on top of TF-PSA-Crypto 1.x (libtfpsacrypto, the PSA Crypto API), which the release tarball carries in tf-psa-crypto/ and builds in the same tree. The legacy crypto API of 3.x is gone: applications use psa/crypto.h.
 
 Or all of steps 2–4 at once: `./scripts/qnxbuild -a $QNX_ARCH mbedtls`.
 
 ### 5. What it installs
 
-135 files under `/usr/local`: 9 shared-library entries, 114 headers.
+137 files under `/usr/local`: 12 shared-library entries, 109 headers.
 
 ```
 /usr/local/lib/libmbedcrypto.so
-/usr/local/lib/libmbedcrypto.so.16
-/usr/local/lib/libmbedcrypto.so.3.6.2
+/usr/local/lib/libmbedcrypto.so.18
+/usr/local/lib/libmbedcrypto.so.4.3.0
 /usr/local/lib/libmbedtls.so
-/usr/local/lib/libmbedtls.so.21
-/usr/local/lib/libmbedtls.so.3.6.2
+/usr/local/lib/libmbedtls.so.24
+/usr/local/lib/libmbedtls.so.4.3.0
 /usr/local/lib/libmbedx509.so
-/usr/local/lib/libmbedx509.so.3.6.2
-/usr/local/lib/libmbedx509.so.7
+/usr/local/lib/libmbedx509.so.4.3.0
+/usr/local/lib/libmbedx509.so.9
+/usr/local/lib/libtfpsacrypto.so
+/usr/local/lib/libtfpsacrypto.so.1.3.0
+/usr/local/lib/libtfpsacrypto.so.2
 ```
 
 The complete list is `stage/<arch>/.manifest/mbedtls` after a build.
@@ -178,6 +215,30 @@ PASS mbedtls
 
    - mbedtls_sha256
    - sha256(\"abc\") matches known vector
+   - mbedtls_version_get_number() is 4.x or later
+   - psa_crypto_init
+   - PSA SHA-256(\"abc\") matches FIPS 180-2
+   - PSA SHA-512(\"abc\") matches FIPS 180-2
+   - PSA multi-part SHA-256 equals the one-shot digest
+   - PSA HMAC-SHA-256 matches RFC 4231 case 2
+   - PSA HMAC verify rejects a changed tag
+   - PSA AES-128-ECB matches FIPS 197
+   - PSA AES-128-ECB decrypts back
+   - PSA AES-128-GCM ciphertext and tag match the GCM spec
+   - PSA AES-128-GCM decrypts back
+   - PSA AES-128-GCM rejects a changed tag
+   - PSA deterministic ECDSA P-256 matches RFC 6979
+   - PSA ECDSA verify accepts the message and rejects a changed one
+   - psa_generate_random gives distinct non-zero output
+   - mbedtls_x509_crt_parse (PEM)
+   - certificate subject
+   - certificate serial 0x1234
+   - certificate notAfter 2126-11-26
+   - certificate DER SHA-256 fingerprint
+   - self-signed certificate verifies against itself (name qnx-test.local)
+   - verification flags a wrong host name
+   - generate a P-256 key pair and copy it into a PK context
+   - ... and 1 more
 
 Results recorded in [`tests/results/`](../../tests/results/) (`scripts/record-results`, `scripts/verify-on-target`):
 
@@ -187,26 +248,47 @@ Results recorded in [`tests/results/`](../../tests/results/) (`scripts/record-re
 | aarch64le | QEMU aarch64le, vanilla mkqnximage image | apk:local-dists | mbedtls 3.6.2-r0 | ✅ PASS | 2026-11-01 | [log](../../tests/logs/aarch64le/mbedtls-3.6.2-r0.log) |
 | aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | mbedtls 3.6.2-r0 | ✅ PASS | 2026-11-24 | [log](../../tests/logs/8.0.6/aarch64le/mbedtls-3.6.2-r0.log) |
 | aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | mbedtls 3.6.2-r1 | ✅ PASS | 2026-11-27 | [log](../../tests/logs/8.0.6/aarch64le/mbedtls-3.6.2-r1.log) |
+| aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | mbedtls 4.3.0-r0 | ✅ PASS | 2026-12-21 | [log](../../tests/logs/8.0.6/aarch64le/mbedtls-4.3.0-r0.log) |
+| aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | mbedtls 4.3.0-r1 | ✅ PASS | 2026-12-22 | [log](../../tests/logs/8.0.6/aarch64le/mbedtls-4.3.0-r1.log) |
 | x86_64 | QEMU x86_64 (mkqnximage image + SDP runtime libraries) | bundle | – | ✅ PASS | 2026-10-30 | – |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image | apk:local-dists | mbedtls 3.6.2-r0 | ✅ PASS | 2026-11-01 | [log](../../tests/logs/x86_64/mbedtls-3.6.2-r0.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | mbedtls 3.6.2-r0 | ✅ PASS | 2026-11-24 | [log](../../tests/logs/8.0.6/x86_64/mbedtls-3.6.2-r0.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | mbedtls 3.6.2-r1 | ✅ PASS | 2026-11-27 | [log](../../tests/logs/8.0.6/x86_64/mbedtls-3.6.2-r1.log) |
+| x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | mbedtls 4.3.0-r0 | ✅ PASS | 2026-12-21 | [log](../../tests/logs/8.0.6/x86_64/mbedtls-4.3.0-r0.log) |
 
 The targets are stock QNX SDP 8.0 QEMU images; [docs/qemu-test-vms.md](../../docs/qemu-test-vms.md) shows how to build the same ones and run the same commands yourself.
 
 ## Versions
 
-This recipe builds **3.6.2**. Every version stays available: packages in `dists/8.0/<arch>/` (`apk add mbedtls=<version>`), sources in `ported/mbedtls/<version>/`, results per version in `tests/results/`. Newer upstream releases: `scripts/check-updates mbedtls`; port one with `scripts/port-update mbedtls`.
+This recipe builds **4.3.0**. Kept from earlier: `3.6.2` ([recipe and patches](versions/3.6.2/)), `3.6.8` ([recipe and patches](versions/3.6.8/)). Every version stays available: packages in `dists/8.0/<arch>/` (`apk add mbedtls=<version>`), sources in `ported/mbedtls/<version>/`, results per version in `tests/results/`. Newer upstream releases: `scripts/check-updates mbedtls`; port one with `scripts/port-update mbedtls`.
 
 <details><summary>recipe.sh</summary>
 
 ```bash
-VERSION=3.6.2
-TARBALL=https://github.com/Mbed-TLS/mbedtls/releases/download/mbedtls-3.6.2/mbedtls-3.6.2.tar.bz2
-SHA256=8b54fb9bcf4d5a7078028e0520acddefb7900b3e66fec7f7175bb5b7d85ccdca
+# mbedtls 4.x: TLS and X.509 (libmbedtls, libmbedx509) on top of
+# TF-PSA-Crypto 1.x (libtfpsacrypto, the PSA Crypto API), which the release
+# tarball carries in tf-psa-crypto/ and builds in the same tree. The legacy
+# crypto API of 3.x is gone: applications use psa/crypto.h.
+VERSION=4.3.0
+TARBALL=https://github.com/Mbed-TLS/mbedtls/releases/download/mbedtls-4.3.0/mbedtls-4.3.0.tar.bz2
+SHA256=1c87cba094cb40f097ebe0eba440a74939b71dab4e1d0d566bc90749ff381d18
 CMAKE_ARGS_EXTRA=( -DUSE_SHARED_MBEDTLS_LIBRARY=ON -DUSE_STATIC_MBEDTLS_LIBRARY=ON
                    -DENABLE_TESTING=OFF -DENABLE_PROGRAMS=OFF
                    -DCMAKE_POSITION_INDEPENDENT_CODE=ON )
+do_install() {
+  DESTDIR="$STAGE" cmake --install "$B" || return 1
+  # Upstream installs libmbedcrypto.so.<version> and libmbedcrypto.a, the
+  # historical names, as byte copies of libtfpsacrypto -- the shared one
+  # keeps the soname libtfpsacrypto.so.2. A program that reaches the library
+  # by both names (dlopen of libmbedcrypto.so.18 next to a DT_NEEDED
+  # libtfpsacrypto.so.2) could map two copies, each with its own PSA key
+  # store and RNG state: make the old names links to the one library.
+  local l="$STAGE$PREFIX/lib" t
+  t=$(cd "$l" && ls libtfpsacrypto.so.*.*.* | head -n 1)
+  [ -n "$t" ] && [ -f "$l/libmbedcrypto.so.$VERSION" ] && ln -sf "$t" "$l/libmbedcrypto.so.$VERSION"
+  [ -f "$l/libmbedcrypto.a" ] && ln -sf libtfpsacrypto.a "$l/libmbedcrypto.a"
+  return 0
+}
 ```
 </details>
 

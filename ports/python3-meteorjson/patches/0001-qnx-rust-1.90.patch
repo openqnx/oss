@@ -1,0 +1,41 @@
+Build with Rust 1.90.
+
+meteorjson 3.13.0 declares rust-version 1.95, and the only newer part of
+the language it uses is core::hint::cold_path() (stable since 1.95), called
+through its cold_path!() macro to mark unlikely branches. ports/rust is
+1.90: the macro calls an empty #[cold] #[inline(never)] function instead,
+which gives the optimizer the same hint (the branch is laid out as cold),
+and rust-version says 1.90. No behaviour changes.
+
+Upstream-Status: QNX-specific
+
+--- a/Cargo.toml
++++ b/Cargo.toml
+@@ -6,7 +6,7 @@
+ repository = "https://github.com/trailofbits/meteorjson"
+ edition = "2024"
+ resolver = "3"
+-rust-version = "1.95"
++rust-version = "1.90"
+ license = "MPL-2.0 AND (Apache-2.0 OR MIT)"
+ keywords = ["fast", "json", "dataclass", "dataclasses", "datetime", "rfc", "8259", "3339"]
+ include = [
+--- a/src/util.rs
++++ b/src/util.rs
+@@ -19,9 +19,15 @@
+     };
+ }
+ 
++// QNX port: core::hint::cold_path() is stable only since Rust 1.95; a call
++// to an empty #[cold] function gives the optimizer the same hint.
++#[cold]
++#[inline(never)]
++pub(crate) fn cold_path_hint() {}
++
+ macro_rules! cold_path {
+     () => {
+-        core::hint::cold_path();
++        crate::util::cold_path_hint();
+     };
+ }
+ 

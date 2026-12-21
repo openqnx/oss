@@ -1,4 +1,4 @@
-# enchant 2.8.21
+# enchant 2.8.22
 
 > Generic spell checking library wrapping several spell checker backends
 
@@ -6,8 +6,8 @@
 
 | | |
 |---|---|
-| Upstream | https://github.com/AbiWord/enchant/releases/download/v2.8.21/enchant-2.8.21.tar.gz |
-| SHA-256 | `dd2a762697c463148a8f59867089a5ebf2dd1449d869f93764b76c12bcf8acc0` |
+| Upstream | https://github.com/AbiWord/enchant/releases/download/v2.8.22/enchant-2.8.22.tar.gz |
+| SHA-256 | `f3e79415f72d9a164093fda774f38744549ce7ce8203e644e3034d858204b32d` |
 | Build system | GNU Autotools |
 | QNX patches | 0 |
 | Build dependencies | [`glib`](../glib/) [`aspell`](../aspell/) |
@@ -82,10 +82,10 @@ source ./env.sh aarch64le              # or x86_64; once per shell
 ### 2. Get the upstream source
 
 ```bash
-URL=https://github.com/AbiWord/enchant/releases/download/v2.8.21/enchant-2.8.21.tar.gz
+URL=https://github.com/AbiWord/enchant/releases/download/v2.8.22/enchant-2.8.22.tar.gz
 mkdir -p dist src/enchant
 curl -fL -o dist/$(basename $URL) $URL
-echo "dd2a762697c463148a8f59867089a5ebf2dd1449d869f93764b76c12bcf8acc0  dist/$(basename $URL)" | sha256sum -c -
+echo "f3e79415f72d9a164093fda774f38744549ce7ce8203e644e3034d858204b32d  dist/$(basename $URL)" | sha256sum -c -
 tar xf dist/$(basename $URL) -C src/enchant --strip-components=1
 ```
 
@@ -128,11 +128,12 @@ Or all of steps 2–4 at once: `./scripts/qnxbuild -a $QNX_ARCH enchant`.
 
 ### 5. What it installs
 
-12 files under `/usr/local`: 2 shared-library entries, 2 programs, 2 headers.
+13 files under `/usr/local`: 3 shared-library entries, 2 programs, 2 headers.
 
 ```
 /usr/local/lib/libenchant-2.so
-/usr/local/lib/libenchant-2.so.10
+/usr/local/lib/libenchant-2.so.2
+/usr/local/lib/libenchant-2.so.2.8.22
 /usr/local/bin/enchant-2
 /usr/local/bin/enchant-lsmod-2
 ```
@@ -213,29 +214,31 @@ Results recorded in [`tests/results/`](../../tests/results/) (`scripts/record-re
 | aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | enchant 2.8.21-r0 | ✅ PASS | 2026-11-24 | [log](../../tests/logs/8.0.6/aarch64le/enchant-2.8.21-r0.log) |
 | aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | enchant 2.8.21-r1 | ✅ PASS | 2026-11-27 | [log](../../tests/logs/8.0.6/aarch64le/enchant-2.8.21-r1.log) |
 | aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | enchant 2.8.21-r2 | ✅ PASS | 2026-12-12 | [log](../../tests/logs/8.0.6/aarch64le/enchant-2.8.21-r2.log) |
+| aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | enchant 2.8.22-r0 | ✅ PASS | 2026-12-21 | [log](../../tests/logs/8.0.6/aarch64le/enchant-2.8.22-r0.log) |
 | x86_64 | QEMU x86_64 (mkqnximage image + SDP runtime libraries) | bundle | – | ✅ PASS | 2026-10-30 | – |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image | apk:local-dists | enchant 2.8.2-r0 | ✅ PASS | 2026-11-01 | [log](../../tests/logs/x86_64/enchant-2.8.2-r0.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | enchant 2.8.2-r0 | ✅ PASS | 2026-11-21 | [log](../../tests/logs/8.0.6/x86_64/enchant-2.8.2-r0.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | enchant 2.8.21-r0 | ✅ PASS | 2026-11-24 | [log](../../tests/logs/8.0.6/x86_64/enchant-2.8.21-r0.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | enchant 2.8.21-r1 | ✅ PASS | 2026-11-27 | [log](../../tests/logs/8.0.6/x86_64/enchant-2.8.21-r1.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | enchant 2.8.21-r2 | ✅ PASS | 2026-12-12 | [log](../../tests/logs/8.0.6/x86_64/enchant-2.8.21-r2.log) |
+| x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | enchant 2.8.22-r0 | ✅ PASS | 2026-12-21 | [log](../../tests/logs/8.0.6/x86_64/enchant-2.8.22-r0.log) |
 
 The targets are stock QNX SDP 8.0 QEMU images; [docs/qemu-test-vms.md](../../docs/qemu-test-vms.md) shows how to build the same ones and run the same commands yourself.
 
 ## Versions
 
-This recipe builds **2.8.21**. Kept from earlier: `2.8.2` ([recipe and patches](versions/2.8.2/)). Every version stays available: packages in `dists/8.0/<arch>/` (`apk add enchant=<version>`), sources in `ported/enchant/<version>/`, results per version in `tests/results/`. Newer upstream releases: `scripts/check-updates enchant`; port one with `scripts/port-update enchant`.
+This recipe builds **2.8.22**. Kept from earlier: `2.8.2` ([recipe and patches](versions/2.8.2/)), `2.8.21` ([recipe and patches](versions/2.8.21/)). Every version stays available: packages in `dists/8.0/<arch>/` (`apk add enchant=<version>`), sources in `ported/enchant/<version>/`, results per version in `tests/results/`. Newer upstream releases: `scripts/check-updates enchant`; port one with `scripts/port-update enchant`.
 
 <details><summary>recipe.sh</summary>
 
 ```bash
-VERSION=2.8.21
+VERSION=2.8.22
 # The release tarball, not the git tag.  Enchant's git tree carries gnulib and
 # gl-mod/bootstrap as submodules and expects ./bootstrap to run gnulib-tool;
 # the tarball ships a generated configure and the gnulib sources it uses, so
 # no submodule clone (and no gnulib-tool here) is needed.  README hazard 74.
-TARBALL=https://github.com/AbiWord/enchant/releases/download/v2.8.21/enchant-2.8.21.tar.gz
-SHA256=dd2a762697c463148a8f59867089a5ebf2dd1449d869f93764b76c12bcf8acc0
+TARBALL=https://github.com/AbiWord/enchant/releases/download/v2.8.22/enchant-2.8.22.tar.gz
+SHA256=f3e79415f72d9a164093fda774f38744549ce7ce8203e644e3034d858204b32d
 DEPS="glib aspell"
 BUILDSYS=autotools
 # --enable-relocatable: enchant dlopens its providers from a path it composes

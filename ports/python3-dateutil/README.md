@@ -1,4 +1,4 @@
-# python3-dateutil 2.9.0.post0
+# python3-dateutil 4.0.0
 
 > Python extensions to the standard datetime module
 
@@ -6,11 +6,11 @@
 
 | | |
 |---|---|
-| Upstream | https://files.pythonhosted.org/packages/ec/57/56b9bcc3c9c6a792fcbaf139543cee77261f3651ca9da0c93f5c1221264b/python_dateutil-2.9.0.post0-py2.py3-none-any.whl |
-| SHA-256 | `a8b2bc7bffae282281c8140a97d3aa9c14da0b136dfe83f850eea9a5f7470427` |
+| Upstream | https://files.pythonhosted.org/packages/2f/a9/52b89563d154433d79b51ed1eb4842bf7334cb2696891a7fe135618853d7/python_dateutil-4.0.0-py3-none-any.whl |
+| SHA-256 | `a5e246f79eb80475e691bf93862cead98decd8a498cf53ba0516fcdc0f50dc1c` |
 | Build system | custom (see recipe) |
 | QNX patches | 0 |
-| Build dependencies | [`python3`](../python3/) [`python3-six`](../python3-six/) |
+| Build dependencies | [`python3`](../python3/) [`python3-tzdata`](../python3-tzdata/) |
 | Run-time dependencies | none (QNX SDP only) |
 | Targets | QNX SDP 8.0 — `aarch64le`, `x86_64` |
 | On-target test | [`test_python3_dateutil`](../../tests/src/) |
@@ -68,21 +68,21 @@ source ./env.sh aarch64le              # or x86_64; once per shell
 **Build the dependencies first** (16 component(s)), or let `qnxbuild` do it:
 
 ```bash
-./scripts/qnxbuild python3 python3-six
+./scripts/qnxbuild python3 python3-tzdata
 ```
 
 <details><summary>Full build chain (16)</summary>
 
-[`bzip2`](../bzip2/) [`expat`](../expat/) [`gdbm`](../gdbm/) [`gettext`](../gettext/) [`libffi`](../libffi/) [`libiconv`](../libiconv/) [`libunistring`](../libunistring/) [`ncurses`](../ncurses/) [`openssl`](../openssl/) [`python3`](../python3/) [`python3-six`](../python3-six/) [`readline`](../readline/) [`sqlite`](../sqlite/) [`xz`](../xz/) [`zlib`](../zlib/) [`zstd`](../zstd/)
+[`bzip2`](../bzip2/) [`expat`](../expat/) [`gdbm`](../gdbm/) [`gettext`](../gettext/) [`libffi`](../libffi/) [`libiconv`](../libiconv/) [`libunistring`](../libunistring/) [`ncurses`](../ncurses/) [`openssl`](../openssl/) [`python3`](../python3/) [`python3-tzdata`](../python3-tzdata/) [`readline`](../readline/) [`sqlite`](../sqlite/) [`xz`](../xz/) [`zlib`](../zlib/) [`zstd`](../zstd/)
 </details>
 
 ### 2. Get the upstream source
 
 ```bash
-URL=https://files.pythonhosted.org/packages/ec/57/56b9bcc3c9c6a792fcbaf139543cee77261f3651ca9da0c93f5c1221264b/python_dateutil-2.9.0.post0-py2.py3-none-any.whl
+URL=https://files.pythonhosted.org/packages/2f/a9/52b89563d154433d79b51ed1eb4842bf7334cb2696891a7fe135618853d7/python_dateutil-4.0.0-py3-none-any.whl
 mkdir -p dist src/python3-dateutil
 curl -fL -o dist/$(basename $URL) $URL
-echo "a8b2bc7bffae282281c8140a97d3aa9c14da0b136dfe83f850eea9a5f7470427  dist/$(basename $URL)" | sha256sum -c -
+echo "a5e246f79eb80475e691bf93862cead98decd8a498cf53ba0516fcdc0f50dc1c  dist/$(basename $URL)" | sha256sum -c -
 tar xf dist/$(basename $URL) -C src/python3-dateutil --strip-components=1
 ```
 
@@ -108,14 +108,14 @@ do_install() { qnx_py_install_pure; }
 
 Why the configuration looks like this (from [`recipe.sh`](recipe.sh)):
 
-- python-dateutil (run-time dependency of pandas). Pure Python: the published wheel is platform independent, so it is installed as released (see scripts/lib/pywheel.sh).
-- dateutil imports six at run time (dateutil/parser); pure Python, so no DT_NEEDED shows it.
+- python-dateutil (run-time dependency of pandas). Pure Python: the published wheel is platform independent, so it is installed as released (see scripts/lib/pywheel.sh). 4.0: no six any more. Since 3.0 dateutil carries no time zone database: tz.gettz() reads the system's (dateutil.tz.TZPATH) and then the tzdata package -- a QNX target has no /usr/share/zoneinfo, so tzdata it is.
+- tzdata is imported at run time (dateutil.tz); pure Python, so no DT_NEEDED shows it.
 
 Or all of steps 2–4 at once: `./scripts/qnxbuild -a $QNX_ARCH python3-dateutil`.
 
 ### 5. What it installs
 
-25 files under `/usr/local`.
+26 files under `/usr/local`.
 
 The complete list is `stage/<arch>/.manifest/python3-dateutil` after a build.
 
@@ -175,25 +175,32 @@ PASS python3-dateutil
 2. **Staging audits** (`scripts/check-all`) over what it installs: every undefined symbol resolvable, no library taken from the SDP where this tree builds one, development links present, no duplicate files, no host binaries or build paths, no private copies of libc, every DT_NEEDED a plain soname.
 3. **On the target**: [`test_python3_dateutil`](../../tests/src/) -- a program linked against python3-dateutil the way an application would be -- run on QNX 8.0, each check printing `ok`/`FAIL`:
 
+   - python-dateutil 4.0.0
    - ISO 8601 with +05:30
    - \"March 5, 2021 4pm\"
    - dayfirst 05/04/2021 -> 5 April
    - RFC 2822 date with GMT
    - isoparse ISO week date 2024-W10-3
+   - isoparse basic format 20200728T121240
    - Jan 31 + 1 month = Feb 29 (2024)
    - Jan 31 + 1 month = Feb 28 (2023)
    - relativedelta between dates: 34y 4m 16d
    - next Friday
+   - yearday=366 in 2024 = Dec 31 (4.0)
+   - yearday=365 in 2023 = Dec 31
+   - relativedelta != None is True (3.0)
    - weekly on Mon/Thu: Jan 1, 4, 8, 11
    - last day of month: 31, 29, 31
    - rrulestr FREQ=DAILY;INTERVAL=10
    - Easter 2024, 2025
    - tzoffset -02:00
    - UTC
-   - bundled zoneinfo: Europe/Paris among … zones
+   - TZPATH
+   - gettz Europe/Paris (from the tzdata package)
    - Paris in July: +02:00
    - Paris in January: +01:00
    - 02:30 on 2024-03-31 does not exist in Paris (DST gap)
+   - ... and 9 more
 
 Results recorded in [`tests/results/`](../../tests/results/) (`scripts/record-results`, `scripts/verify-on-target`):
 
@@ -204,17 +211,19 @@ Results recorded in [`tests/results/`](../../tests/results/) (`scripts/record-re
 | aarch64le | QEMU aarch64le, vanilla mkqnximage image | apk:local-dists | python3-dateutil 2.9.0_p0-r1 | ✅ PASS | 2026-11-01 | [log](../../tests/logs/aarch64le/python3-dateutil-2.9.0_p0-r1.log) |
 | aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | python3-dateutil 2.9.0_p0-r0 | ✅ PASS | 2026-11-25 | [log](../../tests/logs/8.0.6/aarch64le/python3-dateutil-2.9.0_p0-r0.log) |
 | aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | python3-dateutil 2.9.0_p0-r1 | ✅ PASS | 2026-11-28 | [log](../../tests/logs/8.0.6/aarch64le/python3-dateutil-2.9.0_p0-r1.log) |
+| aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | python3-dateutil 4.0.0-r0 | ✅ PASS | 2026-12-21 | [log](../../tests/logs/8.0.6/aarch64le/python3-dateutil-4.0.0-r0.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image | apk:local-dists | python3-dateutil 2.9.0_p0-r0 | ✅ PASS | 2026-10-31 | [log](../../tests/logs/x86_64/python3-dateutil-2.9.0_p0-r0.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image | apk:local-dists | python3-dateutil 2.9.0_p0-r0 | ✅ PASS | 2026-11-01 | [log](../../tests/logs/x86_64/python3-dateutil-2.9.0_p0-r0.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image | apk:local-dists | python3-dateutil 2.9.0_p0-r1 | ✅ PASS | 2026-11-01 | [log](../../tests/logs/x86_64/python3-dateutil-2.9.0_p0-r1.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | python3-dateutil 2.9.0_p0-r0 | ✅ PASS | 2026-11-24 | [log](../../tests/logs/8.0.6/x86_64/python3-dateutil-2.9.0_p0-r0.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | python3-dateutil 2.9.0_p0-r1 | ✅ PASS | 2026-11-27 | [log](../../tests/logs/8.0.6/x86_64/python3-dateutil-2.9.0_p0-r1.log) |
+| x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | python3-dateutil 4.0.0-r0 | ✅ PASS | 2026-12-21 | [log](../../tests/logs/8.0.6/x86_64/python3-dateutil-4.0.0-r0.log) |
 
 The targets are stock QNX SDP 8.0 QEMU images; [docs/qemu-test-vms.md](../../docs/qemu-test-vms.md) shows how to build the same ones and run the same commands yourself.
 
 ## Versions
 
-This recipe builds **2.9.0.post0**. Every version stays available: packages in `dists/8.0/<arch>/` (`apk add python3-dateutil=<version>`), sources in `ported/python3-dateutil/<version>/`, results per version in `tests/results/`. Newer upstream releases: `scripts/check-updates python3-dateutil`; port one with `scripts/port-update python3-dateutil`.
+This recipe builds **4.0.0**. Kept from earlier: `2.9.0.post0` ([recipe and patches](versions/2.9.0.post0/)). Every version stays available: packages in `dists/8.0/<arch>/` (`apk add python3-dateutil=<version>`), sources in `ported/python3-dateutil/<version>/`, results per version in `tests/results/`. Newer upstream releases: `scripts/check-updates python3-dateutil`; port one with `scripts/port-update python3-dateutil`.
 
 <details><summary>recipe.sh</summary>
 
@@ -222,13 +231,16 @@ This recipe builds **2.9.0.post0**. Every version stays available: packages in `
 # python-dateutil (run-time dependency of pandas).
 # Pure Python: the published wheel is platform independent, so it is
 # installed as released (see scripts/lib/pywheel.sh).
-VERSION=2.9.0.post0
-TARBALL=https://files.pythonhosted.org/packages/ec/57/56b9bcc3c9c6a792fcbaf139543cee77261f3651ca9da0c93f5c1221264b/python_dateutil-2.9.0.post0-py2.py3-none-any.whl
-SHA256=a8b2bc7bffae282281c8140a97d3aa9c14da0b136dfe83f850eea9a5f7470427
-DEPS="python3 python3-six"
-# dateutil imports six at run time (dateutil/parser); pure Python, so no
+# 4.0: no six any more. Since 3.0 dateutil carries no time zone database:
+# tz.gettz() reads the system's (dateutil.tz.TZPATH) and then the tzdata
+# package -- a QNX target has no /usr/share/zoneinfo, so tzdata it is.
+VERSION=4.0.0
+TARBALL=https://files.pythonhosted.org/packages/2f/a9/52b89563d154433d79b51ed1eb4842bf7334cb2696891a7fe135618853d7/python_dateutil-4.0.0-py3-none-any.whl
+SHA256=a5e246f79eb80475e691bf93862cead98decd8a498cf53ba0516fcdc0f50dc1c
+DEPS="python3 python3-tzdata"
+# tzdata is imported at run time (dateutil.tz); pure Python, so no
 # DT_NEEDED shows it.
-RUNTIME_DEPS="python3 python3-six"
+RUNTIME_DEPS="python3 python3-tzdata"
 BUILDSYS=custom
 source "$WS/scripts/lib/pywheel.sh"
 do_fetch() { qnx_py_fetch_wheel; }

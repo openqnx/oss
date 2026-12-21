@@ -1,4 +1,4 @@
-# perl-clone 0.51
+# perl-clone 0.53
 
 > Clone, recursive deep copy of Perl data structures (XS)
 
@@ -6,8 +6,8 @@
 
 | | |
 |---|---|
-| Upstream | https://cpan.metacpan.org/authors/id/A/AT/ATOOMIC/Clone-0.51.tar.gz |
-| SHA-256 | `f17f66fec97dacca67ac9585701d2d079cfc80539fe6e8160c201c4e55f67507` |
+| Upstream | https://cpan.metacpan.org/authors/id/A/AT/ATOOMIC/Clone-0.53.tar.gz |
+| SHA-256 | `2ca900d6806fa5df15d3a90cfe4c3551378cc6789fb272d51a8e5d527c89ea26` |
 | Build system | custom (see recipe) |
 | QNX patches | 0 |
 | Build dependencies | [`perl`](../perl/) |
@@ -82,10 +82,10 @@ source ./env.sh aarch64le              # or x86_64; once per shell
 ### 2. Get the upstream source
 
 ```bash
-URL=https://cpan.metacpan.org/authors/id/A/AT/ATOOMIC/Clone-0.51.tar.gz
+URL=https://cpan.metacpan.org/authors/id/A/AT/ATOOMIC/Clone-0.53.tar.gz
 mkdir -p dist src/perl-clone
 curl -fL -o dist/$(basename $URL) $URL
-echo "f17f66fec97dacca67ac9585701d2d079cfc80539fe6e8160c201c4e55f67507  dist/$(basename $URL)" | sha256sum -c -
+echo "2ca900d6806fa5df15d3a90cfe4c3551378cc6789fb272d51a8e5d527c89ea26  dist/$(basename $URL)" | sha256sum -c -
 tar xf dist/$(basename $URL) -C src/perl-clone --strip-components=1
 ```
 
@@ -194,6 +194,7 @@ Results recorded in [`tests/results/`](../../tests/results/) (`scripts/record-re
 | aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | perl-clone 0.51-r1 | ✅ PASS | 2026-11-27 | [log](../../tests/logs/8.0.6/aarch64le/perl-clone-0.51-r1.log) |
 | aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | perl-fcgi 0.82-r1 | ✅ PASS | 2026-11-27 | [log](../../tests/logs/8.0.6/aarch64le/perl-fcgi-0.82-r1.log) |
 | aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | perl-b-cow 0.007-r1 | ✅ PASS | 2026-12-11 | [log](../../tests/logs/8.0.6/aarch64le/perl-b-cow-0.007-r1.log) |
+| aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | perl-clone 0.53-r0 | ✅ PASS | 2026-12-21 | [log](../../tests/logs/8.0.6/aarch64le/perl-clone-0.53-r0.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image | apk:local-dists | perl-b-cow 0.007-r0 | ✅ PASS | 2026-11-05 | [log](../../tests/logs/x86_64/perl-b-cow-0.007-r0.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image | apk:local-dists | perl-clone 0.51-r0 | ✅ PASS | 2026-11-05 | [log](../../tests/logs/x86_64/perl-clone-0.51-r0.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image | apk:local-dists | perl-fcgi 0.82-r0 | ✅ PASS | 2026-11-05 | [log](../../tests/logs/x86_64/perl-fcgi-0.82-r0.log) |
@@ -203,20 +204,21 @@ Results recorded in [`tests/results/`](../../tests/results/) (`scripts/record-re
 | x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | perl-clone 0.51-r1 | ✅ PASS | 2026-11-27 | [log](../../tests/logs/8.0.6/x86_64/perl-clone-0.51-r1.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | perl-fcgi 0.82-r1 | ✅ PASS | 2026-11-27 | [log](../../tests/logs/8.0.6/x86_64/perl-fcgi-0.82-r1.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | perl-b-cow 0.007-r1 | ✅ PASS | 2026-12-11 | [log](../../tests/logs/8.0.6/x86_64/perl-b-cow-0.007-r1.log) |
+| x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | perl-clone 0.53-r0 | ✅ PASS | 2026-12-21 | [log](../../tests/logs/8.0.6/x86_64/perl-clone-0.53-r0.log) |
 
 The targets are stock QNX SDP 8.0 QEMU images; [docs/qemu-test-vms.md](../../docs/qemu-test-vms.md) shows how to build the same ones and run the same commands yourself.
 
 ## Versions
 
-This recipe builds **0.51**. Every version stays available: packages in `dists/8.0/<arch>/` (`apk add perl-clone=<version>`), sources in `ported/perl-clone/<version>/`, results per version in `tests/results/`. Newer upstream releases: `scripts/check-updates perl-clone`; port one with `scripts/port-update perl-clone`.
+This recipe builds **0.53**. Kept from earlier: `0.51` ([recipe and patches](versions/0.51/)). Every version stays available: packages in `dists/8.0/<arch>/` (`apk add perl-clone=<version>`), sources in `ported/perl-clone/<version>/`, results per version in `tests/results/`. Newer upstream releases: `scripts/check-updates perl-clone`; port one with `scripts/port-update perl-clone`.
 
 <details><summary>recipe.sh</summary>
 
 ```bash
 # perl-clone: Clone, recursive deep copy of Perl data structures (XS).
-VERSION=0.51
-TARBALL=https://cpan.metacpan.org/authors/id/A/AT/ATOOMIC/Clone-0.51.tar.gz
-SHA256=f17f66fec97dacca67ac9585701d2d079cfc80539fe6e8160c201c4e55f67507
+VERSION=0.53
+TARBALL=https://cpan.metacpan.org/authors/id/A/AT/ATOOMIC/Clone-0.53.tar.gz
+SHA256=2ca900d6806fa5df15d3a90cfe4c3551378cc6789fb272d51a8e5d527c89ea26
 DEPS="perl"
 RUNTIME_DEPS="perl"
 BUILDSYS=custom

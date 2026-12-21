@@ -1,4 +1,4 @@
-# python3-jiter 0.19.0
+# python3-jiter 0.21.0
 
 > Fast iterable JSON parser for Python, written in Rust (partial JSON, big ints, decimals)
 
@@ -6,8 +6,8 @@
 
 | | |
 |---|---|
-| Upstream | https://files.pythonhosted.org/packages/67/de/8dfd06a2153d8ab6a83a8ca8f8ae3ff860ce2fe324ee6a5d05294b621c2a/jiter-0.19.0.tar.gz |
-| SHA-256 | `ba3064f8be276d7cfb83c2fb85c858be533da2c2f80f9b048c3781b45a57a195` |
+| Upstream | https://files.pythonhosted.org/packages/9a/20/8c1f26cf52b727ffa85be9d914f43ddc99c9480a92730590e558968ce637/jiter-0.21.0.tar.gz |
+| SHA-256 | `7c16b3907517644790b72a5c1616096caf355a018ef4431273b15493ce0b1eb8` |
 | Build system | custom (see recipe) |
 | QNX patches | 0 |
 | Build dependencies | [`python3`](../python3/) [`python3-maturin`](../python3-maturin/) [`rust`](../rust/) |
@@ -79,10 +79,10 @@ source ./env.sh aarch64le              # or x86_64; once per shell
 ### 2. Get the upstream source
 
 ```bash
-URL=https://files.pythonhosted.org/packages/67/de/8dfd06a2153d8ab6a83a8ca8f8ae3ff860ce2fe324ee6a5d05294b621c2a/jiter-0.19.0.tar.gz
+URL=https://files.pythonhosted.org/packages/9a/20/8c1f26cf52b727ffa85be9d914f43ddc99c9480a92730590e558968ce637/jiter-0.21.0.tar.gz
 mkdir -p dist src/python3-jiter
 curl -fL -o dist/$(basename $URL) $URL
-echo "ba3064f8be276d7cfb83c2fb85c858be533da2c2f80f9b048c3781b45a57a195  dist/$(basename $URL)" | sha256sum -c -
+echo "7c16b3907517644790b72a5c1616096caf355a018ef4431273b15493ce0b1eb8  dist/$(basename $URL)" | sha256sum -c -
 tar xf dist/$(basename $URL) -C src/python3-jiter --strip-components=1
 ```
 
@@ -214,13 +214,15 @@ Results recorded in [`tests/results/`](../../tests/results/) (`scripts/record-re
 | Arch | Target | Installed from | Version | Result | Date | Log |
 |---|---|---|---|---|---|---|
 | aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | python3-jiter 0.19.0-r0 | ✅ PASS | 2026-12-12 | [log](../../tests/logs/8.0.6/aarch64le/python3-jiter-0.19.0-r0.log) |
+| aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | python3-jiter 0.21.0-r0 | ✅ PASS | 2026-12-21 | [log](../../tests/logs/8.0.6/aarch64le/python3-jiter-0.21.0-r0.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | python3-jiter 0.19.0-r0 | ✅ PASS | 2026-12-12 | [log](../../tests/logs/8.0.6/x86_64/python3-jiter-0.19.0-r0.log) |
+| x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | python3-jiter 0.21.0-r0 | ✅ PASS | 2026-12-21 | [log](../../tests/logs/8.0.6/x86_64/python3-jiter-0.21.0-r0.log) |
 
 The targets are stock QNX SDP 8.0 QEMU images; [docs/qemu-test-vms.md](../../docs/qemu-test-vms.md) shows how to build the same ones and run the same commands yourself.
 
 ## Versions
 
-This recipe builds **0.19.0**. Every version stays available: packages in `dists/8.0/<arch>/` (`apk add python3-jiter=<version>`), sources in `ported/python3-jiter/<version>/`, results per version in `tests/results/`. Newer upstream releases: `scripts/check-updates python3-jiter`; port one with `scripts/port-update python3-jiter`.
+This recipe builds **0.21.0**. Kept from earlier: `0.19.0` ([recipe and patches](versions/0.19.0/)). Every version stays available: packages in `dists/8.0/<arch>/` (`apk add python3-jiter=<version>`), sources in `ported/python3-jiter/<version>/`, results per version in `tests/results/`. Newer upstream releases: `scripts/check-updates python3-jiter`; port one with `scripts/port-update python3-jiter`.
 
 <details><summary>recipe.sh</summary>
 
@@ -233,9 +235,9 @@ This recipe builds **0.19.0**. Every version stays available: packages in `dists
 # A PyO3 extension module built with maturin for the QNX target
 # (scripts/lib/pyrust.sh); Cargo.lock in the source distribution pins the
 # crates.
-VERSION=0.19.0
-TARBALL=https://files.pythonhosted.org/packages/67/de/8dfd06a2153d8ab6a83a8ca8f8ae3ff860ce2fe324ee6a5d05294b621c2a/jiter-0.19.0.tar.gz
-SHA256=ba3064f8be276d7cfb83c2fb85c858be533da2c2f80f9b048c3781b45a57a195
+VERSION=0.21.0
+TARBALL=https://files.pythonhosted.org/packages/9a/20/8c1f26cf52b727ffa85be9d914f43ddc99c9480a92730590e558968ce637/jiter-0.21.0.tar.gz
+SHA256=7c16b3907517644790b72a5c1616096caf355a018ef4431273b15493ce0b1eb8
 DEPS="python3 python3-maturin rust"
 RUNTIME_DEPS="python3"
 BUILDSYS=custom

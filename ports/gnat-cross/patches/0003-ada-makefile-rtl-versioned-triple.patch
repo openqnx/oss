@@ -1,0 +1,16 @@
+Why: the Ada run-time selection matches target_os against %qnx, which fits
+the unversioned triple aarch64-nto-qnx but not aarch64-unknown-nto-qnx8.0.0
+(target_os = nto-qnx8.0.0), the name the SDP tools use. Without it the generic
+non-tasking defaults are used and the build fails.
+
+--- a/gcc/ada/Makefile.rtl
++++ b/gcc/ada/Makefile.rtl
+@@ -1406,7 +1406,7 @@
+ endif
+ 
+ # ARM and AARCH64 QNX
+-ifeq ($(strip $(filter-out arm aarch64 %qnx,$(target_cpu) $(target_os))),)
++ifeq ($(strip $(filter-out arm aarch64 %qnx nto-qnx%,$(target_cpu) $(target_os))),)
+   LIBGNAT_TARGET_PAIRS = \
+   a-intnam.ads<libgnarl/a-intnam__qnx.ads \
+   a-nallfl.ads<libgnat/a-nallfl__wraplf.ads \

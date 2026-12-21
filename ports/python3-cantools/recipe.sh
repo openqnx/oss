@@ -4,9 +4,9 @@
 # plot). With python3-can: tester and monitor on a bus (on QNX the socketcan
 # interface on qnx-socketcan's buses). Pure Python: the published wheel is
 # installed as released (scripts/lib/pywheel.sh).
-VERSION=45.3.1
-TARBALL=https://files.pythonhosted.org/packages/02/e4/032a8a71b8c5231bb3e9e0780a326d0115ea5c88d2828fcf509d86902c65/cantools-45.3.1-py3-none-any.whl
-SHA256=c71a67e9eef2b0a5e400173bc3d423d91c315520bde6e5b73718482c51663d2a
+VERSION=46.0.0
+TARBALL=https://files.pythonhosted.org/packages/1c/a0/9af6a819d1d44fc3c47ec98c0242523cd234fc495700a797a0429ead7ee4/cantools-46.0.0-py3-none-any.whl
+SHA256=2eba8f8f6c10f63b74f5efb8c94ec544470d8618f3493593a53b17fd632038c5
 DEPS="python3 python3-bitstruct python3-can python3-textparser python3-argparse-addons python3-crccheck"
 # Python modules are imported, not linked: what they need is named here.
 RUNTIME_DEPS="python3 python3-bitstruct python3-can python3-textparser python3-argparse-addons python3-crccheck"

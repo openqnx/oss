@@ -5,9 +5,9 @@
 # entry points (importlib.metadata).
 # Pure Python: the published wheel is platform independent, so it is
 # installed as released (see scripts/lib/pywheel.sh).
-VERSION=1.46.1
-TARBALL=https://files.pythonhosted.org/packages/f1/f0/20152aa78eaed1f3546b5ab5694084370244c562f930f74c4ad8a31170dd/opentelemetry_api-1.46.1-py3-none-any.whl
-SHA256=d1250d198381c8e55dc42239e073a9c413cd4149281419971ab766f9e8e2e4b5
+VERSION=1.46.2
+TARBALL=https://files.pythonhosted.org/packages/df/7a/5fb1f2575720f2eede57a24fa0b30a44b12e38d3ca1ca1268a4df2b6475b/opentelemetry_api-1.46.2-py3-none-any.whl
+SHA256=fabde235081afc2c5a5203d5df75e15297720295c423a6258ac729b60d6ac15e
 DEPS="python3 python3-typing-extensions"
 # Python modules are imported, not linked: what they need is named here.
 RUNTIME_DEPS="python3 python3-typing-extensions"

@@ -1,4 +1,4 @@
-VERSION=4.12.0; GIT=https://github.com/opencv/opencv.git; REF=4.12.0
+VERSION=4.14.0; GIT=https://github.com/opencv/opencv.git; REF=4.14.0
 DEPS="zlib eigen"
 CMAKE_ARGS_EXTRA=( -DBUILD_SHARED_LIBS=ON -DBUILD_TESTS=OFF -DBUILD_PERF_TESTS=OFF
                    -DBUILD_EXAMPLES=OFF -DBUILD_DOCS=OFF -DBUILD_JAVA=OFF
@@ -19,7 +19,12 @@ CMAKE_ARGS_EXTRA=( -DBUILD_SHARED_LIBS=ON -DBUILD_TESTS=OFF -DBUILD_PERF_TESTS=O
                    -DWITH_WEBP=OFF -DWITH_TIFF=OFF -DWITH_OPENJPEG=OFF
                    -DBUILD_ZLIB=OFF -DBUILD_PNG=ON -DBUILD_JPEG=ON
                    -DWITH_EIGEN=ON -DOPENCV_GENERATE_PKGCONFIG=ON
-                   # 4.12 has an install layout for QNX, made for the SDP's own
+                   # 4.14 turns the KleidiCV HAL on for every AArch64 (4.12: Android
+                   # only); its NEON code needs -flax-vector-conversions, which
+                   # OpenCV's HAL build does not pass, and stops on QNX's GCC 12 with
+                   # "cannot convert 'uint8x16_t' to 'int8x16_t'". Off, as before.
+                   -DWITH_KLEIDICV=OFF
+                   # 4.12+ has an install layout for QNX, made for the SDP's own
                    # tree (<cpu>/usr/lib, usr/share/OpenCV): use the Unix one
                    -DOPENCV_BIN_INSTALL_PATH=bin -DOPENCV_LIB_INSTALL_PATH=lib
                    -DOPENCV_3P_LIB_INSTALL_PATH=lib/opencv4/3rdparty

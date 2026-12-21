@@ -1,4 +1,4 @@
-# protobuf 29.3
+# protobuf 29.6
 
 > Google's Protocol Buffers data serialization library and compiler
 
@@ -6,7 +6,7 @@
 
 | | |
 |---|---|
-| Upstream | https://github.com/protocolbuffers/protobuf.git (tag `v29.3`) |
+| Upstream | https://github.com/protocolbuffers/protobuf.git (tag `v29.6`) |
 | Build system | custom (see recipe) |
 | QNX patches | 1 |
 | Build dependencies | [`zlib`](../zlib/) [`abseil`](../abseil/) |
@@ -76,7 +76,7 @@ source ./env.sh aarch64le              # or x86_64; once per shell
 ### 2. Get the upstream source
 
 ```bash
-git clone --depth 1 -b v29.3 --recurse-submodules --shallow-submodules \
+git clone --depth 1 -b v29.6 --recurse-submodules --shallow-submodules \
     https://github.com/protocolbuffers/protobuf.git src/protobuf
 ```
 
@@ -111,6 +111,14 @@ S=src/protobuf; B=build/$QNX_ARCH/protobuf; mkdir -p $B
 ```bash
 do_configure() {
   local HB="$BUILD_DIR/host/protobuf"
+  # The host protoc stays in build/host/protobuf between builds (the other
+  # components take it from there), so it is rebuilt when it is not this
+  # VERSION: a protoc 29.3 left from before made 29.3 gencode that the 29.6
+  # headers reject ("Protobuf C++ gencode is built with an incompatible
+  # version").
+  if [ -x "$HB/protoc" ] && [ "$("$HB/protoc" --version 2>/dev/null)" != "libprotoc $VERSION" ]; then
+    rm -rf "$HB"
+  fi
   if [ ! -x "$HB/protoc" ]; then
     mkdir -p "$HB"
     cmake -S "$S" -B "$HB" -G Ninja -DCMAKE_BUILD_TYPE=Release \
@@ -148,21 +156,21 @@ Or all of steps 2–4 at once: `./scripts/qnxbuild -a $QNX_ARCH protobuf`.
 
 ```
 /usr/local/lib/libprotobuf-lite.so
-/usr/local/lib/libprotobuf-lite.so.29.3.0
+/usr/local/lib/libprotobuf-lite.so.29.6.0
 /usr/local/lib/libprotobuf.so
-/usr/local/lib/libprotobuf.so.29.3.0
+/usr/local/lib/libprotobuf.so.29.6.0
 /usr/local/lib/libprotoc.so
-/usr/local/lib/libprotoc.so.29.3.0
+/usr/local/lib/libprotoc.so.29.6.0
 /usr/local/lib/libutf8_range.so
 /usr/local/lib/libutf8_validity.so
 /usr/local/bin/protoc
-/usr/local/bin/protoc-29.3.0
+/usr/local/bin/protoc-29.6.0
 /usr/local/bin/protoc-gen-upb
-/usr/local/bin/protoc-gen-upb-29.3.0
+/usr/local/bin/protoc-gen-upb-29.6.0
 /usr/local/bin/protoc-gen-upb_minitable
-/usr/local/bin/protoc-gen-upb_minitable-29.3.0
+/usr/local/bin/protoc-gen-upb_minitable-29.6.0
 /usr/local/bin/protoc-gen-upbdefs
-/usr/local/bin/protoc-gen-upbdefs-29.3.0
+/usr/local/bin/protoc-gen-upbdefs-29.6.0
 ```
 
 The complete list is `stage/<arch>/.manifest/protobuf` after a build.
@@ -239,22 +247,24 @@ Results recorded in [`tests/results/`](../../tests/results/) (`scripts/record-re
 | aarch64le | QEMU aarch64le, vanilla mkqnximage image | apk:local-dists | protobuf 29.3-r1 | ✅ PASS | 2026-11-03 | [log](../../tests/logs/aarch64le/protobuf-29.3-r1.log) |
 | aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | protobuf 29.3-r0 | ✅ PASS | 2026-11-25 | [log](../../tests/logs/8.0.6/aarch64le/protobuf-29.3-r0.log) |
 | aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | protobuf 29.3-r1 | ✅ PASS | 2026-11-27 | [log](../../tests/logs/8.0.6/aarch64le/protobuf-29.3-r1.log) |
+| aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | protobuf 29.6-r0 | ✅ PASS | 2026-12-21 | [log](../../tests/logs/8.0.6/aarch64le/protobuf-29.6-r0.log) |
 | x86_64 | QEMU x86_64 (mkqnximage image + SDP runtime libraries) | bundle | – | ✅ PASS | 2026-10-30 | – |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image | apk:local-dists | protobuf 29.3-r0 | ✅ PASS | 2026-11-01 | [log](../../tests/logs/x86_64/protobuf-29.3-r0.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image | apk:local-dists | protobuf 29.3-r1 | ✅ PASS | 2026-11-03 | [log](../../tests/logs/x86_64/protobuf-29.3-r1.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | protobuf 29.3-r0 | ✅ PASS | 2026-11-24 | [log](../../tests/logs/8.0.6/x86_64/protobuf-29.3-r0.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | protobuf 29.3-r1 | ✅ PASS | 2026-11-27 | [log](../../tests/logs/8.0.6/x86_64/protobuf-29.3-r1.log) |
+| x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | protobuf 29.6-r0 | ✅ PASS | 2026-12-21 | [log](../../tests/logs/8.0.6/x86_64/protobuf-29.6-r0.log) |
 
 The targets are stock QNX SDP 8.0 QEMU images; [docs/qemu-test-vms.md](../../docs/qemu-test-vms.md) shows how to build the same ones and run the same commands yourself.
 
 ## Versions
 
-This recipe builds **29.3**. Every version stays available: packages in `dists/8.0/<arch>/` (`apk add protobuf=<version>`), sources in `ported/protobuf/<version>/`, results per version in `tests/results/`. Newer upstream releases: `scripts/check-updates protobuf`; port one with `scripts/port-update protobuf`.
+This recipe builds **29.6**. Kept from earlier: `29.3` ([recipe and patches](versions/29.3/)). Every version stays available: packages in `dists/8.0/<arch>/` (`apk add protobuf=<version>`), sources in `ported/protobuf/<version>/`, results per version in `tests/results/`. Newer upstream releases: `scripts/check-updates protobuf`; port one with `scripts/port-update protobuf`.
 
 <details><summary>recipe.sh</summary>
 
 ```bash
-VERSION=29.3; GIT=https://github.com/protocolbuffers/protobuf.git; REF=v29.3
+VERSION=29.6; GIT=https://github.com/protocolbuffers/protobuf.git; REF=v29.6
 DEPS="zlib abseil"
 # protoc must run on the *host* during the build, so a native protoc is built
 # first and handed to the cross build via protobuf_PROTOC_EXE.
@@ -271,6 +281,14 @@ _common=( -DBUILD_SHARED_LIBS=ON -Dprotobuf_BUILD_TESTS=OFF
           -DCMAKE_POSITION_INDEPENDENT_CODE=ON )
 do_configure() {
   local HB="$BUILD_DIR/host/protobuf"
+  # The host protoc stays in build/host/protobuf between builds (the other
+  # components take it from there), so it is rebuilt when it is not this
+  # VERSION: a protoc 29.3 left from before made 29.3 gencode that the 29.6
+  # headers reject ("Protobuf C++ gencode is built with an incompatible
+  # version").
+  if [ -x "$HB/protoc" ] && [ "$("$HB/protoc" --version 2>/dev/null)" != "libprotoc $VERSION" ]; then
+    rm -rf "$HB"
+  fi
   if [ ! -x "$HB/protoc" ]; then
     mkdir -p "$HB"
     cmake -S "$S" -B "$HB" -G Ninja -DCMAKE_BUILD_TYPE=Release \

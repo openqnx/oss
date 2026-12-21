@@ -1,0 +1,174 @@
+aarch64 CPU features on QNX from the ID registers (libaa64idreg).
+
+OpenVINO's ov::with_cpu_neon_fp16/sve/arm_dotprod/arm_i8mm and MLAS's
+dot-product check ask Linux (getauxval(AT_HWCAP)) or, in MLAS, read
+ID_AA64ISAR0_EL1 with an MRS instruction. QNX has no getauxval, and its
+kernel does not emulate EL0 reads of the ID registers: on a Raspberry Pi 5
+under QNX 8.0.6 that MRS ends the process with SIGILL, so the CPU plugin
+would die the first time MLAS initializes. (QNX's own port reads the
+system page's register dump in MLAS through an undeclared pointer, and
+returns "absent" for every feature in OpenVINO.)
+
+QNX's SDP has the API for this: <aarch64/idreg.h>, libaa64idreg, which
+answers by Arm feature name from the ID registers the startup code records
+in the system page. with_cpu_sve, with_cpu_arm_dotprod and
+with_cpu_arm_i8mm ask for FEAT_SVE, FEAT_DotProd and FEAT_I8MM on all
+CPUs of the system (a feature only some cores have counts as absent); on
+a Pi 5 (Cortex-A76) that is DotProd, and no SVE or I8MM, as the hardware
+has. DotProd and I8MM pick the KleidiAI int8/int4 kernels, which carry
+their own code.
+
+with_cpu_neon_fp16 stays false on QNX although the Pi 5 has FEAT_FP16.
+The CPU plugin's f16 layers run in the Arm Compute Library, and ACL's own
+CPU detection (src/common/cpuinfo/CpuInfo.cpp) has no QNX branch, so it
+offers no f16 kernel there. With FP16 reported, f16 became the default
+inference precision and compile_model of a MatMul failed on the Pi 5
+("could not create a primitive descriptor for the inner product";
+ONEDNN_VERBOSE: "acl unsupported ... We could not find an optimized
+kernel for F16 input and F16 output"). Reported as absent, the default is
+f32, which ACL runs. MLAS keeps its own FP16 check (its kernels do not go
+through ACL).
+
+libopenvino and MLAS link the position-independent archive libaa64idregS.a.
+
+Upstream-Status: Pending
+
+diff --git a/src/cmake/openvino.cmake b/src/cmake/openvino.cmake
+index 36653162..d903081a 100644
+--- a/src/cmake/openvino.cmake
++++ b/src/cmake/openvino.cmake
+@@ -62,6 +62,11 @@ if(BUILD_SHARED_LIBS)
+     target_link_libraries(${TARGET_NAME} PRIVATE openvino::shutdown)
+ endif()
+ 
++if(QNX AND AARCH64)
++    # ov::with_cpu_neon_fp16() and friends ask QNX's ID-register library (system_conf.cpp)
++    target_link_libraries(${TARGET_NAME} PRIVATE aa64idregS)
++endif()
++
+ if (TBBBIND_2_5_FOUND)
+     target_link_libraries(${TARGET_NAME} PRIVATE ${TBBBIND_2_5_IMPORTED_TARGETS})
+ endif()
+diff --git a/src/inference/src/system_conf.cpp b/src/inference/src/system_conf.cpp
+index 4c9ada68..bd9cb202 100644
+--- a/src/inference/src/system_conf.cpp
++++ b/src/inference/src/system_conf.cpp
+@@ -29,6 +29,20 @@
+ #    include <sys/types.h>
+ #endif
+ 
++#if defined(__QNX__) && defined(__aarch64__)
++// <aarch64/idreg.h> declares C functions without extern "C" of its own
++extern "C" {
++#    include <aarch64/idreg.h>
++}
++// QNX has no getauxval(AT_HWCAP): its startup code records the CPUs' ID registers in
++// the system page, and libaa64idreg answers by Arm feature name. True only when every
++// CPU of the system has the feature.
++static bool qnx_aarch64_has_feature(const char* feature) {
++    uint64_t cpus = 0;
++    return aa64idreg_has_feature(feature, AA64IDREG_SCOPE_SYSTEM, &cpus) == AA64IDREG_RETVAL_SUPPORTED;
++}
++#endif
++
+ #include "dev/threading/parallel_custom_arena.hpp"
+ #include "openvino/core/except.hpp"
+ #include "openvino/core/visibility.hpp"
+@@ -187,6 +201,13 @@
+     const std::string& cap = "hw.optional.neon_fp16";
+     sysctlbyname(cap.c_str(), &result, &size, NULL, 0);
+     return result > 0;
++#    elif defined(__QNX__) && defined(__aarch64__)
++    // Not FEAT_FP16 from the ID registers: the CPU plugin's f16 layers run in the Arm
++    // Compute Library, whose CPU detection has no QNX branch (CpuInfo.cpp skips __QNX__),
++    // so on QNX it offers no f16 kernel. Saying yes here makes f16 the default inference
++    // precision, and compile_model then fails ("could not create a primitive descriptor
++    // for the inner product") on a CPU that has FP16 (Raspberry Pi 5). f32 is what ACL runs.
++    return false;
+ #    else
+     return false;
+ #    endif
+@@ -201,6 +222,8 @@
+     return false;
+ #    elif defined(__aarch64__) && defined(__APPLE__)
+     return false;
++#    elif defined(__QNX__) && defined(__aarch64__)
++    return qnx_aarch64_has_feature("FEAT_SVE");
+ #    else
+     return false;
+ #    endif
+@@ -220,6 +243,8 @@
+     const std::string& cap = "hw.optional.arm.FEAT_DotProd";
+     sysctlbyname(cap.c_str(), &result, &size, NULL, 0);
+     return result > 0;
++#    elif defined(__QNX__) && defined(__aarch64__)
++    return qnx_aarch64_has_feature("FEAT_DotProd");
+ #    else
+     return false;
+ #    endif
+@@ -239,6 +264,8 @@
+     const std::string& cap = "hw.optional.arm.FEAT_I8MM";
+     sysctlbyname(cap.c_str(), &result, &size, NULL, 0);
+     return result > 0;
++#    elif defined(__QNX__) && defined(__aarch64__)
++    return qnx_aarch64_has_feature("FEAT_I8MM");
+ #    else
+     return false;
+ #    endif
+diff --git a/src/plugins/intel_cpu/thirdparty/mlas/CMakeLists.txt b/src/plugins/intel_cpu/thirdparty/mlas/CMakeLists.txt
+index fba3e38..336a24a 100644
+--- a/src/plugins/intel_cpu/thirdparty/mlas/CMakeLists.txt
++++ b/src/plugins/intel_cpu/thirdparty/mlas/CMakeLists.txt
+@@ -304,3 +304,8 @@ if (WIN32)
+     target_compile_options(mlas PRIVATE "$<$<COMPILE_LANGUAGE:CXX>:/wd6385>" "$<$<COMPILE_LANGUAGE:CXX>:/wd4127>")
+ endif()
+ set_property(TARGET mlas PROPERTY POSITION_INDEPENDENT_CODE ON)
++
++if(QNX AND AARCH64)
++    # platform.cpp asks QNX's ID-register library for DotProd and FP16
++    target_link_libraries(mlas PRIVATE aa64idregS)
++endif()
+diff --git a/src/plugins/intel_cpu/thirdparty/mlas/lib/platform.cpp b/src/plugins/intel_cpu/thirdparty/mlas/lib/platform.cpp
+index 36123e1..c1c6507 100644
+--- a/src/plugins/intel_cpu/thirdparty/mlas/lib/platform.cpp
++++ b/src/plugins/intel_cpu/thirdparty/mlas/lib/platform.cpp
+@@ -62,6 +62,30 @@ MLASCPUIDInfo::MLASCPUIDInfo()
+ }
+ #endif
+ 
++#elif defined(__QNX__)
++
++// <aarch64/idreg.h> declares C functions without extern "C" of its own
++extern "C" {
++#include <aarch64/idreg.h>
++}
++
++// QNX has no getauxval(AT_HWCAP), and reading ID_AA64ISAR0_EL1 with MRS at EL0 is
++// not emulated by its kernel: ask libaa64idreg, which reads the ID registers the
++// startup code recorded in the system page (all CPUs must have the feature).
++static bool MlasQnxHasFeature(const char* feature)
++{
++    uint64_t cpus = 0;
++    return aa64idreg_has_feature(feature, AA64IDREG_SCOPE_SYSTEM, &cpus) == AA64IDREG_RETVAL_SUPPORTED;
++}
++
++#if defined(BUILD_MLAS_NO_ONNXRUNTIME)
++MLASCPUIDInfo::MLASCPUIDInfo()
++{
++    has_arm_neon_dot_ = MlasQnxHasFeature("FEAT_DotProd");
++    has_fp16_ = MlasQnxHasFeature("FEAT_FP16");
++}
++#endif
++
+ #else
+ 
+ #if defined(BUILD_MLAS_NO_ONNXRUNTIME)
+@@ -450,6 +474,8 @@ Return Value:
+ 
+ #if defined(_WIN32)
+     HasDotProductInstructions = (IsProcessorFeaturePresent(PF_ARM_V82_DP_INSTRUCTIONS_AVAILABLE) != 0);
++#elif defined(__QNX__)
++    HasDotProductInstructions = MlasQnxHasFeature("FEAT_DotProd");
+ #elif !defined(__APPLE__)  // The next few lines result in an EXC_BAD_INSTRUCTION runtime error on a M1 Mac so we
+                            // disable it there.
+     uint64_t isar0_el1;

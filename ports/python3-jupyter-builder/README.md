@@ -1,4 +1,4 @@
-# python3-jupyter-builder 1.3.1
+# python3-jupyter-builder 1.4.0
 
 > Build tools for JupyterLab extensions
 
@@ -6,8 +6,8 @@
 
 | | |
 |---|---|
-| Upstream | https://files.pythonhosted.org/packages/01/ad/15231771ae8631f4ce56830fba6f9a4c36428e5818121e14f1587dc5b88a/jupyter_builder-1.3.1-py3-none-any.whl |
-| SHA-256 | `710eb748e5c95d0436ee6854f5e3817db56b6e9976a4c6a1fd155908c7d093f3` |
+| Upstream | https://files.pythonhosted.org/packages/09/6b/387457a46899524d2fb8ed7f03972b2037b37c34746dc84e7a58d78e539d/jupyter_builder-1.4.0-py3-none-any.whl |
+| SHA-256 | `ccf76aec76d30e3d70c959364a5827efeb027997caa24056f9746cae05d22d8a` |
 | Build system | custom (see recipe) |
 | QNX patches | 0 |
 | Build dependencies | [`python3`](../python3/) [`python3-jupyter-core`](../python3-jupyter-core/) [`python3-traitlets`](../python3-traitlets/) |
@@ -79,10 +79,10 @@ source ./env.sh aarch64le              # or x86_64; once per shell
 ### 2. Get the upstream source
 
 ```bash
-URL=https://files.pythonhosted.org/packages/01/ad/15231771ae8631f4ce56830fba6f9a4c36428e5818121e14f1587dc5b88a/jupyter_builder-1.3.1-py3-none-any.whl
+URL=https://files.pythonhosted.org/packages/09/6b/387457a46899524d2fb8ed7f03972b2037b37c34746dc84e7a58d78e539d/jupyter_builder-1.4.0-py3-none-any.whl
 mkdir -p dist src/python3-jupyter-builder
 curl -fL -o dist/$(basename $URL) $URL
-echo "710eb748e5c95d0436ee6854f5e3817db56b6e9976a4c6a1fd155908c7d093f3  dist/$(basename $URL)" | sha256sum -c -
+echo "ccf76aec76d30e3d70c959364a5827efeb027997caa24056f9746cae05d22d8a  dist/$(basename $URL)" | sha256sum -c -
 tar xf dist/$(basename $URL) -C src/python3-jupyter-builder --strip-components=1
 ```
 
@@ -115,7 +115,7 @@ Or all of steps 2–4 at once: `./scripts/qnxbuild -a $QNX_ARCH python3-jupyter-
 
 ### 5. What it installs
 
-29 files under `/usr/local`, 2 programs.
+30 files under `/usr/local`, 2 programs.
 
 ```
 /usr/local/bin/jlpm
@@ -190,13 +190,15 @@ Results recorded in [`tests/results/`](../../tests/results/) (`scripts/record-re
 | Arch | Target | Installed from | Version | Result | Date | Log |
 |---|---|---|---|---|---|---|
 | aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | python3-jupyter-builder 1.3.1-r0 | ✅ PASS | 2026-12-13 | [log](../../tests/logs/8.0.6/aarch64le/python3-jupyter-builder-1.3.1-r0.log) |
+| aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | python3-jupyter-builder 1.4.0-r0 | ✅ PASS | 2026-12-21 | [log](../../tests/logs/8.0.6/aarch64le/python3-jupyter-builder-1.4.0-r0.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | python3-jupyter-builder 1.3.1-r0 | ✅ PASS | 2026-12-13 | [log](../../tests/logs/8.0.6/x86_64/python3-jupyter-builder-1.3.1-r0.log) |
+| x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | python3-jupyter-builder 1.4.0-r0 | ✅ PASS | 2026-12-21 | [log](../../tests/logs/8.0.6/x86_64/python3-jupyter-builder-1.4.0-r0.log) |
 
 The targets are stock QNX SDP 8.0 QEMU images; [docs/qemu-test-vms.md](../../docs/qemu-test-vms.md) shows how to build the same ones and run the same commands yourself.
 
 ## Versions
 
-This recipe builds **1.3.1**. Every version stays available: packages in `dists/8.0/<arch>/` (`apk add python3-jupyter-builder=<version>`), sources in `ported/python3-jupyter-builder/<version>/`, results per version in `tests/results/`. Newer upstream releases: `scripts/check-updates python3-jupyter-builder`; port one with `scripts/port-update python3-jupyter-builder`.
+This recipe builds **1.4.0**. Kept from earlier: `1.3.1` ([recipe and patches](versions/1.3.1/)). Every version stays available: packages in `dists/8.0/<arch>/` (`apk add python3-jupyter-builder=<version>`), sources in `ported/python3-jupyter-builder/<version>/`, results per version in `tests/results/`. Newer upstream releases: `scripts/check-updates python3-jupyter-builder`; port one with `scripts/port-update python3-jupyter-builder`.
 
 <details><summary>recipe.sh</summary>
 
@@ -207,9 +209,9 @@ This recipe builds **1.3.1**. Every version stays available: packages in `dists/
 # Its console scripts are written as launchers in bin/ (qnx_py_scripts).
 # Pure Python: the published wheel is platform independent, so it is
 # installed as released (see scripts/lib/pywheel.sh).
-VERSION=1.3.1
-TARBALL=https://files.pythonhosted.org/packages/01/ad/15231771ae8631f4ce56830fba6f9a4c36428e5818121e14f1587dc5b88a/jupyter_builder-1.3.1-py3-none-any.whl
-SHA256=710eb748e5c95d0436ee6854f5e3817db56b6e9976a4c6a1fd155908c7d093f3
+VERSION=1.4.0
+TARBALL=https://files.pythonhosted.org/packages/09/6b/387457a46899524d2fb8ed7f03972b2037b37c34746dc84e7a58d78e539d/jupyter_builder-1.4.0-py3-none-any.whl
+SHA256=ccf76aec76d30e3d70c959364a5827efeb027997caa24056f9746cae05d22d8a
 DEPS="python3 python3-jupyter-core python3-traitlets"
 # Python modules are imported, not linked: what they need is named here.
 RUNTIME_DEPS="python3 python3-jupyter-core python3-traitlets"

@@ -1,4 +1,4 @@
-# opencv 4.12.0
+# opencv 4.14.0
 
 > Open Source Computer Vision library
 
@@ -6,7 +6,7 @@
 
 | | |
 |---|---|
-| Upstream | https://github.com/opencv/opencv.git (tag `4.12.0`) |
+| Upstream | https://github.com/opencv/opencv.git (tag `4.14.0`) |
 | Build system | CMake |
 | QNX patches | 1 |
 | Build dependencies | [`zlib`](../zlib/) [`eigen`](../eigen/) |
@@ -76,7 +76,7 @@ source ./env.sh aarch64le              # or x86_64; once per shell
 ### 2. Get the upstream source
 
 ```bash
-git clone --depth 1 -b 4.12.0 --recurse-submodules --shallow-submodules \
+git clone --depth 1 -b 4.14.0 --recurse-submodules --shallow-submodules \
     https://github.com/opencv/opencv.git src/opencv
 ```
 
@@ -145,6 +145,7 @@ cmake -S src/opencv -B build/$QNX_ARCH/opencv -G Ninja \
       -DBUILD_JPEG=ON \
       -DWITH_EIGEN=ON \
       -DOPENCV_GENERATE_PKGCONFIG=ON \
+      -DWITH_KLEIDICV=OFF \
       -DOPENCV_BIN_INSTALL_PATH=bin \
       -DOPENCV_LIB_INSTALL_PATH=lib \
       -DOPENCV_3P_LIB_INSTALL_PATH=lib/opencv4/3rdparty \
@@ -161,24 +162,24 @@ Or all of steps 2–4 at once: `./scripts/qnxbuild -a $QNX_ARCH opencv`.
 
 ### 5. What it installs
 
-433 files under `/usr/local`: 45 shared-library entries, 1 programs, 348 headers.
+439 files under `/usr/local`: 45 shared-library entries, 1 programs, 351 headers.
 
 ```
 /usr/local/lib/libopencv_calib3d.so
-/usr/local/lib/libopencv_calib3d.so.4.12.0
-/usr/local/lib/libopencv_calib3d.so.412
+/usr/local/lib/libopencv_calib3d.so.4.14.0
+/usr/local/lib/libopencv_calib3d.so.414
 /usr/local/lib/libopencv_core.so
-/usr/local/lib/libopencv_core.so.4.12.0
-/usr/local/lib/libopencv_core.so.412
+/usr/local/lib/libopencv_core.so.4.14.0
+/usr/local/lib/libopencv_core.so.414
 /usr/local/lib/libopencv_dnn.so
-/usr/local/lib/libopencv_dnn.so.4.12.0
-/usr/local/lib/libopencv_dnn.so.412
+/usr/local/lib/libopencv_dnn.so.4.14.0
+/usr/local/lib/libopencv_dnn.so.414
 /usr/local/lib/libopencv_features2d.so
-/usr/local/lib/libopencv_features2d.so.4.12.0
-/usr/local/lib/libopencv_features2d.so.412
+/usr/local/lib/libopencv_features2d.so.4.14.0
+/usr/local/lib/libopencv_features2d.so.414
 /usr/local/lib/libopencv_flann.so
-/usr/local/lib/libopencv_flann.so.4.12.0
-/usr/local/lib/libopencv_flann.so.412
+/usr/local/lib/libopencv_flann.so.4.14.0
+/usr/local/lib/libopencv_flann.so.414
 /usr/local/lib/libopencv_gapi.so
 ...
 ```
@@ -257,22 +258,24 @@ Results recorded in [`tests/results/`](../../tests/results/) (`scripts/record-re
 | aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | opencv 4.10.0-r0 | ✅ PASS | 2026-11-24 | [log](../../tests/logs/8.0.6/aarch64le/opencv-4.10.0-r0.log) |
 | aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | opencv 4.10.0-r1 | ✅ PASS | 2026-11-27 | [log](../../tests/logs/8.0.6/aarch64le/opencv-4.10.0-r1.log) |
 | aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | opencv 4.12.0-r0 | ✅ PASS | 2026-12-08 | [log](../../tests/logs/8.0.6/aarch64le/opencv-4.12.0-r0.log) |
+| aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | opencv 4.14.0-r0 | ✅ PASS | 2026-12-21 | [log](../../tests/logs/8.0.6/aarch64le/opencv-4.14.0-r0.log) |
 | x86_64 | QEMU x86_64 (mkqnximage image + SDP runtime libraries) | bundle | – | ✅ PASS | 2026-10-30 | – |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image | apk:local-dists | opencv 4.10.0-r0 | ✅ PASS | 2026-11-01 | [log](../../tests/logs/x86_64/opencv-4.10.0-r0.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | opencv 4.10.0-r0 | ✅ PASS | 2026-11-24 | [log](../../tests/logs/8.0.6/x86_64/opencv-4.10.0-r0.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | opencv 4.10.0-r1 | ✅ PASS | 2026-11-27 | [log](../../tests/logs/8.0.6/x86_64/opencv-4.10.0-r1.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | opencv 4.12.0-r0 | ✅ PASS | 2026-12-08 | [log](../../tests/logs/8.0.6/x86_64/opencv-4.12.0-r0.log) |
+| x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | opencv 4.14.0-r0 | ✅ PASS | 2026-12-21 | [log](../../tests/logs/8.0.6/x86_64/opencv-4.14.0-r0.log) |
 
 The targets are stock QNX SDP 8.0 QEMU images; [docs/qemu-test-vms.md](../../docs/qemu-test-vms.md) shows how to build the same ones and run the same commands yourself.
 
 ## Versions
 
-This recipe builds **4.12.0**. Kept from earlier: `4.10.0` ([recipe and patches](versions/4.10.0/)). Every version stays available: packages in `dists/8.0/<arch>/` (`apk add opencv=<version>`), sources in `ported/opencv/<version>/`, results per version in `tests/results/`. Newer upstream releases: `scripts/check-updates opencv`; port one with `scripts/port-update opencv`.
+This recipe builds **4.14.0**. Kept from earlier: `4.10.0` ([recipe and patches](versions/4.10.0/)), `4.12.0` ([recipe and patches](versions/4.12.0/)). Every version stays available: packages in `dists/8.0/<arch>/` (`apk add opencv=<version>`), sources in `ported/opencv/<version>/`, results per version in `tests/results/`. Newer upstream releases: `scripts/check-updates opencv`; port one with `scripts/port-update opencv`.
 
 <details><summary>recipe.sh</summary>
 
 ```bash
-VERSION=4.12.0; GIT=https://github.com/opencv/opencv.git; REF=4.12.0
+VERSION=4.14.0; GIT=https://github.com/opencv/opencv.git; REF=4.14.0
 DEPS="zlib eigen"
 CMAKE_ARGS_EXTRA=( -DBUILD_SHARED_LIBS=ON -DBUILD_TESTS=OFF -DBUILD_PERF_TESTS=OFF
                    -DBUILD_EXAMPLES=OFF -DBUILD_DOCS=OFF -DBUILD_JAVA=OFF
@@ -293,7 +296,12 @@ CMAKE_ARGS_EXTRA=( -DBUILD_SHARED_LIBS=ON -DBUILD_TESTS=OFF -DBUILD_PERF_TESTS=O
                    -DWITH_WEBP=OFF -DWITH_TIFF=OFF -DWITH_OPENJPEG=OFF
                    -DBUILD_ZLIB=OFF -DBUILD_PNG=ON -DBUILD_JPEG=ON
                    -DWITH_EIGEN=ON -DOPENCV_GENERATE_PKGCONFIG=ON
-                   # 4.12 has an install layout for QNX, made for the SDP's own
+                   # 4.14 turns the KleidiCV HAL on for every AArch64 (4.12: Android
+                   # only); its NEON code needs -flax-vector-conversions, which
+                   # OpenCV's HAL build does not pass, and stops on QNX's GCC 12 with
+                   # "cannot convert 'uint8x16_t' to 'int8x16_t'". Off, as before.
+                   -DWITH_KLEIDICV=OFF
+                   # 4.12+ has an install layout for QNX, made for the SDP's own
                    # tree (<cpu>/usr/lib, usr/share/OpenCV): use the Unix one
                    -DOPENCV_BIN_INSTALL_PATH=bin -DOPENCV_LIB_INSTALL_PATH=lib
                    -DOPENCV_3P_LIB_INSTALL_PATH=lib/opencv4/3rdparty

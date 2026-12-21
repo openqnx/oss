@@ -1,0 +1,140 @@
+Lay out UTF-8 labels by display width on QNX.
+
+Why: on QNX 8 (SDP 8.0.6) dialog lays out every non-ASCII label by bytes.
+Two QNX libc properties cause it:
+
+1. setlocale(LC_ALL, "") does not accept C.UTF-8 or en_US.UTF-8; the
+   locale stays "C" (or "POSIX") although nl_langinfo(CODESET) is "UTF-8"
+   and mbrtowc() decodes UTF-8. dialog's have_locale() takes a locale named
+   C/POSIX for single-byte text, so a Korean label counts as one character
+   per byte, each shown as "M-x" and four columns wide.
+2. wcwidth() returns -1 for every code point above U+007F, in every
+   locale, so even on the multibyte path a Hangul syllable would be one
+   column (wunctrl's length) instead of two.
+
+The fix, for __QNX__ only: have_locale() is also true when the codeset is
+UTF-8 and mbrtowc() decodes a UTF-8 sequence, and dialog's wcwidth calls go to dlg_qnx_wcwidth(), which keeps
+libc's answer wherever libc has one (ASCII, or a later libc that knows
+Unicode) and otherwise gives 2 for East Asian Wide/Fullwidth ranges
+(Hangul, CJK, kana, fullwidth forms, emoji), 0 for common combining marks
+(including the medial/final Hangul jamo) and 1 for the rest. The table is
+deliberately small; it matches ncurses' own table (used on QNX by this
+tree's ncurses) for Korean, Chinese and Japanese text. Drawing the text is
+ncurses' job: the labels show correctly where libncursesw has its QNX width
+fix too.
+
+Upstream-Status: QNX-specific
+
+--- a/dlg_internals.h
++++ b/dlg_internals.h
+@@ -122,6 +122,17 @@
+ #undef USE_WIDE_CURSES
+ #endif
+ 
++#if defined(__QNX__) && defined(USE_WIDE_CURSES)
++/*
++ * QNX 8 libc: wcwidth() is -1 for every code point above U+007F, in every
++ * locale.  dlg_qnx_wcwidth() (inputstr.c) keeps libc's answer where it has
++ * one and supplies the Unicode width otherwise.
++ */
++extern int dlg_qnx_wcwidth(wchar_t);
++#undef wcwidth
++#define wcwidth(c) dlg_qnx_wcwidth(c)
++#endif
++
+ #ifdef __cplusplus
+ extern "C" {
+ #endif
+--- a/inputstr.c
++++ b/inputstr.c
+@@ -61,6 +61,65 @@
+ static void *sorted_cache;
+ #endif
+ 
++#if defined(__QNX__) && defined(USE_WIDE_CURSES)
++#include <langinfo.h>
++
++/*
++ * East Asian Wide and Fullwidth ranges (two columns) and the zero-width
++ * marks dialog meets in practice: combining diacritics, the medial and final
++ * Hangul jamo, zero-width spaces and joiners, variation selectors.
++ */
++static int
++qnx_in(wchar_t c, const wchar_t (*r)[2], size_t n)
++{
++    size_t i;
++    for (i = 0; i < n; ++i) {
++	if (c >= r[i][0] && c <= r[i][1])
++	    return 1;
++    }
++    return 0;
++}
++
++#undef wcwidth
++int
++dlg_qnx_wcwidth(wchar_t c)
++{
++    static const wchar_t zero[][2] =
++    {
++	{0x0300, 0x036F}, {0x0483, 0x0489}, {0x0591, 0x05BD},
++	{0x0610, 0x061A}, {0x064B, 0x065F}, {0x1160, 0x11FF},
++	{0x1AB0, 0x1AFF}, {0x1DC0, 0x1DFF},
++	/* zero-width format characters (not combining marks, no column either) */
++	{0x200B, 0x200F}, {0x202A, 0x202E}, {0x2060, 0x2064},
++	{0x20D0, 0x20FF}, {0x302A, 0x302F}, {0x3099, 0x309A},
++	{0xD7B0, 0xD7FF}, {0xFB1E, 0xFB1E}, {0xFE00, 0xFE0F}, {0xFE20, 0xFE2F},
++	{0xFEFF, 0xFEFF}
++    };
++    static const wchar_t wide[][2] =
++    {
++	{0x1100, 0x115F}, {0x231A, 0x231B}, {0x2329, 0x232A},
++	{0x2E80, 0x303E}, {0x3041, 0x33FF}, {0x3400, 0x4DBF},
++	{0x4E00, 0x9FFF}, {0xA000, 0xA4CF}, {0xA960, 0xA97F},
++	{0xAC00, 0xD7A3}, {0xF900, 0xFAFF}, {0xFE10, 0xFE19},
++	{0xFE30, 0xFE6F}, {0xFF00, 0xFF60}, {0xFFE0, 0xFFE6},
++	{0x1F300, 0x1F64F}, {0x1F900, 0x1F9FF}, {0x20000, 0x2FFFD},
++	{0x30000, 0x3FFFD}
++    };
++    int result = wcwidth(c);
++
++    if (result < 0 && c >= 0xA0 && c <= 0x10FFFF) {
++	if (qnx_in(c, zero, sizeof(zero) / sizeof(zero[0])))
++	    result = 0;
++	else if (qnx_in(c, wide, sizeof(wide) / sizeof(wide[0])))
++	    result = 2;
++	else
++	    result = 1;
++    }
++    return result;
++}
++#define wcwidth(c) dlg_qnx_wcwidth(c)
++#endif
++
+ #ifdef USE_WIDE_CURSES
+ static int
+ have_locale(void)
+@@ -75,6 +134,24 @@
+ 	} else {
+ 	    result = FALSE;
+ 	}
++#ifdef __QNX__
++	/*
++	 * QNX names its locale "C" or "POSIX" (setlocale(LC_ALL, "") fails
++	 * for C.UTF-8 and en_US.UTF-8) while its codeset is UTF-8 and
++	 * mbrtowc() decodes UTF-8.  Take the multibyte path only when both
++	 * hold: the codeset says UTF-8 and mbrtowc() really decodes it.
++	 */
++	if (!result) {
++	    const char *cs = nl_langinfo(CODESET);
++	    if (cs != NULL && (!strcmp(cs, "UTF-8") || !strcmp(cs, "utf8"))) {
++		wchar_t wc = 0;
++		mbstate_t st;
++		memset(&st, 0, sizeof(st));
++		if (mbrtowc(&wc, "\303\251", 2, &st) == 2 && wc == 0xE9)
++		    result = TRUE;
++	    }
++	}
++#endif
+     }
+     return result;
+ }

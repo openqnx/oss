@@ -155,7 +155,7 @@ do_install() { DESTDIR="$STAGE" cmake --install "$B"; }
 Why the configuration looks like this (from [`recipe.sh`](recipe.sh)):
 
 - riegeli: Google's file format for sequences of records (protocol buffer messages or plain strings) with compression, checksums and recovery from damage -- libriegeli (its readers and writers, records, chunk encodings, Brotli/Zstd/Snappy/xz/zlib/bzip2/LZ4 compression) and describe_riegeli_file. With QNX's change (patches/0001, from github.com/qnx-ports/riegeli, tag qnx-e54e4300-r0; upstream commit e54e4300 of 2023-12-12 is what QNX's port is based on, and it builds against this tree's abseil 20240722).
-- Upstream builds only with Bazel. files/CMakeLists.txt builds the library from the same sources (all of riegeli/ except the TensorFlow ops). The protobuf code is generated with the host protoc the protobuf recipe built (29.3, the version its generated code must match). Left out: ReaderCFile()/ WriterCFile() (a Reader/Writer as a stdio FILE*), made with glibc's fopencookie(), which QNX's C library does not have. snappy is built without RTTI, so riegeli's snappy stream adapters are too. patches/0002: zlib's and LZ4's headers by their installed names (riegeli named them by Bazel paths); patches/0003: protobuf 29's error-collector interface (RecordError).
+- Upstream builds only with Bazel. files/CMakeLists.txt builds the library from the same sources (all of riegeli/ except the TensorFlow ops). The protobuf code is generated with the host protoc the protobuf recipe built (29.6, the version its generated code must match). Left out: ReaderCFile()/ WriterCFile() (a Reader/Writer as a stdio FILE*), made with glibc's fopencookie(), which QNX's C library does not have. snappy is built without RTTI, so riegeli's snappy stream adapters are too. patches/0002: zlib's and LZ4's headers by their installed names (riegeli named them by Bazel paths); patches/0003: protobuf 29's error-collector interface (RecordError).
 
 Or all of steps 2–4 at once: `./scripts/qnxbuild -a $QNX_ARCH riegeli`.
 
@@ -247,10 +247,12 @@ Results recorded in [`tests/results/`](../../tests/results/) (`scripts/record-re
 | aarch64le | QEMU aarch64le, vanilla mkqnximage image | apk:local-dists | riegeli 0_git20231212-r1 | ✅ PASS | 2026-11-03 | [log](../../tests/logs/aarch64le/riegeli-0_git20231212-r1.log) |
 | aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | riegeli 0_git20231212-r0 | ✅ PASS | 2026-11-25 | [log](../../tests/logs/8.0.6/aarch64le/riegeli-0_git20231212-r0.log) |
 | aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | riegeli 0_git20231212-r1 | ✅ PASS | 2026-11-28 | [log](../../tests/logs/8.0.6/aarch64le/riegeli-0_git20231212-r1.log) |
+| aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | riegeli 0_git20231212-r2 | ✅ PASS | 2026-12-22 | [log](../../tests/logs/8.0.6/aarch64le/riegeli-0_git20231212-r2.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image | apk:local-dists | riegeli 0_git20231212-r0 | ✅ PASS | 2026-11-01 | [log](../../tests/logs/x86_64/riegeli-0_git20231212-r0.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image | apk:local-dists | riegeli 0_git20231212-r1 | ✅ PASS | 2026-11-03 | [log](../../tests/logs/x86_64/riegeli-0_git20231212-r1.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | riegeli 0_git20231212-r0 | ✅ PASS | 2026-11-24 | [log](../../tests/logs/8.0.6/x86_64/riegeli-0_git20231212-r0.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | riegeli 0_git20231212-r1 | ✅ PASS | 2026-11-27 | [log](../../tests/logs/8.0.6/x86_64/riegeli-0_git20231212-r1.log) |
+| x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | riegeli 0_git20231212-r2 | ✅ PASS | 2026-12-21 | [log](../../tests/logs/8.0.6/x86_64/riegeli-0_git20231212-r2.log) |
 
 The targets are stock QNX SDP 8.0 QEMU images; [docs/qemu-test-vms.md](../../docs/qemu-test-vms.md) shows how to build the same ones and run the same commands yourself.
 
@@ -274,7 +276,7 @@ BUILDSYS=custom
 # Upstream builds only with Bazel. files/CMakeLists.txt builds the library
 # from the same sources (all of riegeli/ except the TensorFlow ops). The
 # protobuf code is generated with the host protoc the protobuf recipe built
-# (29.3, the version its generated code must match). Left out: ReaderCFile()/
+# (29.6, the version its generated code must match). Left out: ReaderCFile()/
 # WriterCFile() (a Reader/Writer as a stdio FILE*), made with glibc's
 # fopencookie(), which QNX's C library does not have. snappy is built without
 # RTTI, so riegeli's snappy stream adapters are too. patches/0002: zlib's and

@@ -1,0 +1,34 @@
+Protobuf version check: accept the release number as the CMake package's version.
+
+OpenVINO 2026.5 checks a system protobuf (ENABLE_SYSTEM_PROTOBUF) with
+"Protobuf_VERSION_MINOR VERSION_LESS 26", expecting the C++ library's
+version form, where release 29.3 is 5.29.3. protobuf's own CMake package
+built from the v29.3 tag (the protobuf component, as staged here:
+protobuf-config-version.cmake says 29.3.0) carries the release number
+itself, so the minor is 3 and configure stops with "Protobuf 26 (5.26) or
+newer is required, but 29.3.0 is found" (OpenVINO 2026.1.2 configured
+with the same protobuf). A major of 22 or more is now taken
+as the release number (protobuf's C++ versions have majors 3 to 6); the
+5.x/6.x form is checked as before, so the minimum (release 26) is
+unchanged.
+
+Upstream-Status: Pending
+
+--- a/thirdparty/dependencies.cmake
++++ b/thirdparty/dependencies.cmake
+@@ -406,7 +406,14 @@
+         find_package(Protobuf REQUIRED CONFIG)
+         # protobuf release number is the minor component: release 26 is 5.26, release 33 is 6.33.
+         # it cannot be checked by find_package, whose version argument requires an exact major match
+-        if(Protobuf_VERSION_MINOR VERSION_LESS 26)
++        # protobuf's own CMake package can also carry the release number itself (29.3.0 for
++        # release 29.3): a major of 22 or more is the release
++        if(Protobuf_VERSION_MAJOR VERSION_GREATER_EQUAL 22)
++            set(_ov_protobuf_release ${Protobuf_VERSION_MAJOR})
++        else()
++            set(_ov_protobuf_release ${Protobuf_VERSION_MINOR})
++        endif()
++        if(_ov_protobuf_release VERSION_LESS 26)
+             message(FATAL_ERROR "Protobuf 26 (5.26) or newer is required, but ${Protobuf_VERSION} is found")
+         endif()
+         # exported into OpenVINOConfig.cmake for static build

@@ -1,0 +1,185 @@
+Why: upstream GCC has no compiler target for aarch64 QNX Neutrino (config.gcc
+knows only i[34567]86-*-nto-qnx*), although gcc/ada/Makefile.rtl has carried the
+AArch64 QNX Ada run-time since GCC 8. This adds aarch64*-*-nto-qnx* with the
+specs, predefined macros and <stdint.h> types of the QNX SDP 8.0 compiler
+(gcc 12.2 -dumpspecs / -dM -E), so objects mix with SDP-built C code. The SDP
+$QNX_TARGET paths become sysroot paths (<sysroot>/aarch64le/{lib,usr/lib}).
+fixincludes is skipped for nto-qnx, as in the SDP compiler (it has no
+include-fixed): its size_t fix of the QNX <unistd.h> breaks the header.
+__PRAGMA_PACK_PUSH_POP__ is predefined as by the SDP compiler: without it the
+QNX headers select #pragma pack(8) and ucontext_t's uc_mcontext moves from
+offset 48 to 40 (Ada's signal trampoline then read the wrong registers and
+exceptions from hardware signals were not caught).
+The unwinder is linked statically (libgcc_eh) unless -shared-libgcc is given,
+as by the SDP x86_64 compiler: the default spec of a shared-libgcc GCC adds
+libgcc_s only --as-needed, which leaves libgnat.a's _Unwind_* references
+undefined, and static Ada programs then need no libgcc_s at all.
+
+--- a/gcc/config.gcc
++++ b/gcc/config.gcc
+@@ -1227,6 +1227,18 @@
+ 	done
+ 	TM_MULTILIB_CONFIG=`echo $TM_MULTILIB_CONFIG | sed 's/^,//'`
+ 	;;
++aarch64*-*-nto-qnx*)
++	# QNX Neutrino (SDP 8.0): see aarch64/aarch64-nto.h.
++	tm_file="${tm_file} elfos.h aarch64/aarch64-elf.h aarch64/aarch64-errata.h aarch64/aarch64-nto.h"
++	tmake_file="${tmake_file} aarch64/t-aarch64"
++	thread_file='posix'
++	# As the SDP compiler: unwind tables by default (signal handlers and
++	# Ada's signal-to-exception mapping unwind through C code), ifunc.
++	tm_defines="${tm_defines} TARGET_DEFAULT_ASYNC_UNWIND_TABLES=1"
++	default_gnu_indirect_function=yes
++	gnu_ld=yes
++	gas=yes
++	;;
+ aarch64*-*-freebsd*)
+ 	tm_file="${tm_file} elfos.h ${fbsd_tm_file}"
+ 	tm_file="${tm_file} aarch64/aarch64-elf.h aarch64/aarch64-errata.h aarch64/aarch64-freebsd.h"
+--- /dev/null
++++ b/gcc/config/aarch64/aarch64-nto.h
+@@ -0,0 +1,134 @@
++/* Definitions for AArch64 running QNX Neutrino (SDP 8.0).
++   Copyright (C) 2026 Free Software Foundation, Inc.
++
++   This file is part of GCC.
++
++   GCC is free software; you can redistribute it and/or modify it
++   under the terms of the GNU General Public License as published by
++   the Free Software Foundation; either version 3, or (at your option)
++   any later version.
++
++   GCC is distributed in the hope that it will be useful, but
++   WITHOUT ANY WARRANTY; without even the implied warranty of
++   MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the GNU
++   General Public License for more details.
++
++   You should have received a copy of the GNU General Public License
++   along with GCC; see the file COPYING3.  If not see
++   <http://www.gnu.org/licenses/>.  */
++
++/* The values below follow what the QNX SDP 8.0 compiler (gcc 12.2,
++   "gcc -dumpspecs" and "gcc -dM -E") uses, so that objects built by this
++   compiler and by the SDP one can be linked together.  The SDP compiler
++   finds its files through $QNX_TARGET; here the sysroot (--with-sysroot=
++   <SDP>/target/qnx) takes its place: %R below.  */
++
++#ifndef GCC_AARCH64_NTO_H
++#define GCC_AARCH64_NTO_H
++
++#undef  TARGET_OS_CPP_BUILTINS
++#define TARGET_OS_CPP_BUILTINS()		\
++  do						\
++    {						\
++      builtin_define ("__QNXNTO__");		\
++      builtin_define ("__QNX__=800");		\
++      builtin_define ("__ELF__");		\
++      /* The QNX headers (_pack64.h) then use "#pragma pack(push, 0)":	\
++	 natural alignment.  Without it they fall back to		\
++	 "#pragma pack(8)", and structures with 16-byte aligned members	\
++	 (ucontext_t, mcontext_t) get another layout than in the C	\
++	 library.  */							\
++      builtin_define ("__PRAGMA_PACK_PUSH_POP__");	\
++      builtin_assert ("system=qnx");		\
++      builtin_assert ("system=qnxnto");		\
++      builtin_assert ("system=nto");		\
++      builtin_assert ("system=unix");		\
++    }						\
++  while (0)
++
++#undef  CPP_SPEC
++#define CPP_SPEC \
++  "%{!EB:-D__LITTLEENDIAN__ -D__AARCH64EL__} %{EB:-D__BIGENDIAN__ -D__AARCH64EB__} \
++   %{posix:-D_POSIX_SOURCE} %{pthread:}"
++
++/* Libraries live in <sysroot>/aarch64le/{lib,usr/lib}, headers in
++   <sysroot>/usr/include.  */
++#undef  STANDARD_STARTFILE_PREFIX_1
++#define STANDARD_STARTFILE_PREFIX_1 "/aarch64le/lib/"
++#undef  STANDARD_STARTFILE_PREFIX_2
++#define STANDARD_STARTFILE_PREFIX_2 "/aarch64le/usr/lib/"
++
++#undef  STARTFILE_SPEC
++#define STARTFILE_SPEC \
++  "%{!shared: %{pg|p:mcrt1.o%s;:crt1.o%s}} crti.o%s crtbegin.o%s"
++
++#undef  ENDFILE_SPEC
++#define ENDFILE_SPEC "crtend.o%s crtn.o%s"
++
++#define NTO_DYNAMIC_LINKER "/usr/lib/ldqnx-64.so.2"
++
++#undef  LINK_SPEC
++#define LINK_SPEC \
++  "%{!static:--eh-frame-hdr} %{h*} %{v:-V} %{b} \
++   %{!r:--build-id=md5} --warn-shared-textrel -zrelro -znow \
++   %{static:-Bstatic} %{shared} %{symbolic:-Bsymbolic} %{G:-G} \
++   %{!shared: %{!static: %{rdynamic:-export-dynamic} \
++     --dynamic-linker " NTO_DYNAMIC_LINKER "}} \
++   %{!static:-rpath-link %R/aarch64le/lib:%R/aarch64le/usr/lib} \
++   -X %{EB:-EB} %{!EB:-EL}"
++
++/* libcS.a holds the parts of libc that position-independent executables
++   need statically, as in the SDP compiler.  */
++#undef  LIB_SPEC
++#define LIB_SPEC \
++  "%{!symbolic: -lc %{shared:-lcS} %{!no-pie:-lcS} %{no-pie:-lc}}"
++
++/* The unwinder is linked statically (libgcc_eh) unless -shared-libgcc is
++   given (gnatlink gives it with "-bargs -shared"): QNX's own libgcc_s.so.1
++   is then used at run time.  */
++#undef  REAL_LIBGCC_SPEC
++#define REAL_LIBGCC_SPEC \
++  "%{static|static-libgcc|static-pie:-lgcc -lgcc_eh}%{!static:%{!static-libgcc:\
++   %{!static-pie:%{!shared:%{!shared-libgcc:-lgcc -lgcc_eh}%{shared-libgcc:-lgcc_s -lgcc}}\
++   %{shared:%{shared-libgcc:-lgcc_s}%{!shared-libgcc:-lgcc}}}}}"
++
++#undef  THREAD_MODEL_SPEC
++#define THREAD_MODEL_SPEC "posix"
++
++/* <stdint.h> and <wchar.h> types, as in the SDP compiler.  */
++#undef  WCHAR_TYPE
++#define WCHAR_TYPE "unsigned int"
++#undef  WCHAR_TYPE_SIZE
++#define WCHAR_TYPE_SIZE 32
++#undef  WINT_TYPE
++#define WINT_TYPE "int"
++
++#define SIG_ATOMIC_TYPE "int"
++#define INT8_TYPE "signed char"
++#define INT16_TYPE "short int"
++#define INT32_TYPE "int"
++#define INT64_TYPE "long int"
++#define UINT8_TYPE "unsigned char"
++#define UINT16_TYPE "short unsigned int"
++#define UINT32_TYPE "unsigned int"
++#define UINT64_TYPE "long unsigned int"
++#define INT_LEAST8_TYPE "signed char"
++#define INT_LEAST16_TYPE "short int"
++#define INT_LEAST32_TYPE "int"
++#define INT_LEAST64_TYPE "long int"
++#define UINT_LEAST8_TYPE "unsigned char"
++#define UINT_LEAST16_TYPE "short unsigned int"
++#define UINT_LEAST32_TYPE "unsigned int"
++#define UINT_LEAST64_TYPE "long unsigned int"
++#define INT_FAST8_TYPE "signed char"
++#define INT_FAST16_TYPE "short int"
++#define INT_FAST32_TYPE "int"
++#define INT_FAST64_TYPE "long int"
++#define UINT_FAST8_TYPE "unsigned char"
++#define UINT_FAST16_TYPE "short unsigned int"
++#define UINT_FAST32_TYPE "unsigned int"
++#define UINT_FAST64_TYPE "long unsigned int"
++#define INTPTR_TYPE "long int"
++#define UINTPTR_TYPE "long unsigned int"
++
++#endif /* GCC_AARCH64_NTO_H */
+--- a/fixincludes/mkfixinc.sh
++++ b/fixincludes/mkfixinc.sh
+@@ -20,6 +20,7 @@
+     powerpcle-*-eabisim* | \
+     powerpcle-*-eabi* | \
+     *-*-vxworks7* | \
++    *-*-nto-qnx* | \
+     *-musl* )
+ 	#  IF there is no include fixing,
+ 	#  THEN create a no-op fixer and exit

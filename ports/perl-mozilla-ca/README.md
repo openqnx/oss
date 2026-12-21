@@ -1,4 +1,4 @@
-# perl-mozilla-ca 20261105
+# perl-mozilla-ca 20261204
 
 > Mozilla's CA certificate bundle for Perl (Mozilla::CA)
 
@@ -6,8 +6,8 @@
 
 | | |
 |---|---|
-| Upstream | https://cpan.metacpan.org/authors/id/L/LW/LWP/Mozilla-CA-20261105.tar.gz |
-| SHA-256 | `b29dfd05d0f0038091fab9d7a184e8e476bc24fb5de5963cd23d21d262e0be10` |
+| Upstream | https://cpan.metacpan.org/authors/id/L/LW/LWP/Mozilla-CA-20261204.tar.gz |
+| SHA-256 | `f945bd61c5188c36587981d89884f3c4d0e77f5eba759372da405eae71755966` |
 | Build system | custom (see recipe) |
 | QNX patches | 0 |
 | Build dependencies | [`perl`](../perl/) |
@@ -79,10 +79,10 @@ source ./env.sh aarch64le              # or x86_64; once per shell
 ### 2. Get the upstream source
 
 ```bash
-URL=https://cpan.metacpan.org/authors/id/L/LW/LWP/Mozilla-CA-20261105.tar.gz
+URL=https://cpan.metacpan.org/authors/id/L/LW/LWP/Mozilla-CA-20261204.tar.gz
 mkdir -p dist src/perl-mozilla-ca
 curl -fL -o dist/$(basename $URL) $URL
-echo "b29dfd05d0f0038091fab9d7a184e8e476bc24fb5de5963cd23d21d262e0be10  dist/$(basename $URL)" | sha256sum -c -
+echo "f945bd61c5188c36587981d89884f3c4d0e77f5eba759372da405eae71755966  dist/$(basename $URL)" | sha256sum -c -
 tar xf dist/$(basename $URL) -C src/perl-mozilla-ca --strip-components=1
 ```
 
@@ -184,7 +184,7 @@ PASS perl-mozilla-ca
 
    - Mozilla::CA::SSL_ca_file = …
    - … certificates
-   - version 20261105
+   - version 20261204
 
 Results recorded in [`tests/results/`](../../tests/results/) (`scripts/record-results`, `scripts/verify-on-target`):
 
@@ -194,16 +194,18 @@ Results recorded in [`tests/results/`](../../tests/results/) (`scripts/record-re
 | aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | perl-mozilla-ca 20261020-r0 | ✅ PASS | 2026-11-21 | [log](../../tests/logs/8.0.6/aarch64le/perl-mozilla-ca-20261020-r0.log) |
 | aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | perl-mozilla-ca 20261105-r0 | ✅ PASS | 2026-11-25 | [log](../../tests/logs/8.0.6/aarch64le/perl-mozilla-ca-20261105-r0.log) |
 | aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | perl-mozilla-ca 20261105-r1 | ✅ PASS | 2026-12-11 | [log](../../tests/logs/8.0.6/aarch64le/perl-mozilla-ca-20261105-r1.log) |
+| aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | perl-mozilla-ca 20261204-r0 | ✅ PASS | 2026-12-22 | [log](../../tests/logs/8.0.6/aarch64le/perl-mozilla-ca-20261204-r0.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image | apk:local-dists | perl-mozilla-ca 20261020-r0 | ✅ PASS | 2026-11-01 | [log](../../tests/logs/x86_64/perl-mozilla-ca-20261020-r0.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | perl-mozilla-ca 20261020-r0 | ✅ PASS | 2026-11-21 | [log](../../tests/logs/8.0.6/x86_64/perl-mozilla-ca-20261020-r0.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | perl-mozilla-ca 20261105-r0 | ✅ PASS | 2026-11-24 | [log](../../tests/logs/8.0.6/x86_64/perl-mozilla-ca-20261105-r0.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | perl-mozilla-ca 20261105-r1 | ✅ PASS | 2026-12-11 | [log](../../tests/logs/8.0.6/x86_64/perl-mozilla-ca-20261105-r1.log) |
+| x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | perl-mozilla-ca 20261204-r0 | ✅ PASS | 2026-12-21 | [log](../../tests/logs/8.0.6/x86_64/perl-mozilla-ca-20261204-r0.log) |
 
 The targets are stock QNX SDP 8.0 QEMU images; [docs/qemu-test-vms.md](../../docs/qemu-test-vms.md) shows how to build the same ones and run the same commands yourself.
 
 ## Versions
 
-This recipe builds **20261105**. Kept from earlier: `20261020` ([recipe and patches](versions/20261020/)). Every version stays available: packages in `dists/8.0/<arch>/` (`apk add perl-mozilla-ca=<version>`), sources in `ported/perl-mozilla-ca/<version>/`, results per version in `tests/results/`. Newer upstream releases: `scripts/check-updates perl-mozilla-ca`; port one with `scripts/port-update perl-mozilla-ca`.
+This recipe builds **20261204**. Kept from earlier: `20261020` ([recipe and patches](versions/20261020/)), `20261105` ([recipe and patches](versions/20261105/)). Every version stays available: packages in `dists/8.0/<arch>/` (`apk add perl-mozilla-ca=<version>`), sources in `ported/perl-mozilla-ca/<version>/`, results per version in `tests/results/`. Newer upstream releases: `scripts/check-updates perl-mozilla-ca`; port one with `scripts/port-update perl-mozilla-ca`.
 
 <details><summary>recipe.sh</summary>
 
@@ -211,9 +213,9 @@ This recipe builds **20261105**. Kept from earlier: `20261020` ([recipe and patc
 # perl-mozilla-ca: Mozilla::CA, Mozilla's CA certificate bundle for Perl
 # (LWP and IO::Socket::SSL verify HTTPS servers with it). Pure Perl and a
 # PEM file: installed into Perl's site library.
-VERSION=20261105
-TARBALL=https://cpan.metacpan.org/authors/id/L/LW/LWP/Mozilla-CA-20261105.tar.gz
-SHA256=b29dfd05d0f0038091fab9d7a184e8e476bc24fb5de5963cd23d21d262e0be10
+VERSION=20261204
+TARBALL=https://cpan.metacpan.org/authors/id/L/LW/LWP/Mozilla-CA-20261204.tar.gz
+SHA256=f945bd61c5188c36587981d89884f3c4d0e77f5eba759372da405eae71755966
 DEPS="perl"
 RUNTIME_DEPS="perl"
 BUILDSYS=custom

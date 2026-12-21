@@ -45,7 +45,7 @@ Upstream-Status: QNX-specific
  #include <time.h>
  #elif !defined(__APPLE__)
  #include <sys/time.h>
-@@ -995,7 +995,7 @@
+@@ -996,7 +996,7 @@
  UINT64 winpr_GetTickCount64NS(void)
  {
  	UINT64 ticks = 0;

@@ -15,7 +15,7 @@
 # (isotp_set_tx_dl() changes it per link), padding with 0xAA, and
 # isotp_user_send_can(id, data, size, flags, arg) with the frame flags and
 # the per-link argument (isotp_init_link(); link->user_send_can_arg).
-VERSION=1.9.3; GIT=https://github.com/SimonCahill/isotp-c.git; REF=v1.9.3
+VERSION=1.9.6; GIT=https://github.com/SimonCahill/isotp-c.git; REF=v1.9.6
 DEPS=""
 BUILDSYS=custom
 ISOTP_DEFS="-DISO_TP_MAX_CAN_FRAME_SIZE=64 -DISO_TP_DEFAULT_TX_DL=8 -DISO_TP_FRAME_PADDING -DISO_TP_FRAME_PADDING_VALUE=0xAA -DISO_TP_USER_SEND_CAN_ARG -DISO_TP_USER_SEND_CAN_FLAGS"

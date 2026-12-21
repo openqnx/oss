@@ -6,10 +6,10 @@
 
 | | |
 |---|---|
-| Upstream | https://files.pythonhosted.org/packages/6c/d5/4aca2c05481a0fb74bd2660b14b0dd0ea975e4f38bc150511a64c55af986/vcstool-0.3.0-py3-none-any.whl |
-| SHA-256 | `ad73309e83b67344efb1f6cf9f556b2d75e297b4b137f643378ba75f930a6ecb` |
+| Upstream | https://files.pythonhosted.org/packages/84/54/ae7f480b60aaaeb5e68b486136f1a557c352eebdd10603e7b5e9a903542f/vcstool-0.3.0.tar.gz |
+| SHA-256 | `04b3a963e15386660f139e5b95d293e43e3cb414e3b13e14ee36f5223032ee2c` |
 | Build system | custom (see recipe) |
-| QNX patches | 0 |
+| QNX patches | 1 |
 | Build dependencies | [`python3`](../python3/) [`python3-pyyaml`](../python3-pyyaml/) [`python3-setuptools`](../python3-setuptools/) |
 | Run-time dependencies | none (QNX SDP only) |
 | Targets | QNX SDP 8.0 — `aarch64le`, `x86_64` |
@@ -79,16 +79,33 @@ source ./env.sh aarch64le              # or x86_64; once per shell
 ### 2. Get the upstream source
 
 ```bash
-URL=https://files.pythonhosted.org/packages/6c/d5/4aca2c05481a0fb74bd2660b14b0dd0ea975e4f38bc150511a64c55af986/vcstool-0.3.0-py3-none-any.whl
+URL=https://files.pythonhosted.org/packages/84/54/ae7f480b60aaaeb5e68b486136f1a557c352eebdd10603e7b5e9a903542f/vcstool-0.3.0.tar.gz
 mkdir -p dist src/vcstool
 curl -fL -o dist/$(basename $URL) $URL
-echo "ad73309e83b67344efb1f6cf9f556b2d75e297b4b137f643378ba75f930a6ecb  dist/$(basename $URL)" | sha256sum -c -
+echo "04b3a963e15386660f139e5b95d293e43e3cb414e3b13e14ee36f5223032ee2c  dist/$(basename $URL)" | sha256sum -c -
 tar xf dist/$(basename $URL) -C src/vcstool --strip-components=1
 ```
 
 ### 3. Apply the QNX patches
 
-None — the upstream source builds for QNX unmodified; everything QNX-specific is in the configuration below and in the shared toolchain files.
+1 patch(es), each a separate file in [`patches/`](patches/), applied in order:
+
+```bash
+patch -p1 -d src/vcstool < ports/vcstool/patches/0001-importlib-metadata-entry-points.patch
+```
+
+**[`0001-importlib-metadata-entry-points.patch`](patches/0001-importlib-metadata-entry-points.patch)** — vcstool: console script lookup with importlib.metadata, not pkg_resources
+
+> "vcs <command>" and "vcs help <command>" find the console script
+> vcs-<command> with pkg_resources.load_entry_point, and vcs.py imports this
+> module first, so every vcs command failed with "No module named
+> 'pkg_resources'" once setuptools 82 removed pkg_resources (we ship
+> setuptools 84). importlib.metadata (standard library since Python 3.8)
+> reads the same entry_points.txt: take vcstool's console_scripts entry point
+> of that name and load it. vcstool 0.3.0 (2021) is the latest release;
+> upstream issue #292 is still open.
+
+Touches: `vcstool/commands/help.py` · Upstream status: Pending
 
 ### 4. Configure, build and install into the staging tree
 
@@ -99,23 +116,23 @@ S=src/vcstool; B=build/$QNX_ARCH/vcstool; mkdir -p $B
 ```
 
 ```bash
-do_build() { :; }
+do_build() { qnx_py_wheel_pure; }
 ```
 
 ```bash
-do_install() { qnx_py_install_pure && qnx_py_scripts "$SRCROOT"/*.whl; }
+do_install() { qnx_py_install && qnx_py_scripts "$B"/wheel/*.whl; }
 ```
 
 Why the configuration looks like this (from [`recipe.sh`](recipe.sh)):
 
-- vcstool: works on many version-controlled repositories at once (vcs import of a .repos file, vcs status, pull, ...): the ROS 2 workspace tool. Pure Python: the published wheel is platform independent, so it is installed as released (see scripts/lib/pywheel.sh). Its console scripts are written as launchers in bin/ (qnx_py_scripts).
-- Python modules are imported, not linked: what they need is named here.
+- vcstool: works on many version-controlled repositories at once (vcs import of a .repos file, vcs status, pull, ...): the ROS 2 workspace tool. Pure Python, built from the source distribution so the patch can be applied (see scripts/lib/pywheel.sh). patches/0001: the console script lookup of "vcs <command>" used pkg_resources, which setuptools 82 removed; it uses importlib.metadata now. Its console scripts are written as launchers in bin/ (qnx_py_scripts).
+- Python modules are imported, not linked: what they need is named here (setuptools: vcstool's metadata still requires it).
 
 Or all of steps 2–4 at once: `./scripts/qnxbuild -a $QNX_ARCH vcstool`.
 
 ### 5. What it installs
 
-56 files under `/usr/local`, 17 programs.
+55 files under `/usr/local`, 17 programs.
 
 ```
 /usr/local/bin/vcs
@@ -198,6 +215,8 @@ PASS vcstool
    - vcs import clones the repository
    - vcs export --exact gives the commit
    - vcs status shows the modified file
+   - vcs help imp gives the help of vcs import
+   - vcs help of an unknown command fails with a message
    - rosdistro: index with one ros2 distribution
    - demo_b
    - rosdistro: source repository and status
@@ -217,6 +236,7 @@ Results recorded in [`tests/results/`](../../tests/results/) (`scripts/record-re
 | aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | python3-rosdistro 1.1.0-r1 | ✅ PASS | 2026-11-28 | [log](../../tests/logs/8.0.6/aarch64le/python3-rosdistro-1.1.0-r1.log) |
 | aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | python3-rospkg 1.6.3-r1 | ✅ PASS | 2026-11-28 | [log](../../tests/logs/8.0.6/aarch64le/python3-rospkg-1.6.3-r1.log) |
 | aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | vcstool 0.3.0-r1 | ✅ PASS | 2026-11-28 | [log](../../tests/logs/8.0.6/aarch64le/vcstool-0.3.0-r1.log) |
+| aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | vcstool 0.3.0-r2 | ✅ PASS | 2026-12-22 | [log](../../tests/logs/8.0.6/aarch64le/vcstool-0.3.0-r2.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image | apk:local-dists | python3-rosdistro 1.1.0-r0 | ✅ PASS | 2026-11-05 | [log](../../tests/logs/x86_64/python3-rosdistro-1.1.0-r0.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image | apk:local-dists | python3-rospkg 1.6.3-r0 | ✅ PASS | 2026-11-05 | [log](../../tests/logs/x86_64/python3-rospkg-1.6.3-r0.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image | apk:local-dists | vcstool 0.3.0-r0 | ✅ PASS | 2026-11-05 | [log](../../tests/logs/x86_64/vcstool-0.3.0-r0.log) |
@@ -226,6 +246,7 @@ Results recorded in [`tests/results/`](../../tests/results/) (`scripts/record-re
 | x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | python3-rosdistro 1.1.0-r1 | ✅ PASS | 2026-11-27 | [log](../../tests/logs/8.0.6/x86_64/python3-rosdistro-1.1.0-r1.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | python3-rospkg 1.6.3-r1 | ✅ PASS | 2026-11-27 | [log](../../tests/logs/8.0.6/x86_64/python3-rospkg-1.6.3-r1.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | vcstool 0.3.0-r1 | ✅ PASS | 2026-11-27 | [log](../../tests/logs/8.0.6/x86_64/vcstool-0.3.0-r1.log) |
+| x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | vcstool 0.3.0-r2 | ✅ PASS | 2026-12-21 | [log](../../tests/logs/8.0.6/x86_64/vcstool-0.3.0-r2.log) |
 
 The targets are stock QNX SDP 8.0 QEMU images; [docs/qemu-test-vms.md](../../docs/qemu-test-vms.md) shows how to build the same ones and run the same commands yourself.
 
@@ -238,20 +259,23 @@ This recipe builds **0.3.0**. Every version stays available: packages in `dists/
 ```bash
 # vcstool: works on many version-controlled repositories at once (vcs import
 # of a .repos file, vcs status, pull, ...): the ROS 2 workspace tool.
-# Pure Python: the published wheel is platform independent, so it is
-# installed as released (see scripts/lib/pywheel.sh).
+# Pure Python, built from the source distribution so the patch can be applied
+# (see scripts/lib/pywheel.sh). patches/0001: the console script lookup of
+# "vcs <command>" used pkg_resources, which setuptools 82 removed; it uses
+# importlib.metadata now.
 # Its console scripts are written as launchers in bin/ (qnx_py_scripts).
 VERSION=0.3.0
-TARBALL=https://files.pythonhosted.org/packages/6c/d5/4aca2c05481a0fb74bd2660b14b0dd0ea975e4f38bc150511a64c55af986/vcstool-0.3.0-py3-none-any.whl
-SHA256=ad73309e83b67344efb1f6cf9f556b2d75e297b4b137f643378ba75f930a6ecb
+TARBALL=https://files.pythonhosted.org/packages/84/54/ae7f480b60aaaeb5e68b486136f1a557c352eebdd10603e7b5e9a903542f/vcstool-0.3.0.tar.gz
+SHA256=04b3a963e15386660f139e5b95d293e43e3cb414e3b13e14ee36f5223032ee2c
 DEPS="python3 python3-pyyaml python3-setuptools"
-# Python modules are imported, not linked: what they need is named here.
+# Python modules are imported, not linked: what they need is named here
+# (setuptools: vcstool's metadata still requires it).
 RUNTIME_DEPS="python3 python3-pyyaml python3-setuptools"
 BUILDSYS=custom
 source "$WS/scripts/lib/pywheel.sh"
-do_fetch() { qnx_py_fetch_wheel; }
-do_build() { :; }
-do_install() { qnx_py_install_pure && qnx_py_scripts "$SRCROOT"/*.whl; }
+do_fetch() { qnx_py_fetch_sdist; }
+do_build() { qnx_py_wheel_pure; }
+do_install() { qnx_py_install && qnx_py_scripts "$B"/wheel/*.whl; }
 ```
 </details>
 

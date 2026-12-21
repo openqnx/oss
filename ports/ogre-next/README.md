@@ -12,7 +12,7 @@
 | Build dependencies | [`mesa`](../mesa/) [`freetype`](../freetype/) [`zlib`](../zlib/) [`rapidjson`](../rapidjson/) [`freeimage`](../freeimage/) |
 | Run-time dependencies | [`freeimage`](../freeimage/) [`freetype`](../freetype/) |
 | Targets | QNX SDP 8.0 — `aarch64le`, `x86_64` |
-| On-target test | none (no run-time code) |
+| On-target test | [`test_ogre_next`](../../tests/src/) |
 
 ## Install and remove on a target
 
@@ -31,7 +31,8 @@ Each package's page gives the exact file, URL, SHA-256 and dependencies per arch
 ```sh
 # on the QNX target, as root
 apk add ogre-next ogre-next-dev
-apk del ogre-next ogre-next-dev
+apk add qnx-test-ogre-next && /usr/local/bin/qnx-port-tests/test_ogre_next    # its on-target test, from tests-8.0.6-<arch>-m-z
+apk del ogre-next ogre-next-dev qnx-test-ogre-next
 ```
 
 By hand (B-2), from the release `packages-8.0.6-<arch>-m-z`; take `<file>` and `<sha256>` from the package's page (or its release's `INDEX`: `name|version|depends|file|sha256|...`), and install its dependencies first, the same way:
@@ -316,18 +317,67 @@ ssh root@<target> 'mkdir -p /data/oss && cd /data/oss && tar xzf /data/ogre-next
 
 QNX has no `ld.so.conf`; make the libraries findable with `. /data/oss/etc/oss-env.sh` (apk) or `eval $(oss-get env)`.
 
+### Test
+
+[`test_ogre_next`](../../tests/src/) links ogre-next the way an application would and checks its core API on the target. It is a package of its own, `qnx-test-ogre-next`, in the tests repository (`test_suites/8.0/<arch>/`, `scripts/qnxpkg --tests`; on GitHub the release `tests-8.0.6-<arch>-m-z`), which apk-setup adds next to the package repository:
+
+```sh
+# on the target
+apk add qnx-test-ogre-next
+/usr/local/bin/qnx-port-tests/test_ogre_next
+```
+
+```
+== ogre-next ==
+  ok   ...
+PASS ogre-next
+```
+
+`apk add qnx-port-tests` adds `run-on-target.sh`, which runs every installed test. Without apk: `./tests/build-tests.sh $QNX_ARCH`, copy `stage/$QNX_ARCH/usr/local/bin/qnx-port-tests/test_ogre_next` over and run it with `LD_LIBRARY_PATH=/usr/local/lib`; `./tests/make-bundle.sh && ./tests/deploy-and-run.sh <arch> <target>` runs every test at once.
+
 ## How it was verified
 
 1. **Built** from the original source with the patches above for `aarch64le`, `x86_64`, by `scripts/qnxbuild` from a clean build directory.
 2. **Staging audits** (`scripts/check-all`) over what it installs: every undefined symbol resolvable, no library taken from the SDP where this tree builds one, development links present, no duplicate files, no host binaries or build paths, no private copies of libc, every DT_NEEDED a plain soname.
+3. **On the target**: [`test_ogre_next`](../../tests/src/) -- a program linked against ogre-next the way an application would be -- run on QNX 8.0, each check printing `ok`/`FAIL`:
+
+   - ToAngleAxis: 90 deg about +Y
+   - Matrix4 inverse maps it back
+   - determinant of a scale-2 transform: 8
+   - Ray from z=10 hits the unit box at distance 9
+   - Ray meets the plane z=0 at distance 10, at the origin
+   - a ray beside the box misses it
+   - Degree/Radian: 180 deg = pi
+   - cross product X x Y = Z; |(3,4,0)| = 5
+   - StringConverter::parseVector3(\"1.5 -2 3\")
+   - StringConverter toString / parseInt / parseBool
+   - IdString: same text same id, other text other id
+   - NULL window 64x48
+   - createSceneManager(ST_GENERIC)
+   - derived scale 2
+   - camera at z=10 looking at the origin: direction -Z
+   - frustum: the unit box at the origin is visible
+   - frustum: a box behind the camera is culled
+   - frustum: a box 50 units to the left (half width 10 at that depth) is culled
+   - frustum: a box beyond the far plane is culled
+   - viewport ray through the centre meets z=0 at the origin
+   - renderOneFrame with the NULL render system
+   - Image2::save writes a PNG (FreeImage codec)
+   - the PNG read back: 4x2, every pixel the same
+   - RenderSystem_GL3Plus loaded (OpenGL 3+ Rendering Subsystem)
+   - headless EGL window (pbuffer) created
+   - ... and 4 more
+
 Results recorded in [`tests/results/`](../../tests/results/) (`scripts/record-results`, `scripts/verify-on-target`):
 
 | Arch | Target | Installed from | Version | Result | Date | Log |
 |---|---|---|---|---|---|---|
 | aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | ogre-next 2.3.3-r0 | ✅ PASS | 2026-12-15 | [log](../../tests/logs/8.0.6/aarch64le/ogre-next-2.3.3-r0.log) |
 | aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | ogre-next 2.3.3-r1 | ✅ PASS | 2026-12-15 | [log](../../tests/logs/8.0.6/aarch64le/ogre-next-2.3.3-r1.log) |
+| aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | ogre-next 2.3.3-r1 | ✅ PASS | 2026-12-21 | [log](../../tests/logs/8.0.6/aarch64le/ogre-next-2.3.3-r1.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | ogre-next 2.3.3-r0 | ✅ PASS | 2026-12-15 | [log](../../tests/logs/8.0.6/x86_64/ogre-next-2.3.3-r0.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | ogre-next 2.3.3-r1 | ✅ PASS | 2026-12-15 | [log](../../tests/logs/8.0.6/x86_64/ogre-next-2.3.3-r1.log) |
+| x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | ogre-next 2.3.3-r1 | ✅ PASS | 2026-12-21 | [log](../../tests/logs/8.0.6/x86_64/ogre-next-2.3.3-r1.log) |
 
 The targets are stock QNX SDP 8.0 QEMU images; [docs/qemu-test-vms.md](../../docs/qemu-test-vms.md) shows how to build the same ones and run the same commands yourself.
 

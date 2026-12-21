@@ -1,0 +1,81 @@
+Set up the serial port with what QNX's <termios.h> provides.
+
+MAVSDK defines LINUX on every Unix that is not macOS, QNX included, and
+its Linux serial code does not compile there:
+
+- bzero() is neither declared in QNX 8.0's <string.h>/<strings.h> nor in
+  libc; memset() does the same everywhere.
+- CRTSCTS does not exist. QNX has one c_cflag bit per direction, IHFLOW
+  and OHFLOW; both together are RTS/CTS flow control (standalone Asio's
+  serial_port_base maps flow_control::hardware the same way).
+- define_from_baudrate() names B230400 ... B4000000, and QNX's B
+  constants end at B115200. A QNX speed_t is the rate in bit/s (B115200
+  is 115200), so the requested rate goes to cfsetispeed()/cfsetospeed()
+  as it is, like on macOS, and rates above 115200 stay available.
+
+Upstream-Status: QNX-specific
+
+--- a/cpp/src/mavsdk/core/serial_connection.cpp
++++ b/cpp/src/mavsdk/core/serial_connection.cpp
+@@ -3,12 +3,19 @@
+ #include "log.hpp"
+ 
+ #include <cassert>
++#include <cstring>
+ 
+ #if defined(APPLE) || defined(LINUX)
+ #include <termios.h>
+ #include <unistd.h>
+ #endif
+ 
++#if defined(__QNX__) && !defined(CRTSCTS)
++// QNX names hardware flow control per direction: IHFLOW (RTS, input) and
++// OHFLOW (CTS, output) in c_cflag. <termios.h> has no CRTSCTS.
++#define CRTSCTS (IHFLOW | OHFLOW)
++#endif
++
+ #include <asio/buffer.hpp>
+ #include <asio/dispatch.hpp>
+ #include <asio/error.hpp>
+@@ -123,7 +130,7 @@
+     // Apply raw-mode termios settings via the native fd.  Asio opens serial ports with
+     // O_NONBLOCK (required for async I/O), so we do NOT clear that flag here.
+     struct termios tc;
+-    bzero(&tc, sizeof(tc));
++    memset(&tc, 0, sizeof(tc));
+ 
+     const int fd = _serial_port.native_handle();
+ 
+@@ -148,7 +155,11 @@
+         tc.c_cflag |= CRTSCTS;
+     }
+ 
+-#if defined(LINUX)
++#if defined(__QNX__)
++    // A QNX speed_t is the baud rate itself (B115200 is 115200), and
++    // <termios.h> defines no B constants above B115200.
++    const int baudrate_or_define = _baudrate;
++#elif defined(LINUX)
+     const int baudrate_or_define = define_from_baudrate(_baudrate);
+ #elif defined(APPLE)
+     const int baudrate_or_define = _baudrate;
+@@ -398,7 +409,7 @@
+         });
+ }
+ 
+-#if defined(LINUX)
++#if defined(LINUX) && !defined(__QNX__)
+ int SerialConnection::define_from_baudrate(int baudrate)
+ {
+     switch (baudrate) {
+--- a/cpp/src/mavsdk/core/serial_connection.hpp
++++ b/cpp/src/mavsdk/core/serial_connection.hpp
+@@ -38,7 +38,7 @@
+     void do_receive();
+     void start_write();
+ 
+-#if defined(LINUX)
++#if defined(LINUX) && !defined(__QNX__)
+     static int define_from_baudrate(int baudrate);
+ #endif
+ 

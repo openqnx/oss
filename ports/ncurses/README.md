@@ -9,7 +9,7 @@
 | Upstream | https://ftp.gnu.org/gnu/ncurses/ncurses-6.6.tar.gz |
 | SHA-256 | `355b4cbbed880b0381a04c46617b7656e362585d52e9cf84a67e2009b749ff11` |
 | Build system | GNU Autotools |
-| QNX patches | 2 |
+| QNX patches | 3 |
 | Build dependencies | none |
 | Run-time dependencies | none (QNX SDP only) |
 | Targets | QNX SDP 8.0 — `aarch64le`, `x86_64` |
@@ -82,11 +82,12 @@ tar xf dist/$(basename $URL) -C src/ncurses --strip-components=1
 
 ### 3. Apply the QNX patches
 
-2 patch(es), each a separate file in [`patches/`](patches/), applied in order:
+3 patch(es), each a separate file in [`patches/`](patches/), applied in order:
 
 ```bash
 patch -p1 -d src/ncurses < ports/ncurses/patches/0001-qnx-shared-library-soname.patch
 patch -p1 -d src/ncurses < ports/ncurses/patches/0002-qnx-c++-binding-includes-string-h.patch
+patch -p1 -d src/ncurses < ports/ncurses/patches/0003-qnx-wide-char-width.patch
 ```
 
 **[`0001-qnx-shared-library-soname.patch`](patches/0001-qnx-shared-library-soname.patch)** — Give QNX shared libraries an soname.
@@ -113,6 +114,36 @@ Touches: `configure`, `aclocal.m4` · Upstream status: Pending
 > target. Both are ISO C headers that QNX 8 has.
 
 Touches: `c++/cursesf.h`, `c++/internal.h`
+
+**[`0003-qnx-wide-char-width.patch`](patches/0003-qnx-wide-char-width.patch)** — Use ncurses' own Unicode width table on QNX, whose libc has none.
+
+> Why: on QNX 8 (SDP 8.0.6) ncursesw showed no non-ASCII text. A Korean
+> label came out as "M-m~U~\..." and a menu with Korean items stayed empty,
+> while ASCII was fine. Two QNX libc properties cause it:
+>
+> 1. wcwidth() returns -1 and iswprint() 0 for every code point above
+>    U+007F, in every locale (mbrtowc itself decodes UTF-8 correctly). So
+>    new_item() rejects the label, and the width code treats Hangul, CJK and
+>    emoji as unprintable instead of two columns wide. iswprint is a macro
+>    in QNX's <xwcc.h> (_Iswctype(wc, 7)), so overriding the function in an
+>    application does not reach ncurses.
+> 2. setlocale(LC_ALL, "") does not accept C.UTF-8 or en_US.UTF-8; the
+>    locale stays "C" (or "POSIX" with LANG unset) while
+>    nl_langinfo(CODESET) is "UTF-8" and mbrtowc decodes UTF-8. ncurses
+>    takes a locale named C/POSIX for legacy 8-bit coding and prints each
+>    byte of a UTF-8 sequence through unctrl().
+>
+> The fix, for __QNX__ only: wcwidth/iswprint inside ncurses (and form,
+> menu, panel, which include curses.priv.h) resolve to _nc_wcwidth and
+> _nc_iswprint, built from the Unicode table ncurses already carries for
+> MinGW (ncurses/wcwidth.h); and legacy coding is off when the codeset is
+> UTF-8. Public headers and existing symbols are unchanged; libncursesw
+> gains the exported _nc_wcwidth, _nc_wcwidth_cjk, _nc_wcwidth_init and
+> _nc_iswprint.
+> Still from libc: iswalpha/iswalnum/iswdigit used by form field
+> validation (TYPE_ALPHA, TYPE_ALNUM) of non-ASCII input.
+
+Touches: `ncurses/base/lib_set_term.c`, `ncurses/curses.priv.h`, `ncurses/widechar/charable.c` · Upstream status: QNX-specific
 
 ### 4. Configure, build and install into the staging tree
 
@@ -246,6 +277,16 @@ PASS ncurses
    - newwin
    - mvwaddstr
    - wrefresh
+   - mvwaddstr Korean text
+   - Korean syllables are two columns wide
+   - the cell holds U+AC00, not its UTF-8 bytes
+   - CJK ideographs are two columns wide
+   - Latin-1 letters are one column wide
+   - wrefresh with wide characters
+   - new_item accepts ASCII and Korean labels
+   - new_menu
+   - scale_menu
+   - menu width counts Korean as two columns
 
 Results recorded in [`tests/results/`](../../tests/results/) (`scripts/record-results`, `scripts/verify-on-target`):
 
@@ -262,6 +303,7 @@ Results recorded in [`tests/results/`](../../tests/results/) (`scripts/record-re
 | aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | ncurses 6.6-r3 | ✅ PASS | 2026-12-08 | [log](../../tests/logs/8.0.6/aarch64le/ncurses-6.6-r3.log) |
 | aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | ncurses 6.6-r4 | ✅ PASS | 2026-12-11 | [log](../../tests/logs/8.0.6/aarch64le/ncurses-6.6-r4.log) |
 | aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | ncurses 6.6-r5 | ✅ PASS | 2026-12-17 | [log](../../tests/logs/8.0.6/aarch64le/ncurses-6.6-r5.log) |
+| aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | ncurses 6.6-r6 | ✅ PASS | 2026-12-21 | [log](../../tests/logs/8.0.6/aarch64le/ncurses-6.6-r6.log) |
 | x86_64 | QEMU x86_64 (mkqnximage image + SDP runtime libraries) | bundle | – | ✅ PASS | 2026-10-30 | – |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image | apk:local-dists | ncurses 6.5-r0 | ✅ PASS | 2026-10-30 | – |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image | apk:local-dists | ncurses 6.5-r1 | ✅ PASS | 2026-10-31 | [log](../../tests/logs/x86_64/ncurses-6.5-r1.log) |
@@ -273,6 +315,7 @@ Results recorded in [`tests/results/`](../../tests/results/) (`scripts/record-re
 | x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | ncurses 6.6-r3 | ✅ PASS | 2026-12-08 | [log](../../tests/logs/8.0.6/x86_64/ncurses-6.6-r3.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | ncurses 6.6-r4 | ✅ PASS | 2026-12-12 | [log](../../tests/logs/8.0.6/x86_64/ncurses-6.6-r4.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | ncurses 6.6-r5 | ✅ PASS | 2026-12-17 | [log](../../tests/logs/8.0.6/x86_64/ncurses-6.6-r5.log) |
+| x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | ncurses 6.6-r6 | ✅ PASS | 2026-12-21 | [log](../../tests/logs/8.0.6/x86_64/ncurses-6.6-r6.log) |
 
 The targets are stock QNX SDP 8.0 QEMU images; [docs/qemu-test-vms.md](../../docs/qemu-test-vms.md) shows how to build the same ones and run the same commands yourself.
 

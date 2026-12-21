@@ -1,0 +1,33 @@
+QNX: no ps, no Linux /proc -- detect_shell() raises ShellDetectionFailure
+
+_iter_process_parents() tries the /proc reader, then "ps", catching
+EnvironmentError to move on. Both readers are generators, so their errors
+come only when the caller iterates, after the try block: on QNX 8.0 (no "ps"
+in the base system, /proc not in Linux format) detect_shell() raised
+PsNotAvailable instead of the documented ShellDetectionFailure, and typer's
+--install-completion crashed instead of reporting it. Take the first entry
+inside the try block.
+
+--- a/src/shellingham/posix/__init__.py
++++ b/src/shellingham/posix/__init__.py
+@@ -1,3 +1,4 @@
++import itertools
+ import os
+ import re
+ 
+@@ -43,9 +44,14 @@
+     for impl in (proc, ps):
+         try:
+             iterator = impl.iter_process_parents(pid, max_depth)
++            # Generators fail only when first run: take the first entry here
++            # so that a missing proc fs or ps is caught and the next way tried.
++            first = next(iterator, None)
+         except EnvironmentError:
+             continue
+-        return iterator
++        if first is None:
++            return iter(())
++        return itertools.chain([first], iterator)
+     raise ShellDetectionFailure("compatible proc fs or ps utility is required")
+ 
+ 

@@ -1,0 +1,31 @@
+compile.sh: build Bazel for another platform (BAZEL_TARGET_PLATFORM).
+
+compile.sh always builds the final Bazel for the machine it runs on: it
+passes --platforms=@local_config_platform//:host after EXTRA_BAZEL_ARGS, so
+a --platforms given there is overridden. QNX builds its package on QNX and
+never needed more. Built from Linux for QNX, the bootstrap Bazel (Java, run
+by the build machine's JDK) has to build //src:bazel_nojdk for the QNX
+platform, with the tools the build runs (protoc, the gRPC plugins, singlejar,
+ijar) still built for the build machine: BAZEL_TARGET_PLATFORM names the
+target platform, and the host platform stays the local one. Unset, nothing
+changes.
+
+Upstream-Status: QNX-specific
+
+--- a/compile.sh
++++ b/compile.sh
+@@ -62,11 +62,12 @@
+ display "."
+ log "Building output/bazel"
+ # We set host and target platform directly because we are building for the local
+-# host.
++# host -- unless BAZEL_TARGET_PLATFORM names another platform to build Bazel for
++# (a cross build: the C++ toolchain for it comes with EXTRA_BAZEL_ARGS).
+ bazel_build "src:bazel_nojdk${EXE_EXT}" \
+   --action_env=PATH \
+   --host_platform=@local_config_platform//:host \
+-  --platforms=@local_config_platform//:host \
++  --platforms="${BAZEL_TARGET_PLATFORM:-@local_config_platform//:host}" \
+   || fail "Could not build Bazel"
+ bazel_bin_path="$(get_bazel_bin_path)/src/bazel_nojdk${EXE_EXT}"
+ [ -e "$bazel_bin_path" ] \

@@ -12,7 +12,7 @@
 | Build dependencies | [`sdl2`](../sdl2/) [`zlib`](../zlib/) [`xz`](../xz/) [`libpng`](../libpng/) [`freetype`](../freetype/) [`fontconfig`](../fontconfig/) [`curl`](../curl/) [`lzo`](../lzo/) |
 | Run-time dependencies | [`curl`](../curl/) [`freetype`](../freetype/) [`libogg`](../libogg/) [`libpng`](../libpng/) [`lzo`](../lzo/) [`opus`](../opus/) [`opusfile`](../opusfile/) [`sdl2`](../sdl2/) [`xz`](../xz/) [`zlib`](../zlib/) |
 | Targets | QNX SDP 8.0 — `aarch64le`, `x86_64` |
-| On-target test | none (no run-time code) |
+| On-target test | [`test_openttd`](../../tests/src/) |
 
 ## Install and remove on a target
 
@@ -31,7 +31,8 @@ Each package's page gives the exact file, URL, SHA-256 and dependencies per arch
 ```sh
 # on the QNX target, as root
 apk add openttd openttd-dev
-apk del openttd openttd-dev
+apk add qnx-test-openttd && /usr/local/bin/qnx-port-tests/test_openttd    # its on-target test, from tests-8.0.6-<arch>-m-z
+apk del openttd openttd-dev qnx-test-openttd
 ```
 
 By hand (B-2), from the release `packages-8.0.6-<arch>-m-z`; take `<file>` and `<sha256>` from the package's page (or its release's `INDEX`: `name|version|depends|file|sha256|...`), and install its dependencies first, the same way:
@@ -66,15 +67,15 @@ source ./env.sh aarch64le              # or x86_64; once per shell
 
 `env.sh` sets up the cross compiler (`qcc`/`q++`), the staging tree `stage/<arch>/usr/local` (= `/usr/local` on the target), pkg-config, and the CMake/Meson toolchain files.
 
-**Build the dependencies first** (19 component(s)), or let `qnxbuild` do it:
+**Build the dependencies first** (21 component(s)), or let `qnxbuild` do it:
 
 ```bash
 ./scripts/qnxbuild sdl2 zlib xz libpng freetype fontconfig curl lzo
 ```
 
-<details><summary>Full build chain (19)</summary>
+<details><summary>Full build chain (21)</summary>
 
-[`brotli`](../brotli/) [`bzip2`](../bzip2/) [`c-ares`](../c-ares/) [`curl`](../curl/) [`expat`](../expat/) [`fontconfig`](../fontconfig/) [`freetype`](../freetype/) [`gettext`](../gettext/) [`libiconv`](../libiconv/) [`libpng`](../libpng/) [`libunistring`](../libunistring/) [`lzo`](../lzo/) [`ncurses`](../ncurses/) [`nghttp2`](../nghttp2/) [`openssl`](../openssl/) [`sdl2`](../sdl2/) [`xz`](../xz/) [`zlib`](../zlib/) [`zstd`](../zstd/)
+[`brotli`](../brotli/) [`bzip2`](../bzip2/) [`c-ares`](../c-ares/) [`curl`](../curl/) [`expat`](../expat/) [`fontconfig`](../fontconfig/) [`freetype`](../freetype/) [`gettext`](../gettext/) [`libiconv`](../libiconv/) [`libpng`](../libpng/) [`libunistring`](../libunistring/) [`lzo`](../lzo/) [`ncurses`](../ncurses/) [`nghttp2`](../nghttp2/) [`nghttp3`](../nghttp3/) [`ngtcp2`](../ngtcp2/) [`openssl`](../openssl/) [`sdl2`](../sdl2/) [`xz`](../xz/) [`zlib`](../zlib/) [`zstd`](../zstd/)
 </details>
 
 ### 2. Get the upstream source
@@ -128,6 +129,19 @@ S=src/openttd; B=build/$QNX_ARCH/openttd; mkdir -p $B
 
 ```bash
 do_configure() {
+  # The version string: OpenTTD takes it from "git name-rev --tags" (or, with
+  # no .git, from .ottdrev, as in upstream's release tarballs). qnxbuild
+  # fetches COMMIT alone (--depth 1, no tags), so -r2/-r3 called themselves
+  # "20260404--m14ec60f248" ("openttd -h", the dedicated server's version and
+  # the network handshake) instead of 15.3; found by test_openttd.
+  # COMMIT is the 15.3 release commit ("bump release version
+  # for 15.3"): tag it locally, or write .ottdrev when the tree has no .git
+  # (the kept original source).
+  if [ -e "$S/.git" ]; then
+    git -C "$S" tag -f "$VERSION" "$COMMIT" >/dev/null || return 1
+  else
+    printf '%s\t20260404\t0\t%s\t1\t1\n' "$VERSION" "$COMMIT" > "$S/.ottdrev" || return 1
+  fi
   local nat="$B/native"; mkdir -p "$nat"
   env -u CC -u CXX -u PKG_CONFIG_LIBDIR -u PKG_CONFIG_SYSROOT_DIR cmake -S "$S" -B "$nat" -G Ninja -DOPTION_TOOLS_ONLY=ON && \
     cmake --build "$nat" --target tools || return 1
@@ -203,10 +217,44 @@ ssh root@<target> 'mkdir -p /data/oss && cd /data/oss && tar xzf /data/openttd-*
 
 QNX has no `ld.so.conf`; make the libraries findable with `. /data/oss/etc/oss-env.sh` (apk) or `eval $(oss-get env)`.
 
+### Test
+
+[`test_openttd`](../../tests/src/) links openttd the way an application would and checks its core API on the target. It is a package of its own, `qnx-test-openttd`, in the tests repository (`test_suites/8.0/<arch>/`, `scripts/qnxpkg --tests`; on GitHub the release `tests-8.0.6-<arch>-m-z`), which apk-setup adds next to the package repository:
+
+```sh
+# on the target
+apk add qnx-test-openttd
+/usr/local/bin/qnx-port-tests/test_openttd
+```
+
+```
+== openttd ==
+  ok   ...
+PASS openttd
+```
+
+`apk add qnx-port-tests` adds `run-on-target.sh`, which runs every installed test. Without apk: `./tests/build-tests.sh $QNX_ARCH`, copy `stage/$QNX_ARCH/usr/local/bin/qnx-port-tests/test_openttd` over and run it with `LD_LIBRARY_PATH=/usr/local/lib`; `./tests/make-bundle.sh && ./tests/deploy-and-run.sh <arch> <target>` runs every test at once.
+
 ## How it was verified
 
 1. **Built** from the original source with the patches above for `aarch64le`, `x86_64`, by `scripts/qnxbuild` from a clean build directory.
 2. **Staging audits** (`scripts/check-all`) over what it installs: every undefined symbol resolvable, no library taken from the SDP where this tree builds one, development links present, no duplicate files, no host binaries or build paths, no private copies of libc, every DT_NEEDED a plain soname.
+3. **On the target**: [`test_openttd`](../../tests/src/) -- a program linked against openttd the way an application would be -- run on QNX 8.0, each check printing `ok`/`FAIL`:
+
+   - openttd -h: …
+   - video drivers: dedicated and null listed
+   - the OpenGFX base graphics set is found
+   - null video driver: a 64x64 game generated (seed 12345) and 50 ticks run, exit 0
+   - dedicated server started (version 15.3)
+   - map generated at start and again for 'newgame 12345'
+   - getseed: Generation Seed: 12345
+   - getdate: $(grep -o
+   - server_info: 0/7 clients, 0/5 companies (from the config file)
+   - save qnxtest: saved
+   - 'quit' ended the server, exit 0
+   - the savegame starts with OpenTTD's zlib tag OTTZ
+   - openttd -q reads it back: Savegame ver: 362
+
 Results recorded in [`tests/results/`](../../tests/results/) (`scripts/record-results`, `scripts/verify-on-target`):
 
 | Arch | Target | Installed from | Version | Result | Date | Log |
@@ -215,10 +263,14 @@ Results recorded in [`tests/results/`](../../tests/results/) (`scripts/record-re
 | aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | openttd 15.0_git20250501-r0 | ✅ PASS | 2026-11-21 | [log](../../tests/logs/8.0.6/aarch64le/openttd-15.0_git20250501-r0.log) |
 | aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | openttd 15.3-r0 | ✅ PASS | 2026-11-25 | [log](../../tests/logs/8.0.6/aarch64le/openttd-15.3-r0.log) |
 | aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | openttd 15.3-r2 | ✅ PASS | 2026-12-05 | [log](../../tests/logs/8.0.6/aarch64le/openttd-15.3-r2.log) |
+| aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | openttd 15.3-r3 | ❌ FAIL | 2026-12-20 | [log](../../tests/logs/8.0.6/aarch64le/openttd-15.3-r3.log) |
+| aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | openttd 15.3-r4 | ✅ PASS | 2026-12-21 | [log](../../tests/logs/8.0.6/aarch64le/openttd-15.3-r4.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image | apk:local-dists | openttd 15.0_git20250501-r0 | ✅ PASS | 2026-11-01 | [log](../../tests/logs/x86_64/openttd-15.0_git20250501-r0.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | openttd 15.0_git20250501-r0 | ✅ PASS | 2026-11-21 | [log](../../tests/logs/8.0.6/x86_64/openttd-15.0_git20250501-r0.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | openttd 15.3-r0 | ✅ PASS | 2026-11-24 | [log](../../tests/logs/8.0.6/x86_64/openttd-15.3-r0.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | openttd 15.3-r2 | ✅ PASS | 2026-12-05 | [log](../../tests/logs/8.0.6/x86_64/openttd-15.3-r2.log) |
+| x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | openttd 15.3-r3 | ❌ FAIL | 2026-12-20 | [log](../../tests/logs/8.0.6/x86_64/openttd-15.3-r3.log) |
+| x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | openttd 15.3-r4 | ✅ PASS | 2026-12-21 | [log](../../tests/logs/8.0.6/x86_64/openttd-15.3-r4.log) |
 
 The targets are stock QNX SDP 8.0 QEMU images; [docs/qemu-test-vms.md](../../docs/qemu-test-vms.md) shows how to build the same ones and run the same commands yourself.
 
@@ -239,6 +291,19 @@ VERSION=15.3; GIT=https://github.com/OpenTTD/OpenTTD.git; COMMIT=14ec60f248547d4
 DEPS="sdl2 zlib xz libpng freetype fontconfig curl lzo"
 BUILDSYS=custom
 do_configure() {
+  # The version string: OpenTTD takes it from "git name-rev --tags" (or, with
+  # no .git, from .ottdrev, as in upstream's release tarballs). qnxbuild
+  # fetches COMMIT alone (--depth 1, no tags), so -r2/-r3 called themselves
+  # "20260404--m14ec60f248" ("openttd -h", the dedicated server's version and
+  # the network handshake) instead of 15.3; found by test_openttd.
+  # COMMIT is the 15.3 release commit ("bump release version
+  # for 15.3"): tag it locally, or write .ottdrev when the tree has no .git
+  # (the kept original source).
+  if [ -e "$S/.git" ]; then
+    git -C "$S" tag -f "$VERSION" "$COMMIT" >/dev/null || return 1
+  else
+    printf '%s\t20260404\t0\t%s\t1\t1\n' "$VERSION" "$COMMIT" > "$S/.ottdrev" || return 1
+  fi
   local nat="$B/native"; mkdir -p "$nat"
   env -u CC -u CXX -u PKG_CONFIG_LIBDIR -u PKG_CONFIG_SYSROOT_DIR cmake -S "$S" -B "$nat" -G Ninja -DOPTION_TOOLS_ONLY=ON && \
     cmake --build "$nat" --target tools || return 1

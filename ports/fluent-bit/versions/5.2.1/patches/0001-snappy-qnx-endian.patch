@@ -1,0 +1,15 @@
+QNX has no <endian.h>. The bundled snappy only needs htole16() and le32toh(), which QNX declares in <net/netbyte.h>; include that on QNX, as the file already does <sys/endian.h> on FreeBSD and <machine/endian.h> on macOS.
+
+Upstream-Status: QNX-specific
+
+--- a/lib/snappy-fef67ac/compat.h
++++ b/lib/snappy-fef67ac/compat.h
+@@ -18,6 +18,8 @@
+ #endif
+ 
+ 
++#elif defined(__QNX__)  /* no <endian.h>; htole16() and le32toh() are in <net/netbyte.h> */
++#  include <net/netbyte.h>
+ #elif !defined(__WIN32__)
+ #  include <endian.h>
+ #endif

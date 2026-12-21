@@ -16,6 +16,7 @@ Subject: [PATCH] Fix logout, shutdown, and restart
  xfce4-session/xfsm-manager.c           |  4 ++--
  xfce4-session/xfsm-shutdown-fallback.c | 17 +++++++++++++++++
  4 files changed, 23 insertions(+), 3 deletions(-)
+
 --- a/libxfsm/xfsm-shutdown-common.h
 +++ b/libxfsm/xfsm-shutdown-common.h
 @@ -50,6 +50,9 @@
@@ -30,7 +31,7 @@ Subject: [PATCH] Fix logout, shutdown, and restart
  #define REBOOT_CMD "/sbin/shutdown -r now"
 --- a/xfce4-session/main.c
 +++ b/xfce4-session/main.c
-@@ -267,7 +267,7 @@
+@@ -269,7 +269,7 @@
              cmd = g_strdup ("loginctl terminate-session ''");
          }
  

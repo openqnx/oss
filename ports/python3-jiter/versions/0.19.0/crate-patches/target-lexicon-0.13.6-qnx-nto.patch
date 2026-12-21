@@ -1,0 +1,83 @@
+Teach target-lexicon the QNX 8 target triples of the Rust toolchain used here.
+
+ports/rust 1.90 names its QNX 8 targets x86_64-pc-nto-qnx800 and
+aarch64-unknown-nto-qnx800: operating system "nto", environment "qnx800".
+No target-lexicon release knows either word (0.13.6 lists the nto targets
+as "TODO"), so Triple::from_str() fails with "Unrecognized operating
+system". PyO3's build configuration (pyo3-build-config) parses cargo's
+TARGET with it and panics ("Unrecognized TARGET environment variable
+value"), and maturin refuses the target ("Unknown target triple"), so no
+PyO3 extension can be built for QNX.
+
+The operating system "nto" and the environment "qnx800" are added, and
+"nto" takes the System V calling convention like the other Unix systems.
+The binary format falls back to ELF already.
+
+The QNX port of target-lexicon (github.com/qnx-ports/target-lexicon,
+branch qnx-0.13.5) adds the same, plus "qnx" for newer toolchains that say
+target_os = "qnx".
+
+Upstream-Status: Pending
+
+diff -ru a/src/targets.rs b/src/targets.rs
+--- a/src/targets.rs
++++ b/src/targets.rs
+@@ -743,6 +743,7 @@
+     Nebulet,
+     Netbsd,
+     None_,
++    Nto,
+     Openbsd,
+     Psp,
+     Redox,
+@@ -807,6 +808,7 @@
+             Nebulet => Cow::Borrowed("nebulet"),
+             Netbsd => Cow::Borrowed("netbsd"),
+             None_ => Cow::Borrowed("none"),
++            Nto => Cow::Borrowed("nto"),
+             Openbsd => Cow::Borrowed("openbsd"),
+             Psp => Cow::Borrowed("psp"),
+             Redox => Cow::Borrowed("redox"),
+@@ -878,6 +880,7 @@
+     Msvc,
+     Newlib,
+     None,
++    Qnx800,
+     Kernel,
+     Uclibc,
+     Uclibceabi,
+@@ -921,6 +924,7 @@
+             Msvc => Cow::Borrowed("msvc"),
+             Newlib => Cow::Borrowed("newlib"),
+             None => Cow::Borrowed("none"),
++            Qnx800 => Cow::Borrowed("qnx800"),
+             Kernel => Cow::Borrowed("kernel"),
+             Uclibc => Cow::Borrowed("uclibc"),
+             Uclibceabi => Cow::Borrowed("uclibceabi"),
+@@ -1664,6 +1668,7 @@
+             "nebulet" => Nebulet,
+             "netbsd" => Netbsd,
+             "none" => None_,
++            "nto" => Nto,
+             "openbsd" => Openbsd,
+             "psp" => Psp,
+             "redox" => Redox,
+@@ -1720,6 +1725,7 @@
+             "msvc" => Msvc,
+             "newlib" => Newlib,
+             "none" => None,
++            "qnx800" => Qnx800,
+             "kernel" => Kernel,
+             "uclibc" => Uclibc,
+             "uclibceabi" => Uclibceabi,
+diff -ru a/src/triple.rs b/src/triple.rs
+--- a/src/triple.rs
++++ b/src/triple.rs
+@@ -141,6 +141,7 @@
+             | OperatingSystem::L4re
+             | OperatingSystem::Linux
+             | OperatingSystem::Netbsd
++            | OperatingSystem::Nto
+             | OperatingSystem::Openbsd
+             | OperatingSystem::Redox
+             | OperatingSystem::Solaris => CallingConvention::SystemV,

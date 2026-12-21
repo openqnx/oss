@@ -3,9 +3,9 @@
 # disconnect detection and graceful shutdown. Used by the mcp SDK.
 # Pure Python: the published wheel is platform independent, so it is
 # installed as released (see scripts/lib/pywheel.sh).
-VERSION=3.7.1
-TARBALL=https://files.pythonhosted.org/packages/78/4d/6b0380b7dbb965b84c3368c0bfd85aa6ba1b9b825e9b8f42b8643efbab11/sse_starlette-3.7.1-py3-none-any.whl
-SHA256=c1bb3af0508c6c24cd4ab6257047654bbec01456a424bed36b36e8020cd7a37f
+VERSION=4.0.1
+TARBALL=https://files.pythonhosted.org/packages/35/a0/be6debe162562af0b4cfbe5eaf75b153bd506d10bb7027ee5f559718b5aa/sse_starlette-4.0.1-py3-none-any.whl
+SHA256=6541e721b83e15231fff916d9880249e60a857076ef4366e0006b379584074c5
 DEPS="python3 python3-anyio python3-starlette"
 # Python modules are imported, not linked: what they need is named here.
 RUNTIME_DEPS="python3 python3-anyio python3-starlette"

@@ -8,6 +8,19 @@ VERSION=15.3; GIT=https://github.com/OpenTTD/OpenTTD.git; COMMIT=14ec60f248547d4
 DEPS="sdl2 zlib xz libpng freetype fontconfig curl lzo"
 BUILDSYS=custom
 do_configure() {
+  # The version string: OpenTTD takes it from "git name-rev --tags" (or, with
+  # no .git, from .ottdrev, as in upstream's release tarballs). qnxbuild
+  # fetches COMMIT alone (--depth 1, no tags), so -r2/-r3 called themselves
+  # "20260404--m14ec60f248" ("openttd -h", the dedicated server's version and
+  # the network handshake) instead of 15.3; found by test_openttd.
+  # COMMIT is the 15.3 release commit ("bump release version
+  # for 15.3"): tag it locally, or write .ottdrev when the tree has no .git
+  # (the kept original source).
+  if [ -e "$S/.git" ]; then
+    git -C "$S" tag -f "$VERSION" "$COMMIT" >/dev/null || return 1
+  else
+    printf '%s\t20260404\t0\t%s\t1\t1\n' "$VERSION" "$COMMIT" > "$S/.ottdrev" || return 1
+  fi
   local nat="$B/native"; mkdir -p "$nat"
   env -u CC -u CXX -u PKG_CONFIG_LIBDIR -u PKG_CONFIG_SYSROOT_DIR cmake -S "$S" -B "$nat" -G Ninja -DOPTION_TOOLS_ONLY=ON && \
     cmake --build "$nat" --target tools || return 1

@@ -4,13 +4,12 @@
 # pyproject.toml. On QNX it needs cargo, which is not ported for QNX yet:
 # the package is what the cross builds' venv runs on the build machine
 # (python3-tiktoken) and what a native build would use.
-# 1.13.0, not 1.14.0: 1.14.0 requires setuptools >= 83 and
-# ports/python3-setuptools is 80.8.0.
+# 1.14.0 requires setuptools >= 83 (ports/python3-setuptools is 84.2.1).
 # Pure Python: the published wheel is platform independent, so it is
 # installed as released (see scripts/lib/pywheel.sh).
-VERSION=1.13.0
-TARBALL=https://files.pythonhosted.org/packages/0b/80/909e46e684e47b116ed145bf2a1a8f5f7c9d90e8c3f8f7fce6a529c0068d/setuptools_rust-1.13.0-py3-none-any.whl
-SHA256=666439c4d90e968bb625bcf87ec0aa02b4f49e599d2f5dc255c633a04e8eca99
+VERSION=1.14.0
+TARBALL=https://files.pythonhosted.org/packages/46/bc/5f817f9dda733e4d6d99e7890fdb9027779ec04e4f6581e0dc1d3a04b139/setuptools_rust-1.14.0-py3-none-any.whl
+SHA256=b5b593a58a716797b097e4a6097d1d202170327e38697721e2a335c826cbea51
 DEPS="python3 python3-setuptools python3-semantic-version"
 # Python modules are imported, not linked: what they need is named here.
 RUNTIME_DEPS="python3 python3-setuptools python3-semantic-version"

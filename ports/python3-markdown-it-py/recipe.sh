@@ -4,9 +4,9 @@
 # Its console script is written as a launcher in bin/ (qnx_py_scripts).
 # Pure Python: the published wheel is platform independent, so it is
 # installed as released (see scripts/lib/pywheel.sh).
-VERSION=4.3.0
-TARBALL=https://files.pythonhosted.org/packages/c9/31/5f0ac2f1a1c67423c995c731a11cd4ad05d081a2be969d74f868bdb9cc70/markdown_it_py-4.3.0-py3-none-any.whl
-SHA256=7aa1511a46c39138de78d9eba92ce47e63124d8003fc98b3a351909e04239efa
+VERSION=4.4.0
+TARBALL=https://files.pythonhosted.org/packages/18/9e/fe8e0e95757f448e97099819bdfcd0efeea28b85abb4944c13fa9165fe16/markdown_it_py-4.4.0-py3-none-any.whl
+SHA256=54aabf22be5c222fb6267aa11bed4c616658c7cee1ba0dc9bd87a1e3258395ad
 DEPS="python3 python3-mdurl"
 # Python modules are imported, not linked: what they need is named here.
 RUNTIME_DEPS="python3 python3-mdurl"

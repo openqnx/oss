@@ -1,0 +1,27 @@
+sdl3-net.pc: prefix is the install prefix, not CMAKE_PREFIX_PATH
+
+The non-relocatable branch of the pkg-config file sets prefix= from
+CMAKE_PREFIX_PATH -- the list of directories CMake searches for
+dependencies -- instead of CMAKE_INSTALL_PREFIX. In a cross build that
+list holds the staging and SDK directories, so sdl3-net.pc came out as
+"prefix=/usr/local;<staging>/linkroot/<arch>/usr": a build-machine path in
+the installed file, and -I/-L flags that point nowhere on the target. (A
+native build without CMAKE_PREFIX_PATH gets an empty prefix, i.e. -I/include.)
+SDL_image, SDL_mixer and SDL_ttf use CMAKE_INSTALL_PREFIX at the same spot;
+this does the same.
+
+Upstream-Status: Pending (upstream main has the same line, checked 2026-12-20)
+
+--- a/CMakeLists.txt
++++ b/CMakeLists.txt
+@@ -284,7 +284,9 @@
+         string(REGEX REPLACE "[/]+$" "" SDL_PATH_PREFIX_RELATIVE_TO_PKGCONFIG "${SDL_PATH_PREFIX_RELATIVE_TO_PKGCONFIG}")
+         set(SDL_PKGCONFIG_PREFIX "\${pcfiledir}/${SDL_PATH_PREFIX_RELATIVE_TO_PKGCONFIG}")
+     else()
+-        set(SDL_PKGCONFIG_PREFIX "${CMAKE_PREFIX_PATH}")
++        # the install prefix, as SDL_image, SDL_mixer and SDL_ttf use here:
++        # CMAKE_PREFIX_PATH is the search list for dependencies
++        set(SDL_PKGCONFIG_PREFIX "${CMAKE_INSTALL_PREFIX}")
+     endif()
+ 
+     if(IS_ABSOLUTE "${CMAKE_INSTALL_INCLUDEDIR}")

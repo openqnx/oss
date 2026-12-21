@@ -1,4 +1,4 @@
-# python3-opentelemetry-semantic-conventions 0.67b1
+# python3-opentelemetry-semantic-conventions 0.67b2
 
 > OpenTelemetry semantic conventions for Python (attribute and metric names)
 
@@ -6,8 +6,8 @@
 
 | | |
 |---|---|
-| Upstream | https://files.pythonhosted.org/packages/86/79/f9dd026aae9d361774fcf697c8494dd89f9817636bbccb23bc884ef92f02/opentelemetry_semantic_conventions-0.67b1-py3-none-any.whl |
-| SHA-256 | `d791e8a68949c606b1e47c0eaadca2ea7e100923852e7cd0d2957f5c6b46b19c` |
+| Upstream | https://files.pythonhosted.org/packages/2b/49/509e73f2c0836283e7b10257b5d1bc700e932b0ed6cf260db4586509bc1d/opentelemetry_semantic_conventions-0.67b2-py3-none-any.whl |
+| SHA-256 | `aae493a3c8c5947a905bc4ed4983b2a38d149f312e5cf43098bb697abcb3d8c5` |
 | Build system | custom (see recipe) |
 | QNX patches | 0 |
 | Build dependencies | [`python3`](../python3/) [`python3-opentelemetry-api`](../python3-opentelemetry-api/) [`python3-typing-extensions`](../python3-typing-extensions/) |
@@ -79,10 +79,10 @@ source ./env.sh aarch64le              # or x86_64; once per shell
 ### 2. Get the upstream source
 
 ```bash
-URL=https://files.pythonhosted.org/packages/86/79/f9dd026aae9d361774fcf697c8494dd89f9817636bbccb23bc884ef92f02/opentelemetry_semantic_conventions-0.67b1-py3-none-any.whl
+URL=https://files.pythonhosted.org/packages/2b/49/509e73f2c0836283e7b10257b5d1bc700e932b0ed6cf260db4586509bc1d/opentelemetry_semantic_conventions-0.67b2-py3-none-any.whl
 mkdir -p dist src/python3-opentelemetry-semantic-conventions
 curl -fL -o dist/$(basename $URL) $URL
-echo "d791e8a68949c606b1e47c0eaadca2ea7e100923852e7cd0d2957f5c6b46b19c  dist/$(basename $URL)" | sha256sum -c -
+echo "aae493a3c8c5947a905bc4ed4983b2a38d149f312e5cf43098bb697abcb3d8c5  dist/$(basename $URL)" | sha256sum -c -
 tar xf dist/$(basename $URL) -C src/python3-opentelemetry-semantic-conventions --strip-components=1
 ```
 
@@ -108,7 +108,7 @@ do_install() { qnx_py_install_pure; }
 
 Why the configuration looks like this (from [`recipe.sh`](recipe.sh)):
 
-- opentelemetry-semantic-conventions: the generated constants of the OpenTelemetry semantic conventions (attribute, metric and resource names such as "service.name" and "http.request.method"). Released together with opentelemetry-sdk, which requires exactly this version (0.67b1). Pure Python: the published wheel is platform independent, so it is installed as released (see scripts/lib/pywheel.sh).
+- opentelemetry-semantic-conventions: the generated constants of the OpenTelemetry semantic conventions (attribute, metric and resource names such as "service.name" and "http.request.method"). Released together with opentelemetry-sdk, which requires exactly this version (0.67b2). Pure Python: the published wheel is platform independent, so it is installed as released (see scripts/lib/pywheel.sh).
 - Python modules are imported, not linked: what they need is named here.
 
 Or all of steps 2–4 at once: `./scripts/qnxbuild -a $QNX_ARCH python3-opentelemetry-semantic-conventions`.
@@ -191,13 +191,15 @@ Results recorded in [`tests/results/`](../../tests/results/) (`scripts/record-re
 | Arch | Target | Installed from | Version | Result | Date | Log |
 |---|---|---|---|---|---|---|
 | aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | python3-opentelemetry-semantic-conventions 0.67_git-r0 | ✅ PASS | 2026-12-12 | [log](../../tests/logs/8.0.6/aarch64le/python3-opentelemetry-semantic-conventions-0.67_git-r0.log) |
+| aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | python3-opentelemetry-semantic-conventions 0.67_git-r1 | ✅ PASS | 2026-12-21 | [log](../../tests/logs/8.0.6/aarch64le/python3-opentelemetry-semantic-conventions-0.67_git-r1.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | python3-opentelemetry-semantic-conventions 0.67_git-r0 | ✅ PASS | 2026-12-12 | [log](../../tests/logs/8.0.6/x86_64/python3-opentelemetry-semantic-conventions-0.67_git-r0.log) |
+| x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | python3-opentelemetry-semantic-conventions 0.67_git-r1 | ✅ PASS | 2026-12-21 | [log](../../tests/logs/8.0.6/x86_64/python3-opentelemetry-semantic-conventions-0.67_git-r1.log) |
 
 The targets are stock QNX SDP 8.0 QEMU images; [docs/qemu-test-vms.md](../../docs/qemu-test-vms.md) shows how to build the same ones and run the same commands yourself.
 
 ## Versions
 
-This recipe builds **0.67b1**. Every version stays available: packages in `dists/8.0/<arch>/` (`apk add python3-opentelemetry-semantic-conventions=<version>`), sources in `ported/python3-opentelemetry-semantic-conventions/<version>/`, results per version in `tests/results/`. Newer upstream releases: `scripts/check-updates python3-opentelemetry-semantic-conventions`; port one with `scripts/port-update python3-opentelemetry-semantic-conventions`.
+This recipe builds **0.67b2**. Kept from earlier: `0.67b1` ([recipe and patches](versions/0.67b1/)). Every version stays available: packages in `dists/8.0/<arch>/` (`apk add python3-opentelemetry-semantic-conventions=<version>`), sources in `ported/python3-opentelemetry-semantic-conventions/<version>/`, results per version in `tests/results/`. Newer upstream releases: `scripts/check-updates python3-opentelemetry-semantic-conventions`; port one with `scripts/port-update python3-opentelemetry-semantic-conventions`.
 
 <details><summary>recipe.sh</summary>
 
@@ -205,12 +207,12 @@ This recipe builds **0.67b1**. Every version stays available: packages in `dists
 # opentelemetry-semantic-conventions: the generated constants of the
 # OpenTelemetry semantic conventions (attribute, metric and resource names
 # such as "service.name" and "http.request.method"). Released together with
-# opentelemetry-sdk, which requires exactly this version (0.67b1).
+# opentelemetry-sdk, which requires exactly this version (0.67b2).
 # Pure Python: the published wheel is platform independent, so it is
 # installed as released (see scripts/lib/pywheel.sh).
-VERSION=0.67b1
-TARBALL=https://files.pythonhosted.org/packages/86/79/f9dd026aae9d361774fcf697c8494dd89f9817636bbccb23bc884ef92f02/opentelemetry_semantic_conventions-0.67b1-py3-none-any.whl
-SHA256=d791e8a68949c606b1e47c0eaadca2ea7e100923852e7cd0d2957f5c6b46b19c
+VERSION=0.67b2
+TARBALL=https://files.pythonhosted.org/packages/2b/49/509e73f2c0836283e7b10257b5d1bc700e932b0ed6cf260db4586509bc1d/opentelemetry_semantic_conventions-0.67b2-py3-none-any.whl
+SHA256=aae493a3c8c5947a905bc4ed4983b2a38d149f312e5cf43098bb697abcb3d8c5
 DEPS="python3 python3-opentelemetry-api python3-typing-extensions"
 # Python modules are imported, not linked: what they need is named here.
 RUNTIME_DEPS="python3 python3-opentelemetry-api python3-typing-extensions"

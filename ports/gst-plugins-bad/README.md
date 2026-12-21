@@ -9,8 +9,8 @@
 | Upstream | see recipe.sh |
 | Build system | Meson |
 | QNX patches | 0 |
-| Build dependencies | [`gst-plugins-base`](../gst-plugins-base/) [`x265`](../x265/) [`openh264`](../openh264/) [`aom`](../aom/) [`svt-av1`](../svt-av1/) [`fdk-aac`](../fdk-aac/) [`libwebp`](../libwebp/) [`openssl`](../openssl/) [`pango`](../pango/) [`cairo`](../cairo/) [`wayland`](../wayland/) [`wayland-protocols`](../wayland-protocols/) [`libdrm-headers`](../libdrm-headers/) |
-| Run-time dependencies | [`aom`](../aom/) [`fdk-aac`](../fdk-aac/) [`glib`](../glib/) [`gst-plugins-base`](../gst-plugins-base/) [`gstreamer`](../gstreamer/) [`libwebp`](../libwebp/) [`openh264`](../openh264/) [`svt-av1`](../svt-av1/) [`wayland`](../wayland/) [`x265`](../x265/) |
+| Build dependencies | [`gst-plugins-base`](../gst-plugins-base/) [`x265`](../x265/) [`openh264`](../openh264/) [`aom`](../aom/) [`svt-av1`](../svt-av1/) [`fdk-aac`](../fdk-aac/) [`libwebp`](../libwebp/) [`openssl`](../openssl/) [`pango`](../pango/) [`cairo`](../cairo/) [`wayland`](../wayland/) [`wayland-protocols`](../wayland-protocols/) [`libdrm-headers`](../libdrm-headers/) [`libsrtp`](../libsrtp/) |
+| Run-time dependencies | [`aom`](../aom/) [`fdk-aac`](../fdk-aac/) [`glib`](../glib/) [`gst-plugins-base`](../gst-plugins-base/) [`gstreamer`](../gstreamer/) [`libsrtp`](../libsrtp/) [`libwebp`](../libwebp/) [`openh264`](../openh264/) [`svt-av1`](../svt-av1/) [`wayland`](../wayland/) [`x265`](../x265/) |
 | Targets | QNX SDP 8.0 — `aarch64le`, `x86_64` |
 | On-target test | [`test_gst_plugins_bad`](../../tests/src/) |
 
@@ -67,15 +67,15 @@ source ./env.sh aarch64le              # or x86_64; once per shell
 
 `env.sh` sets up the cross compiler (`qcc`/`q++`), the staging tree `stage/<arch>/usr/local` (= `/usr/local` on the target), pkg-config, and the CMake/Meson toolchain files.
 
-**Build the dependencies first** (59 component(s)), or let `qnxbuild` do it:
+**Build the dependencies first** (60 component(s)), or let `qnxbuild` do it:
 
 ```bash
-./scripts/qnxbuild gst-plugins-base x265 openh264 aom svt-av1 fdk-aac libwebp openssl pango cairo wayland wayland-protocols libdrm-headers
+./scripts/qnxbuild gst-plugins-base x265 openh264 aom svt-av1 fdk-aac libwebp openssl pango cairo wayland wayland-protocols libdrm-headers libsrtp
 ```
 
-<details><summary>Full build chain (59)</summary>
+<details><summary>Full build chain (60)</summary>
 
-[`aom`](../aom/) [`brotli`](../brotli/) [`bzip2`](../bzip2/) [`cairo`](../cairo/) [`expat`](../expat/) [`fdk-aac`](../fdk-aac/) [`fontconfig`](../fontconfig/) [`freetype`](../freetype/) [`fribidi`](../fribidi/) [`gdbm`](../gdbm/) [`gettext`](../gettext/) [`giflib`](../giflib/) [`glib`](../glib/) [`graphite2`](../graphite2/) [`gst-plugins-base`](../gst-plugins-base/) [`gstreamer`](../gstreamer/) [`harfbuzz`](../harfbuzz/) [`icu`](../icu/) [`libdrm-headers`](../libdrm-headers/) [`libffi`](../libffi/) [`libiconv`](../libiconv/) [`libjpeg-turbo`](../libjpeg-turbo/) [`libogg`](../libogg/) [`libpng`](../libpng/) [`libtheora`](../libtheora/) [`libunistring`](../libunistring/) [`libvorbis`](../libvorbis/) [`libwebp`](../libwebp/) [`libx11`](../libx11/) [`libxau`](../libxau/) [`libxcb`](../libxcb/) [`libxdmcp`](../libxdmcp/) [`libxext`](../libxext/) [`libxft`](../libxft/) [`libxml2`](../libxml2/) [`libxrender`](../libxrender/) [`lzo`](../lzo/) [`ncurses`](../ncurses/) [`openh264`](../openh264/) [`openssl`](../openssl/) [`opus`](../opus/) [`orc`](../orc/) [`pango`](../pango/) [`pcre2`](../pcre2/) [`pixman`](../pixman/) [`pthread-stubs`](../pthread-stubs/) [`python3`](../python3/) [`readline`](../readline/) [`sqlite`](../sqlite/) [`svt-av1`](../svt-av1/) [`wayland`](../wayland/) [`wayland-protocols`](../wayland-protocols/) [`x265`](../x265/) [`xcb-proto`](../xcb-proto/) [`xorgproto`](../xorgproto/) [`xtrans`](../xtrans/) [`xz`](../xz/) [`zlib`](../zlib/) [`zstd`](../zstd/)
+[`aom`](../aom/) [`brotli`](../brotli/) [`bzip2`](../bzip2/) [`cairo`](../cairo/) [`expat`](../expat/) [`fdk-aac`](../fdk-aac/) [`fontconfig`](../fontconfig/) [`freetype`](../freetype/) [`fribidi`](../fribidi/) [`gdbm`](../gdbm/) [`gettext`](../gettext/) [`giflib`](../giflib/) [`glib`](../glib/) [`graphite2`](../graphite2/) [`gst-plugins-base`](../gst-plugins-base/) [`gstreamer`](../gstreamer/) [`harfbuzz`](../harfbuzz/) [`icu`](../icu/) [`libdrm-headers`](../libdrm-headers/) [`libffi`](../libffi/) [`libiconv`](../libiconv/) [`libjpeg-turbo`](../libjpeg-turbo/) [`libogg`](../libogg/) [`libpng`](../libpng/) [`libsrtp`](../libsrtp/) [`libtheora`](../libtheora/) [`libunistring`](../libunistring/) [`libvorbis`](../libvorbis/) [`libwebp`](../libwebp/) [`libx11`](../libx11/) [`libxau`](../libxau/) [`libxcb`](../libxcb/) [`libxdmcp`](../libxdmcp/) [`libxext`](../libxext/) [`libxft`](../libxft/) [`libxml2`](../libxml2/) [`libxrender`](../libxrender/) [`lzo`](../lzo/) [`ncurses`](../ncurses/) [`openh264`](../openh264/) [`openssl`](../openssl/) [`opus`](../opus/) [`orc`](../orc/) [`pango`](../pango/) [`pcre2`](../pcre2/) [`pixman`](../pixman/) [`pthread-stubs`](../pthread-stubs/) [`python3`](../python3/) [`readline`](../readline/) [`sqlite`](../sqlite/) [`svt-av1`](../svt-av1/) [`wayland`](../wayland/) [`wayland-protocols`](../wayland-protocols/) [`x265`](../x265/) [`xcb-proto`](../xcb-proto/) [`xorgproto`](../xorgproto/) [`xtrans`](../xtrans/) [`xz`](../xz/) [`zlib`](../zlib/) [`zstd`](../zstd/)
 </details>
 
 ### 2. Get the upstream source
@@ -102,6 +102,7 @@ do_configure() { qnx_sdp_pc && qnx_meson_setup; }
 
 Why the configuration looks like this (from [`recipe.sh`](recipe.sh)):
 
+- libsrtp: the srtpenc/srtpdec elements (SRTP/SRTCP, RFC 3711) for RTSP and RTP streaming and webrtcbin.
 - This plugin set probes for well over a hundred optional dependencies, most of them desktop-Linux only. Turn the auto-detection off and name what we ported.
 - waylandsink (video in a window on the desktop: labwc / any Wayland compositor) needs only drm_fourcc.h from libdrm; the SDP's libdrm.so is found through scripts/lib/sdp-pc.sh, as for wlroots.
 - y4m (y4mdec) moved to gst-plugins-good in 1.28: enabled there. GStreamer 1.26 requires meson >= 1.4, newer than the build image's default
@@ -110,7 +111,7 @@ Or all of steps 2–4 at once: `./scripts/qnxbuild -a $QNX_ARCH gst-plugins-bad`
 
 ### 5. What it installs
 
-398 files under `/usr/local`: 53 shared-library entries, 117 headers.
+401 files under `/usr/local`: 53 shared-library entries, 117 headers.
 
 ```
 /usr/local/lib/libgstadaptivedemux-1.0.so
@@ -201,6 +202,7 @@ PASS gst-plugins-bad
    - 10 frames through mpegtsmux/tsdemux/openh264dec
    - decoded 160x120
    - freeverb: mono in, stereo out
+   - srtpenc, srtpdec (bad: srtp, libsrtp)
 
 Results recorded in [`tests/results/`](../../tests/results/) (`scripts/record-results`, `scripts/verify-on-target`):
 
@@ -214,6 +216,7 @@ Results recorded in [`tests/results/`](../../tests/results/) (`scripts/record-re
 | aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | gst-plugins-bad 1.24.10-r3 | ✅ PASS | 2026-11-27 | [log](../../tests/logs/8.0.6/aarch64le/gst-plugins-bad-1.24.10-r3.log) |
 | aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | gst-plugins-bad 1.26.11-r0 | ✅ PASS | 2026-12-08 | [log](../../tests/logs/8.0.6/aarch64le/gst-plugins-bad-1.26.11-r0.log) |
 | aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | gst-plugins-bad 1.28.10-r0 | ✅ PASS | 2026-12-18 | [log](../../tests/logs/8.0.6/aarch64le/gst-plugins-bad-1.28.10-r0.log) |
+| aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | gst-plugins-bad 1.28.10-r1 | ✅ PASS | 2026-12-22 | [log](../../tests/logs/8.0.6/aarch64le/gst-plugins-bad-1.28.10-r1.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image | apk:local-dists | gst-plugins-bad 1.24.10-r0 | ✅ PASS | 2026-10-31 | [log](../../tests/logs/x86_64/gst-plugins-bad-1.24.10-r0.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image | apk:local-dists | gst-plugins-bad 1.24.10-r0 | ✅ PASS | 2026-11-01 | [log](../../tests/logs/x86_64/gst-plugins-bad-1.24.10-r0.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | gst-plugins-bad 1.24.10-r0 | ✅ PASS | 2026-11-21 | [log](../../tests/logs/8.0.6/x86_64/gst-plugins-bad-1.24.10-r0.log) |
@@ -222,6 +225,7 @@ Results recorded in [`tests/results/`](../../tests/results/) (`scripts/record-re
 | x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | gst-plugins-bad 1.24.10-r3 | ✅ PASS | 2026-11-27 | [log](../../tests/logs/8.0.6/x86_64/gst-plugins-bad-1.24.10-r3.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | gst-plugins-bad 1.26.11-r0 | ✅ PASS | 2026-12-08 | [log](../../tests/logs/8.0.6/x86_64/gst-plugins-bad-1.26.11-r0.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | gst-plugins-bad 1.28.10-r0 | ✅ PASS | 2026-12-18 | [log](../../tests/logs/8.0.6/x86_64/gst-plugins-bad-1.28.10-r0.log) |
+| x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | gst-plugins-bad 1.28.10-r1 | ✅ PASS | 2026-12-21 | [log](../../tests/logs/8.0.6/x86_64/gst-plugins-bad-1.28.10-r1.log) |
 
 The targets are stock QNX SDP 8.0 QEMU images; [docs/qemu-test-vms.md](../../docs/qemu-test-vms.md) shows how to build the same ones and run the same commands yourself.
 
@@ -235,7 +239,9 @@ This recipe builds **1.28.10**. Kept from earlier: `1.24.10` ([recipe and patche
 VERSION=1.28.10
 SRCROOT="$SRC_DIR/gstreamer"
 SUBDIR=subprojects/gst-plugins-bad
-DEPS="gst-plugins-base x265 openh264 aom svt-av1 fdk-aac libwebp openssl pango cairo wayland wayland-protocols libdrm-headers"
+# libsrtp: the srtpenc/srtpdec elements (SRTP/SRTCP, RFC 3711) for RTSP and
+# RTP streaming and webrtcbin.
+DEPS="gst-plugins-base x265 openh264 aom svt-av1 fdk-aac libwebp openssl pango cairo wayland wayland-protocols libdrm-headers libsrtp"
 BUILDSYS=meson
 # This plugin set probes for well over a hundred optional dependencies, most of
 # them desktop-Linux only. Turn the auto-detection off and name what we ported.
@@ -246,6 +252,7 @@ MESON_ARGS_EXTRA=(
   # codecs we built from source in this workspace
   -Dx265=enabled -Dopenh264=enabled -Daom=enabled
   -Dsvtav1=enabled -Dfdkaac=enabled -Dwebp=enabled
+  -Dsrtp=enabled
   # pure-C element sets with no external dependency
   -Dvideoparsers=enabled -Dmpegtsdemux=enabled -Dmpegtsmux=enabled
   -Dmpegpsmux=enabled -Dclosedcaption=enabled -Dcodecalpha=enabled

@@ -1,0 +1,101 @@
+Use ncurses' own Unicode width table on QNX, whose libc has none.
+
+Why: on QNX 8 (SDP 8.0.6) ncursesw showed no non-ASCII text. A Korean
+label came out as "M-m~U~\..." and a menu with Korean items stayed empty,
+while ASCII was fine. Two QNX libc properties cause it:
+
+1. wcwidth() returns -1 and iswprint() 0 for every code point above
+   U+007F, in every locale (mbrtowc itself decodes UTF-8 correctly). So
+   new_item() rejects the label, and the width code treats Hangul, CJK and
+   emoji as unprintable instead of two columns wide. iswprint is a macro
+   in QNX's <xwcc.h> (_Iswctype(wc, 7)), so overriding the function in an
+   application does not reach ncurses.
+2. setlocale(LC_ALL, "") does not accept C.UTF-8 or en_US.UTF-8; the
+   locale stays "C" (or "POSIX" with LANG unset) while
+   nl_langinfo(CODESET) is "UTF-8" and mbrtowc decodes UTF-8. ncurses
+   takes a locale named C/POSIX for legacy 8-bit coding and prints each
+   byte of a UTF-8 sequence through unctrl().
+
+The fix, for __QNX__ only: wcwidth/iswprint inside ncurses (and form,
+menu, panel, which include curses.priv.h) resolve to _nc_wcwidth and
+_nc_iswprint, built from the Unicode table ncurses already carries for
+MinGW (ncurses/wcwidth.h); and legacy coding is off when the codeset is
+UTF-8. Public headers and existing symbols are unchanged; libncursesw
+gains the exported _nc_wcwidth, _nc_wcwidth_cjk, _nc_wcwidth_init and
+_nc_iswprint.
+Still from libc: iswalpha/iswalnum/iswdigit used by form field
+validation (TYPE_ALPHA, TYPE_ALNUM) of non-ASCII input.
+
+Upstream-Status: QNX-specific
+
+--- a/ncurses/base/lib_set_term.c
++++ b/ncurses/base/lib_set_term.c
+@@ -654,6 +654,15 @@
+     sp->_legacy_coding = ((env == NULL)
+ 			  || !strcmp(env, "C")
+ 			  || !strcmp(env, "POSIX"));
++#if defined(__QNX__) && USE_WIDEC_SUPPORT
++    /*
++     * QNX names its locale "C" or "POSIX" (setlocale(LC_ALL, "") fails for
++     * C.UTF-8 and en_US.UTF-8) while its codeset is UTF-8: no legacy 8-bit
++     * coding then, or each byte of a UTF-8 character is shown as "M-x".
++     */
++    if (_nc_unicode_locale())
++	sp->_legacy_coding = 0;
++#endif
+     T(("legacy-coding %d", sp->_legacy_coding));
+ 
+     sp->_nc_sp_idcok = TRUE;
+--- a/ncurses/curses.priv.h
++++ b/ncurses/curses.priv.h
+@@ -2008,6 +2008,21 @@
+ extern NCURSES_EXPORT(bool) _nc_is_charable(wchar_t);
+ extern NCURSES_EXPORT(int) _nc_to_char(wint_t);
+ extern NCURSES_EXPORT(wint_t) _nc_to_widechar(int);
++#if defined(__QNX__)
++/*
++ * QNX 8 libc: wcwidth() is -1 and iswprint() 0 for every non-ASCII code
++ * point, in every locale.  Use the Unicode table of wcwidth.h instead
++ * (compiled into charable.c), for ncurses and for form/menu/panel.
++ * <wctype.h> first: its iswprint is a macro that must not come back.
++ */
++#include <wctype.h>
++extern NCURSES_EXPORT(int) _nc_wcwidth(uint32_t);
++extern NCURSES_EXPORT(int) _nc_iswprint(wint_t);
++#undef  wcwidth
++#define wcwidth(ucs)	_nc_wcwidth((uint32_t)(ucs))
++#undef  iswprint
++#define iswprint(wc)	_nc_iswprint((wint_t)(wc))
++#endif
+ #endif
+ 
+ /* comp_captab.c */
+--- a/ncurses/widechar/charable.c
++++ b/ncurses/widechar/charable.c
+@@ -35,6 +35,26 @@
+ 
+ MODULE_ID("$Id: charable.c,v 1.9 2025/09/13 10:55:44 tom Exp $")
+ 
++#if defined(__QNX__)
++/*
++ * QNX 8 libc classifies no non-ASCII character (wcwidth -1, iswprint 0), so
++ * ncurses carries its own table: the one MinGW builds use (win32con/wcwidth.c).
++ */
++#define mk_wcwidth(ucs)          _nc_wcwidth(ucs)
++#define mk_wcwidth_cjk(ucs)      _nc_wcwidth_cjk(ucs)
++#define mk_wcwidth_init(mode)    _nc_wcwidth_init(mode)
++NCURSES_EXPORT(void) mk_wcwidth_init(int);
++NCURSES_EXPORT(int) mk_wcwidth_cjk(uint32_t);
++#include <wcwidth.h>
++
++NCURSES_EXPORT(int)
++_nc_iswprint(wint_t wc)
++{
++    /* printable: not WEOF, NUL, C0/C1 control or a non-character */
++    return (wc != WEOF && wc != 0 && _nc_wcwidth((uint32_t) wc) >= 0);
++}
++#endif
++
+ NCURSES_EXPORT(bool) _nc_is_charable(wchar_t ch)
+ {
+     bool result;

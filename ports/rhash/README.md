@@ -1,4 +1,4 @@
-# rhash 1.4.6
+# rhash 1.4.7
 
 > Hash sum and magnet link tool (rhash) and the LibRHash library: CRC32, MD5, SHA-1/2/3, BLAKE2/3, TTH, BTIH and more
 
@@ -6,8 +6,8 @@
 
 | | |
 |---|---|
-| Upstream | https://github.com/rhash/RHash/archive/refs/tags/v1.4.6.tar.gz |
-| SHA-256 | `9f6019cfeeae8ace7067ad22da4e4f857bb2cfa6c2deaa2258f55b2227ec937a` |
+| Upstream | https://github.com/rhash/RHash/archive/refs/tags/v1.4.7.tar.gz |
+| SHA-256 | `fd0c9a540a542dfbdd3474edc2e15f4f77bc91db778e2581f6a2a80f1f5c82c6` |
 | Build system | custom (see recipe) |
 | QNX patches | 0 |
 | Build dependencies | none |
@@ -73,10 +73,10 @@ No other component has to be built first.
 ### 2. Get the upstream source
 
 ```bash
-URL=https://github.com/rhash/RHash/archive/refs/tags/v1.4.6.tar.gz
+URL=https://github.com/rhash/RHash/archive/refs/tags/v1.4.7.tar.gz
 mkdir -p dist src/rhash
 curl -fL -o dist/$(basename $URL) $URL
-echo "9f6019cfeeae8ace7067ad22da4e4f857bb2cfa6c2deaa2258f55b2227ec937a  dist/$(basename $URL)" | sha256sum -c -
+echo "fd0c9a540a542dfbdd3474edc2e15f4f77bc91db778e2581f6a2a80f1f5c82c6  dist/$(basename $URL)" | sha256sum -c -
 tar xf dist/$(basename $URL) -C src/rhash --strip-components=1
 ```
 
@@ -198,7 +198,7 @@ PASS rhash
 2. **Staging audits** (`scripts/check-all`) over what it installs: every undefined symbol resolvable, no library taken from the SDP where this tree builds one, development links present, no duplicate files, no host binaries or build paths, no private copies of libc, every DT_NEEDED a plain soname.
 3. **On the target**: [`test_rhash`](../../tests/src/) -- a program linked against rhash the way an application would be -- run on QNX 8.0, each check printing `ok`/`FAIL`:
 
-   - rhash --version: v1.4.6
+   - rhash --version: v1.4.7
    - abc: CRC32, MD5, SHA-1
    - abc: SHA-256, SHA3-256
    - quick brown fox: CRC32, MD5, SHA-256
@@ -215,16 +215,18 @@ Results recorded in [`tests/results/`](../../tests/results/) (`scripts/record-re
 | aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | rhash 1.4.5-r0 | ✅ PASS | 2026-11-21 | [log](../../tests/logs/8.0.6/aarch64le/rhash-1.4.5-r0.log) |
 | aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | rhash 1.4.6-r0 | ✅ PASS | 2026-11-25 | [log](../../tests/logs/8.0.6/aarch64le/rhash-1.4.6-r0.log) |
 | aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | rhash 1.4.6-r1 | ✅ PASS | 2026-11-28 | [log](../../tests/logs/8.0.6/aarch64le/rhash-1.4.6-r1.log) |
+| aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | rhash 1.4.7-r0 | ✅ PASS | 2026-12-22 | [log](../../tests/logs/8.0.6/aarch64le/rhash-1.4.7-r0.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image | apk:local-dists | rhash 1.4.5-r0 | ✅ PASS | 2026-11-04 | [log](../../tests/logs/x86_64/rhash-1.4.5-r0.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | rhash 1.4.5-r0 | ✅ PASS | 2026-11-21 | [log](../../tests/logs/8.0.6/x86_64/rhash-1.4.5-r0.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | rhash 1.4.6-r0 | ✅ PASS | 2026-11-24 | [log](../../tests/logs/8.0.6/x86_64/rhash-1.4.6-r0.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | rhash 1.4.6-r1 | ✅ PASS | 2026-11-27 | [log](../../tests/logs/8.0.6/x86_64/rhash-1.4.6-r1.log) |
+| x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | rhash 1.4.7-r0 | ✅ PASS | 2026-12-21 | [log](../../tests/logs/8.0.6/x86_64/rhash-1.4.7-r0.log) |
 
 The targets are stock QNX SDP 8.0 QEMU images; [docs/qemu-test-vms.md](../../docs/qemu-test-vms.md) shows how to build the same ones and run the same commands yourself.
 
 ## Versions
 
-This recipe builds **1.4.6**. Kept from earlier: `1.4.5` ([recipe and patches](versions/1.4.5/)). Every version stays available: packages in `dists/8.0/<arch>/` (`apk add rhash=<version>`), sources in `ported/rhash/<version>/`, results per version in `tests/results/`. Newer upstream releases: `scripts/check-updates rhash`; port one with `scripts/port-update rhash`.
+This recipe builds **1.4.7**. Kept from earlier: `1.4.5` ([recipe and patches](versions/1.4.5/)), `1.4.6` ([recipe and patches](versions/1.4.6/)). Every version stays available: packages in `dists/8.0/<arch>/` (`apk add rhash=<version>`), sources in `ported/rhash/<version>/`, results per version in `tests/results/`. Newer upstream releases: `scripts/check-updates rhash`; port one with `scripts/port-update rhash`.
 
 <details><summary>recipe.sh</summary>
 
@@ -232,9 +234,9 @@ This recipe builds **1.4.6**. Kept from earlier: `1.4.5` ([recipe and patches](v
 # RHash: computes and verifies hash sums and magnet links (CRC32, MD5,
 # SHA-1/2/3, BLAKE2/3, Tiger, TTH, BTIH, ED2K, GOST, ...) -- the rhash
 # program and the LibRHash library. Version as in qnx-ports' aports.
-VERSION=1.4.6
-TARBALL=https://github.com/rhash/RHash/archive/refs/tags/v1.4.6.tar.gz
-SHA256=9f6019cfeeae8ace7067ad22da4e4f857bb2cfa6c2deaa2258f55b2227ec937a
+VERSION=1.4.7
+TARBALL=https://github.com/rhash/RHash/archive/refs/tags/v1.4.7.tar.gz
+SHA256=fd0c9a540a542dfbdd3474edc2e15f4f77bc91db778e2581f6a2a80f1f5c82c6
 DEPS=""
 # Its own configure (not Autoconf), building in the source tree: configured
 # and built in a copy (src/ stays clean for scripts/mkpatch).

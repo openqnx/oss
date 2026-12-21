@@ -1,0 +1,31 @@
+Why: libgcc needs a config.host entry for x86_64-*-nto-qnx*: crtbegin/crtend
+only (crti.o/crtn.o come from the QNX C library), unwind tables found through
+dl_iterate_phdr (the QNX part of unwind-dw2-fde-dip.c from patch 0002), and a
+shared libgcc for building the shared Ada run-time (the libgcc_s.so.1 that
+QNX itself ships is used at run time).
+The one crtbegin.o/crtend.o (no crtbeginS.o, as in the SDP) is linked into
+shared objects too, so on x86-64 it is compiled as PIC (i386/t-nto64);
+R_X86_64_32 relocations in it otherwise stop the libgcc_s link.
+
+--- a/libgcc/config.host
++++ b/libgcc/config.host
+@@ -783,6 +783,13 @@
+ 	tmake_file="${tmake_file} i386/t-freebsd i386/t-crtstuff"
+ 	md_unwind_header=i386/freebsd-unwind.h
+ 	;;
++x86_64-*-nto-qnx*)
++	# As aarch64*-*-nto-qnx*: crti.o/crtn.o from the QNX C library,
++	# unwind tables found through dl_iterate_phdr.
++	extra_parts="crtbegin.o crtend.o"
++	tmake_file="${tmake_file} t-crtstuff-pic i386/t-crtstuff i386/t-nto64 t-libgcc-pic t-eh-dw2-dip"
++	tmake_file="${tmake_file} t-slibgcc t-slibgcc-nto t-slibgcc-libgcc"
++	;;
+ x86_64-*-freebsd*)
+ 	tmake_file="${tmake_file} i386/t-freebsd i386/t-crtstuff"
+ 	md_unwind_header=i386/freebsd-unwind.h
+--- /dev/null
++++ b/libgcc/config/i386/t-nto64
+@@ -0,0 +1,3 @@
++# QNX Neutrino x86-64: one crtbegin.o/crtend.o for programs, PIE and shared
++# objects (as the QNX SDP compiler's), so they are compiled as PIC.
++CRTSTUFF_T_CFLAGS += $(PICFLAG)

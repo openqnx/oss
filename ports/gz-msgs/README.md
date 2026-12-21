@@ -148,7 +148,7 @@ do_install() { DESTDIR="$STAGE" cmake --install "$B"; }
 Why the configuration looks like this (from [`recipe.sh`](recipe.sh)):
 
 - gz-msgs: Gazebo's message definitions (about 190 protobuf messages: geometry, sensors, world state, GUI requests, ...), the generated C++ library with its message factory, the descriptor set, the Python modules and the gz-msgs command-line tool.
-- The messages are generated at build time by protoc with gz-msgs' own protoc plugin (gz-msgs_protoc_plugin) and two Python scripts, so all three must run on the build machine: protoc   the protobuf recipe's host build (29.3, the version of the staged runtime: protobuf 29 gencode compiles only against the exact runtime version), wrapped to also search the staged include directory for google/protobuf/any.proto -- a protoc built from source has no include directory of its own; plugin   built here for the build machine from core/generator against that same host protobuf (its static libprotoc/libprotobuf and the abseil it was built with); python   the build machine's python3 (the scripts use the standard library only), named explicitly: FindPython3 otherwise takes the SDP's QNX python3 (the toolchain's prefix path holds the SDP's target usr/), which cannot run here. Both tools stay in $BUILD_DIR/host/gz-msgs for the downstream builds that generate messages of their own (gz-sim: -Dgz-msgs_PROTO_GENERATOR_PLUGIN, -Dgz-msgs_PROTOC_EXECUTABLE). The QNX build of the plugin is installed too (bin/gz-msgs_protoc_plugin), for builds on the target.
+- The messages are generated at build time by protoc with gz-msgs' own protoc plugin (gz-msgs_protoc_plugin) and two Python scripts, so all three must run on the build machine: protoc   the protobuf recipe's host build (its VERSION, the version of the staged runtime: protobuf 29 gencode compiles only against the exact runtime version), wrapped to also search the staged include directory for google/protobuf/any.proto -- a protoc built from source has no include directory of its own; plugin   built here for the build machine from core/generator against that same host protobuf (its static libprotoc/libprotobuf and the abseil it was built with); python   the build machine's python3 (the scripts use the standard library only), named explicitly: FindPython3 otherwise takes the SDP's QNX python3 (the toolchain's prefix path holds the SDP's target usr/), which cannot run here. Both tools stay in $BUILD_DIR/host/gz-msgs for the downstream builds that generate messages of their own (gz-sim: -Dgz-msgs_PROTO_GENERATOR_PLUGIN, -Dgz-msgs_PROTOC_EXECUTABLE). The QNX build of the plugin is installed too (bin/gz-msgs_protoc_plugin), for builds on the target.
 
 Or all of steps 2–4 at once: `./scripts/qnxbuild -a $QNX_ARCH gz-msgs`.
 
@@ -255,7 +255,9 @@ Results recorded in [`tests/results/`](../../tests/results/) (`scripts/record-re
 | Arch | Target | Installed from | Version | Result | Date | Log |
 |---|---|---|---|---|---|---|
 | aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | gz-msgs 12.1.0-r0 | ✅ PASS | 2026-12-15 | [log](../../tests/logs/8.0.6/aarch64le/gz-msgs-12.1.0-r0.log) |
+| aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | gz-msgs 12.1.0-r1 | ✅ PASS | 2026-12-21 | [log](../../tests/logs/8.0.6/aarch64le/gz-msgs-12.1.0-r1.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | gz-msgs 12.1.0-r0 | ✅ PASS | 2026-12-15 | [log](../../tests/logs/8.0.6/x86_64/gz-msgs-12.1.0-r0.log) |
+| x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | gz-msgs 12.1.0-r1 | ✅ PASS | 2026-12-21 | [log](../../tests/logs/8.0.6/x86_64/gz-msgs-12.1.0-r1.log) |
 
 The targets are stock QNX SDP 8.0 QEMU images; [docs/qemu-test-vms.md](../../docs/qemu-test-vms.md) shows how to build the same ones and run the same commands yourself.
 
@@ -276,7 +278,7 @@ BUILDSYS=custom
 # The messages are generated at build time by protoc with gz-msgs' own protoc
 # plugin (gz-msgs_protoc_plugin) and two Python scripts, so all three must run
 # on the build machine:
-#   protoc   the protobuf recipe's host build (29.3, the version of the
+#   protoc   the protobuf recipe's host build (its VERSION, the version of the
 #            staged runtime: protobuf 29 gencode compiles only against the
 #            exact runtime version), wrapped to also search the staged
 #            include directory for google/protobuf/any.proto -- a protoc

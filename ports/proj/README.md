@@ -1,10 +1,10 @@
-# proj 9.9.0
+# proj 9.9.1
 
 **🔴 Dependent** — Needs other components **to build and at run time**. `oss-get` installs the run-time ones with it.
 
 | | |
 |---|---|
-| Upstream | https://github.com/OSGeo/PROJ.git (tag `9.9.0`) |
+| Upstream | https://github.com/OSGeo/PROJ.git (tag `9.9.1`) |
 | Build system | CMake |
 | QNX patches | 0 |
 | Build dependencies | [`sqlite`](../sqlite/) [`libtiff`](../libtiff/) [`curl`](../curl/) |
@@ -65,21 +65,21 @@ source ./env.sh aarch64le              # or x86_64; once per shell
 
 `env.sh` sets up the cross compiler (`qcc`/`q++`), the staging tree `stage/<arch>/usr/local` (= `/usr/local` on the target), pkg-config, and the CMake/Meson toolchain files.
 
-**Build the dependencies first** (18 component(s)), or let `qnxbuild` do it:
+**Build the dependencies first** (20 component(s)), or let `qnxbuild` do it:
 
 ```bash
 ./scripts/qnxbuild sqlite libtiff curl
 ```
 
-<details><summary>Full build chain (18)</summary>
+<details><summary>Full build chain (20)</summary>
 
-[`brotli`](../brotli/) [`c-ares`](../c-ares/) [`curl`](../curl/) [`gettext`](../gettext/) [`giflib`](../giflib/) [`libiconv`](../libiconv/) [`libjpeg-turbo`](../libjpeg-turbo/) [`libpng`](../libpng/) [`libtiff`](../libtiff/) [`libunistring`](../libunistring/) [`libwebp`](../libwebp/) [`ncurses`](../ncurses/) [`nghttp2`](../nghttp2/) [`openssl`](../openssl/) [`sqlite`](../sqlite/) [`xz`](../xz/) [`zlib`](../zlib/) [`zstd`](../zstd/)
+[`brotli`](../brotli/) [`c-ares`](../c-ares/) [`curl`](../curl/) [`gettext`](../gettext/) [`giflib`](../giflib/) [`libiconv`](../libiconv/) [`libjpeg-turbo`](../libjpeg-turbo/) [`libpng`](../libpng/) [`libtiff`](../libtiff/) [`libunistring`](../libunistring/) [`libwebp`](../libwebp/) [`ncurses`](../ncurses/) [`nghttp2`](../nghttp2/) [`nghttp3`](../nghttp3/) [`ngtcp2`](../ngtcp2/) [`openssl`](../openssl/) [`sqlite`](../sqlite/) [`xz`](../xz/) [`zlib`](../zlib/) [`zstd`](../zstd/)
 </details>
 
 ### 2. Get the upstream source
 
 ```bash
-git clone --depth 1 -b 9.9.0 --recurse-submodules --shallow-submodules \
+git clone --depth 1 -b 9.9.1 --recurse-submodules --shallow-submodules \
     https://github.com/OSGeo/PROJ.git src/proj
 ```
 
@@ -114,7 +114,7 @@ Or all of steps 2–4 at once: `./scripts/qnxbuild -a $QNX_ARCH proj`.
 ```
 /usr/local/lib/libproj.so
 /usr/local/lib/libproj.so.25
-/usr/local/lib/libproj.so.25.9.9.0
+/usr/local/lib/libproj.so.25.9.9.1
 /usr/local/bin/cct
 /usr/local/bin/cs2cs
 /usr/local/bin/geod
@@ -196,20 +196,22 @@ Results recorded in [`tests/results/`](../../tests/results/) (`scripts/record-re
 | Arch | Target | Installed from | Version | Result | Date | Log |
 |---|---|---|---|---|---|---|
 | aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | proj 9.9.0-r0 | ✅ PASS | 2026-12-08 | [log](../../tests/logs/8.0.6/aarch64le/proj-9.9.0-r0.log) |
+| aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | proj 9.9.1-r0 | ✅ PASS | 2026-12-21 | [log](../../tests/logs/8.0.6/aarch64le/proj-9.9.1-r0.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | proj 9.9.0-r0 | ✅ PASS | 2026-12-08 | [log](../../tests/logs/8.0.6/x86_64/proj-9.9.0-r0.log) |
+| x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | proj 9.9.1-r0 | ✅ PASS | 2026-12-21 | [log](../../tests/logs/8.0.6/x86_64/proj-9.9.1-r0.log) |
 
 The targets are stock QNX SDP 8.0 QEMU images; [docs/qemu-test-vms.md](../../docs/qemu-test-vms.md) shows how to build the same ones and run the same commands yourself.
 
 ## Versions
 
-This recipe builds **9.9.0**. Every version stays available: packages in `dists/8.0/<arch>/` (`apk add proj=<version>`), sources in `ported/proj/<version>/`, results per version in `tests/results/`. Newer upstream releases: `scripts/check-updates proj`; port one with `scripts/port-update proj`.
+This recipe builds **9.9.1**. Kept from earlier: `9.9.0` ([recipe and patches](versions/9.9.0/)). Every version stays available: packages in `dists/8.0/<arch>/` (`apk add proj=<version>`), sources in `ported/proj/<version>/`, results per version in `tests/results/`. Newer upstream releases: `scripts/check-updates proj`; port one with `scripts/port-update proj`.
 
 <details><summary>recipe.sh</summary>
 
 ```bash
 # proj: <what it is, in one line>. Ported by request; see ports/proj/README.md.
 # <why it is built the way it is: options, what is left out and why>
-VERSION=9.9.0; GIT=https://github.com/OSGeo/PROJ.git; REF=9.9.0
+VERSION=9.9.1; GIT=https://github.com/OSGeo/PROJ.git; REF=9.9.1
 # proj.db (the coordinate reference system database) is made at build time by running
 # sqlite3 on the build machine: the QNX sqlite3 in the staging tree cannot run here, so a
 # small host program (files/host-sqlite3, Python's sqlite3 module) is named instead.

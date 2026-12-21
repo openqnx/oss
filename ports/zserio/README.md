@@ -1,4 +1,4 @@
-# zserio 2.20.0
+# zserio 2.20.1
 
 > C++ runtime library of zserio, a serialization framework for binary data
 
@@ -6,7 +6,7 @@
 
 | | |
 |---|---|
-| Upstream | https://github.com/ndsev/zserio.git (tag `v2.20.0`) |
+| Upstream | https://github.com/ndsev/zserio.git (tag `v2.20.1`) |
 | Build system | CMake |
 | QNX patches | 0 |
 | Build dependencies | none |
@@ -69,7 +69,7 @@ No other component has to be built first.
 ### 2. Get the upstream source
 
 ```bash
-git clone --depth 1 -b v2.20.0 --recurse-submodules --shallow-submodules \
+git clone --depth 1 -b v2.20.1 --recurse-submodules --shallow-submodules \
     https://github.com/ndsev/zserio.git src/zserio
 ```
 
@@ -106,7 +106,7 @@ Or all of steps 2–4 at once: `./scripts/qnxbuild -a $QNX_ARCH zserio`.
 
 ### 5. What it installs
 
-82 files under `/usr/local`, 81 headers.
+84 files under `/usr/local`, 83 headers.
 
 The complete list is `stage/<arch>/.manifest/zserio` after a build.
 
@@ -199,14 +199,16 @@ Results recorded in [`tests/results/`](../../tests/results/) (`scripts/record-re
 |---|---|---|---|---|---|---|
 | aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | zserio 2.20.0-r0 | ✅ PASS | 2026-11-21 | [log](../../tests/logs/8.0.6/aarch64le/zserio-2.20.0-r0.log) |
 | aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | zserio 2.20.0-r1 | ✅ PASS | 2026-11-28 | [log](../../tests/logs/8.0.6/aarch64le/zserio-2.20.0-r1.log) |
+| aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | zserio 2.20.1-r0 | ✅ PASS | 2026-12-22 | [log](../../tests/logs/8.0.6/aarch64le/zserio-2.20.1-r0.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | zserio 2.20.0-r0 | ✅ PASS | 2026-11-21 | [log](../../tests/logs/8.0.6/x86_64/zserio-2.20.0-r0.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | zserio 2.20.0-r1 | ✅ PASS | 2026-11-27 | [log](../../tests/logs/8.0.6/x86_64/zserio-2.20.0-r1.log) |
+| x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | zserio 2.20.1-r0 | ✅ PASS | 2026-12-22 | [log](../../tests/logs/8.0.6/x86_64/zserio-2.20.1-r0.log) |
 
 The targets are stock QNX SDP 8.0 QEMU images; [docs/qemu-test-vms.md](../../docs/qemu-test-vms.md) shows how to build the same ones and run the same commands yourself.
 
 ## Versions
 
-This recipe builds **2.20.0**. Every version stays available: packages in `dists/8.0/<arch>/` (`apk add zserio=<version>`), sources in `ported/zserio/<version>/`, results per version in `tests/results/`. Newer upstream releases: `scripts/check-updates zserio`; port one with `scripts/port-update zserio`.
+This recipe builds **2.20.1**. Kept from earlier: `2.20.0` ([recipe and patches](versions/2.20.0/)). Every version stays available: packages in `dists/8.0/<arch>/` (`apk add zserio=<version>`), sources in `ported/zserio/<version>/`, results per version in `tests/results/`. Newer upstream releases: `scripts/check-updates zserio`; port one with `scripts/port-update zserio`.
 
 <details><summary>recipe.sh</summary>
 
@@ -221,7 +223,7 @@ This recipe builds **2.20.0**. Every version stays available: packages in `dists
 # (zserio.jar, from the release or `pip install zserio`); it is not part of
 # this package, and code generated with the same zserio release compiles
 # against these headers.
-VERSION=2.20.0; GIT=https://github.com/ndsev/zserio.git; REF=v2.20.0
+VERSION=2.20.1; GIT=https://github.com/ndsev/zserio.git; REF=v2.20.1
 SUBDIR=compiler/extensions/cpp/runtime/src
 # Upstream builds the runtime as a static library and has no install rules
 # for it (its own "install" copies the sources). The archive is built with

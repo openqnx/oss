@@ -1,0 +1,27 @@
+Validate the generated openvino.pc without the cross-compiling sysroot.
+
+After libopenvino links, OpenVINO writes <build>/share/openvino.pc and runs
+"pkg-config --validate <that file>". In a cross build PKG_CONFIG_SYSROOT_DIR
+is set (here to the staging tree, by env.sh), and pkg-config prepends it to
+the file argument too: "Package <stage>/<build>/share/openvino.pc was not
+found", and the build stops. The check is about a file in the build tree,
+so it runs with that variable unset; every other pkg-config call keeps it.
+
+Upstream-Status: Pending
+
+diff --git a/src/cmake/openvino.cmake b/src/cmake/openvino.cmake
+index d903081a..5a675206 100644
+--- a/src/cmake/openvino.cmake
++++ b/src/cmake/openvino.cmake
+@@ -325,7 +325,10 @@ if(ENABLE_PKGCONFIG_GEN)
+                 -D PKGCONFIG_OpenVINO_FRONTENDS=${PKGCONFIG_OpenVINO_FRONTENDS}
+                 -D PKGCONFIG_OpenVINO_PRIVATE_DEPS=${PKGCONFIG_OpenVINO_PRIVATE_DEPS}
+                 -P "${CMAKE_CURRENT_SOURCE_DIR}/cmake/pkg_config_gen.cmake"
+-        COMMAND "${PKG_CONFIG_EXECUTABLE}" "${pkgconfig_option}" "${pkgconfig_out}"
++        # without PKG_CONFIG_SYSROOT_DIR: when cross-compiling it is set to the
++        # target's root, and pkg-config would prepend it to this build-tree path
++        COMMAND "${CMAKE_COMMAND}" -E env --unset=PKG_CONFIG_SYSROOT_DIR
++                "${PKG_CONFIG_EXECUTABLE}" "${pkgconfig_option}" "${pkgconfig_out}"
+         COMMENT "[pkg-config] creation and validation of openvino.pc"
+         VERBATIM)
+ 

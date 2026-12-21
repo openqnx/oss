@@ -1,4 +1,4 @@
-# python3-aiofile 3.12.3
+# python3-aiofile 3.14.0
 
 > Asynchronous file operations for asyncio
 
@@ -6,8 +6,8 @@
 
 | | |
 |---|---|
-| Upstream | https://files.pythonhosted.org/packages/4e/79/6e45e778c4c3cab39e0937b007b720c15f76c50c6453d153282d0fcc3588/aiofile-3.12.3-py3-none-any.whl |
-| SHA-256 | `5c1bcc9e929c50834608e8cc1a4cc1d7503eb60c15a535b779fd39e2f372c017` |
+| Upstream | https://files.pythonhosted.org/packages/ea/73/b5d7be849e1ab0abe43a3f6cf6bcc962b9089173bda24de7a2ee1c5a31f4/aiofile-3.14.0-py3-none-any.whl |
+| SHA-256 | `24e86426f7717000016a99635561a7c2c010ec4ff8effdaf3a3b3f5ed3a01326` |
 | Build system | custom (see recipe) |
 | QNX patches | 0 |
 | Build dependencies | [`python3`](../python3/) [`python3-caio`](../python3-caio/) |
@@ -65,24 +65,24 @@ source ./env.sh aarch64le              # or x86_64; once per shell
 
 `env.sh` sets up the cross compiler (`qcc`/`q++`), the staging tree `stage/<arch>/usr/local` (= `/usr/local` on the target), pkg-config, and the CMake/Meson toolchain files.
 
-**Build the dependencies first** (16 component(s)), or let `qnxbuild` do it:
+**Build the dependencies first** (18 component(s)), or let `qnxbuild` do it:
 
 ```bash
 ./scripts/qnxbuild python3 python3-caio
 ```
 
-<details><summary>Full build chain (16)</summary>
+<details><summary>Full build chain (18)</summary>
 
-[`bzip2`](../bzip2/) [`expat`](../expat/) [`gdbm`](../gdbm/) [`gettext`](../gettext/) [`libffi`](../libffi/) [`libiconv`](../libiconv/) [`libunistring`](../libunistring/) [`ncurses`](../ncurses/) [`openssl`](../openssl/) [`python3`](../python3/) [`python3-caio`](../python3-caio/) [`readline`](../readline/) [`sqlite`](../sqlite/) [`xz`](../xz/) [`zlib`](../zlib/) [`zstd`](../zstd/)
+[`bzip2`](../bzip2/) [`expat`](../expat/) [`gdbm`](../gdbm/) [`gettext`](../gettext/) [`libffi`](../libffi/) [`libiconv`](../libiconv/) [`libunistring`](../libunistring/) [`ncurses`](../ncurses/) [`openssl`](../openssl/) [`python3`](../python3/) [`python3-caio`](../python3-caio/) [`python3-maturin`](../python3-maturin/) [`readline`](../readline/) [`rust`](../rust/) [`sqlite`](../sqlite/) [`xz`](../xz/) [`zlib`](../zlib/) [`zstd`](../zstd/)
 </details>
 
 ### 2. Get the upstream source
 
 ```bash
-URL=https://files.pythonhosted.org/packages/4e/79/6e45e778c4c3cab39e0937b007b720c15f76c50c6453d153282d0fcc3588/aiofile-3.12.3-py3-none-any.whl
+URL=https://files.pythonhosted.org/packages/ea/73/b5d7be849e1ab0abe43a3f6cf6bcc962b9089173bda24de7a2ee1c5a31f4/aiofile-3.14.0-py3-none-any.whl
 mkdir -p dist src/python3-aiofile
 curl -fL -o dist/$(basename $URL) $URL
-echo "5c1bcc9e929c50834608e8cc1a4cc1d7503eb60c15a535b779fd39e2f372c017  dist/$(basename $URL)" | sha256sum -c -
+echo "24e86426f7717000016a99635561a7c2c010ec4ff8effdaf3a3b3f5ed3a01326  dist/$(basename $URL)" | sha256sum -c -
 tar xf dist/$(basename $URL) -C src/python3-aiofile --strip-components=1
 ```
 
@@ -190,13 +190,15 @@ Results recorded in [`tests/results/`](../../tests/results/) (`scripts/record-re
 | Arch | Target | Installed from | Version | Result | Date | Log |
 |---|---|---|---|---|---|---|
 | aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | python3-aiofile 3.12.3-r0 | ✅ PASS | 2026-12-12 | [log](../../tests/logs/8.0.6/aarch64le/python3-aiofile-3.12.3-r0.log) |
+| aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | python3-aiofile 3.14.0-r0 | ✅ PASS | 2026-12-21 | [log](../../tests/logs/8.0.6/aarch64le/python3-aiofile-3.14.0-r0.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | python3-aiofile 3.12.3-r0 | ✅ PASS | 2026-12-12 | [log](../../tests/logs/8.0.6/x86_64/python3-aiofile-3.12.3-r0.log) |
+| x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | python3-aiofile 3.14.0-r0 | ✅ PASS | 2026-12-21 | [log](../../tests/logs/8.0.6/x86_64/python3-aiofile-3.14.0-r0.log) |
 
 The targets are stock QNX SDP 8.0 QEMU images; [docs/qemu-test-vms.md](../../docs/qemu-test-vms.md) shows how to build the same ones and run the same commands yourself.
 
 ## Versions
 
-This recipe builds **3.12.3**. Every version stays available: packages in `dists/8.0/<arch>/` (`apk add python3-aiofile=<version>`), sources in `ported/python3-aiofile/<version>/`, results per version in `tests/results/`. Newer upstream releases: `scripts/check-updates python3-aiofile`; port one with `scripts/port-update python3-aiofile`.
+This recipe builds **3.14.0**. Kept from earlier: `3.12.3` ([recipe and patches](versions/3.12.3/)). Every version stays available: packages in `dists/8.0/<arch>/` (`apk add python3-aiofile=<version>`), sources in `ported/python3-aiofile/<version>/`, results per version in `tests/results/`. Newer upstream releases: `scripts/check-updates python3-aiofile`; port one with `scripts/port-update python3-aiofile`.
 
 <details><summary>recipe.sh</summary>
 
@@ -205,9 +207,9 @@ This recipe builds **3.12.3**. Every version stays available: packages in `dists
 # caio's file I/O contexts.
 # Pure Python: the published wheel is platform independent, so it is
 # installed as released (see scripts/lib/pywheel.sh).
-VERSION=3.12.3
-TARBALL=https://files.pythonhosted.org/packages/4e/79/6e45e778c4c3cab39e0937b007b720c15f76c50c6453d153282d0fcc3588/aiofile-3.12.3-py3-none-any.whl
-SHA256=5c1bcc9e929c50834608e8cc1a4cc1d7503eb60c15a535b779fd39e2f372c017
+VERSION=3.14.0
+TARBALL=https://files.pythonhosted.org/packages/ea/73/b5d7be849e1ab0abe43a3f6cf6bcc962b9089173bda24de7a2ee1c5a31f4/aiofile-3.14.0-py3-none-any.whl
+SHA256=24e86426f7717000016a99635561a7c2c010ec4ff8effdaf3a3b3f5ed3a01326
 DEPS="python3 python3-caio"
 # Python modules are imported, not linked: what they need is named here.
 RUNTIME_DEPS="python3 python3-caio"

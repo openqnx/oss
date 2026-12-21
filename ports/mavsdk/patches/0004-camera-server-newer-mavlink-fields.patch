@@ -7,9 +7,10 @@ VIDEO_STREAM_STATUS.vfov), so the generated pack functions take one more
 argument. Pass 0 ("unknown" / "not specific to a stream") for each.
 
 Upstream-Status: Inappropriate (needed only with newer MAVLink headers)
+
 --- a/cpp/src/mavsdk/plugins/camera_server/camera_server_impl.cpp
 +++ b/cpp/src/mavsdk/plugins/camera_server/camera_server_impl.cpp
-@@ -1576,7 +1576,8 @@
+@@ -1575,7 +1575,8 @@
              q,
              hfov_deg,
              vfov_deg,
@@ -19,7 +20,7 @@ Upstream-Status: Inappropriate (needed only with newer MAVLink headers)
          return message;
      });
  
-@@ -2130,7 +2131,8 @@
+@@ -2129,7 +2130,8 @@
                  name,
                  _video_streaming.rtsp_uri.c_str(),
                  0,
@@ -29,7 +30,7 @@ Upstream-Status: Inappropriate (needed only with newer MAVLink headers)
              return msg;
          });
  
-@@ -2177,7 +2179,8 @@
+@@ -2176,7 +2178,8 @@
              0, // bitrate
              0, // rotation
              0, // horizontal field of view

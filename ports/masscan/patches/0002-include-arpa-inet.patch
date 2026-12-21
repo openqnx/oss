@@ -1,0 +1,19 @@
+Include <arpa/inet.h> for htons().
+
+QNX's libc and libsocket have no htons() function: <arpa/inet.h> and
+<netinet/in.h> define it as a macro. out-tcp-services.c includes neither,
+so the call compiled as an implicitly declared function and the link
+failed. POSIX puts htons() in <arpa/inet.h>.
+
+Upstream-Status: QNX-specific
+
+--- a/src/out-tcp-services.c
++++ b/src/out-tcp-services.c
+@@ -4,6 +4,7 @@
+ 
+ #ifndef WIN32
+ #include <netdb.h>
++#include <arpa/inet.h> /* htons(): QNX declares it here only, as a macro */
+ #else
+ #include <WinSock2.h>
+ #endif

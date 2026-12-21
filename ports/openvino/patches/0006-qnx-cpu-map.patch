@@ -28,10 +28,9 @@ system page says how many threads a core has.)
 
 Upstream-Status: Inappropriate [fixes code that exists only in QNX's port]
 
-diff --git a/src/inference/src/os/qnx/qnx_system_conf.cpp b/src/inference/src/os/qnx/qnx_system_conf.cpp
 --- a/src/inference/src/os/qnx/qnx_system_conf.cpp
 +++ b/src/inference/src/os/qnx/qnx_system_conf.cpp
-@@ -21,8 +21,23 @@
+@@ -22,8 +22,23 @@
  namespace ov {
  #define SOCKET_MASK 0xFFFF0000
  
@@ -56,7 +55,7 @@ diff --git a/src/inference/src/os/qnx/qnx_system_conf.cpp b/src/inference/src/os
      std::map<std::string, int> system_info_table = {
          {"logical_cores", 0},
          {"physical_cores", 0},
-@@ -30,7 +45,8 @@
+@@ -31,7 +46,8 @@
          {"numa_nodes", 1},
          {"blocked_cores", 0},
          {"p_cores", 0},
@@ -66,7 +65,7 @@ diff --git a/src/inference/src/os/qnx/qnx_system_conf.cpp b/src/inference/src/os
      };
  
      uint16_t num_cores = _syspage_ptr->num_cpu;
-@@ -40,7 +56,7 @@
+@@ -41,7 +57,7 @@
  
      // find physical cores
      for (uint16_t idx = 0; idx < num_cores; idx++ ) {
@@ -75,7 +74,7 @@ diff --git a/src/inference/src/os/qnx/qnx_system_conf.cpp b/src/inference/src/os
          uint32_t sock_id = cpus[idx].smp_hwcoreid & SOCKET_MASK;
          physical_cores.insert(hwid);
          max_speed = std::max(max_speed, cpus[idx].speed);
-@@ -63,8 +79,11 @@
+@@ -68,8 +84,11 @@
      system_info_table["physical_cores"] = physical_cores.size();
      system_info_table["blocked_cores"] = system_info_table["logical_cores"] - __builtin_popcount(runmask);
      if (pcount == system_info_table["physical_cores"]) {
@@ -89,7 +88,7 @@ diff --git a/src/inference/src/os/qnx/qnx_system_conf.cpp b/src/inference/src/os
      }
      else {
          system_info_table["p_cores"] = pcount;
-@@ -102,8 +121,10 @@
+@@ -107,8 +126,10 @@
      _proc_type_table[0][HYPER_THREADING_PROC] = _processors - _cores;
      _proc_type_table[0][EFFICIENT_CORE_PROC] = system_info_table["e_cores"];
      _proc_type_table[0][LP_EFFICIENT_CORE_PROC] = 0;
@@ -102,7 +101,7 @@ diff --git a/src/inference/src/os/qnx/qnx_system_conf.cpp b/src/inference/src/os
  
      _cpu_mapping_table.resize(_processors, std::vector<int>(CPU_MAP_TABLE_SIZE, -1));
      struct cpuinfo_entry *cpus = SYSPAGE_ENTRY(cpuinfo);
-@@ -115,6 +136,29 @@
+@@ -120,6 +141,29 @@
          OPENVINO_THROW("Cannot find CPUs which allow openvino execution.");
      }
  

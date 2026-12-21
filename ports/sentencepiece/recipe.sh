@@ -21,7 +21,7 @@ BUILDSYS=cmake
 # include path.
 do_patch() { mv "$SRCROOT/third_party/absl" "$SRCROOT/third_party/absl.org"; }
 # protobuf_generate_cpp() runs protoc on the build machine: the host protoc the
-# protobuf recipe built (29.3, the version its generated code must match).
+# protobuf recipe built (29.6, the version its generated code must match).
 _host_protoc() { find "$BUILD_DIR/host/protobuf" -maxdepth 1 -name 'protoc*' -type f -perm -u+x | head -1; }
 CMAKE_ARGS_EXTRA=( -DSPM_ENABLE_SHARED=ON -DSPM_ENABLE_TCMALLOC=OFF -DSPM_BUILD_TEST=OFF
                    -DSPM_ABSL_PROVIDER=package -DSPM_PROTOBUF_PROVIDER=package

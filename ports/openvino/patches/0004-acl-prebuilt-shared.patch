@@ -25,11 +25,9 @@ package (ArmComputeConfigVersion.cmake), and oneDNN pointed there.
 
 Upstream-Status: Pending
 
-diff --git a/src/plugins/intel_cpu/thirdparty/ACLConfig.cmake b/src/plugins/intel_cpu/thirdparty/ACLConfig.cmake
-index 6a29f07f..37628371 100644
 --- a/src/plugins/intel_cpu/thirdparty/ACLConfig.cmake
 +++ b/src/plugins/intel_cpu/thirdparty/ACLConfig.cmake
-@@ -34,16 +34,18 @@ if(ARM_COMPUTE_INCLUDE_DIR OR ARM_COMPUTE_LIB_DIR)
+@@ -34,16 +34,18 @@
              endif()
          endif()
  
@@ -51,7 +49,7 @@ index 6a29f07f..37628371 100644
          set_target_properties(arm_compute::arm_compute PROPERTIES
              IMPORTED_LOCATION ${ARM_COMPUTE_LIB})
  
-@@ -68,6 +70,24 @@ if(ARM_COMPUTE_INCLUDE_DIR OR ARM_COMPUTE_LIB_DIR)
+@@ -70,6 +72,24 @@
          set(ACL_INCLUDE_DIR "${ARM_COMPUTE_INCLUDE_DIR}")
      endif()
  

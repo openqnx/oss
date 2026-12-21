@@ -2,9 +2,9 @@
 # caio's file I/O contexts.
 # Pure Python: the published wheel is platform independent, so it is
 # installed as released (see scripts/lib/pywheel.sh).
-VERSION=3.12.3
-TARBALL=https://files.pythonhosted.org/packages/4e/79/6e45e778c4c3cab39e0937b007b720c15f76c50c6453d153282d0fcc3588/aiofile-3.12.3-py3-none-any.whl
-SHA256=5c1bcc9e929c50834608e8cc1a4cc1d7503eb60c15a535b779fd39e2f372c017
+VERSION=3.14.0
+TARBALL=https://files.pythonhosted.org/packages/ea/73/b5d7be849e1ab0abe43a3f6cf6bcc962b9089173bda24de7a2ee1c5a31f4/aiofile-3.14.0-py3-none-any.whl
+SHA256=24e86426f7717000016a99635561a7c2c010ec4ff8effdaf3a3b3f5ed3a01326
 DEPS="python3 python3-caio"
 # Python modules are imported, not linked: what they need is named here.
 RUNTIME_DEPS="python3 python3-caio"

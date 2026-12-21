@@ -1,0 +1,1 @@
+Audio signal processing for PyTorch: spectrograms, resampling, filters, Kaldi features (import torchaudio), on python3-torch

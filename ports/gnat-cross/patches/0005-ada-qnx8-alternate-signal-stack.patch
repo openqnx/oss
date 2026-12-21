@@ -1,0 +1,90 @@
+Why: a stack overflow in an Ada program on QNX 8 killed the process (exit
+status 160) instead of raising Storage_Error, with or without -fstack-check:
+the SIGSEGV handler cannot run on the exhausted stack. The QNX run-time had
+the alternate signal stack switched off because QNX 7 had no sigaltstack;
+QNX 8 has one (checked on the target: a handler with SA_ONSTACK runs after a
+C stack overflow). This enables it as on Linux: 32 KiB for the environment
+task (init.c), the same size reserved in every task stack (s-taprop already
+handles Alternate_Stack_Size), and the real sigaltstack call.
+--- a/gcc/ada/init.c
++++ b/gcc/ada/init.c
+@@ -2641,9 +2641,16 @@
+ 		   (__sigtramphandler_t *)&__gnat_map_signal);
+ }
+ 
+-/* This must be in keeping with System.OS_Interface.Alternate_Stack_Size.  */
+-/* sigaltstack is currently not supported by QNX7 */
++/* This must be in keeping with System.OS_Interface.Alternate_Stack_Size.
++   QNX 7 had no usable sigaltstack; QNX 8 has, and without it a stack
++   overflow kills the process: the SIGSEGV handler cannot run on the
++   exhausted stack.  */
++#if __QNX__ >= 800
++#define HAVE_GNAT_ALTERNATE_STACK 1
++char __gnat_alternate_stack[32 * 1024];
++#else
+ char __gnat_alternate_stack[0];
++#endif
+ 
+ void
+ __gnat_install_handler (void)
+@@ -2673,6 +2680,18 @@
+     }
+   }
+   if (__gnat_get_interrupt_state (SIGSEGV) != 's') {
++#ifdef HAVE_GNAT_ALTERNATE_STACK
++    /* Run the handler on an alternate stack so that stack overflows can
++       be turned into Storage_Error.  */
++    stack_t stack;
++
++    stack.ss_sp = __gnat_alternate_stack;
++    stack.ss_size = sizeof (__gnat_alternate_stack);
++    stack.ss_flags = 0;
++    sigaltstack (&stack, NULL);
++
++    act.sa_flags |= SA_ONSTACK;
++#endif
+     err = sigaction (SIGSEGV, &act, NULL);
+     if (err == -1) {
+       err = errno;
+--- a/gcc/ada/libgnarl/s-osinte__qnx.adb
++++ b/gcc/ada/libgnarl/s-osinte__qnx.adb
+@@ -46,9 +46,12 @@
+      (ss  : not null access stack_t;
+       oss : access stack_t) return int
+    is
+-      pragma Unreferenced (ss, oss);
++      function C_sigaltstack
++        (ss  : not null access stack_t;
++         oss : access stack_t) return int;
++      pragma Import (C, C_sigaltstack, "sigaltstack");
+    begin
+-      return 0;
++      return C_sigaltstack (ss, oss);
+    end sigaltstack;
+ 
+    --------------------
+--- a/gcc/ada/libgnarl/s-osinte__qnx.ads
++++ b/gcc/ada/libgnarl/s-osinte__qnx.ads
+@@ -305,15 +305,16 @@
+      (ss  : not null access stack_t;
+       oss : access stack_t) return int
+      with Inline;
+-   --  Not supported on QNX
++   --  QNX 8: the C library's sigaltstack (QNX 7 had none)
+ 
+-   Alternate_Stack : aliased System.Address;
+-   --  Dummy definition: alternate stack not available due to missing
+-   --  sigaltstack in QNX
+-
+-   Alternate_Stack_Size : constant := 0;
++   Alternate_Stack_Size : constant := 32 * 1024;
+    --  This must be kept in sync with init.c:__gnat_alternate_stack
+ 
++   Alternate_Stack : aliased Interfaces.C.char_array
++     (1 .. Alternate_Stack_Size);
++   pragma Import (C, Alternate_Stack, "__gnat_alternate_stack");
++   --  The alternate signal stack of the environment task
++
+    Stack_Base_Available : constant Boolean := False;
+    --  Indicates whether the stack base is available on this target
+ 

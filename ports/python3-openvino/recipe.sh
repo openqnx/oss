@@ -1,4 +1,4 @@
-VERSION=2026.1.2; GIT=https://github.com/openvinotoolkit/openvino.git; REF=2026.1.2
+VERSION=2026.5.1; GIT=https://github.com/openvinotoolkit/openvino.git; REF=2026.5.1
 # The openvino Python package (import openvino: Core, Model, the op sets,
 # the readers' Python modules) for the ported python3 and numpy -- as a
 # component of its own, so that the openvino component (the C++ runtime,
@@ -11,7 +11,7 @@ VERSION=2026.1.2; GIT=https://github.com/openvinotoolkit/openvino.git; REF=2026.
 # copied -- plus the Python options, builds only the Python modules (the
 # libraries they link are compiled again in this build directory and stay
 # there; the CPU plugin is not built) and installs only the Python package.
-# _pyopenvino and the py_*_frontend modules then need libopenvino.so.2612
+# _pyopenvino and the py_*_frontend modules then need libopenvino.so.2651
 # and the readers by soname, which the openvino component provides.
 #
 # Same tree and patches as the openvino component (the VERSION/GIT/REF line
@@ -53,7 +53,7 @@ do_configure() {
 do_build() { cmake --build "$B" -j"$(nproc)" --target pyopenvino py_ov_frontends openvino_jax_frontend; }
 # Only the Python package's install component: everything else this build
 # could install is the openvino component's.
-# Plus the JAX reader (libopenvino_jax_frontend.so.2612), which OpenVINO
+# Plus the JAX reader (libopenvino_jax_frontend.so.2651), which OpenVINO
 # installs only for Python (its "jax" component; the openvino component does
 # not have it) and openvino.frontend.jax loads.
 do_install() {

@@ -1,4 +1,4 @@
-# fastdds 2.14.4
+# fastdds 2.14.8
 
 > eProsima Fast DDS, C++ implementation of the OMG DDS standard
 
@@ -6,9 +6,9 @@
 
 | | |
 |---|---|
-| Upstream | https://github.com/eProsima/Fast-DDS.git (tag `v2.14.4`) |
+| Upstream | https://github.com/eProsima/Fast-DDS.git (tag `v2.14.8`) |
 | Build system | CMake |
-| QNX patches | 2 |
+| QNX patches | 3 |
 | Build dependencies | [`fastcdr`](../fastcdr/) [`foonathan_memory`](../foonathan_memory/) [`tinyxml2`](../tinyxml2/) [`openssl`](../openssl/) |
 | Run-time dependencies | [`fastcdr`](../fastcdr/) [`foonathan_memory`](../foonathan_memory/) [`openssl`](../openssl/) [`tinyxml2`](../tinyxml2/) |
 | Targets | QNX SDP 8.0 — `aarch64le`, `x86_64` |
@@ -76,24 +76,31 @@ source ./env.sh aarch64le              # or x86_64; once per shell
 ### 2. Get the upstream source
 
 ```bash
-git clone --depth 1 -b v2.14.4 --recurse-submodules --shallow-submodules \
+git clone --depth 1 -b v2.14.8 --recurse-submodules --shallow-submodules \
     https://github.com/eProsima/Fast-DDS.git src/fastdds
 ```
 
 ### 3. Apply the QNX patches
 
-2 patch(es), each a separate file in [`patches/`](patches/), applied in order:
+3 patch(es), each a separate file in [`patches/`](patches/), applied in order:
 
 ```bash
 patch -p1 -d src/fastdds < ports/fastdds/patches/0001-qnx-threadctl-affinity.patch
 patch -p1 -d src/fastdds < ports/fastdds/patches/0002-qnx-no-inotify-filewatch.patch
+patch -p1 -d src/fastdds < ports/fastdds/patches/0003-asio-qnx-no-sa-restart.patch
 ```
 
-**[`0001-qnx-threadctl-affinity.patch`](patches/0001-qnx-threadctl-affinity.patch)** — Fast DDS: CPU count and thread affinity on QNX.
+**[`0001-qnx-threadctl-affinity.patch`](patches/0001-qnx-threadctl-affinity.patch)** — Fast DDS: thread affinity on QNX.
 
-> The pthread threading code uses glibc's <sys/sysinfo.h> and cpu_set_t. On QNX
-> the CPU count comes from sysconf() and affinity is set with ThreadCtl(); the
-> Linux-only SCHED_BATCH and SCHED_IDLE policies map to SCHED_OTHER.
+> In 2.14.8 the pthread threading code has its own QNX branches: it leaves
+> out glibc's <sys/sysinfo.h> and the Linux-only SCHED_BATCH/SCHED_IDLE, and it
+> only logs "Setting thread affinity not supported on QNX" when an affinity
+> mask is configured. QNX does support it: a thread's affinity is its runmask,
+> a plain bitmask of CPUs set with ThreadCtl(_NTO_TCTL_RUNMASK) -- the same
+> shape as Fast DDS's affinity_mask, so the mask maps across directly. The CPU
+> count for the validity check comes from sysconf(_SC_NPROCESSORS_CONF).
+> (Rebased onto 2.14.8: the include and SCHED_* parts of the 2.14.4 patch are
+> upstream now.)
 
 Touches: `src/cpp/utils/threading/threading_pthread.ipp` · Upstream status: QNX-specific
 
@@ -104,6 +111,17 @@ Touches: `src/cpp/utils/threading/threading_pthread.ipp` · Upstream status: QNX
 > profiles are read once at start-up rather than re-read on change.
 
 Touches: `src/cpp/utils/SystemInfo.cpp`, `thirdparty/filewatch/FileWatch.hpp` · Upstream status: QNX-specific
+
+**[`0003-asio-qnx-no-sa-restart.patch`](patches/0003-asio-qnx-no-sa-restart.patch)** — Fast DDS: the bundled Asio without SA_RESTART on QNX.
+
+> In 2.14.8 the thirdparty/asio submodule is Asio 1.34.2 (another commit than
+> 2.14.4's, which built here), and the sources that include <asio.hpp> stop at
+> signal_set_base, whose flags use SA_RESTART. QNX 8.0 does not implement
+> SA_RESTART (its <signal.h> leaves it out as "not supported yet"). Define the
+> flag as 0 there, as ports/boost does for Boost.Asio: a zero bit means "do not
+> request restart", which is the behaviour QNX has.
+
+Touches: `thirdparty/asio/asio/include/asio/detail/socket_types.hpp` · Upstream status: QNX-specific
 
 ### 4. Configure, build and install into the staging tree
 
@@ -134,7 +152,7 @@ Or all of steps 2–4 at once: `./scripts/qnxbuild -a $QNX_ARCH fastdds`.
 ```
 /usr/local/lib/libfastrtps.so
 /usr/local/lib/libfastrtps.so.2.14
-/usr/local/lib/libfastrtps.so.2.14.4
+/usr/local/lib/libfastrtps.so.2.14.8
 /usr/local/bin/fast-discovery-server
 /usr/local/bin/fast-discovery-server-1.0.1
 /usr/local/bin/fastdds
@@ -216,6 +234,7 @@ Results recorded in [`tests/results/`](../../tests/results/) (`scripts/record-re
 | aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | fastdds 2.14.4-r3 | ✅ PASS | 2026-11-24 | [log](../../tests/logs/8.0.6/aarch64le/fastdds-2.14.4-r3.log) |
 | aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | fastdds 2.14.4-r4 | ✅ PASS | 2026-11-27 | [log](../../tests/logs/8.0.6/aarch64le/fastdds-2.14.4-r4.log) |
 | aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | fastdds 2.14.4-r5 | ✅ PASS | 2026-12-08 | [log](../../tests/logs/8.0.6/aarch64le/fastdds-2.14.4-r5.log) |
+| aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | fastdds 2.14.8-r0 | ✅ PASS | 2026-12-21 | [log](../../tests/logs/8.0.6/aarch64le/fastdds-2.14.8-r0.log) |
 | x86_64 | QEMU x86_64 (mkqnximage image + SDP runtime libraries) | bundle | – | ✅ PASS | 2026-10-30 | – |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image | apk:local-dists | fastdds 2.14.4-r0 | ✅ PASS | 2026-11-01 | [log](../../tests/logs/x86_64/fastdds-2.14.4-r0.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | fastdds 2.14.4-r0 | ✅ PASS | 2026-11-21 | [log](../../tests/logs/8.0.6/x86_64/fastdds-2.14.4-r0.log) |
@@ -224,17 +243,18 @@ Results recorded in [`tests/results/`](../../tests/results/) (`scripts/record-re
 | x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | fastdds 2.14.4-r3 | ✅ PASS | 2026-11-24 | [log](../../tests/logs/8.0.6/x86_64/fastdds-2.14.4-r3.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | fastdds 2.14.4-r4 | ✅ PASS | 2026-11-27 | [log](../../tests/logs/8.0.6/x86_64/fastdds-2.14.4-r4.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | fastdds 2.14.4-r5 | ✅ PASS | 2026-12-08 | [log](../../tests/logs/8.0.6/x86_64/fastdds-2.14.4-r5.log) |
+| x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | fastdds 2.14.8-r0 | ✅ PASS | 2026-12-21 | [log](../../tests/logs/8.0.6/x86_64/fastdds-2.14.8-r0.log) |
 
 The targets are stock QNX SDP 8.0 QEMU images; [docs/qemu-test-vms.md](../../docs/qemu-test-vms.md) shows how to build the same ones and run the same commands yourself.
 
 ## Versions
 
-This recipe builds **2.14.4**. Every version stays available: packages in `dists/8.0/<arch>/` (`apk add fastdds=<version>`), sources in `ported/fastdds/<version>/`, results per version in `tests/results/`. Newer upstream releases: `scripts/check-updates fastdds`; port one with `scripts/port-update fastdds`.
+This recipe builds **2.14.8**. Kept from earlier: `2.14.4` ([recipe and patches](versions/2.14.4/)). Every version stays available: packages in `dists/8.0/<arch>/` (`apk add fastdds=<version>`), sources in `ported/fastdds/<version>/`, results per version in `tests/results/`. Newer upstream releases: `scripts/check-updates fastdds`; port one with `scripts/port-update fastdds`.
 
 <details><summary>recipe.sh</summary>
 
 ```bash
-VERSION=2.14.4; GIT=https://github.com/eProsima/Fast-DDS.git; REF=v2.14.4
+VERSION=2.14.8; GIT=https://github.com/eProsima/Fast-DDS.git; REF=v2.14.8
 DEPS="fastcdr foonathan_memory tinyxml2 openssl"
 CMAKE_ARGS_EXTRA=( -DBUILD_SHARED_LIBS=ON -DTHIRDPARTY=ON -DCOMPILE_EXAMPLES=OFF
                    -DBUILD_DOCUMENTATION=OFF -DSECURITY=ON

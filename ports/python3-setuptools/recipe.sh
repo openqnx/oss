@@ -1,9 +1,11 @@
-# setuptools (version as in the QNX Everywhere 8.0.4r1 image).
+# setuptools (first ported at the version of the QNX Everywhere 8.0.4r1
+# image). Since 82 it has no pkg_resources: python3-fs and vcstool, which
+# imported it, carry patches that use importlib.metadata instead.
 # Pure Python: the published wheel is platform independent, so it is
 # installed as released (see scripts/lib/pywheel.sh).
-VERSION=80.8.0
-TARBALL=https://files.pythonhosted.org/packages/58/29/93c53c098d301132196c3238c312825324740851d77a8500a2462c0fd888/setuptools-80.8.0-py3-none-any.whl
-SHA256=95a60484590d24103af13b686121328cc2736bee85de8936383111e421b9edc0
+VERSION=84.2.1
+TARBALL=https://files.pythonhosted.org/packages/ef/55/6dc6d6bb953bdfc52519a0059592c52b6e3b8ad51cf8256dffceb55b0610/setuptools-84.2.1-py3-none-any.whl
+SHA256=ca140b45d5325a9478f880e351484f62fef15f336462e449ca0c03c873d589c2
 DEPS="python3"
 BUILDSYS=custom
 source "$WS/scripts/lib/pywheel.sh"

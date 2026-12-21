@@ -1,0 +1,98 @@
+QNX change from QNX's aports (extra/xfce4-session/0001-Fix-logout-shutdown-and-restart.patch).
+
+Taken from qnx-ports/aports extra/xfce4-session -- the APKBUILD the QNX Everywhere 8.0.4r1
+image's package is built from.
+
+Upstream-Status: QNX-specific
+
+From 26a02cc3fb9e4e0e3c235b121f8e112279d31e37 Mon Sep 17 00:00:00 2001
+From: felixlionardo <email withheld>
+Date: Tue, 18 Nov 2025 12:50:49 -0500
+Subject: [PATCH] Fix logout, shutdown, and restart
+
+---
+ libxfsm/xfsm-shutdown-common.h         |  3 +++
+ xfce4-session/main.c                   |  2 +-
+ xfce4-session/xfsm-manager.c           |  4 ++--
+ xfce4-session/xfsm-shutdown-fallback.c | 17 +++++++++++++++++
+ 4 files changed, 23 insertions(+), 3 deletions(-)
+--- a/libxfsm/xfsm-shutdown-common.h
++++ b/libxfsm/xfsm-shutdown-common.h
+@@ -50,6 +50,9 @@
+ #elif defined(sun) || defined(__sun)
+ #define POWEROFF_CMD "/usr/sbin/shutdown -i 5 -g 0 -y"
+ #define REBOOT_CMD "/usr/sbin/shutdown -i 6 -g 0 -y"
++#elif defined(__QNX__)
++#define POWEROFF_CMD "sudo /usr/bin/shutdown -S system"
++#define REBOOT_CMD "sudo /usr/bin/shutdown -S reboot"
+ #else
+ #define POWEROFF_CMD "/sbin/shutdown -h now"
+ #define REBOOT_CMD "/sbin/shutdown -r now"
+--- a/xfce4-session/main.c
++++ b/xfce4-session/main.c
+@@ -267,7 +267,7 @@
+             cmd = g_strdup ("loginctl terminate-session ''");
+         }
+ 
+-      if (cmd != NULL && !g_spawn_command_line_async (cmd, &error))
++      if (cmd != NULL && !g_spawn_command_line_sync (cmd, NULL, NULL, NULL, &error))
+         g_warning ("Failed to run logout command: %s", error->message);
+       g_free (cmd);
+     }
+--- a/xfce4-session/xfsm-manager.c
++++ b/xfce4-session/xfsm-manager.c
+@@ -2398,12 +2398,12 @@
+                                  gboolean allow_save)
+ {
+   ShutdownIdleData *idata;
+-
++#ifndef __QNX__
+   if (manager->state != XFSM_MANAGER_IDLE || manager->save_idle_id != 0)
+     {
+       return FALSE;
+     }
+-
++#endif
+   idata = g_new (ShutdownIdleData, 1);
+   idata->manager = manager;
+   idata->type = type;
+--- a/xfce4-session/xfsm-shutdown-fallback.c
++++ b/xfce4-session/xfsm-shutdown-fallback.c
+@@ -384,6 +384,17 @@
+     }
+ #endif
+ 
++#ifdef __QNX__
++  if (type == XFSM_SHUTDOWN_SHUTDOWN)
++    {
++      return g_spawn_command_line_sync (cmd, NULL, NULL, NULL, error);
++    }
++  else if (type == XFSM_SHUTDOWN_RESTART)
++    {
++      return g_spawn_command_line_sync (cmd, NULL, NULL, NULL, error);
++    }
++#endif
++
+     /* xfsm-shutdown-helper requires polkit to run */
+ #ifdef HAVE_POLKIT
+   command = g_strdup_printf ("pkexec " XFSM_SHUTDOWN_HELPER_CMD " --%s", xfsm_helper_action);
+@@ -492,6 +503,9 @@
+   if (ret_val)
+     return TRUE;
+ #endif
++#ifdef __QNX__
++  return TRUE;
++#endif
+   return xfsm_shutdown_fallback_check_auth_polkit (POLKIT_AUTH_SHUTDOWN_XFSM);
+ }
+ 
+@@ -510,6 +524,9 @@
+   if (ret_val)
+     return TRUE;
+ #endif
++#ifdef __QNX__
++  return TRUE;
++#endif
+   return xfsm_shutdown_fallback_check_auth_polkit (POLKIT_AUTH_RESTART_XFSM);
+ }
+ 

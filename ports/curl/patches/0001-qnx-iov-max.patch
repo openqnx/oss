@@ -1,0 +1,27 @@
+Define IOV_MAX from UIO_MAXIOV on QNX for the HTTP/3 code.
+
+The HTTP/3 code (lib/vquic/vquic.c) bounds its recvmmsg()/recvmsg() batches
+by IOV_MAX. QNX's <limits.h> defines _XOPEN_IOV_MAX but then deliberately
+undefines IOV_MAX, so the build stops with "'IOV_MAX' undeclared" as soon
+as HTTP/3 (ngtcp2) is enabled. QNX's own limit on the number of iovecs is
+UIO_MAXIOV (1024) in <sys/uio.h>; use it, as ports/tmux does. Here it only
+caps the batch size together with the much smaller MMSG_NUM, so the value
+changes nothing in practice beyond making the code compile.
+
+Upstream-Status: QNX-specific
+
+--- a/lib/vquic/vquic.c
++++ b/lib/vquic/vquic.c
+@@ -41,6 +41,12 @@
+ #include <nghttp3/nghttp3.h>
+ #endif
+ 
++#if defined(__QNXNTO__) && !defined(IOV_MAX)
++/* QNX's <limits.h> deliberately undefines IOV_MAX; the limit is UIO_MAXIOV */
++#include <sys/uio.h>
++#define IOV_MAX UIO_MAXIOV
++#endif
++
+ #if defined(USE_APPLE_FAST_UDP) && defined(__APPLE__)
+ #include <sys/syscall.h>
+ #if defined(SYS_recvmsg_x) && defined(SYS_sendmsg_x)

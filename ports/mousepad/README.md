@@ -10,8 +10,8 @@
 | SHA-256 | `21762bc8c3c4f120a4a509ce39f4a5a58dbc10e3f0da66cdc6d9a8c735fff2ac` |
 | Build system | Meson |
 | QNX patches | 0 |
-| Build dependencies | [`glib`](../glib/) [`gtk3`](../gtk3/) [`gtksourceview4`](../gtksourceview4/) [`libxfce4ui`](../libxfce4ui/) |
-| Run-time dependencies | [`gettext`](../gettext/) [`glib`](../glib/) [`gtk3`](../gtk3/) [`gtksourceview4`](../gtksourceview4/) [`libxfce4ui`](../libxfce4ui/) [`pango`](../pango/) |
+| Build dependencies | [`glib`](../glib/) [`gtk3`](../gtk3/) [`gtksourceview4`](../gtksourceview4/) [`libxfce4ui`](../libxfce4ui/) [`gspell`](../gspell/) |
+| Run-time dependencies | [`gettext`](../gettext/) [`glib`](../glib/) [`gspell`](../gspell/) [`gtk3`](../gtk3/) [`gtksourceview4`](../gtksourceview4/) [`libxfce4ui`](../libxfce4ui/) [`pango`](../pango/) |
 | Targets | QNX SDP 8.0 — `aarch64le`, `x86_64` |
 | On-target test | [`test_mousepad`](../../tests/src/) |
 
@@ -68,15 +68,15 @@ source ./env.sh aarch64le              # or x86_64; once per shell
 
 `env.sh` sets up the cross compiler (`qcc`/`q++`), the staging tree `stage/<arch>/usr/local` (= `/usr/local` on the target), pkg-config, and the CMake/Meson toolchain files.
 
-**Build the dependencies first** (62 component(s)), or let `qnxbuild` do it:
+**Build the dependencies first** (65 component(s)), or let `qnxbuild` do it:
 
 ```bash
-./scripts/qnxbuild glib gtk3 gtksourceview4 libxfce4ui
+./scripts/qnxbuild glib gtk3 gtksourceview4 libxfce4ui gspell
 ```
 
-<details><summary>Full build chain (62)</summary>
+<details><summary>Full build chain (65)</summary>
 
-[`at-spi2-core`](../at-spi2-core/) [`brotli`](../brotli/) [`bzip2`](../bzip2/) [`cairo`](../cairo/) [`dbus`](../dbus/) [`expat`](../expat/) [`fontconfig`](../fontconfig/) [`freetype`](../freetype/) [`fribidi`](../fribidi/) [`gdbm`](../gdbm/) [`gdk-pixbuf`](../gdk-pixbuf/) [`gettext`](../gettext/) [`glib`](../glib/) [`graphite2`](../graphite2/) [`gtk3`](../gtk3/) [`gtksourceview4`](../gtksourceview4/) [`harfbuzz`](../harfbuzz/) [`icu`](../icu/) [`libepoxy`](../libepoxy/) [`libffi`](../libffi/) [`libiconv`](../libiconv/) [`libjpeg-turbo`](../libjpeg-turbo/) [`libpng`](../libpng/) [`libunistring`](../libunistring/) [`libx11`](../libx11/) [`libxau`](../libxau/) [`libxcb`](../libxcb/) [`libxcomposite`](../libxcomposite/) [`libxcursor`](../libxcursor/) [`libxdamage`](../libxdamage/) [`libxdmcp`](../libxdmcp/) [`libxext`](../libxext/) [`libxfce4ui`](../libxfce4ui/) [`libxfce4util`](../libxfce4util/) [`libxfixes`](../libxfixes/) [`libxft`](../libxft/) [`libxi`](../libxi/) [`libxinerama`](../libxinerama/) [`libxkbcommon`](../libxkbcommon/) [`libxml2`](../libxml2/) [`libxrandr`](../libxrandr/) [`libxrender`](../libxrender/) [`libxtst`](../libxtst/) [`lzo`](../lzo/) [`ncurses`](../ncurses/) [`openssl`](../openssl/) [`pango`](../pango/) [`pcre2`](../pcre2/) [`pixman`](../pixman/) [`pthread-stubs`](../pthread-stubs/) [`python3`](../python3/) [`readline`](../readline/) [`sqlite`](../sqlite/) [`wayland`](../wayland/) [`wayland-protocols`](../wayland-protocols/) [`xcb-proto`](../xcb-proto/) [`xfconf`](../xfconf/) [`xorgproto`](../xorgproto/) [`xtrans`](../xtrans/) [`xz`](../xz/) [`zlib`](../zlib/) [`zstd`](../zstd/)
+[`aspell`](../aspell/) [`at-spi2-core`](../at-spi2-core/) [`brotli`](../brotli/) [`bzip2`](../bzip2/) [`cairo`](../cairo/) [`dbus`](../dbus/) [`enchant`](../enchant/) [`expat`](../expat/) [`fontconfig`](../fontconfig/) [`freetype`](../freetype/) [`fribidi`](../fribidi/) [`gdbm`](../gdbm/) [`gdk-pixbuf`](../gdk-pixbuf/) [`gettext`](../gettext/) [`glib`](../glib/) [`graphite2`](../graphite2/) [`gspell`](../gspell/) [`gtk3`](../gtk3/) [`gtksourceview4`](../gtksourceview4/) [`harfbuzz`](../harfbuzz/) [`icu`](../icu/) [`libepoxy`](../libepoxy/) [`libffi`](../libffi/) [`libiconv`](../libiconv/) [`libjpeg-turbo`](../libjpeg-turbo/) [`libpng`](../libpng/) [`libunistring`](../libunistring/) [`libx11`](../libx11/) [`libxau`](../libxau/) [`libxcb`](../libxcb/) [`libxcomposite`](../libxcomposite/) [`libxcursor`](../libxcursor/) [`libxdamage`](../libxdamage/) [`libxdmcp`](../libxdmcp/) [`libxext`](../libxext/) [`libxfce4ui`](../libxfce4ui/) [`libxfce4util`](../libxfce4util/) [`libxfixes`](../libxfixes/) [`libxft`](../libxft/) [`libxi`](../libxi/) [`libxinerama`](../libxinerama/) [`libxkbcommon`](../libxkbcommon/) [`libxml2`](../libxml2/) [`libxrandr`](../libxrandr/) [`libxrender`](../libxrender/) [`libxtst`](../libxtst/) [`lzo`](../lzo/) [`ncurses`](../ncurses/) [`openssl`](../openssl/) [`pango`](../pango/) [`pcre2`](../pcre2/) [`pixman`](../pixman/) [`pthread-stubs`](../pthread-stubs/) [`python3`](../python3/) [`readline`](../readline/) [`sqlite`](../sqlite/) [`wayland`](../wayland/) [`wayland-protocols`](../wayland-protocols/) [`xcb-proto`](../xcb-proto/) [`xfconf`](../xfconf/) [`xorgproto`](../xorgproto/) [`xtrans`](../xtrans/) [`xz`](../xz/) [`zlib`](../zlib/) [`zstd`](../zstd/)
 </details>
 
 ### 2. Get the upstream source
@@ -102,7 +102,7 @@ meson setup build/$QNX_ARCH/mousepad src/mousepad \
       --prefix=/usr/local --buildtype=release --default-library=both \
       -Dgtksourceview4=enabled \
       -Dpolkit=disabled \
-      -Dgspell-plugin=disabled \
+      -Dgspell-plugin=enabled \
       -Dshortcuts-plugin=enabled \
       -Dtest-plugin=disabled
 ninja -C build/$QNX_ARCH/mousepad
@@ -112,14 +112,14 @@ DESTDIR=$STAGE ninja -C build/$QNX_ARCH/mousepad install
 Why the configuration looks like this (from [`recipe.sh`](recipe.sh)):
 
 - mousepad: the Xfce text editor (GTK 3, GtkSourceView 4) -- the plain text editor of Raspberry Pi OS's desktop: tabs, syntax highlighting, search and replace, encodings, recent files. Release series 0.6 (Xfce 4.20).
-- libxfce4ui: the keyboard shortcut editor plugin.
-- - GtkSourceView 4 (not 3, which is not ported); - no polkit (editing files of other users as root through pkexec: no polkit on QNX) and no gspell (the spell checker library is not ported); - settings in GSettings (dconf in the desktop), not the keyfile backend.
+- libxfce4ui: the keyboard shortcut editor plugin. gspell: the spell check plugin.
+- - GtkSourceView 4 (not 3, which is not ported); - no polkit (editing files of other users as root through pkexec: no polkit on QNX); - the gspell plugin (spell checking as you type, with a language menu): gspell over Enchant's aspell provider and the aspell-en dictionaries; - settings in GSettings (dconf in the desktop), not the keyfile backend.
 
 Or all of steps 2–4 at once: `./scripts/qnxbuild -a $QNX_ARCH mousepad`.
 
 ### 5. What it installs
 
-71 files under `/usr/local`: 3 shared-library entries, 1 programs.
+73 files under `/usr/local`: 3 shared-library entries, 1 programs.
 
 ```
 /usr/local/lib/libmousepad.so
@@ -191,13 +191,16 @@ PASS mousepad
    - --version: …
    - GTK window with a C file ran 6 s on broadway display …
    - the opened file is unchanged
+   - window with the gspell plugin enabled ran 6 s (plugin loaded)
 
 Results recorded in [`tests/results/`](../../tests/results/) (`scripts/record-results`, `scripts/verify-on-target`):
 
 | Arch | Target | Installed from | Version | Result | Date | Log |
 |---|---|---|---|---|---|---|
 | aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | mousepad 0.6.5-r0 | ✅ PASS | 2026-11-27 | [log](../../tests/logs/8.0.6/aarch64le/mousepad-0.6.5-r0.log) |
+| aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | mousepad 0.6.5-r1 | ✅ PASS | 2026-12-22 | [log](../../tests/logs/8.0.6/aarch64le/mousepad-0.6.5-r1.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | mousepad 0.6.5-r0 | ✅ PASS | 2026-11-27 | [log](../../tests/logs/8.0.6/x86_64/mousepad-0.6.5-r0.log) |
+| x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | mousepad 0.6.5-r1 | ✅ PASS | 2026-12-21 | [log](../../tests/logs/8.0.6/x86_64/mousepad-0.6.5-r1.log) |
 
 The targets are stock QNX SDP 8.0 QEMU images; [docs/qemu-test-vms.md](../../docs/qemu-test-vms.md) shows how to build the same ones and run the same commands yourself.
 
@@ -215,14 +218,17 @@ VERSION=0.6.5
 TARBALL=https://archive.xfce.org/src/apps/mousepad/0.6/mousepad-0.6.5.tar.xz
 SHA256=21762bc8c3c4f120a4a509ce39f4a5a58dbc10e3f0da66cdc6d9a8c735fff2ac
 # libxfce4ui: the keyboard shortcut editor plugin.
-DEPS="glib gtk3 gtksourceview4 libxfce4ui"
+# gspell: the spell check plugin.
+DEPS="glib gtk3 gtksourceview4 libxfce4ui gspell"
 RUNTIME_DEPS="gtksourceview4 libxfce4ui gsettings-desktop-schemas"
 BUILDSYS=meson
 # - GtkSourceView 4 (not 3, which is not ported);
 # - no polkit (editing files of other users as root through pkexec: no polkit
-#   on QNX) and no gspell (the spell checker library is not ported);
+#   on QNX);
+# - the gspell plugin (spell checking as you type, with a language menu):
+#   gspell over Enchant's aspell provider and the aspell-en dictionaries;
 # - settings in GSettings (dconf in the desktop), not the keyfile backend.
-MESON_ARGS_EXTRA=( -Dgtksourceview4=enabled -Dpolkit=disabled -Dgspell-plugin=disabled
+MESON_ARGS_EXTRA=( -Dgtksourceview4=enabled -Dpolkit=disabled -Dgspell-plugin=enabled
                    -Dshortcuts-plugin=enabled -Dtest-plugin=disabled )
 ```
 </details>

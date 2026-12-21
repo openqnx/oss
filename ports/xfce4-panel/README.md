@@ -1,4 +1,4 @@
-# xfce4-panel 4.20.8
+# xfce4-panel 4.20.9
 
 > Xfce panel with launchers, menus and workspace switcher
 
@@ -6,8 +6,8 @@
 
 | | |
 |---|---|
-| Upstream | https://archive.xfce.org/src/xfce/xfce4-panel/4.20/xfce4-panel-4.20.8.tar.bz2 |
-| SHA-256 | `d69cb1f377953aeb1fb9bdbcef12c246bea66586e3f2868f3b758e0e8ce3d3fe` |
+| Upstream | https://archive.xfce.org/src/xfce/xfce4-panel/4.20/xfce4-panel-4.20.9.tar.bz2 |
+| SHA-256 | `eb73df143602e8694c40b75bf7161427803d417b15e7503d894b6370c71b0421` |
 | Build system | GNU Autotools |
 | QNX patches | 0 |
 | Build dependencies | [`glib`](../glib/) [`gtk3`](../gtk3/) [`libxfce4util`](../libxfce4util/) [`libxfce4ui`](../libxfce4ui/) [`xfconf`](../xfconf/) [`garcon`](../garcon/) [`exo`](../exo/) [`libxfce4windowing`](../libxfce4windowing/) [`gtk-layer-shell`](../gtk-layer-shell/) [`wayland`](../wayland/) [`wayland-protocols`](../wayland-protocols/) |
@@ -82,10 +82,10 @@ source ./env.sh aarch64le              # or x86_64; once per shell
 ### 2. Get the upstream source
 
 ```bash
-URL=https://archive.xfce.org/src/xfce/xfce4-panel/4.20/xfce4-panel-4.20.8.tar.bz2
+URL=https://archive.xfce.org/src/xfce/xfce4-panel/4.20/xfce4-panel-4.20.9.tar.bz2
 mkdir -p dist src/xfce4-panel
 curl -fL -o dist/$(basename $URL) $URL
-echo "d69cb1f377953aeb1fb9bdbcef12c246bea66586e3f2868f3b758e0e8ce3d3fe  dist/$(basename $URL)" | sha256sum -c -
+echo "eb73df143602e8694c40b75bf7161427803d417b15e7503d894b6370c71b0421  dist/$(basename $URL)" | sha256sum -c -
 tar xf dist/$(basename $URL) -C src/xfce4-panel --strip-components=1
 ```
 
@@ -128,7 +128,7 @@ Or all of steps 2–4 at once: `./scripts/qnxbuild -a $QNX_ARCH xfce4-panel`.
 
 ### 5. What it installs
 
-208 files under `/usr/local`: 3 shared-library entries, 4 programs, 10 headers.
+209 files under `/usr/local`: 3 shared-library entries, 4 programs, 10 headers.
 
 ```
 /usr/local/lib/libxfce4panel-2.0.so
@@ -198,7 +198,7 @@ PASS xfce4-panel
 2. **Staging audits** (`scripts/check-all`) over what it installs: every undefined symbol resolvable, no library taken from the SDP where this tree builds one, development links present, no duplicate files, no host binaries or build paths, no private copies of libc, every DT_NEEDED a plain soname.
 3. **On the target**: [`test_xfce4_panel`](../../tests/src/) -- a program linked against xfce4-panel the way an application would be -- run on QNX 8.0, each check printing `ok`/`FAIL`:
 
-   - libxfce4panel 4.20.8
+   - libxfce4panel 4.20.9
    - libxfce4panel_check_version
    - xfconf channel name xfce4-panel
    - XfcePanelPluginMode enum: deskbar
@@ -207,7 +207,7 @@ PASS xfce4-panel
    - all 11 plugins: .desktop -> module -> xfce_panel_module_init registers an XfcePanelPlugin type
    - default panel layout (xfconf XML) installed
    - scratch directory
-   - xfce4-panel --version: 4.20.8
+   - xfce4-panel --version: 4.20.9
    - xfce4-panel --help lists --preferences, --add
    - XfceArrowButton: arrow up
    - XfceArrowButton: set arrow left, blinking
@@ -224,26 +224,28 @@ Results recorded in [`tests/results/`](../../tests/results/) (`scripts/record-re
 | aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | xfce4-panel 4.20.8-r0 | ✅ PASS | 2026-11-25 | [log](../../tests/logs/8.0.6/aarch64le/xfce4-panel-4.20.8-r0.log) |
 | aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | xfce4-panel 4.20.8-r1 | ✅ PASS | 2026-12-08 | [log](../../tests/logs/8.0.6/aarch64le/xfce4-panel-4.20.8-r1.log) |
 | aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | xfce4-panel 4.20.8-r2 | ✅ PASS | 2026-12-12 | [log](../../tests/logs/8.0.6/aarch64le/xfce4-panel-4.20.8-r2.log) |
+| aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | xfce4-panel 4.20.9-r0 | ✅ PASS | 2026-12-22 | [log](../../tests/logs/8.0.6/aarch64le/xfce4-panel-4.20.9-r0.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image | apk:local-dists | xfce4-panel 4.20.0-r0 | ✅ PASS | 2026-10-31 | [log](../../tests/logs/x86_64/xfce4-panel-4.20.0-r0.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image | apk:local-dists | xfce4-panel 4.20.0-r0 | ✅ PASS | 2026-11-01 | [log](../../tests/logs/x86_64/xfce4-panel-4.20.0-r0.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | xfce4-panel 4.20.0-r0 | ✅ PASS | 2026-11-21 | [log](../../tests/logs/8.0.6/x86_64/xfce4-panel-4.20.0-r0.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | xfce4-panel 4.20.8-r0 | ✅ PASS | 2026-11-24 | [log](../../tests/logs/8.0.6/x86_64/xfce4-panel-4.20.8-r0.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | xfce4-panel 4.20.8-r1 | ✅ PASS | 2026-12-08 | [log](../../tests/logs/8.0.6/x86_64/xfce4-panel-4.20.8-r1.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | xfce4-panel 4.20.8-r2 | ✅ PASS | 2026-12-12 | [log](../../tests/logs/8.0.6/x86_64/xfce4-panel-4.20.8-r2.log) |
+| x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | xfce4-panel 4.20.9-r0 | ✅ PASS | 2026-12-22 | [log](../../tests/logs/8.0.6/x86_64/xfce4-panel-4.20.9-r0.log) |
 
 The targets are stock QNX SDP 8.0 QEMU images; [docs/qemu-test-vms.md](../../docs/qemu-test-vms.md) shows how to build the same ones and run the same commands yourself.
 
 ## Versions
 
-This recipe builds **4.20.8**. Kept from earlier: `4.20.0` ([recipe and patches](versions/4.20.0/)). Every version stays available: packages in `dists/8.0/<arch>/` (`apk add xfce4-panel=<version>`), sources in `ported/xfce4-panel/<version>/`, results per version in `tests/results/`. Newer upstream releases: `scripts/check-updates xfce4-panel`; port one with `scripts/port-update xfce4-panel`.
+This recipe builds **4.20.9**. Kept from earlier: `4.20.0` ([recipe and patches](versions/4.20.0/)), `4.20.8` ([recipe and patches](versions/4.20.8/)). Every version stays available: packages in `dists/8.0/<arch>/` (`apk add xfce4-panel=<version>`), sources in `ported/xfce4-panel/<version>/`, results per version in `tests/results/`. Newer upstream releases: `scripts/check-updates xfce4-panel`; port one with `scripts/port-update xfce4-panel`.
 
 <details><summary>recipe.sh</summary>
 
 ```bash
-VERSION=4.20.8
+VERSION=4.20.9
 # Release tarball, as for every Xfce package here -- see README hazard 74.
-TARBALL=https://archive.xfce.org/src/xfce/xfce4-panel/4.20/xfce4-panel-4.20.8.tar.bz2
-SHA256=d69cb1f377953aeb1fb9bdbcef12c246bea66586e3f2868f3b758e0e8ce3d3fe
+TARBALL=https://archive.xfce.org/src/xfce/xfce4-panel/4.20/xfce4-panel-4.20.9.tar.bz2
+SHA256=eb73df143602e8694c40b75bf7161427803d417b15e7503d894b6370c71b0421
 DEPS="glib gtk3 libxfce4util libxfce4ui xfconf garcon exo libxfce4windowing gtk-layer-shell wayland wayland-protocols"
 BUILDSYS=autotools
 # Wayland only, matching libxfce4windowing, which was built --disable-x11: the

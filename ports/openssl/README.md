@@ -1,4 +1,4 @@
-# openssl 3.5.1
+# openssl 3.5.10
 
 > Toolkit and libraries for TLS, DTLS, QUIC and general cryptography
 
@@ -6,7 +6,7 @@
 
 | | |
 |---|---|
-| Upstream | https://github.com/openssl/openssl.git (tag `openssl-3.5.1`) |
+| Upstream | https://github.com/openssl/openssl.git (tag `openssl-3.5.10`) |
 | Build system | custom (see recipe) |
 | QNX patches | 0 |
 | Build dependencies | none |
@@ -72,7 +72,7 @@ No other component has to be built first.
 ### 2. Get the upstream source
 
 ```bash
-git clone --depth 1 -b openssl-3.5.1 --recurse-submodules --shallow-submodules \
+git clone --depth 1 -b openssl-3.5.10 --recurse-submodules --shallow-submodules \
     https://github.com/openssl/openssl.git src/openssl
 ```
 
@@ -197,22 +197,24 @@ Results recorded in [`tests/results/`](../../tests/results/) (`scripts/record-re
 | aarch64le | QEMU aarch64le, vanilla mkqnximage image | apk:local-dists | openssl 3.5.1-r0 | ✅ PASS | 2026-11-01 | [log](../../tests/logs/aarch64le/openssl-3.5.1-r0.log) |
 | aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | openssl 3.5.1-r0 | ✅ PASS | 2026-11-24 | [log](../../tests/logs/8.0.6/aarch64le/openssl-3.5.1-r0.log) |
 | aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | openssl 3.5.1-r1 | ✅ PASS | 2026-11-27 | [log](../../tests/logs/8.0.6/aarch64le/openssl-3.5.1-r1.log) |
+| aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | openssl 3.5.10-r0 | ✅ PASS | 2026-12-21 | [log](../../tests/logs/8.0.6/aarch64le/openssl-3.5.10-r0.log) |
 | x86_64 | QEMU x86_64 (mkqnximage image + SDP runtime libraries) | bundle | – | ✅ PASS | 2026-10-30 | – |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image | apk:local-dists | – | ✅ PASS | 2026-10-30 | – |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image | apk:local-dists | openssl 3.5.1-r0 | ✅ PASS | 2026-11-01 | [log](../../tests/logs/x86_64/openssl-3.5.1-r0.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | openssl 3.5.1-r0 | ✅ PASS | 2026-11-24 | [log](../../tests/logs/8.0.6/x86_64/openssl-3.5.1-r0.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | openssl 3.5.1-r1 | ✅ PASS | 2026-11-27 | [log](../../tests/logs/8.0.6/x86_64/openssl-3.5.1-r1.log) |
+| x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | openssl 3.5.10-r0 | ✅ PASS | 2026-12-21 | [log](../../tests/logs/8.0.6/x86_64/openssl-3.5.10-r0.log) |
 
 The targets are stock QNX SDP 8.0 QEMU images; [docs/qemu-test-vms.md](../../docs/qemu-test-vms.md) shows how to build the same ones and run the same commands yourself.
 
 ## Versions
 
-This recipe builds **3.5.1**. Every version stays available: packages in `dists/8.0/<arch>/` (`apk add openssl=<version>`), sources in `ported/openssl/<version>/`, results per version in `tests/results/`. Newer upstream releases: `scripts/check-updates openssl`; port one with `scripts/port-update openssl`.
+This recipe builds **3.5.10**. Kept from earlier: `3.5.1` ([recipe and patches](versions/3.5.1/)). Every version stays available: packages in `dists/8.0/<arch>/` (`apk add openssl=<version>`), sources in `ported/openssl/<version>/`, results per version in `tests/results/`. Newer upstream releases: `scripts/check-updates openssl`; port one with `scripts/port-update openssl`.
 
 <details><summary>recipe.sh</summary>
 
 ```bash
-VERSION=3.5.1; GIT=https://github.com/openssl/openssl.git; REF=openssl-3.5.1
+VERSION=3.5.10; GIT=https://github.com/openssl/openssl.git; REF=openssl-3.5.10
 BUILDSYS=custom
 
 do_configure() {

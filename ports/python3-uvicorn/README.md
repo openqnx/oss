@@ -1,4 +1,4 @@
-# python3-uvicorn 0.56.0
+# python3-uvicorn 0.58.0
 
 > ASGI web server for Python (HTTP/1.1 via h11, asyncio event loop)
 
@@ -6,8 +6,8 @@
 
 | | |
 |---|---|
-| Upstream | https://files.pythonhosted.org/packages/89/03/e02c59c64b5e225d7a277e10586ac3e60ddb3c9ee839ce201313520d914a/uvicorn-0.56.0-py3-none-any.whl |
-| SHA-256 | `978b4f27e7959078085df9213cc290aa1e3eb03de47dbee9dc3522dbd861827d` |
+| Upstream | https://files.pythonhosted.org/packages/0c/91/6f86d2781c752382f77f9b7f1dbbbaafd5172e9cc7b36a9804f99a0d9007/uvicorn-0.58.0-py3-none-any.whl |
+| SHA-256 | `438461e63406d4d7688c70cfe5b83ac9bbb3dae0554e653fe4d154c64665603e` |
 | Build system | custom (see recipe) |
 | QNX patches | 0 |
 | Build dependencies | [`python3`](../python3/) [`python3-click`](../python3-click/) [`python3-h11`](../python3-h11/) |
@@ -79,10 +79,10 @@ source ./env.sh aarch64le              # or x86_64; once per shell
 ### 2. Get the upstream source
 
 ```bash
-URL=https://files.pythonhosted.org/packages/89/03/e02c59c64b5e225d7a277e10586ac3e60ddb3c9ee839ce201313520d914a/uvicorn-0.56.0-py3-none-any.whl
+URL=https://files.pythonhosted.org/packages/0c/91/6f86d2781c752382f77f9b7f1dbbbaafd5172e9cc7b36a9804f99a0d9007/uvicorn-0.58.0-py3-none-any.whl
 mkdir -p dist src/python3-uvicorn
 curl -fL -o dist/$(basename $URL) $URL
-echo "978b4f27e7959078085df9213cc290aa1e3eb03de47dbee9dc3522dbd861827d  dist/$(basename $URL)" | sha256sum -c -
+echo "438461e63406d4d7688c70cfe5b83ac9bbb3dae0554e653fe4d154c64665603e  dist/$(basename $URL)" | sha256sum -c -
 tar xf dist/$(basename $URL) -C src/python3-uvicorn --strip-components=1
 ```
 
@@ -205,13 +205,15 @@ Results recorded in [`tests/results/`](../../tests/results/) (`scripts/record-re
 | Arch | Target | Installed from | Version | Result | Date | Log |
 |---|---|---|---|---|---|---|
 | aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | python3-uvicorn 0.56.0-r0 | ✅ PASS | 2026-12-11 | [log](../../tests/logs/8.0.6/aarch64le/python3-uvicorn-0.56.0-r0.log) |
+| aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | python3-uvicorn 0.58.0-r0 | ✅ PASS | 2026-12-21 | [log](../../tests/logs/8.0.6/aarch64le/python3-uvicorn-0.58.0-r0.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | python3-uvicorn 0.56.0-r0 | ✅ PASS | 2026-12-11 | [log](../../tests/logs/8.0.6/x86_64/python3-uvicorn-0.56.0-r0.log) |
+| x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | python3-uvicorn 0.58.0-r0 | ✅ PASS | 2026-12-21 | [log](../../tests/logs/8.0.6/x86_64/python3-uvicorn-0.58.0-r0.log) |
 
 The targets are stock QNX SDP 8.0 QEMU images; [docs/qemu-test-vms.md](../../docs/qemu-test-vms.md) shows how to build the same ones and run the same commands yourself.
 
 ## Versions
 
-This recipe builds **0.56.0**. Every version stays available: packages in `dists/8.0/<arch>/` (`apk add python3-uvicorn=<version>`), sources in `ported/python3-uvicorn/<version>/`, results per version in `tests/results/`. Newer upstream releases: `scripts/check-updates python3-uvicorn`; port one with `scripts/port-update python3-uvicorn`.
+This recipe builds **0.58.0**. Kept from earlier: `0.56.0` ([recipe and patches](versions/0.56.0/)). Every version stays available: packages in `dists/8.0/<arch>/` (`apk add python3-uvicorn=<version>`), sources in `ported/python3-uvicorn/<version>/`, results per version in `tests/results/`. Newer upstream releases: `scripts/check-updates python3-uvicorn`; port one with `scripts/port-update python3-uvicorn`.
 
 <details><summary>recipe.sh</summary>
 
@@ -225,9 +227,9 @@ This recipe builds **0.56.0**. Every version stays available: packages in `dists
 # Its console script is written as a launcher in bin/ (qnx_py_scripts).
 # Pure Python: the published wheel is platform independent, so it is
 # installed as released (see scripts/lib/pywheel.sh).
-VERSION=0.56.0
-TARBALL=https://files.pythonhosted.org/packages/89/03/e02c59c64b5e225d7a277e10586ac3e60ddb3c9ee839ce201313520d914a/uvicorn-0.56.0-py3-none-any.whl
-SHA256=978b4f27e7959078085df9213cc290aa1e3eb03de47dbee9dc3522dbd861827d
+VERSION=0.58.0
+TARBALL=https://files.pythonhosted.org/packages/0c/91/6f86d2781c752382f77f9b7f1dbbbaafd5172e9cc7b36a9804f99a0d9007/uvicorn-0.58.0-py3-none-any.whl
+SHA256=438461e63406d4d7688c70cfe5b83ac9bbb3dae0554e653fe4d154c64665603e
 DEPS="python3 python3-click python3-h11"
 # Python modules are imported, not linked: what they need is named here.
 RUNTIME_DEPS="python3 python3-click python3-h11"

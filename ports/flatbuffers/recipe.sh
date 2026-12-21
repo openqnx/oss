@@ -1,4 +1,4 @@
-VERSION=25.12.19; GIT=https://github.com/google/flatbuffers.git; REF=v25.12.19
+VERSION=26.12.11; GIT=https://github.com/google/flatbuffers.git; REF=v26.12.11
 # flatc is built for the target too: schemas can then be compiled on the board.
 # Generate code on the host with a native flatc of the same version.
 CMAKE_ARGS_EXTRA=( -DFLATBUFFERS_BUILD_TESTS=OFF -DFLATBUFFERS_BUILD_FLATHASH=OFF

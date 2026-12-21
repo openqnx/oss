@@ -1,0 +1,45 @@
+Use posix_madvise() on QNX for the memory hints new in 2026.5.
+
+openvino_util's Linux memory code (src/os/lin, also built for QNX) now
+gives the kernel paging hints with madvise() and MADV_SEQUENTIAL,
+MADV_WILLNEED and MADV_DONTNEED. QNX 8.0's <sys/mman.h> has no madvise()
+and no MADV_* names; it has the POSIX form, posix_madvise() with
+POSIX_MADV_SEQUENTIAL, POSIX_MADV_WILLNEED and POSIX_MADV_DONTNEED. The
+calls are hints whose results are ignored (hint_evict, madvise_hint), so
+on QNX they go to posix_madvise() with the same advice.
+
+Upstream-Status: QNX-specific
+
+--- a/src/common/util/src/os/lin/lin_memory.cpp
++++ b/src/common/util/src/os/lin/lin_memory.cpp
+@@ -20,8 +20,14 @@
+ namespace {
+ 
+ void madvise_hint(void* ptr, size_t size) noexcept {
++#if defined(__QNX__)
++    // QNX has no madvise(); posix_madvise() takes the same hints.
++    posix_madvise(ptr, size, POSIX_MADV_SEQUENTIAL);
++    posix_madvise(ptr, size, POSIX_MADV_WILLNEED);
++#else
+     madvise(ptr, size, MADV_SEQUENTIAL);
+     madvise(ptr, size, MADV_WILLNEED);
++#endif
+ }
+ 
+ }  // namespace
+--- a/src/common/util/src/os/lin/lin_mmap_object.cpp
++++ b/src/common/util/src/os/lin/lin_mmap_object.cpp
+@@ -221,7 +221,13 @@
+     void hint_evict(size_t offset, size_t size) noexcept override {
+         if (m_mapped_view != MAP_FAILED) {
+             if (const auto region = util::make_madvise_region(m_data, m_size, offset, size); region.m_length > 0) {
++#if defined(__QNX__)
++                // QNX has no madvise(); the advisory posix_madvise() form.
++                std::ignore =
++                    posix_madvise(reinterpret_cast<void*>(region.m_address), region.m_length, POSIX_MADV_DONTNEED);
++#else
+                 std::ignore = madvise(reinterpret_cast<void*>(region.m_address), region.m_length, MADV_DONTNEED);
++#endif
+             }
+         }
+     }

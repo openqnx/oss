@@ -1,8 +1,8 @@
-# Bazel 6.5.0 (the bazel command: the C++ client with the Java server and the
+# Bazel 6.6.0 (the bazel command: the C++ client with the Java server and the
 # embedded tools appended to it as a zip archive), installed as
 # /usr/local/bin/bazel. Carries QNX's own port: qnx-ports/aports extra/bazel6,
 # the bazel6 6.5.0 package oss.qnx.com ships -- its qnx.patch on upstream's
-# distribution archive is patches/0001, unchanged. The server runs on the
+# distribution archive is patches/0001 (on 6.6.0 without its --add-opens hunk, upstream now). The server runs on the
 # openjdk25 package (patches/0002: its place under /usr/local, and bash's).
 #
 # Built here as a cross build from Linux; QNX builds its package on QNX, with
@@ -38,9 +38,9 @@
 #
 # The installed file is not stripped: stripping cuts off the appended archive.
 # No bash completion: generating it runs the built bazel.
-VERSION=6.5.0
-TARBALL=https://github.com/bazelbuild/bazel/releases/download/6.5.0/bazel-6.5.0-dist.zip
-SHA256=fc89da919415289f29e4ff18a5e01270ece9a6fe83cb60967218bac4a3bb3ed2
+VERSION=6.6.0
+TARBALL=https://github.com/bazelbuild/bazel/releases/download/6.6.0/bazel-6.6.0-dist.zip
+SHA256=276c395ab589d36317b52d3cddf70c026a975793c53f3e855c4f104e10da7fcd
 DEPS="openjdk25"
 # The server is started with openjdk25's java, genrules and tests with bash
 # (patches/0002): programs Bazel executes, no DT_NEEDED names them.

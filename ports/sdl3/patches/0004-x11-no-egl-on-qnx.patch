@@ -1,0 +1,28 @@
+SDL3: no EGL for the X11 driver on QNX
+
+Why: building the QNX Screen driver needs SDL_OPENGLES=ON, which defines
+SDL_VIDEO_OPENGL_EGL for the whole library, and SDL3's X11 driver then
+offers OpenGL ES through EGL: SDL_EGL_LoadLibrary() opens libEGL.so.1 --
+on QNX that is Screen's EGL -- and hands it the X11 Display pointer as the
+native display. QNX's EGL knows Screen displays and windows only; what it
+does with an Xlib pointer is undefined (at best EGL_NO_DISPLAY, at worst a
+crash inside libEGL), and SDL's renderer probes it on every X11 window
+(the GLES2 renderer is tried before the software one). This keeps X11 on
+QNX as it was built before (no GL): without GL entry points SDL refuses an
+OpenGL window up front, and the renderer falls back to software without
+tearing down the window. OpenGL ES on QNX is the qnx (Screen) driver's.
+
+Upstream-Status: QNX-specific
+
+--- a/src/video/x11/SDL_x11video.c
++++ b/src/video/x11/SDL_x11video.c
+@@ -228,7 +228,8 @@
+     device->GL_DestroyContext = X11_GL_DestroyContext;
+     device->GL_GetEGLSurface = NULL;
+ #endif
+-#ifdef SDL_VIDEO_OPENGL_EGL
++// QNX: its EGL is Screen's and takes no X11 display or window
++#if defined(SDL_VIDEO_OPENGL_EGL) && !defined(SDL_PLATFORM_QNXNTO)
+ #ifdef SDL_VIDEO_OPENGL_GLX
+     if (SDL_GetHintBoolean(SDL_HINT_VIDEO_FORCE_EGL, false)) {
+ #endif

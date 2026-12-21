@@ -1,0 +1,23 @@
+QNX: treat qcc as GCC for the SDK-wide warning suppressions.
+
+LTS_10_2026 turns off -Wstrict-aliasing, -Warray-bounds and other warnings
+that fire on its type-punned casts (umock_c_internal.h, uamqp amqpvalue.c
+encode_float_value/encode_double_value ...) only when CMAKE_C_COMPILER_ID is
+"GNU". CMake identifies qcc (the QNX GCC driver, GCC 12.2) as "QCC", so with
+the SDK's -Werror the build stopped in uamqp/src/amqpvalue.c with
+"dereferencing type-punned pointer will break strict-aliasing rules". qcc gets
+the same options as GCC on Linux.
+
+Upstream-Status: QNX-specific
+
+--- a/CMakeLists.txt
++++ b/CMakeLists.txt
+@@ -320,7 +320,7 @@
+     # umock_c_internal.h does type-punned pointer casts that trigger
+     # -Wstrict-aliasing under GCC -O2/-O3 (Release).  Suppress globally.
+     # Also suppress -Warray-bounds which fires on the same casts in GCC 13+.
+-    if(CMAKE_C_COMPILER_ID STREQUAL "GNU")
++    if(CMAKE_C_COMPILER_ID MATCHES "^(GNU|QCC)$")
+         add_compile_options(-Wno-strict-aliasing -Wno-array-bounds -Wno-unused-value -Wno-unused-variable -Wno-unused-but-set-variable -Wno-unused-const-variable -Wno-maybe-uninitialized -Wno-unknown-pragmas -Wno-array-parameter)
+     endif()
+ 

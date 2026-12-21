@@ -1,0 +1,90 @@
+Detect the Armv8 AES/PMULL extensions on QNX from the system page
+
+TF-PSA-Crypto 1.x (mbedtls 4.3.0) builds the AESCE code (MBEDTLS_AESCE_C,
+on by default) for every Armv8-A target, but detects the CPU feature at run
+time on Linux only (getauxval). On any other system it assumes the
+extensions are there (aesce.h: MBEDTLS_AESCE_HAS_SUPPORT() 1), so on a core
+without them -- the Raspberry Pi 4's Cortex-A72 (BCM2711) -- the first AES
+or GCM operation executes AESE/PMULL and dies with SIGILL (test_mbedtls
+ended with rc=132). QNX's startup records the crypto
+extensions in the system page (SYSPAGE_ENTRY(cpuinfo)->flags,
+AARCH64_CPU_FLAG_AES/_PMULL), readable by every process without a kernel
+call (as ports/boringssl patch 0002 does): use them, and fall back to the
+portable C code when they are missing. Cores with the extensions (Pi 5,
+QEMU -cpu max) keep the hardware path.
+
+Upstream-Status: Pending
+diff -ru a/tf-psa-crypto/drivers/builtin/src/aesce.c b/tf-psa-crypto/drivers/builtin/src/aesce.c
+--- a/tf-psa-crypto/drivers/builtin/src/aesce.c	2026-12-21 11:00:53.353582598 +0900
++++ b/tf-psa-crypto/drivers/builtin/src/aesce.c	2026-12-21 11:00:53.373477046 +0900
+@@ -104,9 +104,16 @@
+ #endif /* !(__ARM_FEATURE_CRYPTO || __ARM_FEATURE_AES) ||
+           MBEDTLS_ENABLE_ARM_CRYPTO_EXTENSIONS_COMPILER_FLAG */
+ 
+-#if defined(__linux__) && !defined(MBEDTLS_AES_USE_HARDWARE_ONLY)
++#if (defined(__linux__) || defined(__QNX__)) && !defined(MBEDTLS_AES_USE_HARDWARE_ONLY)
+ 
++#if defined(__QNX__)
++/* QNX has no getauxval(): its startup code records the Armv8 crypto
++ * extensions in the system page (AARCH64_CPU_FLAG_*, <aarch64/syspage.h>),
++ * which every process can read. */
++#include <sys/syspage.h>
++#else
+ #include <sys/auxv.h>
++#endif
+ #if !defined(HWCAP_NEON)
+ #define HWCAP_NEON  (1 << 12)
+ #endif
+@@ -135,7 +142,12 @@
+      * once, but that is harmless.
+      */
+     if (mbedtls_aesce_has_support_result == -1) {
+-#if defined(MBEDTLS_ARCH_IS_ARM32)
++#if defined(__QNX__)
++        /* AESE/AESD and, for GCM, PMULL (vmull_p64) */
++        const uint64_t flags = SYSPAGE_ENTRY(cpuinfo)->flags;
++        const uint64_t need = AARCH64_CPU_FLAG_SIMD | AARCH64_CPU_FLAG_AES | AARCH64_CPU_FLAG_PMULL;
++        mbedtls_aesce_has_support_result = ((flags & need) == need) ? 1 : 0;
++#elif defined(MBEDTLS_ARCH_IS_ARM32)
+         unsigned long auxval  = getauxval(AT_HWCAP);
+         unsigned long auxval2 = getauxval(AT_HWCAP2);
+         if (((auxval  & HWCAP_NEON) == HWCAP_NEON) &&
+@@ -158,7 +170,7 @@
+ }
+ #endif
+ 
+-#endif /* defined(__linux__) && !defined(MBEDTLS_AES_USE_HARDWARE_ONLY) */
++#endif /* (__linux__ || __QNX__) && !defined(MBEDTLS_AES_USE_HARDWARE_ONLY) */
+ 
+ /* Single round of AESCE encryption */
+ #define AESCE_ENCRYPT_ROUND                   \
+diff -ru a/tf-psa-crypto/drivers/builtin/src/aesce.h b/tf-psa-crypto/drivers/builtin/src/aesce.h
+--- a/tf-psa-crypto/drivers/builtin/src/aesce.h	2026-12-21 11:00:53.358111821 +0900
++++ b/tf-psa-crypto/drivers/builtin/src/aesce.h	2026-12-21 11:00:53.373246656 +0900
+@@ -32,7 +32,8 @@
+ extern "C" {
+ #endif
+ 
+-#if defined(__linux__) && !defined(MBEDTLS_AES_USE_HARDWARE_ONLY)
++/* QNX: the CPU features are read from the system page (aesce.c) */
++#if (defined(__linux__) || defined(__QNX__)) && !defined(MBEDTLS_AES_USE_HARDWARE_ONLY)
+ 
+ extern signed char mbedtls_aesce_has_support_result;
+ 
+@@ -50,14 +51,14 @@
+  * therefore fewer concerns about wrong speculation here. */
+ #define MBEDTLS_AESCE_HAS_SUPPORT_RECHECK mbedtls_aesce_has_support_result
+ 
+-#else /* defined(__linux__) && !defined(MBEDTLS_AES_USE_HARDWARE_ONLY) */
++#else /* (__linux__ || __QNX__) && !defined(MBEDTLS_AES_USE_HARDWARE_ONLY) */
+ 
+ /* If we are not on Linux, we can't detect support so assume that it's supported.
+  * Similarly, assume support if MBEDTLS_AES_USE_HARDWARE_ONLY is set.
+  */
+ #define MBEDTLS_AESCE_HAS_SUPPORT() 1
+ 
+-#endif /* defined(__linux__) && !defined(MBEDTLS_AES_USE_HARDWARE_ONLY) */
++#endif /* (__linux__ || __QNX__) && !defined(MBEDTLS_AES_USE_HARDWARE_ONLY) */
+ 
+ #if !defined(MBEDTLS_AESCE_HAS_SUPPORT_RECHECK)
+ #define MBEDTLS_AESCE_HAS_SUPPORT_RECHECK MBEDTLS_AESCE_HAS_SUPPORT()

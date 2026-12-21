@@ -67,15 +67,15 @@ source ./env.sh aarch64le              # or x86_64; once per shell
 
 `env.sh` sets up the cross compiler (`qcc`/`q++`), the staging tree `stage/<arch>/usr/local` (= `/usr/local` on the target), pkg-config, and the CMake/Meson toolchain files.
 
-**Build the dependencies first** (47 component(s)), or let `qnxbuild` do it:
+**Build the dependencies first** (49 component(s)), or let `qnxbuild` do it:
 
 ```bash
 ./scripts/qnxbuild gz-cmake gz-utils gz-math tinyxml2 libuuid gdal ffmpeg assimp spdlog
 ```
 
-<details><summary>Full build chain (47)</summary>
+<details><summary>Full build chain (49)</summary>
 
-[`assimp`](../assimp/) [`brotli`](../brotli/) [`bzip2`](../bzip2/) [`c-ares`](../c-ares/) [`cli11`](../cli11/) [`curl`](../curl/) [`dav1d`](../dav1d/) [`eigen`](../eigen/) [`expat`](../expat/) [`ffmpeg`](../ffmpeg/) [`fmt`](../fmt/) [`gdal`](../gdal/) [`geos`](../geos/) [`gettext`](../gettext/) [`giflib`](../giflib/) [`gz-cmake`](../gz-cmake/) [`gz-math`](../gz-math/) [`gz-utils`](../gz-utils/) [`json-c`](../json-c/) [`lame`](../lame/) [`libdeflate`](../libdeflate/) [`libiconv`](../libiconv/) [`libjpeg-turbo`](../libjpeg-turbo/) [`libogg`](../libogg/) [`libpng`](../libpng/) [`libtheora`](../libtheora/) [`libtiff`](../libtiff/) [`libunistring`](../libunistring/) [`libuuid`](../libuuid/) [`libvorbis`](../libvorbis/) [`libvpx`](../libvpx/) [`libwebp`](../libwebp/) [`mpg123`](../mpg123/) [`ncurses`](../ncurses/) [`nghttp2`](../nghttp2/) [`openh264`](../openh264/) [`openssl`](../openssl/) [`opus`](../opus/) [`proj`](../proj/) [`spdlog`](../spdlog/) [`sqlite`](../sqlite/) [`tinyxml2`](../tinyxml2/) [`x264`](../x264/) [`x265`](../x265/) [`xz`](../xz/) [`zlib`](../zlib/) [`zstd`](../zstd/)
+[`assimp`](../assimp/) [`brotli`](../brotli/) [`bzip2`](../bzip2/) [`c-ares`](../c-ares/) [`cli11`](../cli11/) [`curl`](../curl/) [`dav1d`](../dav1d/) [`eigen`](../eigen/) [`expat`](../expat/) [`ffmpeg`](../ffmpeg/) [`fmt`](../fmt/) [`gdal`](../gdal/) [`geos`](../geos/) [`gettext`](../gettext/) [`giflib`](../giflib/) [`gz-cmake`](../gz-cmake/) [`gz-math`](../gz-math/) [`gz-utils`](../gz-utils/) [`json-c`](../json-c/) [`lame`](../lame/) [`libdeflate`](../libdeflate/) [`libiconv`](../libiconv/) [`libjpeg-turbo`](../libjpeg-turbo/) [`libogg`](../libogg/) [`libpng`](../libpng/) [`libtheora`](../libtheora/) [`libtiff`](../libtiff/) [`libunistring`](../libunistring/) [`libuuid`](../libuuid/) [`libvorbis`](../libvorbis/) [`libvpx`](../libvpx/) [`libwebp`](../libwebp/) [`mpg123`](../mpg123/) [`ncurses`](../ncurses/) [`nghttp2`](../nghttp2/) [`nghttp3`](../nghttp3/) [`ngtcp2`](../ngtcp2/) [`openh264`](../openh264/) [`openssl`](../openssl/) [`opus`](../opus/) [`proj`](../proj/) [`spdlog`](../spdlog/) [`sqlite`](../sqlite/) [`tinyxml2`](../tinyxml2/) [`x264`](../x264/) [`x265`](../x265/) [`xz`](../xz/) [`zlib`](../zlib/) [`zstd`](../zstd/)
 </details>
 
 ### 2. Get the upstream source

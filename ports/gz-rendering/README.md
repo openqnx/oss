@@ -67,15 +67,15 @@ source ./env.sh aarch64le              # or x86_64; once per shell
 
 `env.sh` sets up the cross compiler (`qcc`/`q++`), the staging tree `stage/<arch>/usr/local` (= `/usr/local` on the target), pkg-config, and the CMake/Meson toolchain files.
 
-**Build the dependencies first** (62 component(s)), or let `qnxbuild` do it:
+**Build the dependencies first** (64 component(s)), or let `qnxbuild` do it:
 
 ```bash
 ./scripts/qnxbuild gz-cmake gz-utils gz-math gz-common gz-plugin eigen ogre-next mesa
 ```
 
-<details><summary>Full build chain (62)</summary>
+<details><summary>Full build chain (64)</summary>
 
-[`assimp`](../assimp/) [`brotli`](../brotli/) [`bzip2`](../bzip2/) [`c-ares`](../c-ares/) [`cli11`](../cli11/) [`curl`](../curl/) [`dav1d`](../dav1d/) [`eigen`](../eigen/) [`expat`](../expat/) [`ffmpeg`](../ffmpeg/) [`fmt`](../fmt/) [`freeimage`](../freeimage/) [`freetype`](../freetype/) [`gdal`](../gdal/) [`gdbm`](../gdbm/) [`geos`](../geos/) [`gettext`](../gettext/) [`giflib`](../giflib/) [`gz-cmake`](../gz-cmake/) [`gz-common`](../gz-common/) [`gz-math`](../gz-math/) [`gz-plugin`](../gz-plugin/) [`gz-utils`](../gz-utils/) [`json-c`](../json-c/) [`lame`](../lame/) [`libdeflate`](../libdeflate/) [`libffi`](../libffi/) [`libiconv`](../libiconv/) [`libjpeg-turbo`](../libjpeg-turbo/) [`libogg`](../libogg/) [`libpng`](../libpng/) [`libtheora`](../libtheora/) [`libtiff`](../libtiff/) [`libunistring`](../libunistring/) [`libuuid`](../libuuid/) [`libvorbis`](../libvorbis/) [`libvpx`](../libvpx/) [`libwebp`](../libwebp/) [`libxml2`](../libxml2/) [`llvm`](../llvm/) [`mesa`](../mesa/) [`mpg123`](../mpg123/) [`ncurses`](../ncurses/) [`nghttp2`](../nghttp2/) [`ogre-next`](../ogre-next/) [`openh264`](../openh264/) [`openssl`](../openssl/) [`opus`](../opus/) [`proj`](../proj/) [`python3`](../python3/) [`rapidjson`](../rapidjson/) [`readline`](../readline/) [`spdlog`](../spdlog/) [`sqlite`](../sqlite/) [`tinyxml2`](../tinyxml2/) [`wayland`](../wayland/) [`wayland-protocols`](../wayland-protocols/) [`x264`](../x264/) [`x265`](../x265/) [`xz`](../xz/) [`zlib`](../zlib/) [`zstd`](../zstd/)
+[`assimp`](../assimp/) [`brotli`](../brotli/) [`bzip2`](../bzip2/) [`c-ares`](../c-ares/) [`cli11`](../cli11/) [`curl`](../curl/) [`dav1d`](../dav1d/) [`eigen`](../eigen/) [`expat`](../expat/) [`ffmpeg`](../ffmpeg/) [`fmt`](../fmt/) [`freeimage`](../freeimage/) [`freetype`](../freetype/) [`gdal`](../gdal/) [`gdbm`](../gdbm/) [`geos`](../geos/) [`gettext`](../gettext/) [`giflib`](../giflib/) [`gz-cmake`](../gz-cmake/) [`gz-common`](../gz-common/) [`gz-math`](../gz-math/) [`gz-plugin`](../gz-plugin/) [`gz-utils`](../gz-utils/) [`json-c`](../json-c/) [`lame`](../lame/) [`libdeflate`](../libdeflate/) [`libffi`](../libffi/) [`libiconv`](../libiconv/) [`libjpeg-turbo`](../libjpeg-turbo/) [`libogg`](../libogg/) [`libpng`](../libpng/) [`libtheora`](../libtheora/) [`libtiff`](../libtiff/) [`libunistring`](../libunistring/) [`libuuid`](../libuuid/) [`libvorbis`](../libvorbis/) [`libvpx`](../libvpx/) [`libwebp`](../libwebp/) [`libxml2`](../libxml2/) [`llvm`](../llvm/) [`mesa`](../mesa/) [`mpg123`](../mpg123/) [`ncurses`](../ncurses/) [`nghttp2`](../nghttp2/) [`nghttp3`](../nghttp3/) [`ngtcp2`](../ngtcp2/) [`ogre-next`](../ogre-next/) [`openh264`](../openh264/) [`openssl`](../openssl/) [`opus`](../opus/) [`proj`](../proj/) [`python3`](../python3/) [`rapidjson`](../rapidjson/) [`readline`](../readline/) [`spdlog`](../spdlog/) [`sqlite`](../sqlite/) [`tinyxml2`](../tinyxml2/) [`wayland`](../wayland/) [`wayland-protocols`](../wayland-protocols/) [`x264`](../x264/) [`x265`](../x265/) [`xz`](../xz/) [`zlib`](../zlib/) [`zstd`](../zstd/)
 </details>
 
 ### 2. Get the upstream source

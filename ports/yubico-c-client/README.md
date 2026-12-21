@@ -68,15 +68,15 @@ source ./env.sh aarch64le              # or x86_64; once per shell
 
 `env.sh` sets up the cross compiler (`qcc`/`q++`), the staging tree `stage/<arch>/usr/local` (= `/usr/local` on the target), pkg-config, and the CMake/Meson toolchain files.
 
-**Build the dependencies first** (7 component(s)), or let `qnxbuild` do it:
+**Build the dependencies first** (9 component(s)), or let `qnxbuild` do it:
 
 ```bash
 ./scripts/qnxbuild curl
 ```
 
-<details><summary>Full build chain (7)</summary>
+<details><summary>Full build chain (9)</summary>
 
-[`brotli`](../brotli/) [`c-ares`](../c-ares/) [`curl`](../curl/) [`nghttp2`](../nghttp2/) [`openssl`](../openssl/) [`zlib`](../zlib/) [`zstd`](../zstd/)
+[`brotli`](../brotli/) [`c-ares`](../c-ares/) [`curl`](../curl/) [`nghttp2`](../nghttp2/) [`nghttp3`](../nghttp3/) [`ngtcp2`](../ngtcp2/) [`openssl`](../openssl/) [`zlib`](../zlib/) [`zstd`](../zstd/)
 </details>
 
 ### 2. Get the upstream source

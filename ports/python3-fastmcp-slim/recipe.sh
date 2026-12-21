@@ -9,9 +9,9 @@
 # (qnx_py_scripts); it needs the fastmcp port's dependencies.
 # Pure Python: the published wheel is platform independent, so it is
 # installed as released (see scripts/lib/pywheel.sh).
-VERSION=4.2.8
-TARBALL=https://files.pythonhosted.org/packages/fd/82/ca6fada3a6dec4fe2c97d24f090f49a5f91088d544c80131779f8abe2e22/fastmcp_slim-4.2.8-py3-none-any.whl
-SHA256=632d10e3c5e9436c9deff8704559e4e695a73f50b8d1b054db56e5de8dd27040
+VERSION=4.2.10
+TARBALL=https://files.pythonhosted.org/packages/ef/1b/79540a36ae7a96785e2dab0967fc3462abb9f58cf268b37c56fd16b8c57d/fastmcp_slim-4.2.10-py3-none-any.whl
+SHA256=9f766c00705f6922cd005a5d177439dc7957538ef4870457b9ca7b85b918b2d5
 DEPS="python3 python3-exceptiongroup python3-mcp-types python3-platformdirs python3-pydantic python3-pydantic-settings python3-email-validator python3-python-dotenv python3-rich python3-typing-extensions"
 # Python modules are imported, not linked: what they need is named here.
 RUNTIME_DEPS="python3 python3-exceptiongroup python3-mcp-types python3-platformdirs python3-pydantic python3-pydantic-settings python3-email-validator python3-python-dotenv python3-rich python3-typing-extensions"

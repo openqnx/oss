@@ -1,7 +1,9 @@
 VERSION=1.28.10
 SRCROOT="$SRC_DIR/gstreamer"
 SUBDIR=subprojects/gst-plugins-bad
-DEPS="gst-plugins-base x265 openh264 aom svt-av1 fdk-aac libwebp openssl pango cairo wayland wayland-protocols libdrm-headers"
+# libsrtp: the srtpenc/srtpdec elements (SRTP/SRTCP, RFC 3711) for RTSP and
+# RTP streaming and webrtcbin.
+DEPS="gst-plugins-base x265 openh264 aom svt-av1 fdk-aac libwebp openssl pango cairo wayland wayland-protocols libdrm-headers libsrtp"
 BUILDSYS=meson
 # This plugin set probes for well over a hundred optional dependencies, most of
 # them desktop-Linux only. Turn the auto-detection off and name what we ported.
@@ -12,6 +14,7 @@ MESON_ARGS_EXTRA=(
   # codecs we built from source in this workspace
   -Dx265=enabled -Dopenh264=enabled -Daom=enabled
   -Dsvtav1=enabled -Dfdkaac=enabled -Dwebp=enabled
+  -Dsrtp=enabled
   # pure-C element sets with no external dependency
   -Dvideoparsers=enabled -Dmpegtsdemux=enabled -Dmpegtsmux=enabled
   -Dmpegpsmux=enabled -Dclosedcaption=enabled -Dcodecalpha=enabled

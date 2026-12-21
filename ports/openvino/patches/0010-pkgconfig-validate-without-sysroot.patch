@@ -9,11 +9,9 @@ so it runs with that variable unset; every other pkg-config call keeps it.
 
 Upstream-Status: Pending
 
-diff --git a/src/cmake/openvino.cmake b/src/cmake/openvino.cmake
-index d903081a..5a675206 100644
 --- a/src/cmake/openvino.cmake
 +++ b/src/cmake/openvino.cmake
-@@ -325,7 +325,10 @@ if(ENABLE_PKGCONFIG_GEN)
+@@ -379,7 +379,10 @@
                  -D PKGCONFIG_OpenVINO_FRONTENDS=${PKGCONFIG_OpenVINO_FRONTENDS}
                  -D PKGCONFIG_OpenVINO_PRIVATE_DEPS=${PKGCONFIG_OpenVINO_PRIVATE_DEPS}
                  -P "${CMAKE_CURRENT_SOURCE_DIR}/cmake/pkg_config_gen.cmake"

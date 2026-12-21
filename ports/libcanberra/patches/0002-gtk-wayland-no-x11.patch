@@ -1,0 +1,72 @@
+GTK: call the X11 property helpers only on X11 displays (Wayland)
+
+libcanberra-gtk3 and its GTK module read X window properties (the
+_NET_WM_DESKTOP of a window, the root window's _NET_CURRENT_DESKTOP, a
+window's _XEMBED_INFO) and the window's XID through GDK's X11 calls without
+asking whether the display is an X11 one. This desktop runs GTK 3 on Wayland
+(labwc): there GDK_DISPLAY_XDISPLAY() is NULL and XGetWindowProperty() on it
+crashes the program -- xfce4-notifyd calls ca_gtk_proplist_set_for_widget()
+for every notification that has a sound. The helpers now answer "no desktop
+number" / "not an XEMBED window" and the XID property is left out unless the
+display and window really are X11 ones (GDK_IS_X11_DISPLAY/GDK_IS_X11_WINDOW);
+on X11 nothing changes. The distributions carry the same kind of fix
+("gtk: Don't assume all GdkDisplays are GdkX11Displays").
+
+Upstream-Status: Pending (not QNX-specific: any GTK 3 Wayland session)
+
+--- a/src/canberra-gtk-module.c
++++ b/src/canberra-gtk-module.c
+@@ -307,6 +307,10 @@
+         guchar *data = NULL;
+         gint ret = -1;
+ 
++        /* Only an X11 display has X window properties (Wayland: no desktop number). */
++        if (!GDK_IS_X11_DISPLAY(d) || !GDK_IS_X11_WINDOW(w))
++                return -1;
++
+         if (XGetWindowProperty(GDK_DISPLAY_XDISPLAY(d), GDK_WINDOW_XID(w),
+                                gdk_x11_get_xatom_by_name_for_display(d, "_NET_WM_DESKTOP"),
+                                0, G_MAXLONG, False, XA_CARDINAL, &type_return,
+@@ -335,6 +339,9 @@
+         guchar *data = NULL;
+         gint ret = -1;
+ 
++        if (!GDK_IS_X11_DISPLAY(d))
++                return -1;
++
+         if (XGetWindowProperty(GDK_DISPLAY_XDISPLAY(d), DefaultRootWindow(GDK_DISPLAY_XDISPLAY(d)),
+                                gdk_x11_get_xatom_by_name_for_display(d, "_NET_CURRENT_DESKTOP"),
+                                0, G_MAXLONG, False, XA_CARDINAL, &type_return,
+@@ -368,6 +375,10 @@
+         /* Gnome Panel applets are XEMBED windows. We need to make sure we
+          * ignore them */
+ 
++        /* XEMBED exists only on X11. */
++        if (!GDK_IS_X11_DISPLAY(d) || !GDK_IS_X11_WINDOW(w))
++                return FALSE;
++
+         xembed = gdk_x11_get_xatom_by_name_for_display(d, "_XEMBED_INFO");
+ 
+         /* be robust against not existing XIDs (LP: #834403) */
+--- a/src/canberra-gtk.c
++++ b/src/canberra-gtk.c
+@@ -185,6 +185,10 @@
+         guchar *data = NULL;
+         gint ret = -1;
+ 
++        /* Only an X11 display has X window properties (Wayland: no desktop number). */
++        if (!GDK_IS_X11_DISPLAY(d) || !GDK_IS_X11_WINDOW(w))
++                return -1;
++
+         if (XGetWindowProperty(GDK_DISPLAY_XDISPLAY(d), GDK_WINDOW_XID(w),
+                                gdk_x11_get_xatom_by_name_for_display(d, "_NET_WM_DESKTOP"),
+                                0, G_MAXLONG, False, XA_CARDINAL, &type_return,
+@@ -258,7 +262,7 @@
+                 GdkDisplay *display = NULL;
+                 gint x = -1, y = -1, width = -1, height = -1, screen_width = -1, screen_height = -1;
+ 
+-                if ((dw = gtk_widget_get_window(GTK_WIDGET(w))))
++                if ((dw = gtk_widget_get_window(GTK_WIDGET(w))) && GDK_IS_X11_WINDOW(dw))
+                         if ((ret = ca_proplist_setf(p, CA_PROP_WINDOW_X11_XID, "%lu", (unsigned long) GDK_WINDOW_XID(dw))) < 0)
+                                 return ret;
+ 

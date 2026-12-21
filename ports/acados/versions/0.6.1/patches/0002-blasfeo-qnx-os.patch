@@ -1,0 +1,15 @@
+BLASFEO's assembly kernels have one calling-convention and section variant per OS (OS_LINUX, OS_MAC, OS_WINDOWS) and fail with 'wrong OS' (x86_64) or are left empty (aarch64, undefined kernel_* symbols at link) when none is set. QNX uses the same ELF object format and System V / AAPCS64 calling conventions as Linux, so it takes the Linux variant.
+
+Upstream-Status: QNX-specific
+
+--- a/external/blasfeo/CMakeLists.txt
++++ b/external/blasfeo/CMakeLists.txt
+@@ -342,7 +342,7 @@
+ endif()
+ 
+ # Detect the system
+-if(CMAKE_SYSTEM_NAME MATCHES "Linux")
++if(CMAKE_SYSTEM_NAME MATCHES "Linux" OR CMAKE_SYSTEM_NAME STREQUAL "QNX")
+ 	set(CMAKE_C_FLAGS "${CMAKE_C_FLAGS} -DOS_LINUX")
+ 	set(CMAKE_ASM_FLAGS "${CMAKE_ASM_FLAGS} -DOS_LINUX")
+ endif()

@@ -1,4 +1,4 @@
-# python3-pyqt-builder 1.21.0
+# python3-pyqt-builder 1.22.0
 
 > The PEP 517 build system for PyQt and other sip bindings
 
@@ -6,8 +6,8 @@
 
 | | |
 |---|---|
-| Upstream | https://files.pythonhosted.org/packages/f3/d8/2a70fabebb7d84a0a94dca13e8102090042593d34125343f2e9d806e63de/pyqt_builder-1.21.0-py3-none-any.whl |
-| SHA-256 | `c36aafc1230e278caf1b28271b9964e85397a5092cc51f3c1c090d7c037edc7f` |
+| Upstream | https://files.pythonhosted.org/packages/8f/7a/8db0e5590c47f79806f3c14cb653bd551fab9088b816eb72ee97a8ab239f/pyqt_builder-1.22.0-py3-none-any.whl |
+| SHA-256 | `6262feb2898311555bc742c59f5c29647daa80abd4d669061dc6eb4d3f551903` |
 | Build system | custom (see recipe) |
 | QNX patches | 0 |
 | Build dependencies | [`python3`](../python3/) [`python3-packaging`](../python3-packaging/) [`python3-sip`](../python3-sip/) |
@@ -79,10 +79,10 @@ source ./env.sh aarch64le              # or x86_64; once per shell
 ### 2. Get the upstream source
 
 ```bash
-URL=https://files.pythonhosted.org/packages/f3/d8/2a70fabebb7d84a0a94dca13e8102090042593d34125343f2e9d806e63de/pyqt_builder-1.21.0-py3-none-any.whl
+URL=https://files.pythonhosted.org/packages/8f/7a/8db0e5590c47f79806f3c14cb653bd551fab9088b816eb72ee97a8ab239f/pyqt_builder-1.22.0-py3-none-any.whl
 mkdir -p dist src/python3-pyqt-builder
 curl -fL -o dist/$(basename $URL) $URL
-echo "c36aafc1230e278caf1b28271b9964e85397a5092cc51f3c1c090d7c037edc7f  dist/$(basename $URL)" | sha256sum -c -
+echo "6262feb2898311555bc742c59f5c29647daa80abd4d669061dc6eb4d3f551903  dist/$(basename $URL)" | sha256sum -c -
 tar xf dist/$(basename $URL) -C src/python3-pyqt-builder --strip-components=1
 ```
 
@@ -115,7 +115,7 @@ Or all of steps 2–4 at once: `./scripts/qnxbuild -a $QNX_ARCH python3-pyqt-bui
 
 ### 5. What it installs
 
-79 files under `/usr/local`, 2 programs.
+78 files under `/usr/local`, 2 programs.
 
 ```
 /usr/local/bin/pyqt-bundle
@@ -191,13 +191,15 @@ Results recorded in [`tests/results/`](../../tests/results/) (`scripts/record-re
 |---|---|---|---|---|---|---|
 | aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | python3-pyqt-builder 1.21.0-r0 | ❌ FAIL | 2026-12-04 | [log](../../tests/logs/8.0.6/aarch64le/python3-pyqt-builder-1.21.0-r0.log) |
 | aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | python3-pyqt-builder 1.21.0-r1 | ✅ PASS | 2026-12-05 | [log](../../tests/logs/8.0.6/aarch64le/python3-pyqt-builder-1.21.0-r1.log) |
+| aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | python3-pyqt-builder 1.22.0-r0 | ✅ PASS | 2026-12-21 | [log](../../tests/logs/8.0.6/aarch64le/python3-pyqt-builder-1.22.0-r0.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | python3-pyqt-builder 1.21.0-r1 | ✅ PASS | 2026-12-05 | [log](../../tests/logs/8.0.6/x86_64/python3-pyqt-builder-1.21.0-r1.log) |
+| x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | python3-pyqt-builder 1.22.0-r0 | ✅ PASS | 2026-12-21 | [log](../../tests/logs/8.0.6/x86_64/python3-pyqt-builder-1.22.0-r0.log) |
 
 The targets are stock QNX SDP 8.0 QEMU images; [docs/qemu-test-vms.md](../../docs/qemu-test-vms.md) shows how to build the same ones and run the same commands yourself.
 
 ## Versions
 
-This recipe builds **1.21.0**. Every version stays available: packages in `dists/8.0/<arch>/` (`apk add python3-pyqt-builder=<version>`), sources in `ported/python3-pyqt-builder/<version>/`, results per version in `tests/results/`. Newer upstream releases: `scripts/check-updates python3-pyqt-builder`; port one with `scripts/port-update python3-pyqt-builder`.
+This recipe builds **1.22.0**. Kept from earlier: `1.21.0` ([recipe and patches](versions/1.21.0/)). Every version stays available: packages in `dists/8.0/<arch>/` (`apk add python3-pyqt-builder=<version>`), sources in `ported/python3-pyqt-builder/<version>/`, results per version in `tests/results/`. Newer upstream releases: `scripts/check-updates python3-pyqt-builder`; port one with `scripts/port-update python3-pyqt-builder`.
 
 <details><summary>recipe.sh</summary>
 
@@ -206,9 +208,9 @@ This recipe builds **1.21.0**. Every version stays available: packages in `dists
 # (pyqt-bundle, the pyqtbuild sip project type). Ported by request.
 # Pure Python: the published wheel is platform independent, so it is
 # installed as released (see scripts/lib/pywheel.sh).
-VERSION=1.21.0
-TARBALL=https://files.pythonhosted.org/packages/f3/d8/2a70fabebb7d84a0a94dca13e8102090042593d34125343f2e9d806e63de/pyqt_builder-1.21.0-py3-none-any.whl
-SHA256=c36aafc1230e278caf1b28271b9964e85397a5092cc51f3c1c090d7c037edc7f
+VERSION=1.22.0
+TARBALL=https://files.pythonhosted.org/packages/8f/7a/8db0e5590c47f79806f3c14cb653bd551fab9088b816eb72ee97a8ab239f/pyqt_builder-1.22.0-py3-none-any.whl
+SHA256=6262feb2898311555bc742c59f5c29647daa80abd4d669061dc6eb4d3f551903
 DEPS="python3 python3-packaging python3-sip"
 RUNTIME_DEPS="python3 python3-packaging python3-sip"
 BUILDSYS=custom

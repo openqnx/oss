@@ -1,0 +1,140 @@
+Move the rMQR grid sampling out of the coroutine (GCC 12 bug).
+
+GCC 12 (the SDP 8.0.6 compiler) rejects the C++20 coroutine SampleRMQR()
+with "error: array used as initializer" at its closing brace: the braced
+LocalGrid pattern lists (initializer_list arguments of find()) inside the
+coroutine body trip a GCC 12 coroutine bug (fixed in GCC 13). The part of
+the function after the format-information search -- alignment pattern
+search and grid sampling, the code with those lists -- moves unchanged into
+a plain function, SampleRMQRGrid(), which the coroutine co_yields. Same
+result; nothing else in the library needed changing (every core source
+file passes the QNX compiler).
+
+Upstream-Status: Inappropriate [workaround for a GCC 12 bug]
+
+--- a/core/src/qrcode/QRDetector.cpp
++++ b/core/src/qrcode/QRDetector.cpp
+@@ -863,56 +863,12 @@
+ 	co_yield SampleGrid(image, dim, dim, bestPT);
+ }
+ 
+-DetectorResults SampleRMQR(const BitMatrix& image, const ConcentricPattern& fp)
++// The grid sampling part of SampleRMQR(), as a plain function: GCC 12 fails on
++// the braced pattern lists below inside a coroutine ("array used as
++// initializer" at the closing brace; a GCC 12 coroutine bug, fixed in GCC 13).
++static DetectorResult SampleRMQRGrid(const BitMatrix& image, const PerspectiveTransform& bestPT, const PointI dim,
++									 const Version* version)
+ {
+-	auto fpQuad = FindConcentricPatternCorners(image, fp, fp.size, 2);
+-	if (!fpQuad)
+-		co_return;
+-
+-	auto srcQuad = Rectangle(7, 7, 0.5);
+-
+-	static const PointI FORMAT_INFO_EDGE_COORDS[] = {{8, 0}, {9, 0}, {10, 0}, {11, 0}};
+-	static const PointI FORMAT_INFO_COORDS[] = {
+-		{11, 3}, {11, 2}, {11, 1},
+-		{10, 5}, {10, 4}, {10, 3}, {10, 2}, {10, 1},
+-		{ 9, 5}, { 9, 4}, { 9, 3}, { 9, 2}, { 9, 1},
+-		{ 8, 5}, { 8, 4}, { 8, 3}, { 8, 2}, { 8, 1},
+-	};
+-
+-	FormatInformation bestFI;
+-	PerspectiveTransform bestPT;
+-	BitMatrixCursorF cur(image, {}, {});
+-
+-	for (int i = 0; i < 4; ++i) {
+-		auto mod2Pix = PerspectiveTransform(srcQuad, RotatedCorners(*fpQuad, i));
+-
+-		auto check = [&](int i, bool on) {
+-			return cur.testAt(mod2Pix(centered(FORMAT_INFO_EDGE_COORDS[i]))) == BitMatrixCursorF::Value(on);
+-		};
+-
+-		// check that we see top edge timing pattern modules
+-		if (!check(0, true) || !check(1, false) || !check(2, true) || !check(3, false))
+-			continue;
+-
+-		uint32_t formatInfoBits = 0;
+-		for (auto c : FORMAT_INFO_COORDS)
+-			AppendBit(formatInfoBits, cur.blackAt(mod2Pix(centered(c))));
+-
+-		auto fi = FormatInformation::DecodeRMQR(formatInfoBits, 0 /*formatInfoBits2*/);
+-		if (fi.hammingDistance < bestFI.hammingDistance) {
+-			bestFI = fi;
+-			bestPT = mod2Pix;
+-		}
+-	}
+-
+-	if (!bestFI.isValid())
+-		co_return;
+-
+-	const PointI dim = Version::SymbolSize(bestFI.microVersion, Type::rMQR);
+-	const Version* version = Version::rMQR(bestFI.microVersion);
+-	if (!version)
+-		co_return;
+-
+ 	auto mod2Pix = bestPT;
+ 	auto grid = LocalGrid(image, mod2Pix, dim);
+ 	auto apM = version->alignmentPatternCenters();
+@@ -989,7 +945,60 @@
+ 	if (tr && br)
+ 		mod2Pix = PerspectiveTransform(Rectangle(dim.x, dim.y, 0.5), {*apP(0, 0), *tr, *br, *apP(0, 1)});
+ 
+-	co_yield SampleGrid(image, dim.x, dim.y, mod2Pix, std::move(apP), apM, std::vector{0, dim.y - 1});
++	return SampleGrid(image, dim.x, dim.y, mod2Pix, std::move(apP), apM, std::vector{0, dim.y - 1});
++}
++
++DetectorResults SampleRMQR(const BitMatrix& image, const ConcentricPattern& fp)
++{
++	auto fpQuad = FindConcentricPatternCorners(image, fp, fp.size, 2);
++	if (!fpQuad)
++		co_return;
++
++	auto srcQuad = Rectangle(7, 7, 0.5);
++
++	static const PointI FORMAT_INFO_EDGE_COORDS[] = {{8, 0}, {9, 0}, {10, 0}, {11, 0}};
++	static const PointI FORMAT_INFO_COORDS[] = {
++		{11, 3}, {11, 2}, {11, 1},
++		{10, 5}, {10, 4}, {10, 3}, {10, 2}, {10, 1},
++		{ 9, 5}, { 9, 4}, { 9, 3}, { 9, 2}, { 9, 1},
++		{ 8, 5}, { 8, 4}, { 8, 3}, { 8, 2}, { 8, 1},
++	};
++
++	FormatInformation bestFI;
++	PerspectiveTransform bestPT;
++	BitMatrixCursorF cur(image, {}, {});
++
++	for (int i = 0; i < 4; ++i) {
++		auto mod2Pix = PerspectiveTransform(srcQuad, RotatedCorners(*fpQuad, i));
++
++		auto check = [&](int i, bool on) {
++			return cur.testAt(mod2Pix(centered(FORMAT_INFO_EDGE_COORDS[i]))) == BitMatrixCursorF::Value(on);
++		};
++
++		// check that we see top edge timing pattern modules
++		if (!check(0, true) || !check(1, false) || !check(2, true) || !check(3, false))
++			continue;
++
++		uint32_t formatInfoBits = 0;
++		for (auto c : FORMAT_INFO_COORDS)
++			AppendBit(formatInfoBits, cur.blackAt(mod2Pix(centered(c))));
++
++		auto fi = FormatInformation::DecodeRMQR(formatInfoBits, 0 /*formatInfoBits2*/);
++		if (fi.hammingDistance < bestFI.hammingDistance) {
++			bestFI = fi;
++			bestPT = mod2Pix;
++		}
++	}
++
++	if (!bestFI.isValid())
++		co_return;
++
++	const PointI dim = Version::SymbolSize(bestFI.microVersion, Type::rMQR);
++	const Version* version = Version::rMQR(bestFI.microVersion);
++	if (!version)
++		co_return;
++
++	co_yield SampleRMQRGrid(image, bestPT, dim, version);
+ }
+ 
+ } // namespace ZXing::QRCode

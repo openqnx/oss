@@ -22,9 +22,9 @@
 # No iconv: CPLRecode() keeps to its built-in UTF-8 / ISO-8859-1 / CP437 /
 # CP1252 conversions.
 # The library is libgdal.so.39 (GDAL_SOVERSION of 3.13).
-VERSION=3.13.3
-TARBALL=https://github.com/OSGeo/gdal/releases/download/v3.13.3/gdal-3.13.3.tar.xz
-SHA256=a3348c2102dd91962290007d7c293b467bb1b0cd89f086f24bb97b9b653a9804
+VERSION=3.13.4
+TARBALL=https://github.com/OSGeo/gdal/releases/download/v3.13.4/gdal-3.13.4.tar.xz
+SHA256=25a42ef83b89f24686aea4f6ef83c245c507100a3733543512dad468209d819b
 DEPS="proj geos libtiff libjpeg-turbo libpng zlib libdeflate zstd xz json-c expat sqlite curl"
 BUILDSYS=cmake
 CMAKE_ARGS_EXTRA=( -DBUILD_SHARED_LIBS=ON -DBUILD_APPS=ON -DBUILD_TESTING=OFF

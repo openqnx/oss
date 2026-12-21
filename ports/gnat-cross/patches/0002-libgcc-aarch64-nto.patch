@@ -1,0 +1,105 @@
+Why: libgcc needs a config.host entry for the new target (crtbegin/crtend
+only: crti.o/crtn.o come from the QNX C library), and the unwinder must find
+.eh_frame_hdr through dl_iterate_phdr like the SDP compiler does (its
+crtbegin.o registers no frames). QNX declares dl_iterate_phdr and struct
+dl_phdr_info in <sys/link.h> and has no ElfW macro.
+The shared libgcc has no symbol versions (t-slibgcc-nto: soname only, no
+version script, in place of t-slibgcc-gld and t-slibgcc-elf-ver): QNX's own
+libgcc_s.so.1, which programs and the shared Ada run-time use on the target,
+has none either.
+
+--- a/libgcc/config.host
++++ b/libgcc/config.host
+@@ -424,6 +424,19 @@
+ 	tmake_file="${tmake_file} t-dfprules"
+ 	md_unwind_header=aarch64/aarch64-unwind.h
+ 	;;
++aarch64*-*-nto-qnx*)
++	# QNX Neutrino: crti.o/crtn.o come from the QNX C library; unwind
++	# tables are found through dl_iterate_phdr (PT_GNU_EH_FRAME).
++	extra_parts="crtbegin.o crtend.o"
++	tmake_file="${tmake_file} t-crtstuff-pic t-libgcc-pic t-eh-dw2-dip"
++	# libgcc_s without symbol versions, as QNX's own libgcc_s.so.1 (used
++	# at run time: this one is never installed on a target).
++	tmake_file="${tmake_file} t-slibgcc t-slibgcc-nto"
++	tmake_file="${tmake_file} ${cpu_type}/t-aarch64"
++	tmake_file="${tmake_file} ${cpu_type}/t-lse t-slibgcc-libgcc"
++	tmake_file="${tmake_file} ${cpu_type}/t-softfp t-softfp"
++	md_unwind_header=aarch64/aarch64-unwind.h
++	;;
+ aarch64*-*-freebsd*)
+ 	extra_parts="$extra_parts crtfastmath.o"
+ 	tmake_file="${tmake_file} ${cpu_type}/t-aarch64"
+--- a/libgcc/unwind-dw2-fde-dip.c
++++ b/libgcc/unwind-dw2-fde-dip.c
+@@ -32,7 +32,7 @@
+ 
+ #include "tconfig.h"
+ #include "tsystem.h"
+-#if !defined(inhibit_libc) && !defined(__OpenBSD__)
++#if !defined(inhibit_libc) && !defined(__OpenBSD__) && !defined(__QNX__)
+ #include <elf.h>		/* Get DT_CONFIG.  */
+ #endif
+ #include "coretypes.h"
+@@ -83,9 +83,23 @@
+ # define USE_PT_GNU_EH_FRAME
+ #endif
+ 
++/* QNX Neutrino: dl_iterate_phdr and struct dl_phdr_info are in <sys/link.h>.  */
++#if !defined(inhibit_libc) && defined(HAVE_LD_EH_FRAME_HDR) \
++    && defined(__QNX__)
++# include <sys/link.h>
++# ifdef __LP64__
++#  define ElfW(type) Elf64_##type
++# else
++#  define ElfW(type) Elf32_##type
++# endif
++# define USE_PT_GNU_EH_FRAME
++#endif
++
+ #if defined(USE_PT_GNU_EH_FRAME)
+ 
++#ifndef __QNX__
+ #include <link.h>
++#endif
+ 
+ #ifndef __RELOC_POINTER
+ # define __RELOC_POINTER(ptr, base) ((ptr) + (base))
+@@ -567,7 +581,13 @@
+ #endif
+   data.check_cache = 1;
+ 
++#ifdef __QNX__
++  /* QNX's callback type takes a const struct dl_phdr_info *.  */
++  if (dl_iterate_phdr ((Dl_Iterate_Phdr_t) _Unwind_IteratePhdrCallback,
++		       &data) <= 0)
++#else
+   if (dl_iterate_phdr (_Unwind_IteratePhdrCallback, &data) <= 0)
++#endif
+     return NULL;
+ 
+   _Unwind_Ptr dbase = unw_eh_callback_data_dbase (&data);
+--- a/libgcc/crtstuff.c
++++ b/libgcc/crtstuff.c
+@@ -131,6 +131,14 @@
+ # define USE_PT_GNU_EH_FRAME
+ #endif
+ 
++#if defined(OBJECT_FORMAT_ELF) \
++    && defined(HAVE_LD_EH_FRAME_HDR) \
++    && !defined(inhibit_libc) && !defined(CRTSTUFFT_O) \
++    && defined(__QNX__)
++/* QNX Neutrino: the unwinder finds PT_GNU_EH_FRAME with dl_iterate_phdr.  */
++# define USE_PT_GNU_EH_FRAME
++#endif
++
+ #ifdef USE_EH_FRAME_REGISTRY_ALWAYS
+ # ifndef __LIBGCC_EH_FRAME_SECTION_NAME__
+ #  error "Can't use explicit exception-frame-registration without __LIBGCC_EH_FRAME_SECTION_NAME__"
+--- /dev/null
++++ b/libgcc/config/t-slibgcc-nto
+@@ -0,0 +1,4 @@
++# Build a shared libgcc library for QNX Neutrino with the GNU linker: no
++# symbol versioning, as the libgcc_s.so.1 that QNX itself ships.
++
++SHLIB_LDFLAGS = -Wl,--soname=$(SHLIB_SONAME)

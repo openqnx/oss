@@ -1,4 +1,4 @@
-# python3-setuptools 80.8.0
+# python3-setuptools 84.2.1
 
 > Python library and tools for building and distributing packages
 
@@ -6,8 +6,8 @@
 
 | | |
 |---|---|
-| Upstream | https://files.pythonhosted.org/packages/58/29/93c53c098d301132196c3238c312825324740851d77a8500a2462c0fd888/setuptools-80.8.0-py3-none-any.whl |
-| SHA-256 | `95a60484590d24103af13b686121328cc2736bee85de8936383111e421b9edc0` |
+| Upstream | https://files.pythonhosted.org/packages/ef/55/6dc6d6bb953bdfc52519a0059592c52b6e3b8ad51cf8256dffceb55b0610/setuptools-84.2.1-py3-none-any.whl |
+| SHA-256 | `ca140b45d5325a9478f880e351484f62fef15f336462e449ca0c03c873d589c2` |
 | Build system | custom (see recipe) |
 | QNX patches | 0 |
 | Build dependencies | [`python3`](../python3/) |
@@ -79,10 +79,10 @@ source ./env.sh aarch64le              # or x86_64; once per shell
 ### 2. Get the upstream source
 
 ```bash
-URL=https://files.pythonhosted.org/packages/58/29/93c53c098d301132196c3238c312825324740851d77a8500a2462c0fd888/setuptools-80.8.0-py3-none-any.whl
+URL=https://files.pythonhosted.org/packages/ef/55/6dc6d6bb953bdfc52519a0059592c52b6e3b8ad51cf8256dffceb55b0610/setuptools-84.2.1-py3-none-any.whl
 mkdir -p dist src/python3-setuptools
 curl -fL -o dist/$(basename $URL) $URL
-echo "95a60484590d24103af13b686121328cc2736bee85de8936383111e421b9edc0  dist/$(basename $URL)" | sha256sum -c -
+echo "ca140b45d5325a9478f880e351484f62fef15f336462e449ca0c03c873d589c2  dist/$(basename $URL)" | sha256sum -c -
 tar xf dist/$(basename $URL) -C src/python3-setuptools --strip-components=1
 ```
 
@@ -108,13 +108,13 @@ do_install() { qnx_py_install_pure; }
 
 Why the configuration looks like this (from [`recipe.sh`](recipe.sh)):
 
-- setuptools (version as in the QNX Everywhere 8.0.4r1 image). Pure Python: the published wheel is platform independent, so it is installed as released (see scripts/lib/pywheel.sh).
+- setuptools (first ported at the version of the QNX Everywhere 8.0.4r1 image). Since 82 it has no pkg_resources: python3-fs and vcstool, which imported it, carry patches that use importlib.metadata instead. Pure Python: the published wheel is platform independent, so it is installed as released (see scripts/lib/pywheel.sh).
 
 Or all of steps 2–4 at once: `./scripts/qnxbuild -a $QNX_ARCH python3-setuptools`.
 
 ### 5. What it installs
 
-512 files under `/usr/local`.
+348 files under `/usr/local`.
 
 The complete list is `stage/<arch>/.manifest/python3-setuptools` after a build.
 
@@ -174,7 +174,7 @@ PASS python3-setuptools
 2. **Staging audits** (`scripts/check-all`) over what it installs: every undefined symbol resolvable, no library taken from the SDP where this tree builds one, development links present, no duplicate files, no host binaries or build paths, no private copies of libc, every DT_NEEDED a plain soname.
 3. **On the target**: [`test_python3_setuptools`](../../tests/src/) -- a program linked against python3-setuptools the way an application would be -- run on QNX 8.0, each check printing `ok`/`FAIL`:
 
-   - setuptools 80.8.0 (importlib.metadata agrees)
+   - setuptools 84.2.1 (importlib.metadata agrees)
    - qnxdemo.sub
    - 1.2.3
    - shutil.rmtree removes a directory tree (used by bdist_wheel)
@@ -184,8 +184,12 @@ PASS python3-setuptools
    - wheel holds package data and RECORD
    - METADATA: name, Requires-Dist, Requires-Python
    - WHEEL tag py3-none-any
-   - pkg_resources.Requirement.parse
-   - parse_version ordering
+   - packaging Requirement: name, extras, specifier
+   - packaging Version ordering
+   - pkg_resources is gone (removed in setuptools 82)
+   - … imports without pkg_resources (…)…
+   - osfs
+   - vcstool: entry point of 'vcs imp' is vcstool.commands.import_:main
 
 Results recorded in [`tests/results/`](../../tests/results/) (`scripts/record-results`, `scripts/verify-on-target`):
 
@@ -195,26 +199,30 @@ Results recorded in [`tests/results/`](../../tests/results/) (`scripts/record-re
 | aarch64le | QEMU aarch64le, vanilla mkqnximage image | apk:local-dists | python3-setuptools 80.8.0-r0 | ✅ PASS | 2026-11-01 | [log](../../tests/logs/aarch64le/python3-setuptools-80.8.0-r0.log) |
 | aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | python3-setuptools 80.8.0-r0 | ✅ PASS | 2026-11-25 | [log](../../tests/logs/8.0.6/aarch64le/python3-setuptools-80.8.0-r0.log) |
 | aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | python3-setuptools 80.8.0-r1 | ✅ PASS | 2026-11-28 | [log](../../tests/logs/8.0.6/aarch64le/python3-setuptools-80.8.0-r1.log) |
+| aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | python3-setuptools 84.2.1-r0 | ✅ PASS | 2026-12-22 | [log](../../tests/logs/8.0.6/aarch64le/python3-setuptools-84.2.1-r0.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image | apk:local-dists | python3-setuptools 80.8.0-r0 | ✅ PASS | 2026-10-31 | [log](../../tests/logs/x86_64/python3-setuptools-80.8.0-r0.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image | apk:local-dists | python3-setuptools 80.8.0-r0 | ✅ PASS | 2026-11-01 | [log](../../tests/logs/x86_64/python3-setuptools-80.8.0-r0.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | python3-setuptools 80.8.0-r0 | ✅ PASS | 2026-11-24 | [log](../../tests/logs/8.0.6/x86_64/python3-setuptools-80.8.0-r0.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | python3-setuptools 80.8.0-r1 | ✅ PASS | 2026-11-27 | [log](../../tests/logs/8.0.6/x86_64/python3-setuptools-80.8.0-r1.log) |
+| x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | python3-setuptools 84.2.1-r0 | ✅ PASS | 2026-12-21 | [log](../../tests/logs/8.0.6/x86_64/python3-setuptools-84.2.1-r0.log) |
 
 The targets are stock QNX SDP 8.0 QEMU images; [docs/qemu-test-vms.md](../../docs/qemu-test-vms.md) shows how to build the same ones and run the same commands yourself.
 
 ## Versions
 
-This recipe builds **80.8.0**. Every version stays available: packages in `dists/8.0/<arch>/` (`apk add python3-setuptools=<version>`), sources in `ported/python3-setuptools/<version>/`, results per version in `tests/results/`. Newer upstream releases: `scripts/check-updates python3-setuptools`; port one with `scripts/port-update python3-setuptools`.
+This recipe builds **84.2.1**. Kept from earlier: `80.8.0` ([recipe and patches](versions/80.8.0/)). Every version stays available: packages in `dists/8.0/<arch>/` (`apk add python3-setuptools=<version>`), sources in `ported/python3-setuptools/<version>/`, results per version in `tests/results/`. Newer upstream releases: `scripts/check-updates python3-setuptools`; port one with `scripts/port-update python3-setuptools`.
 
 <details><summary>recipe.sh</summary>
 
 ```bash
-# setuptools (version as in the QNX Everywhere 8.0.4r1 image).
+# setuptools (first ported at the version of the QNX Everywhere 8.0.4r1
+# image). Since 82 it has no pkg_resources: python3-fs and vcstool, which
+# imported it, carry patches that use importlib.metadata instead.
 # Pure Python: the published wheel is platform independent, so it is
 # installed as released (see scripts/lib/pywheel.sh).
-VERSION=80.8.0
-TARBALL=https://files.pythonhosted.org/packages/58/29/93c53c098d301132196c3238c312825324740851d77a8500a2462c0fd888/setuptools-80.8.0-py3-none-any.whl
-SHA256=95a60484590d24103af13b686121328cc2736bee85de8936383111e421b9edc0
+VERSION=84.2.1
+TARBALL=https://files.pythonhosted.org/packages/ef/55/6dc6d6bb953bdfc52519a0059592c52b6e3b8ad51cf8256dffceb55b0610/setuptools-84.2.1-py3-none-any.whl
+SHA256=ca140b45d5325a9478f880e351484f62fef15f336462e449ca0c03c873d589c2
 DEPS="python3"
 BUILDSYS=custom
 source "$WS/scripts/lib/pywheel.sh"

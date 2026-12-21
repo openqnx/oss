@@ -10,7 +10,7 @@ VERSION=1.6.0-alpha.7; GIT=https://github.com/eclipse-uprotocol/up-spec.git; REF
 # pairs with up-cpp 1.0.1.
 DEPS="protobuf"
 # The .pb.cc files are generated with the protobuf component's build-machine
-# protoc (29.3, the runtime's version: protobuf 29 gencode compiles only
+# protoc (29.6, the runtime's version: protobuf 29 gencode compiles only
 # against its own runtime); the staged protoc is a QNX program.
 do_configure() {
   local HOST_PROTOC

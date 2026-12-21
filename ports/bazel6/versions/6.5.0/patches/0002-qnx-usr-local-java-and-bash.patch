@@ -1,0 +1,35 @@
+The JDK and bash where this tree installs them: /usr/local.
+
+QNX's patch names /usr/lib/jvm/java-25-openjdk as the Java the client starts
+the server with when JAVA_HOME is not set, and leaves the shell for genrules
+and tests at Bazel's fallback, /bin/bash: where QNX's own packages put them.
+The openjdk25 and bash packages built here install under /usr/local, and a
+QNX system has no /bin/bash of its own, so Bazel started without JAVA_HOME
+found no Java, and every genrule failed to start its shell. Both defaults
+name the /usr/local paths on QNX, as Bazel does for FreeBSD and OpenBSD
+(--server_javabase, JAVA_HOME and --shell_executable / BAZEL_SH still
+override them).
+
+Upstream-Status: QNX-specific
+
+--- a/src/main/cpp/blaze_util_bsd.cc
++++ b/src/main/cpp/blaze_util_bsd.cc
+@@ -18,7 +18,7 @@
+ #elif defined(__OpenBSD__)
+ # define STANDARD_JAVABASE "/usr/local/jdk-17"
+ #elif defined(__QNX__)
+-# define STANDARD_JAVABASE "/usr/lib/jvm/java-25-openjdk"
++# define STANDARD_JAVABASE "/usr/local/lib/jvm/java-25-openjdk"
+ #else
+ # error This BSD is not supported
+ #endif
+--- a/src/main/java/com/google/devtools/build/lib/bazel/rules/BazelRuleClassProvider.java
++++ b/src/main/java/com/google/devtools/build/lib/bazel/rules/BazelRuleClassProvider.java
+@@ -174,6 +174,7 @@
+           .put(OS.WINDOWS, PathFragment.create("c:/tools/msys64/usr/bin/bash.exe"))
+           .put(OS.FREEBSD, PathFragment.create("/usr/local/bin/bash"))
+           .put(OS.OPENBSD, PathFragment.create("/usr/local/bin/bash"))
++          .put(OS.QNX, PathFragment.create("/usr/local/bin/bash"))
+           .put(OS.UNKNOWN, FALLBACK_SHELL)
+           .buildOrThrow();
+ 

@@ -1,4 +1,4 @@
-# python3-caio 0.12.10
+# python3-caio 1.0.0
 
 > Asynchronous file I/O for asyncio (thread-pool backend)
 
@@ -6,11 +6,11 @@
 
 | | |
 |---|---|
-| Upstream | https://files.pythonhosted.org/packages/5c/c3/1c44005ec4d4c3f7c51b707308efe7836ee16c466f4ff2e2a6f2089eceee/caio-0.12.10-py3-none-any.whl |
-| SHA-256 | `b34a5483b987d207348ebbf86921bc42f08abcde833b91e0caa8760c7daa2f03` |
+| Upstream | https://files.pythonhosted.org/packages/14/7e/21d62ed8a9fc28de1eeb6fac2049363ba00094c203f61469d5b58463b41c/caio-1.0.0.tar.gz |
+| SHA-256 | `73c0f37b67fd058ecbe46b981177eda48f76c28b98501aae6fb3390b2bc3f815` |
 | Build system | custom (see recipe) |
 | QNX patches | 0 |
-| Build dependencies | [`python3`](../python3/) |
+| Build dependencies | [`python3`](../python3/) [`python3-maturin`](../python3-maturin/) [`rust`](../rust/) |
 | Run-time dependencies | none (QNX SDP only) |
 | Targets | QNX SDP 8.0 — `aarch64le`, `x86_64` |
 | On-target test | [`test_python3_caio`](../../tests/src/) |
@@ -65,24 +65,24 @@ source ./env.sh aarch64le              # or x86_64; once per shell
 
 `env.sh` sets up the cross compiler (`qcc`/`q++`), the staging tree `stage/<arch>/usr/local` (= `/usr/local` on the target), pkg-config, and the CMake/Meson toolchain files.
 
-**Build the dependencies first** (15 component(s)), or let `qnxbuild` do it:
+**Build the dependencies first** (17 component(s)), or let `qnxbuild` do it:
 
 ```bash
-./scripts/qnxbuild python3
+./scripts/qnxbuild python3 python3-maturin rust
 ```
 
-<details><summary>Full build chain (15)</summary>
+<details><summary>Full build chain (17)</summary>
 
-[`bzip2`](../bzip2/) [`expat`](../expat/) [`gdbm`](../gdbm/) [`gettext`](../gettext/) [`libffi`](../libffi/) [`libiconv`](../libiconv/) [`libunistring`](../libunistring/) [`ncurses`](../ncurses/) [`openssl`](../openssl/) [`python3`](../python3/) [`readline`](../readline/) [`sqlite`](../sqlite/) [`xz`](../xz/) [`zlib`](../zlib/) [`zstd`](../zstd/)
+[`bzip2`](../bzip2/) [`expat`](../expat/) [`gdbm`](../gdbm/) [`gettext`](../gettext/) [`libffi`](../libffi/) [`libiconv`](../libiconv/) [`libunistring`](../libunistring/) [`ncurses`](../ncurses/) [`openssl`](../openssl/) [`python3`](../python3/) [`python3-maturin`](../python3-maturin/) [`readline`](../readline/) [`rust`](../rust/) [`sqlite`](../sqlite/) [`xz`](../xz/) [`zlib`](../zlib/) [`zstd`](../zstd/)
 </details>
 
 ### 2. Get the upstream source
 
 ```bash
-URL=https://files.pythonhosted.org/packages/5c/c3/1c44005ec4d4c3f7c51b707308efe7836ee16c466f4ff2e2a6f2089eceee/caio-0.12.10-py3-none-any.whl
+URL=https://files.pythonhosted.org/packages/14/7e/21d62ed8a9fc28de1eeb6fac2049363ba00094c203f61469d5b58463b41c/caio-1.0.0.tar.gz
 mkdir -p dist src/python3-caio
 curl -fL -o dist/$(basename $URL) $URL
-echo "b34a5483b987d207348ebbf86921bc42f08abcde833b91e0caa8760c7daa2f03  dist/$(basename $URL)" | sha256sum -c -
+echo "73c0f37b67fd058ecbe46b981177eda48f76c28b98501aae6fb3390b2bc3f815  dist/$(basename $URL)" | sha256sum -c -
 tar xf dist/$(basename $URL) -C src/python3-caio --strip-components=1
 ```
 
@@ -90,32 +90,45 @@ tar xf dist/$(basename $URL) -C src/python3-caio --strip-components=1
 
 None — the upstream source builds for QNX unmodified; everything QNX-specific is in the configuration below and in the shared toolchain files.
 
+More QNX changes, outside the main source tree:
+
+- [`crate-patches/`](crate-patches/) — 1 patches for Rust crates the build uses, each applied to the released crate at the version Cargo.lock pins
+
 ### 4. Configure, build and install into the staging tree
 
-This component uses its own build steps (`do_build`, `do_install`), run with `S` = the source tree, `B` = the build directory:
+This component uses its own build steps (`do_configure`, `do_build`, `do_install`), run with `S` = the source tree, `B` = the build directory:
 
 ```bash
 S=src/python3-caio; B=build/$QNX_ARCH/python3-caio; mkdir -p $B
 ```
 
 ```bash
-do_build() { :; }
+do_patch() { qnx_pyrust_crates "$SRCROOT"; }
 ```
 
 ```bash
-do_install() { qnx_py_install_pure; }
+do_configure() { qnx_py_venv; }
+```
+
+```bash
+do_build() { qnx_maturin_wheel; }
+```
+
+```bash
+do_install() { qnx_py_install; }
 ```
 
 Why the configuration looks like this (from [`recipe.sh`](recipe.sh)):
 
-- caio: asynchronous file I/O for asyncio. Its C backends are Linux's (linux_aio, io_uring) and a thread-pool one; the pure Python wheel installed here has the python_aio backend (a thread pool, pure Python), which is what caio selects when no compiled backend is present, so it is platform independent. Pure Python: the published wheel is platform independent, so it is installed as released (see scripts/lib/pywheel.sh).
+- caio: asynchronous file I/O for asyncio. Since 1.0 its compiled backends are one Rust extension module, caio._native (PyO3, built with maturin): linux_aio and io_uring (Linux only, compiled out elsewhere) and a thread pool doing pread/pwrite (thread_aio, every Unix). On QNX the module holds the thread pool, which caio then prefers; the pure Python thread-pool backend (python_aio) stays selectable with CAIO_IMPL=python. 0.12.10 was the pure Python wheel (python_aio only); 1.0.0 publishes no platform independent wheel, and aiofile 3.14 requires caio ~= 1.0.0. A PyO3 extension module built with maturin for the QNX target (scripts/lib/pyrust.sh); Cargo.lock in the source distribution pins the crates.
 - Python modules are imported, not linked: what they need is named here.
+- libc held at 0.2.186 (the lock has 0.2.191), target-lexicon at 0.13.6 with crate-patches/ (see scripts/lib/pyrust.sh). pyo3 0.30 and crossbeam-channel 0.5 need Rust 1.85 at most (ports/rust is 1.90).
 
 Or all of steps 2–4 at once: `./scripts/qnxbuild -a $QNX_ARCH python3-caio`.
 
 ### 5. What it installs
 
-20 files under `/usr/local`.
+24 files under `/usr/local`.
 
 The complete list is `stage/<arch>/.manifest/python3-caio` after a build.
 
@@ -175,50 +188,69 @@ PASS python3-caio
 2. **Staging audits** (`scripts/check-all`) over what it installs: every undefined symbol resolvable, no library taken from the SDP where this tree builds one, development links present, no duplicate files, no host binaries or build paths, no private copies of libc, every DT_NEEDED a plain soname.
 3. **On the target**: [`test_python3_caio`](../../tests/src/) -- a program linked against python3-caio the way an application would be -- run on QNX 8.0, each check printing `ok`/`FAIL`:
 
-   - only the pure-Python implementation: python_aio
-   - variants: python_aio
+   - caio._native is the compiled extension module
+   - no Linux AIO or io_uring backend on QNX
+   - preferred: thread_aio (native thread pool)
+   - caio.python_aio
+   - Context and Operation come from the native module
+   - CAIO_IMPL=python selects python_aio
    - CAIO_IMPL=linux is refused with a warning
-   - 64 concurrent 4 KiB writes at their offsets, fsync, fdsync
-   - the file has the 64 blocks in order
-   - read 10 bytes inside block 7
-   - 64 concurrent reads in reverse order
-   - a read past the end is short, beyond it empty
-   - write returns the byte count
+   - …: 64 concurrent 4 KiB writes at their offsets, fsync, fdsync
+   - …: the file has the 64 blocks in order
+   - …: read 10 bytes inside block 7
+   - …: 64 concurrent reads in reverse order
+   - …: a read past the end is short, beyond it empty
+   - …: write returns the byte count
+   - …: stat by fd and by path: 262144 bytes
+   - …: truncate to 5000 bytes
+   - …: close_file closed the descriptor
 
 Results recorded in [`tests/results/`](../../tests/results/) (`scripts/record-results`, `scripts/verify-on-target`):
 
 | Arch | Target | Installed from | Version | Result | Date | Log |
 |---|---|---|---|---|---|---|
 | aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | python3-caio 0.12.10-r0 | ✅ PASS | 2026-12-12 | [log](../../tests/logs/8.0.6/aarch64le/python3-caio-0.12.10-r0.log) |
+| aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | python3-caio 1.0.0-r0 | ✅ PASS | 2026-12-22 | [log](../../tests/logs/8.0.6/aarch64le/python3-caio-1.0.0-r0.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | python3-caio 0.12.10-r0 | ✅ PASS | 2026-12-12 | [log](../../tests/logs/8.0.6/x86_64/python3-caio-0.12.10-r0.log) |
+| x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | python3-caio 1.0.0-r0 | ✅ PASS | 2026-12-21 | [log](../../tests/logs/8.0.6/x86_64/python3-caio-1.0.0-r0.log) |
 
 The targets are stock QNX SDP 8.0 QEMU images; [docs/qemu-test-vms.md](../../docs/qemu-test-vms.md) shows how to build the same ones and run the same commands yourself.
 
 ## Versions
 
-This recipe builds **0.12.10**. Every version stays available: packages in `dists/8.0/<arch>/` (`apk add python3-caio=<version>`), sources in `ported/python3-caio/<version>/`, results per version in `tests/results/`. Newer upstream releases: `scripts/check-updates python3-caio`; port one with `scripts/port-update python3-caio`.
+This recipe builds **1.0.0**. Kept from earlier: `0.12.10` ([recipe and patches](versions/0.12.10/)). Every version stays available: packages in `dists/8.0/<arch>/` (`apk add python3-caio=<version>`), sources in `ported/python3-caio/<version>/`, results per version in `tests/results/`. Newer upstream releases: `scripts/check-updates python3-caio`; port one with `scripts/port-update python3-caio`.
 
 <details><summary>recipe.sh</summary>
 
 ```bash
-# caio: asynchronous file I/O for asyncio. Its C backends are Linux's
-# (linux_aio, io_uring) and a thread-pool one; the pure Python wheel
-# installed here has the python_aio backend (a thread pool, pure Python),
-# which is what caio selects when no compiled backend is present, so it is
-# platform independent.
-# Pure Python: the published wheel is platform independent, so it is
-# installed as released (see scripts/lib/pywheel.sh).
-VERSION=0.12.10
-TARBALL=https://files.pythonhosted.org/packages/5c/c3/1c44005ec4d4c3f7c51b707308efe7836ee16c466f4ff2e2a6f2089eceee/caio-0.12.10-py3-none-any.whl
-SHA256=b34a5483b987d207348ebbf86921bc42f08abcde833b91e0caa8760c7daa2f03
-DEPS="python3"
+# caio: asynchronous file I/O for asyncio. Since 1.0 its compiled backends
+# are one Rust extension module, caio._native (PyO3, built with maturin):
+# linux_aio and io_uring (Linux only, compiled out elsewhere) and a thread
+# pool doing pread/pwrite (thread_aio, every Unix). On QNX the module holds
+# the thread pool, which caio then prefers; the pure Python thread-pool
+# backend (python_aio) stays selectable with CAIO_IMPL=python.
+# 0.12.10 was the pure Python wheel (python_aio only); 1.0.0 publishes no
+# platform independent wheel, and aiofile 3.14 requires caio ~= 1.0.0.
+# A PyO3 extension module built with maturin for the QNX target
+# (scripts/lib/pyrust.sh); Cargo.lock in the source distribution pins the
+# crates.
+VERSION=1.0.0
+TARBALL=https://files.pythonhosted.org/packages/14/7e/21d62ed8a9fc28de1eeb6fac2049363ba00094c203f61469d5b58463b41c/caio-1.0.0.tar.gz
+SHA256=73c0f37b67fd058ecbe46b981177eda48f76c28b98501aae6fb3390b2bc3f815
+DEPS="python3 python3-maturin rust"
 # Python modules are imported, not linked: what they need is named here.
 RUNTIME_DEPS="python3"
 BUILDSYS=custom
-source "$WS/scripts/lib/pywheel.sh"
-do_fetch() { qnx_py_fetch_wheel; }
-do_build() { :; }
-do_install() { qnx_py_install_pure; }
+source "$WS/scripts/lib/pyrust.sh"
+# libc held at 0.2.186 (the lock has 0.2.191), target-lexicon at 0.13.6
+# with crate-patches/ (see scripts/lib/pyrust.sh). pyo3 0.30 and
+# crossbeam-channel 0.5 need Rust 1.85 at most (ports/rust is 1.90).
+PYRUST_CRATES="libc|0.2.186|- target-lexicon|0.13.6|8c447be3a2abfa84b2d91680c56600bd6b2873866de27b36ec911be705e291da"
+do_fetch() { qnx_py_fetch_sdist; }
+do_patch() { qnx_pyrust_crates "$SRCROOT"; }
+do_configure() { qnx_py_venv; }
+do_build() { qnx_maturin_wheel; }
+do_install() { qnx_py_install; }
 ```
 </details>
 

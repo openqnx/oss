@@ -1,5 +1,5 @@
 # fast_float: header-only C++ implementation of from_chars for floating-point
 # and integer types, several times faster than strtod (Eisel-Lemire
 # algorithm). Build dependency of folly.
-VERSION=8.4.0; GIT=https://github.com/fastfloat/fast_float.git; REF=v8.4.0
+VERSION=9.0.1; GIT=https://github.com/fastfloat/fast_float.git; REF=v9.0.1
 CMAKE_ARGS_EXTRA=( -DFASTFLOAT_TEST=OFF -DFASTFLOAT_INSTALL=ON )

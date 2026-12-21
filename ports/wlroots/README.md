@@ -1,4 +1,4 @@
-# wlroots 0.20.2
+# wlroots 0.20.3
 
 > Modular library for building Wayland compositors
 
@@ -6,7 +6,7 @@
 
 | | |
 |---|---|
-| Upstream | https://gitlab.freedesktop.org/wlroots/wlroots.git (tag `0.20.2`) |
+| Upstream | https://gitlab.freedesktop.org/wlroots/wlroots.git (tag `0.20.3`) |
 | Build system | Meson |
 | QNX patches | 1 |
 | Build dependencies | [`wayland`](../wayland/) [`wayland-protocols`](../wayland-protocols/) [`pixman`](../pixman/) [`libxkbcommon`](../libxkbcommon/) [`lcms2`](../lcms2/) [`libdrm-headers`](../libdrm-headers/) [`linux-headers-input-codes`](../linux-headers-input-codes/) |
@@ -81,7 +81,7 @@ source ./env.sh aarch64le              # or x86_64; once per shell
 ### 2. Get the upstream source
 
 ```bash
-git clone --depth 1 -b 0.20.2 --recurse-submodules --shallow-submodules \
+git clone --depth 1 -b 0.20.3 --recurse-submodules --shallow-submodules \
     https://gitlab.freedesktop.org/wlroots/wlroots.git src/wlroots
 ```
 
@@ -253,16 +253,18 @@ Results recorded in [`tests/results/`](../../tests/results/) (`scripts/record-re
 | aarch64le | QEMU aarch64le, vanilla mkqnximage image | apk:local-dists | wlroots 0.20.2-r0 | ✅ PASS | 2026-11-01 | [log](../../tests/logs/aarch64le/wlroots-0.20.2-r0.log) |
 | aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | wlroots 0.20.2-r0 | ✅ PASS | 2026-11-25 | [log](../../tests/logs/8.0.6/aarch64le/wlroots-0.20.2-r0.log) |
 | aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | wlroots 0.20.2-r1 | ✅ PASS | 2026-12-08 | [log](../../tests/logs/8.0.6/aarch64le/wlroots-0.20.2-r1.log) |
+| aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | wlroots 0.20.3-r0 | ✅ PASS | 2026-12-22 | [log](../../tests/logs/8.0.6/aarch64le/wlroots-0.20.3-r0.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image | apk:local-dists | wlroots 0.20.2-r0 | ✅ PASS | 2026-10-30 | [log](../../tests/logs/x86_64/wlroots-0.20.2-r0.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image | apk:local-dists | wlroots 0.20.2-r0 | ✅ PASS | 2026-11-01 | [log](../../tests/logs/x86_64/wlroots-0.20.2-r0.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | wlroots 0.20.2-r0 | ✅ PASS | 2026-11-24 | [log](../../tests/logs/8.0.6/x86_64/wlroots-0.20.2-r0.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | wlroots 0.20.2-r1 | ✅ PASS | 2026-12-08 | [log](../../tests/logs/8.0.6/x86_64/wlroots-0.20.2-r1.log) |
+| x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | wlroots 0.20.3-r0 | ✅ PASS | 2026-12-22 | [log](../../tests/logs/8.0.6/x86_64/wlroots-0.20.3-r0.log) |
 
 The targets are stock QNX SDP 8.0 QEMU images; [docs/qemu-test-vms.md](../../docs/qemu-test-vms.md) shows how to build the same ones and run the same commands yourself.
 
 ## Versions
 
-This recipe builds **0.20.2**. Every version stays available: packages in `dists/8.0/<arch>/` (`apk add wlroots=<version>`), sources in `ported/wlroots/<version>/`, results per version in `tests/results/`. Newer upstream releases: `scripts/check-updates wlroots`; port one with `scripts/port-update wlroots`.
+This recipe builds **0.20.3**. Kept from earlier: `0.20.2` ([recipe and patches](versions/0.20.2/)). Every version stays available: packages in `dists/8.0/<arch>/` (`apk add wlroots=<version>`), sources in `ported/wlroots/<version>/`, results per version in `tests/results/`. Newer upstream releases: `scripts/check-updates wlroots`; port one with `scripts/port-update wlroots`.
 
 <details><summary>recipe.sh</summary>
 
@@ -273,7 +275,7 @@ This recipe builds **0.20.2**. Every version stays available: packages in `dists
 # SDP's libEGL/libGLESv2. libdrm (drm_fourcc.h) and libgbm come from the SDP
 # (8.0.5 ships both; newer DRM kernel headers: libdrm-headers). The Linux backends (DRM/KMS, libinput, X11) and
 # Xwayland are off.
-VERSION=0.20.2; GIT=https://gitlab.freedesktop.org/wlroots/wlroots.git; REF=0.20.2
+VERSION=0.20.3; GIT=https://gitlab.freedesktop.org/wlroots/wlroots.git; REF=0.20.3
 DEPS="wayland wayland-protocols pixman libxkbcommon lcms2 libdrm-headers linux-headers-input-codes"
 BUILDSYS=meson
 MESON_ARGS_EXTRA=( -Dbackends=qnx-screen -Drenderers=gles2 -Dallocators=auto

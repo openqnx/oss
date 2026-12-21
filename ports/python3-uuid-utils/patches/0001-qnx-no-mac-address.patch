@@ -1,0 +1,39 @@
+Leave out the MAC address lookup on QNX.
+
+uuid-utils finds the node of uuid1()/uuid6() and getnode() through the
+mac_address crate, which has an implementation only for Linux, macOS, the
+BSDs, Android, illumos and Windows (through nix or windows-sys): for QNX
+(target_os "nto") it does not compile. Build without it there, as upstream
+already does for wasm32: getnode() then uses a random 48-bit node with the
+multicast bit set, as RFC 9562 (6.10) allows and as Python's own uuid
+module does when it finds no hardware address. The node is chosen once per
+process; uuid1(node=...) still takes an explicit node.
+
+Upstream-Status: QNX-specific
+
+--- a/Cargo.toml
++++ b/Cargo.toml
+@@ -26,5 +26,5 @@
+     "fast-rng",
+ ]}
+ 
+-[target.'cfg(not(target_arch = "wasm32"))'.dependencies]
++[target.'cfg(not(any(target_arch = "wasm32", target_os = "nto")))'.dependencies]
+ mac_address = "1.2.1"
+--- a/src/lib.rs
++++ b/src/lib.rs
+@@ -1,4 +1,4 @@
+-#[cfg(not(target_arch = "wasm32"))]
++#[cfg(not(any(target_arch = "wasm32", target_os = "nto")))]
+ use mac_address::MacAddressIterator;
+ use pyo3::{
+     IntoPyObjectExt,
+@@ -473,7 +473,7 @@
+         (mac & (1 << 41)) == 0
+     }
+ 
+-    #[cfg(not(target_arch = "wasm32"))]
++    #[cfg(not(any(target_arch = "wasm32", target_os = "nto")))]
+     {
+         let mut first_local_mac: Option<u64> = None;
+         if let Ok(iter) = MacAddressIterator::new() {

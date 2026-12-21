@@ -2,7 +2,7 @@
 
 > cv2-style camera capture (libcamapi) and window display (Screen, GLES) for Python on QNX
 
-**🔴 Dependent** — Needs other components **to build and at run time**. `oss-get` installs the run-time ones with it.
+**🟡 Runtime-standalone** — Needs other components **to build** (listed below), but what it installs runs on the target **on its own**.
 
 | | |
 |---|---|
@@ -10,7 +10,7 @@
 | Build system | custom (see recipe) |
 | QNX patches | 2 |
 | Build dependencies | [`python3`](../python3/) [`numpy`](../numpy/) [`opencv`](../opencv/) [`python3-opencv`](../python3-opencv/) |
-| Run-time dependencies | [`opencv`](../opencv/) |
+| Run-time dependencies | none (QNX SDP only) |
 | Targets | QNX SDP 8.0 — `aarch64le`, `x86_64` |
 | On-target test | [`test_python3_qnx_apis`](../../tests/src/) |
 

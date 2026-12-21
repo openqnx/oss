@@ -1,4 +1,4 @@
-# python3-python-discovery 1.9.11
+# python3-python-discovery 1.9.15
 
 > Finds and inspects Python interpreters (used by virtualenv)
 
@@ -6,8 +6,8 @@
 
 | | |
 |---|---|
-| Upstream | https://files.pythonhosted.org/packages/6a/4c/f77aa7340efc95219c48ff34a4c9f7f34808220b32e1ad7258b54c2c5e2f/python_discovery-1.9.11-py3-none-any.whl |
-| SHA-256 | `d6807cc4100f1479bf06e0758bccd07e51781da9562cae90ab24252516f0fc66` |
+| Upstream | https://files.pythonhosted.org/packages/8c/3e/143a040cc5e561e405a4843c36bfd69a6918eb5467bb901b1a0d7c39788f/python_discovery-1.9.15-py3-none-any.whl |
+| SHA-256 | `00d778df9a6305af0e7dbbe86a5c383f9e6e7480e847b4d7fa0b7675f4c4a63f` |
 | Build system | custom (see recipe) |
 | QNX patches | 0 |
 | Build dependencies | [`python3`](../python3/) [`python3-filelock`](../python3-filelock/) |
@@ -79,10 +79,10 @@ source ./env.sh aarch64le              # or x86_64; once per shell
 ### 2. Get the upstream source
 
 ```bash
-URL=https://files.pythonhosted.org/packages/6a/4c/f77aa7340efc95219c48ff34a4c9f7f34808220b32e1ad7258b54c2c5e2f/python_discovery-1.9.11-py3-none-any.whl
+URL=https://files.pythonhosted.org/packages/8c/3e/143a040cc5e561e405a4843c36bfd69a6918eb5467bb901b1a0d7c39788f/python_discovery-1.9.15-py3-none-any.whl
 mkdir -p dist src/python3-python-discovery
 curl -fL -o dist/$(basename $URL) $URL
-echo "d6807cc4100f1479bf06e0758bccd07e51781da9562cae90ab24252516f0fc66  dist/$(basename $URL)" | sha256sum -c -
+echo "00d778df9a6305af0e7dbbe86a5c383f9e6e7480e847b4d7fa0b7675f4c4a63f  dist/$(basename $URL)" | sha256sum -c -
 tar xf dist/$(basename $URL) -C src/python3-python-discovery --strip-components=1
 ```
 
@@ -200,13 +200,15 @@ Results recorded in [`tests/results/`](../../tests/results/) (`scripts/record-re
 | Arch | Target | Installed from | Version | Result | Date | Log |
 |---|---|---|---|---|---|---|
 | aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | python3-python-discovery 1.9.11-r0 | ✅ PASS | 2026-12-12 | [log](../../tests/logs/8.0.6/aarch64le/python3-python-discovery-1.9.11-r0.log) |
+| aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | python3-python-discovery 1.9.15-r0 | ✅ PASS | 2026-12-21 | [log](../../tests/logs/8.0.6/aarch64le/python3-python-discovery-1.9.15-r0.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | python3-python-discovery 1.9.11-r0 | ✅ PASS | 2026-12-12 | [log](../../tests/logs/8.0.6/x86_64/python3-python-discovery-1.9.11-r0.log) |
+| x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | python3-python-discovery 1.9.15-r0 | ✅ PASS | 2026-12-21 | [log](../../tests/logs/8.0.6/x86_64/python3-python-discovery-1.9.15-r0.log) |
 
 The targets are stock QNX SDP 8.0 QEMU images; [docs/qemu-test-vms.md](../../docs/qemu-test-vms.md) shows how to build the same ones and run the same commands yourself.
 
 ## Versions
 
-This recipe builds **1.9.11**. Every version stays available: packages in `dists/8.0/<arch>/` (`apk add python3-python-discovery=<version>`), sources in `ported/python3-python-discovery/<version>/`, results per version in `tests/results/`. Newer upstream releases: `scripts/check-updates python3-python-discovery`; port one with `scripts/port-update python3-python-discovery`.
+This recipe builds **1.9.15**. Kept from earlier: `1.9.11` ([recipe and patches](versions/1.9.11/)). Every version stays available: packages in `dists/8.0/<arch>/` (`apk add python3-python-discovery=<version>`), sources in `ported/python3-python-discovery/<version>/`, results per version in `tests/results/`. Newer upstream releases: `scripts/check-updates python3-python-discovery`; port one with `scripts/port-update python3-python-discovery`.
 
 <details><summary>recipe.sh</summary>
 
@@ -219,9 +221,9 @@ This recipe builds **1.9.11**. Every version stays available: packages in `dists
 # Its on-disk cache locks with filelock (imported when a probe is cached).
 # Pure Python: the published wheel is platform independent, so it is
 # installed as released (see scripts/lib/pywheel.sh).
-VERSION=1.9.11
-TARBALL=https://files.pythonhosted.org/packages/6a/4c/f77aa7340efc95219c48ff34a4c9f7f34808220b32e1ad7258b54c2c5e2f/python_discovery-1.9.11-py3-none-any.whl
-SHA256=d6807cc4100f1479bf06e0758bccd07e51781da9562cae90ab24252516f0fc66
+VERSION=1.9.15
+TARBALL=https://files.pythonhosted.org/packages/8c/3e/143a040cc5e561e405a4843c36bfd69a6918eb5467bb901b1a0d7c39788f/python_discovery-1.9.15-py3-none-any.whl
+SHA256=00d778df9a6305af0e7dbbe86a5c383f9e6e7480e847b4d7fa0b7675f4c4a63f
 DEPS="python3 python3-filelock"
 # Python modules are imported, not linked: what they need is named here.
 RUNTIME_DEPS="python3 python3-filelock"

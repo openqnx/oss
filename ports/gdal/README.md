@@ -1,4 +1,4 @@
-# gdal 3.13.3
+# gdal 3.13.4
 
 > Geospatial Data Abstraction Library: raster and vector formats, coordinate transformation, gdal/ogr2ogr tools
 
@@ -6,8 +6,8 @@
 
 | | |
 |---|---|
-| Upstream | https://github.com/OSGeo/gdal/releases/download/v3.13.3/gdal-3.13.3.tar.xz |
-| SHA-256 | `a3348c2102dd91962290007d7c293b467bb1b0cd89f086f24bb97b9b653a9804` |
+| Upstream | https://github.com/OSGeo/gdal/releases/download/v3.13.4/gdal-3.13.4.tar.xz |
+| SHA-256 | `25a42ef83b89f24686aea4f6ef83c245c507100a3733543512dad468209d819b` |
 | Build system | CMake |
 | QNX patches | 3 |
 | Build dependencies | [`proj`](../proj/) [`geos`](../geos/) [`libtiff`](../libtiff/) [`libjpeg-turbo`](../libjpeg-turbo/) [`libpng`](../libpng/) [`zlib`](../zlib/) [`libdeflate`](../libdeflate/) [`zstd`](../zstd/) [`xz`](../xz/) [`json-c`](../json-c/) [`expat`](../expat/) [`sqlite`](../sqlite/) [`curl`](../curl/) |
@@ -68,24 +68,24 @@ source ./env.sh aarch64le              # or x86_64; once per shell
 
 `env.sh` sets up the cross compiler (`qcc`/`q++`), the staging tree `stage/<arch>/usr/local` (= `/usr/local` on the target), pkg-config, and the CMake/Meson toolchain files.
 
-**Build the dependencies first** (23 component(s)), or let `qnxbuild` do it:
+**Build the dependencies first** (25 component(s)), or let `qnxbuild` do it:
 
 ```bash
 ./scripts/qnxbuild proj geos libtiff libjpeg-turbo libpng zlib libdeflate zstd xz json-c expat sqlite curl
 ```
 
-<details><summary>Full build chain (23)</summary>
+<details><summary>Full build chain (25)</summary>
 
-[`brotli`](../brotli/) [`c-ares`](../c-ares/) [`curl`](../curl/) [`expat`](../expat/) [`geos`](../geos/) [`gettext`](../gettext/) [`giflib`](../giflib/) [`json-c`](../json-c/) [`libdeflate`](../libdeflate/) [`libiconv`](../libiconv/) [`libjpeg-turbo`](../libjpeg-turbo/) [`libpng`](../libpng/) [`libtiff`](../libtiff/) [`libunistring`](../libunistring/) [`libwebp`](../libwebp/) [`ncurses`](../ncurses/) [`nghttp2`](../nghttp2/) [`openssl`](../openssl/) [`proj`](../proj/) [`sqlite`](../sqlite/) [`xz`](../xz/) [`zlib`](../zlib/) [`zstd`](../zstd/)
+[`brotli`](../brotli/) [`c-ares`](../c-ares/) [`curl`](../curl/) [`expat`](../expat/) [`geos`](../geos/) [`gettext`](../gettext/) [`giflib`](../giflib/) [`json-c`](../json-c/) [`libdeflate`](../libdeflate/) [`libiconv`](../libiconv/) [`libjpeg-turbo`](../libjpeg-turbo/) [`libpng`](../libpng/) [`libtiff`](../libtiff/) [`libunistring`](../libunistring/) [`libwebp`](../libwebp/) [`ncurses`](../ncurses/) [`nghttp2`](../nghttp2/) [`nghttp3`](../nghttp3/) [`ngtcp2`](../ngtcp2/) [`openssl`](../openssl/) [`proj`](../proj/) [`sqlite`](../sqlite/) [`xz`](../xz/) [`zlib`](../zlib/) [`zstd`](../zstd/)
 </details>
 
 ### 2. Get the upstream source
 
 ```bash
-URL=https://github.com/OSGeo/gdal/releases/download/v3.13.3/gdal-3.13.3.tar.xz
+URL=https://github.com/OSGeo/gdal/releases/download/v3.13.4/gdal-3.13.4.tar.xz
 mkdir -p dist src/gdal
 curl -fL -o dist/$(basename $URL) $URL
-echo "a3348c2102dd91962290007d7c293b467bb1b0cd89f086f24bb97b9b653a9804  dist/$(basename $URL)" | sha256sum -c -
+echo "25a42ef83b89f24686aea4f6ef83c245c507100a3733543512dad468209d819b  dist/$(basename $URL)" | sha256sum -c -
 tar xf dist/$(basename $URL) -C src/gdal --strip-components=1
 ```
 
@@ -179,12 +179,12 @@ Or all of steps 2–4 at once: `./scripts/qnxbuild -a $QNX_ARCH gdal`.
 
 ### 5. What it installs
 
-501 files under `/usr/local`: 3 shared-library entries, 30 programs, 102 headers.
+503 files under `/usr/local`: 3 shared-library entries, 30 programs, 102 headers.
 
 ```
 /usr/local/lib/libgdal.so
 /usr/local/lib/libgdal.so.39
-/usr/local/lib/libgdal.so.39.3.13.3
+/usr/local/lib/libgdal.so.39.3.13.4
 /usr/local/bin/gdal
 /usr/local/bin/gdal-config
 /usr/local/bin/gdal_contour
@@ -259,7 +259,7 @@ PASS gdal
 2. **Staging audits** (`scripts/check-all`) over what it installs: every undefined symbol resolvable, no library taken from the SDP where this tree builds one, development links present, no duplicate files, no host binaries or build paths, no private copies of libc, every DT_NEEDED a plain soname.
 3. **On the target**: [`test_gdal`](../../tests/src/) -- a program linked against gdal the way an application would be -- run on QNX 8.0, each check printing `ok`/`FAIL`:
 
-   - GDAL 3.13.3
+   - GDAL 3.13.4
    - drivers GTiff, COG, PNG, JPEG, MEM, VRT, GPKG, GeoJSON, Shapefile, CSV, FlatGeobuf, KML, GPX, SQLite, MBTiles
    - built with GEOS 3.15
    - write 4x3 pixels to a MEM dataset
@@ -286,13 +286,15 @@ Results recorded in [`tests/results/`](../../tests/results/) (`scripts/record-re
 | Arch | Target | Installed from | Version | Result | Date | Log |
 |---|---|---|---|---|---|---|
 | aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | gdal 3.13.3-r0 | ✅ PASS | 2026-12-12 | [log](../../tests/logs/8.0.6/aarch64le/gdal-3.13.3-r0.log) |
+| aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | gdal 3.13.4-r0 | ✅ PASS | 2026-12-21 | [log](../../tests/logs/8.0.6/aarch64le/gdal-3.13.4-r0.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | gdal 3.13.3-r0 | ✅ PASS | 2026-12-12 | [log](../../tests/logs/8.0.6/x86_64/gdal-3.13.3-r0.log) |
+| x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | gdal 3.13.4-r0 | ✅ PASS | 2026-12-21 | [log](../../tests/logs/8.0.6/x86_64/gdal-3.13.4-r0.log) |
 
 The targets are stock QNX SDP 8.0 QEMU images; [docs/qemu-test-vms.md](../../docs/qemu-test-vms.md) shows how to build the same ones and run the same commands yourself.
 
 ## Versions
 
-This recipe builds **3.13.3**. Every version stays available: packages in `dists/8.0/<arch>/` (`apk add gdal=<version>`), sources in `ported/gdal/<version>/`, results per version in `tests/results/`. Newer upstream releases: `scripts/check-updates gdal`; port one with `scripts/port-update gdal`.
+This recipe builds **3.13.4**. Kept from earlier: `3.13.3` ([recipe and patches](versions/3.13.3/)). Every version stays available: packages in `dists/8.0/<arch>/` (`apk add gdal=<version>`), sources in `ported/gdal/<version>/`, results per version in `tests/results/`. Newer upstream releases: `scripts/check-updates gdal`; port one with `scripts/port-update gdal`.
 
 <details><summary>recipe.sh</summary>
 
@@ -321,9 +323,9 @@ This recipe builds **3.13.3**. Every version stays available: packages in `dists
 # No iconv: CPLRecode() keeps to its built-in UTF-8 / ISO-8859-1 / CP437 /
 # CP1252 conversions.
 # The library is libgdal.so.39 (GDAL_SOVERSION of 3.13).
-VERSION=3.13.3
-TARBALL=https://github.com/OSGeo/gdal/releases/download/v3.13.3/gdal-3.13.3.tar.xz
-SHA256=a3348c2102dd91962290007d7c293b467bb1b0cd89f086f24bb97b9b653a9804
+VERSION=3.13.4
+TARBALL=https://github.com/OSGeo/gdal/releases/download/v3.13.4/gdal-3.13.4.tar.xz
+SHA256=25a42ef83b89f24686aea4f6ef83c245c507100a3733543512dad468209d819b
 DEPS="proj geos libtiff libjpeg-turbo libpng zlib libdeflate zstd xz json-c expat sqlite curl"
 BUILDSYS=cmake
 CMAKE_ARGS_EXTRA=( -DBUILD_SHARED_LIBS=ON -DBUILD_APPS=ON -DBUILD_TESTING=OFF

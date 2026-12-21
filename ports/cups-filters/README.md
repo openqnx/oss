@@ -166,7 +166,7 @@ Or all of steps 2–4 at once: `./scripts/qnxbuild -a $QNX_ARCH cups-filters`.
 
 ### 5. What it installs
 
-91 files under `/usr/local`: 4 shared-library entries, 3 programs, 13 headers.
+97 files under `/usr/local`: 4 shared-library entries, 3 programs, 13 headers.
 
 ```
 /usr/local/lib/libcupsfilters.so
@@ -249,6 +249,8 @@ PASS cups-filters
    - PPD: page sizes
    - pdftoraster: CUPS raster (…)
    - rastertopdf: the raster back to a 2-page PDF
+   - gstoraster (Ghostscript): CUPS raster (…)
+   - gstoraster's raster back to a 2-page PDF
 
 Results recorded in [`tests/results/`](../../tests/results/) (`scripts/record-results`, `scripts/verify-on-target`):
 

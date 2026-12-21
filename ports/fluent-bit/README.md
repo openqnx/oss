@@ -1,10 +1,10 @@
-# fluent-bit 5.2.1
+# fluent-bit 5.2.2
 
 **🔴 Dependent** — Needs other components **to build and at run time**. `oss-get` installs the run-time ones with it.
 
 | | |
 |---|---|
-| Upstream | https://github.com/fluent/fluent-bit.git (tag `v5.2.1`) |
+| Upstream | https://github.com/fluent/fluent-bit.git (tag `v5.2.2`) |
 | Build system | CMake |
 | QNX patches | 2 |
 | Build dependencies | [`openssl`](../openssl/) [`c-ares`](../c-ares/) |
@@ -74,7 +74,7 @@ source ./env.sh aarch64le              # or x86_64; once per shell
 ### 2. Get the upstream source
 
 ```bash
-git clone --depth 1 -b v5.2.1 --recurse-submodules --shallow-submodules \
+git clone --depth 1 -b v5.2.2 --recurse-submodules --shallow-submodules \
     https://github.com/fluent/fluent-bit.git src/fluent-bit
 ```
 
@@ -137,7 +137,7 @@ Or all of steps 2–4 at once: `./scripts/qnxbuild -a $QNX_ARCH fluent-bit`.
 
 ### 5. What it installs
 
-215 files under `/usr/local`, 1 programs, 210 headers.
+216 files under `/usr/local`, 1 programs, 211 headers.
 
 ```
 /usr/local/bin/fluent-bit
@@ -201,7 +201,7 @@ PASS fluent-bit
 2. **Staging audits** (`scripts/check-all`) over what it installs: every undefined symbol resolvable, no library taken from the SDP where this tree builds one, development links present, no duplicate files, no host binaries or build paths, no private copies of libc, every DT_NEEDED a plain soname.
 3. **On the target**: [`test_fluent_bit`](../../tests/src/) -- a program linked against fluent-bit the way an application would be -- run on QNX 8.0, each check printing `ok`/`FAIL`:
 
-   - version 5.2.1
+   - version 5.2.2
    - --help lists the options
    - dummy input: 3 records
    - modify filter added os=QNX
@@ -213,19 +213,21 @@ Results recorded in [`tests/results/`](../../tests/results/) (`scripts/record-re
 | Arch | Target | Installed from | Version | Result | Date | Log |
 |---|---|---|---|---|---|---|
 | aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | fluent-bit 5.2.1-r0 | ✅ PASS | 2026-12-07 | [log](../../tests/logs/8.0.6/aarch64le/fluent-bit-5.2.1-r0.log) |
+| aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | fluent-bit 5.2.2-r0 | ✅ PASS | 2026-12-21 | [log](../../tests/logs/8.0.6/aarch64le/fluent-bit-5.2.2-r0.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | fluent-bit 5.2.1-r0 | ✅ PASS | 2026-12-07 | [log](../../tests/logs/8.0.6/x86_64/fluent-bit-5.2.1-r0.log) |
+| x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | fluent-bit 5.2.2-r0 | ✅ PASS | 2026-12-21 | [log](../../tests/logs/8.0.6/x86_64/fluent-bit-5.2.2-r0.log) |
 
 The targets are stock QNX SDP 8.0 QEMU images; [docs/qemu-test-vms.md](../../docs/qemu-test-vms.md) shows how to build the same ones and run the same commands yourself.
 
 ## Versions
 
-This recipe builds **5.2.1**. Every version stays available: packages in `dists/8.0/<arch>/` (`apk add fluent-bit=<version>`), sources in `ported/fluent-bit/<version>/`, results per version in `tests/results/`. Newer upstream releases: `scripts/check-updates fluent-bit`; port one with `scripts/port-update fluent-bit`.
+This recipe builds **5.2.2**. Kept from earlier: `5.2.1` ([recipe and patches](versions/5.2.1/)). Every version stays available: packages in `dists/8.0/<arch>/` (`apk add fluent-bit=<version>`), sources in `ported/fluent-bit/<version>/`, results per version in `tests/results/`. Newer upstream releases: `scripts/check-updates fluent-bit`; port one with `scripts/port-update fluent-bit`.
 
 <details><summary>recipe.sh</summary>
 
 ```bash
 # fluent-bit: log and metrics processor and forwarder (inputs: tail, syslog, TCP, HTTP, CPU/memory ...; outputs: HTTP, Elasticsearch/OpenSearch, Loki, Prometheus, file, stdout ...). Ported by request; see ports/fluent-bit/README.md.
-VERSION=5.2.1; GIT=https://github.com/fluent/fluent-bit.git; REF=v5.2.1
+VERSION=5.2.2; GIT=https://github.com/fluent/fluent-bit.git; REF=v5.2.2
 # OpenSSL for TLS; c-ares (DNS) from its own port, which carries the QNX
 # epoll fix the bundled copy lacks (FLB_PREFER_SYSTEM_LIB_CARES). The other
 # libraries it uses (msgpack, monkey, nghttp2, sqlite, zstd, ...) are bundled

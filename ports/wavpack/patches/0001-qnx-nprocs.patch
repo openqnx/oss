@@ -1,0 +1,31 @@
+Count the processors with sysconf() on QNX.
+
+QNX has no <sys/sysinfo.h> or get_nprocs() (glibc extensions), which the
+programs (cli/utils.c, get_default_worker_threads) use on every GCC system
+that is not a BSD or macOS: the build stops there. On QNX the number of
+online processors comes from sysconf(_SC_NPROCESSORS_ONLN), as POSIX
+systems offer; the rest of the function (at most four worker threads) is
+unchanged.
+
+Upstream-Status: QNX-specific
+
+--- a/cli/utils.c
++++ b/cli/utils.c
+@@ -669,6 +669,8 @@
+ 
+ #if defined(__APPLE__) || defined(__NetBSD__) || defined(__FreeBSD__) || defined(__OpenBSD__) || defined(__DragonFly__)
+ #include <sys/sysctl.h>
++#elif defined(__QNXNTO__)
++#include <unistd.h>
+ #elif defined(__GNUC__) && !defined(_WIN32)
+ #include <sys/sysinfo.h>
+ #endif
+@@ -685,6 +687,8 @@
+     size_t len = sizeof (num_processors);
+     int mib[2] = { CTL_HW, HW_NCPU };
+     sysctl (mib, 2, &num_processors, &len, NULL, 0);
++#elif defined(__QNXNTO__)
++    num_processors = (int) sysconf (_SC_NPROCESSORS_ONLN);
+ #elif defined (__GNUC__)
+     num_processors = get_nprocs ();
+ #endif

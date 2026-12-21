@@ -1,0 +1,22 @@
+A space before -proc:full in the bootstrap Java rules.
+
+QNX's patch adds javac's -proc:full (annotation processing, which JDK 23 and
+later no longer run by default) to the command bootstrap_java_library
+writes, but appends it to the joined --javacopt options without a space:
+with the bootstrap's --javacopt="-g -source 11 -target 11" the command reads
+"-target 11-proc:full", which javac takes as the target release. The option
+is separated like the others.
+
+Upstream-Status: QNX-specific
+
+--- a/tools/build_rules/java_rules_skylark.bzl
++++ b/tools/build_rules/java_rules_skylark.bzl
+@@ -67,7 +67,7 @@
+ 
+     if ctx.files.srcs or ctx.files.srcjars:
+         cmd += "%s/bin/javac" % java_runtime.java_home
+-        cmd += " " + " ".join(javac_options) + "-proc:full"
++        cmd += " " + " ".join(javac_options) + " -proc:full"
+         if compile_time_jars:
+             cmd += " -classpath '" + cmd_helper.join_paths(ctx.configuration.host_path_separator, compile_time_jars) + "'"
+         cmd += " -d " + build_output + files + "\n"

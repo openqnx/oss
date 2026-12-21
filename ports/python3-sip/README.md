@@ -1,4 +1,4 @@
-# python3-sip 6.17.3
+# python3-sip 6.17.4
 
 > Generate Python bindings for C and C++ libraries
 
@@ -6,8 +6,8 @@
 
 | | |
 |---|---|
-| Upstream | https://files.pythonhosted.org/packages/e2/d9/6069bdd7be065166ce0b24f386b1f056a97aa39b4d4261fcd91ebe31f308/sip-6.17.3-py3-none-any.whl |
-| SHA-256 | `6a29643f93415c21c6175c7fda86034fdc215736bea283eea3dc732eb036efe4` |
+| Upstream | https://files.pythonhosted.org/packages/01/df/449e77be3d2fca4bd12a8ec3453bdfe6871e7cc63e118762c837cc501ea0/sip-6.17.4-py3-none-any.whl |
+| SHA-256 | `10abada6fa19d540e391e89c0368945882fb7b4d0d963bbf09ac22c11dae1357` |
 | Build system | custom (see recipe) |
 | QNX patches | 0 |
 | Build dependencies | [`python3`](../python3/) [`python3-packaging`](../python3-packaging/) [`python3-setuptools`](../python3-setuptools/) |
@@ -79,10 +79,10 @@ source ./env.sh aarch64le              # or x86_64; once per shell
 ### 2. Get the upstream source
 
 ```bash
-URL=https://files.pythonhosted.org/packages/e2/d9/6069bdd7be065166ce0b24f386b1f056a97aa39b4d4261fcd91ebe31f308/sip-6.17.3-py3-none-any.whl
+URL=https://files.pythonhosted.org/packages/01/df/449e77be3d2fca4bd12a8ec3453bdfe6871e7cc63e118762c837cc501ea0/sip-6.17.4-py3-none-any.whl
 mkdir -p dist src/python3-sip
 curl -fL -o dist/$(basename $URL) $URL
-echo "6a29643f93415c21c6175c7fda86034fdc215736bea283eea3dc732eb036efe4  dist/$(basename $URL)" | sha256sum -c -
+echo "10abada6fa19d540e391e89c0368945882fb7b4d0d963bbf09ac22c11dae1357  dist/$(basename $URL)" | sha256sum -c -
 tar xf dist/$(basename $URL) -C src/python3-sip --strip-components=1
 ```
 
@@ -115,7 +115,7 @@ Or all of steps 2–4 at once: `./scripts/qnxbuild -a $QNX_ARCH python3-sip`.
 
 ### 5. What it installs
 
-679 files under `/usr/local`, 6 programs.
+678 files under `/usr/local`, 6 programs.
 
 ```
 /usr/local/bin/sip-build
@@ -195,13 +195,15 @@ Results recorded in [`tests/results/`](../../tests/results/) (`scripts/record-re
 |---|---|---|---|---|---|---|
 | aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | python3-sip 6.17.3-r0 | ✅ PASS | 2026-12-04 | [log](../../tests/logs/8.0.6/aarch64le/python3-sip-6.17.3-r0.log) |
 | aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | python3-sip 6.17.3-r1 | ✅ PASS | 2026-12-05 | [log](../../tests/logs/8.0.6/aarch64le/python3-sip-6.17.3-r1.log) |
+| aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | python3-sip 6.17.4-r0 | ✅ PASS | 2026-12-21 | [log](../../tests/logs/8.0.6/aarch64le/python3-sip-6.17.4-r0.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | python3-sip 6.17.3-r1 | ✅ PASS | 2026-12-05 | [log](../../tests/logs/8.0.6/x86_64/python3-sip-6.17.3-r1.log) |
+| x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | python3-sip 6.17.4-r0 | ✅ PASS | 2026-12-21 | [log](../../tests/logs/8.0.6/x86_64/python3-sip-6.17.4-r0.log) |
 
 The targets are stock QNX SDP 8.0 QEMU images; [docs/qemu-test-vms.md](../../docs/qemu-test-vms.md) shows how to build the same ones and run the same commands yourself.
 
 ## Versions
 
-This recipe builds **6.17.3**. Every version stays available: packages in `dists/8.0/<arch>/` (`apk add python3-sip=<version>`), sources in `ported/python3-sip/<version>/`, results per version in `tests/results/`. Newer upstream releases: `scripts/check-updates python3-sip`; port one with `scripts/port-update python3-sip`.
+This recipe builds **6.17.4**. Kept from earlier: `6.17.3` ([recipe and patches](versions/6.17.3/)). Every version stays available: packages in `dists/8.0/<arch>/` (`apk add python3-sip=<version>`), sources in `ported/python3-sip/<version>/`, results per version in `tests/results/`. Newer upstream releases: `scripts/check-updates python3-sip`; port one with `scripts/port-update python3-sip`.
 
 <details><summary>recipe.sh</summary>
 
@@ -210,9 +212,9 @@ This recipe builds **6.17.3**. Every version stays available: packages in `dists
 # sip-install, sip-module); PyQt is built with it. Ported by request.
 # Pure Python: the published wheel is platform independent, so it is
 # installed as released (see scripts/lib/pywheel.sh).
-VERSION=6.17.3
-TARBALL=https://files.pythonhosted.org/packages/e2/d9/6069bdd7be065166ce0b24f386b1f056a97aa39b4d4261fcd91ebe31f308/sip-6.17.3-py3-none-any.whl
-SHA256=6a29643f93415c21c6175c7fda86034fdc215736bea283eea3dc732eb036efe4
+VERSION=6.17.4
+TARBALL=https://files.pythonhosted.org/packages/01/df/449e77be3d2fca4bd12a8ec3453bdfe6871e7cc63e118762c837cc501ea0/sip-6.17.4-py3-none-any.whl
+SHA256=10abada6fa19d540e391e89c0368945882fb7b4d0d963bbf09ac22c11dae1357
 DEPS="python3 python3-packaging python3-setuptools"
 RUNTIME_DEPS="python3 python3-packaging python3-setuptools"
 BUILDSYS=custom

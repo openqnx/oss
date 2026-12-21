@@ -121,7 +121,7 @@ do_configure() {
   fi
   local HOST_PROTOC HOST_PLUGIN
   # The protoc that matches the staged runtime -- the protobuf recipe's host
-  # build (29.3), not the one bundled with gRPC (29.0).  protobuf 29 gencode
+  # build (29.6), not the one bundled with gRPC (29.0).  protobuf 29 gencode
   # #errors unless PROTOBUF_VERSION matches exactly.
   HOST_PROTOC=$(find "$BUILD_DIR/host/protobuf" \( -type f -o -type l \) -name protoc | head -1)
   HOST_PLUGIN=$(find "$HB" \( -type f -o -type l \) -name grpc_cpp_plugin | head -1)
@@ -160,7 +160,7 @@ do_install() { DESTDIR="$STAGE" cmake --install "$B"; }
 
 Why the configuration looks like this (from [`recipe.sh`](recipe.sh)):
 
-- gRPC's build runs protoc and grpc_cpp_plugin to generate its own sources, so both must be *host* binaries. Build a native pass first, then point the cross configure at the tools it produced. protobuf, abseil and c-ares come from their own recipes (PROVIDER=package). With PROVIDER=module gRPC installed its bundled copies over the tree: a second protobuf (29.0 beside 29.3), a second abseil, and c-ares's libcares.pc and libcares.a overwritten by the bundled c-ares.  re2 likewise comes from its own recipe: as a module, gRPC installed its bundled re2's headers over it.
+- gRPC's build runs protoc and grpc_cpp_plugin to generate its own sources, so both must be *host* binaries. Build a native pass first, then point the cross configure at the tools it produced. protobuf, abseil and c-ares come from their own recipes (PROVIDER=package). With PROVIDER=module gRPC installed its bundled copies over the tree: a second protobuf (29.0 beside 29.6), a second abseil, and c-ares's libcares.pc and libcares.a overwritten by the bundled c-ares.  re2 likewise comes from its own recipe: as a module, gRPC installed its bundled re2's headers over it.
 
 Or all of steps 2–4 at once: `./scripts/qnxbuild -a $QNX_ARCH grpc`.
 
@@ -263,6 +263,7 @@ Results recorded in [`tests/results/`](../../tests/results/) (`scripts/record-re
 | aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | grpc 1.85.4-r0 | ✅ PASS | 2026-11-24 | [log](../../tests/logs/8.0.6/aarch64le/grpc-1.85.4-r0.log) |
 | aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | grpc 1.85.4-r1 | ✅ PASS | 2026-11-27 | [log](../../tests/logs/8.0.6/aarch64le/grpc-1.85.4-r1.log) |
 | aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | grpc 1.86.0-r0 | ✅ PASS | 2026-12-08 | [log](../../tests/logs/8.0.6/aarch64le/grpc-1.86.0-r0.log) |
+| aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | grpc 1.86.0-r1 | ✅ PASS | 2026-12-21 | [log](../../tests/logs/8.0.6/aarch64le/grpc-1.86.0-r1.log) |
 | x86_64 | QEMU x86_64 (mkqnximage image + SDP runtime libraries) | bundle | – | ✅ PASS | 2026-10-30 | – |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image | apk:local-dists | grpc 1.69.0-r0 | ✅ PASS | 2026-11-01 | [log](../../tests/logs/x86_64/grpc-1.69.0-r0.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image | apk:local-dists | grpc 1.69.0-r1 | ✅ PASS | 2026-11-03 | [log](../../tests/logs/x86_64/grpc-1.69.0-r1.log) |
@@ -270,6 +271,7 @@ Results recorded in [`tests/results/`](../../tests/results/) (`scripts/record-re
 | x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | grpc 1.85.4-r0 | ✅ PASS | 2026-11-24 | [log](../../tests/logs/8.0.6/x86_64/grpc-1.85.4-r0.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | grpc 1.85.4-r1 | ✅ PASS | 2026-11-27 | [log](../../tests/logs/8.0.6/x86_64/grpc-1.85.4-r1.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | grpc 1.86.0-r0 | ✅ PASS | 2026-12-08 | [log](../../tests/logs/8.0.6/x86_64/grpc-1.86.0-r0.log) |
+| x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | grpc 1.86.0-r1 | ✅ PASS | 2026-12-21 | [log](../../tests/logs/8.0.6/x86_64/grpc-1.86.0-r1.log) |
 
 The targets are stock QNX SDP 8.0 QEMU images; [docs/qemu-test-vms.md](../../docs/qemu-test-vms.md) shows how to build the same ones and run the same commands yourself.
 
@@ -289,7 +291,7 @@ BUILDSYS=custom
 #
 # protobuf, abseil and c-ares come from their own recipes (PROVIDER=package).
 # With PROVIDER=module gRPC installed its bundled copies over the tree: a second
-# protobuf (29.0 beside 29.3), a second abseil, and c-ares's libcares.pc and
+# protobuf (29.0 beside 29.6), a second abseil, and c-ares's libcares.pc and
 # libcares.a overwritten by the bundled c-ares.  re2 likewise comes from its
 # own recipe: as a module, gRPC installed its bundled re2's headers over it.
 _HB() { echo "$BUILD_DIR/host/grpc"; }
@@ -309,7 +311,7 @@ do_configure() {
   fi
   local HOST_PROTOC HOST_PLUGIN
   # The protoc that matches the staged runtime -- the protobuf recipe's host
-  # build (29.3), not the one bundled with gRPC (29.0).  protobuf 29 gencode
+  # build (29.6), not the one bundled with gRPC (29.0).  protobuf 29 gencode
   # #errors unless PROTOBUF_VERSION matches exactly.
   HOST_PROTOC=$(find "$BUILD_DIR/host/protobuf" \( -type f -o -type l \) -name protoc | head -1)
   HOST_PLUGIN=$(find "$HB" \( -type f -o -type l \) -name grpc_cpp_plugin | head -1)

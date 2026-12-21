@@ -1,0 +1,38 @@
+benchmark_app: peak memory with getrusage() on QNX.
+
+benchmark_app measures the memory a model takes to compile from
+/proc/self/status (VmPeak) on Linux and with getrusage()'s ru_maxrss on
+macOS, and stops with "Can't get system memory values" when it finds
+neither. QNX has no /proc/self/status but has getrusage(): take the
+macOS branch.
+
+QNX 8.0.6 leaves ru_maxrss at 0 (checked on aarch64 and x86_64
+hardware), so benchmark_app runs and prints "Peak 0 KB" for the
+compilation memory lines; the rest of its report is unaffected.
+
+Upstream-Status: Pending
+
+diff --git a/samples/cpp/benchmark_app/main.cpp b/samples/cpp/benchmark_app/main.cpp
+index 75529067..81cf9d59 100644
+--- a/samples/cpp/benchmark_app/main.cpp
++++ b/samples/cpp/benchmark_app/main.cpp
+@@ -39,7 +39,7 @@
+ #if defined(_WIN32)
+ #include <windows.h>
+ #include <psapi.h>
+-#elif defined(__APPLE__)
++#elif defined(__APPLE__) || defined(__QNX__)
+ #include <sys/resource.h>
+ #elif defined(__linux__)
+ #include <fstream>
+@@ -75,8 +75,9 @@ int64_t get_peak_memory_usage() {
+     return static_cast<int64_t>(std::round(mem_counters.PeakWorkingSetSize / bytes_in_kilobyte));
+ }
+ 
+-#elif defined(__APPLE__)
++#elif defined(__APPLE__) || defined(__QNX__)
+ 
++// QNX has no /proc/self/status (VmPeak): its getrusage() reports ru_maxrss, as macOS does
+ int64_t get_peak_memory_usage() {
+     struct rusage usage;
+     // There is no VmPeak on macOS, so the only way is to use ru_maxrss.

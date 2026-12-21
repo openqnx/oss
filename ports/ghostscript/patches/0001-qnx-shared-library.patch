@@ -1,0 +1,72 @@
+Build libgs.so on QNX like on Linux (configure host cases).
+
+configure picks the flags for building libgs.so by host: only Linux/GNU
+(and macOS, Windows, Solaris ...) get "-shared -Wl,-soname=libgs.so.10"
+(GS_DYNAMIC_LDFLAGS) and SO_LIB_EXT=.so. For x86_64-pc-nto-qnx8.0.0 the
+variables stay empty and "make so" links libgs.so.10.08 as an executable
+(crt1.o: undefined reference to main). QNX uses the same ELF shared
+libraries, sonames and GCC flags as Linux, so its host triplet joins the
+Linux branch for the compiler flags, the shared library and dynamic
+device settings (not for the prebuilt Linux SmartOffice library).
+configure.ac and the generated configure are changed alike.
+
+Upstream-Status: QNX-specific
+
+--- a/configure
++++ b/configure
+@@ -5650,7 +5650,7 @@
+ CFLAGS_LARGEFILE=""
+ 
+ case $host in
+-        *-linux*|*-gnu)
++        *-linux*|*-gnu|*-nto-qnx*)
+         if test x"$GCC" = x"yes"; then
+             CC_OPT_FLAGS_TO_TRY="-O2 -DNDEBUG"
+             CC_DBG_FLAGS_TO_TRY="-gdwarf-2 -g3 -O0"
+@@ -14074,7 +14074,7 @@
+ fi
+ 
+ case $host in
+-    *-linux*|*-gnu)
++    *-linux*|*-gnu|*-nto-qnx*)
+       DYNAMIC_CFLAGS="-fPIC $DYNAMIC_CFLAGS"
+       GS_DYNAMIC_LDFLAGS="-shared -Wl,\$(LD_SET_DT_SONAME)\$(LDFLAGS_SO_PREFIX)\$(GS_SONAME_MAJOR)"
+       PCL_DYNAMIC_LDFLAGS="-shared -Wl,\$(LD_SET_DT_SONAME)\$(LDFLAGS_SO_PREFIX)\$(PCL_SONAME_MAJOR)"
+@@ -14265,7 +14265,7 @@
+     fi
+ 
+     case $host in
+-      *-linux*|*-gnu)
++      *-linux*|*-gnu|*-nto-qnx*)
+         INSTALL_SHARED="install-shared"
+         if test "x$X_DEVS" != x; then
+                 DYNAMIC_DEVS="\$(GLOBJDIR)/X11.so"
+--- a/configure.ac
++++ b/configure.ac
+@@ -280,7 +280,7 @@
+ CFLAGS_LARGEFILE=""
+ 
+ case $host in
+-        *-linux*|*-gnu)
++        *-linux*|*-gnu|*-nto-qnx*)
+         if test x"$GCC" = x"yes"; then
+             CC_OPT_FLAGS_TO_TRY="-O2 -DNDEBUG"
+             CC_DBG_FLAGS_TO_TRY="-gdwarf-2 -g3 -O0"
+@@ -3234,7 +3234,7 @@
+ fi
+ 
+ case $host in
+-    *-linux*|*-gnu)
++    *-linux*|*-gnu|*-nto-qnx*)
+       DYNAMIC_CFLAGS="-fPIC $DYNAMIC_CFLAGS"
+       GS_DYNAMIC_LDFLAGS="-shared -Wl,\$(LD_SET_DT_SONAME)\$(LDFLAGS_SO_PREFIX)\$(GS_SONAME_MAJOR)"
+       PCL_DYNAMIC_LDFLAGS="-shared -Wl,\$(LD_SET_DT_SONAME)\$(LDFLAGS_SO_PREFIX)\$(PCL_SONAME_MAJOR)"
+@@ -3424,7 +3424,7 @@
+     fi
+ 
+     case $host in
+-      *-linux*|*-gnu)
++      *-linux*|*-gnu|*-nto-qnx*)
+         INSTALL_SHARED="install-shared"
+         if test "x$X_DEVS" != x; then
+                 DYNAMIC_DEVS="\$(GLOBJDIR)/X11.so"

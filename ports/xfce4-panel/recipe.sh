@@ -1,7 +1,7 @@
-VERSION=4.20.8
+VERSION=4.20.9
 # Release tarball, as for every Xfce package here -- see README hazard 74.
-TARBALL=https://archive.xfce.org/src/xfce/xfce4-panel/4.20/xfce4-panel-4.20.8.tar.bz2
-SHA256=d69cb1f377953aeb1fb9bdbcef12c246bea66586e3f2868f3b758e0e8ce3d3fe
+TARBALL=https://archive.xfce.org/src/xfce/xfce4-panel/4.20/xfce4-panel-4.20.9.tar.bz2
+SHA256=eb73df143602e8694c40b75bf7161427803d417b15e7503d894b6370c71b0421
 DEPS="glib gtk3 libxfce4util libxfce4ui xfconf garcon exo libxfce4windowing gtk-layer-shell wayland wayland-protocols"
 BUILDSYS=autotools
 # Wayland only, matching libxfce4windowing, which was built --disable-x11: the

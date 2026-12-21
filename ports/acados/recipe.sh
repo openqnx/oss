@@ -1,5 +1,5 @@
 # acados: fast solvers for nonlinear optimal control (model predictive control, moving horizon estimation), C library. Ported by request; see ports/acados/README.md.
-VERSION=0.6.1; GIT=https://github.com/acados/acados.git; REF=v0.6.1
+VERSION=0.6.2; GIT=https://github.com/acados/acados.git; REF=v0.6.2
 DEPS=""
 BUILDSYS=cmake
 # BLASFEO (its linear algebra, a git submodule built with it) picks its

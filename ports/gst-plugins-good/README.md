@@ -9,8 +9,8 @@
 | Upstream | see recipe.sh |
 | Build system | Meson |
 | QNX patches | 0 |
-| Build dependencies | [`gst-plugins-base`](../gst-plugins-base/) [`flac`](../flac/) [`libpng`](../libpng/) [`libjpeg-turbo`](../libjpeg-turbo/) [`libvpx`](../libvpx/) [`lame`](../lame/) [`zlib`](../zlib/) [`cairo`](../cairo/) [`libsoup`](../libsoup/) [`gdk-pixbuf`](../gdk-pixbuf/) [`bzip2`](../bzip2/) [`gtk3`](../gtk3/) |
-| Run-time dependencies | [`bzip2`](../bzip2/) [`cairo`](../cairo/) [`flac`](../flac/) [`gdk-pixbuf`](../gdk-pixbuf/) [`gettext`](../gettext/) [`glib`](../glib/) [`gst-plugins-base`](../gst-plugins-base/) [`gstreamer`](../gstreamer/) [`gtk3`](../gtk3/) [`lame`](../lame/) [`libjpeg-turbo`](../libjpeg-turbo/) [`libpng`](../libpng/) [`libvpx`](../libvpx/) [`orc`](../orc/) [`zlib`](../zlib/) |
+| Build dependencies | [`gst-plugins-base`](../gst-plugins-base/) [`flac`](../flac/) [`libpng`](../libpng/) [`libjpeg-turbo`](../libjpeg-turbo/) [`libvpx`](../libvpx/) [`lame`](../lame/) [`zlib`](../zlib/) [`cairo`](../cairo/) [`libsoup`](../libsoup/) [`gdk-pixbuf`](../gdk-pixbuf/) [`bzip2`](../bzip2/) [`gtk3`](../gtk3/) [`taglib`](../taglib/) [`mpg123`](../mpg123/) [`libcaca`](../libcaca/) [`speex`](../speex/) [`wavpack`](../wavpack/) |
+| Run-time dependencies | [`bzip2`](../bzip2/) [`cairo`](../cairo/) [`flac`](../flac/) [`gdk-pixbuf`](../gdk-pixbuf/) [`gettext`](../gettext/) [`glib`](../glib/) [`gst-plugins-base`](../gst-plugins-base/) [`gstreamer`](../gstreamer/) [`gtk3`](../gtk3/) [`lame`](../lame/) [`libcaca`](../libcaca/) [`libjpeg-turbo`](../libjpeg-turbo/) [`libpng`](../libpng/) [`libvpx`](../libvpx/) [`mpg123`](../mpg123/) [`orc`](../orc/) [`speex`](../speex/) [`taglib`](../taglib/) [`wavpack`](../wavpack/) [`zlib`](../zlib/) |
 | Targets | QNX SDP 8.0 — `aarch64le`, `x86_64` |
 | On-target test | [`test_gst_plugins_good`](../../tests/src/) |
 
@@ -67,15 +67,15 @@ source ./env.sh aarch64le              # or x86_64; once per shell
 
 `env.sh` sets up the cross compiler (`qcc`/`q++`), the staging tree `stage/<arch>/usr/local` (= `/usr/local` on the target), pkg-config, and the CMake/Meson toolchain files.
 
-**Build the dependencies first** (73 component(s)), or let `qnxbuild` do it:
+**Build the dependencies first** (78 component(s)), or let `qnxbuild` do it:
 
 ```bash
-./scripts/qnxbuild gst-plugins-base flac libpng libjpeg-turbo libvpx lame zlib cairo libsoup gdk-pixbuf bzip2 gtk3
+./scripts/qnxbuild gst-plugins-base flac libpng libjpeg-turbo libvpx lame zlib cairo libsoup gdk-pixbuf bzip2 gtk3 taglib mpg123 libcaca speex wavpack
 ```
 
-<details><summary>Full build chain (73)</summary>
+<details><summary>Full build chain (78)</summary>
 
-[`at-spi2-core`](../at-spi2-core/) [`brotli`](../brotli/) [`bzip2`](../bzip2/) [`cairo`](../cairo/) [`dbus`](../dbus/) [`expat`](../expat/) [`flac`](../flac/) [`fontconfig`](../fontconfig/) [`freetype`](../freetype/) [`fribidi`](../fribidi/) [`gdbm`](../gdbm/) [`gdk-pixbuf`](../gdk-pixbuf/) [`gettext`](../gettext/) [`glib`](../glib/) [`graphite2`](../graphite2/) [`gst-plugins-base`](../gst-plugins-base/) [`gstreamer`](../gstreamer/) [`gtk3`](../gtk3/) [`harfbuzz`](../harfbuzz/) [`icu`](../icu/) [`lame`](../lame/) [`libepoxy`](../libepoxy/) [`libffi`](../libffi/) [`libiconv`](../libiconv/) [`libidn2`](../libidn2/) [`libjpeg-turbo`](../libjpeg-turbo/) [`libogg`](../libogg/) [`libpng`](../libpng/) [`libpsl`](../libpsl/) [`libsoup`](../libsoup/) [`libtheora`](../libtheora/) [`libunistring`](../libunistring/) [`libvorbis`](../libvorbis/) [`libvpx`](../libvpx/) [`libx11`](../libx11/) [`libxau`](../libxau/) [`libxcb`](../libxcb/) [`libxcomposite`](../libxcomposite/) [`libxcursor`](../libxcursor/) [`libxdamage`](../libxdamage/) [`libxdmcp`](../libxdmcp/) [`libxext`](../libxext/) [`libxfixes`](../libxfixes/) [`libxft`](../libxft/) [`libxi`](../libxi/) [`libxinerama`](../libxinerama/) [`libxkbcommon`](../libxkbcommon/) [`libxml2`](../libxml2/) [`libxrandr`](../libxrandr/) [`libxrender`](../libxrender/) [`libxtst`](../libxtst/) [`lzo`](../lzo/) [`mpg123`](../mpg123/) [`ncurses`](../ncurses/) [`nghttp2`](../nghttp2/) [`openssl`](../openssl/) [`opus`](../opus/) [`orc`](../orc/) [`pango`](../pango/) [`pcre2`](../pcre2/) [`pixman`](../pixman/) [`pthread-stubs`](../pthread-stubs/) [`python3`](../python3/) [`readline`](../readline/) [`sqlite`](../sqlite/) [`wayland`](../wayland/) [`wayland-protocols`](../wayland-protocols/) [`xcb-proto`](../xcb-proto/) [`xorgproto`](../xorgproto/) [`xtrans`](../xtrans/) [`xz`](../xz/) [`zlib`](../zlib/) [`zstd`](../zstd/)
+[`at-spi2-core`](../at-spi2-core/) [`brotli`](../brotli/) [`bzip2`](../bzip2/) [`cairo`](../cairo/) [`dbus`](../dbus/) [`expat`](../expat/) [`flac`](../flac/) [`fontconfig`](../fontconfig/) [`freetype`](../freetype/) [`fribidi`](../fribidi/) [`gdbm`](../gdbm/) [`gdk-pixbuf`](../gdk-pixbuf/) [`gettext`](../gettext/) [`glib`](../glib/) [`graphite2`](../graphite2/) [`gst-plugins-base`](../gst-plugins-base/) [`gstreamer`](../gstreamer/) [`gtk3`](../gtk3/) [`harfbuzz`](../harfbuzz/) [`icu`](../icu/) [`lame`](../lame/) [`libcaca`](../libcaca/) [`libepoxy`](../libepoxy/) [`libffi`](../libffi/) [`libiconv`](../libiconv/) [`libidn2`](../libidn2/) [`libjpeg-turbo`](../libjpeg-turbo/) [`libogg`](../libogg/) [`libpng`](../libpng/) [`libpsl`](../libpsl/) [`libsoup`](../libsoup/) [`libtheora`](../libtheora/) [`libunistring`](../libunistring/) [`libvorbis`](../libvorbis/) [`libvpx`](../libvpx/) [`libx11`](../libx11/) [`libxau`](../libxau/) [`libxcb`](../libxcb/) [`libxcomposite`](../libxcomposite/) [`libxcursor`](../libxcursor/) [`libxdamage`](../libxdamage/) [`libxdmcp`](../libxdmcp/) [`libxext`](../libxext/) [`libxfixes`](../libxfixes/) [`libxft`](../libxft/) [`libxi`](../libxi/) [`libxinerama`](../libxinerama/) [`libxkbcommon`](../libxkbcommon/) [`libxml2`](../libxml2/) [`libxrandr`](../libxrandr/) [`libxrender`](../libxrender/) [`libxtst`](../libxtst/) [`lzo`](../lzo/) [`mpg123`](../mpg123/) [`ncurses`](../ncurses/) [`nghttp2`](../nghttp2/) [`openssl`](../openssl/) [`opus`](../opus/) [`orc`](../orc/) [`pango`](../pango/) [`pcre2`](../pcre2/) [`pixman`](../pixman/) [`pthread-stubs`](../pthread-stubs/) [`python3`](../python3/) [`readline`](../readline/) [`speex`](../speex/) [`speexdsp`](../speexdsp/) [`sqlite`](../sqlite/) [`taglib`](../taglib/) [`wavpack`](../wavpack/) [`wayland`](../wayland/) [`wayland-protocols`](../wayland-protocols/) [`xcb-proto`](../xcb-proto/) [`xorgproto`](../xorgproto/) [`xtrans`](../xtrans/) [`xz`](../xz/) [`zlib`](../zlib/) [`zstd`](../zstd/)
 </details>
 
 ### 2. Get the upstream source
@@ -105,33 +105,33 @@ meson setup build/$QNX_ARCH/gst-plugins-good src/gst-plugins-good/subprojects/gs
       -Dvpx=enabled \
       -Dlame=enabled \
       -Dy4m=enabled \
+      -Dcairo=enabled \
+      -Dsoup=enabled \
+      -Dgdk-pixbuf=enabled \
+      -Dbz2=enabled \
+      -Dgtk3=enabled \
+      -Dtaglib=enabled \
+      -Dmpg123=enabled \
+      -Dlibcaca=enabled \
+      -Dspeex=enabled \
+      -Dwavpack=enabled \
       -Dv4l2=disabled \
       -Doss=disabled \
       -Doss4=disabled \
       -Dpulse=disabled \
       -Djack=disabled \
       -Dximagesrc=disabled \
-      -Dgtk3=enabled \
       -Dqt5=disabled \
       -Dqt6=disabled \
       -Dwaveform=disabled \
       -Ddirectsound=disabled \
       -Dosxaudio=disabled \
       -Dosxvideo=disabled \
-      -Dcairo=enabled \
-      -Dsoup=enabled \
-      -Dwavpack=disabled \
-      -Dspeex=disabled \
-      -Dtaglib=disabled \
+      -Ddv1394=disabled \
       -Dtwolame=disabled \
-      -Dmpg123=disabled \
       -Dshout2=disabled \
       -Ddv=disabled \
-      -Ddv1394=disabled \
       -Daalib=disabled \
-      -Dlibcaca=disabled \
-      -Dgdk-pixbuf=enabled \
-      -Dbz2=enabled \
       -Dadaptivedemux2=disabled
 ninja -C build/$QNX_ARCH/gst-plugins-good
 DESTDIR=$STAGE ninja -C build/$QNX_ARCH/gst-plugins-good install
@@ -139,13 +139,14 @@ DESTDIR=$STAGE ninja -C build/$QNX_ARCH/gst-plugins-good install
 
 Why the configuration looks like this (from [`recipe.sh`](recipe.sh)):
 
+- taglib: ID3v2/APEv2 tag writing (id3v2mux, apev2mux); mpg123: MP3 decoding (mpg123audiodec); libcaca: colour text-mode video output (cacasink); speex: the Speex speech codec (speexenc, speexdec); wavpack: WavPack lossless audio (wavpackenc, wavpackdec).
 - GStreamer 1.26 requires meson >= 1.4, newer than the build image's default
 
 Or all of steps 2–4 at once: `./scripts/qnxbuild -a $QNX_ARCH gst-plugins-good`.
 
 ### 5. What it installs
 
-218 files under `/usr/local`.
+233 files under `/usr/local`.
 
 The complete list is `stage/<arch>/.manifest/gst-plugins-good` after a build.
 
@@ -212,9 +213,18 @@ PASS gst-plugins-good
    - wavparse (good: wavparse)
    - y4mdec (good: y4m, from bad since 1.28)
    - mp4 muxer (good: isomp4)
+   - id3v2mux (good: taglib)
+   - apev2mux (good: taglib)
+   - mpg123audiodec (good: mpg123)
+   - cacasink (good: libcaca)
+   - speexenc, speexdec (good: speex)
+   - wavpackenc, wavpackdec (good: wavpack)
    - build pipeline through good elements
    - pipeline reaches PLAYING
    - audio flows through audiopanorama and level
+   - lamemp3enc ! id3v2mux: the MP3 starts with an ID3v2 tag
+   - id3demux reads back the title id3v2mux (taglib) wrote
+   - mpg123audiodec decodes the MP3 to raw audio
 
 Results recorded in [`tests/results/`](../../tests/results/) (`scripts/record-results`, `scripts/verify-on-target`):
 
@@ -227,6 +237,8 @@ Results recorded in [`tests/results/`](../../tests/results/) (`scripts/record-re
 | aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | gst-plugins-good 1.24.10-r2 | ✅ PASS | 2026-11-27 | [log](../../tests/logs/8.0.6/aarch64le/gst-plugins-good-1.24.10-r2.log) |
 | aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | gst-plugins-good 1.26.11-r0 | ✅ PASS | 2026-12-08 | [log](../../tests/logs/8.0.6/aarch64le/gst-plugins-good-1.26.11-r0.log) |
 | aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | gst-plugins-good 1.28.10-r0 | ✅ PASS | 2026-12-18 | [log](../../tests/logs/8.0.6/aarch64le/gst-plugins-good-1.28.10-r0.log) |
+| aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | gst-plugins-good 1.28.10-r1 | ❌ FAIL | 2026-12-20 | [log](../../tests/logs/8.0.6/aarch64le/gst-plugins-good-1.28.10-r1.log) |
+| aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | gst-plugins-good 1.28.10-r2 | ✅ PASS | 2026-12-21 | [log](../../tests/logs/8.0.6/aarch64le/gst-plugins-good-1.28.10-r2.log) |
 | x86_64 | QEMU x86_64 (mkqnximage image + SDP runtime libraries) | bundle | – | ✅ PASS | 2026-10-30 | – |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image | apk:local-dists | gst-plugins-good 1.24.10-r0 | ✅ PASS | 2026-11-01 | [log](../../tests/logs/x86_64/gst-plugins-good-1.24.10-r0.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | gst-plugins-good 1.24.10-r0 | ✅ PASS | 2026-11-21 | [log](../../tests/logs/8.0.6/x86_64/gst-plugins-good-1.24.10-r0.log) |
@@ -234,6 +246,8 @@ Results recorded in [`tests/results/`](../../tests/results/) (`scripts/record-re
 | x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | gst-plugins-good 1.24.10-r2 | ✅ PASS | 2026-11-27 | [log](../../tests/logs/8.0.6/x86_64/gst-plugins-good-1.24.10-r2.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | gst-plugins-good 1.26.11-r0 | ✅ PASS | 2026-12-08 | [log](../../tests/logs/8.0.6/x86_64/gst-plugins-good-1.26.11-r0.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | gst-plugins-good 1.28.10-r0 | ✅ PASS | 2026-12-18 | [log](../../tests/logs/8.0.6/x86_64/gst-plugins-good-1.28.10-r0.log) |
+| x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | gst-plugins-good 1.28.10-r1 | ❌ FAIL | 2026-12-20 | [log](../../tests/logs/8.0.6/x86_64/gst-plugins-good-1.28.10-r1.log) |
+| x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | gst-plugins-good 1.28.10-r2 | ✅ PASS | 2026-12-21 | [log](../../tests/logs/8.0.6/x86_64/gst-plugins-good-1.28.10-r2.log) |
 
 The targets are stock QNX SDP 8.0 QEMU images; [docs/qemu-test-vms.md](../../docs/qemu-test-vms.md) shows how to build the same ones and run the same commands yourself.
 
@@ -247,22 +261,28 @@ This recipe builds **1.28.10**. Kept from earlier: `1.24.10` ([recipe and patche
 VERSION=1.28.10
 SRCROOT="$SRC_DIR/gstreamer"
 SUBDIR=subprojects/gst-plugins-good
-DEPS="gst-plugins-base flac libpng libjpeg-turbo libvpx lame zlib cairo libsoup gdk-pixbuf bzip2 gtk3"
+# taglib: ID3v2/APEv2 tag writing (id3v2mux, apev2mux); mpg123: MP3 decoding
+# (mpg123audiodec); libcaca: colour text-mode video output (cacasink);
+# speex: the Speex speech codec (speexenc, speexdec); wavpack: WavPack
+# lossless audio (wavpackenc, wavpackdec).
+DEPS="gst-plugins-base flac libpng libjpeg-turbo libvpx lame zlib cairo libsoup gdk-pixbuf bzip2 gtk3 taglib mpg123 libcaca speex wavpack"
 BUILDSYS=meson
 MESON_ARGS_EXTRA=(
   -Dtests=disabled -Dexamples=disabled -Ddoc=disabled -Dnls=enabled
   # ported and enabled
   -Dflac=enabled -Dpng=enabled -Djpeg=enabled -Dvpx=enabled -Dlame=enabled
   -Dy4m=enabled                       # moved here from gst-plugins-bad in 1.28
+  -Dcairo=enabled -Dsoup=enabled -Dgdk-pixbuf=enabled -Dbz2=enabled -Dgtk3=enabled
+  -Dtaglib=enabled -Dmpg123=enabled -Dlibcaca=enabled -Dspeex=enabled -Dwavpack=enabled
   # Linux-kernel or desktop-only subsystems QNX does not have
   -Dv4l2=disabled -Doss=disabled -Doss4=disabled -Dpulse=disabled
-  -Djack=disabled -Dximagesrc=disabled -Dgtk3=enabled -Dqt5=disabled -Dqt6=disabled
+  -Djack=disabled -Dximagesrc=disabled -Dqt5=disabled -Dqt6=disabled
   -Dwaveform=disabled -Ddirectsound=disabled -Dosxaudio=disabled -Dosxvideo=disabled
-  # not ported (yet)
-  -Dcairo=enabled -Dsoup=enabled -Dwavpack=disabled
-  -Dspeex=disabled -Dtaglib=disabled -Dtwolame=disabled
-  -Dmpg123=disabled -Dshout2=disabled -Ddv=disabled -Ddv1394=disabled
-  -Daalib=disabled -Dlibcaca=disabled -Dgdk-pixbuf=enabled -Dbz2=enabled
+  -Ddv1394=disabled                   # FireWire (libraw1394/libiec61883)
+  # their libraries are not ported (yet): twolame, libshout, libdv, aalib
+  -Dtwolame=disabled -Dshout2=disabled
+  -Ddv=disabled -Daalib=disabled
+  # adaptivedemux2 (DASH/HLS/MSS) is off
   -Dadaptivedemux2=disabled
 )
 

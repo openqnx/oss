@@ -8,9 +8,9 @@
 |---|---|
 | Upstream | https://github.com/curl/curl.git (tag `curl-8_24_0`) |
 | Build system | CMake |
-| QNX patches | 0 |
-| Build dependencies | [`openssl`](../openssl/) [`zlib`](../zlib/) [`nghttp2`](../nghttp2/) [`c-ares`](../c-ares/) [`brotli`](../brotli/) [`zstd`](../zstd/) |
-| Run-time dependencies | [`brotli`](../brotli/) [`c-ares`](../c-ares/) [`libidn2`](../libidn2/) [`nghttp2`](../nghttp2/) [`openssl`](../openssl/) [`zlib`](../zlib/) [`zstd`](../zstd/) |
+| QNX patches | 1 |
+| Build dependencies | [`openssl`](../openssl/) [`zlib`](../zlib/) [`nghttp2`](../nghttp2/) [`c-ares`](../c-ares/) [`brotli`](../brotli/) [`zstd`](../zstd/) [`nghttp3`](../nghttp3/) [`ngtcp2`](../ngtcp2/) |
+| Run-time dependencies | [`brotli`](../brotli/) [`c-ares`](../c-ares/) [`libidn2`](../libidn2/) [`nghttp2`](../nghttp2/) [`nghttp3`](../nghttp3/) [`ngtcp2`](../ngtcp2/) [`openssl`](../openssl/) [`zlib`](../zlib/) [`zstd`](../zstd/) |
 | Targets | QNX SDP 8.0 — `aarch64le`, `x86_64` |
 | On-target test | [`test_curl`](../../tests/src/) |
 
@@ -67,10 +67,10 @@ source ./env.sh aarch64le              # or x86_64; once per shell
 
 `env.sh` sets up the cross compiler (`qcc`/`q++`), the staging tree `stage/<arch>/usr/local` (= `/usr/local` on the target), pkg-config, and the CMake/Meson toolchain files.
 
-**Build the dependencies first** (6 component(s)), or let `qnxbuild` do it:
+**Build the dependencies first** (8 component(s)), or let `qnxbuild` do it:
 
 ```bash
-./scripts/qnxbuild openssl zlib nghttp2 c-ares brotli zstd
+./scripts/qnxbuild openssl zlib nghttp2 c-ares brotli zstd nghttp3 ngtcp2
 ```
 
 ### 2. Get the upstream source
@@ -82,7 +82,23 @@ git clone --depth 1 -b curl-8_24_0 --recurse-submodules --shallow-submodules \
 
 ### 3. Apply the QNX patches
 
-None — the upstream source builds for QNX unmodified; everything QNX-specific is in the configuration below and in the shared toolchain files.
+1 patch(es), each a separate file in [`patches/`](patches/), applied in order:
+
+```bash
+patch -p1 -d src/curl < ports/curl/patches/0001-qnx-iov-max.patch
+```
+
+**[`0001-qnx-iov-max.patch`](patches/0001-qnx-iov-max.patch)** — Define IOV_MAX from UIO_MAXIOV on QNX for the HTTP/3 code.
+
+> The HTTP/3 code (lib/vquic/vquic.c) bounds its recvmmsg()/recvmsg() batches
+> by IOV_MAX. QNX's <limits.h> defines _XOPEN_IOV_MAX but then deliberately
+> undefines IOV_MAX, so the build stops with "'IOV_MAX' undeclared" as soon
+> as HTTP/3 (ngtcp2) is enabled. QNX's own limit on the number of iovecs is
+> UIO_MAXIOV (1024) in <sys/uio.h>; use it, as ports/tmux does. Here it only
+> caps the batch size together with the much smaller MMSG_NUM, so the value
+> changes nothing in practice beyond making the code compile.
+
+Touches: `lib/vquic/vquic.c` · Upstream status: QNX-specific
 
 ### 4. Configure, build and install into the staging tree
 
@@ -97,19 +113,22 @@ cmake -S src/curl -B build/$QNX_ARCH/curl -G Ninja \
       -DCURL_USE_OPENSSL=ON \
       -DOPENSSL_ROOT_DIR="$STAGE$PREFIX" \
       -DUSE_NGHTTP2=ON \
+      -DUSE_NGTCP2=ON \
       -DENABLE_ARES=ON \
       -DCURL_BROTLI=ON \
       -DCURL_ZSTD=ON \
       -DCURL_USE_LIBPSL=OFF \
       -DCURL_USE_LIBSSH2=OFF \
-      -DCMAKE_POSITION_INDEPENDENT_CODE=ON
+      -DCURL_DISABLE_LDAP=ON \
+      -DCMAKE_POSITION_INDEPENDENT_CODE=ON \
+      -DHAVE_SENDMMSG=0
 cmake --build build/$QNX_ARCH/curl -j$(nproc)
 DESTDIR=$STAGE cmake --install build/$QNX_ARCH/curl
 ```
 
 Why the configuration looks like this (from [`recipe.sh`](recipe.sh)):
 
-- wcurl (a shell script curl installs) calls tr and fold, which a QNX target does not have (user 2026-12-11: coreutils as a run-time dependency).
+- HTTP/3: ngtcp2 for QUIC, nghttp3 for HTTP/3 framing and QPACK. The OpenSSL here is 3.5 (ports/openssl), whose own QUIC TLS API (SSL_set_quic_tls_cbs) ngtcp2 drives through libngtcp2_crypto_ossl -- the path curl's CMake takes for OpenSSL >= 3.5 (it then requires ngtcp2 >= 1.12). The SDP's OpenSSL 3.0 has no QUIC API; OPENSSL_ROOT_DIR below keeps it out. The HTTP/3 proxy (USE_PROXY_HTTP3) is upstream-experimental and stays off. LDAP stays off as before: CMake enables it on its own as soon as openldap is in staging, which would add an undeclared libldap/liblber run-time dependency without anyone asking for ldap:// in curl. wcurl (a shell script curl installs) calls tr and fold, which a QNX target does not have, so coreutils is a run-time dependency.
 
 Or all of steps 2–4 at once: `./scripts/qnxbuild -a $QNX_ARCH curl`.
 
@@ -185,6 +204,10 @@ PASS curl
    - curl_version_info
    - built with TLS support
    - TLS backend named
+   - CURL_VERSION_HTTP3 feature bit
+   - \"HTTP3\" in feature_names
+   - QUIC stack is ngtcp2 + nghttp3
+   - OpenSSL 3 backend (QUIC TLS API)
    - curl_url_set parses a URL
    - host extracted
    - curl_global_init
@@ -192,6 +215,18 @@ PASS curl
    - curl_easy_perform over loopback
    - HTTP 200 received
    - response body matches
+   - bind UDP loopback
+   - CURLOPT_HTTP_VERSION = CURL_HTTP_VERSION_3ONLY accepted
+   - first datagram padded to >= 1200 bytes (QUIC client Initial)
+   - long header with fixed bit, packet type Initial
+   - QUIC version 1 (0x00000001)
+   - destination connection ID 8..20 bytes
+   - Version Negotiation answer sent
+   - version negotiation failure ends the attempt with a connect error
+   - ended by the reply, before the connect timeout
+   - curl -V runs
+   - curl -V version line names ngtcp2 and nghttp3
+   - ... and 2 more
 
 Results recorded in [`tests/results/`](../../tests/results/) (`scripts/record-results`, `scripts/verify-on-target`):
 
@@ -205,6 +240,8 @@ Results recorded in [`tests/results/`](../../tests/results/) (`scripts/record-re
 | aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | curl 8.23.0-r1 | ✅ PASS | 2026-11-27 | [log](../../tests/logs/8.0.6/aarch64le/curl-8.23.0-r1.log) |
 | aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | curl 8.23.0-r2 | ✅ PASS | 2026-12-11 | [log](../../tests/logs/8.0.6/aarch64le/curl-8.23.0-r2.log) |
 | aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | curl 8.24.0-r0 | ✅ PASS | 2026-12-17 | [log](../../tests/logs/8.0.6/aarch64le/curl-8.24.0-r0.log) |
+| aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | curl 8.24.0-r1 | ❌ FAIL | 2026-12-21 | [log](../../tests/logs/8.0.6/aarch64le/curl-8.24.0-r1.log) |
+| aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | curl 8.24.0-r2 | ✅ PASS | 2026-12-22 | [log](../../tests/logs/8.0.6/aarch64le/curl-8.24.0-r2.log) |
 | x86_64 | QEMU x86_64 (mkqnximage image + SDP runtime libraries) | bundle | – | ✅ PASS | 2026-10-30 | – |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image | apk:local-dists | curl 8.11.1-r0 | ✅ PASS | 2026-10-31 | [log](../../tests/logs/x86_64/curl-8.11.1-r0.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image | apk:local-dists | curl 8.11.1-r1 | ✅ PASS | 2026-11-01 | [log](../../tests/logs/x86_64/curl-8.11.1-r1.log) |
@@ -213,6 +250,8 @@ Results recorded in [`tests/results/`](../../tests/results/) (`scripts/record-re
 | x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | curl 8.23.0-r1 | ✅ PASS | 2026-11-27 | [log](../../tests/logs/8.0.6/x86_64/curl-8.23.0-r1.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | curl 8.23.0-r2 | ✅ PASS | 2026-12-11 | [log](../../tests/logs/8.0.6/x86_64/curl-8.23.0-r2.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | curl 8.24.0-r0 | ✅ PASS | 2026-12-17 | [log](../../tests/logs/8.0.6/x86_64/curl-8.24.0-r0.log) |
+| x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | curl 8.24.0-r1 | ❌ FAIL | 2026-12-21 | [log](../../tests/logs/8.0.6/x86_64/curl-8.24.0-r1.log) |
+| x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | curl 8.24.0-r2 | ✅ PASS | 2026-12-22 | [log](../../tests/logs/8.0.6/x86_64/curl-8.24.0-r2.log) |
 
 The targets are stock QNX SDP 8.0 QEMU images; [docs/qemu-test-vms.md](../../docs/qemu-test-vms.md) shows how to build the same ones and run the same commands yourself.
 
@@ -224,16 +263,33 @@ This recipe builds **8.24.0**. Kept from earlier: `8.11.1` ([recipe and patches]
 
 ```bash
 VERSION=8.24.0; GIT=https://github.com/curl/curl.git; REF=curl-8_24_0
-DEPS="openssl zlib nghttp2 c-ares brotli zstd"
-# wcurl (a shell script curl installs) calls tr and fold, which a QNX target does not have
-# (user 2026-12-11: coreutils as a run-time dependency).
+DEPS="openssl zlib nghttp2 c-ares brotli zstd nghttp3 ngtcp2"
+# HTTP/3: ngtcp2 for QUIC, nghttp3 for HTTP/3 framing and QPACK.
+# The OpenSSL here is 3.5 (ports/openssl), whose own QUIC TLS API
+# (SSL_set_quic_tls_cbs) ngtcp2 drives through libngtcp2_crypto_ossl -- the
+# path curl's CMake takes for OpenSSL >= 3.5 (it then requires ngtcp2 >= 1.12).
+# The SDP's OpenSSL 3.0 has no QUIC API; OPENSSL_ROOT_DIR below keeps it out.
+# The HTTP/3 proxy (USE_PROXY_HTTP3) is upstream-experimental and stays off.
+# LDAP stays off as before: CMake enables it on its own as soon as openldap is
+# in staging, which would add an undeclared libldap/liblber
+# run-time dependency without anyone asking for ldap:// in curl.
+# wcurl (a shell script curl installs) calls tr and fold, which a QNX target does not have,
+# so coreutils is a run-time dependency.
 RUNTIME_DEPS="coreutils"
 CMAKE_ARGS_EXTRA=( -DBUILD_SHARED_LIBS=ON -DBUILD_CURL_EXE=ON -DBUILD_TESTING=OFF
                    -DCURL_USE_OPENSSL=ON -DOPENSSL_ROOT_DIR="$STAGE$PREFIX"
-                   -DUSE_NGHTTP2=ON -DENABLE_ARES=ON
+                   -DUSE_NGHTTP2=ON -DUSE_NGTCP2=ON -DENABLE_ARES=ON
                    -DCURL_BROTLI=ON -DCURL_ZSTD=ON
                    -DCURL_USE_LIBPSL=OFF -DCURL_USE_LIBSSH2=OFF
-                   -DCMAKE_POSITION_INDEPENDENT_CODE=ON )
+                   -DCURL_DISABLE_LDAP=ON
+                   -DCMAKE_POSITION_INDEPENDENT_CODE=ON
+                   -DHAVE_SENDMMSG=0 )
+# HAVE_SENDMMSG=0: lib/vquic reads QUIC datagrams with recvmmsg() whenever
+# sendmmsg() exists; on QNX that path lost the server's reply (a
+# Version Negotiation answer never reached ngtcp2, the attempt ran into the
+# connect time-out on every target). Without it curl uses recvmsg(), its
+# generic path; sending already uses sendmsg(). (chrony's QNX port avoids
+# recvmmsg() the same way.)
 ```
 </details>
 

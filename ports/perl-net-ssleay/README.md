@@ -1,4 +1,4 @@
-# perl-net-ssleay 1.97_01
+# perl-net-ssleay 2.00
 
 > Net::SSLeay, Perl bindings to OpenSSL's libssl and libcrypto (XS)
 
@@ -6,8 +6,8 @@
 
 | | |
 |---|---|
-| Upstream | https://cpan.metacpan.org/authors/id/C/CH/CHRISN/Net-SSLeay-1.97_01.tar.gz |
-| SHA-256 | `1b6463d0a5b736ecda393310c5e4bd05508314937117b7f49b4c90ecf1a46cde` |
+| Upstream | https://cpan.metacpan.org/authors/id/C/CH/CHRISN/Net-SSLeay-2.00.tar.gz |
+| SHA-256 | `627696f75665d85f6ad0a1b46bbe1e2aec0d4e6a194d9b7168c81f477df8923f` |
 | Build system | custom (see recipe) |
 | QNX patches | 0 |
 | Build dependencies | [`perl`](../perl/) [`openssl`](../openssl/) [`zlib`](../zlib/) |
@@ -82,10 +82,10 @@ source ./env.sh aarch64le              # or x86_64; once per shell
 ### 2. Get the upstream source
 
 ```bash
-URL=https://cpan.metacpan.org/authors/id/C/CH/CHRISN/Net-SSLeay-1.97_01.tar.gz
+URL=https://cpan.metacpan.org/authors/id/C/CH/CHRISN/Net-SSLeay-2.00.tar.gz
 mkdir -p dist src/perl-net-ssleay
 curl -fL -o dist/$(basename $URL) $URL
-echo "1b6463d0a5b736ecda393310c5e4bd05508314937117b7f49b4c90ecf1a46cde  dist/$(basename $URL)" | sha256sum -c -
+echo "627696f75665d85f6ad0a1b46bbe1e2aec0d4e6a194d9b7168c81f477df8923f  dist/$(basename $URL)" | sha256sum -c -
 tar xf dist/$(basename $URL) -C src/perl-net-ssleay --strip-components=1
 ```
 
@@ -128,7 +128,7 @@ Or all of steps 2–4 at once: `./scripts/qnxbuild -a $QNX_ARCH perl-net-ssleay`
 
 ### 5. What it installs
 
-82 files under `/usr/local`.
+6 files under `/usr/local`.
 
 The complete list is `stage/<arch>/.manifest/perl-net-ssleay` after a build.
 
@@ -202,6 +202,7 @@ Results recorded in [`tests/results/`](../../tests/results/) (`scripts/record-re
 | aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | perl-net-http 6.24-r1 | ✅ PASS | 2026-11-27 | [log](../../tests/logs/8.0.6/aarch64le/perl-net-http-6.24-r1.log) |
 | aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | perl-net-ssleay 1.97_git-r1 | ✅ PASS | 2026-11-27 | [log](../../tests/logs/8.0.6/aarch64le/perl-net-ssleay-1.97_git-r1.log) |
 | aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | perl-io-socket-ssl 2.099-r1 | ✅ PASS | 2026-12-11 | [log](../../tests/logs/8.0.6/aarch64le/perl-io-socket-ssl-2.099-r1.log) |
+| aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | perl-net-ssleay 2.00-r0 | ✅ PASS | 2026-12-21 | [log](../../tests/logs/8.0.6/aarch64le/perl-net-ssleay-2.00-r0.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image | apk:local-dists | perl-io-socket-ssl 2.099-r0 | ✅ PASS | 2026-11-05 | [log](../../tests/logs/x86_64/perl-io-socket-ssl-2.099-r0.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image | apk:local-dists | perl-net-http 6.24-r0 | ✅ PASS | 2026-11-05 | [log](../../tests/logs/x86_64/perl-net-http-6.24-r0.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image | apk:local-dists | perl-net-ssleay 1.96-r0 | ✅ PASS | 2026-11-05 | [log](../../tests/logs/x86_64/perl-net-ssleay-1.96-r0.log) |
@@ -212,12 +213,13 @@ Results recorded in [`tests/results/`](../../tests/results/) (`scripts/record-re
 | x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | perl-net-http 6.24-r1 | ✅ PASS | 2026-11-27 | [log](../../tests/logs/8.0.6/x86_64/perl-net-http-6.24-r1.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | perl-net-ssleay 1.97_git-r1 | ✅ PASS | 2026-11-27 | [log](../../tests/logs/8.0.6/x86_64/perl-net-ssleay-1.97_git-r1.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | perl-io-socket-ssl 2.099-r1 | ✅ PASS | 2026-12-11 | [log](../../tests/logs/8.0.6/x86_64/perl-io-socket-ssl-2.099-r1.log) |
+| x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | perl-net-ssleay 2.00-r0 | ✅ PASS | 2026-12-21 | [log](../../tests/logs/8.0.6/x86_64/perl-net-ssleay-2.00-r0.log) |
 
 The targets are stock QNX SDP 8.0 QEMU images; [docs/qemu-test-vms.md](../../docs/qemu-test-vms.md) shows how to build the same ones and run the same commands yourself.
 
 ## Versions
 
-This recipe builds **1.97_01**. Kept from earlier: `1.96` ([recipe and patches](versions/1.96/)). Every version stays available: packages in `dists/8.0/<arch>/` (`apk add perl-net-ssleay=<version>`), sources in `ported/perl-net-ssleay/<version>/`, results per version in `tests/results/`. Newer upstream releases: `scripts/check-updates perl-net-ssleay`; port one with `scripts/port-update perl-net-ssleay`.
+This recipe builds **2.00**. Kept from earlier: `1.96` ([recipe and patches](versions/1.96/)), `1.97_01` ([recipe and patches](versions/1.97_01/)). Every version stays available: packages in `dists/8.0/<arch>/` (`apk add perl-net-ssleay=<version>`), sources in `ported/perl-net-ssleay/<version>/`, results per version in `tests/results/`. Newer upstream releases: `scripts/check-updates perl-net-ssleay`; port one with `scripts/port-update perl-net-ssleay`.
 
 <details><summary>recipe.sh</summary>
 
@@ -230,9 +232,9 @@ This recipe builds **1.97_01**. Kept from earlier: `1.96` ([recipe and patches](
 # died in the staging tree's lib/): include/ and lib/ link to the staging
 # tree, and bin/openssl is a script that prints the staged headers'
 # OPENSSL_VERSION_TEXT (what the target's openssl version prints).
-VERSION=1.97_01
-TARBALL=https://cpan.metacpan.org/authors/id/C/CH/CHRISN/Net-SSLeay-1.97_01.tar.gz
-SHA256=1b6463d0a5b736ecda393310c5e4bd05508314937117b7f49b4c90ecf1a46cde
+VERSION=2.00
+TARBALL=https://cpan.metacpan.org/authors/id/C/CH/CHRISN/Net-SSLeay-2.00.tar.gz
+SHA256=627696f75665d85f6ad0a1b46bbe1e2aec0d4e6a194d9b7168c81f477df8923f
 DEPS="perl openssl zlib"
 RUNTIME_DEPS="perl openssl"
 BUILDSYS=custom

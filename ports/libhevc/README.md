@@ -1,4 +1,4 @@
-# libhevc 1.8.7
+# libhevc 1.8.8
 
 > Android's HEVC (H.265) video decoder and encoder libraries
 
@@ -6,7 +6,7 @@
 
 | | |
 |---|---|
-| Upstream | https://github.com/ittiam-systems/libhevc.git (tag `v1.8.7`) |
+| Upstream | https://github.com/ittiam-systems/libhevc.git (tag `v1.8.8`) |
 | Build system | CMake |
 | QNX patches | 1 |
 | Build dependencies | none |
@@ -72,7 +72,7 @@ No other component has to be built first.
 ### 2. Get the upstream source
 
 ```bash
-git clone --depth 1 -b v1.8.7 --recurse-submodules --shallow-submodules \
+git clone --depth 1 -b v1.8.8 --recurse-submodules --shallow-submodules \
     https://github.com/ittiam-systems/libhevc.git src/libhevc
 ```
 
@@ -210,16 +210,18 @@ Results recorded in [`tests/results/`](../../tests/results/) (`scripts/record-re
 | aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | libhevc 1.8.5-r0 | ✅ PASS | 2026-11-21 | [log](../../tests/logs/8.0.6/aarch64le/libhevc-1.8.5-r0.log) |
 | aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | libhevc 1.8.7-r0 | ✅ PASS | 2026-11-24 | [log](../../tests/logs/8.0.6/aarch64le/libhevc-1.8.7-r0.log) |
 | aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | libhevc 1.8.7-r1 | ✅ PASS | 2026-11-27 | [log](../../tests/logs/8.0.6/aarch64le/libhevc-1.8.7-r1.log) |
+| aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | libhevc 1.8.8-r0 | ✅ PASS | 2026-12-21 | [log](../../tests/logs/8.0.6/aarch64le/libhevc-1.8.8-r0.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image | apk:local-dists | libhevc 1.8.5-r0 | ✅ PASS | 2026-11-01 | [log](../../tests/logs/x86_64/libhevc-1.8.5-r0.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | libhevc 1.8.5-r0 | ✅ PASS | 2026-11-21 | [log](../../tests/logs/8.0.6/x86_64/libhevc-1.8.5-r0.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | libhevc 1.8.7-r0 | ✅ PASS | 2026-11-24 | [log](../../tests/logs/8.0.6/x86_64/libhevc-1.8.7-r0.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | libhevc 1.8.7-r1 | ✅ PASS | 2026-11-27 | [log](../../tests/logs/8.0.6/x86_64/libhevc-1.8.7-r1.log) |
+| x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | libhevc 1.8.8-r0 | ✅ PASS | 2026-12-21 | [log](../../tests/logs/8.0.6/x86_64/libhevc-1.8.8-r0.log) |
 
 The targets are stock QNX SDP 8.0 QEMU images; [docs/qemu-test-vms.md](../../docs/qemu-test-vms.md) shows how to build the same ones and run the same commands yourself.
 
 ## Versions
 
-This recipe builds **1.8.7**. Kept from earlier: `1.8.5` ([recipe and patches](versions/1.8.5/)). Every version stays available: packages in `dists/8.0/<arch>/` (`apk add libhevc=<version>`), sources in `ported/libhevc/<version>/`, results per version in `tests/results/`. Newer upstream releases: `scripts/check-updates libhevc`; port one with `scripts/port-update libhevc`.
+This recipe builds **1.8.8**. Kept from earlier: `1.8.5` ([recipe and patches](versions/1.8.5/)), `1.8.7` ([recipe and patches](versions/1.8.7/)). Every version stays available: packages in `dists/8.0/<arch>/` (`apk add libhevc=<version>`), sources in `ported/libhevc/<version>/`, results per version in `tests/results/`. Newer upstream releases: `scripts/check-updates libhevc`; port one with `scripts/port-update libhevc`.
 
 <details><summary>recipe.sh</summary>
 
@@ -227,7 +229,7 @@ This recipe builds **1.8.7**. Kept from earlier: `1.8.5` ([recipe and patches](v
 # libhevc: Android's HEVC (H.265) video decoder and encoder libraries (from
 # Ittiam, the code behind Android's software HEVC codecs), with the hevcdec
 # and hevcenc example programs.
-VERSION=1.8.7; GIT=https://github.com/ittiam-systems/libhevc.git; REF=v1.8.7
+VERSION=1.8.8; GIT=https://github.com/ittiam-systems/libhevc.git; REF=v1.8.8
 BUILDSYS=cmake
 # SYSTEM_NAME/SYSTEM_PROCESSOR pick the SIMD code; they default to the build
 # machine's. aarch64: the NEON assembly and intrinsics; x86_64: the SSSE3/SSE4.2

@@ -5,9 +5,9 @@
 # Its console script is written as a launcher in bin/ (qnx_py_scripts).
 # Pure Python: the published wheel is platform independent, so it is
 # installed as released (see scripts/lib/pywheel.sh).
-VERSION=5.7.5
-TARBALL=https://files.pythonhosted.org/packages/21/32/2901cbde7f1a8e1864edb4a13f76371e3fca8af6894d07bb5b6074d22ccb/cyclopts-5.7.5-py3-none-any.whl
-SHA256=61bf2f1a548921909d1712eb969009bc7010e955933512be5d20ffca05d48dec
+VERSION=5.8.1
+TARBALL=https://files.pythonhosted.org/packages/9d/dc/dd0cba31b9dd3e28321152bb5099ee33b3c45aded4ae10f4a8318b306ed7/cyclopts-5.8.1-py3-none-any.whl
+SHA256=04fc8b9c62d0972a484dda2c0d185fec7bc3130cc499e13384019ab4c705b402
 DEPS="python3 python3-attrs python3-docstring-parser python3-rich python3-rich-rst"
 # Python modules are imported, not linked: what they need is named here.
 RUNTIME_DEPS="python3 python3-attrs python3-docstring-parser python3-rich python3-rich-rst"

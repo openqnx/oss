@@ -28,7 +28,7 @@
 #   OpenJTalk with git during the build and compiles it for the build machine.
 #   A Japanese voice is refused at piper_create(), as without its dictionary.
 # - patches/0003: QNX's major()/minor() macros against a bundled header.
-VERSION=1.9.0; GIT=https://github.com/OHF-Voice/piper1-gpl.git; REF=v1.9.0
+VERSION=1.9.2; GIT=https://github.com/OHF-Voice/piper1-gpl.git; REF=v1.9.2
 SUBDIR=libpiper
 DEPS="espeak-ng onnxruntime"
 BUILDSYS=cmake

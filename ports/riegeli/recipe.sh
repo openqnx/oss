@@ -11,7 +11,7 @@ BUILDSYS=custom
 # Upstream builds only with Bazel. files/CMakeLists.txt builds the library
 # from the same sources (all of riegeli/ except the TensorFlow ops). The
 # protobuf code is generated with the host protoc the protobuf recipe built
-# (29.3, the version its generated code must match). Left out: ReaderCFile()/
+# (29.6, the version its generated code must match). Left out: ReaderCFile()/
 # WriterCFile() (a Reader/Writer as a stdio FILE*), made with glibc's
 # fopencookie(), which QNX's C library does not have. snappy is built without
 # RTTI, so riegeli's snappy stream adapters are too. patches/0002: zlib's and

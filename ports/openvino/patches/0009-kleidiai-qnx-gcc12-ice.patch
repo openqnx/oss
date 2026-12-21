@@ -14,11 +14,9 @@ every third-party library of the CPU plugin (oneDNN, MLAS, KleidiAI, ...).
 
 Upstream-Status: Inappropriate [compiler bug workaround]
 
-diff --git a/src/plugins/intel_cpu/thirdparty/CMakeLists.txt b/src/plugins/intel_cpu/thirdparty/CMakeLists.txt
-index 550b4c49..84cbc200 100644
 --- a/src/plugins/intel_cpu/thirdparty/CMakeLists.txt
 +++ b/src/plugins/intel_cpu/thirdparty/CMakeLists.txt
-@@ -32,6 +32,13 @@ function(ov_build_kleidiai_static)
+@@ -36,6 +36,13 @@
      set(BUILD_SHARED_LIBS OFF)
      set(KLEIDIAI_BUILD_TESTS OFF CACHE BOOL "" FORCE)
      add_subdirectory(kleidiai EXCLUDE_FROM_ALL)

@@ -1,4 +1,4 @@
-# python3-openvino 2026.1.2
+# python3-openvino 2026.5.1
 
 > OpenVINO Python bindings (the openvino package) for the ported python3 and numpy
 
@@ -6,7 +6,7 @@
 
 | | |
 |---|---|
-| Upstream | https://github.com/openvinotoolkit/openvino.git (tag `2026.1.2`) |
+| Upstream | https://github.com/openvinotoolkit/openvino.git (tag `2026.5.1`) |
 | Build system | custom (see recipe) |
 | QNX patches | 0 |
 | Build dependencies | [`openvino`](../openvino/) [`python3`](../python3/) [`numpy`](../numpy/) [`pybind11`](../pybind11/) |
@@ -78,7 +78,7 @@ source ./env.sh aarch64le              # or x86_64; once per shell
 ### 2. Get the upstream source
 
 ```bash
-git clone --depth 1 -b 2026.1.2 --recurse-submodules --shallow-submodules \
+git clone --depth 1 -b 2026.5.1 --recurse-submodules --shallow-submodules \
     https://github.com/openvinotoolkit/openvino.git src/python3-openvino
 ```
 
@@ -131,19 +131,19 @@ do_install() {
 
 Why the configuration looks like this (from [`recipe.sh`](recipe.sh)):
 
-- The openvino Python package (import openvino: Core, Model, the op sets, the readers' Python modules) for the ported python3 and numpy -- as a component of its own, so that the openvino component (the C++ runtime, CPU plugin and readers) does not come to depend on python3 and numpy. OpenVINO builds its Python modules inside its own tree (alone, they need the build directory of a full OpenVINO build, its "developer package"). So this recipe configures the openvino component's tree with that component's CMake arguments -- taken from its recipe (_ov_args), not copied -- plus the Python options, builds only the Python modules (the libraries they link are compiled again in this build directory and stay there; the CPU plugin is not built) and installs only the Python package. _pyopenvino and the py_*_frontend modules then need libopenvino.so.2612 and the readers by soname, which the openvino component provides. Same tree and patches as the openvino component (the VERSION/GIT/REF line above must be that of ports/openvino/recipe.sh). Fetched here only when it is not there yet.
+- The openvino Python package (import openvino: Core, Model, the op sets, the readers' Python modules) for the ported python3 and numpy -- as a component of its own, so that the openvino component (the C++ runtime, CPU plugin and readers) does not come to depend on python3 and numpy. OpenVINO builds its Python modules inside its own tree (alone, they need the build directory of a full OpenVINO build, its "developer package"). So this recipe configures the openvino component's tree with that component's CMake arguments -- taken from its recipe (_ov_args), not copied -- plus the Python options, builds only the Python modules (the libraries they link are compiled again in this build directory and stay there; the CPU plugin is not built) and installs only the Python package. _pyopenvino and the py_*_frontend modules then need libopenvino.so.2651 and the readers by soname, which the openvino component provides. Same tree and patches as the openvino component (the VERSION/GIT/REF line above must be that of ports/openvino/recipe.sh). Fetched here only when it is not there yet.
 - openvino's Python package imports numpy when it is loaded; libopenvino and libpython are found from the modules' DT_NEEDED.
-- Only the Python package's install component: everything else this build could install is the openvino component's. Plus the JAX reader (libopenvino_jax_frontend.so.2612), which OpenVINO installs only for Python (its "jax" component; the openvino component does not have it) and openvino.frontend.jax loads.
+- Only the Python package's install component: everything else this build could install is the openvino component's. Plus the JAX reader (libopenvino_jax_frontend.so.2651), which OpenVINO installs only for Python (its "jax" component; the openvino component does not have it) and openvino.frontend.jax loads.
 
 Or all of steps 2–4 at once: `./scripts/qnxbuild -a $QNX_ARCH python3-openvino`.
 
 ### 5. What it installs
 
-222 files under `/usr/local`: 2 shared-library entries.
+230 files under `/usr/local`: 2 shared-library entries.
 
 ```
-/usr/local/lib/libopenvino_jax_frontend.so.2026.1.2
-/usr/local/lib/libopenvino_jax_frontend.so.2612
+/usr/local/lib/libopenvino_jax_frontend.so.2026.5.1
+/usr/local/lib/libopenvino_jax_frontend.so.2651
 ```
 
 The complete list is `stage/<arch>/.manifest/python3-openvino` after a build.
@@ -204,7 +204,7 @@ PASS python3-openvino
 2. **Staging audits** (`scripts/check-all`) over what it installs: every undefined symbol resolvable, no library taken from the SDP where this tree builds one, development links present, no duplicate files, no host binaries or build paths, no private copies of libc, every DT_NEEDED a plain soname.
 3. **On the target**: [`test_python3_openvino`](../../tests/src/) -- a program linked against python3-openvino the way an application would be -- run on QNX 8.0, each check printing `ok`/`FAIL`:
 
-   - version 2026.1
+   - version 2026.5
    - CPU is an available device (…)
    - OPTIMIZATION_CAPABILITIES
    - compiled with f32 inference precision
@@ -225,18 +225,20 @@ Results recorded in [`tests/results/`](../../tests/results/) (`scripts/record-re
 | Arch | Target | Installed from | Version | Result | Date | Log |
 |---|---|---|---|---|---|---|
 | aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | python3-openvino 2026.1.2-r0 | ✅ PASS | 2026-12-13 | [log](../../tests/logs/8.0.6/aarch64le/python3-openvino-2026.1.2-r0.log) |
+| aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | python3-openvino 2026.5.1-r0 | ✅ PASS | 2026-12-21 | [log](../../tests/logs/8.0.6/aarch64le/python3-openvino-2026.5.1-r0.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | python3-openvino 2026.1.2-r0 | ✅ PASS | 2026-12-13 | [log](../../tests/logs/8.0.6/x86_64/python3-openvino-2026.1.2-r0.log) |
+| x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | python3-openvino 2026.5.1-r0 | ✅ PASS | 2026-12-21 | [log](../../tests/logs/8.0.6/x86_64/python3-openvino-2026.5.1-r0.log) |
 
 The targets are stock QNX SDP 8.0 QEMU images; [docs/qemu-test-vms.md](../../docs/qemu-test-vms.md) shows how to build the same ones and run the same commands yourself.
 
 ## Versions
 
-This recipe builds **2026.1.2**. Every version stays available: packages in `dists/8.0/<arch>/` (`apk add python3-openvino=<version>`), sources in `ported/python3-openvino/<version>/`, results per version in `tests/results/`. Newer upstream releases: `scripts/check-updates python3-openvino`; port one with `scripts/port-update python3-openvino`.
+This recipe builds **2026.5.1**. Kept from earlier: `2026.1.2` ([recipe and patches](versions/2026.1.2/)). Every version stays available: packages in `dists/8.0/<arch>/` (`apk add python3-openvino=<version>`), sources in `ported/python3-openvino/<version>/`, results per version in `tests/results/`. Newer upstream releases: `scripts/check-updates python3-openvino`; port one with `scripts/port-update python3-openvino`.
 
 <details><summary>recipe.sh</summary>
 
 ```bash
-VERSION=2026.1.2; GIT=https://github.com/openvinotoolkit/openvino.git; REF=2026.1.2
+VERSION=2026.5.1; GIT=https://github.com/openvinotoolkit/openvino.git; REF=2026.5.1
 # The openvino Python package (import openvino: Core, Model, the op sets,
 # the readers' Python modules) for the ported python3 and numpy -- as a
 # component of its own, so that the openvino component (the C++ runtime,
@@ -249,7 +251,7 @@ VERSION=2026.1.2; GIT=https://github.com/openvinotoolkit/openvino.git; REF=2026.
 # copied -- plus the Python options, builds only the Python modules (the
 # libraries they link are compiled again in this build directory and stay
 # there; the CPU plugin is not built) and installs only the Python package.
-# _pyopenvino and the py_*_frontend modules then need libopenvino.so.2612
+# _pyopenvino and the py_*_frontend modules then need libopenvino.so.2651
 # and the readers by soname, which the openvino component provides.
 #
 # Same tree and patches as the openvino component (the VERSION/GIT/REF line
@@ -291,7 +293,7 @@ do_configure() {
 do_build() { cmake --build "$B" -j"$(nproc)" --target pyopenvino py_ov_frontends openvino_jax_frontend; }
 # Only the Python package's install component: everything else this build
 # could install is the openvino component's.
-# Plus the JAX reader (libopenvino_jax_frontend.so.2612), which OpenVINO
+# Plus the JAX reader (libopenvino_jax_frontend.so.2651), which OpenVINO
 # installs only for Python (its "jax" component; the openvino component does
 # not have it) and openvino.frontend.jax loads.
 do_install() {

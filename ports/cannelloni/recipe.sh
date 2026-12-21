@@ -5,7 +5,7 @@
 # ends joins two CAN buses. timerfd and signalfd come from QNX's libtimerfd
 # and libsignalfd (no timerfd_gettime(): the patch keeps the timer state).
 # Left out: SCTP transport (io-sock has no SCTP).
-VERSION=2.1.2; GIT=https://github.com/mguentner/cannelloni.git; REF=v2.1.2
+VERSION=2.1.3; GIT=https://github.com/mguentner/cannelloni.git; REF=v2.1.3
 DEPS="qnx-socketcan"
 RUNTIME_DEPS="qnx-socketcan"
 BUILDSYS=cmake

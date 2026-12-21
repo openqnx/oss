@@ -3,6 +3,7 @@ Paho MQTT C: byte-order helpers from <net/netbyte.h> on QNX.
 QNX has no <endian.h>; htobeNN/beNNtoh are declared in <net/netbyte.h>.
 
 Upstream-Status: QNX-specific
+
 --- a/src/SHA1.c
 +++ b/src/SHA1.c
 @@ -60,6 +60,10 @@
@@ -18,7 +19,7 @@ Upstream-Status: QNX-specific
  static unsigned char pad[64] = {
 --- a/src/WebSocket.c
 +++ b/src/WebSocket.c
-@@ -47,6 +47,10 @@
+@@ -59,6 +59,10 @@
  #  define be64toh(x) OSSwapBigToHostInt64(x)
  #elif defined(__FreeBSD__) || defined(__NetBSD__)
  #  include <sys/endian.h>

@@ -64,15 +64,15 @@ source ./env.sh aarch64le              # or x86_64; once per shell
 
 `env.sh` sets up the cross compiler (`qcc`/`q++`), the staging tree `stage/<arch>/usr/local` (= `/usr/local` on the target), pkg-config, and the CMake/Meson toolchain files.
 
-**Build the dependencies first** (47 component(s)), or let `qnxbuild` do it:
+**Build the dependencies first** (49 component(s)), or let `qnxbuild` do it:
 
 ```bash
 ./scripts/qnxbuild ros2 ros2-jazzy-control ompl ruckig fcl libccd octomap bullet3 osqp qhull assimp boost eigen tinyxml2 fmt
 ```
 
-<details><summary>Full build chain (47)</summary>
+<details><summary>Full build chain (49)</summary>
 
-[`assimp`](../assimp/) [`benchmark`](../benchmark/) [`boost`](../boost/) [`brotli`](../brotli/) [`bullet3`](../bullet3/) [`bzip2`](../bzip2/) [`c-ares`](../c-ares/) [`console_bridge`](../console_bridge/) [`curl`](../curl/) [`cyclonedds`](../cyclonedds/) [`eigen`](../eigen/) [`expat`](../expat/) [`fastcdr`](../fastcdr/) [`fastdds`](../fastdds/) [`fcl`](../fcl/) [`fmt`](../fmt/) [`foonathan_memory`](../foonathan_memory/) [`gdbm`](../gdbm/) [`gettext`](../gettext/) [`libccd`](../libccd/) [`libffi`](../libffi/) [`libiconv`](../libiconv/) [`libunistring`](../libunistring/) [`libyaml`](../libyaml/) [`lz4`](../lz4/) [`ncurses`](../ncurses/) [`nghttp2`](../nghttp2/) [`numpy`](../numpy/) [`octomap`](../octomap/) [`ompl`](../ompl/) [`openblas`](../openblas/) [`opencv`](../opencv/) [`openssl`](../openssl/) [`osqp`](../osqp/) [`python3`](../python3/) [`qhull`](../qhull/) [`readline`](../readline/) [`ros2`](../ros2/) [`ros2-jazzy-control`](../ros2-jazzy-control/) [`ruckig`](../ruckig/) [`sqlite`](../sqlite/) [`tinyxml2`](../tinyxml2/) [`tl-expected`](../tl-expected/) [`xz`](../xz/) [`yaml-cpp`](../yaml-cpp/) [`zlib`](../zlib/) [`zstd`](../zstd/)
+[`assimp`](../assimp/) [`benchmark`](../benchmark/) [`boost`](../boost/) [`brotli`](../brotli/) [`bullet3`](../bullet3/) [`bzip2`](../bzip2/) [`c-ares`](../c-ares/) [`console_bridge`](../console_bridge/) [`curl`](../curl/) [`cyclonedds`](../cyclonedds/) [`eigen`](../eigen/) [`expat`](../expat/) [`fastcdr`](../fastcdr/) [`fastdds`](../fastdds/) [`fcl`](../fcl/) [`fmt`](../fmt/) [`foonathan_memory`](../foonathan_memory/) [`gdbm`](../gdbm/) [`gettext`](../gettext/) [`libccd`](../libccd/) [`libffi`](../libffi/) [`libiconv`](../libiconv/) [`libunistring`](../libunistring/) [`libyaml`](../libyaml/) [`lz4`](../lz4/) [`ncurses`](../ncurses/) [`nghttp2`](../nghttp2/) [`nghttp3`](../nghttp3/) [`ngtcp2`](../ngtcp2/) [`numpy`](../numpy/) [`octomap`](../octomap/) [`ompl`](../ompl/) [`openblas`](../openblas/) [`opencv`](../opencv/) [`openssl`](../openssl/) [`osqp`](../osqp/) [`python3`](../python3/) [`qhull`](../qhull/) [`readline`](../readline/) [`ros2`](../ros2/) [`ros2-jazzy-control`](../ros2-jazzy-control/) [`ruckig`](../ruckig/) [`sqlite`](../sqlite/) [`tinyxml2`](../tinyxml2/) [`tl-expected`](../tl-expected/) [`xz`](../xz/) [`yaml-cpp`](../yaml-cpp/) [`zlib`](../zlib/) [`zstd`](../zstd/)
 </details>
 
 ### 2. Get the upstream source

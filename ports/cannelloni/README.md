@@ -1,4 +1,4 @@
-# cannelloni 2.1.2
+# cannelloni 2.1.3
 
 > SocketCAN over Ethernet tunnel (UDP or TCP) between two CAN buses
 
@@ -6,7 +6,7 @@
 
 | | |
 |---|---|
-| Upstream | https://github.com/mguentner/cannelloni.git (tag `v2.1.2`) |
+| Upstream | https://github.com/mguentner/cannelloni.git (tag `v2.1.3`) |
 | Build system | CMake |
 | QNX patches | 1 |
 | Build dependencies | [`qnx-socketcan`](../qnx-socketcan/) |
@@ -76,7 +76,7 @@ source ./env.sh aarch64le              # or x86_64; once per shell
 ### 2. Get the upstream source
 
 ```bash
-git clone --depth 1 -b v2.1.2 --recurse-submodules --shallow-submodules \
+git clone --depth 1 -b v2.1.3 --recurse-submodules --shallow-submodules \
     https://github.com/mguentner/cannelloni.git src/cannelloni
 ```
 
@@ -189,15 +189,17 @@ Results recorded in [`tests/results/`](../../tests/results/) (`scripts/record-re
 | aarch64le | QEMU aarch64le, vanilla mkqnximage image | apk:local-dists | cannelloni 2.1.2-r0 | ✅ PASS | 2026-11-12 | [log](../../tests/logs/aarch64le/cannelloni-2.1.2-r0.log) |
 | aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | cannelloni 2.1.2-r0 | ✅ PASS | 2026-11-24 | [log](../../tests/logs/8.0.6/aarch64le/cannelloni-2.1.2-r0.log) |
 | aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | cannelloni 2.1.2-r1 | ✅ PASS | 2026-11-27 | [log](../../tests/logs/8.0.6/aarch64le/cannelloni-2.1.2-r1.log) |
+| aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | cannelloni 2.1.3-r0 | ✅ PASS | 2026-12-22 | [log](../../tests/logs/8.0.6/aarch64le/cannelloni-2.1.3-r0.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image | apk:local-dists | cannelloni 2.1.2-r0 | ✅ PASS | 2026-11-12 | [log](../../tests/logs/x86_64/cannelloni-2.1.2-r0.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | cannelloni 2.1.2-r0 | ✅ PASS | 2026-11-24 | [log](../../tests/logs/8.0.6/x86_64/cannelloni-2.1.2-r0.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | cannelloni 2.1.2-r1 | ✅ PASS | 2026-11-27 | [log](../../tests/logs/8.0.6/x86_64/cannelloni-2.1.2-r1.log) |
+| x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | cannelloni 2.1.3-r0 | ✅ PASS | 2026-12-21 | [log](../../tests/logs/8.0.6/x86_64/cannelloni-2.1.3-r0.log) |
 
 The targets are stock QNX SDP 8.0 QEMU images; [docs/qemu-test-vms.md](../../docs/qemu-test-vms.md) shows how to build the same ones and run the same commands yourself.
 
 ## Versions
 
-This recipe builds **2.1.2**. Every version stays available: packages in `dists/8.0/<arch>/` (`apk add cannelloni=<version>`), sources in `ported/cannelloni/<version>/`, results per version in `tests/results/`. Newer upstream releases: `scripts/check-updates cannelloni`; port one with `scripts/port-update cannelloni`.
+This recipe builds **2.1.3**. Kept from earlier: `2.1.2` ([recipe and patches](versions/2.1.2/)). Every version stays available: packages in `dists/8.0/<arch>/` (`apk add cannelloni=<version>`), sources in `ported/cannelloni/<version>/`, results per version in `tests/results/`. Newer upstream releases: `scripts/check-updates cannelloni`; port one with `scripts/port-update cannelloni`.
 
 <details><summary>recipe.sh</summary>
 
@@ -209,7 +211,7 @@ This recipe builds **2.1.2**. Every version stays available: packages in `dists/
 # ends joins two CAN buses. timerfd and signalfd come from QNX's libtimerfd
 # and libsignalfd (no timerfd_gettime(): the patch keeps the timer state).
 # Left out: SCTP transport (io-sock has no SCTP).
-VERSION=2.1.2; GIT=https://github.com/mguentner/cannelloni.git; REF=v2.1.2
+VERSION=2.1.3; GIT=https://github.com/mguentner/cannelloni.git; REF=v2.1.3
 DEPS="qnx-socketcan"
 RUNTIME_DEPS="qnx-socketcan"
 BUILDSYS=cmake

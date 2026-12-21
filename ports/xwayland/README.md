@@ -1,4 +1,4 @@
-# xwayland 24.1.14
+# xwayland 26.1.0
 
 > X server running as a Wayland client (Xwayland)
 
@@ -6,7 +6,7 @@
 
 | | |
 |---|---|
-| Upstream | https://gitlab.freedesktop.org/xorg/xserver.git (tag `xwayland-24.1.14`) |
+| Upstream | https://gitlab.freedesktop.org/xorg/xserver.git (tag `xwayland-26.1.0`) |
 | Build system | Meson |
 | QNX patches | 5 |
 | Build dependencies | [`wayland`](../wayland/) [`wayland-protocols`](../wayland-protocols/) [`pixman`](../pixman/) [`xorgproto`](../xorgproto/) [`xtrans`](../xtrans/) [`libxau`](../libxau/) [`libxdmcp`](../libxdmcp/) [`libxfont2`](../libxfont2/) [`libxkbfile`](../libxkbfile/) [`libxcvt`](../libxcvt/) [`libxshmfence`](../libxshmfence/) [`libdrm-headers`](../libdrm-headers/) [`linux-headers-input-codes`](../linux-headers-input-codes/) [`libmd`](../libmd/) [`xkbcomp`](../xkbcomp/) [`xkeyboard-config`](../xkeyboard-config/) [`font-util`](../font-util/) |
@@ -81,7 +81,7 @@ source ./env.sh aarch64le              # or x86_64; once per shell
 ### 2. Get the upstream source
 
 ```bash
-git clone --depth 1 -b xwayland-24.1.14 --recurse-submodules --shallow-submodules \
+git clone --depth 1 -b xwayland-26.1.0 --recurse-submodules --shallow-submodules \
     https://gitlab.freedesktop.org/xorg/xserver.git src/xwayland
 ```
 
@@ -111,6 +111,7 @@ Touches: `os/ospoll.c` · Upstream status: Pending
 > The log file is made line buffered with setlinebuf(), a BSD function QNX's
 > C library does not have, except on the systems listed for the standard
 > setvbuf(..., _IOLBF, BUFSIZ) form. Add QNX to that list.
+> (Xwayland 26.1 dropped SYSV from the list; the hunk follows.)
 
 Touches: `os/osinit.c` · Upstream status: Pending
 
@@ -244,6 +245,7 @@ Results recorded in [`tests/results/`](../../tests/results/) (`scripts/record-re
 | aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | xwayland 24.1.14-r0 | ✅ PASS | 2026-11-25 | [log](../../tests/logs/8.0.6/aarch64le/xwayland-24.1.14-r0.log) |
 | aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | virtualgl 3.1.5-r1 | ✅ PASS | 2026-11-28 | [log](../../tests/logs/8.0.6/aarch64le/virtualgl-3.1.5-r1.log) |
 | aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | xwayland 24.1.14-r1 | ✅ PASS | 2026-11-28 | [log](../../tests/logs/8.0.6/aarch64le/xwayland-24.1.14-r1.log) |
+| aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | xwayland 26.1.0-r0 | ✅ PASS | 2026-12-21 | [log](../../tests/logs/8.0.6/aarch64le/xwayland-26.1.0-r0.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image | apk:local-dists | xwayland 24.1.14-r0 | ✅ PASS | 2026-10-31 | [log](../../tests/logs/x86_64/xwayland-24.1.14-r0.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image | apk:local-dists | virtualgl 3.1.5-r0 | ✅ PASS | 2026-11-01 | [log](../../tests/logs/x86_64/virtualgl-3.1.5-r0.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image | apk:local-dists | xwayland 24.1.14-r1 | ✅ PASS | 2026-11-01 | [log](../../tests/logs/x86_64/xwayland-24.1.14-r1.log) |
@@ -251,12 +253,13 @@ Results recorded in [`tests/results/`](../../tests/results/) (`scripts/record-re
 | x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | xwayland 24.1.14-r0 | ✅ PASS | 2026-11-24 | [log](../../tests/logs/8.0.6/x86_64/xwayland-24.1.14-r0.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | virtualgl 3.1.5-r1 | ✅ PASS | 2026-11-27 | [log](../../tests/logs/8.0.6/x86_64/virtualgl-3.1.5-r1.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | xwayland 24.1.14-r1 | ✅ PASS | 2026-11-27 | [log](../../tests/logs/8.0.6/x86_64/xwayland-24.1.14-r1.log) |
+| x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | xwayland 26.1.0-r0 | ✅ PASS | 2026-12-21 | [log](../../tests/logs/8.0.6/x86_64/xwayland-26.1.0-r0.log) |
 
 The targets are stock QNX SDP 8.0 QEMU images; [docs/qemu-test-vms.md](../../docs/qemu-test-vms.md) shows how to build the same ones and run the same commands yourself.
 
 ## Versions
 
-This recipe builds **24.1.14**. Every version stays available: packages in `dists/8.0/<arch>/` (`apk add xwayland=<version>`), sources in `ported/xwayland/<version>/`, results per version in `tests/results/`. Newer upstream releases: `scripts/check-updates xwayland`; port one with `scripts/port-update xwayland`.
+This recipe builds **26.1.0**. Kept from earlier: `24.1.14` ([recipe and patches](versions/24.1.14/)). Every version stays available: packages in `dists/8.0/<arch>/` (`apk add xwayland=<version>`), sources in `ported/xwayland/<version>/`, results per version in `tests/results/`. Newer upstream releases: `scripts/check-updates xwayland`; port one with `scripts/port-update xwayland`.
 
 <details><summary>recipe.sh</summary>
 
@@ -267,12 +270,12 @@ This recipe builds **24.1.14**. Every version stays available: packages in `dist
 # which draws OpenGL frames rendered on a Linux machine (RViz in an Ubuntu
 # guest) -- show there. Software rendering: no glamor/DRI3 (no desktop GL or
 # DRM render nodes on QNX); no MIT-SHM (no System V shared memory on QNX).
-VERSION=24.1.14; GIT=https://gitlab.freedesktop.org/xorg/xserver.git; REF=xwayland-24.1.14
+VERSION=26.1.0; GIT=https://gitlab.freedesktop.org/xorg/xserver.git; REF=xwayland-26.1.0
 DEPS="wayland wayland-protocols pixman xorgproto xtrans libxau libxdmcp libxfont2 libxkbfile libxcvt libxshmfence libdrm-headers linux-headers-input-codes libmd xkbcomp xkeyboard-config font-util"
 RUNTIME_DEPS="xkbcomp xkeyboard-config"
 BUILDSYS=meson
 MESON_ARGS_EXTRA=( -Dglamor=false -Dglx=false -Ddri3=false -Ddrm=false -Dmitshm=false -Dxvfb=false
-                   -Dxdmcp=false -Dxdm-auth-1=false -Dsecure-rpc=false -Dlibdecor=false -Dxwayland_ei=false
+                   -Dxdmcp=false -Dxdm-auth-1=false -Dlibdecor=false -Dxwayland_ei=false
                    -Dxselinux=false -Dsystemd_notify=false -Ddocs=false -Ddevel-docs=false -Ddocs-pdf=false
                    -Dsha1=libmd -Dlisten_tcp=true -Dxkb_dir=/usr/local/share/X11/xkb -Dxkb_bin_dir=/usr/local/bin
                    -Dxkb_output_dir=/tmp )

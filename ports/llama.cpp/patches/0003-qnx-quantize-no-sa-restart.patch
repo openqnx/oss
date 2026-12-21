@@ -6,9 +6,9 @@ installed without it there.
 
 Upstream-Status: QNX-specific
 
---- a/tools/quantize/quantize.cpp	2026-12-11 20:33:15.131489640 +0900
-+++ b/tools/quantize/quantize.cpp	2026-12-11 20:33:15.131816941 +0900
-@@ -928,7 +928,11 @@
+--- a/tools/quantize/quantize.cpp
++++ b/tools/quantize/quantize.cpp
+@@ -929,7 +929,11 @@
          struct sigaction sigint_action;
          sigint_action.sa_handler = signal_handler;
          sigemptyset(&sigint_action.sa_mask);

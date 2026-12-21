@@ -1,0 +1,20 @@
+Also dlopen libpcap by its soname, libpcap.so.1.
+
+masscan loads libpcap at run time (dlopen) and tries "libpcap.so" first,
+which is the development link: a target with only the run-time package of
+libpcap has libpcap.so.1 alone, so masscan reported "failed to load
+libpcap shared library" and could not send or capture. Try the run-time
+name (soname) after the development link.
+
+Upstream-Status: QNX-specific
+
+--- a/src/stub-pcap.c
++++ b/src/stub-pcap.c
+@@ -369,6 +369,7 @@
+     {
+         static const char *possible_names[] = {
+             "libpcap.so",
++            "libpcap.so.1", /* the run-time name alone, without -dev links */
+             "libpcap.A.dylib",
+             "libpcap.dylib",
+             "libpcap.so.0.9.5",

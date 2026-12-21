@@ -9,9 +9,9 @@
 # build machine's Python for the cairo module, finds nothing in the venv,
 # and the build requirement pycairo is not installed there (-x: the build
 # machine's pycairo would be a build of the build machine's cairo).
-VERSION=3.58.1
-TARBALL=https://files.pythonhosted.org/packages/65/1e/d590f82e14db75945b03f6b63e0f19662e0340babd8f574fdb1bb5a015e2/pygobject-3.58.1.tar.gz
-SHA256=4c80598ade17fbaa7798e01a25d0bf29ce109740786026a074c5c62bb3e79d23
+VERSION=3.58.2
+TARBALL=https://files.pythonhosted.org/packages/1b/88/24aad4769bf866b5c408963912bfe79ddc9455c99c6489eb7ee2c17380bf/pygobject-3.58.2.tar.gz
+SHA256=8247a76cf09b259e604d2d57320aecd5f4e904c20ce85604030f8678e3ea49e9
 DEPS="python3 glib libffi cairo python3-cairo glib-typelibs"
 RUNTIME_DEPS="python3 python3-cairo glib-typelibs"
 BUILDSYS=custom

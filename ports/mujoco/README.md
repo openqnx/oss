@@ -1,4 +1,4 @@
-# mujoco 3.10.0
+# mujoco 4.2.0
 
 > MuJoCo physics engine for multi-joint dynamics with contact
 
@@ -6,7 +6,7 @@
 
 | | |
 |---|---|
-| Upstream | https://github.com/google-deepmind/mujoco.git (tag `3.10.0`) |
+| Upstream | https://github.com/google-deepmind/mujoco.git (tag `4.2.0`) |
 | Build system | CMake |
 | QNX patches | 2 |
 | Build dependencies | none |
@@ -72,7 +72,7 @@ No other component has to be built first.
 ### 2. Get the upstream source
 
 ```bash
-git clone --depth 1 -b 3.10.0 --recurse-submodules --shallow-submodules \
+git clone --depth 1 -b 4.2.0 --recurse-submodules --shallow-submodules \
     https://github.com/google-deepmind/mujoco.git src/mujoco
 ```
 
@@ -90,6 +90,7 @@ patch -p1 -d src/mujoco < ports/mujoco/patches/0002-qnx-sys-link-h.patch
 > mju_localTimeStr() picks localtime_r() when _POSIX_C_SOURCE is defined, and
 > stops with #error otherwise. QNX's C library has localtime_r(), but its
 > headers do not define _POSIX_C_SOURCE unless the program asks for it.
+> (MuJoCo 4 added __linux__ to the list for the same reason.)
 
 Touches: `src/engine/engine_util_errmem.c` · Upstream status: Pending
 
@@ -129,11 +130,11 @@ Or all of steps 2–4 at once: `./scripts/qnxbuild -a $QNX_ARCH mujoco`.
 
 ### 5. What it installs
 
-199 files under `/usr/local`: 2 shared-library entries, 16 headers.
+286 files under `/usr/local`: 2 shared-library entries, 17 headers.
 
 ```
 /usr/local/lib/libmujoco.so
-/usr/local/lib/libmujoco.so.3.10.0
+/usr/local/lib/libmujoco.so.4.2.0
 ```
 
 The complete list is `stage/<arch>/.manifest/mujoco` after a build.
@@ -198,6 +199,12 @@ PASS mujoco
    - 2 bodies, 2 geoms, free joint (nq 7)
    - free fall at 0.3 s matches 1 - g t^2 / 2
    - at rest on the plane (z = radius)
+   - MuJoCo 4.2.0 (library and header)
+   - spring with springyield compiled (mj_parseXMLString, mj_compile)
+   - nplastic 1, jnt_plasticadr 0, springyield 0.1
+   - pulled to 0.5: plastic reference 0.4 (displacement beyond the yield)
+   - comes to rest at the plastic reference 0.4, not 0
+   - MuJoCo 4.2.0 headers (these are older)
 
 Results recorded in [`tests/results/`](../../tests/results/) (`scripts/record-results`, `scripts/verify-on-target`):
 
@@ -206,15 +213,17 @@ Results recorded in [`tests/results/`](../../tests/results/) (`scripts/record-re
 | aarch64le | QEMU aarch64le, vanilla mkqnximage image | apk:local-dists | mujoco 3.10.0-r0 | ✅ PASS | 2026-11-01 | [log](../../tests/logs/aarch64le/mujoco-3.10.0-r0.log) |
 | aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | mujoco 3.10.0-r0 | ✅ PASS | 2026-11-24 | [log](../../tests/logs/8.0.6/aarch64le/mujoco-3.10.0-r0.log) |
 | aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | mujoco 3.10.0-r1 | ✅ PASS | 2026-11-27 | [log](../../tests/logs/8.0.6/aarch64le/mujoco-3.10.0-r1.log) |
+| aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | mujoco 4.2.0-r0 | ✅ PASS | 2026-12-21 | [log](../../tests/logs/8.0.6/aarch64le/mujoco-4.2.0-r0.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image | apk:local-dists | mujoco 3.10.0-r0 | ✅ PASS | 2026-11-01 | [log](../../tests/logs/x86_64/mujoco-3.10.0-r0.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | mujoco 3.10.0-r0 | ✅ PASS | 2026-11-24 | [log](../../tests/logs/8.0.6/x86_64/mujoco-3.10.0-r0.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | mujoco 3.10.0-r1 | ✅ PASS | 2026-11-27 | [log](../../tests/logs/8.0.6/x86_64/mujoco-3.10.0-r1.log) |
+| x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | mujoco 4.2.0-r0 | ✅ PASS | 2026-12-21 | [log](../../tests/logs/8.0.6/x86_64/mujoco-4.2.0-r0.log) |
 
 The targets are stock QNX SDP 8.0 QEMU images; [docs/qemu-test-vms.md](../../docs/qemu-test-vms.md) shows how to build the same ones and run the same commands yourself.
 
 ## Versions
 
-This recipe builds **3.10.0**. Every version stays available: packages in `dists/8.0/<arch>/` (`apk add mujoco=<version>`), sources in `ported/mujoco/<version>/`, results per version in `tests/results/`. Newer upstream releases: `scripts/check-updates mujoco`; port one with `scripts/port-update mujoco`.
+This recipe builds **4.2.0**. Kept from earlier: `3.10.0` ([recipe and patches](versions/3.10.0/)). Every version stays available: packages in `dists/8.0/<arch>/` (`apk add mujoco=<version>`), sources in `ported/mujoco/<version>/`, results per version in `tests/results/`. Newer upstream releases: `scripts/check-updates mujoco`; port one with `scripts/port-update mujoco`.
 
 <details><summary>recipe.sh</summary>
 
@@ -223,7 +232,7 @@ This recipe builds **3.10.0**. Every version stays available: packages in `dists
 # the library and its model compiler; no simulate viewer (needs GLFW/OpenGL).
 # Its dependencies (tinyxml2, qhull, ccd, lodepng, ...) are fetched at configure
 # time at the versions MuJoCo pins, and linked in statically.
-VERSION=3.10.0; GIT=https://github.com/google-deepmind/mujoco.git; REF=3.10.0
+VERSION=4.2.0; GIT=https://github.com/google-deepmind/mujoco.git; REF=4.2.0
 DEPS=""
 BUILDSYS=cmake
 # Link-time optimisation is on by default for release builds and CMake has no

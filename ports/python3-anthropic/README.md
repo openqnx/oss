@@ -1,4 +1,4 @@
-# python3-anthropic 2.20.0
+# python3-anthropic 2.23.0
 
 > Anthropic API client library for Python (Messages API, tool use, streaming)
 
@@ -6,8 +6,8 @@
 
 | | |
 |---|---|
-| Upstream | https://files.pythonhosted.org/packages/d7/e3/65da88f8df1e30b7089f6109f56277b88ab68c58eccfdcd0c784a9fec4b2/anthropic-2.20.0-py3-none-any.whl |
-| SHA-256 | `0aeaf59a2136432f2eb56cb99c4567c0e3fb1f844f6a6809fa4b49ab562f88f9` |
+| Upstream | https://files.pythonhosted.org/packages/ae/f2/3bf0585becb2fffe1f425383ef8165bd4d5d34d40f67f1c8f6f8e151f8d8/anthropic-2.23.0-py3-none-any.whl |
+| SHA-256 | `1a3dd47a77667a093bf5011a004ec481710389c69e9e34f2cdf5d57a2263dcb8` |
 | Build system | custom (see recipe) |
 | QNX patches | 0 |
 | Build dependencies | [`python3`](../python3/) [`python3-anyio`](../python3-anyio/) [`python3-docstring-parser`](../python3-docstring-parser/) [`python3-httpx2`](../python3-httpx2/) [`python3-jiter`](../python3-jiter/) [`python3-opentelemetry-api`](../python3-opentelemetry-api/) [`python3-pydantic`](../python3-pydantic/) [`python3-sniffio`](../python3-sniffio/) [`python3-typing-extensions`](../python3-typing-extensions/) |
@@ -79,10 +79,10 @@ source ./env.sh aarch64le              # or x86_64; once per shell
 ### 2. Get the upstream source
 
 ```bash
-URL=https://files.pythonhosted.org/packages/d7/e3/65da88f8df1e30b7089f6109f56277b88ab68c58eccfdcd0c784a9fec4b2/anthropic-2.20.0-py3-none-any.whl
+URL=https://files.pythonhosted.org/packages/ae/f2/3bf0585becb2fffe1f425383ef8165bd4d5d34d40f67f1c8f6f8e151f8d8/anthropic-2.23.0-py3-none-any.whl
 mkdir -p dist src/python3-anthropic
 curl -fL -o dist/$(basename $URL) $URL
-echo "0aeaf59a2136432f2eb56cb99c4567c0e3fb1f844f6a6809fa4b49ab562f88f9  dist/$(basename $URL)" | sha256sum -c -
+echo "1a3dd47a77667a093bf5011a004ec481710389c69e9e34f2cdf5d57a2263dcb8  dist/$(basename $URL)" | sha256sum -c -
 tar xf dist/$(basename $URL) -C src/python3-anthropic --strip-components=1
 ```
 
@@ -115,7 +115,7 @@ Or all of steps 2–4 at once: `./scripts/qnxbuild -a $QNX_ARCH python3-anthropi
 
 ### 5. What it installs
 
-3566 files under `/usr/local`.
+3717 files under `/usr/local`.
 
 The complete list is `stage/<arch>/.manifest/python3-anthropic` after a build.
 
@@ -194,13 +194,15 @@ Results recorded in [`tests/results/`](../../tests/results/) (`scripts/record-re
 | Arch | Target | Installed from | Version | Result | Date | Log |
 |---|---|---|---|---|---|---|
 | aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | python3-anthropic 2.20.0-r0 | ✅ PASS | 2026-12-12 | [log](../../tests/logs/8.0.6/aarch64le/python3-anthropic-2.20.0-r0.log) |
+| aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | python3-anthropic 2.23.0-r0 | ✅ PASS | 2026-12-21 | [log](../../tests/logs/8.0.6/aarch64le/python3-anthropic-2.23.0-r0.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | python3-anthropic 2.20.0-r0 | ✅ PASS | 2026-12-12 | [log](../../tests/logs/8.0.6/x86_64/python3-anthropic-2.20.0-r0.log) |
+| x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | python3-anthropic 2.23.0-r0 | ✅ PASS | 2026-12-21 | [log](../../tests/logs/8.0.6/x86_64/python3-anthropic-2.23.0-r0.log) |
 
 The targets are stock QNX SDP 8.0 QEMU images; [docs/qemu-test-vms.md](../../docs/qemu-test-vms.md) shows how to build the same ones and run the same commands yourself.
 
 ## Versions
 
-This recipe builds **2.20.0**. Every version stays available: packages in `dists/8.0/<arch>/` (`apk add python3-anthropic=<version>`), sources in `ported/python3-anthropic/<version>/`, results per version in `tests/results/`. Newer upstream releases: `scripts/check-updates python3-anthropic`; port one with `scripts/port-update python3-anthropic`.
+This recipe builds **2.23.0**. Kept from earlier: `2.20.0` ([recipe and patches](versions/2.20.0/)). Every version stays available: packages in `dists/8.0/<arch>/` (`apk add python3-anthropic=<version>`), sources in `ported/python3-anthropic/<version>/`, results per version in `tests/results/`. Newer upstream releases: `scripts/check-updates python3-anthropic`; port one with `scripts/port-update python3-anthropic`.
 
 <details><summary>recipe.sh</summary>
 
@@ -213,9 +215,9 @@ This recipe builds **2.20.0**. Every version stays available: packages in `dists
 # opentelemetry-api for its optional tracing.
 # Pure Python: the published wheel is platform independent, so it is
 # installed as released (see scripts/lib/pywheel.sh).
-VERSION=2.20.0
-TARBALL=https://files.pythonhosted.org/packages/d7/e3/65da88f8df1e30b7089f6109f56277b88ab68c58eccfdcd0c784a9fec4b2/anthropic-2.20.0-py3-none-any.whl
-SHA256=0aeaf59a2136432f2eb56cb99c4567c0e3fb1f844f6a6809fa4b49ab562f88f9
+VERSION=2.23.0
+TARBALL=https://files.pythonhosted.org/packages/ae/f2/3bf0585becb2fffe1f425383ef8165bd4d5d34d40f67f1c8f6f8e151f8d8/anthropic-2.23.0-py3-none-any.whl
+SHA256=1a3dd47a77667a093bf5011a004ec481710389c69e9e34f2cdf5d57a2263dcb8
 DEPS="python3 python3-anyio python3-docstring-parser python3-httpx2 python3-jiter python3-opentelemetry-api python3-pydantic python3-sniffio python3-typing-extensions"
 # Python modules are imported, not linked: what they need is named here.
 RUNTIME_DEPS="python3 python3-anyio python3-docstring-parser python3-httpx2 python3-jiter python3-opentelemetry-api python3-pydantic python3-sniffio python3-typing-extensions"

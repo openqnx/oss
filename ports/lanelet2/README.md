@@ -64,15 +64,15 @@ source ./env.sh aarch64le              # or x86_64; once per shell
 
 `env.sh` sets up the cross compiler (`qcc`/`q++`), the staging tree `stage/<arch>/usr/local` (= `/usr/local` on the target), pkg-config, and the CMake/Meson toolchain files.
 
-**Build the dependencies first** (37 component(s)), or let `qnxbuild` do it:
+**Build the dependencies first** (39 component(s)), or let `qnxbuild` do it:
 
 ```bash
 ./scripts/qnxbuild ros2 boost eigen geographiclib pugixml
 ```
 
-<details><summary>Full build chain (37)</summary>
+<details><summary>Full build chain (39)</summary>
 
-[`benchmark`](../benchmark/) [`boost`](../boost/) [`brotli`](../brotli/) [`bzip2`](../bzip2/) [`c-ares`](../c-ares/) [`console_bridge`](../console_bridge/) [`curl`](../curl/) [`cyclonedds`](../cyclonedds/) [`eigen`](../eigen/) [`expat`](../expat/) [`fastcdr`](../fastcdr/) [`fastdds`](../fastdds/) [`foonathan_memory`](../foonathan_memory/) [`gdbm`](../gdbm/) [`geographiclib`](../geographiclib/) [`gettext`](../gettext/) [`libffi`](../libffi/) [`libiconv`](../libiconv/) [`libunistring`](../libunistring/) [`libyaml`](../libyaml/) [`lz4`](../lz4/) [`ncurses`](../ncurses/) [`nghttp2`](../nghttp2/) [`numpy`](../numpy/) [`openblas`](../openblas/) [`opencv`](../opencv/) [`openssl`](../openssl/) [`pugixml`](../pugixml/) [`python3`](../python3/) [`readline`](../readline/) [`ros2`](../ros2/) [`sqlite`](../sqlite/) [`tinyxml2`](../tinyxml2/) [`xz`](../xz/) [`yaml-cpp`](../yaml-cpp/) [`zlib`](../zlib/) [`zstd`](../zstd/)
+[`benchmark`](../benchmark/) [`boost`](../boost/) [`brotli`](../brotli/) [`bzip2`](../bzip2/) [`c-ares`](../c-ares/) [`console_bridge`](../console_bridge/) [`curl`](../curl/) [`cyclonedds`](../cyclonedds/) [`eigen`](../eigen/) [`expat`](../expat/) [`fastcdr`](../fastcdr/) [`fastdds`](../fastdds/) [`foonathan_memory`](../foonathan_memory/) [`gdbm`](../gdbm/) [`geographiclib`](../geographiclib/) [`gettext`](../gettext/) [`libffi`](../libffi/) [`libiconv`](../libiconv/) [`libunistring`](../libunistring/) [`libyaml`](../libyaml/) [`lz4`](../lz4/) [`ncurses`](../ncurses/) [`nghttp2`](../nghttp2/) [`nghttp3`](../nghttp3/) [`ngtcp2`](../ngtcp2/) [`numpy`](../numpy/) [`openblas`](../openblas/) [`opencv`](../opencv/) [`openssl`](../openssl/) [`pugixml`](../pugixml/) [`python3`](../python3/) [`readline`](../readline/) [`ros2`](../ros2/) [`sqlite`](../sqlite/) [`tinyxml2`](../tinyxml2/) [`xz`](../xz/) [`yaml-cpp`](../yaml-cpp/) [`zlib`](../zlib/) [`zstd`](../zstd/)
 </details>
 
 ### 2. Get the upstream source

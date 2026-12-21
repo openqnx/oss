@@ -22,7 +22,7 @@ Upstream-Status: Inappropriate [QNX-specific]
 
 --- a/CMakeLists.txt
 +++ b/CMakeLists.txt
-@@ -325,6 +325,14 @@
+@@ -326,6 +326,14 @@
      $<BUILD_INTERFACE:${CMAKE_CURRENT_BINARY_DIR}>
  )
  target_include_directories(folly_deps INTERFACE $<INSTALL_INTERFACE:include>)

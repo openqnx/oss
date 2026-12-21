@@ -1,4 +1,4 @@
-# thunar 4.20.10
+# thunar 4.20.11
 
 > Thunar, the Xfce file manager, and its extension library
 
@@ -6,8 +6,8 @@
 
 | | |
 |---|---|
-| Upstream | https://archive.xfce.org/src/xfce/thunar/4.20/thunar-4.20.10.tar.bz2 |
-| SHA-256 | `a5a32b51028dc821155e44cdec025fe70398bae193c619ae6ba8b1babf6f49f1` |
+| Upstream | https://archive.xfce.org/src/xfce/thunar/4.20/thunar-4.20.11.tar.bz2 |
+| SHA-256 | `fcd1f843f2d7eb3b0cd78dbf08fde6ce7f3b637472ed48a091a865e44b799c89` |
 | Build system | GNU Autotools |
 | QNX patches | 0 |
 | Build dependencies | [`glib`](../glib/) [`gtk3`](../gtk3/) [`libxfce4util`](../libxfce4util/) [`libxfce4ui`](../libxfce4ui/) [`xfconf`](../xfconf/) [`exo`](../exo/) [`pango`](../pango/) [`gdk-pixbuf`](../gdk-pixbuf/) [`libnotify`](../libnotify/) [`libexif`](../libexif/) [`pcre2`](../pcre2/) [`xfce4-panel`](../xfce4-panel/) |
@@ -82,10 +82,10 @@ source ./env.sh aarch64le              # or x86_64; once per shell
 ### 2. Get the upstream source
 
 ```bash
-URL=https://archive.xfce.org/src/xfce/thunar/4.20/thunar-4.20.10.tar.bz2
+URL=https://archive.xfce.org/src/xfce/thunar/4.20/thunar-4.20.11.tar.bz2
 mkdir -p dist src/thunar
 curl -fL -o dist/$(basename $URL) $URL
-echo "a5a32b51028dc821155e44cdec025fe70398bae193c619ae6ba8b1babf6f49f1  dist/$(basename $URL)" | sha256sum -c -
+echo "fcd1f843f2d7eb3b0cd78dbf08fde6ce7f3b637472ed48a091a865e44b799c89  dist/$(basename $URL)" | sha256sum -c -
 tar xf dist/$(basename $URL) -C src/thunar --strip-components=1
 ```
 
@@ -196,8 +196,8 @@ PASS thunar
 2. **Staging audits** (`scripts/check-all`) over what it installs: every undefined symbol resolvable, no library taken from the SDP where this tree builds one, development links present, no duplicate files, no host binaries or build paths, no private copies of libc, every DT_NEEDED a plain soname.
 3. **On the target**: [`test_thunar`](../../tests/src/) -- a program linked against thunar the way an application would be -- run on QNX 8.0, each check printing `ok`/`FAIL`:
 
-   - libthunarx 4.20.10
-   - thunarx_check_version(4.20.10) accepts
+   - libthunarx 4.20.11
+   - thunarx_check_version(4.20.11) accepts
    - thunarx_check_version(5.0.0): upstream stub, NULL
    - thunarx_menu_item_new
    - menu item properties read back
@@ -211,7 +211,7 @@ PASS thunar
    - thunar-apr: ThunarAprProvider (property page provider) loaded
    - thunar-uca: ThunarUcaProvider (custom actions) loaded
    - thunar-wallpaper: TwpProvider loaded
-   - thunar --version: thunar 4.20.10 (Xfce 4.20)
+   - thunar --version: thunar 4.20.11 (Xfce 4.20)
    - Thunar -V (the compatibility name)
    - thunar --help lists --bulk-rename, --daemon
    - default custom actions (uca.xml) installed
@@ -226,25 +226,27 @@ Results recorded in [`tests/results/`](../../tests/results/) (`scripts/record-re
 | aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | thunar 4.20.10-r0 | ✅ PASS | 2026-11-25 | [log](../../tests/logs/8.0.6/aarch64le/thunar-4.20.10-r0.log) |
 | aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | thunar 4.20.10-r1 | ✅ PASS | 2026-12-08 | [log](../../tests/logs/8.0.6/aarch64le/thunar-4.20.10-r1.log) |
 | aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | thunar 4.20.10-r2 | ✅ PASS | 2026-12-12 | [log](../../tests/logs/8.0.6/aarch64le/thunar-4.20.10-r2.log) |
+| aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | thunar 4.20.11-r0 | ✅ PASS | 2026-12-21 | [log](../../tests/logs/8.0.6/aarch64le/thunar-4.20.11-r0.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image | apk:local-dists | thunar 4.20.0-r0 | ✅ PASS | 2026-10-31 | [log](../../tests/logs/x86_64/thunar-4.20.0-r0.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image | apk:local-dists | thunar 4.20.0-r0 | ✅ PASS | 2026-11-01 | [log](../../tests/logs/x86_64/thunar-4.20.0-r0.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | thunar 4.20.0-r0 | ✅ PASS | 2026-11-21 | [log](../../tests/logs/8.0.6/x86_64/thunar-4.20.0-r0.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | thunar 4.20.10-r0 | ✅ PASS | 2026-11-24 | [log](../../tests/logs/8.0.6/x86_64/thunar-4.20.10-r0.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | thunar 4.20.10-r1 | ✅ PASS | 2026-12-08 | [log](../../tests/logs/8.0.6/x86_64/thunar-4.20.10-r1.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | thunar 4.20.10-r2 | ✅ PASS | 2026-12-12 | [log](../../tests/logs/8.0.6/x86_64/thunar-4.20.10-r2.log) |
+| x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | thunar 4.20.11-r0 | ✅ PASS | 2026-12-21 | [log](../../tests/logs/8.0.6/x86_64/thunar-4.20.11-r0.log) |
 
 The targets are stock QNX SDP 8.0 QEMU images; [docs/qemu-test-vms.md](../../docs/qemu-test-vms.md) shows how to build the same ones and run the same commands yourself.
 
 ## Versions
 
-This recipe builds **4.20.10**. Kept from earlier: `4.20.0` ([recipe and patches](versions/4.20.0/)). Every version stays available: packages in `dists/8.0/<arch>/` (`apk add thunar=<version>`), sources in `ported/thunar/<version>/`, results per version in `tests/results/`. Newer upstream releases: `scripts/check-updates thunar`; port one with `scripts/port-update thunar`.
+This recipe builds **4.20.11**. Kept from earlier: `4.20.0` ([recipe and patches](versions/4.20.0/)), `4.20.10` ([recipe and patches](versions/4.20.10/)). Every version stays available: packages in `dists/8.0/<arch>/` (`apk add thunar=<version>`), sources in `ported/thunar/<version>/`, results per version in `tests/results/`. Newer upstream releases: `scripts/check-updates thunar`; port one with `scripts/port-update thunar`.
 
 <details><summary>recipe.sh</summary>
 
 ```bash
-VERSION=4.20.10
-TARBALL=https://archive.xfce.org/src/xfce/thunar/4.20/thunar-4.20.10.tar.bz2
-SHA256=a5a32b51028dc821155e44cdec025fe70398bae193c619ae6ba8b1babf6f49f1
+VERSION=4.20.11
+TARBALL=https://archive.xfce.org/src/xfce/thunar/4.20/thunar-4.20.11.tar.bz2
+SHA256=fcd1f843f2d7eb3b0cd78dbf08fde6ce7f3b637472ed48a091a865e44b799c89
 DEPS="glib gtk3 libxfce4util libxfce4ui xfconf exo pango gdk-pixbuf libnotify libexif pcre2 xfce4-panel"
 BUILDSYS=autotools
 # The Xfce file manager, and the thunarx extension library that its plugins

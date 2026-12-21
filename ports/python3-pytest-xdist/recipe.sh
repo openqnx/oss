@@ -1,9 +1,9 @@
 # pytest-xdist: runs pytest tests in parallel worker processes (-n).
 # Pure Python: the published wheel is platform independent, so it is
 # installed as released (see scripts/lib/pywheel.sh).
-VERSION=3.8.0
-TARBALL=https://files.pythonhosted.org/packages/ca/31/d4e37e9e550c2b92a9cbc2e4d0b7420a27224968580b5a447f420847c975/pytest_xdist-3.8.0-py3-none-any.whl
-SHA256=202ca578cfeb7370784a8c33d6d05bc6e13b4f25b5053c30a152269fd10f0b88
+VERSION=3.9.0
+TARBALL=https://files.pythonhosted.org/packages/65/9e/9993bf7c539a34201a31328348358bab41816f938a448eb59f25b31a2f73/pytest_xdist-3.9.0-py3-none-any.whl
+SHA256=e382b84c0dbd00d6183b03ca2e10a1f39778e0fadc9f36a50096417bbb577186
 DEPS="python3 python3-execnet python3-pytest"
 # Python modules are imported, not linked: what they need is named here.
 RUNTIME_DEPS="python3 python3-execnet python3-pytest"

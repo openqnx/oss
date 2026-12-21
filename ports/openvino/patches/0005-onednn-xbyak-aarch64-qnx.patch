@@ -11,8 +11,10 @@ holds MIDR_EL1, its flags the features (AARCH64_CPU_FLAG_SIMD, _LSE, _SVE),
 _syspage_ptr->num_cpu the core count, and the cacheattr entries reached
 from cpuinfo.ins_cache/data_cache the cache hierarchy. util_impl_qnx.h
 (new) reads those; it is the one ports/onednn uses for the standalone
-oneDNN 3.14.2, fitted to this older Xbyak_aarch64 (no SME length; the SVE
-vector length is read with one CNTB, run only when SVE is reported).
+oneDNN 3.14.2, fitted to this Xbyak_aarch64 (Cpu holds its CpuInfo in a
+std::unique_ptr since OpenVINO 2026.5's oneDNN; the SVE vector length is
+read with one CNTB, run only when SVE is reported; setSmeLen() is called
+as on Linux and does nothing, since QNX reports no SME).
 When the startup code describes no caches (QEMU's virt machine), 64 KiB L1
 caches and a shared 1 MiB L2 are assumed for oneDNN's blocking.
 
@@ -26,11 +28,9 @@ find_package(Threads), which the workspace's toolchain file answers.
 
 Upstream-Status: Pending
 
-diff --git a/src/plugins/intel_cpu/thirdparty/onednn/third_party/xbyak_aarch64/src/util_impl.cpp b/src/plugins/intel_cpu/thirdparty/onednn/third_party/xbyak_aarch64/src/util_impl.cpp
-index 5763362..55e3b02 100644
 --- a/src/plugins/intel_cpu/thirdparty/onednn/third_party/xbyak_aarch64/src/util_impl.cpp
 +++ b/src/plugins/intel_cpu/thirdparty/onednn/third_party/xbyak_aarch64/src/util_impl.cpp
-@@ -29,6 +29,8 @@
+@@ -31,6 +31,8 @@
  #include "util_impl_mac.h"
  #elif defined(_M_ARM64)
  #include "util_impl_windows.h"
@@ -39,21 +39,18 @@ index 5763362..55e3b02 100644
  #else
  #error "Unsupported OS"
  #endif
-@@ -156,6 +158,8 @@ Cpu::Cpu() {
-   info = new CpuInfoMac();
+@@ -159,6 +161,8 @@
+   info.reset(new CpuInfoMac());
  #elif defined(_M_ARM64)
-   info = new CpuInfoWindows();
+   info.reset(new CpuInfoWindows());
 +#elif defined(__QNX__)
-+  info = new CpuInfoQnx();
++  info.reset(new CpuInfoQnx());
  #endif
  }
  
-diff --git a/src/plugins/intel_cpu/thirdparty/onednn/third_party/xbyak_aarch64/src/util_impl_qnx.h b/src/plugins/intel_cpu/thirdparty/onednn/third_party/xbyak_aarch64/src/util_impl_qnx.h
-new file mode 100644
-index 0000000..c2e5eb4
---- /dev/null
+--- a/src/plugins/intel_cpu/thirdparty/onednn/third_party/xbyak_aarch64/src/util_impl_qnx.h
 +++ b/src/plugins/intel_cpu/thirdparty/onednn/third_party/xbyak_aarch64/src/util_impl_qnx.h
-@@ -0,0 +1,105 @@
+@@ -0,0 +1,106 @@
 +/*******************************************************************************
 + * QNX Neutrino: CPU information from the system page.
 + *
@@ -92,6 +89,7 @@ index 0000000..c2e5eb4
 +    setHwCap(ci[0].flags);
 +    setCacheHierarchy(ci[0]);
 +    setImplementer();
++    setSmeLen(); /* a no-op: QNX reports no SME */
 +  }
 +
 +private:
@@ -159,11 +157,9 @@ index 0000000..c2e5eb4
 +
 +} // namespace util
 +} // namespace Xbyak_aarch64
-diff --git a/src/plugins/intel_cpu/thirdparty/onednn/third_party/xbyak_aarch64/xbyak_aarch64/xbyak_aarch64_util.h b/src/plugins/intel_cpu/thirdparty/onednn/third_party/xbyak_aarch64/xbyak_aarch64/xbyak_aarch64_util.h
-index 5c667f3..d312d34 100644
 --- a/src/plugins/intel_cpu/thirdparty/onednn/third_party/xbyak_aarch64/xbyak_aarch64/xbyak_aarch64_util.h
 +++ b/src/plugins/intel_cpu/thirdparty/onednn/third_party/xbyak_aarch64/xbyak_aarch64/xbyak_aarch64_util.h
-@@ -17,7 +17,7 @@
+@@ -18,7 +18,7 @@
  #ifndef XBYAK_AARCH64_UTIL_H_
  #define XBYAK_AARCH64_UTIL_H_
  

@@ -1,9 +1,9 @@
 # RHash: computes and verifies hash sums and magnet links (CRC32, MD5,
 # SHA-1/2/3, BLAKE2/3, Tiger, TTH, BTIH, ED2K, GOST, ...) -- the rhash
 # program and the LibRHash library. Version as in qnx-ports' aports.
-VERSION=1.4.6
-TARBALL=https://github.com/rhash/RHash/archive/refs/tags/v1.4.6.tar.gz
-SHA256=9f6019cfeeae8ace7067ad22da4e4f857bb2cfa6c2deaa2258f55b2227ec937a
+VERSION=1.4.7
+TARBALL=https://github.com/rhash/RHash/archive/refs/tags/v1.4.7.tar.gz
+SHA256=fd0c9a540a542dfbdd3474edc2e15f4f77bc91db778e2581f6a2a80f1f5c82c6
 DEPS=""
 # Its own configure (not Autoconf), building in the source tree: configured
 # and built in a copy (src/ stays clean for scripts/mkpatch).

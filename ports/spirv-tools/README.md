@@ -1,4 +1,4 @@
-# spirv-tools 1.4.363.0
+# spirv-tools 1.4.370.0
 
 > SPIR-V assembler, disassembler, validator, optimizer and linker
 
@@ -6,7 +6,7 @@
 
 | | |
 |---|---|
-| Upstream | https://github.com/KhronosGroup/SPIRV-Tools.git (tag `vulkan-sdk-1.4.363.0`) |
+| Upstream | https://github.com/KhronosGroup/SPIRV-Tools.git (tag `vulkan-sdk-1.4.370.0`) |
 | Build system | CMake |
 | QNX patches | 0 |
 | Build dependencies | [`spirv-headers`](../spirv-headers/) |
@@ -76,7 +76,7 @@ source ./env.sh aarch64le              # or x86_64; once per shell
 ### 2. Get the upstream source
 
 ```bash
-git clone --depth 1 -b vulkan-sdk-1.4.363.0 --recurse-submodules --shallow-submodules \
+git clone --depth 1 -b vulkan-sdk-1.4.370.0 --recurse-submodules --shallow-submodules \
     https://github.com/KhronosGroup/SPIRV-Tools.git src/spirv-tools
 ```
 
@@ -111,7 +111,7 @@ Or all of steps 2–4 at once: `./scripts/qnxbuild -a $QNX_ARCH spirv-tools`.
 
 ### 5. What it installs
 
-45 files under `/usr/local`: 7 shared-library entries, 11 programs, 4 headers.
+46 files under `/usr/local`: 7 shared-library entries, 11 programs, 5 headers.
 
 ```
 /usr/local/lib/libSPIRV-Tools-diff.so
@@ -210,16 +210,18 @@ Results recorded in [`tests/results/`](../../tests/results/) (`scripts/record-re
 | aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | spirv-tools 1.4.321.0-r0 | ✅ PASS | 2026-11-25 | [log](../../tests/logs/8.0.6/aarch64le/spirv-tools-1.4.321.0-r0.log) |
 | aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | spirv-tools 1.4.321.0-r1 | ✅ PASS | 2026-11-28 | [log](../../tests/logs/8.0.6/aarch64le/spirv-tools-1.4.321.0-r1.log) |
 | aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | spirv-tools 1.4.363.0-r0 | ✅ PASS | 2026-12-18 | [log](../../tests/logs/8.0.6/aarch64le/spirv-tools-1.4.363.0-r0.log) |
+| aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | spirv-tools 1.4.370.0-r0 | ✅ PASS | 2026-12-21 | [log](../../tests/logs/8.0.6/aarch64le/spirv-tools-1.4.370.0-r0.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image | apk:local-dists | spirv-tools 1.4.321.0-r0 | ✅ PASS | 2026-11-04 | [log](../../tests/logs/x86_64/spirv-tools-1.4.321.0-r0.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | spirv-tools 1.4.321.0-r0 | ✅ PASS | 2026-11-24 | [log](../../tests/logs/8.0.6/x86_64/spirv-tools-1.4.321.0-r0.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | spirv-tools 1.4.321.0-r1 | ✅ PASS | 2026-11-27 | [log](../../tests/logs/8.0.6/x86_64/spirv-tools-1.4.321.0-r1.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | spirv-tools 1.4.363.0-r0 | ✅ PASS | 2026-12-18 | [log](../../tests/logs/8.0.6/x86_64/spirv-tools-1.4.363.0-r0.log) |
+| x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | spirv-tools 1.4.370.0-r0 | ✅ PASS | 2026-12-21 | [log](../../tests/logs/8.0.6/x86_64/spirv-tools-1.4.370.0-r0.log) |
 
 The targets are stock QNX SDP 8.0 QEMU images; [docs/qemu-test-vms.md](../../docs/qemu-test-vms.md) shows how to build the same ones and run the same commands yourself.
 
 ## Versions
 
-This recipe builds **1.4.363.0**. Kept from earlier: `1.4.321.0` ([recipe and patches](versions/1.4.321.0/)). Every version stays available: packages in `dists/8.0/<arch>/` (`apk add spirv-tools=<version>`), sources in `ported/spirv-tools/<version>/`, results per version in `tests/results/`. Newer upstream releases: `scripts/check-updates spirv-tools`; port one with `scripts/port-update spirv-tools`.
+This recipe builds **1.4.370.0**. Kept from earlier: `1.4.321.0` ([recipe and patches](versions/1.4.321.0/)), `1.4.363.0` ([recipe and patches](versions/1.4.363.0/)). Every version stays available: packages in `dists/8.0/<arch>/` (`apk add spirv-tools=<version>`), sources in `ported/spirv-tools/<version>/`, results per version in `tests/results/`. Newer upstream releases: `scripts/check-updates spirv-tools`; port one with `scripts/port-update spirv-tools`.
 
 <details><summary>recipe.sh</summary>
 
@@ -227,7 +229,7 @@ This recipe builds **1.4.363.0**. Kept from earlier: `1.4.321.0` ([recipe and pa
 # spirv-tools: the SPIR-V assembler, disassembler, validator, optimizer and
 # linker (spirv-as, spirv-dis, spirv-val, spirv-opt, spirv-link ...) and their
 # library. Pinned to the same Vulkan SDK release as spirv-headers and glslang.
-VERSION=1.4.363.0; GIT=https://github.com/KhronosGroup/SPIRV-Tools.git; REF=vulkan-sdk-1.4.363.0
+VERSION=1.4.370.0; GIT=https://github.com/KhronosGroup/SPIRV-Tools.git; REF=vulkan-sdk-1.4.370.0
 DEPS="spirv-headers"
 BUILDSYS=cmake
 # - the staged spirv-headers instead of a copy in external/ (the generated

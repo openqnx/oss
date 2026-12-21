@@ -31,10 +31,14 @@ apriltag
 apriltag-dev
 armadillo
 armadillo-dev
+arp-scan
+arp-scan-dev
 asciidoc
 asio-dev
 aspell
 aspell-dev
+aspell-en
+aspell-en-dev
 assimp
 assimp-dev
 at-spi2-core
@@ -175,6 +179,8 @@ curl-dev
 cxxopts-dev
 cyclonedds
 cyclonedds-dev
+cyrus-sasl
+cyrus-sasl-dev
 cython
 dartsim
 dartsim-dev
@@ -194,6 +200,8 @@ desktop-file-utils
 desktop-file-utils-dev
 dhcpcd
 dhcpcd-dev
+dialog
+dialog-dev
 diffutils
 diffutils-dev
 dlt-daemon
@@ -339,6 +347,8 @@ gawk
 gawk-dev
 gcr
 gcr-dev
+gcr4
+gcr4-dev
 gd
 gd-dev
 gdal
@@ -364,6 +374,8 @@ gettext
 gettext-dev
 gflags
 gflags-dev
+ghostscript
+ghostscript-dev
 giflib
 giflib-dev
 git
@@ -387,6 +399,7 @@ glslang
 glslang-dev
 gmp
 gmp-dev
+gnat-runtime
 gnome-keyring
 gnumeric
 gnumeric-dev
@@ -428,6 +441,8 @@ gsl
 gsl-dev
 gsm
 gsm-dev
+gspell
+gspell-dev
 gst-libav
 gst-libav-dev
 gst-plugins-bad
@@ -438,6 +453,8 @@ gst-plugins-good
 gst-plugins-good-dev
 gst-plugins-ugly
 gst-plugins-ugly-dev
+gst-rtsp-server
+gst-rtsp-server-dev
 gstreamer
 gstreamer-dev
 gthumb
@@ -511,6 +528,8 @@ http-parser
 http-parser-dev
 hunspell
 hunspell-dev
+hunspell-en
+hunspell-en-dev
 hwdata
 hwdata-dev
 hyphen
@@ -568,6 +587,8 @@ lcms2
 lcms2-dev
 lely-core
 lely-core-dev
+leptonica
+leptonica-dev
 less
 less-dev
 leveldb
@@ -592,6 +613,8 @@ libcaca
 libcaca-dev
 libcanard
 libcanard-dev
+libcanberra
+libcanberra-dev
 libcbor
 libcbor-dev
 libccd
@@ -745,6 +768,10 @@ libsodium
 libsodium-dev
 libsoup
 libsoup-dev
+libspectre
+libspectre-dev
+libsrtp
+libsrtp-dev
 libssh
 libssh-dev
 libssh2
@@ -805,6 +832,8 @@ libx11
 libx11-dev
 libxau
 libxau-dev
+libxaw
+libxaw-dev
 libxcb
 libxcb-dev
 libxcomposite
@@ -851,6 +880,8 @@ libxmu
 libxmu-dev
 libxo
 libxo-dev
+libxpm
+libxpm-dev
 libxrandr
 libxrandr-dev
 libxrender
@@ -932,6 +963,8 @@ make-dev
 mame
 man-db
 man-db-dev
+masscan
+masscan-dev
 mate-calc
 mate-calc-dev
 mate-common
@@ -1012,14 +1045,20 @@ neon
 neon-dev
 neovim
 neovim-dev
+netcat-openbsd
+netcat-openbsd-dev
 netmap
 netmap-dev
 nettle
 nettle-dev
 nghttp2
 nghttp2-dev
+nghttp3
+nghttp3-dev
 nginx
 nginx-dev
+ngtcp2
+ngtcp2-dev
 ninja
 nlohmann_json-dev
 nlopt
@@ -1084,6 +1123,8 @@ openjpeg
 openjpeg-dev
 openjph
 openjph-dev
+openldap
+openldap-dev
 openmp
 openmp-dev
 openpam
@@ -1262,6 +1303,7 @@ pygame
 pygame-dev
 python3
 python3-absl-py
+python3-accelerate
 python3-aiofile
 python3-aiosqlite
 python3-annotated-doc
@@ -1342,8 +1384,10 @@ python3-dateutil
 python3-dbus
 python3-debugpy
 python3-decorator
+python3-deepagents
 python3-defusedxml
 python3-dev
+python3-diffusers
 python3-distlib
 python3-distro
 python3-dnspython
@@ -1411,6 +1455,7 @@ python3-jmespath
 python3-joblib
 python3-joserfc
 python3-json5
+python3-jsonpatch
 python3-jsonpointer
 python3-jsonref
 python3-jsonschema
@@ -1427,6 +1472,18 @@ python3-jupyterlab
 python3-jupyterlab-pygments
 python3-jupyterlab-server
 python3-kiwisolver
+python3-langchain
+python3-langchain-anthropic
+python3-langchain-core
+python3-langchain-ollama
+python3-langchain-openai
+python3-langchain-protocol
+python3-langchain-text-splitters
+python3-langgraph
+python3-langgraph-checkpoint
+python3-langgraph-prebuilt
+python3-langgraph-sdk
+python3-langsmith
 python3-lark
 python3-lief
 python3-looseversion
@@ -1441,6 +1498,7 @@ python3-mcp
 python3-mcp-types
 python3-mdurl
 python3-meson-python
+python3-meteorjson
 python3-mistune
 python3-ml-dtypes
 python3-mpmath
@@ -1465,7 +1523,9 @@ python3-opentelemetry-sdk
 python3-opentelemetry-semantic-conventions
 python3-openvino
 python3-opt-einsum
+python3-ormsgpack
 python3-packaging
+python3-paho-mqtt
 python3-pandocfilters
 python3-parso
 python3-pathable
@@ -1525,6 +1585,7 @@ python3-qnx-apis
 python3-referencing
 python3-regex
 python3-requests
+python3-requests-toolbelt
 python3-rfc3339-validator
 python3-rfc3986-validator
 python3-rfc3987-syntax
@@ -1542,10 +1603,12 @@ python3-scikit-learn
 python3-scipy
 python3-semantic-version
 python3-send2trash
+python3-sentence-transformers
 python3-sentencepiece
 python3-setuptools
 python3-setuptools-rust
 python3-setuptools_scm
+python3-shellingham
 python3-sip
 python3-six
 python3-sniffio
@@ -1559,6 +1622,7 @@ python3-stack-data
 python3-starlette
 python3-sympy
 python3-sympy-dev
+python3-tenacity
 python3-terminado
 python3-textparser
 python3-tflite-runtime
@@ -1568,13 +1632,17 @@ python3-time-machine
 python3-tokenizers
 python3-tomli
 python3-torch
+python3-torchaudio
+python3-torchvision
 python3-tornado
 python3-tqdm
 python3-traitlets
+python3-transformers
 python3-trove-classifiers
 python3-truststore
 python3-turbohtml
 python3-typeguard
+python3-typer
 python3-typing-extensions
 python3-typing-inspection
 python3-tzdata
@@ -1582,11 +1650,13 @@ python3-udsoncan
 python3-uncalled-for
 python3-uri-template
 python3-urllib3
+python3-uuid-utils
 python3-uvicorn
 python3-vcs-versioning
 python3-versioneer
 python3-virtualenv
 python3-watchfiles
+python3-wcmatch
 python3-wcwidth
 python3-webcolors
 python3-websocket-client
@@ -1709,6 +1779,8 @@ sassc
 scdoc
 scdoc-dev
 scons
+screen
+screen-dev
 sdformat
 sdformat-dev
 sdl2
@@ -1725,6 +1797,14 @@ sdl2-ttf
 sdl2-ttf-dev
 sdl3
 sdl3-dev
+sdl3-image
+sdl3-image-dev
+sdl3-mixer
+sdl3-mixer-dev
+sdl3-net
+sdl3-net-dev
+sdl3-ttf
+sdl3-ttf-dev
 sed
 sed-dev
 sentencepiece
@@ -1759,6 +1839,8 @@ soxr
 soxr-dev
 spdlog
 spdlog-dev
+speex
+speex-dev
 speexdsp
 speexdsp-dev
 spirv-headers-dev
@@ -1803,6 +1885,9 @@ tdb
 tdb-dev
 tensorflow-lite
 tensorflow-lite-dev
+tesseract
+tesseract-data-eng
+tesseract-dev
 texinfo
 texinfo-dev
 tftp-hpa
@@ -1862,6 +1947,7 @@ urdfdom-dev
 urdfdom_headers-dev
 uriparser
 uriparser-dev
+urw-base35-fonts
 usbmuxd
 usbmuxd-dev
 utf8proc
@@ -1890,6 +1976,8 @@ vte
 vte-dev
 wakaama
 wakaama-dev
+wavpack
+wavpack-dev
 wayland
 wayland-dev
 wayland-protocols
@@ -1897,6 +1985,7 @@ wayland-protocols-dev
 wayvnc
 webkitgtk
 webkitgtk-dev
+webp-pixbuf-loader
 webrtc
 webrtc-dev
 webrtc-screencast
@@ -1918,6 +2007,8 @@ wolfssl
 wolfssl-dev
 wv
 wv-dev
+wvkbd
+wvkbd-dev
 x264
 x264-dev
 x265
@@ -1963,6 +2054,8 @@ xsltproc
 xsltproc-dev
 xtensor
 xtensor-dev
+xterm
+xterm-dev
 xtl-dev
 xtrans-dev
 xvidcore
@@ -1980,6 +2073,7 @@ yubico-c-client
 yubico-c-client-dev
 z3
 z3-dev
+zenity
 zenoh-c
 zenoh-c-dev
 zenoh-cpp-dev
@@ -2001,3 +2095,5 @@ zsh
 zsh-dev
 zstd
 zstd-dev
+zxing-cpp
+zxing-cpp-dev

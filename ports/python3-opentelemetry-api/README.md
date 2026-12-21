@@ -1,4 +1,4 @@
-# python3-opentelemetry-api 1.46.1
+# python3-opentelemetry-api 1.46.2
 
 > OpenTelemetry API for Python: tracing, metrics, logs, context and propagation
 
@@ -6,8 +6,8 @@
 
 | | |
 |---|---|
-| Upstream | https://files.pythonhosted.org/packages/f1/f0/20152aa78eaed1f3546b5ab5694084370244c562f930f74c4ad8a31170dd/opentelemetry_api-1.46.1-py3-none-any.whl |
-| SHA-256 | `d1250d198381c8e55dc42239e073a9c413cd4149281419971ab766f9e8e2e4b5` |
+| Upstream | https://files.pythonhosted.org/packages/df/7a/5fb1f2575720f2eede57a24fa0b30a44b12e38d3ca1ca1268a4df2b6475b/opentelemetry_api-1.46.2-py3-none-any.whl |
+| SHA-256 | `fabde235081afc2c5a5203d5df75e15297720295c423a6258ac729b60d6ac15e` |
 | Build system | custom (see recipe) |
 | QNX patches | 0 |
 | Build dependencies | [`python3`](../python3/) [`python3-typing-extensions`](../python3-typing-extensions/) |
@@ -79,10 +79,10 @@ source ./env.sh aarch64le              # or x86_64; once per shell
 ### 2. Get the upstream source
 
 ```bash
-URL=https://files.pythonhosted.org/packages/f1/f0/20152aa78eaed1f3546b5ab5694084370244c562f930f74c4ad8a31170dd/opentelemetry_api-1.46.1-py3-none-any.whl
+URL=https://files.pythonhosted.org/packages/df/7a/5fb1f2575720f2eede57a24fa0b30a44b12e38d3ca1ca1268a4df2b6475b/opentelemetry_api-1.46.2-py3-none-any.whl
 mkdir -p dist src/python3-opentelemetry-api
 curl -fL -o dist/$(basename $URL) $URL
-echo "d1250d198381c8e55dc42239e073a9c413cd4149281419971ab766f9e8e2e4b5  dist/$(basename $URL)" | sha256sum -c -
+echo "fabde235081afc2c5a5203d5df75e15297720295c423a6258ac729b60d6ac15e  dist/$(basename $URL)" | sha256sum -c -
 tar xf dist/$(basename $URL) -C src/python3-opentelemetry-api --strip-components=1
 ```
 
@@ -194,13 +194,15 @@ Results recorded in [`tests/results/`](../../tests/results/) (`scripts/record-re
 | Arch | Target | Installed from | Version | Result | Date | Log |
 |---|---|---|---|---|---|---|
 | aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | python3-opentelemetry-api 1.46.1-r0 | ✅ PASS | 2026-12-12 | [log](../../tests/logs/8.0.6/aarch64le/python3-opentelemetry-api-1.46.1-r0.log) |
+| aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | python3-opentelemetry-api 1.46.2-r0 | ✅ PASS | 2026-12-21 | [log](../../tests/logs/8.0.6/aarch64le/python3-opentelemetry-api-1.46.2-r0.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | python3-opentelemetry-api 1.46.1-r0 | ✅ PASS | 2026-12-12 | [log](../../tests/logs/8.0.6/x86_64/python3-opentelemetry-api-1.46.1-r0.log) |
+| x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | python3-opentelemetry-api 1.46.2-r0 | ✅ PASS | 2026-12-21 | [log](../../tests/logs/8.0.6/x86_64/python3-opentelemetry-api-1.46.2-r0.log) |
 
 The targets are stock QNX SDP 8.0 QEMU images; [docs/qemu-test-vms.md](../../docs/qemu-test-vms.md) shows how to build the same ones and run the same commands yourself.
 
 ## Versions
 
-This recipe builds **1.46.1**. Every version stays available: packages in `dists/8.0/<arch>/` (`apk add python3-opentelemetry-api=<version>`), sources in `ported/python3-opentelemetry-api/<version>/`, results per version in `tests/results/`. Newer upstream releases: `scripts/check-updates python3-opentelemetry-api`; port one with `scripts/port-update python3-opentelemetry-api`.
+This recipe builds **1.46.2**. Kept from earlier: `1.46.1` ([recipe and patches](versions/1.46.1/)). Every version stays available: packages in `dists/8.0/<arch>/` (`apk add python3-opentelemetry-api=<version>`), sources in `ported/python3-opentelemetry-api/<version>/`, results per version in `tests/results/`. Newer upstream releases: `scripts/check-updates python3-opentelemetry-api`; port one with `scripts/port-update python3-opentelemetry-api`.
 
 <details><summary>recipe.sh</summary>
 
@@ -212,9 +214,9 @@ This recipe builds **1.46.1**. Every version stays available: packages in `dists
 # entry points (importlib.metadata).
 # Pure Python: the published wheel is platform independent, so it is
 # installed as released (see scripts/lib/pywheel.sh).
-VERSION=1.46.1
-TARBALL=https://files.pythonhosted.org/packages/f1/f0/20152aa78eaed1f3546b5ab5694084370244c562f930f74c4ad8a31170dd/opentelemetry_api-1.46.1-py3-none-any.whl
-SHA256=d1250d198381c8e55dc42239e073a9c413cd4149281419971ab766f9e8e2e4b5
+VERSION=1.46.2
+TARBALL=https://files.pythonhosted.org/packages/df/7a/5fb1f2575720f2eede57a24fa0b30a44b12e38d3ca1ca1268a4df2b6475b/opentelemetry_api-1.46.2-py3-none-any.whl
+SHA256=fabde235081afc2c5a5203d5df75e15297720295c423a6258ac729b60d6ac15e
 DEPS="python3 python3-typing-extensions"
 # Python modules are imported, not linked: what they need is named here.
 RUNTIME_DEPS="python3 python3-typing-extensions"

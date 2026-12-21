@@ -1,10 +1,10 @@
-# acados 0.6.1
+# acados 0.6.2
 
 **🟢 Standalone** — Builds with only the QNX SDP and runs on a stock QNX 8.0 target. Nothing else from this repository is needed, at build time or at run time.
 
 | | |
 |---|---|
-| Upstream | https://github.com/acados/acados.git (tag `v0.6.1`) |
+| Upstream | https://github.com/acados/acados.git (tag `v0.6.2`) |
 | Build system | CMake |
 | QNX patches | 2 |
 | Build dependencies | none |
@@ -70,7 +70,7 @@ No other component has to be built first.
 ### 2. Get the upstream source
 
 ```bash
-git clone --depth 1 -b v0.6.1 --recurse-submodules --shallow-submodules \
+git clone --depth 1 -b v0.6.2 --recurse-submodules --shallow-submodules \
     https://github.com/acados/acados.git src/acados
 ```
 
@@ -119,7 +119,7 @@ Or all of steps 2–4 at once: `./scripts/qnxbuild -a $QNX_ARCH acados`.
 
 ### 5. What it installs
 
-241 files under `/usr/local`: 5 shared-library entries, 226 headers.
+243 files under `/usr/local`: 5 shared-library entries, 228 headers.
 
 ```
 /usr/local/lib/libacados.so
@@ -197,19 +197,21 @@ Results recorded in [`tests/results/`](../../tests/results/) (`scripts/record-re
 | Arch | Target | Installed from | Version | Result | Date | Log |
 |---|---|---|---|---|---|---|
 | aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | acados 0.6.1-r0 | ✅ PASS | 2026-12-07 | [log](../../tests/logs/8.0.6/aarch64le/acados-0.6.1-r0.log) |
+| aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | acados 0.6.2-r0 | ✅ PASS | 2026-12-21 | [log](../../tests/logs/8.0.6/aarch64le/acados-0.6.2-r0.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | acados 0.6.1-r0 | ✅ PASS | 2026-12-07 | [log](../../tests/logs/8.0.6/x86_64/acados-0.6.1-r0.log) |
+| x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | acados 0.6.2-r0 | ✅ PASS | 2026-12-21 | [log](../../tests/logs/8.0.6/x86_64/acados-0.6.2-r0.log) |
 
 The targets are stock QNX SDP 8.0 QEMU images; [docs/qemu-test-vms.md](../../docs/qemu-test-vms.md) shows how to build the same ones and run the same commands yourself.
 
 ## Versions
 
-This recipe builds **0.6.1**. Every version stays available: packages in `dists/8.0/<arch>/` (`apk add acados=<version>`), sources in `ported/acados/<version>/`, results per version in `tests/results/`. Newer upstream releases: `scripts/check-updates acados`; port one with `scripts/port-update acados`.
+This recipe builds **0.6.2**. Kept from earlier: `0.6.1` ([recipe and patches](versions/0.6.1/)). Every version stays available: packages in `dists/8.0/<arch>/` (`apk add acados=<version>`), sources in `ported/acados/<version>/`, results per version in `tests/results/`. Newer upstream releases: `scripts/check-updates acados`; port one with `scripts/port-update acados`.
 
 <details><summary>recipe.sh</summary>
 
 ```bash
 # acados: fast solvers for nonlinear optimal control (model predictive control, moving horizon estimation), C library. Ported by request; see ports/acados/README.md.
-VERSION=0.6.1; GIT=https://github.com/acados/acados.git; REF=v0.6.1
+VERSION=0.6.2; GIT=https://github.com/acados/acados.git; REF=v0.6.2
 DEPS=""
 BUILDSYS=cmake
 # BLASFEO (its linear algebra, a git submodule built with it) picks its

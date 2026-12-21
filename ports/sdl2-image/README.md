@@ -1,4 +1,4 @@
-# sdl2-image 2.8.8
+# sdl2-image 2.8.12
 
 > Image loading library for SDL2
 
@@ -6,7 +6,7 @@
 
 | | |
 |---|---|
-| Upstream | https://github.com/libsdl-org/SDL_image.git (tag `release-2.8.8`) |
+| Upstream | https://github.com/libsdl-org/SDL_image.git (tag `release-2.8.12`) |
 | Build system | CMake |
 | QNX patches | 0 |
 | Build dependencies | [`sdl2`](../sdl2/) [`libpng`](../libpng/) [`libjpeg-turbo`](../libjpeg-turbo/) [`libtiff`](../libtiff/) [`libwebp`](../libwebp/) [`libavif`](../libavif/) [`libjxl`](../libjxl/) |
@@ -81,7 +81,7 @@ source ./env.sh aarch64le              # or x86_64; once per shell
 ### 2. Get the upstream source
 
 ```bash
-git clone --depth 1 -b release-2.8.8 --recurse-submodules --shallow-submodules \
+git clone --depth 1 -b release-2.8.12 --recurse-submodules --shallow-submodules \
     https://github.com/libsdl-org/SDL_image.git src/sdl2-image
 ```
 
@@ -115,7 +115,7 @@ Or all of steps 2–4 at once: `./scripts/qnxbuild -a $QNX_ARCH sdl2-image`.
 ```
 /usr/local/lib/libSDL2_image-2.0.so
 /usr/local/lib/libSDL2_image-2.0.so.0
-/usr/local/lib/libSDL2_image-2.0.so.0.800.8
+/usr/local/lib/libSDL2_image-2.0.so.0.800.12
 /usr/local/lib/libSDL2_image.so
 ```
 
@@ -201,22 +201,24 @@ Results recorded in [`tests/results/`](../../tests/results/) (`scripts/record-re
 | aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | sdl2-image 2.8.8-r0 | ✅ PASS | 2026-11-21 | [log](../../tests/logs/8.0.6/aarch64le/sdl2-image-2.8.8-r0.log) |
 | aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | sdl2-image 2.8.8-r1 | ✅ PASS | 2026-11-25 | [log](../../tests/logs/8.0.6/aarch64le/sdl2-image-2.8.8-r1.log) |
 | aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | sdl2-image 2.8.8-r2 | ✅ PASS | 2026-11-28 | [log](../../tests/logs/8.0.6/aarch64le/sdl2-image-2.8.8-r2.log) |
+| aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | sdl2-image 2.8.12-r0 | ✅ PASS | 2026-12-22 | [log](../../tests/logs/8.0.6/aarch64le/sdl2-image-2.8.12-r0.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image | apk:local-dists | sdl2-image 2.8.8-r0 | ✅ PASS | 2026-10-31 | [log](../../tests/logs/x86_64/sdl2-image-2.8.8-r0.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image | apk:local-dists | sdl2-image 2.8.8-r0 | ✅ PASS | 2026-11-01 | [log](../../tests/logs/x86_64/sdl2-image-2.8.8-r0.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | sdl2-image 2.8.8-r0 | ✅ PASS | 2026-11-21 | [log](../../tests/logs/8.0.6/x86_64/sdl2-image-2.8.8-r0.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | sdl2-image 2.8.8-r1 | ✅ PASS | 2026-11-24 | [log](../../tests/logs/8.0.6/x86_64/sdl2-image-2.8.8-r1.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | sdl2-image 2.8.8-r2 | ✅ PASS | 2026-11-27 | [log](../../tests/logs/8.0.6/x86_64/sdl2-image-2.8.8-r2.log) |
+| x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | sdl2-image 2.8.12-r0 | ✅ PASS | 2026-12-21 | [log](../../tests/logs/8.0.6/x86_64/sdl2-image-2.8.12-r0.log) |
 
 The targets are stock QNX SDP 8.0 QEMU images; [docs/qemu-test-vms.md](../../docs/qemu-test-vms.md) shows how to build the same ones and run the same commands yourself.
 
 ## Versions
 
-This recipe builds **2.8.8**. Every version stays available: packages in `dists/8.0/<arch>/` (`apk add sdl2-image=<version>`), sources in `ported/sdl2-image/<version>/`, results per version in `tests/results/`. Newer upstream releases: `scripts/check-updates sdl2-image`; port one with `scripts/port-update sdl2-image`.
+This recipe builds **2.8.12**. Kept from earlier: `2.8.8` ([recipe and patches](versions/2.8.8/)). Every version stays available: packages in `dists/8.0/<arch>/` (`apk add sdl2-image=<version>`), sources in `ported/sdl2-image/<version>/`, results per version in `tests/results/`. Newer upstream releases: `scripts/check-updates sdl2-image`; port one with `scripts/port-update sdl2-image`.
 
 <details><summary>recipe.sh</summary>
 
 ```bash
-VERSION=2.8.8; GIT=https://github.com/libsdl-org/SDL_image.git; REF=release-2.8.8
+VERSION=2.8.12; GIT=https://github.com/libsdl-org/SDL_image.git; REF=release-2.8.12
 SRCROOT="$SRC_DIR/sdl2-image"
 DEPS="sdl2 libpng libjpeg-turbo libtiff libwebp libavif libjxl"
 CMAKE_ARGS_EXTRA=( -DBUILD_SHARED_LIBS=ON -DSDL2IMAGE_SAMPLES=OFF -DSDL2IMAGE_TESTS=OFF

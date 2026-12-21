@@ -1,4 +1,4 @@
-# python3-cantools 45.3.1
+# python3-cantools 46.0.0
 
 > CAN bus tools for Python: DBC, KCD, SYM, ARXML and CDD databases, message encoding and decoding
 
@@ -6,8 +6,8 @@
 
 | | |
 |---|---|
-| Upstream | https://files.pythonhosted.org/packages/02/e4/032a8a71b8c5231bb3e9e0780a326d0115ea5c88d2828fcf509d86902c65/cantools-45.3.1-py3-none-any.whl |
-| SHA-256 | `c71a67e9eef2b0a5e400173bc3d423d91c315520bde6e5b73718482c51663d2a` |
+| Upstream | https://files.pythonhosted.org/packages/1c/a0/9af6a819d1d44fc3c47ec98c0242523cd234fc495700a797a0429ead7ee4/cantools-46.0.0-py3-none-any.whl |
+| SHA-256 | `2eba8f8f6c10f63b74f5efb8c94ec544470d8618f3493593a53b17fd632038c5` |
 | Build system | custom (see recipe) |
 | QNX patches | 0 |
 | Build dependencies | [`python3`](../python3/) [`python3-bitstruct`](../python3-bitstruct/) [`python3-can`](../python3-can/) [`python3-textparser`](../python3-textparser/) [`python3-argparse-addons`](../python3-argparse-addons/) [`python3-crccheck`](../python3-crccheck/) |
@@ -79,10 +79,10 @@ source ./env.sh aarch64le              # or x86_64; once per shell
 ### 2. Get the upstream source
 
 ```bash
-URL=https://files.pythonhosted.org/packages/02/e4/032a8a71b8c5231bb3e9e0780a326d0115ea5c88d2828fcf509d86902c65/cantools-45.3.1-py3-none-any.whl
+URL=https://files.pythonhosted.org/packages/1c/a0/9af6a819d1d44fc3c47ec98c0242523cd234fc495700a797a0429ead7ee4/cantools-46.0.0-py3-none-any.whl
 mkdir -p dist src/python3-cantools
 curl -fL -o dist/$(basename $URL) $URL
-echo "c71a67e9eef2b0a5e400173bc3d423d91c315520bde6e5b73718482c51663d2a  dist/$(basename $URL)" | sha256sum -c -
+echo "2eba8f8f6c10f63b74f5efb8c94ec544470d8618f3493593a53b17fd632038c5  dist/$(basename $URL)" | sha256sum -c -
 tar xf dist/$(basename $URL) -C src/python3-cantools --strip-components=1
 ```
 
@@ -243,6 +243,7 @@ Results recorded in [`tests/results/`](../../tests/results/) (`scripts/record-re
 | aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | python3-textparser 0.26.2-r1 | ✅ PASS | 2026-11-28 | [log](../../tests/logs/8.0.6/aarch64le/python3-textparser-0.26.2-r1.log) |
 | aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | python3-udsoncan 1.26.1-r1 | ✅ PASS | 2026-11-28 | [log](../../tests/logs/8.0.6/aarch64le/python3-udsoncan-1.26.1-r1.log) |
 | aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | python3-cantools 45.3.1-r0 | ✅ PASS | 2026-12-12 | [log](../../tests/logs/8.0.6/aarch64le/python3-cantools-45.3.1-r0.log) |
+| aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | python3-cantools 46.0.0-r0 | ✅ PASS | 2026-12-21 | [log](../../tests/logs/8.0.6/aarch64le/python3-cantools-46.0.0-r0.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image | apk:local-dists | python3-argparse-addons 0.12.0-r0 | ✅ PASS | 2026-11-12 | [log](../../tests/logs/x86_64/python3-argparse-addons-0.12.0-r0.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image | apk:local-dists | python3-bitstruct 8.24.0-r0 | ✅ PASS | 2026-11-12 | [log](../../tests/logs/x86_64/python3-bitstruct-8.24.0-r0.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image | apk:local-dists | python3-can-isotp 2.0.7-r0 | ✅ PASS | 2026-11-12 | [log](../../tests/logs/x86_64/python3-can-isotp-2.0.7-r0.log) |
@@ -276,12 +277,13 @@ Results recorded in [`tests/results/`](../../tests/results/) (`scripts/record-re
 | x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | python3-textparser 0.26.2-r1 | ✅ PASS | 2026-11-27 | [log](../../tests/logs/8.0.6/x86_64/python3-textparser-0.26.2-r1.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | python3-udsoncan 1.26.1-r1 | ✅ PASS | 2026-11-27 | [log](../../tests/logs/8.0.6/x86_64/python3-udsoncan-1.26.1-r1.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | python3-cantools 45.3.1-r0 | ✅ PASS | 2026-12-12 | [log](../../tests/logs/8.0.6/x86_64/python3-cantools-45.3.1-r0.log) |
+| x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | python3-cantools 46.0.0-r0 | ✅ PASS | 2026-12-21 | [log](../../tests/logs/8.0.6/x86_64/python3-cantools-46.0.0-r0.log) |
 
 The targets are stock QNX SDP 8.0 QEMU images; [docs/qemu-test-vms.md](../../docs/qemu-test-vms.md) shows how to build the same ones and run the same commands yourself.
 
 ## Versions
 
-This recipe builds **45.3.1**. Kept from earlier: `45.1.2` ([recipe and patches](versions/45.1.2/)), `45.2.0` ([recipe and patches](versions/45.2.0/)). Every version stays available: packages in `dists/8.0/<arch>/` (`apk add python3-cantools=<version>`), sources in `ported/python3-cantools/<version>/`, results per version in `tests/results/`. Newer upstream releases: `scripts/check-updates python3-cantools`; port one with `scripts/port-update python3-cantools`.
+This recipe builds **46.0.0**. Kept from earlier: `45.1.2` ([recipe and patches](versions/45.1.2/)), `45.2.0` ([recipe and patches](versions/45.2.0/)), `45.3.1` ([recipe and patches](versions/45.3.1/)). Every version stays available: packages in `dists/8.0/<arch>/` (`apk add python3-cantools=<version>`), sources in `ported/python3-cantools/<version>/`, results per version in `tests/results/`. Newer upstream releases: `scripts/check-updates python3-cantools`; port one with `scripts/port-update python3-cantools`.
 
 <details><summary>recipe.sh</summary>
 
@@ -292,9 +294,9 @@ This recipe builds **45.3.1**. Kept from earlier: `45.1.2` ([recipe and patches]
 # plot). With python3-can: tester and monitor on a bus (on QNX the socketcan
 # interface on qnx-socketcan's buses). Pure Python: the published wheel is
 # installed as released (scripts/lib/pywheel.sh).
-VERSION=45.3.1
-TARBALL=https://files.pythonhosted.org/packages/02/e4/032a8a71b8c5231bb3e9e0780a326d0115ea5c88d2828fcf509d86902c65/cantools-45.3.1-py3-none-any.whl
-SHA256=c71a67e9eef2b0a5e400173bc3d423d91c315520bde6e5b73718482c51663d2a
+VERSION=46.0.0
+TARBALL=https://files.pythonhosted.org/packages/1c/a0/9af6a819d1d44fc3c47ec98c0242523cd234fc495700a797a0429ead7ee4/cantools-46.0.0-py3-none-any.whl
+SHA256=2eba8f8f6c10f63b74f5efb8c94ec544470d8618f3493593a53b17fd632038c5
 DEPS="python3 python3-bitstruct python3-can python3-textparser python3-argparse-addons python3-crccheck"
 # Python modules are imported, not linked: what they need is named here.
 RUNTIME_DEPS="python3 python3-bitstruct python3-can python3-textparser python3-argparse-addons python3-crccheck"

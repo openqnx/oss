@@ -5,35 +5,67 @@
 # client libraries other components build against: the stable C API
 # (libperfetto_c.so, <perfetto/public/...>) and the C++ SDK (libperfetto.a from
 # the amalgamated sdk/perfetto.cc, <perfetto.h>, perfetto.pc).
-VERSION=52.0; GIT=https://github.com/google/perfetto.git; REF=v52.0
-# zlib, sqlite and jsoncpp are the existing components, not the copies upstream
-# downloads into buildtools/ (perfetto_use_system_* below).
-DEPS="zlib sqlite jsoncpp"
+VERSION=60.0; GIT=https://github.com/google/perfetto.git; REF=v60.0
+# zlib, sqlite and zstd are the existing components, not the copies upstream
+# downloads into buildtools/ (perfetto_use_system_* below). jsoncpp is no
+# longer used: after v52.0 the trace processor got a JSON parser of its own.
+DEPS="zlib sqlite zstd"
 BUILDSYS=custom
 # Upstream builds with GN. Its tools/install-build-deps would download prebuilt
 # gn, ninja and clang for the build machine and the third-party sources into
 # buildtools/; none of that runs here:
-# - gn: built from source by scripts/build-host-tools.sh (hosttools/bin/gn, the
-#   revision install-build-deps pins);
+# - gn: built from source by scripts/build-host-tools.sh (hosttools/bin/gn):
+#   revision 0725d782, v52.0's pin. v60.0 pins 127dd2a6, but its build files
+#   use nothing newer (gn gen of v60.0 passes with 0725d782);
 # - ninja: the build machine's;
 # - clang: not used -- upstream builds QNX with qcc/q++ only (is_clang=false), and
 #   the build-time tools (protoc and perfetto's protoc plugins) with the build
 #   machine's gcc;
-# - buildtools/protobuf: the one third-party source fetched (do_patch), at the
-#   commit install-build-deps pins (v21.12). It builds the host protoc and
-#   plugins, and is linked statically into trace_processor_shell (no shared
-#   library is installed). Not ports/protobuf (29.3): perfetto v52.0's protoc
-#   plugins use the libprotoc API from before protobuf 26 (upstream adapted
-#   them after v52.0), and the generated code must match the protoc that made it.
+# - the third-party sources fetched (do_patch), each at the commit
+#   install-build-deps of v60.0 pins: buildtools/protobuf (v31.1) and the
+#   abseil-cpp it needs since protobuf 22 (20250512.1), and buildtools/re2, the
+#   trace processor's regular expressions (v52.0 used POSIX <regex.h>; since
+#   v60 base::Regex is RE2, PCRE2 or std::regex, and standalone builds use RE2).
+#   protobuf builds the host protoc and plugins and is linked statically into
+#   trace_processor_shell; re2 and abseil are static too: no shared library of
+#   theirs is installed, so they do not meet ports/abseil and ports/re2 on the
+#   target. Not ports/protobuf (29.3): the generated code must match the
+#   protoc that made it, and the host protoc comes from this source.
 PF_PROTOBUF_GIT=https://github.com/protocolbuffers/protobuf.git
-PF_PROTOBUF_REV=f0dc78d7e6e331b8c6bb2d5283e06aa26883ca7c   # refs/tags/v21.12
+PF_PROTOBUF_REV=74211c0dfc2777318ab53c2cd2c317a2ef9012de   # refs/tags/v31.1
+PF_ABSEIL_GIT=https://github.com/abseil/abseil-cpp.git
+PF_ABSEIL_REV=76bb24329e8bf5f39704eb10d21b9a80befa7c81     # 20250512.1
+PF_RE2_GIT=https://github.com/google/re2.git
+PF_RE2_REV=927f5d53caf8111721e734cf24724686bb745f55
+# The C++ SDK: after v52.0 upstream no longer keeps the amalgamated
+# sdk/perfetto.{h,cc} in the release tag; it is an asset of the GitHub release,
+# made from the same tag by tools/gen_amalgamated (its version string is
+# "v60.0-94182a3dc", the tag's commit). The checksum is the one GitHub lists for
+# the asset. Its QNX change (ports/perfetto/deps/sdk-*.patch) is applied here.
+PF_SDK_ZIP=https://github.com/google/perfetto/releases/download/v$VERSION/perfetto-cpp-sdk-src.zip
+PF_SDK_SHA256=d429ef25dcf813b1db49a631213119960ab94328b1f48028271922254ac9170e
 PF_GN="$WS/hosttools/bin/gn"
 
+pf_fetch() {  # <dir> <git> <commit>: that commit, shallow
+  rm -rf "$1" && git init -q "$1" && git -C "$1" fetch -q --depth 1 "$2" "$3" \
+    && git -C "$1" -c advice.detachedHead=false checkout -q FETCH_HEAD \
+    && [ "$(git -C "$1" rev-parse HEAD)" = "$3" ]
+}
+
 do_patch() {
-  local d="$SRCROOT/buildtools/protobuf"
-  rm -rf "$d" && git init -q "$d" && git -C "$d" fetch -q --depth 1 "$PF_PROTOBUF_GIT" "$PF_PROTOBUF_REV" \
-    && git -C "$d" -c advice.detachedHead=false checkout -q FETCH_HEAD \
-    && [ "$(git -C "$d" rev-parse HEAD)" = "$PF_PROTOBUF_REV" ]
+  pf_fetch "$SRCROOT/buildtools/protobuf" "$PF_PROTOBUF_GIT" "$PF_PROTOBUF_REV" \
+    && pf_fetch "$SRCROOT/buildtools/abseil-cpp" "$PF_ABSEIL_GIT" "$PF_ABSEIL_REV" \
+    && pf_fetch "$SRCROOT/buildtools/re2" "$PF_RE2_GIT" "$PF_RE2_REV" || return 1
+  # dist/ caches downloads by file name: the version goes into it.
+  local z="$WS/dist/perfetto-cpp-sdk-src-v$VERSION.zip" p
+  mkdir -p "$WS/dist"
+  [ -f "$z" ] || curl -fsSL --retry 3 -o "$z" "$PF_SDK_ZIP" || { rm -f "$z"; return 1; }
+  echo "$PF_SDK_SHA256  $z" | sha256sum -c --status || { echo "!! checksum mismatch: $z"; rm -f "$z"; return 1; }
+  python3 -I -c 'import sys, zipfile; zipfile.ZipFile(sys.argv[1]).extractall(sys.argv[2], ["perfetto.h", "perfetto.cc"])' \
+    "$z" "$SRCROOT/sdk" || return 1
+  for p in "$WS/ports/perfetto/deps"/sdk-*.patch; do
+    echo "-- patch $(basename "$p")"; patch -p1 -d "$SRCROOT" < "$p" || return 1
+  done
 }
 
 do_configure() {
@@ -55,7 +87,11 @@ do_configure() {
   # -Wno-error: upstream builds with -Werror and GCC 12/13 warn about things the
   # compilers upstream tests with do not. Build-machine C++ gets
   # "-include cstdint": GCC 13 no longer includes <cstdint> through other
-  # headers, which protobuf v21.12 relied on.
+  # headers, which older protobuf sources relied on (kept for v31.1: harmless).
+  # -isystem $STAGE...: the staged components' headers (zlib, sqlite, zstd).
+  # The staging tree also has ports/abseil, ports/re2 and ports/protobuf
+  # headers; the bundled copies win, as their -I directories are searched
+  # before any -isystem one.
   # monolithic_binaries: each program links perfetto's code statically, instead
   # of all of them sharing libperfetto.so -- a library without a version in its
   # name that is perfetto's internals, not an API.
@@ -64,9 +100,9 @@ do_configure() {
   # traced_perf (Linux/Android only), Linux's traced_probes (ftrace and /proc;
   # upstream turns it off for QNX -- traced_qnx_probes is QNX's), the ETM
   # importer and LLVM demangler (Linux/clang only), the macOS Instruments importer
-  # (needs expat; macOS traces), the percentile SQL module (upstream compiles
-  # sqlite's ext/misc/percentile.c into its own sqlite; the system sqlite does
-  # not have it), the interactive line editor (linenoise; upstream enables it on
+  # (needs expat; macOS traces), the percentile SQL module (upstream builds
+  # its own sqlite with SQLITE_ENABLE_PERCENTILE; the system sqlite does not
+  # have it, so percentile() is missing), the interactive line editor (linenoise; upstream enables it on
   # Linux/macOS only) and the x86-64 AVX2 build (Linux only upstream).
   cat > "$B/args.gn" <<EOF
 target_os = "qnx"
@@ -87,7 +123,7 @@ skip_buildtools_check = true
 monolithic_binaries = true
 perfetto_use_system_zlib = true
 perfetto_use_system_sqlite = true
-perfetto_use_system_jsoncpp = true
+perfetto_use_system_zstd = true
 enable_perfetto_unittests = false
 enable_perfetto_integration_tests = false
 enable_perfetto_benchmarks = false
@@ -116,8 +152,11 @@ PF_TARGETS="perfetto traced traced_relay traced_qnx_probes trace_processor_shell
 do_build() {
   ninja -C "$B" -k 0 -j"$(nproc)" $PF_TARGETS || return 1
   # The C++ SDK: upstream ships it as one amalgamated source (sdk/perfetto.cc,
-  # .h) that an application compiles in; its meson.build makes a static
-  # libperfetto.a from it, and so does this.
+  # .h; from the release's perfetto-cpp-sdk-src.zip, see do_patch) that an
+  # application compiles in; its meson.build makes a static libperfetto.a from
+  # it, and so does this. zlib, zstd and re2 stay off in it (the SDK's
+  # defaults; perfetto_sdk_config.h would turn them on), so -lsocket is all it
+  # needs.
   mkdir -p "$B/qnx-sdk"
   "$QNX_HOST/usr/bin/q++" -V"$QCC_TARGET" -std=c++17 -O2 -fPIC -D_QNX_SOURCE $QNX_PREFIX_MAP_FLAGS \
     -c "$S/sdk/perfetto.cc" -o "$B/qnx-sdk/perfetto.o" \

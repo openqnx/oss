@@ -8,7 +8,7 @@
 |---|---|
 | Upstream | https://github.com/grpc/grpc.git (tag `v1.86.0`) |
 | Build system | custom (see recipe) |
-| QNX patches | 1 |
+| QNX patches | 2 |
 | Build dependencies | [`zlib`](../zlib/) [`openssl`](../openssl/) [`c-ares`](../c-ares/) [`abseil`](../abseil/) [`protobuf`](../protobuf/) [`re2`](../re2/) |
 | Run-time dependencies | [`abseil`](../abseil/) [`c-ares`](../c-ares/) [`openssl`](../openssl/) [`protobuf`](../protobuf/) [`re2`](../re2/) [`zlib`](../zlib/) |
 | Targets | QNX SDP 8.0 — `aarch64le`, `x86_64` |
@@ -82,10 +82,11 @@ git clone --depth 1 -b v1.86.0 --recurse-submodules --shallow-submodules \
 
 ### 3. Apply the QNX patches
 
-1 patch(es), each a separate file in [`patches/`](patches/), applied in order:
+2 patch(es), each a separate file in [`patches/`](patches/), applied in order:
 
 ```bash
 patch -p1 -d src/grpc < ports/grpc/patches/0002-qnx-platform-socket-support.patch
+patch -p1 -d src/grpc < ports/grpc/patches/0003-tsi-openssl-4-const-subject-name.patch
 ```
 
 **[`0002-qnx-platform-socket-support.patch`](patches/0002-qnx-platform-socket-support.patch)** — gRPC: QNX platform definition for the POSIX socket code.
@@ -96,6 +97,18 @@ patch -p1 -d src/grpc < ports/grpc/patches/0002-qnx-platform-socket-support.patc
 > with no native epoll, the poll engine and the pipe wakeup fd are used.
 
 Touches: `include/grpc/event_engine/port.h`, `include/grpc/support/port_platform.h`, `src/core/lib/iomgr/port.h`, `src/core/util/posix/directory_reader.cc` · Upstream status: QNX-specific
+
+**[`0003-tsi-openssl-4-const-subject-name.patch`](patches/0003-tsi-openssl-4-const-subject-name.patch)** — tsi: keep X509_get_subject_name()'s result const (OpenSSL 4)
+
+> OpenSSL 4.0 returns const X509_NAME * from X509_get_subject_name(); storing
+> it in a plain X509_NAME * is an error in C++ ("invalid conversion from
+> 'const X509_NAME*' to 'X509_NAME*'"). The name is only printed
+> (X509_NAME_print_ex takes const since 1.1.0), so declare the local const.
+> Builds unchanged against OpenSSL 3.
+>
+> ---
+
+Touches: `src/core/tsi/ssl_transport_security_utils.cc` · Upstream status: Pending
 
 ### 4. Configure, build and install into the staging tree
 
@@ -264,6 +277,7 @@ Results recorded in [`tests/results/`](../../tests/results/) (`scripts/record-re
 | aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | grpc 1.85.4-r1 | ✅ PASS | 2026-11-27 | [log](../../tests/logs/8.0.6/aarch64le/grpc-1.85.4-r1.log) |
 | aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | grpc 1.86.0-r0 | ✅ PASS | 2026-12-08 | [log](../../tests/logs/8.0.6/aarch64le/grpc-1.86.0-r0.log) |
 | aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | grpc 1.86.0-r1 | ✅ PASS | 2026-12-21 | [log](../../tests/logs/8.0.6/aarch64le/grpc-1.86.0-r1.log) |
+| aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | grpc 1.86.0-r2 | ✅ PASS | 2026-12-24 | [log](../../tests/logs/8.0.6/aarch64le/grpc-1.86.0-r2.log) |
 | x86_64 | QEMU x86_64 (mkqnximage image + SDP runtime libraries) | bundle | – | ✅ PASS | 2026-10-30 | – |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image | apk:local-dists | grpc 1.69.0-r0 | ✅ PASS | 2026-11-01 | [log](../../tests/logs/x86_64/grpc-1.69.0-r0.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image | apk:local-dists | grpc 1.69.0-r1 | ✅ PASS | 2026-11-03 | [log](../../tests/logs/x86_64/grpc-1.69.0-r1.log) |
@@ -272,6 +286,7 @@ Results recorded in [`tests/results/`](../../tests/results/) (`scripts/record-re
 | x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | grpc 1.85.4-r1 | ✅ PASS | 2026-11-27 | [log](../../tests/logs/8.0.6/x86_64/grpc-1.85.4-r1.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | grpc 1.86.0-r0 | ✅ PASS | 2026-12-08 | [log](../../tests/logs/8.0.6/x86_64/grpc-1.86.0-r0.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | grpc 1.86.0-r1 | ✅ PASS | 2026-12-21 | [log](../../tests/logs/8.0.6/x86_64/grpc-1.86.0-r1.log) |
+| x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | grpc 1.86.0-r2 | ✅ PASS | 2026-12-23 | [log](../../tests/logs/8.0.6/x86_64/grpc-1.86.0-r2.log) |
 
 The targets are stock QNX SDP 8.0 QEMU images; [docs/qemu-test-vms.md](../../docs/qemu-test-vms.md) shows how to build the same ones and run the same commands yourself.
 

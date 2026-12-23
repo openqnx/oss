@@ -1,0 +1,65 @@
+Let File::lock() and its relatives use flock() on QNX 8.
+
+Rust 1.100's standard library implements File::lock, lock_shared,
+try_lock, try_lock_shared and unlock with flock() on a list of
+operating systems; target_os = "qnx" (QNX SDP 8.0, the targets
+x86_64-pc-qnx and aarch64-unknown-qnx) is not on it, so on QNX all five
+return ErrorKind::Unsupported ("lock() not supported"). QNX 8's libc has
+flock() with LOCK_SH, LOCK_EX, LOCK_NB and LOCK_UN, and the libc crate
+declares them for QNX; this adds "qnx" to the five lists.
+
+The same change as the QNX port of Rust carries (github.com/qnx-ports/rust,
+branch qnx-1.99.1, commit cb60d81 "add selfhosted qnx support",
+library/std/src/sys/fs/unix.rs). The other QNX changes of that branch are
+for running rustc on QNX itself and are not needed for this cross build.
+The 1.90.0 patch (from qnx-ports qnx-1.90.0) is dropped. Its backtrace
+change is upstream now (the __my_thread_exit frame check is limited to
+target_env nto70/nto71). Its process change made QNX 8 call fork() and
+posix_spawnp() without the retry loop QNX 7 needs on EBADF; upstream keeps
+that loop for target_os "qnx" (it only acts when EBADF comes back), and
+qnx-ports' own qnx-1.99.1 branch no longer changes it either.
+
+Upstream-Status: Pending
+
+--- a/library/std/src/sys/fs/unix.rs
++++ b/library/std/src/sys/fs/unix.rs
+@@ -1334,6 +1334,7 @@
+                 target_os = "aix",
+                 target_os = "android",
+                 target_os = "redox",
++                target_os = "qnx",
+                 target_vendor = "apple",
+             ) => {
+                 cvt(unsafe { libc::flock(self.as_raw_fd(), libc::LOCK_EX) })?;
+@@ -1357,6 +1358,7 @@
+                 target_os = "aix",
+                 target_os = "android",
+                 target_os = "redox",
++                target_os = "qnx",
+                 target_vendor = "apple",
+             ) => {
+                 cvt(unsafe { libc::flock(self.as_raw_fd(), libc::LOCK_SH) })?;
+@@ -1380,6 +1382,7 @@
+                 target_os = "aix",
+                 target_os = "android",
+                 target_os = "redox",
++                target_os = "qnx",
+                 target_vendor = "apple",
+             ) => {
+                 let result =
+@@ -1415,6 +1418,7 @@
+                 target_os = "aix",
+                 target_os = "android",
+                 target_os = "redox",
++                target_os = "qnx",
+                 target_vendor = "apple",
+             ) => {
+                 let result =
+@@ -1450,6 +1454,7 @@
+                 target_os = "aix",
+                 target_os = "android",
+                 target_os = "redox",
++                target_os = "qnx",
+                 target_vendor = "apple",
+             ) => {
+                 cvt(unsafe { libc::flock(self.as_raw_fd(), libc::LOCK_UN) })?;

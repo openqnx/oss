@@ -13,10 +13,10 @@ DEPS="python3 python3-maturin rust"
 RUNTIME_DEPS="python3"
 BUILDSYS=custom
 source "$WS/scripts/lib/pyrust.sh"
-# libc held at 0.2.186, target-lexicon at 0.13.6 with crate-patches/ (see
-# scripts/lib/pyrust.sh). getrandom 0.3.4 and 0.4.3 of the lock know
-# target_os "nto" (/dev/urandom) already.
-PYRUST_CRATES="libc|0.2.186|- target-lexicon|0.13.6|8c447be3a2abfa84b2d91680c56600bd6b2873866de27b36ec911be705e291da"
+# libc held at 0.2.191, target-lexicon at 0.13.6 with crate-patches/ (see
+# scripts/lib/pyrust.sh). getrandom 0.3.4 and 0.4.3 of the lock know QNX
+# (/dev/urandom) as target_os "nto" only: qnx_rust_widen_nto adds "qnx".
+PYRUST_CRATES="libc|0.2.191|- target-lexicon|0.13.6|8c447be3a2abfa84b2d91680c56600bd6b2873866de27b36ec911be705e291da"
 do_fetch() { qnx_py_fetch_sdist; }
 do_patch() { qnx_pyrust_crates "$SRCROOT"; }
 do_configure() { qnx_py_venv; }

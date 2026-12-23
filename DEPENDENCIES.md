@@ -166,7 +166,7 @@ Machine-readable: [`ports/dependencies.json`](ports/dependencies.json).
 | [`jansson`](ports/jansson/) | 2.15.1 | cmake | – | 2 |
 | [`java-common`](ports/java-common/) | 1.0 | custom | – | 1 |
 | [`json-c`](ports/json-c/) | 0.19-20260627 | cmake | – | 1 |
-| [`jsoncpp`](ports/jsoncpp/) | 1.9.8 | cmake | – | 2 |
+| [`jsoncpp`](ports/jsoncpp/) | 1.9.8 | cmake | – | 1 |
 | [`kineto`](ports/kineto/) | 0-git-20250214 | cmake | – | 0 |
 | [`kleidiai`](ports/kleidiai/) | 1.9.0 | cmake | – | 0 |
 | [`lely-core`](ports/lely-core/) | 3.2.0 | autotools | – | 0 |
@@ -290,7 +290,7 @@ Machine-readable: [`ports/dependencies.json`](ports/dependencies.json).
 | [`openpam`](ports/openpam/) | 20250531 | autotools | – | 2 |
 | [`openrc`](ports/openrc/) | 0.64.4 | meson | – | 0 |
 | [`openresolv`](ports/openresolv/) | 3.17.4 | custom | – | 0 |
-| [`openssl`](ports/openssl/) | 3.5.10 | custom | – | 75 |
+| [`openssl`](ports/openssl/) | 4.1.1 | custom | – | 75 |
 | [`openttd-opengfx`](ports/openttd-opengfx/) | 8.0 | custom | – | 0 |
 | [`openttd-openmsx`](ports/openttd-openmsx/) | 0.4.2 | custom | – | 0 |
 | [`openttd-opensfx`](ports/openttd-opensfx/) | 1.0.3 | custom | – | 0 |
@@ -324,7 +324,7 @@ Machine-readable: [`ports/dependencies.json`](ports/dependencies.json).
 | [`rhash`](ports/rhash/) | 1.4.7 | custom | – | 0 |
 | [`rtklib`](ports/rtklib/) | 2.5.1 | cmake | – | 0 |
 | [`ruckig`](ports/ruckig/) | 0.19.4 | cmake | – | 1 |
-| [`rust`](ports/rust/) | 1.90.0 | custom | – | 17 |
+| [`rust`](ports/rust/) | 1.100.1 | custom | – | 17 |
 | [`scdoc`](ports/scdoc/) | 1.11.3 | custom | – | 0 |
 | [`sed`](ports/sed/) | 4.10 | autotools | – | 0 |
 | [`silkit`](ports/silkit/) | 5.0.8 | cmake | – | 1 |
@@ -405,7 +405,7 @@ Machine-readable: [`ports/dependencies.json`](ports/dependencies.json).
 | [`zlib`](ports/zlib/) | 1.4 | cmake | – | 121 |
 | [`zlib-ng`](ports/zlib-ng/) | 2.3.3 | cmake | – | 0 |
 | [`zserio`](ports/zserio/) | 2.20.1 | cmake | – | 0 |
-| [`zstd`](ports/zstd/) | 1.6.0 | cmake | – | 34 |
+| [`zstd`](ports/zstd/) | 1.6.0 | cmake | – | 35 |
 | [`zxing-cpp`](ports/zxing-cpp/) | 3.2.2 | cmake | – | 0 |
 
 ## Runtime-standalone
@@ -860,7 +860,7 @@ Machine-readable: [`ports/dependencies.json`](ports/dependencies.json).
 | [`pythran`](ports/pythran/) | 0.19.0 | python3 python3-ply python3-setuptools python3-gast python3-beniget numpy | 21 |
 | [`qt6-translations`](ports/qt6-translations/) | 6.8.1 | qt6 | 71 |
 | [`retropie`](ports/retropie/) | 0.3 | retroarch emulationstation openttd libretro-2048 libretro-samples libretro-mrboom libretro-retro8 libretro-fake08 | 43 |
-| [`ripgrep`](ports/ripgrep/) | 15.2.0 | rust | 1 |
+| [`ripgrep`](ports/ripgrep/) | 16.0.0 | rust | 1 |
 | [`ruy`](ports/ruy/) | 0-git-20240321 | cpuinfo | 1 |
 | [`scons`](ports/scons/) | 4.11.1 | python3 | 15 |
 | [`sdl2-compat`](ports/sdl2-compat/) | 2.32.76 | sdl3 | 34 |
@@ -1019,14 +1019,14 @@ Machine-readable: [`ports/dependencies.json`](ports/dependencies.json).
 | [`gtsam`](ports/gtsam/) | 4.3.0 | boost eigen | boost suitesparse | 7 |
 | [`gz-common`](ports/gz-common/) | 7.4.0 | gz-cmake gz-utils gz-math tinyxml2 libuuid gdal ffmpeg assimp spdlog | assimp ffmpeg fmt gdal gz-math gz-utils libuuid spdlog tinyxml2 zlib | 46 |
 | [`gz-fuel-tools`](ports/gz-fuel-tools/) | 11.0.2 | gz-cmake gz-utils gz-math gz-common gz-msgs curl jsoncpp libyaml libzip tinyxml2 | abseil curl fmt gz-common gz-math gz-msgs gz-utils jsoncpp libuuid libyaml libzip protobuf spdlog tinyxml2 | 53 |
-| [`gz-gui`](ports/gz-gui/) | 10.2.0 | gz-cmake gz-utils gz-math gz-common gz-plugin gz-msgs gz-transport gz-rendering protobuf tinyxml2 qt6 | abseil fmt gz-common gz-math gz-msgs gz-plugin gz-rendering gz-transport gz-utils libuuid protobuf qt6 spdlog tinyxml2 | 78 |
+| [`gz-gui`](ports/gz-gui/) | 10.2.0 | gz-cmake gz-utils gz-math gz-common gz-plugin gz-msgs gz-transport gz-rendering protobuf tinyxml2 qt6 | abseil fmt gz-common gz-math gz-msgs gz-plugin gz-rendering gz-transport gz-utils libuuid protobuf qt6 spdlog tinyxml2 | 82 |
 | [`gz-math`](ports/gz-math/) | 9.3.0 | gz-cmake gz-utils eigen | gz-utils | 3 |
 | [`gz-msgs`](ports/gz-msgs/) | 12.1.0 | gz-cmake gz-utils gz-math protobuf tinyxml2 | abseil gz-math gz-utils protobuf tinyxml2 | 8 |
 | [`gz-physics`](ports/gz-physics/) | 9.6.1 | gz-cmake gz-utils gz-math gz-plugin gz-common sdformat eigen bullet3 dartsim | assimp bullet3 dartsim fcl fmt gz-common gz-math gz-plugin gz-utils libccd libuuid octomap ode sdformat spdlog tinyxml2 urdfdom zlib | 57 |
 | [`gz-plugin`](ports/gz-plugin/) | 4.0.0 | gz-cmake gz-utils | gz-utils | 3 |
 | [`gz-rendering`](ports/gz-rendering/) | 10.1.0 | gz-cmake gz-utils gz-math gz-common gz-plugin eigen ogre-next mesa | fmt gz-common gz-math gz-plugin gz-utils libuuid ogre-next spdlog | 51 |
 | [`gz-sensors`](ports/gz-sensors/) | 10.2.0 | gz-cmake gz-utils gz-math gz-common gz-msgs gz-transport gz-rendering sdformat protobuf eigen | abseil fmt gz-common gz-math gz-msgs gz-rendering gz-transport gz-utils libuuid protobuf sdformat spdlog tinyxml2 | 61 |
-| [`gz-sim`](ports/gz-sim/) | 10.7.0 | gz-cmake gz-utils gz-math gz-common gz-plugin gz-msgs gz-transport sdformat gz-fuel-tools gz-physics gz-rendering gz-sensors gz-gui protobuf tinyxml2 qt6 libwebsockets | abseil ffmpeg fmt gz-common gz-fuel-tools gz-gui gz-math gz-msgs gz-physics gz-plugin gz-rendering gz-sensors gz-transport gz-utils libuuid libwebsockets openssl protobuf qt6 sdformat spdlog tinyxml2 | 95 |
+| [`gz-sim`](ports/gz-sim/) | 10.7.0 | gz-cmake gz-utils gz-math gz-common gz-plugin gz-msgs gz-transport sdformat gz-fuel-tools gz-physics gz-rendering gz-sensors gz-gui protobuf tinyxml2 qt6 libwebsockets | abseil ffmpeg fmt gz-common gz-fuel-tools gz-gui gz-math gz-msgs gz-physics gz-plugin gz-rendering gz-sensors gz-transport gz-utils libuuid libwebsockets openssl protobuf qt6 sdformat spdlog tinyxml2 | 99 |
 | [`gz-transport`](ports/gz-transport/) | 15.2.1 | gz-cmake gz-utils gz-msgs protobuf libzmq cppzmq libuuid sqlite | abseil gz-math gz-msgs gz-utils libsodium libuuid libzmq protobuf sqlite tinyxml2 | 13 |
 | [`gz-utils`](ports/gz-utils/) | 4.0.0 | gz-cmake cli11 spdlog | fmt spdlog | 2 |
 | [`hackrf`](ports/hackrf/) | 2026.01.3 | libusb fftw | fftw libusb | 2 |
@@ -1109,7 +1109,7 @@ Machine-readable: [`ports/dependencies.json`](ports/dependencies.json).
 | [`libunistring`](ports/libunistring/) | 1.5 | – | libiconv | 1 |
 | [`libusbmuxd`](ports/libusbmuxd/) | 2.1.1 | libplist libimobiledevice-glue | libimobiledevice-glue libplist | 2 |
 | [`libvalkey`](ports/libvalkey/) | 0.5.0 | openssl | openssl | 1 |
-| [`libvncserver`](ports/libvncserver/) | 0.9.15 | zlib lzo libjpeg-turbo libpng gnutls openssl sdl2 | gnutls libjpeg-turbo libpng lzo openssl sdl2 zlib | 19 |
+| [`libvncserver`](ports/libvncserver/) | 0.9.15 | zlib lzo libjpeg-turbo libpng gnutls openssl sdl2 | cyrus-sasl gnutls libjpeg-turbo libpng lzo openssl sdl2 zlib | 22 |
 | [`libvorbis`](ports/libvorbis/) | 1.3.7 | libogg | libogg | 1 |
 | [`libwebsockets`](ports/libwebsockets/) | 5.1.0 | openssl zlib | openssl | 1 |
 | [`libwpd`](ports/libwpd/) | 0.10.3 | librevenge | librevenge | 2 |
@@ -1213,7 +1213,7 @@ Machine-readable: [`ports/dependencies.json`](ports/dependencies.json).
 | [`pango`](ports/pango/) | 1.58.3 | glib harfbuzz fribidi cairo fontconfig freetype libxft | cairo fontconfig freetype fribidi glib harfbuzz libx11 libxft libxrender | 28 |
 | [`parole`](ports/parole/) | 4.20.0 | glib gtk3 dbus dbus-glib libxfce4util libxfce4ui xfconf gstreamer gst-plugins-base taglib libnotify | cairo dbus dbus-glib gdk-pixbuf gettext glib gst-plugins-base gstreamer gtk3 libnotify libxfce4ui libxfce4util taglib xfconf | 59 |
 | [`pcl`](ports/pcl/) | 1.15.1 | boost eigen flann | boost flann lz4 | 7 |
-| [`perfetto`](ports/perfetto/) | 52.0 | zlib sqlite jsoncpp | jsoncpp sqlite zlib | 3 |
+| [`perfetto`](ports/perfetto/) | 60.0 | zlib sqlite zstd | sqlite zlib zstd | 3 |
 | [`perl`](ports/perl/) | 5.40.2 | libxcrypt | libxcrypt | 1 |
 | [`perl-net-ssleay`](ports/perl-net-ssleay/) | 2.00 | perl openssl zlib | openssl zlib | 2 |
 | [`perl-xml-parser`](ports/perl-xml-parser/) | 2.61 | perl expat perl-file-sharedir-install | expat | 1 |
@@ -1254,26 +1254,26 @@ Machine-readable: [`ports/dependencies.json`](ports/dependencies.json).
 | [`python3-xxhash`](ports/python3-xxhash/) | 4.1.0 | python3 xxhash | xxhash | 1 |
 | [`python3-zstandard`](ports/python3-zstandard/) | 0.26.0 | python3 zstd | zstd | 1 |
 | [`pytorch`](ports/pytorch/) | 2.15.0 | python3 protobuf openblas | abseil openblas protobuf | 4 |
-| [`qdirstat`](ports/qdirstat/) | 2.0.1 | qt6 zlib gettext | gettext qt6 zlib | 48 |
+| [`qdirstat`](ports/qdirstat/) | 2.0.1 | qt6 zlib gettext | gettext qt6 zlib | 53 |
 | [`qnx-flutter-wayland`](ports/qnx-flutter-wayland/) | 0.3 | flutter-engine wayland wayland-protocols libxkbcommon | flutter-engine libxkbcommon wayland | 6 |
 | [`qpdf`](ports/qpdf/) | 11.10.1 | zlib libjpeg-turbo openssl | libjpeg-turbo openssl zlib | 3 |
 | [`qpid-proton`](ports/qpid-proton/) | 0.41.1 | libuv openssl | jsoncpp libuv openssl opentelemetry-cpp | 21 |
-| [`qt6`](ports/qt6/) | 6.8.1 | zlib libpng libjpeg-turbo freetype harfbuzz pcre2 openssl icu double-conversion ffmpeg fontconfig gstreamer gst-plugins-base gst-plugins-bad libtiff libwebp zstd wayland libxkbcommon | brotli double-conversion ffmpeg fontconfig freetype glib gst-plugins-bad gst-plugins-base gstreamer harfbuzz icu libjpeg-turbo libpng libtiff libwebp libxkbcommon openssl pcre2 zlib zstd | 47 |
-| [`qt6-3d`](ports/qt6-3d/) | 6.8.1 | qt6 | libxkbcommon qt6 | 48 |
-| [`qt6-datavis3d`](ports/qt6-datavis3d/) | 6.8.1 | qt6 | qt6 | 48 |
-| [`qt6-graphs`](ports/qt6-graphs/) | 6.8.1 | qt6 | libxkbcommon qt6 | 48 |
-| [`qt6-httpserver`](ports/qt6-httpserver/) | 6.8.1 | qt6 | qt6 | 48 |
-| [`qt6-location`](ports/qt6-location/) | 6.8.1 | qt6 qt6-positioning | libxkbcommon qt6 qt6-positioning | 49 |
-| [`qt6-lottie`](ports/qt6-lottie/) | 6.8.1 | qt6 | libxkbcommon qt6 | 48 |
-| [`qt6-mqtt`](ports/qt6-mqtt/) | 6.8.1 | qt6 | qt6 | 48 |
-| [`qt6-networkauth`](ports/qt6-networkauth/) | 6.8.1 | qt6 | qt6 | 48 |
-| [`qt6-positioning`](ports/qt6-positioning/) | 6.8.1 | qt6 | libxkbcommon qt6 | 48 |
-| [`qt6-quickeffectmaker`](ports/qt6-quickeffectmaker/) | 6.8.1 | qt6 | libxkbcommon qt6 | 48 |
-| [`qt6-remoteobjects`](ports/qt6-remoteobjects/) | 6.8.1 | qt6 | qt6 | 48 |
-| [`qt6-scxml`](ports/qt6-scxml/) | 6.8.1 | qt6 | libxkbcommon qt6 | 48 |
-| [`qt6-sensors`](ports/qt6-sensors/) | 6.8.1 | qt6 | qt6 | 48 |
-| [`qt6-wayland`](ports/qt6-wayland/) | 6.8.1 | qt6 wayland | libxkbcommon qt6 wayland | 48 |
-| [`qt6-webchannel`](ports/qt6-webchannel/) | 6.8.1 | qt6 | qt6 | 48 |
+| [`qt6`](ports/qt6/) | 6.8.1 | zlib libpng libjpeg-turbo freetype harfbuzz pcre2 openssl icu double-conversion ffmpeg fontconfig gstreamer gst-plugins-base gst-plugins-bad libtiff libwebp zstd wayland libxkbcommon | brotli double-conversion ffmpeg fontconfig freetype glib gst-plugins-bad gst-plugins-base gstreamer harfbuzz icu libjpeg-turbo libpng libtiff libwebp libxkbcommon openssl pcre2 postgresql zlib zstd | 52 |
+| [`qt6-3d`](ports/qt6-3d/) | 6.8.1 | qt6 | libxkbcommon qt6 | 53 |
+| [`qt6-datavis3d`](ports/qt6-datavis3d/) | 6.8.1 | qt6 | qt6 | 53 |
+| [`qt6-graphs`](ports/qt6-graphs/) | 6.8.1 | qt6 | libxkbcommon qt6 | 53 |
+| [`qt6-httpserver`](ports/qt6-httpserver/) | 6.8.1 | qt6 | qt6 | 53 |
+| [`qt6-location`](ports/qt6-location/) | 6.8.1 | qt6 qt6-positioning | libxkbcommon qt6 qt6-positioning | 54 |
+| [`qt6-lottie`](ports/qt6-lottie/) | 6.8.1 | qt6 | libxkbcommon qt6 | 53 |
+| [`qt6-mqtt`](ports/qt6-mqtt/) | 6.8.1 | qt6 | qt6 | 53 |
+| [`qt6-networkauth`](ports/qt6-networkauth/) | 6.8.1 | qt6 | qt6 | 53 |
+| [`qt6-positioning`](ports/qt6-positioning/) | 6.8.1 | qt6 | libxkbcommon qt6 | 53 |
+| [`qt6-quickeffectmaker`](ports/qt6-quickeffectmaker/) | 6.8.1 | qt6 | libxkbcommon qt6 | 53 |
+| [`qt6-remoteobjects`](ports/qt6-remoteobjects/) | 6.8.1 | qt6 | qt6 | 53 |
+| [`qt6-scxml`](ports/qt6-scxml/) | 6.8.1 | qt6 | libxkbcommon qt6 | 53 |
+| [`qt6-sensors`](ports/qt6-sensors/) | 6.8.1 | qt6 | qt6 | 53 |
+| [`qt6-wayland`](ports/qt6-wayland/) | 6.8.1 | qt6 wayland | libxkbcommon qt6 wayland | 53 |
+| [`qt6-webchannel`](ports/qt6-webchannel/) | 6.8.1 | qt6 | qt6 | 53 |
 | [`quake3`](ports/quake3/) | 1.36-git-20261012 | sdl2 | sdl2 | 2 |
 | [`rabbitmq-c`](ports/rabbitmq-c/) | 0.18.1 | – | openssl | 1 |
 | [`radare2`](ports/radare2/) | 6.2.6 | zlib lz4 xxhash | lz4 xxhash | 2 |
@@ -1289,7 +1289,7 @@ Machine-readable: [`ports/dependencies.json`](ports/dependencies.json).
 | [`ros2-jazzy-control`](ports/ros2-jazzy-control/) | 20260128 | ros2 eigen boost tinyxml2 fmt tl-expected | console_bridge curl fastcdr fmt orocos-kdl python3 tinyxml2 | 28 |
 | [`ros2-jazzy-moveit2`](ports/ros2-jazzy-moveit2/) | 20260128 | ros2 ros2-jazzy-control ompl ruckig fcl libccd octomap bullet3 osqp qhull assimp boost eigen tinyxml2 fmt | assimp boost bullet3 console_bridge fastcdr fcl fmt octomap ompl openssl orocos-kdl osqp python3 qhull ruckig tinyxml2 urdfdom | 32 |
 | [`ros2-jazzy-nav2`](ports/ros2-jazzy-nav2/) | 20260128 | ros2 ros2-jazzy-control boost eigen tinyxml2 geographiclib graphicsmagick xtensor xtl xsimd nanoflann nlohmann_json libzmq cppzmq sqlite libuuid ceres-solver suitesparse ompl glog opencv | ceres-solver console_bridge fastcdr geographiclib glog graphicsmagick libuuid libzmq ompl orocos-kdl python3 sqlite tinyxml2 yaml-cpp | 50 |
-| [`ros2-rviz`](ports/ros2-rviz/) | 14.1.24 | ros2 qt6 assimp freetype zlib eigen orocos-kdl | assimp console_bridge freetype orocos-kdl qt6 tinyxml2 yaml-cpp | 53 |
+| [`ros2-rviz`](ports/ros2-rviz/) | 14.1.24 | ros2 qt6 assimp freetype zlib eigen orocos-kdl | assimp console_bridge freetype orocos-kdl qt6 tinyxml2 yaml-cpp | 58 |
 | [`rsync`](ports/rsync/) | 3.5.2 | zstd lz4 xxhash openssl | libiconv libidn2 lz4 openssl xxhash zstd | 9 |
 | [`rtl-sdr`](ports/rtl-sdr/) | 2.0.3 | libusb | libusb | 1 |
 | [`ruby`](ports/ruby/) | 3.4.13 | zlib openssl libyaml libffi gmp libxcrypt | gmp libffi libxcrypt libyaml openssl zlib | 6 |
@@ -1414,6 +1414,7 @@ Machine-readable: [`ports/dependencies.json`](ports/dependencies.json).
 | [`libheif`](ports/libheif/) | x264 | – | – |
 | [`libical`](ports/libical/) | icu | – | – |
 | [`libunistring`](ports/libunistring/) | libiconv | – | – |
+| [`libvncserver`](ports/libvncserver/) | cyrus-sasl | – | – |
 | [`lighttpd`](ports/lighttpd/) | libxcrypt | – | – |
 | [`llama.cpp`](ports/llama.cpp/) | openssl | – | – |
 | [`mesa`](ports/mesa/) | spirv-tools | – | – |
@@ -1432,6 +1433,7 @@ Machine-readable: [`ports/dependencies.json`](ports/dependencies.json).
 | [`python3-torchaudio`](ports/python3-torchaudio/) | – | libc10.so libtorch.so libtorch_cpu.so | – |
 | [`python3-torchvision`](ports/python3-torchvision/) | – | libc10.so libtorch.so libtorch_cpu.so | – |
 | [`qpid-proton`](ports/qpid-proton/) | jsoncpp opentelemetry-cpp | – | – |
+| [`qt6`](ports/qt6/) | postgresql | – | – |
 | [`rabbitmq-c`](ports/rabbitmq-c/) | openssl | – | – |
 | [`retroarch`](ports/retroarch/) | libxkbcommon | – | – |
 | [`ros2`](ports/ros2/) | – | libopencv_calib3d.so.412 libopencv_core.so.412 libopencv_highgui.so.412 libopencv_imgcodecs.so.412 libopencv_imgproc.so.412 libopencv_videoio.so.412 | – |

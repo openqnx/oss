@@ -1,7 +1,8 @@
 zenoh-c: give libzenohc.so its SONAME on QNX too.
 
 build.rs passes -Wl,-soname,libzenohc.so only when the target OS is
-linux. Without a SONAME on QNX (target_os "nto"), a program linked
+linux. Without a SONAME on QNX (target_os "nto", or "qnx" as newer
+rustc names it), a program linked
 against the library through CMake's imported target records the build
 machine's absolute path to it as DT_NEEDED
 (/home/.../stage/<arch>/usr/local/lib/libzenohc.so), and on the target
@@ -17,7 +18,7 @@ Upstream-Status: Pending
      println!("cargo:rerun-if-changed=include");
      println!("cargo:rerun-if-changed=Cargo.lock");
 -    if std::env::var("CARGO_CFG_TARGET_OS").as_deref() == Ok("linux") {
-+    if matches!(std::env::var("CARGO_CFG_TARGET_OS").as_deref(), Ok("linux") | Ok("nto")) {
++    if matches!(std::env::var("CARGO_CFG_TARGET_OS").as_deref(), Ok("linux") | Ok("nto") | Ok("qnx")) {
          let name = std::env::var("CARGO_PKG_NAME").unwrap();
          // Create the shared library name by removing hyphens from the pkg_name
          let soname = format!("lib{}.so", name.replace('-', ""));

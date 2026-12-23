@@ -1,4 +1,4 @@
-# ripgrep 15.2.0
+# ripgrep 16.0.0
 
 > Recursively searches directories for a regex pattern, respecting ignore files (rg)
 
@@ -6,7 +6,7 @@
 
 | | |
 |---|---|
-| Upstream | https://github.com/BurntSushi/ripgrep.git (tag `15.2.0`) |
+| Upstream | https://github.com/BurntSushi/ripgrep.git (tag `16.0.0`) |
 | Build system | custom (see recipe) |
 | QNX patches | 0 |
 | Build dependencies | [`rust`](../rust/) |
@@ -76,7 +76,7 @@ source ./env.sh aarch64le              # or x86_64; once per shell
 ### 2. Get the upstream source
 
 ```bash
-git clone --depth 1 -b 15.2.0 --recurse-submodules --shallow-submodules \
+git clone --depth 1 -b 16.0.0 --recurse-submodules --shallow-submodules \
     https://github.com/BurntSushi/ripgrep.git src/ripgrep
 ```
 
@@ -111,6 +111,8 @@ do_patch() {
     done
     echo "${name}-${ver//./-} = { package = \"$name\", path = \"$d\" }" >> "$SRCROOT/Cargo.toml"
   done
+  # crates that know QNX 8 only as target_os "nto" (scripts/lib/rust.sh)
+  qnx_rust_widen_nto "$SRCROOT"
 }
 ```
 
@@ -140,8 +142,8 @@ do_install() {
 
 Why the configuration looks like this (from [`recipe.sh`](recipe.sh)):
 
-- ripgrep (rg): recursive line-oriented search for a regular expression; it skips what .gitignore/.ignore files exclude, hidden files and binary files by default, searches files in parallel, and knows file types (-t), globs (-g), encodings (-E), multi-line matches (-U) and JSON output (--json). Rust, built with the QNX-enabled toolchain of ports/rust (scripts/lib/rust.sh); cargo fetches the crates Cargo.lock pins. 15.2.0: the newest release this toolchain builds (16.0.0 declares rust-version 1.96; ports/rust is 1.90). Its Cargo.lock pins libc 0.2.186, the last libc release for target_env = "nto80" (see ports/zenoh-c). Default features: the regex crate's engine. The optional PCRE2 engine (-P, feature "pcre2") is not built.
-- Crates that need a QNX change (crate-patches/<crate>-<version>-*.patch): the released crate is fetched at the checksum Cargo.lock pins, patched, and cargo is pointed at it with [patch.crates-io], as for zenoh-c. memmap2: QNX has posix_madvise(), not madvise() (the QNX port of ripgrep, github.com/qnx-ports/ripgrep qnx-15.2.0, replaces the same crate).
+- ripgrep (rg): recursive line-oriented search for a regular expression; it skips what .gitignore/.ignore files exclude, hidden files and binary files by default, searches files in parallel, and knows file types (-t), globs (-g), encodings (-E), multi-line matches (-U) and JSON output (--json). Rust, built with the QNX-enabled toolchain of ports/rust (scripts/lib/rust.sh); cargo fetches the crates Cargo.lock pins. 16.0.0 declares rust-version 1.96 (ports/rust is 1.100.1, targets x86_64-pc-qnx / aarch64-unknown-qnx). Its Cargo.lock pins libc 0.2.191, which knows QNX 8 as target_os = "qnx". Default features: the regex crate's engine. The optional PCRE2 engine (-P, feature "pcre2") is not built.
+- Crates that need a QNX change (crate-patches/<crate>-<version>-*.patch): the released crate is fetched at the checksum Cargo.lock pins, patched, and cargo is pointed at it with [patch.crates-io], as for zenoh-c. memmap2: QNX has posix_madvise(), not madvise() (the QNX port of ripgrep, github.com/qnx-ports/ripgrep qnx-15.2.0, replaces the same crate; its memmap2 fork has qnx-v0.9.12_p0, the version ripgrep 16 pins).
 - The release profile without debug information and stripped (upstream's profile keeps line tables, "debug = 1"). The panic messages of the crates name their source files: the cargo home and this workspace are mapped to fixed names so that the program does not carry the build machine's paths.
 - The program and its documents. The manual page and the shell completion files are printed by the program itself ("rg --generate man", "--generate complete-bash|complete-zsh|complete-fish"), which a cross build cannot run, so none are installed.
 
@@ -230,13 +232,15 @@ Results recorded in [`tests/results/`](../../tests/results/) (`scripts/record-re
 | Arch | Target | Installed from | Version | Result | Date | Log |
 |---|---|---|---|---|---|---|
 | aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | ripgrep 15.2.0-r0 | ✅ PASS | 2026-12-11 | [log](../../tests/logs/8.0.6/aarch64le/ripgrep-15.2.0-r0.log) |
+| aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | ripgrep 16.0.0-r0 | ✅ PASS | 2026-12-24 | [log](../../tests/logs/8.0.6/aarch64le/ripgrep-16.0.0-r0.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | ripgrep 15.2.0-r0 | ✅ PASS | 2026-12-11 | [log](../../tests/logs/8.0.6/x86_64/ripgrep-15.2.0-r0.log) |
+| x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | ripgrep 16.0.0-r0 | ✅ PASS | 2026-12-23 | [log](../../tests/logs/8.0.6/x86_64/ripgrep-16.0.0-r0.log) |
 
 The targets are stock QNX SDP 8.0 QEMU images; [docs/qemu-test-vms.md](../../docs/qemu-test-vms.md) shows how to build the same ones and run the same commands yourself.
 
 ## Versions
 
-This recipe builds **15.2.0**. Every version stays available: packages in `dists/8.0/<arch>/` (`apk add ripgrep=<version>`), sources in `ported/ripgrep/<version>/`, results per version in `tests/results/`. Newer upstream releases: `scripts/check-updates ripgrep`; port one with `scripts/port-update ripgrep`.
+This recipe builds **16.0.0**. Kept from earlier: `15.2.0` ([recipe and patches](versions/15.2.0/)). Every version stays available: packages in `dists/8.0/<arch>/` (`apk add ripgrep=<version>`), sources in `ported/ripgrep/<version>/`, results per version in `tests/results/`. Newer upstream releases: `scripts/check-updates ripgrep`; port one with `scripts/port-update ripgrep`.
 
 <details><summary>recipe.sh</summary>
 
@@ -247,12 +251,12 @@ This recipe builds **15.2.0**. Every version stays available: packages in `dists
 # (-g), encodings (-E), multi-line matches (-U) and JSON output (--json).
 # Rust, built with the QNX-enabled toolchain of ports/rust
 # (scripts/lib/rust.sh); cargo fetches the crates Cargo.lock pins.
-# 15.2.0: the newest release this toolchain builds (16.0.0 declares
-# rust-version 1.96; ports/rust is 1.90). Its Cargo.lock pins libc 0.2.186,
-# the last libc release for target_env = "nto80" (see ports/zenoh-c).
+# 16.0.0 declares rust-version 1.96 (ports/rust is 1.100.1, targets
+# x86_64-pc-qnx / aarch64-unknown-qnx). Its Cargo.lock pins libc 0.2.191,
+# which knows QNX 8 as target_os = "qnx".
 # Default features: the regex crate's engine. The optional PCRE2 engine
 # (-P, feature "pcre2") is not built.
-VERSION=15.2.0; GIT=https://github.com/BurntSushi/ripgrep.git; REF=15.2.0
+VERSION=16.0.0; GIT=https://github.com/BurntSushi/ripgrep.git; REF=16.0.0
 DEPS="rust"
 BUILDSYS=custom
 source "$WS/scripts/lib/rust.sh"
@@ -260,8 +264,9 @@ source "$WS/scripts/lib/rust.sh"
 # the released crate is fetched at the checksum Cargo.lock pins, patched, and
 # cargo is pointed at it with [patch.crates-io], as for zenoh-c.
 # memmap2: QNX has posix_madvise(), not madvise() (the QNX port of ripgrep,
-# github.com/qnx-ports/ripgrep qnx-15.2.0, replaces the same crate).
-RG_CRATE_PATCHES="memmap2|0.9.11|d1219ed1b7f229ee7104d281dd01d6802fe28bb6e95d292942c4daacdeb798c0"
+# github.com/qnx-ports/ripgrep qnx-15.2.0, replaces the same crate; its
+# memmap2 fork has qnx-v0.9.12_p0, the version ripgrep 16 pins).
+RG_CRATE_PATCHES="memmap2|0.9.12|6b0ca1155a9ecc25aa12e8313a119f32edf0255fea2f44839c4ac0a12b2ac157"
 do_patch() {
   local e name ver sum c d p
   printf '\n[patch.crates-io]\n' >> "$SRCROOT/Cargo.toml"
@@ -276,6 +281,8 @@ do_patch() {
     done
     echo "${name}-${ver//./-} = { package = \"$name\", path = \"$d\" }" >> "$SRCROOT/Cargo.toml"
   done
+  # crates that know QNX 8 only as target_os "nto" (scripts/lib/rust.sh)
+  qnx_rust_widen_nto "$SRCROOT"
 }
 do_configure() { :; }
 # The release profile without debug information and stripped (upstream's

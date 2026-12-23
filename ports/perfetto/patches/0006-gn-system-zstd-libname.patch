@@ -1,0 +1,23 @@
+gn: link the system zstd as -lzstd, not -llibzstd
+
+With perfetto_use_system_zstd = true and pkg-config not used
+(perfetto_use_pkgconfig needs a system protobuf, which this build does not
+use), gn/BUILD.gn's fallback config lists libs = [ "libzstd" ]. GN passes a
+library name as -l<name>, so programs were to be linked with -llibzstd, a
+library that does not exist; the library is libzstd.so, linked as -lzstd.
+The fallback now names "zstd". This is how the zstd component
+(ports/zstd) is used instead of a second copy built from buildtools/zstd.
+
+Upstream-Status: QNX-specific
+
+--- a/gn/BUILD.gn
++++ b/gn/BUILD.gn
+@@ -512,7 +512,7 @@ if (enable_perfetto_zstd) {
+       configs = [ ":pkgconfig_zstd" ]
+     } else {
+       # Fallback if pkg-config isn't enabled.
+-      libs = [ "libzstd" ]
++      libs = [ "zstd" ]
+     }
+   }
+ 

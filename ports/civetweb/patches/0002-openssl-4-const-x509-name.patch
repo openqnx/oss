@@ -1,0 +1,23 @@
+ssl_get_client_cert_info: keep the subject and issuer names const
+
+OpenSSL 4.0 returns const X509_NAME * from X509_get_subject_name() and
+X509_get_issuer_name(); civetweb builds with -Werror, so storing them in
+X509_NAME * stops the build ("initialization discards 'const' qualifier").
+They are only passed to X509_NAME_oneline(), which takes a const name since
+OpenSSL 1.1.0.
+
+Upstream-Status: Pending
+---
+--- a/src/civetweb.c
++++ b/src/civetweb.c
+@@ -16634,8 +16634,8 @@
+ 		const EVP_MD *digest = EVP_get_digestbyname("sha1");
+ 
+ 		/* Get Subject and issuer */
+-		X509_NAME *subj = X509_get_subject_name(cert);
+-		X509_NAME *iss = X509_get_issuer_name(cert);
++		const X509_NAME *subj = X509_get_subject_name(cert);
++		const X509_NAME *iss = X509_get_issuer_name(cert);
+ 
+ 		/* Get serial number */
+ 		ASN1_INTEGER *serial = X509_get_serialNumber(cert);

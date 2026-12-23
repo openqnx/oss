@@ -9,7 +9,7 @@
 | Upstream | http://www.dest-unreach.org/socat/download/socat-1.8.1.3.tar.gz |
 | SHA-256 | `06602ffd591e98c75b3dc1d66f0f19136cc666b0b2d95caad987d6ab2cb28097` |
 | Build system | GNU Autotools |
-| QNX patches | 2 |
+| QNX patches | 3 |
 | Build dependencies | [`openssl`](../openssl/) [`readline`](../readline/) |
 | Run-time dependencies | [`openssl`](../openssl/) [`readline`](../readline/) |
 | Targets | QNX SDP 8.0 — `aarch64le`, `x86_64` |
@@ -91,11 +91,12 @@ tar xf dist/$(basename $URL) -C src/socat --strip-components=1
 
 ### 3. Apply the QNX patches
 
-2 patch(es), each a separate file in [`patches/`](patches/), applied in order:
+3 patch(es), each a separate file in [`patches/`](patches/), applied in order:
 
 ```bash
 patch -p1 -d src/socat < ports/socat/patches/0001-termios-flusho-optional.patch
 patch -p1 -d src/socat < ports/socat/patches/0002-install-scripts-from-srcdir.patch
+patch -p1 -d src/socat < ports/socat/patches/0003-openssl-4-asn1-string-accessors.patch
 ```
 
 **[`0001-termios-flusho-optional.patch`](patches/0001-termios-flusho-optional.patch)** — Only offer the flusho termios option where FLUSHO exists.
@@ -114,6 +115,17 @@ Touches: `xioopts.c`, `xio-termios.c` · Upstream status: QNX-specific
 > sources; take them from $(srcdir), as the rule already does for the manual.
 
 Touches: `Makefile.in` · Upstream status: Pending
+
+**[`0003-openssl-4-asn1-string-accessors.patch`](patches/0003-openssl-4-asn1-string-accessors.patch)** — xio-openssl: read the IP address SAN through ASN1_STRING accessors
+
+> OpenSSL 4.0 made ASN1_STRING opaque, so reading the iPAddress
+> subjectAltName's ->data and ->length fails to compile ("invalid use of
+> incomplete typedef 'ASN1_OCTET_STRING'"). Use ASN1_STRING_get0_data() and
+> ASN1_STRING_length(), which exist since OpenSSL 1.1.0.
+>
+> ---
+
+Touches: `xio-openssl.c` · Upstream status: Pending
 
 ### 4. Configure, build and install into the staging tree
 
@@ -233,11 +245,13 @@ Results recorded in [`tests/results/`](../../tests/results/) (`scripts/record-re
 | aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | socat 1.8.1.3-r0 | ✅ PASS | 2026-11-25 | [log](../../tests/logs/8.0.6/aarch64le/socat-1.8.1.3-r0.log) |
 | aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | socat 1.8.1.3-r1 | ✅ PASS | 2026-11-28 | [log](../../tests/logs/8.0.6/aarch64le/socat-1.8.1.3-r1.log) |
 | aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | socat 1.8.1.3-r2 | ✅ PASS | 2026-12-12 | [log](../../tests/logs/8.0.6/aarch64le/socat-1.8.1.3-r2.log) |
+| aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | socat 1.8.1.3-r3 | ✅ PASS | 2026-12-24 | [log](../../tests/logs/8.0.6/aarch64le/socat-1.8.1.3-r3.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image | apk:local-dists | socat 1.8.0.3-r0 | ✅ PASS | 2026-11-01 | [log](../../tests/logs/x86_64/socat-1.8.0.3-r0.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | socat 1.8.0.3-r0 | ✅ PASS | 2026-11-21 | [log](../../tests/logs/8.0.6/x86_64/socat-1.8.0.3-r0.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | socat 1.8.1.3-r0 | ✅ PASS | 2026-11-24 | [log](../../tests/logs/8.0.6/x86_64/socat-1.8.1.3-r0.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | socat 1.8.1.3-r1 | ✅ PASS | 2026-11-27 | [log](../../tests/logs/8.0.6/x86_64/socat-1.8.1.3-r1.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | socat 1.8.1.3-r2 | ✅ PASS | 2026-12-12 | [log](../../tests/logs/8.0.6/x86_64/socat-1.8.1.3-r2.log) |
+| x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | socat 1.8.1.3-r3 | ✅ PASS | 2026-12-23 | [log](../../tests/logs/8.0.6/x86_64/socat-1.8.1.3-r3.log) |
 
 The targets are stock QNX SDP 8.0 QEMU images; [docs/qemu-test-vms.md](../../docs/qemu-test-vms.md) shows how to build the same ones and run the same commands yourself.
 

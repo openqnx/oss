@@ -120,9 +120,9 @@ do_install() { qnx_py_install; }
 
 Why the configuration looks like this (from [`recipe.sh`](recipe.sh)):
 
-- tiktoken: OpenAI's byte pair encoding tokenizer -- Encoding.encode/decode (with allowed and disallowed special tokens, batch and numpy variants), encode_single_token, decode_with_offsets, and get_encoding / encoding_for_model for cl100k_base, o200k_base, p50k_base, r50k_base and gpt2. Custom encodings are made from mergeable ranks, a pattern and special tokens. The ranks of the named encodings are not in the package: get_encoding() downloads them on first use (openaipublic.blob.core.windows.net) and caches them in TIKTOKEN_CACHE_DIR (default: the temporary directory); a machine without that network access needs the cache files copied over. A PyO3 extension module (tiktoken._tiktoken) built with setuptools-rust for the QNX target (scripts/lib/pyrust.sh). The source distribution has no Cargo.lock: one is generated, at crate releases ports/rust 1.90 can build.
+- tiktoken: OpenAI's byte pair encoding tokenizer -- Encoding.encode/decode (with allowed and disallowed special tokens, batch and numpy variants), encode_single_token, decode_with_offsets, and get_encoding / encoding_for_model for cl100k_base, o200k_base, p50k_base, r50k_base and gpt2. Custom encodings are made from mergeable ranks, a pattern and special tokens. The ranks of the named encodings are not in the package: get_encoding() downloads them on first use (openaipublic.blob.core.windows.net) and caches them in TIKTOKEN_CACHE_DIR (default: the temporary directory); a machine without that network access needs the cache files copied over. A PyO3 extension module (tiktoken._tiktoken) built with setuptools-rust for the QNX target (scripts/lib/pyrust.sh). The source distribution has no Cargo.lock: one is generated, at crate releases ports/rust can build.
 - regex for the pattern of tiktoken_ext, requests to download the ranks.
-- libc held at 0.2.186, target-lexicon at 0.13.6 with crate-patches/ (see scripts/lib/pyrust.sh).
+- libc held at 0.2.191, target-lexicon at 0.13.6 with crate-patches/ (see scripts/lib/pyrust.sh).
 - setuptools-rust as python3-setuptools-rust (1.13.0: 1.14.0 needs setuptools >= 83).
 
 Or all of steps 2–4 at once: `./scripts/qnxbuild -a $QNX_ARCH python3-tiktoken`.
@@ -214,7 +214,9 @@ Results recorded in [`tests/results/`](../../tests/results/) (`scripts/record-re
 | Arch | Target | Installed from | Version | Result | Date | Log |
 |---|---|---|---|---|---|---|
 | aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | python3-tiktoken 0.14.0-r0 | ✅ PASS | 2026-12-12 | [log](../../tests/logs/8.0.6/aarch64le/python3-tiktoken-0.14.0-r0.log) |
+| aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | python3-tiktoken 0.14.0-r1 | ✅ PASS | 2026-12-24 | [log](../../tests/logs/8.0.6/aarch64le/python3-tiktoken-0.14.0-r1.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | python3-tiktoken 0.14.0-r0 | ✅ PASS | 2026-12-12 | [log](../../tests/logs/8.0.6/x86_64/python3-tiktoken-0.14.0-r0.log) |
+| x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | python3-tiktoken 0.14.0-r1 | ✅ PASS | 2026-12-23 | [log](../../tests/logs/8.0.6/x86_64/python3-tiktoken-0.14.0-r1.log) |
 
 The targets are stock QNX SDP 8.0 QEMU images; [docs/qemu-test-vms.md](../../docs/qemu-test-vms.md) shows how to build the same ones and run the same commands yourself.
 
@@ -237,7 +239,7 @@ This recipe builds **0.14.0**. Every version stays available: packages in `dists
 # machine without that network access needs the cache files copied over.
 # A PyO3 extension module (tiktoken._tiktoken) built with setuptools-rust
 # for the QNX target (scripts/lib/pyrust.sh). The source distribution has
-# no Cargo.lock: one is generated, at crate releases ports/rust 1.90 can
+# no Cargo.lock: one is generated, at crate releases ports/rust can
 # build.
 VERSION=0.14.0
 TARBALL=https://files.pythonhosted.org/packages/66/62/167a842aa0429d45f5e797354fd4343a96f6043d67d0513c675c7b8d36e6/tiktoken-0.14.0.tar.gz
@@ -247,9 +249,9 @@ DEPS="python3 rust python3-regex python3-requests"
 RUNTIME_DEPS="python3 python3-regex python3-requests"
 BUILDSYS=custom
 source "$WS/scripts/lib/pyrust.sh"
-# libc held at 0.2.186, target-lexicon at 0.13.6 with crate-patches/ (see
+# libc held at 0.2.191, target-lexicon at 0.13.6 with crate-patches/ (see
 # scripts/lib/pyrust.sh).
-PYRUST_CRATES="libc|0.2.186|- target-lexicon|0.13.6|8c447be3a2abfa84b2d91680c56600bd6b2873866de27b36ec911be705e291da"
+PYRUST_CRATES="libc|0.2.191|- target-lexicon|0.13.6|8c447be3a2abfa84b2d91680c56600bd6b2873866de27b36ec911be705e291da"
 do_fetch() { qnx_py_fetch_sdist; }
 do_patch() { qnx_pyrust_crates "$SRCROOT"; }
 # setuptools-rust as python3-setuptools-rust (1.13.0: 1.14.0 needs

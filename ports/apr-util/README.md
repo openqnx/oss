@@ -9,7 +9,7 @@
 | Upstream | https://archive.apache.org/dist/apr/apr-util-1.6.6.tar.bz2 |
 | SHA-256 | `aa77dd25f036731b7246abbfbebe6cc813b42799b62c874bc82bd4e1f90f2918` |
 | Build system | GNU Autotools |
-| QNX patches | 0 |
+| QNX patches | 1 |
 | Build dependencies | [`apr`](../apr/) [`expat`](../expat/) [`openssl`](../openssl/) [`sqlite`](../sqlite/) [`libiconv`](../libiconv/) [`libxcrypt`](../libxcrypt/) |
 | Run-time dependencies | [`apr`](../apr/) [`expat`](../expat/) [`libiconv`](../libiconv/) [`libxcrypt`](../libxcrypt/) [`openssl`](../openssl/) [`sqlite`](../sqlite/) |
 | Targets | QNX SDP 8.0 — `aarch64le`, `x86_64` |
@@ -91,7 +91,26 @@ tar xf dist/$(basename $URL) -C src/apr-util --strip-components=1
 
 ### 3. Apply the QNX patches
 
-None — the upstream source builds for QNX unmodified; everything QNX-specific is in the configuration below and in the shared toolchain files.
+1 patch(es), each a separate file in [`patches/`](patches/), applied in order:
+
+```bash
+patch -p1 -d src/apr-util < ports/apr-util/patches/0001-crypto-openssl-4-no-engine.patch
+```
+
+**[`0001-crypto-openssl-4-no-engine.patch`](patches/0001-crypto-openssl-4-no-engine.patch)** — crypto/openssl: no ENGINE API with OpenSSL 4
+
+> apr_crypto_openssl.c defines OPENSSL_API_COMPAT 1.1.1 "for ENGINE API", which
+> turns on APR_USE_OPENSSL_ENGINE_API. OpenSSL 4.0 removed engines: the
+> ENGINE_* functions are still declared but libcrypto.so.4 does not export
+> them, so the dlopen'ed driver apr_crypto_openssl-1.so links with
+> ENGINE_by_id/ENGINE_init/ENGINE_finish/ENGINE_free undefined and fails to
+> load. Take the path apr-util already has for OpenSSL 3 API levels: no engine
+> support, apr_crypto_make() with an engine name returns APR_ENOTIMPL. Only on
+> OpenSSL >= 4.
+>
+> ---
+
+Touches: `crypto/apr_crypto_openssl.c` · Upstream status: Pending
 
 ### 4. Configure, build and install into the staging tree
 
@@ -229,12 +248,14 @@ Results recorded in [`tests/results/`](../../tests/results/) (`scripts/record-re
 | aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | apr-util 1.6.6-r1 | ✅ PASS | 2026-12-08 | [log](../../tests/logs/8.0.6/aarch64le/apr-util-1.6.6-r1.log) |
 | aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | apr-util 1.6.6-r2 | ✅ PASS | 2026-12-12 | [log](../../tests/logs/8.0.6/aarch64le/apr-util-1.6.6-r2.log) |
 | aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | apr-util 1.6.6-r3 | ✅ PASS | 2026-12-17 | [log](../../tests/logs/8.0.6/aarch64le/apr-util-1.6.6-r3.log) |
+| aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | apr-util 1.6.6-r4 | ✅ PASS | 2026-12-24 | [log](../../tests/logs/8.0.6/aarch64le/apr-util-1.6.6-r4.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image | apk:local-dists | apr-util 1.6.5-r0 | ✅ PASS | 2026-11-01 | [log](../../tests/logs/x86_64/apr-util-1.6.5-r0.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | apr-util 1.6.5-r0 | ✅ PASS | 2026-11-21 | [log](../../tests/logs/8.0.6/x86_64/apr-util-1.6.5-r0.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | apr-util 1.6.6-r0 | ✅ PASS | 2026-11-24 | [log](../../tests/logs/8.0.6/x86_64/apr-util-1.6.6-r0.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | apr-util 1.6.6-r1 | ✅ PASS | 2026-12-08 | [log](../../tests/logs/8.0.6/x86_64/apr-util-1.6.6-r1.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | apr-util 1.6.6-r2 | ✅ PASS | 2026-12-12 | [log](../../tests/logs/8.0.6/x86_64/apr-util-1.6.6-r2.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | apr-util 1.6.6-r3 | ✅ PASS | 2026-12-17 | [log](../../tests/logs/8.0.6/x86_64/apr-util-1.6.6-r3.log) |
+| x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | apr-util 1.6.6-r4 | ✅ PASS | 2026-12-23 | [log](../../tests/logs/8.0.6/x86_64/apr-util-1.6.6-r4.log) |
 
 The targets are stock QNX SDP 8.0 QEMU images; [docs/qemu-test-vms.md](../../docs/qemu-test-vms.md) shows how to build the same ones and run the same commands yourself.
 

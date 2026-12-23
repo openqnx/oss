@@ -120,9 +120,9 @@ do_install() { qnx_py_install; }
 
 Why the configuration looks like this (from [`recipe.sh`](recipe.sh)):
 
-- safetensors: the safe tensor file format of Hugging Face (a JSON header and raw little-endian buffers, no code execution on load) -- safe_open with lazy, memory-mapped reads of single tensors and slices, save and load of dicts of tensors, metadata, and the framework front ends (safetensors.numpy, .torch, .flax, .tensorflow, .paddle, .mlx), of which numpy is the one ported here. A PyO3 extension module (abi3, Python 3.10+) built with maturin for the QNX target (scripts/lib/pyrust.sh); the Python part (py_src) goes into the same wheel. The source distribution has no Cargo.lock: one is generated, at crate releases ports/rust 1.90 can build.
+- safetensors: the safe tensor file format of Hugging Face (a JSON header and raw little-endian buffers, no code execution on load) -- safe_open with lazy, memory-mapped reads of single tensors and slices, save and load of dicts of tensors, metadata, and the framework front ends (safetensors.numpy, .torch, .flax, .tensorflow, .paddle, .mlx), of which numpy is the one ported here. A PyO3 extension module (abi3, Python 3.10+) built with maturin for the QNX target (scripts/lib/pyrust.sh); the Python part (py_src) goes into the same wheel. The source distribution has no Cargo.lock: one is generated, at crate releases ports/rust can build.
 - numpy only for safetensors.numpy (and the test).
-- libc held at 0.2.186, target-lexicon at 0.13.6 with crate-patches/ (see scripts/lib/pyrust.sh). memmap2 (the file mapping of safe_open) held at 0.9.11 with the patch ripgrep carries: QNX has posix_madvise(), not madvise(), and the crate does not compile there unpatched.
+- libc held at 0.2.191, target-lexicon at 0.13.6 with crate-patches/ (see scripts/lib/pyrust.sh). memmap2 (the file mapping of safe_open) held at 0.9.11 with the patch ripgrep carries: QNX has posix_madvise(), not madvise(), and the crate does not compile there unpatched.
 
 Or all of steps 2–4 at once: `./scripts/qnxbuild -a $QNX_ARCH python3-safetensors`.
 
@@ -205,7 +205,9 @@ Results recorded in [`tests/results/`](../../tests/results/) (`scripts/record-re
 | Arch | Target | Installed from | Version | Result | Date | Log |
 |---|---|---|---|---|---|---|
 | aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | python3-safetensors 0.8.0-r0 | ✅ PASS | 2026-12-12 | [log](../../tests/logs/8.0.6/aarch64le/python3-safetensors-0.8.0-r0.log) |
+| aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | python3-safetensors 0.8.0-r1 | ✅ PASS | 2026-12-24 | [log](../../tests/logs/8.0.6/aarch64le/python3-safetensors-0.8.0-r1.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | python3-safetensors 0.8.0-r0 | ✅ PASS | 2026-12-12 | [log](../../tests/logs/8.0.6/x86_64/python3-safetensors-0.8.0-r0.log) |
+| x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | python3-safetensors 0.8.0-r1 | ✅ PASS | 2026-12-23 | [log](../../tests/logs/8.0.6/x86_64/python3-safetensors-0.8.0-r1.log) |
 
 The targets are stock QNX SDP 8.0 QEMU images; [docs/qemu-test-vms.md](../../docs/qemu-test-vms.md) shows how to build the same ones and run the same commands yourself.
 
@@ -225,7 +227,7 @@ This recipe builds **0.8.0**. Every version stays available: packages in `dists/
 # A PyO3 extension module (abi3, Python 3.10+) built with maturin for the
 # QNX target (scripts/lib/pyrust.sh); the Python part (py_src) goes into
 # the same wheel. The source distribution has no Cargo.lock: one is
-# generated, at crate releases ports/rust 1.90 can build.
+# generated, at crate releases ports/rust can build.
 VERSION=0.8.0
 TARBALL=https://files.pythonhosted.org/packages/45/06/f955dbbb1859e3bd23c8ac6141af5106e7ad5fedec4a3a6e3d60f94b7001/safetensors-0.8.0.tar.gz
 SHA256=fabaf3e0f18a6618d9b36560682562157f77c2b71fcffc7b432be2baed9d753d
@@ -234,11 +236,11 @@ DEPS="python3 python3-maturin rust"
 RUNTIME_DEPS="python3"
 BUILDSYS=custom
 source "$WS/scripts/lib/pyrust.sh"
-# libc held at 0.2.186, target-lexicon at 0.13.6 with crate-patches/ (see
+# libc held at 0.2.191, target-lexicon at 0.13.6 with crate-patches/ (see
 # scripts/lib/pyrust.sh). memmap2 (the file mapping of safe_open) held at
 # 0.9.11 with the patch ripgrep carries: QNX has posix_madvise(), not
 # madvise(), and the crate does not compile there unpatched.
-PYRUST_CRATES="libc|0.2.186|- target-lexicon|0.13.6|8c447be3a2abfa84b2d91680c56600bd6b2873866de27b36ec911be705e291da memmap2|0.9.11|d1219ed1b7f229ee7104d281dd01d6802fe28bb6e95d292942c4daacdeb798c0"
+PYRUST_CRATES="libc|0.2.191|- target-lexicon|0.13.6|8c447be3a2abfa84b2d91680c56600bd6b2873866de27b36ec911be705e291da memmap2|0.9.11|d1219ed1b7f229ee7104d281dd01d6802fe28bb6e95d292942c4daacdeb798c0"
 do_fetch() { qnx_py_fetch_sdist; }
 do_patch() { qnx_pyrust_crates "$SRCROOT/bindings/python"; }
 do_configure() { qnx_py_venv; }

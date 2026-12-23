@@ -103,6 +103,7 @@ $OLDPWD/src/unbound/configure --host=$QNX_TRIPLE --prefix=/usr/local \
     --with-libexpat="$STAGE$PREFIX" \
     --disable-static \
     --enable-shared \
+    --disable-gost \
     --with-pidfile=/var/run/unbound.pid \
     --with-conf-file=/usr/local/etc/unbound/unbound.conf
 make -j$(nproc)
@@ -112,6 +113,7 @@ cd -
 
 Why the configuration looks like this (from [`recipe.sh`](recipe.sh)):
 
+- --disable-gost: GOST signatures need an OpenSSL engine; OpenSSL 4 has none, and in a cross build configure answers "GOST works... maybe" and links ENGINE_by_id and EVP_PKEY_asn1_find_str, which libcrypto.so.4 no longer exports.
 - AC_PROG_LEX looks for a target libfl to link and, finding none in a cross build, gives up on flex; the generated lexer needs no library (it is built with %option noyywrap), so say so. configure probes the Sun compiler flag -xc99; qcc accepts it but reads it as "-x c99" (input language), and every later link test then fails -- which surfaces as "OpenSSL ... version 0.9.7 or higher is required".
 
 Or all of steps 2–4 at once: `./scripts/qnxbuild -a $QNX_ARCH unbound`.
@@ -217,6 +219,7 @@ Results recorded in [`tests/results/`](../../tests/results/) (`scripts/record-re
 | aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | unbound 1.26.2-r2 | ✅ PASS | 2026-12-08 | [log](../../tests/logs/8.0.6/aarch64le/unbound-1.26.2-r2.log) |
 | aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | unbound 1.26.2-r3 | ✅ PASS | 2026-12-12 | [log](../../tests/logs/8.0.6/aarch64le/unbound-1.26.2-r3.log) |
 | aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | unbound 1.26.3-r0 | ✅ PASS | 2026-12-17 | [log](../../tests/logs/8.0.6/aarch64le/unbound-1.26.3-r0.log) |
+| aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | unbound 1.26.3-r1 | ✅ PASS | 2026-12-24 | [log](../../tests/logs/8.0.6/aarch64le/unbound-1.26.3-r1.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image | apk:local-dists | unbound 1.24.1-r0 | ✅ PASS | 2026-10-31 | [log](../../tests/logs/x86_64/unbound-1.24.1-r0.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image | apk:local-dists | unbound 1.24.1-r0 | ✅ PASS | 2026-11-01 | [log](../../tests/logs/x86_64/unbound-1.24.1-r0.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | unbound 1.24.1-r0 | ✅ PASS | 2026-11-21 | [log](../../tests/logs/8.0.6/x86_64/unbound-1.24.1-r0.log) |
@@ -225,6 +228,7 @@ Results recorded in [`tests/results/`](../../tests/results/) (`scripts/record-re
 | x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | unbound 1.26.2-r2 | ✅ PASS | 2026-12-08 | [log](../../tests/logs/8.0.6/x86_64/unbound-1.26.2-r2.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | unbound 1.26.2-r3 | ✅ PASS | 2026-12-12 | [log](../../tests/logs/8.0.6/x86_64/unbound-1.26.2-r3.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | unbound 1.26.3-r0 | ✅ PASS | 2026-12-17 | [log](../../tests/logs/8.0.6/x86_64/unbound-1.26.3-r0.log) |
+| x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | unbound 1.26.3-r1 | ✅ PASS | 2026-12-23 | [log](../../tests/logs/8.0.6/x86_64/unbound-1.26.3-r1.log) |
 
 The targets are stock QNX SDP 8.0 QEMU images; [docs/qemu-test-vms.md](../../docs/qemu-test-vms.md) shows how to build the same ones and run the same commands yourself.
 
@@ -238,7 +242,10 @@ This recipe builds **1.26.3**. Kept from earlier: `1.24.1` ([recipe and patches]
 VERSION=1.26.3; GIT=https://github.com/NLnetLabs/unbound.git; REF=release-1.26.3
 DEPS="openssl expat"
 BUILDSYS=autotools
-CONF_ARGS_EXTRA=( --with-ssl="$STAGE$PREFIX" --with-libexpat="$STAGE$PREFIX" --disable-static --enable-shared
+# --disable-gost: GOST signatures need an OpenSSL engine; OpenSSL 4 has none, and in a
+# cross build configure answers "GOST works... maybe" and links ENGINE_by_id and
+# EVP_PKEY_asn1_find_str, which libcrypto.so.4 no longer exports.
+CONF_ARGS_EXTRA=( --with-ssl="$STAGE$PREFIX" --with-libexpat="$STAGE$PREFIX" --disable-static --enable-shared --disable-gost
                   --with-pidfile=/var/run/unbound.pid --with-conf-file=/usr/local/etc/unbound/unbound.conf )
 # AC_PROG_LEX looks for a target libfl to link and, finding none in a cross
 # build, gives up on flex; the generated lexer needs no library (it is built

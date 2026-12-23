@@ -1,0 +1,29 @@
+gn: build base::Subprocess on QNX
+
+trace_processor_shell and traceconv did not link on QNX: undefined
+references to perfetto::base::Subprocess::Subprocess, ::Call and
+::~Subprocess from src/trace_processor/util/symbolizer/debuginfod.cc (new
+after v52.0: the symbolizer fetches binaries from a debuginfod server
+through a child process). src/base/BUILD.gn compiles subprocess.cc and
+subprocess_posix.cc only for the OSes in _subprocess_supported, and QNX is
+not among them, although the code already handles QNX: perfetto's
+build_config.h sets OS_LINUX on QNX, and subprocess_posix.cc leaves out its
+one Linux-only call, prctl(PR_SET_PDEATHSIG), with OS_LINUX_BUT_NOT_QNX. It
+uses fork/execve/poll/waitpid, which QNX has (checked: subprocess.cc and
+subprocess_posix.cc compile with q++ for x86_64 and aarch64le and define
+the Subprocess members). QNX is added to _subprocess_supported.
+
+Upstream-Status: QNX-specific
+
+--- a/src/base/BUILD.gn
++++ b/src/base/BUILD.gn
+@@ -21,7 +21,8 @@ import("../../gn/wasm.gni")
+ # On standalone builds this is all the OSes we support. On chromium builds,
+ # though, this really means !is_fuchsia && !is_nacl.
+ _subprocess_supported =
+-    is_linux || is_chromeos || is_android || is_mac || is_win || is_freebsd
++    is_linux || is_chromeos || is_android || is_mac || is_win || is_freebsd ||
++    is_qnx
+ 
+ perfetto_component("base") {
+   deps = [

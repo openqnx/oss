@@ -1,0 +1,28 @@
+crypto/openssl: no ENGINE API with OpenSSL 4
+
+apr_crypto_openssl.c defines OPENSSL_API_COMPAT 1.1.1 "for ENGINE API", which
+turns on APR_USE_OPENSSL_ENGINE_API. OpenSSL 4.0 removed engines: the
+ENGINE_* functions are still declared but libcrypto.so.4 does not export
+them, so the dlopen'ed driver apr_crypto_openssl-1.so links with
+ENGINE_by_id/ENGINE_init/ENGINE_finish/ENGINE_free undefined and fails to
+load. Take the path apr-util already has for OpenSSL 3 API levels: no engine
+support, apr_crypto_make() with an engine name returns APR_ENOTIMPL. Only on
+OpenSSL >= 4.
+
+Upstream-Status: Pending
+---
+--- a/crypto/apr_crypto_openssl.c
++++ b/crypto/apr_crypto_openssl.c
+@@ -85,8 +85,10 @@
+ 
+ #endif /* defined(LIBRESSL_VERSION_NUMBER) */
+ 
+-#if APR_USE_OPENSSL_PRE_3_0_API \
+-    || (defined(OPENSSL_API_LEVEL) && OPENSSL_API_LEVEL < 30000)
++#if (APR_USE_OPENSSL_PRE_3_0_API \
++    || (defined(OPENSSL_API_LEVEL) && OPENSSL_API_LEVEL < 30000)) \
++    && !(defined(OPENSSL_VERSION_MAJOR) && OPENSSL_VERSION_MAJOR >= 4)
++/* OpenSSL 4 has no engines: libcrypto.so.4 no longer exports ENGINE_* */
+ #define APR_USE_OPENSSL_ENGINE_API 1
+ #else
+ #define APR_USE_OPENSSL_ENGINE_API 0

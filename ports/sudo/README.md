@@ -9,7 +9,7 @@
 | Upstream | https://www.sudo.ws/dist/sudo-1.9.17p2.tar.gz |
 | SHA-256 | `4a38a1ab3adb1199257edc2a7c4a2bd714665eb605b04368843b06dada2cfcfb` |
 | Build system | GNU Autotools |
-| QNX patches | 3 |
+| QNX patches | 4 |
 | Build dependencies | [`libxcrypt`](../libxcrypt/) [`openssl`](../openssl/) [`zlib`](../zlib/) |
 | Run-time dependencies | [`libxcrypt`](../libxcrypt/) [`openssl`](../openssl/) [`zlib`](../zlib/) |
 | Targets | QNX SDP 8.0 — `aarch64le`, `x86_64` |
@@ -86,12 +86,13 @@ tar xf dist/$(basename $URL) -C src/sudo --strip-components=1
 
 ### 3. Apply the QNX patches
 
-3 patch(es), each a separate file in [`patches/`](patches/), applied in order:
+4 patch(es), each a separate file in [`patches/`](patches/), applied in order:
 
 ```bash
 patch -p1 -d src/sudo < ports/sudo/patches/0001-export-compat-usershell.patch
 patch -p1 -d src/sudo < ports/sudo/patches/0002-qnx-pututline-void.patch
 patch -p1 -d src/sudo < ports/sudo/patches/0003-qnx-no-rlimit-fsize.patch
+patch -p1 -d src/sudo < ports/sudo/patches/0004-openssl-4-asn1-string-length.patch
 ```
 
 **[`0001-export-compat-usershell.patch`](patches/0001-export-compat-usershell.patch)** — Export all three compat getusershell functions from libsudo_util.
@@ -118,6 +119,17 @@ Touches: `src/utmp.c` · Upstream status: QNX-specific
 **[`0003-qnx-no-rlimit-fsize.patch`](patches/0003-qnx-no-rlimit-fsize.patch)** — QNX rejects setrlimit(RLIMIT_FSIZE): do not try to raise it
 
 Touches: `src/limits.c` · Upstream status: QNX-specific
+
+**[`0004-openssl-4-asn1-string-length.patch`](patches/0004-openssl-4-asn1-string-length.patch)** — iolog hostcheck: take the IP address SAN length through ASN1_STRING_length()
+
+> OpenSSL 4.0 made ASN1_STRING opaque; hostcheck.c already reads the address
+> with ASN1_STRING_get0_data() but its length from ->length, which no longer
+> compiles ("invalid use of incomplete typedef 'ASN1_OCTET_STRING'"). Use
+> ASN1_STRING_length(), available since OpenSSL 1.1.0.
+>
+> ---
+
+Touches: `lib/iolog/hostcheck.c` · Upstream status: Pending
 
 ### 4. Configure, build and install into the staging tree
 
@@ -235,12 +247,14 @@ Results recorded in [`tests/results/`](../../tests/results/) (`scripts/record-re
 | aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | sudo 1.9.17_p2-r1 | ✅ PASS | 2026-11-28 | [log](../../tests/logs/8.0.6/aarch64le/sudo-1.9.17_p2-r1.log) |
 | aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | sudo 1.9.17_p2-r2 | ✅ PASS | 2026-12-07 | [log](../../tests/logs/8.0.6/aarch64le/sudo-1.9.17_p2-r2.log) |
 | aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | sudo 1.9.17_p2-r3 | ✅ PASS | 2026-12-12 | [log](../../tests/logs/8.0.6/aarch64le/sudo-1.9.17_p2-r3.log) |
+| aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | sudo 1.9.17_p2-r4 | ✅ PASS | 2026-12-24 | [log](../../tests/logs/8.0.6/aarch64le/sudo-1.9.17_p2-r4.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image | apk:local-dists | sudo 1.9.17_p2-r0 | ✅ PASS | 2026-10-31 | [log](../../tests/logs/x86_64/sudo-1.9.17_p2-r0.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image | apk:local-dists | sudo 1.9.17_p2-r1 | ✅ PASS | 2026-11-01 | [log](../../tests/logs/x86_64/sudo-1.9.17_p2-r1.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | sudo 1.9.17_p2-r0 | ✅ PASS | 2026-11-24 | [log](../../tests/logs/8.0.6/x86_64/sudo-1.9.17_p2-r0.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | sudo 1.9.17_p2-r1 | ✅ PASS | 2026-11-27 | [log](../../tests/logs/8.0.6/x86_64/sudo-1.9.17_p2-r1.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | sudo 1.9.17_p2-r2 | ✅ PASS | 2026-12-07 | [log](../../tests/logs/8.0.6/x86_64/sudo-1.9.17_p2-r2.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | sudo 1.9.17_p2-r3 | ✅ PASS | 2026-12-12 | [log](../../tests/logs/8.0.6/x86_64/sudo-1.9.17_p2-r3.log) |
+| x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | sudo 1.9.17_p2-r4 | ✅ PASS | 2026-12-23 | [log](../../tests/logs/8.0.6/x86_64/sudo-1.9.17_p2-r4.log) |
 
 The targets are stock QNX SDP 8.0 QEMU images; [docs/qemu-test-vms.md](../../docs/qemu-test-vms.md) shows how to build the same ones and run the same commands yourself.
 

@@ -121,7 +121,7 @@ do_install() { qnx_py_install; }
 Why the configuration looks like this (from [`recipe.sh`](recipe.sh)):
 
 - ormsgpack: a fast MessagePack library in Rust -- packb()/unpackb() with dataclasses, datetimes, enums, UUIDs, pydantic models and numpy arrays, extension types (Ext, ext_hook), default= for other types and options for non-string keys. langgraph-checkpoint stores graph state with it. A PyO3 extension module built with maturin for the QNX target (scripts/lib/pyrust.sh); Cargo.lock in the source distribution pins the crates.
-- libc held at 0.2.186, target-lexicon at 0.13.6 with crate-patches/ (see scripts/lib/pyrust.sh).
+- libc held at 0.2.191, target-lexicon at 0.13.6 with crate-patches/ (see scripts/lib/pyrust.sh).
 
 Or all of steps 2–4 at once: `./scripts/qnxbuild -a $QNX_ARCH python3-ormsgpack`.
 
@@ -200,7 +200,9 @@ Results recorded in [`tests/results/`](../../tests/results/) (`scripts/record-re
 | Arch | Target | Installed from | Version | Result | Date | Log |
 |---|---|---|---|---|---|---|
 | aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | python3-ormsgpack 1.13.1-r0 | ✅ PASS | 2026-12-21 | [log](../../tests/logs/8.0.6/aarch64le/python3-ormsgpack-1.13.1-r0.log) |
+| aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | python3-ormsgpack 1.13.1-r1 | ✅ PASS | 2026-12-24 | [log](../../tests/logs/8.0.6/aarch64le/python3-ormsgpack-1.13.1-r1.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | python3-ormsgpack 1.13.1-r0 | ✅ PASS | 2026-12-21 | [log](../../tests/logs/8.0.6/x86_64/python3-ormsgpack-1.13.1-r0.log) |
+| x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | python3-ormsgpack 1.13.1-r1 | ✅ PASS | 2026-12-23 | [log](../../tests/logs/8.0.6/x86_64/python3-ormsgpack-1.13.1-r1.log) |
 
 The targets are stock QNX SDP 8.0 QEMU images; [docs/qemu-test-vms.md](../../docs/qemu-test-vms.md) shows how to build the same ones and run the same commands yourself.
 
@@ -225,9 +227,9 @@ DEPS="python3 python3-maturin rust"
 RUNTIME_DEPS="python3"
 BUILDSYS=custom
 source "$WS/scripts/lib/pyrust.sh"
-# libc held at 0.2.186, target-lexicon at 0.13.6 with crate-patches/ (see
+# libc held at 0.2.191, target-lexicon at 0.13.6 with crate-patches/ (see
 # scripts/lib/pyrust.sh).
-PYRUST_CRATES="libc|0.2.186|- target-lexicon|0.13.6|8c447be3a2abfa84b2d91680c56600bd6b2873866de27b36ec911be705e291da"
+PYRUST_CRATES="libc|0.2.191|- target-lexicon|0.13.6|8c447be3a2abfa84b2d91680c56600bd6b2873866de27b36ec911be705e291da"
 do_fetch() { qnx_py_fetch_sdist; }
 do_patch() { qnx_pyrust_crates "$SRCROOT"; }
 do_configure() { qnx_py_venv; }

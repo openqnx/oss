@@ -1,0 +1,46 @@
+tls: use ASN1_STRING_get_length() on OpenSSL 4.1
+
+OpenSSL 4.1 deprecates ASN1_STRING_length() in favour of
+ASN1_STRING_get_length() (which returns size_t). Valkey builds with -Werror,
+so the two calls in the certificate user lookup (getCertSubjectFieldByName,
+getValidUserFromCertSanUri) stop the build ("'ASN1_STRING_length' is
+deprecated: Since OpenSSL 4.1 [-Werror=deprecated-declarations]"). Pick the
+new function on OpenSSL >= 4.1 through a small macro; the lengths are
+certificate field sizes and fit an int. Nothing changes on OpenSSL 3.
+
+Upstream-Status: Pending
+---
+--- a/src/tls.c
++++ b/src/tls.c
+@@ -48,6 +48,13 @@
+ #include <openssl/x509v3.h>
+ #include <openssl/err.h>
+ #include <openssl/rand.h>
++
++/* OpenSSL 4.1 deprecates ASN1_STRING_length() for ASN1_STRING_get_length(). */
++#if OPENSSL_VERSION_NUMBER >= 0x40100000L
++#define tlsAsn1StringLength(s) ((int)ASN1_STRING_get_length(s))
++#else
++#define tlsAsn1StringLength(s) ASN1_STRING_length(s)
++#endif
+ #include <openssl/pem.h>
+ #include <openssl/bn.h>
+ #if OPENSSL_VERSION_NUMBER >= 0x30000000L
+@@ -1361,7 +1368,7 @@
+     if (!data) return NULL;
+ 
+     const unsigned char *str = ASN1_STRING_get0_data(data);
+-    int str_len = ASN1_STRING_length(data);
++    int str_len = tlsAsn1StringLength(data);
+     if (!str || str_len <= 0) return NULL;
+ 
+     return sdsnewlen(str, str_len);
+@@ -1385,7 +1392,7 @@
+         if (name->type == GEN_URI) {
+             ASN1_STRING *uri_asn1 = name->d.uniformResourceIdentifier;
+             const unsigned char *uri_data = ASN1_STRING_get0_data(uri_asn1);
+-            int uri_len = ASN1_STRING_length(uri_asn1);
++            int uri_len = tlsAsn1StringLength(uri_asn1);
+ 
+             if (!uri_data || uri_len <= 0 || memchr(uri_data, '\0', uri_len)) {
+                 serverLog(LL_DEBUG, "TLS: Invalid or malformed SAN URI in certificate");

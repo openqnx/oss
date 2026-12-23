@@ -8,7 +8,7 @@
 |---|---|
 | Upstream | https://github.com/obgm/libcoap.git (tag `v4.3.5a`) |
 | Build system | CMake |
-| QNX patches | 1 |
+| QNX patches | 2 |
 | Build dependencies | [`openssl`](../openssl/) |
 | Run-time dependencies | [`openssl`](../openssl/) |
 | Targets | QNX SDP 8.0 — `aarch64le`, `x86_64` |
@@ -82,10 +82,11 @@ git clone --depth 1 -b v4.3.5a --recurse-submodules --shallow-submodules \
 
 ### 3. Apply the QNX patches
 
-1 patch(es), each a separate file in [`patches/`](patches/), applied in order:
+2 patch(es), each a separate file in [`patches/`](patches/), applied in order:
 
 ```bash
 patch -p1 -d src/libcoap < ports/libcoap/patches/0001-qnx-epollrdhup.patch
+patch -p1 -d src/libcoap < ports/libcoap/patches/0002-openssl-4-engine-stubs.patch
 ```
 
 **[`0001-qnx-epollrdhup.patch`](patches/0001-qnx-epollrdhup.patch)** — Define EPOLLRDHUP as 0 where the epoll shim lacks it.
@@ -95,6 +96,21 @@ patch -p1 -d src/libcoap < ports/libcoap/patches/0001-qnx-epollrdhup.patch
 > a peer that closed its end, so a zero value keeps the behaviour.
 
 Touches: `src/coap_net.c` · Upstream status: QNX-specific
+
+**[`0002-openssl-4-engine-stubs.patch`](patches/0002-openssl-4-engine-stubs.patch)** — openssl: use OpenSSL 4's engine stubs
+
+> OpenSSL 4.0 removed engines. <openssl/engine.h> still declares the ENGINE_*
+> functions, but libcrypto.so.4 no longer has them, so linking libcoap-3 fails
+> ("undefined reference to `ENGINE_load_private_key'", ENGINE_by_id,
+> ENGINE_init, ...). The PKCS#11 engine support in coap_openssl.c calls them
+> unconditionally. Defining OPENSSL_ENGINE_STUBS (documented in
+> openssl_user_macros(7)) turns them into inline stubs that return failure, so
+> the engine paths report "engine not available" at run time, as on an OpenSSL
+> built without engines. Only on OpenSSL >= 4; nothing changes on OpenSSL 3.
+>
+> ---
+
+Touches: `src/coap_openssl.c` · Upstream status: Pending
 
 ### 4. Configure, build and install into the staging tree
 
@@ -203,11 +219,13 @@ Results recorded in [`tests/results/`](../../tests/results/) (`scripts/record-re
 | aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | libcoap 4.3.5-r0 | ✅ PASS | 2026-11-24 | [log](../../tests/logs/8.0.6/aarch64le/libcoap-4.3.5-r0.log) |
 | aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | libcoap 4.3.5-r1 | ✅ PASS | 2026-11-27 | [log](../../tests/logs/8.0.6/aarch64le/libcoap-4.3.5-r1.log) |
 | aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | libcoap 4.3.5a-r0 | ✅ PASS | 2026-11-29 | [log](../../tests/logs/8.0.6/aarch64le/libcoap-4.3.5a-r0.log) |
+| aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | libcoap 4.3.5a-r1 | ✅ PASS | 2026-12-24 | [log](../../tests/logs/8.0.6/aarch64le/libcoap-4.3.5a-r1.log) |
 | x86_64 | QEMU x86_64 (mkqnximage image + SDP runtime libraries) | bundle | – | ✅ PASS | 2026-10-30 | – |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image | apk:local-dists | libcoap 4.3.5-r0 | ✅ PASS | 2026-11-01 | [log](../../tests/logs/x86_64/libcoap-4.3.5-r0.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | libcoap 4.3.5-r0 | ✅ PASS | 2026-11-24 | [log](../../tests/logs/8.0.6/x86_64/libcoap-4.3.5-r0.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | libcoap 4.3.5-r1 | ✅ PASS | 2026-11-27 | [log](../../tests/logs/8.0.6/x86_64/libcoap-4.3.5-r1.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | libcoap 4.3.5a-r0 | ✅ PASS | 2026-11-29 | [log](../../tests/logs/8.0.6/x86_64/libcoap-4.3.5a-r0.log) |
+| x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | libcoap 4.3.5a-r1 | ✅ PASS | 2026-12-23 | [log](../../tests/logs/8.0.6/x86_64/libcoap-4.3.5a-r1.log) |
 
 The targets are stock QNX SDP 8.0 QEMU images; [docs/qemu-test-vms.md](../../docs/qemu-test-vms.md) shows how to build the same ones and run the same commands yourself.
 

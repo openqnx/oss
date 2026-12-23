@@ -7,7 +7,7 @@
 # A PyO3 extension module (abi3, Python 3.10+) built with maturin for the
 # QNX target (scripts/lib/pyrust.sh); pyproject.toml points maturin at
 # bindings/python, whose Cargo.lock in the source distribution pins the
-# crates (all of them build with ports/rust 1.90: rust-version <= 1.90).
+# crates (all of them build with ports/rust: rust-version <= 1.90).
 # Regular expressions of the pre-tokenizers come from the onig crate, which
 # compiles the Oniguruma copy it carries (6.9.10) into the module, as the
 # published wheels do: no run-time dependency on ports/oniguruma, and no
@@ -16,7 +16,7 @@
 # <sys/time.h>, as that file assumes. esaxx-rs (the suffix array of the
 # Unigram trainer) compiles its C++ with q++ through the cc crate.
 # tokio (pyo3-async-runtimes; rt, macros and signal, no net) and mio 1.2.3
-# know target_os "nto"; console 0.16.4 (the progress bars) has its own
+# know QNX as target_os "nto" (qnx_rust_widen_nto adds "qnx"); console 0.16.4 (the progress bars) has its own
 # cfmakeraw replacement for QNX.
 VERSION=0.23.3
 TARBALL=https://files.pythonhosted.org/packages/e0/7c/2cabb2174e772636683008f2c5621949b645da7d303c596589e84516a184/tokenizers-0.23.3.tar.gz
@@ -27,9 +27,9 @@ DEPS="python3 python3-maturin rust"
 RUNTIME_DEPS="python3 python3-huggingface-hub"
 BUILDSYS=custom
 source "$WS/scripts/lib/pyrust.sh"
-# libc held at 0.2.186 (the lock has 0.2.189), target-lexicon at 0.13.6
+# libc held at 0.2.191 (the lock has 0.2.189), target-lexicon at 0.13.6
 # (the lock has 0.13.5) with crate-patches/ (see scripts/lib/pyrust.sh).
-PYRUST_CRATES="libc|0.2.186|- target-lexicon|0.13.6|8c447be3a2abfa84b2d91680c56600bd6b2873866de27b36ec911be705e291da"
+PYRUST_CRATES="libc|0.2.191|- target-lexicon|0.13.6|8c447be3a2abfa84b2d91680c56600bd6b2873866de27b36ec911be705e291da"
 do_fetch() { qnx_py_fetch_sdist; }
 do_patch() { qnx_pyrust_crates "$SRCROOT/bindings/python"; }
 do_configure() { qnx_py_venv; }

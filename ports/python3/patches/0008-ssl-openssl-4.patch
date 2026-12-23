@@ -1,0 +1,89 @@
+_ssl: build against OpenSSL 4
+
+OpenSSL 4.0 made ASN1_STRING opaque, so reading ->data/->length of the IP
+address and URI subjectAltName/AIA/CRL entries no longer compiles ("invalid
+use of incomplete typedef 'ASN1_OCTET_STRING'"); use ASN1_STRING_get0_data()
+and ASN1_STRING_length() (OpenSSL 1.1.0+).
+
+OpenSSL 4.0 also removed SSLv3 and SSLv3_method/TLSv1_method/
+TLSv1_1_method/TLSv1_2_method but does not define OPENSSL_NO_SSL3 or the
+OPENSSL_NO_*_METHOD macros, so _ssl.c declares those functions itself and
+_ssl.so would link with them undefined and fail to import. Define the
+macros on OpenSSL >= 4: ssl.HAS_SSLv3 is False and PROTOCOL_TLSv1/_1/_2
+contexts raise "invalid or unsupported protocol version", as on an OpenSSL 3
+built without them. Nothing changes on OpenSSL 3.
+
+Upstream-Status: Pending
+---
+--- a/Modules/_ssl.c
++++ b/Modules/_ssl.c
+@@ -134,6 +134,28 @@
+ #error Unsupported OpenSSL version
+ #endif
+ 
++/* OpenSSL 4 removed SSLv3 and the fixed-version methods (SSLv3_method,
++ * TLSv1_method, TLSv1_1_method, TLSv1_2_method) without defining the
++ * OPENSSL_NO_* macros: declaring them below would leave them undefined in
++ * _ssl.so. Treat them as compiled out, as OpenSSL 3 builds with no-ssl3 do. */
++#if OPENSSL_VERSION_MAJOR >= 4
++#  ifndef OPENSSL_NO_SSL3
++#    define OPENSSL_NO_SSL3
++#  endif
++#  ifndef OPENSSL_NO_SSL3_METHOD
++#    define OPENSSL_NO_SSL3_METHOD
++#  endif
++#  ifndef OPENSSL_NO_TLS1_METHOD
++#    define OPENSSL_NO_TLS1_METHOD
++#  endif
++#  ifndef OPENSSL_NO_TLS1_1_METHOD
++#    define OPENSSL_NO_TLS1_1_METHOD
++#  endif
++#  ifndef OPENSSL_NO_TLS1_2_METHOD
++#    define OPENSSL_NO_TLS1_2_METHOD
++#  endif
++#endif
++
+ /* OpenSSL API 1.1.0+ does not include version methods */
+ #ifndef OPENSSL_NO_SSL3_METHOD
+ extern const SSL_METHOD *SSLv3_method(void);
+@@ -1406,14 +1428,14 @@
+                 }
+                 PyTuple_SET_ITEM(t, 0, v);
+ 
+-                if (name->d.ip->length == 4) {
+-                    unsigned char *p = name->d.ip->data;
++                if (ASN1_STRING_length(name->d.ip) == 4) {
++                    const unsigned char *p = ASN1_STRING_get0_data(name->d.ip);
+                     v = PyUnicode_FromFormat(
+                         "%d.%d.%d.%d",
+                         p[0], p[1], p[2], p[3]
+                     );
+-                } else if (name->d.ip->length == 16) {
+-                    unsigned char *p = name->d.ip->data;
++                } else if (ASN1_STRING_length(name->d.ip) == 16) {
++                    const unsigned char *p = ASN1_STRING_get0_data(name->d.ip);
+                     v = PyUnicode_FromFormat(
+                         "%X:%X:%X:%X:%X:%X:%X:%X",
+                         p[0] << 8 | p[1],
+@@ -1544,8 +1566,8 @@
+             continue;
+         }
+         uri = ad->location->d.uniformResourceIdentifier;
+-        ostr = PyUnicode_FromStringAndSize((char *)uri->data,
+-                                           uri->length);
++        ostr = PyUnicode_FromStringAndSize((const char *)ASN1_STRING_get0_data(uri),
++                                           ASN1_STRING_length(uri));
+         if (ostr == NULL) {
+             goto fail;
+         }
+@@ -1611,8 +1633,8 @@
+                 continue;
+             }
+             uri = gn->d.uniformResourceIdentifier;
+-            ouri = PyUnicode_FromStringAndSize((char *)uri->data,
+-                                               uri->length);
++            ouri = PyUnicode_FromStringAndSize((const char *)ASN1_STRING_get0_data(uri),
++                                               ASN1_STRING_length(uri));
+             if (ouri == NULL)
+                 goto done;
+ 

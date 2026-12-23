@@ -166,7 +166,7 @@ Or all of steps 2–4 at once: `./scripts/qnxbuild -a $QNX_ARCH cups-filters`.
 
 ### 5. What it installs
 
-97 files under `/usr/local`: 4 shared-library entries, 3 programs, 13 headers.
+91 files under `/usr/local`: 4 shared-library entries, 3 programs, 13 headers.
 
 ```
 /usr/local/lib/libcupsfilters.so
@@ -249,8 +249,6 @@ PASS cups-filters
    - PPD: page sizes
    - pdftoraster: CUPS raster (…)
    - rastertopdf: the raster back to a 2-page PDF
-   - gstoraster (Ghostscript): CUPS raster (…)
-   - gstoraster's raster back to a 2-page PDF
 
 Results recorded in [`tests/results/`](../../tests/results/) (`scripts/record-results`, `scripts/verify-on-target`):
 
@@ -262,12 +260,14 @@ Results recorded in [`tests/results/`](../../tests/results/) (`scripts/record-re
 | aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | cups-filters 1.28.17-r2 | ✅ PASS | 2026-11-27 | [log](../../tests/logs/8.0.6/aarch64le/cups-filters-1.28.17-r2.log) |
 | aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | cups-filters 1.28.17-r3 | ✅ PASS | 2026-12-07 | [log](../../tests/logs/8.0.6/aarch64le/cups-filters-1.28.17-r3.log) |
 | aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | cups-filters 1.28.17-r4 | ✅ PASS | 2026-12-15 | [log](../../tests/logs/8.0.6/aarch64le/cups-filters-1.28.17-r4.log) |
+| aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | cups-filters 1.28.17-r6 | ✅ PASS | 2026-12-24 | [log](../../tests/logs/8.0.6/aarch64le/cups-filters-1.28.17-r6.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image | apk:local-dists | cups-filters 1.28.17-r0 | ✅ PASS | 2026-11-01 | [log](../../tests/logs/x86_64/cups-filters-1.28.17-r0.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | cups-filters 1.28.17-r0 | ✅ PASS | 2026-11-21 | [log](../../tests/logs/8.0.6/x86_64/cups-filters-1.28.17-r0.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | cups-filters 1.28.17-r1 | ✅ PASS | 2026-11-24 | [log](../../tests/logs/8.0.6/x86_64/cups-filters-1.28.17-r1.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | cups-filters 1.28.17-r2 | ✅ PASS | 2026-11-27 | [log](../../tests/logs/8.0.6/x86_64/cups-filters-1.28.17-r2.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | cups-filters 1.28.17-r3 | ✅ PASS | 2026-12-07 | [log](../../tests/logs/8.0.6/x86_64/cups-filters-1.28.17-r3.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | cups-filters 1.28.17-r4 | ✅ PASS | 2026-12-15 | [log](../../tests/logs/8.0.6/x86_64/cups-filters-1.28.17-r4.log) |
+| x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | cups-filters 1.28.17-r6 | ✅ PASS | 2026-12-24 | [log](../../tests/logs/8.0.6/x86_64/cups-filters-1.28.17-r6.log) |
 
 The targets are stock QNX SDP 8.0 QEMU images; [docs/qemu-test-vms.md](../../docs/qemu-test-vms.md) shows how to build the same ones and run the same commands yourself.
 

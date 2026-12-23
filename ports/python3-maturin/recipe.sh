@@ -27,17 +27,22 @@ do_configure() { :; }
 # xwin cross compilation, no SBOM and no auditwheel (Linux wheels only); the
 # build, sdist and pep517 commands stay. Compiled for the build machine:
 # the QNX compiler settings of the build environment are kept away from it.
+# hosttools/maturin is kept while it is this version built by this
+# hosttools/rust (the QNX target names follow the toolchain's: a maturin
+# made for ports/rust 1.90 knows only target_os "nto"); otherwise rebuilt.
+_maturin_stamp() { echo "$VERSION $("$WS/hosttools/rust/bin/rustc" --version 2>/dev/null)"; }
+_maturin_have() { [ -x "$MATURIN_HOME/bin/maturin" ] && [ "$(cat "$MATURIN_HOME/.built-with" 2>/dev/null)" = "$(_maturin_stamp)" ]; }
 do_build() {
-  [ -x "$MATURIN_HOME/bin/maturin" ] && return 0
+  _maturin_have && return 0
   cd "$S" && env -u CC -u CXX -u CFLAGS -u CXXFLAGS -u LDFLAGS -u CPPFLAGS \
     -u PKG_CONFIG_LIBDIR -u PKG_CONFIG_SYSROOT_DIR -u PKG_CONFIG_PATH \
     PATH="$WS/hosttools/rust/bin:$PATH" \
     cargo build --release --no-default-features --target-dir "$B/target"
 }
 do_install() {
-  [ -x "$MATURIN_HOME/bin/maturin" ] || install -Dm755 "$B/target/release/maturin" "$MATURIN_HOME/bin/maturin" || return 1
+  _maturin_have || { install -Dm755 "$B/target/release/maturin" "$MATURIN_HOME/bin/maturin" && _maturin_stamp > "$MATURIN_HOME/.built-with"; } || return 1
   "$MATURIN_HOME/bin/maturin" --version || return 1
   install -d "$STAGE$PREFIX/share/doc/maturin-qnx"
-  echo "maturin $VERSION with the QNX 8 targets: build-host tool in hosttools/maturin (Rust extension modules for x86_64-pc-nto-qnx800, aarch64-unknown-nto-qnx800)." \
+  echo "maturin $VERSION with the QNX 8 targets: build-host tool in hosttools/maturin (Rust extension modules for x86_64-pc-qnx, aarch64-unknown-qnx)." \
     > "$STAGE$PREFIX/share/doc/maturin-qnx/README"
 }

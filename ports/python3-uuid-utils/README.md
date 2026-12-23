@@ -99,8 +99,8 @@ patch -p1 -d src/python3-uuid-utils < ports/python3-uuid-utils/patches/0001-qnx-
 > uuid-utils finds the node of uuid1()/uuid6() and getnode() through the
 > mac_address crate, which has an implementation only for Linux, macOS, the
 > BSDs, Android, illumos and Windows (through nix or windows-sys): for QNX
-> (target_os "nto") it does not compile. Build without it there, as upstream
-> already does for wasm32: getnode() then uses a random 48-bit node with the
+> (target_os "qnx" for ports/rust 1.100, "nto" for 1.90) it does not
+> compile. Build without it there, as upstream already does for wasm32: getnode() then uses a random 48-bit node with the
 > multicast bit set, as RFC 9562 (6.10) allows and as Python's own uuid
 > module does when it finds no hardware address. The node is chosen once per
 > process; uuid1(node=...) still takes an explicit node.
@@ -138,7 +138,7 @@ do_install() { qnx_py_install; }
 Why the configuration looks like this (from [`recipe.sh`](recipe.sh)):
 
 - uuid-utils: UUIDs from Rust (the uuid crate) -- uuid1, uuid3, uuid4, uuid5, uuid6, uuid7 and uuid8, the UUID type, getnode(), and a compat module that returns the standard library's uuid.UUID objects. langsmith and langchain-core make their time-ordered run ids with uuid7 from it. A PyO3 extension module (abi3) built with maturin for the QNX target (scripts/lib/pyrust.sh); Cargo.lock in the source distribution pins the crates. patches/0001: no MAC address lookup on QNX (the mac_address crate has no QNX implementation): getnode() is a random node with the multicast bit set, chosen once per process.
-- libc held at 0.2.186, target-lexicon at 0.13.6 with crate-patches/ (see scripts/lib/pyrust.sh). getrandom 0.4 of the lock knows target_os "nto" (/dev/urandom).
+- libc held at 0.2.191, target-lexicon at 0.13.6 with crate-patches/ (see scripts/lib/pyrust.sh). getrandom 0.4 of the lock knows QNX as target_os "nto" (/dev/urandom; qnx_rust_widen_nto adds "qnx").
 
 Or all of steps 2–4 at once: `./scripts/qnxbuild -a $QNX_ARCH python3-uuid-utils`.
 
@@ -219,7 +219,9 @@ Results recorded in [`tests/results/`](../../tests/results/) (`scripts/record-re
 | Arch | Target | Installed from | Version | Result | Date | Log |
 |---|---|---|---|---|---|---|
 | aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | python3-uuid-utils 1.3.0-r0 | ✅ PASS | 2026-12-22 | [log](../../tests/logs/8.0.6/aarch64le/python3-uuid-utils-1.3.0-r0.log) |
+| aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | python3-uuid-utils 1.3.0-r1 | ✅ PASS | 2026-12-24 | [log](../../tests/logs/8.0.6/aarch64le/python3-uuid-utils-1.3.0-r1.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | python3-uuid-utils 1.3.0-r0 | ✅ PASS | 2026-12-21 | [log](../../tests/logs/8.0.6/x86_64/python3-uuid-utils-1.3.0-r0.log) |
+| x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | python3-uuid-utils 1.3.0-r1 | ✅ PASS | 2026-12-23 | [log](../../tests/logs/8.0.6/x86_64/python3-uuid-utils-1.3.0-r1.log) |
 
 The targets are stock QNX SDP 8.0 QEMU images; [docs/qemu-test-vms.md](../../docs/qemu-test-vms.md) shows how to build the same ones and run the same commands yourself.
 
@@ -247,10 +249,10 @@ DEPS="python3 python3-maturin rust"
 RUNTIME_DEPS="python3"
 BUILDSYS=custom
 source "$WS/scripts/lib/pyrust.sh"
-# libc held at 0.2.186, target-lexicon at 0.13.6 with crate-patches/ (see
-# scripts/lib/pyrust.sh). getrandom 0.4 of the lock knows target_os "nto"
-# (/dev/urandom).
-PYRUST_CRATES="libc|0.2.186|- target-lexicon|0.13.6|8c447be3a2abfa84b2d91680c56600bd6b2873866de27b36ec911be705e291da"
+# libc held at 0.2.191, target-lexicon at 0.13.6 with crate-patches/ (see
+# scripts/lib/pyrust.sh). getrandom 0.4 of the lock knows QNX as
+# target_os "nto" (/dev/urandom; qnx_rust_widen_nto adds "qnx").
+PYRUST_CRATES="libc|0.2.191|- target-lexicon|0.13.6|8c447be3a2abfa84b2d91680c56600bd6b2873866de27b36ec911be705e291da"
 do_fetch() { qnx_py_fetch_sdist; }
 do_patch() { qnx_pyrust_crates "$SRCROOT"; }
 do_configure() { qnx_py_venv; }

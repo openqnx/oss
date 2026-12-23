@@ -121,7 +121,7 @@ do_install() { qnx_py_install; }
 Why the configuration looks like this (from [`recipe.sh`](recipe.sh)):
 
 - pydantic-core: the validation and serialisation engine of pydantic 2, in Rust -- SchemaValidator and SchemaSerializer built from core schemas (core_schema), strict and lax modes, JSON parsing (jiter), ValidationError with structured errors, to_json/from_json, Url, MultiHostUrl, TzInfo. Its version is the one python3-pydantic requires exactly. A PyO3 extension module built with maturin for the QNX target (scripts/lib/pyrust.sh); the Python part (python/pydantic_core) goes into the same wheel. Cargo.lock in the source distribution pins the crates.
-- libc held at 0.2.186, target-lexicon at 0.13.6 (the lock has 0.13.4) with crate-patches/ (see scripts/lib/pyrust.sh). getrandom 0.3.3 knows target_os "nto" already. The QNX port of pydantic (github.com/qnx-ports/pydantic, tag qnx-core-2.50.5_p0) replaces the same two crates, for target_os = "qnx".
+- libc held at 0.2.191, target-lexicon at 0.13.6 (the lock has 0.13.4) with crate-patches/ (see scripts/lib/pyrust.sh). getrandom 0.3.3 knows QNX as target_os "nto" only (qnx_rust_widen_nto adds "qnx"). The QNX port of pydantic (github.com/qnx-ports/pydantic, tag qnx-core-2.50.5_p0) replaces the same two crates, for target_os = "qnx".
 
 Or all of steps 2–4 at once: `./scripts/qnxbuild -a $QNX_ARCH python3-pydantic-core`.
 
@@ -214,7 +214,9 @@ Results recorded in [`tests/results/`](../../tests/results/) (`scripts/record-re
 | Arch | Target | Installed from | Version | Result | Date | Log |
 |---|---|---|---|---|---|---|
 | aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | python3-pydantic-core 2.50.5-r0 | ✅ PASS | 2026-12-12 | [log](../../tests/logs/8.0.6/aarch64le/python3-pydantic-core-2.50.5-r0.log) |
+| aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | python3-pydantic-core 2.50.5-r1 | ✅ PASS | 2026-12-24 | [log](../../tests/logs/8.0.6/aarch64le/python3-pydantic-core-2.50.5-r1.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | python3-pydantic-core 2.50.5-r0 | ✅ PASS | 2026-12-12 | [log](../../tests/logs/8.0.6/x86_64/python3-pydantic-core-2.50.5-r0.log) |
+| x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | python3-pydantic-core 2.50.5-r1 | ✅ PASS | 2026-12-23 | [log](../../tests/logs/8.0.6/x86_64/python3-pydantic-core-2.50.5-r1.log) |
 
 The targets are stock QNX SDP 8.0 QEMU images; [docs/qemu-test-vms.md](../../docs/qemu-test-vms.md) shows how to build the same ones and run the same commands yourself.
 
@@ -240,12 +242,12 @@ DEPS="python3 python3-maturin rust python3-typing-extensions"
 RUNTIME_DEPS="python3 python3-typing-extensions"
 BUILDSYS=custom
 source "$WS/scripts/lib/pyrust.sh"
-# libc held at 0.2.186, target-lexicon at 0.13.6 (the lock has 0.13.4) with
-# crate-patches/ (see scripts/lib/pyrust.sh). getrandom 0.3.3 knows
-# target_os "nto" already. The QNX port of pydantic
+# libc held at 0.2.191, target-lexicon at 0.13.6 (the lock has 0.13.4) with
+# crate-patches/ (see scripts/lib/pyrust.sh). getrandom 0.3.3 knows QNX as
+# target_os "nto" only (qnx_rust_widen_nto adds "qnx"). The QNX port of pydantic
 # (github.com/qnx-ports/pydantic, tag qnx-core-2.50.5_p0) replaces the same
 # two crates, for target_os = "qnx".
-PYRUST_CRATES="libc|0.2.186|- target-lexicon|0.13.6|8c447be3a2abfa84b2d91680c56600bd6b2873866de27b36ec911be705e291da"
+PYRUST_CRATES="libc|0.2.191|- target-lexicon|0.13.6|8c447be3a2abfa84b2d91680c56600bd6b2873866de27b36ec911be705e291da"
 do_fetch() { qnx_py_fetch_sdist; }
 do_patch() { qnx_pyrust_crates "$SRCROOT"; }
 do_configure() { qnx_py_venv; }

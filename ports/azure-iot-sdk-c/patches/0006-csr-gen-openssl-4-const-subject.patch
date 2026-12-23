@@ -1,0 +1,36 @@
+c-utility csr_gen_openssl: set the CSR subject without writing through a const name
+
+OpenSSL 4.0 returns const X509_NAME * from X509_REQ_get_subject_name().
+csr_gen_ec_p256() added the CN to that name in place, and the build uses
+-Werror=discarded-qualifiers ("initialization discards 'const' qualifier").
+Build the subject in a new X509_NAME and set it with
+X509_REQ_set_subject_name(), which copies it; this is the same request on
+OpenSSL 3 and 4. The other OpenSSL adapters (x509_openssl.c,
+tlsio_openssl.c) compile cleanly against OpenSSL 4.1 headers.
+
+Upstream-Status: Pending
+---
+--- a/c-utility/adapters/csr_gen_openssl.c
++++ b/c-utility/adapters/csr_gen_openssl.c
+@@ -122,14 +122,19 @@
+ 
+         X509_REQ_set_version(req, 0);
+ 
+-        X509_NAME* name = X509_REQ_get_subject_name(req);
++        /* OpenSSL 4 returns the request's subject name as const: build the
++           name separately and set it (X509_REQ_set_subject_name copies it). */
++        X509_NAME* name = X509_NAME_new();
+         if (name == NULL ||
+             X509_NAME_add_entry_by_txt(name, "CN", MBSTRING_ASC,
+-                (const unsigned char*)common_name, -1, -1, 0) != 1)
++                (const unsigned char*)common_name, -1, -1, 0) != 1 ||
++            X509_REQ_set_subject_name(req, name) != 1)
+         {
++            X509_NAME_free(name);
+             LogError("Failed to set CSR subject CN");
+             break;
+         }
++        X509_NAME_free(name);
+ 
+         if (X509_REQ_set_pubkey(req, pkey) != 1 ||
+             X509_REQ_sign(req, pkey, EVP_sha256()) <= 0)

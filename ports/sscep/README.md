@@ -8,7 +8,7 @@
 |---|---|
 | Upstream | https://github.com/certnanny/sscep.git (tag `v0.10.0`) |
 | Build system | CMake |
-| QNX patches | 0 |
+| QNX patches | 1 |
 | Build dependencies | [`openssl`](../openssl/) |
 | Run-time dependencies | [`openssl`](../openssl/) |
 | Targets | QNX SDP 8.0 — `aarch64le`, `x86_64` |
@@ -79,7 +79,22 @@ git clone --depth 1 -b v0.10.0 --recurse-submodules --shallow-submodules \
 
 ### 3. Apply the QNX patches
 
-None — the upstream source builds for QNX unmodified; everything QNX-specific is in the configuration below and in the shared toolchain files.
+1 patch(es), each a separate file in [`patches/`](patches/), applied in order:
+
+```bash
+patch -p1 -d src/sscep < ports/sscep/patches/0001-openssl-4-asn1-string-accessors.patch
+```
+
+**[`0001-openssl-4-asn1-string-accessors.patch`](patches/0001-openssl-4-asn1-string-accessors.patch)** — fileutils: read the key usage bits through ASN1_STRING accessors
+
+> OpenSSL 4.0 made ASN1_STRING opaque, so usage->length and usage->data on
+> the keyUsage ASN1_BIT_STRING fail to compile ("invalid use of incomplete
+> typedef 'ASN1_BIT_STRING'"). Use ASN1_STRING_length() and
+> ASN1_STRING_get0_data(), which exist since OpenSSL 1.1.0.
+>
+> ---
+
+Touches: `src/fileutils.c` · Upstream status: Pending
 
 ### 4. Configure, build and install into the staging tree
 
@@ -175,10 +190,12 @@ Results recorded in [`tests/results/`](../../tests/results/) (`scripts/record-re
 | aarch64le | QEMU aarch64le, vanilla mkqnximage image | apk:local-dists | sscep 0.10.0-r0 | ✅ PASS | 2026-11-01 | [log](../../tests/logs/aarch64le/sscep-0.10.0-r0.log) |
 | aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | sscep 0.10.0-r0 | ✅ PASS | 2026-11-25 | [log](../../tests/logs/8.0.6/aarch64le/sscep-0.10.0-r0.log) |
 | aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | sscep 0.10.0-r1 | ✅ PASS | 2026-11-28 | [log](../../tests/logs/8.0.6/aarch64le/sscep-0.10.0-r1.log) |
+| aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | sscep 0.10.0-r2 | ✅ PASS | 2026-12-24 | [log](../../tests/logs/8.0.6/aarch64le/sscep-0.10.0-r2.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image | apk:local-dists | sscep 0.10.0-r0 | ✅ PASS | 2026-10-31 | [log](../../tests/logs/x86_64/sscep-0.10.0-r0.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image | apk:local-dists | sscep 0.10.0-r0 | ✅ PASS | 2026-11-01 | [log](../../tests/logs/x86_64/sscep-0.10.0-r0.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | sscep 0.10.0-r0 | ✅ PASS | 2026-11-24 | [log](../../tests/logs/8.0.6/x86_64/sscep-0.10.0-r0.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | sscep 0.10.0-r1 | ✅ PASS | 2026-11-27 | [log](../../tests/logs/8.0.6/x86_64/sscep-0.10.0-r1.log) |
+| x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | sscep 0.10.0-r2 | ✅ PASS | 2026-12-23 | [log](../../tests/logs/8.0.6/x86_64/sscep-0.10.0-r2.log) |
 
 The targets are stock QNX SDP 8.0 QEMU images; [docs/qemu-test-vms.md](../../docs/qemu-test-vms.md) shows how to build the same ones and run the same commands yourself.
 

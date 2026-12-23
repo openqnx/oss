@@ -10,7 +10,7 @@
 # machine without that network access needs the cache files copied over.
 # A PyO3 extension module (tiktoken._tiktoken) built with setuptools-rust
 # for the QNX target (scripts/lib/pyrust.sh). The source distribution has
-# no Cargo.lock: one is generated, at crate releases ports/rust 1.90 can
+# no Cargo.lock: one is generated, at crate releases ports/rust can
 # build.
 VERSION=0.14.0
 TARBALL=https://files.pythonhosted.org/packages/66/62/167a842aa0429d45f5e797354fd4343a96f6043d67d0513c675c7b8d36e6/tiktoken-0.14.0.tar.gz
@@ -20,9 +20,9 @@ DEPS="python3 rust python3-regex python3-requests"
 RUNTIME_DEPS="python3 python3-regex python3-requests"
 BUILDSYS=custom
 source "$WS/scripts/lib/pyrust.sh"
-# libc held at 0.2.186, target-lexicon at 0.13.6 with crate-patches/ (see
+# libc held at 0.2.191, target-lexicon at 0.13.6 with crate-patches/ (see
 # scripts/lib/pyrust.sh).
-PYRUST_CRATES="libc|0.2.186|- target-lexicon|0.13.6|8c447be3a2abfa84b2d91680c56600bd6b2873866de27b36ec911be705e291da"
+PYRUST_CRATES="libc|0.2.191|- target-lexicon|0.13.6|8c447be3a2abfa84b2d91680c56600bd6b2873866de27b36ec911be705e291da"
 do_fetch() { qnx_py_fetch_sdist; }
 do_patch() { qnx_pyrust_crates "$SRCROOT"; }
 # setuptools-rust as python3-setuptools-rust (1.13.0: 1.14.0 needs

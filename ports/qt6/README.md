@@ -9,9 +9,9 @@
 | Upstream | https://download.qt.io/archive/qt/6.8/6.8.1/single/qt-everywhere-src-6.8.1.tar.xz |
 | SHA-256 | `45e3a9f6d33c92ffe65a1fde1a8eba5b228112df675f7f9026eaa332b2e2edff` |
 | Build system | custom (see recipe) |
-| QNX patches | 2 |
+| QNX patches | 3 |
 | Build dependencies | [`zlib`](../zlib/) [`libpng`](../libpng/) [`libjpeg-turbo`](../libjpeg-turbo/) [`freetype`](../freetype/) [`harfbuzz`](../harfbuzz/) [`pcre2`](../pcre2/) [`openssl`](../openssl/) [`icu`](../icu/) [`double-conversion`](../double-conversion/) [`ffmpeg`](../ffmpeg/) [`fontconfig`](../fontconfig/) [`gstreamer`](../gstreamer/) [`gst-plugins-base`](../gst-plugins-base/) [`gst-plugins-bad`](../gst-plugins-bad/) [`libtiff`](../libtiff/) [`libwebp`](../libwebp/) [`zstd`](../zstd/) [`wayland`](../wayland/) [`libxkbcommon`](../libxkbcommon/) |
-| Run-time dependencies | [`brotli`](../brotli/) [`double-conversion`](../double-conversion/) [`ffmpeg`](../ffmpeg/) [`fontconfig`](../fontconfig/) [`freetype`](../freetype/) [`glib`](../glib/) [`gst-plugins-bad`](../gst-plugins-bad/) [`gst-plugins-base`](../gst-plugins-base/) [`gstreamer`](../gstreamer/) [`harfbuzz`](../harfbuzz/) [`icu`](../icu/) [`libjpeg-turbo`](../libjpeg-turbo/) [`libpng`](../libpng/) [`libtiff`](../libtiff/) [`libwebp`](../libwebp/) [`libxkbcommon`](../libxkbcommon/) [`openssl`](../openssl/) [`pcre2`](../pcre2/) [`zlib`](../zlib/) [`zstd`](../zstd/) |
+| Run-time dependencies | [`brotli`](../brotli/) [`double-conversion`](../double-conversion/) [`ffmpeg`](../ffmpeg/) [`fontconfig`](../fontconfig/) [`freetype`](../freetype/) [`glib`](../glib/) [`gst-plugins-bad`](../gst-plugins-bad/) [`gst-plugins-base`](../gst-plugins-base/) [`gstreamer`](../gstreamer/) [`harfbuzz`](../harfbuzz/) [`icu`](../icu/) [`libjpeg-turbo`](../libjpeg-turbo/) [`libpng`](../libpng/) [`libtiff`](../libtiff/) [`libwebp`](../libwebp/) [`libxkbcommon`](../libxkbcommon/) [`openssl`](../openssl/) [`pcre2`](../pcre2/) [`postgresql`](../postgresql/) [`zlib`](../zlib/) [`zstd`](../zstd/) |
 | Targets | QNX SDP 8.0 — `aarch64le`, `x86_64` |
 | On-target test | [`test_qt6_languageserver`](../../tests/src/) |
 
@@ -91,11 +91,12 @@ tar xf dist/$(basename $URL) -C src/qt6 --strip-components=1
 
 ### 3. Apply the QNX patches
 
-2 patch(es), each a separate file in [`patches/`](patches/), applied in order:
+3 patch(es), each a separate file in [`patches/`](patches/), applied in order:
 
 ```bash
 patch -p1 -d src/qt6 < ports/qt6/patches/0001-qtmultimedia-alsa-backend-on-qnx-8.patch
 patch -p1 -d src/qt6 < ports/qt6/patches/0002-qtgui-wayland-xkbcommon-on-qnx.patch
+patch -p1 -d src/qt6 < ports/qt6/patches/0003-qtbase-tls-openssl-4.patch
 ```
 
 **[`0001-qtmultimedia-alsa-backend-on-qnx-8.patch`](patches/0001-qtmultimedia-alsa-backend-on-qnx-8.patch)** — qtmultimedia: use the ALSA backend on QNX SDP 8
@@ -123,6 +124,23 @@ Touches: `qtmultimedia/src/multimedia/configure.cmake`, `qtmultimedia/src/multim
 > 'wayland' feature") and maps keys with xkbcommon. Look for both on QNX too.
 
 Touches: `qtbase/src/gui/configure.cmake` · Upstream status: QNX-specific
+
+**[`0003-qtbase-tls-openssl-4.patch`](patches/0003-qtbase-tls-openssl-4.patch)** — qtbase: build the OpenSSL TLS backend against OpenSSL 4
+
+> OpenSSL 4.0 made ASN1_STRING opaque and changed several X509 getters to
+> return const pointers (X509_get_subject_name, X509_get_issuer_name,
+> X509_get_ext, X509_NAME_get_entry, X509_NAME_ENTRY_get_data/_object,
+> X509_EXTENSION_get_data/_object). With -openssl-linked, Qt's q_* wrappers
+> return those results as non-const pointers, which C++ rejects ("invalid
+> conversion from 'const X509_NAME*' to 'X509_NAME*'"); cast them back in the
+> eight wrappers (Qt only reads through them). qx509_openssl.cpp read the
+> data/length fields of ASN1_STRING (key id, IP address SAN, serial number)
+> directly; use ASN1_STRING_get0_data()/ASN1_STRING_length(), available since
+> OpenSSL 1.1.0, instead. Behaviour is unchanged on OpenSSL 3.
+>
+> ---
+
+Touches: `qtbase/src/plugins/tls/openssl/qsslsocket_openssl_symbols.cpp`, `qtbase/src/plugins/tls/openssl/qx509_openssl.cpp` · Upstream status: Pending
 
 ### 4. Configure, build and install into the staging tree
 
@@ -177,7 +195,7 @@ Or all of steps 2–4 at once: `./scripts/qnxbuild -a $QNX_ARCH qt6`.
 
 ### 5. What it installs
 
-10890 files under `/usr/local`: 264 shared-library entries, 16 programs, 5196 headers.
+10897 files under `/usr/local`: 264 shared-library entries, 16 programs, 5196 headers.
 
 ```
 /usr/local/lib/libQt6Charts.so
@@ -270,9 +288,11 @@ Results recorded in [`tests/results/`](../../tests/results/) (`scripts/record-re
 | aarch64le | QEMU aarch64le, vanilla mkqnximage image | apk:local-dists | qt6 6.8.1-r2 | ✅ PASS | 2026-11-05 | [log](../../tests/logs/aarch64le/qt6-6.8.1-r2.log) |
 | aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | qt6 6.8.1-r0 | ✅ PASS | 2026-11-25 | [log](../../tests/logs/8.0.6/aarch64le/qt6-6.8.1-r0.log) |
 | aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | qt6 6.8.1-r1 | ✅ PASS | 2026-12-08 | [log](../../tests/logs/8.0.6/aarch64le/qt6-6.8.1-r1.log) |
+| aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | qt6 6.8.1-r2 | ✅ PASS | 2026-12-24 | [log](../../tests/logs/8.0.6/aarch64le/qt6-6.8.1-r2.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image | apk:local-dists | qt6 6.8.1-r2 | ✅ PASS | 2026-11-05 | [log](../../tests/logs/x86_64/qt6-6.8.1-r2.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | qt6 6.8.1-r0 | ✅ PASS | 2026-11-24 | [log](../../tests/logs/8.0.6/x86_64/qt6-6.8.1-r0.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | qt6 6.8.1-r1 | ✅ PASS | 2026-12-08 | [log](../../tests/logs/8.0.6/x86_64/qt6-6.8.1-r1.log) |
+| x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | qt6 6.8.1-r2 | ✅ PASS | 2026-12-23 | [log](../../tests/logs/8.0.6/x86_64/qt6-6.8.1-r2.log) |
 
 The targets are stock QNX SDP 8.0 QEMU images; [docs/qemu-test-vms.md](../../docs/qemu-test-vms.md) shows how to build the same ones and run the same commands yourself.
 

@@ -8,7 +8,7 @@
 |---|---|
 | Upstream | https://github.com/civetweb/civetweb.git (tag `v1.16`) |
 | Build system | CMake |
-| QNX patches | 1 |
+| QNX patches | 2 |
 | Build dependencies | [`openssl`](../openssl/) |
 | Run-time dependencies | [`openssl`](../openssl/) |
 | Targets | QNX SDP 8.0 — `aarch64le`, `x86_64` |
@@ -82,10 +82,11 @@ git clone --depth 1 -b v1.16 --recurse-submodules --shallow-submodules \
 
 ### 3. Apply the QNX patches
 
-1 patch(es), each a separate file in [`patches/`](patches/), applied in order:
+2 patch(es), each a separate file in [`patches/`](patches/), applied in order:
 
 ```bash
 patch -p1 -d src/civetweb < ports/civetweb/patches/0001-qnx-target-architecture.patch
+patch -p1 -d src/civetweb < ports/civetweb/patches/0002-openssl-4-const-x509-name.patch
 ```
 
 **[`0001-qnx-target-architecture.patch`](patches/0001-qnx-target-architecture.patch)** — Take the target architecture from the toolchain on QNX.
@@ -96,6 +97,18 @@ patch -p1 -d src/civetweb < ports/civetweb/patches/0001-qnx-target-architecture.
 > answer.
 
 Touches: `cmake/DetermineTargetArchitecture.cmake` · Upstream status: QNX-specific
+
+**[`0002-openssl-4-const-x509-name.patch`](patches/0002-openssl-4-const-x509-name.patch)** — ssl_get_client_cert_info: keep the subject and issuer names const
+
+> OpenSSL 4.0 returns const X509_NAME * from X509_get_subject_name() and
+> X509_get_issuer_name(); civetweb builds with -Werror, so storing them in
+> X509_NAME * stops the build ("initialization discards 'const' qualifier").
+> They are only passed to X509_NAME_oneline(), which takes a const name since
+> OpenSSL 1.1.0.
+>
+> ---
+
+Touches: `src/civetweb.c` · Upstream status: Pending
 
 ### 4. Configure, build and install into the staging tree
 
@@ -203,11 +216,13 @@ Results recorded in [`tests/results/`](../../tests/results/) (`scripts/record-re
 | aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | civetweb 1.16-r0 | ✅ PASS | 2026-11-24 | [log](../../tests/logs/8.0.6/aarch64le/civetweb-1.16-r0.log) |
 | aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | civetweb 1.16-r1 | ✅ PASS | 2026-11-27 | [log](../../tests/logs/8.0.6/aarch64le/civetweb-1.16-r1.log) |
 | aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | civetweb 1.16-r2 | ✅ PASS | 2026-12-17 | [log](../../tests/logs/8.0.6/aarch64le/civetweb-1.16-r2.log) |
+| aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | civetweb 1.16-r3 | ✅ PASS | 2026-12-24 | [log](../../tests/logs/8.0.6/aarch64le/civetweb-1.16-r3.log) |
 | x86_64 | QEMU x86_64 (mkqnximage image + SDP runtime libraries) | bundle | – | ✅ PASS | 2026-10-30 | – |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image | apk:local-dists | civetweb 1.16-r0 | ✅ PASS | 2026-11-01 | [log](../../tests/logs/x86_64/civetweb-1.16-r0.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | civetweb 1.16-r0 | ✅ PASS | 2026-11-24 | [log](../../tests/logs/8.0.6/x86_64/civetweb-1.16-r0.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | civetweb 1.16-r1 | ✅ PASS | 2026-11-27 | [log](../../tests/logs/8.0.6/x86_64/civetweb-1.16-r1.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | civetweb 1.16-r2 | ✅ PASS | 2026-12-17 | [log](../../tests/logs/8.0.6/x86_64/civetweb-1.16-r2.log) |
+| x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | civetweb 1.16-r3 | ✅ PASS | 2026-12-23 | [log](../../tests/logs/8.0.6/x86_64/civetweb-1.16-r3.log) |
 
 The targets are stock QNX SDP 8.0 QEMU images; [docs/qemu-test-vms.md](../../docs/qemu-test-vms.md) shows how to build the same ones and run the same commands yourself.
 

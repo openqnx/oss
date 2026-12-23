@@ -18,12 +18,12 @@ DEPS="python3 python3-maturin rust openssl python3-cffi"
 RUNTIME_DEPS="python3 openssl python3-cffi"
 BUILDSYS=custom
 source "$WS/scripts/lib/pyrust.sh"
-# libc held at 0.2.186 (the lock has 0.2.191), target-lexicon at 0.13.6 with
+# libc at 0.2.191 (the lock's), target-lexicon at 0.13.6 with
 # crate-patches/ (see scripts/lib/pyrust.sh). The cc crate of the lock
 # (1.12.0) knows QNX (qcc/q++ with -V, ntoARCH-ar). The QNX port of
 # cryptography (github.com/qnx-ports/cryptography, tag qnx-50.0.0_p0)
 # replaces libc, cc and target-lexicon, for target_os = "qnx".
-PYRUST_CRATES="libc|0.2.186|- target-lexicon|0.13.6|8c447be3a2abfa84b2d91680c56600bd6b2873866de27b36ec911be705e291da"
+PYRUST_CRATES="libc|0.2.191|- target-lexicon|0.13.6|8c447be3a2abfa84b2d91680c56600bd6b2873866de27b36ec911be705e291da"
 do_fetch() { qnx_py_fetch_sdist; }
 do_patch() { qnx_pyrust_crates "$SRCROOT"; }
 # The build script runs src/_cffi_src/build_openssl.py with PYO3_PYTHON

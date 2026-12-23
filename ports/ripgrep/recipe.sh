@@ -4,12 +4,12 @@
 # (-g), encodings (-E), multi-line matches (-U) and JSON output (--json).
 # Rust, built with the QNX-enabled toolchain of ports/rust
 # (scripts/lib/rust.sh); cargo fetches the crates Cargo.lock pins.
-# 15.2.0: the newest release this toolchain builds (16.0.0 declares
-# rust-version 1.96; ports/rust is 1.90). Its Cargo.lock pins libc 0.2.186,
-# the last libc release for target_env = "nto80" (see ports/zenoh-c).
+# 16.0.0 declares rust-version 1.96 (ports/rust is 1.100.1, targets
+# x86_64-pc-qnx / aarch64-unknown-qnx). Its Cargo.lock pins libc 0.2.191,
+# which knows QNX 8 as target_os = "qnx".
 # Default features: the regex crate's engine. The optional PCRE2 engine
 # (-P, feature "pcre2") is not built.
-VERSION=15.2.0; GIT=https://github.com/BurntSushi/ripgrep.git; REF=15.2.0
+VERSION=16.0.0; GIT=https://github.com/BurntSushi/ripgrep.git; REF=16.0.0
 DEPS="rust"
 BUILDSYS=custom
 source "$WS/scripts/lib/rust.sh"
@@ -17,8 +17,9 @@ source "$WS/scripts/lib/rust.sh"
 # the released crate is fetched at the checksum Cargo.lock pins, patched, and
 # cargo is pointed at it with [patch.crates-io], as for zenoh-c.
 # memmap2: QNX has posix_madvise(), not madvise() (the QNX port of ripgrep,
-# github.com/qnx-ports/ripgrep qnx-15.2.0, replaces the same crate).
-RG_CRATE_PATCHES="memmap2|0.9.11|d1219ed1b7f229ee7104d281dd01d6802fe28bb6e95d292942c4daacdeb798c0"
+# github.com/qnx-ports/ripgrep qnx-15.2.0, replaces the same crate; its
+# memmap2 fork has qnx-v0.9.12_p0, the version ripgrep 16 pins).
+RG_CRATE_PATCHES="memmap2|0.9.12|6b0ca1155a9ecc25aa12e8313a119f32edf0255fea2f44839c4ac0a12b2ac157"
 do_patch() {
   local e name ver sum c d p
   printf '\n[patch.crates-io]\n' >> "$SRCROOT/Cargo.toml"
@@ -33,6 +34,8 @@ do_patch() {
     done
     echo "${name}-${ver//./-} = { package = \"$name\", path = \"$d\" }" >> "$SRCROOT/Cargo.toml"
   done
+  # crates that know QNX 8 only as target_os "nto" (scripts/lib/rust.sh)
+  qnx_rust_widen_nto "$SRCROOT"
 }
 do_configure() { :; }
 # The release profile without debug information and stripped (upstream's

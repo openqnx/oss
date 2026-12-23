@@ -1,0 +1,27 @@
+openssl: use OpenSSL 4's engine stubs
+
+OpenSSL 4.0 removed engines. <openssl/engine.h> still declares the ENGINE_*
+functions, but libcrypto.so.4 no longer has them, so linking libcoap-3 fails
+("undefined reference to `ENGINE_load_private_key'", ENGINE_by_id,
+ENGINE_init, ...). The PKCS#11 engine support in coap_openssl.c calls them
+unconditionally. Defining OPENSSL_ENGINE_STUBS (documented in
+openssl_user_macros(7)) turns them into inline stubs that return failure, so
+the engine paths report "engine not available" at run time, as on an OpenSSL
+built without engines. Only on OpenSSL >= 4; nothing changes on OpenSSL 3.
+
+Upstream-Status: Pending
+---
+--- a/src/coap_openssl.c
++++ b/src/coap_openssl.c
+@@ -68,6 +68,11 @@
+  + -DCOAP_OPENSSL_PKCS11_ENGINE_ID='\"pkcs11\"'
+  *
+  */
++#include <openssl/opensslv.h>
++#if OPENSSL_VERSION_MAJOR >= 4 && !defined(OPENSSL_ENGINE_STUBS)
++/* OpenSSL 4 removed engines: take its inline stubs, which report failure */
++#define OPENSSL_ENGINE_STUBS
++#endif
+ #include <openssl/ssl.h>
+ #include <openssl/engine.h>
+ #include <openssl/err.h>

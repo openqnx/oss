@@ -8,6 +8,9 @@ ring: build for QNX -- its assembly, and SystemRandom through getrandom.
   supports QNX (/dev/urandom); add QNX to the list ("the trait bound
   `SystemRandom: SecureRandom` is not satisfied" otherwise).
 
+QNX 8 is target_os "qnx" for ports/rust 1.100 and was "nto" (target_env
+"nto80") for ports/rust 1.90: both are listed.
+
 Applied to ring 0.17.14 (the version zenoh-c's and zenohd's Cargo.lock pin;
 ring still lists no QNX there) by
 ports/zenoh-c/recipe.sh.
@@ -16,21 +19,23 @@ Upstream-Status: Pending
 
 --- a/build.rs
 +++ b/build.rs
-@@ -250,6 +250,7 @@
+@@ -250,6 +250,8 @@
      "hurd",
      "illumos",
      "netbsd",
 +    "nto",
++    "qnx",
      "openbsd",
      "linux",
      "redox",
 --- a/src/rand.rs
 +++ b/src/rand.rs
-@@ -136,6 +136,7 @@
+@@ -136,6 +136,8 @@
      target_os = "illumos",
      target_os = "linux",
      target_os = "netbsd",
 +    target_os = "nto",
++    target_os = "qnx",
      target_os = "openbsd",
      target_os = "redox",
      target_os = "solaris",

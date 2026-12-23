@@ -8,7 +8,7 @@
 |---|---|
 | Upstream | https://github.com/eProsima/Fast-DDS.git (tag `v2.14.8`) |
 | Build system | CMake |
-| QNX patches | 3 |
+| QNX patches | 4 |
 | Build dependencies | [`fastcdr`](../fastcdr/) [`foonathan_memory`](../foonathan_memory/) [`tinyxml2`](../tinyxml2/) [`openssl`](../openssl/) |
 | Run-time dependencies | [`fastcdr`](../fastcdr/) [`foonathan_memory`](../foonathan_memory/) [`openssl`](../openssl/) [`tinyxml2`](../tinyxml2/) |
 | Targets | QNX SDP 8.0 — `aarch64le`, `x86_64` |
@@ -82,12 +82,13 @@ git clone --depth 1 -b v2.14.8 --recurse-submodules --shallow-submodules \
 
 ### 3. Apply the QNX patches
 
-3 patch(es), each a separate file in [`patches/`](patches/), applied in order:
+4 patch(es), each a separate file in [`patches/`](patches/), applied in order:
 
 ```bash
 patch -p1 -d src/fastdds < ports/fastdds/patches/0001-qnx-threadctl-affinity.patch
 patch -p1 -d src/fastdds < ports/fastdds/patches/0002-qnx-no-inotify-filewatch.patch
 patch -p1 -d src/fastdds < ports/fastdds/patches/0003-asio-qnx-no-sa-restart.patch
+patch -p1 -d src/fastdds < ports/fastdds/patches/0004-security-openssl-4-const-x509-name.patch
 ```
 
 **[`0001-qnx-threadctl-affinity.patch`](patches/0001-qnx-threadctl-affinity.patch)** — Fast DDS: thread affinity on QNX.
@@ -122,6 +123,24 @@ Touches: `src/cpp/utils/SystemInfo.cpp`, `thirdparty/filewatch/FileWatch.hpp` ·
 > request restart", which is the behaviour QNX has.
 
 Touches: `thirdparty/asio/asio/include/asio/detail/socket_types.hpp` · Upstream status: QNX-specific
+
+**[`0004-security-openssl-4-const-x509-name.patch`](patches/0004-security-openssl-4-const-x509-name.patch)** — security: keep X509 subject names as const for OpenSSL 4
+
+> OpenSSL 4.0 returns const X509_NAME * from X509_get_subject_name(), and
+> the build stopped in PKIDH.cpp ("invalid conversion from 'const
+> X509_NAME*' to 'X509_NAME*'", lines 507, 1203, 1515, 1945); FileProvider.cpp
+> line 80 has the same assignment. The names are only read
+> (X509_NAME_digest, X509_NAME_oneline, X509_NAME_print_ex), and those take
+> const X509_NAME * in OpenSSL 1.1.1, 3.x and 4.x, so declaring the local
+> pointers const is all that is needed and builds the same against
+> OpenSSL 3.5. Checked against the OpenSSL 4.1 headers: the other security,
+> access-control, crypto and TLS transport sources need no change
+> (Pkcs11Provider takes its OPENSSL_NO_ENGINE path, which 4.x always
+> defines; X509_STORE_get0_objects is only deprecated and still exported).
+>
+> ---
+
+Touches: `src/cpp/security/artifact_providers/FileProvider.cpp`, `src/cpp/security/authentication/PKIDH.cpp` · Upstream status: Pending
 
 ### 4. Configure, build and install into the staging tree
 
@@ -235,6 +254,7 @@ Results recorded in [`tests/results/`](../../tests/results/) (`scripts/record-re
 | aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | fastdds 2.14.4-r4 | ✅ PASS | 2026-11-27 | [log](../../tests/logs/8.0.6/aarch64le/fastdds-2.14.4-r4.log) |
 | aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | fastdds 2.14.4-r5 | ✅ PASS | 2026-12-08 | [log](../../tests/logs/8.0.6/aarch64le/fastdds-2.14.4-r5.log) |
 | aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | fastdds 2.14.8-r0 | ✅ PASS | 2026-12-21 | [log](../../tests/logs/8.0.6/aarch64le/fastdds-2.14.8-r0.log) |
+| aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | fastdds 2.14.8-r1 | ✅ PASS | 2026-12-24 | [log](../../tests/logs/8.0.6/aarch64le/fastdds-2.14.8-r1.log) |
 | x86_64 | QEMU x86_64 (mkqnximage image + SDP runtime libraries) | bundle | – | ✅ PASS | 2026-10-30 | – |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image | apk:local-dists | fastdds 2.14.4-r0 | ✅ PASS | 2026-11-01 | [log](../../tests/logs/x86_64/fastdds-2.14.4-r0.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | fastdds 2.14.4-r0 | ✅ PASS | 2026-11-21 | [log](../../tests/logs/8.0.6/x86_64/fastdds-2.14.4-r0.log) |
@@ -244,6 +264,7 @@ Results recorded in [`tests/results/`](../../tests/results/) (`scripts/record-re
 | x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | fastdds 2.14.4-r4 | ✅ PASS | 2026-11-27 | [log](../../tests/logs/8.0.6/x86_64/fastdds-2.14.4-r4.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | fastdds 2.14.4-r5 | ✅ PASS | 2026-12-08 | [log](../../tests/logs/8.0.6/x86_64/fastdds-2.14.4-r5.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | fastdds 2.14.8-r0 | ✅ PASS | 2026-12-21 | [log](../../tests/logs/8.0.6/x86_64/fastdds-2.14.8-r0.log) |
+| x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | fastdds 2.14.8-r1 | ✅ PASS | 2026-12-23 | [log](../../tests/logs/8.0.6/x86_64/fastdds-2.14.8-r1.log) |
 
 The targets are stock QNX SDP 8.0 QEMU images; [docs/qemu-test-vms.md](../../docs/qemu-test-vms.md) shows how to build the same ones and run the same commands yourself.
 

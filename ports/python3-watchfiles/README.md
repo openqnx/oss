@@ -137,7 +137,7 @@ do_install() { qnx_py_install && qnx_py_scripts "$B"/wheel/*.whl; }
 Why the configuration looks like this (from [`recipe.sh`](recipe.sh)):
 
 - watchfiles: file change notification -- watch(), awatch(), run_process() and arun_process() (restart a process on changes), filters, and the watchfiles command. Built on the Rust notify crate as a PyO3 extension (watchfiles._rust_notify, abi3) with maturin for the QNX target (scripts/lib/pyrust.sh). Used by uvicorn's --reload and by FastMCP. notify has no native backend for QNX (inotify, kqueue, FSEvents and ReadDirectoryChangesW are other systems'): its recommended watcher there is a PollWatcher with a 30 s default interval, so patch 0001 makes watchfiles force polling on QNX, at poll_delay_ms (300 ms by default).
-- libc held at 0.2.186 (the lock has 0.2.169), target-lexicon at 0.13.6 with crate-patches/ (the lock has 0.13.5; see scripts/lib/pyrust.sh). filetime: the lock's 0.2.24 sets file times on nto with futimes/lutimes, which libc has not for nto; 0.2.30 uses utimensat there, which libc 0.2.186 has. notify 8.0 compiles neither mio nor inotify for nto.
+- libc held at 0.2.191 (the lock has 0.2.169), target-lexicon at 0.13.6 with crate-patches/ (the lock has 0.13.5; see scripts/lib/pyrust.sh). filetime: the lock's 0.2.24 sets file times on nto with futimes/lutimes, which libc has not for nto; 0.2.30 uses utimensat there, which libc has (0.2.30 says "nto": qnx_rust_widen_nto adds "qnx"). notify 8.0 compiles neither mio nor inotify for nto.
 - Its console script is written as a launcher in bin/ (qnx_py_scripts).
 
 Or all of steps 2–4 at once: `./scripts/qnxbuild -a $QNX_ARCH python3-watchfiles`.
@@ -222,7 +222,9 @@ Results recorded in [`tests/results/`](../../tests/results/) (`scripts/record-re
 | Arch | Target | Installed from | Version | Result | Date | Log |
 |---|---|---|---|---|---|---|
 | aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | python3-watchfiles 1.3.0-r0 | ✅ PASS | 2026-12-12 | [log](../../tests/logs/8.0.6/aarch64le/python3-watchfiles-1.3.0-r0.log) |
+| aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | python3-watchfiles 1.3.0-r1 | ✅ PASS | 2026-12-24 | [log](../../tests/logs/8.0.6/aarch64le/python3-watchfiles-1.3.0-r1.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | python3-watchfiles 1.3.0-r0 | ✅ PASS | 2026-12-12 | [log](../../tests/logs/8.0.6/x86_64/python3-watchfiles-1.3.0-r0.log) |
+| x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | python3-watchfiles 1.3.0-r1 | ✅ PASS | 2026-12-23 | [log](../../tests/logs/8.0.6/x86_64/python3-watchfiles-1.3.0-r1.log) |
 
 The targets are stock QNX SDP 8.0 QEMU images; [docs/qemu-test-vms.md](../../docs/qemu-test-vms.md) shows how to build the same ones and run the same commands yourself.
 
@@ -249,12 +251,12 @@ DEPS="python3 python3-maturin rust"
 RUNTIME_DEPS="python3 python3-anyio"
 BUILDSYS=custom
 source "$WS/scripts/lib/pyrust.sh"
-# libc held at 0.2.186 (the lock has 0.2.169), target-lexicon at 0.13.6
+# libc held at 0.2.191 (the lock has 0.2.169), target-lexicon at 0.13.6
 # with crate-patches/ (the lock has 0.13.5; see scripts/lib/pyrust.sh).
 # filetime: the lock's 0.2.24 sets file times on nto with futimes/lutimes,
 # which libc has not for nto; 0.2.30 uses utimensat there, which libc
-# 0.2.186 has. notify 8.0 compiles neither mio nor inotify for nto.
-PYRUST_CRATES="libc|0.2.186|- target-lexicon|0.13.6|8c447be3a2abfa84b2d91680c56600bd6b2873866de27b36ec911be705e291da filetime|0.2.30|-"
+# has (0.2.30 says "nto": qnx_rust_widen_nto adds "qnx"). notify 8.0 compiles neither mio nor inotify for nto.
+PYRUST_CRATES="libc|0.2.191|- target-lexicon|0.13.6|8c447be3a2abfa84b2d91680c56600bd6b2873866de27b36ec911be705e291da filetime|0.2.30|-"
 do_fetch() { qnx_py_fetch_sdist; }
 do_patch() { qnx_pyrust_crates "$SRCROOT"; }
 do_configure() { qnx_py_venv; }

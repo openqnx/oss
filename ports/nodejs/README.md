@@ -8,7 +8,7 @@
 |---|---|
 | Upstream | https://github.com/nodejs/node.git (tag `v24.14.1`) |
 | Build system | custom (see recipe) |
-| QNX patches | 10 |
+| QNX patches | 11 |
 | Build dependencies | [`libuv`](../libuv/) [`ada`](../ada/) [`brotli`](../brotli/) [`zlib`](../zlib/) [`openssl`](../openssl/) [`c-ares`](../c-ares/) [`nghttp2`](../nghttp2/) [`simdjson`](../simdjson/) [`simdutf`](../simdutf/) [`sqlite`](../sqlite/) [`zstd`](../zstd/) [`icu`](../icu/) |
 | Run-time dependencies | [`ada`](../ada/) [`brotli`](../brotli/) [`c-ares`](../c-ares/) [`icu`](../icu/) [`libuv`](../libuv/) [`nghttp2`](../nghttp2/) [`openssl`](../openssl/) [`simdjson`](../simdjson/) [`simdutf`](../simdutf/) [`sqlite`](../sqlite/) [`zlib`](../zlib/) [`zstd`](../zstd/) |
 | Targets | QNX SDP 8.0 — `aarch64le`, `x86_64` |
@@ -82,7 +82,7 @@ git clone --depth 1 -b v24.14.1 --recurse-submodules --shallow-submodules \
 
 ### 3. Apply the QNX patches
 
-10 patch(es), each a separate file in [`patches/`](patches/), applied in order:
+11 patch(es), each a separate file in [`patches/`](patches/), applied in order:
 
 ```bash
 patch -p1 -d src/nodejs < ports/nodejs/patches/0001-qnx-from-qnx-ports.patch
@@ -95,6 +95,7 @@ patch -p1 -d src/nodejs < ports/nodejs/patches/0007-v8config-target-os-fallback-
 patch -p1 -d src/nodejs < ports/nodejs/patches/0008-v8-wasm-objects-include-v8config-first.patch
 patch -p1 -d src/nodejs < ports/nodejs/patches/0009-v8-gyp-host-trap-handler-for-qnx.patch
 patch -p1 -d src/nodejs < ports/nodejs/patches/0010-gyp-ar-response-file.patch
+patch -p1 -d src/nodejs < ports/nodejs/patches/0011-ncrypto-openssl-4.patch
 ```
 
 **[`0001-qnx-from-qnx-ports.patch`](patches/0001-qnx-from-qnx-ports.patch)** — initial qnx support
@@ -241,6 +242,25 @@ Touches: `tools/v8_gypfiles/v8.gyp` · Upstream status: QNX-specific
 
 Touches: `tools/gyp/pylib/gyp/generator/make.py` · Upstream status: QNX-specific
 
+**[`0011-ncrypto-openssl-4.patch`](patches/0011-ncrypto-openssl-4.patch)** — ncrypto: build against OpenSSL 4
+
+> Node is built with --shared-openssl against the ported OpenSSL, now 4.x.
+> OpenSSL 4.0 made ASN1_STRING opaque and returns const pointers from
+> X509_get_ext(), X509_NAME_get_entry() and X509_NAME_ENTRY_get_object/_data();
+> X509_getm_notBefore/After (behind the X509_get_notBefore/After macros) take
+> a non-const X509 now. ncrypto.cc stopped compiling (21 errors: "invalid use
+> of incomplete type 'ASN1_IA5STRING'", "invalid conversion from 'const
+> X509_NAME_ENTRY*'"). Read ASN1 strings with ASN1_STRING_get0_data() and
+> ASN1_STRING_length(), keep the X509_NAME entry pointers const, use
+> X509_get0_notBefore/After for printing, and cast the extension pointer for
+> the two print helpers, which only read it. All of these exist since OpenSSL
+> 1.1.0; the file still builds against OpenSSL 3 (checked with both headers).
+> src/crypto/*.cc needed no change.
+>
+> ---
+
+Touches: `deps/ncrypto/ncrypto.cc` · Upstream status: Pending
+
 ### 4. Configure, build and install into the staging tree
 
 This component uses its own build steps (`do_configure`, `do_build`, `do_install`), run with `S` = the source tree, `B` = the build directory:
@@ -367,6 +387,7 @@ Results recorded in [`tests/results/`](../../tests/results/) (`scripts/record-re
 | aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | nodejs 24.14.1-r1 | ✅ PASS | 2026-11-24 | [log](../../tests/logs/8.0.6/aarch64le/nodejs-24.14.1-r1.log) |
 | aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | nodejs 24.14.1-r2 | ✅ PASS | 2026-11-27 | [log](../../tests/logs/8.0.6/aarch64le/nodejs-24.14.1-r2.log) |
 | aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | nodejs 24.14.1-r3 | ✅ PASS | 2026-12-08 | [log](../../tests/logs/8.0.6/aarch64le/nodejs-24.14.1-r3.log) |
+| aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | nodejs 24.14.1-r4 | ✅ PASS | 2026-12-24 | [log](../../tests/logs/8.0.6/aarch64le/nodejs-24.14.1-r4.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image | apk:local-dists | nodejs 24.14.1-r0 | ✅ PASS | 2026-10-31 | [log](../../tests/logs/x86_64/nodejs-24.14.1-r0.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image | apk:local-dists | nodejs 24.14.1-r0 | ✅ PASS | 2026-11-01 | [log](../../tests/logs/x86_64/nodejs-24.14.1-r0.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image | apk:local-dists | nodejs 24.14.1-r1 | ✅ PASS | 2026-11-03 | [log](../../tests/logs/x86_64/nodejs-24.14.1-r1.log) |
@@ -374,6 +395,7 @@ Results recorded in [`tests/results/`](../../tests/results/) (`scripts/record-re
 | x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | nodejs 24.14.1-r1 | ✅ PASS | 2026-11-24 | [log](../../tests/logs/8.0.6/x86_64/nodejs-24.14.1-r1.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | nodejs 24.14.1-r2 | ✅ PASS | 2026-11-27 | [log](../../tests/logs/8.0.6/x86_64/nodejs-24.14.1-r2.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | nodejs 24.14.1-r3 | ✅ PASS | 2026-12-08 | [log](../../tests/logs/8.0.6/x86_64/nodejs-24.14.1-r3.log) |
+| x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | nodejs 24.14.1-r4 | ✅ PASS | 2026-12-24 | [log](../../tests/logs/8.0.6/x86_64/nodejs-24.14.1-r4.log) |
 
 The targets are stock QNX SDP 8.0 QEMU images; [docs/qemu-test-vms.md](../../docs/qemu-test-vms.md) shows how to build the same ones and run the same commands yourself.
 

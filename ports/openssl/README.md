@@ -1,4 +1,4 @@
-# openssl 3.5.10
+# openssl 4.1.1
 
 > Toolkit and libraries for TLS, DTLS, QUIC and general cryptography
 
@@ -6,7 +6,7 @@
 
 | | |
 |---|---|
-| Upstream | https://github.com/openssl/openssl.git (tag `openssl-3.5.10`) |
+| Upstream | https://github.com/openssl/openssl.git (tag `openssl-4.1.1`) |
 | Build system | custom (see recipe) |
 | QNX patches | 0 |
 | Build dependencies | none |
@@ -72,7 +72,7 @@ No other component has to be built first.
 ### 2. Get the upstream source
 
 ```bash
-git clone --depth 1 -b openssl-3.5.10 --recurse-submodules --shallow-submodules \
+git clone --depth 1 -b openssl-4.1.1 --recurse-submodules --shallow-submodules \
     https://github.com/openssl/openssl.git src/openssl
 ```
 
@@ -114,13 +114,13 @@ Or all of steps 2–4 at once: `./scripts/qnxbuild -a $QNX_ARCH openssl`.
 
 ### 5. What it installs
 
-157 files under `/usr/local`: 4 shared-library entries, 142 headers.
+156 files under `/usr/local`: 4 shared-library entries, 144 headers.
 
 ```
 /usr/local/lib/libcrypto.so
-/usr/local/lib/libcrypto.so.3
+/usr/local/lib/libcrypto.so.4
 /usr/local/lib/libssl.so
-/usr/local/lib/libssl.so.3
+/usr/local/lib/libssl.so.4
 ```
 
 The complete list is `stage/<arch>/.manifest/openssl` after a build.
@@ -181,12 +181,17 @@ PASS openssl
 2. **Staging audits** (`scripts/check-all`) over what it installs: every undefined symbol resolvable, no library taken from the SDP where this tree builds one, development links present, no duplicate files, no host binaries or build paths, no private copies of libc, every DT_NEEDED a plain soname.
 3. **On the target**: [`test_openssl`](../../tests/src/) -- a program linked against openssl the way an application would be -- run on QNX 8.0, each check printing `ok`/`FAIL`:
 
+   - run-time libcrypto major == header OPENSSL_VERSION_MAJOR
    - EVP_MD_CTX_new
    - sha256 init
    - sha256 update
    - sha256 final
    - sha256(\"abc\") matches known vector
+   - HMAC-SHA256 matches RFC 4231 case 2
+   - AES-128 matches FIPS-197 C.1
    - RAND_bytes
+   - SSL_CTX_new(TLS_method())
+   - SSL_CTX_set_min_proto_version(TLS1_2_VERSION)
 
 Results recorded in [`tests/results/`](../../tests/results/) (`scripts/record-results`, `scripts/verify-on-target`):
 
@@ -198,23 +203,25 @@ Results recorded in [`tests/results/`](../../tests/results/) (`scripts/record-re
 | aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | openssl 3.5.1-r0 | ✅ PASS | 2026-11-24 | [log](../../tests/logs/8.0.6/aarch64le/openssl-3.5.1-r0.log) |
 | aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | openssl 3.5.1-r1 | ✅ PASS | 2026-11-27 | [log](../../tests/logs/8.0.6/aarch64le/openssl-3.5.1-r1.log) |
 | aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | openssl 3.5.10-r0 | ✅ PASS | 2026-12-21 | [log](../../tests/logs/8.0.6/aarch64le/openssl-3.5.10-r0.log) |
+| aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | openssl 4.1.1-r0 | ✅ PASS | 2026-12-24 | [log](../../tests/logs/8.0.6/aarch64le/openssl-4.1.1-r0.log) |
 | x86_64 | QEMU x86_64 (mkqnximage image + SDP runtime libraries) | bundle | – | ✅ PASS | 2026-10-30 | – |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image | apk:local-dists | – | ✅ PASS | 2026-10-30 | – |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image | apk:local-dists | openssl 3.5.1-r0 | ✅ PASS | 2026-11-01 | [log](../../tests/logs/x86_64/openssl-3.5.1-r0.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | openssl 3.5.1-r0 | ✅ PASS | 2026-11-24 | [log](../../tests/logs/8.0.6/x86_64/openssl-3.5.1-r0.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | openssl 3.5.1-r1 | ✅ PASS | 2026-11-27 | [log](../../tests/logs/8.0.6/x86_64/openssl-3.5.1-r1.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | openssl 3.5.10-r0 | ✅ PASS | 2026-12-21 | [log](../../tests/logs/8.0.6/x86_64/openssl-3.5.10-r0.log) |
+| x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | openssl 4.1.1-r0 | ✅ PASS | 2026-12-23 | [log](../../tests/logs/8.0.6/x86_64/openssl-4.1.1-r0.log) |
 
 The targets are stock QNX SDP 8.0 QEMU images; [docs/qemu-test-vms.md](../../docs/qemu-test-vms.md) shows how to build the same ones and run the same commands yourself.
 
 ## Versions
 
-This recipe builds **3.5.10**. Kept from earlier: `3.5.1` ([recipe and patches](versions/3.5.1/)). Every version stays available: packages in `dists/8.0/<arch>/` (`apk add openssl=<version>`), sources in `ported/openssl/<version>/`, results per version in `tests/results/`. Newer upstream releases: `scripts/check-updates openssl`; port one with `scripts/port-update openssl`.
+This recipe builds **4.1.1**. Kept from earlier: `3.5.1` ([recipe and patches](versions/3.5.1/)), `3.5.10` ([recipe and patches](versions/3.5.10/)). Every version stays available: packages in `dists/8.0/<arch>/` (`apk add openssl=<version>`), sources in `ported/openssl/<version>/`, results per version in `tests/results/`. Newer upstream releases: `scripts/check-updates openssl`; port one with `scripts/port-update openssl`.
 
 <details><summary>recipe.sh</summary>
 
 ```bash
-VERSION=3.5.10; GIT=https://github.com/openssl/openssl.git; REF=openssl-3.5.10
+VERSION=4.1.1; GIT=https://github.com/openssl/openssl.git; REF=openssl-4.1.1
 BUILDSYS=custom
 
 do_configure() {

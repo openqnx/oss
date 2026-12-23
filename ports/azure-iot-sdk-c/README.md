@@ -8,7 +8,7 @@
 |---|---|
 | Upstream | https://github.com/Azure/azure-iot-sdk-c.git (tag `LTS_10_2026`) |
 | Build system | CMake |
-| QNX patches | 5 |
+| QNX patches | 6 |
 | Build dependencies | [`openssl`](../openssl/) [`curl`](../curl/) |
 | Run-time dependencies | [`curl`](../curl/) [`openssl`](../openssl/) |
 | Targets | QNX SDP 8.0 — `aarch64le`, `x86_64` |
@@ -87,7 +87,7 @@ git clone --depth 1 -b LTS_10_2026 --recurse-submodules --shallow-submodules \
 
 ### 3. Apply the QNX patches
 
-5 patch(es), each a separate file in [`patches/`](patches/), applied in order:
+6 patch(es), each a separate file in [`patches/`](patches/), applied in order:
 
 ```bash
 patch -p1 -d src/azure-iot-sdk-c < ports/azure-iot-sdk-c/patches/0001-qnx-from-qnx-ports.patch
@@ -95,6 +95,7 @@ patch -p1 -d src/azure-iot-sdk-c < ports/azure-iot-sdk-c/patches/0002-c-utility-
 patch -p1 -d src/azure-iot-sdk-c < ports/azure-iot-sdk-c/patches/0003-c-logging-qnx-get-thread-stack.patch
 patch -p1 -d src/azure-iot-sdk-c < ports/azure-iot-sdk-c/patches/0004-qcc-gcc-warning-flags.patch
 patch -p1 -d src/azure-iot-sdk-c < ports/azure-iot-sdk-c/patches/0005-iothub-client-double-free.patch
+patch -p1 -d src/azure-iot-sdk-c < ports/azure-iot-sdk-c/patches/0006-csr-gen-openssl-4-const-subject.patch
 ```
 
 **[`0001-qnx-from-qnx-ports.patch`](patches/0001-qnx-from-qnx-ports.patch)** — Add QNX support
@@ -152,6 +153,20 @@ Touches: `CMakeLists.txt` · Upstream status: QNX-specific
 > memory runs out); nothing else changes. A real defect, not QNX-specific.
 
 Touches: `iothub_client/src/iothub_client_core_ll.c` · Upstream status: Pending
+
+**[`0006-csr-gen-openssl-4-const-subject.patch`](patches/0006-csr-gen-openssl-4-const-subject.patch)** — c-utility csr_gen_openssl: set the CSR subject without writing through a const name
+
+> OpenSSL 4.0 returns const X509_NAME * from X509_REQ_get_subject_name().
+> csr_gen_ec_p256() added the CN to that name in place, and the build uses
+> -Werror=discarded-qualifiers ("initialization discards 'const' qualifier").
+> Build the subject in a new X509_NAME and set it with
+> X509_REQ_set_subject_name(), which copies it; this is the same request on
+> OpenSSL 3 and 4. The other OpenSSL adapters (x509_openssl.c,
+> tlsio_openssl.c) compile cleanly against OpenSSL 4.1 headers.
+>
+> ---
+
+Touches: `c-utility/adapters/csr_gen_openssl.c` · Upstream status: Pending
 
 ### 4. Configure, build and install into the staging tree
 
@@ -283,11 +298,13 @@ Results recorded in [`tests/results/`](../../tests/results/) (`scripts/record-re
 | aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | azure-iot-sdk-c 0_git-r0 | ✅ PASS | 2026-11-24 | [log](../../tests/logs/8.0.6/aarch64le/azure-iot-sdk-c-0_git-r0.log) |
 | aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | azure-iot-sdk-c 0_git-r1 | ✅ PASS | 2026-11-27 | [log](../../tests/logs/8.0.6/aarch64le/azure-iot-sdk-c-0_git-r1.log) |
 | aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | azure-iot-sdk-c 0_git-r2 | ✅ PASS | 2026-12-21 | [log](../../tests/logs/8.0.6/aarch64le/azure-iot-sdk-c-0_git-r2.log) |
+| aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | azure-iot-sdk-c 0_git-r3 | ✅ PASS | 2026-12-24 | [log](../../tests/logs/8.0.6/aarch64le/azure-iot-sdk-c-0_git-r3.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image | apk:local-dists | azure-iot-sdk-c 0_git-r0 | ✅ PASS | 2026-10-31 | [log](../../tests/logs/x86_64/azure-iot-sdk-c-0_git-r0.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image | apk:local-dists | azure-iot-sdk-c 0_git-r0 | ✅ PASS | 2026-11-01 | [log](../../tests/logs/x86_64/azure-iot-sdk-c-0_git-r0.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | azure-iot-sdk-c 0_git-r0 | ✅ PASS | 2026-11-24 | [log](../../tests/logs/8.0.6/x86_64/azure-iot-sdk-c-0_git-r0.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | azure-iot-sdk-c 0_git-r1 | ✅ PASS | 2026-11-27 | [log](../../tests/logs/8.0.6/x86_64/azure-iot-sdk-c-0_git-r1.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | azure-iot-sdk-c 0_git-r2 | ✅ PASS | 2026-12-21 | [log](../../tests/logs/8.0.6/x86_64/azure-iot-sdk-c-0_git-r2.log) |
+| x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | azure-iot-sdk-c 0_git-r3 | ✅ PASS | 2026-12-23 | [log](../../tests/logs/8.0.6/x86_64/azure-iot-sdk-c-0_git-r3.log) |
 
 The targets are stock QNX SDP 8.0 QEMU images; [docs/qemu-test-vms.md](../../docs/qemu-test-vms.md) shows how to build the same ones and run the same commands yourself.
 

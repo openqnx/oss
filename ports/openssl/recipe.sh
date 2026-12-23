@@ -1,4 +1,4 @@
-VERSION=3.5.10; GIT=https://github.com/openssl/openssl.git; REF=openssl-3.5.10
+VERSION=4.1.1; GIT=https://github.com/openssl/openssl.git; REF=openssl-4.1.1
 BUILDSYS=custom
 
 do_configure() {

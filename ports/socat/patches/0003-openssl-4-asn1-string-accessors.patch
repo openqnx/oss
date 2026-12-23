@@ -1,0 +1,22 @@
+xio-openssl: read the IP address SAN through ASN1_STRING accessors
+
+OpenSSL 4.0 made ASN1_STRING opaque, so reading the iPAddress
+subjectAltName's ->data and ->length fails to compile ("invalid use of
+incomplete typedef 'ASN1_OCTET_STRING'"). Use ASN1_STRING_get0_data() and
+ASN1_STRING_length(), which exist since OpenSSL 1.1.0.
+
+Upstream-Status: Pending
+---
+--- a/xio-openssl.c
++++ b/xio-openssl.c
+@@ -1898,8 +1898,8 @@
+ 		  case GEN_IPADD:
+ 		     {
+ 			/* binary address format */
+-			const unsigned char *data = pName->d.iPAddress->data;
+-			size_t len = pName->d.iPAddress->length;
++			const unsigned char *data = ASN1_STRING_get0_data(pName->d.iPAddress);
++			size_t len = ASN1_STRING_length(pName->d.iPAddress);
+ 			char aBuffer[INET6_ADDRSTRLEN]; 	/* canonical peername */
+ 			struct in6_addr ip6bin;
+ 

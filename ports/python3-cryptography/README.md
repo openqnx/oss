@@ -125,7 +125,7 @@ Why the configuration looks like this (from [`recipe.sh`](recipe.sh)):
 
 - cryptography (pyca): recipes and primitives for Python -- Fernet, X.509 certificates, CSRs and CRLs (parsing, building, verification), PKCS#7/#12, hashes, HMAC, KDFs (HKDF, PBKDF2, Scrypt, Argon2id), symmetric ciphers and AEADs, RSA, EC, Ed25519/Ed448, X25519/X448, DH, serialisation of keys. The backend is OpenSSL, here the ported libssl/libcrypto (ports/openssl, found with OPENSSL_DIR), reached from Rust (the openssl and openssl-sys crates) and from a small cffi-generated C module that the build compiles into the same extension (src/_cffi_src, run with the venv's cffi). A PyO3 extension module (cryptography.hazmat.bindings._rust) built with maturin for the QNX target (scripts/lib/pyrust.sh); the Python package (src/cryptography) goes into the same wheel. Cargo.lock in the source distribution pins the crates.
 - The extension links libssl and libcrypto; cffi is imported at run time.
-- libc held at 0.2.186 (the lock has 0.2.191), target-lexicon at 0.13.6 with crate-patches/ (see scripts/lib/pyrust.sh). The cc crate of the lock (1.12.0) knows QNX (qcc/q++ with -V, ntoARCH-ar). The QNX port of cryptography (github.com/qnx-ports/cryptography, tag qnx-50.0.0_p0) replaces libc, cc and target-lexicon, for target_os = "qnx".
+- libc at 0.2.191 (the lock's), target-lexicon at 0.13.6 with crate-patches/ (see scripts/lib/pyrust.sh). The cc crate of the lock (1.12.0) knows QNX (qcc/q++ with -V, ntoARCH-ar). The QNX port of cryptography (github.com/qnx-ports/cryptography, tag qnx-50.0.0_p0) replaces libc, cc and target-lexicon, for target_os = "qnx".
 - The build script runs src/_cffi_src/build_openssl.py with PYO3_PYTHON (the venv's): it needs cffi and setuptools there.
 - openssl-sys reads OPENSSL_DIR (lib/ and include/ under it) rather than asking the build machine's pkg-config; the libraries are linked as shared ones. The cffi module's C is compiled with the target's Python headers, which the build script derives from PYO3_CROSS_LIB_DIR.
 
@@ -225,7 +225,9 @@ Results recorded in [`tests/results/`](../../tests/results/) (`scripts/record-re
 | Arch | Target | Installed from | Version | Result | Date | Log |
 |---|---|---|---|---|---|---|
 | aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | python3-cryptography 51.0.1-r0 | ✅ PASS | 2026-12-12 | [log](../../tests/logs/8.0.6/aarch64le/python3-cryptography-51.0.1-r0.log) |
+| aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | python3-cryptography 51.0.1-r1 | ✅ PASS | 2026-12-24 | [log](../../tests/logs/8.0.6/aarch64le/python3-cryptography-51.0.1-r1.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | python3-cryptography 51.0.1-r0 | ✅ PASS | 2026-12-12 | [log](../../tests/logs/8.0.6/x86_64/python3-cryptography-51.0.1-r0.log) |
+| x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | python3-cryptography 51.0.1-r1 | ✅ PASS | 2026-12-23 | [log](../../tests/logs/8.0.6/x86_64/python3-cryptography-51.0.1-r1.log) |
 
 The targets are stock QNX SDP 8.0 QEMU images; [docs/qemu-test-vms.md](../../docs/qemu-test-vms.md) shows how to build the same ones and run the same commands yourself.
 
@@ -256,12 +258,12 @@ DEPS="python3 python3-maturin rust openssl python3-cffi"
 RUNTIME_DEPS="python3 openssl python3-cffi"
 BUILDSYS=custom
 source "$WS/scripts/lib/pyrust.sh"
-# libc held at 0.2.186 (the lock has 0.2.191), target-lexicon at 0.13.6 with
+# libc at 0.2.191 (the lock's), target-lexicon at 0.13.6 with
 # crate-patches/ (see scripts/lib/pyrust.sh). The cc crate of the lock
 # (1.12.0) knows QNX (qcc/q++ with -V, ntoARCH-ar). The QNX port of
 # cryptography (github.com/qnx-ports/cryptography, tag qnx-50.0.0_p0)
 # replaces libc, cc and target-lexicon, for target_os = "qnx".
-PYRUST_CRATES="libc|0.2.186|- target-lexicon|0.13.6|8c447be3a2abfa84b2d91680c56600bd6b2873866de27b36ec911be705e291da"
+PYRUST_CRATES="libc|0.2.191|- target-lexicon|0.13.6|8c447be3a2abfa84b2d91680c56600bd6b2873866de27b36ec911be705e291da"
 do_fetch() { qnx_py_fetch_sdist; }
 do_patch() { qnx_pyrust_crates "$SRCROOT"; }
 # The build script runs src/_cffi_src/build_openssl.py with PYO3_PYTHON

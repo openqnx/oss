@@ -207,7 +207,7 @@ PASS curl
    - CURL_VERSION_HTTP3 feature bit
    - \"HTTP3\" in feature_names
    - QUIC stack is ngtcp2 + nghttp3
-   - OpenSSL 3 backend (QUIC TLS API)
+   - OpenSSL 3 or later as the backend (QUIC TLS API)
    - curl_url_set parses a URL
    - host extracted
    - curl_global_init
@@ -242,6 +242,7 @@ Results recorded in [`tests/results/`](../../tests/results/) (`scripts/record-re
 | aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | curl 8.24.0-r0 | ✅ PASS | 2026-12-17 | [log](../../tests/logs/8.0.6/aarch64le/curl-8.24.0-r0.log) |
 | aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | curl 8.24.0-r1 | ❌ FAIL | 2026-12-21 | [log](../../tests/logs/8.0.6/aarch64le/curl-8.24.0-r1.log) |
 | aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | curl 8.24.0-r2 | ✅ PASS | 2026-12-22 | [log](../../tests/logs/8.0.6/aarch64le/curl-8.24.0-r2.log) |
+| aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | curl 8.24.0-r3 | ✅ PASS | 2026-12-24 | [log](../../tests/logs/8.0.6/aarch64le/curl-8.24.0-r3.log) |
 | x86_64 | QEMU x86_64 (mkqnximage image + SDP runtime libraries) | bundle | – | ✅ PASS | 2026-10-30 | – |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image | apk:local-dists | curl 8.11.1-r0 | ✅ PASS | 2026-10-31 | [log](../../tests/logs/x86_64/curl-8.11.1-r0.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image | apk:local-dists | curl 8.11.1-r1 | ✅ PASS | 2026-11-01 | [log](../../tests/logs/x86_64/curl-8.11.1-r1.log) |
@@ -252,6 +253,7 @@ Results recorded in [`tests/results/`](../../tests/results/) (`scripts/record-re
 | x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | curl 8.24.0-r0 | ✅ PASS | 2026-12-17 | [log](../../tests/logs/8.0.6/x86_64/curl-8.24.0-r0.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | curl 8.24.0-r1 | ❌ FAIL | 2026-12-21 | [log](../../tests/logs/8.0.6/x86_64/curl-8.24.0-r1.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | curl 8.24.0-r2 | ✅ PASS | 2026-12-22 | [log](../../tests/logs/8.0.6/x86_64/curl-8.24.0-r2.log) |
+| x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | curl 8.24.0-r3 | ✅ PASS | 2026-12-23 | [log](../../tests/logs/8.0.6/x86_64/curl-8.24.0-r3.log) |
 
 The targets are stock QNX SDP 8.0 QEMU images; [docs/qemu-test-vms.md](../../docs/qemu-test-vms.md) shows how to build the same ones and run the same commands yourself.
 

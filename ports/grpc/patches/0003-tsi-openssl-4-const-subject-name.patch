@@ -1,0 +1,21 @@
+tsi: keep X509_get_subject_name()'s result const (OpenSSL 4)
+
+OpenSSL 4.0 returns const X509_NAME * from X509_get_subject_name(); storing
+it in a plain X509_NAME * is an error in C++ ("invalid conversion from
+'const X509_NAME*' to 'X509_NAME*'"). The name is only printed
+(X509_NAME_print_ex takes const since 1.1.0), so declare the local const.
+Builds unchanged against OpenSSL 3.
+
+Upstream-Status: Pending
+---
+--- a/src/core/tsi/ssl_transport_security_utils.cc
++++ b/src/core/tsi/ssl_transport_security_utils.cc
+@@ -486,7 +486,7 @@
+   if (cert == nullptr) {
+     return absl::InvalidArgumentError("cert is null");
+   }
+-  X509_NAME* subject_name = X509_get_subject_name(cert);
++  const X509_NAME* subject_name = X509_get_subject_name(cert);
+   if (subject_name == nullptr) {
+     return absl::NotFoundError("Could not get subject name from certificate.");
+   }

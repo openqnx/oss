@@ -89,21 +89,21 @@ tar xf dist/$(basename $URL) -C src/python3-maturin --strip-components=1
 patch -p1 -d src/python3-maturin < ports/python3-maturin/patches/0001-qnx-target.patch
 ```
 
-**[`0001-qnx-target.patch`](patches/0001-qnx-target.patch)** — Build wheels for QNX 8 (target_os "nto").
+**[`0001-qnx-target.patch`](patches/0001-qnx-target.patch)** — Build wheels for QNX 8 (target_os "qnx").
 
 > maturin maps the operating system of the Rust target, as target-lexicon
 > parses it, to its own list and stops at any other ("The operating system
-> Nto is not supported"). With target-lexicon taught "nto" (this port's
-> crate-patches/target-lexicon-0.13.6-qnx-nto.patch), QNX 8 is added: a Unix
-> system with x86_64 and aarch64, Python's name for it is "qnx"
-> (platform.system() is "QNX"). The extension module suffix and the
-> platform tag come from the target's sysconfig data and
-> _PYTHON_HOST_PLATFORM when cross compiling, as for the other systems
-> maturin knows no fixed suffix for.
+> Qnx is not supported"). With target-lexicon taught "qnx" (this port's
+> crate-patches/target-lexicon-0.13.6-qnx.patch), QNX 8 is added: a Unix
+> system with x86_64 and aarch64 (Rust targets x86_64-pc-qnx and
+> aarch64-unknown-qnx), Python's name for it is "qnx" (platform.system() is
+> "QNX"). The extension module suffix and the platform tag come from the
+> target's sysconfig data and _PYTHON_HOST_PLATFORM when cross compiling, as
+> for the other systems maturin knows no fixed suffix for.
 >
 > The QNX port of maturin (github.com/qnx-ports/maturin, tag qnx-1.16.0_p0)
-> makes the same change for target_os = "qnx", the name newer Rust
-> toolchains use; ports/rust 1.90 says "nto".
+> makes the same change. (Until ports/rust 1.90, whose QNX 8 targets said
+> target_os "nto", this mapped target-lexicon's "nto".)
 
 Touches: `src/target/mod.rs` · Upstream status: Pending
 
@@ -129,7 +129,7 @@ do_configure() { :; }
 
 ```bash
 do_build() {
-  [ -x "$MATURIN_HOME/bin/maturin" ] && return 0
+  _maturin_have && return 0
   cd "$S" && env -u CC -u CXX -u CFLAGS -u CXXFLAGS -u LDFLAGS -u CPPFLAGS \
     -u PKG_CONFIG_LIBDIR -u PKG_CONFIG_SYSROOT_DIR -u PKG_CONFIG_PATH \
     PATH="$WS/hosttools/rust/bin:$PATH" \
@@ -139,10 +139,10 @@ do_build() {
 
 ```bash
 do_install() {
-  [ -x "$MATURIN_HOME/bin/maturin" ] || install -Dm755 "$B/target/release/maturin" "$MATURIN_HOME/bin/maturin" || return 1
+  _maturin_have || { install -Dm755 "$B/target/release/maturin" "$MATURIN_HOME/bin/maturin" && _maturin_stamp > "$MATURIN_HOME/.built-with"; } || return 1
   "$MATURIN_HOME/bin/maturin" --version || return 1
   install -d "$STAGE$PREFIX/share/doc/maturin-qnx"
-  echo "maturin $VERSION with the QNX 8 targets: build-host tool in hosttools/maturin (Rust extension modules for x86_64-pc-nto-qnx800, aarch64-unknown-nto-qnx800)." \
+  echo "maturin $VERSION with the QNX 8 targets: build-host tool in hosttools/maturin (Rust extension modules for x86_64-pc-qnx, aarch64-unknown-qnx)." \
     > "$STAGE$PREFIX/share/doc/maturin-qnx/README"
 }
 ```
@@ -151,7 +151,7 @@ Why the configuration looks like this (from [`recipe.sh`](recipe.sh)):
 
 - maturin: builds and packs Rust crates with PyO3 (or cffi) bindings, and Rust programs, as Python wheels. Here it is the build machine's tool that the Rust extension modules (python3-jiter, python3-pydantic-core, python3-safetensors, python3-cryptography) are cross built with (scripts/lib/pyrust.sh): patches/ adds the QNX target, and target-lexicon, which maturin and PyO3 parse the target with, is patched to know it (crate-patches/). It is a build-host tool, like ports/rust: built once, for the build machine, into hosttools/maturin. The staging tree only gets a note. maturin for QNX itself (to build extensions on a QNX machine) is not built yet: its crates need QNX changes this port does not have (platform-info: QNX's utsname has no domainname; fs4: no allocate() for QNX; libc held at 0.2.186 conflicts with cargo-zigbuild's ^0.2.189).
 - target-lexicon held at 0.13.6 and patched (see scripts/lib/pyrust.sh). The build machine's libc crate is not held back: this is a Linux program.
-- Without the default features: no upload to PyPI (TLS, keyring), no zig or xwin cross compilation, no SBOM and no auditwheel (Linux wheels only); the build, sdist and pep517 commands stay. Compiled for the build machine: the QNX compiler settings of the build environment are kept away from it.
+- Without the default features: no upload to PyPI (TLS, keyring), no zig or xwin cross compilation, no SBOM and no auditwheel (Linux wheels only); the build, sdist and pep517 commands stay. Compiled for the build machine: the QNX compiler settings of the build environment are kept away from it. hosttools/maturin is kept while it is this version built by this hosttools/rust (the QNX target names follow the toolchain's: a maturin made for ports/rust 1.90 knows only target_os "nto"); otherwise rebuilt.
 
 Or all of steps 2–4 at once: `./scripts/qnxbuild -a $QNX_ARCH python3-maturin`.
 
@@ -218,7 +218,7 @@ PASS python3-maturin
 3. **On the target**: [`test_python3_maturin`](../../tests/src/) -- a program linked against python3-maturin the way an application would be -- run on QNX 8.0, each check printing `ok`/`FAIL`:
 
    - the note names maturin …
-   - the note names both QNX targets
+   - the note names both QNX targets (x86_64-pc-qnx, aarch64-unknown-qnx)
    - this Python loads … extension modules
    - …: one dist-info (…)
    - …: WHEEL Generator maturin (…), Wheel-Version 1.0, not purelib
@@ -236,8 +236,10 @@ Results recorded in [`tests/results/`](../../tests/results/) (`scripts/record-re
 |---|---|---|---|---|---|---|
 | aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | python3-maturin 1.16.0-r0 | ✅ PASS | 2026-12-12 | [log](../../tests/logs/8.0.6/aarch64le/python3-maturin-1.16.0-r0.log) |
 | aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | python3-maturin 1.16.0-r0 | ✅ PASS | 2026-12-21 | [log](../../tests/logs/8.0.6/aarch64le/python3-maturin-1.16.0-r0.log) |
+| aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | python3-maturin 1.16.0-r1 | ✅ PASS | 2026-12-24 | [log](../../tests/logs/8.0.6/aarch64le/python3-maturin-1.16.0-r1.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | python3-maturin 1.16.0-r0 | ✅ PASS | 2026-12-12 | [log](../../tests/logs/8.0.6/x86_64/python3-maturin-1.16.0-r0.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | python3-maturin 1.16.0-r0 | ✅ PASS | 2026-12-21 | [log](../../tests/logs/8.0.6/x86_64/python3-maturin-1.16.0-r0.log) |
+| x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | python3-maturin 1.16.0-r1 | ✅ PASS | 2026-12-23 | [log](../../tests/logs/8.0.6/x86_64/python3-maturin-1.16.0-r1.log) |
 
 The targets are stock QNX SDP 8.0 QEMU images; [docs/qemu-test-vms.md](../../docs/qemu-test-vms.md) shows how to build the same ones and run the same commands yourself.
 
@@ -277,18 +279,23 @@ do_configure() { :; }
 # xwin cross compilation, no SBOM and no auditwheel (Linux wheels only); the
 # build, sdist and pep517 commands stay. Compiled for the build machine:
 # the QNX compiler settings of the build environment are kept away from it.
+# hosttools/maturin is kept while it is this version built by this
+# hosttools/rust (the QNX target names follow the toolchain's: a maturin
+# made for ports/rust 1.90 knows only target_os "nto"); otherwise rebuilt.
+_maturin_stamp() { echo "$VERSION $("$WS/hosttools/rust/bin/rustc" --version 2>/dev/null)"; }
+_maturin_have() { [ -x "$MATURIN_HOME/bin/maturin" ] && [ "$(cat "$MATURIN_HOME/.built-with" 2>/dev/null)" = "$(_maturin_stamp)" ]; }
 do_build() {
-  [ -x "$MATURIN_HOME/bin/maturin" ] && return 0
+  _maturin_have && return 0
   cd "$S" && env -u CC -u CXX -u CFLAGS -u CXXFLAGS -u LDFLAGS -u CPPFLAGS \
     -u PKG_CONFIG_LIBDIR -u PKG_CONFIG_SYSROOT_DIR -u PKG_CONFIG_PATH \
     PATH="$WS/hosttools/rust/bin:$PATH" \
     cargo build --release --no-default-features --target-dir "$B/target"
 }
 do_install() {
-  [ -x "$MATURIN_HOME/bin/maturin" ] || install -Dm755 "$B/target/release/maturin" "$MATURIN_HOME/bin/maturin" || return 1
+  _maturin_have || { install -Dm755 "$B/target/release/maturin" "$MATURIN_HOME/bin/maturin" && _maturin_stamp > "$MATURIN_HOME/.built-with"; } || return 1
   "$MATURIN_HOME/bin/maturin" --version || return 1
   install -d "$STAGE$PREFIX/share/doc/maturin-qnx"
-  echo "maturin $VERSION with the QNX 8 targets: build-host tool in hosttools/maturin (Rust extension modules for x86_64-pc-nto-qnx800, aarch64-unknown-nto-qnx800)." \
+  echo "maturin $VERSION with the QNX 8 targets: build-host tool in hosttools/maturin (Rust extension modules for x86_64-pc-qnx, aarch64-unknown-qnx)." \
     > "$STAGE$PREFIX/share/doc/maturin-qnx/README"
 }
 ```

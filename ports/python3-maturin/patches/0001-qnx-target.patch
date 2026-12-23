@@ -1,18 +1,18 @@
-Build wheels for QNX 8 (target_os "nto").
+Build wheels for QNX 8 (target_os "qnx").
 
 maturin maps the operating system of the Rust target, as target-lexicon
 parses it, to its own list and stops at any other ("The operating system
-Nto is not supported"). With target-lexicon taught "nto" (this port's
-crate-patches/target-lexicon-0.13.6-qnx-nto.patch), QNX 8 is added: a Unix
-system with x86_64 and aarch64, Python's name for it is "qnx"
-(platform.system() is "QNX"). The extension module suffix and the
-platform tag come from the target's sysconfig data and
-_PYTHON_HOST_PLATFORM when cross compiling, as for the other systems
-maturin knows no fixed suffix for.
+Qnx is not supported"). With target-lexicon taught "qnx" (this port's
+crate-patches/target-lexicon-0.13.6-qnx.patch), QNX 8 is added: a Unix
+system with x86_64 and aarch64 (Rust targets x86_64-pc-qnx and
+aarch64-unknown-qnx), Python's name for it is "qnx" (platform.system() is
+"QNX"). The extension module suffix and the platform tag come from the
+target's sysconfig data and _PYTHON_HOST_PLATFORM when cross compiling, as
+for the other systems maturin knows no fixed suffix for.
 
 The QNX port of maturin (github.com/qnx-ports/maturin, tag qnx-1.16.0_p0)
-makes the same change for target_os = "qnx", the name newer Rust
-toolchains use; ports/rust 1.90 says "nto".
+makes the same change. (Until ports/rust 1.90, whose QNX 8 targets said
+target_os "nto", this mapped target-lexicon's "nto".)
 
 Upstream-Status: Pending
 
@@ -46,8 +46,8 @@ Upstream-Status: Pending
              OperatingSystem::Aix => Os::Aix,
              OperatingSystem::Hurd => Os::Hurd,
              OperatingSystem::Cygwin => Os::Cygwin,
-+            // QNX 8: target_os "nto" (x86_64-pc-nto-qnx800, aarch64-unknown-nto-qnx800)
-+            OperatingSystem::Nto => Os::Qnx,
++            // QNX 8: target_os "qnx" (x86_64-pc-qnx, aarch64-unknown-qnx)
++            OperatingSystem::Qnx => Os::Qnx,
              unsupported => bail!("The operating system {:?} is not supported", unsupported),
          };
  

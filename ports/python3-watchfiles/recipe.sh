@@ -14,12 +14,12 @@ DEPS="python3 python3-maturin rust"
 RUNTIME_DEPS="python3 python3-anyio"
 BUILDSYS=custom
 source "$WS/scripts/lib/pyrust.sh"
-# libc held at 0.2.186 (the lock has 0.2.169), target-lexicon at 0.13.6
+# libc held at 0.2.191 (the lock has 0.2.169), target-lexicon at 0.13.6
 # with crate-patches/ (the lock has 0.13.5; see scripts/lib/pyrust.sh).
 # filetime: the lock's 0.2.24 sets file times on nto with futimes/lutimes,
 # which libc has not for nto; 0.2.30 uses utimensat there, which libc
-# 0.2.186 has. notify 8.0 compiles neither mio nor inotify for nto.
-PYRUST_CRATES="libc|0.2.186|- target-lexicon|0.13.6|8c447be3a2abfa84b2d91680c56600bd6b2873866de27b36ec911be705e291da filetime|0.2.30|-"
+# has (0.2.30 says "nto": qnx_rust_widen_nto adds "qnx"). notify 8.0 compiles neither mio nor inotify for nto.
+PYRUST_CRATES="libc|0.2.191|- target-lexicon|0.13.6|8c447be3a2abfa84b2d91680c56600bd6b2873866de27b36ec911be705e291da filetime|0.2.30|-"
 do_fetch() { qnx_py_fetch_sdist; }
 do_patch() { qnx_pyrust_crates "$SRCROOT"; }
 do_configure() { qnx_py_venv; }

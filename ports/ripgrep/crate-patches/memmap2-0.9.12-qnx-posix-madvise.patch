@@ -1,0 +1,111 @@
+Use posix_madvise() on QNX, which has no madvise().
+
+memmap2 calls madvise() and names its advice values after libc's MADV_*
+constants on every Unix. QNX's libc has neither: <sys/mman.h> declares
+posix_madvise() and POSIX_MADV_NORMAL, _RANDOM, _SEQUENTIAL, _WILLNEED and
+_DONTNEED, and the libc crate exposes exactly those for QNX (0.2.191, the
+release ripgrep 16's Cargo.lock pins, still has no MADV_* for QNX), so the
+crate does not compile there ("cannot find value MADV_NORMAL in crate
+libc"). The five advice values every platform has take the POSIX_MADV_*
+values on QNX, and advise() calls posix_madvise(), which returns the error
+number instead of setting errno. ripgrep advises its file mappings
+(Advice::Sequential) on every Unix.
+
+The QNX port of memmap2 (github.com/qnx-ports/memmap2-rs, tag
+qnx-v0.9.12_p0, commit f70e762 "qnx: add support") makes the same
+posix_madvise() change for target_os = "qnx"; the advice values are added
+here because the released libc crate lacks the MADV_* names for QNX.
+(For ripgrep 15.2.0 this was memmap2 0.9.11 and target_os = "nto", the
+QNX 8 name of ports/rust 1.90.)
+
+Upstream-Status: Pending
+
+diff -ru a/src/advice.rs b/src/advice.rs
+--- a/src/advice.rs
++++ b/src/advice.rs
+@@ -1,3 +1,16 @@
++// QNX has no madvise(): it has posix_madvise() and the POSIX_MADV_* advice
++// values, which is what the advice common to all platforms maps to there.
++#[cfg(target_os = "qnx")]
++mod madv {
++    pub const MADV_NORMAL: libc::c_int = libc::POSIX_MADV_NORMAL;
++    pub const MADV_RANDOM: libc::c_int = libc::POSIX_MADV_RANDOM;
++    pub const MADV_SEQUENTIAL: libc::c_int = libc::POSIX_MADV_SEQUENTIAL;
++    pub const MADV_WILLNEED: libc::c_int = libc::POSIX_MADV_WILLNEED;
++    pub const MADV_DONTNEED: libc::c_int = libc::POSIX_MADV_DONTNEED;
++}
++#[cfg(not(target_os = "qnx"))]
++use libc as madv;
++
+ /// Values supported by [`Mmap::advise`][crate::Mmap::advise] and [`MmapMut::advise`][crate::MmapMut::advise] functions.
+ ///
+ /// See [madvise()](https://man7.org/linux/man-pages/man2/madvise.2.html) map page.
+@@ -7,26 +20,26 @@
+     /// **MADV_NORMAL**
+     ///
+     /// No special treatment.  This is the default.
+-    Normal = libc::MADV_NORMAL,
++    Normal = madv::MADV_NORMAL,
+ 
+     /// **MADV_RANDOM**
+     ///
+     /// Expect page references in random order.  (Hence, read
+     /// ahead may be less useful than normally.)
+-    Random = libc::MADV_RANDOM,
++    Random = madv::MADV_RANDOM,
+ 
+     /// **MADV_SEQUENTIAL**
+     ///
+     /// Expect page references in sequential order.  (Hence, pages
+     /// in the given range can be aggressively read ahead, and may
+     /// be freed soon after they are accessed.)
+-    Sequential = libc::MADV_SEQUENTIAL,
++    Sequential = madv::MADV_SEQUENTIAL,
+ 
+     /// **MADV_WILLNEED**
+     ///
+     /// Expect access in the near future.  (Hence, it might be a
+     /// good idea to read some pages ahead.)
+-    WillNeed = libc::MADV_WILLNEED,
++    WillNeed = madv::MADV_WILLNEED,
+ 
+     /// **MADV_DONTFORK** - Linux only (since Linux 2.6.16)
+     ///
+@@ -285,7 +298,7 @@
+     /// Using the returned value with conceptually write to the
+     /// mapped pages, i.e. borrowing the mapping when the pages
+     /// are freed results in undefined behaviour.
+-    DontNeed = libc::MADV_DONTNEED,
++    DontNeed = madv::MADV_DONTNEED,
+ 
+     //
+     // The rest are Linux-specific
+diff -ru a/src/unix.rs b/src/unix.rs
+--- a/src/unix.rs
++++ b/src/unix.rs
+@@ -472,7 +472,24 @@
+         #[cfg(target_os = "aix")]
+         let ptr = self.ptr.offset(offset).cast();
+ 
++        // QNX has no madvise(). posix_madvise() takes the same arguments, but
++        // returns the error number instead of setting errno.
++        #[cfg(target_os = "qnx")]
++        {
++            if len == 0 {
++                return Ok(());
++            }
++            // SAFETY: ptr and len are valid. The burden of giving a safe `advice` value is on the caller.
++            let errno = unsafe { libc::posix_madvise(ptr, len, advice) };
++            if errno == 0 {
++                Ok(())
++            } else {
++                Err(io::Error::from_raw_os_error(errno))
++            }
++        }
++
+         // SAFETY: ptr and len are valid. The burden of giving a safe `advice` value is on the caller.
++        #[cfg(not(target_os = "qnx"))]
+         if unsafe { libc::madvise(ptr, len, advice) } != 0 {
+             Err(io::Error::last_os_error())
+         } else {
+b/src에만: unix.rs.orig

@@ -25,13 +25,16 @@ socket2|0.6.5|c3d1e2c7f27f8d4cb10542a02c49005dbd6e93095799d6f3be745fae9f8fedd4
 tokio|1.53.2|e95f91fcc7a621e8b030f6aa23c71fe9838ae2fb4d8118b75602a328f5144044"
 # (tokio 1.53.2 is zenohd's lock only; zenoh-c's lock has 1.54.1, which needs
 # no change.)
-# libc held at 0.2.186, the last release for target_env = "nto80" (the QNX 8
-# target of ports/rust 1.90); see ports/zenoh-c/recipe.sh.
-ZENOH_LIBC=0.2.186
+# libc held at 0.2.191, which knows QNX 8 as target_os = "qnx" (the name of
+# ports/rust 1.100); zenohd's own crates, the crates of the lock and the
+# crate patches that know it only as "nto" get "qnx" added
+# (qnx_rust_widen_nto, scripts/lib/rust.sh); see ports/zenoh-c/recipe.sh.
+ZENOH_LIBC=0.2.191
 do_patch() {
   local e name ver sum c d p
   # Before the [patch] section, which would otherwise be resolved into the lock.
   ( cd "$SRCROOT" && qnx_rust_env cargo update -q -p libc --precise "$ZENOH_LIBC" ) || return 1
+  qnx_rust_widen_nto_tree "$SRCROOT"
   printf '\n[patch.crates-io]\n' >> "$SRCROOT/Cargo.toml"
   for e in $ZENOHD_CRATE_PATCHES; do
     IFS='|' read -r name ver sum <<<"$e"
@@ -44,6 +47,7 @@ do_patch() {
     done
     echo "${name}-${ver//./-} = { package = \"$name\", path = \"$d\" }" >> "$SRCROOT/Cargo.toml"
   done
+  qnx_rust_widen_nto "$SRCROOT"
 }
 ZENOHD_FEATURES="zenoh/auth_pubkey,zenoh/auth_usrpwd,zenoh/transport_multilink,zenoh/transport_compression,zenoh/transport_quic,zenoh/transport_quic_datagram,zenoh/transport_tcp,zenoh/transport_tls,zenoh/transport_udp,zenoh/transport_ws"
 do_configure() { :; }

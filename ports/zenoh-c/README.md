@@ -91,7 +91,8 @@ patch -p1 -d src/zenoh-c < ports/zenoh-c/patches/0001-qnx-soname.patch
 **[`0001-qnx-soname.patch`](patches/0001-qnx-soname.patch)** — zenoh-c: give libzenohc.so its SONAME on QNX too.
 
 > build.rs passes -Wl,-soname,libzenohc.so only when the target OS is
-> linux. Without a SONAME on QNX (target_os "nto"), a program linked
+> linux. Without a SONAME on QNX (target_os "nto", or "qnx" as newer
+> rustc names it), a program linked
 > against the library through CMake's imported target records the build
 > machine's absolute path to it as DT_NEEDED
 > (/home/.../stage/<arch>/usr/local/lib/libzenohc.so), and on the target
@@ -118,6 +119,7 @@ do_patch() {
   # libc held at $ZENOH_LIBC (see above). Before the [patch] sections below,
   # which would otherwise be resolved into the lock as well.
   ( cd "$SRCROOT" && qnx_rust_env cargo update -q -p libc --precise "$ZENOH_LIBC" ) || return 1
+  qnx_rust_widen_nto_tree "$SRCROOT"
   printf '\n[patch.crates-io]\n' | _cargo_append
   for e in $ZENOHC_CRATE_PATCHES; do
     IFS='|' read -r name ver sum <<<"$e"
@@ -130,6 +132,7 @@ do_patch() {
     done
     echo "${name}-${ver//./-} = { package = \"$name\", path = \"$d\" }" | _cargo_append
   done
+  qnx_rust_widen_nto "$SRCROOT" _cargo_append || return 1
   _zenoh_git_patch
 }
 ```
@@ -155,7 +158,7 @@ Why the configuration looks like this (from [`recipe.sh`](recipe.sh)):
 
 - Eclipse Zenoh's C API. The library is Rust (zenoh) behind a C ABI: its CMake runs cargo, here with the QNX-enabled Rust toolchain from ports/rust (ZENOHC_CUSTOM_TARGET names the QNX target; scripts/lib/rust.sh sets the qcc linker and the cc crate's compiler). Cargo fetches the crates zenoh-c's Cargo.lock pins.
 - Crates that need a QNX change (crate-patches/<crate>-<version>-*.patch): the released crate is fetched at the checksum Cargo.lock pins, patched, and cargo is pointed at it with [patch.crates-io]. Cargo.toml is generated from Cargo.toml.in, so the entry goes into both.
-- The libc crate from 0.2.187 on knows QNX 8 only as target_os = "qnx" (what newer rustc calls it); ports/rust 1.90 says target_os = "nto" with target_env = "nto80", for which libc 0.2.191 (the lock's) stops with "Unsupported arch". 0.2.186 is the last release with nto80 and meets every libc requirement in the lock (nix 0.31's ^0.2.186 is the highest).
+- The libc crate from 0.2.187 on knows QNX 8 as target_os = "qnx", the name of ports/rust 1.100 (x86_64-pc-qnx, aarch64-unknown-qnx); 0.2.191 is the lock's. (For ports/rust 1.90, target_os = "nto" with target_env = "nto80", this was 0.2.186, the last release with nto80.) The crates of the lock that know QNX 8 only as "nto" (tokio, mio, socket2, getrandom, errno, nix, rustix, ...) and the crate patches below, written for that name, get "qnx" added by qnx_rust_widen_nto (scripts/lib/rust.sh).
 - Cargo manifests that get the [patch.crates-io] section: zenoh-c's (Cargo.toml and the Cargo.toml.in it is generated from) and build-resources/opaque-types', a separate workspace that build.rs builds for the target to read the sizes of zenoh's types -- unpatched, that build failed on the same crates and build.rs stopped with "no sigatures found for building generic z_call".
 - zenoh itself is a git dependency (release/1.10.2, pinned to a commit in Cargo.lock): it is checked out at that commit, crate-patches/zenoh-*.patch are applied to the workspace, and every crate Cargo.lock takes from that repository is pointed at the checkout with [patch."<repository>"]. In opaque-types the zenoh git dependencies are made path dependencies instead: build.rs builds it --offline with the main build's Cargo.lock, which then has the checkout's (path) packages and no git commit, so a [patch] there made cargo look up the git branch offline and fail ("failed to get `zenoh` as a dependency of package opaque-types").
 - zenoh-c's default features except transport_unixsock-stream: that transport is built on the nix crate, which has no QNX support (no errno table for target_os = "nto", in 0.29 or upstream). TCP, UDP, QUIC (with datagrams), TLS and WebSocket transports are all in.
@@ -245,12 +248,16 @@ Results recorded in [`tests/results/`](../../tests/results/) (`scripts/record-re
 | aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | zenoh-c 1.10.2-r0 | ✅ PASS | 2026-11-24 | [log](../../tests/logs/8.0.6/aarch64le/zenoh-c-1.10.2-r0.log) |
 | aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | zenoh-c 1.10.2-r1 | ✅ PASS | 2026-11-24 | [log](../../tests/logs/8.0.6/aarch64le/zenoh-c-1.10.2-r1.log) |
 | aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | zenoh-c 1.10.2-r2 | ✅ PASS | 2026-11-28 | [log](../../tests/logs/8.0.6/aarch64le/zenoh-c-1.10.2-r2.log) |
+| aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | zenoh-c 1.10.2-r3 | ✅ PASS | 2026-12-24 | [log](../../tests/logs/8.0.6/aarch64le/zenoh-c-1.10.2-r3.log) |
+| aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | zenoh-c 1.10.2-r4 | ✅ PASS | 2026-12-24 | [log](../../tests/logs/8.0.6/aarch64le/zenoh-c-1.10.2-r4.log) |
 | x86_64 | QEMU x86_64 (mkqnximage image + SDP runtime libraries) | bundle | – | ✅ PASS | 2026-10-30 | – |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image | apk:local-dists | zenoh-c 1.2.1-r0 | ✅ PASS | 2026-11-01 | [log](../../tests/logs/x86_64/zenoh-c-1.2.1-r0.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | zenoh-c 1.2.1-r0 | ✅ PASS | 2026-11-21 | [log](../../tests/logs/8.0.6/x86_64/zenoh-c-1.2.1-r0.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | zenoh-c 1.10.2-r0 | ✅ PASS | 2026-11-24 | [log](../../tests/logs/8.0.6/x86_64/zenoh-c-1.10.2-r0.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | zenoh-c 1.10.2-r1 | ✅ PASS | 2026-11-24 | [log](../../tests/logs/8.0.6/x86_64/zenoh-c-1.10.2-r1.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | zenoh-c 1.10.2-r2 | ✅ PASS | 2026-11-27 | [log](../../tests/logs/8.0.6/x86_64/zenoh-c-1.10.2-r2.log) |
+| x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | zenoh-c 1.10.2-r3 | ✅ PASS | 2026-12-23 | [log](../../tests/logs/8.0.6/x86_64/zenoh-c-1.10.2-r3.log) |
+| x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | zenoh-c 1.10.2-r4 | ✅ PASS | 2026-12-24 | [log](../../tests/logs/8.0.6/x86_64/zenoh-c-1.10.2-r4.log) |
 
 The targets are stock QNX SDP 8.0 QEMU images; [docs/qemu-test-vms.md](../../docs/qemu-test-vms.md) shows how to build the same ones and run the same commands yourself.
 
@@ -281,12 +288,14 @@ pnet_datalink|0.35.0|e79e70ec0be163102a332e1d2d5586d362ad76b01cec86f830241f2b645
 socket2|0.5.10|e22376abed350d73dd1cd119b57ffccad95b4e585a7cda43e286245ce23c0678
 socket2|0.6.5|c3d1e2c7f27f8d4cb10542a02c49005dbd6e93095799d6f3be745fae9f8fedd4
 ctor|0.4.3|ec09e802f5081de6157da9a75701d6c713d8dc3ba52571fd4bd25f412644e8a6"
-# The libc crate from 0.2.187 on knows QNX 8 only as target_os = "qnx" (what
-# newer rustc calls it); ports/rust 1.90 says target_os = "nto" with
-# target_env = "nto80", for which libc 0.2.191 (the lock's) stops with
-# "Unsupported arch". 0.2.186 is the last release with nto80 and meets every
-# libc requirement in the lock (nix 0.31's ^0.2.186 is the highest).
-ZENOH_LIBC=0.2.186
+# The libc crate from 0.2.187 on knows QNX 8 as target_os = "qnx", the name
+# of ports/rust 1.100 (x86_64-pc-qnx, aarch64-unknown-qnx); 0.2.191 is the
+# lock's. (For ports/rust 1.90, target_os = "nto" with target_env = "nto80",
+# this was 0.2.186, the last release with nto80.) The crates of the lock
+# that know QNX 8 only as "nto" (tokio, mio, socket2, getrandom, errno, nix,
+# rustix, ...) and the crate patches below, written for that name, get
+# "qnx" added by qnx_rust_widen_nto (scripts/lib/rust.sh).
+ZENOH_LIBC=0.2.191
 # Cargo manifests that get the [patch.crates-io] section: zenoh-c's (Cargo.toml
 # and the Cargo.toml.in it is generated from) and build-resources/opaque-types',
 # a separate workspace that build.rs builds for the target to read the sizes of
@@ -298,6 +307,7 @@ do_patch() {
   # libc held at $ZENOH_LIBC (see above). Before the [patch] sections below,
   # which would otherwise be resolved into the lock as well.
   ( cd "$SRCROOT" && qnx_rust_env cargo update -q -p libc --precise "$ZENOH_LIBC" ) || return 1
+  qnx_rust_widen_nto_tree "$SRCROOT"
   printf '\n[patch.crates-io]\n' | _cargo_append
   for e in $ZENOHC_CRATE_PATCHES; do
     IFS='|' read -r name ver sum <<<"$e"
@@ -310,6 +320,7 @@ do_patch() {
     done
     echo "${name}-${ver//./-} = { package = \"$name\", path = \"$d\" }" | _cargo_append
   done
+  qnx_rust_widen_nto "$SRCROOT" _cargo_append || return 1
   _zenoh_git_patch
 }
 # zenoh itself is a git dependency (release/1.10.2, pinned to a commit in
@@ -332,6 +343,7 @@ _zenoh_git_patch() {
   for p in "$RECIPE_DIR/zenoh-c/crate-patches/zenoh-${commit:0:7}"-*.patch; do
     echo "-- zenoh patch $(basename "$p")"; patch -p1 -d "$d" < "$p" || return 1
   done
+  qnx_rust_widen_nto_tree "$d"
   printf '\n[patch."%s"]\n' "$ZENOH_GIT" | tee -a "$SRCROOT/Cargo.toml" >> "$SRCROOT/Cargo.toml.in"
   # Crate names from the lock file entries with that source, and the
   # directory of each in the workspace (the Cargo.toml naming it).

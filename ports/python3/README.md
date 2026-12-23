@@ -9,7 +9,7 @@
 | Upstream | https://www.python.org/ftp/python/3.14.0/Python-3.14.0.tar.xz |
 | SHA-256 | `2299dae542d395ce3883aca00d3c910307cd68e0b2f7336098c8e7b7eee9f3e9` |
 | Build system | GNU Autotools |
-| QNX patches | 7 |
+| QNX patches | 8 |
 | Build dependencies | [`zlib`](../zlib/) [`openssl`](../openssl/) [`libffi`](../libffi/) [`expat`](../expat/) [`bzip2`](../bzip2/) [`xz`](../xz/) [`sqlite`](../sqlite/) [`ncurses`](../ncurses/) [`readline`](../readline/) [`gdbm`](../gdbm/) [`zstd`](../zstd/) |
 | Run-time dependencies | [`bzip2`](../bzip2/) [`expat`](../expat/) [`gdbm`](../gdbm/) [`gettext`](../gettext/) [`libffi`](../libffi/) [`libuuid`](../libuuid/) [`ncurses`](../ncurses/) [`openssl`](../openssl/) [`readline`](../readline/) [`sqlite`](../sqlite/) [`xz`](../xz/) [`zlib`](../zlib/) [`zstd`](../zstd/) |
 | Targets | QNX SDP 8.0 — `aarch64le`, `x86_64` |
@@ -91,7 +91,7 @@ tar xf dist/$(basename $URL) -C src/python3 --strip-components=1
 
 ### 3. Apply the QNX patches
 
-7 patch(es), each a separate file in [`patches/`](patches/), applied in order:
+8 patch(es), each a separate file in [`patches/`](patches/), applied in order:
 
 ```bash
 patch -p1 -d src/python3 < ports/python3/patches/0001-qnx-support.patch
@@ -101,6 +101,7 @@ patch -p1 -d src/python3 < ports/python3/patches/0004-qnx-asyncio-no-siginterrup
 patch -p1 -d src/python3 < ports/python3/patches/0005-qnx-asyncio-iov-max.patch
 patch -p1 -d src/python3 < ports/python3/patches/0006-qnx-composite-locale-name.patch
 patch -p1 -d src/python3 < ports/python3/patches/0007-qnx-asyncio-pipe-write-end.patch
+patch -p1 -d src/python3 < ports/python3/patches/0008-ssl-openssl-4.patch
 ```
 
 **[`0001-qnx-support.patch`](patches/0001-qnx-support.patch)** — CPython: build for QNX.
@@ -215,6 +216,25 @@ Touches: `Lib/locale.py` · Upstream status: QNX-specific
 > child has gone still fails at once (EPIPE).
 
 Touches: `Lib/asyncio/unix_events.py` · Upstream status: QNX-specific
+
+**[`0008-ssl-openssl-4.patch`](patches/0008-ssl-openssl-4.patch)** — _ssl: build against OpenSSL 4
+
+> OpenSSL 4.0 made ASN1_STRING opaque, so reading ->data/->length of the IP
+> address and URI subjectAltName/AIA/CRL entries no longer compiles ("invalid
+> use of incomplete typedef 'ASN1_OCTET_STRING'"); use ASN1_STRING_get0_data()
+> and ASN1_STRING_length() (OpenSSL 1.1.0+).
+>
+> OpenSSL 4.0 also removed SSLv3 and SSLv3_method/TLSv1_method/
+> TLSv1_1_method/TLSv1_2_method but does not define OPENSSL_NO_SSL3 or the
+> OPENSSL_NO_*_METHOD macros, so _ssl.c declares those functions itself and
+> _ssl.so would link with them undefined and fail to import. Define the
+> macros on OpenSSL >= 4: ssl.HAS_SSLv3 is False and PROTOCOL_TLSv1/_1/_2
+> contexts raise "invalid or unsupported protocol version", as on an OpenSSL 3
+> built without them. Nothing changes on OpenSSL 3.
+>
+> ---
+
+Touches: `Modules/_ssl.c` · Upstream status: Pending
 
 ### 4. Configure, build and install into the staging tree
 
@@ -361,6 +381,7 @@ Results recorded in [`tests/results/`](../../tests/results/) (`scripts/record-re
 | aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | python3 3.14.0-r5 | ✅ PASS | 2026-12-12 | [log](../../tests/logs/8.0.6/aarch64le/python3-3.14.0-r5.log) |
 | aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | python3 3.14.0-r6 | ✅ PASS | 2026-12-12 | [log](../../tests/logs/8.0.6/aarch64le/python3-3.14.0-r6.log) |
 | aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | python3 3.14.0-r7 | ✅ PASS | 2026-12-13 | [log](../../tests/logs/8.0.6/aarch64le/python3-3.14.0-r7.log) |
+| aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | python3 3.14.0-r8 | ✅ PASS | 2026-12-24 | [log](../../tests/logs/8.0.6/aarch64le/python3-3.14.0-r8.log) |
 | x86_64 | QEMU x86_64 (mkqnximage image + SDP runtime libraries) | bundle | – | ✅ PASS | 2026-10-30 | – |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image | apk:local-dists | – | ✅ PASS | 2026-10-30 | – |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image | apk:local-dists | python3 3.14.0-r0 | ✅ PASS | 2026-10-31 | [log](../../tests/logs/x86_64/python3-3.14.0-r0.log) |
@@ -374,6 +395,7 @@ Results recorded in [`tests/results/`](../../tests/results/) (`scripts/record-re
 | x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | python3 3.14.0-r5 | ✅ PASS | 2026-12-12 | [log](../../tests/logs/8.0.6/x86_64/python3-3.14.0-r5.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | python3 3.14.0-r6 | ✅ PASS | 2026-12-12 | [log](../../tests/logs/8.0.6/x86_64/python3-3.14.0-r6.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | python3 3.14.0-r7 | ✅ PASS | 2026-12-13 | [log](../../tests/logs/8.0.6/x86_64/python3-3.14.0-r7.log) |
+| x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | python3 3.14.0-r8 | ✅ PASS | 2026-12-23 | [log](../../tests/logs/8.0.6/x86_64/python3-3.14.0-r8.log) |
 
 The targets are stock QNX SDP 8.0 QEMU images; [docs/qemu-test-vms.md](../../docs/qemu-test-vms.md) shows how to build the same ones and run the same commands yourself.
 

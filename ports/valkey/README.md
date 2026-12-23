@@ -8,7 +8,7 @@
 |---|---|
 | Upstream | https://github.com/valkey-io/valkey.git (tag `9.2.2`) |
 | Build system | custom (see recipe) |
-| QNX patches | 9 |
+| QNX patches | 10 |
 | Build dependencies | [`openssl`](../openssl/) |
 | Run-time dependencies | [`openssl`](../openssl/) |
 | Targets | QNX SDP 8.0 — `aarch64le`, `x86_64` |
@@ -79,7 +79,7 @@ git clone --depth 1 -b 9.2.2 --recurse-submodules --shallow-submodules \
 
 ### 3. Apply the QNX patches
 
-9 patch(es), each a separate file in [`patches/`](patches/), applied in order:
+10 patch(es), each a separate file in [`patches/`](patches/), applied in order:
 
 ```bash
 patch -p1 -d src/valkey < ports/valkey/patches/0001-qnx-xopen-source.patch
@@ -91,6 +91,7 @@ patch -p1 -d src/valkey < ports/valkey/patches/0006-qnx-bswap-macros.patch
 patch -p1 -d src/valkey < ports/valkey/patches/0007-qnx-daemonize-gil.patch
 patch -p1 -d src/valkey < ports/valkey/patches/0008-qnx-min-max.patch
 patch -p1 -d src/valkey < ports/valkey/patches/0009-qnx-no-nested-epoll.patch
+patch -p1 -d src/valkey < ports/valkey/patches/0010-tls-openssl-4.1-asn1-string-get-length.patch
 ```
 
 **[`0001-qnx-xopen-source.patch`](patches/0001-qnx-xopen-source.patch)** — Define _XOPEN_SOURCE 700 on QNX.
@@ -191,6 +192,20 @@ Touches: `src/config.h` · Upstream status: QNX-specific
 > standard event loop.
 
 Touches: `src/ae_epoll.c` · Upstream status: QNX-specific
+
+**[`0010-tls-openssl-4.1-asn1-string-get-length.patch`](patches/0010-tls-openssl-4.1-asn1-string-get-length.patch)** — tls: use ASN1_STRING_get_length() on OpenSSL 4.1
+
+> OpenSSL 4.1 deprecates ASN1_STRING_length() in favour of
+> ASN1_STRING_get_length() (which returns size_t). Valkey builds with -Werror,
+> so the two calls in the certificate user lookup (getCertSubjectFieldByName,
+> getValidUserFromCertSanUri) stop the build ("'ASN1_STRING_length' is
+> deprecated: Since OpenSSL 4.1 [-Werror=deprecated-declarations]"). Pick the
+> new function on OpenSSL >= 4.1 through a small macro; the lengths are
+> certificate field sizes and fit an int. Nothing changes on OpenSSL 3.
+>
+> ---
+
+Touches: `src/tls.c` · Upstream status: Pending
 
 ### 4. Configure, build and install into the staging tree
 
@@ -333,12 +348,14 @@ Results recorded in [`tests/results/`](../../tests/results/) (`scripts/record-re
 | aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | valkey 9.2.0-r1 | ✅ PASS | 2026-11-28 | [log](../../tests/logs/8.0.6/aarch64le/valkey-9.2.0-r1.log) |
 | aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | valkey 9.2.1-r0 | ✅ PASS | 2026-11-29 | [log](../../tests/logs/8.0.6/aarch64le/valkey-9.2.1-r0.log) |
 | aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | valkey 9.2.2-r0 | ✅ PASS | 2026-12-17 | [log](../../tests/logs/8.0.6/aarch64le/valkey-9.2.2-r0.log) |
+| aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | valkey 9.2.2-r1 | ✅ PASS | 2026-12-24 | [log](../../tests/logs/8.0.6/aarch64le/valkey-9.2.2-r1.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image | apk:local-dists | valkey 9.1.3-r1 | ✅ PASS | 2026-11-04 | [log](../../tests/logs/x86_64/valkey-9.1.3-r1.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | valkey 9.1.3-r0 | ✅ PASS | 2026-11-21 | [log](../../tests/logs/8.0.6/x86_64/valkey-9.1.3-r0.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | valkey 9.2.0-r0 | ✅ PASS | 2026-11-24 | [log](../../tests/logs/8.0.6/x86_64/valkey-9.2.0-r0.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | valkey 9.2.0-r1 | ✅ PASS | 2026-11-27 | [log](../../tests/logs/8.0.6/x86_64/valkey-9.2.0-r1.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | valkey 9.2.1-r0 | ✅ PASS | 2026-11-29 | [log](../../tests/logs/8.0.6/x86_64/valkey-9.2.1-r0.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | valkey 9.2.2-r0 | ✅ PASS | 2026-12-17 | [log](../../tests/logs/8.0.6/x86_64/valkey-9.2.2-r0.log) |
+| x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | valkey 9.2.2-r1 | ✅ PASS | 2026-12-23 | [log](../../tests/logs/8.0.6/x86_64/valkey-9.2.2-r1.log) |
 
 The targets are stock QNX SDP 8.0 QEMU images; [docs/qemu-test-vms.md](../../docs/qemu-test-vms.md) shows how to build the same ones and run the same commands yourself.
 

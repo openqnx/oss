@@ -1,0 +1,26 @@
+Make the C API header pb_decoder.h compile as C: include <stdbool.h>
+
+include/perfetto/public/pb_decoder.h, part of the stable C API, uses bool,
+true and false but does not include <stdbool.h>, and none of the headers it
+includes does: a C program (C11, the C of qcc's gcc 12) that includes it
+first fails with "unknown type name 'bool'". The header now includes
+<stdbool.h> itself (nothing in C++: <stdbool.h> defines nothing there).
+Headers only: the ABI, libperfetto_c.so and C++ users are unchanged.
+With perfetto v52.0 the same header also lacked "struct" before
+PerfettoPbDecoderField and tracing_session.h returned nullptr; upstream
+fixed those two, this part remains (seen with gcc -std=c11 and qcc on
+test_perfetto_c.c against v60.0's headers).
+
+Upstream-Status: QNX-specific
+
+--- a/include/perfetto/public/pb_decoder.h
++++ b/include/perfetto/public/pb_decoder.h
+@@ -17,6 +17,8 @@
+ #ifndef INCLUDE_PERFETTO_PUBLIC_PB_DECODER_H_
+ #define INCLUDE_PERFETTO_PUBLIC_PB_DECODER_H_
+ 
++#include <stdbool.h>
++
+ #include "perfetto/public/abi/pb_decoder_abi.h"
+ #include "perfetto/public/compiler.h"
+ #include "perfetto/public/pb_utils.h"

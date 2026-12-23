@@ -128,6 +128,7 @@ do_patch() {
   local e name ver sum c d p
   # Before the [patch] section, which would otherwise be resolved into the lock.
   ( cd "$SRCROOT" && qnx_rust_env cargo update -q -p libc --precise "$ZENOH_LIBC" ) || return 1
+  qnx_rust_widen_nto_tree "$SRCROOT"
   printf '\n[patch.crates-io]\n' >> "$SRCROOT/Cargo.toml"
   for e in $ZENOHD_CRATE_PATCHES; do
     IFS='|' read -r name ver sum <<<"$e"
@@ -140,6 +141,7 @@ do_patch() {
     done
     echo "${name}-${ver//./-} = { package = \"$name\", path = \"$d\" }" >> "$SRCROOT/Cargo.toml"
   done
+  qnx_rust_widen_nto "$SRCROOT"
 }
 ```
 
@@ -162,7 +164,7 @@ Why the configuration looks like this (from [`recipe.sh`](recipe.sh)):
 
 - zenohd, the Eclipse Zenoh router: routes pub/sub, queries and liveliness between Zenoh clients and peers (zenoh-c, zenoh-cpp, zenoh-pico, rmw_zenoh) across TCP/UDP/QUIC/TLS/WebSocket links, with its admin space (@/<zid>/router). The same Zenoh release as the zenoh-c component (1.10.2), built with the QNX-enabled Rust toolchain (ports/rust; scripts/lib/rust.sh). QNX ships zenohd as a prebuilt Linux binary for the host (qnx-ports build-files conan/recipes/zenoh-router); this is zenohd running on the QNX target. Only zenohd: the REST and storage-manager plugins are not built (the REST plugin pulls in async-io 1.x / rustix 0.37, which has no QNX support). Features: zenoh's defaults except transport_unixsock-stream (the nix crate has no QNX support), as for zenoh-c.
 - Crates that need a QNX change: the released crate at the checksum Cargo.lock pins, patched with zenoh-c's crate patches (the same versions), and pointed at with [patch.crates-io] in the workspace Cargo.toml.
-- (tokio 1.53.2 is zenohd's lock only; zenoh-c's lock has 1.54.1, which needs no change.) libc held at 0.2.186, the last release for target_env = "nto80" (the QNX 8 target of ports/rust 1.90); see ports/zenoh-c/recipe.sh.
+- (tokio 1.53.2 is zenohd's lock only; zenoh-c's lock has 1.54.1, which needs no change.) libc held at 0.2.191, which knows QNX 8 as target_os = "qnx" (the name of ports/rust 1.100); zenohd's own crates, the crates of the lock and the crate patches that know it only as "nto" get "qnx" added (qnx_rust_widen_nto, scripts/lib/rust.sh); see ports/zenoh-c/recipe.sh.
 
 Or all of steps 2–4 at once: `./scripts/qnxbuild -a $QNX_ARCH zenoh-router`.
 
@@ -248,10 +250,12 @@ Results recorded in [`tests/results/`](../../tests/results/) (`scripts/record-re
 | aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | zenoh-router 1.2.1-r0 | ✅ PASS | 2026-11-21 | [log](../../tests/logs/8.0.6/aarch64le/zenoh-router-1.2.1-r0.log) |
 | aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | zenoh-router 1.10.2-r0 | ✅ PASS | 2026-11-24 | [log](../../tests/logs/8.0.6/aarch64le/zenoh-router-1.10.2-r0.log) |
 | aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | zenoh-router 1.10.2-r1 | ✅ PASS | 2026-11-28 | [log](../../tests/logs/8.0.6/aarch64le/zenoh-router-1.10.2-r1.log) |
+| aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | zenoh-router 1.10.2-r2 | ✅ PASS | 2026-12-24 | [log](../../tests/logs/8.0.6/aarch64le/zenoh-router-1.10.2-r2.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image | apk:local-dists | zenoh-router 1.2.1-r0 | ✅ PASS | 2026-11-05 | [log](../../tests/logs/x86_64/zenoh-router-1.2.1-r0.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | zenoh-router 1.2.1-r0 | ✅ PASS | 2026-11-21 | [log](../../tests/logs/8.0.6/x86_64/zenoh-router-1.2.1-r0.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | zenoh-router 1.10.2-r0 | ✅ PASS | 2026-11-24 | [log](../../tests/logs/8.0.6/x86_64/zenoh-router-1.10.2-r0.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | zenoh-router 1.10.2-r1 | ✅ PASS | 2026-11-27 | [log](../../tests/logs/8.0.6/x86_64/zenoh-router-1.10.2-r1.log) |
+| x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | zenoh-router 1.10.2-r2 | ✅ PASS | 2026-12-23 | [log](../../tests/logs/8.0.6/x86_64/zenoh-router-1.10.2-r2.log) |
 
 The targets are stock QNX SDP 8.0 QEMU images; [docs/qemu-test-vms.md](../../docs/qemu-test-vms.md) shows how to build the same ones and run the same commands yourself.
 
@@ -289,13 +293,16 @@ socket2|0.6.5|c3d1e2c7f27f8d4cb10542a02c49005dbd6e93095799d6f3be745fae9f8fedd4
 tokio|1.53.2|e95f91fcc7a621e8b030f6aa23c71fe9838ae2fb4d8118b75602a328f5144044"
 # (tokio 1.53.2 is zenohd's lock only; zenoh-c's lock has 1.54.1, which needs
 # no change.)
-# libc held at 0.2.186, the last release for target_env = "nto80" (the QNX 8
-# target of ports/rust 1.90); see ports/zenoh-c/recipe.sh.
-ZENOH_LIBC=0.2.186
+# libc held at 0.2.191, which knows QNX 8 as target_os = "qnx" (the name of
+# ports/rust 1.100); zenohd's own crates, the crates of the lock and the
+# crate patches that know it only as "nto" get "qnx" added
+# (qnx_rust_widen_nto, scripts/lib/rust.sh); see ports/zenoh-c/recipe.sh.
+ZENOH_LIBC=0.2.191
 do_patch() {
   local e name ver sum c d p
   # Before the [patch] section, which would otherwise be resolved into the lock.
   ( cd "$SRCROOT" && qnx_rust_env cargo update -q -p libc --precise "$ZENOH_LIBC" ) || return 1
+  qnx_rust_widen_nto_tree "$SRCROOT"
   printf '\n[patch.crates-io]\n' >> "$SRCROOT/Cargo.toml"
   for e in $ZENOHD_CRATE_PATCHES; do
     IFS='|' read -r name ver sum <<<"$e"
@@ -308,6 +315,7 @@ do_patch() {
     done
     echo "${name}-${ver//./-} = { package = \"$name\", path = \"$d\" }" >> "$SRCROOT/Cargo.toml"
   done
+  qnx_rust_widen_nto "$SRCROOT"
 }
 ZENOHD_FEATURES="zenoh/auth_pubkey,zenoh/auth_usrpwd,zenoh/transport_multilink,zenoh/transport_compression,zenoh/transport_quic,zenoh/transport_quic_datagram,zenoh/transport_tcp,zenoh/transport_tls,zenoh/transport_udp,zenoh/transport_ws"
 do_configure() { :; }

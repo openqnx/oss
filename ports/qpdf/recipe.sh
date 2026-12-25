@@ -1,11 +1,12 @@
 # qpdf: structural, content-preserving PDF transformation -- the library
 # (libqpdf, C++ and C API) and the qpdf, fix-qdf and zlib-flate programs:
 # linearise, encrypt/decrypt, split/merge pages, inspect PDF structure.
-# 11.10 (the last 11.x), not 12: cups-filters 1.28 uses the PointerHolder and
-# replaceOrRemoveKey() API that qpdf 12 removed.
-VERSION=11.10.1
-TARBALL=https://github.com/qpdf/qpdf/releases/download/v11.10.1/qpdf-11.10.1.tar.gz
-SHA256=defca435cf57d26f8a0619864841aa21f5469fddc6eb5662f62d8443021c069d
+# qpdf 12 removed the PointerHolder and replaceOrRemoveKey() API that
+# cups-filters 1.28 used; cups-filters 2 (libcupsfilters 2.2) no longer uses
+# qpdf at all. qpdf 12 needs C++20.
+VERSION=12.4.4
+TARBALL=https://github.com/qpdf/qpdf/releases/download/v12.4.4/qpdf-12.4.4.tar.gz
+SHA256=a01a144904e591f075ffb9e9e559efb52996279badd88ac46d662d3bbc5e36ef
 BUILDSYS=cmake
 DEPS="zlib libjpeg-turbo openssl"
 # Crypto (RC4/AES/SHA for PDF encryption) from OpenSSL; the native

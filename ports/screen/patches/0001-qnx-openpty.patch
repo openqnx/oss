@@ -1,0 +1,26 @@
+Declare openpty() on QNX.
+
+QNX declares openpty() and forkpty() in <unix.h>; it has no <pty.h>,
+<util.h> or <libutil.h>. configure finds openpty() in libc, but pty.c then
+calls it with no prototype. An implicit declaration is an error from GCC 14
+on and hides argument type mistakes before that. <unix.h> itself cannot be
+included: it pulls in the SDP's <termcap.h>, whose tgetent()/tgoto()/tputs()
+prototypes (char *) conflict with the const ones screen declares in term.h.
+Declare openpty() with the prototype from <unix.h> instead.
+
+Upstream-Status: QNX-specific
+
+--- a/pty.c
++++ b/pty.c
+@@ -43,6 +43,11 @@
+ #if defined(HAVE_LIBUTIL_H)
+ # include <libutil.h>
+ #endif
++#if defined(__QNXNTO__)
++/* as in QNX's <unix.h>, which also brings in a conflicting <termcap.h> */
++struct termios;
++extern int openpty(int *, int *, char *, struct termios *, struct winsize *);
++#endif
+ 
+ int pty_preopen = 0;
+ 

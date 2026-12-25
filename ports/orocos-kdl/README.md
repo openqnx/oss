@@ -8,7 +8,7 @@
 |---|---|
 | Upstream | https://github.com/orocos/orocos_kinematics_dynamics.git (tag `1.5.4`) |
 | Build system | CMake |
-| QNX patches | 0 |
+| QNX patches | 1 |
 | Build dependencies | [`eigen`](../eigen/) |
 | Run-time dependencies | none (QNX SDP only) |
 | Targets | QNX SDP 8.0 — `aarch64le`, `x86_64` |
@@ -84,7 +84,15 @@ The project lives in the `orocos_kdl/` subdirectory of the repository.
 
 ### 3. Apply the QNX patches
 
-None — the upstream source builds for QNX unmodified; everything QNX-specific is in the configuration below and in the shared toolchain files.
+1 patch(es), each a separate file in [`patches/`](patches/), applied in order:
+
+```bash
+patch -p1 -d src/orocos-kdl < ports/orocos-kdl/patches/0001-eigen-5-include-dir-from-target.patch
+```
+
+**[`0001-eigen-5-include-dir-from-target.patch`](patches/0001-eigen-5-include-dir-from-target.patch)** — Eigen 5's package file defines only the Eigen3::Eigen target, not EIGEN3_FOUND / EIGEN3_INCLUDE_DIR. The build then fell back to the bundled FindEigen3.cmake, which reads the version from a header that no longer holds it. Take the include directory from the target, in the build and in the installed orocos_kdl-config.cmake.
+
+Touches: `orocos_kdl/CMakeLists.txt`, `orocos_kdl/orocos_kdl-config.cmake.in` · Upstream status: Backport (upstream master takes the include directories from the Eigen3::Eigen target; reduced to the include directory)
 
 ### 4. Configure, build and install into the staging tree
 
@@ -182,11 +190,13 @@ Results recorded in [`tests/results/`](../../tests/results/) (`scripts/record-re
 | aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | orocos-kdl 1.5.1-r0 | ✅ PASS | 2026-11-21 | [log](../../tests/logs/8.0.6/aarch64le/orocos-kdl-1.5.1-r0.log) |
 | aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | orocos-kdl 1.5.4-r0 | ✅ PASS | 2026-11-24 | [log](../../tests/logs/8.0.6/aarch64le/orocos-kdl-1.5.4-r0.log) |
 | aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | orocos-kdl 1.5.4-r1 | ✅ PASS | 2026-11-27 | [log](../../tests/logs/8.0.6/aarch64le/orocos-kdl-1.5.4-r1.log) |
+| aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | orocos-kdl 1.5.4-r2 | ✅ PASS | 2026-12-25 | [log](../../tests/logs/8.0.6/aarch64le/orocos-kdl-1.5.4-r2.log) |
 | x86_64 | QEMU x86_64 (mkqnximage image + SDP runtime libraries) | bundle | – | ✅ PASS | 2026-10-30 | – |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image | apk:local-dists | orocos-kdl 1.5.1-r0 | ✅ PASS | 2026-11-01 | [log](../../tests/logs/x86_64/orocos-kdl-1.5.1-r0.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | orocos-kdl 1.5.1-r0 | ✅ PASS | 2026-11-21 | [log](../../tests/logs/8.0.6/x86_64/orocos-kdl-1.5.1-r0.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | orocos-kdl 1.5.4-r0 | ✅ PASS | 2026-11-24 | [log](../../tests/logs/8.0.6/x86_64/orocos-kdl-1.5.4-r0.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | orocos-kdl 1.5.4-r1 | ✅ PASS | 2026-11-27 | [log](../../tests/logs/8.0.6/x86_64/orocos-kdl-1.5.4-r1.log) |
+| x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | orocos-kdl 1.5.4-r2 | ✅ PASS | 2026-12-25 | [log](../../tests/logs/8.0.6/x86_64/orocos-kdl-1.5.4-r2.log) |
 
 The targets are stock QNX SDP 8.0 QEMU images; [docs/qemu-test-vms.md](../../docs/qemu-test-vms.md) shows how to build the same ones and run the same commands yourself.
 

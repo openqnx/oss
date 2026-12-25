@@ -33,7 +33,7 @@ BUILDSYS=custom
 
 # ONNX, TensorFlow and PaddlePaddle readers compile their .proto files during
 # the build with protoc, which must run on the build machine and be exactly
-# the staged protobuf's version (29.6): protobuf's generated code compiles
+# the staged protobuf's version (37.1): protobuf's generated code compiles
 # only against the same runtime. Built like the onnx component's, in the same
 # place, so the two share it.
 _host_protoc() {
@@ -41,9 +41,9 @@ _host_protoc() {
   p=$(find "$HB" -maxdepth 1 -name 'protoc*' -type f -perm -u+x 2>/dev/null | head -1)
   if [ -z "$p" ]; then
     local PS="$SRC_DIR/protobuf"
-    [ -d "$PS" ] || git clone -q --depth 1 -b v29.6 --recurse-submodules https://github.com/protocolbuffers/protobuf.git "$PS"
+    [ -d "$PS" ] || git clone -q --depth 1 -b v37.1 https://github.com/protocolbuffers/protobuf.git "$PS"
     cmake -S "$PS" -B "$HB" -G Ninja -DCMAKE_BUILD_TYPE=Release -Dprotobuf_BUILD_TESTS=OFF \
-      -Dprotobuf_ABSL_PROVIDER=module -DBUILD_SHARED_LIBS=OFF >&2 && cmake --build "$HB" --target protoc >&2
+      -Dprotobuf_FORCE_FETCH_DEPENDENCIES=ON -DBUILD_SHARED_LIBS=OFF >&2 && cmake --build "$HB" --target protoc >&2
     p=$(find "$HB" -maxdepth 1 -name 'protoc*' -type f -perm -u+x | head -1)
   fi
   echo "$p"

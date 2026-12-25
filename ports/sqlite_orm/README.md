@@ -1,4 +1,4 @@
-# sqlite_orm 1.9.1
+# sqlite_orm 1.10
 
 > Header-only SQLite ORM library for modern C++
 
@@ -6,7 +6,7 @@
 
 | | |
 |---|---|
-| Upstream | https://github.com/fnc12/sqlite_orm.git (tag `v1.9.1`) |
+| Upstream | https://github.com/fnc12/sqlite_orm.git (tag `v1.10`) |
 | Build system | CMake |
 | QNX patches | 0 |
 | Build dependencies | [`sqlite`](../sqlite/) |
@@ -78,7 +78,7 @@ source ./env.sh aarch64le              # or x86_64; once per shell
 ### 2. Get the upstream source
 
 ```bash
-git clone --depth 1 -b v1.9.1 --recurse-submodules --shallow-submodules \
+git clone --depth 1 -b v1.10 --recurse-submodules --shallow-submodules \
     https://github.com/fnc12/sqlite_orm.git src/sqlite_orm
 ```
 
@@ -104,7 +104,7 @@ Or all of steps 2–4 at once: `./scripts/qnxbuild -a $QNX_ARCH sqlite_orm`.
 
 ### 5. What it installs
 
-4 files under `/usr/local`, 1 headers.
+5 files under `/usr/local`, 2 headers.
 
 The complete list is `stage/<arch>/.manifest/sqlite_orm` after a build.
 
@@ -189,22 +189,24 @@ Results recorded in [`tests/results/`](../../tests/results/) (`scripts/record-re
 | aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | sqlite_orm 1.9-r0 | ✅ PASS | 2026-11-21 | [log](../../tests/logs/8.0.6/aarch64le/sqlite_orm-1.9-r0.log) |
 | aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | sqlite_orm 1.9.1-r0 | ✅ PASS | 2026-11-22 | [log](../../tests/logs/8.0.6/aarch64le/sqlite_orm-1.9.1-r0.log) |
 | aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | sqlite_orm 1.9.1-r1 | ✅ PASS | 2026-12-08 | [log](../../tests/logs/8.0.6/aarch64le/sqlite_orm-1.9.1-r1.log) |
+| aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | sqlite_orm 1.10-r0 | ✅ PASS | 2026-12-25 | [log](../../tests/logs/8.0.6/aarch64le/sqlite_orm-1.10-r0.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image | apk:local-dists | sqlite_orm 1.9-r0 | ✅ PASS | 2026-10-31 | [log](../../tests/logs/x86_64/sqlite_orm-1.9-r0.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image | apk:local-dists | sqlite_orm 1.9-r0 | ✅ PASS | 2026-11-01 | [log](../../tests/logs/x86_64/sqlite_orm-1.9-r0.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | sqlite_orm 1.9-r0 | ✅ PASS | 2026-11-21 | [log](../../tests/logs/8.0.6/x86_64/sqlite_orm-1.9-r0.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | sqlite_orm 1.9.1-r0 | ✅ PASS | 2026-11-22 | [log](../../tests/logs/8.0.6/x86_64/sqlite_orm-1.9.1-r0.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | sqlite_orm 1.9.1-r1 | ✅ PASS | 2026-12-08 | [log](../../tests/logs/8.0.6/x86_64/sqlite_orm-1.9.1-r1.log) |
+| x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | sqlite_orm 1.10-r0 | ✅ PASS | 2026-12-25 | [log](../../tests/logs/8.0.6/x86_64/sqlite_orm-1.10-r0.log) |
 
 The targets are stock QNX SDP 8.0 QEMU images; [docs/qemu-test-vms.md](../../docs/qemu-test-vms.md) shows how to build the same ones and run the same commands yourself.
 
 ## Versions
 
-This recipe builds **1.9.1**. Kept from earlier: `1.9` ([recipe and patches](versions/1.9/)). Every version stays available: packages in `dists/8.0/<arch>/` (`apk add sqlite_orm=<version>`), sources in `ported/sqlite_orm/<version>/`, results per version in `tests/results/`. Newer upstream releases: `scripts/check-updates sqlite_orm`; port one with `scripts/port-update sqlite_orm`.
+This recipe builds **1.10**. Kept from earlier: `1.9` ([recipe and patches](versions/1.9/)), `1.9.1` ([recipe and patches](versions/1.9.1/)). Every version stays available: packages in `dists/8.0/<arch>/` (`apk add sqlite_orm=<version>`), sources in `ported/sqlite_orm/<version>/`, results per version in `tests/results/`. Newer upstream releases: `scripts/check-updates sqlite_orm`; port one with `scripts/port-update sqlite_orm`.
 
 <details><summary>recipe.sh</summary>
 
 ```bash
-VERSION=1.9.1; GIT=https://github.com/fnc12/sqlite_orm.git; REF=v1.9.1
+VERSION=1.10; GIT=https://github.com/fnc12/sqlite_orm.git; REF=v1.10
 DEPS="sqlite"
 CMAKE_ARGS_EXTRA=( -DSQLITE_ORM_ENABLE_CXX_20=OFF -DBUILD_TESTING=OFF -DBUILD_EXAMPLES=OFF )
 ```

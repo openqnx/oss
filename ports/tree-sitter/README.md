@@ -1,4 +1,4 @@
-# tree-sitter 0.27.2
+# tree-sitter 0.27.3
 
 > Incremental parsing library for programming tools
 
@@ -6,7 +6,7 @@
 
 | | |
 |---|---|
-| Upstream | https://github.com/tree-sitter/tree-sitter.git (tag `v0.27.2`) |
+| Upstream | https://github.com/tree-sitter/tree-sitter.git (tag `v0.27.3`) |
 | Build system | CMake |
 | QNX patches | 0 |
 | Build dependencies | none |
@@ -72,7 +72,7 @@ No other component has to be built first.
 ### 2. Get the upstream source
 
 ```bash
-git clone --depth 1 -b v0.27.2 --recurse-submodules --shallow-submodules \
+git clone --depth 1 -b v0.27.3 --recurse-submodules --shallow-submodules \
     https://github.com/tree-sitter/tree-sitter.git src/tree-sitter
 ```
 
@@ -189,6 +189,7 @@ Results recorded in [`tests/results/`](../../tests/results/) (`scripts/record-re
 | aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | tree-sitter 0.27.2-r0 | ✅ PASS | 2026-11-25 | [log](../../tests/logs/8.0.6/aarch64le/tree-sitter-0.27.2-r0.log) |
 | aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | tree 2.3.2-r1 | ✅ PASS | 2026-11-28 | [log](../../tests/logs/8.0.6/aarch64le/tree-2.3.2-r1.log) |
 | aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | tree-sitter 0.27.2-r1 | ✅ PASS | 2026-11-28 | [log](../../tests/logs/8.0.6/aarch64le/tree-sitter-0.27.2-r1.log) |
+| aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | tree-sitter 0.27.3-r0 | ✅ PASS | 2026-12-24 | [log](../../tests/logs/8.0.6/aarch64le/tree-sitter-0.27.3-r0.log) |
 | x86_64 | QEMU x86_64 (mkqnximage image + SDP runtime libraries) | bundle | – | ✅ PASS | 2026-10-30 | – |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image | apk:local-dists | tree 2.2.1-r0 | ✅ PASS | 2026-11-01 | [log](../../tests/logs/x86_64/tree-2.2.1-r0.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image | apk:local-dists | tree-sitter 0.25.9-r0 | ✅ PASS | 2026-11-01 | [log](../../tests/logs/x86_64/tree-sitter-0.25.9-r0.log) |
@@ -198,17 +199,18 @@ Results recorded in [`tests/results/`](../../tests/results/) (`scripts/record-re
 | x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | tree-sitter 0.27.2-r0 | ✅ PASS | 2026-11-24 | [log](../../tests/logs/8.0.6/x86_64/tree-sitter-0.27.2-r0.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | tree 2.3.2-r1 | ✅ PASS | 2026-11-27 | [log](../../tests/logs/8.0.6/x86_64/tree-2.3.2-r1.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | tree-sitter 0.27.2-r1 | ✅ PASS | 2026-11-27 | [log](../../tests/logs/8.0.6/x86_64/tree-sitter-0.27.2-r1.log) |
+| x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | tree-sitter 0.27.3-r0 | ✅ PASS | 2026-12-24 | [log](../../tests/logs/8.0.6/x86_64/tree-sitter-0.27.3-r0.log) |
 
 The targets are stock QNX SDP 8.0 QEMU images; [docs/qemu-test-vms.md](../../docs/qemu-test-vms.md) shows how to build the same ones and run the same commands yourself.
 
 ## Versions
 
-This recipe builds **0.27.2**. Kept from earlier: `0.25.9` ([recipe and patches](versions/0.25.9/)). Every version stays available: packages in `dists/8.0/<arch>/` (`apk add tree-sitter=<version>`), sources in `ported/tree-sitter/<version>/`, results per version in `tests/results/`. Newer upstream releases: `scripts/check-updates tree-sitter`; port one with `scripts/port-update tree-sitter`.
+This recipe builds **0.27.3**. Kept from earlier: `0.25.9` ([recipe and patches](versions/0.25.9/)), `0.27.2` ([recipe and patches](versions/0.27.2/)). Every version stays available: packages in `dists/8.0/<arch>/` (`apk add tree-sitter=<version>`), sources in `ported/tree-sitter/<version>/`, results per version in `tests/results/`. Newer upstream releases: `scripts/check-updates tree-sitter`; port one with `scripts/port-update tree-sitter`.
 
 <details><summary>recipe.sh</summary>
 
 ```bash
-VERSION=0.27.2; GIT=https://github.com/tree-sitter/tree-sitter.git; REF=v0.27.2
+VERSION=0.27.3; GIT=https://github.com/tree-sitter/tree-sitter.git; REF=v0.27.3
 BUILDSYS=cmake
 # 0.26 moved the library's CMakeLists.txt from lib/ to the top of the tree.
 CMAKE_ARGS_EXTRA=( -DBUILD_SHARED_LIBS=ON -DTREE_SITTER_FEATURE_WASM=OFF )

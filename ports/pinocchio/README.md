@@ -1,4 +1,4 @@
-# pinocchio 4.1.0
+# pinocchio 4.2.0
 
 > Rigid body dynamics library (kinematics, RNEA, CRBA, ABA, URDF models) on Eigen
 
@@ -6,7 +6,7 @@
 
 | | |
 |---|---|
-| Upstream | https://github.com/stack-of-tasks/pinocchio.git (tag `v4.1.0`) |
+| Upstream | https://github.com/stack-of-tasks/pinocchio.git (tag `v4.2.0`) |
 | Build system | CMake |
 | QNX patches | 0 |
 | Build dependencies | [`eigen`](../eigen/) [`boost`](../boost/) [`urdfdom`](../urdfdom/) [`urdfdom_headers`](../urdfdom_headers/) [`console_bridge`](../console_bridge/) [`tinyxml2`](../tinyxml2/) |
@@ -81,7 +81,7 @@ source ./env.sh aarch64le              # or x86_64; once per shell
 ### 2. Get the upstream source
 
 ```bash
-git clone --depth 1 -b v4.1.0 --recurse-submodules --shallow-submodules \
+git clone --depth 1 -b v4.2.0 --recurse-submodules --shallow-submodules \
     https://github.com/stack-of-tasks/pinocchio.git src/pinocchio
 ```
 
@@ -110,15 +110,15 @@ Or all of steps 2–4 at once: `./scripts/qnxbuild -a $QNX_ARCH pinocchio`.
 
 ### 5. What it installs
 
-698 files under `/usr/local`: 6 shared-library entries, 684 headers.
+702 files under `/usr/local`: 6 shared-library entries, 688 headers.
 
 ```
 /usr/local/lib/libpinocchio_default.so
-/usr/local/lib/libpinocchio_default.so.4.1.0
+/usr/local/lib/libpinocchio_default.so.4.2.0
 /usr/local/lib/libpinocchio_parsers.so
-/usr/local/lib/libpinocchio_parsers.so.4.1.0
+/usr/local/lib/libpinocchio_parsers.so.4.2.0
 /usr/local/lib/libpinocchio_visualizers.so
-/usr/local/lib/libpinocchio_visualizers.so.4.1.0
+/usr/local/lib/libpinocchio_visualizers.so.4.2.0
 ```
 
 The complete list is `stage/<arch>/.manifest/pinocchio` after a build.
@@ -179,7 +179,7 @@ PASS pinocchio
 2. **Staging audits** (`scripts/check-all`) over what it installs: every undefined symbol resolvable, no library taken from the SDP where this tree builds one, development links present, no duplicate files, no host binaries or build paths, no private copies of libc, every DT_NEEDED a plain soname.
 3. **On the target**: [`test_pinocchio`](../../tests/src/) -- a program linked against pinocchio the way an application would be -- run on QNX 8.0, each check printing `ok`/`FAIL`:
 
-   - pinocchio 4.1.0
+   - pinocchio 4.2.0
    - model dimensions
    - joint lookup by name
    - kinematic tree
@@ -215,17 +215,23 @@ Results recorded in [`tests/results/`](../../tests/results/) (`scripts/record-re
 | aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | pinocchio 3.9.0-r1 | ✅ PASS | 2026-11-27 | [log](../../tests/logs/8.0.6/aarch64le/pinocchio-3.9.0-r1.log) |
 | aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | pinocchio 3.9.0-r2 | ✅ PASS | 2026-12-08 | [log](../../tests/logs/8.0.6/aarch64le/pinocchio-3.9.0-r2.log) |
 | aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | pinocchio 4.1.0-r0 | ✅ PASS | 2026-12-22 | [log](../../tests/logs/8.0.6/aarch64le/pinocchio-4.1.0-r0.log) |
+| aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | pinocchio 4.1.0-r1 | ✅ PASS | 2026-12-25 | [log](../../tests/logs/8.0.6/aarch64le/pinocchio-4.1.0-r1.log) |
+| aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | pinocchio 4.2.0-r0 | ✅ PASS | 2026-12-25 | [log](../../tests/logs/8.0.6/aarch64le/pinocchio-4.2.0-r0.log) |
+| aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | pinocchio 4.2.0-r1 | ✅ PASS | 2026-12-25 | [log](../../tests/logs/8.0.6/aarch64le/pinocchio-4.2.0-r1.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image | apk:local-dists | pinocchio 3.9.0-r0 | ✅ PASS | 2026-11-13 | [log](../../tests/logs/x86_64/pinocchio-3.9.0-r0.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | pinocchio 3.9.0-r0 | ✅ PASS | 2026-11-24 | [log](../../tests/logs/8.0.6/x86_64/pinocchio-3.9.0-r0.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | pinocchio 3.9.0-r1 | ✅ PASS | 2026-11-27 | [log](../../tests/logs/8.0.6/x86_64/pinocchio-3.9.0-r1.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | pinocchio 3.9.0-r2 | ✅ PASS | 2026-12-08 | [log](../../tests/logs/8.0.6/x86_64/pinocchio-3.9.0-r2.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | pinocchio 4.1.0-r0 | ✅ PASS | 2026-12-21 | [log](../../tests/logs/8.0.6/x86_64/pinocchio-4.1.0-r0.log) |
+| x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | pinocchio 4.1.0-r1 | ✅ PASS | 2026-12-25 | [log](../../tests/logs/8.0.6/x86_64/pinocchio-4.1.0-r1.log) |
+| x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | pinocchio 4.2.0-r0 | ✅ PASS | 2026-12-25 | [log](../../tests/logs/8.0.6/x86_64/pinocchio-4.2.0-r0.log) |
+| x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | pinocchio 4.2.0-r1 | ✅ PASS | 2026-12-25 | [log](../../tests/logs/8.0.6/x86_64/pinocchio-4.2.0-r1.log) |
 
 The targets are stock QNX SDP 8.0 QEMU images; [docs/qemu-test-vms.md](../../docs/qemu-test-vms.md) shows how to build the same ones and run the same commands yourself.
 
 ## Versions
 
-This recipe builds **4.1.0**. Kept from earlier: `3.9.0` ([recipe and patches](versions/3.9.0/)). Every version stays available: packages in `dists/8.0/<arch>/` (`apk add pinocchio=<version>`), sources in `ported/pinocchio/<version>/`, results per version in `tests/results/`. Newer upstream releases: `scripts/check-updates pinocchio`; port one with `scripts/port-update pinocchio`.
+This recipe builds **4.2.0**. Kept from earlier: `3.9.0` ([recipe and patches](versions/3.9.0/)), `4.1.0` ([recipe and patches](versions/4.1.0/)). Every version stays available: packages in `dists/8.0/<arch>/` (`apk add pinocchio=<version>`), sources in `ported/pinocchio/<version>/`, results per version in `tests/results/`. Newer upstream releases: `scripts/check-updates pinocchio`; port one with `scripts/port-update pinocchio`.
 
 <details><summary>recipe.sh</summary>
 
@@ -240,7 +246,7 @@ This recipe builds **4.1.0**. Kept from earlier: `3.9.0` ([recipe and patches](v
 # Boost.Python), collision support (BUILD_WITH_COLLISION_SUPPORT needs
 # coal/hpp-fcl, which is not ported here and would be a port of its own),
 # SDF, CasADi/CppAD/autodiff, OpenMP, examples, utils, tests and benchmarks.
-VERSION=4.1.0; GIT=https://github.com/stack-of-tasks/pinocchio.git; REF=v4.1.0
+VERSION=4.2.0; GIT=https://github.com/stack-of-tasks/pinocchio.git; REF=v4.2.0
 DEPS="eigen boost urdfdom urdfdom_headers console_bridge tinyxml2"
 BUILDSYS=cmake
 CMAKE_ARGS_EXTRA=( -DBUILD_SHARED_LIBS=ON -DBUILD_TESTING=OFF

@@ -1,0 +1,30 @@
+Build kai_lhs_quant_pack_qai8dxp_bf16_neon.c without auto-vectorisation on GCC 12.
+
+The QNX SDP 8.0 compiler is GCC 12.2. At -O3 it fails on this file with
+"internal compiler error: in vect_transform_reduction, at
+tree-vect-loop.cc:7457" (GIMPLE pass: vect), in the scalar loops of
+kai_run_lhs_quant_pack_qai8dxp_bf16_neon that finish the per-row minimum
+and maximum. The kernel itself is NEON intrinsics; -fno-tree-vectorize for
+this one file, and only for GCC older than 13, keeps the compiler from
+vectorising those few remaining scalar loops; what they compute is unchanged.
+
+Upstream-Status: Inappropriate [works around a defect of an old compiler]
+
+--- a/CMakeLists.txt
++++ b/CMakeLists.txt
+@@ -896,6 +896,15 @@
+     add_subdirectory(experimental/ops)
+ endif()
+ 
++# GCC 12 stops with an internal compiler error in its loop vectoriser
++# ("in vect_transform_reduction, at tree-vect-loop.cc") on this file's
++# scalar min/max loops. Its NEON code is written with intrinsics, so only the
++# automatic vectorisation of the remaining scalar loops is switched off.
++if(CMAKE_C_COMPILER_ID MATCHES "GNU|QCC" AND CMAKE_C_COMPILER_VERSION VERSION_LESS 13)
++    set_property(SOURCE kai/ukernels/matmul/pack/kai_lhs_quant_pack_qai8dxp_bf16_neon.c
++        APPEND PROPERTY COMPILE_OPTIONS -fno-tree-vectorize)
++endif()
++
+ install(TARGETS kleidiai
+     EXPORT ${PROJECT_NAME}Targets
+     RUNTIME DESTINATION "${CMAKE_INSTALL_BINDIR}"

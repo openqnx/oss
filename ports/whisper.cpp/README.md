@@ -1,4 +1,4 @@
-# whisper.cpp 0_git20260728
+# whisper.cpp 1.9.6
 
 > OpenAI Whisper speech recognition inference in C/C++
 
@@ -112,8 +112,9 @@ do_install() {
 
 Why the configuration looks like this (from [`recipe.sh`](recipe.sh)):
 
-- whisper.cpp: OpenAI Whisper speech recognition in C/C++ on ggml, CPU inference (the library, whisper-cli, the server), with QNX's changes (patches/0001, from github.com/qnx-ports/whisper.cpp; the commit QNX's port is based on).
+- whisper.cpp: OpenAI Whisper speech recognition in C/C++ on ggml, CPU inference (the library, whisper-cli, the server), with QNX's changes (patches/0001, from github.com/qnx-ports/whisper.cpp, carried over to the upstream release; COMMIT is the commit of the v1.9.6 tag).
 - It carries its own ggml (libggml*.so, ggml.h), as stable-diffusion.cpp and whisper.cpp each do, in versions that are not interchangeable: each gets a prefix of its own, /usr/local/opt/whisper.cpp, its commands linked into bin/. The run path is that prefix's lib/, absolute: QNX's loader does not expand $ORIGIN (docs/porting-hazards.md).
+- WHISPER_BUILD_IS_DEV=OFF: this is a release tag; left at its default the build calls itself "1.9.6-dev" (whisper_version(), whisper.pc).
 
 Or all of steps 2–4 at once: `./scripts/qnxbuild -a $QNX_ARCH whisper.cpp`.
 
@@ -184,6 +185,7 @@ PASS whisper.cpp
 2. **Staging audits** (`scripts/check-all`) over what it installs: every undefined symbol resolvable, no library taken from the SDP where this tree builds one, development links present, no duplicate files, no host binaries or build paths, no private copies of libc, every DT_NEEDED a plain soname.
 3. **On the target**: [`test_whisper`](../../tests/src/) -- a program linked against whisper.cpp the way an application would be -- run on QNX 8.0, each check printing `ok`/`FAIL`:
 
+   - release version (no -dev suffix)
    - language table (99+ languages)
    - en is language 0
    - fr known
@@ -200,24 +202,26 @@ Results recorded in [`tests/results/`](../../tests/results/) (`scripts/record-re
 | aarch64le | QEMU aarch64le, vanilla mkqnximage image | apk:local-dists | whisper.cpp 0_git20260728-r2 | ✅ PASS | 2026-11-01 | [log](../../tests/logs/aarch64le/whisper.cpp-0_git20260728-r2.log) |
 | aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | whisper.cpp 0_git20260728-r0 | ✅ PASS | 2026-11-25 | [log](../../tests/logs/8.0.6/aarch64le/whisper.cpp-0_git20260728-r0.log) |
 | aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | whisper.cpp 0_git20260728-r1 | ✅ PASS | 2026-11-28 | [log](../../tests/logs/8.0.6/aarch64le/whisper.cpp-0_git20260728-r1.log) |
+| aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | whisper.cpp 1.9.6-r0 | ✅ PASS | 2026-12-24 | [log](../../tests/logs/8.0.6/aarch64le/whisper.cpp-1.9.6-r0.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image | apk:local-dists | whisper.cpp 0_git20260728-r2 | ✅ PASS | 2026-11-01 | [log](../../tests/logs/x86_64/whisper.cpp-0_git20260728-r2.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | whisper.cpp 0_git20260728-r0 | ✅ PASS | 2026-11-24 | [log](../../tests/logs/8.0.6/x86_64/whisper.cpp-0_git20260728-r0.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | whisper.cpp 0_git20260728-r1 | ✅ PASS | 2026-11-27 | [log](../../tests/logs/8.0.6/x86_64/whisper.cpp-0_git20260728-r1.log) |
+| x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | whisper.cpp 1.9.6-r0 | ✅ PASS | 2026-12-24 | [log](../../tests/logs/8.0.6/x86_64/whisper.cpp-1.9.6-r0.log) |
 
 The targets are stock QNX SDP 8.0 QEMU images; [docs/qemu-test-vms.md](../../docs/qemu-test-vms.md) shows how to build the same ones and run the same commands yourself.
 
 ## Versions
 
-This recipe builds **0_git20260728**. Every version stays available: packages in `dists/8.0/<arch>/` (`apk add whisper.cpp=<version>`), sources in `ported/whisper.cpp/<version>/`, results per version in `tests/results/`. Newer upstream releases: `scripts/check-updates whisper.cpp`; port one with `scripts/port-update whisper.cpp`.
+This recipe builds **1.9.6**. Kept from earlier: `0_git20260728` ([recipe and patches](versions/0_git20260728/)). Every version stays available: packages in `dists/8.0/<arch>/` (`apk add whisper.cpp=<version>`), sources in `ported/whisper.cpp/<version>/`, results per version in `tests/results/`. Newer upstream releases: `scripts/check-updates whisper.cpp`; port one with `scripts/port-update whisper.cpp`.
 
 <details><summary>recipe.sh</summary>
 
 ```bash
 # whisper.cpp: OpenAI Whisper speech recognition in C/C++ on ggml, CPU
 # inference (the library, whisper-cli, the server), with QNX's changes
-# (patches/0001, from github.com/qnx-ports/whisper.cpp; the commit QNX's
-# port is based on).
-VERSION=0_git20260728; GIT=https://github.com/ggml-org/whisper.cpp.git; COMMIT=97c56f1dc1d1100a9d859c865a20c82d22f823ed
+# (patches/0001, from github.com/qnx-ports/whisper.cpp, carried over to
+# the upstream release; COMMIT is the commit of the v1.9.6 tag).
+VERSION=1.9.6; GIT=https://github.com/ggml-org/whisper.cpp.git; COMMIT=96ec4d9823e9d0211944172da35f9f29134af990
 DEPS=""
 BUILDSYS=cmake
 # It carries its own ggml (libggml*.so, ggml.h), as stable-diffusion.cpp and
@@ -227,7 +231,10 @@ BUILDSYS=cmake
 # $ORIGIN (docs/porting-hazards.md).
 OPT="$PREFIX/opt/whisper.cpp"
 CMAKE_ARGS_EXTRA=( -DCMAKE_INSTALL_PREFIX="$OPT" -DCMAKE_INSTALL_RPATH="$OPT/lib" -DCMAKE_BUILD_WITH_INSTALL_RPATH=ON -DBUILD_SHARED_LIBS=ON -DGGML_STATIC=OFF -DWHISPER_BUILD_TESTS=OFF -DWHISPER_BUILD_EXAMPLES=ON
-                   -DWHISPER_BUILD_SERVER=ON -DWHISPER_SDL2=OFF -DGGML_NATIVE=OFF -DGGML_OPENMP=OFF -DGGML_VULKAN=OFF -DWHISPER_CURL=OFF )
+                   -DWHISPER_BUILD_SERVER=ON -DWHISPER_SDL2=OFF -DGGML_NATIVE=OFF -DGGML_OPENMP=OFF -DGGML_VULKAN=OFF -DWHISPER_CURL=OFF
+                   -DWHISPER_BUILD_IS_DEV=OFF )
+# WHISPER_BUILD_IS_DEV=OFF: this is a release tag; left at its default the
+# build calls itself "1.9.6-dev" (whisper_version(), whisper.pc).
 do_install() {
   DESTDIR="$STAGE" cmake --install "$B" || return 1
   local p; mkdir -p "$STAGE$PREFIX/bin"

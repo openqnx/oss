@@ -1,0 +1,89 @@
+cpuinfo: on QNX x86_64, take AVX2 and FMA3 from CPUID
+
+The QNX layer answers cpuinfo_has_x86_avx2() and cpuinfo_has_x86_fma3() with
+a constant "true" on every x86_64 system. XNNPACK chooses its micro-kernels
+from these answers when it initialises, so on a processor without AVX2 or
+FMA3 (an older or low-power CPU, or an emulated one) the XNNPACK delegate
+would run AVX2/FMA3 code and the process would end with an illegal
+instruction.
+
+The layer already runs CPUID for the processor signature and the cache
+sizes. Read the two feature bits there as well (FMA3: leaf 1 ECX bit 12,
+AVX2: leaf 7 subleaf 0 EBX bit 5), valid only when the system page reports
+AVX as usable, which is what cpuinfo_has_x86_avx() answers from. Before
+cpuinfo_initialize() both read as absent.
+
+Applied by ports/tensorflow-lite/recipe.sh to the cpuinfo tree it fetches.
+
+Upstream-Status: QNX-specific
+
+--- a/include/cpuinfo.h
++++ b/include/cpuinfo.h
+@@ -948,6 +948,12 @@
+ #include <sys/syspage.h>
+ #endif
+ 
++#if defined(__QNXNTO__) && CPUINFO_ARCH_X86_64
++/* What CPUID says about AVX2 and FMA3; set by cpuinfo_initialize(), false before. */
++extern bool cpuinfo_qnx_x86_avx2;
++extern bool cpuinfo_qnx_x86_fma3;
++#endif
++
+ static inline bool cpuinfo_has_x86_rdtsc(void) {
+ #if CPUINFO_ARCH_X86_64
+ 	return true;
+@@ -1260,7 +1266,7 @@
+ #if (CPUINFO_ARCH_X86 || CPUINFO_ARCH_X86_64) && !defined(__QNXNTO__)
+ 	return cpuinfo_isa.fma3;
+ #elif defined(__QNXNTO__) && CPUINFO_ARCH_X86_64
+-	return true;
++	return cpuinfo_qnx_x86_fma3;
+ #else
+ 	return false;
+ #endif
+@@ -1294,7 +1300,7 @@
+ #if (CPUINFO_ARCH_X86 || CPUINFO_ARCH_X86_64) && !defined(__QNXNTO__)
+ 	return cpuinfo_isa.avx2;
+ #elif defined(__QNXNTO__) && CPUINFO_ARCH_X86_64
+-	return true;
++	return cpuinfo_qnx_x86_avx2;
+ #else
+ 	return false;
+ #endif
+--- a/src/qnx/api.c
++++ b/src/qnx/api.c
+@@ -42,6 +42,12 @@
+ struct cpuinfo_cluster * qnx_cluster;
+ struct cpuinfo_package * qnx_package;
+ 
++#if CPUINFO_ARCH_X86_64
++// AVX2 and FMA3 as CPUID reports them (cpuinfo_has_x86_avx2/_fma3 in cpuinfo.h)
++bool cpuinfo_qnx_x86_avx2 = false;
++bool cpuinfo_qnx_x86_fma3 = false;
++#endif
++
+ enum cpuinfo_vendor cpuinfo_qnx_get_vendor(){
+     // To figure out the vendor if the processor
+     // we will read the name of the cpu from the system page
+@@ -147,6 +153,21 @@
+     uint32_t leaf = 1;
+     x86_cpuid1(leaf, &EAX, &EBX, &ECX, &EDX );
+     core->cpuid = EAX;
++#if CPUINFO_ARCH_X86_64
++    {
++        // FMA3 is CPUID leaf 1 ECX bit 12, AVX2 is leaf 7 (subleaf 0) EBX bit 5.
++        // Both need the AVX register state, which the system page reports
++        // as usable (X86_64_CPU_AVX), as cpuinfo_has_x86_avx() does.
++        const bool avx = (SYSPAGE_ARRAY_IDX(cpuinfo,0)->flags & X86_64_CPU_AVX) != 0;
++        uint32_t max_leaf = 0, r_eax = 0, r_ebx = 0, r_ecx = 0, r_edx = 0;
++        x86_cpuid1(0, &max_leaf, &r_ebx, &r_ecx, &r_edx );
++        cpuinfo_qnx_x86_fma3 = avx && (ECX & (UINT32_C(1) << 12)) != 0;
++        if ( max_leaf >= 7 ) {
++            x86_cpuid2(7, 0, &r_eax, &r_ebx, &r_ecx, &r_edx );
++            cpuinfo_qnx_x86_avx2 = avx && (r_ebx & (UINT32_C(1) << 5)) != 0;
++        }
++    }
++#endif
+ #elif CPUINFO_ARCH_ARM64
+ 	/** Value of Main ID Register (MIDR) for this core */
+     __asm__("mrs %0, MIDR_EL1" : "=r"(core->midr));

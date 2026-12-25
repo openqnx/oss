@@ -1,0 +1,59 @@
+Choose the CPU-specific code by the target, not by the build machine.
+
+build.rs turns on the features "avx512" (x86_64) and "inline_int" /
+"inline_str" (x86_64 and aarch64, little endian) with #[cfg(target_arch)]
+and #[cfg(target_endian)]. In a build script those name the machine the
+script runs on. A cross build from an x86_64 machine for aarch64 with a
+64-bit Python therefore enabled "avx512" and did not compile
+(core::arch::x86_64 does not exist, is_x86_feature_detected!() cannot be
+used on the target). This shows once the build front end tells
+pyo3-build-config the pointer width of the target Python (maturin 1.17
+does; before, the width was unknown in a cross build and all three
+features stayed off). The script now reads the target from cargo
+(CARGO_CFG_TARGET_ARCH, _OS, _ENDIAN), so a cross build chooses what a
+native build on the target would.
+
+Upstream-Status: Pending
+
+--- a/build.rs
++++ b/build.rs
+@@ -8,7 +8,12 @@
+         not_supported("free-threaded Python")
+     }
+ 
+-    #[allow(unused_variables)]
++    // A build script is compiled for the build machine: #[cfg(target_arch)]
++    // here names that machine. Cargo gives the target of the crate.
++    let target_arch = std::env::var("CARGO_CFG_TARGET_ARCH").unwrap_or_default();
++    let target_os = std::env::var("CARGO_CFG_TARGET_OS").unwrap_or_default();
++    let target_endian = std::env::var("CARGO_CFG_TARGET_ENDIAN").unwrap_or_default();
++
+     let is_64_bit_python = matches!(python_config.pointer_width(), Some(64));
+     let is_abi3 = matches!(
+         python_config.target_abi().kind(),
+@@ -21,11 +26,11 @@
+             if is_abi3 {
+                 println!("cargo:rustc-cfg=Py_LIMITED_ABI");
+             }
+-            #[cfg(any(target_arch = "x86_64", target_arch = "aarch64"))]
+-            if is_64_bit_python && !is_abi3 {
++            if matches!(target_arch.as_str(), "x86_64" | "aarch64") && is_64_bit_python && !is_abi3 {
+                 println!("cargo:rustc-cfg=feature=\"inline_int\"");
+-                #[cfg(target_endian = "little")]
+-                println!("cargo:rustc-cfg=feature=\"inline_str\"");
++                if target_endian == "little" {
++                    println!("cargo:rustc-cfg=feature=\"inline_str\"");
++                }
+             }
+         }
+         _ => not_supported(&python_config.implementation().to_string()),
+@@ -56,8 +61,7 @@
+     println!("cargo:rustc-check-cfg=cfg(PyPy)");
+     println!("cargo:rustc-check-cfg=cfg(trusted_len)");
+ 
+-    #[cfg(all(target_arch = "x86_64", not(target_os = "macos")))]
+-    if is_64_bit_python {
++    if target_arch == "x86_64" && target_os != "macos" && is_64_bit_python {
+         println!("cargo:rustc-cfg=feature=\"avx512\"");
+     }
+ 

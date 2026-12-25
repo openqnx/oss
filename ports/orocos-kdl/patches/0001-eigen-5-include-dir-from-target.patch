@@ -1,0 +1,34 @@
+Eigen 5's package file defines only the Eigen3::Eigen target, not EIGEN3_FOUND / EIGEN3_INCLUDE_DIR. The build then fell back to the bundled FindEigen3.cmake, which reads the version from a header that no longer holds it. Take the include directory from the target, in the build and in the installed orocos_kdl-config.cmake.
+
+Upstream-Status: Backport (upstream master takes the include directories from the Eigen3::Eigen target; reduced to the include directory)
+
+diff -ruN a/orocos_kdl/CMakeLists.txt b/orocos_kdl/CMakeLists.txt
+--- a/orocos_kdl/CMakeLists.txt
++++ b/orocos_kdl/CMakeLists.txt
+@@ -52,6 +52,11 @@
+ SET( KDL_CFLAGS "")
+ 
+ find_package(Eigen3 QUIET)
++# Eigen 5 defines only the Eigen3::Eigen target: take the include directory from it
++if(TARGET Eigen3::Eigen AND NOT EIGEN3_INCLUDE_DIR)
++  get_target_property(EIGEN3_INCLUDE_DIR Eigen3::Eigen INTERFACE_INCLUDE_DIRECTORIES)
++  set(EIGEN3_FOUND TRUE)
++endif()
+ if(NOT EIGEN3_FOUND)
+   include(${PROJ_SOURCE_DIR}/cmake/FindEigen3.cmake)
+ endif()
+diff -ruN a/orocos_kdl/orocos_kdl-config.cmake.in b/orocos_kdl/orocos_kdl-config.cmake.in
+--- a/orocos_kdl/orocos_kdl-config.cmake.in
++++ b/orocos_kdl/orocos_kdl-config.cmake.in
+@@ -9,6 +9,11 @@
+ 
+ # Find dependencies
+ find_package(Eigen3 QUIET)
++# Eigen 5 defines only the Eigen3::Eigen target: take the include directory from it
++if(TARGET Eigen3::Eigen AND NOT EIGEN3_INCLUDE_DIR)
++  get_target_property(EIGEN3_INCLUDE_DIR Eigen3::Eigen INTERFACE_INCLUDE_DIRECTORIES)
++  set(EIGEN3_FOUND TRUE)
++endif()
+ if(NOT EIGEN3_FOUND)
+   include(${CMAKE_CURRENT_LIST_DIR}/FindEigen3.cmake)
+ endif()

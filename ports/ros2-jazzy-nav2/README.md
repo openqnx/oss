@@ -10,7 +10,7 @@
 | Build system | custom (see recipe) |
 | QNX patches | 0 |
 | Build dependencies | [`ros2`](../ros2/) [`ros2-jazzy-control`](../ros2-jazzy-control/) [`boost`](../boost/) [`eigen`](../eigen/) [`tinyxml2`](../tinyxml2/) [`geographiclib`](../geographiclib/) [`graphicsmagick`](../graphicsmagick/) [`xtensor`](../xtensor/) [`xtl`](../xtl/) [`xsimd`](../xsimd/) [`nanoflann`](../nanoflann/) [`nlohmann_json`](../nlohmann_json/) [`libzmq`](../libzmq/) [`cppzmq`](../cppzmq/) [`sqlite`](../sqlite/) [`libuuid`](../libuuid/) [`ceres-solver`](../ceres-solver/) [`suitesparse`](../suitesparse/) [`ompl`](../ompl/) [`glog`](../glog/) [`opencv`](../opencv/) |
-| Run-time dependencies | [`ceres-solver`](../ceres-solver/) [`console_bridge`](../console_bridge/) [`fastcdr`](../fastcdr/) [`geographiclib`](../geographiclib/) [`glog`](../glog/) [`graphicsmagick`](../graphicsmagick/) [`libuuid`](../libuuid/) [`libzmq`](../libzmq/) [`ompl`](../ompl/) [`orocos-kdl`](../orocos-kdl/) [`python3`](../python3/) [`sqlite`](../sqlite/) [`tinyxml2`](../tinyxml2/) [`yaml-cpp`](../yaml-cpp/) |
+| Run-time dependencies | [`ceres-solver`](../ceres-solver/) [`console_bridge`](../console_bridge/) [`fastcdr`](../fastcdr/) [`geographiclib`](../geographiclib/) [`glog`](../glog/) [`graphicsmagick`](../graphicsmagick/) [`libuuid`](../libuuid/) [`libzmq`](../libzmq/) [`ompl`](../ompl/) [`opencv`](../opencv/) [`orocos-kdl`](../orocos-kdl/) [`python3`](../python3/) [`sqlite`](../sqlite/) [`tinyxml2`](../tinyxml2/) [`yaml-cpp`](../yaml-cpp/) |
 | Targets | QNX SDP 8.0 — `aarch64le`, `x86_64` |
 | On-target test | [`test_ros2_jazzy_nav2`](../../tests/src/) |
 
@@ -88,7 +88,7 @@ None — the upstream source builds for QNX unmodified; everything QNX-specific 
 
 More QNX changes, outside the main source tree:
 
-- [`repo-patches/`](repo-patches/) — 3 one patch per repository of a multi-repository source (repo-patches/MAP)
+- [`repo-patches/`](repo-patches/) — 4 one patch per repository of a multi-repository source (repo-patches/MAP)
 
 ### 4. Configure, build and install into the staging tree
 
@@ -101,12 +101,13 @@ S=src/ros2-jazzy-nav2; B=build/$QNX_ARCH/ros2-jazzy-nav2; mkdir -p $B
 Why the configuration looks like this (from [`recipe.sh`](recipe.sh)):
 
 - Nav2, the ROS 2 Jazzy navigation stack -- lifecycle-managed servers for maps (nav2_map_server), localisation (nav2_amcl), costmaps (nav2_costmap_2d with its layers), global planners (NavFn, Smac 2D/Hybrid-A*/lattice, Theta*), controllers (DWB, Regulated Pure Pursuit, MPPI, rotation shim, graceful), smoothers, behaviours, waypoint following, collision monitor, velocity smoother, docking (opennav_docking) and the BehaviorTree.CPP 4 navigator (nav2_bt_navigator) -- with robot_localization (EKF/UKF), bond_core and geographic_info. An overlay workspace on the ros2 and ros2-jazzy-control components (diagnostics, angles), installed into the ROS prefix (/usr/local/opt/ros/jazzy), built as ports/ros2-rviz is. Upstream sources at the tags in nav2.repos -- qnx-ports/aports extra/ ros2-jazzy-nav2's set and versions (VERSION is its date), without vision_opencv (the ros2 component has it) and the TurtleBot simulation (Gazebo); QNX changes in repo-patches/ (MAP says where). Not built: nav2_rviz_plugins (RViz panels: they would tie Nav2 to the ros2-rviz/Qt 6 GUI), nav2_system_tests, and slam_toolbox (its node needs interactive_markers, which ships with ros2-rviz, and an RViz plugin).
+- EIGEN3_INCLUDE_DIRS: Eigen 5's package file defines only the Eigen3::Eigen target, and robot_localization still put ${EIGEN3_INCLUDE_DIRS} on the include path.
 
 Or all of steps 2–4 at once: `./scripts/qnxbuild -a $QNX_ARCH ros2-jazzy-nav2`.
 
 ### 5. What it installs
 
-5413 files under `/usr/local`.
+5395 files under `/usr/local`.
 
 The complete list is `stage/<arch>/.manifest/ros2-jazzy-nav2` after a build.
 
@@ -186,7 +187,9 @@ Results recorded in [`tests/results/`](../../tests/results/) (`scripts/record-re
 | aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | ros2-jazzy-nav2 20260128-r3 | ✅ PASS | 2026-11-28 | [log](../../tests/logs/8.0.6/aarch64le/ros2-jazzy-nav2-20260128-r3.log) |
 | aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | ros2-jazzy-nav2 20260128-r4 | ❌ FAIL | 2026-12-08 | [log](../../tests/logs/8.0.6/aarch64le/ros2-jazzy-nav2-20260128-r4.log) |
 | aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | ros2-jazzy-nav2 20260128-r5 | ✅ PASS | 2026-12-08 | [log](../../tests/logs/8.0.6/aarch64le/ros2-jazzy-nav2-20260128-r5.log) |
-| aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | ros2-jazzy-nav2 20260128-r6 | ✅ PASS | 2026-12-17 | [log](../../tests/logs/8.0.6/aarch64le/ros2-jazzy-nav2-20260128-r6.log) |
+| aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | ros2-jazzy-nav2 20260128-r6 | ✅ PASS | 2026-12-24 | [log](../../tests/logs/8.0.6/aarch64le/ros2-jazzy-nav2-20260128-r6.log) |
+| aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | ros2-jazzy-nav2 20260128-r7 | ✅ PASS | 2026-12-25 | [log](../../tests/logs/8.0.6/aarch64le/ros2-jazzy-nav2-20260128-r7.log) |
+| aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | ros2-jazzy-nav2 20260128-r8 | ✅ PASS | 2026-12-25 | [log](../../tests/logs/8.0.6/aarch64le/ros2-jazzy-nav2-20260128-r8.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image | apk:local-dists | ros2-jazzy-nav2 20260128-r1 | ✅ PASS | 2026-11-05 | [log](../../tests/logs/x86_64/ros2-jazzy-nav2-20260128-r1.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | ros2-jazzy-nav2 20260128-r0 | ✅ PASS | 2026-11-21 | [log](../../tests/logs/8.0.6/x86_64/ros2-jazzy-nav2-20260128-r0.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | ros2-jazzy-nav2 20260128-r1 | ❌ FAIL | 2026-11-23 | [log](../../tests/logs/8.0.6/x86_64/ros2-jazzy-nav2-20260128-r1.log) |
@@ -194,7 +197,9 @@ Results recorded in [`tests/results/`](../../tests/results/) (`scripts/record-re
 | x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | ros2-jazzy-nav2 20260128-r3 | ✅ PASS | 2026-11-27 | [log](../../tests/logs/8.0.6/x86_64/ros2-jazzy-nav2-20260128-r3.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | ros2-jazzy-nav2 20260128-r4 | ❌ FAIL | 2026-12-08 | [log](../../tests/logs/8.0.6/x86_64/ros2-jazzy-nav2-20260128-r4.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | ros2-jazzy-nav2 20260128-r5 | ✅ PASS | 2026-12-08 | [log](../../tests/logs/8.0.6/x86_64/ros2-jazzy-nav2-20260128-r5.log) |
-| x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | ros2-jazzy-nav2 20260128-r6 | ✅ PASS | 2026-12-17 | [log](../../tests/logs/8.0.6/x86_64/ros2-jazzy-nav2-20260128-r6.log) |
+| x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | ros2-jazzy-nav2 20260128-r6 | ✅ PASS | 2026-12-24 | [log](../../tests/logs/8.0.6/x86_64/ros2-jazzy-nav2-20260128-r6.log) |
+| x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | ros2-jazzy-nav2 20260128-r7 | ✅ PASS | 2026-12-25 | [log](../../tests/logs/8.0.6/x86_64/ros2-jazzy-nav2-20260128-r7.log) |
+| x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | ros2-jazzy-nav2 20260128-r8 | ✅ PASS | 2026-12-25 | [log](../../tests/logs/8.0.6/x86_64/ros2-jazzy-nav2-20260128-r8.log) |
 
 The targets are stock QNX SDP 8.0 QEMU images; [docs/qemu-test-vms.md](../../docs/qemu-test-vms.md) shows how to build the same ones and run the same commands yourself.
 
@@ -232,7 +237,10 @@ source "$WS/scripts/lib/ros2-overlay.sh"
 OVERLAY_REPOS="$RECIPE_DIR/ros2-jazzy-nav2/nav2.repos"
 OVERLAY_PATCHES="$RECIPE_DIR/ros2-jazzy-nav2/repo-patches"
 OVERLAY_IGNORE="src/ros-navigation/navigation2/nav2_rviz_plugins src/ros-navigation/navigation2/nav2_system_tests"
-OVERLAY_CMAKE_ARGS=( -DBTCPP_EXAMPLES=OFF -DBTCPP_UNIT_TESTS=OFF -DBTCPP_GROOT_INTERFACE=ON -DBTCPP_SQLITE_LOGGING=ON )
+# EIGEN3_INCLUDE_DIRS: Eigen 5's package file defines only the Eigen3::Eigen
+# target, and robot_localization still put ${EIGEN3_INCLUDE_DIRS} on the include path.
+OVERLAY_CMAKE_ARGS=( -DBTCPP_EXAMPLES=OFF -DBTCPP_UNIT_TESTS=OFF -DBTCPP_GROOT_INTERFACE=ON -DBTCPP_SQLITE_LOGGING=ON
+                     -DEIGEN3_INCLUDE_DIRS="$STAGE_SYSROOT$PREFIX/include/eigen3" )
 OVERLAY_PIP=""
 ```
 </details>

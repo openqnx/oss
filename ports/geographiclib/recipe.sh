@@ -1,4 +1,4 @@
-VERSION=2.7; GIT=https://github.com/geographiclib/geographiclib.git; REF=v2.7
+VERSION=2.8; GIT=https://github.com/geographiclib/geographiclib.git; REF=v2.8
 # The C++ library and its command-line tools (GeoConvert, GeodSolve, ...).
 # No documentation (needs doxygen) and no tests (they run the tools on the
 # build machine). The data directory for geoid/gravity/magnetic models is

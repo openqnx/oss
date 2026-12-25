@@ -1,4 +1,4 @@
-# python3-cyclopts 5.8.1
+# python3-cyclopts 5.9.0
 
 > Command-line interfaces from Python type hints and docstrings
 
@@ -6,8 +6,8 @@
 
 | | |
 |---|---|
-| Upstream | https://files.pythonhosted.org/packages/9d/dc/dd0cba31b9dd3e28321152bb5099ee33b3c45aded4ae10f4a8318b306ed7/cyclopts-5.8.1-py3-none-any.whl |
-| SHA-256 | `04fc8b9c62d0972a484dda2c0d185fec7bc3130cc499e13384019ab4c705b402` |
+| Upstream | https://files.pythonhosted.org/packages/a2/0e/75ecb4581c45adcec138a5a7e34e39f71c400e002d0d2af01ba25aa77838/cyclopts-5.9.0-py3-none-any.whl |
+| SHA-256 | `93ffd06566f431fa1bb2b7f1f67f2cc9177b3f41878aa03c857696324acf0a3f` |
 | Build system | custom (see recipe) |
 | QNX patches | 0 |
 | Build dependencies | [`python3`](../python3/) [`python3-attrs`](../python3-attrs/) [`python3-docstring-parser`](../python3-docstring-parser/) [`python3-rich`](../python3-rich/) [`python3-rich-rst`](../python3-rich-rst/) |
@@ -79,10 +79,10 @@ source ./env.sh aarch64le              # or x86_64; once per shell
 ### 2. Get the upstream source
 
 ```bash
-URL=https://files.pythonhosted.org/packages/9d/dc/dd0cba31b9dd3e28321152bb5099ee33b3c45aded4ae10f4a8318b306ed7/cyclopts-5.8.1-py3-none-any.whl
+URL=https://files.pythonhosted.org/packages/a2/0e/75ecb4581c45adcec138a5a7e34e39f71c400e002d0d2af01ba25aa77838/cyclopts-5.9.0-py3-none-any.whl
 mkdir -p dist src/python3-cyclopts
 curl -fL -o dist/$(basename $URL) $URL
-echo "04fc8b9c62d0972a484dda2c0d185fec7bc3130cc499e13384019ab4c705b402  dist/$(basename $URL)" | sha256sum -c -
+echo "93ffd06566f431fa1bb2b7f1f67f2cc9177b3f41878aa03c857696324acf0a3f  dist/$(basename $URL)" | sha256sum -c -
 tar xf dist/$(basename $URL) -C src/python3-cyclopts --strip-components=1
 ```
 
@@ -115,7 +115,7 @@ Or all of steps 2–4 at once: `./scripts/qnxbuild -a $QNX_ARCH python3-cyclopts
 
 ### 5. What it installs
 
-87 files under `/usr/local`, 1 programs.
+88 files under `/usr/local`, 1 programs.
 
 ```
 /usr/local/bin/cyclopts
@@ -197,14 +197,16 @@ Results recorded in [`tests/results/`](../../tests/results/) (`scripts/record-re
 |---|---|---|---|---|---|---|
 | aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | python3-cyclopts 5.7.5-r0 | ✅ PASS | 2026-12-12 | [log](../../tests/logs/8.0.6/aarch64le/python3-cyclopts-5.7.5-r0.log) |
 | aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | python3-cyclopts 5.8.1-r0 | ✅ PASS | 2026-12-21 | [log](../../tests/logs/8.0.6/aarch64le/python3-cyclopts-5.8.1-r0.log) |
+| aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | python3-cyclopts 5.9.0-r0 | ✅ PASS | 2026-12-25 | [log](../../tests/logs/8.0.6/aarch64le/python3-cyclopts-5.9.0-r0.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | python3-cyclopts 5.7.5-r0 | ✅ PASS | 2026-12-12 | [log](../../tests/logs/8.0.6/x86_64/python3-cyclopts-5.7.5-r0.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | python3-cyclopts 5.8.1-r0 | ✅ PASS | 2026-12-21 | [log](../../tests/logs/8.0.6/x86_64/python3-cyclopts-5.8.1-r0.log) |
+| x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | python3-cyclopts 5.9.0-r0 | ✅ PASS | 2026-12-25 | [log](../../tests/logs/8.0.6/x86_64/python3-cyclopts-5.9.0-r0.log) |
 
 The targets are stock QNX SDP 8.0 QEMU images; [docs/qemu-test-vms.md](../../docs/qemu-test-vms.md) shows how to build the same ones and run the same commands yourself.
 
 ## Versions
 
-This recipe builds **5.8.1**. Kept from earlier: `5.7.5` ([recipe and patches](versions/5.7.5/)). Every version stays available: packages in `dists/8.0/<arch>/` (`apk add python3-cyclopts=<version>`), sources in `ported/python3-cyclopts/<version>/`, results per version in `tests/results/`. Newer upstream releases: `scripts/check-updates python3-cyclopts`; port one with `scripts/port-update python3-cyclopts`.
+This recipe builds **5.9.0**. Kept from earlier: `5.7.5` ([recipe and patches](versions/5.7.5/)), `5.8.1` ([recipe and patches](versions/5.8.1/)). Every version stays available: packages in `dists/8.0/<arch>/` (`apk add python3-cyclopts=<version>`), sources in `ported/python3-cyclopts/<version>/`, results per version in `tests/results/`. Newer upstream releases: `scripts/check-updates python3-cyclopts`; port one with `scripts/port-update python3-cyclopts`.
 
 <details><summary>recipe.sh</summary>
 
@@ -216,9 +218,9 @@ This recipe builds **5.8.1**. Kept from earlier: `5.7.5` ([recipe and patches](v
 # Its console script is written as a launcher in bin/ (qnx_py_scripts).
 # Pure Python: the published wheel is platform independent, so it is
 # installed as released (see scripts/lib/pywheel.sh).
-VERSION=5.8.1
-TARBALL=https://files.pythonhosted.org/packages/9d/dc/dd0cba31b9dd3e28321152bb5099ee33b3c45aded4ae10f4a8318b306ed7/cyclopts-5.8.1-py3-none-any.whl
-SHA256=04fc8b9c62d0972a484dda2c0d185fec7bc3130cc499e13384019ab4c705b402
+VERSION=5.9.0
+TARBALL=https://files.pythonhosted.org/packages/a2/0e/75ecb4581c45adcec138a5a7e34e39f71c400e002d0d2af01ba25aa77838/cyclopts-5.9.0-py3-none-any.whl
+SHA256=93ffd06566f431fa1bb2b7f1f67f2cc9177b3f41878aa03c857696324acf0a3f
 DEPS="python3 python3-attrs python3-docstring-parser python3-rich python3-rich-rst"
 # Python modules are imported, not linked: what they need is named here.
 RUNTIME_DEPS="python3 python3-attrs python3-docstring-parser python3-rich python3-rich-rst"

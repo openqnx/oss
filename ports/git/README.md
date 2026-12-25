@@ -1,4 +1,4 @@
-# git 2.56.1
+# git 2.98.0
 
 > Fast distributed version control system
 
@@ -6,8 +6,8 @@
 
 | | |
 |---|---|
-| Upstream | https://mirrors.edge.kernel.org/pub/software/scm/git/git-2.56.1.tar.xz |
-| SHA-256 | `f0b0bf89264b9bd2e1c640363e7529643989da76281600473c50745cd34a607f` |
+| Upstream | https://mirrors.edge.kernel.org/pub/software/scm/git/git-2.98.0.tar.xz |
+| SHA-256 | `e47d8a27b093a7f1c3bb7dd0b11af9a9f187b14b62349033f45e7e3c7ad15725` |
 | Build system | custom (see recipe) |
 | QNX patches | 1 |
 | Build dependencies | [`zlib`](../zlib/) [`openssl`](../openssl/) [`curl`](../curl/) [`expat`](../expat/) [`pcre2`](../pcre2/) [`perl`](../perl/) [`perl-error`](../perl-error/) [`libiconv`](../libiconv/) |
@@ -79,10 +79,10 @@ source ./env.sh aarch64le              # or x86_64; once per shell
 ### 2. Get the upstream source
 
 ```bash
-URL=https://mirrors.edge.kernel.org/pub/software/scm/git/git-2.56.1.tar.xz
+URL=https://mirrors.edge.kernel.org/pub/software/scm/git/git-2.98.0.tar.xz
 mkdir -p dist src/git
 curl -fL -o dist/$(basename $URL) $URL
-echo "f0b0bf89264b9bd2e1c640363e7529643989da76281600473c50745cd34a607f  dist/$(basename $URL)" | sha256sum -c -
+echo "e47d8a27b093a7f1c3bb7dd0b11af9a9f187b14b62349033f45e7e3c7ad15725  dist/$(basename $URL)" | sha256sum -c -
 tar xf dist/$(basename $URL) -C src/git --strip-components=1
 ```
 
@@ -124,7 +124,7 @@ do_install() { _gitmake DESTDIR="$STAGE" install; }
 Why the configuration looks like this (from [`recipe.sh`](recipe.sh)):
 
 - Git for the target. Version as in the QNX Everywhere 8.0.4r1 image.
-- Git's Makefile is configured by variables rather than a configure script. uname_S=QNX selects its QNX settings; the rest names the target's paths and the features that are cross compiled here. git builds its own link list (EXTLIBS: -lz, -lcrypto, ...); setting EXTLIBS here replaced it ("undefined reference to crc32"). NEEDS_SOCKET adds QNX's -lsocket to it, and NO_REGEX builds git's bundled regex, so no -lregex. The staged GNU libiconv's <iconv.h> renames iconv() to libiconv(), which QNX's libc lacks: NEEDS_LIBICONV links -liconv. NO_RUST: 2.56's Makefile builds libgitcore.a with cargo unless told not to; Rust is still optional (until Git 3.0) and there is no Rust toolchain for QNX here, so the C implementations are built as before.
+- Git's Makefile is configured by variables rather than a configure script. uname_S=QNX selects its QNX settings; the rest names the target's paths and the features that are cross compiled here. git builds its own link list (EXTLIBS: -lz, -lcrypto, ...); setting EXTLIBS here replaced it ("undefined reference to crc32"). NEEDS_SOCKET adds QNX's -lsocket to it, and NO_REGEX builds git's bundled regex, so no -lregex. The staged GNU libiconv's <iconv.h> renames iconv() to libiconv(), which QNX's libc lacks: NEEDS_LIBICONV links -liconv. NO_RUST: since 2.56 the Makefile builds libgitcore.a with cargo unless told not to; Rust is still optional (until Git 3.0) and there is no Rust toolchain for QNX here, so the C implementations are built as before.
 
 Or all of steps 2–4 at once: `./scripts/qnxbuild -a $QNX_ARCH git`.
 
@@ -227,26 +227,28 @@ Results recorded in [`tests/results/`](../../tests/results/) (`scripts/record-re
 | aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | git 2.56.1-r0 | ✅ PASS | 2026-11-24 | [log](../../tests/logs/8.0.6/aarch64le/git-2.56.1-r0.log) |
 | aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | git 2.56.1-r1 | ✅ PASS | 2026-12-11 | [log](../../tests/logs/8.0.6/aarch64le/git-2.56.1-r1.log) |
 | aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | git 2.56.1-r2 | ✅ PASS | 2026-12-24 | [log](../../tests/logs/8.0.6/aarch64le/git-2.56.1-r2.log) |
+| aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | git 2.98.0-r0 | ✅ PASS | 2026-12-25 | [log](../../tests/logs/8.0.6/aarch64le/git-2.98.0-r0.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image | apk:local-dists | git 2.51.0-r0 | ✅ PASS | 2026-10-31 | [log](../../tests/logs/x86_64/git-2.51.0-r0.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image | apk:local-dists | git 2.51.0-r0 | ✅ PASS | 2026-11-01 | [log](../../tests/logs/x86_64/git-2.51.0-r0.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | git 2.51.0-r0 | ✅ PASS | 2026-11-21 | [log](../../tests/logs/8.0.6/x86_64/git-2.51.0-r0.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | git 2.56.1-r0 | ✅ PASS | 2026-11-24 | [log](../../tests/logs/8.0.6/x86_64/git-2.56.1-r0.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | git 2.56.1-r1 | ✅ PASS | 2026-12-11 | [log](../../tests/logs/8.0.6/x86_64/git-2.56.1-r1.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | git 2.56.1-r2 | ✅ PASS | 2026-12-23 | [log](../../tests/logs/8.0.6/x86_64/git-2.56.1-r2.log) |
+| x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | git 2.98.0-r0 | ✅ PASS | 2026-12-25 | [log](../../tests/logs/8.0.6/x86_64/git-2.98.0-r0.log) |
 
 The targets are stock QNX SDP 8.0 QEMU images; [docs/qemu-test-vms.md](../../docs/qemu-test-vms.md) shows how to build the same ones and run the same commands yourself.
 
 ## Versions
 
-This recipe builds **2.56.1**. Kept from earlier: `2.51.0` ([recipe and patches](versions/2.51.0/)). Every version stays available: packages in `dists/8.0/<arch>/` (`apk add git=<version>`), sources in `ported/git/<version>/`, results per version in `tests/results/`. Newer upstream releases: `scripts/check-updates git`; port one with `scripts/port-update git`.
+This recipe builds **2.98.0**. Kept from earlier: `2.51.0` ([recipe and patches](versions/2.51.0/)), `2.56.1` ([recipe and patches](versions/2.56.1/)). Every version stays available: packages in `dists/8.0/<arch>/` (`apk add git=<version>`), sources in `ported/git/<version>/`, results per version in `tests/results/`. Newer upstream releases: `scripts/check-updates git`; port one with `scripts/port-update git`.
 
 <details><summary>recipe.sh</summary>
 
 ```bash
 # Git for the target. Version as in the QNX Everywhere 8.0.4r1 image.
-VERSION=2.56.1
-TARBALL=https://mirrors.edge.kernel.org/pub/software/scm/git/git-2.56.1.tar.xz
-SHA256=f0b0bf89264b9bd2e1c640363e7529643989da76281600473c50745cd34a607f
+VERSION=2.98.0
+TARBALL=https://mirrors.edge.kernel.org/pub/software/scm/git/git-2.98.0.tar.xz
+SHA256=e47d8a27b093a7f1c3bb7dd0b11af9a9f187b14b62349033f45e7e3c7ad15725
 DEPS="zlib openssl curl expat pcre2 perl perl-error libiconv"
 BUILDSYS=custom
 # Git's Makefile is configured by variables rather than a configure script.
@@ -257,7 +259,7 @@ BUILDSYS=custom
 # -lsocket to it, and NO_REGEX builds git's bundled regex, so no -lregex.
 # The staged GNU libiconv's <iconv.h> renames iconv() to libiconv(), which
 # QNX's libc lacks: NEEDS_LIBICONV links -liconv.
-# NO_RUST: 2.56's Makefile builds libgitcore.a with cargo unless told
+# NO_RUST: since 2.56 the Makefile builds libgitcore.a with cargo unless told
 # not to; Rust is still optional (until Git 3.0) and there is no Rust
 # toolchain for QNX here, so the C implementations are built as before.
 _gitmake() { make -C "$B" -j"$(nproc)" prefix="$PREFIX" CC="qcc -V$QCC_TARGET" AR="$QNX_HOST/usr/bin/nto${QNX_CPU}-ar" \

@@ -1,4 +1,4 @@
-# xterm 414
+# xterm 415
 
 > Terminal emulator for the X Window System
 
@@ -6,8 +6,8 @@
 
 | | |
 |---|---|
-| Upstream | https://invisible-island.net/archives/xterm/xterm-414.tgz |
-| SHA-256 | `1c51b31fa05e07cc4d9f18d72b1ceb5cb7bebb6575118f99e6fe2539467ad2b4` |
+| Upstream | https://invisible-island.net/archives/xterm/xterm-415.tgz |
+| SHA-256 | `e49e735169ce84f1f9e389f5e84862740f0cc98711bb81f6b9260e41990bd989` |
 | Build system | GNU Autotools |
 | QNX patches | 1 |
 | Build dependencies | [`libx11`](../libx11/) [`libxt`](../libxt/) [`libxmu`](../libxmu/) [`libxaw`](../libxaw/) [`libxpm`](../libxpm/) [`libxft`](../libxft/) [`libxext`](../libxext/) [`libxrender`](../libxrender/) [`libxinerama`](../libxinerama/) [`libice`](../libice/) [`libsm`](../libsm/) [`fontconfig`](../fontconfig/) [`freetype`](../freetype/) [`ncurses`](../ncurses/) [`xorgproto`](../xorgproto/) |
@@ -82,10 +82,10 @@ source ./env.sh aarch64le              # or x86_64; once per shell
 ### 2. Get the upstream source
 
 ```bash
-URL=https://invisible-island.net/archives/xterm/xterm-414.tgz
+URL=https://invisible-island.net/archives/xterm/xterm-415.tgz
 mkdir -p dist src/xterm
 curl -fL -o dist/$(basename $URL) $URL
-echo "1c51b31fa05e07cc4d9f18d72b1ceb5cb7bebb6575118f99e6fe2539467ad2b4  dist/$(basename $URL)" | sha256sum -c -
+echo "e49e735169ce84f1f9e389f5e84862740f0cc98711bb81f6b9260e41990bd989  dist/$(basename $URL)" | sha256sum -c -
 tar xf dist/$(basename $URL) -C src/xterm --strip-components=1
 ```
 
@@ -129,7 +129,7 @@ do_install() {
 Why the configuration looks like this (from [`recipe.sh`](recipe.sh)):
 
 - xterm: the X terminal emulator (VT102/VT220/VT420 and xterm control sequences, 256 and direct colour, Unicode, sixel graphics, Tektronix 4014).
-- Release tarball, signed by its author (xterm-414.tgz.asc, key 1988 2D92 DDA4 C400 C22C 0D56 CC2A F447 2167 BE03, Thomas E. Dickey; Good signature 2026-12-21).
+- Release tarball, signed by its author (xterm-415.tgz.asc, key 1988 2D92 DDA4 C400 C22C 0D56 CC2A F447 2167 BE03, Thomas E. Dickey; good signature).
 - libxaw: xterm's menus and scrollbar are Athena widgets (configure stops without them). libxft/fontconfig/freetype: anti-aliased TrueType fonts (-fa); libxpm: the colour icon; libxinerama: maximizing to one monitor; ncurses: the terminal database. The terminfo entries xterm sets $TERM to (xterm, xterm-256color) come with ncurses.
 - --disable-setuid/--disable-setgid, --without-utempter: an ordinary 0755 program. xterm needs privileges only to write utmp/lastlog login records, and QNX 8 has no utmpx (configure: "utmp implementation... no"). It opens its pseudo-terminal with upstream's QNX Neutrino code path: the first free /dev/ptyXX master of devc-pty and its /dev/ttyXX slave. --with-app-defaults: where libXt looks for resource files (ports/libxt, $PREFIX/share/X11/app-defaults); XTerm and UXTerm's menus and fonts come from there. Icons to $PREFIX/share/pixmaps (configure would otherwise look at the build machine). --disable-luit: no luit program here; for non-UTF-8 locales xterm uses its own 8-bit handling. UTF-8 (uxterm, or a UTF-8 locale) needs no filter.
 - --disable-narrowproto: configure picks narrow X prototypes from the *build* machine's config.guess (linux-gnu: yes). The X libraries here are compiled on and for QNX, where <X11/Xfuncproto.h> sets NARROWPROTO only for Linux/BSD, so they use wide prototypes (float passed as double, ...). xterm must match, or XawScrollbarSetThumb() gets garbage and the scrollbar does not work -- the failure upstream's configure comment warns about. The terminal library: configure's run test for a "full" tgetent() (one that returns the termcap text) cannot run in a cross build, and its list starts with termcap -- the SDP's own libtermcap would be taken. ncurses' tgetent() is terminfo-based, which configure records as USE_TERMINFO, as it does on a native Linux build against ncurses.
@@ -222,24 +222,26 @@ Results recorded in [`tests/results/`](../../tests/results/) (`scripts/record-re
 | Arch | Target | Installed from | Version | Result | Date | Log |
 |---|---|---|---|---|---|---|
 | aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | xterm 414-r0 | ✅ PASS | 2026-12-22 | [log](../../tests/logs/8.0.6/aarch64le/xterm-414-r0.log) |
+| aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | xterm 415-r0 | ✅ PASS | 2026-12-25 | [log](../../tests/logs/8.0.6/aarch64le/xterm-415-r0.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | xterm 414-r0 | ✅ PASS | 2026-12-22 | [log](../../tests/logs/8.0.6/x86_64/xterm-414-r0.log) |
+| x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | xterm 415-r0 | ✅ PASS | 2026-12-25 | [log](../../tests/logs/8.0.6/x86_64/xterm-415-r0.log) |
 
 The targets are stock QNX SDP 8.0 QEMU images; [docs/qemu-test-vms.md](../../docs/qemu-test-vms.md) shows how to build the same ones and run the same commands yourself.
 
 ## Versions
 
-This recipe builds **414**. Every version stays available: packages in `dists/8.0/<arch>/` (`apk add xterm=<version>`), sources in `ported/xterm/<version>/`, results per version in `tests/results/`. Newer upstream releases: `scripts/check-updates xterm`; port one with `scripts/port-update xterm`.
+This recipe builds **415**. Kept from earlier: `414` ([recipe and patches](versions/414/)). Every version stays available: packages in `dists/8.0/<arch>/` (`apk add xterm=<version>`), sources in `ported/xterm/<version>/`, results per version in `tests/results/`. Newer upstream releases: `scripts/check-updates xterm`; port one with `scripts/port-update xterm`.
 
 <details><summary>recipe.sh</summary>
 
 ```bash
 # xterm: the X terminal emulator (VT102/VT220/VT420 and xterm control sequences,
 # 256 and direct colour, Unicode, sixel graphics, Tektronix 4014).
-VERSION=414
-# Release tarball, signed by its author (xterm-414.tgz.asc, key 1988 2D92 DDA4
-# C400 C22C 0D56 CC2A F447 2167 BE03, Thomas E. Dickey; Good signature 2026-12-21).
-TARBALL=https://invisible-island.net/archives/xterm/xterm-414.tgz
-SHA256=1c51b31fa05e07cc4d9f18d72b1ceb5cb7bebb6575118f99e6fe2539467ad2b4
+VERSION=415
+# Release tarball, signed by its author (xterm-415.tgz.asc, key 1988 2D92 DDA4
+# C400 C22C 0D56 CC2A F447 2167 BE03, Thomas E. Dickey; good signature).
+TARBALL=https://invisible-island.net/archives/xterm/xterm-415.tgz
+SHA256=e49e735169ce84f1f9e389f5e84862740f0cc98711bb81f6b9260e41990bd989
 # libxaw: xterm's menus and scrollbar are Athena widgets (configure stops without them).
 # libxft/fontconfig/freetype: anti-aliased TrueType fonts (-fa); libxpm: the colour icon;
 # libxinerama: maximizing to one monitor; ncurses: the terminal database. The

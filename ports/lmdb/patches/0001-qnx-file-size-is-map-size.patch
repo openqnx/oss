@@ -15,31 +15,42 @@ environment; it is mapped with the map size as before and fails.)
 
 Upstream-Status: QNX-specific
 
+LMDB 1.0: the same holds with MDB_REMAP_CHUNKS (encryption turns it on), where
+chunks of the file are mapped on demand, so the size is set there too and
+again when mdb_env_set_mapsize() is called on an open environment. A raw
+partition (MDB_RAWPART) is left alone.
+
 --- a/libraries/liblmdb/mdb.c
 +++ b/libraries/liblmdb/mdb.c
-@@ -4149,6 +4149,33 @@
- 		if (ftruncate(env->me_fd, env->me_mapsize) < 0)
- 			return ErrCode();
- 	}
+@@ -5058,6 +5058,42 @@
+ }
+ #endif
+ 
 +#ifdef __QNXNTO__
-+	/* Like Windows, QNX will not map more than the file size (mmap() fails
-+	 * with ENXIO). Set the size of the data file to the map size now.
-+	 * A read-only environment cannot do that: it maps no more than the
-+	 * file has.
-+	 */
++/** QNX: make the data file fit the map before it is mapped.
++ * Like Windows, QNX will not map more than the file size (mmap() fails
++ * with ENXIO). Set the size of the data file to the map size.
++ * A read-only environment cannot do that: it maps no more than the
++ * file has. A raw partition (#MDB_RAWPART) has no size to set.
++ */
++static int ESECT
++mdb_qnx_fsize(MDB_env *env, unsigned int flags)
++{
++	struct stat qst;
++
++	if (flags & MDB_RAWPART)
++		return MDB_SUCCESS;
 +	if (!(flags & (MDB_WRITEMAP|MDB_RDONLY))) {
-+		struct stat qst;
 +		if (fstat(env->me_fd, &qst) < 0)
 +			return ErrCode();
 +		if ((size_t)qst.st_size < env->me_mapsize &&
 +			ftruncate(env->me_fd, env->me_mapsize) < 0)
 +			return ErrCode();
-+	}	else if (flags & MDB_RDONLY) {
++	} else if (flags & MDB_RDONLY) {
 +		/* e.g. a copy made by mdb_env_copy(), which is only as large as
 +		 * its data: map what is there. If the file is shorter than its
 +		 * data, transactions fail with MDB_MAP_RESIZED.
 +		 */
-+		struct stat qst;
 +		size_t qsz;
 +		if (fstat(env->me_fd, &qst) < 0)
 +			return ErrCode();
@@ -47,7 +58,44 @@ Upstream-Status: QNX-specific
 +		if (qsz && qsz < env->me_mapsize)
 +			env->me_mapsize = qsz;
 +	}
++	return MDB_SUCCESS;
++}
 +#endif
- 	env->me_map = mmap(addr, env->me_mapsize, prot, mmap_flags,
- 		env->me_fd, 0);
- 	if (env->me_map == MAP_FAILED) {
++
+ static int ESECT
+ mdb_env_map(MDB_env *env, void *addr)
+ {
+@@ -5122,6 +5158,14 @@
+ 	if (flags & MDB_NOSYNC)
+ 		mmap_flags |= MAP_NOSYNC;
+ #endif
++#ifdef __QNXNTO__
++	/* also with MDB_REMAP_CHUNKS: the chunks are mapped from the file */
++	{
++		int qrc = mdb_qnx_fsize(env, flags);
++		if (qrc)
++			return qrc;
++	}
++#endif
+ 	if (MDB_REMAPPING(env->me_flags)) {
+ 		(void) flags;
+ 		env->me_map = mmap(addr, NUM_METAS * env->me_psize, prot, mmap_flags,
+@@ -5205,6 +5249,18 @@
+ 		if (rc)
+ 			return rc;
+ 		}
++#ifdef __QNXNTO__
++		else {
++			/* Not a noop on QNX: a chunk cannot be mapped past the end
++			 * of the file.
++			 */
++			env->me_mapsize = size;
++			rc = mdb_qnx_fsize(env, env->me_flags);
++			if (rc)
++				return rc;
++			size = env->me_mapsize;
++		}
++#endif
+ 	}
+ 	env->me_mapsize = size;
+ 	if (env->me_psize)

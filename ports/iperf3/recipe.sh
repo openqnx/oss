@@ -1,4 +1,4 @@
-VERSION=3.22.1; GIT=https://github.com/esnet/iperf.git; REF=3.22.1
+VERSION=3.22.2; GIT=https://github.com/esnet/iperf.git; REF=3.22.2
 SRCROOT="$SRC_DIR/iperf3"
 DEPS="openssl"
 BUILDSYS=autotools

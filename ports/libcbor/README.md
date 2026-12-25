@@ -1,4 +1,4 @@
-# libcbor 0.15.1
+# libcbor 0.15.2
 
 > C library for parsing and generating CBOR binary data
 
@@ -6,7 +6,7 @@
 
 | | |
 |---|---|
-| Upstream | https://github.com/PJK/libcbor.git (tag `v0.15.1`) |
+| Upstream | https://github.com/PJK/libcbor.git (tag `v0.15.2`) |
 | Build system | CMake |
 | QNX patches | 0 |
 | Build dependencies | none |
@@ -72,7 +72,7 @@ No other component has to be built first.
 ### 2. Get the upstream source
 
 ```bash
-git clone --depth 1 -b v0.15.1 --recurse-submodules --shallow-submodules \
+git clone --depth 1 -b v0.15.2 --recurse-submodules --shallow-submodules \
     https://github.com/PJK/libcbor.git src/libcbor
 ```
 
@@ -103,7 +103,7 @@ Or all of steps 2–4 at once: `./scripts/qnxbuild -a $QNX_ARCH libcbor`.
 ```
 /usr/local/lib/libcbor.so
 /usr/local/lib/libcbor.so.0.15
-/usr/local/lib/libcbor.so.0.15.1
+/usr/local/lib/libcbor.so.0.15.2
 ```
 
 The complete list is `stage/<arch>/.manifest/libcbor` after a build.
@@ -178,23 +178,25 @@ Results recorded in [`tests/results/`](../../tests/results/) (`scripts/record-re
 | aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | libcbor 0.15.0-r0 | ✅ PASS | 2026-11-24 | [log](../../tests/logs/8.0.6/aarch64le/libcbor-0.15.0-r0.log) |
 | aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | libcbor 0.15.0-r1 | ✅ PASS | 2026-11-27 | [log](../../tests/logs/8.0.6/aarch64le/libcbor-0.15.0-r1.log) |
 | aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | libcbor 0.15.1-r0 | ✅ PASS | 2026-12-12 | [log](../../tests/logs/8.0.6/aarch64le/libcbor-0.15.1-r0.log) |
+| aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | libcbor 0.15.2-r0 | ✅ PASS | 2026-12-24 | [log](../../tests/logs/8.0.6/aarch64le/libcbor-0.15.2-r0.log) |
 | x86_64 | QEMU x86_64 (mkqnximage image + SDP runtime libraries) | bundle | – | ✅ PASS | 2026-10-30 | – |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image | apk:local-dists | libcbor 0.11.0-r0 | ✅ PASS | 2026-11-01 | [log](../../tests/logs/x86_64/libcbor-0.11.0-r0.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | libcbor 0.11.0-r0 | ✅ PASS | 2026-11-21 | [log](../../tests/logs/8.0.6/x86_64/libcbor-0.11.0-r0.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | libcbor 0.15.0-r0 | ✅ PASS | 2026-11-24 | [log](../../tests/logs/8.0.6/x86_64/libcbor-0.15.0-r0.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | libcbor 0.15.0-r1 | ✅ PASS | 2026-11-27 | [log](../../tests/logs/8.0.6/x86_64/libcbor-0.15.0-r1.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | libcbor 0.15.1-r0 | ✅ PASS | 2026-12-12 | [log](../../tests/logs/8.0.6/x86_64/libcbor-0.15.1-r0.log) |
+| x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | libcbor 0.15.2-r0 | ✅ PASS | 2026-12-24 | [log](../../tests/logs/8.0.6/x86_64/libcbor-0.15.2-r0.log) |
 
 The targets are stock QNX SDP 8.0 QEMU images; [docs/qemu-test-vms.md](../../docs/qemu-test-vms.md) shows how to build the same ones and run the same commands yourself.
 
 ## Versions
 
-This recipe builds **0.15.1**. Kept from earlier: `0.11.0` ([recipe and patches](versions/0.11.0/)), `0.15.0` ([recipe and patches](versions/0.15.0/)). Every version stays available: packages in `dists/8.0/<arch>/` (`apk add libcbor=<version>`), sources in `ported/libcbor/<version>/`, results per version in `tests/results/`. Newer upstream releases: `scripts/check-updates libcbor`; port one with `scripts/port-update libcbor`.
+This recipe builds **0.15.2**. Kept from earlier: `0.11.0` ([recipe and patches](versions/0.11.0/)), `0.15.0` ([recipe and patches](versions/0.15.0/)), `0.15.1` ([recipe and patches](versions/0.15.1/)). Every version stays available: packages in `dists/8.0/<arch>/` (`apk add libcbor=<version>`), sources in `ported/libcbor/<version>/`, results per version in `tests/results/`. Newer upstream releases: `scripts/check-updates libcbor`; port one with `scripts/port-update libcbor`.
 
 <details><summary>recipe.sh</summary>
 
 ```bash
-VERSION=0.15.1; GIT=https://github.com/PJK/libcbor.git; REF=v0.15.1
+VERSION=0.15.2; GIT=https://github.com/PJK/libcbor.git; REF=v0.15.2
 CMAKE_ARGS_EXTRA=( -DBUILD_SHARED_LIBS=ON -DWITH_EXAMPLES=OFF -DWITH_TESTS=OFF )
 ```
 </details>

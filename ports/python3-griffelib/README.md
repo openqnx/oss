@@ -1,4 +1,4 @@
-# python3-griffelib 2.4.1
+# python3-griffelib 2.5.0
 
 > Python API structure extraction and breaking-change detection (griffe library)
 
@@ -6,8 +6,8 @@
 
 | | |
 |---|---|
-| Upstream | https://files.pythonhosted.org/packages/de/02/1156d5f5307f573b901b14373848b84e69ca6cab09169b8cc97d16a181f9/griffelib-2.4.1-py3-none-any.whl |
-| SHA-256 | `76bc562f936ad1ce198d2cf6d0731bd5c92a7d934b69ef828ef22ee0ffdb62ce` |
+| Upstream | https://files.pythonhosted.org/packages/ca/32/3d23054a0c8d96fec75a3dfb5a9c3483ba227d9a3fc757b84afc2b6cc443/griffelib-2.5.0-py3-none-any.whl |
+| SHA-256 | `585fde796d3766998962a7cf9b7f8c4764087b54d53d40a1100611456552c1c8` |
 | Build system | custom (see recipe) |
 | QNX patches | 0 |
 | Build dependencies | [`python3`](../python3/) |
@@ -79,10 +79,10 @@ source ./env.sh aarch64le              # or x86_64; once per shell
 ### 2. Get the upstream source
 
 ```bash
-URL=https://files.pythonhosted.org/packages/de/02/1156d5f5307f573b901b14373848b84e69ca6cab09169b8cc97d16a181f9/griffelib-2.4.1-py3-none-any.whl
+URL=https://files.pythonhosted.org/packages/ca/32/3d23054a0c8d96fec75a3dfb5a9c3483ba227d9a3fc757b84afc2b6cc443/griffelib-2.5.0-py3-none-any.whl
 mkdir -p dist src/python3-griffelib
 curl -fL -o dist/$(basename $URL) $URL
-echo "76bc562f936ad1ce198d2cf6d0731bd5c92a7d934b69ef828ef22ee0ffdb62ce  dist/$(basename $URL)" | sha256sum -c -
+echo "585fde796d3766998962a7cf9b7f8c4764087b54d53d40a1100611456552c1c8  dist/$(basename $URL)" | sha256sum -c -
 tar xf dist/$(basename $URL) -C src/python3-griffelib --strip-components=1
 ```
 
@@ -192,13 +192,15 @@ Results recorded in [`tests/results/`](../../tests/results/) (`scripts/record-re
 | Arch | Target | Installed from | Version | Result | Date | Log |
 |---|---|---|---|---|---|---|
 | aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | python3-griffelib 2.4.1-r0 | ✅ PASS | 2026-12-12 | [log](../../tests/logs/8.0.6/aarch64le/python3-griffelib-2.4.1-r0.log) |
+| aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | python3-griffelib 2.5.0-r0 | ✅ PASS | 2026-12-25 | [log](../../tests/logs/8.0.6/aarch64le/python3-griffelib-2.5.0-r0.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | python3-griffelib 2.4.1-r0 | ✅ PASS | 2026-12-12 | [log](../../tests/logs/8.0.6/x86_64/python3-griffelib-2.4.1-r0.log) |
+| x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | python3-griffelib 2.5.0-r0 | ✅ PASS | 2026-12-25 | [log](../../tests/logs/8.0.6/x86_64/python3-griffelib-2.5.0-r0.log) |
 
 The targets are stock QNX SDP 8.0 QEMU images; [docs/qemu-test-vms.md](../../docs/qemu-test-vms.md) shows how to build the same ones and run the same commands yourself.
 
 ## Versions
 
-This recipe builds **2.4.1**. Every version stays available: packages in `dists/8.0/<arch>/` (`apk add python3-griffelib=<version>`), sources in `ported/python3-griffelib/<version>/`, results per version in `tests/results/`. Newer upstream releases: `scripts/check-updates python3-griffelib`; port one with `scripts/port-update python3-griffelib`.
+This recipe builds **2.5.0**. Kept from earlier: `2.4.1` ([recipe and patches](versions/2.4.1/)). Every version stays available: packages in `dists/8.0/<arch>/` (`apk add python3-griffelib=<version>`), sources in `ported/python3-griffelib/<version>/`, results per version in `tests/results/`. Newer upstream releases: `scripts/check-updates python3-griffelib`; port one with `scripts/port-update python3-griffelib`.
 
 <details><summary>recipe.sh</summary>
 
@@ -209,9 +211,9 @@ This recipe builds **2.4.1**. Every version stays available: packages in `dists/
 # versions. The library part of griffe, without its command.
 # Pure Python: the published wheel is platform independent, so it is
 # installed as released (see scripts/lib/pywheel.sh).
-VERSION=2.4.1
-TARBALL=https://files.pythonhosted.org/packages/de/02/1156d5f5307f573b901b14373848b84e69ca6cab09169b8cc97d16a181f9/griffelib-2.4.1-py3-none-any.whl
-SHA256=76bc562f936ad1ce198d2cf6d0731bd5c92a7d934b69ef828ef22ee0ffdb62ce
+VERSION=2.5.0
+TARBALL=https://files.pythonhosted.org/packages/ca/32/3d23054a0c8d96fec75a3dfb5a9c3483ba227d9a3fc757b84afc2b6cc443/griffelib-2.5.0-py3-none-any.whl
+SHA256=585fde796d3766998962a7cf9b7f8c4764087b54d53d40a1100611456552c1c8
 DEPS="python3"
 # Python modules are imported, not linked: what they need is named here.
 RUNTIME_DEPS="python3"

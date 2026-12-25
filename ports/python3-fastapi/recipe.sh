@@ -7,9 +7,9 @@
 # fastapi-cli, which is not ported, so no launcher is installed.
 # Pure Python: the published wheel is platform independent, so it is
 # installed as released (see scripts/lib/pywheel.sh).
-VERSION=0.167.0
-TARBALL=https://files.pythonhosted.org/packages/fb/fa/540a57fbe350fd72845ba9a037643ae7d99152a8dbf62d31904a5b802d7e/fastapi-0.167.0-py3-none-any.whl
-SHA256=22199e232db1f211319e78da9a3eaea1ed18e1060d9c712d194f430a86cf68da
+VERSION=0.168.4
+TARBALL=https://files.pythonhosted.org/packages/39/36/29dcafbb49f78f9aa9b421c2f3594de4490cff8e69edeb464cdf4ce4b2ae/fastapi-0.168.4-py3-none-any.whl
+SHA256=93a769d406576581ac037d6f4b6a16f065b6a010f4749175a11a20506cafaf66
 DEPS="python3 python3-annotated-doc python3-anyio python3-opentelemetry-api python3-pydantic python3-starlette python3-typing-extensions python3-typing-inspection"
 # Python modules are imported, not linked: what they need is named here.
 RUNTIME_DEPS="python3 python3-annotated-doc python3-anyio python3-opentelemetry-api python3-pydantic python3-starlette python3-typing-extensions python3-typing-inspection"

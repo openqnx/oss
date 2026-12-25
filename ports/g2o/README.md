@@ -6,7 +6,7 @@
 |---|---|
 | Upstream | https://github.com/RainerKuemmerle/g2o.git (tag `20241228_git`) |
 | Build system | CMake |
-| QNX patches | 1 |
+| QNX patches | 2 |
 | Build dependencies | [`eigen`](../eigen/) [`fmt`](../fmt/) [`spdlog`](../spdlog/) [`suitesparse`](../suitesparse/) [`openblas`](../openblas/) [`metis`](../metis/) |
 | Run-time dependencies | [`fmt`](../fmt/) [`metis`](../metis/) [`openblas`](../openblas/) [`spdlog`](../spdlog/) [`suitesparse`](../suitesparse/) |
 | Targets | QNX SDP 8.0 — `aarch64le`, `x86_64` |
@@ -85,15 +85,20 @@ git clone --depth 1 -b 20241228_git --recurse-submodules --shallow-submodules \
 
 ### 3. Apply the QNX patches
 
-1 patch(es), each a separate file in [`patches/`](patches/), applied in order:
+2 patch(es), each a separate file in [`patches/`](patches/), applied in order:
 
 ```bash
 patch -p1 -d src/g2o < ports/g2o/patches/0001-no-source-dir-in-config.patch
+patch -p1 -d src/g2o < ports/g2o/patches/0002-eigen-5-find-without-version.patch
 ```
 
 **[`0001-no-source-dir-in-config.patch`](patches/0001-no-source-dir-in-config.patch)** — G2O_SRC_DIR (the source directory, used only by the unit tests) was written into the installed g2o/config.h, which put a build-machine path into the package. Leave it undefined.
 
 Touches: `CMakeLists.txt` · Upstream status: QNX-specific
+
+**[`0002-eigen-5-find-without-version.patch`](patches/0002-eigen-5-find-without-version.patch)** — find_package(Eigen3 3.3) is answered by Eigen 5's version file as "3.3.x only", and the bundled FindEigen3.cmake reads the version from a header that no longer holds it. Use Eigen's own package file, without a version request, as upstream does now.
+
+Touches: `CMakeLists.txt` · Upstream status: Backport (upstream now calls find_package(Eigen3 REQUIRED NO_MODULE))
 
 ### 4. Configure, build and install into the staging tree
 
@@ -209,8 +214,10 @@ Results recorded in [`tests/results/`](../../tests/results/) (`scripts/record-re
 |---|---|---|---|---|---|---|
 | aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | g2o 20241228_git-r0 | ✅ PASS | 2026-12-08 | [log](../../tests/logs/8.0.6/aarch64le/g2o-20241228_git-r0.log) |
 | aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | g2o 20241228_git-r1 | ✅ PASS | 2026-12-12 | [log](../../tests/logs/8.0.6/aarch64le/g2o-20241228_git-r1.log) |
+| aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | g2o 20241228_git-r2 | ✅ PASS | 2026-12-24 | [log](../../tests/logs/8.0.6/aarch64le/g2o-20241228_git-r2.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | g2o 20241228_git-r0 | ✅ PASS | 2026-12-08 | [log](../../tests/logs/8.0.6/x86_64/g2o-20241228_git-r0.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | g2o 20241228_git-r1 | ✅ PASS | 2026-12-12 | [log](../../tests/logs/8.0.6/x86_64/g2o-20241228_git-r1.log) |
+| x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | g2o 20241228_git-r2 | ✅ PASS | 2026-12-24 | [log](../../tests/logs/8.0.6/x86_64/g2o-20241228_git-r2.log) |
 
 The targets are stock QNX SDP 8.0 QEMU images; [docs/qemu-test-vms.md](../../docs/qemu-test-vms.md) shows how to build the same ones and run the same commands yourself.
 

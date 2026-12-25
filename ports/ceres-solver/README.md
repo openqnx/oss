@@ -8,9 +8,9 @@
 |---|---|
 | Upstream | https://github.com/ceres-solver/ceres-solver.git (tag `2.2.0`) |
 | Build system | CMake |
-| QNX patches | 0 |
+| QNX patches | 1 |
 | Build dependencies | [`eigen`](../eigen/) [`glog`](../glog/) [`gflags`](../gflags/) |
-| Run-time dependencies | [`gflags`](../gflags/) [`glog`](../glog/) |
+| Run-time dependencies | [`gflags`](../gflags/) [`glog`](../glog/) [`metis`](../metis/) |
 | Targets | QNX SDP 8.0 — `aarch64le`, `x86_64` |
 | On-target test | [`test_ceres_solver`](../../tests/src/) |
 
@@ -82,7 +82,15 @@ git clone --depth 1 -b 2.2.0 --recurse-submodules --shallow-submodules \
 
 ### 3. Apply the QNX patches
 
-None — the upstream source builds for QNX unmodified; everything QNX-specific is in the configuration below and in the shared toolchain files.
+1 patch(es), each a separate file in [`patches/`](patches/), applied in order:
+
+```bash
+patch -p1 -d src/ceres-solver < ports/ceres-solver/patches/0001-eigen-5-version-range.patch
+```
+
+**[`0001-eigen-5-version-range.patch`](patches/0001-eigen-5-version-range.patch)** — find_package(Eigen3 3.3) is answered by Eigen 5's version file as "3.3.x only", so configure stopped with Eigen 5 installed. Ask for the range 3.3...5 instead.
+
+Touches: `CMakeLists.txt` · Upstream status: Backport (upstream requests 3.4.0...5 after 2.2.0)
 
 ### 4. Configure, build and install into the staging tree
 
@@ -111,7 +119,7 @@ Or all of steps 2–4 at once: `./scripts/qnxbuild -a $QNX_ARCH ceres-solver`.
 
 ### 5. What it installs
 
-71 files under `/usr/local`: 3 shared-library entries, 64 headers.
+72 files under `/usr/local`: 3 shared-library entries, 64 headers.
 
 ```
 /usr/local/lib/libceres.so
@@ -193,11 +201,13 @@ Results recorded in [`tests/results/`](../../tests/results/) (`scripts/record-re
 | aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | ceres-solver 2.2.0-r0 | ❌ FAIL | 2026-11-24 | [log](../../tests/logs/8.0.6/aarch64le/ceres-solver-2.2.0-r0.log) |
 | aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | ceres-solver 2.2.0-r1 | ✅ PASS | 2026-11-25 | [log](../../tests/logs/8.0.6/aarch64le/ceres-solver-2.2.0-r1.log) |
 | aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | ceres-solver 2.2.0-r2 | ✅ PASS | 2026-11-27 | [log](../../tests/logs/8.0.6/aarch64le/ceres-solver-2.2.0-r2.log) |
+| aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | ceres-solver 2.2.0-r3 | ✅ PASS | 2026-12-24 | [log](../../tests/logs/8.0.6/aarch64le/ceres-solver-2.2.0-r3.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image | apk:local-dists | ceres-solver 2.2.0-r0 | ✅ PASS | 2026-10-31 | [log](../../tests/logs/x86_64/ceres-solver-2.2.0-r0.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image | apk:local-dists | ceres-solver 2.2.0-r0 | ✅ PASS | 2026-11-01 | [log](../../tests/logs/x86_64/ceres-solver-2.2.0-r0.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | ceres-solver 2.2.0-r0 | ❌ FAIL | 2026-11-24 | [log](../../tests/logs/8.0.6/x86_64/ceres-solver-2.2.0-r0.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | ceres-solver 2.2.0-r1 | ✅ PASS | 2026-11-24 | [log](../../tests/logs/8.0.6/x86_64/ceres-solver-2.2.0-r1.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | ceres-solver 2.2.0-r2 | ✅ PASS | 2026-11-27 | [log](../../tests/logs/8.0.6/x86_64/ceres-solver-2.2.0-r2.log) |
+| x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | ceres-solver 2.2.0-r3 | ✅ PASS | 2026-12-24 | [log](../../tests/logs/8.0.6/x86_64/ceres-solver-2.2.0-r3.log) |
 
 The targets are stock QNX SDP 8.0 QEMU images; [docs/qemu-test-vms.md](../../docs/qemu-test-vms.md) shows how to build the same ones and run the same commands yourself.
 

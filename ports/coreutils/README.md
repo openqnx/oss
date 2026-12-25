@@ -1,4 +1,4 @@
-# coreutils 9.12
+# coreutils 9.13
 
 > GNU coreutils: ls, cp, sort, date and the other basic file, text and shell tools
 
@@ -6,8 +6,8 @@
 
 | | |
 |---|---|
-| Upstream | https://ftp.gnu.org/gnu/coreutils/coreutils-9.12.tar.xz |
-| SHA-256 | `a480198559733e9b3da999e90543ac6f888a2caa544d8d664c5a1f17e528e210` |
+| Upstream | https://ftp.gnu.org/gnu/coreutils/coreutils-9.13.tar.xz |
+| SHA-256 | `10eecd69e248a3c78c8103acbedb28eaa40e8d411f0f2bc779ba1c016daa78f9` |
 | Build system | GNU Autotools |
 | QNX patches | 4 |
 | Build dependencies | [`gmp`](../gmp/) [`libiconv`](../libiconv/) |
@@ -77,10 +77,10 @@ source ./env.sh aarch64le              # or x86_64; once per shell
 ### 2. Get the upstream source
 
 ```bash
-URL=https://ftp.gnu.org/gnu/coreutils/coreutils-9.12.tar.xz
+URL=https://ftp.gnu.org/gnu/coreutils/coreutils-9.13.tar.xz
 mkdir -p dist src/coreutils
 curl -fL -o dist/$(basename $URL) $URL
-echo "a480198559733e9b3da999e90543ac6f888a2caa544d8d664c5a1f17e528e210  dist/$(basename $URL)" | sha256sum -c -
+echo "10eecd69e248a3c78c8103acbedb28eaa40e8d411f0f2bc779ba1c016daa78f9  dist/$(basename $URL)" | sha256sum -c -
 tar xf dist/$(basename $URL) -C src/coreutils --strip-components=1
 ```
 
@@ -109,6 +109,10 @@ patch -p1 -d src/coreutils < ports/coreutils/patches/0004-qnx-numfmt-copy-nl-lan
 > QNX mount utility prints. configure accepts nto-qnx* as a host with a way
 > to list the file systems (only the generated configure is changed, not
 > m4/mountlist.m4: that would need the autotools to regenerate it).
+>
+>
+> Paths below /dev are left out: they are devices, not file systems a program
+> wants listed, and stat() on one opens it -- a driver may block or fail there.
 
 Touches: `configure`, `lib/mountlist.c` · Upstream status: QNX-specific
 
@@ -276,24 +280,28 @@ Results recorded in [`tests/results/`](../../tests/results/) (`scripts/record-re
 | aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | coreutils 9.12-r1 | ✅ PASS | 2026-12-03 | [log](../../tests/logs/8.0.6/aarch64le/coreutils-9.12-r1.log) |
 | aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | coreutils 9.12-r2 | ✅ PASS | 2026-12-07 | [log](../../tests/logs/8.0.6/aarch64le/coreutils-9.12-r2.log) |
 | aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | coreutils 9.12-r3 | ✅ PASS | 2026-12-12 | [log](../../tests/logs/8.0.6/aarch64le/coreutils-9.12-r3.log) |
+| aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | coreutils 9.13-r0 | ✅ PASS | 2026-12-25 | [log](../../tests/logs/8.0.6/aarch64le/coreutils-9.13-r0.log) |
+| aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | coreutils 9.13-r1 | ✅ PASS | 2026-12-25 | [log](../../tests/logs/8.0.6/aarch64le/coreutils-9.13-r1.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | coreutils 9.12-r1 | ✅ PASS | 2026-12-03 | [log](../../tests/logs/8.0.6/x86_64/coreutils-9.12-r1.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | coreutils 9.12-r2 | ✅ PASS | 2026-12-07 | [log](../../tests/logs/8.0.6/x86_64/coreutils-9.12-r2.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | coreutils 9.12-r3 | ✅ PASS | 2026-12-12 | [log](../../tests/logs/8.0.6/x86_64/coreutils-9.12-r3.log) |
+| x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | coreutils 9.13-r0 | ✅ PASS | 2026-12-25 | [log](../../tests/logs/8.0.6/x86_64/coreutils-9.13-r0.log) |
+| x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | coreutils 9.13-r1 | ✅ PASS | 2026-12-25 | [log](../../tests/logs/8.0.6/x86_64/coreutils-9.13-r1.log) |
 
 The targets are stock QNX SDP 8.0 QEMU images; [docs/qemu-test-vms.md](../../docs/qemu-test-vms.md) shows how to build the same ones and run the same commands yourself.
 
 ## Versions
 
-This recipe builds **9.12**. Every version stays available: packages in `dists/8.0/<arch>/` (`apk add coreutils=<version>`), sources in `ported/coreutils/<version>/`, results per version in `tests/results/`. Newer upstream releases: `scripts/check-updates coreutils`; port one with `scripts/port-update coreutils`.
+This recipe builds **9.13**. Kept from earlier: `9.12` ([recipe and patches](versions/9.12/)). Every version stays available: packages in `dists/8.0/<arch>/` (`apk add coreutils=<version>`), sources in `ported/coreutils/<version>/`, results per version in `tests/results/`. Newer upstream releases: `scripts/check-updates coreutils`; port one with `scripts/port-update coreutils`.
 
 <details><summary>recipe.sh</summary>
 
 ```bash
 # GNU coreutils. The SDP has its own versions of most of these; these install in /usr/local/bin with the GNU options scripts
 # written on Linux expect.
-VERSION=9.12
-TARBALL=https://ftp.gnu.org/gnu/coreutils/coreutils-9.12.tar.xz
-SHA256=a480198559733e9b3da999e90543ac6f888a2caa544d8d664c5a1f17e528e210
+VERSION=9.13
+TARBALL=https://ftp.gnu.org/gnu/coreutils/coreutils-9.13.tar.xz
+SHA256=10eecd69e248a3c78c8103acbedb28eaa40e8d411f0f2bc779ba1c016daa78f9
 DEPS="gmp libiconv"
 # gmp: expr and factor work on numbers of any size, as on Linux; libiconv: gnulib's
 # character-set conversion (unicode output of printf, ls and others).

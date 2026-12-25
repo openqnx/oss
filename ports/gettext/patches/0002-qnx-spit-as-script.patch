@@ -1,0 +1,47 @@
+gettext-tools: allow the libcurl and libjson-c checks to be turned off.
+
+gettext 1.0 builds its new "spit" program in C, linked with libcurl and
+libjson-c, when configure finds both libraries, and installs it as the
+Python script otherwise.  The two checks have no option and no cache
+variable, so the result depended on what happened to be in the staging tree
+when gettext was built: on a system that already has curl and json-c the
+tools gained two run-time dependencies that a from-scratch build, where
+gettext comes long before either, does not have.  gettext sits at the bottom
+of the build order (libintl is linked by glib and most of what is built on
+it), so an HTTP client library and its own dependencies are not something to
+declare as its dependencies for one optional tool.
+
+Let gt_cv_libjson_c=no and gt_cv_libcurl=no in the environment skip the
+checks; the recipe sets both, and spit is always the Python script.
+
+Only the generated gettext-tools/configure is changed: gettext has no
+maintainer mode, so a newer configure.ac would make the build try to
+regenerate configure and the Makefile.in files with the build machine's
+autotools.
+
+Upstream-Status: QNX-specific
+
+--- a/gettext-tools/configure
++++ b/gettext-tools/configure
+@@ -123844,6 +123844,10 @@
+ { printf "%s\n" "$as_me:${as_lineno-$LINENO}: checking for the libjson-c library" >&5
+ printf %s "checking for the libjson-c library... " >&6; }
+ LIBJSON_C=?
++# gt_cv_libjson_c=no in the environment: do not look for the library. Both
++# libraries present, spit is built in C and linked with them;
++# otherwise it is installed as the Python script.
++if test "$gt_cv_libjson_c" = no; then LIBJSON_C=; fi
+ cat confdefs.h - <<_ACEOF >conftest.$ac_ext
+ /* end confdefs.h.  */
+ #include <json-c/json_c_version.h>
+@@ -123947,6 +123951,10 @@
+ printf %s "checking for the libcurl library... " >&6; }
+ INCCURL=
+ LIBCURL=?
++# gt_cv_libcurl=no in the environment: do not look for the library. Both
++# libraries present, spit is built in C and linked with them;
++# otherwise it is installed as the Python script.
++if test "$gt_cv_libcurl" = no; then LIBCURL=; fi
+ cat confdefs.h - <<_ACEOF >conftest.$ac_ext
+ /* end confdefs.h.  */
+ #include <curl/curlver.h>

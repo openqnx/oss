@@ -1,23 +1,43 @@
-Register crypto providers with a lambda, not &std::make_shared.
+Register crypto providers with a lambda, not std::make_shared<T> itself.
 
-QPDFCryptoProvider stores each implementation's factory as
-std::make_shared<T> taken as a function. With libc++ (QNX's C++ library)
-make_shared is an overload set (it also declares the array forms), so the
-name does not resolve to one function: "no match for 'operator=' ...
-'<unresolved overloaded function type>'". Taking the address of a standard
-library function is unspecified anyway; store a lambda that calls
-make_shared instead (qpdf 12 still does the same).
+QPDFCryptoProvider registers each implementation's factory by passing
+std::make_shared<T> as a function (QPDFCryptoProvider.cc, and the
+registerImpl<T>() template in the public header). With libc++ (QNX's C++
+library) make_shared is an overload set (it also declares the array
+forms), so the name does not resolve to one function and cannot become a
+std::function: "no matching function for call to ... <unresolved overloaded
+function type>". Taking the address of a standard library function is
+unspecified anyway; pass a lambda that calls make_shared instead.
 
 Upstream-Status: Pending (affects any libc++ build)
 
+--- a/include/qpdf/QPDFCryptoProvider.hh
++++ b/include/qpdf/QPDFCryptoProvider.hh
+@@ -58,7 +58,7 @@
+     static void
+     registerImpl(std::string const& name)
+     {
+-        registerImpl(name, std::make_shared<T>);
++        registerImpl(name, [] { return std::shared_ptr<QPDFCryptoImpl>(std::make_shared<T>()); });
+     }
+ 
+     // Set the crypto provider registered with the given name as the default crypto implementation.
 --- a/libqpdf/QPDFCryptoProvider.cc
 +++ b/libqpdf/QPDFCryptoProvider.cc
-@@ -84,7 +84,7 @@
- void
- QPDFCryptoProvider::registerImpl_internal(std::string const& name)
+@@ -46,13 +46,13 @@
+     m(std::make_shared<Members>())
  {
--    m->providers[name] = std::make_shared<T>;
-+    m->providers[name] = [] { return std::make_shared<T>(); };
- }
- 
- void
+ #ifdef USE_CRYPTO_NATIVE
+-    registerImpl_internal("native", std::make_shared<QPDFCrypto_native>);
++    registerImpl_internal("native", [] { return std::shared_ptr<QPDFCryptoImpl>(std::make_shared<QPDFCrypto_native>()); });
+ #endif
+ #ifdef USE_CRYPTO_GNUTLS
+-    registerImpl_internal("gnutls", std::make_shared<QPDFCrypto_gnutls>);
++    registerImpl_internal("gnutls", [] { return std::shared_ptr<QPDFCryptoImpl>(std::make_shared<QPDFCrypto_gnutls>()); });
+ #endif
+ #ifdef USE_CRYPTO_OPENSSL
+-    registerImpl_internal("openssl", std::make_shared<QPDFCrypto_openssl>);
++    registerImpl_internal("openssl", [] { return std::shared_ptr<QPDFCryptoImpl>(std::make_shared<QPDFCrypto_openssl>()); });
+ #endif
+     std::string default_crypto;
+     if (!QUtil::get_env("QPDF_CRYPTO_PROVIDER", &default_crypto)) {

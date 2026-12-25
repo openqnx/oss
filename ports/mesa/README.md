@@ -1,4 +1,4 @@
-# mesa 26.3.2
+# mesa 26.3.3
 
 > Mesa 3D: software OpenGL, GLES, EGL (llvmpipe) and Vulkan (lavapipe)
 
@@ -6,8 +6,8 @@
 
 | | |
 |---|---|
-| Upstream | https://archive.mesa3d.org/mesa-26.3.2.tar.xz |
-| SHA-256 | `a517285df253e605b5f5cb3ed600c2b2d44540e32ce46aa118d244bec89b103d` |
+| Upstream | https://archive.mesa3d.org/mesa-26.3.3.tar.xz |
+| SHA-256 | `36d5dd6f96244ceb3ab27e93cd20da63c8c57800151d032955d4d7adc81df025` |
 | Build system | Meson |
 | QNX patches | 6 |
 | Build dependencies | [`llvm`](../llvm/) [`wayland`](../wayland/) [`wayland-protocols`](../wayland-protocols/) [`zlib`](../zlib/) [`zstd`](../zstd/) [`expat`](../expat/) |
@@ -79,10 +79,10 @@ source ./env.sh aarch64le              # or x86_64; once per shell
 ### 2. Get the upstream source
 
 ```bash
-URL=https://archive.mesa3d.org/mesa-26.3.2.tar.xz
+URL=https://archive.mesa3d.org/mesa-26.3.3.tar.xz
 mkdir -p dist src/mesa
 curl -fL -o dist/$(basename $URL) $URL
-echo "a517285df253e605b5f5cb3ed600c2b2d44540e32ce46aa118d244bec89b103d  dist/$(basename $URL)" | sha256sum -c -
+echo "36d5dd6f96244ceb3ab27e93cd20da63c8c57800151d032955d4d7adc81df025  dist/$(basename $URL)" | sha256sum -c -
 tar xf dist/$(basename $URL) -C src/mesa --strip-components=1
 ```
 
@@ -311,17 +311,19 @@ Results recorded in [`tests/results/`](../../tests/results/) (`scripts/record-re
 | aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | mesa 26.3.1-r0 | ✅ PASS | 2026-11-24 | [log](../../tests/logs/8.0.6/aarch64le/mesa-26.3.1-r0.log) |
 | aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | mesa 26.3.1-r1 | ✅ PASS | 2026-12-08 | [log](../../tests/logs/8.0.6/aarch64le/mesa-26.3.1-r1.log) |
 | aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | mesa 26.3.2-r0 | ✅ PASS | 2026-12-18 | [log](../../tests/logs/8.0.6/aarch64le/mesa-26.3.2-r0.log) |
+| aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | mesa 26.3.3-r0 | ✅ PASS | 2026-12-25 | [log](../../tests/logs/8.0.6/aarch64le/mesa-26.3.3-r0.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image | apk:local-dists | mesa 26.2.6-r0 | ✅ PASS | 2026-11-01 | [log](../../tests/logs/x86_64/mesa-26.2.6-r0.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | mesa 26.2.6-r0 | ✅ PASS | 2026-11-21 | [log](../../tests/logs/8.0.6/x86_64/mesa-26.2.6-r0.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | mesa 26.3.1-r0 | ✅ PASS | 2026-11-24 | [log](../../tests/logs/8.0.6/x86_64/mesa-26.3.1-r0.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | mesa 26.3.1-r1 | ✅ PASS | 2026-12-08 | [log](../../tests/logs/8.0.6/x86_64/mesa-26.3.1-r1.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | mesa 26.3.2-r0 | ✅ PASS | 2026-12-18 | [log](../../tests/logs/8.0.6/x86_64/mesa-26.3.2-r0.log) |
+| x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | mesa 26.3.3-r0 | ✅ PASS | 2026-12-25 | [log](../../tests/logs/8.0.6/x86_64/mesa-26.3.3-r0.log) |
 
 The targets are stock QNX SDP 8.0 QEMU images; [docs/qemu-test-vms.md](../../docs/qemu-test-vms.md) shows how to build the same ones and run the same commands yourself.
 
 ## Versions
 
-This recipe builds **26.3.2**. Kept from earlier: `26.2.6` ([recipe and patches](versions/26.2.6/)), `26.3.1` ([recipe and patches](versions/26.3.1/)). Every version stays available: packages in `dists/8.0/<arch>/` (`apk add mesa=<version>`), sources in `ported/mesa/<version>/`, results per version in `tests/results/`. Newer upstream releases: `scripts/check-updates mesa`; port one with `scripts/port-update mesa`.
+This recipe builds **26.3.3**. Kept from earlier: `26.2.6` ([recipe and patches](versions/26.2.6/)), `26.3.1` ([recipe and patches](versions/26.3.1/)), `26.3.2` ([recipe and patches](versions/26.3.2/)). Every version stays available: packages in `dists/8.0/<arch>/` (`apk add mesa=<version>`), sources in `ported/mesa/<version>/`, results per version in `tests/results/`. Newer upstream releases: `scripts/check-updates mesa`; port one with `scripts/port-update mesa`.
 
 <details><summary>recipe.sh</summary>
 
@@ -340,9 +342,9 @@ This recipe builds **26.3.2**. Kept from earlier: `26.2.6` ([recipe and patches]
 # library or a Mesa client the SDP's. Applications link Mesa through its
 # pkg-config files (egl.pc, glesv2.pc in opt/mesa/lib/pkgconfig), or load
 # libEGL_mesa.so.1 by path (SDL: SDL_VIDEO_EGL_DRIVER).
-VERSION=26.3.2
-TARBALL=https://archive.mesa3d.org/mesa-26.3.2.tar.xz
-SHA256=a517285df253e605b5f5cb3ed600c2b2d44540e32ce46aa118d244bec89b103d
+VERSION=26.3.3
+TARBALL=https://archive.mesa3d.org/mesa-26.3.3.tar.xz
+SHA256=36d5dd6f96244ceb3ab27e93cd20da63c8c57800151d032955d4d7adc81df025
 DEPS="llvm wayland wayland-protocols zlib zstd expat"
 BUILDSYS=meson
 OPT="$PREFIX/opt/mesa"

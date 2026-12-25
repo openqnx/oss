@@ -1,4 +1,4 @@
-# openttd 15.3
+# openttd 16.0
 
 > OpenTTD, an open source simulation game based on Transport Tycoon Deluxe
 
@@ -9,8 +9,8 @@
 | Upstream | https://github.com/OpenTTD/OpenTTD.git |
 | Build system | custom (see recipe) |
 | QNX patches | 2 |
-| Build dependencies | [`sdl2`](../sdl2/) [`zlib`](../zlib/) [`xz`](../xz/) [`libpng`](../libpng/) [`freetype`](../freetype/) [`fontconfig`](../fontconfig/) [`curl`](../curl/) [`lzo`](../lzo/) |
-| Run-time dependencies | [`curl`](../curl/) [`freetype`](../freetype/) [`libogg`](../libogg/) [`libpng`](../libpng/) [`lzo`](../lzo/) [`opus`](../opus/) [`opusfile`](../opusfile/) [`sdl2`](../sdl2/) [`xz`](../xz/) [`zlib`](../zlib/) |
+| Build dependencies | [`sdl2`](../sdl2/) [`zlib`](../zlib/) [`xz`](../xz/) [`libpng`](../libpng/) [`freetype`](../freetype/) [`fontconfig`](../fontconfig/) [`curl`](../curl/) [`lzo`](../lzo/) [`opusfile`](../opusfile/) [`soxr`](../soxr/) |
+| Run-time dependencies | [`curl`](../curl/) [`freetype`](../freetype/) [`libogg`](../libogg/) [`libpng`](../libpng/) [`lzo`](../lzo/) [`opus`](../opus/) [`opusfile`](../opusfile/) [`sdl2`](../sdl2/) [`soxr`](../soxr/) [`xz`](../xz/) [`zlib`](../zlib/) |
 | Targets | QNX SDP 8.0 — `aarch64le`, `x86_64` |
 | On-target test | [`test_openttd`](../../tests/src/) |
 
@@ -67,15 +67,15 @@ source ./env.sh aarch64le              # or x86_64; once per shell
 
 `env.sh` sets up the cross compiler (`qcc`/`q++`), the staging tree `stage/<arch>/usr/local` (= `/usr/local` on the target), pkg-config, and the CMake/Meson toolchain files.
 
-**Build the dependencies first** (21 component(s)), or let `qnxbuild` do it:
+**Build the dependencies first** (25 component(s)), or let `qnxbuild` do it:
 
 ```bash
-./scripts/qnxbuild sdl2 zlib xz libpng freetype fontconfig curl lzo
+./scripts/qnxbuild sdl2 zlib xz libpng freetype fontconfig curl lzo opusfile soxr
 ```
 
-<details><summary>Full build chain (21)</summary>
+<details><summary>Full build chain (25)</summary>
 
-[`brotli`](../brotli/) [`bzip2`](../bzip2/) [`c-ares`](../c-ares/) [`curl`](../curl/) [`expat`](../expat/) [`fontconfig`](../fontconfig/) [`freetype`](../freetype/) [`gettext`](../gettext/) [`libiconv`](../libiconv/) [`libpng`](../libpng/) [`libunistring`](../libunistring/) [`lzo`](../lzo/) [`ncurses`](../ncurses/) [`nghttp2`](../nghttp2/) [`nghttp3`](../nghttp3/) [`ngtcp2`](../ngtcp2/) [`openssl`](../openssl/) [`sdl2`](../sdl2/) [`xz`](../xz/) [`zlib`](../zlib/) [`zstd`](../zstd/)
+[`brotli`](../brotli/) [`bzip2`](../bzip2/) [`c-ares`](../c-ares/) [`curl`](../curl/) [`expat`](../expat/) [`fontconfig`](../fontconfig/) [`freetype`](../freetype/) [`gettext`](../gettext/) [`libiconv`](../libiconv/) [`libogg`](../libogg/) [`libpng`](../libpng/) [`libunistring`](../libunistring/) [`lzo`](../lzo/) [`ncurses`](../ncurses/) [`nghttp2`](../nghttp2/) [`nghttp3`](../nghttp3/) [`ngtcp2`](../ngtcp2/) [`openssl`](../openssl/) [`opus`](../opus/) [`opusfile`](../opusfile/) [`sdl2`](../sdl2/) [`soxr`](../soxr/) [`xz`](../xz/) [`zlib`](../zlib/) [`zstd`](../zstd/)
 </details>
 
 ### 2. Get the upstream source
@@ -98,16 +98,11 @@ patch -p1 -d src/openttd < ports/openttd/patches/0002-qnx-link-libpng.patch
 
 > Imported from qnx-ports/openttd (41b113840a98...qnx_master); original authorship kept.
 >
->
-> ---
->  CMakeLists.txt                | 27 ++++++++++++++++++++++++++-
->  cmake/CompileFlags.cmake      |  7 +++++--
->  src/3rdparty/catch2/catch.hpp |  2 ++
->  src/music/CMakeLists.txt      |  2 +-
->  src/os/unix/crashlog_unix.cpp |  7 ++++++-
->  5 files changed, 40 insertions(+), 5 deletions(-)
+> Rebased on OpenTTD 16.0: the second cmake/CompileFlags.cmake hunk, which
+> skipped the check for -flifetime-dse=1 on QNX, is dropped because upstream
+> no longer has that check (it removed the flag as no longer required).
 
-Touches: `cmake/CompileFlags.cmake`, `CMakeLists.txt`, `src/3rdparty/catch2/catch.hpp`, `src/music/CMakeLists.txt`, `src/os/unix/crashlog_unix.cpp` · Upstream status: QNX-specific (carried in the qnx-ports fork)
+Touches: `CMakeLists.txt`, `cmake/CompileFlags.cmake`, `src/3rdparty/catch2/catch.hpp`, `src/music/CMakeLists.txt`, `src/os/unix/crashlog_unix.cpp` · Upstream status: QNX-specific (carried in the qnx-ports fork)
 
 **[`0002-qnx-link-libpng.patch`](patches/0002-qnx-link-libpng.patch)** — Link libpng on QNX as everywhere else.
 
@@ -131,16 +126,16 @@ S=src/openttd; B=build/$QNX_ARCH/openttd; mkdir -p $B
 do_configure() {
   # The version string: OpenTTD takes it from "git name-rev --tags" (or, with
   # no .git, from .ottdrev, as in upstream's release tarballs). qnxbuild
-  # fetches COMMIT alone (--depth 1, no tags), so -r2/-r3 called themselves
-  # "20260404--m14ec60f248" ("openttd -h", the dedicated server's version and
-  # the network handshake) instead of 15.3; found by test_openttd.
-  # COMMIT is the 15.3 release commit ("bump release version
-  # for 15.3"): tag it locally, or write .ottdrev when the tree has no .git
-  # (the kept original source).
+  # fetches COMMIT alone (--depth 1, no tags), so the build would call itself
+  # "<date>--m<hash>" ("openttd -h", the dedicated server's version and the
+  # network handshake) instead of its release; found by test_openttd.
+  # COMMIT is the commit of the release tag: tag it locally, or write
+  # .ottdrev (with the commit's date) when the tree has no .git (the kept
+  # original source).
   if [ -e "$S/.git" ]; then
     git -C "$S" tag -f "$VERSION" "$COMMIT" >/dev/null || return 1
   else
-    printf '%s\t20260404\t0\t%s\t1\t1\n' "$VERSION" "$COMMIT" > "$S/.ottdrev" || return 1
+    printf '%s\t20261219\t0\t%s\t1\t1\n' "$VERSION" "$COMMIT" > "$S/.ottdrev" || return 1
   fi
   local nat="$B/native"; mkdir -p "$nat"
   env -u CC -u CXX -u PKG_CONFIG_LIBDIR -u PKG_CONFIG_SYSROOT_DIR cmake -S "$S" -B "$nat" -G Ninja -DOPTION_TOOLS_ONLY=ON && \
@@ -148,8 +143,9 @@ do_configure() {
   # -flifetime-dse=1: OpenTTD's pool allocator stores each item's index in
   # operator new, before the constructor runs; GCC's default lifetime DSE
   # drops that store, every Engine got a garbage index and the game crashed
-  # at start in ResetNewGRFData(). Upstream adds the flag for GCC, but the
-  # qnx-ports patch skips that check on QNX.
+  # at start in ResetNewGRFData() (seen with OpenTTD 15). OpenTTD 16 dropped
+  # the flag from its own build files as no longer required; it is kept here,
+  # where it only switches that one optimisation off.
   # C++20 for every target: the toolchain's default flags say -std=gnu++17,
   # which openttd_test (no standard of its own) kept, and std::source_location
   # is C++20 ("source_location in namespace std does not name a type").
@@ -172,12 +168,13 @@ do_install() { DESTDIR="$STAGE" cmake --install "$B/target"; }
 Why the configuration looks like this (from [`recipe.sh`](recipe.sh)):
 
 - OpenTTD (open source Transport Tycoon Deluxe), at the upstream commit qnx-ports' port is based on (patches/: QNX support); part of qnx-ports' RetroPie set. OpenTTD generates sources with tools it builds first, so a native build of those tools is made (HOST_BINARY_DIR). The binary goes to bin/ (OpenTTD defaults to games/, which is not on PATH, so the desktop entry's Exec=openttd failed).
+- opusfile and soxr: OpenTTD 16 finds them (find_package(OpusFile), (Soxr)) and builds its Opus sound loader and the soxr resampler when they are there.
 
 Or all of steps 2–4 at once: `./scripts/qnxbuild -a $QNX_ARCH openttd`.
 
 ### 5. What it installs
 
-154 files under `/usr/local`, 1 programs.
+165 files under `/usr/local`, 1 programs.
 
 ```
 /usr/local/bin/openttd
@@ -245,7 +242,7 @@ PASS openttd
    - video drivers: dedicated and null listed
    - the OpenGFX base graphics set is found
    - null video driver: a 64x64 game generated (seed 12345) and 50 ticks run, exit 0
-   - dedicated server started (version 15.3)
+   - dedicated server started (version 16.0)
    - map generated at start and again for 'newgame 12345'
    - getseed: Generation Seed: 12345
    - getdate: $(grep -o
@@ -253,7 +250,7 @@ PASS openttd
    - save qnxtest: saved
    - 'quit' ended the server, exit 0
    - the savegame starts with OpenTTD's zlib tag OTTZ
-   - openttd -q reads it back: Savegame ver: 362
+   - openttd -q reads it back: Savegame ver: 368
 
 Results recorded in [`tests/results/`](../../tests/results/) (`scripts/record-results`, `scripts/verify-on-target`):
 
@@ -265,18 +262,20 @@ Results recorded in [`tests/results/`](../../tests/results/) (`scripts/record-re
 | aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | openttd 15.3-r2 | ✅ PASS | 2026-12-05 | [log](../../tests/logs/8.0.6/aarch64le/openttd-15.3-r2.log) |
 | aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | openttd 15.3-r3 | ❌ FAIL | 2026-12-20 | [log](../../tests/logs/8.0.6/aarch64le/openttd-15.3-r3.log) |
 | aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | openttd 15.3-r4 | ✅ PASS | 2026-12-21 | [log](../../tests/logs/8.0.6/aarch64le/openttd-15.3-r4.log) |
+| aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | openttd 16.0-r0 | ✅ PASS | 2026-12-24 | [log](../../tests/logs/8.0.6/aarch64le/openttd-16.0-r0.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image | apk:local-dists | openttd 15.0_git20250501-r0 | ✅ PASS | 2026-11-01 | [log](../../tests/logs/x86_64/openttd-15.0_git20250501-r0.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | openttd 15.0_git20250501-r0 | ✅ PASS | 2026-11-21 | [log](../../tests/logs/8.0.6/x86_64/openttd-15.0_git20250501-r0.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | openttd 15.3-r0 | ✅ PASS | 2026-11-24 | [log](../../tests/logs/8.0.6/x86_64/openttd-15.3-r0.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | openttd 15.3-r2 | ✅ PASS | 2026-12-05 | [log](../../tests/logs/8.0.6/x86_64/openttd-15.3-r2.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | openttd 15.3-r3 | ❌ FAIL | 2026-12-20 | [log](../../tests/logs/8.0.6/x86_64/openttd-15.3-r3.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | openttd 15.3-r4 | ✅ PASS | 2026-12-21 | [log](../../tests/logs/8.0.6/x86_64/openttd-15.3-r4.log) |
+| x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | openttd 16.0-r0 | ✅ PASS | 2026-12-24 | [log](../../tests/logs/8.0.6/x86_64/openttd-16.0-r0.log) |
 
 The targets are stock QNX SDP 8.0 QEMU images; [docs/qemu-test-vms.md](../../docs/qemu-test-vms.md) shows how to build the same ones and run the same commands yourself.
 
 ## Versions
 
-This recipe builds **15.3**. Kept from earlier: `15.0-git-20250501` ([recipe and patches](versions/15.0-git-20250501/)). Every version stays available: packages in `dists/8.0/<arch>/` (`apk add openttd=<version>`), sources in `ported/openttd/<version>/`, results per version in `tests/results/`. Newer upstream releases: `scripts/check-updates openttd`; port one with `scripts/port-update openttd`.
+This recipe builds **16.0**. Kept from earlier: `15.0-git-20250501` ([recipe and patches](versions/15.0-git-20250501/)), `15.3` ([recipe and patches](versions/15.3/)). Every version stays available: packages in `dists/8.0/<arch>/` (`apk add openttd=<version>`), sources in `ported/openttd/<version>/`, results per version in `tests/results/`. Newer upstream releases: `scripts/check-updates openttd`; port one with `scripts/port-update openttd`.
 
 <details><summary>recipe.sh</summary>
 
@@ -287,22 +286,24 @@ This recipe builds **15.3**. Kept from earlier: `15.0-git-20250501` ([recipe and
 # native build of those tools is made (HOST_BINARY_DIR).
 # The binary goes to bin/ (OpenTTD defaults to games/, which is not on PATH,
 # so the desktop entry's Exec=openttd failed).
-VERSION=15.3; GIT=https://github.com/OpenTTD/OpenTTD.git; COMMIT=14ec60f248547d4d062a1160f0fc26d742319888
-DEPS="sdl2 zlib xz libpng freetype fontconfig curl lzo"
+VERSION=16.0; GIT=https://github.com/OpenTTD/OpenTTD.git; COMMIT=c86acf0b05839aa7b973bef5f8591a60caa8a13a
+# opusfile and soxr: OpenTTD 16 finds them (find_package(OpusFile), (Soxr))
+# and builds its Opus sound loader and the soxr resampler when they are there.
+DEPS="sdl2 zlib xz libpng freetype fontconfig curl lzo opusfile soxr"
 BUILDSYS=custom
 do_configure() {
   # The version string: OpenTTD takes it from "git name-rev --tags" (or, with
   # no .git, from .ottdrev, as in upstream's release tarballs). qnxbuild
-  # fetches COMMIT alone (--depth 1, no tags), so -r2/-r3 called themselves
-  # "20260404--m14ec60f248" ("openttd -h", the dedicated server's version and
-  # the network handshake) instead of 15.3; found by test_openttd.
-  # COMMIT is the 15.3 release commit ("bump release version
-  # for 15.3"): tag it locally, or write .ottdrev when the tree has no .git
-  # (the kept original source).
+  # fetches COMMIT alone (--depth 1, no tags), so the build would call itself
+  # "<date>--m<hash>" ("openttd -h", the dedicated server's version and the
+  # network handshake) instead of its release; found by test_openttd.
+  # COMMIT is the commit of the release tag: tag it locally, or write
+  # .ottdrev (with the commit's date) when the tree has no .git (the kept
+  # original source).
   if [ -e "$S/.git" ]; then
     git -C "$S" tag -f "$VERSION" "$COMMIT" >/dev/null || return 1
   else
-    printf '%s\t20260404\t0\t%s\t1\t1\n' "$VERSION" "$COMMIT" > "$S/.ottdrev" || return 1
+    printf '%s\t20261219\t0\t%s\t1\t1\n' "$VERSION" "$COMMIT" > "$S/.ottdrev" || return 1
   fi
   local nat="$B/native"; mkdir -p "$nat"
   env -u CC -u CXX -u PKG_CONFIG_LIBDIR -u PKG_CONFIG_SYSROOT_DIR cmake -S "$S" -B "$nat" -G Ninja -DOPTION_TOOLS_ONLY=ON && \
@@ -310,8 +311,9 @@ do_configure() {
   # -flifetime-dse=1: OpenTTD's pool allocator stores each item's index in
   # operator new, before the constructor runs; GCC's default lifetime DSE
   # drops that store, every Engine got a garbage index and the game crashed
-  # at start in ResetNewGRFData(). Upstream adds the flag for GCC, but the
-  # qnx-ports patch skips that check on QNX.
+  # at start in ResetNewGRFData() (seen with OpenTTD 15). OpenTTD 16 dropped
+  # the flag from its own build files as no longer required; it is kept here,
+  # where it only switches that one optimisation off.
   # C++20 for every target: the toolchain's default flags say -std=gnu++17,
   # which openttd_test (no standard of its own) kept, and std::source_location
   # is C++20 ("source_location in namespace std does not name a type").

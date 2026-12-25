@@ -1,0 +1,33 @@
+Do not generate the texttopdf test input as part of "make all".
+
+cupsfilters/test_files/test_text_lorem.txt, an input of the "make check"
+tests only, is a BUILT_SOURCES entry, so "make all" first builds
+gen-lorem-text and runs it. In a cross build that is a program of the
+target: "./gen-lorem-text: cannot execute: required file not found". Leave
+it out of BUILT_SOURCES (Makefile.am and the generated Makefile.in alike);
+the rule that makes the file stays for "make check".
+
+Upstream-Status: Pending (any cross build)
+
+--- a/Makefile.am
++++ b/Makefile.am
+@@ -345,7 +345,7 @@
+ # ships in "make dist".
+ EXTRA_DIST += cupsfilters/test-pdftoraster-copy-height.c
+ # Generated deterministic lorem text for texttopdf tests
+-BUILT_SOURCES = cupsfilters/test_files/test_text_lorem.txt
++BUILT_SOURCES =
+ CLEANFILES   = cupsfilters/test_files/test_text_lorem.txt
+ 
+ cupsfilters/test_files/test_text_lorem.txt: gen-lorem-text
+--- a/Makefile.in
++++ b/Makefile.in
+@@ -1187,7 +1187,7 @@
+ 
+ gen_lorem_text_SOURCES = cupsfilters/gen-lorem-text.c
+ # Generated deterministic lorem text for texttopdf tests
+-BUILT_SOURCES = cupsfilters/test_files/test_text_lorem.txt
++BUILT_SOURCES =
+ CLEANFILES = cupsfilters/test_files/test_text_lorem.txt
+ 
+ # =========

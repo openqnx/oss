@@ -1,4 +1,4 @@
-# open62541 1.5.10
+# open62541 1.5.11
 
 > C implementation of OPC UA (IEC 62541) clients and servers
 
@@ -6,7 +6,7 @@
 
 | | |
 |---|---|
-| Upstream | https://github.com/open62541/open62541.git (tag `v1.5.10`) |
+| Upstream | https://github.com/open62541/open62541.git (tag `v1.5.11`) |
 | Build system | CMake |
 | QNX patches | 1 |
 | Build dependencies | [`openssl`](../openssl/) |
@@ -76,7 +76,7 @@ source ./env.sh aarch64le              # or x86_64; once per shell
 ### 2. Get the upstream source
 
 ```bash
-git clone --depth 1 -b v1.5.10 --recurse-submodules --shallow-submodules \
+git clone --depth 1 -b v1.5.11 --recurse-submodules --shallow-submodules \
     https://github.com/open62541/open62541.git src/open62541
 ```
 
@@ -133,7 +133,7 @@ Or all of steps 2–4 at once: `./scripts/qnxbuild -a $QNX_ARCH open62541`.
 ```
 /usr/local/lib/libopen62541.so
 /usr/local/lib/libopen62541.so.1.5
-/usr/local/lib/libopen62541.so.1.5.10
+/usr/local/lib/libopen62541.so.1.5.11
 ```
 
 The complete list is `stage/<arch>/.manifest/open62541` after a build.
@@ -208,23 +208,25 @@ Results recorded in [`tests/results/`](../../tests/results/) (`scripts/record-re
 | aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | open62541 1.5.10-r0 | ✅ PASS | 2026-11-24 | [log](../../tests/logs/8.0.6/aarch64le/open62541-1.5.10-r0.log) |
 | aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | open62541 1.5.10-r1 | ✅ PASS | 2026-11-27 | [log](../../tests/logs/8.0.6/aarch64le/open62541-1.5.10-r1.log) |
 | aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | open62541 1.5.10-r2 | ✅ PASS | 2026-12-24 | [log](../../tests/logs/8.0.6/aarch64le/open62541-1.5.10-r2.log) |
+| aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | open62541 1.5.11-r0 | ✅ PASS | 2026-12-24 | [log](../../tests/logs/8.0.6/aarch64le/open62541-1.5.11-r0.log) |
 | x86_64 | QEMU x86_64 (mkqnximage image + SDP runtime libraries) | bundle | – | ✅ PASS | 2026-10-30 | – |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image | apk:local-dists | open62541 1.4.8-r0 | ✅ PASS | 2026-11-01 | [log](../../tests/logs/x86_64/open62541-1.4.8-r0.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | open62541 1.4.8-r0 | ✅ PASS | 2026-11-21 | [log](../../tests/logs/8.0.6/x86_64/open62541-1.4.8-r0.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | open62541 1.5.10-r0 | ✅ PASS | 2026-11-24 | [log](../../tests/logs/8.0.6/x86_64/open62541-1.5.10-r0.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | open62541 1.5.10-r1 | ✅ PASS | 2026-11-27 | [log](../../tests/logs/8.0.6/x86_64/open62541-1.5.10-r1.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | open62541 1.5.10-r2 | ✅ PASS | 2026-12-23 | [log](../../tests/logs/8.0.6/x86_64/open62541-1.5.10-r2.log) |
+| x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | open62541 1.5.11-r0 | ✅ PASS | 2026-12-24 | [log](../../tests/logs/8.0.6/x86_64/open62541-1.5.11-r0.log) |
 
 The targets are stock QNX SDP 8.0 QEMU images; [docs/qemu-test-vms.md](../../docs/qemu-test-vms.md) shows how to build the same ones and run the same commands yourself.
 
 ## Versions
 
-This recipe builds **1.5.10**. Kept from earlier: `1.4.8` ([recipe and patches](versions/1.4.8/)). Every version stays available: packages in `dists/8.0/<arch>/` (`apk add open62541=<version>`), sources in `ported/open62541/<version>/`, results per version in `tests/results/`. Newer upstream releases: `scripts/check-updates open62541`; port one with `scripts/port-update open62541`.
+This recipe builds **1.5.11**. Kept from earlier: `1.4.8` ([recipe and patches](versions/1.4.8/)), `1.5.10` ([recipe and patches](versions/1.5.10/)). Every version stays available: packages in `dists/8.0/<arch>/` (`apk add open62541=<version>`), sources in `ported/open62541/<version>/`, results per version in `tests/results/`. Newer upstream releases: `scripts/check-updates open62541`; port one with `scripts/port-update open62541`.
 
 <details><summary>recipe.sh</summary>
 
 ```bash
-VERSION=1.5.10; GIT=https://github.com/open62541/open62541.git; REF=v1.5.10
+VERSION=1.5.11; GIT=https://github.com/open62541/open62541.git; REF=v1.5.11
 DEPS="openssl"
 # The node-set and data-type code generators are Python scripts that run on the
 # build host. The QNX toolchain file restricts find_package to the target

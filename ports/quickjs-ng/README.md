@@ -1,4 +1,4 @@
-# quickjs-ng 0.18.0
+# quickjs-ng 0.19.0
 
 > Small and embeddable JavaScript engine
 
@@ -6,7 +6,7 @@
 
 | | |
 |---|---|
-| Upstream | https://github.com/quickjs-ng/quickjs.git (tag `v0.18.0`) |
+| Upstream | https://github.com/quickjs-ng/quickjs.git (tag `v0.19.0`) |
 | Build system | CMake |
 | QNX patches | 1 |
 | Build dependencies | none |
@@ -72,7 +72,7 @@ No other component has to be built first.
 ### 2. Get the upstream source
 
 ```bash
-git clone --depth 1 -b v0.18.0 --recurse-submodules --shallow-submodules \
+git clone --depth 1 -b v0.19.0 --recurse-submodules --shallow-submodules \
     https://github.com/quickjs-ng/quickjs.git src/quickjs-ng
 ```
 
@@ -117,7 +117,7 @@ Or all of steps 2–4 at once: `./scripts/qnxbuild -a $QNX_ARCH quickjs-ng`.
 ```
 /usr/local/lib/libqjs.so
 /usr/local/lib/libqjs.so.0
-/usr/local/lib/libqjs.so.0.18.0
+/usr/local/lib/libqjs.so.0.19.0
 /usr/local/bin/qjs
 /usr/local/bin/qjsc
 ```
@@ -192,22 +192,24 @@ Results recorded in [`tests/results/`](../../tests/results/) (`scripts/record-re
 | aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | quickjs-ng 0.8.0-r0 | ✅ PASS | 2026-11-21 | [log](../../tests/logs/8.0.6/aarch64le/quickjs-ng-0.8.0-r0.log) |
 | aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | quickjs-ng 0.18.0-r0 | ✅ PASS | 2026-11-25 | [log](../../tests/logs/8.0.6/aarch64le/quickjs-ng-0.18.0-r0.log) |
 | aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | quickjs-ng 0.18.0-r1 | ✅ PASS | 2026-11-28 | [log](../../tests/logs/8.0.6/aarch64le/quickjs-ng-0.18.0-r1.log) |
+| aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | quickjs-ng 0.19.0-r0 | ✅ PASS | 2026-12-25 | [log](../../tests/logs/8.0.6/aarch64le/quickjs-ng-0.19.0-r0.log) |
 | x86_64 | QEMU x86_64 (mkqnximage image + SDP runtime libraries) | bundle | – | ✅ PASS | 2026-10-30 | – |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image | apk:local-dists | quickjs-ng 0.8.0-r0 | ✅ PASS | 2026-11-01 | [log](../../tests/logs/x86_64/quickjs-ng-0.8.0-r0.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | quickjs-ng 0.8.0-r0 | ✅ PASS | 2026-11-21 | [log](../../tests/logs/8.0.6/x86_64/quickjs-ng-0.8.0-r0.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | quickjs-ng 0.18.0-r0 | ✅ PASS | 2026-11-24 | [log](../../tests/logs/8.0.6/x86_64/quickjs-ng-0.18.0-r0.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | quickjs-ng 0.18.0-r1 | ✅ PASS | 2026-11-27 | [log](../../tests/logs/8.0.6/x86_64/quickjs-ng-0.18.0-r1.log) |
+| x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | quickjs-ng 0.19.0-r0 | ✅ PASS | 2026-12-25 | [log](../../tests/logs/8.0.6/x86_64/quickjs-ng-0.19.0-r0.log) |
 
 The targets are stock QNX SDP 8.0 QEMU images; [docs/qemu-test-vms.md](../../docs/qemu-test-vms.md) shows how to build the same ones and run the same commands yourself.
 
 ## Versions
 
-This recipe builds **0.18.0**. Kept from earlier: `0.8.0` ([recipe and patches](versions/0.8.0/)). Every version stays available: packages in `dists/8.0/<arch>/` (`apk add quickjs-ng=<version>`), sources in `ported/quickjs-ng/<version>/`, results per version in `tests/results/`. Newer upstream releases: `scripts/check-updates quickjs-ng`; port one with `scripts/port-update quickjs-ng`.
+This recipe builds **0.19.0**. Kept from earlier: `0.18.0` ([recipe and patches](versions/0.18.0/)), `0.8.0` ([recipe and patches](versions/0.8.0/)). Every version stays available: packages in `dists/8.0/<arch>/` (`apk add quickjs-ng=<version>`), sources in `ported/quickjs-ng/<version>/`, results per version in `tests/results/`. Newer upstream releases: `scripts/check-updates quickjs-ng`; port one with `scripts/port-update quickjs-ng`.
 
 <details><summary>recipe.sh</summary>
 
 ```bash
-VERSION=0.18.0; GIT=https://github.com/quickjs-ng/quickjs.git; REF=v0.18.0
+VERSION=0.19.0; GIT=https://github.com/quickjs-ng/quickjs.git; REF=v0.19.0
 CMAKE_ARGS_EXTRA=( -DBUILD_SHARED_LIBS=ON -DQJS_BUILD_EXAMPLES=OFF )
 ```
 </details>

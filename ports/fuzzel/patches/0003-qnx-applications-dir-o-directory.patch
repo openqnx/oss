@@ -12,23 +12,23 @@ Upstream-Status: QNX-specific
 
 --- a/xdg.c
 +++ b/xdg.c
-@@ -653,7 +653,8 @@
+@@ -644,7 +644,8 @@
          }
  
          if (S_ISDIR(st.st_mode)) {
--            int dir_fd = openat(base_fd, e->d_name, O_RDONLY | O_CLOEXEC);
+-            int nested_dir_fd = openat(d_fd, e->d_name, O_RDONLY | O_CLOEXEC);
 +            /* O_DIRECTORY: on QNX openat() under a directory fd needs it */
-+            int dir_fd = openat(base_fd, e->d_name, O_RDONLY | O_DIRECTORY | O_CLOEXEC);
-             if (dir_fd == -1) {
++            int nested_dir_fd = openat(d_fd, e->d_name, O_RDONLY | O_DIRECTORY | O_CLOEXEC);
+             if (nested_dir_fd == -1) {
                  LOG_ERRNO("%s: failed to open", e->d_name);
                  continue;
-@@ -757,7 +758,8 @@
+@@ -759,7 +760,8 @@
          char path[strlen(it->item.path) + 1 + strlen("applications") + 1];
          sprintf(path, "%s/applications", it->item.path);
  
 -        int fd = open(path, O_RDONLY | O_CLOEXEC);
 +        /* O_DIRECTORY: on QNX openat() under a directory fd needs it */
 +        int fd = open(path, O_RDONLY | O_DIRECTORY | O_CLOEXEC);
-         if (fd != -1) {
-             scan_dir(fd, terminal, include_actions, filter_desktop, desktops, &apps, NULL, path);
-             close(fd);
+         if (fd >= 0) {
+             DIR *d = fdopendir(fd);
+             if (d != NULL) {

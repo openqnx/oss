@@ -1,0 +1,34 @@
+xdg: open the applications directories with O_DIRECTORY
+
+fuzzel opens each XDG "applications" directory (and every directory below
+it) with O_RDONLY only, then reads it with fdopendir() and opens the
+.desktop files in it with openat(). On QNX openat() relative to a directory
+descriptor that was not opened with O_DIRECTORY fails with ENOTDIR, so no
+.desktop file could be opened and the launcher would list no applications.
+Open them with O_DIRECTORY, as icon.c and xdg_data_dirs() in the same file
+already do; elsewhere it only makes the intent explicit.
+
+Upstream-Status: QNX-specific
+
+--- a/xdg.c
++++ b/xdg.c
+@@ -653,7 +653,8 @@
+         }
+ 
+         if (S_ISDIR(st.st_mode)) {
+-            int dir_fd = openat(base_fd, e->d_name, O_RDONLY | O_CLOEXEC);
++            /* O_DIRECTORY: on QNX openat() under a directory fd needs it */
++            int dir_fd = openat(base_fd, e->d_name, O_RDONLY | O_DIRECTORY | O_CLOEXEC);
+             if (dir_fd == -1) {
+                 LOG_ERRNO("%s: failed to open", e->d_name);
+                 continue;
+@@ -757,7 +758,8 @@
+         char path[strlen(it->item.path) + 1 + strlen("applications") + 1];
+         sprintf(path, "%s/applications", it->item.path);
+ 
+-        int fd = open(path, O_RDONLY | O_CLOEXEC);
++        /* O_DIRECTORY: on QNX openat() under a directory fd needs it */
++        int fd = open(path, O_RDONLY | O_DIRECTORY | O_CLOEXEC);
+         if (fd != -1) {
+             scan_dir(fd, terminal, include_actions, filter_desktop, desktops, &apps, NULL, path);
+             close(fd);

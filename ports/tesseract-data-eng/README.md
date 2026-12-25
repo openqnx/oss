@@ -167,10 +167,10 @@ PASS tesseract-data-eng
 2. **Staging audits** (`scripts/check-all`) over what it installs: every undefined symbol resolvable, no library taken from the SDP where this tree builds one, development links present, no duplicate files, no host binaries or build paths, no private copies of libc, every DT_NEEDED a plain soname.
 3. **On the target**: [`test_tesseract`](../../tests/src/) -- a program linked against tesseract-data-eng the way an application would be -- run on QNX 8.0, each check printing `ok`/`FAIL`:
 
-   - TessVersion 5.5.5
+   - TessVersion 5.5.6
    - page drawn (two text lines, white border)
    - a blank page: no text
-   - tesseract --version: tesseract 5.5.5, leptonica-1.87.0
+   - tesseract --version: tesseract 5.5.6, leptonica-1.87.0
    - tesseract --list-langs: eng
    - tesseract page.png stdout: \"quick brown fox\"
    - tesseract page.png out pdf: a PDF file
@@ -181,8 +181,10 @@ Results recorded in [`tests/results/`](../../tests/results/) (`scripts/record-re
 |---|---|---|---|---|---|---|
 | aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | tesseract 5.5.5-r0 | ✅ PASS | 2026-12-21 | [log](../../tests/logs/8.0.6/aarch64le/tesseract-5.5.5-r0.log) |
 | aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | tesseract-data-eng 4.1.0-r0 | ✅ PASS | 2026-12-22 | [log](../../tests/logs/8.0.6/aarch64le/tesseract-data-eng-4.1.0-r0.log) |
+| aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | tesseract 5.5.6-r0 | ✅ PASS | 2026-12-24 | [log](../../tests/logs/8.0.6/aarch64le/tesseract-5.5.6-r0.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | tesseract 5.5.5-r0 | ✅ PASS | 2026-12-21 | [log](../../tests/logs/8.0.6/x86_64/tesseract-5.5.5-r0.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | tesseract-data-eng 4.1.0-r0 | ✅ PASS | 2026-12-21 | [log](../../tests/logs/8.0.6/x86_64/tesseract-data-eng-4.1.0-r0.log) |
+| x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | tesseract 5.5.6-r0 | ✅ PASS | 2026-12-24 | [log](../../tests/logs/8.0.6/x86_64/tesseract-5.5.6-r0.log) |
 
 The targets are stock QNX SDP 8.0 QEMU images; [docs/qemu-test-vms.md](../../docs/qemu-test-vms.md) shows how to build the same ones and run the same commands yourself.
 

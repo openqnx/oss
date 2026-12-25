@@ -1,4 +1,4 @@
-# lua 5.4.9
+# lua 5.5.1
 
 > Lua 5.4 scripting language interpreter and library
 
@@ -6,8 +6,8 @@
 
 | | |
 |---|---|
-| Upstream | https://www.lua.org/ftp/lua-5.4.9.tar.gz |
-| SHA-256 | `2335b6c582a52654f94612bf10d2f4672805d05329aa6568b1d8cd9e5c6fb8e6` |
+| Upstream | https://www.lua.org/ftp/lua-5.5.1.tar.gz |
+| SHA-256 | `1c4b4068d67061f2a2231ad2b5422e77acea1487ea9890f6320af614f4373dce` |
 | Build system | custom (see recipe) |
 | QNX patches | 0 |
 | Build dependencies | none |
@@ -73,10 +73,10 @@ No other component has to be built first.
 ### 2. Get the upstream source
 
 ```bash
-URL=https://www.lua.org/ftp/lua-5.4.9.tar.gz
+URL=https://www.lua.org/ftp/lua-5.5.1.tar.gz
 mkdir -p dist src/lua
 curl -fL -o dist/$(basename $URL) $URL
-echo "2335b6c582a52654f94612bf10d2f4672805d05329aa6568b1d8cd9e5c6fb8e6  dist/$(basename $URL)" | sha256sum -c -
+echo "1c4b4068d67061f2a2231ad2b5422e77acea1487ea9890f6320af614f4373dce  dist/$(basename $URL)" | sha256sum -c -
 tar xf dist/$(basename $URL) -C src/lua --strip-components=1
 ```
 
@@ -105,30 +105,30 @@ do_build() {
     case "$(basename "$f")" in lua.c|luac.c) continue ;; esac
     $CC $CFLAGS -c "$f" -o "$(basename "${f%.c}").o" || return 1
   done
-  $CC -shared -Wl,-soname,liblua5.4.so.0 -o liblua5.4.so.0.0.0 ./*.o -lm || return 1
-  ln -sf liblua5.4.so.0.0.0 liblua5.4.so.0; ln -sf liblua5.4.so.0.0.0 liblua5.4.so
-  "$QNX_HOST/usr/bin/nto${QNX_CPU}-ar" rcs liblua5.4.a ./*.o
+  $CC -shared -Wl,-soname,liblua5.5.so.0 -o liblua5.5.so.0.0.0 ./*.o -lm || return 1
+  ln -sf liblua5.5.so.0.0.0 liblua5.5.so.0; ln -sf liblua5.5.so.0.0.0 liblua5.5.so
+  "$QNX_HOST/usr/bin/nto${QNX_CPU}-ar" rcs liblua5.5.a ./*.o
 }
 ```
 
 ```bash
 do_install() {
-  # Headers in include/lua5.4, as the lua5.1 and lua5.3 components (and
-  # Debian) do: in include/ itself Lua 5.4's lua.h shadowed LuaJIT's
+  # Headers in include/lua5.5, as the lua5.1 and lua5.3 components (and
+  # Debian) do: in include/ itself this Lua's lua.h shadowed LuaJIT's
   # (include/luajit-2.1) for anything built against LuaJIT -- Neovim compiled
   # its Lua 5.3+ code paths and failed.
-  install -d "$STAGE$PREFIX/lib" "$STAGE$PREFIX/include/lua5.4" "$STAGE$PREFIX/lib/pkgconfig"
-  install -m644 "$B"/liblua5.4.so.0.0.0 "$B"/liblua5.4.a "$STAGE$PREFIX/lib/"
-  cp -a "$B"/liblua5.4.so.0 "$B"/liblua5.4.so "$STAGE$PREFIX/lib/"
-  install -m644 "$S"/src/lua.h "$S"/src/luaconf.h "$S"/src/lualib.h "$S"/src/lauxlib.h "$S"/src/lua.hpp "$STAGE$PREFIX/include/lua5.4/"
-  cat > "$STAGE$PREFIX/lib/pkgconfig/lua5.4.pc" <<PC
+  install -d "$STAGE$PREFIX/lib" "$STAGE$PREFIX/include/lua5.5" "$STAGE$PREFIX/lib/pkgconfig"
+  install -m644 "$B"/liblua5.5.so.0.0.0 "$B"/liblua5.5.a "$STAGE$PREFIX/lib/"
+  cp -a "$B"/liblua5.5.so.0 "$B"/liblua5.5.so "$STAGE$PREFIX/lib/"
+  install -m644 "$S"/src/lua.h "$S"/src/luaconf.h "$S"/src/lualib.h "$S"/src/lauxlib.h "$S"/src/lua.hpp "$STAGE$PREFIX/include/lua5.5/"
+  cat > "$STAGE$PREFIX/lib/pkgconfig/lua5.5.pc" <<PC
 prefix=$PREFIX
 libdir=\${prefix}/lib
-includedir=\${prefix}/include/lua5.4
+includedir=\${prefix}/include/lua5.5
 Name: Lua
 Description: Lua language engine
 Version: $VERSION
-Libs: -L\${libdir} -llua5.4 -lm
+Libs: -L\${libdir} -llua5.5 -lm
 Cflags: -I\${includedir}
 PC
 }
@@ -136,7 +136,7 @@ PC
 
 Why the configuration looks like this (from [`recipe.sh`](recipe.sh)):
 
-- Lua ships a plain Makefile with hardcoded platform recipes and no QNX target; build the library directly.
+- Lua ships a plain Makefile with hardcoded platform recipes and no QNX target; build the library directly. The library, headers and pkg-config file carry the Lua version in their names (liblua5.5.so, include/lua5.5, lua5.5.pc), as Lua 5.4's did (liblua5.4.so, ...): Lua's API and bytecode differ between 5.x versions, so what is built against one must not pick up another.
 
 Or all of steps 2–4 at once: `./scripts/qnxbuild -a $QNX_ARCH lua`.
 
@@ -145,9 +145,9 @@ Or all of steps 2–4 at once: `./scripts/qnxbuild -a $QNX_ARCH lua`.
 10 files under `/usr/local`: 3 shared-library entries, 5 headers.
 
 ```
-/usr/local/lib/liblua5.4.so
-/usr/local/lib/liblua5.4.so.0
-/usr/local/lib/liblua5.4.so.0.0.0
+/usr/local/lib/liblua5.5.so
+/usr/local/lib/liblua5.5.so.0
+/usr/local/lib/liblua5.5.so.0.0.0
 ```
 
 The complete list is `stage/<arch>/.manifest/lua` after a build.
@@ -211,8 +211,10 @@ PASS lua
    - luaL_newstate
    - run script that calls a C function
    - C function result reached Lua
+   - Lua 5.5 (header and library)
    - script error is reported
    - string.format
+   - 5.5: assigning to a for-loop variable is rejected
 
 Results recorded in [`tests/results/`](../../tests/results/) (`scripts/record-results`, `scripts/verify-on-target`):
 
@@ -220,32 +222,36 @@ Results recorded in [`tests/results/`](../../tests/results/) (`scripts/record-re
 |---|---|---|---|---|---|---|
 | aarch64le | QEMU aarch64 virt (mkqnximage image + SDP runtime libraries) | bundle | – | ✅ PASS | 2026-10-30 | – |
 | aarch64le | QEMU aarch64le, vanilla mkqnximage image | apk:local-dists | lua 5.4.7-r0 | ✅ PASS | 2026-11-01 | [log](../../tests/logs/aarch64le/lua-5.4.7-r0.log) |
-| aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | lua 5.5.1-r0 | ❌ FAIL | 2026-11-22 | [log](../../tests/logs/8.0.6/aarch64le/lua-5.5.1-r0.log) |
 | aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | lua 5.4.7-r0 | ✅ PASS | 2026-11-24 | [log](../../tests/logs/8.0.6/aarch64le/lua-5.4.7-r0.log) |
 | aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | lua 5.4.7-r1 | ✅ PASS | 2026-11-27 | [log](../../tests/logs/8.0.6/aarch64le/lua-5.4.7-r1.log) |
 | aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | lua 5.4.9-r0 | ✅ PASS | 2026-12-18 | [log](../../tests/logs/8.0.6/aarch64le/lua-5.4.9-r0.log) |
+| aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | lua 5.5.1-r0 | ✅ PASS | 2026-12-24 | [log](../../tests/logs/8.0.6/aarch64le/lua-5.5.1-r0.log) |
 | x86_64 | QEMU x86_64 (mkqnximage image + SDP runtime libraries) | bundle | – | ✅ PASS | 2026-10-30 | – |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image | apk:local-dists | lua 5.4.7-r0 | ✅ PASS | 2026-11-01 | [log](../../tests/logs/x86_64/lua-5.4.7-r0.log) |
-| x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | lua 5.5.1-r0 | ❌ FAIL | 2026-11-22 | [log](../../tests/logs/8.0.6/x86_64/lua-5.5.1-r0.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | lua 5.4.7-r0 | ✅ PASS | 2026-11-24 | [log](../../tests/logs/8.0.6/x86_64/lua-5.4.7-r0.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | lua 5.4.7-r1 | ✅ PASS | 2026-11-27 | [log](../../tests/logs/8.0.6/x86_64/lua-5.4.7-r1.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | lua 5.4.9-r0 | ✅ PASS | 2026-12-18 | [log](../../tests/logs/8.0.6/x86_64/lua-5.4.9-r0.log) |
+| x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | lua 5.5.1-r0 | ✅ PASS | 2026-12-24 | [log](../../tests/logs/8.0.6/x86_64/lua-5.5.1-r0.log) |
 
 The targets are stock QNX SDP 8.0 QEMU images; [docs/qemu-test-vms.md](../../docs/qemu-test-vms.md) shows how to build the same ones and run the same commands yourself.
 
 ## Versions
 
-This recipe builds **5.4.9**. Kept from earlier: `5.4.7` ([recipe and patches](versions/5.4.7/)). Every version stays available: packages in `dists/8.0/<arch>/` (`apk add lua=<version>`), sources in `ported/lua/<version>/`, results per version in `tests/results/`. Newer upstream releases: `scripts/check-updates lua`; port one with `scripts/port-update lua`.
+This recipe builds **5.5.1**. Kept from earlier: `5.4.7` ([recipe and patches](versions/5.4.7/)), `5.4.9` ([recipe and patches](versions/5.4.9/)). Every version stays available: packages in `dists/8.0/<arch>/` (`apk add lua=<version>`), sources in `ported/lua/<version>/`, results per version in `tests/results/`. Newer upstream releases: `scripts/check-updates lua`; port one with `scripts/port-update lua`.
 
 <details><summary>recipe.sh</summary>
 
 ```bash
-VERSION=5.4.9
-TARBALL=https://www.lua.org/ftp/lua-5.4.9.tar.gz
-SHA256=2335b6c582a52654f94612bf10d2f4672805d05329aa6568b1d8cd9e5c6fb8e6
+VERSION=5.5.1
+TARBALL=https://www.lua.org/ftp/lua-5.5.1.tar.gz
+SHA256=1c4b4068d67061f2a2231ad2b5422e77acea1487ea9890f6320af614f4373dce
 BUILDSYS=custom
 # Lua ships a plain Makefile with hardcoded platform recipes and no QNX target;
 # build the library directly.
+# The library, headers and pkg-config file carry the Lua version in their
+# names (liblua5.5.so, include/lua5.5, lua5.5.pc), as Lua 5.4's did
+# (liblua5.4.so, ...): Lua's API and bytecode differ between 5.x versions,
+# so what is built against one must not pick up another.
 do_configure() { :; }
 do_build() {
   cd "$B"
@@ -255,27 +261,27 @@ do_build() {
     case "$(basename "$f")" in lua.c|luac.c) continue ;; esac
     $CC $CFLAGS -c "$f" -o "$(basename "${f%.c}").o" || return 1
   done
-  $CC -shared -Wl,-soname,liblua5.4.so.0 -o liblua5.4.so.0.0.0 ./*.o -lm || return 1
-  ln -sf liblua5.4.so.0.0.0 liblua5.4.so.0; ln -sf liblua5.4.so.0.0.0 liblua5.4.so
-  "$QNX_HOST/usr/bin/nto${QNX_CPU}-ar" rcs liblua5.4.a ./*.o
+  $CC -shared -Wl,-soname,liblua5.5.so.0 -o liblua5.5.so.0.0.0 ./*.o -lm || return 1
+  ln -sf liblua5.5.so.0.0.0 liblua5.5.so.0; ln -sf liblua5.5.so.0.0.0 liblua5.5.so
+  "$QNX_HOST/usr/bin/nto${QNX_CPU}-ar" rcs liblua5.5.a ./*.o
 }
 do_install() {
-  # Headers in include/lua5.4, as the lua5.1 and lua5.3 components (and
-  # Debian) do: in include/ itself Lua 5.4's lua.h shadowed LuaJIT's
+  # Headers in include/lua5.5, as the lua5.1 and lua5.3 components (and
+  # Debian) do: in include/ itself this Lua's lua.h shadowed LuaJIT's
   # (include/luajit-2.1) for anything built against LuaJIT -- Neovim compiled
   # its Lua 5.3+ code paths and failed.
-  install -d "$STAGE$PREFIX/lib" "$STAGE$PREFIX/include/lua5.4" "$STAGE$PREFIX/lib/pkgconfig"
-  install -m644 "$B"/liblua5.4.so.0.0.0 "$B"/liblua5.4.a "$STAGE$PREFIX/lib/"
-  cp -a "$B"/liblua5.4.so.0 "$B"/liblua5.4.so "$STAGE$PREFIX/lib/"
-  install -m644 "$S"/src/lua.h "$S"/src/luaconf.h "$S"/src/lualib.h "$S"/src/lauxlib.h "$S"/src/lua.hpp "$STAGE$PREFIX/include/lua5.4/"
-  cat > "$STAGE$PREFIX/lib/pkgconfig/lua5.4.pc" <<PC
+  install -d "$STAGE$PREFIX/lib" "$STAGE$PREFIX/include/lua5.5" "$STAGE$PREFIX/lib/pkgconfig"
+  install -m644 "$B"/liblua5.5.so.0.0.0 "$B"/liblua5.5.a "$STAGE$PREFIX/lib/"
+  cp -a "$B"/liblua5.5.so.0 "$B"/liblua5.5.so "$STAGE$PREFIX/lib/"
+  install -m644 "$S"/src/lua.h "$S"/src/luaconf.h "$S"/src/lualib.h "$S"/src/lauxlib.h "$S"/src/lua.hpp "$STAGE$PREFIX/include/lua5.5/"
+  cat > "$STAGE$PREFIX/lib/pkgconfig/lua5.5.pc" <<PC
 prefix=$PREFIX
 libdir=\${prefix}/lib
-includedir=\${prefix}/include/lua5.4
+includedir=\${prefix}/include/lua5.5
 Name: Lua
 Description: Lua language engine
 Version: $VERSION
-Libs: -L\${libdir} -llua5.4 -lm
+Libs: -L\${libdir} -llua5.5 -lm
 Cflags: -I\${includedir}
 PC
 }

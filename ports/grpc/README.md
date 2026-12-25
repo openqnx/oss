@@ -1,4 +1,4 @@
-# grpc 1.86.0
+# grpc 1.86.1
 
 > Remote procedure call (RPC) framework from Google
 
@@ -6,7 +6,7 @@
 
 | | |
 |---|---|
-| Upstream | https://github.com/grpc/grpc.git (tag `v1.86.0`) |
+| Upstream | https://github.com/grpc/grpc.git (tag `v1.86.1`) |
 | Build system | custom (see recipe) |
 | QNX patches | 2 |
 | Build dependencies | [`zlib`](../zlib/) [`openssl`](../openssl/) [`c-ares`](../c-ares/) [`abseil`](../abseil/) [`protobuf`](../protobuf/) [`re2`](../re2/) |
@@ -76,7 +76,7 @@ source ./env.sh aarch64le              # or x86_64; once per shell
 ### 2. Get the upstream source
 
 ```bash
-git clone --depth 1 -b v1.86.0 --recurse-submodules --shallow-submodules \
+git clone --depth 1 -b v1.86.1 --recurse-submodules --shallow-submodules \
     https://github.com/grpc/grpc.git src/grpc
 ```
 
@@ -190,13 +190,13 @@ Or all of steps 2–4 at once: `./scripts/qnxbuild -a $QNX_ARCH grpc`.
 /usr/local/lib/libgpr.so.59.0.0
 /usr/local/lib/libgrpc++.so
 /usr/local/lib/libgrpc++.so.1.86
-/usr/local/lib/libgrpc++.so.1.86.0
+/usr/local/lib/libgrpc++.so.1.86.1
 /usr/local/lib/libgrpc++_alts.so
 /usr/local/lib/libgrpc++_alts.so.1.86
-/usr/local/lib/libgrpc++_alts.so.1.86.0
+/usr/local/lib/libgrpc++_alts.so.1.86.1
 /usr/local/lib/libgrpc++_error_details.so
 /usr/local/lib/libgrpc++_error_details.so.1.86
-/usr/local/lib/libgrpc++_error_details.so.1.86.0
+/usr/local/lib/libgrpc++_error_details.so.1.86.1
 /usr/local/lib/libgrpc++_unsecure.so
 ...
 ```
@@ -278,6 +278,8 @@ Results recorded in [`tests/results/`](../../tests/results/) (`scripts/record-re
 | aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | grpc 1.86.0-r0 | ✅ PASS | 2026-12-08 | [log](../../tests/logs/8.0.6/aarch64le/grpc-1.86.0-r0.log) |
 | aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | grpc 1.86.0-r1 | ✅ PASS | 2026-12-21 | [log](../../tests/logs/8.0.6/aarch64le/grpc-1.86.0-r1.log) |
 | aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | grpc 1.86.0-r2 | ✅ PASS | 2026-12-24 | [log](../../tests/logs/8.0.6/aarch64le/grpc-1.86.0-r2.log) |
+| aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | grpc 1.86.1-r0 | ✅ PASS | 2026-12-24 | [log](../../tests/logs/8.0.6/aarch64le/grpc-1.86.1-r0.log) |
+| aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | grpc 1.86.1-r1 | ✅ PASS | 2026-12-25 | [log](../../tests/logs/8.0.6/aarch64le/grpc-1.86.1-r1.log) |
 | x86_64 | QEMU x86_64 (mkqnximage image + SDP runtime libraries) | bundle | – | ✅ PASS | 2026-10-30 | – |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image | apk:local-dists | grpc 1.69.0-r0 | ✅ PASS | 2026-11-01 | [log](../../tests/logs/x86_64/grpc-1.69.0-r0.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image | apk:local-dists | grpc 1.69.0-r1 | ✅ PASS | 2026-11-03 | [log](../../tests/logs/x86_64/grpc-1.69.0-r1.log) |
@@ -287,17 +289,19 @@ Results recorded in [`tests/results/`](../../tests/results/) (`scripts/record-re
 | x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | grpc 1.86.0-r0 | ✅ PASS | 2026-12-08 | [log](../../tests/logs/8.0.6/x86_64/grpc-1.86.0-r0.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | grpc 1.86.0-r1 | ✅ PASS | 2026-12-21 | [log](../../tests/logs/8.0.6/x86_64/grpc-1.86.0-r1.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | grpc 1.86.0-r2 | ✅ PASS | 2026-12-23 | [log](../../tests/logs/8.0.6/x86_64/grpc-1.86.0-r2.log) |
+| x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | grpc 1.86.1-r0 | ✅ PASS | 2026-12-24 | [log](../../tests/logs/8.0.6/x86_64/grpc-1.86.1-r0.log) |
+| x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | grpc 1.86.1-r1 | ✅ PASS | 2026-12-25 | [log](../../tests/logs/8.0.6/x86_64/grpc-1.86.1-r1.log) |
 
 The targets are stock QNX SDP 8.0 QEMU images; [docs/qemu-test-vms.md](../../docs/qemu-test-vms.md) shows how to build the same ones and run the same commands yourself.
 
 ## Versions
 
-This recipe builds **1.86.0**. Kept from earlier: `1.69.0` ([recipe and patches](versions/1.69.0/)), `1.85.4` ([recipe and patches](versions/1.85.4/)). Every version stays available: packages in `dists/8.0/<arch>/` (`apk add grpc=<version>`), sources in `ported/grpc/<version>/`, results per version in `tests/results/`. Newer upstream releases: `scripts/check-updates grpc`; port one with `scripts/port-update grpc`.
+This recipe builds **1.86.1**. Kept from earlier: `1.69.0` ([recipe and patches](versions/1.69.0/)), `1.85.4` ([recipe and patches](versions/1.85.4/)), `1.86.0` ([recipe and patches](versions/1.86.0/)). Every version stays available: packages in `dists/8.0/<arch>/` (`apk add grpc=<version>`), sources in `ported/grpc/<version>/`, results per version in `tests/results/`. Newer upstream releases: `scripts/check-updates grpc`; port one with `scripts/port-update grpc`.
 
 <details><summary>recipe.sh</summary>
 
 ```bash
-VERSION=1.86.0; GIT=https://github.com/grpc/grpc.git; REF=v1.86.0
+VERSION=1.86.1; GIT=https://github.com/grpc/grpc.git; REF=v1.86.1
 DEPS="zlib openssl c-ares abseil protobuf re2"
 BUILDSYS=custom
 # gRPC's build runs protoc and grpc_cpp_plugin to generate its own sources, so

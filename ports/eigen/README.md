@@ -1,4 +1,4 @@
-# eigen 3.4.0
+# eigen 5.0.1
 
 > Header-only C++ template library for linear algebra
 
@@ -6,7 +6,7 @@
 
 | | |
 |---|---|
-| Upstream | https://gitlab.com/libeigen/eigen.git (tag `3.4.0`) |
+| Upstream | https://gitlab.com/libeigen/eigen.git (tag `5.0.1`) |
 | Build system | CMake |
 | QNX patches | 0 |
 | Build dependencies | none |
@@ -72,7 +72,7 @@ No other component has to be built first.
 ### 2. Get the upstream source
 
 ```bash
-git clone --depth 1 -b 3.4.0 --recurse-submodules --shallow-submodules \
+git clone --depth 1 -b 5.0.1 --recurse-submodules --shallow-submodules \
     https://gitlab.com/libeigen/eigen.git src/eigen
 ```
 
@@ -89,21 +89,24 @@ cmake -S src/eigen -B build/$QNX_ARCH/eigen -G Ninja \
       -DCMAKE_POLICY_VERSION_MINIMUM=3.5 -DBUILD_TESTING=OFF \
       -DEIGEN_BUILD_DOC=OFF \
       -DEIGEN_BUILD_TESTING=OFF \
+      -DEIGEN_BUILD_BLAS=OFF \
+      -DEIGEN_BUILD_LAPACK=OFF \
+      -DEIGEN_BUILD_DEMOS=OFF \
       -DEIGEN_BUILD_PKGCONFIG=ON \
-      -DEIGEN_TEST_CXX11=ON
+      -DEIGEN_BUILD_CMAKE_PACKAGE=ON
 cmake --build build/$QNX_ARCH/eigen -j$(nproc)
 DESTDIR=$STAGE cmake --install build/$QNX_ARCH/eigen
 ```
 
 Why the configuration looks like this (from [`recipe.sh`](recipe.sh)):
 
-- EIGEN_TEST_CXX11=ON only changes which standard the configure-time probes use. Left OFF, Eigen appends -std=c++03 to CMAKE_CXX_FLAGS, and QNX 8.0's libc++ refuses to compile below C++11 -- so FindStandardMathLibrary can never succeed and configure dies with "Can't link to the standard math library".
+- Header-only install, as before. Built on its own, Eigen 5 also turns on its BLAS/LAPACK libraries and the demos; those are not part of this component. With nothing left to compile, configure no longer probes the C++ standard or the math library (the reason 3.4.0 needed EIGEN_TEST_CXX11). Two things a project that uses Eigen has to know about 5.x: - find_package(Eigen3 <version>) accepts only what the request names: "3.3" matches 3.3.x and "3" matches 3.x, so neither finds 5.0.1. A range (3.3...5) or no version at all does. - Eigen3Config.cmake defines only the Eigen3::Eigen target. The EIGEN3_INCLUDE_DIR(S) / EIGEN3_FOUND variables of 3.x are gone.
 
 Or all of steps 2–4 at once: `./scripts/qnxbuild -a $QNX_ARCH eigen`.
 
 ### 5. What it installs
 
-535 files under `/usr/local`, 530 headers.
+604 files under `/usr/local`, 600 headers.
 
 The complete list is `stage/<arch>/.manifest/eigen` after a build.
 
@@ -176,27 +179,38 @@ Results recorded in [`tests/results/`](../../tests/results/) (`scripts/record-re
 | aarch64le | QEMU aarch64le, vanilla mkqnximage image | apk:local-dists | eigen 3.4.0-r0 | ✅ PASS | 2026-11-01 | [log](../../tests/logs/aarch64le/eigen-3.4.0-r0.log) |
 | aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | eigen 3.4.0-r0 | ✅ PASS | 2026-11-24 | [log](../../tests/logs/8.0.6/aarch64le/eigen-3.4.0-r0.log) |
 | aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | eigen 3.4.0-r1 | ✅ PASS | 2026-11-27 | [log](../../tests/logs/8.0.6/aarch64le/eigen-3.4.0-r1.log) |
+| aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | eigen 5.0.1-r0 | ✅ PASS | 2026-12-24 | [log](../../tests/logs/8.0.6/aarch64le/eigen-5.0.1-r0.log) |
 | x86_64 | QEMU x86_64 (mkqnximage image + SDP runtime libraries) | bundle | – | ✅ PASS | 2026-10-30 | – |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image | apk:local-dists | eigen 3.4.0-r0 | ✅ PASS | 2026-11-01 | [log](../../tests/logs/x86_64/eigen-3.4.0-r0.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | eigen 3.4.0-r0 | ✅ PASS | 2026-11-24 | [log](../../tests/logs/8.0.6/x86_64/eigen-3.4.0-r0.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | eigen 3.4.0-r1 | ✅ PASS | 2026-11-27 | [log](../../tests/logs/8.0.6/x86_64/eigen-3.4.0-r1.log) |
+| x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | eigen 5.0.1-r0 | ✅ PASS | 2026-12-24 | [log](../../tests/logs/8.0.6/x86_64/eigen-5.0.1-r0.log) |
 
 The targets are stock QNX SDP 8.0 QEMU images; [docs/qemu-test-vms.md](../../docs/qemu-test-vms.md) shows how to build the same ones and run the same commands yourself.
 
 ## Versions
 
-This recipe builds **3.4.0**. Every version stays available: packages in `dists/8.0/<arch>/` (`apk add eigen=<version>`), sources in `ported/eigen/<version>/`, results per version in `tests/results/`. Newer upstream releases: `scripts/check-updates eigen`; port one with `scripts/port-update eigen`.
+This recipe builds **5.0.1**. Kept from earlier: `3.4.0` ([recipe and patches](versions/3.4.0/)). Every version stays available: packages in `dists/8.0/<arch>/` (`apk add eigen=<version>`), sources in `ported/eigen/<version>/`, results per version in `tests/results/`. Newer upstream releases: `scripts/check-updates eigen`; port one with `scripts/port-update eigen`.
 
 <details><summary>recipe.sh</summary>
 
 ```bash
-VERSION=3.4.0; GIT=https://gitlab.com/libeigen/eigen.git; REF=3.4.0
-# EIGEN_TEST_CXX11=ON only changes which standard the configure-time probes use.
-# Left OFF, Eigen appends -std=c++03 to CMAKE_CXX_FLAGS, and QNX 8.0's libc++
-# refuses to compile below C++11 -- so FindStandardMathLibrary can never succeed
-# and configure dies with "Can't link to the standard math library".
+VERSION=5.0.1; GIT=https://gitlab.com/libeigen/eigen.git; REF=5.0.1
+# Header-only install, as before. Built on its own, Eigen 5 also turns on its
+# BLAS/LAPACK libraries and the demos; those are not part of this component.
+# With nothing left to compile, configure no longer probes the C++ standard or
+# the math library (the reason 3.4.0 needed EIGEN_TEST_CXX11).
+#
+# Two things a project that uses Eigen has to know about 5.x:
+#  - find_package(Eigen3 <version>) accepts only what the request names:
+#    "3.3" matches 3.3.x and "3" matches 3.x, so neither finds 5.0.1. A range
+#    (3.3...5) or no version at all does.
+#  - Eigen3Config.cmake defines only the Eigen3::Eigen target. The
+#    EIGEN3_INCLUDE_DIR(S) / EIGEN3_FOUND variables of 3.x are gone.
 CMAKE_ARGS_EXTRA=( -DEIGEN_BUILD_DOC=OFF -DEIGEN_BUILD_TESTING=OFF
-                   -DEIGEN_BUILD_PKGCONFIG=ON -DEIGEN_TEST_CXX11=ON )
+                   -DEIGEN_BUILD_BLAS=OFF -DEIGEN_BUILD_LAPACK=OFF
+                   -DEIGEN_BUILD_DEMOS=OFF
+                   -DEIGEN_BUILD_PKGCONFIG=ON -DEIGEN_BUILD_CMAKE_PACKAGE=ON )
 ```
 </details>
 

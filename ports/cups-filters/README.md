@@ -1,4 +1,4 @@
-# cups-filters 1.28.17
+# cups-filters 2.0.1
 
 > OpenPrinting CUPS filters
 
@@ -6,12 +6,12 @@
 
 | | |
 |---|---|
-| Upstream | https://github.com/OpenPrinting/cups-filters/releases/download/1.28.17/cups-filters-1.28.17.tar.xz |
-| SHA-256 | `270a3752a960368aa99d431fb5d34f4039b2ac943c576d840612d1d8185c9bb9` |
+| Upstream | https://github.com/OpenPrinting/cups-filters/releases/download/2.0.1/cups-filters-2.0.1.tar.xz |
+| SHA-256 | `39e71de3ce06762b342749f1dc7cba6817738f7bf4d322c1bb9ab10b8569ab80` |
 | Build system | GNU Autotools |
-| QNX patches | 2 |
-| Build dependencies | [`cups`](../cups/) [`poppler`](../poppler/) [`qpdf`](../qpdf/) [`fontconfig`](../fontconfig/) [`freetype`](../freetype/) [`lcms2`](../lcms2/) [`libjpeg-turbo`](../libjpeg-turbo/) [`libpng`](../libpng/) [`libtiff`](../libtiff/) [`zlib`](../zlib/) [`glib`](../glib/) [`libexif`](../libexif/) |
-| Run-time dependencies | [`avahi`](../avahi/) [`cups`](../cups/) [`fontconfig`](../fontconfig/) [`gettext`](../gettext/) [`glib`](../glib/) [`lcms2`](../lcms2/) [`libexif`](../libexif/) [`libiconv`](../libiconv/) [`libjpeg-turbo`](../libjpeg-turbo/) [`libpng`](../libpng/) [`libtiff`](../libtiff/) [`libxcrypt`](../libxcrypt/) [`openssl`](../openssl/) [`poppler`](../poppler/) [`qpdf`](../qpdf/) [`zlib`](../zlib/) |
+| QNX patches | 1 |
+| Build dependencies | [`cups`](../cups/) [`libcupsfilters`](../libcupsfilters/) [`libppd`](../libppd/) |
+| Run-time dependencies | [`avahi`](../avahi/) [`cups`](../cups/) [`libcupsfilters`](../libcupsfilters/) [`libiconv`](../libiconv/) [`libppd`](../libppd/) [`libxcrypt`](../libxcrypt/) [`openssl`](../openssl/) [`zlib`](../zlib/) |
 | Targets | QNX SDP 8.0 — `aarch64le`, `x86_64` |
 | On-target test | [`test_cups_filters`](../../tests/src/) |
 
@@ -68,57 +68,50 @@ source ./env.sh aarch64le              # or x86_64; once per shell
 
 `env.sh` sets up the cross compiler (`qcc`/`q++`), the staging tree `stage/<arch>/usr/local` (= `/usr/local` on the target), pkg-config, and the CMake/Meson toolchain files.
 
-**Build the dependencies first** (52 component(s)), or let `qnxbuild` do it:
+**Build the dependencies first** (36 component(s)), or let `qnxbuild` do it:
 
 ```bash
-./scripts/qnxbuild cups poppler qpdf fontconfig freetype lcms2 libjpeg-turbo libpng libtiff zlib glib libexif
+./scripts/qnxbuild cups libcupsfilters libppd
 ```
 
-<details><summary>Full build chain (52)</summary>
+<details><summary>Full build chain (36)</summary>
 
-[`avahi`](../avahi/) [`brotli`](../brotli/) [`bzip2`](../bzip2/) [`cairo`](../cairo/) [`cups`](../cups/) [`dbus`](../dbus/) [`expat`](../expat/) [`fontconfig`](../fontconfig/) [`freetype`](../freetype/) [`gdbm`](../gdbm/) [`gettext`](../gettext/) [`giflib`](../giflib/) [`glib`](../glib/) [`gobject-introspection`](../gobject-introspection/) [`graphite2`](../graphite2/) [`harfbuzz`](../harfbuzz/) [`icu`](../icu/) [`lcms2`](../lcms2/) [`libdaemon`](../libdaemon/) [`libexif`](../libexif/) [`libffi`](../libffi/) [`libiconv`](../libiconv/) [`libjpeg-turbo`](../libjpeg-turbo/) [`libpng`](../libpng/) [`libtiff`](../libtiff/) [`libunistring`](../libunistring/) [`libwebp`](../libwebp/) [`libx11`](../libx11/) [`libxau`](../libxau/) [`libxcb`](../libxcb/) [`libxcrypt`](../libxcrypt/) [`libxdmcp`](../libxdmcp/) [`libxext`](../libxext/) [`libxrender`](../libxrender/) [`lzo`](../lzo/) [`ncurses`](../ncurses/) [`openjpeg`](../openjpeg/) [`openssl`](../openssl/) [`pcre2`](../pcre2/) [`pixman`](../pixman/) [`poppler`](../poppler/) [`pthread-stubs`](../pthread-stubs/) [`python3`](../python3/) [`qpdf`](../qpdf/) [`readline`](../readline/) [`sqlite`](../sqlite/) [`xcb-proto`](../xcb-proto/) [`xorgproto`](../xorgproto/) [`xtrans`](../xtrans/) [`xz`](../xz/) [`zlib`](../zlib/) [`zstd`](../zstd/)
+[`avahi`](../avahi/) [`brotli`](../brotli/) [`bzip2`](../bzip2/) [`cups`](../cups/) [`dbus`](../dbus/) [`expat`](../expat/) [`fontconfig`](../fontconfig/) [`freetype`](../freetype/) [`gdbm`](../gdbm/) [`gettext`](../gettext/) [`giflib`](../giflib/) [`glib`](../glib/) [`gobject-introspection`](../gobject-introspection/) [`lcms2`](../lcms2/) [`libcupsfilters`](../libcupsfilters/) [`libdaemon`](../libdaemon/) [`libexif`](../libexif/) [`libffi`](../libffi/) [`libiconv`](../libiconv/) [`libjpeg-turbo`](../libjpeg-turbo/) [`libpng`](../libpng/) [`libppd`](../libppd/) [`libtiff`](../libtiff/) [`libunistring`](../libunistring/) [`libwebp`](../libwebp/) [`libxcrypt`](../libxcrypt/) [`ncurses`](../ncurses/) [`openssl`](../openssl/) [`pcre2`](../pcre2/) [`pdfio`](../pdfio/) [`python3`](../python3/) [`readline`](../readline/) [`sqlite`](../sqlite/) [`xz`](../xz/) [`zlib`](../zlib/) [`zstd`](../zstd/)
 </details>
 
 ### 2. Get the upstream source
 
 ```bash
-URL=https://github.com/OpenPrinting/cups-filters/releases/download/1.28.17/cups-filters-1.28.17.tar.xz
+URL=https://github.com/OpenPrinting/cups-filters/releases/download/2.0.1/cups-filters-2.0.1.tar.xz
 mkdir -p dist src/cups-filters
 curl -fL -o dist/$(basename $URL) $URL
-echo "270a3752a960368aa99d431fb5d34f4039b2ac943c576d840612d1d8185c9bb9  dist/$(basename $URL)" | sha256sum -c -
+echo "39e71de3ce06762b342749f1dc7cba6817738f7bf4d322c1bb9ab10b8569ab80  dist/$(basename $URL)" | sha256sum -c -
 tar xf dist/$(basename $URL) -C src/cups-filters --strip-components=1
 ```
 
 ### 3. Apply the QNX patches
 
-2 patch(es), each a separate file in [`patches/`](patches/), applied in order:
+1 patch(es), each a separate file in [`patches/`](patches/), applied in order:
 
 ```bash
-patch -p1 -d src/cups-filters < ports/cups-filters/patches/0001-gdbus-codegen-srcdir.patch
-patch -p1 -d src/cups-filters < ports/cups-filters/patches/0002-pdftoraster-cxx17-operator-new.patch
+patch -p1 -d src/cups-filters < ports/cups-filters/patches/0001-link-libppd-before-libcups.patch
 ```
 
-**[`0001-gdbus-codegen-srcdir.patch`](patches/0001-gdbus-codegen-srcdir.patch)** — Generate cups-notifier from the source directory's XML file.
+**[`0001-link-libppd-before-libcups.patch`](patches/0001-link-libppd-before-libcups.patch)** — Link libppd (and libcupsfilters) before libcups in every filter.
 
-> The rule that generates cups-notifier.[ch] with gdbus-codegen names its
-> input as utils/org.cups.cupsd.Notifier.xml, relative to the current
-> directory. In an out-of-tree (VPATH) build that is the build directory and
-> gdbus-codegen fails with "No such file or directory". Take the file from
-> $(srcdir) (Makefile.am and the generated Makefile.in alike).
+> libppd 2 carries the PPD API that CUPS 2.x still has in libcups, under the
+> same names (ppdOpenFile, ppdClose, ppdMarkDefaults, ... 40 functions) but
+> with its own ppd_file_t. Sixteen programs list $(CUPS_LIBS) first. Linux
+> distributions link with --as-needed, which drops libcups from those
+> programs' own DT_NEEDED, so libppd's functions are found first; without it
+> (QNX build) libcups comes first in the lookup order and libppd's own calls
+> bind to libcups: ppdFilterFreePPDFile() -> libcups's ppdClose() on a libppd
+> structure -> SIGSEGV in cupsArrayDelete() at the end of every job that has
+> a PPD (seen with pwgtopdf and imagetopdf; LD_PRELOAD=libppd.so.2 makes both
+> work). Put $(CUPS_LIBS) last, as the other filters already have it
+> (Makefile.am and the generated Makefile.in alike).
 
 Touches: `Makefile.am`, `Makefile.in` · Upstream status: Pending
-
-**[`0002-pdftoraster-cxx17-operator-new.patch`](patches/0002-pdftoraster-cxx17-operator-new.patch)** — pdftoraster: no dynamic exception specification from C++17 on.
-
-> pdftoraster replaces operator new/delete with throw(std::bad_alloc)
-> specifications, spelled _GLIBCXX_THROW(std::bad_alloc) where libstdc++
-> defines that macro, plain "throw" otherwise. QNX's C++ library is libc++,
-> which has no _GLIBCXX_THROW, and C++17 (the compiler default here) removed
-> dynamic exception specifications: "ISO C++17 does not allow dynamic
-> exception specifications". From C++17 on, define the macro empty, as
-> libstdc++ itself does.
-
-Touches: `filter/pdftoraster.cxx` · Upstream status: Pending (affects any libc++ build)
 
 ### 4. Configure, build and install into the staging tree
 
@@ -132,25 +125,17 @@ LDFLAGS="-L$STAGE/usr/local/lib -Wl,-rpath-link,$STAGE/usr/local/lib \
          -lsocket -lm -leventfd -lepoll -lsignalfd -ltimerfd -lfsnotify" \
 $OLDPWD/src/cups-filters/configure --host=$QNX_TRIPLE --prefix=/usr/local \
     --disable-static \
-    --enable-shared \
     --disable-ghostscript \
     --disable-mutool \
     --disable-foomatic \
-    --disable-braille \
-    --disable-ldap \
-    --disable-dbus \
-    --disable-avahi \
     --disable-nls \
     --enable-poppler \
-    --enable-pclm \
     --enable-driverless \
-    --with-pdftops=pdftops \
-    --with-pdftops-path="$PREFIX/bin/pdftops" \
+    --disable-universal-cups-filter \
+    --enable-individual-cups-filters \
     --with-ippfind-path="$PREFIX/bin/ippfind" \
     --with-cups-config="$STAGE$PREFIX/bin/cups-config" \
-    --with-fontdir="$PREFIX/share/fonts" \
-    --without-rcdir \
-    --with-test-font-path=/dev/null
+    --with-fontdir="$PREFIX/share/fonts"
 make -j$(nproc)
 make DESTDIR=$STAGE install
 cd -
@@ -158,24 +143,19 @@ cd -
 
 Why the configuration looks like this (from [`recipe.sh`](recipe.sh)):
 
-- cups-filters: the CUPS filters for everything but macOS -- PDF as the print job format: pdftopdf (page handling, on qpdf), pdftoraster and pdftops (Poppler), texttopdf (fontconfig), imagetopdf/imagetoraster, rastertopdf, rastertopclx, the PWG/Apple raster and PCLm filters and driverless (PPDs for IPP Everywhere printers), with libcupsfilters and libfontembed; plus cups-browsed (legacy CUPS browsing only, see below).
-- Off: Ghostscript and MuPDF (not ported -- the Poppler-based pdftops and pdftoraster take their place), Foomatic, Braille, LDAP, D-Bus colour management, Avahi (cups-browsed then browses only CUPS's own protocol), NLS. pdftops runs Poppler's pdftops program. cups-config: the staged one (it names the target paths: the filters go to CUPS's server directory, $PREFIX/lib/cups/filter).
-- cupsd starts filters with a clean environment and passes no LD_* variable on (see ports/cups): DT_RPATH $PREFIX/lib so the filters find libcups, libqpdf, libpoppler. -z stack-size: 8 MiB main stack like ports/cups (QNX's default main-thread stack is small).
+- cups-filters: the CUPS filters for everything but macOS -- PDF as the print job format: pdftopdf (page handling), pdftoraster and pdftops (Poppler's programs), texttopdf (fontconfig), imagetopdf/imagetoraster, pwgtopdf, rastertopclx, the PWG/Apple raster and PCLm filters and driverless (PPDs for IPP Everywhere printers). From 2.0 on this is only the filter programs, their MIME rules and the driverless utilities: the filter functions are libcupsfilters, PPD support is libppd, and cups-browsed is a component of its own (ports/cups-browsed).
+- Off, as before: Ghostscript and MuPDF filters (the Poppler-based pdftops and pdftoraster take their place), Foomatic, NLS. One program per filter with its own MIME conversion rule, as 1.28 had them (cupsd chains them); upstream's new default, the single "universal" filter program with its own MIME rules, is not built. cups-config: the staged one (it names the target paths: the filters go to CUPS's server directory, $PREFIX/lib/cups/filter).
+- cupsd starts filters with a clean environment and passes no LD_* variable on (see ports/cups): DT_RPATH $PREFIX/lib so the filters find libcups, libcupsfilters, libppd. -z stack-size: 8 MiB main stack like ports/cups (QNX's default main-thread stack is small).
 
 Or all of steps 2–4 at once: `./scripts/qnxbuild -a $QNX_ARCH cups-filters`.
 
 ### 5. What it installs
 
-91 files under `/usr/local`: 4 shared-library entries, 3 programs, 13 headers.
+51 files under `/usr/local`, 2 programs.
 
 ```
-/usr/local/lib/libcupsfilters.so
-/usr/local/lib/libcupsfilters.so.1
-/usr/local/lib/libfontembed.so
-/usr/local/lib/libfontembed.so.1
 /usr/local/bin/driverless
 /usr/local/bin/driverless-fax
-/usr/local/sbin/cups-browsed
 ```
 
 The complete list is `stage/<arch>/.manifest/cups-filters` after a build.
@@ -242,13 +222,16 @@ PASS cups-filters
    - pdftopdf number-up=2: both pages on one sheet
    - pdftops: PostScript, %%Pages: 2
    - texttopdf: a 1-page PDF with an embedded TrueType font (…)
-   - imagetopdf: PPM image to a 1-page PDF
+   - texttopdf without CONTENT_TYPE: still a 1-page PDF
+   - imagetopdf: PNG image to a 1-page PDF
+   - pdftoraster without a PPD: CUPS raster (…), 2 pages
    - driverless: PPD generated from the IPP printer's attributes
    - PPD: the printer's make, QNXTest
    - PPD: cupsFilter2 image/pwg-raster (the printer's only format)
    - PPD: page sizes
-   - pdftoraster: CUPS raster (…)
-   - rastertopdf: the raster back to a 2-page PDF
+   - pdftoraster: PWG raster (…)
+   - pwgtopdf: the raster back to a 2-page PDF
+   - imagetopdf with the PPD: a 1-page PDF, clean exit
 
 Results recorded in [`tests/results/`](../../tests/results/) (`scripts/record-results`, `scripts/verify-on-target`):
 
@@ -261,6 +244,9 @@ Results recorded in [`tests/results/`](../../tests/results/) (`scripts/record-re
 | aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | cups-filters 1.28.17-r3 | ✅ PASS | 2026-12-07 | [log](../../tests/logs/8.0.6/aarch64le/cups-filters-1.28.17-r3.log) |
 | aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | cups-filters 1.28.17-r4 | ✅ PASS | 2026-12-15 | [log](../../tests/logs/8.0.6/aarch64le/cups-filters-1.28.17-r4.log) |
 | aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | cups-filters 1.28.17-r6 | ✅ PASS | 2026-12-24 | [log](../../tests/logs/8.0.6/aarch64le/cups-filters-1.28.17-r6.log) |
+| aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | cups-filters 1.28.17-r7 | ✅ PASS | 2026-12-24 | [log](../../tests/logs/8.0.6/aarch64le/cups-filters-1.28.17-r7.log) |
+| aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | cups-filters 2.0.1-r0 | ❌ FAIL | 2026-12-25 | [log](../../tests/logs/8.0.6/aarch64le/cups-filters-2.0.1-r0.log) |
+| aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | cups-filters 2.0.1-r1 | ✅ PASS | 2026-12-25 | [log](../../tests/logs/8.0.6/aarch64le/cups-filters-2.0.1-r1.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image | apk:local-dists | cups-filters 1.28.17-r0 | ✅ PASS | 2026-11-01 | [log](../../tests/logs/x86_64/cups-filters-1.28.17-r0.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | cups-filters 1.28.17-r0 | ✅ PASS | 2026-11-21 | [log](../../tests/logs/8.0.6/x86_64/cups-filters-1.28.17-r0.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | cups-filters 1.28.17-r1 | ✅ PASS | 2026-11-24 | [log](../../tests/logs/8.0.6/x86_64/cups-filters-1.28.17-r1.log) |
@@ -268,44 +254,49 @@ Results recorded in [`tests/results/`](../../tests/results/) (`scripts/record-re
 | x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | cups-filters 1.28.17-r3 | ✅ PASS | 2026-12-07 | [log](../../tests/logs/8.0.6/x86_64/cups-filters-1.28.17-r3.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | cups-filters 1.28.17-r4 | ✅ PASS | 2026-12-15 | [log](../../tests/logs/8.0.6/x86_64/cups-filters-1.28.17-r4.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | cups-filters 1.28.17-r6 | ✅ PASS | 2026-12-24 | [log](../../tests/logs/8.0.6/x86_64/cups-filters-1.28.17-r6.log) |
+| x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | cups-filters 1.28.17-r7 | ✅ PASS | 2026-12-24 | [log](../../tests/logs/8.0.6/x86_64/cups-filters-1.28.17-r7.log) |
+| x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | cups-filters 2.0.1-r0 | ❌ FAIL | 2026-12-25 | [log](../../tests/logs/8.0.6/x86_64/cups-filters-2.0.1-r0.log) |
+| x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | cups-filters 2.0.1-r1 | ✅ PASS | 2026-12-25 | [log](../../tests/logs/8.0.6/x86_64/cups-filters-2.0.1-r1.log) |
 
 The targets are stock QNX SDP 8.0 QEMU images; [docs/qemu-test-vms.md](../../docs/qemu-test-vms.md) shows how to build the same ones and run the same commands yourself.
 
 ## Versions
 
-This recipe builds **1.28.17**. Every version stays available: packages in `dists/8.0/<arch>/` (`apk add cups-filters=<version>`), sources in `ported/cups-filters/<version>/`, results per version in `tests/results/`. Newer upstream releases: `scripts/check-updates cups-filters`; port one with `scripts/port-update cups-filters`.
+This recipe builds **2.0.1**. Kept from earlier: `1.28.17` ([recipe and patches](versions/1.28.17/)). Every version stays available: packages in `dists/8.0/<arch>/` (`apk add cups-filters=<version>`), sources in `ported/cups-filters/<version>/`, results per version in `tests/results/`. Newer upstream releases: `scripts/check-updates cups-filters`; port one with `scripts/port-update cups-filters`.
 
 <details><summary>recipe.sh</summary>
 
 ```bash
 # cups-filters: the CUPS filters for everything but macOS -- PDF as the
-# print job format: pdftopdf (page handling, on qpdf), pdftoraster and
-# pdftops (Poppler), texttopdf (fontconfig), imagetopdf/imagetoraster,
-# rastertopdf, rastertopclx, the PWG/Apple raster and PCLm filters and
-# driverless (PPDs for IPP Everywhere printers), with libcupsfilters and
-# libfontembed; plus cups-browsed (legacy CUPS browsing only, see below).
-VERSION=1.28.17
-TARBALL=https://github.com/OpenPrinting/cups-filters/releases/download/1.28.17/cups-filters-1.28.17.tar.xz
-SHA256=270a3752a960368aa99d431fb5d34f4039b2ac943c576d840612d1d8185c9bb9
+# print job format: pdftopdf (page handling), pdftoraster and pdftops
+# (Poppler's programs), texttopdf (fontconfig), imagetopdf/imagetoraster,
+# pwgtopdf, rastertopclx, the PWG/Apple raster and PCLm filters and
+# driverless (PPDs for IPP Everywhere printers).
+# From 2.0 on this is only the filter programs, their MIME rules and the
+# driverless utilities: the filter functions are libcupsfilters, PPD support
+# is libppd, and cups-browsed is a component of its own (ports/cups-browsed).
+VERSION=2.0.1
+TARBALL=https://github.com/OpenPrinting/cups-filters/releases/download/2.0.1/cups-filters-2.0.1.tar.xz
+SHA256=39e71de3ce06762b342749f1dc7cba6817738f7bf4d322c1bb9ab10b8569ab80
 BUILDSYS=autotools
-DEPS="cups poppler qpdf fontconfig freetype lcms2 libjpeg-turbo libpng libtiff zlib glib libexif"
-RUNTIME_DEPS="cups"
-# Off: Ghostscript and MuPDF (not ported -- the Poppler-based pdftops and
-# pdftoraster take their place), Foomatic, Braille, LDAP, D-Bus colour
-# management, Avahi (cups-browsed then browses only CUPS's own protocol),
-# NLS. pdftops runs Poppler's pdftops program.
+DEPS="cups libcupsfilters libppd"
+RUNTIME_DEPS="cups poppler"
+# Off, as before: Ghostscript and MuPDF filters (the Poppler-based pdftops
+# and pdftoraster take their place), Foomatic, NLS.
+# One program per filter with its own MIME conversion rule, as 1.28 had
+# them (cupsd chains them); upstream's new default, the single "universal"
+# filter program with its own MIME rules, is not built.
 # cups-config: the staged one (it names the target paths: the filters go
 # to CUPS's server directory, $PREFIX/lib/cups/filter).
-CONF_ARGS_EXTRA=( --disable-static --enable-shared --disable-ghostscript --disable-mutool
-                  --disable-foomatic --disable-braille --disable-ldap --disable-dbus
-                  --disable-avahi --disable-nls --enable-poppler --enable-pclm --enable-driverless
-                  --with-pdftops=pdftops --with-pdftops-path="$PREFIX/bin/pdftops"
+CONF_ARGS_EXTRA=( --disable-static --disable-ghostscript --disable-mutool
+                  --disable-foomatic --disable-nls --enable-poppler --enable-driverless
+                  --disable-universal-cups-filter --enable-individual-cups-filters
                   --with-ippfind-path="$PREFIX/bin/ippfind"
                   --with-cups-config="$STAGE$PREFIX/bin/cups-config"
-                  --with-fontdir="$PREFIX/share/fonts" --without-rcdir --with-test-font-path=/dev/null )
+                  --with-fontdir="$PREFIX/share/fonts" )
 # cupsd starts filters with a clean environment and passes no LD_* variable
 # on (see ports/cups): DT_RPATH $PREFIX/lib so the filters find libcups,
-# libqpdf, libpoppler. -z stack-size: 8 MiB main stack like ports/cups
+# libcupsfilters, libppd. -z stack-size: 8 MiB main stack like ports/cups
 # (QNX's default main-thread stack is small).
 LDFLAGS_APPEND="-Wl,-rpath,$PREFIX/lib -Wl,--disable-new-dtags -Wl,-z,stack-size=8388608 -Wl,-z,noexecstack"
 ```

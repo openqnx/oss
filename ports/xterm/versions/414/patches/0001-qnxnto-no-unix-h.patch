@@ -1,0 +1,24 @@
+Include <unix.h> in resize.c only on QNX 4, not on QNX Neutrino.
+
+resize.c includes <unix.h> for every __QNX__ target, a header of QNX 4
+(Watcom) days. On QNX Neutrino (QNX 6 and later, __QNXNTO__) nothing in
+resize.c needs it, and on QNX 8 it is harmful: <unix.h> pulls in the SDP's
+<termcap.h>, whose tgetent()/tgetstr()/tgoto()/tputs() prototypes (char *
+arguments) conflict with the const ones of ncurses' <termcap.h>, which
+resize.c already has through xtermcap.h -- the build stops with
+"conflicting types for 'tgetent'". Keep the include for QNX 4 only, as
+main.c and xterm_io.h already distinguish __QNX__ from __QNXNTO__.
+
+Upstream-Status: QNX-specific
+
+--- a/resize.c
++++ b/resize.c
+@@ -69,7 +69,7 @@
+ #endif
+ #endif
+ 
+-#if defined(__QNX__)
++#if defined(__QNX__) && !defined(__QNXNTO__)
+ #include <unix.h>
+ #endif
+ 

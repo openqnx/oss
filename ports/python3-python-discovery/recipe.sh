@@ -6,9 +6,9 @@
 # Its on-disk cache locks with filelock (imported when a probe is cached).
 # Pure Python: the published wheel is platform independent, so it is
 # installed as released (see scripts/lib/pywheel.sh).
-VERSION=1.9.15
-TARBALL=https://files.pythonhosted.org/packages/8c/3e/143a040cc5e561e405a4843c36bfd69a6918eb5467bb901b1a0d7c39788f/python_discovery-1.9.15-py3-none-any.whl
-SHA256=00d778df9a6305af0e7dbbe86a5c383f9e6e7480e847b4d7fa0b7675f4c4a63f
+VERSION=1.9.16
+TARBALL=https://files.pythonhosted.org/packages/29/0c/9b71d2541077e8cab9735cd25f9aa47e9e5f3e663d0412335bfc6b29a649/python_discovery-1.9.16-py3-none-any.whl
+SHA256=9223903b3c5170eeeef83a545acdcb3ded286c1e6907a114b1d6d7d60b48156a
 DEPS="python3 python3-filelock"
 # Python modules are imported, not linked: what they need is named here.
 RUNTIME_DEPS="python3 python3-filelock"

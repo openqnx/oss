@@ -1,0 +1,16 @@
+find_package(Eigen3 3.0.5 CONFIG) is answered by Eigen 5's version file as "3.0.5 only"; the build then fell back to the bundled FindEigen3.cmake, which reads the version from a header that no longer holds it. Ask for the range 3.0.5...5 so that Eigen's own package file (and its Eigen3::Eigen target) is used.
+
+Upstream-Status: Pending
+
+diff -ruN a/CMakeLists.txt b/CMakeLists.txt
+--- a/CMakeLists.txt
++++ b/CMakeLists.txt
+@@ -157,7 +157,7 @@
+ #
+ # If Eigen3 is not found, manually set the cache variable EIGEN3_INCLUDE_DIR
+ #===============================================================================
+-find_package(Eigen3 3.0.5 QUIET CONFIG)
++find_package(Eigen3 3.0.5...5 QUIET CONFIG)
+ 
+ # If Eigen3Config.cmake is not found, use the FindEigen3.cmake module
+ if(NOT Eigen3_FOUND)

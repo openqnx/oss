@@ -8,7 +8,7 @@
 # Boost.Python), collision support (BUILD_WITH_COLLISION_SUPPORT needs
 # coal/hpp-fcl, which is not ported here and would be a port of its own),
 # SDF, CasADi/CppAD/autodiff, OpenMP, examples, utils, tests and benchmarks.
-VERSION=4.1.0; GIT=https://github.com/stack-of-tasks/pinocchio.git; REF=v4.1.0
+VERSION=4.2.0; GIT=https://github.com/stack-of-tasks/pinocchio.git; REF=v4.2.0
 DEPS="eigen boost urdfdom urdfdom_headers console_bridge tinyxml2"
 BUILDSYS=cmake
 CMAKE_ARGS_EXTRA=( -DBUILD_SHARED_LIBS=ON -DBUILD_TESTING=OFF

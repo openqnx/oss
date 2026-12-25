@@ -1,4 +1,4 @@
-# python3-langgraph 1.3.5
+# python3-langgraph 1.3.6
 
 > Build stateful, multi-actor agent graphs: StateGraph, checkpoints, interrupts
 
@@ -6,8 +6,8 @@
 
 | | |
 |---|---|
-| Upstream | https://files.pythonhosted.org/packages/8c/f1/961fcdcc009a73273f1799d335d5af962c628749377b0e6ca6deeb1eb5d0/langgraph-1.3.5-py3-none-any.whl |
-| SHA-256 | `4648dbd433761e0a38049e470225ad17c9163808beb1c8fabc7019f166a2dd14` |
+| Upstream | https://files.pythonhosted.org/packages/9f/99/5017f6757974ebedb130f564814ce21e8daf083279e1ead445b707519eff/langgraph-1.3.6-py3-none-any.whl |
+| SHA-256 | `08916aa216b6da82669f1e4d733633ab32248398696c43eb60a0148c175b03d7` |
 | Build system | custom (see recipe) |
 | QNX patches | 0 |
 | Build dependencies | [`python3`](../python3/) [`python3-langchain-core`](../python3-langchain-core/) [`python3-langgraph-checkpoint`](../python3-langgraph-checkpoint/) [`python3-langgraph-prebuilt`](../python3-langgraph-prebuilt/) [`python3-langgraph-sdk`](../python3-langgraph-sdk/) [`python3-pydantic`](../python3-pydantic/) [`python3-xxhash`](../python3-xxhash/) |
@@ -79,10 +79,10 @@ source ./env.sh aarch64le              # or x86_64; once per shell
 ### 2. Get the upstream source
 
 ```bash
-URL=https://files.pythonhosted.org/packages/8c/f1/961fcdcc009a73273f1799d335d5af962c628749377b0e6ca6deeb1eb5d0/langgraph-1.3.5-py3-none-any.whl
+URL=https://files.pythonhosted.org/packages/9f/99/5017f6757974ebedb130f564814ce21e8daf083279e1ead445b707519eff/langgraph-1.3.6-py3-none-any.whl
 mkdir -p dist src/python3-langgraph
 curl -fL -o dist/$(basename $URL) $URL
-echo "4648dbd433761e0a38049e470225ad17c9163808beb1c8fabc7019f166a2dd14  dist/$(basename $URL)" | sha256sum -c -
+echo "08916aa216b6da82669f1e4d733633ab32248398696c43eb60a0148c175b03d7  dist/$(basename $URL)" | sha256sum -c -
 tar xf dist/$(basename $URL) -C src/python3-langgraph --strip-components=1
 ```
 
@@ -191,13 +191,15 @@ Results recorded in [`tests/results/`](../../tests/results/) (`scripts/record-re
 | Arch | Target | Installed from | Version | Result | Date | Log |
 |---|---|---|---|---|---|---|
 | aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | python3-langgraph 1.3.5-r0 | ✅ PASS | 2026-12-21 | [log](../../tests/logs/8.0.6/aarch64le/python3-langgraph-1.3.5-r0.log) |
+| aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | python3-langgraph 1.3.6-r0 | ✅ PASS | 2026-12-25 | [log](../../tests/logs/8.0.6/aarch64le/python3-langgraph-1.3.6-r0.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | python3-langgraph 1.3.5-r0 | ✅ PASS | 2026-12-21 | [log](../../tests/logs/8.0.6/x86_64/python3-langgraph-1.3.5-r0.log) |
+| x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | python3-langgraph 1.3.6-r0 | ✅ PASS | 2026-12-25 | [log](../../tests/logs/8.0.6/x86_64/python3-langgraph-1.3.6-r0.log) |
 
 The targets are stock QNX SDP 8.0 QEMU images; [docs/qemu-test-vms.md](../../docs/qemu-test-vms.md) shows how to build the same ones and run the same commands yourself.
 
 ## Versions
 
-This recipe builds **1.3.5**. Every version stays available: packages in `dists/8.0/<arch>/` (`apk add python3-langgraph=<version>`), sources in `ported/python3-langgraph/<version>/`, results per version in `tests/results/`. Newer upstream releases: `scripts/check-updates python3-langgraph`; port one with `scripts/port-update python3-langgraph`.
+This recipe builds **1.3.6**. Kept from earlier: `1.3.5` ([recipe and patches](versions/1.3.5/)). Every version stays available: packages in `dists/8.0/<arch>/` (`apk add python3-langgraph=<version>`), sources in `ported/python3-langgraph/<version>/`, results per version in `tests/results/`. Newer upstream releases: `scripts/check-updates python3-langgraph`; port one with `scripts/port-update python3-langgraph`.
 
 <details><summary>recipe.sh</summary>
 
@@ -209,9 +211,9 @@ This recipe builds **1.3.5**. Every version stays available: packages in `dists/
 # and subgraphs.
 # Pure Python: the published wheel is platform independent, so it is
 # installed as released (see scripts/lib/pywheel.sh).
-VERSION=1.3.5
-TARBALL=https://files.pythonhosted.org/packages/8c/f1/961fcdcc009a73273f1799d335d5af962c628749377b0e6ca6deeb1eb5d0/langgraph-1.3.5-py3-none-any.whl
-SHA256=4648dbd433761e0a38049e470225ad17c9163808beb1c8fabc7019f166a2dd14
+VERSION=1.3.6
+TARBALL=https://files.pythonhosted.org/packages/9f/99/5017f6757974ebedb130f564814ce21e8daf083279e1ead445b707519eff/langgraph-1.3.6-py3-none-any.whl
+SHA256=08916aa216b6da82669f1e4d733633ab32248398696c43eb60a0148c175b03d7
 DEPS="python3 python3-langchain-core python3-langgraph-checkpoint python3-langgraph-prebuilt python3-langgraph-sdk python3-pydantic python3-xxhash"
 # Python modules are imported, not linked: what they need is named here.
 RUNTIME_DEPS="python3 python3-langchain-core python3-langgraph-checkpoint python3-langgraph-prebuilt python3-langgraph-sdk python3-pydantic python3-xxhash"

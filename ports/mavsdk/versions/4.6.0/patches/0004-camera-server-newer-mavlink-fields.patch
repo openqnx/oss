@@ -1,0 +1,42 @@
+camera_server: pass the fields newer MAVLink definitions added
+
+The mavlink port carries a newer c_library_v2 than the one MAVSDK 4.4.0
+pins. Three messages grew one extension field at the end
+(CAMERA_FOV_STATUS.stream_id, VIDEO_STREAM_INFORMATION.vfov,
+VIDEO_STREAM_STATUS.vfov), so the generated pack functions take one more
+argument. Pass 0 ("unknown" / "not specific to a stream") for each.
+
+Upstream-Status: Inappropriate (needed only with newer MAVLink headers)
+
+--- a/cpp/src/mavsdk/plugins/camera_server/camera_server_impl.cpp
++++ b/cpp/src/mavsdk/plugins/camera_server/camera_server_impl.cpp
+@@ -1575,7 +1575,8 @@
+             q,
+             hfov_deg,
+             vfov_deg,
+-            0 /* camera_device_id: 0 = MAVLink camera */);
++            0 /* camera_device_id: 0 = MAVLink camera */,
++            0 /* stream_id: 0 = not specific to a stream */);
+         return message;
+     });
+ 
+@@ -2129,7 +2130,8 @@
+                 name,
+                 _video_streaming.rtsp_uri.c_str(),
+                 0,
+-                0);
++                0,
++                0); // vertical field of view (0 = unknown)
+             return msg;
+         });
+ 
+@@ -2176,7 +2178,8 @@
+             0, // bitrate
+             0, // rotation
+             0, // horizontal field of view
+-            0);
++            0,
++            0); // vertical field of view (0 = unknown)
+         return msg;
+     });
+ 

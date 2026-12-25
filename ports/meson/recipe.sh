@@ -1,9 +1,9 @@
 # Meson, the build system, for the target (runs on the target's Python).
 # Pure Python: the published wheel is installed as released. Version as in the
 # QNX Everywhere 8.0.4r1 image.
-VERSION=1.12.1
-TARBALL=https://files.pythonhosted.org/packages/57/99/36cd25f9598eef70db97577440a70a360af505f6f01c2338a18d1556079c/meson-1.12.1-py3-none-any.whl
-SHA256=930bc7542cbd9f57009e182fd014eba48cf1a0180a7b9006d2d32d8f168d8b02
+VERSION=1.13.1
+TARBALL=https://files.pythonhosted.org/packages/03/61/c3c6dffe016ccdbb39811912124207cbc184720c37db79fc16536c738038/meson-1.13.1-py3-none-any.whl
+SHA256=a00d772ab99f1388b360f9641563927261b27856f61d0f34e3efee791967acf7
 DEPS="python3"
 BUILDSYS=custom
 source "$WS/scripts/lib/pywheel.sh"

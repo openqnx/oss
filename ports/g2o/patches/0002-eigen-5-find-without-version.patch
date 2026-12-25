@@ -1,0 +1,16 @@
+find_package(Eigen3 3.3) is answered by Eigen 5's version file as "3.3.x only", and the bundled FindEigen3.cmake reads the version from a header that no longer holds it. Use Eigen's own package file, without a version request, as upstream does now.
+
+Upstream-Status: Backport (upstream now calls find_package(Eigen3 REQUIRED NO_MODULE))
+
+diff -ruN a/CMakeLists.txt b/CMakeLists.txt
+--- a/CMakeLists.txt
++++ b/CMakeLists.txt
+@@ -479,7 +479,7 @@
+ # Find Eigen3. If it defines the target, this is used. If not,
+ # fall back to the using the module form.
+ # See https://eigen.tuxfamily.org/dox/TopicCMakeGuide.html for details
+-find_package(Eigen3 3.3 REQUIRED)
++find_package(Eigen3 REQUIRED NO_MODULE)
+ if (TARGET Eigen3::Eigen)
+   set(G2O_EIGEN3_EIGEN_TARGET Eigen3::Eigen)
+ else()

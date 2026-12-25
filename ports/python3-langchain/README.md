@@ -1,4 +1,4 @@
-# python3-langchain 1.7.0
+# python3-langchain 1.7.1
 
 > LangChain: agents (create_agent) with middleware, and init_chat_model for any provider
 
@@ -6,8 +6,8 @@
 
 | | |
 |---|---|
-| Upstream | https://files.pythonhosted.org/packages/a4/ae/ed36e09dd08013b2b84fd723eeab04e4b7d49518543390aeb32bf463e9ba/langchain-1.7.0-py3-none-any.whl |
-| SHA-256 | `5ba88989e2d3f06e25f82f71bbf9f62f1a7813a9363ff532416f21d23552c89e` |
+| Upstream | https://files.pythonhosted.org/packages/6e/60/69fe7376f889c43d2c99e7368eaaeefdb9a908ebababc3861c902fd98050/langchain-1.7.1-py3-none-any.whl |
+| SHA-256 | `23d3d32b8e8b1eb0409f14d27acf0edbfd606831ee3cfc43ed9e5cfc56cec9fa` |
 | Build system | custom (see recipe) |
 | QNX patches | 0 |
 | Build dependencies | [`python3`](../python3/) [`python3-langchain-core`](../python3-langchain-core/) [`python3-langgraph`](../python3-langgraph/) [`python3-pydantic`](../python3-pydantic/) |
@@ -79,10 +79,10 @@ source ./env.sh aarch64le              # or x86_64; once per shell
 ### 2. Get the upstream source
 
 ```bash
-URL=https://files.pythonhosted.org/packages/a4/ae/ed36e09dd08013b2b84fd723eeab04e4b7d49518543390aeb32bf463e9ba/langchain-1.7.0-py3-none-any.whl
+URL=https://files.pythonhosted.org/packages/6e/60/69fe7376f889c43d2c99e7368eaaeefdb9a908ebababc3861c902fd98050/langchain-1.7.1-py3-none-any.whl
 mkdir -p dist src/python3-langchain
 curl -fL -o dist/$(basename $URL) $URL
-echo "5ba88989e2d3f06e25f82f71bbf9f62f1a7813a9363ff532416f21d23552c89e  dist/$(basename $URL)" | sha256sum -c -
+echo "23d3d32b8e8b1eb0409f14d27acf0edbfd606831ee3cfc43ed9e5cfc56cec9fa  dist/$(basename $URL)" | sha256sum -c -
 tar xf dist/$(basename $URL) -C src/python3-langchain --strip-components=1
 ```
 
@@ -188,13 +188,15 @@ Results recorded in [`tests/results/`](../../tests/results/) (`scripts/record-re
 | Arch | Target | Installed from | Version | Result | Date | Log |
 |---|---|---|---|---|---|---|
 | aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | python3-langchain 1.7.0-r0 | ✅ PASS | 2026-12-21 | [log](../../tests/logs/8.0.6/aarch64le/python3-langchain-1.7.0-r0.log) |
+| aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | python3-langchain 1.7.1-r0 | ✅ PASS | 2026-12-25 | [log](../../tests/logs/8.0.6/aarch64le/python3-langchain-1.7.1-r0.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | python3-langchain 1.7.0-r0 | ✅ PASS | 2026-12-21 | [log](../../tests/logs/8.0.6/x86_64/python3-langchain-1.7.0-r0.log) |
+| x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | python3-langchain 1.7.1-r0 | ✅ PASS | 2026-12-25 | [log](../../tests/logs/8.0.6/x86_64/python3-langchain-1.7.1-r0.log) |
 
 The targets are stock QNX SDP 8.0 QEMU images; [docs/qemu-test-vms.md](../../docs/qemu-test-vms.md) shows how to build the same ones and run the same commands yourself.
 
 ## Versions
 
-This recipe builds **1.7.0**. Every version stays available: packages in `dists/8.0/<arch>/` (`apk add python3-langchain=<version>`), sources in `ported/python3-langchain/<version>/`, results per version in `tests/results/`. Newer upstream releases: `scripts/check-updates python3-langchain`; port one with `scripts/port-update python3-langchain`.
+This recipe builds **1.7.1**. Kept from earlier: `1.7.0` ([recipe and patches](versions/1.7.0/)). Every version stays available: packages in `dists/8.0/<arch>/` (`apk add python3-langchain=<version>`), sources in `ported/python3-langchain/<version>/`, results per version in `tests/results/`. Newer upstream releases: `scripts/check-updates python3-langchain`; port one with `scripts/port-update python3-langchain`.
 
 <details><summary>recipe.sh</summary>
 
@@ -206,9 +208,9 @@ This recipe builds **1.7.0**. Every version stays available: packages in `dists/
 # langchain-anthropic, langchain-ollama) is imported only when it is used.
 # Pure Python: the published wheel is platform independent, so it is
 # installed as released (see scripts/lib/pywheel.sh).
-VERSION=1.7.0
-TARBALL=https://files.pythonhosted.org/packages/a4/ae/ed36e09dd08013b2b84fd723eeab04e4b7d49518543390aeb32bf463e9ba/langchain-1.7.0-py3-none-any.whl
-SHA256=5ba88989e2d3f06e25f82f71bbf9f62f1a7813a9363ff532416f21d23552c89e
+VERSION=1.7.1
+TARBALL=https://files.pythonhosted.org/packages/6e/60/69fe7376f889c43d2c99e7368eaaeefdb9a908ebababc3861c902fd98050/langchain-1.7.1-py3-none-any.whl
+SHA256=23d3d32b8e8b1eb0409f14d27acf0edbfd606831ee3cfc43ed9e5cfc56cec9fa
 DEPS="python3 python3-langchain-core python3-langgraph python3-pydantic"
 # Python modules are imported, not linked: what they need is named here.
 RUNTIME_DEPS="python3 python3-langchain-core python3-langgraph python3-pydantic"

@@ -1,4 +1,4 @@
-# dartsim 6.20.4
+# dartsim 6.20.6
 
 > DART (Dynamic Animation and Robotics Toolkit): rigid-body dynamics for robotics (skeletons, constraint solver, collision through FCL/Bullet/ODE)
 
@@ -6,9 +6,9 @@
 
 | | |
 |---|---|
-| Upstream | https://github.com/dartsim/dart.git (tag `v6.20.4`) |
+| Upstream | https://github.com/dartsim/dart.git (tag `v6.20.6`) |
 | Build system | CMake |
-| QNX patches | 3 |
+| QNX patches | 4 |
 | Build dependencies | [`eigen`](../eigen/) [`fmt`](../fmt/) [`spdlog`](../spdlog/) [`libccd`](../libccd/) [`fcl`](../fcl/) [`octomap`](../octomap/) [`assimp`](../assimp/) [`ode`](../ode/) [`bullet3`](../bullet3/) [`tinyxml2`](../tinyxml2/) [`urdfdom`](../urdfdom/) [`urdfdom_headers`](../urdfdom_headers/) [`console_bridge`](../console_bridge/) |
 | Run-time dependencies | [`assimp`](../assimp/) [`bullet3`](../bullet3/) [`fcl`](../fcl/) [`fmt`](../fmt/) [`libccd`](../libccd/) [`octomap`](../octomap/) [`ode`](../ode/) [`tinyxml2`](../tinyxml2/) [`urdfdom`](../urdfdom/) |
 | Targets | QNX SDP 8.0 — `aarch64le`, `x86_64` |
@@ -81,18 +81,19 @@ source ./env.sh aarch64le              # or x86_64; once per shell
 ### 2. Get the upstream source
 
 ```bash
-git clone --depth 1 -b v6.20.4 --recurse-submodules --shallow-submodules \
+git clone --depth 1 -b v6.20.6 --recurse-submodules --shallow-submodules \
     https://github.com/dartsim/dart.git src/dartsim
 ```
 
 ### 3. Apply the QNX patches
 
-3 patch(es), each a separate file in [`patches/`](patches/), applied in order:
+4 patch(es), each a separate file in [`patches/`](patches/), applied in order:
 
 ```bash
 patch -p1 -d src/dartsim < ports/dartsim/patches/0001-qnx-platform.patch
 patch -p1 -d src/dartsim < ports/dartsim/patches/0002-installed-data-paths.patch
 patch -p1 -d src/dartsim < ports/dartsim/patches/0003-qnx-qcc-is-gcc.patch
+patch -p1 -d src/dartsim < ports/dartsim/patches/0004-octomap-2-version-check.patch
 ```
 
 **[`0001-qnx-platform.patch`](patches/0001-qnx-platform.patch)** — Treat QNX like Linux in the platform macros and the shared-library loader.
@@ -112,6 +113,17 @@ Touches: `dart/config.hpp.in` · Upstream status: Pending
 > QNX's compiler driver qcc/q++ runs GCC (12.2 in SDP 8.0), but CMake identifies it as CMAKE_CXX_COMPILER_ID "QCC", so CMAKE_COMPILER_IS_GNUCXX is false and the top-level CMakeLists.txt falls through to message(SEND_ERROR "Compiler[QCC] not supported."), which stops the configure. The GCC branch is what this compiler needs: GCC's warning options (with the GCC >= 12.1 workarounds), -fPIC, and the -O3 -DNDEBUG release flags DART is built with on Linux. The only other GCC-only branch (dart/CMakeLists.txt, -march=native) belongs to DART_ENABLE_SIMD, which stays off in a cross build.
 
 Touches: `CMakeLists.txt` · Upstream status: QNX-specific
+
+**[`0004-octomap-2-version-check.patch`](patches/0004-octomap-2-version-check.patch)** — Find octomap 2.0: check the version after find_package, not in it.
+
+> DARTFindoctomap.cmake asks for find_package(octomap 1.9.7 QUIET CONFIG).
+> octomap 2.0's package version file is SameMinorVersion: it only accepts a
+> request for 2.0.x, so the (QUIET) lookup failed and DART was configured
+> without octomap -- no VoxelGridShape, silently. Look for any version and
+> compare it afterwards. The file is installed with DART and runs again in
+> the projects that use it.
+
+Touches: `cmake/DARTFindoctomap.cmake` · Upstream status: Pending
 
 ### 4. Configure, build and install into the staging tree
 
@@ -144,19 +156,19 @@ Or all of steps 2–4 at once: `./scripts/qnxbuild -a $QNX_ARCH dartsim`.
 ```
 /usr/local/lib/libdart-collision-bullet.so
 /usr/local/lib/libdart-collision-bullet.so.6.20
-/usr/local/lib/libdart-collision-bullet.so.6.20.4
+/usr/local/lib/libdart-collision-bullet.so.6.20.6
 /usr/local/lib/libdart-collision-ode.so
 /usr/local/lib/libdart-collision-ode.so.6.20
-/usr/local/lib/libdart-collision-ode.so.6.20.4
+/usr/local/lib/libdart-collision-ode.so.6.20.6
 /usr/local/lib/libdart-utils-urdf.so
 /usr/local/lib/libdart-utils-urdf.so.6.20
-/usr/local/lib/libdart-utils-urdf.so.6.20.4
+/usr/local/lib/libdart-utils-urdf.so.6.20.6
 /usr/local/lib/libdart-utils.so
 /usr/local/lib/libdart-utils.so.6.20
-/usr/local/lib/libdart-utils.so.6.20.4
+/usr/local/lib/libdart-utils.so.6.20.6
 /usr/local/lib/libdart.so
 /usr/local/lib/libdart.so.6.20
-/usr/local/lib/libdart.so.6.20.4
+/usr/local/lib/libdart.so.6.20.6
 ```
 
 The complete list is `stage/<arch>/.manifest/dartsim` after a build.
@@ -250,14 +262,22 @@ Results recorded in [`tests/results/`](../../tests/results/) (`scripts/record-re
 |---|---|---|---|---|---|---|
 | aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | dartsim 6.20.4-r0 | ✅ PASS | 2026-12-15 | [log](../../tests/logs/8.0.6/aarch64le/dartsim-6.20.4-r0.log) |
 | aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | dartsim 6.20.4-r1 | ✅ PASS | 2026-12-16 | [log](../../tests/logs/8.0.6/aarch64le/dartsim-6.20.4-r1.log) |
+| aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | dartsim 6.20.6-r0 | ✅ PASS | 2026-12-24 | [log](../../tests/logs/8.0.6/aarch64le/dartsim-6.20.6-r0.log) |
+| aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | dartsim 6.20.6-r1 | ✅ PASS | 2026-12-24 | [log](../../tests/logs/8.0.6/aarch64le/dartsim-6.20.6-r1.log) |
+| aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | dartsim 6.20.6-r2 | ✅ PASS | 2026-12-25 | [log](../../tests/logs/8.0.6/aarch64le/dartsim-6.20.6-r2.log) |
+| aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | dartsim 6.20.6-r3 | ✅ PASS | 2026-12-25 | [log](../../tests/logs/8.0.6/aarch64le/dartsim-6.20.6-r3.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | dartsim 6.20.4-r0 | ✅ PASS | 2026-12-15 | [log](../../tests/logs/8.0.6/x86_64/dartsim-6.20.4-r0.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | dartsim 6.20.4-r1 | ✅ PASS | 2026-12-16 | [log](../../tests/logs/8.0.6/x86_64/dartsim-6.20.4-r1.log) |
+| x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | dartsim 6.20.6-r0 | ✅ PASS | 2026-12-24 | [log](../../tests/logs/8.0.6/x86_64/dartsim-6.20.6-r0.log) |
+| x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | dartsim 6.20.6-r1 | ✅ PASS | 2026-12-24 | [log](../../tests/logs/8.0.6/x86_64/dartsim-6.20.6-r1.log) |
+| x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | dartsim 6.20.6-r2 | ✅ PASS | 2026-12-25 | [log](../../tests/logs/8.0.6/x86_64/dartsim-6.20.6-r2.log) |
+| x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | dartsim 6.20.6-r3 | ✅ PASS | 2026-12-25 | [log](../../tests/logs/8.0.6/x86_64/dartsim-6.20.6-r3.log) |
 
 The targets are stock QNX SDP 8.0 QEMU images; [docs/qemu-test-vms.md](../../docs/qemu-test-vms.md) shows how to build the same ones and run the same commands yourself.
 
 ## Versions
 
-This recipe builds **6.20.4**. Every version stays available: packages in `dists/8.0/<arch>/` (`apk add dartsim=<version>`), sources in `ported/dartsim/<version>/`, results per version in `tests/results/`. Newer upstream releases: `scripts/check-updates dartsim`; port one with `scripts/port-update dartsim`.
+This recipe builds **6.20.6**. Kept from earlier: `6.20.4` ([recipe and patches](versions/6.20.4/)). Every version stays available: packages in `dists/8.0/<arch>/` (`apk add dartsim=<version>`), sources in `ported/dartsim/<version>/`, results per version in `tests/results/`. Newer upstream releases: `scripts/check-updates dartsim`; port one with `scripts/port-update dartsim`.
 
 <details><summary>recipe.sh</summary>
 
@@ -274,7 +294,7 @@ This recipe builds **6.20.4**. Every version stays available: packages in `dists
 # dartsim plugin carries code for the 6.20 series (CustomMeshShape builds a
 # TriMesh from 6.20.0 on); 6.20.4 is the newest release of that series
 # (bug fixes only after 6.20.2: small Bullet shapes, OctoMap ray length).
-VERSION=6.20.4; GIT=https://github.com/dartsim/dart.git; REF=v6.20.4
+VERSION=6.20.6; GIT=https://github.com/dartsim/dart.git; REF=v6.20.6
 # Required: eigen, fmt, fcl (with libccd, double precision as DART requires,
 # and octomap), assimp. The components gz-physics needs: tinyxml2 (utils),
 # urdfdom (utils-urdf), bullet3 (collision-bullet), ode (collision-ode).

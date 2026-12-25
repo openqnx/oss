@@ -1,0 +1,170 @@
+V8: accept supplementary case equivalents of BMP characters (Unicode 18)
+
+Node is built with --with-intl=system-icu against the ported ICU. With
+ICU 79 (Unicode 18) the build stopped in V8's code generator:
+
+  gen-regexp-special-case: Check failed: ch <= 0xffff.
+
+Until Unicode 18 the case closure of a BMP character held BMP characters
+only, and V8 13.6 relies on that. Now U+1DF95 LATIN SMALL LIGATURE LONG S
+WITH DESCENDER S folds to U+00DF, so the closure of U+00DF and U+1E9E
+contains a supplementary code point, and RegExpCaseFolding::Canonicalize
+-- defined for UTF-16 code units -- is called with it. The same closure is
+computed at run time, when a case-insensitive regular expression is
+compiled, so the generator is not the only place:
+
+- gen-regexp-special-case.cc: remove supplementary code points from the
+  closure before the ECMAScript canonicalization is compared (without the
+  unicode flag matching compares UTF-16 code units, so they can never
+  match), and emit the set of BMP characters that have such equivalents.
+- regexp-compiler.cc (GetCaseIndependentLetters): never return a
+  supplementary code point as one of the "letters" of a BMP character; the
+  letters are UTF-16 code units and would have been truncated.
+- regexp-compiler-tonode.cc (AddCaseEquivalents, /i without /u): drop
+  supplementary code points from the closure of a character class.
+- regexp-parser.cc: with /iu and /iv, turn a BMP character that has
+  supplementary equivalents into a character class, the way supplementary
+  characters with case equivalents already are, so that it is closed over
+  code points and /ß/iu matches U+1DF95.
+
+This follows what newer V8 does (its gen-regexp-special-case.cc has the
+same RemoveSupplementary and SupplementaryEquivalentsSet); there the whole
+RegExpCaseFolding interface was rewritten, which is not taken over here.
+With ICU up to 78 the new set is empty and nothing changes.
+
+Upstream-Status: Backport
+---
+--- a/deps/v8/src/regexp/gen-regexp-special-case.cc
++++ b/deps/v8/src/regexp/gen-regexp-special-case.cc
+@@ -17,6 +17,20 @@
+ static const base::uc32 kSurrogateEnd = 0xdfff;
+ static const base::uc32 kNonBmpStart = 0x10000;
+ 
++// Removes supplementary code points from |set| and returns whether any were
++// present. Since Unicode 18, the case closure of a BMP character can contain
++// supplementary code points (U+1DF95 LATIN SMALL LIGATURE LONG S WITH
++// DESCENDER S case-folds to U+00DF LATIN SMALL LETTER SHARP S). Non-unicode
++// ignoreCase matching compares UTF-16 code units, so a supplementary code
++// point never matches a BMP character and does not take part in Canonicalize
++// (which is defined for UTF-16 code units only and checks that).
++bool RemoveSupplementary(icu::UnicodeSet& set) {
++  constexpr UChar32 kFirstSupplementary = static_cast<UChar32>(kNonBmpStart);
++  if (!set.containsSome(kFirstSupplementary, UCHAR_MAX_VALUE)) return false;
++  set.remove(kFirstSupplementary, UCHAR_MAX_VALUE);
++  return true;
++}
++
+ // The following code generates "src/regexp/special-case.cc".
+ void PrintSet(std::ofstream& out, const char* name,
+               const icu::UnicodeSet& set) {
+@@ -51,6 +65,7 @@
+   icu::UnicodeSet current;
+   icu::UnicodeSet special_add;
+   icu::UnicodeSet ignore;
++  icu::UnicodeSet supplementary_equivalents;
+   UErrorCode status = U_ZERO_ERROR;
+   icu::UnicodeSet upper("[\\p{Lu}]", status);
+   CHECK(U_SUCCESS(status));
+@@ -61,8 +76,15 @@
+         i <= static_cast<UChar32>(kSurrogateEnd)) {
+       continue;  // Ignore surrogate range
+     }
++    // Unicode mode (/iu, /iv) closes over simple case folding; remember the
++    // BMP characters that have a supplementary equivalent there.
++    current.set(i, i);
++    current.closeOver(USET_SIMPLE_CASE_INSENSITIVE);
++    if (RemoveSupplementary(current)) supplementary_equivalents.add(i);
++
+     current.set(i, i);
+     current.closeOver(USET_CASE_INSENSITIVE);
++    RemoveSupplementary(current);
+ 
+     // Check to see if all characters in the case-folding equivalence
+     // class as defined by UnicodeSet::closeOver all map to the same
+@@ -112,6 +134,7 @@
+       UChar32 canonical = RegExpCaseFolding::Canonicalize(c);
+       current.set(c, c);
+       current.closeOver(USET_CASE_INSENSITIVE);
++      RemoveSupplementary(current);
+       current.removeAll(ignore);
+       for (int32_t j = 0; j < current.getRangeCount(); j++) {
+         for (UChar32 c2 = current.getRangeStart(j);
+@@ -124,6 +147,7 @@
+ 
+   PrintSet(out, "IgnoreSet", ignore);
+   PrintSet(out, "SpecialAddSet", special_add);
++  PrintSet(out, "SupplementaryEquivalentsSet", supplementary_equivalents);
+ }
+ 
+ void WriteHeader(const char* header_filename) {
+--- a/deps/v8/src/regexp/special-case.h
++++ b/deps/v8/src/regexp/special-case.h
+@@ -76,6 +76,12 @@
+  public:
+   static const icu::UnicodeSet& IgnoreSet();
+   static const icu::UnicodeSet& SpecialAddSet();
++  // The BMP characters whose Unicode (simple) case closure contains
++  // supplementary code points (none before Unicode 18). In non-unicode mode
++  // those equivalents can never match and are dropped; in unicode mode the
++  // parser turns such a character into a character class, which is closed
++  // over code points (see RegExpTextBuilder::AddCharacter).
++  static const icu::UnicodeSet& SupplementaryEquivalentsSet();
+ 
+   // This implements ECMAScript 2020 21.2.2.8.2 (Runtime Semantics:
+   // Canonicalize) step 3, which is used to determine whether
+--- a/deps/v8/src/regexp/regexp-compiler.cc
++++ b/deps/v8/src/regexp/regexp-compiler.cc
+@@ -792,6 +792,12 @@
+     CHECK(end - start + items <= letter_length);
+     for (UChar32 cu = start; cu <= end; cu++) {
+       if (one_byte_subject && cu > String::kMaxOneByteCharCode) continue;
++      // A supplementary equivalent (possible since Unicode 18) is not a
++      // UTF-16 code unit: it cannot be returned here, and Canonicalize
++      // below is defined for code units only. Without the unicode flag it
++      // can never match; with it, the parser has turned characters that
++      // have such equivalents into character classes.
++      if (static_cast<base::uc32>(cu) > String::kMaxUtf16CodeUnitU) continue;
+       if (!unicode && in_special_add_set &&
+           RegExpCaseFolding::Canonicalize(cu) != canon) {
+         continue;
+--- a/deps/v8/src/regexp/regexp-compiler-tonode.cc
++++ b/deps/v8/src/regexp/regexp-compiler-tonode.cc
+@@ -1490,6 +1490,10 @@
+   others.removeAll(RegExpCaseFolding::IgnoreSet());
+   others.closeOver(USET_CASE_INSENSITIVE);
+   others.removeAll(RegExpCaseFolding::IgnoreSet());
++  // Supplementary equivalents (possible since Unicode 18) never match
++  // without the unicode flag: matching compares UTF-16 code units.
++  others.remove(static_cast<UChar32>(kNonBmpStart),
++                static_cast<UChar32>(kNonBmpEnd));
+   others.removeAll(already_added);
+ 
+   // Add others to the ranges
+--- a/deps/v8/src/regexp/regexp-parser.cc
++++ b/deps/v8/src/regexp/regexp-parser.cc
+@@ -9,6 +9,7 @@
+ #include "src/regexp/regexp-ast.h"
+ #include "src/regexp/regexp-macro-assembler.h"
+ #include "src/regexp/regexp.h"
++#include "src/regexp/special-case.h"
+ #include "src/strings/char-predicates-inl.h"
+ #include "src/utils/ostreams.h"
+ #include "src/utils/utils.h"
+@@ -155,6 +156,17 @@
+ 
+ void RegExpTextBuilder::AddCharacter(base::uc16 c) {
+   FlushPendingSurrogate();
++#ifdef V8_INTL_SUPPORT
++  // A BMP character with supplementary case equivalents (possible since
++  // Unicode 18) cannot be made case independent during code generation,
++  // which works on UTF-16 code units: desugar it into a character class,
++  // as is done for supplementary characters with case equivalents.
++  if (IsUnicodeMode() && ignore_case() &&
++      RegExpCaseFolding::SupplementaryEquivalentsSet().contains(c)) {
++    AddClassRangesForDesugaring(c);
++    return;
++  }
++#endif  // V8_INTL_SUPPORT
+   if (characters_ == nullptr) {
+     characters_ = zone()->New<ZoneList<base::uc16>>(4, zone());
+   }

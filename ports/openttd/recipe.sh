@@ -4,22 +4,24 @@
 # native build of those tools is made (HOST_BINARY_DIR).
 # The binary goes to bin/ (OpenTTD defaults to games/, which is not on PATH,
 # so the desktop entry's Exec=openttd failed).
-VERSION=15.3; GIT=https://github.com/OpenTTD/OpenTTD.git; COMMIT=14ec60f248547d4d062a1160f0fc26d742319888
-DEPS="sdl2 zlib xz libpng freetype fontconfig curl lzo"
+VERSION=16.0; GIT=https://github.com/OpenTTD/OpenTTD.git; COMMIT=c86acf0b05839aa7b973bef5f8591a60caa8a13a
+# opusfile and soxr: OpenTTD 16 finds them (find_package(OpusFile), (Soxr))
+# and builds its Opus sound loader and the soxr resampler when they are there.
+DEPS="sdl2 zlib xz libpng freetype fontconfig curl lzo opusfile soxr"
 BUILDSYS=custom
 do_configure() {
   # The version string: OpenTTD takes it from "git name-rev --tags" (or, with
   # no .git, from .ottdrev, as in upstream's release tarballs). qnxbuild
-  # fetches COMMIT alone (--depth 1, no tags), so -r2/-r3 called themselves
-  # "20260404--m14ec60f248" ("openttd -h", the dedicated server's version and
-  # the network handshake) instead of 15.3; found by test_openttd.
-  # COMMIT is the 15.3 release commit ("bump release version
-  # for 15.3"): tag it locally, or write .ottdrev when the tree has no .git
-  # (the kept original source).
+  # fetches COMMIT alone (--depth 1, no tags), so the build would call itself
+  # "<date>--m<hash>" ("openttd -h", the dedicated server's version and the
+  # network handshake) instead of its release; found by test_openttd.
+  # COMMIT is the commit of the release tag: tag it locally, or write
+  # .ottdrev (with the commit's date) when the tree has no .git (the kept
+  # original source).
   if [ -e "$S/.git" ]; then
     git -C "$S" tag -f "$VERSION" "$COMMIT" >/dev/null || return 1
   else
-    printf '%s\t20260404\t0\t%s\t1\t1\n' "$VERSION" "$COMMIT" > "$S/.ottdrev" || return 1
+    printf '%s\t20261219\t0\t%s\t1\t1\n' "$VERSION" "$COMMIT" > "$S/.ottdrev" || return 1
   fi
   local nat="$B/native"; mkdir -p "$nat"
   env -u CC -u CXX -u PKG_CONFIG_LIBDIR -u PKG_CONFIG_SYSROOT_DIR cmake -S "$S" -B "$nat" -G Ninja -DOPTION_TOOLS_ONLY=ON && \
@@ -27,8 +29,9 @@ do_configure() {
   # -flifetime-dse=1: OpenTTD's pool allocator stores each item's index in
   # operator new, before the constructor runs; GCC's default lifetime DSE
   # drops that store, every Engine got a garbage index and the game crashed
-  # at start in ResetNewGRFData(). Upstream adds the flag for GCC, but the
-  # qnx-ports patch skips that check on QNX.
+  # at start in ResetNewGRFData() (seen with OpenTTD 15). OpenTTD 16 dropped
+  # the flag from its own build files as no longer required; it is kept here,
+  # where it only switches that one optimisation off.
   # C++20 for every target: the toolchain's default flags say -std=gnu++17,
   # which openttd_test (no standard of its own) kept, and std::source_location
   # is C++20 ("source_location in namespace std does not name a type").

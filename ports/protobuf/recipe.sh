@@ -1,16 +1,21 @@
-VERSION=29.6; GIT=https://github.com/protocolbuffers/protobuf.git; REF=v29.6
+VERSION=37.1; GIT=https://github.com/protocolbuffers/protobuf.git; REF=v37.1
 DEPS="zlib abseil"
+# libutf8_range.so and libutf8_validity.so moved from protobuf (29.6) to protobuf-dev
+REPLACES="protobuf<37"
 # protoc must run on the *host* during the build, so a native protoc is built
 # first and handed to the cross build via protobuf_PROTOC_EXE.
 BUILDSYS=custom
-# ABSL_PROVIDER=package: link the staged abseil rather than installing the
-# submodule's copy (20240116) next to it -- see ports/abseil.  The host protoc
-# below keeps the module: it is a static build machine tool and installs
-# nothing.  gRPC's cross build uses that same host protoc, because protobuf 29
-# gencode compiles only against the exact runtime version
+# The staged abseil is linked (found through absl_DIR;
+# protobuf_LOCAL_DEPENDENCIES_ONLY: never a downloaded copy installed next to
+# it -- see ports/abseil).  The host protoc below is a static build machine
+# tool that installs nothing: it downloads the abseil release protobuf names
+# (cmake/dependencies.cmake) into its own build directory
+# (protobuf_FORCE_FETCH_DEPENDENCIES; protobuf no longer carries abseil as a
+# submodule).  gRPC's cross build uses that same host protoc, because
+# protobuf gencode compiles only against the exact runtime version
 # ("#if PROTOBUF_VERSION != ..." in compiler/cpp/file.cc).
 _common=( -DBUILD_SHARED_LIBS=ON -Dprotobuf_BUILD_TESTS=OFF
-          -Dprotobuf_BUILD_EXAMPLES=OFF -Dprotobuf_ABSL_PROVIDER=package
+          -Dprotobuf_BUILD_EXAMPLES=OFF -Dprotobuf_LOCAL_DEPENDENCIES_ONLY=ON
           -Dabsl_DIR="$STAGE$PREFIX/lib/cmake/absl"
           -DCMAKE_POSITION_INDEPENDENT_CODE=ON )
 do_configure() {
@@ -27,7 +32,7 @@ do_configure() {
     mkdir -p "$HB"
     cmake -S "$S" -B "$HB" -G Ninja -DCMAKE_BUILD_TYPE=Release \
       -Dprotobuf_BUILD_TESTS=OFF -Dprotobuf_BUILD_EXAMPLES=OFF \
-      -Dprotobuf_ABSL_PROVIDER=module -DBUILD_SHARED_LIBS=OFF
+      -Dprotobuf_FORCE_FETCH_DEPENDENCIES=ON -DBUILD_SHARED_LIBS=OFF
     cmake --build "$HB" -j"$(nproc)" --target protoc
   fi
   cmake -S "$S" -B "$B" -G Ninja \

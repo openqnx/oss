@@ -10,7 +10,7 @@
 # dartsim plugin carries code for the 6.20 series (CustomMeshShape builds a
 # TriMesh from 6.20.0 on); 6.20.4 is the newest release of that series
 # (bug fixes only after 6.20.2: small Bullet shapes, OctoMap ray length).
-VERSION=6.20.4; GIT=https://github.com/dartsim/dart.git; REF=v6.20.4
+VERSION=6.20.6; GIT=https://github.com/dartsim/dart.git; REF=v6.20.6
 # Required: eigen, fmt, fcl (with libccd, double precision as DART requires,
 # and octomap), assimp. The components gz-physics needs: tinyxml2 (utils),
 # urdfdom (utils-urdf), bullet3 (collision-bullet), ode (collision-ode).

@@ -1,0 +1,18 @@
+Eigen 5's package file defines only the Eigen3::Eigen target, so EIGEN3_INCLUDE_DIRS was empty and the installed omplConfig.cmake no longer listed Eigen's include directory in OMPL_INCLUDE_DIRS. Take it from the target.
+
+Upstream-Status: Pending
+
+diff -ruN a/CMakeLists.txt b/CMakeLists.txt
+--- a/CMakeLists.txt
++++ b/CMakeLists.txt
+@@ -90,6 +90,10 @@
+     URL "http://eigen.tuxfamily.org"
+     PURPOSE "A linear algebra library used throughout OMPL.")
+ find_package(Eigen3 REQUIRED)
++# Eigen 5 defines only the Eigen3::Eigen target; omplConfig.cmake still lists the include directory
++if(TARGET Eigen3::Eigen AND NOT EIGEN3_INCLUDE_DIRS)
++  get_target_property(EIGEN3_INCLUDE_DIRS Eigen3::Eigen INTERFACE_INCLUDE_DIRECTORIES)
++endif()
+ 
+ set_package_properties(Triangle PROPERTIES
+     URL "http://www.cs.cmu.edu/~quake/triangle.html"

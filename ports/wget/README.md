@@ -9,7 +9,7 @@
 | Upstream | https://ftp.gnu.org/gnu/wget/wget-1.25.0.tar.gz |
 | SHA-256 | `766e48423e79359ea31e41db9e5c289675947a7fcf2efdcedb726ac9d0da3784` |
 | Build system | GNU Autotools |
-| QNX patches | 0 |
+| QNX patches | 1 |
 | Build dependencies | [`gnutls`](../gnutls/) [`libidn2`](../libidn2/) [`zlib`](../zlib/) [`pcre2`](../pcre2/) [`libpsl`](../libpsl/) |
 | Run-time dependencies | [`gnutls`](../gnutls/) [`libiconv`](../libiconv/) [`libpsl`](../libpsl/) [`libunistring`](../libunistring/) [`nettle`](../nettle/) [`pcre2`](../pcre2/) [`zlib`](../zlib/) |
 | Targets | QNX SDP 8.0 — `aarch64le`, `x86_64` |
@@ -91,7 +91,23 @@ tar xf dist/$(basename $URL) -C src/wget --strip-components=1
 
 ### 3. Apply the QNX patches
 
-None — the upstream source builds for QNX unmodified; everything QNX-specific is in the configuration below and in the shared toolchain files.
+1 patch(es), each a separate file in [`patches/`](patches/), applied in order:
+
+```bash
+patch -p1 -d src/wget < ports/wget/patches/0001-nettle-4-md4-digest.patch
+```
+
+**[`0001-nettle-4-md4-digest.patch`](patches/0001-nettle-4-md4-digest.patch)** — http-ntlm: build against Nettle 4 (digest functions take no length).
+
+> wget links Nettle directly for NTLM authentication (MD4 and DES in
+> src/http-ntlm.c) when it is built with GnuTLS.  Nettle 4.0 removed the
+> length argument of all *_digest functions -- they always write the whole
+> digest -- so nettle_md4_digest(&MD4, MD4_DIGEST_SIZE, ntbuffer) no longer
+> compiles ("too many arguments to function").  Call it with two arguments
+> when <nettle/version.h> says Nettle 4 or newer; the three-argument call is
+> kept for older versions.  The digest written is the same 16 bytes.
+
+Touches: `src/http-ntlm.c` · Upstream status: Pending
 
 ### 4. Configure, build and install into the staging tree
 
@@ -216,6 +232,7 @@ Results recorded in [`tests/results/`](../../tests/results/) (`scripts/record-re
 | aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | lzip 1.26-r1 | ✅ PASS | 2026-12-12 | [log](../../tests/logs/8.0.6/aarch64le/lzip-1.26-r1.log) |
 | aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | patch 2.8.1-r2 | ✅ PASS | 2026-12-12 | [log](../../tests/logs/8.0.6/aarch64le/patch-2.8.1-r2.log) |
 | aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | wget 1.25.0-r4 | ✅ PASS | 2026-12-12 | [log](../../tests/logs/8.0.6/aarch64le/wget-1.25.0-r4.log) |
+| aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | wget 1.25.0-r5 | ✅ PASS | 2026-12-24 | [log](../../tests/logs/8.0.6/aarch64le/wget-1.25.0-r5.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image | apk:local-dists | ed 1.22.5-r1 | ✅ PASS | 2026-11-01 | [log](../../tests/logs/x86_64/ed-1.22.5-r1.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image | apk:local-dists | lzip 1.26-r0 | ✅ PASS | 2026-11-01 | [log](../../tests/logs/x86_64/lzip-1.26-r0.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image | apk:local-dists | patch 2.8-r0 | ✅ PASS | 2026-11-01 | [log](../../tests/logs/x86_64/patch-2.8-r0.log) |
@@ -234,6 +251,7 @@ Results recorded in [`tests/results/`](../../tests/results/) (`scripts/record-re
 | x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | lzip 1.26-r1 | ✅ PASS | 2026-12-12 | [log](../../tests/logs/8.0.6/x86_64/lzip-1.26-r1.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | patch 2.8.1-r2 | ✅ PASS | 2026-12-12 | [log](../../tests/logs/8.0.6/x86_64/patch-2.8.1-r2.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | wget 1.25.0-r4 | ✅ PASS | 2026-12-12 | [log](../../tests/logs/8.0.6/x86_64/wget-1.25.0-r4.log) |
+| x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | wget 1.25.0-r5 | ✅ PASS | 2026-12-24 | [log](../../tests/logs/8.0.6/x86_64/wget-1.25.0-r5.log) |
 
 The targets are stock QNX SDP 8.0 QEMU images; [docs/qemu-test-vms.md](../../docs/qemu-test-vms.md) shows how to build the same ones and run the same commands yourself.
 

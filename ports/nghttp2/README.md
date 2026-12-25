@@ -1,4 +1,4 @@
-# nghttp2 1.71.0
+# nghttp2 1.72.0
 
 > HTTP/2 protocol implementation library in C
 
@@ -6,7 +6,7 @@
 
 | | |
 |---|---|
-| Upstream | https://github.com/nghttp2/nghttp2.git (tag `v1.71.0`) |
+| Upstream | https://github.com/nghttp2/nghttp2.git (tag `v1.72.0`) |
 | Build system | CMake |
 | QNX patches | 0 |
 | Build dependencies | [`zlib`](../zlib/) [`openssl`](../openssl/) |
@@ -76,7 +76,7 @@ source ./env.sh aarch64le              # or x86_64; once per shell
 ### 2. Get the upstream source
 
 ```bash
-git clone --depth 1 -b v1.71.0 --recurse-submodules --shallow-submodules \
+git clone --depth 1 -b v1.72.0 --recurse-submodules --shallow-submodules \
     https://github.com/nghttp2/nghttp2.git src/nghttp2
 ```
 
@@ -109,7 +109,7 @@ Or all of steps 2–4 at once: `./scripts/qnxbuild -a $QNX_ARCH nghttp2`.
 ```
 /usr/local/lib/libnghttp2.so
 /usr/local/lib/libnghttp2.so.14
-/usr/local/lib/libnghttp2.so.14.30.0
+/usr/local/lib/libnghttp2.so.14.31.0
 ```
 
 The complete list is `stage/<arch>/.manifest/nghttp2` after a build.
@@ -190,23 +190,25 @@ Results recorded in [`tests/results/`](../../tests/results/) (`scripts/record-re
 | aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | nghttp2 1.71.0-r0 | ✅ PASS | 2026-11-24 | [log](../../tests/logs/8.0.6/aarch64le/nghttp2-1.71.0-r0.log) |
 | aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | nghttp2 1.71.0-r1 | ✅ PASS | 2026-11-27 | [log](../../tests/logs/8.0.6/aarch64le/nghttp2-1.71.0-r1.log) |
 | aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | nghttp2 1.71.0-r2 | ✅ PASS | 2026-12-24 | [log](../../tests/logs/8.0.6/aarch64le/nghttp2-1.71.0-r2.log) |
+| aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | nghttp2 1.72.0-r0 | ✅ PASS | 2026-12-25 | [log](../../tests/logs/8.0.6/aarch64le/nghttp2-1.72.0-r0.log) |
 | x86_64 | QEMU x86_64 (mkqnximage image + SDP runtime libraries) | bundle | – | ✅ PASS | 2026-10-30 | – |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image | apk:local-dists | nghttp2 1.64.0-r0 | ✅ PASS | 2026-11-01 | [log](../../tests/logs/x86_64/nghttp2-1.64.0-r0.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | nghttp2 1.64.0-r0 | ✅ PASS | 2026-11-21 | [log](../../tests/logs/8.0.6/x86_64/nghttp2-1.64.0-r0.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | nghttp2 1.71.0-r0 | ✅ PASS | 2026-11-24 | [log](../../tests/logs/8.0.6/x86_64/nghttp2-1.71.0-r0.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | nghttp2 1.71.0-r1 | ✅ PASS | 2026-11-27 | [log](../../tests/logs/8.0.6/x86_64/nghttp2-1.71.0-r1.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | nghttp2 1.71.0-r2 | ✅ PASS | 2026-12-23 | [log](../../tests/logs/8.0.6/x86_64/nghttp2-1.71.0-r2.log) |
+| x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | nghttp2 1.72.0-r0 | ✅ PASS | 2026-12-25 | [log](../../tests/logs/8.0.6/x86_64/nghttp2-1.72.0-r0.log) |
 
 The targets are stock QNX SDP 8.0 QEMU images; [docs/qemu-test-vms.md](../../docs/qemu-test-vms.md) shows how to build the same ones and run the same commands yourself.
 
 ## Versions
 
-This recipe builds **1.71.0**. Kept from earlier: `1.64.0` ([recipe and patches](versions/1.64.0/)). Every version stays available: packages in `dists/8.0/<arch>/` (`apk add nghttp2=<version>`), sources in `ported/nghttp2/<version>/`, results per version in `tests/results/`. Newer upstream releases: `scripts/check-updates nghttp2`; port one with `scripts/port-update nghttp2`.
+This recipe builds **1.72.0**. Kept from earlier: `1.64.0` ([recipe and patches](versions/1.64.0/)), `1.71.0` ([recipe and patches](versions/1.71.0/)). Every version stays available: packages in `dists/8.0/<arch>/` (`apk add nghttp2=<version>`), sources in `ported/nghttp2/<version>/`, results per version in `tests/results/`. Newer upstream releases: `scripts/check-updates nghttp2`; port one with `scripts/port-update nghttp2`.
 
 <details><summary>recipe.sh</summary>
 
 ```bash
-VERSION=1.71.0; GIT=https://github.com/nghttp2/nghttp2.git; REF=v1.71.0
+VERSION=1.72.0; GIT=https://github.com/nghttp2/nghttp2.git; REF=v1.72.0
 DEPS="zlib openssl"
 CMAKE_ARGS_EXTRA=( -DBUILD_SHARED_LIBS=ON -DENABLE_LIB_ONLY=ON -DENABLE_DOC=OFF
                    -DBUILD_TESTING=OFF -DCMAKE_POSITION_INDEPENDENT_CODE=ON )

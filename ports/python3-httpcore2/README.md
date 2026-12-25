@@ -1,4 +1,4 @@
-# python3-httpcore2 2.18.1
+# python3-httpcore2 2.18.2
 
 > Minimal low-level HTTP client: connection pooling, HTTP/1.1 (httpx2's core)
 
@@ -6,8 +6,8 @@
 
 | | |
 |---|---|
-| Upstream | https://files.pythonhosted.org/packages/3a/99/f09b0debe5548a1c72bda118309d664b281d463670d7afc54094e21784ab/httpcore2-2.18.1-py3-none-any.whl |
-| SHA-256 | `7efa2a2bb6ee1c499859276252e65083b7ac434f9781a96c9a6d7178b9eec252` |
+| Upstream | https://files.pythonhosted.org/packages/83/18/be7c49a7aa79290e42d8458b6d011d6f10f08f5d2f610fe9a35ed973cf60/httpcore2-2.18.2-py3-none-any.whl |
+| SHA-256 | `cd1679a427a9ae15145b8c5489d38f1a2e3eaf800c6172ad5047c4eb0fececf9` |
 | Build system | custom (see recipe) |
 | QNX patches | 0 |
 | Build dependencies | [`python3`](../python3/) [`python3-h11`](../python3-h11/) [`python3-truststore`](../python3-truststore/) |
@@ -79,10 +79,10 @@ source ./env.sh aarch64le              # or x86_64; once per shell
 ### 2. Get the upstream source
 
 ```bash
-URL=https://files.pythonhosted.org/packages/3a/99/f09b0debe5548a1c72bda118309d664b281d463670d7afc54094e21784ab/httpcore2-2.18.1-py3-none-any.whl
+URL=https://files.pythonhosted.org/packages/83/18/be7c49a7aa79290e42d8458b6d011d6f10f08f5d2f610fe9a35ed973cf60/httpcore2-2.18.2-py3-none-any.whl
 mkdir -p dist src/python3-httpcore2
 curl -fL -o dist/$(basename $URL) $URL
-echo "7efa2a2bb6ee1c499859276252e65083b7ac434f9781a96c9a6d7178b9eec252  dist/$(basename $URL)" | sha256sum -c -
+echo "cd1679a427a9ae15145b8c5489d38f1a2e3eaf800c6172ad5047c4eb0fececf9  dist/$(basename $URL)" | sha256sum -c -
 tar xf dist/$(basename $URL) -C src/python3-httpcore2 --strip-components=1
 ```
 
@@ -206,13 +206,15 @@ Results recorded in [`tests/results/`](../../tests/results/) (`scripts/record-re
 | Arch | Target | Installed from | Version | Result | Date | Log |
 |---|---|---|---|---|---|---|
 | aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | python3-httpcore2 2.18.1-r0 | ✅ PASS | 2026-12-11 | [log](../../tests/logs/8.0.6/aarch64le/python3-httpcore2-2.18.1-r0.log) |
+| aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | python3-httpcore2 2.18.2-r0 | ✅ PASS | 2026-12-25 | [log](../../tests/logs/8.0.6/aarch64le/python3-httpcore2-2.18.2-r0.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | python3-httpcore2 2.18.1-r0 | ✅ PASS | 2026-12-11 | [log](../../tests/logs/8.0.6/x86_64/python3-httpcore2-2.18.1-r0.log) |
+| x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | python3-httpcore2 2.18.2-r0 | ✅ PASS | 2026-12-25 | [log](../../tests/logs/8.0.6/x86_64/python3-httpcore2-2.18.2-r0.log) |
 
 The targets are stock QNX SDP 8.0 QEMU images; [docs/qemu-test-vms.md](../../docs/qemu-test-vms.md) shows how to build the same ones and run the same commands yourself.
 
 ## Versions
 
-This recipe builds **2.18.1**. Every version stays available: packages in `dists/8.0/<arch>/` (`apk add python3-httpcore2=<version>`), sources in `ported/python3-httpcore2/<version>/`, results per version in `tests/results/`. Newer upstream releases: `scripts/check-updates python3-httpcore2`; port one with `scripts/port-update python3-httpcore2`.
+This recipe builds **2.18.2**. Kept from earlier: `2.18.1` ([recipe and patches](versions/2.18.1/)). Every version stays available: packages in `dists/8.0/<arch>/` (`apk add python3-httpcore2=<version>`), sources in `ported/python3-httpcore2/<version>/`, results per version in `tests/results/`. Newer upstream releases: `scripts/check-updates python3-httpcore2`; port one with `scripts/port-update python3-httpcore2`.
 
 <details><summary>recipe.sh</summary>
 
@@ -227,9 +229,9 @@ This recipe builds **2.18.1**. Every version stays available: packages in `dists
 # paths, so the ca-certificates port is a run-time dependency.
 # Pure Python: the published wheel is platform independent, so it is
 # installed as released (see scripts/lib/pywheel.sh).
-VERSION=2.18.1
-TARBALL=https://files.pythonhosted.org/packages/3a/99/f09b0debe5548a1c72bda118309d664b281d463670d7afc54094e21784ab/httpcore2-2.18.1-py3-none-any.whl
-SHA256=7efa2a2bb6ee1c499859276252e65083b7ac434f9781a96c9a6d7178b9eec252
+VERSION=2.18.2
+TARBALL=https://files.pythonhosted.org/packages/83/18/be7c49a7aa79290e42d8458b6d011d6f10f08f5d2f610fe9a35ed973cf60/httpcore2-2.18.2-py3-none-any.whl
+SHA256=cd1679a427a9ae15145b8c5489d38f1a2e3eaf800c6172ad5047c4eb0fececf9
 DEPS="python3 python3-h11 python3-truststore"
 # Python modules are imported, not linked: what they need is named here.
 RUNTIME_DEPS="python3 python3-h11 python3-truststore ca-certificates"

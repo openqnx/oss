@@ -1,4 +1,4 @@
-# osqp 0.6.3
+# osqp 1.0.0
 
 > OSQP: operator splitting solver for convex quadratic programs (with QDLDL)
 
@@ -6,9 +6,9 @@
 
 | | |
 |---|---|
-| Upstream | https://github.com/osqp/osqp.git (tag `v0.6.3`) |
+| Upstream | https://github.com/osqp/osqp.git (tag `v1.0.0`) |
 | Build system | CMake |
-| QNX patches | 0 |
+| QNX patches | 1 |
 | Build dependencies | none |
 | Run-time dependencies | none (QNX SDP only) |
 | Targets | QNX SDP 8.0 — `aarch64le`, `x86_64` |
@@ -72,13 +72,31 @@ No other component has to be built first.
 ### 2. Get the upstream source
 
 ```bash
-git clone --depth 1 -b v0.6.3 --recurse-submodules --shallow-submodules \
+git clone --depth 1 -b v1.0.0 --recurse-submodules --shallow-submodules \
     https://github.com/osqp/osqp.git src/osqp
 ```
 
 ### 3. Apply the QNX patches
 
-None — the upstream source builds for QNX unmodified; everything QNX-specific is in the configuration below and in the shared toolchain files.
+1 patch(es), each a separate file in [`patches/`](patches/), applied in order:
+
+```bash
+patch -p1 -d src/osqp < ports/osqp/patches/0001-qnx-interrupt-unix.patch
+```
+
+**[`0001-qnx-interrupt-unix.patch`](patches/0001-qnx-interrupt-unix.patch)** — Build the Ctrl-C handler (interrupt_unix.c) on QNX.
+
+> With OSQP_ENABLE_INTERRUPT (the default) the solver calls
+> osqp_start_interrupt_listener(), osqp_is_interrupted() and
+> osqp_end_interrupt_listener(); src/CMakeLists.txt adds the file that
+> defines them only for Windows, macOS and Linux (IS_WINDOWS / IS_MAC /
+> IS_LINUX, from CMAKE_SYSTEM_NAME). For QNX none is added: libosqp.so links
+> with the three symbols undefined and every program using it fails to link
+> ("undefined reference to `osqp_is_interrupted'"). interrupt_unix.c is plain
+> POSIX sigaction(SIGINT), which QNX has; use it there too. (0.6.3 chose the
+> handler with #ifdef in ctrlc.c, whose fallback was the Unix one.)
+
+Touches: `src/CMakeLists.txt` · Upstream status: Pending
 
 ### 4. Configure, build and install into the staging tree
 
@@ -87,26 +105,32 @@ cmake -S src/osqp -B build/$QNX_ARCH/osqp -G Ninja \
       -DCMAKE_TOOLCHAIN_FILE=$PWD/toolchain/qnx-$QNX_ARCH.cmake \
       -DCMAKE_BUILD_TYPE=Release -DCMAKE_INSTALL_PREFIX=/usr/local \
       -DCMAKE_POLICY_VERSION_MINIMUM=3.5 -DBUILD_TESTING=OFF \
-      -DBUILD_TESTING=OFF \
-      -DUNITTESTS=OFF \
-      -DENABLE_MKL_PARDISO=OFF
+      -DOSQP_VERSION=$VERSION \
+      -DOSQP_ALGEBRA_BACKEND=builtin \
+      -DOSQP_BUILD_SHARED_LIB=ON \
+      -DOSQP_BUILD_STATIC_LIB=ON \
+      -DOSQP_BUILD_DEMO_EXE=OFF \
+      -DOSQP_BUILD_UNITTESTS=OFF \
+      -DFETCHCONTENT_SOURCE_DIR_QDLDL="$QDLDL_DIR" \
+      -DFETCHCONTENT_FULLY_DISCONNECTED=ON
 cmake --build build/$QNX_ARCH/osqp -j$(nproc)
 DESTDIR=$STAGE cmake --install build/$QNX_ARCH/osqp
 ```
 
 Why the configuration looks like this (from [`recipe.sh`](recipe.sh)):
 
-- OSQP 0.6: the Operator Splitting QP solver -- convex quadratic programs (min 1/2 x'Px + q'x subject to l <= Ax <= u) with sparse matrices, by ADMM, with the bundled QDLDL direct linear solver (a git submodule). Version 0.6.3 is the one QNX ships and the 0.6 API (osqp_setup(&work, data, settings)) that osqp-eigen and Autoware's MPC use; OSQP 1.x changed that API. The C library (shared and static); its unit tests and MKL Pardiso interface are not built.
+- OSQP 1.0: the Operator Splitting QP solver -- convex quadratic programs (min 1/2 x'Px + q'x subject to l <= Ax <= u) with sparse matrices, by ADMM, with the built-in algebra and the QDLDL direct linear solver. The 1.0 API: osqp_setup(&solver, P, q, A, l, u, m, n, settings) on an OSQPSolver, with OSQPInt/OSQPFloat/OSQPCscMatrix in place of 0.6's c_int/c_float/csc and OSQPData; code written for 0.6 (osqp-eigen < 0.9, ROS Jazzy's MoveIt) does not compile against it unchanged -- 0.6.3 is in versions/. The C library, shared (libosqp.so) and static (libosqpstatic.a; 0.6 named it libosqp.a); its demo program and unit tests (Catch2, fetched at configure time) are not built, nor the MKL and CUDA algebra backends.
+- QDLDL: 0.6 had it as a git submodule; 1.0 has CMake's FetchContent clone https://github.com/osqp/qdldl.git at tag v0.1.8 while configuring. Fetch that tag's commit here instead (checked archive, once, with the source) and hand its directory to FetchContent, so that configuring needs no network. Its objects go into libosqp itself: no separate libqdldl is built (0.6 installed libqdldl.so/.a and a qdldl CMake package; nothing here used them).
+- OSQP_VERSION: the CMake files take the version from this variable (the release workflow passes it); left out, the package version file says 0.0.0. Indices stay 64-bit (OSQP_USE_LONG, the default on 64-bit targets, as 0.6's DLONG) and values double.
 
 Or all of steps 2–4 at once: `./scripts/qnxbuild -a $QNX_ARCH osqp`.
 
 ### 5. What it installs
 
-28 files under `/usr/local`: 2 shared-library entries, 18 headers.
+57 files under `/usr/local`: 1 shared-library entries, 9 headers.
 
 ```
 /usr/local/lib/libosqp.so
-/usr/local/lib/libqdldl.so
 ```
 
 The complete list is `stage/<arch>/.manifest/osqp` after a build.
@@ -178,30 +202,58 @@ Results recorded in [`tests/results/`](../../tests/results/) (`scripts/record-re
 | aarch64le | QEMU aarch64le, vanilla mkqnximage image | apk:local-dists | osqp 0.6.3-r0 | ✅ PASS | 2026-11-05 | [log](../../tests/logs/aarch64le/osqp-0.6.3-r0.log) |
 | aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | osqp 0.6.3-r0 | ✅ PASS | 2026-11-24 | [log](../../tests/logs/8.0.6/aarch64le/osqp-0.6.3-r0.log) |
 | aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | osqp 0.6.3-r1 | ✅ PASS | 2026-11-27 | [log](../../tests/logs/8.0.6/aarch64le/osqp-0.6.3-r1.log) |
+| aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | osqp 1.0.0-r0 | ✅ PASS | 2026-12-25 | [log](../../tests/logs/8.0.6/aarch64le/osqp-1.0.0-r0.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image | apk:local-dists | osqp 0.6.3-r0 | ✅ PASS | 2026-11-05 | [log](../../tests/logs/x86_64/osqp-0.6.3-r0.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | osqp 0.6.3-r0 | ✅ PASS | 2026-11-24 | [log](../../tests/logs/8.0.6/x86_64/osqp-0.6.3-r0.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | osqp 0.6.3-r1 | ✅ PASS | 2026-11-27 | [log](../../tests/logs/8.0.6/x86_64/osqp-0.6.3-r1.log) |
+| x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | osqp 1.0.0-r0 | ✅ PASS | 2026-12-25 | [log](../../tests/logs/8.0.6/x86_64/osqp-1.0.0-r0.log) |
 
 The targets are stock QNX SDP 8.0 QEMU images; [docs/qemu-test-vms.md](../../docs/qemu-test-vms.md) shows how to build the same ones and run the same commands yourself.
 
 ## Versions
 
-This recipe builds **0.6.3**. Every version stays available: packages in `dists/8.0/<arch>/` (`apk add osqp=<version>`), sources in `ported/osqp/<version>/`, results per version in `tests/results/`. Newer upstream releases: `scripts/check-updates osqp`; port one with `scripts/port-update osqp`.
+This recipe builds **1.0.0**. Kept from earlier: `0.6.3` ([recipe and patches](versions/0.6.3/)). Every version stays available: packages in `dists/8.0/<arch>/` (`apk add osqp=<version>`), sources in `ported/osqp/<version>/`, results per version in `tests/results/`. Newer upstream releases: `scripts/check-updates osqp`; port one with `scripts/port-update osqp`.
 
 <details><summary>recipe.sh</summary>
 
 ```bash
-# OSQP 0.6: the Operator Splitting QP solver -- convex quadratic programs
+# OSQP 1.0: the Operator Splitting QP solver -- convex quadratic programs
 # (min 1/2 x'Px + q'x subject to l <= Ax <= u) with sparse matrices, by ADMM,
-# with the bundled QDLDL direct linear solver (a git submodule). Version 0.6.3
-# is the one QNX ships and the 0.6 API (osqp_setup(&work, data, settings))
-# that osqp-eigen and Autoware's MPC use; OSQP 1.x changed that API.
-# The C library (shared and static); its unit tests and MKL Pardiso
-# interface are not built.
-VERSION=0.6.3; GIT=https://github.com/osqp/osqp.git; REF=v0.6.3
+# with the built-in algebra and the QDLDL direct linear solver. The 1.0 API:
+# osqp_setup(&solver, P, q, A, l, u, m, n, settings) on an OSQPSolver, with
+# OSQPInt/OSQPFloat/OSQPCscMatrix in place of 0.6's c_int/c_float/csc and
+# OSQPData; code written for 0.6 (osqp-eigen < 0.9, ROS Jazzy's MoveIt)
+# does not compile against it unchanged -- 0.6.3 is in versions/.
+# The C library, shared (libosqp.so) and static (libosqpstatic.a; 0.6 named
+# it libosqp.a); its demo program and unit tests (Catch2, fetched at
+# configure time) are not built, nor the MKL and CUDA algebra backends.
+VERSION=1.0.0; GIT=https://github.com/osqp/osqp.git; REF=v1.0.0
 DEPS=""
 BUILDSYS=cmake
-CMAKE_ARGS_EXTRA=( -DBUILD_TESTING=OFF -DUNITTESTS=OFF -DENABLE_MKL_PARDISO=OFF )
+# QDLDL: 0.6 had it as a git submodule; 1.0 has CMake's FetchContent clone
+# https://github.com/osqp/qdldl.git at tag v0.1.8 while configuring. Fetch
+# that tag's commit here instead (checked archive, once, with the source) and
+# hand its directory to FetchContent, so that configuring needs no network.
+# Its objects go into libosqp itself: no separate libqdldl is built (0.6
+# installed libqdldl.so/.a and a qdldl CMake package; nothing here used them).
+QDLDL_VERSION=0.1.8
+QDLDL_COMMIT=138fdac58b9cd1c4137ff1b99152c8108a6cff5b
+QDLDL_SHA256=a91dda060d9a777898c047a2898f56a76314fa0fd273f3decac7b5389414df14
+QDLDL_DIR="$SRC_DIR/osqp/qdldl-$QDLDL_VERSION"
+do_patch() {
+  local tb="$DIST_DIR/qdldl-$QDLDL_COMMIT.tar.gz"
+  [ -f "$tb" ] || curl -fsSL --retry 3 -o "$tb" "https://github.com/osqp/qdldl/archive/$QDLDL_COMMIT.tar.gz" || return 1
+  echo "$QDLDL_SHA256  $tb" | sha256sum -c - || return 1
+  rm -rf "$QDLDL_DIR"; mkdir -p "$QDLDL_DIR" && tar xf "$tb" -C "$QDLDL_DIR" --strip-components=1
+}
+# OSQP_VERSION: the CMake files take the version from this variable (the
+# release workflow passes it); left out, the package version file says 0.0.0.
+# Indices stay 64-bit (OSQP_USE_LONG, the default on 64-bit targets, as
+# 0.6's DLONG) and values double.
+CMAKE_ARGS_EXTRA=( -DOSQP_VERSION=$VERSION -DOSQP_ALGEBRA_BACKEND=builtin
+                   -DOSQP_BUILD_SHARED_LIB=ON -DOSQP_BUILD_STATIC_LIB=ON
+                   -DOSQP_BUILD_DEMO_EXE=OFF -DOSQP_BUILD_UNITTESTS=OFF
+                   -DFETCHCONTENT_SOURCE_DIR_QDLDL="$QDLDL_DIR" -DFETCHCONTENT_FULLY_DISCONNECTED=ON )
 ```
 </details>
 

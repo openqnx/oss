@@ -1,15 +1,15 @@
-VERSION=2.16.1; GIT=https://github.com/tensorflow/tensorflow.git; REF=v2.16.1
+VERSION=2.22.1; GIT=https://github.com/tensorflow/tensorflow.git; REF=v2.22.1
 # tflite_runtime: the Python package of TensorFlow Lite (tflite_runtime.
 # interpreter.Interpreter, the pybind11 module _pywrap_tensorflow_interpreter_
 # wrapper), built as upstream's tensorflow/lite/tools/pip_package/
 # build_pip_package_with_cmake.sh does, in the form QNX's patch to that script
 # gives it (TENSORFLOW_TARGET=nto: CMake is run before the script, which then
 # only assembles the package from CMAKE_BUILD_DIR).
-# The same TensorFlow release as the tensorflow-lite component (2.16.1, whose
-# QNX patches exist); QNX's package list names 2.21.0, for which there are no
-# QNX patches yet.
-# The source, its QNX patches and the pinned dependencies (abseil, cpuinfo,
-# ruy, farmhash, Eigen, ml_dtypes, with their QNX patches) are the
+# The same TensorFlow release as the tensorflow-lite component (2.22.1), with
+# its QNX patches.
+# The source, its QNX patches, the pinned dependencies (abseil, cpuinfo,
+# ruy, farmhash, Eigen, ml_dtypes, XNNPACK, pthreadpool, flatbuffers, with
+# their QNX patches) and the flatc for the build machine are the
 # tensorflow-lite recipe's: ports/tensorflow-lite is read for them, nothing is
 # copied. Unlike the tensorflow-lite component, TFLite is linked statically
 # into the module (BUILD_SHARED_LIBS=OFF, position independent), as upstream's
@@ -27,7 +27,7 @@ VERSION=2.16.1; GIT=https://github.com/tensorflow/tensorflow.git; REF=v2.16.1
 DEPS="python3 numpy pybind11"
 RUNTIME_DEPS="python3 numpy"
 source "$RECIPE_DIR/tensorflow-lite/recipe.sh"
-VERSION=2.16.1; GIT=https://github.com/tensorflow/tensorflow.git; REF=v2.16.1
+VERSION=2.22.1; GIT=https://github.com/tensorflow/tensorflow.git; REF=v2.22.1
 BUILDSYS=custom
 SUBDIR=tensorflow/lite
 source "$WS/scripts/lib/pywheel.sh"
@@ -44,10 +44,12 @@ do_patch() {
   _tfl_do_patch
 }
 do_configure() {
-  local d="$SRCROOT/_qnx_deps" py="$STAGE$PREFIX/include/python$QNX_PYV"
+  local py="$STAGE$PREFIX/include/python$QNX_PYV"
   local np="$STAGE$PREFIX/lib/python$QNX_PYV/site-packages/numpy/_core/include"
   local inc="-I$py -I$STAGE$PREFIX/include -I$np"
   qnx_py_venv setuptools wheel || return 1
+  _tfl_host_flatc || { echo "host flatc build failed"; return 1; }
+  _tfl_common_args
   # FARMHASH_LITTLE_ENDIAN / __LITTLE_ENDIAN__: as in tensorflow-lite (farmhash
   # otherwise looks for <endian.h>).
   CFLAGS="-DFARMHASH_LITTLE_ENDIAN -D__LITTLE_ENDIAN__ $QNX_PREFIX_MAP_FLAGS $inc" \
@@ -56,17 +58,7 @@ do_configure() {
   cmake -S "$S" -B "$B/cmake_build" -G Ninja -DCMAKE_TOOLCHAIN_FILE="$TOOLCHAIN_DIR/qnx-$QNX_ARCH.cmake" \
     -DCMAKE_BUILD_TYPE=Release -DCMAKE_POLICY_VERSION_MINIMUM=3.5 \
     -DBUILD_SHARED_LIBS=OFF -DCMAKE_POSITION_INDEPENDENT_CODE=ON -DTFLITE_ENABLE_INSTALL=OFF \
-    -DTFLITE_ENABLE_XNNPACK=ON -DXNNPACK_ENABLE_ASSEMBLY=OFF -DTFLITE_KERNEL_TEST=OFF \
-    -DTFLITE_ENABLE_GPU=OFF -DTFLITE_ENABLE_NNAPI=OFF \
-    -DQNX_PATCH_DIR="$RECIPE_DIR/tensorflow-lite/deps/fetchcontent" \
-    -DXNNPACK_PATCH_CMD="patch;-p1;-i;$RECIPE_DIR/tensorflow-lite/deps/fetchcontent/XNNPACK.patch" \
-    -DPTHREADPOOL_PATCH_CMD="patch;-p1;-i;$RECIPE_DIR/tensorflow-lite/deps/fetchcontent/pthreadpool.patch" \
-    -DFETCHCONTENT_SOURCE_DIR_ABSEIL-CPP="$d/abseil-cpp" \
-    -DFETCHCONTENT_SOURCE_DIR_CPUINFO="$d/cpuinfo" \
-    -DFETCHCONTENT_SOURCE_DIR_RUY="$d/ruy" \
-    -DFETCHCONTENT_SOURCE_DIR_FARMHASH="$d/farmhash" \
-    -DFETCHCONTENT_SOURCE_DIR_EIGEN="$d/eigen" \
-    -DFETCHCONTENT_SOURCE_DIR_ML_DTYPES="$d/ml_dtypes" \
+    "${TFL_ARGS[@]}" \
     -DCMAKE_SHARED_LINKER_FLAGS="-L$STAGE$PREFIX/lib -lpython$QNX_PYV" -DLIBRT=OFF \
     -DPython3_EXECUTABLE=/usr/bin/python3
 }

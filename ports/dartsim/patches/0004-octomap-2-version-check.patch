@@ -1,0 +1,27 @@
+Find octomap 2.0: check the version after find_package, not in it.
+
+DARTFindoctomap.cmake asks for find_package(octomap 1.9.7 QUIET CONFIG).
+octomap 2.0's package version file is SameMinorVersion: it only accepts a
+request for 2.0.x, so the (QUIET) lookup failed and DART was configured
+without octomap -- no VoxelGridShape, silently. Look for any version and
+compare it afterwards. The file is installed with DART and runs again in
+the projects that use it.
+
+Upstream-Status: Pending
+
+--- a/cmake/DARTFindoctomap.cmake
++++ b/cmake/DARTFindoctomap.cmake
+@@ -6,7 +6,12 @@
+ #
+ # This file is provided under the "BSD-style" License
+ 
+-find_package(octomap 1.9.7 QUIET CONFIG)
++# No version in the request: octomap 2.0's package version file is
++# SameMinorVersion, which refuses a request for 1.9.7. Checked here instead.
++find_package(octomap QUIET CONFIG)
++if(octomap_FOUND AND octomap_VERSION VERSION_LESS 1.9.7)
++  set(octomap_FOUND FALSE)
++endif()
+ 
+ if(octomap_FOUND AND NOT TARGET octomap)
+   add_library(octomap INTERFACE IMPORTED)

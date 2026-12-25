@@ -1,0 +1,34 @@
+find_package(Eigen3 3.3) is answered by Eigen 5's version file as "3.3.x only", so configure stopped with Eigen 5 installed, and so would every project that uses the installed PCLConfig.cmake. Find Eigen without a version request and check the minimum afterwards, as upstream does now.
+
+Upstream-Status: Backport (upstream master)
+
+diff -ruN a/CMakeLists.txt b/CMakeLists.txt
+--- a/CMakeLists.txt
++++ b/CMakeLists.txt
+@@ -346,7 +346,10 @@
+ find_package(Threads REQUIRED)
+ 
+ # Eigen3 (required)
+-find_package(Eigen3 3.3 REQUIRED NO_MODULE)
++find_package(Eigen3 REQUIRED NO_MODULE)
++if(Eigen3_VERSION VERSION_LESS 3.3)
++  message(FATAL_ERROR "Eigen version>=3.3 is required, but found ${Eigen3_VERSION}")
++endif()
+ if(NOT EIGEN3_FOUND AND Eigen3_FOUND)
+     set(EIGEN3_FOUND ${Eigen3_FOUND})
+ endif()
+diff -ruN a/PCLConfig.cmake.in b/PCLConfig.cmake.in
+--- a/PCLConfig.cmake.in
++++ b/PCLConfig.cmake.in
+@@ -118,7 +118,10 @@
+   if(PCL_ALL_IN_ONE_INSTALLER)
+     set(Eigen3_DIR "${PCL_ROOT}/3rdParty/Eigen3/share/eigen3/cmake/")
+   endif()
+-  find_package(Eigen3 3.3 REQUIRED NO_MODULE)
++  find_package(Eigen3 REQUIRED NO_MODULE)
++  if(Eigen3_VERSION VERSION_LESS 3.3)
++    message(FATAL_ERROR "Eigen version>=3.3 is required, but found ${Eigen3_VERSION}")
++  endif()
+   if(NOT EIGEN3_FOUND AND Eigen3_FOUND)
+     set(EIGEN3_FOUND ${Eigen3_FOUND})
+   endif()

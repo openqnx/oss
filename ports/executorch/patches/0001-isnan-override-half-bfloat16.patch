@@ -1,0 +1,32 @@
+portable kernels: isnan_override() for Half and BFloat16 without a std::isnan overload.
+
+isnan_override() calls std::isnan() for every type that is not an integer,
+which includes the class types c10::Half and c10::BFloat16 (amax, amin,
+argmax, argmin, max, min, relu, sign, topk ... are instantiated for them).
+That compiles where the C++ library declares std::isnan(float) as an
+ordinary function, to which the class converts. The libc++ of QNX SDP 8.0
+declares std::isnan only as templates constrained to arithmetic types, so
+no overload is viable: "no matching function for call to
+'isnan(c10::Half&)'". Such types are converted to float first; the result
+is the same, a half or bfloat16 NaN converts to a float NaN.
+
+Upstream-Status: Pending
+
+--- a/kernels/portable/cpu/util/math_util.h
++++ b/kernels/portable/cpu/util/math_util.h
+@@ -102,8 +102,14 @@ FLOAT_T trunc_divide(FLOAT_T a, FLOAT_T b) {
+  */
+ template <typename T>
+ bool isnan_override(T a) {
+-  if constexpr (!std::is_integral_v<T>) {
++  if constexpr (std::is_floating_point_v<T>) {
+     return std::isnan(a);
++  } else if constexpr (!std::is_integral_v<T>) {
++    // Half, BFloat16: class types that convert to float. std::isnan is only
++    // required to accept arithmetic types; a C++ library that declares it as
++    // templates constrained to them (the libc++ of QNX SDP 8.0) has no overload such
++    // a type could convert to.
++    return std::isnan(static_cast<float>(a));
+   } else {
+     return false;
+   }

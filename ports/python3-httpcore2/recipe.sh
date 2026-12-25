@@ -8,9 +8,9 @@
 # paths, so the ca-certificates port is a run-time dependency.
 # Pure Python: the published wheel is platform independent, so it is
 # installed as released (see scripts/lib/pywheel.sh).
-VERSION=2.18.1
-TARBALL=https://files.pythonhosted.org/packages/3a/99/f09b0debe5548a1c72bda118309d664b281d463670d7afc54094e21784ab/httpcore2-2.18.1-py3-none-any.whl
-SHA256=7efa2a2bb6ee1c499859276252e65083b7ac434f9781a96c9a6d7178b9eec252
+VERSION=2.18.2
+TARBALL=https://files.pythonhosted.org/packages/83/18/be7c49a7aa79290e42d8458b6d011d6f10f08f5d2f610fe9a35ed973cf60/httpcore2-2.18.2-py3-none-any.whl
+SHA256=cd1679a427a9ae15145b8c5489d38f1a2e3eaf800c6172ad5047c4eb0fececf9
 DEPS="python3 python3-h11 python3-truststore"
 # Python modules are imported, not linked: what they need is named here.
 RUNTIME_DEPS="python3 python3-h11 python3-truststore ca-certificates"

@@ -1,0 +1,16 @@
+fcl.pc told its users to compile with -std=c++11. The FCL headers include Eigen, and Eigen 5 needs C++14, so a project that took its flags from fcl.pc could no longer compile. Name C++14 there.
+
+Upstream-Status: Pending
+
+diff -ruN a/CMakeLists.txt b/CMakeLists.txt
+--- a/CMakeLists.txt
++++ b/CMakeLists.txt
+@@ -342,7 +342,7 @@
+ 
+ set(PKG_DESC "Flexible Collision Library")
+ if(NOT MSVC)
+-    set(PKG_CFLAGS "-std=c++11")
++    set(PKG_CFLAGS "-std=c++14")
+ endif()
+ configure_file(fcl.pc.in fcl.pc @ONLY)
+ 

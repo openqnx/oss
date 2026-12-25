@@ -1,4 +1,4 @@
-# python3-langchain-core 1.9.5
+# python3-langchain-core 1.9.6
 
 > Core abstractions of LangChain: messages, prompts, Runnables (LCEL), output parsers, tools
 
@@ -6,8 +6,8 @@
 
 | | |
 |---|---|
-| Upstream | https://files.pythonhosted.org/packages/7b/8f/1041557ebf6acb3a9e11e802216e2a79479a951409165fa11eb0f46a2b36/langchain_core-1.9.5-py3-none-any.whl |
-| SHA-256 | `4547d020187d68b430185647b6ab07ae9005a422e42e4d7198b50b9e4e33be3f` |
+| Upstream | https://files.pythonhosted.org/packages/2b/93/d5b02dc907926feacdf92d2d934e578c302d0ee67e7a48de523d01ff48f6/langchain_core-1.9.6-py3-none-any.whl |
+| SHA-256 | `d9ea6c5c1740cebb045b0f9d7bf05108d751ffcc97864ace27de62507048d275` |
 | Build system | custom (see recipe) |
 | QNX patches | 0 |
 | Build dependencies | [`python3`](../python3/) [`python3-certifi`](../python3-certifi/) [`python3-httpx`](../python3-httpx/) [`python3-jsonpatch`](../python3-jsonpatch/) [`python3-jsonpointer`](../python3-jsonpointer/) [`python3-langchain-protocol`](../python3-langchain-protocol/) [`python3-langsmith`](../python3-langsmith/) [`python3-packaging`](../python3-packaging/) [`python3-pydantic`](../python3-pydantic/) [`python3-pyyaml`](../python3-pyyaml/) [`python3-tenacity`](../python3-tenacity/) [`python3-typing-extensions`](../python3-typing-extensions/) [`python3-uuid-utils`](../python3-uuid-utils/) |
@@ -79,10 +79,10 @@ source ./env.sh aarch64le              # or x86_64; once per shell
 ### 2. Get the upstream source
 
 ```bash
-URL=https://files.pythonhosted.org/packages/7b/8f/1041557ebf6acb3a9e11e802216e2a79479a951409165fa11eb0f46a2b36/langchain_core-1.9.5-py3-none-any.whl
+URL=https://files.pythonhosted.org/packages/2b/93/d5b02dc907926feacdf92d2d934e578c302d0ee67e7a48de523d01ff48f6/langchain_core-1.9.6-py3-none-any.whl
 mkdir -p dist src/python3-langchain-core
 curl -fL -o dist/$(basename $URL) $URL
-echo "4547d020187d68b430185647b6ab07ae9005a422e42e4d7198b50b9e4e33be3f  dist/$(basename $URL)" | sha256sum -c -
+echo "d9ea6c5c1740cebb045b0f9d7bf05108d751ffcc97864ace27de62507048d275  dist/$(basename $URL)" | sha256sum -c -
 tar xf dist/$(basename $URL) -C src/python3-langchain-core --strip-components=1
 ```
 
@@ -198,13 +198,15 @@ Results recorded in [`tests/results/`](../../tests/results/) (`scripts/record-re
 | Arch | Target | Installed from | Version | Result | Date | Log |
 |---|---|---|---|---|---|---|
 | aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | python3-langchain-core 1.9.5-r0 | ✅ PASS | 2026-12-21 | [log](../../tests/logs/8.0.6/aarch64le/python3-langchain-core-1.9.5-r0.log) |
+| aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | python3-langchain-core 1.9.6-r0 | ✅ PASS | 2026-12-25 | [log](../../tests/logs/8.0.6/aarch64le/python3-langchain-core-1.9.6-r0.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | python3-langchain-core 1.9.5-r0 | ✅ PASS | 2026-12-21 | [log](../../tests/logs/8.0.6/x86_64/python3-langchain-core-1.9.5-r0.log) |
+| x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | python3-langchain-core 1.9.6-r0 | ✅ PASS | 2026-12-25 | [log](../../tests/logs/8.0.6/x86_64/python3-langchain-core-1.9.6-r0.log) |
 
 The targets are stock QNX SDP 8.0 QEMU images; [docs/qemu-test-vms.md](../../docs/qemu-test-vms.md) shows how to build the same ones and run the same commands yourself.
 
 ## Versions
 
-This recipe builds **1.9.5**. Every version stays available: packages in `dists/8.0/<arch>/` (`apk add python3-langchain-core=<version>`), sources in `ported/python3-langchain-core/<version>/`, results per version in `tests/results/`. Newer upstream releases: `scripts/check-updates python3-langchain-core`; port one with `scripts/port-update python3-langchain-core`.
+This recipe builds **1.9.6**. Kept from earlier: `1.9.5` ([recipe and patches](versions/1.9.5/)). Every version stays available: packages in `dists/8.0/<arch>/` (`apk add python3-langchain-core=<version>`), sources in `ported/python3-langchain-core/<version>/`, results per version in `tests/results/`. Newer upstream releases: `scripts/check-updates python3-langchain-core`; port one with `scripts/port-update python3-langchain-core`.
 
 <details><summary>recipe.sh</summary>
 
@@ -217,9 +219,9 @@ This recipe builds **1.9.5**. Every version stays available: packages in `dists/
 # callbacks and tracing hooks.
 # Pure Python: the published wheel is platform independent, so it is
 # installed as released (see scripts/lib/pywheel.sh).
-VERSION=1.9.5
-TARBALL=https://files.pythonhosted.org/packages/7b/8f/1041557ebf6acb3a9e11e802216e2a79479a951409165fa11eb0f46a2b36/langchain_core-1.9.5-py3-none-any.whl
-SHA256=4547d020187d68b430185647b6ab07ae9005a422e42e4d7198b50b9e4e33be3f
+VERSION=1.9.6
+TARBALL=https://files.pythonhosted.org/packages/2b/93/d5b02dc907926feacdf92d2d934e578c302d0ee67e7a48de523d01ff48f6/langchain_core-1.9.6-py3-none-any.whl
+SHA256=d9ea6c5c1740cebb045b0f9d7bf05108d751ffcc97864ace27de62507048d275
 DEPS="python3 python3-certifi python3-httpx python3-jsonpatch python3-jsonpointer python3-langchain-protocol python3-langsmith python3-packaging python3-pydantic python3-pyyaml python3-tenacity python3-typing-extensions python3-uuid-utils"
 # Python modules are imported, not linked: what they need is named here.
 RUNTIME_DEPS="python3 python3-certifi python3-httpx python3-jsonpatch python3-jsonpointer python3-langchain-protocol python3-langsmith python3-packaging python3-pydantic python3-pyyaml python3-tenacity python3-typing-extensions python3-uuid-utils"

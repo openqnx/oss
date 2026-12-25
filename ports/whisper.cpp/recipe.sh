@@ -1,8 +1,8 @@
 # whisper.cpp: OpenAI Whisper speech recognition in C/C++ on ggml, CPU
 # inference (the library, whisper-cli, the server), with QNX's changes
-# (patches/0001, from github.com/qnx-ports/whisper.cpp; the commit QNX's
-# port is based on).
-VERSION=0_git20260728; GIT=https://github.com/ggml-org/whisper.cpp.git; COMMIT=97c56f1dc1d1100a9d859c865a20c82d22f823ed
+# (patches/0001, from github.com/qnx-ports/whisper.cpp, carried over to
+# the upstream release; COMMIT is the commit of the v1.9.6 tag).
+VERSION=1.9.6; GIT=https://github.com/ggml-org/whisper.cpp.git; COMMIT=96ec4d9823e9d0211944172da35f9f29134af990
 DEPS=""
 BUILDSYS=cmake
 # It carries its own ggml (libggml*.so, ggml.h), as stable-diffusion.cpp and
@@ -12,7 +12,10 @@ BUILDSYS=cmake
 # $ORIGIN (docs/porting-hazards.md).
 OPT="$PREFIX/opt/whisper.cpp"
 CMAKE_ARGS_EXTRA=( -DCMAKE_INSTALL_PREFIX="$OPT" -DCMAKE_INSTALL_RPATH="$OPT/lib" -DCMAKE_BUILD_WITH_INSTALL_RPATH=ON -DBUILD_SHARED_LIBS=ON -DGGML_STATIC=OFF -DWHISPER_BUILD_TESTS=OFF -DWHISPER_BUILD_EXAMPLES=ON
-                   -DWHISPER_BUILD_SERVER=ON -DWHISPER_SDL2=OFF -DGGML_NATIVE=OFF -DGGML_OPENMP=OFF -DGGML_VULKAN=OFF -DWHISPER_CURL=OFF )
+                   -DWHISPER_BUILD_SERVER=ON -DWHISPER_SDL2=OFF -DGGML_NATIVE=OFF -DGGML_OPENMP=OFF -DGGML_VULKAN=OFF -DWHISPER_CURL=OFF
+                   -DWHISPER_BUILD_IS_DEV=OFF )
+# WHISPER_BUILD_IS_DEV=OFF: this is a release tag; left at its default the
+# build calls itself "1.9.6-dev" (whisper_version(), whisper.pc).
 do_install() {
   DESTDIR="$STAGE" cmake --install "$B" || return 1
   local p; mkdir -p "$STAGE$PREFIX/bin"

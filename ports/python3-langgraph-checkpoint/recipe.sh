@@ -4,9 +4,9 @@
 # dataclasses, datetimes and UUIDs.
 # Pure Python: the published wheel is platform independent, so it is
 # installed as released (see scripts/lib/pywheel.sh).
-VERSION=4.4.1
-TARBALL=https://files.pythonhosted.org/packages/38/d1/03e832a675854b18db6b948705448663a5a07cbe3d2434402c2d5c4db597/langgraph_checkpoint-4.4.1-py3-none-any.whl
-SHA256=d9c837ba72357cb366d83de03fd3418826b45541e4347dcad3b0f6b4e14b8a23
+VERSION=4.4.2
+TARBALL=https://files.pythonhosted.org/packages/c8/38/0db79d7282d4b981ca1a90e485d47d5b76ea8a9e32e231f6968ac434f0b0/langgraph_checkpoint-4.4.2-py3-none-any.whl
+SHA256=fa1db23d1c4754875950dc8a9b26b8848ce85737011f29a187a5011e047b63c6
 DEPS="python3 python3-langchain-core python3-ormsgpack"
 # Python modules are imported, not linked: what they need is named here.
 RUNTIME_DEPS="python3 python3-langchain-core python3-ormsgpack"

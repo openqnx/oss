@@ -1,4 +1,4 @@
-# python3-openai 3.74.1
+# python3-openai 3.76.1
 
 > OpenAI API client library for Python (chat, responses, embeddings, streaming)
 
@@ -6,8 +6,8 @@
 
 | | |
 |---|---|
-| Upstream | https://files.pythonhosted.org/packages/b3/a5/1769fc64d784b4678f0d7b385aad5fd2789edcfa3cd4423bdfb2ee64c579/openai-3.74.1-py3-none-any.whl |
-| SHA-256 | `9ec74ea45877387c6eb84c18eeedf2b7ca1327cd164d1a3abe1cb0d36cd28c6a` |
+| Upstream | https://files.pythonhosted.org/packages/f3/61/ece77de9ae7836ad65189d32c01ad19cb646e65fb3255d77ba7e7c919796/openai-3.76.1-py3-none-any.whl |
+| SHA-256 | `7f19d5b371e35f9b95d78b1c2102ce50081dae78ff322d920bdc5b1a9de25eb8` |
 | Build system | custom (see recipe) |
 | QNX patches | 0 |
 | Build dependencies | [`python3`](../python3/) [`python3-anyio`](../python3-anyio/) [`python3-httpx2`](../python3-httpx2/) [`python3-jiter`](../python3-jiter/) [`python3-pydantic`](../python3-pydantic/) [`python3-sniffio`](../python3-sniffio/) [`python3-typing-extensions`](../python3-typing-extensions/) |
@@ -79,10 +79,10 @@ source ./env.sh aarch64le              # or x86_64; once per shell
 ### 2. Get the upstream source
 
 ```bash
-URL=https://files.pythonhosted.org/packages/b3/a5/1769fc64d784b4678f0d7b385aad5fd2789edcfa3cd4423bdfb2ee64c579/openai-3.74.1-py3-none-any.whl
+URL=https://files.pythonhosted.org/packages/f3/61/ece77de9ae7836ad65189d32c01ad19cb646e65fb3255d77ba7e7c919796/openai-3.76.1-py3-none-any.whl
 mkdir -p dist src/python3-openai
 curl -fL -o dist/$(basename $URL) $URL
-echo "9ec74ea45877387c6eb84c18eeedf2b7ca1327cd164d1a3abe1cb0d36cd28c6a  dist/$(basename $URL)" | sha256sum -c -
+echo "7f19d5b371e35f9b95d78b1c2102ce50081dae78ff322d920bdc5b1a9de25eb8  dist/$(basename $URL)" | sha256sum -c -
 tar xf dist/$(basename $URL) -C src/python3-openai --strip-components=1
 ```
 
@@ -115,7 +115,7 @@ Or all of steps 2–4 at once: `./scripts/qnxbuild -a $QNX_ARCH python3-openai`.
 
 ### 5. What it installs
 
-2384 files under `/usr/local`.
+2385 files under `/usr/local`.
 
 The complete list is `stage/<arch>/.manifest/python3-openai` after a build.
 
@@ -200,14 +200,16 @@ Results recorded in [`tests/results/`](../../tests/results/) (`scripts/record-re
 |---|---|---|---|---|---|---|
 | aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | python3-openai 3.66.0-r0 | ✅ PASS | 2026-12-16 | [log](../../tests/logs/8.0.6/aarch64le/python3-openai-3.66.0-r0.log) |
 | aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | python3-openai 3.74.1-r0 | ✅ PASS | 2026-12-21 | [log](../../tests/logs/8.0.6/aarch64le/python3-openai-3.74.1-r0.log) |
+| aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | python3-openai 3.76.1-r0 | ✅ PASS | 2026-12-25 | [log](../../tests/logs/8.0.6/aarch64le/python3-openai-3.76.1-r0.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | python3-openai 3.66.0-r0 | ✅ PASS | 2026-12-16 | [log](../../tests/logs/8.0.6/x86_64/python3-openai-3.66.0-r0.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | python3-openai 3.74.1-r0 | ✅ PASS | 2026-12-21 | [log](../../tests/logs/8.0.6/x86_64/python3-openai-3.74.1-r0.log) |
+| x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | python3-openai 3.76.1-r0 | ✅ PASS | 2026-12-25 | [log](../../tests/logs/8.0.6/x86_64/python3-openai-3.76.1-r0.log) |
 
 The targets are stock QNX SDP 8.0 QEMU images; [docs/qemu-test-vms.md](../../docs/qemu-test-vms.md) shows how to build the same ones and run the same commands yourself.
 
 ## Versions
 
-This recipe builds **3.74.1**. Kept from earlier: `3.66.0` ([recipe and patches](versions/3.66.0/)). Every version stays available: packages in `dists/8.0/<arch>/` (`apk add python3-openai=<version>`), sources in `ported/python3-openai/<version>/`, results per version in `tests/results/`. Newer upstream releases: `scripts/check-updates python3-openai`; port one with `scripts/port-update python3-openai`.
+This recipe builds **3.76.1**. Kept from earlier: `3.66.0` ([recipe and patches](versions/3.66.0/)), `3.74.1` ([recipe and patches](versions/3.74.1/)). Every version stays available: packages in `dists/8.0/<arch>/` (`apk add python3-openai=<version>`), sources in `ported/python3-openai/<version>/`, results per version in `tests/results/`. Newer upstream releases: `scripts/check-updates python3-openai`; port one with `scripts/port-update python3-openai`.
 
 <details><summary>recipe.sh</summary>
 
@@ -220,9 +222,9 @@ This recipe builds **3.74.1**. Kept from earlier: `3.66.0` ([recipe and patches]
 # llama.cpp or vLLM. HTTP through httpx2, partial JSON through jiter.
 # Pure Python: the published wheel is platform independent, so it is
 # installed as released (see scripts/lib/pywheel.sh).
-VERSION=3.74.1
-TARBALL=https://files.pythonhosted.org/packages/b3/a5/1769fc64d784b4678f0d7b385aad5fd2789edcfa3cd4423bdfb2ee64c579/openai-3.74.1-py3-none-any.whl
-SHA256=9ec74ea45877387c6eb84c18eeedf2b7ca1327cd164d1a3abe1cb0d36cd28c6a
+VERSION=3.76.1
+TARBALL=https://files.pythonhosted.org/packages/f3/61/ece77de9ae7836ad65189d32c01ad19cb646e65fb3255d77ba7e7c919796/openai-3.76.1-py3-none-any.whl
+SHA256=7f19d5b371e35f9b95d78b1c2102ce50081dae78ff322d920bdc5b1a9de25eb8
 DEPS="python3 python3-anyio python3-httpx2 python3-jiter python3-pydantic python3-sniffio python3-typing-extensions"
 # Python modules are imported, not linked: what they need is named here.
 RUNTIME_DEPS="python3 python3-anyio python3-httpx2 python3-jiter python3-pydantic python3-sniffio python3-typing-extensions"

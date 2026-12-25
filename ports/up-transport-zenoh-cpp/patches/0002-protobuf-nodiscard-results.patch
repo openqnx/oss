@@ -1,0 +1,36 @@
+Check the results of SerializeToArray() and ParseFromArray().
+
+Recent protobuf releases (37 here) declare MessageLite's serialize and
+parse functions [[nodiscard]]. ZenohUTransport ignored both results when
+it converts UAttributes to and from a Zenoh attachment, and the project
+builds with -Werror ("ignoring return value of ... declared with attribute
+'nodiscard'"). Log a failure, as the neighbouring checks do; what the
+functions return to their callers is unchanged.
+
+Upstream-Status: Pending
+
+--- a/src/ZenohUTransport.cpp
++++ b/src/ZenohUTransport.cpp
+@@ -91,7 +91,10 @@
+ 	std::vector<uint8_t> version = {UATTRIBUTE_VERSION};
+ 
+ 	std::vector<uint8_t> data(attributes.ByteSizeLong());
+-	attributes.SerializeToArray(data.data(), static_cast<int>(data.size()));
++	if (!attributes.SerializeToArray(data.data(),
++	                                 static_cast<int>(data.size()))) {
++		spdlog::error("uattributesToAttachment: serialization failed");
++	}
+ 
+ 	res.emplace_back("", version);
+ 	res.emplace_back("", data);
+@@ -116,7 +119,9 @@
+ 	};
+ 	v1::UAttributes res;
+ 	const std::vector<uint8_t> data = attachment_vec[1].second;
+-	res.ParseFromArray(data.data(), static_cast<int>(data.size()));
++	if (!res.ParseFromArray(data.data(), static_cast<int>(data.size()))) {
++		spdlog::error("attachmentToUAttributes: parsing failed");
++	}
+ 	return res;
+ }
+ 

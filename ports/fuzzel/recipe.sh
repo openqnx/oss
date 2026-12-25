@@ -3,7 +3,7 @@
 # their icons, filters them as you type (fuzzy or exact matching) and starts
 # the selected one; with --dmenu it reads the entries from stdin and prints
 # the choice. Fonts through fcft, drawing with pixman. Needs wlr-layer-shell.
-VERSION=1.15.0; GIT=https://codeberg.org/dnkl/fuzzel.git; REF=1.15.0
+VERSION=1.15.1; GIT=https://codeberg.org/dnkl/fuzzel.git; REF=1.15.1
 DEPS="pixman wayland wayland-protocols libxkbcommon fontconfig tllist fcft libpng linux-headers-input-codes"
 # Keyboard layouts are compiled at start from xkeyboard-config's data.
 RUNTIME_DEPS="xkeyboard-config"

@@ -10,7 +10,7 @@
 | Build system | custom (see recipe) |
 | QNX patches | 0 |
 | Build dependencies | [`ros2`](../ros2/) [`ros2-jazzy-control`](../ros2-jazzy-control/) [`ompl`](../ompl/) [`ruckig`](../ruckig/) [`fcl`](../fcl/) [`libccd`](../libccd/) [`octomap`](../octomap/) [`bullet3`](../bullet3/) [`osqp`](../osqp/) [`qhull`](../qhull/) [`assimp`](../assimp/) [`boost`](../boost/) [`eigen`](../eigen/) [`tinyxml2`](../tinyxml2/) [`fmt`](../fmt/) |
-| Run-time dependencies | [`assimp`](../assimp/) [`boost`](../boost/) [`bullet3`](../bullet3/) [`console_bridge`](../console_bridge/) [`fastcdr`](../fastcdr/) [`fcl`](../fcl/) [`fmt`](../fmt/) [`octomap`](../octomap/) [`ompl`](../ompl/) [`openssl`](../openssl/) [`orocos-kdl`](../orocos-kdl/) [`osqp`](../osqp/) [`python3`](../python3/) [`qhull`](../qhull/) [`ruckig`](../ruckig/) [`tinyxml2`](../tinyxml2/) [`urdfdom`](../urdfdom/) |
+| Run-time dependencies | [`assimp`](../assimp/) [`boost`](../boost/) [`bullet3`](../bullet3/) [`console_bridge`](../console_bridge/) [`fastcdr`](../fastcdr/) [`fcl`](../fcl/) [`fmt`](../fmt/) [`octomap`](../octomap/) [`ompl`](../ompl/) [`openssl`](../openssl/) [`orocos-kdl`](../orocos-kdl/) [`osqp`](../osqp/) [`python3`](../python3/) [`qhull`](../qhull/) [`ruckig`](../ruckig/) [`tinyxml2`](../tinyxml2/) |
 | Targets | QNX SDP 8.0 — `aarch64le`, `x86_64` |
 | On-target test | [`test_ros2_jazzy_moveit2`](../../tests/src/) |
 
@@ -85,7 +85,7 @@ None — the upstream source builds for QNX unmodified; everything QNX-specific 
 
 More QNX changes, outside the main source tree:
 
-- [`repo-patches/`](repo-patches/) — 8 one patch per repository of a multi-repository source (repo-patches/MAP)
+- [`repo-patches/`](repo-patches/) — 9 one patch per repository of a multi-repository source (repo-patches/MAP)
 
 ### 4. Configure, build and install into the staging tree
 
@@ -98,12 +98,13 @@ S=src/ros2-jazzy-moveit2; B=build/$QNX_ARCH/ros2-jazzy-moveit2; mkdir -p $B
 Why the configuration looks like this (from [`recipe.sh`](recipe.sh)):
 
 - MoveIt 2 for ROS 2 Jazzy, a core that builds and runs headless: moveit_core (robot model and state, kinematics, collision detection with FCL and Bullet, planning scene, trajectory processing with Ruckig and TOTG), the planners (OMPL, Pilz industrial motion planner, CHOMP, STOMP), the KDL/SRV/cached IK kinematics plugins, moveit_ros planning, warehouse, move_group and its capabilities, MoveItCpp and the planning interface (MoveGroupInterface), MoveIt Servo, benchmarks, and the controller managers (simple, ros2_control) -- with geometric_shapes, srdfdom, random_numbers, eigen_stl_containers, moveit_msgs, octomap_msgs, object_recognition_msgs, warehouse_ros and the STOMP library. An overlay on the ros2 and ros2-jazzy-control components, installed into the ROS prefix (/usr/local/opt/ros/jazzy), built as ports/ros2-rviz is. Upstream sources at the tags in moveit2.repos -- qnx-ports/aports extra/ ros2-jazzy-moveit2's set and versions (VERSION is its date); QNX changes in repo-patches/ (MAP says where). Built against this tree's OMPL, Ruckig, FCL, libccd, octomap, Bullet, OSQP, qhull and assimp. Not built: the GUIs -- moveit_ros_visualization (RViz plugins), moveit_setup_assistant and its framework/plugins --, moveit_ros_robot_interaction (interactive markers, which come with ros2-rviz), moveit_ros_perception (OpenGL depth-image filter, octomap updater; QNX has no desktop GL) and moveit_py (Python bindings).
+- EIGEN3_INCLUDE_DIRS: Eigen 5's package file defines only the Eigen3::Eigen target, and moveit_ros_planning, moveit_ros_perception and moveit_ros_occupancy_map_monitor still put ${EIGEN3_INCLUDE_DIRS} on the include path.
 
 Or all of steps 2–4 at once: `./scripts/qnxbuild -a $QNX_ARCH ros2-jazzy-moveit2`.
 
 ### 5. What it installs
 
-4647 files under `/usr/local`.
+4653 files under `/usr/local`.
 
 The complete list is `stage/<arch>/.manifest/ros2-jazzy-moveit2` after a build.
 
@@ -186,6 +187,9 @@ Results recorded in [`tests/results/`](../../tests/results/) (`scripts/record-re
 | aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | ros2-jazzy-moveit2 20260128-r6 | ✅ PASS | 2026-12-12 | [log](../../tests/logs/8.0.6/aarch64le/ros2-jazzy-moveit2-20260128-r6.log) |
 | aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | ros2-jazzy-moveit2 20260128-r7 | ✅ PASS | 2026-12-17 | [log](../../tests/logs/8.0.6/aarch64le/ros2-jazzy-moveit2-20260128-r7.log) |
 | aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | ros2-jazzy-moveit2 20260128-r8 | ✅ PASS | 2026-12-24 | [log](../../tests/logs/8.0.6/aarch64le/ros2-jazzy-moveit2-20260128-r8.log) |
+| aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | ros2-jazzy-moveit2 20260128-r10 | ✅ PASS | 2026-12-25 | [log](../../tests/logs/8.0.6/aarch64le/ros2-jazzy-moveit2-20260128-r10.log) |
+| aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | ros2-jazzy-moveit2 20260128-r11 | ✅ PASS | 2026-12-25 | [log](../../tests/logs/8.0.6/aarch64le/ros2-jazzy-moveit2-20260128-r11.log) |
+| aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | ros2-jazzy-moveit2 20260128-r9 | ✅ PASS | 2026-12-25 | [log](../../tests/logs/8.0.6/aarch64le/ros2-jazzy-moveit2-20260128-r9.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image | apk:local-dists | ros2-jazzy-moveit2 20260128-r1 | ✅ PASS | 2026-11-10 | [log](../../tests/logs/x86_64/ros2-jazzy-moveit2-20260128-r1.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | ros2-jazzy-moveit2 20260128-r0 | ✅ PASS | 2026-11-21 | [log](../../tests/logs/8.0.6/x86_64/ros2-jazzy-moveit2-20260128-r0.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | ros2-jazzy-moveit2 20260128-r1 | ✅ PASS | 2026-11-23 | [log](../../tests/logs/8.0.6/x86_64/ros2-jazzy-moveit2-20260128-r1.log) |
@@ -196,6 +200,9 @@ Results recorded in [`tests/results/`](../../tests/results/) (`scripts/record-re
 | x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | ros2-jazzy-moveit2 20260128-r6 | ✅ PASS | 2026-12-13 | [log](../../tests/logs/8.0.6/x86_64/ros2-jazzy-moveit2-20260128-r6.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | ros2-jazzy-moveit2 20260128-r7 | ✅ PASS | 2026-12-17 | [log](../../tests/logs/8.0.6/x86_64/ros2-jazzy-moveit2-20260128-r7.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | ros2-jazzy-moveit2 20260128-r8 | ✅ PASS | 2026-12-23 | [log](../../tests/logs/8.0.6/x86_64/ros2-jazzy-moveit2-20260128-r8.log) |
+| x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | ros2-jazzy-moveit2 20260128-r10 | ✅ PASS | 2026-12-25 | [log](../../tests/logs/8.0.6/x86_64/ros2-jazzy-moveit2-20260128-r10.log) |
+| x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | ros2-jazzy-moveit2 20260128-r11 | ✅ PASS | 2026-12-25 | [log](../../tests/logs/8.0.6/x86_64/ros2-jazzy-moveit2-20260128-r11.log) |
+| x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | ros2-jazzy-moveit2 20260128-r9 | ✅ PASS | 2026-12-25 | [log](../../tests/logs/8.0.6/x86_64/ros2-jazzy-moveit2-20260128-r9.log) |
 
 The targets are stock QNX SDP 8.0 QEMU images; [docs/qemu-test-vms.md](../../docs/qemu-test-vms.md) shows how to build the same ones and run the same commands yourself.
 
@@ -240,7 +247,11 @@ OVERLAY_IGNORE="src/moveit/moveit2/moveit_ros/visualization src/moveit/moveit2/m
 src/moveit/moveit2/moveit_ros/robot_interaction src/moveit/moveit2/moveit_ros/perception src/moveit/moveit2/moveit_py
 src/moveit/moveit2/moveit_ros/moveit_ros src/moveit/moveit2/moveit src/moveit/moveit2/moveit_runtime
 src/moveit/moveit2/moveit_planners/moveit_planners src/moveit/moveit2/moveit_kinematics/test"
-OVERLAY_CMAKE_ARGS=( -DWITH_OPENGL=OFF -DBUILD_TESTING=OFF )
+# EIGEN3_INCLUDE_DIRS: Eigen 5's package file defines only the Eigen3::Eigen
+# target, and moveit_ros_planning, moveit_ros_perception and
+# moveit_ros_occupancy_map_monitor still put ${EIGEN3_INCLUDE_DIRS} on the include path.
+OVERLAY_CMAKE_ARGS=( -DWITH_OPENGL=OFF -DBUILD_TESTING=OFF
+                     -DEIGEN3_INCLUDE_DIRS="$STAGE_SYSROOT$PREFIX/include/eigen3" )
 OVERLAY_PIP=""
 ```
 </details>

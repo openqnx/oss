@@ -1,0 +1,36 @@
+http-ntlm: build against Nettle 4 (digest functions take no length).
+
+wget links Nettle directly for NTLM authentication (MD4 and DES in
+src/http-ntlm.c) when it is built with GnuTLS.  Nettle 4.0 removed the
+length argument of all *_digest functions -- they always write the whole
+digest -- so nettle_md4_digest(&MD4, MD4_DIGEST_SIZE, ntbuffer) no longer
+compiles ("too many arguments to function").  Call it with two arguments
+when <nettle/version.h> says Nettle 4 or newer; the three-argument call is
+kept for older versions.  The digest written is the same 16 bytes.
+
+Upstream-Status: Pending
+
+--- a/src/http-ntlm.c
++++ b/src/http-ntlm.c
+@@ -48,6 +48,7 @@
+ #ifdef HAVE_NETTLE
+ # include <nettle/md4.h>
+ # include <nettle/des.h>
++# include <nettle/version.h>
+ #else
+ # include <openssl/des.h>
+ # include <openssl/md4.h>
+@@ -322,7 +323,13 @@
+ #ifdef HAVE_NETTLE
+     nettle_md4_init(&MD4);
+     nettle_md4_update(&MD4, (unsigned) (2 * len), pw4);
++# if NETTLE_VERSION_MAJOR >= 4
++    /* Nettle 4: the digest functions lost their length argument and always
++       write the whole digest (MD4_DIGEST_SIZE bytes).  */
++    nettle_md4_digest(&MD4, ntbuffer);
++# else
+     nettle_md4_digest(&MD4, MD4_DIGEST_SIZE, ntbuffer);
++# endif
+ #else
+     /* create NT hashed password */
+     MD4_Init(&MD4);

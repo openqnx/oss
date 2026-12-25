@@ -1,4 +1,4 @@
-# libvalkey 0.5.0
+# libvalkey 0.6.0
 
 > Valkey client library in C (with cluster and TLS support)
 
@@ -6,7 +6,7 @@
 
 | | |
 |---|---|
-| Upstream | https://github.com/valkey-io/libvalkey.git (tag `0.5.0`) |
+| Upstream | https://github.com/valkey-io/libvalkey.git (tag `0.6.0`) |
 | Build system | CMake |
 | QNX patches | 0 |
 | Build dependencies | [`openssl`](../openssl/) |
@@ -76,7 +76,7 @@ source ./env.sh aarch64le              # or x86_64; once per shell
 ### 2. Get the upstream source
 
 ```bash
-git clone --depth 1 -b 0.5.0 --recurse-submodules --shallow-submodules \
+git clone --depth 1 -b 0.6.0 --recurse-submodules --shallow-submodules \
     https://github.com/valkey-io/libvalkey.git src/libvalkey
 ```
 
@@ -112,11 +112,11 @@ Or all of steps 2–4 at once: `./scripts/qnxbuild -a $QNX_ARCH libvalkey`.
 
 ```
 /usr/local/lib/libvalkey.so
-/usr/local/lib/libvalkey.so.0
-/usr/local/lib/libvalkey.so.0.5.0
+/usr/local/lib/libvalkey.so.0.6
+/usr/local/lib/libvalkey.so.0.6.0
 /usr/local/lib/libvalkey_tls.so
-/usr/local/lib/libvalkey_tls.so.0
-/usr/local/lib/libvalkey_tls.so.0.5.0
+/usr/local/lib/libvalkey_tls.so.0.6
+/usr/local/lib/libvalkey_tls.so.0.6.0
 ```
 
 The complete list is `stage/<arch>/.manifest/libvalkey` after a build.
@@ -209,16 +209,18 @@ Results recorded in [`tests/results/`](../../tests/results/) (`scripts/record-re
 | aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | libvalkey 0.5.0-r0 | ✅ PASS | 2026-11-24 | [log](../../tests/logs/8.0.6/aarch64le/libvalkey-0.5.0-r0.log) |
 | aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | libvalkey 0.5.0-r1 | ✅ PASS | 2026-11-27 | [log](../../tests/logs/8.0.6/aarch64le/libvalkey-0.5.0-r1.log) |
 | aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | libvalkey 0.5.0-r2 | ✅ PASS | 2026-12-24 | [log](../../tests/logs/8.0.6/aarch64le/libvalkey-0.5.0-r2.log) |
+| aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | libvalkey 0.6.0-r0 | ✅ PASS | 2026-12-25 | [log](../../tests/logs/8.0.6/aarch64le/libvalkey-0.6.0-r0.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image | apk:local-dists | libvalkey 0.5.0-r0 | ✅ PASS | 2026-11-04 | [log](../../tests/logs/x86_64/libvalkey-0.5.0-r0.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | libvalkey 0.5.0-r0 | ✅ PASS | 2026-11-24 | [log](../../tests/logs/8.0.6/x86_64/libvalkey-0.5.0-r0.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | libvalkey 0.5.0-r1 | ✅ PASS | 2026-11-27 | [log](../../tests/logs/8.0.6/x86_64/libvalkey-0.5.0-r1.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | libvalkey 0.5.0-r2 | ✅ PASS | 2026-12-23 | [log](../../tests/logs/8.0.6/x86_64/libvalkey-0.5.0-r2.log) |
+| x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | libvalkey 0.6.0-r0 | ✅ PASS | 2026-12-25 | [log](../../tests/logs/8.0.6/x86_64/libvalkey-0.6.0-r0.log) |
 
 The targets are stock QNX SDP 8.0 QEMU images; [docs/qemu-test-vms.md](../../docs/qemu-test-vms.md) shows how to build the same ones and run the same commands yourself.
 
 ## Versions
 
-This recipe builds **0.5.0**. Every version stays available: packages in `dists/8.0/<arch>/` (`apk add libvalkey=<version>`), sources in `ported/libvalkey/<version>/`, results per version in `tests/results/`. Newer upstream releases: `scripts/check-updates libvalkey`; port one with `scripts/port-update libvalkey`.
+This recipe builds **0.6.0**. Kept from earlier: `0.5.0` ([recipe and patches](versions/0.5.0/)). Every version stays available: packages in `dists/8.0/<arch>/` (`apk add libvalkey=<version>`), sources in `ported/libvalkey/<version>/`, results per version in `tests/results/`. Newer upstream releases: `scripts/check-updates libvalkey`; port one with `scripts/port-update libvalkey`.
 
 <details><summary>recipe.sh</summary>
 
@@ -226,7 +228,7 @@ This recipe builds **0.5.0**. Every version stays available: packages in `dists/
 # libvalkey: the Valkey project's C client library (a hiredis fork with
 # cluster support), with its TLS layer (libvalkey_tls) against the staged
 # OpenSSL. RDMA support is Linux-only (rdma-core) and stays off.
-VERSION=0.5.0; GIT=https://github.com/valkey-io/libvalkey.git; REF=0.5.0
+VERSION=0.6.0; GIT=https://github.com/valkey-io/libvalkey.git; REF=0.6.0
 DEPS="openssl"
 BUILDSYS=cmake
 # Tests off: they need a running valkey-server on the build machine.

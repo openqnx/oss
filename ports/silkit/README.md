@@ -1,4 +1,4 @@
-# silkit 5.0.8
+# silkit 5.0.9
 
 > Open-source library for connecting software-in-the-loop simulations
 
@@ -6,7 +6,7 @@
 
 | | |
 |---|---|
-| Upstream | https://github.com/vectorgrp/sil-kit.git (tag `v5.0.8`) |
+| Upstream | https://github.com/vectorgrp/sil-kit.git (tag `v5.0.9`) |
 | Build system | CMake |
 | QNX patches | 1 |
 | Build dependencies | none |
@@ -72,7 +72,7 @@ No other component has to be built first.
 ### 2. Get the upstream source
 
 ```bash
-git clone --depth 1 -b v5.0.8 --recurse-submodules --shallow-submodules \
+git clone --depth 1 -b v5.0.9 --recurse-submodules --shallow-submodules \
     https://github.com/vectorgrp/sil-kit.git src/silkit
 ```
 
@@ -126,7 +126,7 @@ Or all of steps 2–4 at once: `./scripts/qnxbuild -a $QNX_ARCH silkit`.
 
 ### 5. What it installs
 
-135 files under `/usr/local`: 1 shared-library entries, 3 programs, 127 headers.
+140 files under `/usr/local`: 1 shared-library entries, 3 programs, 132 headers.
 
 ```
 /usr/local/lib/libSilKit.so
@@ -208,15 +208,17 @@ Results recorded in [`tests/results/`](../../tests/results/) (`scripts/record-re
 | aarch64le | QEMU aarch64le, vanilla mkqnximage image | apk:local-dists | silkit 5.0.8-r1 | ✅ PASS | 2026-11-01 | [log](../../tests/logs/aarch64le/silkit-5.0.8-r1.log) |
 | aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | silkit 5.0.8-r0 | ✅ PASS | 2026-11-25 | [log](../../tests/logs/8.0.6/aarch64le/silkit-5.0.8-r0.log) |
 | aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | silkit 5.0.8-r1 | ✅ PASS | 2026-11-28 | [log](../../tests/logs/8.0.6/aarch64le/silkit-5.0.8-r1.log) |
+| aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | silkit 5.0.9-r0 | ✅ PASS | 2026-12-25 | [log](../../tests/logs/8.0.6/aarch64le/silkit-5.0.9-r0.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image | apk:local-dists | silkit 5.0.8-r1 | ✅ PASS | 2026-11-01 | [log](../../tests/logs/x86_64/silkit-5.0.8-r1.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | silkit 5.0.8-r0 | ✅ PASS | 2026-11-24 | [log](../../tests/logs/8.0.6/x86_64/silkit-5.0.8-r0.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | silkit 5.0.8-r1 | ✅ PASS | 2026-11-27 | [log](../../tests/logs/8.0.6/x86_64/silkit-5.0.8-r1.log) |
+| x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | silkit 5.0.9-r0 | ✅ PASS | 2026-12-25 | [log](../../tests/logs/8.0.6/x86_64/silkit-5.0.9-r0.log) |
 
 The targets are stock QNX SDP 8.0 QEMU images; [docs/qemu-test-vms.md](../../docs/qemu-test-vms.md) shows how to build the same ones and run the same commands yourself.
 
 ## Versions
 
-This recipe builds **5.0.8**. Every version stays available: packages in `dists/8.0/<arch>/` (`apk add silkit=<version>`), sources in `ported/silkit/<version>/`, results per version in `tests/results/`. Newer upstream releases: `scripts/check-updates silkit`; port one with `scripts/port-update silkit`.
+This recipe builds **5.0.9**. Kept from earlier: `5.0.8` ([recipe and patches](versions/5.0.8/)). Every version stays available: packages in `dists/8.0/<arch>/` (`apk add silkit=<version>`), sources in `ported/silkit/<version>/`, results per version in `tests/results/`. Newer upstream releases: `scripts/check-updates silkit`; port one with `scripts/port-update silkit`.
 
 <details><summary>recipe.sh</summary>
 
@@ -231,7 +233,7 @@ This recipe builds **5.0.8**. Every version stays available: packages in `dists/
 # bundled copies (git submodules), linked into libSilKit and not exported.
 # patches/0001: std::filesystem::current_path() throws on QNX when the
 # working directory is "/" (pathconf EINVAL); getcwd() instead.
-VERSION=5.0.8; GIT=https://github.com/vectorgrp/sil-kit.git; REF=v5.0.8
+VERSION=5.0.9; GIT=https://github.com/vectorgrp/sil-kit.git; REF=v5.0.9
 CMAKE_ARGS_EXTRA=( -DSILKIT_BUILD_DEMOS=OFF -DSILKIT_BUILD_TESTS=OFF -DSILKIT_BUILD_UTILITIES=ON
                    -DSILKIT_BUILD_DOCS=OFF -DSILKIT_BUILD_DASHBOARD=OFF -DSILKIT_BUILD_STATIC=OFF
                    -DSILKIT_USE_SYSTEM_LIBRARIES=OFF -DSILKIT_WARNINGS_AS_ERRORS=OFF

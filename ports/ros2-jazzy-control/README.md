@@ -9,7 +9,7 @@
 | Upstream | see recipe.sh |
 | Build system | custom (see recipe) |
 | QNX patches | 0 |
-| Build dependencies | [`ros2`](../ros2/) [`eigen`](../eigen/) [`boost`](../boost/) [`tinyxml2`](../tinyxml2/) [`fmt`](../fmt/) [`tl-expected`](../tl-expected/) |
+| Build dependencies | [`ros2`](../ros2/) [`eigen`](../eigen/) [`boost`](../boost/) [`tinyxml2`](../tinyxml2/) [`fmt`](../fmt/) [`tl-expected`](../tl-expected/) [`curl`](../curl/) [`openssl`](../openssl/) |
 | Run-time dependencies | [`console_bridge`](../console_bridge/) [`curl`](../curl/) [`fastcdr`](../fastcdr/) [`fmt`](../fmt/) [`orocos-kdl`](../orocos-kdl/) [`python3`](../python3/) [`tinyxml2`](../tinyxml2/) |
 | Targets | QNX SDP 8.0 — `aarch64le`, `x86_64` |
 | On-target test | [`test_ros2_jazzy_control`](../../tests/src/) |
@@ -67,7 +67,7 @@ source ./env.sh aarch64le              # or x86_64; once per shell
 **Build the dependencies first** (39 component(s)), or let `qnxbuild` do it:
 
 ```bash
-./scripts/qnxbuild ros2 eigen boost tinyxml2 fmt tl-expected
+./scripts/qnxbuild ros2 eigen boost tinyxml2 fmt tl-expected curl openssl
 ```
 
 <details><summary>Full build chain (39)</summary>
@@ -99,13 +99,13 @@ Why the configuration looks like this (from [`recipe.sh`](recipe.sh)):
 
 - ros2_control for ROS 2 Jazzy -- the controller manager, hardware interface (with mock_components' GenericSystem), controller interface, joint limits, transmissions, ros2controlcli, and ros2_controllers (joint state / IMU / force-torque / range / pose broadcasters, forward command, joint trajectory, diff drive, tricycle, Ackermann/bicycle steering, mecanum, PID, admittance, gripper and GPIO controllers) with what they are built on: control_msgs, control_toolbox, realtime_tools, kinematics_interface (KDL), filters, diagnostics, angles, ackermann_msgs, xacro, pal_statistics, backward_ros, generate_parameter_library with RSL and cpp_polyfills, and topic_based_hardware_interfaces. An overlay workspace on the ros2 component, installed into its prefix (/usr/local/opt/ros/jazzy: source its setup.sh), built the way ports/ros2-rviz is. Upstream sources at the tags in control.repos -- the set and versions of qnx-ports/aports extra/ros2-jazzy-control (VERSION is its date); QNX changes in repo-patches/ (MAP says which repository each one is for). Not built: the GUIs (rqt_controller_manager, rqt_joint_trajectory_controller: rqt is not ported), kinematics_interface_pinocchio (Pinocchio is not ported), generate_parameter_library's example packages, and the ros2_control_demos (their launch files start RViz and Gazebo).
 - ros2: the ROS libraries and setup.sh it runs on (in the ROS prefix, not /usr/local/lib, so NEEDED does not show them); xacro and ros2controlcli are Python (the controller spawner locks with filelock); generate_parameter_library's Python runs at build time only.
-- STACK_DETAILS_AUTO_DETECT off: backward_ros otherwise found the binutils component's static libbfd.a in staging and linked it (with -liberty, which is not there); stack traces print addresses only, as without libdw/libbfd.
+- STACK_DETAILS_AUTO_DETECT off: backward_ros otherwise found the binutils component's static libbfd.a in staging and linked it (with -liberty, which is not there); stack traces print addresses only, as without libdw/libbfd. OPENSSL_ROOT_DIR: diagnostic_remote_logging uses the curl component, whose CURLConfig.cmake asks for the OpenSSL it was built with (find_dependency(OpenSSL "4")). Unguided, FindOpenSSL took the SDP's libcrypto 3.0 and configure stopped ("Found unsuitable version"). Point it at the openssl component.
 
 Or all of steps 2–4 at once: `./scripts/qnxbuild -a $QNX_ARCH ros2-jazzy-control`.
 
 ### 5. What it installs
 
-4756 files under `/usr/local`.
+4759 files under `/usr/local`.
 
 The complete list is `stage/<arch>/.manifest/ros2-jazzy-control` after a build.
 
@@ -186,6 +186,7 @@ Results recorded in [`tests/results/`](../../tests/results/) (`scripts/record-re
 | aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | ros2-jazzy-control 20260128-r5 | ✅ PASS | 2026-12-08 | [log](../../tests/logs/8.0.6/aarch64le/ros2-jazzy-control-20260128-r5.log) |
 | aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | ros2-jazzy-control 20260128-r6 | ✅ PASS | 2026-12-12 | [log](../../tests/logs/8.0.6/aarch64le/ros2-jazzy-control-20260128-r6.log) |
 | aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | ros2-jazzy-control 20260128-r7 | ✅ PASS | 2026-12-17 | [log](../../tests/logs/8.0.6/aarch64le/ros2-jazzy-control-20260128-r7.log) |
+| aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | ros2-jazzy-control 20260128-r8 | ✅ PASS | 2026-12-25 | [log](../../tests/logs/8.0.6/aarch64le/ros2-jazzy-control-20260128-r8.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image | apk:local-dists | ros2-jazzy-control 20260128-r2 | ✅ PASS | 2026-11-05 | [log](../../tests/logs/x86_64/ros2-jazzy-control-20260128-r2.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | ros2-jazzy-control 20260128-r0 | ✅ PASS | 2026-11-21 | [log](../../tests/logs/8.0.6/x86_64/ros2-jazzy-control-20260128-r0.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | ros2-jazzy-control 20260128-r1 | ✅ PASS | 2026-11-23 | [log](../../tests/logs/8.0.6/x86_64/ros2-jazzy-control-20260128-r1.log) |
@@ -195,6 +196,7 @@ Results recorded in [`tests/results/`](../../tests/results/) (`scripts/record-re
 | x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | ros2-jazzy-control 20260128-r5 | ✅ PASS | 2026-12-08 | [log](../../tests/logs/8.0.6/x86_64/ros2-jazzy-control-20260128-r5.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | ros2-jazzy-control 20260128-r6 | ✅ PASS | 2026-12-13 | [log](../../tests/logs/8.0.6/x86_64/ros2-jazzy-control-20260128-r6.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | ros2-jazzy-control 20260128-r7 | ✅ PASS | 2026-12-17 | [log](../../tests/logs/8.0.6/x86_64/ros2-jazzy-control-20260128-r7.log) |
+| x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | ros2-jazzy-control 20260128-r8 | ✅ PASS | 2026-12-25 | [log](../../tests/logs/8.0.6/x86_64/ros2-jazzy-control-20260128-r8.log) |
 
 The targets are stock QNX SDP 8.0 QEMU images; [docs/qemu-test-vms.md](../../docs/qemu-test-vms.md) shows how to build the same ones and run the same commands yourself.
 
@@ -226,7 +228,7 @@ VERSION=20260128
 # rqt is not ported), kinematics_interface_pinocchio (Pinocchio is not
 # ported), generate_parameter_library's example packages, and the
 # ros2_control_demos (their launch files start RViz and Gazebo).
-DEPS="ros2 eigen boost tinyxml2 fmt tl-expected"
+DEPS="ros2 eigen boost tinyxml2 fmt tl-expected curl openssl"
 # ros2: the ROS libraries and setup.sh it runs on (in the ROS prefix, not
 # /usr/local/lib, so NEEDED does not show them); xacro and ros2controlcli are
 # Python (the controller spawner locks with filelock); generate_parameter_library's
@@ -244,7 +246,12 @@ src/PickNikRobotics/generate_parameter_library/example_external"
 # STACK_DETAILS_AUTO_DETECT off: backward_ros otherwise found the binutils
 # component's static libbfd.a in staging and linked it (with -liberty, which
 # is not there); stack traces print addresses only, as without libdw/libbfd.
-OVERLAY_CMAKE_ARGS=( -DSTACK_DETAILS_AUTO_DETECT=OFF )
+# OPENSSL_ROOT_DIR: diagnostic_remote_logging uses the curl component, whose
+# CURLConfig.cmake asks for the OpenSSL it was built with (find_dependency(OpenSSL "4")).
+# Unguided, FindOpenSSL took the SDP's libcrypto 3.0 and configure stopped
+# ("Found unsuitable version"). Point it at the openssl component.
+OVERLAY_CMAKE_ARGS=( -DSTACK_DETAILS_AUTO_DETECT=OFF
+                     -DOPENSSL_ROOT_DIR="$STAGE_SYSROOT$PREFIX" )
 OVERLAY_PIP=""
 ```
 </details>

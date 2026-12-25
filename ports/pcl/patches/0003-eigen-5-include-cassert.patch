@@ -1,0 +1,15 @@
+Many PCL headers call assert() without including <cassert> (bfgs.h, pca.hpp, organized.hpp, ...); they got it through Eigen 3.4's headers. In a release build Eigen 5 no longer brings it in. Include it in pcl/pcl_macros.h, the macro header the rest of PCL builds on.
+
+Upstream-Status: Pending
+
+diff -ruN a/common/include/pcl/pcl_macros.h b/common/include/pcl/pcl_macros.h
+--- a/common/include/pcl/pcl_macros.h
++++ b/common/include/pcl/pcl_macros.h
+@@ -58,6 +58,7 @@
+ #ifndef _USE_MATH_DEFINES
+   #define _USE_MATH_DEFINES
+ #endif
++#include <cassert>
+ #include <cmath>
+ #include <cstdlib>
+ #include <iostream>

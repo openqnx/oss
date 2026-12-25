@@ -7,9 +7,9 @@
 # finds nothing). The optional C implementation (the separate psycopg-c
 # distribution, a Cython extension that also needs pg_config at build time)
 # is not built: the Python one is complete and needs no compiler.
-VERSION=3.3.10
-TARBALL=https://files.pythonhosted.org/packages/ec/4b/efb6c1e76188dac8eae5cf0f097eac7fc0af28691225bb673e3a19804a30/psycopg-3.3.10.tar.gz
-SHA256=29583a16c32c3472839df753e4297ce1b02511b3b0204d7f8e90c53de6a1d972
+VERSION=3.3.11
+TARBALL=https://files.pythonhosted.org/packages/dd/4d/f5955b4ab84f3625b65c54748def895646da82b5c98a89c59680401245c0/psycopg-3.3.11.tar.gz
+SHA256=4def5804265c295cf4ceb25687864f9e1dcb10960d2aa3696f00976e8c4583c4
 DEPS="python3"
 # Python modules are imported, not linked; libpq is loaded through ctypes.
 RUNTIME_DEPS="python3 postgresql"

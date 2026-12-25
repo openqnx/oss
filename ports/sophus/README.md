@@ -8,7 +8,7 @@
 |---|---|
 | Upstream | https://github.com/strasdat/Sophus.git (tag `1.24.6`) |
 | Build system | CMake |
-| QNX patches | 0 |
+| QNX patches | 1 |
 | Build dependencies | [`eigen`](../eigen/) |
 | Run-time dependencies | none (QNX SDP only) |
 | Targets | QNX SDP 8.0 — `aarch64le`, `x86_64` |
@@ -82,7 +82,15 @@ git clone --depth 1 -b 1.24.6 --recurse-submodules --shallow-submodules \
 
 ### 3. Apply the QNX patches
 
-None — the upstream source builds for QNX unmodified; everything QNX-specific is in the configuration below and in the shared toolchain files.
+1 patch(es), each a separate file in [`patches/`](patches/), applied in order:
+
+```bash
+patch -p1 -d src/sophus < ports/sophus/patches/0001-eigen-5-version-range.patch
+```
+
+**[`0001-eigen-5-version-range.patch`](patches/0001-eigen-5-version-range.patch)** — find_package(Eigen3 3.4.0) is answered by Eigen 5's version file as "3.4.0 only", so configure stopped with Eigen 5 installed. Ask for the range 3.4.0...5 instead.
+
+Touches: `CMakeLists.txt` · Upstream status: Inappropriate [upstream repository is archived]
 
 ### 4. Configure, build and install into the staging tree
 
@@ -200,9 +208,11 @@ Results recorded in [`tests/results/`](../../tests/results/) (`scripts/record-re
 | aarch64le | QEMU aarch64le, vanilla mkqnximage image | apk:local-dists | sophus 1.24.6-r0 | ✅ PASS | 2026-11-13 | [log](../../tests/logs/aarch64le/sophus-1.24.6-r0.log) |
 | aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | sophus 1.24.6-r0 | ✅ PASS | 2026-11-25 | [log](../../tests/logs/8.0.6/aarch64le/sophus-1.24.6-r0.log) |
 | aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | sophus 1.24.6-r1 | ✅ PASS | 2026-11-28 | [log](../../tests/logs/8.0.6/aarch64le/sophus-1.24.6-r1.log) |
+| aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | sophus 1.24.6-r2 | ✅ PASS | 2026-12-25 | [log](../../tests/logs/8.0.6/aarch64le/sophus-1.24.6-r2.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image | apk:local-dists | sophus 1.24.6-r0 | ✅ PASS | 2026-11-13 | [log](../../tests/logs/x86_64/sophus-1.24.6-r0.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | sophus 1.24.6-r0 | ✅ PASS | 2026-11-24 | [log](../../tests/logs/8.0.6/x86_64/sophus-1.24.6-r0.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | sophus 1.24.6-r1 | ✅ PASS | 2026-11-27 | [log](../../tests/logs/8.0.6/x86_64/sophus-1.24.6-r1.log) |
+| x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | sophus 1.24.6-r2 | ✅ PASS | 2026-12-25 | [log](../../tests/logs/8.0.6/x86_64/sophus-1.24.6-r2.log) |
 
 The targets are stock QNX SDP 8.0 QEMU images; [docs/qemu-test-vms.md](../../docs/qemu-test-vms.md) shows how to build the same ones and run the same commands yourself.
 

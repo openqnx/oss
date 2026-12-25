@@ -1,4 +1,4 @@
-# xtensor 0.27.2
+# xtensor 0.28.0
 
 > Header-only C++ multi-dimensional arrays with NumPy-style broadcasting
 
@@ -6,9 +6,9 @@
 
 | | |
 |---|---|
-| Upstream | https://github.com/xtensor-stack/xtensor.git (tag `0.27.2`) |
+| Upstream | https://github.com/xtensor-stack/xtensor.git (tag `0.28.0`) |
 | Build system | CMake |
-| QNX patches | 1 |
+| QNX patches | 0 |
 | Build dependencies | [`xtl`](../xtl/) [`xsimd`](../xsimd/) |
 | Run-time dependencies | none (QNX SDP only) |
 | Targets | QNX SDP 8.0 — `aarch64le`, `x86_64` |
@@ -76,26 +76,13 @@ source ./env.sh aarch64le              # or x86_64; once per shell
 ### 2. Get the upstream source
 
 ```bash
-git clone --depth 1 -b 0.27.2 --recurse-submodules --shallow-submodules \
+git clone --depth 1 -b 0.28.0 --recurse-submodules --shallow-submodules \
     https://github.com/xtensor-stack/xtensor.git src/xtensor
 ```
 
 ### 3. Apply the QNX patches
 
-1 patch(es), each a separate file in [`patches/`](patches/), applied in order:
-
-```bash
-patch -p1 -d src/xtensor < ports/xtensor/patches/0001-require-xsimd-14.patch
-```
-
-**[`0001-require-xsimd-14.patch`](patches/0001-require-xsimd-14.patch)** — Require xsimd 14, as upstream does after 0.27.1.
-
-> xsimd's CMake package accepts only requests for its own major version, so
-> xtensor 0.27.1's find_package(xsimd 13.2.0) rejects xsimd 14 (the version
-> ported here and the one QNX ships). Upstream xtensor moved to xsimd 14
-> right after 0.27.1 with exactly this change (37e4b58, "Upgraded to xsimd 14").
-
-Touches: `CMakeLists.txt` · Upstream status: Backport [https://github.com/xtensor-stack/xtensor/commit/37e4b5813d6df4bbbc8112be1c3fc6eff965792e]
+None — the upstream source builds for QNX unmodified; everything QNX-specific is in the configuration below and in the shared toolchain files.
 
 ### 4. Configure, build and install into the staging tree
 
@@ -124,7 +111,7 @@ Or all of steps 2–4 at once: `./scripts/qnxbuild -a $QNX_ARCH xtensor`.
 
 ### 5. What it installs
 
-81 files under `/usr/local`, 75 headers.
+83 files under `/usr/local`, 77 headers.
 
 The complete list is `stage/<arch>/.manifest/xtensor` after a build.
 
@@ -212,16 +199,18 @@ Results recorded in [`tests/results/`](../../tests/results/) (`scripts/record-re
 | aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | xtensor 0.27.1-r0 | ✅ PASS | 2026-11-21 | [log](../../tests/logs/8.0.6/aarch64le/xtensor-0.27.1-r0.log) |
 | aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | xtensor 0.27.2-r0 | ✅ PASS | 2026-11-25 | [log](../../tests/logs/8.0.6/aarch64le/xtensor-0.27.2-r0.log) |
 | aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | xtensor 0.27.2-r1 | ✅ PASS | 2026-11-28 | [log](../../tests/logs/8.0.6/aarch64le/xtensor-0.27.2-r1.log) |
+| aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | xtensor 0.28.0-r0 | ✅ PASS | 2026-12-25 | [log](../../tests/logs/8.0.6/aarch64le/xtensor-0.28.0-r0.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image | apk:local-dists | xtensor 0.27.1-r1 | ✅ PASS | 2026-11-04 | [log](../../tests/logs/x86_64/xtensor-0.27.1-r1.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | xtensor 0.27.1-r0 | ✅ PASS | 2026-11-21 | [log](../../tests/logs/8.0.6/x86_64/xtensor-0.27.1-r0.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | xtensor 0.27.2-r0 | ✅ PASS | 2026-11-24 | [log](../../tests/logs/8.0.6/x86_64/xtensor-0.27.2-r0.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | xtensor 0.27.2-r1 | ✅ PASS | 2026-11-27 | [log](../../tests/logs/8.0.6/x86_64/xtensor-0.27.2-r1.log) |
+| x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | xtensor 0.28.0-r0 | ✅ PASS | 2026-12-25 | [log](../../tests/logs/8.0.6/x86_64/xtensor-0.28.0-r0.log) |
 
 The targets are stock QNX SDP 8.0 QEMU images; [docs/qemu-test-vms.md](../../docs/qemu-test-vms.md) shows how to build the same ones and run the same commands yourself.
 
 ## Versions
 
-This recipe builds **0.27.2**. Kept from earlier: `0.27.1` ([recipe and patches](versions/0.27.1/)). Every version stays available: packages in `dists/8.0/<arch>/` (`apk add xtensor=<version>`), sources in `ported/xtensor/<version>/`, results per version in `tests/results/`. Newer upstream releases: `scripts/check-updates xtensor`; port one with `scripts/port-update xtensor`.
+This recipe builds **0.28.0**. Kept from earlier: `0.27.1` ([recipe and patches](versions/0.27.1/)), `0.27.2` ([recipe and patches](versions/0.27.2/)). Every version stays available: packages in `dists/8.0/<arch>/` (`apk add xtensor=<version>`), sources in `ported/xtensor/<version>/`, results per version in `tests/results/`. Newer upstream releases: `scripts/check-updates xtensor`; port one with `scripts/port-update xtensor`.
 
 <details><summary>recipe.sh</summary>
 
@@ -229,7 +218,7 @@ This recipe builds **0.27.2**. Kept from earlier: `0.27.1` ([recipe and patches]
 # xtensor: header-only C++ library for multi-dimensional arrays with
 # NumPy-style broadcasting and lazy expression evaluation. Header-only:
 # installs include/xtensor, xtensor.pc and the CMake package.
-VERSION=0.27.2; GIT=https://github.com/xtensor-stack/xtensor.git; REF=0.27.2
+VERSION=0.28.0; GIT=https://github.com/xtensor-stack/xtensor.git; REF=0.28.0
 # xtl is required; xsimd turns on SIMD evaluation of expressions
 # (XTENSOR_USE_XSIMD): the installed xtensorConfig.cmake then finds xsimd
 # and defines XTENSOR_USE_XSIMD for consumers, as distribution builds do.

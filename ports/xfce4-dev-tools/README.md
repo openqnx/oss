@@ -1,4 +1,4 @@
-# xfce4-dev-tools 4.21.3
+# xfce4-dev-tools 4.21.4
 
 > Xfce build tools: XDT autoconf macros, xdt-autogen, xdt-csource
 
@@ -6,8 +6,8 @@
 
 | | |
 |---|---|
-| Upstream | https://archive.xfce.org/src/xfce/xfce4-dev-tools/4.21/xfce4-dev-tools-4.21.3.tar.xz |
-| SHA-256 | `e3137493ed47e36a4a177843e9043c7959eaf412e50600de4ab62d3454f50902` |
+| Upstream | https://archive.xfce.org/src/xfce/xfce4-dev-tools/4.21/xfce4-dev-tools-4.21.4.tar.xz |
+| SHA-256 | `1c203e28dc1e48f9a9e299a221a23d9fa9f345a8da2541d2f380934b905b4fee` |
 | Build system | Meson |
 | QNX patches | 1 |
 | Build dependencies | [`glib`](../glib/) |
@@ -82,10 +82,10 @@ source ./env.sh aarch64le              # or x86_64; once per shell
 ### 2. Get the upstream source
 
 ```bash
-URL=https://archive.xfce.org/src/xfce/xfce4-dev-tools/4.21/xfce4-dev-tools-4.21.3.tar.xz
+URL=https://archive.xfce.org/src/xfce/xfce4-dev-tools/4.21/xfce4-dev-tools-4.21.4.tar.xz
 mkdir -p dist src/xfce4-dev-tools
 curl -fL -o dist/$(basename $URL) $URL
-echo "e3137493ed47e36a4a177843e9043c7959eaf412e50600de4ab62d3454f50902  dist/$(basename $URL)" | sha256sum -c -
+echo "1c203e28dc1e48f9a9e299a221a23d9fa9f345a8da2541d2f380934b905b4fee  dist/$(basename $URL)" | sha256sum -c -
 tar xf dist/$(basename $URL) -C src/xfce4-dev-tools --strip-components=1
 ```
 
@@ -235,18 +235,20 @@ Results recorded in [`tests/results/`](../../tests/results/) (`scripts/record-re
 | aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | xfce4-dev-tools 4.21.2-r1 | ✅ PASS | 2026-11-28 | [log](../../tests/logs/8.0.6/aarch64le/xfce4-dev-tools-4.21.2-r1.log) |
 | aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | xfce4-dev-tools 4.21.2-r2 | ❌ FAIL | 2026-12-12 | [log](../../tests/logs/8.0.6/aarch64le/xfce4-dev-tools-4.21.2-r2.log) |
 | aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | xfce4-dev-tools 4.21.3-r0 | ✅ PASS | 2026-12-13 | [log](../../tests/logs/8.0.6/aarch64le/xfce4-dev-tools-4.21.3-r0.log) |
+| aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | xfce4-dev-tools 4.21.4-r0 | ✅ PASS | 2026-12-24 | [log](../../tests/logs/8.0.6/aarch64le/xfce4-dev-tools-4.21.4-r0.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image | apk:local-dists | xfce4-dev-tools 4.21.0-r1 | ✅ PASS | 2026-11-04 | [log](../../tests/logs/x86_64/xfce4-dev-tools-4.21.0-r1.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | xfce4-dev-tools 4.21.0-r0 | ✅ PASS | 2026-11-21 | [log](../../tests/logs/8.0.6/x86_64/xfce4-dev-tools-4.21.0-r0.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | xfce4-dev-tools 4.21.2-r0 | ✅ PASS | 2026-11-25 | [log](../../tests/logs/8.0.6/x86_64/xfce4-dev-tools-4.21.2-r0.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | xfce4-dev-tools 4.21.2-r1 | ✅ PASS | 2026-11-27 | [log](../../tests/logs/8.0.6/x86_64/xfce4-dev-tools-4.21.2-r1.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | xfce4-dev-tools 4.21.2-r2 | ❌ FAIL | 2026-12-12 | [log](../../tests/logs/8.0.6/x86_64/xfce4-dev-tools-4.21.2-r2.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | xfce4-dev-tools 4.21.3-r0 | ✅ PASS | 2026-12-13 | [log](../../tests/logs/8.0.6/x86_64/xfce4-dev-tools-4.21.3-r0.log) |
+| x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | xfce4-dev-tools 4.21.4-r0 | ✅ PASS | 2026-12-24 | [log](../../tests/logs/8.0.6/x86_64/xfce4-dev-tools-4.21.4-r0.log) |
 
 The targets are stock QNX SDP 8.0 QEMU images; [docs/qemu-test-vms.md](../../docs/qemu-test-vms.md) shows how to build the same ones and run the same commands yourself.
 
 ## Versions
 
-This recipe builds **4.21.3**. Kept from earlier: `4.21.0` ([recipe and patches](versions/4.21.0/)), `4.21.2` ([recipe and patches](versions/4.21.2/)). Every version stays available: packages in `dists/8.0/<arch>/` (`apk add xfce4-dev-tools=<version>`), sources in `ported/xfce4-dev-tools/<version>/`, results per version in `tests/results/`. Newer upstream releases: `scripts/check-updates xfce4-dev-tools`; port one with `scripts/port-update xfce4-dev-tools`.
+This recipe builds **4.21.4**. Kept from earlier: `4.21.0` ([recipe and patches](versions/4.21.0/)), `4.21.2` ([recipe and patches](versions/4.21.2/)), `4.21.3` ([recipe and patches](versions/4.21.3/)). Every version stays available: packages in `dists/8.0/<arch>/` (`apk add xfce4-dev-tools=<version>`), sources in `ported/xfce4-dev-tools/<version>/`, results per version in `tests/results/`. Newer upstream releases: `scripts/check-updates xfce4-dev-tools`; port one with `scripts/port-update xfce4-dev-tools`.
 
 <details><summary>recipe.sh</summary>
 
@@ -256,10 +258,10 @@ This recipe builds **4.21.3**. Kept from earlier: `4.21.0` ([recipe and patches]
 # xdt-autogen (the autogen.sh of every Xfce module), xdt-csource (data to
 # C arrays, GLib), xdt-gen-visibility and xdt-check-abi (Python). Version
 # as in QNX's own package list.
-VERSION=4.21.3
+VERSION=4.21.4
 # 4.21.3 is released as .tar.xz (4.21.2 and before: .tar.bz2).
-TARBALL=https://archive.xfce.org/src/xfce/xfce4-dev-tools/4.21/xfce4-dev-tools-4.21.3.tar.xz
-SHA256=e3137493ed47e36a4a177843e9043c7959eaf412e50600de4ab62d3454f50902
+TARBALL=https://archive.xfce.org/src/xfce/xfce4-dev-tools/4.21/xfce4-dev-tools-4.21.4.tar.xz
+SHA256=1c203e28dc1e48f9a9e299a221a23d9fa9f345a8da2541d2f380934b905b4fee
 # glib: xdt-csource.
 DEPS="glib"
 # xdt-autogen requires make and runs autoreconf/aclocal/automake (and

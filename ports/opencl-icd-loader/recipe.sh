@@ -25,7 +25,7 @@
 #    OpenCL implementation (tests/src/test_opencl_icd_loader.c). They carry
 #    no run path (CMake would write the build directory into them): run them
 #    with that directory in LD_LIBRARY_PATH, for libIcdLog.so.
-VERSION=2026.05.29; GIT=https://github.com/KhronosGroup/OpenCL-ICD-Loader.git; REF=v2026.05.29
+VERSION=2026.12.21; GIT=https://github.com/KhronosGroup/OpenCL-ICD-Loader.git; REF=v2026.12.21
 DEPS="opencl-headers"
 BUILDSYS=cmake
 CMAKE_ARGS_EXTRA=( -DOPENCL_ICD_LOADER_EXTRA_CONFIG_DIR="$PREFIX/etc/OpenCL"

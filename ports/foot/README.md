@@ -1,4 +1,4 @@
-# foot 1.28.0
+# foot 1.29.0
 
 > Fast, lightweight and minimalistic Wayland terminal emulator
 
@@ -6,7 +6,7 @@
 
 | | |
 |---|---|
-| Upstream | https://codeberg.org/dnkl/foot.git (tag `1.28.0`) |
+| Upstream | https://codeberg.org/dnkl/foot.git (tag `1.29.0`) |
 | Build system | Meson |
 | QNX patches | 6 |
 | Build dependencies | [`pixman`](../pixman/) [`wayland`](../wayland/) [`wayland-protocols`](../wayland-protocols/) [`libxkbcommon`](../libxkbcommon/) [`fontconfig`](../fontconfig/) [`utf8proc`](../utf8proc/) [`tllist`](../tllist/) [`fcft`](../fcft/) [`ncurses`](../ncurses/) [`linux-headers-input-codes`](../linux-headers-input-codes/) |
@@ -78,7 +78,7 @@ source ./env.sh aarch64le              # or x86_64; once per shell
 ### 2. Get the upstream source
 
 ```bash
-git clone --depth 1 -b 1.28.0 --recurse-submodules --shallow-submodules \
+git clone --depth 1 -b 1.29.0 --recurse-submodules --shallow-submodules \
     https://codeberg.org/dnkl/foot.git src/foot
 ```
 
@@ -255,7 +255,7 @@ PASS foot
 2. **Staging audits** (`scripts/check-all`) over what it installs: every undefined symbol resolvable, no library taken from the SDP where this tree builds one, development links present, no duplicate files, no host binaries or build paths, no private copies of libc, every DT_NEEDED a plain soname.
 3. **On the target**: [`test_foot`](../../tests/src/) -- a program linked against foot the way an application would be -- run on QNX 8.0, each check printing `ok`/`FAIL`:
 
-   - foot --version: 1.28.0
+   - foot --version: 1.29.0
    - --check-config accepts a valid file
    - --check-config rejects an unknown key (names it)
    - --check-config rejects a non-integer value
@@ -272,23 +272,25 @@ Results recorded in [`tests/results/`](../../tests/results/) (`scripts/record-re
 | aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | foot 1.23.1-r0 | ✅ PASS | 2026-11-21 | [log](../../tests/logs/8.0.6/aarch64le/foot-1.23.1-r0.log) |
 | aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | foot 1.28.0-r0 | ✅ PASS | 2026-11-25 | [log](../../tests/logs/8.0.6/aarch64le/foot-1.28.0-r0.log) |
 | aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | foot 1.28.0-r1 | ✅ PASS | 2026-12-08 | [log](../../tests/logs/8.0.6/aarch64le/foot-1.28.0-r1.log) |
+| aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | foot 1.29.0-r0 | ✅ PASS | 2026-12-24 | [log](../../tests/logs/8.0.6/aarch64le/foot-1.29.0-r0.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image | apk:local-dists | foot 1.23.1-r3 | ✅ PASS | 2026-11-04 | [log](../../tests/logs/x86_64/foot-1.23.1-r3.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | foot 1.23.1-r0 | ✅ PASS | 2026-11-21 | [log](../../tests/logs/8.0.6/x86_64/foot-1.23.1-r0.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | foot 1.28.0-r0 | ✅ PASS | 2026-11-25 | [log](../../tests/logs/8.0.6/x86_64/foot-1.28.0-r0.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | foot 1.28.0-r1 | ✅ PASS | 2026-12-08 | [log](../../tests/logs/8.0.6/x86_64/foot-1.28.0-r1.log) |
+| x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | foot 1.29.0-r0 | ✅ PASS | 2026-12-24 | [log](../../tests/logs/8.0.6/x86_64/foot-1.29.0-r0.log) |
 
 The targets are stock QNX SDP 8.0 QEMU images; [docs/qemu-test-vms.md](../../docs/qemu-test-vms.md) shows how to build the same ones and run the same commands yourself.
 
 ## Versions
 
-This recipe builds **1.28.0**. Kept from earlier: `1.23.1` ([recipe and patches](versions/1.23.1/)). Every version stays available: packages in `dists/8.0/<arch>/` (`apk add foot=<version>`), sources in `ported/foot/<version>/`, results per version in `tests/results/`. Newer upstream releases: `scripts/check-updates foot`; port one with `scripts/port-update foot`.
+This recipe builds **1.29.0**. Kept from earlier: `1.23.1` ([recipe and patches](versions/1.23.1/)), `1.28.0` ([recipe and patches](versions/1.28.0/)). Every version stays available: packages in `dists/8.0/<arch>/` (`apk add foot=<version>`), sources in `ported/foot/<version>/`, results per version in `tests/results/`. Newer upstream releases: `scripts/check-updates foot`; port one with `scripts/port-update foot`.
 
 <details><summary>recipe.sh</summary>
 
 ```bash
 # foot: a fast, lightweight and minimalistic Wayland terminal emulator
 # (fcft fonts, pixman rendering, a server/client mode, sixel images).
-VERSION=1.28.0; GIT=https://codeberg.org/dnkl/foot.git; REF=1.28.0
+VERSION=1.29.0; GIT=https://codeberg.org/dnkl/foot.git; REF=1.29.0
 DEPS="pixman wayland wayland-protocols libxkbcommon fontconfig utf8proc tllist fcft ncurses linux-headers-input-codes"
 # The "foot" terminfo entries come with ncurses' terminfo database, so foot's
 # own copy is not installed (they would be the same files twice).

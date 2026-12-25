@@ -38,10 +38,18 @@ _node_sysroot() {
 # prefix, and give it to the host link (LDFLAGS_host; rpath, so they run).
 NODE_HOST_LIBS="ada c-ares nghttp2 simdjson simdutf sqlite libuv icu"
 _host() { env -u CC -u CXX -u CFLAGS -u CXXFLAGS -u CPPFLAGS -u LDFLAGS -u LIBS -u PKG_CONFIG_LIBDIR -u PKG_CONFIG_SYSROOT_DIR -u PKG_CONFIG_PATH "$@"; }
+# The prefix is reused only while every library in it is the version its
+# component is at now (.done lists them): the host tools are compiled against
+# the staged headers, so after a component moves to a new version -- ICU's
+# symbols carry its major version -- libraries left from the old one no longer
+# link ("undefined reference to icu_NN::...").
 _node_hostlibs() {
-  local H="$1" n
-  [ -f "$H/.done" ] && return 0
-  mkdir -p "$H/src" || return 1
+  local H="$1" n want=""
+  for n in $NODE_HOST_LIBS; do
+    want="$want $n=$( (VERSION=; source "$WS/ports/$n/recipe.sh" >/dev/null 2>&1; echo "$VERSION") )"
+  done
+  [ -f "$H/.done" ] && [ "$(cat "$H/.done")" = "$want" ] && return 0
+  rm -rf "${H:?}" && mkdir -p "$H/src" || return 1
   for n in $NODE_HOST_LIBS; do
     echo "-- host library for node's build tools: $n"
     ( GIT= REF= COMMIT= TARBALL= SHA256= SUBDIR= CFLAGS_APPEND=; CONF_ARGS_EXTRA=(); source "$WS/ports/$n/recipe.sh"
@@ -66,7 +74,7 @@ _node_hostlibs() {
             --prefix="$H" --libdir="$H/lib" --disable-static && _host make -j"$(nproc)" install )
       fi ) || return 1
   done
-  touch "$H/.done"
+  echo "$want" > "$H/.done"
 }
 do_configure() {
   local R; R=$(_node_sysroot) || return 1

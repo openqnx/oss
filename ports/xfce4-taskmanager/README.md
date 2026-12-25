@@ -1,4 +1,4 @@
-# xfce4-taskmanager 1.6.0
+# xfce4-taskmanager 1.6.1
 
 > Xfce task manager: processes with CPU and memory use, end/kill/renice, CPU and memory graphs
 
@@ -6,8 +6,8 @@
 
 | | |
 |---|---|
-| Upstream | https://archive.xfce.org/src/apps/xfce4-taskmanager/1.6/xfce4-taskmanager-1.6.0.tar.xz |
-| SHA-256 | `29bdc7840ab8b9025f6c0e456a83a31090d1c9fd9e26b359baa4a4010cfb0b90` |
+| Upstream | https://archive.xfce.org/src/apps/xfce4-taskmanager/1.6/xfce4-taskmanager-1.6.1.tar.xz |
+| SHA-256 | `cb219f564d32280beeccb2f8b76455e651e06769840d3804aa4818c21a4d76ab` |
 | Build system | Meson |
 | QNX patches | 1 |
 | Build dependencies | [`glib`](../glib/) [`gtk3`](../gtk3/) [`cairo`](../cairo/) [`libxmu`](../libxmu/) [`libxfce4util`](../libxfce4util/) [`libxfce4ui`](../libxfce4ui/) [`xfconf`](../xfconf/) |
@@ -79,10 +79,10 @@ source ./env.sh aarch64le              # or x86_64; once per shell
 ### 2. Get the upstream source
 
 ```bash
-URL=https://archive.xfce.org/src/apps/xfce4-taskmanager/1.6/xfce4-taskmanager-1.6.0.tar.xz
+URL=https://archive.xfce.org/src/apps/xfce4-taskmanager/1.6/xfce4-taskmanager-1.6.1.tar.xz
 mkdir -p dist src/xfce4-taskmanager
 curl -fL -o dist/$(basename $URL) $URL
-echo "29bdc7840ab8b9025f6c0e456a83a31090d1c9fd9e26b359baa4a4010cfb0b90  dist/$(basename $URL)" | sha256sum -c -
+echo "cb219f564d32280beeccb2f8b76455e651e06769840d3804aa4818c21a4d76ab  dist/$(basename $URL)" | sha256sum -c -
 tar xf dist/$(basename $URL) -C src/xfce4-taskmanager --strip-components=1
 ```
 
@@ -147,7 +147,7 @@ Or all of steps 2–4 at once: `./scripts/qnxbuild -a $QNX_ARCH xfce4-taskmanage
 
 ### 5. What it installs
 
-71 files under `/usr/local`, 1 programs.
+73 files under `/usr/local`, 1 programs.
 
 ```
 /usr/local/bin/xfce4-taskmanager
@@ -220,13 +220,17 @@ Results recorded in [`tests/results/`](../../tests/results/) (`scripts/record-re
 | Arch | Target | Installed from | Version | Result | Date | Log |
 |---|---|---|---|---|---|---|
 | aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | xfce4-taskmanager 1.6.0-r0 | ✅ PASS | 2026-11-28 | [log](../../tests/logs/8.0.6/aarch64le/xfce4-taskmanager-1.6.0-r0.log) |
+| aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | xfce4-taskmanager 1.6.0-r1 | ✅ PASS | 2026-12-24 | [log](../../tests/logs/8.0.6/aarch64le/xfce4-taskmanager-1.6.0-r1.log) |
+| aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | xfce4-taskmanager 1.6.1-r0 | ✅ PASS | 2026-12-25 | [log](../../tests/logs/8.0.6/aarch64le/xfce4-taskmanager-1.6.1-r0.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | xfce4-taskmanager 1.6.0-r0 | ✅ PASS | 2026-11-27 | [log](../../tests/logs/8.0.6/x86_64/xfce4-taskmanager-1.6.0-r0.log) |
+| x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | xfce4-taskmanager 1.6.0-r1 | ✅ PASS | 2026-12-24 | [log](../../tests/logs/8.0.6/x86_64/xfce4-taskmanager-1.6.0-r1.log) |
+| x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | xfce4-taskmanager 1.6.1-r0 | ✅ PASS | 2026-12-25 | [log](../../tests/logs/8.0.6/x86_64/xfce4-taskmanager-1.6.1-r0.log) |
 
 The targets are stock QNX SDP 8.0 QEMU images; [docs/qemu-test-vms.md](../../docs/qemu-test-vms.md) shows how to build the same ones and run the same commands yourself.
 
 ## Versions
 
-This recipe builds **1.6.0**. Every version stays available: packages in `dists/8.0/<arch>/` (`apk add xfce4-taskmanager=<version>`), sources in `ported/xfce4-taskmanager/<version>/`, results per version in `tests/results/`. Newer upstream releases: `scripts/check-updates xfce4-taskmanager`; port one with `scripts/port-update xfce4-taskmanager`.
+This recipe builds **1.6.1**. Kept from earlier: `1.6.0` ([recipe and patches](versions/1.6.0/)). Every version stays available: packages in `dists/8.0/<arch>/` (`apk add xfce4-taskmanager=<version>`), sources in `ported/xfce4-taskmanager/<version>/`, results per version in `tests/results/`. Newer upstream releases: `scripts/check-updates xfce4-taskmanager`; port one with `scripts/port-update xfce4-taskmanager`.
 
 <details><summary>recipe.sh</summary>
 
@@ -234,9 +238,9 @@ This recipe builds **1.6.0**. Every version stays available: packages in `dists/
 # xfce4-taskmanager: the Xfce task manager -- the process list (tree, CPU,
 # memory, priority; end, kill, stop, continue and renice from the menu) with
 # CPU and memory graphs. Raspberry Pi OS has lxtask in this place.
-VERSION=1.6.0
-TARBALL=https://archive.xfce.org/src/apps/xfce4-taskmanager/1.6/xfce4-taskmanager-1.6.0.tar.xz
-SHA256=29bdc7840ab8b9025f6c0e456a83a31090d1c9fd9e26b359baa4a4010cfb0b90
+VERSION=1.6.1
+TARBALL=https://archive.xfce.org/src/apps/xfce4-taskmanager/1.6/xfce4-taskmanager-1.6.1.tar.xz
+SHA256=cb219f564d32280beeccb2f8b76455e651e06769840d3804aa4818c21a4d76ab
 # libxmu: meson.build requires it, the program does not link it (X11 code is off).
 DEPS="glib gtk3 cairo libxmu libxfce4util libxfce4ui xfconf"
 RUNTIME_DEPS="libxfce4ui xfconf"

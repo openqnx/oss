@@ -1,4 +1,4 @@
-# mlpack 4.8.0
+# mlpack 4.9.0
 
 > C++ machine learning library and command-line programs (on Armadillo)
 
@@ -6,7 +6,7 @@
 
 | | |
 |---|---|
-| Upstream | https://github.com/mlpack/mlpack.git (tag `4.8.0`) |
+| Upstream | https://github.com/mlpack/mlpack.git (tag `4.9.0`) |
 | Build system | CMake |
 | QNX patches | 3 |
 | Build dependencies | [`armadillo`](../armadillo/) [`ensmallen`](../ensmallen/) [`cereal`](../cereal/) |
@@ -81,7 +81,7 @@ source ./env.sh aarch64le              # or x86_64; once per shell
 ### 2. Get the upstream source
 
 ```bash
-git clone --depth 1 -b 4.8.0 --recurse-submodules --shallow-submodules \
+git clone --depth 1 -b 4.9.0 --recurse-submodules --shallow-submodules \
     https://github.com/mlpack/mlpack.git src/mlpack
 ```
 
@@ -160,7 +160,7 @@ Or all of steps 2–4 at once: `./scripts/qnxbuild -a $QNX_ARCH mlpack`.
 
 ### 5. What it installs
 
-1197 files under `/usr/local`, 48 programs, 1148 headers.
+1223 files under `/usr/local`, 48 programs, 1174 headers.
 
 ```
 /usr/local/bin/mlpack_adaboost
@@ -255,15 +255,17 @@ Results recorded in [`tests/results/`](../../tests/results/) (`scripts/record-re
 | aarch64le | QEMU aarch64le, vanilla mkqnximage image | apk:local-dists | mlpack 4.8.0-r0 | ✅ PASS | 2026-11-05 | [log](../../tests/logs/aarch64le/mlpack-4.8.0-r0.log) |
 | aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | mlpack 4.8.0-r0 | ✅ PASS | 2026-11-24 | [log](../../tests/logs/8.0.6/aarch64le/mlpack-4.8.0-r0.log) |
 | aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | mlpack 4.8.0-r1 | ✅ PASS | 2026-11-27 | [log](../../tests/logs/8.0.6/aarch64le/mlpack-4.8.0-r1.log) |
+| aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | mlpack 4.9.0-r0 | ✅ PASS | 2026-12-25 | [log](../../tests/logs/8.0.6/aarch64le/mlpack-4.9.0-r0.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image | apk:local-dists | mlpack 4.8.0-r0 | ✅ PASS | 2026-11-04 | [log](../../tests/logs/x86_64/mlpack-4.8.0-r0.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | mlpack 4.8.0-r0 | ✅ PASS | 2026-11-24 | [log](../../tests/logs/8.0.6/x86_64/mlpack-4.8.0-r0.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | mlpack 4.8.0-r1 | ✅ PASS | 2026-11-27 | [log](../../tests/logs/8.0.6/x86_64/mlpack-4.8.0-r1.log) |
+| x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | mlpack 4.9.0-r0 | ✅ PASS | 2026-12-25 | [log](../../tests/logs/8.0.6/x86_64/mlpack-4.9.0-r0.log) |
 
 The targets are stock QNX SDP 8.0 QEMU images; [docs/qemu-test-vms.md](../../docs/qemu-test-vms.md) shows how to build the same ones and run the same commands yourself.
 
 ## Versions
 
-This recipe builds **4.8.0**. Every version stays available: packages in `dists/8.0/<arch>/` (`apk add mlpack=<version>`), sources in `ported/mlpack/<version>/`, results per version in `tests/results/`. Newer upstream releases: `scripts/check-updates mlpack`; port one with `scripts/port-update mlpack`.
+This recipe builds **4.9.0**. Kept from earlier: `4.8.0` ([recipe and patches](versions/4.8.0/)). Every version stays available: packages in `dists/8.0/<arch>/` (`apk add mlpack=<version>`), sources in `ported/mlpack/<version>/`, results per version in `tests/results/`. Newer upstream releases: `scripts/check-updates mlpack`; port one with `scripts/port-update mlpack`.
 
 <details><summary>recipe.sh</summary>
 
@@ -272,7 +274,7 @@ This recipe builds **4.8.0**. Every version stays available: packages in `dists/
 # forests, kNN, logistic/linear regression, PCA, neural networks, ...) on
 # Armadillo, with its command-line programs (mlpack_kmeans, mlpack_knn,
 # mlpack_linear_regression, ...). The library itself is header-only.
-VERSION=4.8.0; GIT=https://github.com/mlpack/mlpack.git; REF=4.8.0
+VERSION=4.9.0; GIT=https://github.com/mlpack/mlpack.git; REF=4.9.0
 # Armadillo (on OpenBLAS) for the matrices, ensmallen for the optimisers,
 # cereal for model serialisation (the CLI programs' --input_model/--output_model).
 DEPS="armadillo ensmallen cereal"

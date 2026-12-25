@@ -1,0 +1,36 @@
+Clear the password structure without explicit_bzero() on QNX.
+
+screen 5.0.4 clears the structure that holds the "su" passwords with
+explicit_bzero() before freeing it (process.c, suFin()), on every system
+but NetBSD and macOS. QNX 8.0's C library has no explicit_bzero() (it is
+only declared for io-sock driver code in <devs/sys/systm.h>), so the
+compile has an implicit declaration and the link fails. On QNX clear the
+bytes through a volatile pointer, which the compiler may not drop, instead
+of skipping the clearing as the NetBSD/macOS branch does.
+
+This replaces the 5.0.3 patch 0003 (getspnam): 5.0.4 selects the password
+database by system macro and QNX now takes the <shadow.h>/getspnam() path
+by default, so that patch is no longer needed.
+
+Upstream-Status: QNX-specific
+
+--- a/process.c
++++ b/process.c
+@@ -6818,7 +6818,16 @@
+ 		if ((p = DoSu(i->up, i->name, i->pw2, i->pw1)))
+ 			Msg(0, "%s", p);
+ 
+-#if !defined(__NetBSD__) && !defined(__APPLE__)
++#if defined(__QNXNTO__)
++		{
++			/* no explicit_bzero() in QNX's libc: clear through a
++			 * volatile pointer so the stores cannot be optimised away */
++			volatile unsigned char *vp = (volatile unsigned char *)i;
++			size_t vn = sizeof(*i);
++			while (vn--)
++				*vp++ = 0;
++		}
++#elif !defined(__NetBSD__) && !defined(__APPLE__)
+ 		explicit_bzero(i, sizeof(*i));
+ #endif
+ 		free((char *)i);

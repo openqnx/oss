@@ -1,0 +1,24 @@
+raster: do not pass a NULL content type to a "%s" of the log function.
+
+cfRasterPrepareHeader() logs data->content_type before it checks it for
+NULL. The CUPS filter wrapper takes it from the CONTENT_TYPE environment
+variable; cupsd always sets that, a filter started by hand (or by another
+program) may not. glibc prints "(null)"; QNX's printf dereferences the
+pointer and the filter dies with SIGSEGV in strlen() (seen with pdftops,
+pdftoraster, texttopdf, imagetopdf, imagetoraster, pwgtoraster). The call
+also lacked the "if (log)" of its neighbours.
+
+Upstream-Status: Pending
+
+--- a/cupsfilters/raster.c
++++ b/cupsfilters/raster.c
+@@ -374,7 +374,8 @@
+   else if (size_name_buf[0])
+     _strlcpy(h->cupsPageSizeName, size_name_buf, sizeof(h->cupsPageSizeName));
+ 
+-  log(ld, CF_LOGLEVEL_DEBUG, "Format of the input document: %s", data->content_type);
++  if (log) log(ld, CF_LOGLEVEL_DEBUG, "Format of the input document: %s",
++	       data->content_type ? data->content_type : "(unknown)");
+   if (data->content_type == NULL ||
+       (strcmp(data->content_type, "application/postscript") &&
+        strcmp(data->content_type, "application/vnd.cups-postscript") &&

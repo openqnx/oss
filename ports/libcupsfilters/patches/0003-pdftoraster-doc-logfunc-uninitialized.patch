@@ -1,0 +1,27 @@
+pdftoraster: set the log function of the document structure.
+
+cfFilterPDFToRaster() keeps its state in a pdftoraster_doc_t on the stack.
+init_pdftoraster_doc_t() does not touch its logfunc/logdata members and
+nothing else sets them, but write_page_image() logs through them
+("if (doc->logfunc) doc->logfunc(doc->logdata, ...)"): whatever the stack
+held is called as a function. On QNX the main thread's stack is not zero
+there, and the first such message -- "Image dimensions mismatch", which
+nearly every job produces because pdftoppm renders the whole page and the
+raster is the imageable area -- ends the filter with SIGSEGV after the
+first page header (seen on x86_64: call through a garbage pointer from
+cfFilterPDFToRaster; the same call on a new thread's zero-filled stack
+converts both pages). Use the filter data's log function.
+
+Upstream-Status: Pending
+
+--- a/cupsfilters/pdftoraster.c
++++ b/cupsfilters/pdftoraster.c
+@@ -2456,6 +2456,8 @@
+   int                        ret = 0;
+ 
+   init_pdftoraster_doc_t(&doc);
++  doc.logfunc = log;
++  doc.logdata = ld;
+ 
+   (void)inputseekable;
+   (void)parameters;

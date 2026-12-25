@@ -1,4 +1,4 @@
-# gettext 0.22.5
+# gettext 1.0
 
 > GNU internationalization tools and libraries for translated messages
 
@@ -6,10 +6,10 @@
 
 | | |
 |---|---|
-| Upstream | https://ftp.gnu.org/gnu/gettext/gettext-0.22.5.tar.gz |
-| SHA-256 | `ec1705b1e969b83a9f073144ec806151db88127f5e40fe5a94cb6c8fa48996a0` |
+| Upstream | https://ftp.gnu.org/gnu/gettext/gettext-1.0.tar.gz |
+| SHA-256 | `85d99b79c981a404874c02e0342176cf75c7698e2b51fe41031cf6526d974f1a` |
 | Build system | GNU Autotools |
-| QNX patches | 1 |
+| QNX patches | 3 |
 | Build dependencies | [`ncurses`](../ncurses/) [`libiconv`](../libiconv/) [`libunistring`](../libunistring/) |
 | Run-time dependencies | [`libiconv`](../libiconv/) [`libunistring`](../libunistring/) [`ncurses`](../ncurses/) |
 | Targets | QNX SDP 8.0 — `aarch64le`, `x86_64` |
@@ -77,19 +77,21 @@ source ./env.sh aarch64le              # or x86_64; once per shell
 ### 2. Get the upstream source
 
 ```bash
-URL=https://ftp.gnu.org/gnu/gettext/gettext-0.22.5.tar.gz
+URL=https://ftp.gnu.org/gnu/gettext/gettext-1.0.tar.gz
 mkdir -p dist src/gettext
 curl -fL -o dist/$(basename $URL) $URL
-echo "ec1705b1e969b83a9f073144ec806151db88127f5e40fe5a94cb6c8fa48996a0  dist/$(basename $URL)" | sha256sum -c -
+echo "85d99b79c981a404874c02e0342176cf75c7698e2b51fe41031cf6526d974f1a  dist/$(basename $URL)" | sha256sum -c -
 tar xf dist/$(basename $URL) -C src/gettext --strip-components=1
 ```
 
 ### 3. Apply the QNX patches
 
-1 patch(es), each a separate file in [`patches/`](patches/), applied in order:
+3 patch(es), each a separate file in [`patches/`](patches/), applied in order:
 
 ```bash
 patch -p1 -d src/gettext < ports/gettext/patches/0001-qnx-getcwd-use-system.patch
+patch -p1 -d src/gettext < ports/gettext/patches/0002-qnx-spit-as-script.patch
+patch -p1 -d src/gettext < ports/gettext/patches/0003-qnx-locale-t-cxx.patch
 ```
 
 **[`0001-qnx-getcwd-use-system.patch`](patches/0001-qnx-getcwd-use-system.patch)** — QNX: use the system getcwd in gnulib's getcwd replacement.
@@ -104,6 +106,49 @@ patch -p1 -d src/gettext < ports/gettext/patches/0001-qnx-getcwd-use-system.patc
 
 Touches: `gettext-tools/gnulib-lib/getcwd.c`
 
+**[`0002-qnx-spit-as-script.patch`](patches/0002-qnx-spit-as-script.patch)** — gettext-tools: allow the libcurl and libjson-c checks to be turned off.
+
+> gettext 1.0 builds its new "spit" program in C, linked with libcurl and
+> libjson-c, when configure finds both libraries, and installs it as the
+> Python script otherwise.  The two checks have no option and no cache
+> variable, so the result depended on what happened to be in the staging tree
+> when gettext was built: on a system that already has curl and json-c the
+> tools gained two run-time dependencies that a from-scratch build, where
+> gettext comes long before either, does not have.  gettext sits at the bottom
+> of the build order (libintl is linked by glib and most of what is built on
+> it), so an HTTP client library and its own dependencies are not something to
+> declare as its dependencies for one optional tool.
+>
+> Let gt_cv_libjson_c=no and gt_cv_libcurl=no in the environment skip the
+> checks; the recipe sets both, and spit is always the Python script.
+>
+> Only the generated gettext-tools/configure is changed: gettext has no
+> maintainer mode, so a newer configure.ac would make the build try to
+> regenerate configure and the Makefile.in files with the build machine's
+> autotools.
+
+Touches: `gettext-tools/configure` · Upstream status: QNX-specific
+
+**[`0003-qnx-locale-t-cxx.patch`](patches/0003-qnx-locale-t-cxx.patch)** — gnulib locale.h: leave locale_t to the C++ library in C++ code on QNX.
+
+> QNX's <locale.h> has no locale_t, so gnulib's <locale.h> replacement defines
+> one ("typedef struct gl_locale_t *locale_t" and a LC_GLOBAL_LOCALE macro).
+> QNX's C++ library has the same gap and fills it in its own way: every
+> translation unit that includes <locale> or <iostream> gets
+> "typedef struct locale_s *locale_t" and "extern const locale_t
+> LC_GLOBAL_LOCALE" from c++/v1/__support/qnx/xlocale.h.  libasprintf is C++
+> and includes <iostream> with gnulib's <locale.h> on the include path:
+>
+>   xlocale.h:31: error: conflicting declaration 'typedef struct locale_s* locale_t'
+>   locale.h:692: note: previous declaration as 'typedef struct gl_locale_t* locale_t'
+>
+> Do not define gnulib's locale_t in C++ code on QNX.  Nothing compiled as C++
+> here uses it (autosprintf.cc is the only C++ source that is built), and C
+> code is unaffected.  The same header is in six gnulib copies; all six get
+> the same change.
+
+Touches: `gettext-runtime/gnulib-lib/locale.in.h`, `gettext-runtime/intl/gnulib-lib/locale.in.h`, `gettext-runtime/libasprintf/gnulib-lib/locale.in.h`, `gettext-tools/gnulib-lib/locale.in.h`, `gettext-tools/libgettextpo/locale.in.h`, `libtextstyle/lib/locale.in.h` · Upstream status: QNX-specific
+
 ### 4. Configure, build and install into the staging tree
 
 ```bash
@@ -115,11 +160,15 @@ CFLAGS="$CPPFLAGS" CXXFLAGS="$CPPFLAGS" \
 LDFLAGS="-L$STAGE/usr/local/lib -Wl,-rpath-link,$STAGE/usr/local/lib \
          -lsocket -lm -leventfd -lepoll -lsignalfd -ltimerfd -lfsnotify" \
 gt_cv_func_printf_posix=yes \
+gt_cv_libjson_c=no \
+gt_cv_libcurl=no \
 $OLDPWD/src/gettext/configure --host=$QNX_TRIPLE --prefix=/usr/local \
     --enable-shared \
     --disable-static \
     --disable-java \
     --disable-csharp \
+    --disable-d \
+    --disable-modula2 \
     --enable-nls \
     --without-emacs \
     --disable-openmp \
@@ -132,32 +181,33 @@ cd -
 Why the configuration looks like this (from [`recipe.sh`](recipe.sh)):
 
 - ncurses: libtextstyle links it for terminal styling. Undeclared, gettext built before ncurses in a from-scratch run and picked up the SDP's prebuilt copy (soname libncursesw.so.1 against our .so.6). ncurses itself needs nothing here, so there is no cycle. NOT libxml2: this builds --with-included-libxml, so gettext uses its own bundled copy and never links ours. Declaring it created the workspace's only dependency cycle -- xz -> gettext -> libxml2 -> xz -- which was invisible while everything was already built (the stamps short-circuit the recursion) and recursed until the shell segfaulted on the first from-scratch build on a new machine. Also linked at run time (found by scripts/gen-dependency-index): libiconv libunistring
-- --enable-nls (was --disable-nls): with NLS off, gettext installs no libintl at all, and 56 staged libraries silently linked the SDP's prebuilt libintl.so.1 instead -- the one thing this workspace must never do.  scripts/check-sdp-leak could not see it, because it only flagged sonames we had also staged; it now works from an allowlist of genuine OS libraries. gt_cv_func_printf_posix=yes: gettext asks whether printf supports positional arguments ("%2$s") by RUNNING a probe, which a cross build cannot do, so it assumes no and its <libintl.h> then does "#define printf libintl_printf". That macro renames members of any C++ class with a printf method -- WebKit's WTF::PrintStream fails to compile against the SDP's header for exactly this reason.  QNX does support positional arguments; verified on the target: snprintf(b, n, "%2$s-%1$s", "a", "b")  ->  "b-a"
+- --enable-nls (was --disable-nls): with NLS off, gettext installs no libintl at all, and 56 staged libraries silently linked the SDP's prebuilt libintl.so.1 instead -- the one thing this workspace must never do.  scripts/check-sdp-leak could not see it, because it only flagged sonames we had also staged; it now works from an allowlist of genuine OS libraries. gt_cv_func_printf_posix=yes: gettext asks whether printf supports positional arguments ("%2$s") by RUNNING a probe, which a cross build cannot do, so it assumes no and its <libintl.h> then does "#define printf libintl_printf". That macro renames members of any C++ class with a printf method -- WebKit's WTF::PrintStream fails to compile against the SDP's header for exactly this reason.  QNX does support positional arguments; verified on the target: snprintf(b, n, "%2$s-%1$s", "a", "b")  ->  "b-a" gt_cv_libjson_c=no gt_cv_libcurl=no (read by patches/0002): gettext 1.0 builds its "spit" tool in C against libcurl and libjson-c when both happen to be staged, and installs it as the Python script when not.  Always the script: the result must not depend on the order components were built in, and gettext comes before both in a from-scratch build.  spit needs python3 on the target to run; nothing else in gettext does.
 - gnulib has no O_SEARCH on QNX and falls back to O_RDONLY, so save_cwd() and the fdopendir()/*at() emulations open directories without O_DIRECTORY, which QNX then refuses with ENOTDIR (hazards 25, 120).  patches/0001 keeps getcwd() off its openat("..") walk for the same reason: msgfmt -o could not write any file ("error while opening ... for writing: Not a directory").
+- --disable-d --disable-modula2: the D and Modula-2 bindings of libintl (new in gettext 0.25) are built when configure finds gdc or gm2; those would be the build machine's compilers, not ones for QNX.
 
 Or all of steps 2–4 at once: `./scripts/qnxbuild -a $QNX_ARCH gettext`.
 
 ### 5. What it installs
 
-2030 files under `/usr/local`: 12 shared-library entries, 22 programs, 7 headers.
+2566 files under `/usr/local`: 16 shared-library entries, 27 programs, 6 headers.
 
 ```
 /usr/local/lib/libasprintf.so
 /usr/local/lib/libasprintf.so.0
-/usr/local/lib/libgettextlib-0.22.5.so
+/usr/local/lib/libasprintf.so.0.0.0
+/usr/local/lib/libgettextlib-1.0.so
 /usr/local/lib/libgettextlib.so
 /usr/local/lib/libgettextpo.so
-/usr/local/lib/libgettextpo.so.5
-/usr/local/lib/libgettextsrc-0.22.5.so
+/usr/local/lib/libgettextpo.so.0
+/usr/local/lib/libgettextpo.so.0.6.0
+/usr/local/lib/libgettextsrc-1.0.so
 /usr/local/lib/libgettextsrc.so
 /usr/local/lib/libintl.so
-/usr/local/lib/libintl.so.12
+/usr/local/lib/libintl.so.8
+/usr/local/lib/libintl.so.8.4.6
 /usr/local/lib/libtextstyle.so
-/usr/local/lib/libtextstyle.so.2
-/usr/local/bin/autopoint
-/usr/local/bin/envsubst
-/usr/local/bin/gettext
-/usr/local/bin/gettext.sh
+/usr/local/lib/libtextstyle.so.0
+/usr/local/lib/libtextstyle.so.0.2.7
 ...
 ```
 
@@ -219,7 +269,7 @@ PASS gettext
 2. **Staging audits** (`scripts/check-all`) over what it installs: every undefined symbol resolvable, no library taken from the SDP where this tree builds one, development links present, no duplicate files, no host binaries or build paths, no private copies of libc, every DT_NEEDED a plain soname.
 3. **On the target**: [`test_gettext`](../../tests/src/) -- a program linked against gettext the way an application would be -- run on QNX 8.0, each check printing `ok`/`FAIL`:
 
-   - msgfmt --version: 0.22.5
+   - msgfmt --version: 1.0
    - xgettext: 3 messages extracted (one plural)
    - msgfmt: .mo written into loc/de/LC_MESSAGES (… bytes)
    - msgfmt -o into the current directory: same .mo
@@ -237,25 +287,27 @@ Results recorded in [`tests/results/`](../../tests/results/) (`scripts/record-re
 | aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | gettext 0.22.5-r1 | ✅ PASS | 2026-11-27 | [log](../../tests/logs/8.0.6/aarch64le/gettext-0.22.5-r1.log) |
 | aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | gettext 0.22.5-r2 | ✅ PASS | 2026-12-07 | [log](../../tests/logs/8.0.6/aarch64le/gettext-0.22.5-r2.log) |
 | aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | gettext 0.22.5-r3 | ✅ PASS | 2026-12-11 | [log](../../tests/logs/8.0.6/aarch64le/gettext-0.22.5-r3.log) |
+| aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | gettext 1.0-r0 | ✅ PASS | 2026-12-24 | [log](../../tests/logs/8.0.6/aarch64le/gettext-1.0-r0.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image | apk:local-dists | gettext 0.22.5-r0 | ✅ PASS | 2026-10-31 | [log](../../tests/logs/x86_64/gettext-0.22.5-r0.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image | apk:local-dists | gettext 0.22.5-r2 | ✅ PASS | 2026-11-01 | [log](../../tests/logs/x86_64/gettext-0.22.5-r2.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | gettext 0.22.5-r0 | ✅ PASS | 2026-11-24 | [log](../../tests/logs/8.0.6/x86_64/gettext-0.22.5-r0.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | gettext 0.22.5-r1 | ✅ PASS | 2026-11-27 | [log](../../tests/logs/8.0.6/x86_64/gettext-0.22.5-r1.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | gettext 0.22.5-r2 | ✅ PASS | 2026-12-07 | [log](../../tests/logs/8.0.6/x86_64/gettext-0.22.5-r2.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | gettext 0.22.5-r3 | ✅ PASS | 2026-12-12 | [log](../../tests/logs/8.0.6/x86_64/gettext-0.22.5-r3.log) |
+| x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | gettext 1.0-r0 | ✅ PASS | 2026-12-24 | [log](../../tests/logs/8.0.6/x86_64/gettext-1.0-r0.log) |
 
 The targets are stock QNX SDP 8.0 QEMU images; [docs/qemu-test-vms.md](../../docs/qemu-test-vms.md) shows how to build the same ones and run the same commands yourself.
 
 ## Versions
 
-This recipe builds **0.22.5**. Every version stays available: packages in `dists/8.0/<arch>/` (`apk add gettext=<version>`), sources in `ported/gettext/<version>/`, results per version in `tests/results/`. Newer upstream releases: `scripts/check-updates gettext`; port one with `scripts/port-update gettext`.
+This recipe builds **1.0**. Kept from earlier: `0.22.5` ([recipe and patches](versions/0.22.5/)). Every version stays available: packages in `dists/8.0/<arch>/` (`apk add gettext=<version>`), sources in `ported/gettext/<version>/`, results per version in `tests/results/`. Newer upstream releases: `scripts/check-updates gettext`; port one with `scripts/port-update gettext`.
 
 <details><summary>recipe.sh</summary>
 
 ```bash
-VERSION=0.22.5
-TARBALL=https://ftp.gnu.org/gnu/gettext/gettext-0.22.5.tar.gz
-SHA256=ec1705b1e969b83a9f073144ec806151db88127f5e40fe5a94cb6c8fa48996a0
+VERSION=1.0
+TARBALL=https://ftp.gnu.org/gnu/gettext/gettext-1.0.tar.gz
+SHA256=85d99b79c981a404874c02e0342176cf75c7698e2b51fe41031cf6526d974f1a
 BUILDSYS=autotools
 # ncurses: libtextstyle links it for terminal styling. Undeclared, gettext built
 # before ncurses in a from-scratch run and picked up the SDP's prebuilt copy
@@ -282,14 +334,25 @@ DEPS="ncurses libiconv libunistring"
 # WTF::PrintStream fails to compile against the SDP's header for exactly this
 # reason.  QNX does support positional arguments; verified on the target:
 #   snprintf(b, n, "%2$s-%1$s", "a", "b")  ->  "b-a"
-CONF_ENV=( gt_cv_func_printf_posix=yes )
+#
+# gt_cv_libjson_c=no gt_cv_libcurl=no (read by patches/0002): gettext 1.0 builds
+# its "spit" tool in C against libcurl and libjson-c when both happen to be
+# staged, and installs it as the Python script when not.  Always the script:
+# the result must not depend on the order components were built in, and
+# gettext comes before both in a from-scratch build.  spit needs python3 on
+# the target to run; nothing else in gettext does.
+CONF_ENV=( gt_cv_func_printf_posix=yes gt_cv_libjson_c=no gt_cv_libcurl=no )
 # gnulib has no O_SEARCH on QNX and falls back to O_RDONLY, so save_cwd()
 # and the fdopendir()/*at() emulations open directories without O_DIRECTORY,
 # which QNX then refuses with ENOTDIR (hazards 25, 120).  patches/0001 keeps
 # getcwd() off its openat("..") walk for the same reason: msgfmt -o could not
 # write any file ("error while opening ... for writing: Not a directory").
 CFLAGS_APPEND="-DO_SEARCH=O_DIRECTORY"
+# --disable-d --disable-modula2: the D and Modula-2 bindings of libintl (new in
+# gettext 0.25) are built when configure finds gdc or gm2; those would be
+# the build machine's compilers, not ones for QNX.
 CONF_ARGS_EXTRA=( --enable-shared --disable-static --disable-java --disable-csharp
+                  --disable-d --disable-modula2
                   --enable-nls --without-emacs --disable-openmp --with-included-libxml )
 ```
 </details>

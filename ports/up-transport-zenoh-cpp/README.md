@@ -8,7 +8,7 @@
 |---|---|
 | Upstream | https://github.com/eclipse-uprotocol/up-transport-zenoh-cpp.git |
 | Build system | CMake |
-| QNX patches | 1 |
+| QNX patches | 2 |
 | Build dependencies | [`zenoh-cpp`](../zenoh-cpp/) [`zenoh-c`](../zenoh-c/) [`up-cpp`](../up-cpp/) [`up-core-api`](../up-core-api/) [`protobuf`](../protobuf/) [`spdlog`](../spdlog/) |
 | Run-time dependencies | [`abseil`](../abseil/) [`fmt`](../fmt/) [`protobuf`](../protobuf/) [`spdlog`](../spdlog/) [`up-core-api`](../up-core-api/) [`up-cpp`](../up-cpp/) [`zenoh-c`](../zenoh-c/) |
 | Targets | QNX SDP 8.0 — `aarch64le`, `x86_64` |
@@ -87,10 +87,11 @@ git clone --depth 1 --recurse-submodules --shallow-submodules \
 
 ### 3. Apply the QNX patches
 
-1 patch(es), each a separate file in [`patches/`](patches/), applied in order:
+2 patch(es), each a separate file in [`patches/`](patches/), applied in order:
 
 ```bash
 patch -p1 -d src/up-transport-zenoh-cpp < ports/up-transport-zenoh-cpp/patches/0001-cmake-package.patch
+patch -p1 -d src/up-transport-zenoh-cpp < ports/up-transport-zenoh-cpp/patches/0002-protobuf-nodiscard-results.patch
 ```
 
 **[`0001-cmake-package.patch`](patches/0001-cmake-package.patch)** — CMake: zenoh-cpp's package, install a CMake package, tests optional
@@ -110,6 +111,17 @@ patch -p1 -d src/up-transport-zenoh-cpp < ports/up-transport-zenoh-cpp/patches/0
 >   under the project's -Werror.
 
 Touches: `CMakeLists.txt`, `include/up-transport-zenoh-cpp/ZenohUTransport.h` · Upstream status: QNX-specific
+
+**[`0002-protobuf-nodiscard-results.patch`](patches/0002-protobuf-nodiscard-results.patch)** — Check the results of SerializeToArray() and ParseFromArray().
+
+> Recent protobuf releases (37 here) declare MessageLite's serialize and
+> parse functions [[nodiscard]]. ZenohUTransport ignored both results when
+> it converts UAttributes to and from a Zenoh attachment, and the project
+> builds with -Werror ("ignoring return value of ... declared with attribute
+> 'nodiscard'"). Log a failure, as the neighbouring checks do; what the
+> functions return to their callers is unchanged.
+
+Touches: `src/ZenohUTransport.cpp` · Upstream status: Pending
 
 ### 4. Configure, build and install into the staging tree
 
@@ -225,6 +237,7 @@ Results recorded in [`tests/results/`](../../tests/results/) (`scripts/record-re
 | aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | up-transport-zenoh-cpp 1.0.0_git20250319-r4 | ✅ PASS | 2026-11-28 | [log](../../tests/logs/8.0.6/aarch64le/up-transport-zenoh-cpp-1.0.0_git20250319-r4.log) |
 | aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | up-transport-zenoh-cpp 1.0.0_git20250319-r5 | ✅ PASS | 2026-12-12 | [log](../../tests/logs/8.0.6/aarch64le/up-transport-zenoh-cpp-1.0.0_git20250319-r5.log) |
 | aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | up-transport-zenoh-cpp 1.0.0_git20250319-r6 | ✅ PASS | 2026-12-24 | [log](../../tests/logs/8.0.6/aarch64le/up-transport-zenoh-cpp-1.0.0_git20250319-r6.log) |
+| aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | up-transport-zenoh-cpp 1.0.0_git20250319-r7 | ✅ PASS | 2026-12-25 | [log](../../tests/logs/8.0.6/aarch64le/up-transport-zenoh-cpp-1.0.0_git20250319-r7.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image | apk:local-dists | up-transport-zenoh-cpp 1.0.0_git20250319-r0 | ✅ PASS | 2026-11-01 | [log](../../tests/logs/x86_64/up-transport-zenoh-cpp-1.0.0_git20250319-r0.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image | apk:local-dists | up-transport-zenoh-cpp 1.0.0_git20250319-r1 | ✅ PASS | 2026-11-03 | [log](../../tests/logs/x86_64/up-transport-zenoh-cpp-1.0.0_git20250319-r1.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | up-transport-zenoh-cpp 1.0.0_git20250319-r0 | ✅ PASS | 2026-11-21 | [log](../../tests/logs/8.0.6/x86_64/up-transport-zenoh-cpp-1.0.0_git20250319-r0.log) |
@@ -234,6 +247,7 @@ Results recorded in [`tests/results/`](../../tests/results/) (`scripts/record-re
 | x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | up-transport-zenoh-cpp 1.0.0_git20250319-r4 | ✅ PASS | 2026-11-27 | [log](../../tests/logs/8.0.6/x86_64/up-transport-zenoh-cpp-1.0.0_git20250319-r4.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | up-transport-zenoh-cpp 1.0.0_git20250319-r5 | ✅ PASS | 2026-12-12 | [log](../../tests/logs/8.0.6/x86_64/up-transport-zenoh-cpp-1.0.0_git20250319-r5.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | up-transport-zenoh-cpp 1.0.0_git20250319-r6 | ✅ PASS | 2026-12-24 | [log](../../tests/logs/8.0.6/x86_64/up-transport-zenoh-cpp-1.0.0_git20250319-r6.log) |
+| x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | up-transport-zenoh-cpp 1.0.0_git20250319-r7 | ✅ PASS | 2026-12-25 | [log](../../tests/logs/8.0.6/x86_64/up-transport-zenoh-cpp-1.0.0_git20250319-r7.log) |
 
 The targets are stock QNX SDP 8.0 QEMU images; [docs/qemu-test-vms.md](../../docs/qemu-test-vms.md) shows how to build the same ones and run the same commands yourself.
 

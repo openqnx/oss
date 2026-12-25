@@ -1,0 +1,36 @@
+Take htobe16() and the other byte order functions from <net/netbyte.h> on QNX
+
+QNX has no <endian.h>: the build stopped at "platform not supported" in
+the portable endian block. QNX declares htobe16/32/64(), be16/32/64toh()
+and the little-endian ones in <net/netbyte.h>; include it on QNX, as the
+block already does <libkern/OSByteOrder.h> on macOS. The generated
+_psycopg.c is the file compiled; endian.pxd, which it comes from, gets the
+same change.
+
+Upstream-Status: QNX-specific
+--- a/psycopg_c/_psycopg.c
++++ b/psycopg_c/_psycopg.c
+@@ -1394,6 +1394,10 @@
+ 
+ #   include <endian.h>
+ 
++#elif defined(__QNX__)
++
++#   include <net/netbyte.h>
++
+ #elif defined(__APPLE__)
+ 
+ #   include <libkern/OSByteOrder.h>
+--- a/psycopg_c/_psycopg/endian.pxd
++++ b/psycopg_c/_psycopg/endian.pxd
+@@ -35,6 +35,10 @@
+ 
+ #   include <endian.h>
+ 
++#elif defined(__QNX__)
++
++#   include <net/netbyte.h>
++
+ #elif defined(__APPLE__)
+ 
+ #   include <libkern/OSByteOrder.h>

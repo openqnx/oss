@@ -1,4 +1,4 @@
-# appstream 1.2.3
+# appstream 1.2.4
 
 > Tools and libraries to work with AppStream metadata
 
@@ -6,8 +6,8 @@
 
 | | |
 |---|---|
-| Upstream | https://www.freedesktop.org/software/appstream/releases/AppStream-1.2.3.tar.xz |
-| SHA-256 | `8daa01a4d66c73f036aa92af9bf76abfe8408eaa76fcda6ca54fa8ef5b93ed17` |
+| Upstream | https://www.freedesktop.org/software/appstream/releases/AppStream-1.2.4.tar.xz |
+| SHA-256 | `2c47e781e9c51962bb4b37e5f016aa975f39be016d880878c5778215a737e551` |
 | Build system | Meson |
 | QNX patches | 2 |
 | Build dependencies | [`glib`](../glib/) [`curl`](../curl/) [`libxml2`](../libxml2/) [`libfyaml`](../libfyaml/) [`libxmlb`](../libxmlb/) [`zstd`](../zstd/) [`wayland`](../wayland/) [`bash-completion`](../bash-completion/) |
@@ -82,10 +82,10 @@ source ./env.sh aarch64le              # or x86_64; once per shell
 ### 2. Get the upstream source
 
 ```bash
-URL=https://www.freedesktop.org/software/appstream/releases/AppStream-1.2.3.tar.xz
+URL=https://www.freedesktop.org/software/appstream/releases/AppStream-1.2.4.tar.xz
 mkdir -p dist src/appstream
 curl -fL -o dist/$(basename $URL) $URL
-echo "8daa01a4d66c73f036aa92af9bf76abfe8408eaa76fcda6ca54fa8ef5b93ed17  dist/$(basename $URL)" | sha256sum -c -
+echo "2c47e781e9c51962bb4b37e5f016aa975f39be016d880878c5778215a737e551  dist/$(basename $URL)" | sha256sum -c -
 tar xf dist/$(basename $URL) -C src/appstream --strip-components=1
 ```
 
@@ -110,7 +110,7 @@ patch -p1 -d src/appstream < ports/appstream/patches/0003-qnx-physical-memory.pa
 > it, and its validation test, in cross builds; everything else in data/ is
 > installed as before.
 
-Touches: `AppStream-1.2.3/data/meson.build` · Upstream status: QNX-specific
+Touches: `AppStream-1.2.4/data/meson.build` · Upstream status: QNX-specific
 
 **[`0003-qnx-physical-memory.patch`](patches/0003-qnx-physical-memory.patch)** — Determine the physical memory size on QNX with sysconf().
 
@@ -118,7 +118,7 @@ Touches: `AppStream-1.2.3/data/meson.build` · Upstream status: QNX-specific
 > other. QNX's sysconf() answers _SC_PHYS_PAGES and _SC_PAGESIZE, which is
 > what the Solaris branch uses: take that branch (and its <unistd.h>) on QNX.
 
-Touches: `AppStream-1.2.3/src/as-system-info.c` · Upstream status: QNX-specific
+Touches: `AppStream-1.2.4/src/as-system-info.c` · Upstream status: QNX-specific
 
 ### 4. Configure, build and install into the staging tree
 
@@ -155,11 +155,11 @@ Or all of steps 2–4 at once: `./scripts/qnxbuild -a $QNX_ARCH appstream`.
 
 ### 5. What it installs
 
-106 files under `/usr/local`: 3 shared-library entries, 1 programs, 42 headers.
+107 files under `/usr/local`: 3 shared-library entries, 1 programs, 42 headers.
 
 ```
 /usr/local/lib/libappstream.so
-/usr/local/lib/libappstream.so.1.2.3
+/usr/local/lib/libappstream.so.1.2.4
 /usr/local/lib/libappstream.so.5
 /usr/local/bin/appstreamcli
 ```
@@ -250,17 +250,21 @@ Results recorded in [`tests/results/`](../../tests/results/) (`scripts/record-re
 | aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | appstream 1.2.3-r0 | ✅ PASS | 2026-11-25 | [log](../../tests/logs/8.0.6/aarch64le/appstream-1.2.3-r0.log) |
 | aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | appstream 1.2.3-r1 | ✅ PASS | 2026-11-27 | [log](../../tests/logs/8.0.6/aarch64le/appstream-1.2.3-r1.log) |
 | aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | appstream 1.2.3-r2 | ✅ PASS | 2026-12-08 | [log](../../tests/logs/8.0.6/aarch64le/appstream-1.2.3-r2.log) |
+| aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | appstream 1.2.4-r0 | ✅ PASS | 2026-12-24 | [log](../../tests/logs/8.0.6/aarch64le/appstream-1.2.4-r0.log) |
+| aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | appstream 1.2.4-r1 | ✅ PASS | 2026-12-24 | [log](../../tests/logs/8.0.6/aarch64le/appstream-1.2.4-r1.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image | apk:local-dists | appstream 1.0.6-r0 | ✅ PASS | 2026-11-01 | [log](../../tests/logs/x86_64/appstream-1.0.6-r0.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | appstream 1.0.6-r0 | ✅ PASS | 2026-11-21 | [log](../../tests/logs/8.0.6/x86_64/appstream-1.0.6-r0.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | appstream 1.2.3-r0 | ✅ PASS | 2026-11-24 | [log](../../tests/logs/8.0.6/x86_64/appstream-1.2.3-r0.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | appstream 1.2.3-r1 | ✅ PASS | 2026-11-27 | [log](../../tests/logs/8.0.6/x86_64/appstream-1.2.3-r1.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | appstream 1.2.3-r2 | ✅ PASS | 2026-12-08 | [log](../../tests/logs/8.0.6/x86_64/appstream-1.2.3-r2.log) |
+| x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | appstream 1.2.4-r0 | ✅ PASS | 2026-12-24 | [log](../../tests/logs/8.0.6/x86_64/appstream-1.2.4-r0.log) |
+| x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | appstream 1.2.4-r1 | ✅ PASS | 2026-12-24 | [log](../../tests/logs/8.0.6/x86_64/appstream-1.2.4-r1.log) |
 
 The targets are stock QNX SDP 8.0 QEMU images; [docs/qemu-test-vms.md](../../docs/qemu-test-vms.md) shows how to build the same ones and run the same commands yourself.
 
 ## Versions
 
-This recipe builds **1.2.3**. Kept from earlier: `1.0.6` ([recipe and patches](versions/1.0.6/)). Every version stays available: packages in `dists/8.0/<arch>/` (`apk add appstream=<version>`), sources in `ported/appstream/<version>/`, results per version in `tests/results/`. Newer upstream releases: `scripts/check-updates appstream`; port one with `scripts/port-update appstream`.
+This recipe builds **1.2.4**. Kept from earlier: `1.0.6` ([recipe and patches](versions/1.0.6/)), `1.2.3` ([recipe and patches](versions/1.2.3/)). Every version stays available: packages in `dists/8.0/<arch>/` (`apk add appstream=<version>`), sources in `ported/appstream/<version>/`, results per version in `tests/results/`. Newer upstream releases: `scripts/check-updates appstream`; port one with `scripts/port-update appstream`.
 
 <details><summary>recipe.sh</summary>
 
@@ -270,9 +274,9 @@ This recipe builds **1.2.3**. Kept from earlier: `1.0.6` ([recipe and patches](v
 # libadwaita, whose AdwAboutDialog/AdwAboutWindow can be filled in from an
 # application's metainfo.
 # Since 1.1 AppStream reads and writes YAML with libfyaml (not libyaml).
-VERSION=1.2.3
-TARBALL=https://www.freedesktop.org/software/appstream/releases/AppStream-1.2.3.tar.xz
-SHA256=8daa01a4d66c73f036aa92af9bf76abfe8408eaa76fcda6ca54fa8ef5b93ed17
+VERSION=1.2.4
+TARBALL=https://www.freedesktop.org/software/appstream/releases/AppStream-1.2.4.tar.xz
+SHA256=2c47e781e9c51962bb4b37e5f016aa975f39be016d880878c5778215a737e551
 DEPS="glib curl libxml2 libfyaml libxmlb zstd wayland bash-completion"   # bash-completion: contrib/meson.build requires its .pc (completion dir)
 BUILDSYS=meson
 # The tarball's paths start with ./AppStream-<version>/ (one level more than

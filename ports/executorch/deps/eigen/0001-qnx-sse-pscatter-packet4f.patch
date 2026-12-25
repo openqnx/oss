@@ -1,0 +1,30 @@
+SSE pscatter<float>: wrap the shuffled vectors in Packet4f (does not compile on QNX).
+
+On QNX, Eigen makes Packet4f a wrapper class around __m128 instead of
+__m128 itself (the EIGEN_OS_QNX case at the top of this file). pfirst() is
+specialised for Packet4f only, so pfirst(_mm_shuffle_ps(...)), whose
+argument is a plain __m128, picks the generic template, which returns the
+vector unchanged: "cannot convert '__vector(4) float' to 'float' in
+assignment" as soon as pscatter<float, Packet4f> is instantiated (the
+BLAS library built from Eigen does). The intrinsic's result is converted to
+Packet4f explicitly, which is a no-op where Packet4f is __m128.
+
+Applied by ports/executorch/recipe.sh inside kernels/optimized/third-party/eigen.
+
+Upstream-Status: Pending
+
+--- a/Eigen/src/Core/arch/SSE/PacketMath.h
++++ b/Eigen/src/Core/arch/SSE/PacketMath.h
+@@ -1666,9 +1666,9 @@ EIGEN_STRONG_INLINE Packet16b pgather<bool, Packet16b>(const bool* from, Index s
+ template <>
+ EIGEN_STRONG_INLINE void pscatter<float, Packet4f>(float* to, const Packet4f& from, Index stride) {
+   to[stride * 0] = pfirst(from);
+-  to[stride * 1] = pfirst(_mm_shuffle_ps(from, from, 1));
+-  to[stride * 2] = pfirst(_mm_shuffle_ps(from, from, 2));
+-  to[stride * 3] = pfirst(_mm_shuffle_ps(from, from, 3));
++  to[stride * 1] = pfirst(Packet4f(_mm_shuffle_ps(from, from, 1)));
++  to[stride * 2] = pfirst(Packet4f(_mm_shuffle_ps(from, from, 2)));
++  to[stride * 3] = pfirst(Packet4f(_mm_shuffle_ps(from, from, 3)));
+ }
+ template <>
+ EIGEN_STRONG_INLINE void pscatter<double, Packet2d>(double* to, const Packet2d& from, Index stride) {

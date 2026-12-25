@@ -8,7 +8,7 @@
 |---|---|
 | Upstream | https://github.com/flexible-collision-library/fcl.git (tag `0.7.0`) |
 | Build system | CMake |
-| QNX patches | 0 |
+| QNX patches | 4 |
 | Build dependencies | [`eigen`](../eigen/) [`libccd`](../libccd/) [`octomap`](../octomap/) |
 | Run-time dependencies | [`libccd`](../libccd/) [`octomap`](../octomap/) |
 | Targets | QNX SDP 8.0 — `aarch64le`, `x86_64` |
@@ -82,7 +82,38 @@ git clone --depth 1 -b 0.7.0 --recurse-submodules --shallow-submodules \
 
 ### 3. Apply the QNX patches
 
-None — the upstream source builds for QNX unmodified; everything QNX-specific is in the configuration below and in the shared toolchain files.
+4 patch(es), each a separate file in [`patches/`](patches/), applied in order:
+
+```bash
+patch -p1 -d src/fcl < ports/fcl/patches/0001-eigen-5-version-range.patch
+patch -p1 -d src/fcl < ports/fcl/patches/0002-pkgconfig-cxx14-for-eigen-5.patch
+patch -p1 -d src/fcl < ports/fcl/patches/0003-eigen-5-include-cassert.patch
+patch -p1 -d src/fcl < ports/fcl/patches/0004-octomap-2-namespaced-target.patch
+```
+
+**[`0001-eigen-5-version-range.patch`](patches/0001-eigen-5-version-range.patch)** — find_package(Eigen3 3.0.5 CONFIG) is answered by Eigen 5's version file as "3.0.5 only"; the build then fell back to the bundled FindEigen3.cmake, which reads the version from a header that no longer holds it. Ask for the range 3.0.5...5 so that Eigen's own package file (and its Eigen3::Eigen target) is used.
+
+Touches: `CMakeLists.txt` · Upstream status: Pending
+
+**[`0002-pkgconfig-cxx14-for-eigen-5.patch`](patches/0002-pkgconfig-cxx14-for-eigen-5.patch)** — fcl.pc told its users to compile with -std=c++11. The FCL headers include Eigen, and Eigen 5 needs C++14, so a project that took its flags from fcl.pc could no longer compile. Name C++14 there.
+
+Touches: `CMakeLists.txt` · Upstream status: Pending
+
+**[`0003-eigen-5-include-cassert.patch`](patches/0003-eigen-5-include-cassert.patch)** — Several FCL headers call assert() without including <cassert>; they got it through Eigen 3.4's headers. Eigen 5 no longer brings it in ("there are no arguments to 'assert' that depend on a template parameter" in convex-inl.h). Include it in fcl/common/types.h, the header that includes Eigen for the rest of FCL.
+
+Touches: `include/fcl/common/types.h` · Upstream status: Pending
+
+**[`0004-octomap-2-namespaced-target.patch`](patches/0004-octomap-2-namespaced-target.patch)** — Link the octomap::octomap target of octomap 2.0.
+
+> octomap 2.0 modernised its CMake package: the imported targets are now
+> octomap::octomap and octomap::octomath (they were octomap and octomath), and
+> OCTOMAP_INCLUDE_DIRS is no longer set. FCL links "octomap" when that target
+> exists and otherwise needs OCTOMAP_INCLUDE_DIRS and OCTOMAP_LIBRARIES, so
+> with octomap 2.0 it was compiled with FCL_HAVE_OCTOMAP but not linked with
+> the library, and fcl-config.cmake did not look for octomap. Use the
+> namespaced target when there is one.
+
+Touches: `CMakeLists.txt`, `src/CMakeLists.txt` · Upstream status: Pending
 
 ### 4. Configure, build and install into the staging tree
 
@@ -186,6 +217,8 @@ Results recorded in [`tests/results/`](../../tests/results/) (`scripts/record-re
 | aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | fcl 0.7.0-r1 | ✅ PASS | 2026-11-27 | [log](../../tests/logs/8.0.6/aarch64le/fcl-0.7.0-r1.log) |
 | aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | fcl 0.7.0-r2 | ✅ PASS | 2026-12-15 | [log](../../tests/logs/8.0.6/aarch64le/fcl-0.7.0-r2.log) |
 | aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | libccd 2.1-r1 | ✅ PASS | 2026-12-15 | [log](../../tests/logs/8.0.6/aarch64le/libccd-2.1-r1.log) |
+| aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | fcl 0.7.0-r3 | ✅ PASS | 2026-12-24 | [log](../../tests/logs/8.0.6/aarch64le/fcl-0.7.0-r3.log) |
+| aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | fcl 0.7.0-r4 | ✅ PASS | 2026-12-25 | [log](../../tests/logs/8.0.6/aarch64le/fcl-0.7.0-r4.log) |
 | x86_64 | QEMU x86_64 (mkqnximage image + SDP runtime libraries) | bundle | – | ✅ PASS | 2026-10-30 | – |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image | apk:local-dists | libccd 2.1-r0 | ✅ PASS | 2026-10-31 | [log](../../tests/logs/x86_64/libccd-2.1-r0.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image | apk:local-dists | fcl 0.7.0-r0 | ✅ PASS | 2026-11-01 | [log](../../tests/logs/x86_64/fcl-0.7.0-r0.log) |
@@ -195,6 +228,8 @@ Results recorded in [`tests/results/`](../../tests/results/) (`scripts/record-re
 | x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | fcl 0.7.0-r1 | ✅ PASS | 2026-11-27 | [log](../../tests/logs/8.0.6/x86_64/fcl-0.7.0-r1.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | fcl 0.7.0-r2 | ✅ PASS | 2026-12-15 | [log](../../tests/logs/8.0.6/x86_64/fcl-0.7.0-r2.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | libccd 2.1-r1 | ✅ PASS | 2026-12-15 | [log](../../tests/logs/8.0.6/x86_64/libccd-2.1-r1.log) |
+| x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | fcl 0.7.0-r3 | ✅ PASS | 2026-12-24 | [log](../../tests/logs/8.0.6/x86_64/fcl-0.7.0-r3.log) |
+| x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | fcl 0.7.0-r4 | ✅ PASS | 2026-12-25 | [log](../../tests/logs/8.0.6/x86_64/fcl-0.7.0-r4.log) |
 
 The targets are stock QNX SDP 8.0 QEMU images; [docs/qemu-test-vms.md](../../docs/qemu-test-vms.md) shows how to build the same ones and run the same commands yourself.
 

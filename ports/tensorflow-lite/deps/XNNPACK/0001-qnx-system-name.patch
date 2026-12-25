@@ -1,0 +1,29 @@
+XNNPACK: accept QNX as a target system
+
+XNNPACK's CMakeLists.txt stops with "Unrecognized CMAKE_SYSTEM_NAME value
+QNX": it lists the systems it knows. Nothing else in its build is specific
+to the system name on this path (the generic POSIX code is used: pthreads,
+mmap, sysconf), so QNX only has to be added to the list.
+
+The same one-line change qnx-ports/XNNPACK carries; made here for the
+XNNPACK commit TensorFlow Lite 2.22.1 pins (d89ef666). The other changes the
+2.16.1 port carried for XNNPACK (an export set for TensorFlow Lite's CMake
+package, a renamed "memory" target) are not needed any more: XNNPACK names
+its targets xnnpack-* now, and TensorFlow Lite's QNX patch links XNNPACK as
+a build-time dependency only.
+
+Applied by ports/tensorflow-lite/recipe.sh to the XNNPACK tree it fetches.
+
+Upstream-Status: QNX-specific
+
+--- a/CMakeLists.txt
++++ b/CMakeLists.txt
+@@ -414,7 +414,7 @@ ENDIF()
+ # ---[ Build flags
+ IF(NOT CMAKE_SYSTEM_NAME)
+   MESSAGE(FATAL_ERROR "CMAKE_SYSTEM_NAME not defined")
+-ELSEIF(NOT CMAKE_SYSTEM_NAME MATCHES "^(Android|Darwin|iOS|Linux|Windows|CYGWIN|MSYS|QURT|Emscripten|Generic)$")
++ELSEIF(NOT CMAKE_SYSTEM_NAME MATCHES "^(Android|Darwin|iOS|Linux|Windows|CYGWIN|MSYS|QURT|Emscripten|Generic|QNX)$")
+   MESSAGE(FATAL_ERROR "Unrecognized CMAKE_SYSTEM_NAME value \"${CMAKE_SYSTEM_NAME}\"")
+ ENDIF()
+ IF(CMAKE_SYSTEM_NAME MATCHES "Windows")

@@ -8,6 +8,7 @@ process crashed in execvpe() (in foot's reaper_add(), signal 11) before the
 shell ever ran. Rename the function foot_spawn().
 
 Upstream-Status: QNX-specific
+
 --- a/input.c
 +++ b/input.c
 @@ -315,7 +315,7 @@
@@ -81,7 +82,7 @@ Upstream-Status: QNX-specific
  #else
      return true;
  #endif
-@@ -3804,7 +3804,7 @@
+@@ -3814,7 +3814,7 @@
          (!term->kbd_focus || term->conf->bell.command_focused))
      {
          int devnull = open("/dev/null", O_RDONLY);
@@ -90,9 +91,9 @@ Upstream-Status: QNX-specific
                devnull, -1, -1, NULL, NULL, NULL);
  
          if (devnull >= 0)
-@@ -3825,7 +3825,7 @@
-     }
-     argv[argc] = NULL;
+@@ -3833,7 +3833,7 @@
+         argv[i] = term->argv[i];
+     argv[term->argc] = NULL;
  
 -    return spawn(
 +    return foot_spawn(

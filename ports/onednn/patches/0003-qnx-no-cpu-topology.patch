@@ -1,0 +1,86 @@
+x64: no Xbyak CpuTopology on QNX, as on macOS.
+
+Xbyak::util::CpuTopology reads the cores and caches from Windows' API or
+Linux's /sys; on any other system its CPU list stays empty. oneDNN leaves
+the code that uses it out on macOS for that reason, and on QNX it was built
+in: when CPUID leaf 4 gives no cache sharing counts (AMD processors, and
+QEMU's "max" CPU model, which presents itself as one), the first primitive
+that asks for the per-core cache size (matmul, convolution with brgemm)
+reads entry 0 of that empty list and the process dies with SIGSEGV. A
+hybrid Intel CPU would take the same way. QNX now uses the macOS branch:
+cache sizes from CPUID leaf 4 alone, no hybrid core handling.
+
+
+--- a/src/cpu/x64/platform.cpp	2026-12-25 08:13:14.369212070 +0900
++++ b/src/cpu/x64/platform.cpp	2026-12-25 08:13:14.374212070 +0900
+@@ -31,7 +31,7 @@
+ 
+ namespace {
+ 
+-#ifndef __APPLE__
++#if !defined(__APPLE__) && !defined(__QNX__)
+ // Global CPU topology instance, initialized on first use
+ // This is thread-safe due to C++11 magic statics
+ // NOTE: xbyak::util::CpuTopology is not supported on macOS.
+@@ -437,13 +437,13 @@
+     verbose_printf(verbose_t::debuginfo, "%s", buf);
+ }
+ 
+-#endif // !__APPLE__
++#endif // !__APPLE__ && !__QNX__
+ 
+ } // anonymous namespace
+ 
+ bool is_hybrid() {
+-#ifdef __APPLE__
+-    // xbyak::util::CpuTopology is not supported on macOS; assume non-hybrid.
++#if defined(__APPLE__) || defined(__QNX__)
++    // xbyak::util::CpuTopology is not supported on macOS and QNX; assume non-hybrid.
+     return false;
+ #else
+     // Use the HYBRID bit from the already-cached Xbyak::Cpu instance
+@@ -457,7 +457,7 @@
+ unsigned get_per_core_cache_size_cpuid(int level) {
+     if (level > 0 && (unsigned)level <= cpu().getDataCacheLevels()) {
+         unsigned l = level - 1;
+-#ifdef __APPLE__
++#if defined(__APPLE__) || defined(__QNX__)
+         // cores_sharing_cache() (leaf 0x1F/0xB + OS fallback) is not compiled
+         // on macOS; use the legacy leaf-4-only count directly.
+         return cpu().getDataCacheSize(l) / cpu().getCoresSharingDataCache(l);
+@@ -486,7 +486,7 @@
+     }
+ }
+ 
+-#ifndef __APPLE__
++#if !defined(__APPLE__) && !defined(__QNX__)
+ // Smallest L1i in bytes among present core types, from the CPU topology.
+ unsigned get_l1i_size_hybrid() {
+     const auto &topo = get_topology_cache().topology;
+@@ -510,7 +510,7 @@
+     // the result never changes.
+     if (type == cpu::platform::cache_type_t::instruction) {
+         if (level != 1) return 0;
+-#ifdef __APPLE__
++#if defined(__APPLE__) || defined(__QNX__)
+         static const unsigned l1i_size = get_l1i_size_cpuid();
+ #else
+         static const unsigned l1i_size
+@@ -519,7 +519,7 @@
+         return l1i_size;
+     }
+ 
+-#ifdef __APPLE__
++#if defined(__APPLE__) || defined(__QNX__)
+     return get_per_core_cache_size_cpuid(level);
+ #else
+     // Fast path: on non-hybrid systems avoid the expensive CpuTopology init.
+@@ -543,7 +543,7 @@
+ }
+ 
+ bool has_lpe_core() {
+-#ifdef __APPLE__
++#if defined(__APPLE__) || defined(__QNX__)
+     return false;
+ #else
+     if (!is_hybrid()) return false;

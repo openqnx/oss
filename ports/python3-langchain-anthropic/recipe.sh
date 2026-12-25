@@ -3,9 +3,9 @@
 # caching and extended thinking blocks; base_url for a proxy or gateway.
 # Pure Python: the published wheel is platform independent, so it is
 # installed as released (see scripts/lib/pywheel.sh).
-VERSION=1.9.1
-TARBALL=https://files.pythonhosted.org/packages/b1/0b/cda0733f11a50a0d2cc7eed28811f5027573b567f9efe3e9935dffdc0442/langchain_anthropic-1.9.1-py3-none-any.whl
-SHA256=228546f3526b4155c112b7b973e259721f158375f5919c29f907301fb0f69a1b
+VERSION=1.9.3
+TARBALL=https://files.pythonhosted.org/packages/91/42/c99e0c0bba0ea95be23514e2ffab9f4af9e5fbe91dea266d1567a2400727/langchain_anthropic-1.9.3-py3-none-any.whl
+SHA256=6e3d2b18407917ea4bababe06e6d5990274a8cb1c0db45a81058b38a4ca73ce2
 DEPS="python3 python3-anthropic python3-langchain-core python3-pydantic"
 # Python modules are imported, not linked: what they need is named here.
 RUNTIME_DEPS="python3 python3-anthropic python3-langchain-core python3-pydantic"

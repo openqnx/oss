@@ -1,0 +1,16 @@
+implicit_shape_model.h included Eigen/src/Core/Matrix.h directly. Eigen 5 refuses that ("Please include Eigen/Core instead of including headers inside the src directory directly") unless Eigen/Core came first. Include Eigen/Core.
+
+Upstream-Status: Pending
+
+diff -ruN a/recognition/include/pcl/recognition/implicit_shape_model.h b/recognition/include/pcl/recognition/implicit_shape_model.h
+--- a/recognition/include/pcl/recognition/implicit_shape_model.h
++++ b/recognition/include/pcl/recognition/implicit_shape_model.h
+@@ -37,7 +37,7 @@
+ 
+ #include <vector>
+ #include <fstream>
+-#include <Eigen/src/Core/Matrix.h>
++#include <Eigen/Core>
+ #include <pcl/memory.h>
+ #include <pcl/pcl_macros.h>
+ #include <pcl/point_types.h>

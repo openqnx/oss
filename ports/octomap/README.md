@@ -1,4 +1,4 @@
-# octomap 1.10.1
+# octomap 2.0.1
 
 > Probabilistic 3D mapping framework based on octrees
 
@@ -6,7 +6,7 @@
 
 | | |
 |---|---|
-| Upstream | https://github.com/OctoMap/octomap.git (tag `v1.10.1`) |
+| Upstream | https://github.com/OctoMap/octomap.git (tag `v2.0.1`) |
 | Build system | CMake |
 | QNX patches | 0 |
 | Build dependencies | none |
@@ -72,7 +72,7 @@ No other component has to be built first.
 ### 2. Get the upstream source
 
 ```bash
-git clone --depth 1 -b v1.10.1 --recurse-submodules --shallow-submodules \
+git clone --depth 1 -b v2.0.1 --recurse-submodules --shallow-submodules \
     https://github.com/OctoMap/octomap.git src/octomap
 ```
 
@@ -91,7 +91,7 @@ cmake -S src/octomap/octomap -B build/$QNX_ARCH/octomap -G Ninja \
       -DCMAKE_POLICY_VERSION_MINIMUM=3.5 -DBUILD_TESTING=OFF \
       -DBUILD_SHARED_LIBS=ON \
       -DBUILD_TESTING=OFF \
-      -DOCTOMAP_OMP=OFF
+      -DOCTOMAP_USE_OPENMP=OFF
 cmake --build build/$QNX_ARCH/octomap -j$(nproc)
 DESTDIR=$STAGE cmake --install build/$QNX_ARCH/octomap
 ```
@@ -100,16 +100,17 @@ Or all of steps 2–4 at once: `./scripts/qnxbuild -a $QNX_ARCH octomap`.
 
 ### 5. What it installs
 
-55 files under `/usr/local`: 6 shared-library entries, 8 programs, 32 headers.
+54 files under `/usr/local`: 6 shared-library entries, 9 programs, 32 headers.
 
 ```
 /usr/local/lib/liboctomap.so
-/usr/local/lib/liboctomap.so.1.10
-/usr/local/lib/liboctomap.so.1.10.1
+/usr/local/lib/liboctomap.so.2.0
+/usr/local/lib/liboctomap.so.2.0.1
 /usr/local/lib/liboctomath.so
-/usr/local/lib/liboctomath.so.1.10
-/usr/local/lib/liboctomath.so.1.10.1
+/usr/local/lib/liboctomath.so.2.0
+/usr/local/lib/liboctomath.so.2.0.1
 /usr/local/bin/binvox2bt
+/usr/local/bin/binvox2bt_unique_offsets
 /usr/local/bin/bt2vrml
 /usr/local/bin/compare_octrees
 /usr/local/bin/convert_octree
@@ -190,24 +191,26 @@ Results recorded in [`tests/results/`](../../tests/results/) (`scripts/record-re
 | aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | octomap 1.10.0-r0 | ✅ PASS | 2026-11-21 | [log](../../tests/logs/8.0.6/aarch64le/octomap-1.10.0-r0.log) |
 | aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | octomap 1.10.1-r0 | ✅ PASS | 2026-11-24 | [log](../../tests/logs/8.0.6/aarch64le/octomap-1.10.1-r0.log) |
 | aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | octomap 1.10.1-r1 | ✅ PASS | 2026-11-27 | [log](../../tests/logs/8.0.6/aarch64le/octomap-1.10.1-r1.log) |
+| aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | octomap 2.0.1-r0 | ✅ PASS | 2026-12-25 | [log](../../tests/logs/8.0.6/aarch64le/octomap-2.0.1-r0.log) |
 | x86_64 | QEMU x86_64 (mkqnximage image + SDP runtime libraries) | bundle | – | ✅ PASS | 2026-10-30 | – |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image | apk:local-dists | octomap 1.10.0-r0 | ✅ PASS | 2026-11-01 | [log](../../tests/logs/x86_64/octomap-1.10.0-r0.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | octomap 1.10.0-r0 | ✅ PASS | 2026-11-21 | [log](../../tests/logs/8.0.6/x86_64/octomap-1.10.0-r0.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | octomap 1.10.1-r0 | ✅ PASS | 2026-11-24 | [log](../../tests/logs/8.0.6/x86_64/octomap-1.10.1-r0.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | octomap 1.10.1-r1 | ✅ PASS | 2026-11-27 | [log](../../tests/logs/8.0.6/x86_64/octomap-1.10.1-r1.log) |
+| x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | octomap 2.0.1-r0 | ✅ PASS | 2026-12-25 | [log](../../tests/logs/8.0.6/x86_64/octomap-2.0.1-r0.log) |
 
 The targets are stock QNX SDP 8.0 QEMU images; [docs/qemu-test-vms.md](../../docs/qemu-test-vms.md) shows how to build the same ones and run the same commands yourself.
 
 ## Versions
 
-This recipe builds **1.10.1**. Kept from earlier: `1.10.0` ([recipe and patches](versions/1.10.0/)). Every version stays available: packages in `dists/8.0/<arch>/` (`apk add octomap=<version>`), sources in `ported/octomap/<version>/`, results per version in `tests/results/`. Newer upstream releases: `scripts/check-updates octomap`; port one with `scripts/port-update octomap`.
+This recipe builds **2.0.1**. Kept from earlier: `1.10.0` ([recipe and patches](versions/1.10.0/)), `1.10.1` ([recipe and patches](versions/1.10.1/)). Every version stays available: packages in `dists/8.0/<arch>/` (`apk add octomap=<version>`), sources in `ported/octomap/<version>/`, results per version in `tests/results/`. Newer upstream releases: `scripts/check-updates octomap`; port one with `scripts/port-update octomap`.
 
 <details><summary>recipe.sh</summary>
 
 ```bash
-VERSION=1.10.1; GIT=https://github.com/OctoMap/octomap.git; REF=v1.10.1
+VERSION=2.0.1; GIT=https://github.com/OctoMap/octomap.git; REF=v2.0.1
 SUBDIR=octomap
-CMAKE_ARGS_EXTRA=( -DBUILD_SHARED_LIBS=ON -DBUILD_TESTING=OFF -DOCTOMAP_OMP=OFF )
+CMAKE_ARGS_EXTRA=( -DBUILD_SHARED_LIBS=ON -DBUILD_TESTING=OFF -DOCTOMAP_USE_OPENMP=OFF )
 ```
 </details>
 

@@ -1,0 +1,151 @@
+moveit_core: build the acceleration-limiting smoothing plugin with OSQP 1.0
+
+online_signal_smoothing/acceleration_filter uses the OSQP 0.6 C API
+(OSQPWorkspace, OSQPData, csc, c_int, osqp_update_A(), osqp_update_bounds(),
+settings.warm_start, <types.h>). ROS Jazzy's osqp_vendor is 0.6.x; this
+tree's osqp component is now 1.0.0, which replaced that API:
+  OSQPWorkspace* (public)      -> OSQPSolver* (settings/solution/info)
+  OSQPData + osqp_setup(3)     -> osqp_setup(solver, P, q, A, l, u, m, n, settings)
+  csc, c_int                   -> OSQPCscMatrix (new field "owned"), OSQPInt
+  osqp_update_A()              -> osqp_update_data_mat()
+  osqp_update_bounds()         -> osqp_update_data_vec()
+  settings.warm_start          -> settings.warm_starting
+  <types.h>                    -> not installed any more (osqp.h has the types)
+Without this moveit_core does not compile ("'OSQPData' does not name a
+type", "types.h: No such file or directory"). The optimisation problem and
+the solver calls are the same ones; only the API names change.
+
+Upstream-Status: Pending
+---
+diff --git a/moveit_core/online_signal_smoothing/include/moveit/online_signal_smoothing/acceleration_filter.hpp b/moveit_core/online_signal_smoothing/include/moveit/online_signal_smoothing/acceleration_filter.hpp
+--- a/moveit_core/online_signal_smoothing/include/moveit/online_signal_smoothing/acceleration_filter.hpp
++++ b/moveit_core/online_signal_smoothing/include/moveit/online_signal_smoothing/acceleration_filter.hpp
+@@ -81,7 +81,6 @@
+ #include <moveit_core/moveit_acceleration_filter_parameters.hpp>
+ 
+ #include <osqp.h>
+-#include <types.h>
+ #include <Eigen/Sparse>
+ 
+ namespace online_signal_smoothing
+@@ -156,7 +155,7 @@
+   Eigen::SparseMatrix<double> constraints_sparse_;
+   /** \brief osqp types used for optimization problem */
+   OSQPDataWrapperPtr osqp_data_;
+-  OSQPWorkspace* osqp_workspace_ = nullptr;
++  OSQPSolver* osqp_workspace_ = nullptr;
+   OSQPSettings osqp_settings_;
+ };
+ }  // namespace online_signal_smoothing
+diff --git a/moveit_core/online_signal_smoothing/src/acceleration_filter.cpp b/moveit_core/online_signal_smoothing/src/acceleration_filter.cpp
+--- a/moveit_core/online_signal_smoothing/src/acceleration_filter.cpp
++++ b/moveit_core/online_signal_smoothing/src/acceleration_filter.cpp
+@@ -56,13 +56,13 @@
+ struct CSCWrapper
+ {
+   /// row indices, size nzmax starting from 0
+-  std::vector<c_int> row_indices;
++  std::vector<OSQPInt> row_indices;
+   /// column pointers (size n+1); col indices (size nzmax)
+-  std::vector<c_int> column_pointers;
++  std::vector<OSQPInt> column_pointers;
+   /// holds the non-zero values in Compressed Sparse Column (CSC) form
+   std::vector<double> elements;
+   /// osqp C sparse_matrix type
+-  csc csc_sparse_matrix;
++  OSQPCscMatrix csc_sparse_matrix;
+ 
+   CSCWrapper(Eigen::SparseMatrix<double>& M)
+   {
+@@ -76,6 +76,7 @@
+     csc_sparse_matrix.p = column_pointers.data();
+     csc_sparse_matrix.nzmax = M.nonZeros();
+     csc_sparse_matrix.nz = -1;
++    csc_sparse_matrix.owned = 0;
+     elements.assign(M.nonZeros(), 0.0);
+     csc_sparse_matrix.x = elements.data();
+ 
+@@ -109,24 +110,19 @@
+   OSQPDataWrapper(Eigen::SparseMatrix<double>& objective_sparse, Eigen::SparseMatrix<double>& constraints_sparse)
+     : P{ objective_sparse }, A{ constraints_sparse }
+   {
+-    data.n = objective_sparse.rows();
+-    data.m = constraints_sparse.rows();
+-    data.P = &P.csc_sparse_matrix;
++    n = objective_sparse.rows();
++    m = constraints_sparse.rows();
+     q = Eigen::VectorXd::Zero(objective_sparse.rows());
+-    data.q = q.data();
+-    data.A = &A.csc_sparse_matrix;
+     l = Eigen::VectorXd::Zero(constraints_sparse.rows());
+-    data.l = l.data();
+     u = Eigen::VectorXd::Zero(constraints_sparse.rows());
+-    data.u = u.data();
+   }
+ 
+   /// Update the constraint matrix A without reallocating memory
+-  void updateA(OSQPWorkspace* work, Eigen::SparseMatrix<double>& constraints_sparse)
++  void updateA(OSQPSolver* work, Eigen::SparseMatrix<double>& constraints_sparse)
+   {
+     constraints_sparse.makeCompressed();
+     A.update(constraints_sparse);
+-    osqp_update_A(work, A.elements.data(), OSQP_NULL, A.elements.size());
++    osqp_update_data_mat(work, OSQP_NULL, OSQP_NULL, 0, A.elements.data(), OSQP_NULL, A.elements.size());
+   }
+ 
+   CSCWrapper P;
+@@ -134,7 +130,15 @@
+   Eigen::VectorXd q;
+   Eigen::VectorXd l;
+   Eigen::VectorXd u;
+-  OSQPData data{};
++  /// number of variables and of constraints
++  OSQPInt n;
++  OSQPInt m;
++
++  /// Set up a solver for the problem held here (OSQP 1.0 takes the parts of the former OSQPData as arguments)
++  OSQPInt setup(OSQPSolver** solver, const OSQPSettings* settings)
++  {
++    return osqp_setup(solver, &P.csc_sparse_matrix, q.data(), &A.csc_sparse_matrix, l.data(), u.data(), m, n, settings);
++  }
+ };
+ 
+ bool AccelerationLimitedPlugin::initialize(rclcpp::Node::SharedPtr node, moveit::core::RobotModelConstPtr robot_model,
+@@ -186,16 +190,16 @@
+   }
+   constraints_sparse_.insert(num_constraints - 1, 0) = 0;
+   osqp_set_default_settings(&osqp_settings_);
+-  osqp_settings_.warm_start = 0;
++  osqp_settings_.warm_starting = 0;
+   osqp_settings_.verbose = 0;
+   osqp_data_ = std::make_shared<OSQPDataWrapper>(objective_sparse, constraints_sparse_);
+   osqp_data_->q[0] = 0;
+ 
+-  if (osqp_setup(&osqp_workspace_, &osqp_data_->data, &osqp_settings_) != 0)
++  if (osqp_data_->setup(&osqp_workspace_, &osqp_settings_) != 0)
+   {
+     osqp_settings_.verbose = 1;
+     // call setup again with verbose enables to trigger error message printing
+-    osqp_setup(&osqp_workspace_, &osqp_data_->data, &osqp_settings_);
++    osqp_data_->setup(&osqp_workspace_, &osqp_settings_);
+     RCLCPP_ERROR(getLogger(), "Failed to initialize osqp problem.");
+     return false;
+   }
+@@ -230,7 +234,7 @@
+   return min_scaling_factor;
+ }
+ 
+-inline bool updateData(const OSQPDataWrapperPtr& data, OSQPWorkspace* work,
++inline bool updateData(const OSQPDataWrapperPtr& data, OSQPSolver* work,
+                        Eigen::SparseMatrix<double>& constraints_sparse, const Eigen::VectorXd& lower_bound,
+                        const Eigen::VectorXd& upper_bound)
+ {
+@@ -240,7 +244,7 @@
+   data->l.block(0, 0, num_constraints - 1, 1) = lower_bound;
+   data->u[num_constraints - 1] = ALPHA_UPPER_BOUND;
+   data->l[num_constraints - 1] = ALPHA_LOWER_BOUND;
+-  return 0 == osqp_update_bounds(work, data->l.data(), data->u.data());
++  return 0 == osqp_update_data_vec(work, OSQP_NULL, data->l.data(), data->u.data());
+ }
+ 
+ bool AccelerationLimitedPlugin::doSmoothing(Eigen::VectorXd& positions, Eigen::VectorXd& velocities,

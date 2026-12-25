@@ -3,9 +3,9 @@
 # libadwaita, whose AdwAboutDialog/AdwAboutWindow can be filled in from an
 # application's metainfo.
 # Since 1.1 AppStream reads and writes YAML with libfyaml (not libyaml).
-VERSION=1.2.3
-TARBALL=https://www.freedesktop.org/software/appstream/releases/AppStream-1.2.3.tar.xz
-SHA256=8daa01a4d66c73f036aa92af9bf76abfe8408eaa76fcda6ca54fa8ef5b93ed17
+VERSION=1.2.4
+TARBALL=https://www.freedesktop.org/software/appstream/releases/AppStream-1.2.4.tar.xz
+SHA256=2c47e781e9c51962bb4b37e5f016aa975f39be016d880878c5778215a737e551
 DEPS="glib curl libxml2 libfyaml libxmlb zstd wayland bash-completion"   # bash-completion: contrib/meson.build requires its .pc (completion dir)
 BUILDSYS=meson
 # The tarball's paths start with ./AppStream-<version>/ (one level more than

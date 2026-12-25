@@ -1,12 +1,12 @@
 # protobuf (Python): Protocol Buffers for Python -- messages, the text and
 # JSON formats, descriptors -- with its C extension google._upb._message (the
 # upb runtime, bundled in the source distribution), cross compiled like
-# cffi's (scripts/lib/pywheel.sh). Version 5.29.6 is the Python release of
-# the ported protobuf 29.6 (ports/protobuf): code that protoc 29.6 generates
-# needs exactly this runtime.
-VERSION=5.29.6
-TARBALL=https://files.pythonhosted.org/packages/7e/57/394a763c103e0edf87f0938dafcd918d53b4c011dfc5c8ae80f3b0452dbb/protobuf-5.29.6.tar.gz
-SHA256=da9ee6a5424b6b30fd5e45c5ea663aef540ca95f9ad99d1e887e819cdf9b8723
+# cffi's (scripts/lib/pywheel.sh). Version 7.37.1 is the Python release of
+# the ported protobuf 37.1 (ports/protobuf): code that protoc 37.1 generates
+# needs this runtime (or a newer one of the same major version).
+VERSION=7.37.1
+TARBALL=https://files.pythonhosted.org/packages/09/7c/fce343fae4aba7b09f027d29c98eb005dc464f7ba12eb3b6b43187c3a178/protobuf-7.37.1.tar.gz
+SHA256=31850dc4fd9169be656bcf8f02821cf58f952e50470e5d528490e07d0cdf6019
 DEPS="python3"
 RUNTIME_DEPS="python3"
 BUILDSYS=custom

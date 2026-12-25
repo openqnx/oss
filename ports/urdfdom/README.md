@@ -1,4 +1,4 @@
-# urdfdom 4.0.3
+# urdfdom 6.0.2
 
 > Unified Robot Description Format (URDF) parser
 
@@ -6,7 +6,7 @@
 
 | | |
 |---|---|
-| Upstream | https://github.com/ros/urdfdom.git (tag `4.0.3`) |
+| Upstream | https://github.com/ros/urdfdom.git (tag `6.0.2`) |
 | Build system | CMake |
 | QNX patches | 0 |
 | Build dependencies | [`urdfdom_headers`](../urdfdom_headers/) [`console_bridge`](../console_bridge/) [`tinyxml2`](../tinyxml2/) |
@@ -76,7 +76,7 @@ source ./env.sh aarch64le              # or x86_64; once per shell
 ### 2. Get the upstream source
 
 ```bash
-git clone --depth 1 -b 4.0.3 --recurse-submodules --shallow-submodules \
+git clone --depth 1 -b 6.0.2 --recurse-submodules --shallow-submodules \
     https://github.com/ros/urdfdom.git src/urdfdom
 ```
 
@@ -105,15 +105,18 @@ Or all of steps 2–4 at once: `./scripts/qnxbuild -a $QNX_ARCH urdfdom`.
 
 ### 5. What it installs
 
-17 files under `/usr/local`: 6 shared-library entries, 3 programs, 2 headers.
+22 files under `/usr/local`: 9 shared-library entries, 3 programs, 4 headers.
 
 ```
 /usr/local/lib/liburdfdom_model.so
-/usr/local/lib/liburdfdom_model.so.4.0
+/usr/local/lib/liburdfdom_model.so.6
+/usr/local/lib/liburdfdom_model.so.6.0.2
 /usr/local/lib/liburdfdom_sensor.so
-/usr/local/lib/liburdfdom_sensor.so.4.0
+/usr/local/lib/liburdfdom_sensor.so.6
+/usr/local/lib/liburdfdom_sensor.so.6.0.2
 /usr/local/lib/liburdfdom_world.so
-/usr/local/lib/liburdfdom_world.so.4.0
+/usr/local/lib/liburdfdom_world.so.6
+/usr/local/lib/liburdfdom_world.so.6.0.2
 /usr/local/bin/check_urdf
 /usr/local/bin/urdf_mem_test
 /usr/local/bin/urdf_to_graphviz
@@ -191,16 +194,18 @@ Results recorded in [`tests/results/`](../../tests/results/) (`scripts/record-re
 | aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | urdfdom 4.0.3-r0 | ✅ PASS | 2026-11-21 | [log](../../tests/logs/8.0.6/aarch64le/urdfdom-4.0.3-r0.log) |
 | aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | urdfdom 4.0.3-r1 | ✅ PASS | 2026-11-25 | [log](../../tests/logs/8.0.6/aarch64le/urdfdom-4.0.3-r1.log) |
 | aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | urdfdom 4.0.3-r2 | ✅ PASS | 2026-11-28 | [log](../../tests/logs/8.0.6/aarch64le/urdfdom-4.0.3-r2.log) |
+| aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | urdfdom 6.0.2-r0 | ✅ PASS | 2026-12-25 | [log](../../tests/logs/8.0.6/aarch64le/urdfdom-6.0.2-r0.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image | apk:local-dists | urdfdom 4.0.3-r0 | ✅ PASS | 2026-11-01 | [log](../../tests/logs/x86_64/urdfdom-4.0.3-r0.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | urdfdom 4.0.3-r0 | ✅ PASS | 2026-11-21 | [log](../../tests/logs/8.0.6/x86_64/urdfdom-4.0.3-r0.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | urdfdom 4.0.3-r1 | ✅ PASS | 2026-11-24 | [log](../../tests/logs/8.0.6/x86_64/urdfdom-4.0.3-r1.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | urdfdom 4.0.3-r2 | ✅ PASS | 2026-11-27 | [log](../../tests/logs/8.0.6/x86_64/urdfdom-4.0.3-r2.log) |
+| x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | urdfdom 6.0.2-r0 | ✅ PASS | 2026-12-25 | [log](../../tests/logs/8.0.6/x86_64/urdfdom-6.0.2-r0.log) |
 
 The targets are stock QNX SDP 8.0 QEMU images; [docs/qemu-test-vms.md](../../docs/qemu-test-vms.md) shows how to build the same ones and run the same commands yourself.
 
 ## Versions
 
-This recipe builds **4.0.3**. Every version stays available: packages in `dists/8.0/<arch>/` (`apk add urdfdom=<version>`), sources in `ported/urdfdom/<version>/`, results per version in `tests/results/`. Newer upstream releases: `scripts/check-updates urdfdom`; port one with `scripts/port-update urdfdom`.
+This recipe builds **6.0.2**. Kept from earlier: `4.0.3` ([recipe and patches](versions/4.0.3/)). Every version stays available: packages in `dists/8.0/<arch>/` (`apk add urdfdom=<version>`), sources in `ported/urdfdom/<version>/`, results per version in `tests/results/`. Newer upstream releases: `scripts/check-updates urdfdom`; port one with `scripts/port-update urdfdom`.
 
 <details><summary>recipe.sh</summary>
 
@@ -208,11 +213,15 @@ This recipe builds **4.0.3**. Every version stays available: packages in `dists/
 # urdfdom: the URDF (Unified Robot Description Format) parser of ROS, on
 # urdfdom_headers' model classes, console_bridge for its messages and
 # tinyxml2 for the XML.
-VERSION=4.0.3; GIT=https://github.com/ros/urdfdom.git; REF=4.0.3
+VERSION=6.0.2; GIT=https://github.com/ros/urdfdom.git; REF=6.0.2
 DEPS="urdfdom_headers console_bridge tinyxml2"
 CMAKE_ARGS_EXTRA=( -DBUILD_SHARED_LIBS=ON -DBUILD_TESTING=OFF )
-# 4.0.x is the series for urdfdom_headers 1.x (the version ported here);
-# urdfdom 5 and 6 need urdfdom_headers 2.1 and 3.0.
+# 6.0.x is the series for urdfdom_headers 3.0 (URDF specification 1.2:
+# acceleration/deceleration/jerk limits, capsule geometry, quaternions in
+# origins); the libraries are liburdfdom_{model,sensor,world}.so.6 (4.0.x:
+# .so.4.0), so dartsim, pinocchio and sdformat are rebuilt with it. ROS 2
+# Jazzy keeps its own urdfdom 4.0 / urdfdom_headers 1.1 inside the ROS
+# prefix (ports/ros2); 4.0.3 is in versions/.
 ```
 </details>
 

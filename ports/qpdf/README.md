@@ -1,4 +1,4 @@
-# qpdf 11.10.1
+# qpdf 12.4.4
 
 > PDF Transformation System
 
@@ -6,8 +6,8 @@
 
 | | |
 |---|---|
-| Upstream | https://github.com/qpdf/qpdf/releases/download/v11.10.1/qpdf-11.10.1.tar.gz |
-| SHA-256 | `defca435cf57d26f8a0619864841aa21f5469fddc6eb5662f62d8443021c069d` |
+| Upstream | https://github.com/qpdf/qpdf/releases/download/v12.4.4/qpdf-12.4.4.tar.gz |
+| SHA-256 | `a01a144904e591f075ffb9e9e559efb52996279badd88ac46d662d3bbc5e36ef` |
 | Build system | CMake |
 | QNX patches | 1 |
 | Build dependencies | [`zlib`](../zlib/) [`libjpeg-turbo`](../libjpeg-turbo/) [`openssl`](../openssl/) |
@@ -77,10 +77,10 @@ source ./env.sh aarch64le              # or x86_64; once per shell
 ### 2. Get the upstream source
 
 ```bash
-URL=https://github.com/qpdf/qpdf/releases/download/v11.10.1/qpdf-11.10.1.tar.gz
+URL=https://github.com/qpdf/qpdf/releases/download/v12.4.4/qpdf-12.4.4.tar.gz
 mkdir -p dist src/qpdf
 curl -fL -o dist/$(basename $URL) $URL
-echo "defca435cf57d26f8a0619864841aa21f5469fddc6eb5662f62d8443021c069d  dist/$(basename $URL)" | sha256sum -c -
+echo "a01a144904e591f075ffb9e9e559efb52996279badd88ac46d662d3bbc5e36ef  dist/$(basename $URL)" | sha256sum -c -
 tar xf dist/$(basename $URL) -C src/qpdf --strip-components=1
 ```
 
@@ -92,17 +92,18 @@ tar xf dist/$(basename $URL) -C src/qpdf --strip-components=1
 patch -p1 -d src/qpdf < ports/qpdf/patches/0001-crypto-provider-factory-lambda.patch
 ```
 
-**[`0001-crypto-provider-factory-lambda.patch`](patches/0001-crypto-provider-factory-lambda.patch)** — Register crypto providers with a lambda, not &std::make_shared.
+**[`0001-crypto-provider-factory-lambda.patch`](patches/0001-crypto-provider-factory-lambda.patch)** — Register crypto providers with a lambda, not std::make_shared<T> itself.
 
-> QPDFCryptoProvider stores each implementation's factory as
-> std::make_shared<T> taken as a function. With libc++ (QNX's C++ library)
-> make_shared is an overload set (it also declares the array forms), so the
-> name does not resolve to one function: "no match for 'operator=' ...
-> '<unresolved overloaded function type>'". Taking the address of a standard
-> library function is unspecified anyway; store a lambda that calls
-> make_shared instead (qpdf 12 still does the same).
+> QPDFCryptoProvider registers each implementation's factory by passing
+> std::make_shared<T> as a function (QPDFCryptoProvider.cc, and the
+> registerImpl<T>() template in the public header). With libc++ (QNX's C++
+> library) make_shared is an overload set (it also declares the array
+> forms), so the name does not resolve to one function and cannot become a
+> std::function: "no matching function for call to ... <unresolved overloaded
+> function type>". Taking the address of a standard library function is
+> unspecified anyway; pass a lambda that calls make_shared instead.
 
-Touches: `libqpdf/QPDFCryptoProvider.cc` · Upstream status: Pending (affects any libc++ build)
+Touches: `include/qpdf/QPDFCryptoProvider.hh`, `libqpdf/QPDFCryptoProvider.cc` · Upstream status: Pending (affects any libc++ build)
 
 ### 4. Configure, build and install into the staging tree
 
@@ -125,19 +126,19 @@ DESTDIR=$STAGE cmake --install build/$QNX_ARCH/qpdf
 
 Why the configuration looks like this (from [`recipe.sh`](recipe.sh)):
 
-- qpdf: structural, content-preserving PDF transformation -- the library (libqpdf, C++ and C API) and the qpdf, fix-qdf and zlib-flate programs: linearise, encrypt/decrypt, split/merge pages, inspect PDF structure. 11.10 (the last 11.x), not 12: cups-filters 1.28 uses the PointerHolder and replaceOrRemoveKey() API that qpdf 12 removed.
+- qpdf: structural, content-preserving PDF transformation -- the library (libqpdf, C++ and C API) and the qpdf, fix-qdf and zlib-flate programs: linearise, encrypt/decrypt, split/merge pages, inspect PDF structure. qpdf 12 removed the PointerHolder and replaceOrRemoveKey() API that cups-filters 1.28 used; cups-filters 2 (libcupsfilters 2.2) no longer uses qpdf at all. qpdf 12 needs C++20.
 - Crypto (RC4/AES/SHA for PDF encryption) from OpenSSL; the native implementation stays built in as well. No static library, no manual, no example sources.
 
 Or all of steps 2–4 at once: `./scripts/qnxbuild -a $QNX_ARCH qpdf`.
 
 ### 5. What it installs
 
-85 files under `/usr/local`: 3 shared-library entries, 3 programs, 70 headers.
+88 files under `/usr/local`: 3 shared-library entries, 3 programs, 73 headers.
 
 ```
 /usr/local/lib/libqpdf.so
-/usr/local/lib/libqpdf.so.29
-/usr/local/lib/libqpdf.so.29.10.1
+/usr/local/lib/libqpdf.so.30
+/usr/local/lib/libqpdf.so.30.4.4
 /usr/local/bin/fix-qdf
 /usr/local/bin/qpdf
 /usr/local/bin/zlib-flate
@@ -201,7 +202,7 @@ PASS qpdf
 2. **Staging audits** (`scripts/check-all`) over what it installs: every undefined symbol resolvable, no library taken from the SDP where this tree builds one, development links present, no duplicate files, no host binaries or build paths, no private copies of libc, every DT_NEEDED a plain soname.
 3. **On the target**: [`test_qpdf`](../../tests/src/) -- a program linked against qpdf the way an application would be -- run on QNX 8.0, each check printing `ok`/`FAIL`:
 
-   - QPDF::QPDFVersion() 11.10.1
+   - QPDF::QPDFVersion() 12.4.4
    - scratch directory
    - 3-page PDF written
    - read back: 3 pages
@@ -230,16 +231,18 @@ Results recorded in [`tests/results/`](../../tests/results/) (`scripts/record-re
 | aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | qpdf 11.10.1-r0 | ✅ PASS | 2026-11-25 | [log](../../tests/logs/8.0.6/aarch64le/qpdf-11.10.1-r0.log) |
 | aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | qpdf 11.10.1-r1 | ✅ PASS | 2026-11-28 | [log](../../tests/logs/8.0.6/aarch64le/qpdf-11.10.1-r1.log) |
 | aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | qpdf 11.10.1-r2 | ✅ PASS | 2026-12-24 | [log](../../tests/logs/8.0.6/aarch64le/qpdf-11.10.1-r2.log) |
+| aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | qpdf 12.4.4-r0 | ✅ PASS | 2026-12-25 | [log](../../tests/logs/8.0.6/aarch64le/qpdf-12.4.4-r0.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image | apk:local-dists | qpdf 11.10.1-r0 | ✅ PASS | 2026-11-01 | [log](../../tests/logs/x86_64/qpdf-11.10.1-r0.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | qpdf 11.10.1-r0 | ✅ PASS | 2026-11-24 | [log](../../tests/logs/8.0.6/x86_64/qpdf-11.10.1-r0.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | qpdf 11.10.1-r1 | ✅ PASS | 2026-11-27 | [log](../../tests/logs/8.0.6/x86_64/qpdf-11.10.1-r1.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | qpdf 11.10.1-r2 | ✅ PASS | 2026-12-23 | [log](../../tests/logs/8.0.6/x86_64/qpdf-11.10.1-r2.log) |
+| x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | qpdf 12.4.4-r0 | ✅ PASS | 2026-12-25 | [log](../../tests/logs/8.0.6/x86_64/qpdf-12.4.4-r0.log) |
 
 The targets are stock QNX SDP 8.0 QEMU images; [docs/qemu-test-vms.md](../../docs/qemu-test-vms.md) shows how to build the same ones and run the same commands yourself.
 
 ## Versions
 
-This recipe builds **11.10.1**. Every version stays available: packages in `dists/8.0/<arch>/` (`apk add qpdf=<version>`), sources in `ported/qpdf/<version>/`, results per version in `tests/results/`. Newer upstream releases: `scripts/check-updates qpdf`; port one with `scripts/port-update qpdf`.
+This recipe builds **12.4.4**. Kept from earlier: `11.10.1` ([recipe and patches](versions/11.10.1/)). Every version stays available: packages in `dists/8.0/<arch>/` (`apk add qpdf=<version>`), sources in `ported/qpdf/<version>/`, results per version in `tests/results/`. Newer upstream releases: `scripts/check-updates qpdf`; port one with `scripts/port-update qpdf`.
 
 <details><summary>recipe.sh</summary>
 
@@ -247,11 +250,12 @@ This recipe builds **11.10.1**. Every version stays available: packages in `dist
 # qpdf: structural, content-preserving PDF transformation -- the library
 # (libqpdf, C++ and C API) and the qpdf, fix-qdf and zlib-flate programs:
 # linearise, encrypt/decrypt, split/merge pages, inspect PDF structure.
-# 11.10 (the last 11.x), not 12: cups-filters 1.28 uses the PointerHolder and
-# replaceOrRemoveKey() API that qpdf 12 removed.
-VERSION=11.10.1
-TARBALL=https://github.com/qpdf/qpdf/releases/download/v11.10.1/qpdf-11.10.1.tar.gz
-SHA256=defca435cf57d26f8a0619864841aa21f5469fddc6eb5662f62d8443021c069d
+# qpdf 12 removed the PointerHolder and replaceOrRemoveKey() API that
+# cups-filters 1.28 used; cups-filters 2 (libcupsfilters 2.2) no longer uses
+# qpdf at all. qpdf 12 needs C++20.
+VERSION=12.4.4
+TARBALL=https://github.com/qpdf/qpdf/releases/download/v12.4.4/qpdf-12.4.4.tar.gz
+SHA256=a01a144904e591f075ffb9e9e559efb52996279badd88ac46d662d3bbc5e36ef
 BUILDSYS=cmake
 DEPS="zlib libjpeg-turbo openssl"
 # Crypto (RC4/AES/SHA for PDF encryption) from OpenSSL; the native

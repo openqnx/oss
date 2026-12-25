@@ -1,4 +1,4 @@
-# libgit2 1.9.7
+# libgit2 2.0.0
 
 > Portable C library implementing the Git core methods
 
@@ -6,7 +6,7 @@
 
 | | |
 |---|---|
-| Upstream | https://github.com/libgit2/libgit2.git (tag `v1.9.7`) |
+| Upstream | https://github.com/libgit2/libgit2.git (tag `v2.0.0`) |
 | Build system | CMake |
 | QNX patches | 1 |
 | Build dependencies | [`openssl`](../openssl/) [`zlib`](../zlib/) [`pcre2`](../pcre2/) |
@@ -81,7 +81,7 @@ source ./env.sh aarch64le              # or x86_64; once per shell
 ### 2. Get the upstream source
 
 ```bash
-git clone --depth 1 -b v1.9.7 --recurse-submodules --shallow-submodules \
+git clone --depth 1 -b v2.0.0 --recurse-submodules --shallow-submodules \
     https://github.com/libgit2/libgit2.git src/libgit2
 ```
 
@@ -115,13 +115,17 @@ cmake -S src/libgit2 -B build/$QNX_ARCH/libgit2 -G Ninja \
       -DBUILD_CLI=OFF \
       -DUSE_SSH=OFF \
       -DUSE_HTTPS=OpenSSL \
-      -DREGEX_BACKEND=pcre2 \
+      -DUSE_REGEX=pcre2 \
       -DUSE_HTTP_PARSER=builtin \
-      -DUSE_GSSAPI=OFF \
-      -DUSE_NTLMCLIENT=OFF
+      -DUSE_AUTH_NEGOTIATE=OFF \
+      -DUSE_AUTH_NTLM=OFF
 cmake --build build/$QNX_ARCH/libgit2 -j$(nproc)
 DESTDIR=$STAGE cmake --install build/$QNX_ARCH/libgit2
 ```
+
+Why the configuration looks like this (from [`recipe.sh`](recipe.sh)):
+
+- 2.0 renamed three options: REGEX_BACKEND -> USE_REGEX, USE_NTLMCLIENT -> USE_AUTH_NTLM, USE_GSSAPI -> USE_AUTH_NEGOTIATE. The old names are still read as a fallback; the recipe uses the names this version documents. USE_HTTPS=OpenSSL       TLS (and with it SHA-256) from the openssl component USE_REGEX=pcre2         the pcre2 component, not the bundled copy USE_HTTP_PARSER=builtin no separate parser library USE_SSH=OFF, USE_AUTH_NTLM=OFF, USE_AUTH_NEGOTIATE=OFF no libssh2, NTLM or GSSAPI dependency BUILD_TESTS/BUILD_CLI   the library only
 
 Or all of steps 2–4 at once: `./scripts/qnxbuild -a $QNX_ARCH libgit2`.
 
@@ -131,8 +135,8 @@ Or all of steps 2–4 at once: `./scripts/qnxbuild -a $QNX_ARCH libgit2`.
 
 ```
 /usr/local/lib/libgit2.so
-/usr/local/lib/libgit2.so.1.9
-/usr/local/lib/libgit2.so.1.9.7
+/usr/local/lib/libgit2.so.2.0
+/usr/local/lib/libgit2.so.2.0.0
 ```
 
 The complete list is `stage/<arch>/.manifest/libgit2` after a build.
@@ -210,6 +214,7 @@ Results recorded in [`tests/results/`](../../tests/results/) (`scripts/record-re
 | aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | libgit2 1.9.7-r1 | ✅ PASS | 2026-11-27 | [log](../../tests/logs/8.0.6/aarch64le/libgit2-1.9.7-r1.log) |
 | aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | libgit2 1.9.7-r2 | ✅ PASS | 2026-12-17 | [log](../../tests/logs/8.0.6/aarch64le/libgit2-1.9.7-r2.log) |
 | aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | libgit2 1.9.7-r3 | ✅ PASS | 2026-12-24 | [log](../../tests/logs/8.0.6/aarch64le/libgit2-1.9.7-r3.log) |
+| aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | libgit2 2.0.0-r0 | ✅ PASS | 2026-12-24 | [log](../../tests/logs/8.0.6/aarch64le/libgit2-2.0.0-r0.log) |
 | x86_64 | QEMU x86_64 (mkqnximage image + SDP runtime libraries) | bundle | – | ✅ PASS | 2026-10-30 | – |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image | apk:local-dists | libgit2 1.8.4-r0 | ✅ PASS | 2026-11-01 | [log](../../tests/logs/x86_64/libgit2-1.8.4-r0.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | libgit2 1.8.4-r0 | ✅ PASS | 2026-11-21 | [log](../../tests/logs/8.0.6/x86_64/libgit2-1.8.4-r0.log) |
@@ -217,21 +222,31 @@ Results recorded in [`tests/results/`](../../tests/results/) (`scripts/record-re
 | x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | libgit2 1.9.7-r1 | ✅ PASS | 2026-11-27 | [log](../../tests/logs/8.0.6/x86_64/libgit2-1.9.7-r1.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | libgit2 1.9.7-r2 | ✅ PASS | 2026-12-17 | [log](../../tests/logs/8.0.6/x86_64/libgit2-1.9.7-r2.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | libgit2 1.9.7-r3 | ✅ PASS | 2026-12-23 | [log](../../tests/logs/8.0.6/x86_64/libgit2-1.9.7-r3.log) |
+| x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | libgit2 2.0.0-r0 | ✅ PASS | 2026-12-24 | [log](../../tests/logs/8.0.6/x86_64/libgit2-2.0.0-r0.log) |
 
 The targets are stock QNX SDP 8.0 QEMU images; [docs/qemu-test-vms.md](../../docs/qemu-test-vms.md) shows how to build the same ones and run the same commands yourself.
 
 ## Versions
 
-This recipe builds **1.9.7**. Kept from earlier: `1.8.4` ([recipe and patches](versions/1.8.4/)). Every version stays available: packages in `dists/8.0/<arch>/` (`apk add libgit2=<version>`), sources in `ported/libgit2/<version>/`, results per version in `tests/results/`. Newer upstream releases: `scripts/check-updates libgit2`; port one with `scripts/port-update libgit2`.
+This recipe builds **2.0.0**. Kept from earlier: `1.8.4` ([recipe and patches](versions/1.8.4/)), `1.9.7` ([recipe and patches](versions/1.9.7/)). Every version stays available: packages in `dists/8.0/<arch>/` (`apk add libgit2=<version>`), sources in `ported/libgit2/<version>/`, results per version in `tests/results/`. Newer upstream releases: `scripts/check-updates libgit2`; port one with `scripts/port-update libgit2`.
 
 <details><summary>recipe.sh</summary>
 
 ```bash
-VERSION=1.9.7; GIT=https://github.com/libgit2/libgit2.git; REF=v1.9.7
+VERSION=2.0.0; GIT=https://github.com/libgit2/libgit2.git; REF=v2.0.0
 DEPS="openssl zlib pcre2"
+# 2.0 renamed three options: REGEX_BACKEND -> USE_REGEX, USE_NTLMCLIENT ->
+# USE_AUTH_NTLM, USE_GSSAPI -> USE_AUTH_NEGOTIATE. The old names are still
+# read as a fallback; the recipe uses the names this version documents.
+#  USE_HTTPS=OpenSSL       TLS (and with it SHA-256) from the openssl component
+#  USE_REGEX=pcre2         the pcre2 component, not the bundled copy
+#  USE_HTTP_PARSER=builtin no separate parser library
+#  USE_SSH=OFF, USE_AUTH_NTLM=OFF, USE_AUTH_NEGOTIATE=OFF
+#                          no libssh2, NTLM or GSSAPI dependency
+#  BUILD_TESTS/BUILD_CLI   the library only
 CMAKE_ARGS_EXTRA=( -DBUILD_SHARED_LIBS=ON -DBUILD_TESTS=OFF -DBUILD_CLI=OFF -DUSE_SSH=OFF
-                   -DUSE_HTTPS=OpenSSL -DREGEX_BACKEND=pcre2 -DUSE_HTTP_PARSER=builtin -DUSE_GSSAPI=OFF
-                   -DUSE_NTLMCLIENT=OFF )
+                   -DUSE_HTTPS=OpenSSL -DUSE_REGEX=pcre2 -DUSE_HTTP_PARSER=builtin
+                   -DUSE_AUTH_NEGOTIATE=OFF -DUSE_AUTH_NTLM=OFF )
 ```
 </details>
 

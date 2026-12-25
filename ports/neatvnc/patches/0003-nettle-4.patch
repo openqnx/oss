@@ -1,0 +1,160 @@
+crypto: build and work with Nettle 4.
+
+Nettle 4.0 changed three interfaces the Nettle crypto backend uses:
+
+- The *_digest functions lost their length argument and always write the
+  whole digest.  hash.c called them through a pointer cast to the old
+  three-argument type, which still compiles and then passes the length where
+  the destination is expected.  Call them with two arguments and copy the
+  requested prefix (the RSA-AES security types take the first 16 bytes of a
+  SHA-1 as the AES-128 key).  cipher.c: the EAX tag calls
+  (nettle_eax_aes128_digest, EAX_DIGEST) take no length either; the tag is
+  16 bytes as before.
+- <nettle/sha.h> is gone; SHA-256 has been declared in <nettle/sha2.h> since
+  Nettle 2.6.
+- base16_decode_update() now reads *dst_length as the size of the
+  destination and fails when it is too small; key.c passed 0, so the
+  Diffie-Hellman prime would not be decoded and the assert after it fails.
+  Pass the buffer size, which older versions ignore on input.
+
+The old calls are kept for Nettle 3 by <nettle/version.h>.
+
+Upstream-Status: Pending
+
+--- a/src/crypto/nettle/cipher.c
++++ b/src/crypto/nettle/cipher.c
+@@ -22,6 +22,17 @@
+ #include <stdlib.h>
+ #include <nettle/aes.h>
+ #include <nettle/eax.h>
++#include <nettle/version.h>
++
++/* Nettle 4: the digest functions lost their length argument; EAX always
++ * writes its 16 byte tag. */
++#if NETTLE_VERSION_MAJOR >= 4
++#define eax_aes128_tag16(ctx, mac) nettle_eax_aes128_digest(ctx, mac)
++#define EAX_TAG16(ctx, encrypt, mac) EAX_DIGEST(ctx, encrypt, mac)
++#else
++#define eax_aes128_tag16(ctx, mac) nettle_eax_aes128_digest(ctx, 16, mac)
++#define EAX_TAG16(ctx, encrypt, mac) EAX_DIGEST(ctx, encrypt, 16, mac)
++#endif
+ 
+ struct crypto_aes_eax {
+ 	struct eax_aes128_ctx ctx;
+@@ -119,7 +130,7 @@
+ 			(uint8_t*)dst->data + dst->len, src);
+ 	dst->len += src_len;
+ 
+-	nettle_eax_aes128_digest(&self->enc_ctx.aes_eax.ctx, 16, mac);
++	eax_aes128_tag16(&self->enc_ctx.aes_eax.ctx, mac);
+ 
+ 	return true;
+ }
+@@ -131,7 +142,7 @@
+ 	crypto_aes_eax_update_nonce(&self->dec_ctx.aes_eax);
+ 	nettle_eax_aes128_update(&self->dec_ctx.aes_eax.ctx, ad_len, ad);
+ 	nettle_eax_aes128_decrypt(&self->dec_ctx.aes_eax.ctx, len, dst, src);
+-	nettle_eax_aes128_digest(&self->dec_ctx.aes_eax.ctx, 16, mac);
++	eax_aes128_tag16(&self->dec_ctx.aes_eax.ctx, mac);
+ 	return len;
+ }
+ 
+@@ -179,7 +190,7 @@
+ 			(uint8_t*)dst->data + dst->len, src);
+ 	dst->len += src_len;
+ 
+-	EAX_DIGEST(&self->enc_ctx.aes256_eax.ctx, aes256_encrypt, 16, mac);
++	EAX_TAG16(&self->enc_ctx.aes256_eax.ctx, aes256_encrypt, mac);
+ 
+ 	return true;
+ }
+@@ -191,7 +202,7 @@
+ 	crypto_aes256_eax_update_nonce(&self->dec_ctx.aes256_eax);
+ 	EAX_UPDATE(&self->dec_ctx.aes256_eax.ctx, aes256_encrypt, ad_len, ad);
+ 	EAX_DECRYPT(&self->dec_ctx.aes256_eax.ctx, aes256_encrypt, len, dst, src);
+-	EAX_DIGEST(&self->dec_ctx.aes256_eax.ctx, aes256_encrypt, 16, mac);
++	EAX_TAG16(&self->dec_ctx.aes256_eax.ctx, aes256_encrypt, mac);
+ 	return len;
+ }
+ 
+--- a/src/crypto/nettle/hash.c
++++ b/src/crypto/nettle/hash.c
+@@ -19,9 +19,12 @@
+ #include "neatvnc.h"
+ 
+ #include <stdlib.h>
++#include <string.h>
++#include <assert.h>
+ #include <nettle/md5.h>
+ #include <nettle/sha1.h>
+-#include <nettle/sha.h>
++#include <nettle/sha2.h>
++#include <nettle/version.h>
+ 
+ struct crypto_hash {
+ 	union {
+@@ -31,7 +34,13 @@
+ 	} ctx;
+ 
+ 	void (*update)(void* ctx, size_t len, const uint8_t* src);
++#if NETTLE_VERSION_MAJOR >= 4
++	/* Nettle 4: no length argument, the whole digest is always written. */
++	void (*digest)(void* ctx, uint8_t* dst);
++#else
+ 	void (*digest)(void* ctx, size_t len, uint8_t* dst);
++#endif
++	size_t digest_size;
+ };
+ 
+ struct crypto_hash* crypto_hash_new(enum crypto_hash_type type)
+@@ -48,16 +57,19 @@
+ 		md5_init(&self->ctx.md5);
+ 		self->update = (void*)nettle_md5_update;
+ 		self->digest = (void*)nettle_md5_digest;
++		self->digest_size = MD5_DIGEST_SIZE;
+ 		break;
+ 	case CRYPTO_HASH_SHA1:
+ 		sha1_init(&self->ctx.sha1);
+ 		self->update = (void*)nettle_sha1_update;
+ 		self->digest = (void*)nettle_sha1_digest;
++		self->digest_size = SHA1_DIGEST_SIZE;
+ 		break;
+ 	case CRYPTO_HASH_SHA256:
+ 		sha256_init(&self->ctx.sha256);
+ 		self->update = (void*)nettle_sha256_update;
+ 		self->digest = (void*)nettle_sha256_digest;
++		self->digest_size = SHA256_DIGEST_SIZE;
+ 		break;
+ 	}
+ 
+@@ -77,7 +89,17 @@
+ 
+ void crypto_hash_digest(struct crypto_hash* self, uint8_t* dst, size_t len)
+ {
++#if NETTLE_VERSION_MAJOR >= 4
++	/* Callers ask for a prefix of the digest (the RSA-AES security types
++	 * take the first 16 bytes of a SHA-1 as the AES-128 key), which the
++	 * digest functions no longer do themselves. */
++	uint8_t full[SHA256_DIGEST_SIZE];
++	assert(len <= self->digest_size && self->digest_size <= sizeof(full));
++	self->digest(&self->ctx, full);
++	memcpy(dst, full, len);
++#else
+ 	self->digest(&self->ctx, len, dst);
++#endif
+ }
+ 
+ void crypto_hash_one(uint8_t* dst, size_t dst_len, enum crypto_hash_type type,
+--- a/src/crypto/nettle/key.c
++++ b/src/crypto/nettle/key.c
+@@ -91,7 +91,9 @@
+ 		"15728E5A8AACAA68FFFFFFFFFFFFFFFF";
+ 
+ 	char buf[256];
+-	size_t len = 0;
++	/* Nettle 4 reads this as the size of the destination and fails when it
++	 * is too small (older versions only wrote the decoded length to it). */
++	size_t len = sizeof(buf);
+ 	struct base16_decode_ctx ctx;
+ 	nettle_base16_decode_init(&ctx);
+ 	nettle_base16_decode_update(&ctx, &len, (uint8_t*)buf, sizeof(s) - 1, s);

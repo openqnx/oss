@@ -25,5 +25,8 @@ source "$WS/scripts/lib/ros2-overlay.sh"
 OVERLAY_REPOS="$RECIPE_DIR/ros2-jazzy-nav2/nav2.repos"
 OVERLAY_PATCHES="$RECIPE_DIR/ros2-jazzy-nav2/repo-patches"
 OVERLAY_IGNORE="src/ros-navigation/navigation2/nav2_rviz_plugins src/ros-navigation/navigation2/nav2_system_tests"
-OVERLAY_CMAKE_ARGS=( -DBTCPP_EXAMPLES=OFF -DBTCPP_UNIT_TESTS=OFF -DBTCPP_GROOT_INTERFACE=ON -DBTCPP_SQLITE_LOGGING=ON )
+# EIGEN3_INCLUDE_DIRS: Eigen 5's package file defines only the Eigen3::Eigen
+# target, and robot_localization still put ${EIGEN3_INCLUDE_DIRS} on the include path.
+OVERLAY_CMAKE_ARGS=( -DBTCPP_EXAMPLES=OFF -DBTCPP_UNIT_TESTS=OFF -DBTCPP_GROOT_INTERFACE=ON -DBTCPP_SQLITE_LOGGING=ON
+                     -DEIGEN3_INCLUDE_DIRS="$STAGE_SYSROOT$PREFIX/include/eigen3" )
 OVERLAY_PIP=""

@@ -1,0 +1,15 @@
+Several FCL headers call assert() without including <cassert>; they got it through Eigen 3.4's headers. Eigen 5 no longer brings it in ("there are no arguments to 'assert' that depend on a template parameter" in convex-inl.h). Include it in fcl/common/types.h, the header that includes Eigen for the rest of FCL.
+
+Upstream-Status: Pending
+
+diff -ruN a/include/fcl/common/types.h b/include/fcl/common/types.h
+--- a/include/fcl/common/types.h
++++ b/include/fcl/common/types.h
+@@ -38,6 +38,7 @@
+ #ifndef FCL_DATA_TYPES_H
+ #define FCL_DATA_TYPES_H
+ 
++#include <cassert>
+ #include <cstddef>
+ #include <cstdint>
+ #include <vector>

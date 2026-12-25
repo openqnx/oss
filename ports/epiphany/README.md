@@ -9,7 +9,7 @@
 | Upstream | https://download.gnome.org/sources/epiphany/43/epiphany-43.1.tar.xz |
 | SHA-256 | `e86ead27cb9982815150664de3bf20faf375f77b8065b02b31180c65b6bbebb4` |
 | Build system | Meson |
-| QNX patches | 5 |
+| QNX patches | 6 |
 | Build dependencies | [`webkitgtk`](../webkitgtk/) [`gtk3`](../gtk3/) [`libhandy`](../libhandy/) [`libportal`](../libportal/) [`gcr`](../gcr/) [`libsecret`](../libsecret/) [`json-glib`](../json-glib/) [`sqlite`](../sqlite/) [`nettle`](../nettle/) [`libarchive`](../libarchive/) [`gsettings-desktop-schemas`](../gsettings-desktop-schemas/) [`iso-codes`](../iso-codes/) [`libdazzle`](../libdazzle/) |
 | Run-time dependencies | [`at-spi2-core`](../at-spi2-core/) [`cairo`](../cairo/) [`gcr`](../gcr/) [`gdk-pixbuf`](../gdk-pixbuf/) [`gettext`](../gettext/) [`glib`](../glib/) [`gmp`](../gmp/) [`gtk3`](../gtk3/) [`json-glib`](../json-glib/) [`libarchive`](../libarchive/) [`libdazzle`](../libdazzle/) [`libhandy`](../libhandy/) [`libportal`](../libportal/) [`libsecret`](../libsecret/) [`libsoup`](../libsoup/) [`libxml2`](../libxml2/) [`nettle`](../nettle/) [`pango`](../pango/) [`sqlite`](../sqlite/) [`webkitgtk`](../webkitgtk/) |
 | Targets | QNX SDP 8.0 — `aarch64le`, `x86_64` |
@@ -91,7 +91,7 @@ tar xf dist/$(basename $URL) -C src/epiphany --strip-components=1
 
 ### 3. Apply the QNX patches
 
-5 patch(es), each a separate file in [`patches/`](patches/), applied in order:
+6 patch(es), each a separate file in [`patches/`](patches/), applied in order:
 
 ```bash
 patch -p1 -d src/epiphany < ports/epiphany/patches/0001-aports-001-fix-missing-function-getrandom.patch
@@ -99,6 +99,7 @@ patch -p1 -d src/epiphany < ports/epiphany/patches/0002-aports-002-fix-navigatio
 patch -p1 -d src/epiphany < ports/epiphany/patches/0003-aports-003-use-posix-spawn-for-fork-safety.patch
 patch -p1 -d src/epiphany < ports/epiphany/patches/0004-help-only-with-itstool.patch
 patch -p1 -d src/epiphany < ports/epiphany/patches/0005-qnx-locale-objects.patch
+patch -p1 -d src/epiphany < ports/epiphany/patches/0006-nettle-4-hkdf.patch
 ```
 
 **[`0001-aports-001-fix-missing-function-getrandom.patch`](patches/0001-aports-001-fix-missing-function-getrandom.patch)** — QNX change from QNX's aports (extra/epiphany/001-fix-missing-function-getrandom.patch).
@@ -144,6 +145,17 @@ Touches: `meson.build` · Upstream status: QNX-specific
 > does the same job there.
 
 Touches: `lib/contrib/gnome-languages.c` · Upstream status: QNX-specific
+
+**[`0006-nettle-4-hkdf.patch`](patches/0006-nettle-4-hkdf.patch)** — sync: build against Nettle 4 (hkdf_extract takes no digest size).
+
+> The Firefox Sync code derives its keys with Nettle's HKDF.  Nettle 4.0
+> removed the digest_size argument of hkdf_extract(), because the digest
+> function passed to it now always writes the whole digest, so the call in
+> ephy_sync_crypto_hkdf() has one argument too many and does not compile.
+> Leave the argument out for Nettle 4 and newer; hkdf_expand() keeps its
+> digest_size argument and is unchanged.  The derived keys are the same.
+
+Touches: `lib/sync/ephy-sync-crypto.c` · Upstream status: Pending
 
 ### 4. Configure, build and install into the staging tree
 
@@ -254,6 +266,7 @@ Results recorded in [`tests/results/`](../../tests/results/) (`scripts/record-re
 | aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | epiphany 43.1-r1 | ✅ PASS | 2026-11-25 | [log](../../tests/logs/8.0.6/aarch64le/epiphany-43.1-r1.log) |
 | aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | epiphany 43.1-r2 | ✅ PASS | 2026-11-27 | [log](../../tests/logs/8.0.6/aarch64le/epiphany-43.1-r2.log) |
 | aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | epiphany 43.1-r3 | ✅ PASS | 2026-12-08 | [log](../../tests/logs/8.0.6/aarch64le/epiphany-43.1-r3.log) |
+| aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | epiphany 43.1-r4 | ✅ PASS | 2026-12-24 | [log](../../tests/logs/8.0.6/aarch64le/epiphany-43.1-r4.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image | apk:local-dists | epiphany 43.1-r0 | ✅ PASS | 2026-10-31 | [log](../../tests/logs/x86_64/epiphany-43.1-r0.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image | apk:local-dists | epiphany 43.1-r1 | ❌ FAIL | 2026-11-01 | [log](../../tests/logs/x86_64/epiphany-43.1-r1.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image | apk:local-dists | epiphany 43.1-r2 | ✅ PASS | 2026-11-01 | [log](../../tests/logs/x86_64/epiphany-43.1-r2.log) |
@@ -261,6 +274,7 @@ Results recorded in [`tests/results/`](../../tests/results/) (`scripts/record-re
 | x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | epiphany 43.1-r1 | ✅ PASS | 2026-11-24 | [log](../../tests/logs/8.0.6/x86_64/epiphany-43.1-r1.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | epiphany 43.1-r2 | ✅ PASS | 2026-11-27 | [log](../../tests/logs/8.0.6/x86_64/epiphany-43.1-r2.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | epiphany 43.1-r3 | ✅ PASS | 2026-12-08 | [log](../../tests/logs/8.0.6/x86_64/epiphany-43.1-r3.log) |
+| x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | epiphany 43.1-r4 | ✅ PASS | 2026-12-24 | [log](../../tests/logs/8.0.6/x86_64/epiphany-43.1-r4.log) |
 
 The targets are stock QNX SDP 8.0 QEMU images; [docs/qemu-test-vms.md](../../docs/qemu-test-vms.md) shows how to build the same ones and run the same commands yourself.
 

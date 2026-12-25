@@ -9,7 +9,7 @@
 # Nothing had to change for QNX: cl_platform.h takes its fixed-width types
 # from <stdint.h> on every non-Windows compiler. The upstream tests are host
 # programs and are left out.
-VERSION=2026.05.29; GIT=https://github.com/KhronosGroup/OpenCL-Headers.git; REF=v2026.05.29
+VERSION=2026.12.21; GIT=https://github.com/KhronosGroup/OpenCL-Headers.git; REF=v2026.12.21
 DEPS=""
 # computelibrary bundles an older copy of these headers; its recipe leaves
 # them out and depends on this component.

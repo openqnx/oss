@@ -1,4 +1,4 @@
-# python3-langgraph-checkpoint 4.4.1
+# python3-langgraph-checkpoint 4.4.2
 
 > Checkpoint savers for LangGraph: base interface, in-memory saver, msgpack serializer
 
@@ -6,8 +6,8 @@
 
 | | |
 |---|---|
-| Upstream | https://files.pythonhosted.org/packages/38/d1/03e832a675854b18db6b948705448663a5a07cbe3d2434402c2d5c4db597/langgraph_checkpoint-4.4.1-py3-none-any.whl |
-| SHA-256 | `d9c837ba72357cb366d83de03fd3418826b45541e4347dcad3b0f6b4e14b8a23` |
+| Upstream | https://files.pythonhosted.org/packages/c8/38/0db79d7282d4b981ca1a90e485d47d5b76ea8a9e32e231f6968ac434f0b0/langgraph_checkpoint-4.4.2-py3-none-any.whl |
+| SHA-256 | `fa1db23d1c4754875950dc8a9b26b8848ce85737011f29a187a5011e047b63c6` |
 | Build system | custom (see recipe) |
 | QNX patches | 0 |
 | Build dependencies | [`python3`](../python3/) [`python3-langchain-core`](../python3-langchain-core/) [`python3-ormsgpack`](../python3-ormsgpack/) |
@@ -79,10 +79,10 @@ source ./env.sh aarch64le              # or x86_64; once per shell
 ### 2. Get the upstream source
 
 ```bash
-URL=https://files.pythonhosted.org/packages/38/d1/03e832a675854b18db6b948705448663a5a07cbe3d2434402c2d5c4db597/langgraph_checkpoint-4.4.1-py3-none-any.whl
+URL=https://files.pythonhosted.org/packages/c8/38/0db79d7282d4b981ca1a90e485d47d5b76ea8a9e32e231f6968ac434f0b0/langgraph_checkpoint-4.4.2-py3-none-any.whl
 mkdir -p dist src/python3-langgraph-checkpoint
 curl -fL -o dist/$(basename $URL) $URL
-echo "d9c837ba72357cb366d83de03fd3418826b45541e4347dcad3b0f6b4e14b8a23  dist/$(basename $URL)" | sha256sum -c -
+echo "fa1db23d1c4754875950dc8a9b26b8848ce85737011f29a187a5011e047b63c6  dist/$(basename $URL)" | sha256sum -c -
 tar xf dist/$(basename $URL) -C src/python3-langgraph-checkpoint --strip-components=1
 ```
 
@@ -190,13 +190,15 @@ Results recorded in [`tests/results/`](../../tests/results/) (`scripts/record-re
 | Arch | Target | Installed from | Version | Result | Date | Log |
 |---|---|---|---|---|---|---|
 | aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | python3-langgraph-checkpoint 4.4.1-r0 | ✅ PASS | 2026-12-21 | [log](../../tests/logs/8.0.6/aarch64le/python3-langgraph-checkpoint-4.4.1-r0.log) |
+| aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | python3-langgraph-checkpoint 4.4.2-r0 | ✅ PASS | 2026-12-25 | [log](../../tests/logs/8.0.6/aarch64le/python3-langgraph-checkpoint-4.4.2-r0.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | python3-langgraph-checkpoint 4.4.1-r0 | ✅ PASS | 2026-12-21 | [log](../../tests/logs/8.0.6/x86_64/python3-langgraph-checkpoint-4.4.1-r0.log) |
+| x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | python3-langgraph-checkpoint 4.4.2-r0 | ✅ PASS | 2026-12-25 | [log](../../tests/logs/8.0.6/x86_64/python3-langgraph-checkpoint-4.4.2-r0.log) |
 
 The targets are stock QNX SDP 8.0 QEMU images; [docs/qemu-test-vms.md](../../docs/qemu-test-vms.md) shows how to build the same ones and run the same commands yourself.
 
 ## Versions
 
-This recipe builds **4.4.1**. Every version stays available: packages in `dists/8.0/<arch>/` (`apk add python3-langgraph-checkpoint=<version>`), sources in `ported/python3-langgraph-checkpoint/<version>/`, results per version in `tests/results/`. Newer upstream releases: `scripts/check-updates python3-langgraph-checkpoint`; port one with `scripts/port-update python3-langgraph-checkpoint`.
+This recipe builds **4.4.2**. Kept from earlier: `4.4.1` ([recipe and patches](versions/4.4.1/)). Every version stays available: packages in `dists/8.0/<arch>/` (`apk add python3-langgraph-checkpoint=<version>`), sources in `ported/python3-langgraph-checkpoint/<version>/`, results per version in `tests/results/`. Newer upstream releases: `scripts/check-updates python3-langgraph-checkpoint`; port one with `scripts/port-update python3-langgraph-checkpoint`.
 
 <details><summary>recipe.sh</summary>
 
@@ -207,9 +209,9 @@ This recipe builds **4.4.1**. Every version stays available: packages in `dists/
 # dataclasses, datetimes and UUIDs.
 # Pure Python: the published wheel is platform independent, so it is
 # installed as released (see scripts/lib/pywheel.sh).
-VERSION=4.4.1
-TARBALL=https://files.pythonhosted.org/packages/38/d1/03e832a675854b18db6b948705448663a5a07cbe3d2434402c2d5c4db597/langgraph_checkpoint-4.4.1-py3-none-any.whl
-SHA256=d9c837ba72357cb366d83de03fd3418826b45541e4347dcad3b0f6b4e14b8a23
+VERSION=4.4.2
+TARBALL=https://files.pythonhosted.org/packages/c8/38/0db79d7282d4b981ca1a90e485d47d5b76ea8a9e32e231f6968ac434f0b0/langgraph_checkpoint-4.4.2-py3-none-any.whl
+SHA256=fa1db23d1c4754875950dc8a9b26b8848ce85737011f29a187a5011e047b63c6
 DEPS="python3 python3-langchain-core python3-ormsgpack"
 # Python modules are imported, not linked: what they need is named here.
 RUNTIME_DEPS="python3 python3-langchain-core python3-ormsgpack"

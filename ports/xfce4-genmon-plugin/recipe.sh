@@ -4,11 +4,11 @@
 # the output uses the <txt>, <img>, <bar>, <tool>, <click> tags. The way to
 # put a temperature, a voltage warning or any other reading in the panel
 # with a few lines of shell.
-VERSION=4.3.0
+VERSION=4.3.1
 # Release tarball, as for every Xfce package here: it carries the generated
 # sources a git checkout makes with xfce4-dev-tools.
-TARBALL=https://archive.xfce.org/src/panel-plugins/xfce4-genmon-plugin/4.3/xfce4-genmon-plugin-4.3.0.tar.xz
-SHA256=077197911d84e5ba22e7bb895ce6c038dbbd8e8e0067ed6f4e48502b7167a282
+TARBALL=https://archive.xfce.org/src/panel-plugins/xfce4-genmon-plugin/4.3/xfce4-genmon-plugin-4.3.1.tar.xz
+SHA256=3798946d67dc3db0c45eace5db31a0aed9a37a7b13db807d14a40b08ae647c71
 DEPS="glib gtk3 libxfce4util libxfce4ui xfconf xfce4-panel"
 # The panel loads the plugin; its settings are in xfconf (channel xfce4-panel).
 RUNTIME_DEPS="xfce4-panel xfconf"

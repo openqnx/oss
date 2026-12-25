@@ -1,9 +1,9 @@
 # goffice: the GNOME office library under Gnumeric -- charts and graphs
 # (plot engines, the graph editor), the canvas, formats, number formatting,
 # component plugins and the GUI helpers office programs share.
-VERSION=0.10.62
-TARBALL=https://download.gnome.org/sources/goffice/0.10/goffice-0.10.62.tar.xz
-SHA256=500eaff50628faa75adb3cd560236a4db498d9e7c52c036b78fa9a57f21805b3
+VERSION=0.10.63
+TARBALL=https://download.gnome.org/sources/goffice/0.10/goffice-0.10.63.tar.xz
+SHA256=ccadf51f861084571c2d3507a0d0ece45a399bfeae4a6cad8201ee1c0ebf2cce
 DEPS="glib libgsf libxml2 pango cairo gdk-pixbuf libxslt gtk3 librsvg intltool gettext"
 RUNTIME_DEPS="librsvg gsettings-desktop-schemas"
 BUILDSYS=autotools

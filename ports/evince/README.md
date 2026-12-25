@@ -1,4 +1,4 @@
-# evince 48.6
+# evince 48.7
 
 > GNOME document viewer for PDF, TIFF and comic book archives (GTK 3, poppler)
 
@@ -6,10 +6,10 @@
 
 | | |
 |---|---|
-| Upstream | https://download.gnome.org/sources/evince/48/evince-48.6.tar.xz |
-| SHA-256 | `94aa305ecab7588fd72862489bb1cc75148a8f3a5f993ed33e6a30d2671c473f` |
+| Upstream | https://download.gnome.org/sources/evince/48/evince-48.7.tar.xz |
+| SHA-256 | `a8f2a33fd417a9def45373ed2254a3129c702731115682471b457da047b6b830` |
 | Build system | Meson |
-| QNX patches | 1 |
+| QNX patches | 0 |
 | Build dependencies | [`glib`](../glib/) [`gtk3`](../gtk3/) [`gdk-pixbuf`](../gdk-pixbuf/) [`cairo`](../cairo/) [`libhandy`](../libhandy/) [`libxml2`](../libxml2/) [`poppler`](../poppler/) [`libtiff`](../libtiff/) [`libarchive`](../libarchive/) [`libsecret`](../libsecret/) [`dbus`](../dbus/) [`gsettings-desktop-schemas`](../gsettings-desktop-schemas/) [`zlib`](../zlib/) [`libspectre`](../libspectre/) |
 | Run-time dependencies | [`at-spi2-core`](../at-spi2-core/) [`cairo`](../cairo/) [`gdk-pixbuf`](../gdk-pixbuf/) [`gettext`](../gettext/) [`glib`](../glib/) [`gtk3`](../gtk3/) [`libarchive`](../libarchive/) [`libhandy`](../libhandy/) [`libsecret`](../libsecret/) [`libspectre`](../libspectre/) [`libtiff`](../libtiff/) [`libxml2`](../libxml2/) [`pango`](../pango/) [`poppler`](../poppler/) [`zlib`](../zlib/) |
 | Targets | QNX SDP 8.0 — `aarch64le`, `x86_64` |
@@ -82,31 +82,16 @@ source ./env.sh aarch64le              # or x86_64; once per shell
 ### 2. Get the upstream source
 
 ```bash
-URL=https://download.gnome.org/sources/evince/48/evince-48.6.tar.xz
+URL=https://download.gnome.org/sources/evince/48/evince-48.7.tar.xz
 mkdir -p dist src/evince
 curl -fL -o dist/$(basename $URL) $URL
-echo "94aa305ecab7588fd72862489bb1cc75148a8f3a5f993ed33e6a30d2671c473f  dist/$(basename $URL)" | sha256sum -c -
+echo "a8f2a33fd417a9def45373ed2254a3129c702731115682471b457da047b6b830  dist/$(basename $URL)" | sha256sum -c -
 tar xf dist/$(basename $URL) -C src/evince --strip-components=1
 ```
 
 ### 3. Apply the QNX patches
 
-1 patch(es), each a separate file in [`patches/`](patches/), applied in order:
-
-```bash
-patch -p1 -d src/evince < ports/evince/patches/0001-test-glibc-prereq-nested.patch
-```
-
-**[`0001-test-glibc-prereq-nested.patch`](patches/0001-test-glibc-prereq-nested.patch)** — Test the C library before using its version macro.
-
-> test-ev-backends.c (new in 48.6) writes
-> "#if defined (__GLIBC__) && __GLIBC_PREREQ (2, 33)". The preprocessor
-> parses the whole line even when __GLIBC__ is not defined, and where
-> __GLIBC_PREREQ does not exist (QNX's libc) "__GLIBC_PREREQ (2, 33)" is
-> an error: "missing binary operator before token "("". The check is
-> split into two nested #if lines; with glibc it means the same.
-
-Touches: `test/test-ev-backends.c` · Upstream status: Pending
+None — the upstream source builds for QNX unmodified; everything QNX-specific is in the configuration below and in the shared toolchain files.
 
 ### 4. Configure, build and install into the staging tree
 
@@ -225,7 +210,7 @@ PASS evince
 2. **Staging audits** (`scripts/check-all`) over what it installs: every undefined symbol resolvable, no library taken from the SDP where this tree builds one, development links present, no duplicate files, no host binaries or build paths, no private copies of libc, every DT_NEEDED a plain soname.
 3. **On the target**: [`test_evince`](../../tests/src/) -- a program linked against evince the way an application would be -- run on QNX 8.0, each check printing `ok`/`FAIL`:
 
-   - evince --version: 48.6
+   - evince --version: 48.7
    - PDF, TIFF and comics backends installed, modules load (ldd)
    - GSettings schema org.gnome.Evince is compiled in
    - evince-thumbnailer: page 1 as a …x… PNG
@@ -253,17 +238,21 @@ Results recorded in [`tests/results/`](../../tests/results/) (`scripts/record-re
 | aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | evince 48.5-r2 | ✅ PASS | 2026-12-08 | [log](../../tests/logs/8.0.6/aarch64le/evince-48.5-r2.log) |
 | aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | evince 48.6-r0 | ✅ PASS | 2026-12-20 | [log](../../tests/logs/8.0.6/aarch64le/evince-48.6-r0.log) |
 | aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | evince 48.6-r1 | ✅ PASS | 2026-12-21 | [log](../../tests/logs/8.0.6/aarch64le/evince-48.6-r1.log) |
+| aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | evince 48.6-r2 | ✅ PASS | 2026-12-24 | [log](../../tests/logs/8.0.6/aarch64le/evince-48.6-r2.log) |
+| aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | evince 48.7-r0 | ✅ PASS | 2026-12-25 | [log](../../tests/logs/8.0.6/aarch64le/evince-48.7-r0.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | evince 48.5-r0 | ✅ PASS | 2026-11-25 | [log](../../tests/logs/8.0.6/x86_64/evince-48.5-r0.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | evince 48.5-r1 | ✅ PASS | 2026-11-27 | [log](../../tests/logs/8.0.6/x86_64/evince-48.5-r1.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | evince 48.5-r2 | ✅ PASS | 2026-12-08 | [log](../../tests/logs/8.0.6/x86_64/evince-48.5-r2.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | evince 48.6-r0 | ✅ PASS | 2026-12-20 | [log](../../tests/logs/8.0.6/x86_64/evince-48.6-r0.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | evince 48.6-r1 | ✅ PASS | 2026-12-21 | [log](../../tests/logs/8.0.6/x86_64/evince-48.6-r1.log) |
+| x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | evince 48.6-r2 | ✅ PASS | 2026-12-24 | [log](../../tests/logs/8.0.6/x86_64/evince-48.6-r2.log) |
+| x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | evince 48.7-r0 | ✅ PASS | 2026-12-25 | [log](../../tests/logs/8.0.6/x86_64/evince-48.7-r0.log) |
 
 The targets are stock QNX SDP 8.0 QEMU images; [docs/qemu-test-vms.md](../../docs/qemu-test-vms.md) shows how to build the same ones and run the same commands yourself.
 
 ## Versions
 
-This recipe builds **48.6**. Kept from earlier: `48.5` ([recipe and patches](versions/48.5/)). Every version stays available: packages in `dists/8.0/<arch>/` (`apk add evince=<version>`), sources in `ported/evince/<version>/`, results per version in `tests/results/`. Newer upstream releases: `scripts/check-updates evince`; port one with `scripts/port-update evince`.
+This recipe builds **48.7**. Kept from earlier: `48.5` ([recipe and patches](versions/48.5/)), `48.6` ([recipe and patches](versions/48.6/)). Every version stays available: packages in `dists/8.0/<arch>/` (`apk add evince=<version>`), sources in `ported/evince/<version>/`, results per version in `tests/results/`. Newer upstream releases: `scripts/check-updates evince`; port one with `scripts/port-update evince`.
 
 <details><summary>recipe.sh</summary>
 
@@ -274,9 +263,9 @@ This recipe builds **48.6**. Kept from earlier: `48.5` ([recipe and patches](ver
 # the GTK print dialog. Also the evince-thumbnailer the file manager uses for
 # document thumbnails, the print previewer, and libevdocument/libevview for
 # programs that embed the viewer. 48 is the last GTK 3 series.
-VERSION=48.6
-TARBALL=https://download.gnome.org/sources/evince/48/evince-48.6.tar.xz
-SHA256=94aa305ecab7588fd72862489bb1cc75148a8f3a5f993ed33e6a30d2671c473f
+VERSION=48.7
+TARBALL=https://download.gnome.org/sources/evince/48/evince-48.7.tar.xz
+SHA256=a8f2a33fd417a9def45373ed2254a3129c702731115682471b457da047b6b830
 # libsecret: passwords of encrypted documents kept in the keyring; dbus: the
 # build reads session_bus_services_dir from dbus-1.pc (evinced, the daemon
 # that keeps one window per document); gsettings-desktop-schemas: the

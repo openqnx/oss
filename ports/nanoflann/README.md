@@ -1,4 +1,4 @@
-# nanoflann 2.1.0
+# nanoflann 2.1.1
 
 > Header-only C++ KD-tree library for nearest-neighbour search
 
@@ -6,7 +6,7 @@
 
 | | |
 |---|---|
-| Upstream | https://github.com/jlblancoc/nanoflann.git (tag `2.1.0`) |
+| Upstream | https://github.com/jlblancoc/nanoflann.git (tag `2.1.1`) |
 | Build system | CMake |
 | QNX patches | 0 |
 | Build dependencies | none |
@@ -69,7 +69,7 @@ No other component has to be built first.
 ### 2. Get the upstream source
 
 ```bash
-git clone --depth 1 -b 2.1.0 --recurse-submodules --shallow-submodules \
+git clone --depth 1 -b 2.1.1 --recurse-submodules --shallow-submodules \
     https://github.com/jlblancoc/nanoflann.git src/nanoflann
 ```
 
@@ -177,17 +177,19 @@ Results recorded in [`tests/results/`](../../tests/results/) (`scripts/record-re
 | aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | nanoflann 2.0.2-r0 | ✅ PASS | 2026-11-23 | [log](../../tests/logs/8.0.6/aarch64le/nanoflann-2.0.2-r0.log) |
 | aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | nanoflann 2.0.2-r1 | ✅ PASS | 2026-11-27 | [log](../../tests/logs/8.0.6/aarch64le/nanoflann-2.0.2-r1.log) |
 | aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | nanoflann 2.1.0-r0 | ✅ PASS | 2026-12-21 | [log](../../tests/logs/8.0.6/aarch64le/nanoflann-2.1.0-r0.log) |
+| aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | nanoflann 2.1.1-r0 | ✅ PASS | 2026-12-24 | [log](../../tests/logs/8.0.6/aarch64le/nanoflann-2.1.1-r0.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image | apk:local-dists | nanoflann 1.10.0-r0 | ✅ PASS | 2026-11-04 | [log](../../tests/logs/x86_64/nanoflann-1.10.0-r0.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | nanoflann 1.10.0-r0 | ✅ PASS | 2026-11-21 | [log](../../tests/logs/8.0.6/x86_64/nanoflann-1.10.0-r0.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | nanoflann 2.0.2-r0 | ✅ PASS | 2026-11-23 | [log](../../tests/logs/8.0.6/x86_64/nanoflann-2.0.2-r0.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | nanoflann 2.0.2-r1 | ✅ PASS | 2026-11-27 | [log](../../tests/logs/8.0.6/x86_64/nanoflann-2.0.2-r1.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | nanoflann 2.1.0-r0 | ✅ PASS | 2026-12-21 | [log](../../tests/logs/8.0.6/x86_64/nanoflann-2.1.0-r0.log) |
+| x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | nanoflann 2.1.1-r0 | ✅ PASS | 2026-12-24 | [log](../../tests/logs/8.0.6/x86_64/nanoflann-2.1.1-r0.log) |
 
 The targets are stock QNX SDP 8.0 QEMU images; [docs/qemu-test-vms.md](../../docs/qemu-test-vms.md) shows how to build the same ones and run the same commands yourself.
 
 ## Versions
 
-This recipe builds **2.1.0**. Kept from earlier: `1.10.0` ([recipe and patches](versions/1.10.0/)), `2.0.2` ([recipe and patches](versions/2.0.2/)). Every version stays available: packages in `dists/8.0/<arch>/` (`apk add nanoflann=<version>`), sources in `ported/nanoflann/<version>/`, results per version in `tests/results/`. Newer upstream releases: `scripts/check-updates nanoflann`; port one with `scripts/port-update nanoflann`.
+This recipe builds **2.1.1**. Kept from earlier: `1.10.0` ([recipe and patches](versions/1.10.0/)), `2.0.2` ([recipe and patches](versions/2.0.2/)), `2.1.0` ([recipe and patches](versions/2.1.0/)). Every version stays available: packages in `dists/8.0/<arch>/` (`apk add nanoflann=<version>`), sources in `ported/nanoflann/<version>/`, results per version in `tests/results/`. Newer upstream releases: `scripts/check-updates nanoflann`; port one with `scripts/port-update nanoflann`.
 
 <details><summary>recipe.sh</summary>
 
@@ -195,7 +197,7 @@ This recipe builds **2.1.0**. Kept from earlier: `1.10.0` ([recipe and patches](
 # nanoflann: a header-only C++ library of KD-trees for nearest-neighbour and
 # radius searches in point clouds (a fork of FLANN's KD-tree). Header-only:
 # the CMake build installs nanoflann.hpp, nanoflann.pc and the CMake package.
-VERSION=2.1.0; GIT=https://github.com/jlblancoc/nanoflann.git; REF=2.1.0
+VERSION=2.1.1; GIT=https://github.com/jlblancoc/nanoflann.git; REF=2.1.1
 BUILDSYS=cmake
 # Its examples and its bundled-gtest unit tests are not installed: off (the
 # bundled gtest also needs -lregex on QNX, which its CMake does not add).

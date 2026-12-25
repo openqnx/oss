@@ -15,6 +15,9 @@ m4/mountlist.m4: that would need the autotools to regenerate it).
 
 Upstream-Status: QNX-specific
 
+Paths below /dev are left out: they are devices, not file systems a program
+wants listed, and stat() on one opens it -- a driver may block or fail there.
+
 --- a/configure
 +++ b/configure
 @@ -72873,7 +72873,7 @@
@@ -113,7 +116,7 @@ Upstream-Status: QNX-specific
 +      char dev[PATH_MAX + 1];
 +      int fd;
 +
-+      if (stat (mp, &st) == 0 && S_ISDIR (st.st_mode)
++      if (strncmp (mp, "/dev/", 5) != 0 && stat (mp, &st) == 0 && S_ISDIR (st.st_mode)
 +          && (fd = open (mp, O_RDONLY)) >= 0)
 +        {
 +          dev[0] = '\0';

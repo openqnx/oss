@@ -9,7 +9,7 @@
 | Upstream | https://files.pythonhosted.org/packages/6b/5f/a1672c32245cba237bbd77c2fafbb07ca50fd5330c1268c694259ddbc947/meteorjson-3.13.0.tar.gz |
 | SHA-256 | `0e88f4df859e88580cda521e9c84a22260f35cddd94fe9be91b2938e6ba35cdd` |
 | Build system | custom (see recipe) |
-| QNX patches | 1 |
+| QNX patches | 2 |
 | Build dependencies | [`python3`](../python3/) [`python3-maturin`](../python3-maturin/) [`rust`](../rust/) |
 | Run-time dependencies | none (QNX SDP only) |
 | Targets | QNX SDP 8.0 — `aarch64le`, `x86_64` |
@@ -88,10 +88,11 @@ tar xf dist/$(basename $URL) -C src/python3-meteorjson --strip-components=1
 
 ### 3. Apply the QNX patches
 
-1 patch(es), each a separate file in [`patches/`](patches/), applied in order:
+2 patch(es), each a separate file in [`patches/`](patches/), applied in order:
 
 ```bash
 patch -p1 -d src/python3-meteorjson < ports/python3-meteorjson/patches/0001-qnx-rust-1.90.patch
+patch -p1 -d src/python3-meteorjson < ports/python3-meteorjson/patches/0002-build-script-target-arch.patch
 ```
 
 **[`0001-qnx-rust-1.90.patch`](patches/0001-qnx-rust-1.90.patch)** — Build with Rust 1.90.
@@ -104,6 +105,23 @@ patch -p1 -d src/python3-meteorjson < ports/python3-meteorjson/patches/0001-qnx-
 > and rust-version says 1.90. No behaviour changes.
 
 Touches: `Cargo.toml`, `src/util.rs` · Upstream status: QNX-specific
+
+**[`0002-build-script-target-arch.patch`](patches/0002-build-script-target-arch.patch)** — Choose the CPU-specific code by the target, not by the build machine.
+
+> build.rs turns on the features "avx512" (x86_64) and "inline_int" /
+> "inline_str" (x86_64 and aarch64, little endian) with #[cfg(target_arch)]
+> and #[cfg(target_endian)]. In a build script those name the machine the
+> script runs on. A cross build from an x86_64 machine for aarch64 with a
+> 64-bit Python therefore enabled "avx512" and did not compile
+> (core::arch::x86_64 does not exist, is_x86_feature_detected!() cannot be
+> used on the target). This shows once the build front end tells
+> pyo3-build-config the pointer width of the target Python (maturin 1.17
+> does; before, the width was unknown in a cross build and all three
+> features stayed off). The script now reads the target from cargo
+> (CARGO_CFG_TARGET_ARCH, _OS, _ENDIAN), so a cross build chooses what a
+> native build on the target would.
+
+Touches: `build.rs` · Upstream status: Pending
 
 More QNX changes, outside the main source tree:
 
@@ -135,7 +153,7 @@ do_install() { qnx_py_install; }
 
 Why the configuration looks like this (from [`recipe.sh`](recipe.sh)):
 
-- meteorjson: a fast JSON library in Rust (a fork of orjson under its own name) -- dumps() to UTF-8 bytes and loads(), with dataclasses, datetimes (RFC 3339), enums, UUIDs and numpy arrays natively, options for sorted keys, indentation and non-string keys, default= for other types and Fragment for pre-serialized JSON. langsmith and langgraph-sdk use it ("import meteorjson as orjson"); the reader is the yyjson C library, compiled by the cc crate with qcc. A PyO3 (pyo3-ffi) extension module built with maturin for the QNX target (scripts/lib/pyrust.sh); Cargo.lock in the source distribution pins the crates. patches/0001: builds with Rust 1.90 (core::hint::cold_path, stable since 1.95, replaced by a #[cold] function; rust-version lowered).
+- meteorjson: a fast JSON library in Rust (a fork of orjson under its own name) -- dumps() to UTF-8 bytes and loads(), with dataclasses, datetimes (RFC 3339), enums, UUIDs and numpy arrays natively, options for sorted keys, indentation and non-string keys, default= for other types and Fragment for pre-serialized JSON. langsmith and langgraph-sdk use it ("import meteorjson as orjson"); the reader is the yyjson C library, compiled by the cc crate with qcc. A PyO3 (pyo3-ffi) extension module built with maturin for the QNX target (scripts/lib/pyrust.sh); Cargo.lock in the source distribution pins the crates. patches/0001: builds with Rust 1.90 (core::hint::cold_path, stable since 1.95, replaced by a #[cold] function; rust-version lowered). patches/0002: build.rs picks the CPU-specific code (inline_int, inline_str, avx512) by cargo's target instead of the build machine's architecture.
 - libc held at 0.2.191, target-lexicon at 0.13.6 with crate-patches/ (see scripts/lib/pyrust.sh).
 - The source distribution replaces crates.io with its vendored copy of the crates (.cargo/config.toml -> include/cargo, unmodified crates.io releases): without that, cargo can hold libc and target-lexicon at the versions above, as for every other Rust extension here.
 
@@ -219,8 +237,10 @@ Results recorded in [`tests/results/`](../../tests/results/) (`scripts/record-re
 |---|---|---|---|---|---|---|
 | aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | python3-meteorjson 3.13.0-r0 | ✅ PASS | 2026-12-21 | [log](../../tests/logs/8.0.6/aarch64le/python3-meteorjson-3.13.0-r0.log) |
 | aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | python3-meteorjson 3.13.0-r1 | ✅ PASS | 2026-12-24 | [log](../../tests/logs/8.0.6/aarch64le/python3-meteorjson-3.13.0-r1.log) |
+| aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | python3-meteorjson 3.13.0-r2 | ✅ PASS | 2026-12-25 | [log](../../tests/logs/8.0.6/aarch64le/python3-meteorjson-3.13.0-r2.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | python3-meteorjson 3.13.0-r0 | ✅ PASS | 2026-12-21 | [log](../../tests/logs/8.0.6/x86_64/python3-meteorjson-3.13.0-r0.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | python3-meteorjson 3.13.0-r1 | ✅ PASS | 2026-12-23 | [log](../../tests/logs/8.0.6/x86_64/python3-meteorjson-3.13.0-r1.log) |
+| x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | python3-meteorjson 3.13.0-r2 | ✅ PASS | 2026-12-25 | [log](../../tests/logs/8.0.6/x86_64/python3-meteorjson-3.13.0-r2.log) |
 
 The targets are stock QNX SDP 8.0 QEMU images; [docs/qemu-test-vms.md](../../docs/qemu-test-vms.md) shows how to build the same ones and run the same commands yourself.
 
@@ -243,6 +263,8 @@ This recipe builds **3.13.0**. Every version stays available: packages in `dists
 # crates.
 # patches/0001: builds with Rust 1.90 (core::hint::cold_path, stable since
 # 1.95, replaced by a #[cold] function; rust-version lowered).
+# patches/0002: build.rs picks the CPU-specific code (inline_int, inline_str,
+# avx512) by cargo's target instead of the build machine's architecture.
 VERSION=3.13.0
 TARBALL=https://files.pythonhosted.org/packages/6b/5f/a1672c32245cba237bbd77c2fafbb07ca50fd5330c1268c694259ddbc947/meteorjson-3.13.0.tar.gz
 SHA256=0e88f4df859e88580cda521e9c84a22260f35cddd94fe9be91b2938e6ba35cdd

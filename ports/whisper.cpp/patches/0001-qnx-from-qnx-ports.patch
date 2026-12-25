@@ -6,11 +6,9 @@ SDP has no Vulkan). QNX's hand-over notes and its test fix are left out.
 
 Upstream-Status: Inappropriate [QNX's port, kept as QNX published it]
 
-diff --git a/examples/server/CMakeLists.txt b/examples/server/CMakeLists.txt
-index c082546bdf1..50258cdac59 100644
 --- a/examples/server/CMakeLists.txt
 +++ b/examples/server/CMakeLists.txt
-@@ -12,4 +12,8 @@ if (WIN32)
+@@ -12,4 +12,8 @@
      target_link_libraries(${TARGET} PRIVATE ws2_32)
  endif()
  
@@ -19,24 +17,20 @@ index c082546bdf1..50258cdac59 100644
 +endif()
 +
  install(TARGETS ${TARGET} RUNTIME)
-diff --git a/ggml/cmake/common.cmake b/ggml/cmake/common.cmake
-index cb663883320..d88d79e125a 100644
 --- a/ggml/cmake/common.cmake
 +++ b/ggml/cmake/common.cmake
-@@ -29,7 +29,7 @@ function(ggml_get_system_arch)
-     if (CMAKE_OSX_ARCHITECTURES      STREQUAL "arm64" OR
+@@ -36,7 +36,7 @@
          CMAKE_GENERATOR_PLATFORM_LWR STREQUAL "arm64" OR
+         (CMAKE_GENERATOR_PLATFORM_LWR STREQUAL "arm64ec" AND MSVC AND NOT CMAKE_C_COMPILER_ID STREQUAL "Clang") OR
          (NOT CMAKE_OSX_ARCHITECTURES AND NOT CMAKE_GENERATOR_PLATFORM_LWR AND
 -            CMAKE_SYSTEM_PROCESSOR MATCHES "^(aarch64|arm.*|ARM64)$"))
 +            CMAKE_SYSTEM_PROCESSOR MATCHES "^(aarch64(le|be)?|arm.*|ARM64)$"))
          set(GGML_SYSTEM_ARCH "ARM" PARENT_SCOPE)
      elseif (CMAKE_OSX_ARCHITECTURES STREQUAL "x86_64" OR
              CMAKE_GENERATOR_PLATFORM_LWR MATCHES "^(x86_64|i686|amd64|x64|win32)$" OR
-diff --git a/ggml/src/ggml-vulkan/CMakeLists.txt b/ggml/src/ggml-vulkan/CMakeLists.txt
-index 5aeb6e97b15..a8ceea85b07 100644
 --- a/ggml/src/ggml-vulkan/CMakeLists.txt
 +++ b/ggml/src/ggml-vulkan/CMakeLists.txt
-@@ -67,23 +67,33 @@ if (Vulkan_FOUND)
+@@ -78,23 +78,33 @@
      set(VULKAN_SHADER_GEN_CMAKE_ARGS "")
  
      # Test all shader extensions
@@ -85,11 +79,9 @@ index 5aeb6e97b15..a8ceea85b07 100644
  
      test_shader_extension_support(
          "GL_EXT_integer_dot_product"
-diff --git a/ggml/src/ggml-vulkan/ggml-vulkan.cpp b/ggml/src/ggml-vulkan/ggml-vulkan.cpp
-index a483d22c1a2..b3176791c2f 100644
 --- a/ggml/src/ggml-vulkan/ggml-vulkan.cpp
 +++ b/ggml/src/ggml-vulkan/ggml-vulkan.cpp
-@@ -6865,6 +6865,7 @@ static void ggml_vk_instance_init() {
+@@ -5514,6 +5514,7 @@
      if (debug_utils_ext) {
          extensions.push_back("VK_EXT_debug_utils");
      }
@@ -97,7 +89,7 @@ index a483d22c1a2..b3176791c2f 100644
      VkBool32 enable_best_practice = layer_settings;
      std::vector<vk::LayerSettingEXT> settings = {
          {
-@@ -6877,6 +6878,9 @@ static void ggml_vk_instance_init() {
+@@ -5526,6 +5527,9 @@
      };
      vk::LayerSettingsCreateInfoEXT layer_setting_info(settings);
      vk::InstanceCreateInfo instance_create_info(vk::InstanceCreateFlags{}, &app_info, layers, extensions, &layer_setting_info);
@@ -107,11 +99,9 @@ index a483d22c1a2..b3176791c2f 100644
  #ifdef __APPLE__
      if (portability_enumeration_ext) {
          instance_create_info.flags |= vk::InstanceCreateFlagBits::eEnumeratePortabilityKHR;
-diff --git a/ggml/src/ggml-vulkan/vulkan-shaders/vulkan-shaders-gen.cpp b/ggml/src/ggml-vulkan/vulkan-shaders/vulkan-shaders-gen.cpp
-index 1925582ffed..c5c739103ed 100644
 --- a/ggml/src/ggml-vulkan/vulkan-shaders/vulkan-shaders-gen.cpp
 +++ b/ggml/src/ggml-vulkan/vulkan-shaders/vulkan-shaders-gen.cpp
-@@ -326,7 +326,18 @@ using compile_count_guard = std::unique_ptr<uint32_t, decltype(&decrement_compil
+@@ -340,7 +340,18 @@
  compile_count_guard acquire_compile_slot() {
      // wait until fewer than N compiles are in progress.
      // 16 is an arbitrary limit, the goal is to avoid "failed to create pipe" errors.

@@ -1,4 +1,4 @@
-# onednn 3.14.2
+# onednn 3.15
 
 > oneAPI Deep Neural Network Library
 
@@ -6,9 +6,9 @@
 
 | | |
 |---|---|
-| Upstream | https://github.com/uxlfoundation/oneDNN.git (tag `v3.14.2`) |
+| Upstream | https://github.com/uxlfoundation/oneDNN.git (tag `v3.15`) |
 | Build system | CMake |
-| QNX patches | 2 |
+| QNX patches | 3 |
 | Build dependencies | none |
 | Run-time dependencies | none (QNX SDP only) |
 | Targets | QNX SDP 8.0 — `aarch64le`, `x86_64` |
@@ -72,17 +72,18 @@ No other component has to be built first.
 ### 2. Get the upstream source
 
 ```bash
-git clone --depth 1 -b v3.14.2 --recurse-submodules --shallow-submodules \
+git clone --depth 1 -b v3.15 --recurse-submodules --shallow-submodules \
     https://github.com/uxlfoundation/oneDNN.git src/onednn
 ```
 
 ### 3. Apply the QNX patches
 
-2 patch(es), each a separate file in [`patches/`](patches/), applied in order:
+3 patch(es), each a separate file in [`patches/`](patches/), applied in order:
 
 ```bash
 patch -p1 -d src/onednn < ports/onednn/patches/0001-qnx-from-qnx-ports.patch
 patch -p1 -d src/onednn < ports/onednn/patches/0002-xbyak-aarch64-qnx.patch
+patch -p1 -d src/onednn < ports/onednn/patches/0003-qnx-no-cpu-topology.patch
 ```
 
 **[`0001-qnx-from-qnx-ports.patch`](patches/0001-qnx-from-qnx-ports.patch)** — oneDNN on QNX, from QNX's port (github.com/qnx-ports/oneDNN, branch
@@ -116,6 +117,20 @@ Touches: `src/xpu/ocl/utils.hpp` · Upstream status: Inappropriate [QNX's port, 
 
 Touches: `third_party/xbyak_aarch64/src/util_impl.cpp`, `third_party/xbyak_aarch64/xbyak_aarch64/xbyak_aarch64_util.h`, `third_party/xbyak_aarch64/src/util_impl_qnx.h` · Upstream status: QNX-specific
 
+**[`0003-qnx-no-cpu-topology.patch`](patches/0003-qnx-no-cpu-topology.patch)** — x64: no Xbyak CpuTopology on QNX, as on macOS.
+
+> Xbyak::util::CpuTopology reads the cores and caches from Windows' API or
+> Linux's /sys; on any other system its CPU list stays empty. oneDNN leaves
+> the code that uses it out on macOS for that reason, and on QNX it was built
+> in: when CPUID leaf 4 gives no cache sharing counts (AMD processors, and
+> QEMU's "max" CPU model, which presents itself as one), the first primitive
+> that asks for the per-core cache size (matmul, convolution with brgemm)
+> reads entry 0 of that empty list and the process dies with SIGSEGV. A
+> hybrid Intel CPU would take the same way. QNX now uses the macOS branch:
+> cache sizes from CPUID leaf 4 alone, no hybrid core handling.
+
+Touches: `src/cpu/x64/platform.cpp`
+
 ### 4. Configure, build and install into the staging tree
 
 ```bash
@@ -137,7 +152,7 @@ DESTDIR=$STAGE cmake --install build/$QNX_ARCH/onednn
 
 Why the configuration looks like this (from [`recipe.sh`](recipe.sh)):
 
-- oneDNN: the UXL Foundation's (formerly Intel's) deep-learning primitives library -- convolution, matmul, pooling, normalization and the rest, JIT compiled for the CPU (Xbyak on x86_64, Xbyak_aarch64 on Arm) -- with QNX's change (patches/0001, from github.com/qnx-ports/oneDNN, branch qnx-openvino-2026.1.2) and a QNX CPU-information backend for Xbyak_aarch64 (patches/0002: features, cores and caches from the system page; without it the Arm JIT does not build for QNX).
+- oneDNN: the UXL Foundation's (formerly Intel's) deep-learning primitives library -- convolution, matmul, pooling, normalization and the rest, JIT compiled for the CPU (Xbyak on x86_64, Xbyak_aarch64 on Arm) -- with QNX's change (patches/0001, from github.com/qnx-ports/oneDNN, branch qnx-openvino-2026.1.2) and a QNX CPU-information backend for Xbyak_aarch64 (patches/0002: features, cores and caches from the system page; without it the Arm JIT does not build for QNX). On x86_64 the cache sizes come from CPUID alone, as on macOS (patches/0003: Xbyak has no QNX CPU topology, and with an AMD processor the library died in the first matmul).
 - Sequential CPU runtime: QNX's GCC has no OpenMP runtime and there is no TBB here. No GPU runtime (no OpenCL/SYCL in the SDP), no Arm Compute Library.
 
 Or all of steps 2–4 at once: `./scripts/qnxbuild -a $QNX_ARCH onednn`.
@@ -149,7 +164,7 @@ Or all of steps 2–4 at once: `./scripts/qnxbuild -a $QNX_ARCH onednn`.
 ```
 /usr/local/lib/libdnnl.so
 /usr/local/lib/libdnnl.so.3
-/usr/local/lib/libdnnl.so.3.14
+/usr/local/lib/libdnnl.so.3.15
 ```
 
 The complete list is `stage/<arch>/.manifest/onednn` after a build.
@@ -210,7 +225,7 @@ PASS onednn
 2. **Staging audits** (`scripts/check-all`) over what it installs: every undefined symbol resolvable, no library taken from the SDP where this tree builds one, development links present, no duplicate files, no host binaries or build paths, no private copies of libc, every DT_NEEDED a plain soname.
 3. **On the target**: [`test_onednn`](../../tests/src/) -- a program linked against onednn the way an application would be -- run on QNX 8.0, each check printing `ok`/`FAIL`:
 
-   - version 3.14.1
+   - version 3.15.0
    - matmul 16x24 * 24x20 + bias, ReLU = reference
    - convolution 1x4x9x9 (*) 8x4x3x3 + bias = reference
    - max pooling 2x2 = reference
@@ -223,16 +238,19 @@ Results recorded in [`tests/results/`](../../tests/results/) (`scripts/record-re
 | aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | onednn 3.14.1-r0 | ✅ PASS | 2026-11-21 | [log](../../tests/logs/8.0.6/aarch64le/onednn-3.14.1-r0.log) |
 | aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | onednn 3.14.2-r0 | ✅ PASS | 2026-11-24 | [log](../../tests/logs/8.0.6/aarch64le/onednn-3.14.2-r0.log) |
 | aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | onednn 3.14.2-r1 | ✅ PASS | 2026-11-27 | [log](../../tests/logs/8.0.6/aarch64le/onednn-3.14.2-r1.log) |
+| aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | onednn 3.15-r0 | ✅ PASS | 2026-12-25 | [log](../../tests/logs/8.0.6/aarch64le/onednn-3.15-r0.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image | apk:local-dists | onednn 3.14.1-r0 | ✅ PASS | 2026-11-01 | [log](../../tests/logs/x86_64/onednn-3.14.1-r0.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | onednn 3.14.1-r0 | ✅ PASS | 2026-11-21 | [log](../../tests/logs/8.0.6/x86_64/onednn-3.14.1-r0.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | onednn 3.14.2-r0 | ✅ PASS | 2026-11-24 | [log](../../tests/logs/8.0.6/x86_64/onednn-3.14.2-r0.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | onednn 3.14.2-r1 | ✅ PASS | 2026-11-27 | [log](../../tests/logs/8.0.6/x86_64/onednn-3.14.2-r1.log) |
+| x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | onednn 3.15-r0 | ❌ FAIL | 2026-12-25 | [log](../../tests/logs/8.0.6/x86_64/onednn-3.15-r0.log) |
+| x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | onednn 3.15-r1 | ✅ PASS | 2026-12-25 | [log](../../tests/logs/8.0.6/x86_64/onednn-3.15-r1.log) |
 
 The targets are stock QNX SDP 8.0 QEMU images; [docs/qemu-test-vms.md](../../docs/qemu-test-vms.md) shows how to build the same ones and run the same commands yourself.
 
 ## Versions
 
-This recipe builds **3.14.2**. Kept from earlier: `3.14.1` ([recipe and patches](versions/3.14.1/)). Every version stays available: packages in `dists/8.0/<arch>/` (`apk add onednn=<version>`), sources in `ported/onednn/<version>/`, results per version in `tests/results/`. Newer upstream releases: `scripts/check-updates onednn`; port one with `scripts/port-update onednn`.
+This recipe builds **3.15**. Kept from earlier: `3.14.1` ([recipe and patches](versions/3.14.1/)), `3.14.2` ([recipe and patches](versions/3.14.2/)). Every version stays available: packages in `dists/8.0/<arch>/` (`apk add onednn=<version>`), sources in `ported/onednn/<version>/`, results per version in `tests/results/`. Newer upstream releases: `scripts/check-updates onednn`; port one with `scripts/port-update onednn`.
 
 <details><summary>recipe.sh</summary>
 
@@ -243,8 +261,10 @@ This recipe builds **3.14.2**. Kept from earlier: `3.14.1` ([recipe and patches]
 # change (patches/0001, from github.com/qnx-ports/oneDNN, branch
 # qnx-openvino-2026.1.2) and a QNX CPU-information backend for Xbyak_aarch64
 # (patches/0002: features, cores and caches from the system page; without it
-# the Arm JIT does not build for QNX).
-VERSION=3.14.2; GIT=https://github.com/uxlfoundation/oneDNN.git; REF=v3.14.2
+# the Arm JIT does not build for QNX). On x86_64 the cache sizes come from
+# CPUID alone, as on macOS (patches/0003: Xbyak has no QNX CPU topology, and
+# with an AMD processor the library died in the first matmul).
+VERSION=3.15; GIT=https://github.com/uxlfoundation/oneDNN.git; REF=v3.15
 DEPS=""
 BUILDSYS=cmake
 # Sequential CPU runtime: QNX's GCC has no OpenMP runtime and there is no TBB

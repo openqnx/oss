@@ -8,9 +8,9 @@
 # pg_config for libpq's include and library directories: a small pg_config
 # in the build directory answers with the staged postgresql component (the
 # real one is a QNX program). Patch 0001: QNX has no <endian.h>.
-VERSION=3.3.10
-TARBALL=https://files.pythonhosted.org/packages/fe/00/4f16c92d5f4779a39a8dbae36f07f152f5429f74a931e42ea5791d7ec6fc/psycopg_c-3.3.10.tar.gz
-SHA256=6591572660e5e7d34bfc8eacad1886414feed3d11ba6e5fb9a6278e1ffc4ee3c
+VERSION=3.3.11
+TARBALL=https://files.pythonhosted.org/packages/e9/50/de1b12fde6a4998f1e381f5f769126ca2e44d6089c62b6021d9b7bd8a8b8/psycopg_c-3.3.11.tar.gz
+SHA256=9a651728d6e1008bb70a509062cdf5d520bd4c75c00f2117efa9c37a10582f16
 DEPS="python3 postgresql"
 # psycopg_c is imported by psycopg, which must be the same version.
 RUNTIME_DEPS="python3 python3-psycopg"

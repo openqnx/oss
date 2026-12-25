@@ -10,6 +10,8 @@
 # crates.
 # patches/0001: builds with Rust 1.90 (core::hint::cold_path, stable since
 # 1.95, replaced by a #[cold] function; rust-version lowered).
+# patches/0002: build.rs picks the CPU-specific code (inline_int, inline_str,
+# avx512) by cargo's target instead of the build machine's architecture.
 VERSION=3.13.0
 TARBALL=https://files.pythonhosted.org/packages/6b/5f/a1672c32245cba237bbd77c2fafbb07ca50fd5330c1268c694259ddbc947/meteorjson-3.13.0.tar.gz
 SHA256=0e88f4df859e88580cda521e9c84a22260f35cddd94fe9be91b2938e6ba35cdd

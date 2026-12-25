@@ -4,8 +4,10 @@
 # change (patches/0001, from github.com/qnx-ports/oneDNN, branch
 # qnx-openvino-2026.1.2) and a QNX CPU-information backend for Xbyak_aarch64
 # (patches/0002: features, cores and caches from the system page; without it
-# the Arm JIT does not build for QNX).
-VERSION=3.14.2; GIT=https://github.com/uxlfoundation/oneDNN.git; REF=v3.14.2
+# the Arm JIT does not build for QNX). On x86_64 the cache sizes come from
+# CPUID alone, as on macOS (patches/0003: Xbyak has no QNX CPU topology, and
+# with an AMD processor the library died in the first matmul).
+VERSION=3.15; GIT=https://github.com/uxlfoundation/oneDNN.git; REF=v3.15
 DEPS=""
 BUILDSYS=cmake
 # Sequential CPU runtime: QNX's GCC has no OpenMP runtime and there is no TBB

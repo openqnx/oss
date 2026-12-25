@@ -1,0 +1,170 @@
+List the mounted file systems on QNX (gnulib mountlist).
+
+gnulib's mountlist.c knows no way to list the mounted file systems on QNX
+("Please port gnulib mountlist.c to your platform!"): QNX has no mount
+table, neither getmntent() nor getmntinfo().
+
+The pathname space is shown under /proc/mount: a directory there that holds
+entries named "node,pid,channel,handle,type" is a path a resource manager is
+attached to. Of those, the directories for which the devctl
+DCMD_FSYS_MOUNTED_ON answers are the mounted file systems; the answer is the
+device, statvfs() gives the file system type (f_basetype). This is what the
+QNX mount utility prints. configure accepts nto-qnx* as a host with a way
+to list the file systems (only the generated configure is changed, not
+m4/mountlist.m4: that would need the autotools to regenerate it).
+
+Upstream-Status: QNX-specific
+
+--- a/configure
++++ b/configure
+@@ -72873,7 +72873,7 @@
+ 
+   if test -z "$ac_list_mounted_fs"; then
+     case "$host_os" in
+-      mingw* | windows*) ac_list_mounted_fs=found ;;
++      mingw* | windows* | nto-qnx*) ac_list_mounted_fs=found ;;
+     esac
+   fi
+ 
+--- a/lib/mountlist.c
++++ b/lib/mountlist.c
+@@ -32,6 +32,14 @@
+ #include "filesystem-remote.h"
+ #include "xalloc.h"
+ 
++#ifdef __QNXNTO__
++# include <dirent.h>
++# include <devctl.h>
++# include <sys/stat.h>
++# include <sys/statvfs.h>
++# include <sys/dcmd_blk.h>
++#endif
++
+ #if HAVE_SYS_PARAM_H
+ # include <sys/param.h>
+ #endif
+@@ -442,6 +450,113 @@
+ 
+ #endif
+ 
++#ifdef __QNXNTO__
++/* QNX has no mount table (no getmntent, no getmntinfo). The pathname space
++   is shown under /proc/mount: a directory there that holds entries named
++   "node,pid,channel,handle,type" is a path a resource manager is attached
++   to. Of those, the directories for which DCMD_FSYS_MOUNTED_ON answers are
++   the mounted file systems; the answer is the device, statvfs() gives the
++   file system type.  */
++static bool
++qnx_attach_name (char const *n)
++{
++  int commas = 0;
++  if (!*n)
++    return false;
++  for (; *n; n++)
++    {
++      if (*n == ',')
++        commas++;
++      else if (! ('0' <= *n && *n <= '9'))
++        return false;
++    }
++  return commas == 4;
++}
++
++static void
++qnx_walk (char const *rel, int depth, struct mount_entry ***mtailp)
++{
++  enum { PROC_MOUNT_LEN = sizeof "/proc/mount" - 1 };
++  char *dir = xmalloc (PROC_MOUNT_LEN + strlen (rel) + 1);
++  DIR *d;
++  struct dirent *e;
++  bool attached = false;
++  char **subs = NULL;
++  size_t nsubs = 0, asubs = 0;
++
++  strcpy (dir, "/proc/mount");
++  strcpy (dir + PROC_MOUNT_LEN, rel);
++  d = opendir (dir);
++  free (dir);
++  if (!d)
++    return;
++  while ((e = readdir (d)) != NULL)
++    {
++      if (streq (e->d_name, ".") || streq (e->d_name, ".."))
++        continue;
++      if (qnx_attach_name (e->d_name))
++        attached = true;
++      else
++        {
++          if (nsubs == asubs)
++            {
++              asubs = asubs ? 2 * asubs : 16;
++              subs = xrealloc (subs, asubs * sizeof *subs);
++            }
++          subs[nsubs++] = xstrdup (e->d_name);
++        }
++    }
++  closedir (d);
++
++  if (attached)
++    {
++      char const *mp = *rel ? rel : "/";
++      struct stat st;
++      struct statvfs vfs;
++      char dev[PATH_MAX + 1];
++      int fd;
++
++      if (stat (mp, &st) == 0 && S_ISDIR (st.st_mode)
++          && (fd = open (mp, O_RDONLY)) >= 0)
++        {
++          dev[0] = '\0';
++          if (devctl (fd, DCMD_FSYS_MOUNTED_ON, dev, sizeof dev - 1, NULL) == 0
++              && dev[0] && fstatvfs (fd, &vfs) == 0)
++            {
++              struct mount_entry *me = xmalloc (sizeof *me);
++              dev[sizeof dev - 1] = '\0';
++              me->me_devname = xstrdup (dev);
++              me->me_mountdir = xstrdup (mp);
++              me->me_mntroot = NULL;
++              me->me_type = xstrdup (vfs.f_basetype);
++              me->me_type_malloced = 1;
++              me->me_dev = st.st_dev;
++              me->me_dummy = ME_DUMMY (me->me_devname, me->me_type);
++              me->me_remote = ME_REMOTE (me->me_devname, me->me_type);
++              **mtailp = me;
++              *mtailp = &me->me_next;
++            }
++          close (fd);
++        }
++    }
++
++  for (size_t i = 0; i < nsubs; i++)
++    {
++      if (depth < 8)
++        {
++          char *sub = xmalloc (strlen (rel) + 1 + strlen (subs[i]) + 1);
++          strcpy (sub, rel);
++          strcat (sub, "/");
++          strcat (sub, subs[i]);
++          qnx_walk (sub, depth + 1, mtailp);
++          free (sub);
++        }
++      free (subs[i]);
++    }
++  free (subs);
++}
++#endif /* __QNXNTO__ */
++
+ struct mount_entry *
+ read_file_system_list (bool need_fs_type)
+ {
+@@ -1244,6 +1359,10 @@
+   }
+ #endif
+ 
++#ifdef __QNXNTO__
++  qnx_walk ("", 0, &mtail);
++#endif
++
+ #if MOUNTED_NOT_PORTED
+ # error "Please port gnulib mountlist.c to your platform!"
+ #endif

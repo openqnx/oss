@@ -8,7 +8,7 @@
 # bundled copies (git submodules), linked into libSilKit and not exported.
 # patches/0001: std::filesystem::current_path() throws on QNX when the
 # working directory is "/" (pathconf EINVAL); getcwd() instead.
-VERSION=5.0.8; GIT=https://github.com/vectorgrp/sil-kit.git; REF=v5.0.8
+VERSION=5.0.9; GIT=https://github.com/vectorgrp/sil-kit.git; REF=v5.0.9
 CMAKE_ARGS_EXTRA=( -DSILKIT_BUILD_DEMOS=OFF -DSILKIT_BUILD_TESTS=OFF -DSILKIT_BUILD_UTILITIES=ON
                    -DSILKIT_BUILD_DOCS=OFF -DSILKIT_BUILD_DASHBOARD=OFF -DSILKIT_BUILD_STATIC=OFF
                    -DSILKIT_USE_SYSTEM_LIBRARIES=OFF -DSILKIT_WARNINGS_AS_ERRORS=OFF

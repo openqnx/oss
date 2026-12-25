@@ -1,4 +1,4 @@
-# python3-mcp-types 2.4.0
+# python3-mcp-types 2.4.1
 
 > Model Context Protocol wire types as pydantic models
 
@@ -6,8 +6,8 @@
 
 | | |
 |---|---|
-| Upstream | https://files.pythonhosted.org/packages/b5/05/be50b2e8ee105ed4b414db224b3c27dff371275c4f8c403def8ddefb7b40/mcp_types-2.4.0-py3-none-any.whl |
-| SHA-256 | `d1506a9032d6f94fb3b7adaf00cd63315e7c73e7c19a43bbb1f22634daf48c7d` |
+| Upstream | https://files.pythonhosted.org/packages/ed/d4/f2a4bf200fc0511a73e198e621ff197f4a851df90f4b9bc1d4afa5beb6ae/mcp_types-2.4.1-py3-none-any.whl |
+| SHA-256 | `7de6ba58ee5448a5609e7b78781c84bea90d6dbf624eaee0f62ff1adc8be8f3a` |
 | Build system | custom (see recipe) |
 | QNX patches | 0 |
 | Build dependencies | [`python3`](../python3/) [`python3-pydantic`](../python3-pydantic/) [`python3-typing-extensions`](../python3-typing-extensions/) |
@@ -79,10 +79,10 @@ source ./env.sh aarch64le              # or x86_64; once per shell
 ### 2. Get the upstream source
 
 ```bash
-URL=https://files.pythonhosted.org/packages/b5/05/be50b2e8ee105ed4b414db224b3c27dff371275c4f8c403def8ddefb7b40/mcp_types-2.4.0-py3-none-any.whl
+URL=https://files.pythonhosted.org/packages/ed/d4/f2a4bf200fc0511a73e198e621ff197f4a851df90f4b9bc1d4afa5beb6ae/mcp_types-2.4.1-py3-none-any.whl
 mkdir -p dist src/python3-mcp-types
 curl -fL -o dist/$(basename $URL) $URL
-echo "d1506a9032d6f94fb3b7adaf00cd63315e7c73e7c19a43bbb1f22634daf48c7d  dist/$(basename $URL)" | sha256sum -c -
+echo "7de6ba58ee5448a5609e7b78781c84bea90d6dbf624eaee0f62ff1adc8be8f3a  dist/$(basename $URL)" | sha256sum -c -
 tar xf dist/$(basename $URL) -C src/python3-mcp-types --strip-components=1
 ```
 
@@ -192,14 +192,16 @@ Results recorded in [`tests/results/`](../../tests/results/) (`scripts/record-re
 |---|---|---|---|---|---|---|
 | aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | python3-mcp-types 2.3.0-r0 | ✅ PASS | 2026-12-12 | [log](../../tests/logs/8.0.6/aarch64le/python3-mcp-types-2.3.0-r0.log) |
 | aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | python3-mcp-types 2.4.0-r0 | ✅ PASS | 2026-12-21 | [log](../../tests/logs/8.0.6/aarch64le/python3-mcp-types-2.4.0-r0.log) |
+| aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | python3-mcp-types 2.4.1-r0 | ✅ PASS | 2026-12-25 | [log](../../tests/logs/8.0.6/aarch64le/python3-mcp-types-2.4.1-r0.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | python3-mcp-types 2.3.0-r0 | ✅ PASS | 2026-12-12 | [log](../../tests/logs/8.0.6/x86_64/python3-mcp-types-2.3.0-r0.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | python3-mcp-types 2.4.0-r0 | ✅ PASS | 2026-12-21 | [log](../../tests/logs/8.0.6/x86_64/python3-mcp-types-2.4.0-r0.log) |
+| x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | python3-mcp-types 2.4.1-r0 | ✅ PASS | 2026-12-25 | [log](../../tests/logs/8.0.6/x86_64/python3-mcp-types-2.4.1-r0.log) |
 
 The targets are stock QNX SDP 8.0 QEMU images; [docs/qemu-test-vms.md](../../docs/qemu-test-vms.md) shows how to build the same ones and run the same commands yourself.
 
 ## Versions
 
-This recipe builds **2.4.0**. Kept from earlier: `2.3.0` ([recipe and patches](versions/2.3.0/)). Every version stays available: packages in `dists/8.0/<arch>/` (`apk add python3-mcp-types=<version>`), sources in `ported/python3-mcp-types/<version>/`, results per version in `tests/results/`. Newer upstream releases: `scripts/check-updates python3-mcp-types`; port one with `scripts/port-update python3-mcp-types`.
+This recipe builds **2.4.1**. Kept from earlier: `2.3.0` ([recipe and patches](versions/2.3.0/)), `2.4.0` ([recipe and patches](versions/2.4.0/)). Every version stays available: packages in `dists/8.0/<arch>/` (`apk add python3-mcp-types=<version>`), sources in `ported/python3-mcp-types/<version>/`, results per version in `tests/results/`. Newer upstream releases: `scripts/check-updates python3-mcp-types`; port one with `scripts/port-update python3-mcp-types`.
 
 <details><summary>recipe.sh</summary>
 
@@ -209,9 +211,9 @@ This recipe builds **2.4.0**. Kept from earlier: `2.3.0` ([recipe and patches](v
 # as pydantic models, shared by the mcp SDK and FastMCP.
 # Pure Python: the published wheel is platform independent, so it is
 # installed as released (see scripts/lib/pywheel.sh).
-VERSION=2.4.0
-TARBALL=https://files.pythonhosted.org/packages/b5/05/be50b2e8ee105ed4b414db224b3c27dff371275c4f8c403def8ddefb7b40/mcp_types-2.4.0-py3-none-any.whl
-SHA256=d1506a9032d6f94fb3b7adaf00cd63315e7c73e7c19a43bbb1f22634daf48c7d
+VERSION=2.4.1
+TARBALL=https://files.pythonhosted.org/packages/ed/d4/f2a4bf200fc0511a73e198e621ff197f4a851df90f4b9bc1d4afa5beb6ae/mcp_types-2.4.1-py3-none-any.whl
+SHA256=7de6ba58ee5448a5609e7b78781c84bea90d6dbf624eaee0f62ff1adc8be8f3a
 DEPS="python3 python3-pydantic python3-typing-extensions"
 # Python modules are imported, not linked: what they need is named here.
 RUNTIME_DEPS="python3 python3-pydantic python3-typing-extensions"

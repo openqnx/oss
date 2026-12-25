@@ -1,4 +1,4 @@
-# perl-error 0.17031
+# perl-error 0.17032
 
 > Error.pm, try/catch style exception handling for Perl
 
@@ -6,8 +6,8 @@
 
 | | |
 |---|---|
-| Upstream | https://cpan.metacpan.org/authors/id/S/SH/SHLOMIF/Error-0.17031.tar.gz |
-| SHA-256 | `0a85374cf9cbde5a5075f16e62246e5d36abde63ec08c5c5694f128f4546852f` |
+| Upstream | https://cpan.metacpan.org/authors/id/S/SH/SHLOMIF/Error-0.17032.tar.gz |
+| SHA-256 | `66674dccea5d1eb58366112ccef2bcc2437b0210615968215c6f4de64c6b5871` |
 | Build system | custom (see recipe) |
 | QNX patches | 0 |
 | Build dependencies | [`perl`](../perl/) |
@@ -79,10 +79,10 @@ source ./env.sh aarch64le              # or x86_64; once per shell
 ### 2. Get the upstream source
 
 ```bash
-URL=https://cpan.metacpan.org/authors/id/S/SH/SHLOMIF/Error-0.17031.tar.gz
+URL=https://cpan.metacpan.org/authors/id/S/SH/SHLOMIF/Error-0.17032.tar.gz
 mkdir -p dist src/perl-error
 curl -fL -o dist/$(basename $URL) $URL
-echo "0a85374cf9cbde5a5075f16e62246e5d36abde63ec08c5c5694f128f4546852f  dist/$(basename $URL)" | sha256sum -c -
+echo "66674dccea5d1eb58366112ccef2bcc2437b0210615968215c6f4de64c6b5871  dist/$(basename $URL)" | sha256sum -c -
 tar xf dist/$(basename $URL) -C src/perl-error --strip-components=1
 ```
 
@@ -190,17 +190,19 @@ Results recorded in [`tests/results/`](../../tests/results/) (`scripts/record-re
 | aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | perl-error 0.17030-r0 | ✅ PASS | 2026-11-21 | [log](../../tests/logs/8.0.6/aarch64le/perl-error-0.17030-r0.log) |
 | aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | perl-error 0.17031-r0 | ✅ PASS | 2026-11-24 | [log](../../tests/logs/8.0.6/aarch64le/perl-error-0.17031-r0.log) |
 | aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | perl-error 0.17031-r1 | ✅ PASS | 2026-12-11 | [log](../../tests/logs/8.0.6/aarch64le/perl-error-0.17031-r1.log) |
+| aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | perl-error 0.17032-r0 | ✅ PASS | 2026-12-24 | [log](../../tests/logs/8.0.6/aarch64le/perl-error-0.17032-r0.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image | apk:local-dists | perl-error 0.17030-r0 | ✅ PASS | 2026-10-31 | [log](../../tests/logs/x86_64/perl-error-0.17030-r0.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image | apk:local-dists | perl-error 0.17030-r1 | ✅ PASS | 2026-11-01 | [log](../../tests/logs/x86_64/perl-error-0.17030-r1.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | perl-error 0.17030-r0 | ✅ PASS | 2026-11-21 | [log](../../tests/logs/8.0.6/x86_64/perl-error-0.17030-r0.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | perl-error 0.17031-r0 | ✅ PASS | 2026-11-24 | [log](../../tests/logs/8.0.6/x86_64/perl-error-0.17031-r0.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | perl-error 0.17031-r1 | ✅ PASS | 2026-12-11 | [log](../../tests/logs/8.0.6/x86_64/perl-error-0.17031-r1.log) |
+| x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | perl-error 0.17032-r0 | ✅ PASS | 2026-12-24 | [log](../../tests/logs/8.0.6/x86_64/perl-error-0.17032-r0.log) |
 
 The targets are stock QNX SDP 8.0 QEMU images; [docs/qemu-test-vms.md](../../docs/qemu-test-vms.md) shows how to build the same ones and run the same commands yourself.
 
 ## Versions
 
-This recipe builds **0.17031**. Kept from earlier: `0.17030` ([recipe and patches](versions/0.17030/)). Every version stays available: packages in `dists/8.0/<arch>/` (`apk add perl-error=<version>`), sources in `ported/perl-error/<version>/`, results per version in `tests/results/`. Newer upstream releases: `scripts/check-updates perl-error`; port one with `scripts/port-update perl-error`.
+This recipe builds **0.17032**. Kept from earlier: `0.17030` ([recipe and patches](versions/0.17030/)), `0.17031` ([recipe and patches](versions/0.17031/)). Every version stays available: packages in `dists/8.0/<arch>/` (`apk add perl-error=<version>`), sources in `ported/perl-error/<version>/`, results per version in `tests/results/`. Newer upstream releases: `scripts/check-updates perl-error`; port one with `scripts/port-update perl-error`.
 
 <details><summary>recipe.sh</summary>
 
@@ -208,9 +210,9 @@ This recipe builds **0.17031**. Kept from earlier: `0.17030` ([recipe and patche
 # Error.pm (try/catch exception objects for Perl; used by git's Perl
 # scripts). Pure Perl, so the module files are installed as released into the
 # target perl's library. Version as in the QNX Everywhere 8.0.4r1 image.
-VERSION=0.17031
-TARBALL=https://cpan.metacpan.org/authors/id/S/SH/SHLOMIF/Error-0.17031.tar.gz
-SHA256=0a85374cf9cbde5a5075f16e62246e5d36abde63ec08c5c5694f128f4546852f
+VERSION=0.17032
+TARBALL=https://cpan.metacpan.org/authors/id/S/SH/SHLOMIF/Error-0.17032.tar.gz
+SHA256=66674dccea5d1eb58366112ccef2bcc2437b0210615968215c6f4de64c6b5871
 DEPS="perl"
 BUILDSYS=custom
 do_build() { :; }

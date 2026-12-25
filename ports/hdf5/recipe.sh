@@ -46,7 +46,7 @@
 #   (config/HDF5Pkgconfig.cmake takes an imported target's file), so the
 #   1.14.6 patch that did is gone.
 # The GitHub release is tagged with the bare version ("2.3.0").
-VERSION=2.3.0; GIT=https://github.com/HDFGroup/hdf5.git; REF=2.3.0
+VERSION=2.3.1; GIT=https://github.com/HDFGroup/hdf5.git; REF=2.3.1
 DEPS="zlib libaec"
 BUILDSYS=cmake
 CMAKE_ARGS_EXTRA=(

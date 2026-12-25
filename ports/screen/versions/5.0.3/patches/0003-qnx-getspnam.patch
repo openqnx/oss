@@ -1,0 +1,40 @@
+Check the password with getspnam() on QNX.
+
+Without PAM, CheckPassword() (used by "auth on") tells glibc from the BSDs
+by glibc's private include guard _PWD_H: glibc gets getspnam() and the
+shadow entry, everything else the BSD getpwnam_shadow(). QNX has neither
+the guard nor getpwnam_shadow(), so the link fails; it does have
+<shadow.h> with getspnam() and struct spwd.sp_pwdp, which socket.c already
+includes when the guard is missing. Take the getspnam() path on QNX.
+
+Upstream-Status: QNX-specific
+
+--- a/socket.c
++++ b/socket.c
+@@ -1248,7 +1248,7 @@
+ 	bool ret = false;
+ 	char *passwd = 0;
+ 
+-#ifndef _PWD_H
++#if !defined(_PWD_H) && !defined(__QNXNTO__)
+ 	struct passwd *p;
+ #else
+ 	struct spwd *p;
+@@ -1260,7 +1260,7 @@
+ 	if (seteuid(0) || setegid(0))
+ 		Panic(0, "\r\ncan't get root uid/gid\r\n");
+ 
+-#ifndef _PWD_H
++#if !defined(_PWD_H) && !defined(__QNXNTO__)
+ 	p = getpwnam_shadow(ppp->pw_name);
+ #else
+ 	p = getspnam(ppp->pw_name);
+@@ -1275,7 +1275,7 @@
+ 		AddStr("\r\ncan't open passwd file\r\n");
+ 		return false;
+ 	}
+-#ifndef _PWD_H
++#if !defined(_PWD_H) && !defined(__QNXNTO__)
+ 	passwd = crypt(password, p->pw_passwd);
+ 	ret    = (strcmp(passwd, p->pw_passwd) == 0);
+ #else

@@ -6,39 +6,10 @@ Subject: [PATCH] QNX Changes
 Imported from qnx-ports/openttd (41b113840a98...qnx_master); original authorship kept.
 Upstream-Status: QNX-specific (carried in the qnx-ports fork)
 
+Rebased on OpenTTD 16.0: the second cmake/CompileFlags.cmake hunk, which
+skipped the check for -flifetime-dse=1 on QNX, is dropped because upstream
+no longer has that check (it removed the flag as no longer required).
 
----
- CMakeLists.txt                | 27 ++++++++++++++++++++++++++-
- cmake/CompileFlags.cmake      |  7 +++++--
- src/3rdparty/catch2/catch.hpp |  2 ++
- src/music/CMakeLists.txt      |  2 +-
- src/os/unix/crashlog_unix.cpp |  7 ++++++-
- 5 files changed, 40 insertions(+), 5 deletions(-)
---- a/cmake/CompileFlags.cmake
-+++ b/cmake/CompileFlags.cmake
-@@ -61,7 +61,7 @@
-                 -Wno-multichar
-             )
-         endif()
--    elseif(CMAKE_CXX_COMPILER_ID STREQUAL "GNU" OR CMAKE_CXX_COMPILER_ID STREQUAL "Clang" OR CMAKE_CXX_COMPILER_ID STREQUAL "AppleClang")
-+    elseif(CMAKE_CXX_COMPILER_ID STREQUAL "GNU" OR CMAKE_CXX_COMPILER_ID STREQUAL "Clang" OR CMAKE_CXX_COMPILER_ID STREQUAL "AppleClang" OR CMAKE_CXX_COMPILER_ID STREQUAL "QCC")
-         add_compile_options(
-             -W
-             -Wall
-@@ -99,9 +99,12 @@
-             endif()
-         endif()
- 
--        if(CMAKE_CXX_COMPILER_ID STREQUAL "GNU")
-+        #OR CMAKE_CXX_COMPILER_ID STREQUAL "QCC"
-+        if(CMAKE_CXX_COMPILER_ID STREQUAL "GNU" )
-+            if(NOT QNX)
-             include(CheckCXXCompilerFlag)
-             check_cxx_compiler_flag("-flifetime-dse=1" LIFETIME_DSE_FOUND)
-+            endif()
- 
-             add_compile_options(
-                 # GCC 4.2+ automatically assumes that signed overflows do
 --- a/CMakeLists.txt
 +++ b/CMakeLists.txt
 @@ -42,8 +42,11 @@
@@ -53,7 +24,7 @@ Upstream-Status: QNX-specific (carried in the qnx-ports fork)
  set(CMAKE_CXX_EXTENSIONS NO)
  
  set(CMAKE_EXPORT_COMPILE_COMMANDS YES)
-@@ -115,7 +118,9 @@
+@@ -119,7 +122,9 @@
  # Prefer -pthread over -lpthread, which is often the better option of the two.
  set(CMAKE_THREAD_PREFER_PTHREAD YES)
  # Make sure we have Threads available.
@@ -63,7 +34,7 @@ Upstream-Status: QNX-specific (carried in the qnx-ports fork)
  
  find_package(ZLIB)
  find_package(LibLZMA)
-@@ -143,11 +148,17 @@
+@@ -148,11 +153,17 @@
          if(NOT APPLE)
              find_package(Freetype)
              find_package(SDL2)
@@ -81,7 +52,7 @@ Upstream-Status: QNX-specific (carried in the qnx-ports fork)
              find_package(ICU OPTIONAL_COMPONENTS i18n uc)
          endif()
      endif()
-@@ -168,6 +179,10 @@
+@@ -174,6 +185,10 @@
      find_package(OpenGL COMPONENTS OpenGL)
  endif()
  
@@ -92,7 +63,7 @@ Upstream-Status: QNX-specific (carried in the qnx-ports fork)
  if(MSVC)
      find_package(Editbin REQUIRED)
  endif()
-@@ -269,12 +284,20 @@
+@@ -275,12 +290,20 @@
  add_dependencies(openttd
      find_version)
  
@@ -113,7 +84,7 @@ Upstream-Status: QNX-specific (carried in the qnx-ports fork)
  
  target_link_libraries(openttd
      openttd_lib
-@@ -302,7 +325,9 @@
+@@ -308,7 +331,9 @@
  set_target_properties(openttd PROPERTIES VS_DEBUGGER_WORKING_DIRECTORY "${CMAKE_BINARY_DIR}")
  
  include(LinkPackage)
@@ -123,7 +94,7 @@ Upstream-Status: QNX-specific (carried in the qnx-ports fork)
  link_package(ZLIB TARGET ZLIB::ZLIB ENCOURAGED)
  link_package(LIBLZMA TARGET LibLZMA::LibLZMA ENCOURAGED)
  link_package(LZO)
-@@ -338,7 +363,7 @@
+@@ -345,7 +370,7 @@
      endif()
  endif()
  
@@ -132,6 +103,17 @@ Upstream-Status: QNX-specific (carried in the qnx-ports fork)
  
  if(APPLE)
      link_package(Iconv TARGET Iconv::Iconv)
+--- a/cmake/CompileFlags.cmake
++++ b/cmake/CompileFlags.cmake
+@@ -56,7 +56,7 @@
+             # This flag disables the broken optimisation to work around the bug
+             add_compile_options(/d2ssa-rse-)
+         endif()
+-    elseif(CMAKE_CXX_COMPILER_ID STREQUAL "GNU" OR CMAKE_CXX_COMPILER_ID STREQUAL "Clang" OR CMAKE_CXX_COMPILER_ID STREQUAL "AppleClang")
++    elseif(CMAKE_CXX_COMPILER_ID STREQUAL "GNU" OR CMAKE_CXX_COMPILER_ID STREQUAL "Clang" OR CMAKE_CXX_COMPILER_ID STREQUAL "AppleClang" OR CMAKE_CXX_COMPILER_ID STREQUAL "QCC")
+         add_compile_options(
+             -W
+             -Wall
 --- a/src/3rdparty/catch2/catch.hpp
 +++ b/src/3rdparty/catch2/catch.hpp
 @@ -21,6 +21,8 @@
@@ -153,7 +135,7 @@ Upstream-Status: QNX-specific (carried in the qnx-ports fork)
          allegro_m.h
 --- a/src/os/unix/crashlog_unix.cpp
 +++ b/src/os/unix/crashlog_unix.cpp
-@@ -147,8 +147,13 @@
+@@ -140,8 +140,13 @@
  	}
  
  	struct sigaction sa{};

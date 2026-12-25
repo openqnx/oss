@@ -1,0 +1,28 @@
+bannertopdf: fix the two log calls of the branch without open_memstream().
+
+Where open_memstream() does not exist (QNX), generate_banner_pdf() writes
+the page stream to a temporary file; the two error messages of that branch
+have a stray comma in the argument list ("...%s\n", , strerror(errno)):
+"error: expected expression before ',' token".
+
+Upstream-Status: Pending
+
+--- a/cupsfilters/bannertopdf.c
++++ b/cupsfilters/bannertopdf.c
+@@ -811,14 +811,14 @@
+   if (fstat(fileno(s), &st) < 0)
+   {
+     if (log)
+-      log(ld, CF_LOGLEVEL_ERROR, "cfFilterBannerToPDF: Cannot fstat(): %s\n", , strerror(errno));
++      log(ld, CF_LOGLEVEL_ERROR, "cfFilterBannerToPDF: Cannot fstat(): %s\n", strerror(errno));
+     return (1);
+   }
+   fseek(s, 0L, SEEK_SET);
+   if ((buf = malloc(st.st_size + 1)) == NULL)
+   {
+     if (log)
+-      log(ld, CF_LOGLEVEL_ERROR, "cfFilterBannerToPDF: Cannot malloc(): %s\n", , strerror(errno));
++      log(ld, CF_LOGLEVEL_ERROR, "cfFilterBannerToPDF: Cannot malloc(): %s\n", strerror(errno));
+     return (1);
+   }
+   size_t nbytes = fread(buf, 1, st.st_size, s);

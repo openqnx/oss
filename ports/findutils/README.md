@@ -102,6 +102,10 @@ patch -p1 -d src/findutils < ports/findutils/patches/0001-qnx-list-mounted-file-
 > QNX mount utility prints. configure accepts nto-qnx* as a host with a way
 > to list the file systems (only the generated configure is changed, not
 > m4/mountlist.m4: that would need the autotools to regenerate it).
+>
+>
+> Paths below /dev are left out: they are devices, not file systems a program
+> wants listed, and stat() on one opens it -- a driver may block or fail there.
 
 Touches: `configure`, `gl/lib/mountlist.c` · Upstream status: QNX-specific
 
@@ -211,8 +215,10 @@ Results recorded in [`tests/results/`](../../tests/results/) (`scripts/record-re
 |---|---|---|---|---|---|---|
 | aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | findutils 4.11.0-r1 | ✅ PASS | 2026-12-02 | [log](../../tests/logs/8.0.6/aarch64le/findutils-4.11.0-r1.log) |
 | aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | findutils 4.11.0-r2 | ✅ PASS | 2026-12-12 | [log](../../tests/logs/8.0.6/aarch64le/findutils-4.11.0-r2.log) |
+| aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | findutils 4.11.0-r3 | ✅ PASS | 2026-12-25 | [log](../../tests/logs/8.0.6/aarch64le/findutils-4.11.0-r3.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | findutils 4.11.0-r1 | ✅ PASS | 2026-12-02 | [log](../../tests/logs/8.0.6/x86_64/findutils-4.11.0-r1.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | findutils 4.11.0-r2 | ✅ PASS | 2026-12-12 | [log](../../tests/logs/8.0.6/x86_64/findutils-4.11.0-r2.log) |
+| x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | findutils 4.11.0-r3 | ✅ PASS | 2026-12-25 | [log](../../tests/logs/8.0.6/x86_64/findutils-4.11.0-r3.log) |
 
 The targets are stock QNX SDP 8.0 QEMU images; [docs/qemu-test-vms.md](../../docs/qemu-test-vms.md) shows how to build the same ones and run the same commands yourself.
 

@@ -1,0 +1,79 @@
+Treat QNX like Linux in the platform macros and the shared-library loader.
+
+DART stops with '#error Unsupported platform.' on QNX: dart/common/Platform.hpp knows Linux, FreeBSD, macOS and Windows only, and dart/common/SharedLibrary.{hpp,cpp} (the run-time loader behind DART's plugin support) have branches for Linux, macOS and Windows only, so on any other system the library handle type, the file name prefix and suffix and the dlopen()/dlsym()/dlerror() calls are left undefined. QNX is a POSIX system with the same <dlfcn.h> API and ELF "lib<name>.so" shared objects as Linux, so it gets the Linux branches. The same change is in qnx-ports/dart (branch qnx-v6.20.2, "QNX: Port"); its other parts there (OpenGL, ImGui, OSG GUI) are not needed because this port builds without the GUI.
+
+Upstream-Status: QNX-specific
+
+--- a/dart/common/Platform.hpp
++++ b/dart/common/Platform.hpp
+@@ -50,6 +50,10 @@
+ 
+   #define DART_OS_WINDOWS 1
+ 
++#elif defined(__QNX__)
++
++  #define DART_OS_QNX 1
++
+ #else
+ 
+   #error Unsupported platform.
+@@ -80,6 +84,10 @@
+   #define DART_OS_MACOS 0
+ #endif
+ 
++#ifndef DART_OS_QNX
++  #define DART_OS_QNX 0
++#endif
++
+ #ifndef DART_ARCH_32BITS
+   #define DART_ARCH_32BITS 0
+ #endif
+--- a/dart/common/SharedLibrary.cpp
++++ b/dart/common/SharedLibrary.cpp
+@@ -35,7 +35,7 @@
+ #include "dart/common/Console.hpp"
+ #include "dart/common/detail/SharedLibraryManager.hpp"
+ 
+-#if DART_OS_LINUX || DART_OS_MACOS
++#if DART_OS_LINUX || DART_OS_MACOS || DART_OS_QNX
+ 
+   #include <dlfcn.h>
+   #define DYNLIB_LOAD(a) dlopen(a, RTLD_LAZY | RTLD_GLOBAL)
+@@ -139,7 +139,7 @@ void* SharedLibrary::getSymbol(const std::string& symbolName) const
+ //==============================================================================
+ std::string SharedLibrary::getLastError() const
+ {
+-#if DART_OS_LINUX || DART_OS_MACOS
++#if DART_OS_LINUX || DART_OS_MACOS || DART_OS_QNX
+   return std::string(dlerror());
+ #elif DART_OS_WINDOWS
+   LPTSTR lpMsgBuf;
+--- a/dart/common/SharedLibrary.hpp
++++ b/dart/common/SharedLibrary.hpp
+@@ -40,7 +40,7 @@
+ #include <memory>
+ #include <string>
+ 
+-#if DART_OS_LINUX
++#if DART_OS_LINUX || DART_OS_QNX
+ 
+   #define DYNLIB_HANDLE void*
+ 
+@@ -56,7 +56,7 @@ using hInstance = HINSTANCE__*;
+ 
+ #endif
+ 
+-#if DART_OS_LINUX
++#if DART_OS_LINUX || DART_OS_QNX
+ static constexpr const char* DART_SHARED_LIB_EXTENSION = "so";
+ #elif DART_OS_MACOS
+ static constexpr const char* DART_SHARED_LIB_EXTENSION = "dylib";
+@@ -66,7 +66,7 @@ static constexpr const char* DART_SHARED_LIB_EXTENSION = "dll";
+   #error Unhandled platform
+ #endif
+ 
+-#if DART_OS_LINUX
++#if DART_OS_LINUX || DART_OS_QNX
+ static constexpr const char* DART_SHARED_LIB_PREFIX = "lib";
+ #elif DART_OS_MACOS
+ static constexpr const char* DART_SHARED_LIB_PREFIX = "lib";

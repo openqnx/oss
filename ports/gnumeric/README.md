@@ -1,4 +1,4 @@
-# gnumeric 1.12.62
+# gnumeric 1.12.63
 
 > GNOME spreadsheet: formulas, charts, Excel/OpenDocument/CSV files, ssconvert
 
@@ -6,8 +6,8 @@
 
 | | |
 |---|---|
-| Upstream | https://download.gnome.org/sources/gnumeric/1.12/gnumeric-1.12.62.tar.xz |
-| SHA-256 | `89331121321b9bad72d37af5a6d13a0a636f0fbb0880f0ea1f2cf8b7ab9ae631` |
+| Upstream | https://download.gnome.org/sources/gnumeric/1.12/gnumeric-1.12.63.tar.xz |
+| SHA-256 | `235dd9961635f9f8d378cfbf53cf63c28090639cf5b6aa9e06fd52a6def1eeb4` |
 | Build system | GNU Autotools |
 | QNX patches | 0 |
 | Build dependencies | [`glib`](../glib/) [`gtk3`](../gtk3/) [`goffice`](../goffice/) [`libgsf`](../libgsf/) [`libxml2`](../libxml2/) [`pango`](../pango/) [`cairo`](../cairo/) [`zlib`](../zlib/) [`intltool`](../intltool/) [`gettext`](../gettext/) |
@@ -82,10 +82,10 @@ source ./env.sh aarch64le              # or x86_64; once per shell
 ### 2. Get the upstream source
 
 ```bash
-URL=https://download.gnome.org/sources/gnumeric/1.12/gnumeric-1.12.62.tar.xz
+URL=https://download.gnome.org/sources/gnumeric/1.12/gnumeric-1.12.63.tar.xz
 mkdir -p dist src/gnumeric
 curl -fL -o dist/$(basename $URL) $URL
-echo "89331121321b9bad72d37af5a6d13a0a636f0fbb0880f0ea1f2cf8b7ab9ae631  dist/$(basename $URL)" | sha256sum -c -
+echo "235dd9961635f9f8d378cfbf53cf63c28090639cf5b6aa9e06fd52a6def1eeb4  dist/$(basename $URL)" | sha256sum -c -
 tar xf dist/$(basename $URL) -C src/gnumeric --strip-components=1
 ```
 
@@ -136,13 +136,13 @@ Or all of steps 2–4 at once: `./scripts/qnxbuild -a $QNX_ARCH gnumeric`.
 
 ### 5. What it installs
 
-955 files under `/usr/local`: 2 shared-library entries, 6 programs, 183 headers.
+954 files under `/usr/local`: 2 shared-library entries, 6 programs, 182 headers.
 
 ```
-/usr/local/lib/libspreadsheet-1.12.62.so
+/usr/local/lib/libspreadsheet-1.12.63.so
 /usr/local/lib/libspreadsheet.so
 /usr/local/bin/gnumeric
-/usr/local/bin/gnumeric-1.12.62
+/usr/local/bin/gnumeric-1.12.63
 /usr/local/bin/ssconvert
 /usr/local/bin/ssdiff
 /usr/local/bin/ssgrep
@@ -219,15 +219,19 @@ Results recorded in [`tests/results/`](../../tests/results/) (`scripts/record-re
 | aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | gnumeric 1.12.62-r0 | ✅ PASS | 2026-11-27 | [log](../../tests/logs/8.0.6/aarch64le/gnumeric-1.12.62-r0.log) |
 | aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | gnumeric 1.12.62-r1 | ✅ PASS | 2026-12-07 | [log](../../tests/logs/8.0.6/aarch64le/gnumeric-1.12.62-r1.log) |
 | aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | gnumeric 1.12.62-r2 | ✅ PASS | 2026-12-12 | [log](../../tests/logs/8.0.6/aarch64le/gnumeric-1.12.62-r2.log) |
+| aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | gnumeric 1.12.62-r3 | ✅ PASS | 2026-12-24 | [log](../../tests/logs/8.0.6/aarch64le/gnumeric-1.12.62-r3.log) |
+| aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | gnumeric 1.12.63-r0 | ✅ PASS | 2026-12-25 | [log](../../tests/logs/8.0.6/aarch64le/gnumeric-1.12.63-r0.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | gnumeric 1.12.62-r0 | ✅ PASS | 2026-11-27 | [log](../../tests/logs/8.0.6/x86_64/gnumeric-1.12.62-r0.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | gnumeric 1.12.62-r1 | ✅ PASS | 2026-12-07 | [log](../../tests/logs/8.0.6/x86_64/gnumeric-1.12.62-r1.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | gnumeric 1.12.62-r2 | ✅ PASS | 2026-12-12 | [log](../../tests/logs/8.0.6/x86_64/gnumeric-1.12.62-r2.log) |
+| x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | gnumeric 1.12.62-r3 | ✅ PASS | 2026-12-24 | [log](../../tests/logs/8.0.6/x86_64/gnumeric-1.12.62-r3.log) |
+| x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | gnumeric 1.12.63-r0 | ✅ PASS | 2026-12-25 | [log](../../tests/logs/8.0.6/x86_64/gnumeric-1.12.63-r0.log) |
 
 The targets are stock QNX SDP 8.0 QEMU images; [docs/qemu-test-vms.md](../../docs/qemu-test-vms.md) shows how to build the same ones and run the same commands yourself.
 
 ## Versions
 
-This recipe builds **1.12.62**. Every version stays available: packages in `dists/8.0/<arch>/` (`apk add gnumeric=<version>`), sources in `ported/gnumeric/<version>/`, results per version in `tests/results/`. Newer upstream releases: `scripts/check-updates gnumeric`; port one with `scripts/port-update gnumeric`.
+This recipe builds **1.12.63**. Kept from earlier: `1.12.62` ([recipe and patches](versions/1.12.62/)). Every version stays available: packages in `dists/8.0/<arch>/` (`apk add gnumeric=<version>`), sources in `ported/gnumeric/<version>/`, results per version in `tests/results/`. Newer upstream releases: `scripts/check-updates gnumeric`; port one with `scripts/port-update gnumeric`.
 
 <details><summary>recipe.sh</summary>
 
@@ -236,9 +240,9 @@ This recipe builds **1.12.62**. Every version stays available: packages in `dist
 # library, solver, goal seek), charts (goffice), and the formats of other
 # spreadsheets: Excel (.xls, .xlsx), OpenDocument (.ods), CSV/text, Lotus,
 # Quattro Pro and more; ssconvert converts between them from the command line.
-VERSION=1.12.62
-TARBALL=https://download.gnome.org/sources/gnumeric/1.12/gnumeric-1.12.62.tar.xz
-SHA256=89331121321b9bad72d37af5a6d13a0a636f0fbb0880f0ea1f2cf8b7ab9ae631
+VERSION=1.12.63
+TARBALL=https://download.gnome.org/sources/gnumeric/1.12/gnumeric-1.12.63.tar.xz
+SHA256=235dd9961635f9f8d378cfbf53cf63c28090639cf5b6aa9e06fd52a6def1eeb4
 DEPS="glib gtk3 goffice libgsf libxml2 pango cairo zlib intltool gettext"
 RUNTIME_DEPS="goffice gsettings-desktop-schemas"
 BUILDSYS=autotools

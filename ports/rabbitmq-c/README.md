@@ -1,10 +1,10 @@
-# rabbitmq-c 0.18.1
+# rabbitmq-c 0.18.2
 
 **🔴 Dependent** — Needs other components **to build and at run time**. `oss-get` installs the run-time ones with it.
 
 | | |
 |---|---|
-| Upstream | https://github.com/alanxz/rabbitmq-c.git (tag `v0.18.1`) |
+| Upstream | https://github.com/alanxz/rabbitmq-c.git (tag `v0.18.2`) |
 | Build system | CMake |
 | QNX patches | 0 |
 | Build dependencies | none |
@@ -70,7 +70,7 @@ No other component has to be built first.
 ### 2. Get the upstream source
 
 ```bash
-git clone --depth 1 -b v0.18.1 --recurse-submodules --shallow-submodules \
+git clone --depth 1 -b v0.18.2 --recurse-submodules --shallow-submodules \
     https://github.com/alanxz/rabbitmq-c.git src/rabbitmq-c
 ```
 
@@ -102,7 +102,7 @@ Or all of steps 2–4 at once: `./scripts/qnxbuild -a $QNX_ARCH rabbitmq-c`.
 
 ```
 /usr/local/lib/librabbitmq.so
-/usr/local/lib/librabbitmq.so.0.18.1
+/usr/local/lib/librabbitmq.so.0.18.2
 /usr/local/lib/librabbitmq.so.4
 ```
 
@@ -177,21 +177,23 @@ Results recorded in [`tests/results/`](../../tests/results/) (`scripts/record-re
 |---|---|---|---|---|---|---|
 | aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | rabbitmq-c 0.18.1-r0 | ✅ PASS | 2026-12-04 | [log](../../tests/logs/8.0.6/aarch64le/rabbitmq-c-0.18.1-r0.log) |
 | aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | rabbitmq-c 0.18.1-r1 | ✅ PASS | 2026-12-24 | [log](../../tests/logs/8.0.6/aarch64le/rabbitmq-c-0.18.1-r1.log) |
+| aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | rabbitmq-c 0.18.2-r0 | ✅ PASS | 2026-12-25 | [log](../../tests/logs/8.0.6/aarch64le/rabbitmq-c-0.18.2-r0.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | rabbitmq-c 0.18.1-r0 | ✅ PASS | 2026-12-04 | [log](../../tests/logs/8.0.6/x86_64/rabbitmq-c-0.18.1-r0.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | rabbitmq-c 0.18.1-r1 | ✅ PASS | 2026-12-23 | [log](../../tests/logs/8.0.6/x86_64/rabbitmq-c-0.18.1-r1.log) |
+| x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | rabbitmq-c 0.18.2-r0 | ✅ PASS | 2026-12-25 | [log](../../tests/logs/8.0.6/x86_64/rabbitmq-c-0.18.2-r0.log) |
 
 The targets are stock QNX SDP 8.0 QEMU images; [docs/qemu-test-vms.md](../../docs/qemu-test-vms.md) shows how to build the same ones and run the same commands yourself.
 
 ## Versions
 
-This recipe builds **0.18.1**. Every version stays available: packages in `dists/8.0/<arch>/` (`apk add rabbitmq-c=<version>`), sources in `ported/rabbitmq-c/<version>/`, results per version in `tests/results/`. Newer upstream releases: `scripts/check-updates rabbitmq-c`; port one with `scripts/port-update rabbitmq-c`.
+This recipe builds **0.18.2**. Kept from earlier: `0.18.1` ([recipe and patches](versions/0.18.1/)). Every version stays available: packages in `dists/8.0/<arch>/` (`apk add rabbitmq-c=<version>`), sources in `ported/rabbitmq-c/<version>/`, results per version in `tests/results/`. Newer upstream releases: `scripts/check-updates rabbitmq-c`; port one with `scripts/port-update rabbitmq-c`.
 
 <details><summary>recipe.sh</summary>
 
 ```bash
 # rabbitmq-c: <what it is, in one line>. Ported by request; see ports/rabbitmq-c/README.md.
 # <why it is built the way it is: options, what is left out and why>
-VERSION=0.18.1; GIT=https://github.com/alanxz/rabbitmq-c.git; REF=v0.18.1
+VERSION=0.18.2; GIT=https://github.com/alanxz/rabbitmq-c.git; REF=v0.18.2
 DEPS=""            # components it needs first (ports/<name>), space separated
 BUILDSYS=cmake
 CMAKE_ARGS_EXTRA=( -DBUILD_TESTING=OFF )

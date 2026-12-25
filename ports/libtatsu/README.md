@@ -1,10 +1,10 @@
-# libtatsu 1.1.1
+# libtatsu 1.2.0
 
 **🔴 Dependent** — Needs other components **to build and at run time**. `oss-get` installs the run-time ones with it.
 
 | | |
 |---|---|
-| Upstream | https://github.com/libimobiledevice/libtatsu.git (tag `1.1.1`) |
+| Upstream | https://github.com/libimobiledevice/libtatsu.git (tag `1.2.0`) |
 | Build system | GNU Autotools |
 | QNX patches | 0 |
 | Build dependencies | [`libplist`](../libplist/) [`curl`](../curl/) |
@@ -79,7 +79,7 @@ source ./env.sh aarch64le              # or x86_64; once per shell
 ### 2. Get the upstream source
 
 ```bash
-git clone --depth 1 -b 1.1.1 --recurse-submodules --shallow-submodules \
+git clone --depth 1 -b 1.2.0 --recurse-submodules --shallow-submodules \
     https://github.com/libimobiledevice/libtatsu.git src/libtatsu
 ```
 
@@ -118,7 +118,7 @@ Or all of steps 2–4 at once: `./scripts/qnxbuild -a $QNX_ARCH libtatsu`.
 
 ```
 /usr/local/lib/libtatsu.so
-/usr/local/lib/libtatsu.so.1
+/usr/local/lib/libtatsu.so.2
 ```
 
 The complete list is `stage/<arch>/.manifest/libtatsu` after a build.
@@ -179,7 +179,7 @@ PASS libtatsu
 2. **Staging audits** (`scripts/check-all`) over what it installs: every undefined symbol resolvable, no library taken from the SDP where this tree builds one, development links present, no duplicate files, no host binaries or build paths, no private copies of libc, every DT_NEEDED a plain soname.
 3. **On the target**: [`test_libtatsu`](../../tests/src/) -- a program linked against libtatsu the way an application would be -- run on QNX 8.0, each check printing `ok`/`FAIL`:
 
-   - version 1.1.1
+   - version 1.2.0
    - @HostPlatformInfo
    - @UUID is a GUID
    - ApECID copied into the request
@@ -195,21 +195,25 @@ Results recorded in [`tests/results/`](../../tests/results/) (`scripts/record-re
 |---|---|---|---|---|---|---|
 | aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | libtatsu 1.1.1-r0 | ✅ PASS | 2026-12-07 | [log](../../tests/logs/8.0.6/aarch64le/libtatsu-1.1.1-r0.log) |
 | aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | libtatsu 1.1.1-r1 | ✅ PASS | 2026-12-12 | [log](../../tests/logs/8.0.6/aarch64le/libtatsu-1.1.1-r1.log) |
+| aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | libtatsu 1.2.0-r0 | ✅ PASS | 2026-12-25 | [log](../../tests/logs/8.0.6/aarch64le/libtatsu-1.2.0-r0.log) |
+| aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | libtatsu 1.2.0-r1 | ✅ PASS | 2026-12-25 | [log](../../tests/logs/8.0.6/aarch64le/libtatsu-1.2.0-r1.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | libtatsu 1.1.1-r0 | ✅ PASS | 2026-12-07 | [log](../../tests/logs/8.0.6/x86_64/libtatsu-1.1.1-r0.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | libtatsu 1.1.1-r1 | ✅ PASS | 2026-12-12 | [log](../../tests/logs/8.0.6/x86_64/libtatsu-1.1.1-r1.log) |
+| x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | libtatsu 1.2.0-r0 | ✅ PASS | 2026-12-25 | [log](../../tests/logs/8.0.6/x86_64/libtatsu-1.2.0-r0.log) |
+| x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | libtatsu 1.2.0-r1 | ✅ PASS | 2026-12-25 | [log](../../tests/logs/8.0.6/x86_64/libtatsu-1.2.0-r1.log) |
 
 The targets are stock QNX SDP 8.0 QEMU images; [docs/qemu-test-vms.md](../../docs/qemu-test-vms.md) shows how to build the same ones and run the same commands yourself.
 
 ## Versions
 
-This recipe builds **1.1.1**. Every version stays available: packages in `dists/8.0/<arch>/` (`apk add libtatsu=<version>`), sources in `ported/libtatsu/<version>/`, results per version in `tests/results/`. Newer upstream releases: `scripts/check-updates libtatsu`; port one with `scripts/port-update libtatsu`.
+This recipe builds **1.2.0**. Kept from earlier: `1.1.1` ([recipe and patches](versions/1.1.1/)). Every version stays available: packages in `dists/8.0/<arch>/` (`apk add libtatsu=<version>`), sources in `ported/libtatsu/<version>/`, results per version in `tests/results/`. Newer upstream releases: `scripts/check-updates libtatsu`; port one with `scripts/port-update libtatsu`.
 
 <details><summary>recipe.sh</summary>
 
 ```bash
 # libtatsu: library for Apple's TSS (Tatsu signing server) requests, used by libimobiledevice. Ported by request; see ports/libtatsu/README.md.
 # Plain autotools build, shared library only.
-VERSION=1.1.1; GIT=https://github.com/libimobiledevice/libtatsu.git; REF=1.1.1
+VERSION=1.2.0; GIT=https://github.com/libimobiledevice/libtatsu.git; REF=1.2.0
 DEPS="libplist curl"            # components it needs first (ports/<name>), space separated
 BUILDSYS=autotools
 CONF_ARGS_EXTRA=( --disable-static )

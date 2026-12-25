@@ -5,9 +5,9 @@
 # langchain-anthropic, langchain-ollama) is imported only when it is used.
 # Pure Python: the published wheel is platform independent, so it is
 # installed as released (see scripts/lib/pywheel.sh).
-VERSION=1.7.0
-TARBALL=https://files.pythonhosted.org/packages/a4/ae/ed36e09dd08013b2b84fd723eeab04e4b7d49518543390aeb32bf463e9ba/langchain-1.7.0-py3-none-any.whl
-SHA256=5ba88989e2d3f06e25f82f71bbf9f62f1a7813a9363ff532416f21d23552c89e
+VERSION=1.7.1
+TARBALL=https://files.pythonhosted.org/packages/6e/60/69fe7376f889c43d2c99e7368eaaeefdb9a908ebababc3861c902fd98050/langchain-1.7.1-py3-none-any.whl
+SHA256=23d3d32b8e8b1eb0409f14d27acf0edbfd606831ee3cfc43ed9e5cfc56cec9fa
 DEPS="python3 python3-langchain-core python3-langgraph python3-pydantic"
 # Python modules are imported, not linked: what they need is named here.
 RUNTIME_DEPS="python3 python3-langchain-core python3-langgraph python3-pydantic"

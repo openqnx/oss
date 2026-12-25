@@ -17,7 +17,7 @@ Upstream-Status: QNX-specific
  import threading
  import time
  import warnings
-@@ -582,7 +583,13 @@
+@@ -584,7 +585,13 @@
      """Creates a raw CAN socket. The socket will
      be returned unbound to any interface.
      """
@@ -32,7 +32,7 @@ Upstream-Status: QNX-specific
  
      log.info("Created a socket")
  
-@@ -936,6 +943,17 @@
+@@ -970,6 +977,17 @@
              general the message will be sent at the given rate until at
              least *duration* seconds.
          """
@@ -52,7 +52,7 @@ Upstream-Status: QNX-specific
                  msgs
 --- a/can/interfaces/socketcan/utils.py
 +++ b/can/interfaces/socketcan/utils.py
-@@ -46,6 +46,12 @@
+@@ -45,6 +45,12 @@
  
      :return: The list of available and active CAN interfaces or an empty list of the command failed
      """

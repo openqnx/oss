@@ -1,0 +1,17 @@
+Eigen 5's package file defines only the Eigen3::Eigen target, so EIGEN3_INCLUDE_DIRS was empty and the installed omplConfig.cmake no longer listed Eigen's include directory in OMPL_INCLUDE_DIRS. Take it from the target.
+
+Upstream-Status: Pending
+
+--- a/CMakeModules/OMPLDependencies.cmake
++++ b/CMakeModules/OMPLDependencies.cmake
+@@ -3,6 +3,10 @@
+     URL "https://libeigen.gitlab.io"
+     PURPOSE "A linear algebra library used throughout OMPL.")
+ find_package(Eigen3 REQUIRED NO_MODULE)
++# Eigen 5 defines only the Eigen3::Eigen target; omplConfig.cmake still lists the include directory
++if(TARGET Eigen3::Eigen AND NOT EIGEN3_INCLUDE_DIRS)
++  get_target_property(EIGEN3_INCLUDE_DIRS Eigen3::Eigen INTERFACE_INCLUDE_DIRECTORIES)
++endif()
+ 
+ # Boost
+ set_package_properties(Boost PROPERTIES

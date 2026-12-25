@@ -1,4 +1,4 @@
-# python3-starlette 1.11.1
+# python3-starlette 1.11.2
 
 > Lightweight ASGI framework/toolkit for async web services in Python
 
@@ -6,8 +6,8 @@
 
 | | |
 |---|---|
-| Upstream | https://files.pythonhosted.org/packages/35/70/1534f824662a75d52de400e00ad5e83b1b8f9e9922fa7e691cb2188abbf7/starlette-1.11.1-py3-none-any.whl |
-| SHA-256 | `46888dc77b765c260339ff1e0a60e99af9b3b7b2c99406f82659aa38d2fa289a` |
+| Upstream | https://files.pythonhosted.org/packages/4f/c5/fe416a5a1e7666ad242bfe3fc875a3e0bc41636d0dbe55392ea6cabdda36/starlette-1.11.2-py3-none-any.whl |
+| SHA-256 | `90b90d0111f9dee1411d613b4a57efb31e6cd8c3f506efddd5f7b15dd32e1aa1` |
 | Build system | custom (see recipe) |
 | QNX patches | 0 |
 | Build dependencies | [`python3`](../python3/) [`python3-anyio`](../python3-anyio/) |
@@ -79,10 +79,10 @@ source ./env.sh aarch64le              # or x86_64; once per shell
 ### 2. Get the upstream source
 
 ```bash
-URL=https://files.pythonhosted.org/packages/35/70/1534f824662a75d52de400e00ad5e83b1b8f9e9922fa7e691cb2188abbf7/starlette-1.11.1-py3-none-any.whl
+URL=https://files.pythonhosted.org/packages/4f/c5/fe416a5a1e7666ad242bfe3fc875a3e0bc41636d0dbe55392ea6cabdda36/starlette-1.11.2-py3-none-any.whl
 mkdir -p dist src/python3-starlette
 curl -fL -o dist/$(basename $URL) $URL
-echo "46888dc77b765c260339ff1e0a60e99af9b3b7b2c99406f82659aa38d2fa289a  dist/$(basename $URL)" | sha256sum -c -
+echo "90b90d0111f9dee1411d613b4a57efb31e6cd8c3f506efddd5f7b15dd32e1aa1  dist/$(basename $URL)" | sha256sum -c -
 tar xf dist/$(basename $URL) -C src/python3-starlette --strip-components=1
 ```
 
@@ -208,14 +208,16 @@ Results recorded in [`tests/results/`](../../tests/results/) (`scripts/record-re
 |---|---|---|---|---|---|---|
 | aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | python3-starlette 1.10.0-r0 | ✅ PASS | 2026-12-11 | [log](../../tests/logs/8.0.6/aarch64le/python3-starlette-1.10.0-r0.log) |
 | aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | python3-starlette 1.11.1-r0 | ✅ PASS | 2026-12-22 | [log](../../tests/logs/8.0.6/aarch64le/python3-starlette-1.11.1-r0.log) |
+| aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | python3-starlette 1.11.2-r0 | ✅ PASS | 2026-12-24 | [log](../../tests/logs/8.0.6/aarch64le/python3-starlette-1.11.2-r0.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | python3-starlette 1.10.0-r0 | ✅ PASS | 2026-12-11 | [log](../../tests/logs/8.0.6/x86_64/python3-starlette-1.10.0-r0.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | python3-starlette 1.11.1-r0 | ✅ PASS | 2026-12-21 | [log](../../tests/logs/8.0.6/x86_64/python3-starlette-1.11.1-r0.log) |
+| x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | python3-starlette 1.11.2-r0 | ✅ PASS | 2026-12-24 | [log](../../tests/logs/8.0.6/x86_64/python3-starlette-1.11.2-r0.log) |
 
 The targets are stock QNX SDP 8.0 QEMU images; [docs/qemu-test-vms.md](../../docs/qemu-test-vms.md) shows how to build the same ones and run the same commands yourself.
 
 ## Versions
 
-This recipe builds **1.11.1**. Kept from earlier: `1.10.0` ([recipe and patches](versions/1.10.0/)). Every version stays available: packages in `dists/8.0/<arch>/` (`apk add python3-starlette=<version>`), sources in `ported/python3-starlette/<version>/`, results per version in `tests/results/`. Newer upstream releases: `scripts/check-updates python3-starlette`; port one with `scripts/port-update python3-starlette`.
+This recipe builds **1.11.2**. Kept from earlier: `1.10.0` ([recipe and patches](versions/1.10.0/)), `1.11.1` ([recipe and patches](versions/1.11.1/)). Every version stays available: packages in `dists/8.0/<arch>/` (`apk add python3-starlette=<version>`), sources in `ported/python3-starlette/<version>/`, results per version in `tests/results/`. Newer upstream releases: `scripts/check-updates python3-starlette`; port one with `scripts/port-update python3-starlette`.
 
 <details><summary>recipe.sh</summary>
 
@@ -228,9 +230,9 @@ This recipe builds **1.11.1**. Kept from earlier: `1.10.0` ([recipe and patches]
 # (starlette.testclient); all of them are ports here.
 # Pure Python: the published wheel is platform independent, so it is
 # installed as released (see scripts/lib/pywheel.sh).
-VERSION=1.11.1
-TARBALL=https://files.pythonhosted.org/packages/35/70/1534f824662a75d52de400e00ad5e83b1b8f9e9922fa7e691cb2188abbf7/starlette-1.11.1-py3-none-any.whl
-SHA256=46888dc77b765c260339ff1e0a60e99af9b3b7b2c99406f82659aa38d2fa289a
+VERSION=1.11.2
+TARBALL=https://files.pythonhosted.org/packages/4f/c5/fe416a5a1e7666ad242bfe3fc875a3e0bc41636d0dbe55392ea6cabdda36/starlette-1.11.2-py3-none-any.whl
+SHA256=90b90d0111f9dee1411d613b4a57efb31e6cd8c3f506efddd5f7b15dd32e1aa1
 DEPS="python3 python3-anyio"
 # Python modules are imported, not linked: what they need is named here.
 RUNTIME_DEPS="python3 python3-anyio"

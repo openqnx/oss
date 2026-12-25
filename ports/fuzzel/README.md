@@ -1,4 +1,4 @@
-# fuzzel 1.15.0
+# fuzzel 1.15.1
 
 > Application launcher and dmenu replacement for wlroots Wayland compositors
 
@@ -6,7 +6,7 @@
 
 | | |
 |---|---|
-| Upstream | https://codeberg.org/dnkl/fuzzel.git (tag `1.15.0`) |
+| Upstream | https://codeberg.org/dnkl/fuzzel.git (tag `1.15.1`) |
 | Build system | Meson |
 | QNX patches | 3 |
 | Build dependencies | [`pixman`](../pixman/) [`wayland`](../wayland/) [`wayland-protocols`](../wayland-protocols/) [`libxkbcommon`](../libxkbcommon/) [`fontconfig`](../fontconfig/) [`tllist`](../tllist/) [`fcft`](../fcft/) [`libpng`](../libpng/) [`linux-headers-input-codes`](../linux-headers-input-codes/) |
@@ -81,7 +81,7 @@ source ./env.sh aarch64le              # or x86_64; once per shell
 ### 2. Get the upstream source
 
 ```bash
-git clone --depth 1 -b 1.15.0 --recurse-submodules --shallow-submodules \
+git clone --depth 1 -b 1.15.1 --recurse-submodules --shallow-submodules \
     https://codeberg.org/dnkl/fuzzel.git src/fuzzel
 ```
 
@@ -218,7 +218,7 @@ PASS fuzzel
 2. **Staging audits** (`scripts/check-all`) over what it installs: every undefined symbol resolvable, no library taken from the SDP where this tree builds one, development links present, no duplicate files, no host binaries or build paths, no private copies of libc, every DT_NEEDED a plain soname.
 3. **On the target**: [`test_fuzzel`](../../tests/src/) -- a program linked against fuzzel the way an application would be -- run on QNX 8.0, each check printing `ok`/`FAIL`:
 
-   - fuzzel --version: 1.15.0
+   - fuzzel --version: 1.15.1
    - built with PNG (libpng) and SVG (nanosvg) icons, without cairo
    - --help: usage with --dmenu, --config and --check-config ($(echo
    - every library fuzzel needs loads (ldd: … libraries)
@@ -234,13 +234,15 @@ Results recorded in [`tests/results/`](../../tests/results/) (`scripts/record-re
 | Arch | Target | Installed from | Version | Result | Date | Log |
 |---|---|---|---|---|---|---|
 | aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | fuzzel 1.15.0-r0 | ✅ PASS | 2026-12-10 | [log](../../tests/logs/8.0.6/aarch64le/fuzzel-1.15.0-r0.log) |
+| aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | fuzzel 1.15.1-r0 | ✅ PASS | 2026-12-24 | [log](../../tests/logs/8.0.6/aarch64le/fuzzel-1.15.1-r0.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | fuzzel 1.15.0-r0 | ✅ PASS | 2026-12-10 | [log](../../tests/logs/8.0.6/x86_64/fuzzel-1.15.0-r0.log) |
+| x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | fuzzel 1.15.1-r0 | ✅ PASS | 2026-12-24 | [log](../../tests/logs/8.0.6/x86_64/fuzzel-1.15.1-r0.log) |
 
 The targets are stock QNX SDP 8.0 QEMU images; [docs/qemu-test-vms.md](../../docs/qemu-test-vms.md) shows how to build the same ones and run the same commands yourself.
 
 ## Versions
 
-This recipe builds **1.15.0**. Every version stays available: packages in `dists/8.0/<arch>/` (`apk add fuzzel=<version>`), sources in `ported/fuzzel/<version>/`, results per version in `tests/results/`. Newer upstream releases: `scripts/check-updates fuzzel`; port one with `scripts/port-update fuzzel`.
+This recipe builds **1.15.1**. Kept from earlier: `1.15.0` ([recipe and patches](versions/1.15.0/)). Every version stays available: packages in `dists/8.0/<arch>/` (`apk add fuzzel=<version>`), sources in `ported/fuzzel/<version>/`, results per version in `tests/results/`. Newer upstream releases: `scripts/check-updates fuzzel`; port one with `scripts/port-update fuzzel`.
 
 <details><summary>recipe.sh</summary>
 
@@ -250,7 +252,7 @@ This recipe builds **1.15.0**. Every version stays available: packages in `dists
 # their icons, filters them as you type (fuzzy or exact matching) and starts
 # the selected one; with --dmenu it reads the entries from stdin and prints
 # the choice. Fonts through fcft, drawing with pixman. Needs wlr-layer-shell.
-VERSION=1.15.0; GIT=https://codeberg.org/dnkl/fuzzel.git; REF=1.15.0
+VERSION=1.15.1; GIT=https://codeberg.org/dnkl/fuzzel.git; REF=1.15.1
 DEPS="pixman wayland wayland-protocols libxkbcommon fontconfig tllist fcft libpng linux-headers-input-codes"
 # Keyboard layouts are compiled at start from xkeyboard-config's data.
 RUNTIME_DEPS="xkeyboard-config"

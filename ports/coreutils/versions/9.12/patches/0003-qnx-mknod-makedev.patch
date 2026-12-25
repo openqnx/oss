@@ -1,0 +1,22 @@
+mknod: makedev() takes three arguments on QNX.
+
+QNX's makedev() takes three arguments (node, major, minor); mknod calls it
+with two and did not compile. Node 0 is the local node.
+
+Upstream-Status: QNX-specific
+
+--- a/src/mknod.c
++++ b/src/mknod.c
+@@ -244,7 +244,12 @@
+           error (EXIT_FAILURE, 0,
+                  _("invalid minor device number %s"), quote (s_minor));
+ 
++#ifdef __QNXNTO__
++        /* QNX's makedev() takes three arguments: node, major, minor.  */
++        dev_t device = makedev (0, i_major, i_minor);
++#else
+         dev_t device = makedev (i_major, i_minor);
++#endif
+ #ifdef NODEV
+         if (device == NODEV)
+           error (EXIT_FAILURE, 0, _("invalid device %s %s"),

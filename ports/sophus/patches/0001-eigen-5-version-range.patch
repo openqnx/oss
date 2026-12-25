@@ -1,0 +1,16 @@
+find_package(Eigen3 3.4.0) is answered by Eigen 5's version file as "3.4.0 only", so configure stopped with Eigen 5 installed. Ask for the range 3.4.0...5 instead.
+
+Upstream-Status: Inappropriate [upstream repository is archived]
+
+diff -ruN a/CMakeLists.txt b/CMakeLists.txt
+--- a/CMakeLists.txt
++++ b/CMakeLists.txt
+@@ -49,7 +49,7 @@
+ # example defined by a parent project including Sophus via `add_subdirectory`.)
+ 
+ if(NOT TARGET Eigen3::Eigen)
+-  find_package(Eigen3 3.4.0 REQUIRED)
++  find_package(Eigen3 3.4.0...5 REQUIRED)
+ endif()
+ 
+ # Define interface library target

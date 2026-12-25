@@ -1,4 +1,4 @@
-# python3-psycopg 3.3.10
+# python3-psycopg 3.3.11
 
 > PostgreSQL adapter for Python (psycopg 3: pure-Python implementation over libpq)
 
@@ -6,8 +6,8 @@
 
 | | |
 |---|---|
-| Upstream | https://files.pythonhosted.org/packages/ec/4b/efb6c1e76188dac8eae5cf0f097eac7fc0af28691225bb673e3a19804a30/psycopg-3.3.10.tar.gz |
-| SHA-256 | `29583a16c32c3472839df753e4297ce1b02511b3b0204d7f8e90c53de6a1d972` |
+| Upstream | https://files.pythonhosted.org/packages/dd/4d/f5955b4ab84f3625b65c54748def895646da82b5c98a89c59680401245c0/psycopg-3.3.11.tar.gz |
+| SHA-256 | `4def5804265c295cf4ceb25687864f9e1dcb10960d2aa3696f00976e8c4583c4` |
 | Build system | custom (see recipe) |
 | QNX patches | 2 |
 | Build dependencies | [`python3`](../python3/) |
@@ -79,10 +79,10 @@ source ./env.sh aarch64le              # or x86_64; once per shell
 ### 2. Get the upstream source
 
 ```bash
-URL=https://files.pythonhosted.org/packages/ec/4b/efb6c1e76188dac8eae5cf0f097eac7fc0af28691225bb673e3a19804a30/psycopg-3.3.10.tar.gz
+URL=https://files.pythonhosted.org/packages/dd/4d/f5955b4ab84f3625b65c54748def895646da82b5c98a89c59680401245c0/psycopg-3.3.11.tar.gz
 mkdir -p dist src/python3-psycopg
 curl -fL -o dist/$(basename $URL) $URL
-echo "29583a16c32c3472839df753e4297ce1b02511b3b0204d7f8e90c53de6a1d972  dist/$(basename $URL)" | sha256sum -c -
+echo "4def5804265c295cf4ceb25687864f9e1dcb10960d2aa3696f00976e8c4583c4  dist/$(basename $URL)" | sha256sum -c -
 tar xf dist/$(basename $URL) -C src/python3-psycopg --strip-components=1
 ```
 
@@ -233,13 +233,15 @@ Results recorded in [`tests/results/`](../../tests/results/) (`scripts/record-re
 | Arch | Target | Installed from | Version | Result | Date | Log |
 |---|---|---|---|---|---|---|
 | aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | python3-psycopg 3.3.10-r0 | ✅ PASS | 2026-12-13 | [log](../../tests/logs/8.0.6/aarch64le/python3-psycopg-3.3.10-r0.log) |
+| aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | python3-psycopg 3.3.11-r0 | ✅ PASS | 2026-12-25 | [log](../../tests/logs/8.0.6/aarch64le/python3-psycopg-3.3.11-r0.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | python3-psycopg 3.3.10-r0 | ✅ PASS | 2026-12-13 | [log](../../tests/logs/8.0.6/x86_64/python3-psycopg-3.3.10-r0.log) |
+| x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | python3-psycopg 3.3.11-r0 | ✅ PASS | 2026-12-25 | [log](../../tests/logs/8.0.6/x86_64/python3-psycopg-3.3.11-r0.log) |
 
 The targets are stock QNX SDP 8.0 QEMU images; [docs/qemu-test-vms.md](../../docs/qemu-test-vms.md) shows how to build the same ones and run the same commands yourself.
 
 ## Versions
 
-This recipe builds **3.3.10**. Every version stays available: packages in `dists/8.0/<arch>/` (`apk add python3-psycopg=<version>`), sources in `ported/python3-psycopg/<version>/`, results per version in `tests/results/`. Newer upstream releases: `scripts/check-updates python3-psycopg`; port one with `scripts/port-update python3-psycopg`.
+This recipe builds **3.3.11**. Kept from earlier: `3.3.10` ([recipe and patches](versions/3.3.10/)). Every version stays available: packages in `dists/8.0/<arch>/` (`apk add python3-psycopg=<version>`), sources in `ported/python3-psycopg/<version>/`, results per version in `tests/results/`. Newer upstream releases: `scripts/check-updates python3-psycopg`; port one with `scripts/port-update python3-psycopg`.
 
 <details><summary>recipe.sh</summary>
 
@@ -253,9 +255,9 @@ This recipe builds **3.3.10**. Every version stays available: packages in `dists
 # finds nothing). The optional C implementation (the separate psycopg-c
 # distribution, a Cython extension that also needs pg_config at build time)
 # is not built: the Python one is complete and needs no compiler.
-VERSION=3.3.10
-TARBALL=https://files.pythonhosted.org/packages/ec/4b/efb6c1e76188dac8eae5cf0f097eac7fc0af28691225bb673e3a19804a30/psycopg-3.3.10.tar.gz
-SHA256=29583a16c32c3472839df753e4297ce1b02511b3b0204d7f8e90c53de6a1d972
+VERSION=3.3.11
+TARBALL=https://files.pythonhosted.org/packages/dd/4d/f5955b4ab84f3625b65c54748def895646da82b5c98a89c59680401245c0/psycopg-3.3.11.tar.gz
+SHA256=4def5804265c295cf4ceb25687864f9e1dcb10960d2aa3696f00976e8c4583c4
 DEPS="python3"
 # Python modules are imported, not linked; libpq is loaded through ctypes.
 RUNTIME_DEPS="python3 postgresql"

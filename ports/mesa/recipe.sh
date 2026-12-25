@@ -12,9 +12,9 @@
 # library or a Mesa client the SDP's. Applications link Mesa through its
 # pkg-config files (egl.pc, glesv2.pc in opt/mesa/lib/pkgconfig), or load
 # libEGL_mesa.so.1 by path (SDL: SDL_VIDEO_EGL_DRIVER).
-VERSION=26.3.2
-TARBALL=https://archive.mesa3d.org/mesa-26.3.2.tar.xz
-SHA256=a517285df253e605b5f5cb3ed600c2b2d44540e32ce46aa118d244bec89b103d
+VERSION=26.3.3
+TARBALL=https://archive.mesa3d.org/mesa-26.3.3.tar.xz
+SHA256=36d5dd6f96244ceb3ab27e93cd20da63c8c57800151d032955d4d7adc81df025
 DEPS="llvm wayland wayland-protocols zlib zstd expat"
 BUILDSYS=meson
 OPT="$PREFIX/opt/mesa"

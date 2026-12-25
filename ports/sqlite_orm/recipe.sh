@@ -1,3 +1,3 @@
-VERSION=1.9.1; GIT=https://github.com/fnc12/sqlite_orm.git; REF=v1.9.1
+VERSION=1.10; GIT=https://github.com/fnc12/sqlite_orm.git; REF=v1.10
 DEPS="sqlite"
 CMAKE_ARGS_EXTRA=( -DSQLITE_ORM_ENABLE_CXX_20=OFF -DBUILD_TESTING=OFF -DBUILD_EXAMPLES=OFF )

@@ -1,4 +1,4 @@
-# opencl-icd-loader 2026.05.29
+# opencl-icd-loader 2026.12.21
 
 > Khronos OpenCL ICD loader (libOpenCL.so): dispatches OpenCL calls to the installed implementations
 
@@ -6,7 +6,7 @@
 
 | | |
 |---|---|
-| Upstream | https://github.com/KhronosGroup/OpenCL-ICD-Loader.git (tag `v2026.05.29`) |
+| Upstream | https://github.com/KhronosGroup/OpenCL-ICD-Loader.git (tag `v2026.12.21`) |
 | Build system | CMake |
 | QNX patches | 1 |
 | Build dependencies | [`opencl-headers`](../opencl-headers/) |
@@ -76,7 +76,7 @@ source ./env.sh aarch64le              # or x86_64; once per shell
 ### 2. Get the upstream source
 
 ```bash
-git clone --depth 1 -b v2026.05.29 --recurse-submodules --shallow-submodules \
+git clone --depth 1 -b v2026.12.21 --recurse-submodules --shallow-submodules \
     https://github.com/KhronosGroup/OpenCL-ICD-Loader.git src/opencl-icd-loader
 ```
 
@@ -205,26 +205,26 @@ PASS opencl-icd-loader
    - no driver: the same when asking for the list
    - <prefix>/etc/OpenCL/vendors: clGetPlatformIDs finds a platform
    - <prefix>/etc/OpenCL/vendors: the stub driver's platform is among them, once
-   - ICD file and OCL_ICD_FILENAMES: 2 platforms
-   - two different platform ids
-   - the OCL_ICD_FILENAMES driver comes first, then the ICD file's
+   - ICD file and OCL_ICD_FILENAMES: 4 platforms (2 per driver)
+   - four different platform ids
+   - the OCL_ICD_FILENAMES driver's platforms come first, then the ICD file's
    - each platform's calls reach its own driver
-   - clGetPlatformIDs returns its id
+   - clGetPlatformIDs returns their ids, two different ones
+   - asking for one entry gives the first platform
    - CL_PLATFORM_VENDOR is stubvendorxxx
    - CL_PLATFORM_VERSION is OpenCL 1.2 Stub
    - CL_PLATFORM_ICD_SUFFIX_KHR is ilts
    - the size query gives the name's length + 1
    - a buffer too small: CL_INVALID_VALUE
    - clGetDeviceIDs is dispatched to the driver: 1 device
+   - each platform has a device of its own
    - the stub drivers are installed (libexec/opencl-icd-loader)
    - scratch directory
    - an ICD file naming the stub driver is written
    - case: no driver
    - case: ICD file in the OCL_ICD_VENDORS directory
    - the driver's log has the clGetDeviceIDs call with the arguments passed (CL_DEVICE_TYPE_ALL, 1 entry)
-   - case: ICD 2 driver named in OCL_ICD_FILENAMES
-   - case: ICD file and OCL_ICD_FILENAMES together
-   - ... and 6 more
+   - ... and 8 more
 
 Results recorded in [`tests/results/`](../../tests/results/) (`scripts/record-results`, `scripts/verify-on-target`):
 
@@ -233,15 +233,17 @@ Results recorded in [`tests/results/`](../../tests/results/) (`scripts/record-re
 | aarch64le | QEMU aarch64le, vanilla mkqnximage image | apk:local-dists | opencl-icd-loader 2026.05.29-r0 | ✅ PASS | 2026-11-13 | [log](../../tests/logs/aarch64le/opencl-icd-loader-2026.05.29-r0.log) |
 | aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | opencl-icd-loader 2026.05.29-r0 | ✅ PASS | 2026-11-24 | [log](../../tests/logs/8.0.6/aarch64le/opencl-icd-loader-2026.05.29-r0.log) |
 | aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | opencl-icd-loader 2026.05.29-r1 | ✅ PASS | 2026-11-27 | [log](../../tests/logs/8.0.6/aarch64le/opencl-icd-loader-2026.05.29-r1.log) |
+| aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | opencl-icd-loader 2026.12.21-r0 | ✅ PASS | 2026-12-25 | [log](../../tests/logs/8.0.6/aarch64le/opencl-icd-loader-2026.12.21-r0.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image | apk:local-dists | opencl-icd-loader 2026.05.29-r0 | ✅ PASS | 2026-11-13 | [log](../../tests/logs/x86_64/opencl-icd-loader-2026.05.29-r0.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | opencl-icd-loader 2026.05.29-r0 | ✅ PASS | 2026-11-24 | [log](../../tests/logs/8.0.6/x86_64/opencl-icd-loader-2026.05.29-r0.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | opencl-icd-loader 2026.05.29-r1 | ✅ PASS | 2026-11-27 | [log](../../tests/logs/8.0.6/x86_64/opencl-icd-loader-2026.05.29-r1.log) |
+| x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | opencl-icd-loader 2026.12.21-r0 | ✅ PASS | 2026-12-25 | [log](../../tests/logs/8.0.6/x86_64/opencl-icd-loader-2026.12.21-r0.log) |
 
 The targets are stock QNX SDP 8.0 QEMU images; [docs/qemu-test-vms.md](../../docs/qemu-test-vms.md) shows how to build the same ones and run the same commands yourself.
 
 ## Versions
 
-This recipe builds **2026.05.29**. Every version stays available: packages in `dists/8.0/<arch>/` (`apk add opencl-icd-loader=<version>`), sources in `ported/opencl-icd-loader/<version>/`, results per version in `tests/results/`. Newer upstream releases: `scripts/check-updates opencl-icd-loader`; port one with `scripts/port-update opencl-icd-loader`.
+This recipe builds **2026.12.21**. Kept from earlier: `2026.05.29` ([recipe and patches](versions/2026.05.29/)). Every version stays available: packages in `dists/8.0/<arch>/` (`apk add opencl-icd-loader=<version>`), sources in `ported/opencl-icd-loader/<version>/`, results per version in `tests/results/`. Newer upstream releases: `scripts/check-updates opencl-icd-loader`; port one with `scripts/port-update opencl-icd-loader`.
 
 <details><summary>recipe.sh</summary>
 
@@ -273,7 +275,7 @@ This recipe builds **2026.05.29**. Every version stays available: packages in `d
 #    OpenCL implementation (tests/src/test_opencl_icd_loader.c). They carry
 #    no run path (CMake would write the build directory into them): run them
 #    with that directory in LD_LIBRARY_PATH, for libIcdLog.so.
-VERSION=2026.05.29; GIT=https://github.com/KhronosGroup/OpenCL-ICD-Loader.git; REF=v2026.05.29
+VERSION=2026.12.21; GIT=https://github.com/KhronosGroup/OpenCL-ICD-Loader.git; REF=v2026.12.21
 DEPS="opencl-headers"
 BUILDSYS=cmake
 CMAKE_ARGS_EXTRA=( -DOPENCL_ICD_LOADER_EXTRA_CONFIG_DIR="$PREFIX/etc/OpenCL"

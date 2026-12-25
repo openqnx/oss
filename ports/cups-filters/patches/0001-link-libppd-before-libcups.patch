@@ -1,0 +1,408 @@
+Link libppd (and libcupsfilters) before libcups in every filter.
+
+libppd 2 carries the PPD API that CUPS 2.x still has in libcups, under the
+same names (ppdOpenFile, ppdClose, ppdMarkDefaults, ... 40 functions) but
+with its own ppd_file_t. Sixteen programs list $(CUPS_LIBS) first. Linux
+distributions link with --as-needed, which drops libcups from those
+programs' own DT_NEEDED, so libppd's functions are found first; without it
+(QNX build) libcups comes first in the lookup order and libppd's own calls
+bind to libcups: ppdFilterFreePPDFile() -> libcups's ppdClose() on a libppd
+structure -> SIGSEGV in cupsArrayDelete() at the end of every job that has
+a PPD (seen with pwgtopdf and imagetopdf; LD_PRELOAD=libppd.so.2 makes both
+work). Put $(CUPS_LIBS) last, as the other filters already have it
+(Makefile.am and the generated Makefile.in alike).
+
+Upstream-Status: Pending
+
+--- a/Makefile.am
++++ b/Makefile.am
+@@ -247,9 +247,9 @@
+ 	$(LIBCUPSFILTERS_CFLAGS) \
+ 	$(LIBPPD_CFLAGS)
+ bannertopdf_LDADD = \
+-	$(CUPS_LIBS) \
+ 	$(LIBCUPSFILTERS_LIBS) \
+-	$(LIBPPD_LIBS)
++	$(LIBPPD_LIBS) \
++	$(CUPS_LIBS)
+ 
+ commandtoescpx_SOURCES = \
+ 	filter/commandtoescpx.c \
+@@ -298,10 +298,10 @@
+ 	$(LIBCUPSFILTERS_CFLAGS) \
+ 	$(LIBPPD_CFLAGS)
+ foomatic_rip_LDADD = \
+-	$(CUPS_LIBS) \
+ 	-lm \
+ 	$(LIBCUPSFILTERS_LIBS) \
+-	$(LIBPPD_LIBS)
++	$(LIBPPD_LIBS) \
++	$(CUPS_LIBS)
+ 
+ gstoraster_SOURCES = \
+ 	filter/gstoraster.c
+@@ -310,9 +310,9 @@
+ 	$(LIBCUPSFILTERS_CFLAGS) \
+ 	$(LIBPPD_CFLAGS)
+ gstoraster_LDADD = \
+-	$(CUPS_LIBS) \
+ 	$(LIBCUPSFILTERS_LIBS) \
+-	$(LIBPPD_LIBS)
++	$(LIBPPD_LIBS) \
++	$(CUPS_LIBS)
+ 
+ gstopdf_SOURCES = \
+ 	filter/gstopdf.c
+@@ -321,9 +321,9 @@
+ 	$(LIBCUPSFILTERS_CFLAGS) \
+ 	$(LIBPPD_CFLAGS)
+ gstopdf_LDADD = \
+-	$(CUPS_LIBS) \
+ 	$(LIBCUPSFILTERS_LIBS) \
+-	$(LIBPPD_LIBS)
++	$(LIBPPD_LIBS) \
++	$(CUPS_LIBS)
+ 
+ gstopxl_SOURCES = \
+ 	filter/gstopxl.c
+@@ -332,9 +332,9 @@
+ 	$(LIBCUPSFILTERS_CFLAGS) \
+ 	$(LIBPPD_CFLAGS)
+ gstopxl_LDADD = \
+-	$(CUPS_LIBS) \
+ 	$(LIBCUPSFILTERS_LIBS) \
+-	$(LIBPPD_LIBS)
++	$(LIBPPD_LIBS) \
++	$(CUPS_LIBS)
+ 
+ imagetopdf_SOURCES = \
+ 	filter/imagetopdf.c
+@@ -343,9 +343,9 @@
+ 	$(LIBCUPSFILTERS_CFLAGS) \
+ 	$(LIBPPD_CFLAGS)
+ imagetopdf_LDADD = \
+-	$(CUPS_LIBS) \
+ 	$(LIBCUPSFILTERS_LIBS) \
+-	$(LIBPPD_LIBS)
++	$(LIBPPD_LIBS) \
++	$(CUPS_LIBS)
+ 
+ imagetops_SOURCES = \
+ 	filter/imagetops.c
+@@ -354,9 +354,9 @@
+ 	$(LIBCUPSFILTERS_CFLAGS) \
+ 	$(LIBPPD_CFLAGS)
+ imagetops_LDADD = \
+-	$(CUPS_LIBS) \
+ 	$(LIBCUPSFILTERS_LIBS) \
+-	$(LIBPPD_LIBS)
++	$(LIBPPD_LIBS) \
++	$(CUPS_LIBS)
+ 
+ imagetoraster_SOURCES = \
+ 	filter/imagetoraster.c
+@@ -365,9 +365,9 @@
+ 	$(LIBCUPSFILTERS_CFLAGS) \
+ 	$(LIBPPD_CFLAGS)
+ imagetoraster_LDADD = \
+-	$(CUPS_LIBS) \
+ 	$(LIBCUPSFILTERS_LIBS) \
+-	$(LIBPPD_LIBS)
++	$(LIBPPD_LIBS) \
++	$(CUPS_LIBS)
+ 
+ pclmtoraster_SOURCES = \
+ 	filter/pclmtoraster.c
+@@ -398,9 +398,9 @@
+ 	$(LIBCUPSFILTERS_CFLAGS) \
+ 	$(LIBPPD_CFLAGS)
+ pwgtopclm_LDADD = \
+-	$(CUPS_LIBS) \
+ 	$(LIBCUPSFILTERS_LIBS) \
+-	$(LIBPPD_LIBS)
++	$(LIBPPD_LIBS) \
++	$(CUPS_LIBS)
+ 
+ pwgtopdf_SOURCES = \
+ 	filter/pwgtopdf.c
+@@ -409,9 +409,9 @@
+ 	$(LIBCUPSFILTERS_CFLAGS) \
+ 	$(LIBPPD_CFLAGS)
+ pwgtopdf_LDADD = \
+-	$(CUPS_LIBS) \
+ 	$(LIBCUPSFILTERS_LIBS) \
+-	$(LIBPPD_LIBS)
++	$(LIBPPD_LIBS) \
++	$(CUPS_LIBS)
+ 
+ mupdftopwg_SOURCES = \
+ 	filter/mupdftopwg.c
+@@ -420,9 +420,9 @@
+ 	$(LIBCUPSFILTERS_CFLAGS) \
+ 	$(LIBPPD_CFLAGS)
+ mupdftopwg_LDADD = \
+-	$(CUPS_LIBS) \
+ 	$(LIBCUPSFILTERS_LIBS) \
+-	$(LIBPPD_LIBS)
++	$(LIBPPD_LIBS) \
++	$(CUPS_LIBS)
+ 
+ pwgtoraster_SOURCES = \
+ 	filter/pwgtoraster.c
+@@ -431,9 +431,9 @@
+ 	$(LIBCUPSFILTERS_CFLAGS) \
+ 	$(LIBPPD_CFLAGS)
+ pwgtoraster_LDADD = \
+-	$(CUPS_LIBS) \
+ 	$(LIBCUPSFILTERS_LIBS) \
+-	$(LIBPPD_LIBS)
++	$(LIBPPD_LIBS) \
++	$(CUPS_LIBS)
+ 
+ rastertops_SOURCES = \
+ 	filter/rastertops.c
+@@ -442,9 +442,9 @@
+ 	$(LIBCUPSFILTERS_CFLAGS) \
+ 	$(LIBPPD_CFLAGS)
+ rastertops_LDADD = \
+-	$(CUPS_LIBS) \
+ 	$(LIBCUPSFILTERS_LIBS) \
+-	$(LIBPPD_LIBS)
++	$(LIBPPD_LIBS) \
++	$(CUPS_LIBS)
+ 
+ rastertopwg_SOURCES = \
+ 	filter/rastertopwg.c
+@@ -453,9 +453,9 @@
+ 	$(LIBCUPSFILTERS_CFLAGS) \
+ 	$(LIBPPD_CFLAGS)
+ rastertopwg_LDADD = \
+-	$(CUPS_LIBS) \
+ 	$(LIBCUPSFILTERS_LIBS) \
+-	$(LIBPPD_LIBS)
++	$(LIBPPD_LIBS) \
++	$(CUPS_LIBS)
+ 
+ texttotext_SOURCES = \
+ 	filter/texttotext.c
+@@ -520,9 +520,9 @@
+ 	$(LIBCUPSFILTERS_CFLAGS) \
+ 	$(LIBPPD_CFLAGS)
+ rastertoescpx_LDADD = \
+-	$(CUPS_LIBS) \
+ 	$(LIBCUPSFILTERS_LIBS) \
+-	$(LIBPPD_LIBS)
++	$(LIBPPD_LIBS) \
++	$(CUPS_LIBS)
+ 
+ rastertopclx_SOURCES = \
+ 	filter/pcl.h \
+@@ -535,10 +535,10 @@
+ 	$(LIBCUPSFILTERS_CFLAGS) \
+ 	$(LIBPPD_CFLAGS)
+ rastertopclx_LDADD = \
+-	$(CUPS_LIBS) \
+ 	$(LIBPNG_LIBS) \
+ 	$(LIBCUPSFILTERS_LIBS) \
+-	$(LIBPPD_LIBS)
++	$(LIBPPD_LIBS) \
++	$(CUPS_LIBS)
+ 
+ universal_SOURCES = \
+ 	filter/universal.c
+--- a/Makefile.in
++++ b/Makefile.in
+@@ -951,9 +951,9 @@
+ 	$(LIBPPD_CFLAGS)
+ 
+ bannertopdf_LDADD = \
+-	$(CUPS_LIBS) \
+ 	$(LIBCUPSFILTERS_LIBS) \
+-	$(LIBPPD_LIBS)
++	$(LIBPPD_LIBS) \
++	$(CUPS_LIBS)
+ 
+ commandtoescpx_SOURCES = \
+ 	filter/commandtoescpx.c \
+@@ -1008,10 +1008,10 @@
+ 	$(LIBPPD_CFLAGS)
+ 
+ foomatic_rip_LDADD = \
+-	$(CUPS_LIBS) \
+ 	-lm \
+ 	$(LIBCUPSFILTERS_LIBS) \
+-	$(LIBPPD_LIBS)
++	$(LIBPPD_LIBS) \
++	$(CUPS_LIBS)
+ 
+ gstoraster_SOURCES = \
+ 	filter/gstoraster.c
+@@ -1022,9 +1022,9 @@
+ 	$(LIBPPD_CFLAGS)
+ 
+ gstoraster_LDADD = \
+-	$(CUPS_LIBS) \
+ 	$(LIBCUPSFILTERS_LIBS) \
+-	$(LIBPPD_LIBS)
++	$(LIBPPD_LIBS) \
++	$(CUPS_LIBS)
+ 
+ gstopdf_SOURCES = \
+ 	filter/gstopdf.c
+@@ -1035,9 +1035,9 @@
+ 	$(LIBPPD_CFLAGS)
+ 
+ gstopdf_LDADD = \
+-	$(CUPS_LIBS) \
+ 	$(LIBCUPSFILTERS_LIBS) \
+-	$(LIBPPD_LIBS)
++	$(LIBPPD_LIBS) \
++	$(CUPS_LIBS)
+ 
+ gstopxl_SOURCES = \
+ 	filter/gstopxl.c
+@@ -1048,9 +1048,9 @@
+ 	$(LIBPPD_CFLAGS)
+ 
+ gstopxl_LDADD = \
+-	$(CUPS_LIBS) \
+ 	$(LIBCUPSFILTERS_LIBS) \
+-	$(LIBPPD_LIBS)
++	$(LIBPPD_LIBS) \
++	$(CUPS_LIBS)
+ 
+ imagetopdf_SOURCES = \
+ 	filter/imagetopdf.c
+@@ -1061,9 +1061,9 @@
+ 	$(LIBPPD_CFLAGS)
+ 
+ imagetopdf_LDADD = \
+-	$(CUPS_LIBS) \
+ 	$(LIBCUPSFILTERS_LIBS) \
+-	$(LIBPPD_LIBS)
++	$(LIBPPD_LIBS) \
++	$(CUPS_LIBS)
+ 
+ imagetops_SOURCES = \
+ 	filter/imagetops.c
+@@ -1074,9 +1074,9 @@
+ 	$(LIBPPD_CFLAGS)
+ 
+ imagetops_LDADD = \
+-	$(CUPS_LIBS) \
+ 	$(LIBCUPSFILTERS_LIBS) \
+-	$(LIBPPD_LIBS)
++	$(LIBPPD_LIBS) \
++	$(CUPS_LIBS)
+ 
+ imagetoraster_SOURCES = \
+ 	filter/imagetoraster.c
+@@ -1087,9 +1087,9 @@
+ 	$(LIBPPD_CFLAGS)
+ 
+ imagetoraster_LDADD = \
+-	$(CUPS_LIBS) \
+ 	$(LIBCUPSFILTERS_LIBS) \
+-	$(LIBPPD_LIBS)
++	$(LIBPPD_LIBS) \
++	$(CUPS_LIBS)
+ 
+ pclmtoraster_SOURCES = \
+ 	filter/pclmtoraster.c
+@@ -1126,9 +1126,9 @@
+ 	$(LIBPPD_CFLAGS)
+ 
+ pwgtopclm_LDADD = \
+-	$(CUPS_LIBS) \
+ 	$(LIBCUPSFILTERS_LIBS) \
+-	$(LIBPPD_LIBS)
++	$(LIBPPD_LIBS) \
++	$(CUPS_LIBS)
+ 
+ pwgtopdf_SOURCES = \
+ 	filter/pwgtopdf.c
+@@ -1139,9 +1139,9 @@
+ 	$(LIBPPD_CFLAGS)
+ 
+ pwgtopdf_LDADD = \
+-	$(CUPS_LIBS) \
+ 	$(LIBCUPSFILTERS_LIBS) \
+-	$(LIBPPD_LIBS)
++	$(LIBPPD_LIBS) \
++	$(CUPS_LIBS)
+ 
+ mupdftopwg_SOURCES = \
+ 	filter/mupdftopwg.c
+@@ -1152,9 +1152,9 @@
+ 	$(LIBPPD_CFLAGS)
+ 
+ mupdftopwg_LDADD = \
+-	$(CUPS_LIBS) \
+ 	$(LIBCUPSFILTERS_LIBS) \
+-	$(LIBPPD_LIBS)
++	$(LIBPPD_LIBS) \
++	$(CUPS_LIBS)
+ 
+ pwgtoraster_SOURCES = \
+ 	filter/pwgtoraster.c
+@@ -1165,9 +1165,9 @@
+ 	$(LIBPPD_CFLAGS)
+ 
+ pwgtoraster_LDADD = \
+-	$(CUPS_LIBS) \
+ 	$(LIBCUPSFILTERS_LIBS) \
+-	$(LIBPPD_LIBS)
++	$(LIBPPD_LIBS) \
++	$(CUPS_LIBS)
+ 
+ rastertops_SOURCES = \
+ 	filter/rastertops.c
+@@ -1178,9 +1178,9 @@
+ 	$(LIBPPD_CFLAGS)
+ 
+ rastertops_LDADD = \
+-	$(CUPS_LIBS) \
+ 	$(LIBCUPSFILTERS_LIBS) \
+-	$(LIBPPD_LIBS)
++	$(LIBPPD_LIBS) \
++	$(CUPS_LIBS)
+ 
+ rastertopwg_SOURCES = \
+ 	filter/rastertopwg.c
+@@ -1191,9 +1191,9 @@
+ 	$(LIBPPD_CFLAGS)
+ 
+ rastertopwg_LDADD = \
+-	$(CUPS_LIBS) \
+ 	$(LIBCUPSFILTERS_LIBS) \
+-	$(LIBPPD_LIBS)
++	$(LIBPPD_LIBS) \
++	$(CUPS_LIBS)
+ 
+ texttotext_SOURCES = \
+ 	filter/texttotext.c
+@@ -1270,9 +1270,9 @@
+ 	$(LIBPPD_CFLAGS)
+ 
+ rastertoescpx_LDADD = \
+-	$(CUPS_LIBS) \
+ 	$(LIBCUPSFILTERS_LIBS) \
+-	$(LIBPPD_LIBS)
++	$(LIBPPD_LIBS) \
++	$(CUPS_LIBS)
+ 
+ rastertopclx_SOURCES = \
+ 	filter/pcl.h \
+@@ -1287,10 +1287,10 @@
+ 	$(LIBPPD_CFLAGS)
+ 
+ rastertopclx_LDADD = \
+-	$(CUPS_LIBS) \
+ 	$(LIBPNG_LIBS) \
+ 	$(LIBCUPSFILTERS_LIBS) \
+-	$(LIBPPD_LIBS)
++	$(LIBPPD_LIBS) \
++	$(CUPS_LIBS)
+ 
+ universal_SOURCES = \
+ 	filter/universal.c

@@ -1,4 +1,4 @@
-# geographiclib 2.7
+# geographiclib 2.8
 
 > Small C++ library for geodesic and other geographic conversions
 
@@ -6,7 +6,7 @@
 
 | | |
 |---|---|
-| Upstream | https://github.com/geographiclib/geographiclib.git (tag `v2.7`) |
+| Upstream | https://github.com/geographiclib/geographiclib.git (tag `v2.8`) |
 | Build system | CMake |
 | QNX patches | 0 |
 | Build dependencies | none |
@@ -72,7 +72,7 @@ No other component has to be built first.
 ### 2. Get the upstream source
 
 ```bash
-git clone --depth 1 -b v2.7 --recurse-submodules --shallow-submodules \
+git clone --depth 1 -b v2.8 --recurse-submodules --shallow-submodules \
     https://github.com/geographiclib/geographiclib.git src/geographiclib
 ```
 
@@ -109,7 +109,7 @@ Or all of steps 2–4 at once: `./scripts/qnxbuild -a $QNX_ARCH geographiclib`.
 ```
 /usr/local/lib/libGeographicLib.so
 /usr/local/lib/libGeographicLib.so.26
-/usr/local/lib/libGeographicLib.so.26.2.1
+/usr/local/lib/libGeographicLib.so.26.2.2
 /usr/local/bin/Cart3Convert
 /usr/local/bin/CartConvert
 /usr/local/bin/Conformal3Proj
@@ -203,20 +203,22 @@ Results recorded in [`tests/results/`](../../tests/results/) (`scripts/record-re
 | aarch64le | QEMU aarch64le, vanilla mkqnximage image | apk:local-dists | geographiclib 2.7-r0 | ✅ PASS | 2026-11-01 | [log](../../tests/logs/aarch64le/geographiclib-2.7-r0.log) |
 | aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | geographiclib 2.7-r0 | ✅ PASS | 2026-11-24 | [log](../../tests/logs/8.0.6/aarch64le/geographiclib-2.7-r0.log) |
 | aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | geographiclib 2.7-r1 | ✅ PASS | 2026-11-27 | [log](../../tests/logs/8.0.6/aarch64le/geographiclib-2.7-r1.log) |
+| aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | geographiclib 2.8-r0 | ✅ PASS | 2026-12-25 | [log](../../tests/logs/8.0.6/aarch64le/geographiclib-2.8-r0.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image | apk:local-dists | geographiclib 2.7-r0 | ✅ PASS | 2026-11-01 | [log](../../tests/logs/x86_64/geographiclib-2.7-r0.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | geographiclib 2.7-r0 | ✅ PASS | 2026-11-24 | [log](../../tests/logs/8.0.6/x86_64/geographiclib-2.7-r0.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | geographiclib 2.7-r1 | ✅ PASS | 2026-11-27 | [log](../../tests/logs/8.0.6/x86_64/geographiclib-2.7-r1.log) |
+| x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | geographiclib 2.8-r0 | ✅ PASS | 2026-12-25 | [log](../../tests/logs/8.0.6/x86_64/geographiclib-2.8-r0.log) |
 
 The targets are stock QNX SDP 8.0 QEMU images; [docs/qemu-test-vms.md](../../docs/qemu-test-vms.md) shows how to build the same ones and run the same commands yourself.
 
 ## Versions
 
-This recipe builds **2.7**. Every version stays available: packages in `dists/8.0/<arch>/` (`apk add geographiclib=<version>`), sources in `ported/geographiclib/<version>/`, results per version in `tests/results/`. Newer upstream releases: `scripts/check-updates geographiclib`; port one with `scripts/port-update geographiclib`.
+This recipe builds **2.8**. Kept from earlier: `2.7` ([recipe and patches](versions/2.7/)). Every version stays available: packages in `dists/8.0/<arch>/` (`apk add geographiclib=<version>`), sources in `ported/geographiclib/<version>/`, results per version in `tests/results/`. Newer upstream releases: `scripts/check-updates geographiclib`; port one with `scripts/port-update geographiclib`.
 
 <details><summary>recipe.sh</summary>
 
 ```bash
-VERSION=2.7; GIT=https://github.com/geographiclib/geographiclib.git; REF=v2.7
+VERSION=2.8; GIT=https://github.com/geographiclib/geographiclib.git; REF=v2.8
 # The C++ library and its command-line tools (GeoConvert, GeodSolve, ...).
 # No documentation (needs doxygen) and no tests (they run the tools on the
 # build machine). The data directory for geoid/gravity/magnetic models is

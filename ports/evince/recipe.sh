@@ -4,9 +4,9 @@
 # the GTK print dialog. Also the evince-thumbnailer the file manager uses for
 # document thumbnails, the print previewer, and libevdocument/libevview for
 # programs that embed the viewer. 48 is the last GTK 3 series.
-VERSION=48.6
-TARBALL=https://download.gnome.org/sources/evince/48/evince-48.6.tar.xz
-SHA256=94aa305ecab7588fd72862489bb1cc75148a8f3a5f993ed33e6a30d2671c473f
+VERSION=48.7
+TARBALL=https://download.gnome.org/sources/evince/48/evince-48.7.tar.xz
+SHA256=a8f2a33fd417a9def45373ed2254a3129c702731115682471b457da047b6b830
 # libsecret: passwords of encrypted documents kept in the keyring; dbus: the
 # build reads session_bus_services_dir from dbus-1.pc (evinced, the daemon
 # that keeps one window per document); gsettings-desktop-schemas: the

@@ -1,4 +1,4 @@
-# python3-protobuf 5.29.6
+# python3-protobuf 7.37.1
 
 > Protocol Buffers runtime for Python, with the upb C extension
 
@@ -6,8 +6,8 @@
 
 | | |
 |---|---|
-| Upstream | https://files.pythonhosted.org/packages/7e/57/394a763c103e0edf87f0938dafcd918d53b4c011dfc5c8ae80f3b0452dbb/protobuf-5.29.6.tar.gz |
-| SHA-256 | `da9ee6a5424b6b30fd5e45c5ea663aef540ca95f9ad99d1e887e819cdf9b8723` |
+| Upstream | https://files.pythonhosted.org/packages/09/7c/fce343fae4aba7b09f027d29c98eb005dc464f7ba12eb3b6b43187c3a178/protobuf-7.37.1.tar.gz |
+| SHA-256 | `31850dc4fd9169be656bcf8f02821cf58f952e50470e5d528490e07d0cdf6019` |
 | Build system | custom (see recipe) |
 | QNX patches | 0 |
 | Build dependencies | [`python3`](../python3/) |
@@ -79,10 +79,10 @@ source ./env.sh aarch64le              # or x86_64; once per shell
 ### 2. Get the upstream source
 
 ```bash
-URL=https://files.pythonhosted.org/packages/7e/57/394a763c103e0edf87f0938dafcd918d53b4c011dfc5c8ae80f3b0452dbb/protobuf-5.29.6.tar.gz
+URL=https://files.pythonhosted.org/packages/09/7c/fce343fae4aba7b09f027d29c98eb005dc464f7ba12eb3b6b43187c3a178/protobuf-7.37.1.tar.gz
 mkdir -p dist src/python3-protobuf
 curl -fL -o dist/$(basename $URL) $URL
-echo "da9ee6a5424b6b30fd5e45c5ea663aef540ca95f9ad99d1e887e819cdf9b8723  dist/$(basename $URL)" | sha256sum -c -
+echo "31850dc4fd9169be656bcf8f02821cf58f952e50470e5d528490e07d0cdf6019  dist/$(basename $URL)" | sha256sum -c -
 tar xf dist/$(basename $URL) -C src/python3-protobuf --strip-components=1
 ```
 
@@ -115,13 +115,13 @@ do_install() { qnx_py_install; }
 
 Why the configuration looks like this (from [`recipe.sh`](recipe.sh)):
 
-- protobuf (Python): Protocol Buffers for Python -- messages, the text and JSON formats, descriptors -- with its C extension google._upb._message (the upb runtime, bundled in the source distribution), cross compiled like cffi's (scripts/lib/pywheel.sh). Version 5.29.6 is the Python release of the ported protobuf 29.6 (ports/protobuf): code that protoc 29.6 generates needs exactly this runtime.
+- protobuf (Python): Protocol Buffers for Python -- messages, the text and JSON formats, descriptors -- with its C extension google._upb._message (the upb runtime, bundled in the source distribution), cross compiled like cffi's (scripts/lib/pywheel.sh). Version 7.37.1 is the Python release of the ported protobuf 37.1 (ports/protobuf): code that protoc 37.1 generates needs this runtime (or a newer one of the same major version).
 
 Or all of steps 2–4 at once: `./scripts/qnxbuild -a $QNX_ARCH python3-protobuf`.
 
 ### 5. What it installs
 
-63 files under `/usr/local`.
+67 files under `/usr/local`.
 
 The complete list is `stage/<arch>/.manifest/python3-protobuf` after a build.
 
@@ -181,7 +181,7 @@ PASS python3-protobuf
 2. **Staging audits** (`scripts/check-all`) over what it installs: every undefined symbol resolvable, no library taken from the SDP where this tree builds one, development links present, no duplicate files, no host binaries or build paths, no private copies of libc, every DT_NEEDED a plain soname.
 3. **On the target**: [`test_python3_protobuf`](../../tests/src/) -- a program linked against python3-protobuf the way an application would be -- run on QNX 8.0, each check printing `ok`/`FAIL`:
 
-   - runtime version 5.29.6 (protobuf 29.6)
+   - runtime version 7.37.1 (protobuf 37.1)
    - the upb C extension is in use
    - serialised bytes are exactly the wire format
    - parses back to an equal message
@@ -201,16 +201,18 @@ Results recorded in [`tests/results/`](../../tests/results/) (`scripts/record-re
 | aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | python3-protobuf 5.29.3-r0 | ✅ PASS | 2026-11-25 | [log](../../tests/logs/8.0.6/aarch64le/python3-protobuf-5.29.3-r0.log) |
 | aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | python3-protobuf 5.29.3-r1 | ✅ PASS | 2026-11-28 | [log](../../tests/logs/8.0.6/aarch64le/python3-protobuf-5.29.3-r1.log) |
 | aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | python3-protobuf 5.29.6-r0 | ✅ PASS | 2026-12-21 | [log](../../tests/logs/8.0.6/aarch64le/python3-protobuf-5.29.6-r0.log) |
+| aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | python3-protobuf 7.37.1-r0 | ✅ PASS | 2026-12-25 | [log](../../tests/logs/8.0.6/aarch64le/python3-protobuf-7.37.1-r0.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image | apk:local-dists | python3-protobuf 5.29.3-r0 | ✅ PASS | 2026-11-05 | [log](../../tests/logs/x86_64/python3-protobuf-5.29.3-r0.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | python3-protobuf 5.29.3-r0 | ✅ PASS | 2026-11-24 | [log](../../tests/logs/8.0.6/x86_64/python3-protobuf-5.29.3-r0.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | python3-protobuf 5.29.3-r1 | ✅ PASS | 2026-11-27 | [log](../../tests/logs/8.0.6/x86_64/python3-protobuf-5.29.3-r1.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | python3-protobuf 5.29.6-r0 | ✅ PASS | 2026-12-21 | [log](../../tests/logs/8.0.6/x86_64/python3-protobuf-5.29.6-r0.log) |
+| x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | python3-protobuf 7.37.1-r0 | ✅ PASS | 2026-12-25 | [log](../../tests/logs/8.0.6/x86_64/python3-protobuf-7.37.1-r0.log) |
 
 The targets are stock QNX SDP 8.0 QEMU images; [docs/qemu-test-vms.md](../../docs/qemu-test-vms.md) shows how to build the same ones and run the same commands yourself.
 
 ## Versions
 
-This recipe builds **5.29.6**. Kept from earlier: `5.29.3` ([recipe and patches](versions/5.29.3/)). Every version stays available: packages in `dists/8.0/<arch>/` (`apk add python3-protobuf=<version>`), sources in `ported/python3-protobuf/<version>/`, results per version in `tests/results/`. Newer upstream releases: `scripts/check-updates python3-protobuf`; port one with `scripts/port-update python3-protobuf`.
+This recipe builds **7.37.1**. Kept from earlier: `5.29.3` ([recipe and patches](versions/5.29.3/)), `5.29.6` ([recipe and patches](versions/5.29.6/)). Every version stays available: packages in `dists/8.0/<arch>/` (`apk add python3-protobuf=<version>`), sources in `ported/python3-protobuf/<version>/`, results per version in `tests/results/`. Newer upstream releases: `scripts/check-updates python3-protobuf`; port one with `scripts/port-update python3-protobuf`.
 
 <details><summary>recipe.sh</summary>
 
@@ -218,12 +220,12 @@ This recipe builds **5.29.6**. Kept from earlier: `5.29.3` ([recipe and patches]
 # protobuf (Python): Protocol Buffers for Python -- messages, the text and
 # JSON formats, descriptors -- with its C extension google._upb._message (the
 # upb runtime, bundled in the source distribution), cross compiled like
-# cffi's (scripts/lib/pywheel.sh). Version 5.29.6 is the Python release of
-# the ported protobuf 29.6 (ports/protobuf): code that protoc 29.6 generates
-# needs exactly this runtime.
-VERSION=5.29.6
-TARBALL=https://files.pythonhosted.org/packages/7e/57/394a763c103e0edf87f0938dafcd918d53b4c011dfc5c8ae80f3b0452dbb/protobuf-5.29.6.tar.gz
-SHA256=da9ee6a5424b6b30fd5e45c5ea663aef540ca95f9ad99d1e887e819cdf9b8723
+# cffi's (scripts/lib/pywheel.sh). Version 7.37.1 is the Python release of
+# the ported protobuf 37.1 (ports/protobuf): code that protoc 37.1 generates
+# needs this runtime (or a newer one of the same major version).
+VERSION=7.37.1
+TARBALL=https://files.pythonhosted.org/packages/09/7c/fce343fae4aba7b09f027d29c98eb005dc464f7ba12eb3b6b43187c3a178/protobuf-7.37.1.tar.gz
+SHA256=31850dc4fd9169be656bcf8f02821cf58f952e50470e5d528490e07d0cdf6019
 DEPS="python3"
 RUNTIME_DEPS="python3"
 BUILDSYS=custom

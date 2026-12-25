@@ -9,15 +9,15 @@ process had left without mdb_env_close(), and neither for writing after a
 read-only open. The initialisation runs under the exclusive lock on the lock
 file, so nobody else is using the mutexes: destroy them first.
 
-The same change as ports/lmdb/patches/0003-qnx-destroy-stale-lock-mutexes.patch,
-made to the copy of LMDB (0.9.37) that OpenLDAP builds into slapd's
-mdb backend (back-mdb).
-
 Upstream-Status: QNX-specific
+
+The same change as ports/lmdb/patches/0003-qnx-destroy-stale-lock-mutexes.patch,
+made to the copy of LMDB (1.0.3) that OpenLDAP builds into slapd's
+mdb backend (back-mdb).
 
 --- a/libraries/liblmdb/mdb.c
 +++ b/libraries/liblmdb/mdb.c
-@@ -5148,6 +5148,17 @@
+@@ -6285,6 +6285,17 @@
  		 * it may skip the init and return EBUSY "seems someone already
  		 * inited" or EINVAL "it was inited differently".
  		 */

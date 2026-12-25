@@ -1,4 +1,4 @@
-# python3-mcp 2.4.0
+# python3-mcp 2.4.1
 
 > Model Context Protocol (MCP) SDK for Python: servers and clients
 
@@ -6,8 +6,8 @@
 
 | | |
 |---|---|
-| Upstream | https://files.pythonhosted.org/packages/46/42/90d1c636f34f05596c35acbc32065f0858de7d4aa266a73c4048e15fbff3/mcp-2.4.0-py3-none-any.whl |
-| SHA-256 | `17eaeb940d1f8e379b9fd18af621f33cfcafc6928a17b28bfe51285c58565875` |
+| Upstream | https://files.pythonhosted.org/packages/d5/76/065b985741857b145f8b3bec92548f39ae1781d52f58e21c583c5a34ca46/mcp-2.4.1-py3-none-any.whl |
+| SHA-256 | `172d0b4eca9ec477363d66482792d4f94fffed40d63983403bf4ed9d179f0681` |
 | Build system | custom (see recipe) |
 | QNX patches | 0 |
 | Build dependencies | [`python3`](../python3/) [`python3-anyio`](../python3-anyio/) [`python3-cryptography`](../python3-cryptography/) [`python3-httpx2`](../python3-httpx2/) [`python3-jsonschema`](../python3-jsonschema/) [`python3-mcp-types`](../python3-mcp-types/) [`python3-opentelemetry-api`](../python3-opentelemetry-api/) [`python3-pydantic`](../python3-pydantic/) [`python3-pyjwt`](../python3-pyjwt/) [`python3-python-multipart`](../python3-python-multipart/) [`python3-sse-starlette`](../python3-sse-starlette/) [`python3-starlette`](../python3-starlette/) [`python3-typing-extensions`](../python3-typing-extensions/) [`python3-typing-inspection`](../python3-typing-inspection/) [`python3-uvicorn`](../python3-uvicorn/) |
@@ -79,10 +79,10 @@ source ./env.sh aarch64le              # or x86_64; once per shell
 ### 2. Get the upstream source
 
 ```bash
-URL=https://files.pythonhosted.org/packages/46/42/90d1c636f34f05596c35acbc32065f0858de7d4aa266a73c4048e15fbff3/mcp-2.4.0-py3-none-any.whl
+URL=https://files.pythonhosted.org/packages/d5/76/065b985741857b145f8b3bec92548f39ae1781d52f58e21c583c5a34ca46/mcp-2.4.1-py3-none-any.whl
 mkdir -p dist src/python3-mcp
 curl -fL -o dist/$(basename $URL) $URL
-echo "17eaeb940d1f8e379b9fd18af621f33cfcafc6928a17b28bfe51285c58565875  dist/$(basename $URL)" | sha256sum -c -
+echo "172d0b4eca9ec477363d66482792d4f94fffed40d63983403bf4ed9d179f0681  dist/$(basename $URL)" | sha256sum -c -
 tar xf dist/$(basename $URL) -C src/python3-mcp --strip-components=1
 ```
 
@@ -199,14 +199,16 @@ Results recorded in [`tests/results/`](../../tests/results/) (`scripts/record-re
 |---|---|---|---|---|---|---|
 | aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | python3-mcp 2.3.0-r0 | ✅ PASS | 2026-12-13 | [log](../../tests/logs/8.0.6/aarch64le/python3-mcp-2.3.0-r0.log) |
 | aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | python3-mcp 2.4.0-r0 | ✅ PASS | 2026-12-21 | [log](../../tests/logs/8.0.6/aarch64le/python3-mcp-2.4.0-r0.log) |
+| aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | python3-mcp 2.4.1-r0 | ✅ PASS | 2026-12-25 | [log](../../tests/logs/8.0.6/aarch64le/python3-mcp-2.4.1-r0.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | python3-mcp 2.3.0-r0 | ✅ PASS | 2026-12-13 | [log](../../tests/logs/8.0.6/x86_64/python3-mcp-2.3.0-r0.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | python3-mcp 2.4.0-r0 | ✅ PASS | 2026-12-21 | [log](../../tests/logs/8.0.6/x86_64/python3-mcp-2.4.0-r0.log) |
+| x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | python3-mcp 2.4.1-r0 | ✅ PASS | 2026-12-25 | [log](../../tests/logs/8.0.6/x86_64/python3-mcp-2.4.1-r0.log) |
 
 The targets are stock QNX SDP 8.0 QEMU images; [docs/qemu-test-vms.md](../../docs/qemu-test-vms.md) shows how to build the same ones and run the same commands yourself.
 
 ## Versions
 
-This recipe builds **2.4.0**. Kept from earlier: `2.3.0` ([recipe and patches](versions/2.3.0/)). Every version stays available: packages in `dists/8.0/<arch>/` (`apk add python3-mcp=<version>`), sources in `ported/python3-mcp/<version>/`, results per version in `tests/results/`. Newer upstream releases: `scripts/check-updates python3-mcp`; port one with `scripts/port-update python3-mcp`.
+This recipe builds **2.4.1**. Kept from earlier: `2.3.0` ([recipe and patches](versions/2.3.0/)), `2.4.0` ([recipe and patches](versions/2.4.0/)). Every version stays available: packages in `dists/8.0/<arch>/` (`apk add python3-mcp=<version>`), sources in `ported/python3-mcp/<version>/`, results per version in `tests/results/`. Newer upstream releases: `scripts/check-updates python3-mcp`; port one with `scripts/port-update python3-mcp`.
 
 <details><summary>recipe.sh</summary>
 
@@ -220,9 +222,9 @@ This recipe builds **2.4.0**. Kept from earlier: `2.3.0` ([recipe and patches](v
 # installed.
 # Pure Python: the published wheel is platform independent, so it is
 # installed as released (see scripts/lib/pywheel.sh).
-VERSION=2.4.0
-TARBALL=https://files.pythonhosted.org/packages/46/42/90d1c636f34f05596c35acbc32065f0858de7d4aa266a73c4048e15fbff3/mcp-2.4.0-py3-none-any.whl
-SHA256=17eaeb940d1f8e379b9fd18af621f33cfcafc6928a17b28bfe51285c58565875
+VERSION=2.4.1
+TARBALL=https://files.pythonhosted.org/packages/d5/76/065b985741857b145f8b3bec92548f39ae1781d52f58e21c583c5a34ca46/mcp-2.4.1-py3-none-any.whl
+SHA256=172d0b4eca9ec477363d66482792d4f94fffed40d63983403bf4ed9d179f0681
 DEPS="python3 python3-anyio python3-cryptography python3-httpx2 python3-jsonschema python3-mcp-types python3-opentelemetry-api python3-pydantic python3-pyjwt python3-python-multipart python3-sse-starlette python3-starlette python3-typing-extensions python3-typing-inspection python3-uvicorn"
 # Python modules are imported, not linked: what they need is named here.
 RUNTIME_DEPS="python3 python3-anyio python3-cryptography python3-httpx2 python3-jsonschema python3-mcp-types python3-opentelemetry-api python3-pydantic python3-pyjwt python3-python-multipart python3-sse-starlette python3-starlette python3-typing-extensions python3-typing-inspection python3-uvicorn"

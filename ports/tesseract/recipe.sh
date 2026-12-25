@@ -3,7 +3,7 @@
 # ALTO, TSV, searchable PDF; libtesseract (C++ and C API) and the tesseract
 # program. The English model is the separate tesseract-data-eng component:
 # models are data, chosen per language, and the program needs at least one.
-VERSION=5.5.5; GIT=https://github.com/tesseract-ocr/tesseract.git; REF=5.5.5
+VERSION=5.5.6; GIT=https://github.com/tesseract-ocr/tesseract.git; REF=5.5.6
 DEPS="leptonica libarchive libtiff"
 RUNTIME_DEPS="tesseract-data-eng"
 BUILDSYS=cmake

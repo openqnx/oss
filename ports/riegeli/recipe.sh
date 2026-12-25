@@ -11,12 +11,13 @@ BUILDSYS=custom
 # Upstream builds only with Bazel. files/CMakeLists.txt builds the library
 # from the same sources (all of riegeli/ except the TensorFlow ops). The
 # protobuf code is generated with the host protoc the protobuf recipe built
-# (29.6, the version its generated code must match). Left out: ReaderCFile()/
+# (the version its generated code must match). Left out: ReaderCFile()/
 # WriterCFile() (a Reader/Writer as a stdio FILE*), made with glibc's
 # fopencookie(), which QNX's C library does not have. snappy is built without
 # RTTI, so riegeli's snappy stream adapters are too. patches/0002: zlib's and
 # LZ4's headers by their installed names (riegeli named them by Bazel paths);
-# patches/0003: protobuf 29's error-collector interface (RecordError).
+# patches/0003: protobuf's error-collector interface since 22 (RecordError);
+# patches/0004: descriptor names are string_view since protobuf 30.
 _host_protoc() { find "$BUILD_DIR/host/protobuf" -maxdepth 1 -name 'protoc*' -type f -perm -u+x | head -1; }
 do_configure() {
   cmake -S "$RECIPE_DIR/riegeli/files" -B "$B" -G Ninja -DCMAKE_TOOLCHAIN_FILE="$TOOLCHAIN_DIR/qnx-$QNX_ARCH.cmake" \

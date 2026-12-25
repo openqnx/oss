@@ -1,4 +1,4 @@
-# lmdb 0.9.36
+# lmdb 1.0.2
 
 > Lightning Memory-Mapped Database: embedded transactional key-value store
 
@@ -6,7 +6,7 @@
 
 | | |
 |---|---|
-| Upstream | https://github.com/LMDB/lmdb.git (tag `LMDB_0.9.36`) |
+| Upstream | https://github.com/LMDB/lmdb.git (tag `LMDB_1.0.2`) |
 | Build system | custom (see recipe) |
 | QNX patches | 3 |
 | Build dependencies | none |
@@ -72,7 +72,7 @@ No other component has to be built first.
 ### 2. Get the upstream source
 
 ```bash
-git clone --depth 1 -b LMDB_0.9.36 --recurse-submodules --shallow-submodules \
+git clone --depth 1 -b LMDB_1.0.2 --recurse-submodules --shallow-submodules \
     https://github.com/LMDB/lmdb.git src/lmdb
 ```
 
@@ -100,6 +100,12 @@ patch -p1 -d src/lmdb < ports/lmdb/patches/0003-qnx-destroy-stale-lock-mutexes.p
 > file has, which is what a copy made by mdb_env_copy() or mdb_copy needs: a
 > copy is only as large as its data. (A file shorter than one page holds no
 > environment; it is mapped with the map size as before and fails.)
+>
+>
+> LMDB 1.0: the same holds with MDB_REMAP_CHUNKS (encryption turns it on), where
+> chunks of the file are mapped on demand, so the size is set there too and
+> again when mdb_env_set_mapsize() is called on an open environment. A raw
+> partition (MDB_RAWPART) is left alone.
 
 Touches: `libraries/liblmdb/mdb.c` · Upstream status: QNX-specific
 
@@ -118,6 +124,12 @@ Touches: `libraries/liblmdb/mdb.c` · Upstream status: QNX-specific
 > protection against stray writes and nested transactions, stay as upstream
 > has them. Unless MDB_FIXEDMAP is set, the meta pages of a new environment
 > are written before anything is mapped, with pwrite() as before.
+>
+>
+> LMDB 1.0: the view is also kept with MDB_REMAP_CHUNKS (the chunks mapped on
+> demand are mappings of the file like me_map), mdb_env_incr_loadfd() stores
+> its pages through it instead of write(), and in MDB_WRITEMAP mode
+> mdb_qnx_pwrite() stores into me_map itself.
 
 Touches: `libraries/liblmdb/mdb.c` · Upstream status: QNX-specific
 
@@ -152,10 +164,10 @@ do_build() {
   local L="$S/libraries/liblmdb"
   local CC="$QNX_HOST/usr/bin/qcc -V$QCC_TARGET"
   local CFLAGS="-O2 -g -W -Wall -Wno-unused-parameter -D_QNX_SOURCE -fPIC -I$L"
-  for f in mdb midl; do $CC $CFLAGS -c "$L/$f.c" -o $f.o || return 1; done
-  $CC -shared -Wl,-soname,liblmdb.so.0 -o liblmdb.so.0.0.0 mdb.o midl.o || return 1
-  "$QNX_HOST/usr/bin/nto${QNX_CPU}-ar" rcs liblmdb.a mdb.o midl.o || return 1
-  ln -sf liblmdb.so.0.0.0 liblmdb.so.0; ln -sf liblmdb.so.0.0.0 liblmdb.so
+  for f in mdb midl module; do $CC $CFLAGS -c "$L/$f.c" -o $f.o || return 1; done
+  $CC -shared -Wl,-soname,liblmdb.so.1 -o liblmdb.so.1.0 mdb.o midl.o module.o || return 1
+  "$QNX_HOST/usr/bin/nto${QNX_CPU}-ar" rcs liblmdb.a mdb.o midl.o module.o || return 1
+  ln -sf liblmdb.so.1.0 liblmdb.so.1; ln -sf liblmdb.so.1.0 liblmdb.so
   for t in $LMDB_TOOLS; do $CC $CFLAGS "$L/$t.c" -o $t -L. -llmdb || return 1; done
 }
 ```
@@ -164,8 +176,8 @@ do_build() {
 do_install() {
   local L="$S/libraries/liblmdb"
   install -d "$STAGE$PREFIX/lib/pkgconfig" "$STAGE$PREFIX/include" "$STAGE$PREFIX/bin" "$STAGE$PREFIX/share/man/man1"
-  install -m644 "$B/liblmdb.so.0.0.0" "$B/liblmdb.a" "$STAGE$PREFIX/lib/"
-  cp -a "$B/liblmdb.so.0" "$B/liblmdb.so" "$STAGE$PREFIX/lib/"
+  install -m644 "$B/liblmdb.so.1.0" "$B/liblmdb.a" "$STAGE$PREFIX/lib/"
+  cp -a "$B/liblmdb.so.1" "$B/liblmdb.so" "$STAGE$PREFIX/lib/"
   install -m644 "$L/lmdb.h" "$STAGE$PREFIX/include/"
   for t in $LMDB_TOOLS; do install -m755 "$B/$t" "$STAGE$PREFIX/bin/"; install -m644 "$L/$t.1" "$STAGE$PREFIX/share/man/man1/"; done
   cat > "$STAGE$PREFIX/lib/pkgconfig/lmdb.pc" <<PC
@@ -185,20 +197,21 @@ PC
 
 Why the configuration looks like this (from [`recipe.sh`](recipe.sh)):
 
-- lmdb: Lightning Memory-Mapped Database, OpenLDAP's embedded key-value store (B+tree in a memory-mapped file, ACID transactions, one writer and many readers without locks on the read path). Library liblmdb and the tools mdb_stat, mdb_copy, mdb_dump, mdb_load.
-- Upstream's Makefile (libraries/liblmdb) builds an unversioned liblmdb.so with the host's gcc. Built here by hand with qcc, with the soname the distributions use (liblmdb.so.0). 0001: on QNX the data file is as large as the map size from the start (mmap() does not map past the end of a file); choose mdb_env_set_mapsize with the disk in mind. 0002: a write() does not show in an existing mapping of the file on QNX; pages are stored through a second, writable mapping instead. 0003: the lock file's process-shared mutexes are destroyed before they are initialised again (pthread_mutex_init: EEXIST otherwise).
+- lmdb: Lightning Memory-Mapped Database, OpenLDAP's embedded key-value store (B+tree in a memory-mapped file, ACID transactions, one writer and many readers without locks on the read path). Library liblmdb and the tools mdb_stat, mdb_copy, mdb_dump, mdb_load, mdb_drop. 1.0 changed the file format: a 0.9 environment is not opened (MDB_VERSION_MISMATCH); export it with the 0.9 mdb_dump and import it with mdb_load (upstream upgrading.doc).
+- Upstream's Makefile (libraries/liblmdb) builds with the host's gcc. Built here by hand with qcc, with the names that Makefile gives since 1.0 (liblmdb.so.1.0, soname liblmdb.so.1; 0.9 was liblmdb.so.0 here). module.c (mdb_modload: loads a checksum/encryption module with dlopen) is part of the library since 1.0. Upstream's sample module crypto.lm (libsodium) is not built by its 'all' target either. 0001: on QNX the data file is as large as the map size from the start (mmap() does not map past the end of a file); choose mdb_env_set_mapsize with the disk in mind. 0002: a write() does not show in an existing mapping of the file on QNX; pages are stored through a second, writable mapping instead. 0003: the lock file's process-shared mutexes are destroyed before they are initialised again (pthread_mutex_init: EEXIST otherwise).
 
 Or all of steps 2–4 at once: `./scripts/qnxbuild -a $QNX_ARCH lmdb`.
 
 ### 5. What it installs
 
-14 files under `/usr/local`: 3 shared-library entries, 4 programs, 1 headers.
+16 files under `/usr/local`: 3 shared-library entries, 5 programs, 1 headers.
 
 ```
 /usr/local/lib/liblmdb.so
-/usr/local/lib/liblmdb.so.0
-/usr/local/lib/liblmdb.so.0.0.0
+/usr/local/lib/liblmdb.so.1
+/usr/local/lib/liblmdb.so.1.0
 /usr/local/bin/mdb_copy
+/usr/local/bin/mdb_drop
 /usr/local/bin/mdb_dump
 /usr/local/bin/mdb_load
 /usr/local/bin/mdb_stat
@@ -262,7 +275,7 @@ PASS lmdb
 2. **Staging audits** (`scripts/check-all`) over what it installs: every undefined symbol resolvable, no library taken from the SDP where this tree builds one, development links present, no duplicate files, no host binaries or build paths, no private copies of libc, every DT_NEEDED a plain soname.
 3. **On the target**: [`test_lmdb`](../../tests/src/) -- a program linked against lmdb the way an application would be -- run on QNX 8.0, each check printing `ok`/`FAIL`:
 
-   - mdb_version is 0.9.36
+   - mdb_version is 1.0.2
    - temporary directory
    - mdb_env_create
    - map size 16 MiB, 4 named databases
@@ -287,20 +300,22 @@ PASS lmdb
    - 'second' has 1 entry
    - key0001 differs between the two databases
    - environment opened again, read-only
-   - ... and 14 more
+   - ... and 15 more
 
 Results recorded in [`tests/results/`](../../tests/results/) (`scripts/record-results`, `scripts/verify-on-target`):
 
 | Arch | Target | Installed from | Version | Result | Date | Log |
 |---|---|---|---|---|---|---|
 | aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | lmdb 0.9.36-r0 | ✅ PASS | 2026-12-02 | [log](../../tests/logs/8.0.6/aarch64le/lmdb-0.9.36-r0.log) |
+| aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | lmdb 1.0.2-r0 | ✅ PASS | 2026-12-25 | [log](../../tests/logs/8.0.6/aarch64le/lmdb-1.0.2-r0.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | lmdb 0.9.36-r0 | ✅ PASS | 2026-12-02 | [log](../../tests/logs/8.0.6/x86_64/lmdb-0.9.36-r0.log) |
+| x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | lmdb 1.0.2-r0 | ✅ PASS | 2026-12-25 | [log](../../tests/logs/8.0.6/x86_64/lmdb-1.0.2-r0.log) |
 
 The targets are stock QNX SDP 8.0 QEMU images; [docs/qemu-test-vms.md](../../docs/qemu-test-vms.md) shows how to build the same ones and run the same commands yourself.
 
 ## Versions
 
-This recipe builds **0.9.36**. Every version stays available: packages in `dists/8.0/<arch>/` (`apk add lmdb=<version>`), sources in `ported/lmdb/<version>/`, results per version in `tests/results/`. Newer upstream releases: `scripts/check-updates lmdb`; port one with `scripts/port-update lmdb`.
+This recipe builds **1.0.2**. Kept from earlier: `0.9.36` ([recipe and patches](versions/0.9.36/)). Every version stays available: packages in `dists/8.0/<arch>/` (`apk add lmdb=<version>`), sources in `ported/lmdb/<version>/`, results per version in `tests/results/`. Newer upstream releases: `scripts/check-updates lmdb`; port one with `scripts/port-update lmdb`.
 
 <details><summary>recipe.sh</summary>
 
@@ -308,13 +323,18 @@ This recipe builds **0.9.36**. Every version stays available: packages in `dists
 # lmdb: Lightning Memory-Mapped Database, OpenLDAP's embedded key-value store
 # (B+tree in a memory-mapped file, ACID transactions, one writer and many
 # readers without locks on the read path). Library liblmdb and the tools
-# mdb_stat, mdb_copy, mdb_dump, mdb_load.
-VERSION=0.9.36; GIT=https://github.com/LMDB/lmdb.git; REF=LMDB_0.9.36
+# mdb_stat, mdb_copy, mdb_dump, mdb_load, mdb_drop.
+# 1.0 changed the file format: a 0.9 environment is not opened (MDB_VERSION_MISMATCH);
+# export it with the 0.9 mdb_dump and import it with mdb_load (upstream upgrading.doc).
+VERSION=1.0.2; GIT=https://github.com/LMDB/lmdb.git; REF=LMDB_1.0.2
 DEPS=""
 BUILDSYS=custom
-# Upstream's Makefile (libraries/liblmdb) builds an unversioned liblmdb.so
-# with the host's gcc. Built here by hand with qcc, with the soname the
-# distributions use (liblmdb.so.0).
+# Upstream's Makefile (libraries/liblmdb) builds with the host's gcc. Built
+# here by hand with qcc, with the names that Makefile gives since 1.0
+# (liblmdb.so.1.0, soname liblmdb.so.1; 0.9 was liblmdb.so.0 here). module.c
+# (mdb_modload: loads a checksum/encryption module with dlopen) is part of the
+# library since 1.0. Upstream's sample module crypto.lm (libsodium) is not
+# built by its 'all' target either.
 # 0001: on QNX the data file is as large as the map size from the start
 # (mmap() does not map past the end of a file); choose mdb_env_set_mapsize
 # with the disk in mind.
@@ -322,7 +342,7 @@ BUILDSYS=custom
 # pages are stored through a second, writable mapping instead.
 # 0003: the lock file's process-shared mutexes are destroyed before they are
 # initialised again (pthread_mutex_init: EEXIST otherwise).
-LMDB_TOOLS="mdb_stat mdb_copy mdb_dump mdb_load"
+LMDB_TOOLS="mdb_stat mdb_copy mdb_dump mdb_load mdb_drop"
 
 do_configure() { :; }
 
@@ -331,18 +351,18 @@ do_build() {
   local L="$S/libraries/liblmdb"
   local CC="$QNX_HOST/usr/bin/qcc -V$QCC_TARGET"
   local CFLAGS="-O2 -g -W -Wall -Wno-unused-parameter -D_QNX_SOURCE -fPIC -I$L"
-  for f in mdb midl; do $CC $CFLAGS -c "$L/$f.c" -o $f.o || return 1; done
-  $CC -shared -Wl,-soname,liblmdb.so.0 -o liblmdb.so.0.0.0 mdb.o midl.o || return 1
-  "$QNX_HOST/usr/bin/nto${QNX_CPU}-ar" rcs liblmdb.a mdb.o midl.o || return 1
-  ln -sf liblmdb.so.0.0.0 liblmdb.so.0; ln -sf liblmdb.so.0.0.0 liblmdb.so
+  for f in mdb midl module; do $CC $CFLAGS -c "$L/$f.c" -o $f.o || return 1; done
+  $CC -shared -Wl,-soname,liblmdb.so.1 -o liblmdb.so.1.0 mdb.o midl.o module.o || return 1
+  "$QNX_HOST/usr/bin/nto${QNX_CPU}-ar" rcs liblmdb.a mdb.o midl.o module.o || return 1
+  ln -sf liblmdb.so.1.0 liblmdb.so.1; ln -sf liblmdb.so.1.0 liblmdb.so
   for t in $LMDB_TOOLS; do $CC $CFLAGS "$L/$t.c" -o $t -L. -llmdb || return 1; done
 }
 
 do_install() {
   local L="$S/libraries/liblmdb"
   install -d "$STAGE$PREFIX/lib/pkgconfig" "$STAGE$PREFIX/include" "$STAGE$PREFIX/bin" "$STAGE$PREFIX/share/man/man1"
-  install -m644 "$B/liblmdb.so.0.0.0" "$B/liblmdb.a" "$STAGE$PREFIX/lib/"
-  cp -a "$B/liblmdb.so.0" "$B/liblmdb.so" "$STAGE$PREFIX/lib/"
+  install -m644 "$B/liblmdb.so.1.0" "$B/liblmdb.a" "$STAGE$PREFIX/lib/"
+  cp -a "$B/liblmdb.so.1" "$B/liblmdb.so" "$STAGE$PREFIX/lib/"
   install -m644 "$L/lmdb.h" "$STAGE$PREFIX/include/"
   for t in $LMDB_TOOLS; do install -m755 "$B/$t" "$STAGE$PREFIX/bin/"; install -m644 "$L/$t.1" "$STAGE$PREFIX/share/man/man1/"; done
   cat > "$STAGE$PREFIX/lib/pkgconfig/lmdb.pc" <<PC

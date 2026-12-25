@@ -1,4 +1,4 @@
-# python3-langchain-anthropic 1.9.1
+# python3-langchain-anthropic 1.9.3
 
 > LangChain integration for Anthropic's Messages API: ChatAnthropic
 
@@ -6,8 +6,8 @@
 
 | | |
 |---|---|
-| Upstream | https://files.pythonhosted.org/packages/b1/0b/cda0733f11a50a0d2cc7eed28811f5027573b567f9efe3e9935dffdc0442/langchain_anthropic-1.9.1-py3-none-any.whl |
-| SHA-256 | `228546f3526b4155c112b7b973e259721f158375f5919c29f907301fb0f69a1b` |
+| Upstream | https://files.pythonhosted.org/packages/91/42/c99e0c0bba0ea95be23514e2ffab9f4af9e5fbe91dea266d1567a2400727/langchain_anthropic-1.9.3-py3-none-any.whl |
+| SHA-256 | `6e3d2b18407917ea4bababe06e6d5990274a8cb1c0db45a81058b38a4ca73ce2` |
 | Build system | custom (see recipe) |
 | QNX patches | 0 |
 | Build dependencies | [`python3`](../python3/) [`python3-anthropic`](../python3-anthropic/) [`python3-langchain-core`](../python3-langchain-core/) [`python3-pydantic`](../python3-pydantic/) |
@@ -79,10 +79,10 @@ source ./env.sh aarch64le              # or x86_64; once per shell
 ### 2. Get the upstream source
 
 ```bash
-URL=https://files.pythonhosted.org/packages/b1/0b/cda0733f11a50a0d2cc7eed28811f5027573b567f9efe3e9935dffdc0442/langchain_anthropic-1.9.1-py3-none-any.whl
+URL=https://files.pythonhosted.org/packages/91/42/c99e0c0bba0ea95be23514e2ffab9f4af9e5fbe91dea266d1567a2400727/langchain_anthropic-1.9.3-py3-none-any.whl
 mkdir -p dist src/python3-langchain-anthropic
 curl -fL -o dist/$(basename $URL) $URL
-echo "228546f3526b4155c112b7b973e259721f158375f5919c29f907301fb0f69a1b  dist/$(basename $URL)" | sha256sum -c -
+echo "6e3d2b18407917ea4bababe06e6d5990274a8cb1c0db45a81058b38a4ca73ce2  dist/$(basename $URL)" | sha256sum -c -
 tar xf dist/$(basename $URL) -C src/python3-langchain-anthropic --strip-components=1
 ```
 
@@ -184,13 +184,15 @@ Results recorded in [`tests/results/`](../../tests/results/) (`scripts/record-re
 | Arch | Target | Installed from | Version | Result | Date | Log |
 |---|---|---|---|---|---|---|
 | aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | python3-langchain-anthropic 1.9.1-r0 | ✅ PASS | 2026-12-21 | [log](../../tests/logs/8.0.6/aarch64le/python3-langchain-anthropic-1.9.1-r0.log) |
+| aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | python3-langchain-anthropic 1.9.3-r0 | ✅ PASS | 2026-12-25 | [log](../../tests/logs/8.0.6/aarch64le/python3-langchain-anthropic-1.9.3-r0.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | python3-langchain-anthropic 1.9.1-r0 | ✅ PASS | 2026-12-21 | [log](../../tests/logs/8.0.6/x86_64/python3-langchain-anthropic-1.9.1-r0.log) |
+| x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | python3-langchain-anthropic 1.9.3-r0 | ✅ PASS | 2026-12-25 | [log](../../tests/logs/8.0.6/x86_64/python3-langchain-anthropic-1.9.3-r0.log) |
 
 The targets are stock QNX SDP 8.0 QEMU images; [docs/qemu-test-vms.md](../../docs/qemu-test-vms.md) shows how to build the same ones and run the same commands yourself.
 
 ## Versions
 
-This recipe builds **1.9.1**. Every version stays available: packages in `dists/8.0/<arch>/` (`apk add python3-langchain-anthropic=<version>`), sources in `ported/python3-langchain-anthropic/<version>/`, results per version in `tests/results/`. Newer upstream releases: `scripts/check-updates python3-langchain-anthropic`; port one with `scripts/port-update python3-langchain-anthropic`.
+This recipe builds **1.9.3**. Kept from earlier: `1.9.1` ([recipe and patches](versions/1.9.1/)). Every version stays available: packages in `dists/8.0/<arch>/` (`apk add python3-langchain-anthropic=<version>`), sources in `ported/python3-langchain-anthropic/<version>/`, results per version in `tests/results/`. Newer upstream releases: `scripts/check-updates python3-langchain-anthropic`; port one with `scripts/port-update python3-langchain-anthropic`.
 
 <details><summary>recipe.sh</summary>
 
@@ -200,9 +202,9 @@ This recipe builds **1.9.1**. Every version stays available: packages in `dists/
 # caching and extended thinking blocks; base_url for a proxy or gateway.
 # Pure Python: the published wheel is platform independent, so it is
 # installed as released (see scripts/lib/pywheel.sh).
-VERSION=1.9.1
-TARBALL=https://files.pythonhosted.org/packages/b1/0b/cda0733f11a50a0d2cc7eed28811f5027573b567f9efe3e9935dffdc0442/langchain_anthropic-1.9.1-py3-none-any.whl
-SHA256=228546f3526b4155c112b7b973e259721f158375f5919c29f907301fb0f69a1b
+VERSION=1.9.3
+TARBALL=https://files.pythonhosted.org/packages/91/42/c99e0c0bba0ea95be23514e2ffab9f4af9e5fbe91dea266d1567a2400727/langchain_anthropic-1.9.3-py3-none-any.whl
+SHA256=6e3d2b18407917ea4bababe06e6d5990274a8cb1c0db45a81058b38a4ca73ce2
 DEPS="python3 python3-anthropic python3-langchain-core python3-pydantic"
 # Python modules are imported, not linked: what they need is named here.
 RUNTIME_DEPS="python3 python3-anthropic python3-langchain-core python3-pydantic"

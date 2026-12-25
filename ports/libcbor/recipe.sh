@@ -1,2 +1,2 @@
-VERSION=0.15.1; GIT=https://github.com/PJK/libcbor.git; REF=v0.15.1
+VERSION=0.15.2; GIT=https://github.com/PJK/libcbor.git; REF=v0.15.2
 CMAKE_ARGS_EXTRA=( -DBUILD_SHARED_LIBS=ON -DWITH_EXAMPLES=OFF -DWITH_TESTS=OFF )

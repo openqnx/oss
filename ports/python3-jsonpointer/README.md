@@ -1,4 +1,4 @@
-# python3-jsonpointer 3.12
+# python3-jsonpointer 3.13
 
 > Identify specific nodes in a JSON document (RFC 6901)
 
@@ -6,8 +6,8 @@
 
 | | |
 |---|---|
-| Upstream | https://files.pythonhosted.org/packages/72/07/3c953fceee478798f6bdf7b39e0da0793f437e8b5f9e9e1360fba32fb25c/jsonpointer-3.12-py3-none-any.whl |
-| SHA-256 | `89f391335ee2719ae72149e1bf30a4d4c7c5d92f15a3f53faa8d20cc7c6c7f19` |
+| Upstream | https://files.pythonhosted.org/packages/da/ff/e7a00ac6c2b2d9dbbe6726e3fa8ceedb3c06a6a02eb2861f920bf6258651/jsonpointer-3.13-py3-none-any.whl |
+| SHA-256 | `692647a7b826f64d834c113338178b1f30517ca186f1bc784dbdb69c81d0ad52` |
 | Build system | custom (see recipe) |
 | QNX patches | 0 |
 | Build dependencies | [`python3`](../python3/) |
@@ -79,10 +79,10 @@ source ./env.sh aarch64le              # or x86_64; once per shell
 ### 2. Get the upstream source
 
 ```bash
-URL=https://files.pythonhosted.org/packages/72/07/3c953fceee478798f6bdf7b39e0da0793f437e8b5f9e9e1360fba32fb25c/jsonpointer-3.12-py3-none-any.whl
+URL=https://files.pythonhosted.org/packages/da/ff/e7a00ac6c2b2d9dbbe6726e3fa8ceedb3c06a6a02eb2861f920bf6258651/jsonpointer-3.13-py3-none-any.whl
 mkdir -p dist src/python3-jsonpointer
 curl -fL -o dist/$(basename $URL) $URL
-echo "89f391335ee2719ae72149e1bf30a4d4c7c5d92f15a3f53faa8d20cc7c6c7f19  dist/$(basename $URL)" | sha256sum -c -
+echo "692647a7b826f64d834c113338178b1f30517ca186f1bc784dbdb69c81d0ad52  dist/$(basename $URL)" | sha256sum -c -
 tar xf dist/$(basename $URL) -C src/python3-jsonpointer --strip-components=1
 ```
 
@@ -190,13 +190,15 @@ Results recorded in [`tests/results/`](../../tests/results/) (`scripts/record-re
 | Arch | Target | Installed from | Version | Result | Date | Log |
 |---|---|---|---|---|---|---|
 | aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | python3-jsonpointer 3.12-r0 | ✅ PASS | 2026-12-12 | [log](../../tests/logs/8.0.6/aarch64le/python3-jsonpointer-3.12-r0.log) |
+| aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | python3-jsonpointer 3.13-r0 | ✅ PASS | 2026-12-25 | [log](../../tests/logs/8.0.6/aarch64le/python3-jsonpointer-3.13-r0.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | python3-jsonpointer 3.12-r0 | ✅ PASS | 2026-12-13 | [log](../../tests/logs/8.0.6/x86_64/python3-jsonpointer-3.12-r0.log) |
+| x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | python3-jsonpointer 3.13-r0 | ✅ PASS | 2026-12-25 | [log](../../tests/logs/8.0.6/x86_64/python3-jsonpointer-3.13-r0.log) |
 
 The targets are stock QNX SDP 8.0 QEMU images; [docs/qemu-test-vms.md](../../docs/qemu-test-vms.md) shows how to build the same ones and run the same commands yourself.
 
 ## Versions
 
-This recipe builds **3.12**. Every version stays available: packages in `dists/8.0/<arch>/` (`apk add python3-jsonpointer=<version>`), sources in `ported/python3-jsonpointer/<version>/`, results per version in `tests/results/`. Newer upstream releases: `scripts/check-updates python3-jsonpointer`; port one with `scripts/port-update python3-jsonpointer`.
+This recipe builds **3.13**. Kept from earlier: `3.12` ([recipe and patches](versions/3.12/)). Every version stays available: packages in `dists/8.0/<arch>/` (`apk add python3-jsonpointer=<version>`), sources in `ported/python3-jsonpointer/<version>/`, results per version in `tests/results/`. Newer upstream releases: `scripts/check-updates python3-jsonpointer`; port one with `scripts/port-update python3-jsonpointer`.
 
 <details><summary>recipe.sh</summary>
 
@@ -206,9 +208,9 @@ This recipe builds **3.12**. Every version stays available: packages in `dists/8
 # the wheel's .data/scripts (installed into bin/ like pip does).
 # Pure Python: the published wheel is platform independent, so it is
 # installed as released (see scripts/lib/pywheel.sh).
-VERSION=3.12
-TARBALL=https://files.pythonhosted.org/packages/72/07/3c953fceee478798f6bdf7b39e0da0793f437e8b5f9e9e1360fba32fb25c/jsonpointer-3.12-py3-none-any.whl
-SHA256=89f391335ee2719ae72149e1bf30a4d4c7c5d92f15a3f53faa8d20cc7c6c7f19
+VERSION=3.13
+TARBALL=https://files.pythonhosted.org/packages/da/ff/e7a00ac6c2b2d9dbbe6726e3fa8ceedb3c06a6a02eb2861f920bf6258651/jsonpointer-3.13-py3-none-any.whl
+SHA256=692647a7b826f64d834c113338178b1f30517ca186f1bc784dbdb69c81d0ad52
 DEPS="python3"
 # Python modules are imported, not linked: what they need is named here.
 RUNTIME_DEPS="python3"

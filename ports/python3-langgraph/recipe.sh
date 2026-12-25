@@ -5,9 +5,9 @@
 # and subgraphs.
 # Pure Python: the published wheel is platform independent, so it is
 # installed as released (see scripts/lib/pywheel.sh).
-VERSION=1.3.5
-TARBALL=https://files.pythonhosted.org/packages/8c/f1/961fcdcc009a73273f1799d335d5af962c628749377b0e6ca6deeb1eb5d0/langgraph-1.3.5-py3-none-any.whl
-SHA256=4648dbd433761e0a38049e470225ad17c9163808beb1c8fabc7019f166a2dd14
+VERSION=1.3.6
+TARBALL=https://files.pythonhosted.org/packages/9f/99/5017f6757974ebedb130f564814ce21e8daf083279e1ead445b707519eff/langgraph-1.3.6-py3-none-any.whl
+SHA256=08916aa216b6da82669f1e4d733633ab32248398696c43eb60a0148c175b03d7
 DEPS="python3 python3-langchain-core python3-langgraph-checkpoint python3-langgraph-prebuilt python3-langgraph-sdk python3-pydantic python3-xxhash"
 # Python modules are imported, not linked: what they need is named here.
 RUNTIME_DEPS="python3 python3-langchain-core python3-langgraph-checkpoint python3-langgraph-prebuilt python3-langgraph-sdk python3-pydantic python3-xxhash"

@@ -1,4 +1,4 @@
-# opencl-headers 2026.05.29
+# opencl-headers 2026.12.21
 
 > Khronos OpenCL C API headers (CL/cl.h and extensions, OpenCL 1.0 to 3.0)
 
@@ -6,7 +6,7 @@
 
 | | |
 |---|---|
-| Upstream | https://github.com/KhronosGroup/OpenCL-Headers.git (tag `v2026.05.29`) |
+| Upstream | https://github.com/KhronosGroup/OpenCL-Headers.git (tag `v2026.12.21`) |
 | Build system | CMake |
 | QNX patches | 0 |
 | Build dependencies | none |
@@ -69,7 +69,7 @@ No other component has to be built first.
 ### 2. Get the upstream source
 
 ```bash
-git clone --depth 1 -b v2026.05.29 --recurse-submodules --shallow-submodules \
+git clone --depth 1 -b v2026.12.21 --recurse-submodules --shallow-submodules \
     https://github.com/KhronosGroup/OpenCL-Headers.git src/opencl-headers
 ```
 
@@ -194,15 +194,17 @@ Results recorded in [`tests/results/`](../../tests/results/) (`scripts/record-re
 | aarch64le | QEMU aarch64le, vanilla mkqnximage image | apk:local-dists | opencl-headers 2026.05.29-r0 | ✅ PASS | 2026-11-13 | [log](../../tests/logs/aarch64le/opencl-headers-2026.05.29-r0.log) |
 | aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | opencl-headers 2026.05.29-r0 | ✅ PASS | 2026-11-21 | [log](../../tests/logs/8.0.6/aarch64le/opencl-headers-2026.05.29-r0.log) |
 | aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | opencl-headers 2026.05.29-r1 | ✅ PASS | 2026-11-27 | [log](../../tests/logs/8.0.6/aarch64le/opencl-headers-2026.05.29-r1.log) |
+| aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | opencl-headers 2026.12.21-r0 | ✅ PASS | 2026-12-25 | [log](../../tests/logs/8.0.6/aarch64le/opencl-headers-2026.12.21-r0.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image | apk:local-dists | opencl-headers 2026.05.29-r0 | ✅ PASS | 2026-11-13 | [log](../../tests/logs/x86_64/opencl-headers-2026.05.29-r0.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | opencl-headers 2026.05.29-r0 | ✅ PASS | 2026-11-21 | [log](../../tests/logs/8.0.6/x86_64/opencl-headers-2026.05.29-r0.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | opencl-headers 2026.05.29-r1 | ✅ PASS | 2026-11-27 | [log](../../tests/logs/8.0.6/x86_64/opencl-headers-2026.05.29-r1.log) |
+| x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | opencl-headers 2026.12.21-r0 | ✅ PASS | 2026-12-25 | [log](../../tests/logs/8.0.6/x86_64/opencl-headers-2026.12.21-r0.log) |
 
 The targets are stock QNX SDP 8.0 QEMU images; [docs/qemu-test-vms.md](../../docs/qemu-test-vms.md) shows how to build the same ones and run the same commands yourself.
 
 ## Versions
 
-This recipe builds **2026.05.29**. Every version stays available: packages in `dists/8.0/<arch>/` (`apk add opencl-headers=<version>`), sources in `ported/opencl-headers/<version>/`, results per version in `tests/results/`. Newer upstream releases: `scripts/check-updates opencl-headers`; port one with `scripts/port-update opencl-headers`.
+This recipe builds **2026.12.21**. Kept from earlier: `2026.05.29` ([recipe and patches](versions/2026.05.29/)). Every version stays available: packages in `dists/8.0/<arch>/` (`apk add opencl-headers=<version>`), sources in `ported/opencl-headers/<version>/`, results per version in `tests/results/`. Newer upstream releases: `scripts/check-updates opencl-headers`; port one with `scripts/port-update opencl-headers`.
 
 <details><summary>recipe.sh</summary>
 
@@ -218,7 +220,7 @@ This recipe builds **2026.05.29**. Every version stays available: packages in `d
 # Nothing had to change for QNX: cl_platform.h takes its fixed-width types
 # from <stdint.h> on every non-Windows compiler. The upstream tests are host
 # programs and are left out.
-VERSION=2026.05.29; GIT=https://github.com/KhronosGroup/OpenCL-Headers.git; REF=v2026.05.29
+VERSION=2026.12.21; GIT=https://github.com/KhronosGroup/OpenCL-Headers.git; REF=v2026.12.21
 DEPS=""
 # computelibrary bundles an older copy of these headers; its recipe leaves
 # them out and depends on this component.

@@ -260,11 +260,13 @@ Results recorded in [`tests/results/`](../../tests/results/) (`scripts/record-re
 | aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | xarchiver 0.5.4.27-r2 | ❌ FAIL | 2026-11-25 | [log](../../tests/logs/8.0.6/aarch64le/xarchiver-0.5.4.27-r2.log) |
 | aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | xarchiver 0.5.4.27-r3 | ✅ PASS | 2026-12-08 | [log](../../tests/logs/8.0.6/aarch64le/xarchiver-0.5.4.27-r3.log) |
 | aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | xarchiver 0.5.4.27-r4 | ✅ PASS | 2026-12-12 | [log](../../tests/logs/8.0.6/aarch64le/xarchiver-0.5.4.27-r4.log) |
+| aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | xarchiver 0.5.4.27-r5 | ✅ PASS | 2026-12-24 | [log](../../tests/logs/8.0.6/aarch64le/xarchiver-0.5.4.27-r5.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | xarchiver 0.5.4.27-r0 | ❌ FAIL | 2026-11-25 | [log](../../tests/logs/8.0.6/x86_64/xarchiver-0.5.4.27-r0.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | xarchiver 0.5.4.27-r1 | ❌ FAIL | 2026-11-25 | [log](../../tests/logs/8.0.6/x86_64/xarchiver-0.5.4.27-r1.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | xarchiver 0.5.4.27-r2 | ❌ FAIL | 2026-11-25 | [log](../../tests/logs/8.0.6/x86_64/xarchiver-0.5.4.27-r2.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | xarchiver 0.5.4.27-r3 | ✅ PASS | 2026-12-08 | [log](../../tests/logs/8.0.6/x86_64/xarchiver-0.5.4.27-r3.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | xarchiver 0.5.4.27-r4 | ✅ PASS | 2026-12-12 | [log](../../tests/logs/8.0.6/x86_64/xarchiver-0.5.4.27-r4.log) |
+| x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | xarchiver 0.5.4.27-r5 | ✅ PASS | 2026-12-24 | [log](../../tests/logs/8.0.6/x86_64/xarchiver-0.5.4.27-r5.log) |
 
 The targets are stock QNX SDP 8.0 QEMU images; [docs/qemu-test-vms.md](../../docs/qemu-test-vms.md) shows how to build the same ones and run the same commands yourself.
 

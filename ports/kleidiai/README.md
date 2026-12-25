@@ -1,4 +1,4 @@
-# kleidiai 1.9.0
+# kleidiai 1.35.0
 
 > Arm micro-kernels for AI workloads (matrix multiplication, packing)
 
@@ -6,9 +6,9 @@
 
 | | |
 |---|---|
-| Upstream | https://github.com/ARM-software/kleidiai.git (tag `v1.9.0`) |
+| Upstream | https://github.com/ARM-software/kleidiai.git (tag `v1.35.0`) |
 | Build system | CMake |
-| QNX patches | 0 |
+| QNX patches | 1 |
 | Build dependencies | none |
 | Run-time dependencies | none (QNX SDP only) |
 | Targets | QNX SDP 8.0 — `aarch64le`, `x86_64` |
@@ -39,13 +39,29 @@ No other component has to be built first.
 ### 2. Get the upstream source
 
 ```bash
-git clone --depth 1 -b v1.9.0 --recurse-submodules --shallow-submodules \
+git clone --depth 1 -b v1.35.0 --recurse-submodules --shallow-submodules \
     https://github.com/ARM-software/kleidiai.git src/kleidiai
 ```
 
 ### 3. Apply the QNX patches
 
-None — the upstream source builds for QNX unmodified; everything QNX-specific is in the configuration below and in the shared toolchain files.
+1 patch(es), each a separate file in [`patches/`](patches/), applied in order:
+
+```bash
+patch -p1 -d src/kleidiai < ports/kleidiai/patches/0001-gcc12-ice-no-tree-vectorize.patch
+```
+
+**[`0001-gcc12-ice-no-tree-vectorize.patch`](patches/0001-gcc12-ice-no-tree-vectorize.patch)** — Build kai_lhs_quant_pack_qai8dxp_bf16_neon.c without auto-vectorisation on GCC 12.
+
+> The QNX SDP 8.0 compiler is GCC 12.2. At -O3 it fails on this file with
+> "internal compiler error: in vect_transform_reduction, at
+> tree-vect-loop.cc:7457" (GIMPLE pass: vect), in the scalar loops of
+> kai_run_lhs_quant_pack_qai8dxp_bf16_neon that finish the per-row minimum
+> and maximum. The kernel itself is NEON intrinsics; -fno-tree-vectorize for
+> this one file, and only for GCC older than 13, keeps the compiler from
+> vectorising those few remaining scalar loops; what they compute is unchanged.
+
+Touches: `CMakeLists.txt` · Upstream status: Inappropriate [works around a defect of an old compiler]
 
 ### 4. Configure, build and install into the staging tree
 
@@ -69,7 +85,7 @@ Or all of steps 2–4 at once: `./scripts/qnxbuild -a $QNX_ARCH kleidiai`.
 
 ### 5. What it installs
 
-130 files under `/usr/local`: 1 shared-library entries, 125 headers.
+226 files under `/usr/local`: 1 shared-library entries, 221 headers.
 
 ```
 /usr/local/lib/libkleidiai.so
@@ -144,12 +160,13 @@ Results recorded in [`tests/results/`](../../tests/results/) (`scripts/record-re
 |---|---|---|---|---|---|---|
 | aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | kleidiai 1.9.0-r0 | ✅ PASS | 2026-12-04 | [log](../../tests/logs/8.0.6/aarch64le/kleidiai-1.9.0-r0.log) |
 | aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | kleidiai 1.9.0-r1 | ✅ PASS | 2026-12-05 | [log](../../tests/logs/8.0.6/aarch64le/kleidiai-1.9.0-r1.log) |
+| aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | kleidiai 1.35.0-r0 | ✅ PASS | 2026-12-24 | [log](../../tests/logs/8.0.6/aarch64le/kleidiai-1.35.0-r0.log) |
 
 The targets are stock QNX SDP 8.0 QEMU images; [docs/qemu-test-vms.md](../../docs/qemu-test-vms.md) shows how to build the same ones and run the same commands yourself.
 
 ## Versions
 
-This recipe builds **1.9.0**. Every version stays available: packages in `dists/8.0/<arch>/` (`apk add kleidiai=<version>`), sources in `ported/kleidiai/<version>/`, results per version in `tests/results/`. Newer upstream releases: `scripts/check-updates kleidiai`; port one with `scripts/port-update kleidiai`.
+This recipe builds **1.35.0**. Kept from earlier: `1.9.0` ([recipe and patches](versions/1.9.0/)). Every version stays available: packages in `dists/8.0/<arch>/` (`apk add kleidiai=<version>`), sources in `ported/kleidiai/<version>/`, results per version in `tests/results/`. Newer upstream releases: `scripts/check-updates kleidiai`; port one with `scripts/port-update kleidiai`.
 
 <details><summary>recipe.sh</summary>
 
@@ -162,7 +179,7 @@ This recipe builds **1.9.0**. Every version stays available: packages in `dists/
 # Upstream's unit tests are left out: their CPU-feature check reads Linux's
 # getauxval/hwcaps and has no QNX branch; tests/src/test_kleidiai.c checks a
 # NEON kernel against a plain C reference instead.
-VERSION=1.9.0; GIT=https://github.com/ARM-software/kleidiai.git; REF=v1.9.0
+VERSION=1.35.0; GIT=https://github.com/ARM-software/kleidiai.git; REF=v1.35.0
 DEPS=""
 BUILDSYS=cmake
 ARCHES_SUPPORTED="aarch64le"

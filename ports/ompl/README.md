@@ -1,4 +1,4 @@
-# ompl 1.7.0
+# ompl 2.0.3
 
 > Open Motion Planning Library: sampling-based motion planners (RRT, PRM, KPIECE, BIT*)
 
@@ -6,9 +6,9 @@
 
 | | |
 |---|---|
-| Upstream | https://github.com/ompl/ompl.git (tag `1.7.0`) |
+| Upstream | https://github.com/ompl/ompl.git (tag `2.0.3`) |
 | Build system | CMake |
-| QNX patches | 0 |
+| QNX patches | 1 |
 | Build dependencies | [`boost`](../boost/) [`eigen`](../eigen/) |
 | Run-time dependencies | [`boost`](../boost/) |
 | Targets | QNX SDP 8.0 — `aarch64le`, `x86_64` |
@@ -81,13 +81,21 @@ source ./env.sh aarch64le              # or x86_64; once per shell
 ### 2. Get the upstream source
 
 ```bash
-git clone --depth 1 -b 1.7.0 --recurse-submodules --shallow-submodules \
+git clone --depth 1 -b 2.0.3 --recurse-submodules --shallow-submodules \
     https://github.com/ompl/ompl.git src/ompl
 ```
 
 ### 3. Apply the QNX patches
 
-None — the upstream source builds for QNX unmodified; everything QNX-specific is in the configuration below and in the shared toolchain files.
+1 patch(es), each a separate file in [`patches/`](patches/), applied in order:
+
+```bash
+patch -p1 -d src/ompl < ports/ompl/patches/0001-eigen-5-include-dir-from-target.patch
+```
+
+**[`0001-eigen-5-include-dir-from-target.patch`](patches/0001-eigen-5-include-dir-from-target.patch)** — Eigen 5's package file defines only the Eigen3::Eigen target, so EIGEN3_INCLUDE_DIRS was empty and the installed omplConfig.cmake no longer listed Eigen's include directory in OMPL_INCLUDE_DIRS. Take it from the target.
+
+Touches: `CMakeModules/OMPLDependencies.cmake` · Upstream status: Pending
 
 ### 4. Configure, build and install into the staging tree
 
@@ -96,34 +104,35 @@ cmake -S src/ompl -B build/$QNX_ARCH/ompl -G Ninja \
       -DCMAKE_TOOLCHAIN_FILE=$PWD/toolchain/qnx-$QNX_ARCH.cmake \
       -DCMAKE_BUILD_TYPE=Release -DCMAKE_INSTALL_PREFIX=/usr/local \
       -DCMAKE_POLICY_VERSION_MINIMUM=3.5 -DBUILD_TESTING=OFF \
-      -DOMPL_BUILD_PYBINDINGS=OFF \
-      -DOMPL_BUILD_PYTESTS=OFF \
+      -DOMPL_BUILD_PYTHON_BINDINGS=OFF \
+      -DOMPL_BUILD_VAMP=OFF \
       -DOMPL_BUILD_DEMOS=OFF \
       -DOMPL_BUILD_TESTS=OFF \
-      -DOMPL_REGISTRATION=OFF \
-      -DPYTHON_EXEC=/usr/bin/python3 \
+      -DCMAKE_DISABLE_FIND_PACKAGE_Python=ON \
       -DCMAKE_DISABLE_FIND_PACKAGE_spot=ON \
       -DCMAKE_DISABLE_FIND_PACKAGE_Triangle=ON \
       -DCMAKE_DISABLE_FIND_PACKAGE_flann=ON \
-      -DCMAKE_DISABLE_FIND_PACKAGE_ODE=ON
+      -DCMAKE_DISABLE_FIND_PACKAGE_yaml-cpp=ON \
+      -DCMAKE_DISABLE_FIND_PACKAGE_Doxygen=ON
 cmake --build build/$QNX_ARCH/ompl -j$(nproc)
 DESTDIR=$STAGE cmake --install build/$QNX_ARCH/ompl
 ```
 
 Why the configuration looks like this (from [`recipe.sh`](recipe.sh)):
 
-- OMPL, the Open Motion Planning Library: sampling-based motion planners (RRT, RRT*, PRM, KPIECE, BIT*, ...) over state spaces such as SE(2), SE(3) and real vector spaces. MoveIt 2 plans with it (moveit_planners_ompl). The C++ library only: the Python bindings (Py++/castxml), demos and tests are not built. PYTHON_EXEC names the build host's interpreter: OMPL's own FindPython otherwise found the staged QNX python3, could not run it and stopped ("list GET given empty list").
+- OMPL, the Open Motion Planning Library: sampling-based motion planners (RRT, RRT*, PRM, KPIECE, BIT*, ...) over state spaces such as SE(2), SE(3) and real vector spaces. MoveIt 2 plans with it (moveit_planners_ompl). The C++ library only: the Python bindings (nanobind, new in 2.0), the VAMP backend (a git submodule; SIMD collision checking for a fixed set of robots), demos and tests are not built. Python is not looked for at all: OMPL would otherwise add its nanobind copy to the build.
 
 Or all of steps 2–4 at once: `./scripts/qnxbuild -a $QNX_ARCH ompl`.
 
 ### 5. What it installs
 
-413 files under `/usr/local`: 3 shared-library entries, 309 headers.
+467 files under `/usr/local`: 3 shared-library entries, 1 programs, 334 headers.
 
 ```
 /usr/local/lib/libompl.so
-/usr/local/lib/libompl.so.1.7.0
-/usr/local/lib/libompl.so.18
+/usr/local/lib/libompl.so.19
+/usr/local/lib/libompl.so.2.0.3
+/usr/local/bin/ompl_benchmark_statistics.py
 ```
 
 The complete list is `stage/<arch>/.manifest/ompl` after a build.
@@ -199,18 +208,22 @@ Results recorded in [`tests/results/`](../../tests/results/) (`scripts/record-re
 | aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | ompl 1.7.0-r2 | ✅ PASS | 2026-12-08 | [log](../../tests/logs/8.0.6/aarch64le/ompl-1.7.0-r2.log) |
 | aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | ompl 1.7.0-r3 | ✅ PASS | 2026-12-08 | [log](../../tests/logs/8.0.6/aarch64le/ompl-1.7.0-r3.log) |
 | aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | ompl 1.7.0-r4 | ✅ PASS | 2026-12-17 | [log](../../tests/logs/8.0.6/aarch64le/ompl-1.7.0-r4.log) |
+| aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | ompl 1.7.0-r5 | ✅ PASS | 2026-12-25 | [log](../../tests/logs/8.0.6/aarch64le/ompl-1.7.0-r5.log) |
+| aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | ompl 2.0.3-r0 | ✅ PASS | 2026-12-25 | [log](../../tests/logs/8.0.6/aarch64le/ompl-2.0.3-r0.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image | apk:local-dists | ompl 1.7.0-r0 | ✅ PASS | 2026-11-05 | [log](../../tests/logs/x86_64/ompl-1.7.0-r0.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | ompl 1.7.0-r0 | ✅ PASS | 2026-11-24 | [log](../../tests/logs/8.0.6/x86_64/ompl-1.7.0-r0.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | ompl 1.7.0-r1 | ✅ PASS | 2026-11-27 | [log](../../tests/logs/8.0.6/x86_64/ompl-1.7.0-r1.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | ompl 1.7.0-r2 | ✅ PASS | 2026-12-08 | [log](../../tests/logs/8.0.6/x86_64/ompl-1.7.0-r2.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | ompl 1.7.0-r3 | ✅ PASS | 2026-12-08 | [log](../../tests/logs/8.0.6/x86_64/ompl-1.7.0-r3.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | ompl 1.7.0-r4 | ✅ PASS | 2026-12-17 | [log](../../tests/logs/8.0.6/x86_64/ompl-1.7.0-r4.log) |
+| x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | ompl 1.7.0-r5 | ✅ PASS | 2026-12-25 | [log](../../tests/logs/8.0.6/x86_64/ompl-1.7.0-r5.log) |
+| x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | ompl 2.0.3-r0 | ✅ PASS | 2026-12-25 | [log](../../tests/logs/8.0.6/x86_64/ompl-2.0.3-r0.log) |
 
 The targets are stock QNX SDP 8.0 QEMU images; [docs/qemu-test-vms.md](../../docs/qemu-test-vms.md) shows how to build the same ones and run the same commands yourself.
 
 ## Versions
 
-This recipe builds **1.7.0**. Every version stays available: packages in `dists/8.0/<arch>/` (`apk add ompl=<version>`), sources in `ported/ompl/<version>/`, results per version in `tests/results/`. Newer upstream releases: `scripts/check-updates ompl`; port one with `scripts/port-update ompl`.
+This recipe builds **2.0.3**. Kept from earlier: `1.7.0` ([recipe and patches](versions/1.7.0/)). Every version stays available: packages in `dists/8.0/<arch>/` (`apk add ompl=<version>`), sources in `ported/ompl/<version>/`, results per version in `tests/results/`. Newer upstream releases: `scripts/check-updates ompl`; port one with `scripts/port-update ompl`.
 
 <details><summary>recipe.sh</summary>
 
@@ -218,16 +231,17 @@ This recipe builds **1.7.0**. Every version stays available: packages in `dists/
 # OMPL, the Open Motion Planning Library: sampling-based motion planners (RRT,
 # RRT*, PRM, KPIECE, BIT*, ...) over state spaces such as SE(2), SE(3) and
 # real vector spaces. MoveIt 2 plans with it (moveit_planners_ompl).
-# The C++ library only: the Python bindings (Py++/castxml), demos and tests
-# are not built. PYTHON_EXEC names the build host's interpreter: OMPL's own
-# FindPython otherwise found the staged QNX python3, could not run it and
-# stopped ("list GET given empty list").
-VERSION=1.7.0; GIT=https://github.com/ompl/ompl.git; REF=1.7.0
+# The C++ library only: the Python bindings (nanobind, new in 2.0), the VAMP
+# backend (a git submodule; SIMD collision checking for a fixed set of
+# robots), demos and tests are not built. Python is not looked for at all:
+# OMPL would otherwise add its nanobind copy to the build.
+VERSION=2.0.3; GIT=https://github.com/ompl/ompl.git; REF=2.0.3
 DEPS="boost eigen"
 BUILDSYS=cmake
-CMAKE_ARGS_EXTRA=( -DOMPL_BUILD_PYBINDINGS=OFF -DOMPL_BUILD_PYTESTS=OFF -DOMPL_BUILD_DEMOS=OFF -DOMPL_BUILD_TESTS=OFF
-                   -DOMPL_REGISTRATION=OFF -DPYTHON_EXEC=/usr/bin/python3 -DCMAKE_DISABLE_FIND_PACKAGE_spot=ON
-                   -DCMAKE_DISABLE_FIND_PACKAGE_Triangle=ON -DCMAKE_DISABLE_FIND_PACKAGE_flann=ON -DCMAKE_DISABLE_FIND_PACKAGE_ODE=ON )
+CMAKE_ARGS_EXTRA=( -DOMPL_BUILD_PYTHON_BINDINGS=OFF -DOMPL_BUILD_VAMP=OFF -DOMPL_BUILD_DEMOS=OFF -DOMPL_BUILD_TESTS=OFF
+                   -DCMAKE_DISABLE_FIND_PACKAGE_Python=ON -DCMAKE_DISABLE_FIND_PACKAGE_spot=ON
+                   -DCMAKE_DISABLE_FIND_PACKAGE_Triangle=ON -DCMAKE_DISABLE_FIND_PACKAGE_flann=ON
+                   -DCMAKE_DISABLE_FIND_PACKAGE_yaml-cpp=ON -DCMAKE_DISABLE_FIND_PACKAGE_Doxygen=ON )
 ```
 </details>
 

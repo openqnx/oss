@@ -1,10 +1,10 @@
 # xterm: the X terminal emulator (VT102/VT220/VT420 and xterm control sequences,
 # 256 and direct colour, Unicode, sixel graphics, Tektronix 4014).
-VERSION=414
-# Release tarball, signed by its author (xterm-414.tgz.asc, key 1988 2D92 DDA4
-# C400 C22C 0D56 CC2A F447 2167 BE03, Thomas E. Dickey; Good signature 2026-12-21).
-TARBALL=https://invisible-island.net/archives/xterm/xterm-414.tgz
-SHA256=1c51b31fa05e07cc4d9f18d72b1ceb5cb7bebb6575118f99e6fe2539467ad2b4
+VERSION=415
+# Release tarball, signed by its author (xterm-415.tgz.asc, key 1988 2D92 DDA4
+# C400 C22C 0D56 CC2A F447 2167 BE03, Thomas E. Dickey; good signature).
+TARBALL=https://invisible-island.net/archives/xterm/xterm-415.tgz
+SHA256=e49e735169ce84f1f9e389f5e84862740f0cc98711bb81f6b9260e41990bd989
 # libxaw: xterm's menus and scrollbar are Athena widgets (configure stops without them).
 # libxft/fontconfig/freetype: anti-aliased TrueType fonts (-fa); libxpm: the colour icon;
 # libxinerama: maximizing to one monitor; ncurses: the terminal database. The

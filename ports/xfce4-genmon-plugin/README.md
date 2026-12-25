@@ -1,4 +1,4 @@
-# xfce4-genmon-plugin 4.3.0
+# xfce4-genmon-plugin 4.3.1
 
 > Xfce panel plugin showing the output of a command or script, run periodically
 
@@ -6,8 +6,8 @@
 
 | | |
 |---|---|
-| Upstream | https://archive.xfce.org/src/panel-plugins/xfce4-genmon-plugin/4.3/xfce4-genmon-plugin-4.3.0.tar.xz |
-| SHA-256 | `077197911d84e5ba22e7bb895ce6c038dbbd8e8e0067ed6f4e48502b7167a282` |
+| Upstream | https://archive.xfce.org/src/panel-plugins/xfce4-genmon-plugin/4.3/xfce4-genmon-plugin-4.3.1.tar.xz |
+| SHA-256 | `3798946d67dc3db0c45eace5db31a0aed9a37a7b13db807d14a40b08ae647c71` |
 | Build system | Meson |
 | QNX patches | 0 |
 | Build dependencies | [`glib`](../glib/) [`gtk3`](../gtk3/) [`libxfce4util`](../libxfce4util/) [`libxfce4ui`](../libxfce4ui/) [`xfconf`](../xfconf/) [`xfce4-panel`](../xfce4-panel/) |
@@ -79,10 +79,10 @@ source ./env.sh aarch64le              # or x86_64; once per shell
 ### 2. Get the upstream source
 
 ```bash
-URL=https://archive.xfce.org/src/panel-plugins/xfce4-genmon-plugin/4.3/xfce4-genmon-plugin-4.3.0.tar.xz
+URL=https://archive.xfce.org/src/panel-plugins/xfce4-genmon-plugin/4.3/xfce4-genmon-plugin-4.3.1.tar.xz
 mkdir -p dist src/xfce4-genmon-plugin
 curl -fL -o dist/$(basename $URL) $URL
-echo "077197911d84e5ba22e7bb895ce6c038dbbd8e8e0067ed6f4e48502b7167a282  dist/$(basename $URL)" | sha256sum -c -
+echo "3798946d67dc3db0c45eace5db31a0aed9a37a7b13db807d14a40b08ae647c71  dist/$(basename $URL)" | sha256sum -c -
 tar xf dist/$(basename $URL) -C src/xfce4-genmon-plugin --strip-components=1
 ```
 
@@ -111,7 +111,7 @@ Or all of steps 2–4 at once: `./scripts/qnxbuild -a $QNX_ARCH xfce4-genmon-plu
 
 ### 5. What it installs
 
-75 files under `/usr/local`.
+86 files under `/usr/local`.
 
 The complete list is `stage/<arch>/.manifest/xfce4-genmon-plugin` after a build.
 
@@ -190,14 +190,16 @@ Results recorded in [`tests/results/`](../../tests/results/) (`scripts/record-re
 |---|---|---|---|---|---|---|
 | aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | xfce4-genmon-plugin 4.3.0-r0 | ✅ PASS | 2026-11-25 | [log](../../tests/logs/8.0.6/aarch64le/xfce4-genmon-plugin-4.3.0-r0.log) |
 | aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | xfce4-genmon-plugin 4.3.0-r1 | ✅ PASS | 2026-11-28 | [log](../../tests/logs/8.0.6/aarch64le/xfce4-genmon-plugin-4.3.0-r1.log) |
+| aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | xfce4-genmon-plugin 4.3.1-r0 | ✅ PASS | 2026-12-25 | [log](../../tests/logs/8.0.6/aarch64le/xfce4-genmon-plugin-4.3.1-r0.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | xfce4-genmon-plugin 4.3.0-r0 | ✅ PASS | 2026-11-25 | [log](../../tests/logs/8.0.6/x86_64/xfce4-genmon-plugin-4.3.0-r0.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | xfce4-genmon-plugin 4.3.0-r1 | ✅ PASS | 2026-11-27 | [log](../../tests/logs/8.0.6/x86_64/xfce4-genmon-plugin-4.3.0-r1.log) |
+| x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | xfce4-genmon-plugin 4.3.1-r0 | ✅ PASS | 2026-12-25 | [log](../../tests/logs/8.0.6/x86_64/xfce4-genmon-plugin-4.3.1-r0.log) |
 
 The targets are stock QNX SDP 8.0 QEMU images; [docs/qemu-test-vms.md](../../docs/qemu-test-vms.md) shows how to build the same ones and run the same commands yourself.
 
 ## Versions
 
-This recipe builds **4.3.0**. Every version stays available: packages in `dists/8.0/<arch>/` (`apk add xfce4-genmon-plugin=<version>`), sources in `ported/xfce4-genmon-plugin/<version>/`, results per version in `tests/results/`. Newer upstream releases: `scripts/check-updates xfce4-genmon-plugin`; port one with `scripts/port-update xfce4-genmon-plugin`.
+This recipe builds **4.3.1**. Kept from earlier: `4.3.0` ([recipe and patches](versions/4.3.0/)). Every version stays available: packages in `dists/8.0/<arch>/` (`apk add xfce4-genmon-plugin=<version>`), sources in `ported/xfce4-genmon-plugin/<version>/`, results per version in `tests/results/`. Newer upstream releases: `scripts/check-updates xfce4-genmon-plugin`; port one with `scripts/port-update xfce4-genmon-plugin`.
 
 <details><summary>recipe.sh</summary>
 
@@ -208,11 +210,11 @@ This recipe builds **4.3.0**. Every version stays available: packages in `dists/
 # the output uses the <txt>, <img>, <bar>, <tool>, <click> tags. The way to
 # put a temperature, a voltage warning or any other reading in the panel
 # with a few lines of shell.
-VERSION=4.3.0
+VERSION=4.3.1
 # Release tarball, as for every Xfce package here: it carries the generated
 # sources a git checkout makes with xfce4-dev-tools.
-TARBALL=https://archive.xfce.org/src/panel-plugins/xfce4-genmon-plugin/4.3/xfce4-genmon-plugin-4.3.0.tar.xz
-SHA256=077197911d84e5ba22e7bb895ce6c038dbbd8e8e0067ed6f4e48502b7167a282
+TARBALL=https://archive.xfce.org/src/panel-plugins/xfce4-genmon-plugin/4.3/xfce4-genmon-plugin-4.3.1.tar.xz
+SHA256=3798946d67dc3db0c45eace5db31a0aed9a37a7b13db807d14a40b08ae647c71
 DEPS="glib gtk3 libxfce4util libxfce4ui xfconf xfce4-panel"
 # The panel loads the plugin; its settings are in xfconf (channel xfce4-panel).
 RUNTIME_DEPS="xfce4-panel xfconf"

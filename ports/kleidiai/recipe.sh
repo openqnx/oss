@@ -6,7 +6,7 @@
 # Upstream's unit tests are left out: their CPU-feature check reads Linux's
 # getauxval/hwcaps and has no QNX branch; tests/src/test_kleidiai.c checks a
 # NEON kernel against a plain C reference instead.
-VERSION=1.9.0; GIT=https://github.com/ARM-software/kleidiai.git; REF=v1.9.0
+VERSION=1.35.0; GIT=https://github.com/ARM-software/kleidiai.git; REF=v1.35.0
 DEPS=""
 BUILDSYS=cmake
 ARCHES_SUPPORTED="aarch64le"

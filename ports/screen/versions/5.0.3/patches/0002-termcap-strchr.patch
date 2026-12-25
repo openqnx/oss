@@ -1,0 +1,25 @@
+Use strchr() instead of the legacy index() in termcap.c.
+
+QNX's C library has no index() at all (not in <strings.h>, not in libc):
+termcap.c compiled with an implicit int-returning declaration, which on a
+64-bit target truncates the returned pointer, and the link fails. strchr()
+is the standard C function with the same meaning.
+
+Upstream-Status: QNX-specific
+
+--- a/termcap.c
++++ b/termcap.c
+@@ -865,11 +865,11 @@
+ 	const char *p, *pe;
+ 	int n, col = 0;
+ 
+-	if ((p = index(MakeTermcap(aflag), '=')) == NULL)
++	if ((p = strchr(MakeTermcap(aflag), '=')) == NULL)
+ 		return;
+ 	p++;
+ 	/* write termcap entry with wrapping */
+-	while ((pe = index(p, ':')))
++	while ((pe = strchr(p, ':')))
+ 	{
+ 		n = pe - p + 1;
+ 		if ((col > 8) && ((col + n) > TERMCAP_MAX_WIDTH))

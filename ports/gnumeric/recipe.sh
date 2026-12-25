@@ -2,9 +2,9 @@
 # library, solver, goal seek), charts (goffice), and the formats of other
 # spreadsheets: Excel (.xls, .xlsx), OpenDocument (.ods), CSV/text, Lotus,
 # Quattro Pro and more; ssconvert converts between them from the command line.
-VERSION=1.12.62
-TARBALL=https://download.gnome.org/sources/gnumeric/1.12/gnumeric-1.12.62.tar.xz
-SHA256=89331121321b9bad72d37af5a6d13a0a636f0fbb0880f0ea1f2cf8b7ab9ae631
+VERSION=1.12.63
+TARBALL=https://download.gnome.org/sources/gnumeric/1.12/gnumeric-1.12.63.tar.xz
+SHA256=235dd9961635f9f8d378cfbf53cf63c28090639cf5b6aa9e06fd52a6def1eeb4
 DEPS="glib gtk3 goffice libgsf libxml2 pango cairo zlib intltool gettext"
 RUNTIME_DEPS="goffice gsettings-desktop-schemas"
 BUILDSYS=autotools

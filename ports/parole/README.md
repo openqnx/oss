@@ -1,4 +1,4 @@
-# parole 4.20.0
+# parole 4.20.1
 
 > Xfce media player (GTK 3, GStreamer)
 
@@ -6,8 +6,8 @@
 
 | | |
 |---|---|
-| Upstream | https://archive.xfce.org/src/apps/parole/4.20/parole-4.20.0.tar.xz |
-| SHA-256 | `5cf753e670d6518701133eb860d8bceb3a08a496af6a2b7cc67b93320230c983` |
+| Upstream | https://archive.xfce.org/src/apps/parole/4.20/parole-4.20.1.tar.xz |
+| SHA-256 | `727e84f80f82d50c6d31d5f1d721393624812efd2d59fdd44d872daaf4e549a6` |
 | Build system | Meson |
 | QNX patches | 1 |
 | Build dependencies | [`glib`](../glib/) [`gtk3`](../gtk3/) [`dbus`](../dbus/) [`dbus-glib`](../dbus-glib/) [`libxfce4util`](../libxfce4util/) [`libxfce4ui`](../libxfce4ui/) [`xfconf`](../xfconf/) [`gstreamer`](../gstreamer/) [`gst-plugins-base`](../gst-plugins-base/) [`taglib`](../taglib/) [`libnotify`](../libnotify/) |
@@ -82,10 +82,10 @@ source ./env.sh aarch64le              # or x86_64; once per shell
 ### 2. Get the upstream source
 
 ```bash
-URL=https://archive.xfce.org/src/apps/parole/4.20/parole-4.20.0.tar.xz
+URL=https://archive.xfce.org/src/apps/parole/4.20/parole-4.20.1.tar.xz
 mkdir -p dist src/parole
 curl -fL -o dist/$(basename $URL) $URL
-echo "5cf753e670d6518701133eb860d8bceb3a08a496af6a2b7cc67b93320230c983  dist/$(basename $URL)" | sha256sum -c -
+echo "727e84f80f82d50c6d31d5f1d721393624812efd2d59fdd44d872daaf4e549a6  dist/$(basename $URL)" | sha256sum -c -
 tar xf dist/$(basename $URL) -C src/parole --strip-components=1
 ```
 
@@ -138,7 +138,7 @@ Or all of steps 2–4 at once: `./scripts/qnxbuild -a $QNX_ARCH parole`.
 
 ### 5. What it installs
 
-84 files under `/usr/local`, 1 programs, 8 headers.
+87 files under `/usr/local`, 1 programs, 8 headers.
 
 ```
 /usr/local/bin/parole
@@ -204,7 +204,7 @@ PASS parole
 
    - private D-Bus session bus
    - labwc up (headless)
-   - parole --version: 4.20.0
+   - parole --version: 4.20.1
    - parole --help lists --play and --volume
    - … Parole plugins load (ldd)
    - GStreamer pipeline wrote a WAVE file (… bytes)
@@ -216,15 +216,19 @@ Results recorded in [`tests/results/`](../../tests/results/) (`scripts/record-re
 | aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | parole 4.20.0-r0 | ✅ PASS | 2026-11-23 | [log](../../tests/logs/8.0.6/aarch64le/parole-4.20.0-r0.log) |
 | aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | parole 4.20.0-r0 | ✅ PASS | 2026-11-25 | [log](../../tests/logs/8.0.6/aarch64le/parole-4.20.0-r0.log) |
 | aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | parole 4.20.0-r1 | ✅ PASS | 2026-12-10 | [log](../../tests/logs/8.0.6/aarch64le/parole-4.20.0-r1.log) |
+| aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | parole 4.20.0-r2 | ✅ PASS | 2026-12-24 | [log](../../tests/logs/8.0.6/aarch64le/parole-4.20.0-r2.log) |
+| aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | parole 4.20.1-r0 | ✅ PASS | 2026-12-25 | [log](../../tests/logs/8.0.6/aarch64le/parole-4.20.1-r0.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | parole 4.20.0-r0 | ✅ PASS | 2026-11-23 | [log](../../tests/logs/8.0.6/x86_64/parole-4.20.0-r0.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | parole 4.20.0-r0 | ✅ PASS | 2026-11-25 | [log](../../tests/logs/8.0.6/x86_64/parole-4.20.0-r0.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | parole 4.20.0-r1 | ✅ PASS | 2026-12-10 | [log](../../tests/logs/8.0.6/x86_64/parole-4.20.0-r1.log) |
+| x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | parole 4.20.0-r2 | ✅ PASS | 2026-12-24 | [log](../../tests/logs/8.0.6/x86_64/parole-4.20.0-r2.log) |
+| x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | parole 4.20.1-r0 | ✅ PASS | 2026-12-25 | [log](../../tests/logs/8.0.6/x86_64/parole-4.20.1-r0.log) |
 
 The targets are stock QNX SDP 8.0 QEMU images; [docs/qemu-test-vms.md](../../docs/qemu-test-vms.md) shows how to build the same ones and run the same commands yourself.
 
 ## Versions
 
-This recipe builds **4.20.0**. Every version stays available: packages in `dists/8.0/<arch>/` (`apk add parole=<version>`), sources in `ported/parole/<version>/`, results per version in `tests/results/`. Newer upstream releases: `scripts/check-updates parole`; port one with `scripts/port-update parole`.
+This recipe builds **4.20.1**. Kept from earlier: `4.20.0` ([recipe and patches](versions/4.20.0/)). Every version stays available: packages in `dists/8.0/<arch>/` (`apk add parole=<version>`), sources in `ported/parole/<version>/`, results per version in `tests/results/`. Newer upstream releases: `scripts/check-updates parole`; port one with `scripts/port-update parole`.
 
 <details><summary>recipe.sh</summary>
 
@@ -233,9 +237,9 @@ This recipe builds **4.20.0**. Every version stays available: packages in `dists
 # network streams (HTTP, HLS/DASH through GStreamer) on the Wayland desktop.
 # No DRM: Widevine-protected services (Netflix and the like) cannot play --
 # their decryption module is closed and not available for QNX.
-VERSION=4.20.0
-TARBALL=https://archive.xfce.org/src/apps/parole/4.20/parole-4.20.0.tar.xz
-SHA256=5cf753e670d6518701133eb860d8bceb3a08a496af6a2b7cc67b93320230c983
+VERSION=4.20.1
+TARBALL=https://archive.xfce.org/src/apps/parole/4.20/parole-4.20.1.tar.xz
+SHA256=727e84f80f82d50c6d31d5f1d721393624812efd2d59fdd44d872daaf4e549a6
 DEPS="glib gtk3 dbus dbus-glib libxfce4util libxfce4ui xfconf gstreamer gst-plugins-base taglib libnotify"
 RUNTIME_DEPS="dbus gst-plugins-good gst-plugins-bad gst-libav"
 BUILDSYS=meson

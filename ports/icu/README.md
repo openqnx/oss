@@ -1,4 +1,4 @@
-# icu 76.1
+# icu 79.1
 
 > International Components for Unicode: Unicode and locale support libraries
 
@@ -6,8 +6,8 @@
 
 | | |
 |---|---|
-| Upstream | https://github.com/unicode-org/icu/releases/download/release-76-1/icu4c-76_1-src.tgz |
-| SHA-256 | `dfacb46bfe4747410472ce3e1144bf28a102feeaa4e3875bac9b4c6cf30f4f3e` |
+| Upstream | https://github.com/unicode-org/icu/releases/download/release-79.1/icu4c-79.1-sources.tgz |
+| SHA-256 | `06fa63ecb521048f8082f12ad988f6b678d90cbd88aafce24cbc94902b191d99` |
 | Build system | custom (see recipe) |
 | QNX patches | 2 |
 | Build dependencies | none |
@@ -73,10 +73,10 @@ No other component has to be built first.
 ### 2. Get the upstream source
 
 ```bash
-URL=https://github.com/unicode-org/icu/releases/download/release-76-1/icu4c-76_1-src.tgz
+URL=https://github.com/unicode-org/icu/releases/download/release-79.1/icu4c-79.1-sources.tgz
 mkdir -p dist src/icu
 curl -fL -o dist/$(basename $URL) $URL
-echo "dfacb46bfe4747410472ce3e1144bf28a102feeaa4e3875bac9b4c6cf30f4f3e  dist/$(basename $URL)" | sha256sum -c -
+echo "06fa63ecb521048f8082f12ad988f6b678d90cbd88aafce24cbc94902b191d99  dist/$(basename $URL)" | sha256sum -c -
 tar xf dist/$(basename $URL) -C src/icu --strip-components=1
 ```
 
@@ -123,7 +123,7 @@ S=src/icu/source; B=build/$QNX_ARCH/icu; mkdir -p $B
 
 ```bash
 do_configure() {
-  local HB="$BUILD_DIR/host/icu"
+  local HB="$BUILD_DIR/host/icu-$VERSION"
   if [ ! -f "$HB/config/icucross.mk" ]; then
     rm -rf "$HB"; mkdir -p "$HB"
     ( cd "$HB" && unset CC CXX CPP CFLAGS CXXFLAGS CPPFLAGS LDFLAGS \
@@ -132,11 +132,17 @@ do_configure() {
       && make -j"$(nproc)" ) >> "$LOG_DIR/icu-host.log" 2>&1 \
       || { echo "native ICU build failed -- see $LOG_DIR/icu-host.log"; return 1; }
   fi
+  # No -I/-L into the staging tree: ICU needs nothing from it, and an ICU that
+  # is already staged (an older version, when this one is an update) would be
+  # found there first. Its <unicode/uvernum.h> came before the source's own
+  # headers, so half of the declarations were renamed for the old version
+  # ("icu_76::UnicodeString" inside the 79 sources) and the build failed in
+  # common/; the old libicuuc/libicudata would have been linked the same way.
   cd "$B"
   CC="$QNX_HOST/usr/bin/$QNX_TRIPLE-gcc" \
   CXX="$QNX_HOST/usr/bin/$QNX_TRIPLE-g++" \
-  CPPFLAGS="-D_QNX_SOURCE -I$STAGE$PREFIX/include" \
-  LDFLAGS="-L$STAGE$PREFIX/lib -Wl,-rpath-link,$STAGE$PREFIX/lib -shared-libgcc" \
+  CPPFLAGS="-D_QNX_SOURCE" \
+  LDFLAGS="-shared-libgcc" \
   "$S/configure" --host="$QNX_TRIPLE" --prefix="$PREFIX" \
     --with-cross-build="$HB" \
     --enable-shared --disable-static \
@@ -154,31 +160,31 @@ do_install() { make -C "$B" DESTDIR="$STAGE" install; }
 
 Why the configuration looks like this (from [`recipe.sh`](recipe.sh)):
 
-- The release tarball, not the git tag: only the tarball carries the prebuilt data archive (source/data/in/icudt76l.dat). From git the build quietly produced the 7 KB stub libicudata, and every ICU user on the target had no locale data (Node.js: "Icu error" from Intl).
-- ICU's cross build needs a *native* ICU build first: its data and message tooling (pkgdata, genrb, ...) runs on the build machine, and configure wants that tree handed to it via --with-cross-build.
+- The release tarball, not the git tag: only the tarball carries the prebuilt data archive (source/data/in/icudt79l.dat). From git the build quietly produced the 7 KB stub libicudata, and every ICU user on the target had no locale data (Node.js: "Icu error" from Intl).
+- ICU's cross build needs a *native* ICU build first: its data and message tooling (pkgdata, genrb, ...) runs on the build machine, and configure wants that tree handed to it via --with-cross-build. The native tree is kept between builds, one per ICU version: its tools must be the same version as the source they are run on (they read and write the data archive of exactly that version), so a tree left by an older version is never reused.
 
 Or all of steps 2–4 at once: `./scripts/qnxbuild -a $QNX_ARCH icu`.
 
 ### 5. What it installs
 
-264 files under `/usr/local`: 18 shared-library entries, 17 programs, 203 headers.
+266 files under `/usr/local`: 18 shared-library entries, 17 programs, 205 headers.
 
 ```
 /usr/local/lib/libicudata.so
-/usr/local/lib/libicudata.so.76
-/usr/local/lib/libicudata.so.76.1
+/usr/local/lib/libicudata.so.79
+/usr/local/lib/libicudata.so.79.1
 /usr/local/lib/libicui18n.so
-/usr/local/lib/libicui18n.so.76
-/usr/local/lib/libicui18n.so.76.1
+/usr/local/lib/libicui18n.so.79
+/usr/local/lib/libicui18n.so.79.1
 /usr/local/lib/libicuio.so
-/usr/local/lib/libicuio.so.76
-/usr/local/lib/libicuio.so.76.1
+/usr/local/lib/libicuio.so.79
+/usr/local/lib/libicuio.so.79.1
 /usr/local/lib/libicutest.so
-/usr/local/lib/libicutest.so.76
-/usr/local/lib/libicutest.so.76.1
+/usr/local/lib/libicutest.so.79
+/usr/local/lib/libicutest.so.79.1
 /usr/local/lib/libicutu.so
-/usr/local/lib/libicutu.so.76
-/usr/local/lib/libicutu.so.76.1
+/usr/local/lib/libicutu.so.79
+/usr/local/lib/libicutu.so.79.1
 /usr/local/lib/libicuuc.so
 ...
 ```
@@ -264,35 +270,41 @@ Results recorded in [`tests/results/`](../../tests/results/) (`scripts/record-re
 | aarch64le | QEMU aarch64le, vanilla mkqnximage image | apk:local-dists | icu 76.1-r1 | ✅ PASS | 2026-11-01 | [log](../../tests/logs/aarch64le/icu-76.1-r1.log) |
 | aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | icu 76.1-r0 | ✅ PASS | 2026-11-24 | [log](../../tests/logs/8.0.6/aarch64le/icu-76.1-r0.log) |
 | aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | icu 76.1-r1 | ✅ PASS | 2026-11-27 | [log](../../tests/logs/8.0.6/aarch64le/icu-76.1-r1.log) |
+| aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | icu 79.1-r0 | ✅ PASS | 2026-12-24 | [log](../../tests/logs/8.0.6/aarch64le/icu-79.1-r0.log) |
 | x86_64 | QEMU x86_64 (mkqnximage image + SDP runtime libraries) | bundle | – | ✅ PASS | 2026-10-30 | – |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image | apk:local-dists | icu 76.1-r0 | ✅ PASS | 2026-10-31 | [log](../../tests/logs/x86_64/icu-76.1-r0.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image | apk:local-dists | icu 76.1-r1 | ✅ PASS | 2026-11-01 | [log](../../tests/logs/x86_64/icu-76.1-r1.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | icu 76.1-r0 | ✅ PASS | 2026-11-24 | [log](../../tests/logs/8.0.6/x86_64/icu-76.1-r0.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | icu 76.1-r1 | ✅ PASS | 2026-11-27 | [log](../../tests/logs/8.0.6/x86_64/icu-76.1-r1.log) |
+| x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | icu 79.1-r0 | ✅ PASS | 2026-12-24 | [log](../../tests/logs/8.0.6/x86_64/icu-79.1-r0.log) |
 
 The targets are stock QNX SDP 8.0 QEMU images; [docs/qemu-test-vms.md](../../docs/qemu-test-vms.md) shows how to build the same ones and run the same commands yourself.
 
 ## Versions
 
-This recipe builds **76.1**. Every version stays available: packages in `dists/8.0/<arch>/` (`apk add icu=<version>`), sources in `ported/icu/<version>/`, results per version in `tests/results/`. Newer upstream releases: `scripts/check-updates icu`; port one with `scripts/port-update icu`.
+This recipe builds **79.1**. Kept from earlier: `76.1` ([recipe and patches](versions/76.1/)). Every version stays available: packages in `dists/8.0/<arch>/` (`apk add icu=<version>`), sources in `ported/icu/<version>/`, results per version in `tests/results/`. Newer upstream releases: `scripts/check-updates icu`; port one with `scripts/port-update icu`.
 
 <details><summary>recipe.sh</summary>
 
 ```bash
-VERSION=76.1
+VERSION=79.1
 # The release tarball, not the git tag: only the tarball carries the prebuilt
-# data archive (source/data/in/icudt76l.dat). From git the build quietly
+# data archive (source/data/in/icudt79l.dat). From git the build quietly
 # produced the 7 KB stub libicudata, and every ICU user on the target had no
 # locale data (Node.js: "Icu error" from Intl).
-TARBALL=https://github.com/unicode-org/icu/releases/download/release-76-1/icu4c-76_1-src.tgz
-SHA256=dfacb46bfe4747410472ce3e1144bf28a102feeaa4e3875bac9b4c6cf30f4f3e
+TARBALL=https://github.com/unicode-org/icu/releases/download/release-79.1/icu4c-79.1-sources.tgz
+SHA256=06fa63ecb521048f8082f12ad988f6b678d90cbd88aafce24cbc94902b191d99
 SUBDIR=source
 BUILDSYS=custom
 # ICU's cross build needs a *native* ICU build first: its data and message
 # tooling (pkgdata, genrb, ...) runs on the build machine, and configure wants
 # that tree handed to it via --with-cross-build.
+# The native tree is kept between builds, one per ICU version: its tools must
+# be the same version as the source they are run on (they read and write the
+# data archive of exactly that version), so a tree left by an older version
+# is never reused.
 do_configure() {
-  local HB="$BUILD_DIR/host/icu"
+  local HB="$BUILD_DIR/host/icu-$VERSION"
   if [ ! -f "$HB/config/icucross.mk" ]; then
     rm -rf "$HB"; mkdir -p "$HB"
     ( cd "$HB" && unset CC CXX CPP CFLAGS CXXFLAGS CPPFLAGS LDFLAGS \
@@ -301,11 +313,17 @@ do_configure() {
       && make -j"$(nproc)" ) >> "$LOG_DIR/icu-host.log" 2>&1 \
       || { echo "native ICU build failed -- see $LOG_DIR/icu-host.log"; return 1; }
   fi
+  # No -I/-L into the staging tree: ICU needs nothing from it, and an ICU that
+  # is already staged (an older version, when this one is an update) would be
+  # found there first. Its <unicode/uvernum.h> came before the source's own
+  # headers, so half of the declarations were renamed for the old version
+  # ("icu_76::UnicodeString" inside the 79 sources) and the build failed in
+  # common/; the old libicuuc/libicudata would have been linked the same way.
   cd "$B"
   CC="$QNX_HOST/usr/bin/$QNX_TRIPLE-gcc" \
   CXX="$QNX_HOST/usr/bin/$QNX_TRIPLE-g++" \
-  CPPFLAGS="-D_QNX_SOURCE -I$STAGE$PREFIX/include" \
-  LDFLAGS="-L$STAGE$PREFIX/lib -Wl,-rpath-link,$STAGE$PREFIX/lib -shared-libgcc" \
+  CPPFLAGS="-D_QNX_SOURCE" \
+  LDFLAGS="-shared-libgcc" \
   "$S/configure" --host="$QNX_TRIPLE" --prefix="$PREFIX" \
     --with-cross-build="$HB" \
     --enable-shared --disable-static \

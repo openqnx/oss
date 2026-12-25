@@ -1,4 +1,4 @@
-VERSION=9.2.1547; GIT=https://github.com/vim/vim.git; REF=v9.2.1547
+VERSION=9.2.1588; GIT=https://github.com/vim/vim.git; REF=v9.2.1588
 # Also linked at run time (found by scripts/gen-dependency-index): libiconv libsodium
 DEPS="ncurses libiconv libsodium"
 BUILDSYS=autotools

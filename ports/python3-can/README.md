@@ -1,4 +1,4 @@
-# python3-can 4.6.1
+# python3-can 4.7.0
 
 > Controller Area Network interface module for Python (python-can), with a SocketCAN interface for QNX
 
@@ -6,8 +6,8 @@
 
 | | |
 |---|---|
-| Upstream | https://files.pythonhosted.org/packages/74/f9/a9d99d36dd33be5badb747801c9255c3c526171a5542092eaacc73350fb8/python_can-4.6.1.tar.gz |
-| SHA-256 | `290fea135d04b8504ebff33889cc6d301e2181a54099116609f940825ffe5005` |
+| Upstream | https://files.pythonhosted.org/packages/eb/ae/6fe4a5d1e970ab695d26657b0dc6c8a432df56a475aff7bab5bbda603bc2/python_can-4.7.0.tar.gz |
+| SHA-256 | `081931457a878fc5620e3214752288360dd2b300a0d51e44e7fc2bec7530e8f4` |
 | Build system | custom (see recipe) |
 | QNX patches | 1 |
 | Build dependencies | [`python3`](../python3/) [`python3-wrapt`](../python3-wrapt/) [`python3-packaging`](../python3-packaging/) [`python3-typing-extensions`](../python3-typing-extensions/) [`qnx-socketcan`](../qnx-socketcan/) |
@@ -79,10 +79,10 @@ source ./env.sh aarch64le              # or x86_64; once per shell
 ### 2. Get the upstream source
 
 ```bash
-URL=https://files.pythonhosted.org/packages/74/f9/a9d99d36dd33be5badb747801c9255c3c526171a5542092eaacc73350fb8/python_can-4.6.1.tar.gz
+URL=https://files.pythonhosted.org/packages/eb/ae/6fe4a5d1e970ab695d26657b0dc6c8a432df56a475aff7bab5bbda603bc2/python_can-4.7.0.tar.gz
 mkdir -p dist src/python3-can
 curl -fL -o dist/$(basename $URL) $URL
-echo "290fea135d04b8504ebff33889cc6d301e2181a54099116609f940825ffe5005  dist/$(basename $URL)" | sha256sum -c -
+echo "081931457a878fc5620e3214752288360dd2b300a0d51e44e7fc2bec7530e8f4  dist/$(basename $URL)" | sha256sum -c -
 tar xf dist/$(basename $URL) -C src/python3-can --strip-components=1
 ```
 
@@ -138,7 +138,7 @@ Or all of steps 2–4 at once: `./scripts/qnxbuild -a $QNX_ARCH python3-can`.
 
 ### 5. What it installs
 
-104 files under `/usr/local`, 5 programs.
+108 files under `/usr/local`, 5 programs.
 
 ```
 /usr/local/bin/can_bridge
@@ -242,19 +242,21 @@ Results recorded in [`tests/results/`](../../tests/results/) (`scripts/record-re
 | aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | python3-wrapt 2.5.2-r0 | ✅ PASS | 2026-11-25 | [log](../../tests/logs/8.0.6/aarch64le/python3-wrapt-2.5.2-r0.log) |
 | aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | python3-can 4.6.1-r1 | ✅ PASS | 2026-11-28 | [log](../../tests/logs/8.0.6/aarch64le/python3-can-4.6.1-r1.log) |
 | aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | python3-wrapt 2.5.2-r1 | ✅ PASS | 2026-11-28 | [log](../../tests/logs/8.0.6/aarch64le/python3-wrapt-2.5.2-r1.log) |
+| aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | python3-can 4.7.0-r0 | ✅ PASS | 2026-12-24 | [log](../../tests/logs/8.0.6/aarch64le/python3-can-4.7.0-r0.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image | apk:local-dists | python3-can 4.6.1-r0 | ✅ PASS | 2026-11-12 | [log](../../tests/logs/x86_64/python3-can-4.6.1-r0.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image | apk:local-dists | python3-wrapt 2.5.2-r0 | ✅ PASS | 2026-11-12 | [log](../../tests/logs/x86_64/python3-wrapt-2.5.2-r0.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | python3-can 4.6.1-r0 | ✅ PASS | 2026-11-24 | [log](../../tests/logs/8.0.6/x86_64/python3-can-4.6.1-r0.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | python3-wrapt 2.5.2-r0 | ✅ PASS | 2026-11-24 | [log](../../tests/logs/8.0.6/x86_64/python3-wrapt-2.5.2-r0.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | python3-can 4.6.1-r1 | ✅ PASS | 2026-11-27 | [log](../../tests/logs/8.0.6/x86_64/python3-can-4.6.1-r1.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | python3-wrapt 2.5.2-r1 | ✅ PASS | 2026-11-27 | [log](../../tests/logs/8.0.6/x86_64/python3-wrapt-2.5.2-r1.log) |
+| x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | python3-can 4.7.0-r0 | ✅ PASS | 2026-12-24 | [log](../../tests/logs/8.0.6/x86_64/python3-can-4.7.0-r0.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6), devc-pty as root | apk:local-dists | python3-wrapt 2.5.2-r0 | ✅ PASS | 2026-11-21 | [log](../../tests/logs/8.0.6/x86_64/python3-wrapt-2.5.2-r0.log) |
 
 The targets are stock QNX SDP 8.0 QEMU images; [docs/qemu-test-vms.md](../../docs/qemu-test-vms.md) shows how to build the same ones and run the same commands yourself.
 
 ## Versions
 
-This recipe builds **4.6.1**. Every version stays available: packages in `dists/8.0/<arch>/` (`apk add python3-can=<version>`), sources in `ported/python3-can/<version>/`, results per version in `tests/results/`. Newer upstream releases: `scripts/check-updates python3-can`; port one with `scripts/port-update python3-can`.
+This recipe builds **4.7.0**. Kept from earlier: `4.6.1` ([recipe and patches](versions/4.6.1/)). Every version stays available: packages in `dists/8.0/<arch>/` (`apk add python3-can=<version>`), sources in `ported/python3-can/<version>/`, results per version in `tests/results/`. Newer upstream releases: `scripts/check-updates python3-can`; port one with `scripts/port-update python3-can`.
 
 <details><summary>recipe.sh</summary>
 
@@ -273,9 +275,9 @@ This recipe builds **4.6.1**. Every version stays available: packages in `dists/
 # there is no CAN_BCM. Other interfaces that are pure Python work as they
 # are: virtual, udp_multicast, socketcand, serial and slcan (python3-pyserial).
 # Built from the source distribution into a platform-independent wheel.
-VERSION=4.6.1
-TARBALL=https://files.pythonhosted.org/packages/74/f9/a9d99d36dd33be5badb747801c9255c3c526171a5542092eaacc73350fb8/python_can-4.6.1.tar.gz
-SHA256=290fea135d04b8504ebff33889cc6d301e2181a54099116609f940825ffe5005
+VERSION=4.7.0
+TARBALL=https://files.pythonhosted.org/packages/eb/ae/6fe4a5d1e970ab695d26657b0dc6c8a432df56a475aff7bab5bbda603bc2/python_can-4.7.0.tar.gz
+SHA256=081931457a878fc5620e3214752288360dd2b300a0d51e44e7fc2bec7530e8f4
 DEPS="python3 python3-wrapt python3-packaging python3-typing-extensions qnx-socketcan"
 # Python modules are imported, not linked: what they need is named here.
 RUNTIME_DEPS="python3 python3-wrapt python3-packaging python3-typing-extensions qnx-socketcan"

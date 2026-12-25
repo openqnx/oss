@@ -460,7 +460,7 @@ Why the configuration looks like this (from [`recipe.sh`](recipe.sh)):
 - OpenVINO: Intel's toolkit for running neural networks -- the runtime (libopenvino), the CPU plugin, the model readers (IR, ONNX, TensorFlow, TensorFlow Lite, PaddlePaddle, PyTorch and GGUF front ends; the PyTorch one takes models traced in Python, the GGUF one -- llama.cpp's files, built since 2026.5 -- is loaded by name only), the C API and benchmark_app. The JAX reader is for Python only (OpenVINO installs it only with the Python package): python3-openvino has it. QNX's port is github.com/qnx-ports/openvino (branch qnx-2026.1.2) with its forks of the CPU plugin's oneDNN and MLAS; what was taken from it and what was changed is in the patches (0001, 0004, 0005: QNX's; the rest ours) and in the port notes.
 - onetbb: the threading runtime (THREADING=TBB). protobuf + onnx: the ONNX, TensorFlow and PaddlePaddle readers (ONNX's own library, not the bundled copy). pugixml: the IR reader. snappy: compressed TensorFlow checkpoints. flatbuffers: the TensorFlow Lite reader (headers only). nlohmann_json, gflags, zlib: the runtime's JSON and the samples. computelibrary (aarch64 only; nothing to do on x86_64): the CPU plugin's Arm kernels, which it cannot do without on aarch64.
 - What stays bundled (the git submodules of the tag), and why: - the CPU plugin's oneDNN is OpenVINO's fork (openvinotoolkit/oneDNN), with API the plugin needs that the oneDNN component does not have; it is linked statically into libopenvino_intel_cpu_plugin.so under its own library name and with hidden symbols. - MLAS (openvinotoolkit/mlas), KleidiAI (aarch64) and Xbyak (x86-64, header-only): the plugin's kernels, not separate components here. Not built: the GPU and NPU plugins (Intel graphics and NPUs, OpenCL and Level Zero; none on QNX), Python and JavaScript bindings (Python: the python3-openvino component), tests, ITT tracing (Intel VTune).
-- ONNX, TensorFlow and PaddlePaddle readers compile their .proto files during the build with protoc, which must run on the build machine and be exactly the staged protobuf's version (29.6): protobuf's generated code compiles only against the same runtime. Built like the onnx component's, in the same place, so the two share it.
+- ONNX, TensorFlow and PaddlePaddle readers compile their .proto files during the build with protoc, which must run on the build machine and be exactly the staged protobuf's version (37.1): protobuf's generated code compiles only against the same runtime. Built like the onnx component's, in the same place, so the two share it.
 - The TensorFlow Lite reader compiles its schema with flatc, which must run on the build machine and be the version of the flatbuffers headers it is compiled against: the flatbuffers component's (the toolchain puts the staged headers first, so OpenVINO's bundled 24.3.25 cannot be used: its generated code stops on "Non-compatible flatbuffers version included"). So flatc and the CMake package of that same version are built for the build machine, in the build directory, and OpenVINO is pointed at them (ENABLE_SYSTEM_FLATBUFFERS; it takes the include directory and flatc from them, no library). Nothing of it is installed.
 - The CMake arguments, as a function that fills OV_ARGS: python3-openvino configures this same tree with them (plus its Python options).
 - -k 0: one pass shows every file that fails to compile (the build still fails).
@@ -581,9 +581,11 @@ Results recorded in [`tests/results/`](../../tests/results/) (`scripts/record-re
 | aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | openvino 2026.1.2-r0 | ✅ PASS | 2026-12-16 | [log](../../tests/logs/8.0.6/aarch64le/openvino-2026.1.2-r0.log) |
 | aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | openvino 2026.5.1-r0 | ✅ PASS | 2026-12-20 | [log](../../tests/logs/8.0.6/aarch64le/openvino-2026.5.1-r0.log) |
 | aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | openvino 2026.5.1-r1 | ✅ PASS | 2026-12-21 | [log](../../tests/logs/8.0.6/aarch64le/openvino-2026.5.1-r1.log) |
+| aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | openvino 2026.5.1-r2 | ✅ PASS | 2026-12-25 | [log](../../tests/logs/8.0.6/aarch64le/openvino-2026.5.1-r2.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | openvino 2026.1.2-r0 | ✅ PASS | 2026-12-16 | [log](../../tests/logs/8.0.6/x86_64/openvino-2026.1.2-r0.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | openvino 2026.5.1-r0 | ✅ PASS | 2026-12-20 | [log](../../tests/logs/8.0.6/x86_64/openvino-2026.5.1-r0.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | openvino 2026.5.1-r1 | ✅ PASS | 2026-12-21 | [log](../../tests/logs/8.0.6/x86_64/openvino-2026.5.1-r1.log) |
+| x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | openvino 2026.5.1-r2 | ✅ PASS | 2026-12-25 | [log](../../tests/logs/8.0.6/x86_64/openvino-2026.5.1-r2.log) |
 
 The targets are stock QNX SDP 8.0 QEMU images; [docs/qemu-test-vms.md](../../docs/qemu-test-vms.md) shows how to build the same ones and run the same commands yourself.
 
@@ -629,7 +631,7 @@ BUILDSYS=custom
 
 # ONNX, TensorFlow and PaddlePaddle readers compile their .proto files during
 # the build with protoc, which must run on the build machine and be exactly
-# the staged protobuf's version (29.6): protobuf's generated code compiles
+# the staged protobuf's version (37.1): protobuf's generated code compiles
 # only against the same runtime. Built like the onnx component's, in the same
 # place, so the two share it.
 _host_protoc() {
@@ -637,9 +639,9 @@ _host_protoc() {
   p=$(find "$HB" -maxdepth 1 -name 'protoc*' -type f -perm -u+x 2>/dev/null | head -1)
   if [ -z "$p" ]; then
     local PS="$SRC_DIR/protobuf"
-    [ -d "$PS" ] || git clone -q --depth 1 -b v29.6 --recurse-submodules https://github.com/protocolbuffers/protobuf.git "$PS"
+    [ -d "$PS" ] || git clone -q --depth 1 -b v37.1 https://github.com/protocolbuffers/protobuf.git "$PS"
     cmake -S "$PS" -B "$HB" -G Ninja -DCMAKE_BUILD_TYPE=Release -Dprotobuf_BUILD_TESTS=OFF \
-      -Dprotobuf_ABSL_PROVIDER=module -DBUILD_SHARED_LIBS=OFF >&2 && cmake --build "$HB" --target protoc >&2
+      -Dprotobuf_FORCE_FETCH_DEPENDENCIES=ON -DBUILD_SHARED_LIBS=OFF >&2 && cmake --build "$HB" --target protoc >&2
     p=$(find "$HB" -maxdepth 1 -name 'protoc*' -type f -perm -u+x | head -1)
   fi
   echo "$p"

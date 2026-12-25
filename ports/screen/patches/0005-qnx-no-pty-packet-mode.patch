@@ -1,0 +1,40 @@
+Do not use pseudo terminal packet mode on QNX.
+
+QNX's <sys/ioctl.h> defines TIOCPKT, but its pseudo terminal driver
+(devc-pty) does not implement packet mode: the ioctl fails with ENOTTY.
+screen treats that as a fatal error, so no window could be opened and every
+new session ended at once, with exit status 0 and no message. Undefine
+TIOCPKT in the two files that test for it: window.c, which turns packet mode
+on and strips the packet header from what it reads, and ansi.c, which then
+takes the flow control rules screen has for systems without packet mode.
+
+Upstream-Status: QNX-specific
+
+--- a/ansi.c
++++ b/ansi.c
+@@ -46,6 +46,11 @@
+ #include "resize.h"
+ #include "winmsg.h"
+ 
++#if defined(__QNXNTO__)
++/* no packet mode in devc-pty, see window.c: use the flow control rules for systems without it */
++# undef TIOCPKT
++#endif
++
+ /* widths for Z0/Z1 switching */
+ const int Z0width = 132;
+ const int Z1width = 80;
+--- a/window.c
++++ b/window.c
+@@ -56,6 +56,11 @@
+ #include "utmp.h"
+ #include "winmsg.h"
+ 
++#if defined(__QNXNTO__)
++/* <sys/ioctl.h> names it, but devc-pty has no packet mode (ENOTTY) */
++# undef TIOCPKT
++#endif
++
+ static void WinProcess(char **, size_t *);
+ static void WinRedisplayLine(int, int, int, int);
+ static void WinClearLine(int, int, int, int);

@@ -10,7 +10,7 @@
 | Build system | custom (see recipe) |
 | QNX patches | 0 |
 | Build dependencies | [`python3`](../python3/) [`numpy`](../numpy/) [`opencv`](../opencv/) [`curl`](../curl/) [`lz4`](../lz4/) [`fastcdr`](../fastcdr/) [`fastdds`](../fastdds/) [`cyclonedds`](../cyclonedds/) [`console_bridge`](../console_bridge/) [`libyaml`](../libyaml/) [`yaml-cpp`](../yaml-cpp/) [`zstd`](../zstd/) [`benchmark`](../benchmark/) [`tinyxml2`](../tinyxml2/) |
-| Run-time dependencies | [`benchmark`](../benchmark/) [`console_bridge`](../console_bridge/) [`curl`](../curl/) [`cyclonedds`](../cyclonedds/) [`fastcdr`](../fastcdr/) [`fastdds`](../fastdds/) [`lz4`](../lz4/) [`python3`](../python3/) [`sqlite`](../sqlite/) [`tinyxml2`](../tinyxml2/) [`yaml-cpp`](../yaml-cpp/) [`zstd`](../zstd/) |
+| Run-time dependencies | [`benchmark`](../benchmark/) [`console_bridge`](../console_bridge/) [`curl`](../curl/) [`cyclonedds`](../cyclonedds/) [`fastcdr`](../fastcdr/) [`fastdds`](../fastdds/) [`lz4`](../lz4/) [`opencv`](../opencv/) [`python3`](../python3/) [`sqlite`](../sqlite/) [`tinyxml2`](../tinyxml2/) [`yaml-cpp`](../yaml-cpp/) [`zstd`](../zstd/) |
 | Targets | QNX SDP 8.0 — `aarch64le`, `x86_64` |
 | On-target test | [`test_ros2`](../../tests/src/) |
 
@@ -226,7 +226,7 @@ Or all of steps 2–4 at once: `./scripts/qnxbuild -a $QNX_ARCH ros2`.
 
 ### 5. What it installs
 
-24252 files under `/usr/local`.
+24243 files under `/usr/local`.
 
 The complete list is `stage/<arch>/.manifest/ros2` after a build.
 
@@ -313,6 +313,7 @@ Results recorded in [`tests/results/`](../../tests/results/) (`scripts/record-re
 | aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | ros2 0_git-r4 | ❌ FAIL | 2026-12-08 | [log](../../tests/logs/8.0.6/aarch64le/ros2-0_git-r4.log) |
 | aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | ros2 0_git-r5 | ✅ PASS | 2026-12-08 | [log](../../tests/logs/8.0.6/aarch64le/ros2-0_git-r5.log) |
 | aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | ros2 0_git-r6 | ✅ PASS | 2026-12-17 | [log](../../tests/logs/8.0.6/aarch64le/ros2-0_git-r6.log) |
+| aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | ros2 0_git-r7 | ✅ PASS | 2026-12-25 | [log](../../tests/logs/8.0.6/aarch64le/ros2-0_git-r7.log) |
 | x86_64 | QEMU x86_64 (mkqnximage image + SDP runtime libraries) | bundle | – | ✅ PASS | 2026-10-30 | – |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image | apk:github | – | ✅ PASS | 2026-10-30 | – |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image | apk:local-dists | ros2 0_git-r1 | ✅ PASS | 2026-10-30 | – |
@@ -327,6 +328,7 @@ Results recorded in [`tests/results/`](../../tests/results/) (`scripts/record-re
 | x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | ros2 0_git-r4 | ❌ FAIL | 2026-12-08 | [log](../../tests/logs/8.0.6/x86_64/ros2-0_git-r4.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | ros2 0_git-r5 | ✅ PASS | 2026-12-08 | [log](../../tests/logs/8.0.6/x86_64/ros2-0_git-r5.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | ros2 0_git-r6 | ✅ PASS | 2026-12-17 | [log](../../tests/logs/8.0.6/x86_64/ros2-0_git-r6.log) |
+| x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | ros2 0_git-r7 | ✅ PASS | 2026-12-25 | [log](../../tests/logs/8.0.6/x86_64/ros2-0_git-r7.log) |
 
 The targets are stock QNX SDP 8.0 QEMU images; [docs/qemu-test-vms.md](../../docs/qemu-test-vms.md) shows how to build the same ones and run the same commands yourself.
 

@@ -1,4 +1,4 @@
-VERSION=3.8.1; GIT=https://gitlab.gnome.org/GNOME/libsoup.git; REF=3.8.1
+VERSION=3.8.2; GIT=https://gitlab.gnome.org/GNOME/libsoup.git; REF=3.8.2
 # Also linked at run time (found by scripts/gen-dependency-index): brotli
 DEPS="glib libxml2 sqlite nghttp2 libpsl brotli zstd"
 BUILDSYS=meson

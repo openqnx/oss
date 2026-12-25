@@ -32,5 +32,9 @@ OVERLAY_IGNORE="src/moveit/moveit2/moveit_ros/visualization src/moveit/moveit2/m
 src/moveit/moveit2/moveit_ros/robot_interaction src/moveit/moveit2/moveit_ros/perception src/moveit/moveit2/moveit_py
 src/moveit/moveit2/moveit_ros/moveit_ros src/moveit/moveit2/moveit src/moveit/moveit2/moveit_runtime
 src/moveit/moveit2/moveit_planners/moveit_planners src/moveit/moveit2/moveit_kinematics/test"
-OVERLAY_CMAKE_ARGS=( -DWITH_OPENGL=OFF -DBUILD_TESTING=OFF )
+# EIGEN3_INCLUDE_DIRS: Eigen 5's package file defines only the Eigen3::Eigen
+# target, and moveit_ros_planning, moveit_ros_perception and
+# moveit_ros_occupancy_map_monitor still put ${EIGEN3_INCLUDE_DIRS} on the include path.
+OVERLAY_CMAKE_ARGS=( -DWITH_OPENGL=OFF -DBUILD_TESTING=OFF
+                     -DEIGEN3_INCLUDE_DIRS="$STAGE_SYSROOT$PREFIX/include/eigen3" )
 OVERLAY_PIP=""

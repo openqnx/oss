@@ -1,0 +1,19 @@
+nav2_costmap_2d: accept Eigen 5
+
+find_package(Eigen3 3.3) is answered by Eigen 5's version file as "3.3.x
+only", so configure stopped with Eigen 5 installed. Ask for the range
+3.3...5 instead.
+
+Upstream-Status: Pending
+
+--- a/nav2_costmap_2d/CMakeLists.txt
++++ b/nav2_costmap_2d/CMakeLists.txt
+@@ -26,7 +26,7 @@
+ find_package(angles REQUIRED)
+ 
+ remove_definitions(-DDISABLE_LIBUSB-1.0)
+-find_package(Eigen3 3.3 REQUIRED)
++find_package(Eigen3 3.3...5 REQUIRED)
+ 
+ nav2_package()
+ 

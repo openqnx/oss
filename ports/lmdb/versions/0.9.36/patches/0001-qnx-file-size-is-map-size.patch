@@ -1,0 +1,53 @@
+Set the data file to the map size on QNX: mmap() does not map past the end of a file.
+
+QNX's mmap() does not map more than the file size: mapping the data file
+with the environment's map size fails with ENXIO ("No such device or
+address") as long as the file is smaller, so mdb_env_open() failed for every
+new environment. LMDB's Windows code has the same restriction and sets the
+file size to the map size when the environment is opened; do the same on
+QNX. Consequence: data.mdb occupies the configured map size
+(mdb_env_set_mapsize, default 1 MiB) on disk from the start.
+
+A read-only environment cannot change the file. It maps no more than the
+file has, which is what a copy made by mdb_env_copy() or mdb_copy needs: a
+copy is only as large as its data. (A file shorter than one page holds no
+environment; it is mapped with the map size as before and fails.)
+
+Upstream-Status: QNX-specific
+
+--- a/libraries/liblmdb/mdb.c
++++ b/libraries/liblmdb/mdb.c
+@@ -4149,6 +4149,33 @@
+ 		if (ftruncate(env->me_fd, env->me_mapsize) < 0)
+ 			return ErrCode();
+ 	}
++#ifdef __QNXNTO__
++	/* Like Windows, QNX will not map more than the file size (mmap() fails
++	 * with ENXIO). Set the size of the data file to the map size now.
++	 * A read-only environment cannot do that: it maps no more than the
++	 * file has.
++	 */
++	if (!(flags & (MDB_WRITEMAP|MDB_RDONLY))) {
++		struct stat qst;
++		if (fstat(env->me_fd, &qst) < 0)
++			return ErrCode();
++		if ((size_t)qst.st_size < env->me_mapsize &&
++			ftruncate(env->me_fd, env->me_mapsize) < 0)
++			return ErrCode();
++	}	else if (flags & MDB_RDONLY) {
++		/* e.g. a copy made by mdb_env_copy(), which is only as large as
++		 * its data: map what is there. If the file is shorter than its
++		 * data, transactions fail with MDB_MAP_RESIZED.
++		 */
++		struct stat qst;
++		size_t qsz;
++		if (fstat(env->me_fd, &qst) < 0)
++			return ErrCode();
++		qsz = (size_t)qst.st_size & ~((size_t)env->me_os_psize - 1);
++		if (qsz && qsz < env->me_mapsize)
++			env->me_mapsize = qsz;
++	}
++#endif
+ 	env->me_map = mmap(addr, env->me_mapsize, prot, mmap_flags,
+ 		env->me_fd, 0);
+ 	if (env->me_map == MAP_FAILED) {

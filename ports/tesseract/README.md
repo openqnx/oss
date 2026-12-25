@@ -1,4 +1,4 @@
-# tesseract 5.5.5
+# tesseract 5.5.6
 
 > Tesseract OCR engine (libtesseract and the tesseract program)
 
@@ -6,7 +6,7 @@
 
 | | |
 |---|---|
-| Upstream | https://github.com/tesseract-ocr/tesseract.git (tag `5.5.5`) |
+| Upstream | https://github.com/tesseract-ocr/tesseract.git (tag `5.5.6`) |
 | Build system | CMake |
 | QNX patches | 1 |
 | Build dependencies | [`leptonica`](../leptonica/) [`libarchive`](../libarchive/) [`libtiff`](../libtiff/) |
@@ -81,7 +81,7 @@ source ./env.sh aarch64le              # or x86_64; once per shell
 ### 2. Get the upstream source
 
 ```bash
-git clone --depth 1 -b 5.5.5 --recurse-submodules --shallow-submodules \
+git clone --depth 1 -b 5.5.6 --recurse-submodules --shallow-submodules \
     https://github.com/tesseract-ocr/tesseract.git src/tesseract
 ```
 
@@ -146,7 +146,7 @@ Or all of steps 2–4 at once: `./scripts/qnxbuild -a $QNX_ARCH tesseract`.
 ```
 /usr/local/lib/libtesseract.so
 /usr/local/lib/libtesseract.so.5.5
-/usr/local/lib/libtesseract.so.5.5.5
+/usr/local/lib/libtesseract.so.5.5.6
 /usr/local/bin/tesseract
 ```
 
@@ -208,10 +208,10 @@ PASS tesseract
 2. **Staging audits** (`scripts/check-all`) over what it installs: every undefined symbol resolvable, no library taken from the SDP where this tree builds one, development links present, no duplicate files, no host binaries or build paths, no private copies of libc, every DT_NEEDED a plain soname.
 3. **On the target**: [`test_tesseract`](../../tests/src/) -- a program linked against tesseract the way an application would be -- run on QNX 8.0, each check printing `ok`/`FAIL`:
 
-   - TessVersion 5.5.5
+   - TessVersion 5.5.6
    - page drawn (two text lines, white border)
    - a blank page: no text
-   - tesseract --version: tesseract 5.5.5, leptonica-1.87.0
+   - tesseract --version: tesseract 5.5.6, leptonica-1.87.0
    - tesseract --list-langs: eng
    - tesseract page.png stdout: \"quick brown fox\"
    - tesseract page.png out pdf: a PDF file
@@ -222,14 +222,16 @@ Results recorded in [`tests/results/`](../../tests/results/) (`scripts/record-re
 |---|---|---|---|---|---|---|
 | aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | tesseract 5.5.5-r0 | ✅ PASS | 2026-12-21 | [log](../../tests/logs/8.0.6/aarch64le/tesseract-5.5.5-r0.log) |
 | aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | tesseract-data-eng 4.1.0-r0 | ✅ PASS | 2026-12-22 | [log](../../tests/logs/8.0.6/aarch64le/tesseract-data-eng-4.1.0-r0.log) |
+| aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | tesseract 5.5.6-r0 | ✅ PASS | 2026-12-24 | [log](../../tests/logs/8.0.6/aarch64le/tesseract-5.5.6-r0.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | tesseract 5.5.5-r0 | ✅ PASS | 2026-12-21 | [log](../../tests/logs/8.0.6/x86_64/tesseract-5.5.5-r0.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | tesseract-data-eng 4.1.0-r0 | ✅ PASS | 2026-12-21 | [log](../../tests/logs/8.0.6/x86_64/tesseract-data-eng-4.1.0-r0.log) |
+| x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | tesseract 5.5.6-r0 | ✅ PASS | 2026-12-24 | [log](../../tests/logs/8.0.6/x86_64/tesseract-5.5.6-r0.log) |
 
 The targets are stock QNX SDP 8.0 QEMU images; [docs/qemu-test-vms.md](../../docs/qemu-test-vms.md) shows how to build the same ones and run the same commands yourself.
 
 ## Versions
 
-This recipe builds **5.5.5**. Every version stays available: packages in `dists/8.0/<arch>/` (`apk add tesseract=<version>`), sources in `ported/tesseract/<version>/`, results per version in `tests/results/`. Newer upstream releases: `scripts/check-updates tesseract`; port one with `scripts/port-update tesseract`.
+This recipe builds **5.5.6**. Kept from earlier: `5.5.5` ([recipe and patches](versions/5.5.5/)). Every version stays available: packages in `dists/8.0/<arch>/` (`apk add tesseract=<version>`), sources in `ported/tesseract/<version>/`, results per version in `tests/results/`. Newer upstream releases: `scripts/check-updates tesseract`; port one with `scripts/port-update tesseract`.
 
 <details><summary>recipe.sh</summary>
 
@@ -239,7 +241,7 @@ This recipe builds **5.5.5**. Every version stays available: packages in `dists/
 # ALTO, TSV, searchable PDF; libtesseract (C++ and C API) and the tesseract
 # program. The English model is the separate tesseract-data-eng component:
 # models are data, chosen per language, and the program needs at least one.
-VERSION=5.5.5; GIT=https://github.com/tesseract-ocr/tesseract.git; REF=5.5.5
+VERSION=5.5.6; GIT=https://github.com/tesseract-ocr/tesseract.git; REF=5.5.6
 DEPS="leptonica libarchive libtiff"
 RUNTIME_DEPS="tesseract-data-eng"
 BUILDSYS=cmake

@@ -8,7 +8,7 @@
 |---|---|
 | Upstream | https://github.com/PointCloudLibrary/pcl.git (tag `pcl-1.15.1`) |
 | Build system | CMake |
-| QNX patches | 0 |
+| QNX patches | 3 |
 | Build dependencies | [`boost`](../boost/) [`eigen`](../eigen/) [`flann`](../flann/) |
 | Run-time dependencies | [`boost`](../boost/) [`flann`](../flann/) [`lz4`](../lz4/) |
 | Targets | QNX SDP 8.0 — `aarch64le`, `x86_64` |
@@ -87,7 +87,25 @@ git clone --depth 1 -b pcl-1.15.1 --recurse-submodules --shallow-submodules \
 
 ### 3. Apply the QNX patches
 
-None — the upstream source builds for QNX unmodified; everything QNX-specific is in the configuration below and in the shared toolchain files.
+3 patch(es), each a separate file in [`patches/`](patches/), applied in order:
+
+```bash
+patch -p1 -d src/pcl < ports/pcl/patches/0001-eigen-5-find-without-version.patch
+patch -p1 -d src/pcl < ports/pcl/patches/0002-eigen-5-no-internal-header.patch
+patch -p1 -d src/pcl < ports/pcl/patches/0003-eigen-5-include-cassert.patch
+```
+
+**[`0001-eigen-5-find-without-version.patch`](patches/0001-eigen-5-find-without-version.patch)** — find_package(Eigen3 3.3) is answered by Eigen 5's version file as "3.3.x only", so configure stopped with Eigen 5 installed, and so would every project that uses the installed PCLConfig.cmake. Find Eigen without a version request and check the minimum afterwards, as upstream does now.
+
+Touches: `CMakeLists.txt`, `PCLConfig.cmake.in` · Upstream status: Backport (upstream master)
+
+**[`0002-eigen-5-no-internal-header.patch`](patches/0002-eigen-5-no-internal-header.patch)** — implicit_shape_model.h included Eigen/src/Core/Matrix.h directly. Eigen 5 refuses that ("Please include Eigen/Core instead of including headers inside the src directory directly") unless Eigen/Core came first. Include Eigen/Core.
+
+Touches: `recognition/include/pcl/recognition/implicit_shape_model.h` · Upstream status: Pending
+
+**[`0003-eigen-5-include-cassert.patch`](patches/0003-eigen-5-include-cassert.patch)** — Many PCL headers call assert() without including <cassert> (bfgs.h, pca.hpp, organized.hpp, ...); they got it through Eigen 3.4's headers. In a release build Eigen 5 no longer brings it in. Include it in pcl/pcl_macros.h, the macro header the rest of PCL builds on.
+
+Touches: `common/include/pcl/pcl_macros.h` · Upstream status: Pending
 
 ### 4. Configure, build and install into the staging tree
 
@@ -231,6 +249,7 @@ Results recorded in [`tests/results/`](../../tests/results/) (`scripts/record-re
 | aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | pcl 1.15.1-r1 | ✅ PASS | 2026-11-27 | [log](../../tests/logs/8.0.6/aarch64le/pcl-1.15.1-r1.log) |
 | aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | pcl 1.15.1-r2 | ✅ PASS | 2026-12-08 | [log](../../tests/logs/8.0.6/aarch64le/pcl-1.15.1-r2.log) |
 | aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | pcl 1.15.1-r3 | ✅ PASS | 2026-12-08 | [log](../../tests/logs/8.0.6/aarch64le/pcl-1.15.1-r3.log) |
+| aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | pcl 1.15.1-r4 | ✅ PASS | 2026-12-25 | [log](../../tests/logs/8.0.6/aarch64le/pcl-1.15.1-r4.log) |
 | x86_64 | QEMU x86_64 (mkqnximage image + SDP runtime libraries) | bundle | – | ✅ PASS | 2026-10-30 | – |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image | apk:local-dists | pcl 1.14.1-r0 | ✅ PASS | 2026-10-31 | [log](../../tests/logs/x86_64/pcl-1.14.1-r0.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image | apk:local-dists | pcl 1.14.1-r1 | ✅ PASS | 2026-11-01 | [log](../../tests/logs/x86_64/pcl-1.14.1-r1.log) |
@@ -239,6 +258,7 @@ Results recorded in [`tests/results/`](../../tests/results/) (`scripts/record-re
 | x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | pcl 1.15.1-r1 | ✅ PASS | 2026-11-27 | [log](../../tests/logs/8.0.6/x86_64/pcl-1.15.1-r1.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | pcl 1.15.1-r2 | ✅ PASS | 2026-12-08 | [log](../../tests/logs/8.0.6/x86_64/pcl-1.15.1-r2.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | pcl 1.15.1-r3 | ✅ PASS | 2026-12-08 | [log](../../tests/logs/8.0.6/x86_64/pcl-1.15.1-r3.log) |
+| x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | pcl 1.15.1-r4 | ✅ PASS | 2026-12-25 | [log](../../tests/logs/8.0.6/x86_64/pcl-1.15.1-r4.log) |
 
 The targets are stock QNX SDP 8.0 QEMU images; [docs/qemu-test-vms.md](../../docs/qemu-test-vms.md) shows how to build the same ones and run the same commands yourself.
 

@@ -8,7 +8,7 @@
 |---|---|
 | Upstream | https://github.com/google/riegeli.git |
 | Build system | custom (see recipe) |
-| QNX patches | 3 |
+| QNX patches | 4 |
 | Build dependencies | [`abseil`](../abseil/) [`protobuf`](../protobuf/) [`brotli`](../brotli/) [`zstd`](../zstd/) [`snappy`](../snappy/) [`xz`](../xz/) [`zlib`](../zlib/) [`bzip2`](../bzip2/) [`lz4`](../lz4/) [`highwayhash`](../highwayhash/) |
 | Run-time dependencies | [`abseil`](../abseil/) [`brotli`](../brotli/) [`bzip2`](../bzip2/) [`highwayhash`](../highwayhash/) [`lz4`](../lz4/) [`protobuf`](../protobuf/) [`snappy`](../snappy/) [`xz`](../xz/) [`zlib`](../zlib/) [`zstd`](../zstd/) |
 | Targets | QNX SDP 8.0 — `aarch64le`, `x86_64` |
@@ -87,12 +87,13 @@ git clone --depth 1 --recurse-submodules --shallow-submodules \
 
 ### 3. Apply the QNX patches
 
-3 patch(es), each a separate file in [`patches/`](patches/), applied in order:
+4 patch(es), each a separate file in [`patches/`](patches/), applied in order:
 
 ```bash
 patch -p1 -d src/riegeli < ports/riegeli/patches/0001-qnx-from-qnx-ports.patch
 patch -p1 -d src/riegeli < ports/riegeli/patches/0002-installed-header-paths.patch
 patch -p1 -d src/riegeli < ports/riegeli/patches/0003-protobuf-error-collector.patch
+patch -p1 -d src/riegeli < ports/riegeli/patches/0004-protobuf-descriptor-names-string-view.patch
 ```
 
 **[`0001-qnx-from-qnx-ports.patch`](patches/0001-qnx-from-qnx-ports.patch)** — riegeli on QNX, from QNX's port (github.com/qnx-ports/riegeli, tag
@@ -128,6 +129,18 @@ Touches: `riegeli/digests/adler32_digester.cc`, `riegeli/digests/crc32_digester.
 
 Touches: `riegeli/messages/text_parse.cc`, `riegeli/messages/text_parse.h`, `riegeli/records/record_reader.cc` · Upstream status: Pending
 
+**[`0004-protobuf-descriptor-names-string-view.patch`](patches/0004-protobuf-descriptor-names-string-view.patch)** — Copy a descriptor name into the set of file names (string_view since protobuf 30).
+
+> Since protobuf 30 the descriptor name getters (FileDescriptor::name() and
+> the others) return absl::string_view instead of const std::string&.
+> RecordWriter's FileDescriptorCollector inserts the file name into a
+> flat_hash_set<std::string>, whose insert() takes no string_view ("no
+> matching function for call to ... insert(std::string_view)"). Make the
+> std::string explicitly; with the older protobuf this is the copy the set
+> made anyway. Upstream riegeli made the same kind of change later.
+
+Touches: `riegeli/records/record_writer.cc` · Upstream status: Pending
+
 ### 4. Configure, build and install into the staging tree
 
 This component uses its own build steps (`do_configure`, `do_build`, `do_install`), run with `S` = the source tree, `B` = the build directory:
@@ -155,7 +168,7 @@ do_install() { DESTDIR="$STAGE" cmake --install "$B"; }
 Why the configuration looks like this (from [`recipe.sh`](recipe.sh)):
 
 - riegeli: Google's file format for sequences of records (protocol buffer messages or plain strings) with compression, checksums and recovery from damage -- libriegeli (its readers and writers, records, chunk encodings, Brotli/Zstd/Snappy/xz/zlib/bzip2/LZ4 compression) and describe_riegeli_file. With QNX's change (patches/0001, from github.com/qnx-ports/riegeli, tag qnx-e54e4300-r0; upstream commit e54e4300 of 2023-12-12 is what QNX's port is based on, and it builds against this tree's abseil 20240722).
-- Upstream builds only with Bazel. files/CMakeLists.txt builds the library from the same sources (all of riegeli/ except the TensorFlow ops). The protobuf code is generated with the host protoc the protobuf recipe built (29.6, the version its generated code must match). Left out: ReaderCFile()/ WriterCFile() (a Reader/Writer as a stdio FILE*), made with glibc's fopencookie(), which QNX's C library does not have. snappy is built without RTTI, so riegeli's snappy stream adapters are too. patches/0002: zlib's and LZ4's headers by their installed names (riegeli named them by Bazel paths); patches/0003: protobuf 29's error-collector interface (RecordError).
+- Upstream builds only with Bazel. files/CMakeLists.txt builds the library from the same sources (all of riegeli/ except the TensorFlow ops). The protobuf code is generated with the host protoc the protobuf recipe built (the version its generated code must match). Left out: ReaderCFile()/ WriterCFile() (a Reader/Writer as a stdio FILE*), made with glibc's fopencookie(), which QNX's C library does not have. snappy is built without RTTI, so riegeli's snappy stream adapters are too. patches/0002: zlib's and LZ4's headers by their installed names (riegeli named them by Bazel paths); patches/0003: protobuf's error-collector interface since 22 (RecordError); patches/0004: descriptor names are string_view since protobuf 30.
 
 Or all of steps 2–4 at once: `./scripts/qnxbuild -a $QNX_ARCH riegeli`.
 
@@ -248,11 +261,13 @@ Results recorded in [`tests/results/`](../../tests/results/) (`scripts/record-re
 | aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | riegeli 0_git20231212-r0 | ✅ PASS | 2026-11-25 | [log](../../tests/logs/8.0.6/aarch64le/riegeli-0_git20231212-r0.log) |
 | aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | riegeli 0_git20231212-r1 | ✅ PASS | 2026-11-28 | [log](../../tests/logs/8.0.6/aarch64le/riegeli-0_git20231212-r1.log) |
 | aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | riegeli 0_git20231212-r2 | ✅ PASS | 2026-12-22 | [log](../../tests/logs/8.0.6/aarch64le/riegeli-0_git20231212-r2.log) |
+| aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | riegeli 0_git20231212-r3 | ✅ PASS | 2026-12-25 | [log](../../tests/logs/8.0.6/aarch64le/riegeli-0_git20231212-r3.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image | apk:local-dists | riegeli 0_git20231212-r0 | ✅ PASS | 2026-11-01 | [log](../../tests/logs/x86_64/riegeli-0_git20231212-r0.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image | apk:local-dists | riegeli 0_git20231212-r1 | ✅ PASS | 2026-11-03 | [log](../../tests/logs/x86_64/riegeli-0_git20231212-r1.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | riegeli 0_git20231212-r0 | ✅ PASS | 2026-11-24 | [log](../../tests/logs/8.0.6/x86_64/riegeli-0_git20231212-r0.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | riegeli 0_git20231212-r1 | ✅ PASS | 2026-11-27 | [log](../../tests/logs/8.0.6/x86_64/riegeli-0_git20231212-r1.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | riegeli 0_git20231212-r2 | ✅ PASS | 2026-12-21 | [log](../../tests/logs/8.0.6/x86_64/riegeli-0_git20231212-r2.log) |
+| x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | riegeli 0_git20231212-r3 | ✅ PASS | 2026-12-25 | [log](../../tests/logs/8.0.6/x86_64/riegeli-0_git20231212-r3.log) |
 
 The targets are stock QNX SDP 8.0 QEMU images; [docs/qemu-test-vms.md](../../docs/qemu-test-vms.md) shows how to build the same ones and run the same commands yourself.
 
@@ -276,12 +291,13 @@ BUILDSYS=custom
 # Upstream builds only with Bazel. files/CMakeLists.txt builds the library
 # from the same sources (all of riegeli/ except the TensorFlow ops). The
 # protobuf code is generated with the host protoc the protobuf recipe built
-# (29.6, the version its generated code must match). Left out: ReaderCFile()/
+# (the version its generated code must match). Left out: ReaderCFile()/
 # WriterCFile() (a Reader/Writer as a stdio FILE*), made with glibc's
 # fopencookie(), which QNX's C library does not have. snappy is built without
 # RTTI, so riegeli's snappy stream adapters are too. patches/0002: zlib's and
 # LZ4's headers by their installed names (riegeli named them by Bazel paths);
-# patches/0003: protobuf 29's error-collector interface (RecordError).
+# patches/0003: protobuf's error-collector interface since 22 (RecordError);
+# patches/0004: descriptor names are string_view since protobuf 30.
 _host_protoc() { find "$BUILD_DIR/host/protobuf" -maxdepth 1 -name 'protoc*' -type f -perm -u+x | head -1; }
 do_configure() {
   cmake -S "$RECIPE_DIR/riegeli/files" -B "$B" -G Ninja -DCMAKE_TOOLCHAIN_FILE="$TOOLCHAIN_DIR/qnx-$QNX_ARCH.cmake" \

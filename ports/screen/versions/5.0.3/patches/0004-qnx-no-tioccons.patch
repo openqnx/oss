@@ -1,0 +1,27 @@
+Report "console on" as unsupported where TIOCCONS does not exist.
+
+The "console" command redirects the system console into a screen window
+with either Solaris' SRIOCSREDIR or the BSD/Linux TIOCCONS ioctl. QNX has
+neither (<sys/ioctl.h> lists TIOCCONS only as a comment), so tty.c does not
+compile. Where TIOCCONS is missing, "console on" now reports that console
+redirection is not supported instead of failing to build; everything else
+in screen is unaffected.
+
+Upstream-Status: QNX-specific
+
+--- a/tty.c
++++ b/tty.c
+@@ -858,6 +858,13 @@
+ 		return -1;
+ 	}
+ 	close(cfd);
++#elif !defined(TIOCCONS)
++	/* No way to redirect the console here (QNX has no TIOCCONS). */
++	(void)new1;
++	(void)new2;
++	(void)slave;
++	Msg(0, "%s: console redirection is not supported on this system", rc_name);
++	return -1;
+ #else
+ 	/* special linux workaround for a too restrictive kernel */
+ 	if ((consredirfd[0] = OpenPTY(&slave)) < 0) {

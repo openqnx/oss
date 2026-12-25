@@ -9,13 +9,14 @@ BUILDSYS=custom
 # plugin (gz-msgs_protoc_plugin) and two Python scripts, so all three must run
 # on the build machine:
 #   protoc   the protobuf recipe's host build (its VERSION, the version of the
-#            staged runtime: protobuf 29 gencode compiles only against the
+#            staged runtime: protobuf gencode compiles only against the
 #            exact runtime version), wrapped to also search the staged
 #            include directory for google/protobuf/any.proto -- a protoc
 #            built from source has no include directory of its own;
 #   plugin   built here for the build machine from core/generator against
 #            that same host protobuf (its static libprotoc/libprotobuf and
-#            the abseil it was built with);
+#            the abseil it was built with: the copy that build downloaded
+#            into its _deps directory);
 #   python   the build machine's python3 (the scripts use the standard
 #            library only), named explicitly: FindPython3 otherwise takes the
 #            SDP's QNX python3 (the toolchain's prefix path holds the SDP's
@@ -27,7 +28,7 @@ BUILDSYS=custom
 _HB() { echo "$BUILD_DIR/host/gz-msgs"; }
 _host_tools() {
   local HB PB PS AB
-  HB=$(_HB); PB="$BUILD_DIR/host/protobuf"; PS="$SRC_DIR/protobuf"; AB="$PS/third_party/abseil-cpp"
+  HB=$(_HB); PB="$BUILD_DIR/host/protobuf"; PS="$SRC_DIR/protobuf"; AB="$PB/_deps/absl-src"
   [ -x "$PB/protoc" ] && [ -f "$PB/libprotoc.a" ] && [ -f "$PS/src/google/protobuf/descriptor.h" ] && [ -d "$AB/absl" ] \
     || { echo "host protobuf missing: build the protobuf component first ($PB, $PS)"; return 1; }
   mkdir -p "$HB"

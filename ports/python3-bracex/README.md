@@ -1,4 +1,4 @@
-# python3-bracex 3.3
+# python3-bracex 3.4
 
 > Bash-style brace expansion for Python
 
@@ -6,8 +6,8 @@
 
 | | |
 |---|---|
-| Upstream | https://files.pythonhosted.org/packages/df/6e/b660069dcfb32f365e8cb32f8e48e43ee95579793dd893ce7c3356376a80/bracex-3.3-py3-none-any.whl |
-| SHA-256 | `a8d16ccfe690758fda1d82da2301e7f368a9925a76fe83986d218eacb13af0e9` |
+| Upstream | https://files.pythonhosted.org/packages/e4/4b/b322c5385edcae83de32f8a00cbf573c4d01f300cd45d05f9372fd0da86a/bracex-3.4-py3-none-any.whl |
+| SHA-256 | `75f1957b8ce1f673f3d39adcf2706436a8e8a380b631fdf3f4485fe25623f86f` |
 | Build system | custom (see recipe) |
 | QNX patches | 0 |
 | Build dependencies | [`python3`](../python3/) |
@@ -79,10 +79,10 @@ source ./env.sh aarch64le              # or x86_64; once per shell
 ### 2. Get the upstream source
 
 ```bash
-URL=https://files.pythonhosted.org/packages/df/6e/b660069dcfb32f365e8cb32f8e48e43ee95579793dd893ce7c3356376a80/bracex-3.3-py3-none-any.whl
+URL=https://files.pythonhosted.org/packages/e4/4b/b322c5385edcae83de32f8a00cbf573c4d01f300cd45d05f9372fd0da86a/bracex-3.4-py3-none-any.whl
 mkdir -p dist src/python3-bracex
 curl -fL -o dist/$(basename $URL) $URL
-echo "a8d16ccfe690758fda1d82da2301e7f368a9925a76fe83986d218eacb13af0e9  dist/$(basename $URL)" | sha256sum -c -
+echo "75f1957b8ce1f673f3d39adcf2706436a8e8a380b631fdf3f4485fe25623f86f  dist/$(basename $URL)" | sha256sum -c -
 tar xf dist/$(basename $URL) -C src/python3-bracex --strip-components=1
 ```
 
@@ -232,6 +232,7 @@ Results recorded in [`tests/results/`](../../tests/results/) (`scripts/record-re
 | aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | python3-py 1.11.0-r1 | ✅ PASS | 2026-11-28 | [log](../../tests/logs/8.0.6/aarch64le/python3-py-1.11.0-r1.log) |
 | aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | python3-bracex 3.3-r0 | ✅ PASS | 2026-12-21 | [log](../../tests/logs/8.0.6/aarch64le/python3-bracex-3.3-r0.log) |
 | aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | python3-fs 2.4.16-r2 | ✅ PASS | 2026-12-21 | [log](../../tests/logs/8.0.6/aarch64le/python3-fs-2.4.16-r2.log) |
+| aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | python3-bracex 3.4-r0 | ✅ PASS | 2026-12-24 | [log](../../tests/logs/8.0.6/aarch64le/python3-bracex-3.4-r0.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image | apk:local-dists | python3-absl-py 2.5.1-r0 | ✅ PASS | 2026-11-05 | [log](../../tests/logs/x86_64/python3-absl-py-2.5.1-r0.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image | apk:local-dists | python3-beniget 0.5.0-r0 | ✅ PASS | 2026-11-05 | [log](../../tests/logs/x86_64/python3-beniget-0.5.0-r0.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image | apk:local-dists | python3-bracex 3.2.1-r0 | ✅ PASS | 2026-11-05 | [log](../../tests/logs/x86_64/python3-bracex-3.2.1-r0.log) |
@@ -263,12 +264,13 @@ Results recorded in [`tests/results/`](../../tests/results/) (`scripts/record-re
 | x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | python3-py 1.11.0-r1 | ✅ PASS | 2026-11-27 | [log](../../tests/logs/8.0.6/x86_64/python3-py-1.11.0-r1.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | python3-bracex 3.3-r0 | ✅ PASS | 2026-12-21 | [log](../../tests/logs/8.0.6/x86_64/python3-bracex-3.3-r0.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | python3-fs 2.4.16-r2 | ✅ PASS | 2026-12-21 | [log](../../tests/logs/8.0.6/x86_64/python3-fs-2.4.16-r2.log) |
+| x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | python3-bracex 3.4-r0 | ✅ PASS | 2026-12-24 | [log](../../tests/logs/8.0.6/x86_64/python3-bracex-3.4-r0.log) |
 
 The targets are stock QNX SDP 8.0 QEMU images; [docs/qemu-test-vms.md](../../docs/qemu-test-vms.md) shows how to build the same ones and run the same commands yourself.
 
 ## Versions
 
-This recipe builds **3.3**. Kept from earlier: `3.2.1` ([recipe and patches](versions/3.2.1/)), `3.2.4` ([recipe and patches](versions/3.2.4/)). Every version stays available: packages in `dists/8.0/<arch>/` (`apk add python3-bracex=<version>`), sources in `ported/python3-bracex/<version>/`, results per version in `tests/results/`. Newer upstream releases: `scripts/check-updates python3-bracex`; port one with `scripts/port-update python3-bracex`.
+This recipe builds **3.4**. Kept from earlier: `3.2.1` ([recipe and patches](versions/3.2.1/)), `3.2.4` ([recipe and patches](versions/3.2.4/)), `3.3` ([recipe and patches](versions/3.3/)). Every version stays available: packages in `dists/8.0/<arch>/` (`apk add python3-bracex=<version>`), sources in `ported/python3-bracex/<version>/`, results per version in `tests/results/`. Newer upstream releases: `scripts/check-updates python3-bracex`; port one with `scripts/port-update python3-bracex`.
 
 <details><summary>recipe.sh</summary>
 
@@ -276,9 +278,9 @@ This recipe builds **3.3**. Kept from earlier: `3.2.1` ([recipe and patches](ver
 # bracex: Bash-style brace expansion ({a,b}, {1..10}) for Python.
 # Pure Python: the published wheel is platform independent, so it is
 # installed as released (see scripts/lib/pywheel.sh).
-VERSION=3.3
-TARBALL=https://files.pythonhosted.org/packages/df/6e/b660069dcfb32f365e8cb32f8e48e43ee95579793dd893ce7c3356376a80/bracex-3.3-py3-none-any.whl
-SHA256=a8d16ccfe690758fda1d82da2301e7f368a9925a76fe83986d218eacb13af0e9
+VERSION=3.4
+TARBALL=https://files.pythonhosted.org/packages/e4/4b/b322c5385edcae83de32f8a00cbf573c4d01f300cd45d05f9372fd0da86a/bracex-3.4-py3-none-any.whl
+SHA256=75f1957b8ce1f673f3d39adcf2706436a8e8a380b631fdf3f4485fe25623f86f
 DEPS="python3"
 # Python modules are imported, not linked: what they need is named here.
 RUNTIME_DEPS="python3"

@@ -1,4 +1,4 @@
-# goffice 0.10.62
+# goffice 0.10.63
 
 > GNOME office library: charts and graphs, canvas, number formats (Gnumeric's base)
 
@@ -6,12 +6,12 @@
 
 | | |
 |---|---|
-| Upstream | https://download.gnome.org/sources/goffice/0.10/goffice-0.10.62.tar.xz |
-| SHA-256 | `500eaff50628faa75adb3cd560236a4db498d9e7c52c036b78fa9a57f21805b3` |
+| Upstream | https://download.gnome.org/sources/goffice/0.10/goffice-0.10.63.tar.xz |
+| SHA-256 | `ccadf51f861084571c2d3507a0d0ece45a399bfeae4a6cad8201ee1c0ebf2cce` |
 | Build system | GNU Autotools |
 | QNX patches | 0 |
 | Build dependencies | [`glib`](../glib/) [`libgsf`](../libgsf/) [`libxml2`](../libxml2/) [`pango`](../pango/) [`cairo`](../cairo/) [`gdk-pixbuf`](../gdk-pixbuf/) [`libxslt`](../libxslt/) [`gtk3`](../gtk3/) [`librsvg`](../librsvg/) [`intltool`](../intltool/) [`gettext`](../gettext/) |
-| Run-time dependencies | [`at-spi2-core`](../at-spi2-core/) [`cairo`](../cairo/) [`gdk-pixbuf`](../gdk-pixbuf/) [`gettext`](../gettext/) [`glib`](../glib/) [`gtk3`](../gtk3/) [`harfbuzz`](../harfbuzz/) [`libgsf`](../libgsf/) [`librsvg`](../librsvg/) [`libxml2`](../libxml2/) [`libxslt`](../libxslt/) [`pango`](../pango/) [`zlib`](../zlib/) |
+| Run-time dependencies | [`at-spi2-core`](../at-spi2-core/) [`cairo`](../cairo/) [`gdk-pixbuf`](../gdk-pixbuf/) [`gettext`](../gettext/) [`glib`](../glib/) [`gtk3`](../gtk3/) [`harfbuzz`](../harfbuzz/) [`libgsf`](../libgsf/) [`librsvg`](../librsvg/) [`libspectre`](../libspectre/) [`libxml2`](../libxml2/) [`libxslt`](../libxslt/) [`pango`](../pango/) [`zlib`](../zlib/) |
 | Targets | QNX SDP 8.0 — `aarch64le`, `x86_64` |
 | On-target test | [`test_goffice`](../../tests/src/) |
 
@@ -82,10 +82,10 @@ source ./env.sh aarch64le              # or x86_64; once per shell
 ### 2. Get the upstream source
 
 ```bash
-URL=https://download.gnome.org/sources/goffice/0.10/goffice-0.10.62.tar.xz
+URL=https://download.gnome.org/sources/goffice/0.10/goffice-0.10.63.tar.xz
 mkdir -p dist src/goffice
 curl -fL -o dist/$(basename $URL) $URL
-echo "500eaff50628faa75adb3cd560236a4db498d9e7c52c036b78fa9a57f21805b3  dist/$(basename $URL)" | sha256sum -c -
+echo "ccadf51f861084571c2d3507a0d0ece45a399bfeae4a6cad8201ee1c0ebf2cce  dist/$(basename $URL)" | sha256sum -c -
 tar xf dist/$(basename $URL) -C src/goffice --strip-components=1
 ```
 
@@ -133,12 +133,12 @@ Or all of steps 2–4 at once: `./scripts/qnxbuild -a $QNX_ARCH goffice`.
 
 ### 5. What it installs
 
-265 files under `/usr/local`: 3 shared-library entries, 168 headers.
+267 files under `/usr/local`: 3 shared-library entries, 168 headers.
 
 ```
 /usr/local/lib/libgoffice-0.10.so
 /usr/local/lib/libgoffice-0.10.so.10
-/usr/local/lib/libgoffice-0.10.so.10.0.62
+/usr/local/lib/libgoffice-0.10.so.10.0.63
 ```
 
 The complete list is `stage/<arch>/.manifest/goffice` after a build.
@@ -210,14 +210,18 @@ Results recorded in [`tests/results/`](../../tests/results/) (`scripts/record-re
 |---|---|---|---|---|---|---|
 | aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | goffice 0.10.62-r0 | ✅ PASS | 2026-11-27 | [log](../../tests/logs/8.0.6/aarch64le/goffice-0.10.62-r0.log) |
 | aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | goffice 0.10.62-r1 | ✅ PASS | 2026-12-12 | [log](../../tests/logs/8.0.6/aarch64le/goffice-0.10.62-r1.log) |
+| aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | goffice 0.10.62-r2 | ✅ PASS | 2026-12-24 | [log](../../tests/logs/8.0.6/aarch64le/goffice-0.10.62-r2.log) |
+| aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | goffice 0.10.63-r0 | ✅ PASS | 2026-12-25 | [log](../../tests/logs/8.0.6/aarch64le/goffice-0.10.63-r0.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | goffice 0.10.62-r0 | ✅ PASS | 2026-11-27 | [log](../../tests/logs/8.0.6/x86_64/goffice-0.10.62-r0.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | goffice 0.10.62-r1 | ✅ PASS | 2026-12-12 | [log](../../tests/logs/8.0.6/x86_64/goffice-0.10.62-r1.log) |
+| x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | goffice 0.10.62-r2 | ✅ PASS | 2026-12-24 | [log](../../tests/logs/8.0.6/x86_64/goffice-0.10.62-r2.log) |
+| x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | goffice 0.10.63-r0 | ✅ PASS | 2026-12-25 | [log](../../tests/logs/8.0.6/x86_64/goffice-0.10.63-r0.log) |
 
 The targets are stock QNX SDP 8.0 QEMU images; [docs/qemu-test-vms.md](../../docs/qemu-test-vms.md) shows how to build the same ones and run the same commands yourself.
 
 ## Versions
 
-This recipe builds **0.10.62**. Every version stays available: packages in `dists/8.0/<arch>/` (`apk add goffice=<version>`), sources in `ported/goffice/<version>/`, results per version in `tests/results/`. Newer upstream releases: `scripts/check-updates goffice`; port one with `scripts/port-update goffice`.
+This recipe builds **0.10.63**. Kept from earlier: `0.10.62` ([recipe and patches](versions/0.10.62/)). Every version stays available: packages in `dists/8.0/<arch>/` (`apk add goffice=<version>`), sources in `ported/goffice/<version>/`, results per version in `tests/results/`. Newer upstream releases: `scripts/check-updates goffice`; port one with `scripts/port-update goffice`.
 
 <details><summary>recipe.sh</summary>
 
@@ -225,9 +229,9 @@ This recipe builds **0.10.62**. Every version stays available: packages in `dist
 # goffice: the GNOME office library under Gnumeric -- charts and graphs
 # (plot engines, the graph editor), the canvas, formats, number formatting,
 # component plugins and the GUI helpers office programs share.
-VERSION=0.10.62
-TARBALL=https://download.gnome.org/sources/goffice/0.10/goffice-0.10.62.tar.xz
-SHA256=500eaff50628faa75adb3cd560236a4db498d9e7c52c036b78fa9a57f21805b3
+VERSION=0.10.63
+TARBALL=https://download.gnome.org/sources/goffice/0.10/goffice-0.10.63.tar.xz
+SHA256=ccadf51f861084571c2d3507a0d0ece45a399bfeae4a6cad8201ee1c0ebf2cce
 DEPS="glib libgsf libxml2 pango cairo gdk-pixbuf libxslt gtk3 librsvg intltool gettext"
 RUNTIME_DEPS="librsvg gsettings-desktop-schemas"
 BUILDSYS=autotools

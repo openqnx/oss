@@ -23,7 +23,7 @@ diff --git a/SilKit/source/config/ParticipantConfigurationFromXImpl.cpp b/SilKit
  
  #include <filesystem>
  #include <fstream>
-@@ -123,7 +124,7 @@ void Validate(const std::string& text)
+@@ -124,7 +125,7 @@ void Validate(const std::string& text)
  std::string GetConfigParentPath(const std::string& configFile)
  {
      namespace fs = std::filesystem;
@@ -43,15 +43,15 @@ diff --git a/SilKit/source/core/vasio/VAsioConnection.cpp b/SilKit/source/core/v
  #include "core/vasio/VAsioProtocolVersion.hpp"
  
  #include "core/vasio/SerializedMessage.hpp"
-@@ -75,7 +76,7 @@ auto makeLocalEndpoint(const std::string& participantName, const SilKit::Core::P
+@@ -80,7 +81,7 @@ auto makeLocalEndpoint(const std::string& participantName, const SilKit::Core::P
      // NB keep the variable part as short as possible.
  
      const auto unique_id =
 -        std::hash<std::string>{}(participantName + std::to_string(id) + uniqueValue + fs::current_path().string());
 +        std::hash<std::string>{}(participantName + std::to_string(id) + uniqueValue + SilKit::Util::CurrentPath().string());
  
-     std::stringstream path;
-     path << fs::temp_directory_path().string() << fs::path::preferred_separator << bounded_name << std::hex << unique_id
+     std::filesystem::path directory;
+     try
 diff --git a/SilKit/source/extensions/SilKitExtensions.cpp b/SilKit/source/extensions/SilKitExtensions.cpp
 --- a/SilKit/source/extensions/SilKitExtensions.cpp
 +++ b/SilKit/source/extensions/SilKitExtensions.cpp

@@ -1,0 +1,25 @@
+Copy a descriptor name into the set of file names (string_view since protobuf 30).
+
+Since protobuf 30 the descriptor name getters (FileDescriptor::name() and
+the others) return absl::string_view instead of const std::string&.
+RecordWriter's FileDescriptorCollector inserts the file name into a
+flat_hash_set<std::string>, whose insert() takes no string_view ("no
+matching function for call to ... insert(std::string_view)"). Make the
+std::string explicitly; with the older protobuf this is the copy the set
+made anyway. Upstream riegeli made the same kind of change later.
+
+Upstream-Status: Pending
+
+--- a/riegeli/records/record_writer.cc
++++ b/riegeli/records/record_writer.cc
+@@ -88,7 +88,9 @@
+       : file_descriptors_(RIEGELI_ASSERT_NOTNULL(file_descriptors)) {}
+ 
+   void AddFile(const google::protobuf::FileDescriptor* file_descriptor) {
+-    if (!files_seen_.insert(file_descriptor->name()).second) return;
++    if (!files_seen_.insert(std::string(file_descriptor->name())).second) {
++      return;
++    }
+     for (int i = 0; i < file_descriptor->dependency_count(); ++i) {
+       AddFile(file_descriptor->dependency(i));
+     }

@@ -1,4 +1,4 @@
-# libsodium 1.0.22
+# libsodium 1.0.23
 
 > Easy-to-use library for encryption, signatures and password hashing
 
@@ -6,8 +6,8 @@
 
 | | |
 |---|---|
-| Upstream | https://download.libsodium.org/libsodium/releases/libsodium-1.0.22.tar.gz |
-| SHA-256 | `adbdd8f16149e81ac6078a03aca6fc03b592b89ef7b5ed83841c086191be3349` |
+| Upstream | https://download.libsodium.org/libsodium/releases/libsodium-1.0.23.tar.gz |
+| SHA-256 | `7a43b97568d3a6b6dbfe1ccef8f13a7a0a04d8ec06499c0353014d5bfe47adf4` |
 | Build system | GNU Autotools |
 | QNX patches | 0 |
 | Build dependencies | none |
@@ -73,10 +73,10 @@ No other component has to be built first.
 ### 2. Get the upstream source
 
 ```bash
-URL=https://download.libsodium.org/libsodium/releases/libsodium-1.0.22.tar.gz
+URL=https://download.libsodium.org/libsodium/releases/libsodium-1.0.23.tar.gz
 mkdir -p dist src/libsodium
 curl -fL -o dist/$(basename $URL) $URL
-echo "adbdd8f16149e81ac6078a03aca6fc03b592b89ef7b5ed83841c086191be3349  dist/$(basename $URL)" | sha256sum -c -
+echo "7a43b97568d3a6b6dbfe1ccef8f13a7a0a04d8ec06499c0353014d5bfe47adf4  dist/$(basename $URL)" | sha256sum -c -
 tar xf dist/$(basename $URL) -C src/libsodium --strip-components=1
 ```
 
@@ -107,12 +107,12 @@ Or all of steps 2–4 at once: `./scripts/qnxbuild -a $QNX_ARCH libsodium`.
 
 ### 5. What it installs
 
-82 files under `/usr/local`: 3 shared-library entries, 77 headers.
+84 files under `/usr/local`: 3 shared-library entries, 79 headers.
 
 ```
 /usr/local/lib/libsodium.so
 /usr/local/lib/libsodium.so.26
-/usr/local/lib/libsodium.so.26.4.0
+/usr/local/lib/libsodium.so.26.5.0
 ```
 
 The complete list is `stage/<arch>/.manifest/libsodium` after a build.
@@ -188,25 +188,27 @@ Results recorded in [`tests/results/`](../../tests/results/) (`scripts/record-re
 | aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | libsodium 1.0.22-r0 | ✅ PASS | 2026-11-24 | [log](../../tests/logs/8.0.6/aarch64le/libsodium-1.0.22-r0.log) |
 | aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | libsodium 1.0.22-r1 | ✅ PASS | 2026-11-27 | [log](../../tests/logs/8.0.6/aarch64le/libsodium-1.0.22-r1.log) |
 | aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | libsodium 1.0.22-r2 | ✅ PASS | 2026-12-12 | [log](../../tests/logs/8.0.6/aarch64le/libsodium-1.0.22-r2.log) |
+| aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | libsodium 1.0.23-r0 | ✅ PASS | 2026-12-25 | [log](../../tests/logs/8.0.6/aarch64le/libsodium-1.0.23-r0.log) |
 | x86_64 | QEMU x86_64 (mkqnximage image + SDP runtime libraries) | bundle | – | ✅ PASS | 2026-10-30 | – |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image | apk:local-dists | libsodium 1.0.20-r0 | ✅ PASS | 2026-11-01 | [log](../../tests/logs/x86_64/libsodium-1.0.20-r0.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | libsodium 1.0.20-r0 | ✅ PASS | 2026-11-21 | [log](../../tests/logs/8.0.6/x86_64/libsodium-1.0.20-r0.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | libsodium 1.0.22-r0 | ✅ PASS | 2026-11-24 | [log](../../tests/logs/8.0.6/x86_64/libsodium-1.0.22-r0.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | libsodium 1.0.22-r1 | ✅ PASS | 2026-11-27 | [log](../../tests/logs/8.0.6/x86_64/libsodium-1.0.22-r1.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | libsodium 1.0.22-r2 | ✅ PASS | 2026-12-12 | [log](../../tests/logs/8.0.6/x86_64/libsodium-1.0.22-r2.log) |
+| x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | libsodium 1.0.23-r0 | ✅ PASS | 2026-12-25 | [log](../../tests/logs/8.0.6/x86_64/libsodium-1.0.23-r0.log) |
 
 The targets are stock QNX SDP 8.0 QEMU images; [docs/qemu-test-vms.md](../../docs/qemu-test-vms.md) shows how to build the same ones and run the same commands yourself.
 
 ## Versions
 
-This recipe builds **1.0.22**. Kept from earlier: `1.0.20` ([recipe and patches](versions/1.0.20/)). Every version stays available: packages in `dists/8.0/<arch>/` (`apk add libsodium=<version>`), sources in `ported/libsodium/<version>/`, results per version in `tests/results/`. Newer upstream releases: `scripts/check-updates libsodium`; port one with `scripts/port-update libsodium`.
+This recipe builds **1.0.23**. Kept from earlier: `1.0.20` ([recipe and patches](versions/1.0.20/)), `1.0.22` ([recipe and patches](versions/1.0.22/)). Every version stays available: packages in `dists/8.0/<arch>/` (`apk add libsodium=<version>`), sources in `ported/libsodium/<version>/`, results per version in `tests/results/`. Newer upstream releases: `scripts/check-updates libsodium`; port one with `scripts/port-update libsodium`.
 
 <details><summary>recipe.sh</summary>
 
 ```bash
-VERSION=1.0.22
-TARBALL=https://download.libsodium.org/libsodium/releases/libsodium-1.0.22.tar.gz
-SHA256=adbdd8f16149e81ac6078a03aca6fc03b592b89ef7b5ed83841c086191be3349
+VERSION=1.0.23
+TARBALL=https://download.libsodium.org/libsodium/releases/libsodium-1.0.23.tar.gz
+SHA256=7a43b97568d3a6b6dbfe1ccef8f13a7a0a04d8ec06499c0353014d5bfe47adf4
 BUILDSYS=autotools
 CONF_ARGS_EXTRA=( --enable-shared --enable-static --disable-ssp )
 ```

@@ -10,7 +10,7 @@ Upstream-Status: QNX-specific
 
 --- a/CMakeLists.txt
 +++ b/CMakeLists.txt
-@@ -325,9 +325,7 @@
+@@ -331,9 +331,7 @@
  set_target_properties(openttd PROPERTIES VS_DEBUGGER_WORKING_DIRECTORY "${CMAKE_BINARY_DIR}")
  
  include(LinkPackage)

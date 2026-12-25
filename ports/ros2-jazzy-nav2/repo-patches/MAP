@@ -1,3 +1,4 @@
 robot_localization-qnx-geographiclib.patch src/cra-ros-pkg/robot_localization
-navigation2-xtensor-0.27-ceres.patch src/ros-navigation/navigation2
+navigation2-xtensor-0.28-ceres.patch src/ros-navigation/navigation2
 opennav_docking-qnx-libcxx-warnings.patch src/ros-navigation/navigation2
+nav2_costmap_2d-eigen-5-version-range.patch src/ros-navigation/navigation2

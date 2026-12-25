@@ -1,9 +1,9 @@
 # bracex: Bash-style brace expansion ({a,b}, {1..10}) for Python.
 # Pure Python: the published wheel is platform independent, so it is
 # installed as released (see scripts/lib/pywheel.sh).
-VERSION=3.3
-TARBALL=https://files.pythonhosted.org/packages/df/6e/b660069dcfb32f365e8cb32f8e48e43ee95579793dd893ce7c3356376a80/bracex-3.3-py3-none-any.whl
-SHA256=a8d16ccfe690758fda1d82da2301e7f368a9925a76fe83986d218eacb13af0e9
+VERSION=3.4
+TARBALL=https://files.pythonhosted.org/packages/e4/4b/b322c5385edcae83de32f8a00cbf573c4d01f300cd45d05f9372fd0da86a/bracex-3.4-py3-none-any.whl
+SHA256=75f1957b8ce1f673f3d39adcf2706436a8e8a380b631fdf3f4485fe25623f86f
 DEPS="python3"
 # Python modules are imported, not linked: what they need is named here.
 RUNTIME_DEPS="python3"

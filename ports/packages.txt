@@ -171,6 +171,8 @@ csmith-dev
 cunit
 cunit-dev
 cups
+cups-browsed
+cups-browsed-dev
 cups-dev
 cups-filters
 cups-filters-dev
@@ -244,6 +246,8 @@ espeak-ng
 espeak-ng-dev
 evince
 evince-dev
+executorch
+executorch-dev
 exiv2
 exiv2-dev
 exo
@@ -623,6 +627,8 @@ libcoap
 libcoap-dev
 libconfig
 libconfig-dev
+libcupsfilters
+libcupsfilters-dev
 libdaemon
 libdaemon-dev
 libdatrie
@@ -731,6 +737,8 @@ libpng
 libpng-dev
 libportal
 libportal-dev
+libppd
+libppd-dev
 libproxy
 libproxy-dev
 libpsl
@@ -1193,6 +1201,8 @@ pcre
 pcre-dev
 pcre2
 pcre2-dev
+pdfio
+pdfio-dev
 pdfium-dev
 perfetto
 perfetto-dev

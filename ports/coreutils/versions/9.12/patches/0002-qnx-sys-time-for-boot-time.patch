@@ -1,0 +1,24 @@
+Include <sys/time.h> for struct timeval in the boot-time code.
+
+gnulib's boot-time code (used by uptime and who -b) declares a struct
+timeval for the KERN_BOOTTIME sysctl without including <sys/time.h>. On QNX
+nothing else brings the header in at that point: "storage size of 'result'
+isn't known".
+
+Upstream-Status: QNX-specific
+
+--- a/lib/boot-time-aux.h
++++ b/lib/boot-time-aux.h
+@@ -16,6 +16,12 @@
+ 
+ /* Written by Bruno Haible <bruno@clisp.org>.  */
+ 
++#ifdef __QNXNTO__
++/* struct timeval, for the KERN_BOOTTIME sysctl below: nothing else brings
++   it in on QNX.  */
++# include <sys/time.h>
++#endif
++
+ #if defined __linux__ || defined __ANDROID__
+ 
+ /* Store the uptime counter, as managed by the Linux kernel, in *P_UPTIME.

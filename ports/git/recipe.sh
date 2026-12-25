@@ -1,7 +1,7 @@
 # Git for the target. Version as in the QNX Everywhere 8.0.4r1 image.
-VERSION=2.56.1
-TARBALL=https://mirrors.edge.kernel.org/pub/software/scm/git/git-2.56.1.tar.xz
-SHA256=f0b0bf89264b9bd2e1c640363e7529643989da76281600473c50745cd34a607f
+VERSION=2.98.0
+TARBALL=https://mirrors.edge.kernel.org/pub/software/scm/git/git-2.98.0.tar.xz
+SHA256=e47d8a27b093a7f1c3bb7dd0b11af9a9f187b14b62349033f45e7e3c7ad15725
 DEPS="zlib openssl curl expat pcre2 perl perl-error libiconv"
 BUILDSYS=custom
 # Git's Makefile is configured by variables rather than a configure script.
@@ -12,7 +12,7 @@ BUILDSYS=custom
 # -lsocket to it, and NO_REGEX builds git's bundled regex, so no -lregex.
 # The staged GNU libiconv's <iconv.h> renames iconv() to libiconv(), which
 # QNX's libc lacks: NEEDS_LIBICONV links -liconv.
-# NO_RUST: 2.56's Makefile builds libgitcore.a with cargo unless told
+# NO_RUST: since 2.56 the Makefile builds libgitcore.a with cargo unless told
 # not to; Rust is still optional (until Git 3.0) and there is no Rust
 # toolchain for QNX here, so the C implementations are built as before.
 _gitmake() { make -C "$B" -j"$(nproc)" prefix="$PREFIX" CC="qcc -V$QCC_TARGET" AR="$QNX_HOST/usr/bin/nto${QNX_CPU}-ar" \

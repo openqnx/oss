@@ -1,0 +1,37 @@
+Build on QNX: sighandler_t and the test262 runner.
+
+- sighandler_t is a glibc name and QNX has neither it nor the BSD sig_t;
+  declare the plain function-pointer type.
+- run-test262 is a conformance-suite driver, not part of the engine, and
+  relies on struct dirent's d_type, which QNX does not have. Skip it.
+(The test_conv exclusion carried up to 0.8.0 is gone: upstream no longer
+builds tests/test_conv.c.)
+
+Upstream-Status: QNX-specific
+
+--- a/CMakeLists.txt
++++ b/CMakeLists.txt
+@@ -442,7 +442,8 @@
+ # Test262 runner
+ #
+ 
+-if(NOT EMSCRIPTEN)
++# The test262 runner walks directories with dirent.d_type, which QNX lacks.
++if(NOT EMSCRIPTEN AND NOT QNX)
+     add_executable(run-test262
+         run-test262.c
+     )
+--- a/quickjs-libc.c
++++ b/quickjs-libc.c
+@@ -87,6 +87,11 @@
+ extern char **environ;
+ #endif
+ 
++#if defined(__QNX__)
++/* QNX has neither glibc's sighandler_t nor the BSD sig_t. */
++typedef void (*sighandler_t)(int);
++#endif
++
+ #endif /* _WIN32 */
+ 
+ #include "cutils.h"

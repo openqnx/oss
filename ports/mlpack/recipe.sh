@@ -2,7 +2,7 @@
 # forests, kNN, logistic/linear regression, PCA, neural networks, ...) on
 # Armadillo, with its command-line programs (mlpack_kmeans, mlpack_knn,
 # mlpack_linear_regression, ...). The library itself is header-only.
-VERSION=4.8.0; GIT=https://github.com/mlpack/mlpack.git; REF=4.8.0
+VERSION=4.9.0; GIT=https://github.com/mlpack/mlpack.git; REF=4.9.0
 # Armadillo (on OpenBLAS) for the matrices, ensmallen for the optimisers,
 # cereal for model serialisation (the CLI programs' --input_model/--output_model).
 DEPS="armadillo ensmallen cereal"

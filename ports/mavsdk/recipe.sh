@@ -3,7 +3,7 @@
 # adds a connection (udpin://, udpout://, tcpin://, tcpout://, serial://),
 # and uses plugins (Telemetry, Action, Mission, Param, Camera, Ftp, ...) on the
 # systems it discovers; the *Server plugins implement the vehicle side.
-VERSION=4.6.0; GIT=https://github.com/mavlink/MAVSDK.git; REF=v4.6.0
+VERSION=4.7.0; GIT=https://github.com/mavlink/MAVSDK.git; REF=v4.7.0
 # Everything upstream's SUPERBUILD would download and link statically comes
 # from the components here instead. The versions it would have fetched:
 # asio 1-30-2, tinyxml2 11.0.0, nlohmann_json 3.12.0, fmt 12.1.0, curl 8.16.0

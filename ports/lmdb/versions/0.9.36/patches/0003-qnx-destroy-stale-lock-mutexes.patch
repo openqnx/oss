@@ -1,0 +1,33 @@
+Destroy the lock file's mutexes before initialising them on QNX.
+
+A process-shared mutex on QNX is also a kernel object, found by the place of
+the mutex in the lock file. Upstream never destroys the two mutexes in
+lock.mdb, so the kernel objects outlive the processes that used them, and
+the next process that initialises the lock file got EEXIST ("File exists")
+from pthread_mutex_init(): an environment could not be opened again after a
+process had left without mdb_env_close(), and neither for writing after a
+read-only open. The initialisation runs under the exclusive lock on the lock
+file, so nobody else is using the mutexes: destroy them first.
+
+Upstream-Status: QNX-specific
+
+--- a/libraries/liblmdb/mdb.c
++++ b/libraries/liblmdb/mdb.c
+@@ -5135,6 +5135,17 @@
+ 		 * it may skip the init and return EBUSY "seems someone already
+ 		 * inited" or EINVAL "it was inited differently".
+ 		 */
++#ifdef __QNXNTO__
++		/* A process-shared mutex is also an object in the kernel, found
++		 * by where the mutex is in the lock file. It outlives the
++		 * processes that used it, and pthread_mutex_init() fails with
++		 * EEXIST as long as it is there. Nobody else has the lock file
++		 * open (we hold the exclusive lock): destroy what a previous
++		 * user left. Fails harmlessly on a new file.
++		 */
++		(void) pthread_mutex_destroy(env->me_txns->mti_rmutex);
++		(void) pthread_mutex_destroy(env->me_txns->mti_wmutex);
++#endif
+ 		memset(env->me_txns->mti_rmutex, 0, sizeof(*env->me_txns->mti_rmutex));
+ 		memset(env->me_txns->mti_wmutex, 0, sizeof(*env->me_txns->mti_wmutex));
+ 

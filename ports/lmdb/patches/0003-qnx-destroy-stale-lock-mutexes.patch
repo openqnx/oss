@@ -13,7 +13,7 @@ Upstream-Status: QNX-specific
 
 --- a/libraries/liblmdb/mdb.c
 +++ b/libraries/liblmdb/mdb.c
-@@ -5135,6 +5135,17 @@
+@@ -6271,6 +6271,17 @@
  		 * it may skip the init and return EBUSY "seems someone already
  		 * inited" or EINVAL "it was inited differently".
  		 */

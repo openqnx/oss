@@ -1,4 +1,4 @@
-# libarchive 3.8.11
+# libarchive 3.8.12
 
 > Library and tools (bsdtar, bsdcpio) for reading and writing archives
 
@@ -6,7 +6,7 @@
 
 | | |
 |---|---|
-| Upstream | https://github.com/libarchive/libarchive.git (tag `v3.8.11`) |
+| Upstream | https://github.com/libarchive/libarchive.git (tag `v3.8.12`) |
 | Build system | CMake |
 | QNX patches | 1 |
 | Build dependencies | [`zlib`](../zlib/) [`bzip2`](../bzip2/) [`xz`](../xz/) [`zstd`](../zstd/) [`openssl`](../openssl/) [`libxml2`](../libxml2/) [`expat`](../expat/) [`lz4`](../lz4/) |
@@ -81,7 +81,7 @@ source ./env.sh aarch64le              # or x86_64; once per shell
 ### 2. Get the upstream source
 
 ```bash
-git clone --depth 1 -b v3.8.11 --recurse-submodules --shallow-submodules \
+git clone --depth 1 -b v3.8.12 --recurse-submodules --shallow-submodules \
     https://github.com/libarchive/libarchive.git src/libarchive
 ```
 
@@ -142,7 +142,7 @@ Or all of steps 2–4 at once: `./scripts/qnxbuild -a $QNX_ARCH libarchive`.
 ```
 /usr/local/lib/libarchive.so
 /usr/local/lib/libarchive.so.13
-/usr/local/lib/libarchive.so.13.8.11
+/usr/local/lib/libarchive.so.13.8.12
 /usr/local/bin/bsdtar
 /usr/local/bin/bsdunzip
 ```
@@ -224,6 +224,7 @@ Results recorded in [`tests/results/`](../../tests/results/) (`scripts/record-re
 | aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | libarchive 3.8.11-r1 | ✅ PASS | 2026-12-08 | [log](../../tests/logs/8.0.6/aarch64le/libarchive-3.8.11-r1.log) |
 | aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | libarchive 3.8.11-r2 | ✅ PASS | 2026-12-12 | [log](../../tests/logs/8.0.6/aarch64le/libarchive-3.8.11-r2.log) |
 | aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | libarchive 3.8.11-r3 | ✅ PASS | 2026-12-24 | [log](../../tests/logs/8.0.6/aarch64le/libarchive-3.8.11-r3.log) |
+| aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | libarchive 3.8.12-r0 | ✅ PASS | 2026-12-25 | [log](../../tests/logs/8.0.6/aarch64le/libarchive-3.8.12-r0.log) |
 | x86_64 | QEMU x86_64 (mkqnximage image + SDP runtime libraries) | bundle | – | ✅ PASS | 2026-10-30 | – |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image | apk:local-dists | libarchive 3.7.7-r0 | ✅ PASS | 2026-11-01 | [log](../../tests/logs/x86_64/libarchive-3.7.7-r0.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | libarchive 3.7.7-r0 | ✅ PASS | 2026-11-21 | [log](../../tests/logs/8.0.6/x86_64/libarchive-3.7.7-r0.log) |
@@ -231,17 +232,18 @@ Results recorded in [`tests/results/`](../../tests/results/) (`scripts/record-re
 | x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | libarchive 3.8.11-r1 | ✅ PASS | 2026-12-08 | [log](../../tests/logs/8.0.6/x86_64/libarchive-3.8.11-r1.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | libarchive 3.8.11-r2 | ✅ PASS | 2026-12-12 | [log](../../tests/logs/8.0.6/x86_64/libarchive-3.8.11-r2.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | libarchive 3.8.11-r3 | ✅ PASS | 2026-12-23 | [log](../../tests/logs/8.0.6/x86_64/libarchive-3.8.11-r3.log) |
+| x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | libarchive 3.8.12-r0 | ✅ PASS | 2026-12-25 | [log](../../tests/logs/8.0.6/x86_64/libarchive-3.8.12-r0.log) |
 
 The targets are stock QNX SDP 8.0 QEMU images; [docs/qemu-test-vms.md](../../docs/qemu-test-vms.md) shows how to build the same ones and run the same commands yourself.
 
 ## Versions
 
-This recipe builds **3.8.11**. Kept from earlier: `3.7.7` ([recipe and patches](versions/3.7.7/)). Every version stays available: packages in `dists/8.0/<arch>/` (`apk add libarchive=<version>`), sources in `ported/libarchive/<version>/`, results per version in `tests/results/`. Newer upstream releases: `scripts/check-updates libarchive`; port one with `scripts/port-update libarchive`.
+This recipe builds **3.8.12**. Kept from earlier: `3.7.7` ([recipe and patches](versions/3.7.7/)), `3.8.11` ([recipe and patches](versions/3.8.11/)). Every version stays available: packages in `dists/8.0/<arch>/` (`apk add libarchive=<version>`), sources in `ported/libarchive/<version>/`, results per version in `tests/results/`. Newer upstream releases: `scripts/check-updates libarchive`; port one with `scripts/port-update libarchive`.
 
 <details><summary>recipe.sh</summary>
 
 ```bash
-VERSION=3.8.11; GIT=https://github.com/libarchive/libarchive.git; REF=v3.8.11
+VERSION=3.8.12; GIT=https://github.com/libarchive/libarchive.git; REF=v3.8.12
 # Also linked at run time (found by scripts/gen-dependency-index): expat lz4
 DEPS="zlib bzip2 xz zstd openssl libxml2 expat lz4"
 # iconv: QNX SDP ships libiconv (CP437, CP932, ... verified on the target).

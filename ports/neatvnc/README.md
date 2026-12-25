@@ -8,7 +8,7 @@
 |---|---|
 | Upstream | https://github.com/any1/neatvnc.git (tag `v1.0.4`) |
 | Build system | Meson |
-| QNX patches | 2 |
+| QNX patches | 3 |
 | Build dependencies | [`aml`](../aml/) [`pixman`](../pixman/) [`zlib`](../zlib/) [`libjpeg-turbo`](../libjpeg-turbo/) [`gnutls`](../gnutls/) [`nettle`](../nettle/) [`gmp`](../gmp/) [`libdrm-headers`](../libdrm-headers/) |
 | Run-time dependencies | [`aml`](../aml/) [`gmp`](../gmp/) [`gnutls`](../gnutls/) [`libjpeg-turbo`](../libjpeg-turbo/) [`nettle`](../nettle/) [`pixman`](../pixman/) [`zlib`](../zlib/) |
 | Targets | QNX SDP 8.0 — `aarch64le`, `x86_64` |
@@ -87,11 +87,12 @@ git clone --depth 1 -b v1.0.4 --recurse-submodules --shallow-submodules \
 
 ### 3. Apply the QNX patches
 
-2 patch(es), each a separate file in [`patches/`](patches/), applied in order:
+3 patch(es), each a separate file in [`patches/`](patches/), applied in order:
 
 ```bash
 patch -p1 -d src/neatvnc < ports/neatvnc/patches/0001-qnx-random-dev-urandom.patch
 patch -p1 -d src/neatvnc < ports/neatvnc/patches/0002-qnx-min-max-iov-max.patch
+patch -p1 -d src/neatvnc < ports/neatvnc/patches/0003-nettle-4.patch
 ```
 
 **[`0001-qnx-random-dev-urandom.patch`](patches/0001-qnx-random-dev-urandom.patch)** — crypto: read /dev/urandom on QNX
@@ -112,6 +113,29 @@ Touches: `meson.build`, `src/crypto/random.c` · Upstream status: QNX-specific
 > ahead of every source file on QNX only.
 
 Touches: `meson.build`, `include/qnx-compat.h` · Upstream status: QNX-specific
+
+**[`0003-nettle-4.patch`](patches/0003-nettle-4.patch)** — crypto: build and work with Nettle 4.
+
+> Nettle 4.0 changed three interfaces the Nettle crypto backend uses:
+>
+> - The *_digest functions lost their length argument and always write the
+>   whole digest.  hash.c called them through a pointer cast to the old
+>   three-argument type, which still compiles and then passes the length where
+>   the destination is expected.  Call them with two arguments and copy the
+>   requested prefix (the RSA-AES security types take the first 16 bytes of a
+>   SHA-1 as the AES-128 key).  cipher.c: the EAX tag calls
+>   (nettle_eax_aes128_digest, EAX_DIGEST) take no length either; the tag is
+>   16 bytes as before.
+> - <nettle/sha.h> is gone; SHA-256 has been declared in <nettle/sha2.h> since
+>   Nettle 2.6.
+> - base16_decode_update() now reads *dst_length as the size of the
+>   destination and fails when it is too small; key.c passed 0, so the
+>   Diffie-Hellman prime would not be decoded and the assert after it fails.
+>   Pass the buffer size, which older versions ignore on input.
+>
+> The old calls are kept for Nettle 3 by <nettle/version.h>.
+
+Touches: `src/crypto/nettle/cipher.c`, `src/crypto/nettle/hash.c`, `src/crypto/nettle/key.c` · Upstream status: Pending
 
 ### 4. Configure, build and install into the staging tree
 
@@ -229,7 +253,9 @@ Results recorded in [`tests/results/`](../../tests/results/) (`scripts/record-re
 | Arch | Target | Installed from | Version | Result | Date | Log |
 |---|---|---|---|---|---|---|
 | aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | neatvnc 1.0.4-r0 | ✅ PASS | 2026-12-02 | [log](../../tests/logs/8.0.6/aarch64le/neatvnc-1.0.4-r0.log) |
+| aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | neatvnc 1.0.4-r1 | ✅ PASS | 2026-12-24 | [log](../../tests/logs/8.0.6/aarch64le/neatvnc-1.0.4-r1.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | neatvnc 1.0.4-r0 | ✅ PASS | 2026-12-02 | [log](../../tests/logs/8.0.6/x86_64/neatvnc-1.0.4-r0.log) |
+| x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | neatvnc 1.0.4-r1 | ✅ PASS | 2026-12-24 | [log](../../tests/logs/8.0.6/x86_64/neatvnc-1.0.4-r1.log) |
 
 The targets are stock QNX SDP 8.0 QEMU images; [docs/qemu-test-vms.md](../../docs/qemu-test-vms.md) shows how to build the same ones and run the same commands yourself.
 

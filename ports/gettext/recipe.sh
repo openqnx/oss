@@ -1,6 +1,6 @@
-VERSION=0.22.5
-TARBALL=https://ftp.gnu.org/gnu/gettext/gettext-0.22.5.tar.gz
-SHA256=ec1705b1e969b83a9f073144ec806151db88127f5e40fe5a94cb6c8fa48996a0
+VERSION=1.0
+TARBALL=https://ftp.gnu.org/gnu/gettext/gettext-1.0.tar.gz
+SHA256=85d99b79c981a404874c02e0342176cf75c7698e2b51fe41031cf6526d974f1a
 BUILDSYS=autotools
 # ncurses: libtextstyle links it for terminal styling. Undeclared, gettext built
 # before ncurses in a from-scratch run and picked up the SDP's prebuilt copy
@@ -27,12 +27,23 @@ DEPS="ncurses libiconv libunistring"
 # WTF::PrintStream fails to compile against the SDP's header for exactly this
 # reason.  QNX does support positional arguments; verified on the target:
 #   snprintf(b, n, "%2$s-%1$s", "a", "b")  ->  "b-a"
-CONF_ENV=( gt_cv_func_printf_posix=yes )
+#
+# gt_cv_libjson_c=no gt_cv_libcurl=no (read by patches/0002): gettext 1.0 builds
+# its "spit" tool in C against libcurl and libjson-c when both happen to be
+# staged, and installs it as the Python script when not.  Always the script:
+# the result must not depend on the order components were built in, and
+# gettext comes before both in a from-scratch build.  spit needs python3 on
+# the target to run; nothing else in gettext does.
+CONF_ENV=( gt_cv_func_printf_posix=yes gt_cv_libjson_c=no gt_cv_libcurl=no )
 # gnulib has no O_SEARCH on QNX and falls back to O_RDONLY, so save_cwd()
 # and the fdopendir()/*at() emulations open directories without O_DIRECTORY,
 # which QNX then refuses with ENOTDIR (hazards 25, 120).  patches/0001 keeps
 # getcwd() off its openat("..") walk for the same reason: msgfmt -o could not
 # write any file ("error while opening ... for writing: Not a directory").
 CFLAGS_APPEND="-DO_SEARCH=O_DIRECTORY"
+# --disable-d --disable-modula2: the D and Modula-2 bindings of libintl (new in
+# gettext 0.25) are built when configure finds gdc or gm2; those would be
+# the build machine's compilers, not ones for QNX.
 CONF_ARGS_EXTRA=( --enable-shared --disable-static --disable-java --disable-csharp
+                  --disable-d --disable-modula2
                   --enable-nls --without-emacs --disable-openmp --with-included-libxml )

@@ -12,9 +12,9 @@
 # there is no CAN_BCM. Other interfaces that are pure Python work as they
 # are: virtual, udp_multicast, socketcand, serial and slcan (python3-pyserial).
 # Built from the source distribution into a platform-independent wheel.
-VERSION=4.6.1
-TARBALL=https://files.pythonhosted.org/packages/74/f9/a9d99d36dd33be5badb747801c9255c3c526171a5542092eaacc73350fb8/python_can-4.6.1.tar.gz
-SHA256=290fea135d04b8504ebff33889cc6d301e2181a54099116609f940825ffe5005
+VERSION=4.7.0
+TARBALL=https://files.pythonhosted.org/packages/eb/ae/6fe4a5d1e970ab695d26657b0dc6c8a432df56a475aff7bab5bbda603bc2/python_can-4.7.0.tar.gz
+SHA256=081931457a878fc5620e3214752288360dd2b300a0d51e44e7fc2bec7530e8f4
 DEPS="python3 python3-wrapt python3-packaging python3-typing-extensions qnx-socketcan"
 # Python modules are imported, not linked: what they need is named here.
 RUNTIME_DEPS="python3 python3-wrapt python3-packaging python3-typing-extensions qnx-socketcan"

@@ -1,0 +1,38 @@
+Link the octomap::octomap target of octomap 2.0.
+
+octomap 2.0 modernised its CMake package: the imported targets are now
+octomap::octomap and octomap::octomath (they were octomap and octomath), and
+OCTOMAP_INCLUDE_DIRS is no longer set. FCL links "octomap" when that target
+exists and otherwise needs OCTOMAP_INCLUDE_DIRS and OCTOMAP_LIBRARIES, so
+with octomap 2.0 it was compiled with FCL_HAVE_OCTOMAP but not linked with
+the library, and fcl-config.cmake did not look for octomap. Use the
+namespaced target when there is one.
+
+Upstream-Status: Pending
+
+--- a/CMakeLists.txt
++++ b/CMakeLists.txt
+@@ -304,7 +304,7 @@
+   set(FIND_DEPENDENCY_EIGEN3)
+ endif()
+ 
+-if(TARGET octomap)
++if(TARGET octomap OR TARGET octomap::octomap)
+   set(FIND_DEPENDENCY_OCTOMAP "find_dependency(octomap)")
+ else()
+   set(FIND_DEPENDENCY_OCTOMAP)
+--- a/src/CMakeLists.txt
++++ b/src/CMakeLists.txt
+@@ -101,7 +101,11 @@
+ if(FCL_HAVE_OCTOMAP)
+   # Use the IMPORTED target from newer versions of octomap-config.cmake if
+   # available, otherwise fall back to OCTOMAP_INCLUDE_DIRS and OCTOMAP_LIBRARIES
+-  if(TARGET octomap)
++  if(TARGET octomap::octomap)
++    # octomap 2.0 exports its targets with a namespace and no longer sets
++    # OCTOMAP_INCLUDE_DIRS
++    target_link_libraries(${PROJECT_NAME} PUBLIC octomap::octomap)
++  elseif(TARGET octomap)
+     target_link_libraries(${PROJECT_NAME} PUBLIC octomap)
+   elseif(OCTOMAP_INCLUDE_DIRS AND OCTOMAP_LIBRARIES)
+     target_include_directories(${PROJECT_NAME} SYSTEM PUBLIC "${OCTOMAP_INCLUDE_DIRS}")

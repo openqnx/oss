@@ -1,0 +1,110 @@
+gnulib locale.h: leave locale_t to the C++ library in C++ code on QNX.
+
+QNX's <locale.h> has no locale_t, so gnulib's <locale.h> replacement defines
+one ("typedef struct gl_locale_t *locale_t" and a LC_GLOBAL_LOCALE macro).
+QNX's C++ library has the same gap and fills it in its own way: every
+translation unit that includes <locale> or <iostream> gets
+"typedef struct locale_s *locale_t" and "extern const locale_t
+LC_GLOBAL_LOCALE" from c++/v1/__support/qnx/xlocale.h.  libasprintf is C++
+and includes <iostream> with gnulib's <locale.h> on the include path:
+
+  xlocale.h:31: error: conflicting declaration 'typedef struct locale_s* locale_t'
+  locale.h:692: note: previous declaration as 'typedef struct gl_locale_t* locale_t'
+
+Do not define gnulib's locale_t in C++ code on QNX.  Nothing compiled as C++
+here uses it (autosprintf.cc is the only C++ source that is built), and C
+code is unaffected.  The same header is in six gnulib copies; all six get
+the same change.
+
+Upstream-Status: QNX-specific
+
+--- a/gettext-runtime/gnulib-lib/locale.in.h
++++ b/gettext-runtime/gnulib-lib/locale.in.h
+@@ -69,7 +69,11 @@
+ # define LC_MESSAGES 1729
+ #endif
+ 
+-#if !@HAVE_LOCALE_T@
++/* QNX: <locale.h> declares no locale_t, but the C++ library does, with a
++   type of its own ("typedef struct locale_s *locale_t" and an extern
++   LC_GLOBAL_LOCALE in c++/v1/__support/qnx/xlocale.h), in every translation
++   unit that includes <locale> or <iostream>.  Leave locale_t to it there.  */
++#if !@HAVE_LOCALE_T@ && !(defined __QNX__ && defined __cplusplus)
+ # if !defined GNULIB_defined_locale_t
+ /* The values of the POSIX-standardized LC_* macros are:
+ 
+--- a/gettext-runtime/intl/gnulib-lib/locale.in.h
++++ b/gettext-runtime/intl/gnulib-lib/locale.in.h
+@@ -69,7 +69,11 @@
+ # define LC_MESSAGES 1729
+ #endif
+ 
+-#if !@HAVE_LOCALE_T@
++/* QNX: <locale.h> declares no locale_t, but the C++ library does, with a
++   type of its own ("typedef struct locale_s *locale_t" and an extern
++   LC_GLOBAL_LOCALE in c++/v1/__support/qnx/xlocale.h), in every translation
++   unit that includes <locale> or <iostream>.  Leave locale_t to it there.  */
++#if !@HAVE_LOCALE_T@ && !(defined __QNX__ && defined __cplusplus)
+ # if !defined GNULIB_defined_locale_t
+ /* The values of the POSIX-standardized LC_* macros are:
+ 
+--- a/gettext-runtime/libasprintf/gnulib-lib/locale.in.h
++++ b/gettext-runtime/libasprintf/gnulib-lib/locale.in.h
+@@ -69,7 +69,11 @@
+ # define LC_MESSAGES 1729
+ #endif
+ 
+-#if !@HAVE_LOCALE_T@
++/* QNX: <locale.h> declares no locale_t, but the C++ library does, with a
++   type of its own ("typedef struct locale_s *locale_t" and an extern
++   LC_GLOBAL_LOCALE in c++/v1/__support/qnx/xlocale.h), in every translation
++   unit that includes <locale> or <iostream>.  Leave locale_t to it there.  */
++#if !@HAVE_LOCALE_T@ && !(defined __QNX__ && defined __cplusplus)
+ # if !defined GNULIB_defined_locale_t
+ /* The values of the POSIX-standardized LC_* macros are:
+ 
+--- a/gettext-tools/gnulib-lib/locale.in.h
++++ b/gettext-tools/gnulib-lib/locale.in.h
+@@ -69,7 +69,11 @@
+ # define LC_MESSAGES 1729
+ #endif
+ 
+-#if !@HAVE_LOCALE_T@
++/* QNX: <locale.h> declares no locale_t, but the C++ library does, with a
++   type of its own ("typedef struct locale_s *locale_t" and an extern
++   LC_GLOBAL_LOCALE in c++/v1/__support/qnx/xlocale.h), in every translation
++   unit that includes <locale> or <iostream>.  Leave locale_t to it there.  */
++#if !@HAVE_LOCALE_T@ && !(defined __QNX__ && defined __cplusplus)
+ # if !defined GNULIB_defined_locale_t
+ /* The values of the POSIX-standardized LC_* macros are:
+ 
+--- a/gettext-tools/libgettextpo/locale.in.h
++++ b/gettext-tools/libgettextpo/locale.in.h
+@@ -69,7 +69,11 @@
+ # define LC_MESSAGES 1729
+ #endif
+ 
+-#if !@HAVE_LOCALE_T@
++/* QNX: <locale.h> declares no locale_t, but the C++ library does, with a
++   type of its own ("typedef struct locale_s *locale_t" and an extern
++   LC_GLOBAL_LOCALE in c++/v1/__support/qnx/xlocale.h), in every translation
++   unit that includes <locale> or <iostream>.  Leave locale_t to it there.  */
++#if !@HAVE_LOCALE_T@ && !(defined __QNX__ && defined __cplusplus)
+ # if !defined GNULIB_defined_locale_t
+ /* The values of the POSIX-standardized LC_* macros are:
+ 
+--- a/libtextstyle/lib/locale.in.h
++++ b/libtextstyle/lib/locale.in.h
+@@ -69,7 +69,11 @@
+ # define LC_MESSAGES 1729
+ #endif
+ 
+-#if !@HAVE_LOCALE_T@
++/* QNX: <locale.h> declares no locale_t, but the C++ library does, with a
++   type of its own ("typedef struct locale_s *locale_t" and an extern
++   LC_GLOBAL_LOCALE in c++/v1/__support/qnx/xlocale.h), in every translation
++   unit that includes <locale> or <iostream>.  Leave locale_t to it there.  */
++#if !@HAVE_LOCALE_T@ && !(defined __QNX__ && defined __cplusplus)
+ # if !defined GNULIB_defined_locale_t
+ /* The values of the POSIX-standardized LC_* macros are:
+ 

@@ -8,7 +8,7 @@
 |---|---|
 | Upstream | https://github.com/cartographer-project/cartographer.git (tag `2.0.0`) |
 | Build system | CMake |
-| QNX patches | 3 |
+| QNX patches | 4 |
 | Build dependencies | [`abseil`](../abseil/) [`boost`](../boost/) [`ceres-solver`](../ceres-solver/) [`eigen`](../eigen/) [`glog`](../glog/) [`gflags`](../gflags/) [`lua5.3`](../lua5.3/) [`protobuf`](../protobuf/) [`cairo`](../cairo/) |
 | Run-time dependencies | [`abseil`](../abseil/) [`boost`](../boost/) [`cairo`](../cairo/) [`ceres-solver`](../ceres-solver/) [`gflags`](../gflags/) [`glog`](../glog/) [`lua5.3`](../lua5.3/) [`protobuf`](../protobuf/) |
 | Targets | QNX SDP 8.0 — `aarch64le`, `x86_64` |
@@ -87,12 +87,13 @@ git clone --depth 1 -b 2.0.0 --recurse-submodules --shallow-submodules \
 
 ### 3. Apply the QNX patches
 
-3 patch(es), each a separate file in [`patches/`](patches/), applied in order:
+4 patch(es), each a separate file in [`patches/`](patches/), applied in order:
 
 ```bash
 patch -p1 -d src/cartographer < ports/cartographer/patches/0001-cmake-optional-tests-protobuf-config.patch
 patch -p1 -d src/cartographer < ports/cartographer/patches/0002-absl-thread-annotations.patch
 patch -p1 -d src/cartographer < ports/cartographer/patches/0003-ceres-2.2-manifolds.patch
+patch -p1 -d src/cartographer < ports/cartographer/patches/0004-eigen-5-include-dir-from-target.patch
 ```
 
 **[`0001-cmake-optional-tests-protobuf-config.patch`](patches/0001-cmake-optional-tests-protobuf-config.patch)** — Build without the unit tests; find protobuf through its CMake package.
@@ -132,6 +133,10 @@ Touches: `cartographer/cloud/internal/map_builder_server.h`, `cartographer/commo
 > is the inverse of the existing update; operator() is kept for the tests).
 
 Touches: `cartographer/mapping/internal/3d/rotation_parameterization.h`, `cartographer/mapping/internal/3d/scan_matching/ceres_scan_matcher_3d.cc`, `cartographer/mapping/internal/imu_based_pose_extrapolator.cc`, `cartographer/mapping/internal/optimization/ceres_pose.cc`, `cartographer/mapping/internal/optimization/ceres_pose.h`, `cartographer/mapping/internal/optimization/optimization_problem_2d.cc` … · Upstream status: Pending
+
+**[`0004-eigen-5-include-dir-from-target.patch`](patches/0004-eigen-5-include-dir-from-target.patch)** — Eigen 5's package file defines only the Eigen3::Eigen target, not EIGEN3_FOUND / EIGEN3_INCLUDE_DIR, so FindEigen3.cmake went on to guess the directory from a fixed list. Take the include directory from the target.
+
+Touches: `cmake/modules/FindEigen3.cmake` · Upstream status: Pending
 
 ### 4. Configure, build and install into the staging tree
 
@@ -254,6 +259,8 @@ Results recorded in [`tests/results/`](../../tests/results/) (`scripts/record-re
 | aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | cartographer 2.0.0-r3 | ✅ PASS | 2026-12-08 | [log](../../tests/logs/8.0.6/aarch64le/cartographer-2.0.0-r3.log) |
 | aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | cartographer 2.0.0-r4 | ✅ PASS | 2026-12-08 | [log](../../tests/logs/8.0.6/aarch64le/cartographer-2.0.0-r4.log) |
 | aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | cartographer 2.0.0-r5 | ✅ PASS | 2026-12-21 | [log](../../tests/logs/8.0.6/aarch64le/cartographer-2.0.0-r5.log) |
+| aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | cartographer 2.0.0-r6 | ✅ PASS | 2026-12-24 | [log](../../tests/logs/8.0.6/aarch64le/cartographer-2.0.0-r6.log) |
+| aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | cartographer 2.0.0-r7 | ✅ PASS | 2026-12-25 | [log](../../tests/logs/8.0.6/aarch64le/cartographer-2.0.0-r7.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image | apk:local-dists | cartographer 2.0.0-r0 | ✅ PASS | 2026-11-01 | [log](../../tests/logs/x86_64/cartographer-2.0.0-r0.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image | apk:local-dists | cartographer 2.0.0-r1 | ✅ PASS | 2026-11-03 | [log](../../tests/logs/x86_64/cartographer-2.0.0-r1.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | cartographer 2.0.0-r0 | ❌ FAIL | 2026-11-24 | [log](../../tests/logs/8.0.6/x86_64/cartographer-2.0.0-r0.log) |
@@ -262,6 +269,8 @@ Results recorded in [`tests/results/`](../../tests/results/) (`scripts/record-re
 | x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | cartographer 2.0.0-r3 | ✅ PASS | 2026-12-08 | [log](../../tests/logs/8.0.6/x86_64/cartographer-2.0.0-r3.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | cartographer 2.0.0-r4 | ✅ PASS | 2026-12-08 | [log](../../tests/logs/8.0.6/x86_64/cartographer-2.0.0-r4.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | cartographer 2.0.0-r5 | ✅ PASS | 2026-12-21 | [log](../../tests/logs/8.0.6/x86_64/cartographer-2.0.0-r5.log) |
+| x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | cartographer 2.0.0-r6 | ✅ PASS | 2026-12-24 | [log](../../tests/logs/8.0.6/x86_64/cartographer-2.0.0-r6.log) |
+| x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | cartographer 2.0.0-r7 | ✅ PASS | 2026-12-25 | [log](../../tests/logs/8.0.6/x86_64/cartographer-2.0.0-r7.log) |
 
 The targets are stock QNX SDP 8.0 QEMU images; [docs/qemu-test-vms.md](../../docs/qemu-test-vms.md) shows how to build the same ones and run the same commands yourself.
 

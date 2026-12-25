@@ -3,10 +3,10 @@
 # xdt-autogen (the autogen.sh of every Xfce module), xdt-csource (data to
 # C arrays, GLib), xdt-gen-visibility and xdt-check-abi (Python). Version
 # as in QNX's own package list.
-VERSION=4.21.3
+VERSION=4.21.4
 # 4.21.3 is released as .tar.xz (4.21.2 and before: .tar.bz2).
-TARBALL=https://archive.xfce.org/src/xfce/xfce4-dev-tools/4.21/xfce4-dev-tools-4.21.3.tar.xz
-SHA256=e3137493ed47e36a4a177843e9043c7959eaf412e50600de4ab62d3454f50902
+TARBALL=https://archive.xfce.org/src/xfce/xfce4-dev-tools/4.21/xfce4-dev-tools-4.21.4.tar.xz
+SHA256=1c203e28dc1e48f9a9e299a221a23d9fa9f345a8da2541d2f380934b905b4fee
 # glib: xdt-csource.
 DEPS="glib"
 # xdt-autogen requires make and runs autoreconf/aclocal/automake (and

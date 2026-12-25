@@ -1,4 +1,4 @@
-# meson 1.12.1
+# meson 1.13.1
 
 > Meson build system
 
@@ -6,8 +6,8 @@
 
 | | |
 |---|---|
-| Upstream | https://files.pythonhosted.org/packages/57/99/36cd25f9598eef70db97577440a70a360af505f6f01c2338a18d1556079c/meson-1.12.1-py3-none-any.whl |
-| SHA-256 | `930bc7542cbd9f57009e182fd014eba48cf1a0180a7b9006d2d32d8f168d8b02` |
+| Upstream | https://files.pythonhosted.org/packages/03/61/c3c6dffe016ccdbb39811912124207cbc184720c37db79fc16536c738038/meson-1.13.1-py3-none-any.whl |
+| SHA-256 | `a00d772ab99f1388b360f9641563927261b27856f61d0f34e3efee791967acf7` |
 | Build system | custom (see recipe) |
 | QNX patches | 0 |
 | Build dependencies | [`python3`](../python3/) |
@@ -79,10 +79,10 @@ source ./env.sh aarch64le              # or x86_64; once per shell
 ### 2. Get the upstream source
 
 ```bash
-URL=https://files.pythonhosted.org/packages/57/99/36cd25f9598eef70db97577440a70a360af505f6f01c2338a18d1556079c/meson-1.12.1-py3-none-any.whl
+URL=https://files.pythonhosted.org/packages/03/61/c3c6dffe016ccdbb39811912124207cbc184720c37db79fc16536c738038/meson-1.13.1-py3-none-any.whl
 mkdir -p dist src/meson
 curl -fL -o dist/$(basename $URL) $URL
-echo "930bc7542cbd9f57009e182fd014eba48cf1a0180a7b9006d2d32d8f168d8b02  dist/$(basename $URL)" | sha256sum -c -
+echo "a00d772ab99f1388b360f9641563927261b27856f61d0f34e3efee791967acf7  dist/$(basename $URL)" | sha256sum -c -
 tar xf dist/$(basename $URL) -C src/meson --strip-components=1
 ```
 
@@ -117,7 +117,7 @@ Or all of steps 2–4 at once: `./scripts/qnxbuild -a $QNX_ARCH meson`.
 
 ### 5. What it installs
 
-257 files under `/usr/local`, 1 programs.
+261 files under `/usr/local`, 1 programs.
 
 ```
 /usr/local/bin/meson
@@ -181,7 +181,7 @@ PASS meson
 2. **Staging audits** (`scripts/check-all`) over what it installs: every undefined symbol resolvable, no library taken from the SDP where this tree builds one, development links present, no duplicate files, no host binaries or build paths, no private copies of libc, every DT_NEEDED a plain soname.
 3. **On the target**: [`test_meson`](../../tests/src/) -- a program linked against meson the way an application would be -- run on QNX 8.0, each check printing `ok`/`FAIL`:
 
-   - meson --version: 1.12.1
+   - meson --version: 1.13.1
    - meson setup --backend=none (no compiler needed)
    - config.h: ANSWER 42 (run_command), FLAVOUR \"plain\", NWORDS 3
    - configure_file substitution: hello ALPHA-BETA-GAMMA
@@ -201,17 +201,19 @@ Results recorded in [`tests/results/`](../../tests/results/) (`scripts/record-re
 | aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | meson 1.10.0-r0 | ✅ PASS | 2026-11-21 | [log](../../tests/logs/8.0.6/aarch64le/meson-1.10.0-r0.log) |
 | aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | meson 1.12.1-r0 | ✅ PASS | 2026-11-24 | [log](../../tests/logs/8.0.6/aarch64le/meson-1.12.1-r0.log) |
 | aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | meson 1.12.1-r1 | ✅ PASS | 2026-11-27 | [log](../../tests/logs/8.0.6/aarch64le/meson-1.12.1-r1.log) |
+| aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | meson 1.13.1-r0 | ✅ PASS | 2026-12-24 | [log](../../tests/logs/8.0.6/aarch64le/meson-1.13.1-r0.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image | apk:local-dists | meson 1.10.0-r0 | ✅ PASS | 2026-10-31 | [log](../../tests/logs/x86_64/meson-1.10.0-r0.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image | apk:local-dists | meson 1.10.0-r0 | ✅ PASS | 2026-11-01 | [log](../../tests/logs/x86_64/meson-1.10.0-r0.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | meson 1.10.0-r0 | ✅ PASS | 2026-11-21 | [log](../../tests/logs/8.0.6/x86_64/meson-1.10.0-r0.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | meson 1.12.1-r0 | ✅ PASS | 2026-11-24 | [log](../../tests/logs/8.0.6/x86_64/meson-1.12.1-r0.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | meson 1.12.1-r1 | ✅ PASS | 2026-11-27 | [log](../../tests/logs/8.0.6/x86_64/meson-1.12.1-r1.log) |
+| x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | meson 1.13.1-r0 | ✅ PASS | 2026-12-24 | [log](../../tests/logs/8.0.6/x86_64/meson-1.13.1-r0.log) |
 
 The targets are stock QNX SDP 8.0 QEMU images; [docs/qemu-test-vms.md](../../docs/qemu-test-vms.md) shows how to build the same ones and run the same commands yourself.
 
 ## Versions
 
-This recipe builds **1.12.1**. Kept from earlier: `1.10.0` ([recipe and patches](versions/1.10.0/)). Every version stays available: packages in `dists/8.0/<arch>/` (`apk add meson=<version>`), sources in `ported/meson/<version>/`, results per version in `tests/results/`. Newer upstream releases: `scripts/check-updates meson`; port one with `scripts/port-update meson`.
+This recipe builds **1.13.1**. Kept from earlier: `1.10.0` ([recipe and patches](versions/1.10.0/)), `1.12.1` ([recipe and patches](versions/1.12.1/)). Every version stays available: packages in `dists/8.0/<arch>/` (`apk add meson=<version>`), sources in `ported/meson/<version>/`, results per version in `tests/results/`. Newer upstream releases: `scripts/check-updates meson`; port one with `scripts/port-update meson`.
 
 <details><summary>recipe.sh</summary>
 
@@ -219,9 +221,9 @@ This recipe builds **1.12.1**. Kept from earlier: `1.10.0` ([recipe and patches]
 # Meson, the build system, for the target (runs on the target's Python).
 # Pure Python: the published wheel is installed as released. Version as in the
 # QNX Everywhere 8.0.4r1 image.
-VERSION=1.12.1
-TARBALL=https://files.pythonhosted.org/packages/57/99/36cd25f9598eef70db97577440a70a360af505f6f01c2338a18d1556079c/meson-1.12.1-py3-none-any.whl
-SHA256=930bc7542cbd9f57009e182fd014eba48cf1a0180a7b9006d2d32d8f168d8b02
+VERSION=1.13.1
+TARBALL=https://files.pythonhosted.org/packages/03/61/c3c6dffe016ccdbb39811912124207cbc184720c37db79fc16536c738038/meson-1.13.1-py3-none-any.whl
+SHA256=a00d772ab99f1388b360f9641563927261b27856f61d0f34e3efee791967acf7
 DEPS="python3"
 BUILDSYS=custom
 source "$WS/scripts/lib/pywheel.sh"

@@ -8,7 +8,7 @@
 |---|---|
 | Upstream | https://github.com/nodejs/node.git (tag `v24.14.1`) |
 | Build system | custom (see recipe) |
-| QNX patches | 11 |
+| QNX patches | 12 |
 | Build dependencies | [`libuv`](../libuv/) [`ada`](../ada/) [`brotli`](../brotli/) [`zlib`](../zlib/) [`openssl`](../openssl/) [`c-ares`](../c-ares/) [`nghttp2`](../nghttp2/) [`simdjson`](../simdjson/) [`simdutf`](../simdutf/) [`sqlite`](../sqlite/) [`zstd`](../zstd/) [`icu`](../icu/) |
 | Run-time dependencies | [`ada`](../ada/) [`brotli`](../brotli/) [`c-ares`](../c-ares/) [`icu`](../icu/) [`libuv`](../libuv/) [`nghttp2`](../nghttp2/) [`openssl`](../openssl/) [`simdjson`](../simdjson/) [`simdutf`](../simdutf/) [`sqlite`](../sqlite/) [`zlib`](../zlib/) [`zstd`](../zstd/) |
 | Targets | QNX SDP 8.0 — `aarch64le`, `x86_64` |
@@ -82,7 +82,7 @@ git clone --depth 1 -b v24.14.1 --recurse-submodules --shallow-submodules \
 
 ### 3. Apply the QNX patches
 
-11 patch(es), each a separate file in [`patches/`](patches/), applied in order:
+12 patch(es), each a separate file in [`patches/`](patches/), applied in order:
 
 ```bash
 patch -p1 -d src/nodejs < ports/nodejs/patches/0001-qnx-from-qnx-ports.patch
@@ -96,6 +96,7 @@ patch -p1 -d src/nodejs < ports/nodejs/patches/0008-v8-wasm-objects-include-v8co
 patch -p1 -d src/nodejs < ports/nodejs/patches/0009-v8-gyp-host-trap-handler-for-qnx.patch
 patch -p1 -d src/nodejs < ports/nodejs/patches/0010-gyp-ar-response-file.patch
 patch -p1 -d src/nodejs < ports/nodejs/patches/0011-ncrypto-openssl-4.patch
+patch -p1 -d src/nodejs < ports/nodejs/patches/0012-v8-regexp-supplementary-case-equivalents.patch
 ```
 
 **[`0001-qnx-from-qnx-ports.patch`](patches/0001-qnx-from-qnx-ports.patch)** — initial qnx support
@@ -261,6 +262,44 @@ Touches: `tools/gyp/pylib/gyp/generator/make.py` · Upstream status: QNX-specifi
 
 Touches: `deps/ncrypto/ncrypto.cc` · Upstream status: Pending
 
+**[`0012-v8-regexp-supplementary-case-equivalents.patch`](patches/0012-v8-regexp-supplementary-case-equivalents.patch)** — V8: accept supplementary case equivalents of BMP characters (Unicode 18)
+
+> Node is built with --with-intl=system-icu against the ported ICU. With
+> ICU 79 (Unicode 18) the build stopped in V8's code generator:
+>
+>   gen-regexp-special-case: Check failed: ch <= 0xffff.
+>
+> Until Unicode 18 the case closure of a BMP character held BMP characters
+> only, and V8 13.6 relies on that. Now U+1DF95 LATIN SMALL LIGATURE LONG S
+> WITH DESCENDER S folds to U+00DF, so the closure of U+00DF and U+1E9E
+> contains a supplementary code point, and RegExpCaseFolding::Canonicalize
+> -- defined for UTF-16 code units -- is called with it. The same closure is
+> computed at run time, when a case-insensitive regular expression is
+> compiled, so the generator is not the only place:
+>
+> - gen-regexp-special-case.cc: remove supplementary code points from the
+>   closure before the ECMAScript canonicalization is compared (without the
+>   unicode flag matching compares UTF-16 code units, so they can never
+>   match), and emit the set of BMP characters that have such equivalents.
+> - regexp-compiler.cc (GetCaseIndependentLetters): never return a
+>   supplementary code point as one of the "letters" of a BMP character; the
+>   letters are UTF-16 code units and would have been truncated.
+> - regexp-compiler-tonode.cc (AddCaseEquivalents, /i without /u): drop
+>   supplementary code points from the closure of a character class.
+> - regexp-parser.cc: with /iu and /iv, turn a BMP character that has
+>   supplementary equivalents into a character class, the way supplementary
+>   characters with case equivalents already are, so that it is closed over
+>   code points and /ß/iu matches U+1DF95.
+>
+> This follows what newer V8 does (its gen-regexp-special-case.cc has the
+> same RemoveSupplementary and SupplementaryEquivalentsSet); there the whole
+> RegExpCaseFolding interface was rewritten, which is not taken over here.
+> With ICU up to 78 the new set is empty and nothing changes.
+>
+> ---
+
+Touches: `deps/v8/src/regexp/gen-regexp-special-case.cc`, `deps/v8/src/regexp/special-case.h`, `deps/v8/src/regexp/regexp-compiler.cc`, `deps/v8/src/regexp/regexp-compiler-tonode.cc`, `deps/v8/src/regexp/regexp-parser.cc` · Upstream status: Backport
+
 ### 4. Configure, build and install into the staging tree
 
 This component uses its own build steps (`do_configure`, `do_build`, `do_install`), run with `S` = the source tree, `B` = the build directory:
@@ -304,6 +343,7 @@ Why the configuration looks like this (from [`recipe.sh`](recipe.sh)):
 - Node.js 24 with qnx-ports' QNX support. patches/0001: the qnx-ports/node fork's QNX commit (libuv, V8 and the build files learn QNX); 0002-0006: QNX's aports changes the QNX Everywhere image builds with. The shared libraries of this tree are used instead of the bundled copies, as aports does. Cross build: V8's build runs generator programs (mksnapshot, torque, ...) on the build host, so configure gets the host compiler for those (CC_host) and the QNX compiler for the target.
 - V8's gyp files test host_os for the host toolset (mksnapshot, torque run on the build machine). toolchain.gypi gives it a default of OS, but in a cross build that default is not in scope where v8.gyp reads it ("name 'host_os' is not defined"); name the build machine's OS explicitly. Node adds the include directory of every shared library it finds through pkg-config to *all* its targets -- V8's bundled abseil too, which then picked up the abseil component's headers (same lts_ namespace) instead of its own: "redefinition of absl::...::TrailingZeros"; googletest's the same. pkg-config therefore gets a sysroot whose include directory is the staging one without the headers of what Node and V8 bundle and do not take shared.
 - Node's host tools (node_js2c and friends) are linked with the same shared libraries as node itself -- for the build host, where most of them are not installed ("cannot find -lada", -lcares, -lnghttp2, -lsimdjson, -lsimdutf, -lsqlite3, -luv) -- or not in the version the staged headers are (ICU 76: "undefined reference to icu_76::UnicodeSet..."). Build those for the host from the same sources and versions as their own components (their recipes say which), into one prefix, and give it to the host link (LDFLAGS_host; rpath, so they run).
+- The prefix is reused only while every library in it is the version its component is at now (.done lists them): the host tools are compiled against the staged headers, so after a component moves to a new version -- ICU's symbols carry its major version -- libraries left from the old one no longer link ("undefined reference to icu_NN::...").
 - The target compilers are the SDP's GCC driver (<triple>-gcc/g++) rather than qcc/q++: gyp's Make generator writes dependency files with -MMD -MF, which qcc misreads ("Can't specify ... -o and have multiple files"). It links the same runtime (libc++) as q++ -V..._cxx. Staged headers come in with -idirafter, after the include paths of the sources Node bundles: with -I, the abseil component's headers and the copy in deps/v8/third_party (the same lts_ namespace) were both included -- "redefinition of ... absl::lts_20240722::container_internal::TrailingZeros". gyp's Make generator, not --ninja: in a cross build the inspector headers target exists for the host and the target toolset, both writing the same stamp, which ninja rejects ("multiple rules generate .../js_protocol.stamp"). LDFLAGS_host is read when make runs (out/Makefile: LDFLAGS.host ?= ...). DT_RPATH (--disable-new-dtags), not DT_RUNPATH: only the former also covers the libraries those libraries load (libicuuc -> libicudata.so.76). V8's code generators are built first: their "run_" actions exist for the host and the target toolset with the same outputs, Make keeps the target copy, and under -j it ran before the host binary was linked (Error 127, "gen-regexp-special-case: No such file").
 
 Or all of steps 2–4 at once: `./scripts/qnxbuild -a $QNX_ARCH nodejs`.
@@ -388,6 +428,8 @@ Results recorded in [`tests/results/`](../../tests/results/) (`scripts/record-re
 | aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | nodejs 24.14.1-r2 | ✅ PASS | 2026-11-27 | [log](../../tests/logs/8.0.6/aarch64le/nodejs-24.14.1-r2.log) |
 | aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | nodejs 24.14.1-r3 | ✅ PASS | 2026-12-08 | [log](../../tests/logs/8.0.6/aarch64le/nodejs-24.14.1-r3.log) |
 | aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | nodejs 24.14.1-r4 | ✅ PASS | 2026-12-24 | [log](../../tests/logs/8.0.6/aarch64le/nodejs-24.14.1-r4.log) |
+| aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | nodejs 24.14.1-r5 | ✅ PASS | 2026-12-24 | [log](../../tests/logs/8.0.6/aarch64le/nodejs-24.14.1-r5.log) |
+| aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | nodejs 24.14.1-r6 | ✅ PASS | 2026-12-25 | [log](../../tests/logs/8.0.6/aarch64le/nodejs-24.14.1-r6.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image | apk:local-dists | nodejs 24.14.1-r0 | ✅ PASS | 2026-10-31 | [log](../../tests/logs/x86_64/nodejs-24.14.1-r0.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image | apk:local-dists | nodejs 24.14.1-r0 | ✅ PASS | 2026-11-01 | [log](../../tests/logs/x86_64/nodejs-24.14.1-r0.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image | apk:local-dists | nodejs 24.14.1-r1 | ✅ PASS | 2026-11-03 | [log](../../tests/logs/x86_64/nodejs-24.14.1-r1.log) |
@@ -396,6 +438,8 @@ Results recorded in [`tests/results/`](../../tests/results/) (`scripts/record-re
 | x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | nodejs 24.14.1-r2 | ✅ PASS | 2026-11-27 | [log](../../tests/logs/8.0.6/x86_64/nodejs-24.14.1-r2.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | nodejs 24.14.1-r3 | ✅ PASS | 2026-12-08 | [log](../../tests/logs/8.0.6/x86_64/nodejs-24.14.1-r3.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | nodejs 24.14.1-r4 | ✅ PASS | 2026-12-24 | [log](../../tests/logs/8.0.6/x86_64/nodejs-24.14.1-r4.log) |
+| x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | nodejs 24.14.1-r5 | ✅ PASS | 2026-12-24 | [log](../../tests/logs/8.0.6/x86_64/nodejs-24.14.1-r5.log) |
+| x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | nodejs 24.14.1-r6 | ✅ PASS | 2026-12-25 | [log](../../tests/logs/8.0.6/x86_64/nodejs-24.14.1-r6.log) |
 
 The targets are stock QNX SDP 8.0 QEMU images; [docs/qemu-test-vms.md](../../docs/qemu-test-vms.md) shows how to build the same ones and run the same commands yourself.
 
@@ -446,10 +490,18 @@ _node_sysroot() {
 # prefix, and give it to the host link (LDFLAGS_host; rpath, so they run).
 NODE_HOST_LIBS="ada c-ares nghttp2 simdjson simdutf sqlite libuv icu"
 _host() { env -u CC -u CXX -u CFLAGS -u CXXFLAGS -u CPPFLAGS -u LDFLAGS -u LIBS -u PKG_CONFIG_LIBDIR -u PKG_CONFIG_SYSROOT_DIR -u PKG_CONFIG_PATH "$@"; }
+# The prefix is reused only while every library in it is the version its
+# component is at now (.done lists them): the host tools are compiled against
+# the staged headers, so after a component moves to a new version -- ICU's
+# symbols carry its major version -- libraries left from the old one no longer
+# link ("undefined reference to icu_NN::...").
 _node_hostlibs() {
-  local H="$1" n
-  [ -f "$H/.done" ] && return 0
-  mkdir -p "$H/src" || return 1
+  local H="$1" n want=""
+  for n in $NODE_HOST_LIBS; do
+    want="$want $n=$( (VERSION=; source "$WS/ports/$n/recipe.sh" >/dev/null 2>&1; echo "$VERSION") )"
+  done
+  [ -f "$H/.done" ] && [ "$(cat "$H/.done")" = "$want" ] && return 0
+  rm -rf "${H:?}" && mkdir -p "$H/src" || return 1
   for n in $NODE_HOST_LIBS; do
     echo "-- host library for node's build tools: $n"
     ( GIT= REF= COMMIT= TARBALL= SHA256= SUBDIR= CFLAGS_APPEND=; CONF_ARGS_EXTRA=(); source "$WS/ports/$n/recipe.sh"
@@ -474,7 +526,7 @@ _node_hostlibs() {
             --prefix="$H" --libdir="$H/lib" --disable-static && _host make -j"$(nproc)" install )
       fi ) || return 1
   done
-  touch "$H/.done"
+  echo "$want" > "$H/.done"
 }
 do_configure() {
   local R; R=$(_node_sysroot) || return 1

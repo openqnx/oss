@@ -19,7 +19,7 @@ VERSION=20260128
 # rqt is not ported), kinematics_interface_pinocchio (Pinocchio is not
 # ported), generate_parameter_library's example packages, and the
 # ros2_control_demos (their launch files start RViz and Gazebo).
-DEPS="ros2 eigen boost tinyxml2 fmt tl-expected"
+DEPS="ros2 eigen boost tinyxml2 fmt tl-expected curl openssl"
 # ros2: the ROS libraries and setup.sh it runs on (in the ROS prefix, not
 # /usr/local/lib, so NEEDED does not show them); xacro and ros2controlcli are
 # Python (the controller spawner locks with filelock); generate_parameter_library's
@@ -37,5 +37,10 @@ src/PickNikRobotics/generate_parameter_library/example_external"
 # STACK_DETAILS_AUTO_DETECT off: backward_ros otherwise found the binutils
 # component's static libbfd.a in staging and linked it (with -liberty, which
 # is not there); stack traces print addresses only, as without libdw/libbfd.
-OVERLAY_CMAKE_ARGS=( -DSTACK_DETAILS_AUTO_DETECT=OFF )
+# OPENSSL_ROOT_DIR: diagnostic_remote_logging uses the curl component, whose
+# CURLConfig.cmake asks for the OpenSSL it was built with (find_dependency(OpenSSL "4")).
+# Unguided, FindOpenSSL took the SDP's libcrypto 3.0 and configure stopped
+# ("Found unsuitable version"). Point it at the openssl component.
+OVERLAY_CMAKE_ARGS=( -DSTACK_DETAILS_AUTO_DETECT=OFF
+                     -DOPENSSL_ROOT_DIR="$STAGE_SYSROOT$PREFIX" )
 OVERLAY_PIP=""

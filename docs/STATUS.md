@@ -38,6 +38,10 @@ current: it is the hand-over, not a history (that is `git log`).
   then the m-z files that moved were removed from the old ones. Older
   revisions of m-z tests stay on the old tests release, unindexed. Targets
   set up before need the m-z lines (INSTALL.md, docs/packages.md).
+- **Releases split six ways** (2026-12-26): the next batch would pass 1000 files
+  in `<kind>-8.0.6-<arch>` and in `-m-z`. g moved to new `-g` releases and s-z to
+  new `-s-z` ones (`scripts/lib/shards.py`; `-m-z` now holds m-r but p).
+  Publish with `--move`; targets set up before need the new lines (INSTALL.md).
 - **Batch of ~80 more components** (2026-11-01/02): libraries
   (apr, poco, folly, rocksdb, log4cxx, ...), services and tools (redis, ntp,
   tcpdump, inetutils, e2fsprogs, cups-filters, toybox, ...), mesa (llvmpipe,

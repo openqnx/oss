@@ -36,8 +36,8 @@ qnx# cd /data/oss && for LIST_FILE in var/lib/manual/*.list; do
 
 ```sh
 qnx# mkdir -p /data/oss/dl /data/oss/var/lib/manual && cd /data/oss/dl
-qnx# for SHARD in "" -l -m-z -p; do curl -fsSL -o INDEX$SHARD $GH_RELEASES/packages-8.0.6-$ARCH$SHARD/INDEX; done
-                                  # INDEX: names 0-9, a-k   INDEX-l: l   INDEX-m-z: m-z but p   INDEX-p: p
+qnx# for SHARD in "" -g -l -m-z -p -s-z; do curl -fsSL -o INDEX$SHARD $GH_RELEASES/packages-8.0.6-$ARCH$SHARD/INDEX; done
+                                  # INDEX: names 0-9, a-k but g   INDEX-g: g   INDEX-l: l   INDEX-m-z: m-r but p   INDEX-p: p   INDEX-s-z: s-z
 qnx# grep -m1 '^curl|' INDEX | cut -d'|' -f3       # its dependencies: install them first, the same way
 ```
 

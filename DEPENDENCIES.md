@@ -229,7 +229,7 @@ Machine-readable: [`ports/dependencies.json`](ports/dependencies.json).
 | [`libxcrypt`](ports/libxcrypt/) | 4.5.2 | autotools | – | 13 |
 | [`libxcvt`](ports/libxcvt/) | 0.1.3 | meson | – | 1 |
 | [`libxo`](ports/libxo/) | 2.3.0 | autotools | – | 0 |
-| [`libyaml`](ports/libyaml/) | 0.2.7 | cmake | – | 5 |
+| [`libyaml`](ports/libyaml/) | 0.2.7 | cmake | – | 6 |
 | [`lief`](ports/lief/) | 1.0.0 | cmake | – | 1 |
 | [`linux-headers-input-codes`](ports/linux-headers-input-codes/) | 6.12 | custom | – | 9 |
 | [`lmbench`](ports/lmbench/) | 3.0-git-20260929 | custom | – | 0 |
@@ -961,7 +961,7 @@ Machine-readable: [`ports/dependencies.json`](ports/dependencies.json).
 | [`fio`](ports/fio/) | 3.43 | zlib | zlib | 1 |
 | [`flac`](ports/flac/) | 1.5.0 | libogg | libogg | 1 |
 | [`flann`](ports/flann/) | 1.9.2 | lz4 | lz4 | 1 |
-| [`fluent-bit`](ports/fluent-bit/) | 5.2.2 | openssl c-ares | c-ares libyaml openssl | 3 |
+| [`fluent-bit`](ports/fluent-bit/) | 5.2.2 | openssl c-ares libyaml | c-ares libyaml openssl | 3 |
 | [`folly`](ports/folly/) | 2026.12.14.00 | boost fast-float fmt gflags glog libevent openssl zlib zstd lz4 xz bzip2 libsodium | boost bzip2 fmt gflags glog libevent libsodium lz4 openssl xz zlib zstd | 13 |
 | [`fontconfig`](ports/fontconfig/) | 2.18.4 | freetype expat | expat freetype gettext | 10 |
 | [`fontenc`](ports/fontenc/) | 1.1.8 | xorgproto zlib | zlib | 1 |
@@ -1407,7 +1407,6 @@ Machine-readable: [`ports/dependencies.json`](ports/dependencies.json).
 | [`curl`](ports/curl/) | libidn2 | – | – |
 | [`enca`](ports/enca/) | libiconv | – | – |
 | [`exiv2`](ports/exiv2/) | libiconv | – | – |
-| [`fluent-bit`](ports/fluent-bit/) | libyaml | – | – |
 | [`fontconfig`](ports/fontconfig/) | gettext | – | – |
 | [`freerdp`](ports/freerdp/) | icu libice libsm uriparser | – | – |
 | [`gnutls`](ports/gnutls/) | unbound | – | – |

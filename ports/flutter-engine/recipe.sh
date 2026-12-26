@@ -28,6 +28,9 @@ _depot() { echo "$WS/hosttools/depot_tools"; }
 do_fetch() {
   local D; D=$(_depot)
   [ -d "$D/.git" ] || git clone -q https://chromium.googlesource.com/chromium/tools/depot_tools.git "$D" || return 1
+  # A fresh clone has no bundled Python yet (python3_bin_reldir.txt), and with
+  # DEPOT_TOOLS_UPDATE=0 nothing sets it up later: vpython3 then fails in GN.
+  [ -f "$D/python3_bin_reldir.txt" ] || ( cd "$D" && ./ensure_bootstrap ) || return 1
   export PATH="$D:$PATH" DEPOT_TOOLS_UPDATE=0 DEPOT_TOOLS_METRICS=0
   git clone -q --branch "$REF" --depth 1 "$GIT" "$SRCROOT" || return 1
   cd "$SRCROOT" && cp engine/scripts/standard.gclient .gclient || return 1

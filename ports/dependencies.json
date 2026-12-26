@@ -7885,11 +7885,13 @@
  "fluent-bit": {
   "build_closure": [
    "c-ares",
+   "libyaml",
    "openssl"
   ],
   "build_deps": [
    "openssl",
-   "c-ares"
+   "c-ares",
+   "libyaml"
   ],
   "buildsys": "cmake",
   "built": {
@@ -7917,9 +7919,7 @@
    "openssl"
   ],
   "standalone_verified": {},
-  "undeclared": [
-   "libyaml"
-  ],
+  "undeclared": [],
   "unresolved": [],
   "version": "5.2.2"
  },

@@ -11,9 +11,9 @@ first letter belongs to.
 
 ```sh
 qnx# mkdir -p /data/boot/root && cd /data/boot
-qnx# for SHARD in "" -l -m-z -p; do curl -fsSL -o INDEX$SHARD $GH_RELEASES/packages-8.0.6-$ARCH$SHARD/INDEX; done
+qnx# for SHARD in "" -g -l -m-z -p -s-z; do curl -fsSL -o INDEX$SHARD $GH_RELEASES/packages-8.0.6-$ARCH$SHARD/INDEX; done
 qnx# for PKG in zlib zstd openssl ca-certificates apk-tools; do
-       case $PKG in l*) SHARD=-l ;; p*) SHARD=-p ;; [m-z]*) SHARD=-m-z ;; *) SHARD= ;; esac
+       case $PKG in g*) SHARD=-g ;; l*) SHARD=-l ;; p*) SHARD=-p ;; [s-z]*) SHARD=-s-z ;; [m-r]*) SHARD=-m-z ;; *) SHARD= ;; esac
        PKG_FILE=$(grep -m1 "^$PKG|" INDEX$SHARD | cut -d'|' -f4)
        PKG_SHA256=$(grep -m1 "^$PKG|" INDEX$SHARD | cut -d'|' -f5)
        curl -fsSLO $GH_RELEASES/packages-8.0.6-$ARCH$SHARD/$PKG_FILE
@@ -29,7 +29,7 @@ Every line must say `ok`.
 
 ```sh
 qnx# mkdir -p /data/oss/etc/apk/keys
-qnx# for SHARD in "" -l -m-z -p; do echo "$GH_RELEASES/apk-8.0.6-$ARCH$SHARD/APKINDEX.tar.gz"; done > /data/oss/etc/apk/repositories
+qnx# for SHARD in "" -g -l -m-z -p -s-z; do echo "$GH_RELEASES/apk-8.0.6-$ARCH$SHARD/APKINDEX.tar.gz"; done > /data/oss/etc/apk/repositories
 qnx# curl -fsSL -o /data/oss/etc/apk/keys/openqnx-oss-20261029.rsa.pub \
        https://raw.githubusercontent.com/openqnx/oss/main/keys/openqnx-oss-20261029.rsa.pub
 qnx# BOOT_APK=/data/boot/root/usr/local
@@ -37,11 +37,11 @@ qnx# LD_LIBRARY_PATH=$BOOT_APK/lib:/data/oss/qnx-runtime/lib $BOOT_APK/bin/apk -
 qnx# cd /; rm -rf /data/boot
 ```
 
-On a target set up before the `-l` and `-p` releases existed (December 2026), add their two lines, or
-packages whose names start with l or p are no longer found:
+On a target set up before the `-g`, `-l`, `-p` and `-s-z` releases existed (they were added in December 2026), write the six lines again, or
+packages whose names start with g, l, p or s to z are no longer found:
 
 ```sh
-qnx# for SHARD in -l -p; do echo "$GH_RELEASES/apk-8.0.6-$ARCH$SHARD/APKINDEX.tar.gz"; done >> /data/oss/etc/apk/repositories
+qnx# for SHARD in "" -g -l -m-z -p -s-z; do echo "$GH_RELEASES/apk-8.0.6-$ARCH$SHARD/APKINDEX.tar.gz"; done > /data/oss/etc/apk/repositories
 qnx# apk update
 ```
 
@@ -77,7 +77,7 @@ Make the image with the large `/data` ([Base QEMU images](Base-QEMU-Images), sec
 
 ```sh
 qnx# mkdir -p /data/oss/dl && cd /data/oss/dl
-qnx# for SHARD in "" -l -m-z -p; do curl -fsSL $GH_RELEASES/packages-8.0.6-$ARCH$SHARD/INDEX; done \
+qnx# for SHARD in "" -g -l -m-z -p -s-z; do curl -fsSL $GH_RELEASES/packages-8.0.6-$ARCH$SHARD/INDEX; done \
        | grep -v '^#' | cut -d'|' -f1 | sort -u \
        | grep -vxE 'sdl2-compat(-dev)?' > all-names.txt     # sdl2-compat cannot be installed with sdl2
 qnx# wc -l all-names.txt

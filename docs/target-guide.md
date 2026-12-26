@@ -604,7 +604,7 @@ Verified: `x86✅` / `a64✅` passed on x86_64 / aarch64 (QEMU) with the version
 | [`fio`](../ports/fio/) | Flexible I/O tester: storage benchmark and data verification with job files | 3.43 | `apk add fio` | zlib | zlib | `qnx-test-fio` | x86✅ᵛ a64✅ᵛ |
 | [`flac`](../ports/flac/) | Free Lossless Audio Codec library and tools | 1.5.0 | `apk add flac` | libogg | libogg | `qnx-test-flac` | x86✅ᵛ a64✅ᵛ |
 | [`flann`](../ports/flann/) | Fast Library for Approximate Nearest Neighbors search | 1.9.2 | `apk add flann` | lz4 | lz4 | `qnx-test-flann` | x86✅ᵛ a64✅ᵛ |
-| [`fluent-bit`](../ports/fluent-bit/) | – | 5.2.2 | `apk add fluent-bit` | c-ares libyaml openssl | openssl c-ares | `qnx-test-fluent-bit` | x86✅ᵛ a64✅ᵛ |
+| [`fluent-bit`](../ports/fluent-bit/) | – | 5.2.2 | `apk add fluent-bit` | c-ares libyaml openssl | openssl c-ares libyaml | `qnx-test-fluent-bit` | x86✅ᵛ a64✅ᵛ |
 | [`flutter-counter-example`](../ports/flutter-counter-example/) | Flutter's counter example app for QNX (runs with qnx-flutter-wayland) | 1.0 | `apk add flutter-counter-example` | – | flutter-engine qnx-flutter-wayland | `qnx-test-flutter-counter-example` | x86✅ᵛ a64✅ᵛ |
 | [`flutter-hmi-demo`](../ports/flutter-hmi-demo/) | A vehicle HMI mock-up in Flutter (cluster, navigation, media, climate) for QNX | 1.0 | `apk add flutter-hmi-demo` | – | flutter-engine qnx-flutter-wayland | `qnx-test-flutter-hmi-demo` | x86✅ᵛ a64✅ᵛ |
 | [`folly`](../ports/folly/) | Open-source C++ library developed and used at Facebook | 2026.12.14.00 | `apk add folly` | boost bzip2 fmt gflags glog libevent libsodium lz4 openssl xz zlib zstd | boost fast-float fmt gflags glog libevent openssl zlib zstd lz4 xz bzip2 libsodium | `qnx-test-folly` | x86✅ᵛ a64✅ᵛ |

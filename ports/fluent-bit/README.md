@@ -7,7 +7,7 @@
 | Upstream | https://github.com/fluent/fluent-bit.git (tag `v5.2.2`) |
 | Build system | CMake |
 | QNX patches | 2 |
-| Build dependencies | [`openssl`](../openssl/) [`c-ares`](../c-ares/) |
+| Build dependencies | [`openssl`](../openssl/) [`c-ares`](../c-ares/) [`libyaml`](../libyaml/) |
 | Run-time dependencies | [`c-ares`](../c-ares/) [`libyaml`](../libyaml/) [`openssl`](../openssl/) |
 | Targets | QNX SDP 8.0 — `aarch64le`, `x86_64` |
 | On-target test | [`test_fluent_bit`](../../tests/src/) |
@@ -65,10 +65,10 @@ source ./env.sh aarch64le              # or x86_64; once per shell
 
 `env.sh` sets up the cross compiler (`qcc`/`q++`), the staging tree `stage/<arch>/usr/local` (= `/usr/local` on the target), pkg-config, and the CMake/Meson toolchain files.
 
-**Build the dependencies first** (2 component(s)), or let `qnxbuild` do it:
+**Build the dependencies first** (3 component(s)), or let `qnxbuild` do it:
 
 ```bash
-./scripts/qnxbuild openssl c-ares
+./scripts/qnxbuild openssl c-ares libyaml
 ```
 
 ### 2. Get the upstream source
@@ -130,7 +130,7 @@ DESTDIR=$STAGE cmake --install build/$QNX_ARCH/fluent-bit
 Why the configuration looks like this (from [`recipe.sh`](recipe.sh)):
 
 - fluent-bit: log and metrics processor and forwarder (inputs: tail, syslog, TCP, HTTP, CPU/memory ...; outputs: HTTP, Elasticsearch/OpenSearch, Loki, Prometheus, file, stdout ...). Ported by request; see ports/fluent-bit/README.md.
-- OpenSSL for TLS; c-ares (DNS) from its own port, which carries the QNX epoll fix the bundled copy lacks (FLB_PREFER_SYSTEM_LIB_CARES). The other libraries it uses (msgpack, monkey, nghttp2, sqlite, zstd, ...) are bundled with it and linked in statically.
+- OpenSSL for TLS; c-ares (DNS) from its own port, which carries the QNX epoll fix the bundled copy lacks (FLB_PREFER_SYSTEM_LIB_CARES). The other libraries it uses (msgpack, monkey, nghttp2, sqlite, zstd, ...) are bundled with it and linked in statically. libyaml (YAML configuration files) is not bundled: it comes from its own port.
 - FLB_EVENT_LOOP_POLL: the epoll backend needs EPOLLONESHOT-style flags QNX's epoll lacks; poll() is the portable backend. Off, as not on QNX or not needed: LuaJIT scripting (the bundled LuaJIT build runs a host buildvm), WASM, Kafka (librdkafka), Go plugins, Zig, inotify (in_tail then polls with stat()), backtraces (libbacktrace), jemalloc, the examples and the shared library (the program is the port). in_serial is off: it is written for Linux termios (CRTSCTS, B230400 and up), which QNX spells differently (IHFLOW/OHFLOW). FLB_USE_SIMDUTF=No: the bundled simdutf's x86 AVX2 kernels do not build with QNX's compiler setup; only the UTF-16 encoder needs it.
 
 Or all of steps 2–4 at once: `./scripts/qnxbuild -a $QNX_ARCH fluent-bit`.
@@ -214,10 +214,10 @@ Results recorded in [`tests/results/`](../../tests/results/) (`scripts/record-re
 |---|---|---|---|---|---|---|
 | aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | fluent-bit 5.2.1-r0 | ✅ PASS | 2026-12-07 | [log](../../tests/logs/8.0.6/aarch64le/fluent-bit-5.2.1-r0.log) |
 | aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | fluent-bit 5.2.2-r0 | ✅ PASS | 2026-12-21 | [log](../../tests/logs/8.0.6/aarch64le/fluent-bit-5.2.2-r0.log) |
-| aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | fluent-bit 5.2.2-r1 | ✅ PASS | 2026-12-24 | [log](../../tests/logs/8.0.6/aarch64le/fluent-bit-5.2.2-r1.log) |
+| aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | fluent-bit 5.2.2-r1 | ✅ PASS | 2026-12-25 | [log](../../tests/logs/8.0.6/aarch64le/fluent-bit-5.2.2-r1.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | fluent-bit 5.2.1-r0 | ✅ PASS | 2026-12-07 | [log](../../tests/logs/8.0.6/x86_64/fluent-bit-5.2.1-r0.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | fluent-bit 5.2.2-r0 | ✅ PASS | 2026-12-21 | [log](../../tests/logs/8.0.6/x86_64/fluent-bit-5.2.2-r0.log) |
-| x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | fluent-bit 5.2.2-r1 | ✅ PASS | 2026-12-23 | [log](../../tests/logs/8.0.6/x86_64/fluent-bit-5.2.2-r1.log) |
+| x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | fluent-bit 5.2.2-r1 | ✅ PASS | 2026-12-25 | [log](../../tests/logs/8.0.6/x86_64/fluent-bit-5.2.2-r1.log) |
 
 The targets are stock QNX SDP 8.0 QEMU images; [docs/qemu-test-vms.md](../../docs/qemu-test-vms.md) shows how to build the same ones and run the same commands yourself.
 
@@ -233,8 +233,9 @@ VERSION=5.2.2; GIT=https://github.com/fluent/fluent-bit.git; REF=v5.2.2
 # OpenSSL for TLS; c-ares (DNS) from its own port, which carries the QNX
 # epoll fix the bundled copy lacks (FLB_PREFER_SYSTEM_LIB_CARES). The other
 # libraries it uses (msgpack, monkey, nghttp2, sqlite, zstd, ...) are bundled
-# with it and linked in statically.
-DEPS="openssl c-ares"
+# with it and linked in statically. libyaml (YAML configuration files) is
+# not bundled: it comes from its own port.
+DEPS="openssl c-ares libyaml"
 BUILDSYS=cmake
 # FLB_EVENT_LOOP_POLL: the epoll backend needs EPOLLONESHOT-style flags QNX's
 # epoll lacks; poll() is the portable backend.

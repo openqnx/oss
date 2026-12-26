@@ -54,10 +54,12 @@ The repositories the target uses (`/data/oss/etc/apk/repositories`, one per
 line):
 
 ```
-https://github.com/openqnx/oss/releases/download/apk-8.0.6-<arch>/APKINDEX.tar.gz       packages 0-9, a-k
+https://github.com/openqnx/oss/releases/download/apk-8.0.6-<arch>/APKINDEX.tar.gz       packages 0-9, a-k but g
+https://github.com/openqnx/oss/releases/download/apk-8.0.6-<arch>-g/APKINDEX.tar.gz     packages g
 https://github.com/openqnx/oss/releases/download/apk-8.0.6-<arch>-l/APKINDEX.tar.gz     packages l
-https://github.com/openqnx/oss/releases/download/apk-8.0.6-<arch>-m-z/APKINDEX.tar.gz   packages m-z but p
+https://github.com/openqnx/oss/releases/download/apk-8.0.6-<arch>-m-z/APKINDEX.tar.gz   packages m-r but p
 https://github.com/openqnx/oss/releases/download/apk-8.0.6-<arch>-p/APKINDEX.tar.gz     packages p
+https://github.com/openqnx/oss/releases/download/apk-8.0.6-<arch>-s-z/APKINDEX.tar.gz   packages s-z
 ```
 
 with `<arch>` `x86_64` or `aarch64`. The packages are
@@ -121,7 +123,7 @@ export SSL_CERT_FILE=/data/cacert.pem # first time only, see above
 
 | Setting | Default | |
 |---|---|---|
-| `OSS_REPO` | `https://github.com/openqnx/oss/releases/download/packages-8.0.6-@ARCH@ https://github.com/openqnx/oss/releases/download/packages-8.0.6-@ARCH@-m-z https://github.com/openqnx/oss/releases/download/packages-8.0.6-@ARCH@-l https://github.com/openqnx/oss/releases/download/packages-8.0.6-@ARCH@-p` | one or more repositories, space-separated; `@ARCH@` becomes `aarch64` or `x86_64`; without it `/<arch>` is appended. `update` merges their `INDEX` files (the first repository that lists a name wins), `install` downloads each package from the repository that listed it |
+| `OSS_REPO` | `https://github.com/openqnx/oss/releases/download/packages-8.0.6-@ARCH@ https://github.com/openqnx/oss/releases/download/packages-8.0.6-@ARCH@-m-z https://github.com/openqnx/oss/releases/download/packages-8.0.6-@ARCH@-l https://github.com/openqnx/oss/releases/download/packages-8.0.6-@ARCH@-p https://github.com/openqnx/oss/releases/download/packages-8.0.6-@ARCH@-g https://github.com/openqnx/oss/releases/download/packages-8.0.6-@ARCH@-s-z` | one or more repositories, space-separated; `@ARCH@` becomes `aarch64` or `x86_64`; without it `/<arch>` is appended. `update` merges their `INDEX` files (the first repository that lists a name wins), `install` downloads each package from the repository that listed it |
 | `OSS_ROOT` | `/data/oss` | where packages are unpacked |
 | `OSS_ARCH` | from `uname -m` | override the detected architecture |
 
@@ -194,8 +196,8 @@ files installed another way.
 | B-1. oss-get | `oss-get install <pkg>` (dependencies first; `<pkg>=<version>` for one version) | `oss-get remove <pkg>`: deletes the files listed in `/data/oss/var/lib/oss-get/<pkg>.list` at install; the dependencies stay, and it refuses a package another installed one needs (`-f` to force) |
 | B-2. by hand | download from the package's release, check the SHA-256, save the file list, unpack (below) | delete exactly the files in that list (below) |
 
-By hand, with `<release>` `packages-8.0.6-<arch>` (names 0-9, a-k) or
-the same with `-l` (l), `-m-z` (m-z but p) or `-p` (p), and `<file>`, `<sha256>` and the
+By hand, with `<release>` `packages-8.0.6-<arch>` (names 0-9, a-k but g) or
+the same with `-g` (g), `-l` (l), `-m-z` (m-r but p), `-p` (p) or `-s-z` (s-z), and `<file>`, `<sha256>` and the
 dependencies (install them first, the same way) from the release's `INDEX`
 (`name|version|depends|file|sha256|...`):
 
@@ -373,20 +375,24 @@ Tested on both architectures (x86_64 and aarch64le VMs).
 GitHub allows at most 1000 assets per release, each under 2 GiB, and assets
 are flat (no directories). `dists/8.0/<arch>` holds over 2000 package files
 (every version is kept), so each format gets its own release, and the
-packages are split again by the first character of their name -- 0-9 and a-k
-in `<kind>-8.0.6-<arch>`, l in `-l`, p in `-p`, the other letters from m to z
-in `-m-z`. Each architecture gets eight releases:
+packages are split again by the first character of their name -- 0-9 and a-k but g
+in `<kind>-8.0.6-<arch>`, g in `-g`, l in `-l`, p in `-p`, s to z in `-s-z`, the
+other letters from m to r in `-m-z`. Each architecture gets twelve releases:
 
 | Release | Assets | Read by |
 |---|---|---|
-| `packages-8.0.6-<arch>` | `<pkg>-<ver>.tar.gz` named 0-9, a-k, `INDEX` | `oss-get` (its default `OSS_REPO`) |
+| `packages-8.0.6-<arch>` | `<pkg>-<ver>.tar.gz` named 0-9, a-k but g, `INDEX` | `oss-get` (its default `OSS_REPO`) |
+| `packages-8.0.6-<arch>-g` | `<pkg>-<ver>.tar.gz` named g, `INDEX` | `oss-get` (its default `OSS_REPO`) |
 | `packages-8.0.6-<arch>-l` | `<pkg>-<ver>.tar.gz` named l, `INDEX` | `oss-get` (its default `OSS_REPO`) |
-| `packages-8.0.6-<arch>-m-z` | `<pkg>-<ver>.tar.gz` named m-z but p, `INDEX` | `oss-get` (its default `OSS_REPO`) |
+| `packages-8.0.6-<arch>-m-z` | `<pkg>-<ver>.tar.gz` named m-r but p, `INDEX` | `oss-get` (its default `OSS_REPO`) |
 | `packages-8.0.6-<arch>-p` | `<pkg>-<ver>.tar.gz` named p, `INDEX` | `oss-get` (its default `OSS_REPO`) |
-| `apk-8.0.6-<arch>` | `<pkg>-<ver>.apk` named 0-9, a-k, `APKINDEX.tar.gz`, the public key | `apk` (`.../apk-8.0.6-<arch>/APKINDEX.tar.gz`) |
+| `packages-8.0.6-<arch>-s-z` | `<pkg>-<ver>.tar.gz` named s-z, `INDEX` | `oss-get` (its default `OSS_REPO`) |
+| `apk-8.0.6-<arch>` | `<pkg>-<ver>.apk` named 0-9, a-k but g, `APKINDEX.tar.gz`, the public key | `apk` (`.../apk-8.0.6-<arch>/APKINDEX.tar.gz`) |
+| `apk-8.0.6-<arch>-g` | `<pkg>-<ver>.apk` named g, `APKINDEX.tar.gz`, the public key | `apk` (`.../apk-8.0.6-<arch>-g/APKINDEX.tar.gz`) |
 | `apk-8.0.6-<arch>-l` | `<pkg>-<ver>.apk` named l, `APKINDEX.tar.gz`, the public key | `apk` (`.../apk-8.0.6-<arch>-l/APKINDEX.tar.gz`) |
-| `apk-8.0.6-<arch>-m-z` | `<pkg>-<ver>.apk` named m-z but p, `APKINDEX.tar.gz`, the public key | `apk` (`.../apk-8.0.6-<arch>-m-z/APKINDEX.tar.gz`) |
+| `apk-8.0.6-<arch>-m-z` | `<pkg>-<ver>.apk` named m-r but p, `APKINDEX.tar.gz`, the public key | `apk` (`.../apk-8.0.6-<arch>-m-z/APKINDEX.tar.gz`) |
 | `apk-8.0.6-<arch>-p` | `<pkg>-<ver>.apk` named p, `APKINDEX.tar.gz`, the public key | `apk` (`.../apk-8.0.6-<arch>-p/APKINDEX.tar.gz`) |
+| `apk-8.0.6-<arch>-s-z` | `<pkg>-<ver>.apk` named s-z, `APKINDEX.tar.gz`, the public key | `apk` (`.../apk-8.0.6-<arch>-s-z/APKINDEX.tar.gz`) |
 
 Each release is a complete repository with its own signed index, listing
 exactly its own files. The split rule lives in one place,

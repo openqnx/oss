@@ -3,8 +3,9 @@ VERSION=5.2.2; GIT=https://github.com/fluent/fluent-bit.git; REF=v5.2.2
 # OpenSSL for TLS; c-ares (DNS) from its own port, which carries the QNX
 # epoll fix the bundled copy lacks (FLB_PREFER_SYSTEM_LIB_CARES). The other
 # libraries it uses (msgpack, monkey, nghttp2, sqlite, zstd, ...) are bundled
-# with it and linked in statically.
-DEPS="openssl c-ares"
+# with it and linked in statically. libyaml (YAML configuration files) is
+# not bundled: it comes from its own port.
+DEPS="openssl c-ares libyaml"
 BUILDSYS=cmake
 # FLB_EVENT_LOOP_POLL: the epoll backend needs EPOLLONESHOT-style flags QNX's
 # epoll lacks; poll() is the portable backend.

@@ -66,15 +66,15 @@ qnx# mkdir -p /data/oss/usr/local && ln -sP /data/oss/usr/local /usr/local   # a
 ## 2A. Install with apk
 
 apk is a package too. Unpack it once from its archive, then let it install
-itself properly. The packages are in four releases per architecture (GitHub
+itself properly. The packages are in six releases per architecture (GitHub
 allows 1000 files per release): `packages-8.0.6-$A` holds the names starting
-with 0-9 or a-k, `packages-8.0.6-$A-l` those with l, `-p` those with p and
-`-m-z` the other letters from m to z. Each has its own `INDEX`;
+with 0-9 or a-k but g, `-g` those with g, `-l` those with l, `-p` those with p,
+`-m-z` the other letters from m to r and `-s-z` those from s to z. Each has its own `INDEX`;
 the loop below merges them and remembers which release each line came from:
 
 ```sh
 qnx# mkdir -p /data/boot/root && cd /data/boot
-qnx# for r in packages-8.0.6-$A packages-8.0.6-$A-l packages-8.0.6-$A-m-z packages-8.0.6-$A-p; do
+qnx# for r in packages-8.0.6-$A packages-8.0.6-$A-g packages-8.0.6-$A-l packages-8.0.6-$A-m-z packages-8.0.6-$A-p packages-8.0.6-$A-s-z; do
        curl -fsSL $GH/$r/INDEX | grep -v '^#' | sed "s/\$/|$r/"
      done > INDEX                                         # each line ends with its release
 qnx# for p in zlib zstd openssl ca-certificates apk-tools; do
@@ -84,7 +84,7 @@ qnx# for p in zlib zstd openssl ca-certificates apk-tools; do
        gzip -dc $f | (cd root && tar -xf -)
      done
 qnx# mkdir -p /data/oss/etc/apk/keys
-qnx# for s in "" -l -m-z -p; do echo "$GH/apk-8.0.6-$A$s/APKINDEX.tar.gz"; done > /data/oss/etc/apk/repositories
+qnx# for s in "" -g -l -m-z -p -s-z; do echo "$GH/apk-8.0.6-$A$s/APKINDEX.tar.gz"; done > /data/oss/etc/apk/repositories
 qnx# curl -fsSL -o /data/oss/etc/apk/keys/openqnx-oss-20261029.rsa.pub \
        https://raw.githubusercontent.com/openqnx/oss/main/keys/openqnx-oss-20261029.rsa.pub
 qnx# LD_LIBRARY_PATH=root/usr/local/lib:$LD_LIBRARY_PATH \
@@ -97,14 +97,15 @@ qnx# alias apk='apk --root /data/oss --force-no-chroot'; export SSL_CERT_FILE=/u
 reads the four repositories as one: a package in one may depend on packages
 in another.
 
-**A target set up before the `-l` and `-p` releases existed** (December 2026)
-has only two lines in `/data/oss/etc/apk/repositories` and no longer finds the
-packages whose names start with l or p. Add the two lines (or run
+**A target set up before the `-g`, `-l`, `-p` and `-s-z` releases existed**
+(they were added in December 2026) has fewer than six lines in
+`/data/oss/etc/apk/repositories` and no longer finds the packages whose names
+start with g, l, p or s to z. Write the six lines again (or run
 `target/apk-setup` again); with oss-get, take the new `target/oss-get`, and an
-`OSS_REPO` line in `/data/oss/etc/oss-get.conf` needs the two releases as well:
+`OSS_REPO` line in `/data/oss/etc/oss-get.conf` needs all six releases as well:
 
 ```sh
-qnx# for s in -l -p; do echo "$GH/apk-8.0.6-$A$s/APKINDEX.tar.gz"; done >> /data/oss/etc/apk/repositories
+qnx# for s in "" -g -l -m-z -p -s-z; do echo "$GH/apk-8.0.6-$A$s/APKINDEX.tar.gz"; done > /data/oss/etc/apk/repositories
 qnx# apk update
 ```
 
@@ -126,16 +127,16 @@ qnx# apk info -L curl                                     # what it installed
 ## 2B. Install by downloading the archive
 
 Without apk: each package is a `.tar.gz` of files under `usr/local/`, listed
-in its release's `INDEX` with its dependencies and SHA-256. There are four
-releases, `packages-8.0.6-$A` (names 0-9, a-k) and the same with `-l` (l),
-`-m-z` (m-z but p) and `-p` (p), so read all the indexes; a package's
+in its release's `INDEX` with its dependencies and SHA-256. There are six
+releases, `packages-8.0.6-$A` (names 0-9, a-k but g) and the same with `-g` (g),
+`-l` (l), `-m-z` (m-r but p), `-p` (p) and `-s-z` (s-z), so read all the indexes; a package's
 dependencies may be in another one.
 Install the dependencies first, yourself, and keep each archive's file list
 (in `/data/oss/var/lib/manual/<pkg>.list`) so that it can be removed again:
 
 ```sh
 qnx# mkdir -p /data/oss/dl /data/oss/var/lib/manual && cd /data/oss/dl
-qnx# for r in packages-8.0.6-$A packages-8.0.6-$A-l packages-8.0.6-$A-m-z packages-8.0.6-$A-p; do
+qnx# for r in packages-8.0.6-$A packages-8.0.6-$A-g packages-8.0.6-$A-l packages-8.0.6-$A-m-z packages-8.0.6-$A-p packages-8.0.6-$A-s-z; do
        curl -fsSL $GH/$r/INDEX | grep -v '^#' | sed "s/\$/|$r/"
      done > INDEX                                         # each line ends with its release
 qnx# grep '^curl|' INDEX | cut -d'|' -f1-3                # name|version|dependencies

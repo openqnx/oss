@@ -12,7 +12,7 @@
 | GTK program: "No GSettings schemas are installed" | installed without apk: `glib-compile-schemas /usr/local/share/glib-2.0/schemas` |
 | a removed Python module still imports (empty, "has no attribute ...") | its `__pycache__` was left behind: with apk, update python3 to 3.14.0-r3 or later (a trigger cleans up); without apk, remove `/usr/local/lib/python3.14/site-packages/<module>` |
 | `404` from curl | the release does not match the name's first letter: 0-9, a-k but g → `…-<ARCH>`, g → `…-<ARCH>-g`, l → `…-<ARCH>-l`, p → `…-<ARCH>-p`, s-z → `…-<ARCH>-s-z`, the rest (m-r) → `…-<ARCH>-m-z` |
-| apk: a package whose name starts with l or p is not found | the target was set up before the `-l` and `-p` releases: add their lines ([Install with apk](Install-with-apk), section 2) |
+| apk: a package whose name starts with g, l, p or s to z is not found | the target was set up before the `-g`, `-l`, `-p` and `-s-z` releases: write the six lines again ([Install with apk](Install-with-apk), section 2) |
 | labwc: "Can't open 'dri' library" | `dri_gbm.so` from the SDP is missing in `/data/oss/qnx-runtime/lib` ([Base QEMU images](Base-QEMU-Images) 4 ②) |
 | aarch64 is slow | QEMU emulation; normal. Big packages (llvm, webkitgtk, pytorch) take minutes to install |
 

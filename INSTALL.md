@@ -94,7 +94,7 @@ qnx# alias apk='apk --root /data/oss --force-no-chroot'; export SSL_CERT_FILE=/u
 ```
 
 (`target/apk-setup` in this repository does the same in one command.) apk
-reads the four repositories as one: a package in one may depend on packages
+reads the six repositories as one: a package in one may depend on packages
 in another.
 
 **A target set up before the `-g`, `-l`, `-p` and `-s-z` releases existed**

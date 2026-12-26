@@ -63,10 +63,10 @@ https://github.com/openqnx/oss/releases/download/apk-8.0.6-<arch>-s-z/APKINDEX.t
 ```
 
 with `<arch>` `x86_64` or `aarch64`. The packages are
-split over four releases by name because GitHub allows 1000 files per release
+split over six releases by name because GitHub allows 1000 files per release
 (see [Publishing](#publishing-to-github-releases)). A target set up before the
-`-l` and `-p` releases existed (December 2026) needs those two lines added, or
-`apk-setup` run again. apk
+`-g`, `-l`, `-p` and `-s-z` releases existed (they were added in December 2026)
+needs the six lines written again, or `apk-setup` run again. apk
 reads all of them as one repository, dependencies across them included. `apk-setup -r` with a
 `dists/8.0` tree (`scripts/serve-dists`) writes that one repository instead:
 the local layout is not split.

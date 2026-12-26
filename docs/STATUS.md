@@ -22,7 +22,7 @@ current: it is the hand-over, not a history (that is `git log`).
   `packages-8.0.6-<arch>-m-z`), each a complete repository with its own signed
   index. Rule: `scripts/lib/shards.py`. apk-setup writes four repository
   lines, oss-get merges several INDEX files.
-- **Four releases per kind** (2026-12-08, not published yet): the next batch
+- **Four releases per kind** (2026-12-08, published): the next batch
   would have passed 1000 files, so l and p get their own releases (`-l`, `-p`);
   0-9, a-k stay in the first, the rest in `-m-z`. Publish it with
   `publish-github-release --move`. Targets set up before need the two new lines.

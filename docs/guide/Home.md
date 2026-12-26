@@ -45,7 +45,7 @@ GitHub allows 1000 files per release, so each kind is split by the first letter 
 | apk repository | `apk-8.0.6-<ARCH>` | `apk-8.0.6-<ARCH>-g` | `apk-8.0.6-<ARCH>-l` | `apk-8.0.6-<ARCH>-m-z` | `apk-8.0.6-<ARCH>-p` | `apk-8.0.6-<ARCH>-s-z` |
 | `.tar.gz` + `INDEX` | `packages-8.0.6-<ARCH>` | `packages-8.0.6-<ARCH>-g` | `packages-8.0.6-<ARCH>-l` | `packages-8.0.6-<ARCH>-m-z` | `packages-8.0.6-<ARCH>-p` | `packages-8.0.6-<ARCH>-s-z` |
 
-A target set up before the `-l` and `-p` releases existed needs their two lines in
+A target set up before the `-g`, `-l`, `-p` and `-s-z` releases existed needs all six lines in
 `/data/oss/etc/apk/repositories`: [Install with apk](Install-with-apk), section 2.
 
 Each component is a package `<name>` (programs, libraries, data) and usually `<name>-dev` (headers,

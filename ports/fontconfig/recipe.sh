@@ -1,4 +1,4 @@
-VERSION=2.18.4; GIT=https://gitlab.freedesktop.org/fontconfig/fontconfig.git; REF=2.18.4
+VERSION=2.19.0; GIT=https://gitlab.freedesktop.org/fontconfig/fontconfig.git; REF=2.19.0
 DEPS="freetype expat"
 BUILDSYS=meson
 # fc-cache, fc-list, fc-match, fc-query, ...: needed to build the font cache

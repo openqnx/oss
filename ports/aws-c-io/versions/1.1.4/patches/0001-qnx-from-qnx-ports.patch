@@ -1,0 +1,165 @@
+From fd881c1f7d14c3593065c71d4d4bc5f1a22e0cc1 Mon Sep 17 00:00:00 2001
+From: Deep Chordia <email withheld>
+Date: Wed, 14 Oct 2026 12:08:26 +0530
+Subject: [PATCH] Add QNX Support
+
+Imported from qnx-ports/aws-c-io (v0.26.1...qnx-v0.26.1).
+Upstream-Status: QNX-specific (carried in the qnx-ports fork)
+
+---
+ CMakeLists.txt                       | 14 +++++++++++++-
+ source/linux/epoll_event_loop.c      |  6 ++++++
+ source/posix/host_resolver.c         |  4 ++--
+ source/posix/socket.c                |  7 +++++--
+ source/s2n/s2n_tls_channel_handler.c | 16 ++++++++++++++--
+ 5 files changed, 40 insertions(+), 7 deletions(-)
+
+--- a/CMakeLists.txt
++++ b/CMakeLists.txt
+@@ -154,6 +154,18 @@
+     list(APPEND EVENT_LOOP_DEFINES "KQUEUE")
+     set(USE_S2N ON)
+ 
++elseif (CMAKE_SYSTEM_NAME STREQUAL "QNX")
++    file(GLOB AWS_IO_OS_HEADERS
++            )
++
++    file(GLOB AWS_IO_OS_SRC
++            "source/linux/*.c"
++            "source/posix/*.c"
++            )
++
++    list(APPEND EVENT_LOOP_DEFINES "EPOLL")
++    set(USE_S2N ON)
++
+ endif()
+ 
+ if (BYO_CRYPTO)
+@@ -297,7 +309,7 @@
+         DESTINATION "${CMAKE_INSTALL_LIBDIR}/cmake/${PROJECT_NAME}/"
+         COMPONENT Development)
+ 
+-if (NOT CMAKE_CROSSCOMPILING)
++if (NOT CMAKE_CROSSCOMPILING OR QNX)
+     if (BUILD_TESTING)
+        add_subdirectory(tests)
+     endif()
+--- a/source/linux/epoll_event_loop.c
++++ b/source/linux/epoll_event_loop.c
+@@ -65,6 +65,9 @@
+ #ifndef EPOLLRDHUP
+ #    define EPOLLRDHUP 0x2000
+ #endif
++#ifndef EPOLLET
++#    define EPOLLET (1<<31)
++#endif
+ 
+ static void s_start_destroy(struct aws_event_loop *event_loop);
+ static void s_complete_destroy(struct aws_event_loop *event_loop);
+@@ -435,6 +438,9 @@
+ static void s_schedule_task_common(struct aws_event_loop *event_loop, struct aws_task *task, uint64_t run_at_nanos) {
+     struct epoll_loop *epoll_loop = event_loop->impl_data;
+ 
++    if (task->type_tag == NULL)
++        task->type_tag = "";
++
+     /* if event loop and the caller are the same thread, just schedule and be done with it. */
+     if (s_is_on_callers_thread(event_loop)) {
+         AWS_LOGF_TRACE(
+--- a/source/posix/host_resolver.c
++++ b/source/posix/host_resolver.c
+@@ -38,9 +38,9 @@
+     AWS_ZERO_STRUCT(hints);
+     hints.ai_family = AF_UNSPEC;
+     hints.ai_socktype = SOCK_STREAM;
+-#    if !defined(__OpenBSD__)
++#    if !defined(__OpenBSD__) && !defined(__QNX__)
+     hints.ai_flags = AI_ALL | AI_V4MAPPED;
+-#    endif /* __OpenBSD__ */
++#    endif /* __OpenBSD__ && __QNX__ */
+ 
+     int err_code = getaddrinfo(hostname_cstr, NULL, &hints, &result);
+ #endif
+--- a/source/posix/socket.c
++++ b/source/posix/socket.c
+@@ -780,6 +780,9 @@
+ 
+     socket_impl->connect_args->task.fn = s_handle_socket_timeout;
+     socket_impl->connect_args->task.arg = socket_impl->connect_args;
++#if defined(__QNX__)
++    socket_impl->connect_args->task.type_tag = "";
++#endif
+ 
+     int error_code = connect(socket->io_handle.data.fd, (struct sockaddr *)&address.sock_addr_types, sock_size);
+     socket->event_loop = event_loop;
+@@ -1480,7 +1483,7 @@
+             }
+         }
+ 
+-#if !defined(__OpenBSD__)
++#if !defined(__OpenBSD__) && !defined(__QNX__)
+         if (socket->options.keep_alive_interval_sec && socket->options.keep_alive_timeout_sec) {
+             int ival_in_secs = socket->options.keep_alive_interval_sec;
+             if (AWS_UNLIKELY(setsockopt(
+@@ -1520,7 +1523,7 @@
+                     errno_value);
+             }
+         }
+-#endif /* __OpenBSD__ */
++#endif /* __OpenBSD__ && __QNX__ */
+     }
+ 
+     return AWS_OP_SUCCESS;
+--- a/source/s2n/s2n_tls_channel_handler.c
++++ b/source/s2n/s2n_tls_channel_handler.c
+@@ -111,6 +111,7 @@
+ AWS_STATIC_STRING_FROM_LITERAL(s_android_path, "/system/etc/security/cacerts");
+ AWS_STATIC_STRING_FROM_LITERAL(s_free_bsd_path, "/usr/local/share/certs");
+ AWS_STATIC_STRING_FROM_LITERAL(s_net_bsd_path, "/etc/openssl/certs");
++AWS_STATIC_STRING_FROM_LITERAL(s_qnx_path, "/data/var/etc/ssl/certs");
+ 
+ #    include "s2n_apple_keychain.h"
+ 
+@@ -190,6 +191,11 @@
+         return aws_string_c_str(s_net_bsd_path);
+     }
+ 
++    /* QNX */
++    if (aws_path_exists(s_qnx_path)) {
++        return aws_string_c_str(s_qnx_path);
++    }
++
+     return NULL;
+ }
+ 
+@@ -199,6 +205,7 @@
+ AWS_STATIC_STRING_FROM_LITERAL(s_open_elec_ca_file_path, "/etc/pki/tls/cacert.pem");
+ AWS_STATIC_STRING_FROM_LITERAL(s_modern_rhel_ca_file_path, "/etc/pki/ca-trust/extracted/pem/tls-ca-bundle.pem");
+ AWS_STATIC_STRING_FROM_LITERAL(s_openbsd_ca_file_path, "/etc/ssl/cert.pem");
++AWS_STATIC_STRING_FROM_LITERAL(s_qnx_ca_file_path, "/data/var/etc/ssl/cert.pem");
+ 
+ const char *aws_determine_default_pki_ca_file(void) {
+     /* debian variants */
+@@ -231,6 +238,11 @@
+         return aws_string_c_str(s_openbsd_ca_file_path);
+     }
+ 
++    /* QNX */
++    if (aws_path_exists(s_qnx_ca_file_path)) {
++        return aws_string_c_str(s_qnx_ca_file_path);
++    }
++
+     return NULL;
+ }
+ 
+@@ -297,8 +309,8 @@
+         AWS_LOGF_DEBUG(
+             AWS_LS_IO_TLS,
+             "ctx: Based on OS, we detected the default PKI path as %s, and ca file as %s",
+-            s_default_ca_dir,
+-            s_default_ca_file);
++            s_default_ca_dir ? s_default_ca_dir : "null",
++            s_default_ca_file ? s_default_ca_file : "null");
+     } else {
+         AWS_LOGF_WARN(
+             AWS_LS_IO_TLS,

@@ -1,0 +1,35 @@
+QNX: do not present the nominal frequency as a measurement
+
+psutil's cpu_freq() has the speed that the system found at boot; it does not
+change when the processor slows down or throttles. A monitor that draws it as
+the current frequency is wrong just when it matters, so the frequency graph
+is left out on QNX. Utilisation and temperature (service sensorsd of the port
+qnx-sensors) are measured.
+
+Upstream-Status: QNX-specific
+
+diff --git a/s_tui/sources/freq_source.py b/s_tui/sources/freq_source.py
+index f525cf0..a5dd91f 100644
+--- a/s_tui/sources/freq_source.py
++++ b/s_tui/sources/freq_source.py
+@@ -20,6 +20,7 @@ from __future__ import annotations
+ 
+ import logging
+ import os
++import sys
+ from types import ModuleType
+ 
+ import psutil
+@@ -50,6 +51,12 @@ class FreqSource(Source):
+             self.is_available = False
+             logging.debug("cpu_freq is not available from psutil")
+             return
++        if sys.platform.startswith("qnx"):
++            # The system has only the nominal speed found at boot, no
++            # measurement: a graph of it would hide throttling.
++            self.is_available = False
++            logging.debug("QNX does not measure the cpu frequency")
++            return
+ 
+         Source.__init__(self)
+ 

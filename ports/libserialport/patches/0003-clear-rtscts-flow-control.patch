@@ -1,0 +1,19 @@
+Turn RTS/CTS flow control off again where there is no termiox
+
+set_config() sets CRTSCTS when RTS/CTS flow control is asked for, but in the
+branch for systems without termiox (all but Linux and some Unix systems) it
+never cleared the flag: sp_set_flowcontrol(port, SP_FLOWCONTROL_NONE)
+answered SP_OK and the port kept its hardware flow control.
+
+Upstream-Status: Pending
+
+--- a/serialport.c
++++ b/serialport.c
+@@ -2233,6 +2233,7 @@ static enum sp_return set_config(struct sp_port *port, struct port_data *data,
+ 				if (config->rts == SP_RTS_FLOW_CONTROL) {
+ 					data->term.HWFLOW_FIELD |= CRTSCTS;
+ 				} else {
++					data->term.HWFLOW_FIELD &= ~CRTSCTS;
+ 					controlbits = TIOCM_RTS;
+ 					if (ioctl(port->fd, config->rts == SP_RTS_ON ? TIOCMBIS : TIOCMBIC,
+ 							&controlbits) < 0)

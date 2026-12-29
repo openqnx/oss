@@ -1,4 +1,4 @@
-VERSION=2.15.0; GIT=https://github.com/pytorch/pytorch.git; REF=v2.15.0
+VERSION=2.16.0; GIT=https://github.com/pytorch/pytorch.git; REF=v2.16.0
 # PyTorch's Python package (import torch: tensors, autograd, torch.nn,
 # torch.optim, torch.jit, save/load, the numpy bridge) for the ported python3
 # and numpy -- as a component of its own, so that the pytorch component (the
@@ -108,8 +108,8 @@ do_configure() {
 #  - cmake.python-hints=false, search.site-packages=false: scikit-build-core
 #    otherwise gives CMake the build machine's Python headers and puts the
 #    venv's site-packages on CMAKE_PREFIX_PATH.
-#  - PYTORCH_BUILD_VERSION/NUMBER: torch.__version__ is "2.15.0", as in
-#    upstream's release wheels (the tag's version.txt says 2.15.0a0, and a
+#  - PYTORCH_BUILD_VERSION/NUMBER: torch.__version__ is "2.16.0", as in
+#    upstream's release wheels (the tag's version.txt says 2.16.0a0, and a
 #    build from git appends the commit).
 #  - BUILD_PYTHON_ONLY is not set in the environment (BUILD_LIBTORCHLESS=ON
 #    is given to CMake instead): from the environment it also adds upstream's

@@ -126,7 +126,7 @@ The complete list is `stage/<arch>/.manifest/python3-langchain-ollama` after a b
 ls dists/8.0/*/ | grep '^python3-langchain-ollama-'
 ```
 
-This writes `python3-langchain-ollama-<ver>-r0.tar.gz` (run time) and `python3-langchain-ollama-dev-<ver>-r0.tar.gz` (headers, pkg-config, CMake files, static libraries), the matching `.apk` files, and updates the repository index. The run-time dependencies recorded in the package are computed from the binaries.
+This writes `python3-langchain-ollama-<ver>-r0.tar.gz` (run time), the matching `.apk` files, and updates the repository index. The run-time dependencies recorded in the package are computed from the binaries.
 
 ## Run it on a target
 

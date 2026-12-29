@@ -1,0 +1,30 @@
+ibusfrontend: no initializer list temporary inside a co_await expression
+
+GnomeAppMonitor::initShell() is a coroutine that passes a
+std::vector<std::string>{...} temporary to a D-Bus call it awaits. GCC 12
+(the QNX SDP 8.0 compiler) cannot keep the initializer list's backing array
+in the coroutine frame and stops with "array used as initializer". The
+vector is built in a statement of its own before the call.
+
+Upstream-Status: QNX-specific
+
+--- a/src/frontend/ibusfrontend/gnomeappmonitor.cpp
++++ b/src/frontend/ibusfrontend/gnomeappmonitor.cpp
+@@ -86,13 +86,14 @@ Coroutine<void> GnomeAppMonitor::initShell() {
+ 
+         // This needs to be after init monitor bus, otherwise message might mess
+         // the connection state.
++        std::vector<std::string> rules;
++        rules.push_back(replyRule_.rule());
++        rules.push_back(getRunningAppRule_.rule());
+         co_await dbus::AsyncCall(
+             std::move(monitorBus_->createMethodCall(
+                           "org.freedesktop.DBus", "/org/freedesktop/DBus",
+                           "org.freedesktop.DBus.Monitoring", "BecomeMonitor")
+-                      << std::vector<std::string>{replyRule_.rule(),
+-                                                  getRunningAppRule_.rule()}
+-                      << static_cast<uint32_t>(0U)));
++                      << rules << static_cast<uint32_t>(0U)));
+ 
+         auto value = co_await dbus::AsyncReturn<dbus::Variant>(std::move(
+             bus_->createMethodCall(shellName_.data(), "/org/gnome/Shell",

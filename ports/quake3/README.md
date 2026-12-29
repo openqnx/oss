@@ -1,4 +1,4 @@
-# quake3 1.36-git-20261012
+# quake3 1.36-git-20261226
 
 > ioquake3, the maintained open-source Quake III Arena engine
 
@@ -177,7 +177,7 @@ The complete list is `stage/<arch>/.manifest/quake3` after a build.
 ls dists/8.0/*/ | grep '^quake3-'
 ```
 
-This writes `quake3-<ver>-r0.tar.gz` (run time) and `quake3-dev-<ver>-r0.tar.gz` (headers, pkg-config, CMake files, static libraries), the matching `.apk` files, and updates the repository index. The run-time dependencies recorded in the package are computed from the binaries.
+This writes `quake3-<ver>-r0.tar.gz` (run time), the matching `.apk` files, and updates the repository index. The run-time dependencies recorded in the package are computed from the binaries.
 
 ## Run it on a target
 
@@ -253,15 +253,17 @@ Results recorded in [`tests/results/`](../../tests/results/) (`scripts/record-re
 | aarch64le | QEMU aarch64le, vanilla mkqnximage image | apk:local-dists | quake3 1.36_git20261012-r1 | ✅ PASS | 2026-11-03 | [log](../../tests/logs/aarch64le/quake3-1.36_git20261012-r1.log) |
 | aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | quake3 1.36_git20261012-r0 | ✅ PASS | 2026-11-25 | [log](../../tests/logs/8.0.6/aarch64le/quake3-1.36_git20261012-r0.log) |
 | aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | quake3 1.36_git20261012-r1 | ✅ PASS | 2026-11-28 | [log](../../tests/logs/8.0.6/aarch64le/quake3-1.36_git20261012-r1.log) |
+| aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | quake3 1.36_git20261226-r0 | ✅ PASS | 2026-12-29 | [log](../../tests/logs/8.0.6/aarch64le/quake3-1.36_git20261226-r0.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image | apk:local-dists | quake3 1.36_git20261012-r1 | ✅ PASS | 2026-11-03 | [log](../../tests/logs/x86_64/quake3-1.36_git20261012-r1.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | quake3 1.36_git20261012-r0 | ✅ PASS | 2026-11-24 | [log](../../tests/logs/8.0.6/x86_64/quake3-1.36_git20261012-r0.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | quake3 1.36_git20261012-r1 | ✅ PASS | 2026-11-27 | [log](../../tests/logs/8.0.6/x86_64/quake3-1.36_git20261012-r1.log) |
+| x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | quake3 1.36_git20261226-r0 | ✅ PASS | 2026-12-29 | [log](../../tests/logs/8.0.6/x86_64/quake3-1.36_git20261226-r0.log) |
 
 The targets are stock QNX SDP 8.0 QEMU images; [docs/qemu-test-vms.md](../../docs/qemu-test-vms.md) shows how to build the same ones and run the same commands yourself.
 
 ## Versions
 
-This recipe builds **1.36-git-20261012**. Every version stays available: packages in `dists/8.0/<arch>/` (`apk add quake3=<version>`), sources in `ported/quake3/<version>/`, results per version in `tests/results/`. Newer upstream releases: `scripts/check-updates quake3`; port one with `scripts/port-update quake3`.
+This recipe builds **1.36-git-20261226**. Kept from earlier: `1.36-git-20261012` ([recipe and patches](versions/1.36-git-20261012/)). Every version stays available: packages in `dists/8.0/<arch>/` (`apk add quake3=<version>`), sources in `ported/quake3/<version>/`, results per version in `tests/results/`. Newer upstream releases: `scripts/check-updates quake3`; port one with `scripts/port-update quake3`.
 
 <details><summary>recipe.sh</summary>
 
@@ -273,7 +275,7 @@ This recipe builds **1.36-git-20261012**. Every version stays available: package
 # retail/demo pak files are not free; the engine runs any pk3 it is given.
 # ioquake3 makes no releases any more ("rolling" builds of master): a
 # pinned commit of master.
-VERSION=1.36-git-20261012; GIT=https://github.com/ioquake/ioq3.git; COMMIT=87a99d18206e878a20289f05ac3c16005dcae5c3
+VERSION=1.36-git-20261226; GIT=https://github.com/ioquake/ioq3.git; COMMIT=d145e39361b1463814d27476c319438b9e65877e
 DEPS="sdl2"
 CMAKE_ARGS_EXTRA=( -DBUILD_SERVER=ON -DBUILD_CLIENT=ON -DBUILD_GAME_LIBRARIES=ON
                    # QVM bytecode needs q3lcc/q3asm run on the build machine:

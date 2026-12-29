@@ -134,7 +134,7 @@ The complete list is `stage/<arch>/.manifest/python3-jax` after a build.
 ls dists/8.0/*/ | grep '^python3-jax-'
 ```
 
-This writes `python3-jax-<ver>-r0.tar.gz` (run time) and `python3-jax-dev-<ver>-r0.tar.gz` (headers, pkg-config, CMake files, static libraries), the matching `.apk` files, and updates the repository index. The run-time dependencies recorded in the package are computed from the binaries.
+This writes `python3-jax-<ver>-r0.tar.gz` (run time), the matching `.apk` files, and updates the repository index. The run-time dependencies recorded in the package are computed from the binaries.
 
 ## Run it on a target
 
@@ -215,10 +215,12 @@ Results recorded in [`tests/results/`](../../tests/results/) (`scripts/record-re
 | aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | python3-jax 0.4.30-r0 | ✅ PASS | 2026-12-17 | [log](../../tests/logs/8.0.6/aarch64le/python3-jax-0.4.30-r0.log) |
 | aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | python3-jaxlib 0.4.30-r0 | ❌ FAIL | 2026-12-17 | [log](../../tests/logs/8.0.6/aarch64le/python3-jaxlib-0.4.30-r0.log) |
 | aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | python3-jaxlib 0.4.30-r1 | ✅ PASS | 2026-12-17 | [log](../../tests/logs/8.0.6/aarch64le/python3-jaxlib-0.4.30-r1.log) |
+| aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | python3-jax 0.4.30-r1 | ✅ PASS | 2026-12-29 | [log](../../tests/logs/8.0.6/aarch64le/python3-jax-0.4.30-r1.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | python3-jax 0.4.30-r0 | ✅ PASS | 2026-12-11 | [log](../../tests/logs/8.0.6/x86_64/python3-jax-0.4.30-r0.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | python3-jax 0.4.30-r0 | ✅ PASS | 2026-12-17 | [log](../../tests/logs/8.0.6/x86_64/python3-jax-0.4.30-r0.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | python3-jaxlib 0.4.30-r0 | ❌ FAIL | 2026-12-17 | [log](../../tests/logs/8.0.6/x86_64/python3-jaxlib-0.4.30-r0.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | python3-jaxlib 0.4.30-r1 | ✅ PASS | 2026-12-17 | [log](../../tests/logs/8.0.6/x86_64/python3-jaxlib-0.4.30-r1.log) |
+| x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | python3-jax 0.4.30-r1 | ✅ PASS | 2026-12-29 | [log](../../tests/logs/8.0.6/x86_64/python3-jax-0.4.30-r1.log) |
 
 The targets are stock QNX SDP 8.0 QEMU images; [docs/qemu-test-vms.md](../../docs/qemu-test-vms.md) shows how to build the same ones and run the same commands yourself.
 
@@ -246,7 +248,7 @@ SHA256=55bec6a738d115c0cfd56be3a80a2c3e98cd8618ec4c9b63afa1880ee9f06180
 DEPS="python3"
 # Python modules are imported, not linked: jax's setup.py names jaxlib,
 # ml_dtypes, numpy, opt_einsum and scipy.
-RUNTIME_DEPS="python3 python3-jaxlib numpy python3-scipy python3-ml-dtypes python3-opt-einsum"
+RUNTIME_DEPS="python3 python3-jaxlib numpy python3-scipy python3-ml-dtypes python3-opt-einsum python3-flatbuffers"
 BUILDSYS=custom
 source "$WS/scripts/lib/pywheel.sh"
 do_build() { JAX_RELEASE=1 qnx_py_wheel_pure; }

@@ -1,10 +1,10 @@
-# coolprop 8.1.0
+# coolprop 8.2.0
 
 **🟢 Standalone** — Builds with only the QNX SDP and runs on a stock QNX 8.0 target. Nothing else from this repository is needed, at build time or at run time.
 
 | | |
 |---|---|
-| Upstream | https://github.com/CoolProp/CoolProp.git (tag `v8.1.0`) |
+| Upstream | https://github.com/CoolProp/CoolProp.git (tag `v8.2.0`) |
 | Build system | CMake |
 | QNX patches | 0 |
 | Build dependencies | none |
@@ -70,7 +70,7 @@ No other component has to be built first.
 ### 2. Get the upstream source
 
 ```bash
-git clone --depth 1 -b v8.1.0 --recurse-submodules --shallow-submodules \
+git clone --depth 1 -b v8.2.0 --recurse-submodules --shallow-submodules \
     https://github.com/CoolProp/CoolProp.git src/coolprop
 ```
 
@@ -95,7 +95,7 @@ DESTDIR=$STAGE cmake --install build/$QNX_ARCH/coolprop
 
 Why the configuration looks like this (from [`recipe.sh`](recipe.sh)):
 
-- coolprop: <what it is, in one line>. Ported by request; see ports/coolprop/README.md. <why it is built the way it is: options, what is left out and why>
+- CoolProp: thermophysical properties of pure fluids, mixtures, brines and humid air (equations of state, transport properties).
 - Upstream's default configuration builds no library at all (every output is an option): the shared library with the C interface (CoolPropLib.h) is what is built here. The language wrappers (Python, MATLAB, ...) are not.
 - The fluid data (dev/all_fluids.cbor) is put into the library by the assembler (.incbin). gcc passes its -I directories on to the assembler; qcc does not, so the directory is named for the assembler itself.
 
@@ -180,21 +180,23 @@ Results recorded in [`tests/results/`](../../tests/results/) (`scripts/record-re
 |---|---|---|---|---|---|---|
 | aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | coolprop 8.1.0-r0 | ✅ PASS | 2026-12-04 | [log](../../tests/logs/8.0.6/aarch64le/coolprop-8.1.0-r0.log) |
 | aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | coolprop 8.1.0-r1 | ✅ PASS | 2026-12-05 | [log](../../tests/logs/8.0.6/aarch64le/coolprop-8.1.0-r1.log) |
+| aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | coolprop 8.2.0-r0 | ✅ PASS | 2026-12-29 | [log](../../tests/logs/8.0.6/aarch64le/coolprop-8.2.0-r0.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | coolprop 8.1.0-r0 | ✅ PASS | 2026-12-04 | [log](../../tests/logs/8.0.6/x86_64/coolprop-8.1.0-r0.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | coolprop 8.1.0-r1 | ✅ PASS | 2026-12-05 | [log](../../tests/logs/8.0.6/x86_64/coolprop-8.1.0-r1.log) |
+| x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | coolprop 8.2.0-r0 | ✅ PASS | 2026-12-29 | [log](../../tests/logs/8.0.6/x86_64/coolprop-8.2.0-r0.log) |
 
 The targets are stock QNX SDP 8.0 QEMU images; [docs/qemu-test-vms.md](../../docs/qemu-test-vms.md) shows how to build the same ones and run the same commands yourself.
 
 ## Versions
 
-This recipe builds **8.1.0**. Every version stays available: packages in `dists/8.0/<arch>/` (`apk add coolprop=<version>`), sources in `ported/coolprop/<version>/`, results per version in `tests/results/`. Newer upstream releases: `scripts/check-updates coolprop`; port one with `scripts/port-update coolprop`.
+This recipe builds **8.2.0**. Kept from earlier: `8.1.0` ([recipe and patches](versions/8.1.0/)). Every version stays available: packages in `dists/8.0/<arch>/` (`apk add coolprop=<version>`), sources in `ported/coolprop/<version>/`, results per version in `tests/results/`. Newer upstream releases: `scripts/check-updates coolprop`; port one with `scripts/port-update coolprop`.
 
 <details><summary>recipe.sh</summary>
 
 ```bash
-# coolprop: <what it is, in one line>. Ported by request; see ports/coolprop/README.md.
-# <why it is built the way it is: options, what is left out and why>
-VERSION=8.1.0; GIT=https://github.com/CoolProp/CoolProp.git; REF=v8.1.0
+# CoolProp: thermophysical properties of pure fluids, mixtures, brines and
+# humid air (equations of state, transport properties).
+VERSION=8.2.0; GIT=https://github.com/CoolProp/CoolProp.git; REF=v8.2.0
 # Upstream's default configuration builds no library at all (every output is an option):
 # the shared library with the C interface (CoolPropLib.h) is what is built here. The
 # language wrappers (Python, MATLAB, ...) are not.

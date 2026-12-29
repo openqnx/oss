@@ -1,4 +1,4 @@
-# python3-turbohtml 1.17.5
+# python3-turbohtml 1.18.2
 
 > Fast HTML5 toolkit with a C core: parser, DOM, CSS selectors, sanitizer
 
@@ -6,10 +6,10 @@
 
 | | |
 |---|---|
-| Upstream | https://files.pythonhosted.org/packages/3b/da/f74677582a46e0264827529cb43b8f51b815720b7a64952f6842a27d96ca/turbohtml-1.17.5.tar.gz |
-| SHA-256 | `94ffb1195adc79ca045eae5930dc297842e09ba6f2d804197d97eb732fc89266` |
+| Upstream | https://files.pythonhosted.org/packages/69/6a/fd13d9bf80b2243d343746974ede5116db6348bddd81522e2e9fcfbc7fc5/turbohtml-1.18.2.tar.gz |
+| SHA-256 | `2f529bcc3236d7036783d87eddb1ad7fba3e66d62f063fd46cc67a60ac3d3d89` |
 | Build system | custom (see recipe) |
-| QNX patches | 0 |
+| QNX patches | 1 |
 | Build dependencies | [`python3`](../python3/) |
 | Run-time dependencies | [`python3`](../python3/) |
 | Targets | QNX SDP 8.0 — `aarch64le`, `x86_64` |
@@ -79,16 +79,32 @@ source ./env.sh aarch64le              # or x86_64; once per shell
 ### 2. Get the upstream source
 
 ```bash
-URL=https://files.pythonhosted.org/packages/3b/da/f74677582a46e0264827529cb43b8f51b815720b7a64952f6842a27d96ca/turbohtml-1.17.5.tar.gz
+URL=https://files.pythonhosted.org/packages/69/6a/fd13d9bf80b2243d343746974ede5116db6348bddd81522e2e9fcfbc7fc5/turbohtml-1.18.2.tar.gz
 mkdir -p dist src/python3-turbohtml
 curl -fL -o dist/$(basename $URL) $URL
-echo "94ffb1195adc79ca045eae5930dc297842e09ba6f2d804197d97eb732fc89266  dist/$(basename $URL)" | sha256sum -c -
+echo "2f529bcc3236d7036783d87eddb1ad7fba3e66d62f063fd46cc67a60ac3d3d89  dist/$(basename $URL)" | sha256sum -c -
 tar xf dist/$(basename $URL) -C src/python3-turbohtml --strip-components=1
 ```
 
 ### 3. Apply the QNX patches
 
-None — the upstream source builds for QNX unmodified; everything QNX-specific is in the configuration below and in the shared toolchain files.
+1 patch(es), each a separate file in [`patches/`](patches/), applied in order:
+
+```bash
+patch -p1 -d src/python3-turbohtml < ports/python3-turbohtml/patches/0001-qnx-thread-stack-bounds.patch
+```
+
+**[`0001-qnx-thread-stack-bounds.patch`](patches/0001-qnx-thread-stack-bounds.patch)** — The calling thread's stack bounds on QNX
+
+> th_stack_floor() exists for Linux, macOS and Windows only; elsewhere the
+> callers are to fall back to a level count. js/minify.c calls it without that
+> check, so on QNX the module was built with an undefined symbol and "import
+> turbohtml" failed ("unknown symbol: th_stack_floor"). QNX keeps the low
+> address and the size of each thread's stack in its thread-local storage
+> (<sys/storage.h>), so the function is provided for QNX as well, and every
+> recursive walk uses the real bound (a QNX thread has 256 KiB by default).
+
+Touches: `src/turbohtml/_c/core/stack.h` · Upstream status: Pending
 
 ### 4. Configure, build and install into the staging tree
 
@@ -140,7 +156,7 @@ The complete list is `stage/<arch>/.manifest/python3-turbohtml` after a build.
 ls dists/8.0/*/ | grep '^python3-turbohtml-'
 ```
 
-This writes `python3-turbohtml-<ver>-r0.tar.gz` (run time) and `python3-turbohtml-dev-<ver>-r0.tar.gz` (headers, pkg-config, CMake files, static libraries), the matching `.apk` files, and updates the repository index. The run-time dependencies recorded in the package are computed from the binaries.
+This writes `python3-turbohtml-<ver>-r0.tar.gz` (run time), the matching `.apk` files, and updates the repository index. The run-time dependencies recorded in the package are computed from the binaries.
 
 ## Run it on a target
 
@@ -213,15 +229,19 @@ Results recorded in [`tests/results/`](../../tests/results/) (`scripts/record-re
 | aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | python3-turbohtml 1.16.5-r0 | ✅ PASS | 2026-12-12 | [log](../../tests/logs/8.0.6/aarch64le/python3-turbohtml-1.16.5-r0.log) |
 | aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | python3-turbohtml 1.17.4-r0 | ✅ PASS | 2026-12-22 | [log](../../tests/logs/8.0.6/aarch64le/python3-turbohtml-1.17.4-r0.log) |
 | aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | python3-turbohtml 1.17.5-r0 | ✅ PASS | 2026-12-24 | [log](../../tests/logs/8.0.6/aarch64le/python3-turbohtml-1.17.5-r0.log) |
+| aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | python3-turbohtml 1.18.2-r0 | ❌ FAIL | 2026-12-29 | [log](../../tests/logs/8.0.6/aarch64le/python3-turbohtml-1.18.2-r0.log) |
+| aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | python3-turbohtml 1.18.2-r1 | ✅ PASS | 2026-12-29 | [log](../../tests/logs/8.0.6/aarch64le/python3-turbohtml-1.18.2-r1.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | python3-turbohtml 1.16.5-r0 | ✅ PASS | 2026-12-13 | [log](../../tests/logs/8.0.6/x86_64/python3-turbohtml-1.16.5-r0.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | python3-turbohtml 1.17.4-r0 | ✅ PASS | 2026-12-21 | [log](../../tests/logs/8.0.6/x86_64/python3-turbohtml-1.17.4-r0.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | python3-turbohtml 1.17.5-r0 | ✅ PASS | 2026-12-24 | [log](../../tests/logs/8.0.6/x86_64/python3-turbohtml-1.17.5-r0.log) |
+| x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | python3-turbohtml 1.18.2-r0 | ❌ FAIL | 2026-12-29 | [log](../../tests/logs/8.0.6/x86_64/python3-turbohtml-1.18.2-r0.log) |
+| x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | python3-turbohtml 1.18.2-r1 | ✅ PASS | 2026-12-29 | [log](../../tests/logs/8.0.6/x86_64/python3-turbohtml-1.18.2-r1.log) |
 
 The targets are stock QNX SDP 8.0 QEMU images; [docs/qemu-test-vms.md](../../docs/qemu-test-vms.md) shows how to build the same ones and run the same commands yourself.
 
 ## Versions
 
-This recipe builds **1.17.5**. Kept from earlier: `1.16.5` ([recipe and patches](versions/1.16.5/)), `1.17.4` ([recipe and patches](versions/1.17.4/)). Every version stays available: packages in `dists/8.0/<arch>/` (`apk add python3-turbohtml=<version>`), sources in `ported/python3-turbohtml/<version>/`, results per version in `tests/results/`. Newer upstream releases: `scripts/check-updates python3-turbohtml`; port one with `scripts/port-update python3-turbohtml`.
+This recipe builds **1.18.2**. Kept from earlier: `1.16.5` ([recipe and patches](versions/1.16.5/)), `1.17.4` ([recipe and patches](versions/1.17.4/)), `1.17.5` ([recipe and patches](versions/1.17.5/)). Every version stays available: packages in `dists/8.0/<arch>/` (`apk add python3-turbohtml=<version>`), sources in `ported/python3-turbohtml/<version>/`, results per version in `tests/results/`. Newer upstream releases: `scripts/check-updates python3-turbohtml`; port one with `scripts/port-update python3-turbohtml`.
 
 <details><summary>recipe.sh</summary>
 
@@ -235,9 +255,9 @@ This recipe builds **1.17.5**. Kept from earlier: `1.16.5` ([recipe and patches]
 # meson-python (behind the python-sbom-backend build back end) with the cross file
 # of scripts/lib/pywheel.sh, as numpy is; the SSE2 scan loops on x86_64,
 # NEON on aarch64le.
-VERSION=1.17.5
-TARBALL=https://files.pythonhosted.org/packages/3b/da/f74677582a46e0264827529cb43b8f51b815720b7a64952f6842a27d96ca/turbohtml-1.17.5.tar.gz
-SHA256=94ffb1195adc79ca045eae5930dc297842e09ba6f2d804197d97eb732fc89266
+VERSION=1.18.2
+TARBALL=https://files.pythonhosted.org/packages/69/6a/fd13d9bf80b2243d343746974ede5116db6348bddd81522e2e9fcfbc7fc5/turbohtml-1.18.2.tar.gz
+SHA256=2f529bcc3236d7036783d87eddb1ad7fba3e66d62f063fd46cc67a60ac3d3d89
 DEPS="python3"
 RUNTIME_DEPS="python3"
 BUILDSYS=custom

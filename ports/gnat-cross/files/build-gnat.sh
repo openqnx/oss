@@ -3,7 +3,7 @@
 # Runs in a clean Ubuntu 24.04 build container as root (apt for GNAT 14).
 #   build-gnat.sh <gcc-14.3.0.tar.xz> <patches-dir> <SDP root> <out-dir> [targets]
 # targets: default "aarch64-unknown-nto-qnx8.0.0 x86_64-pc-nto-qnx8.0.0".
-# Result: <out-dir>/gnat-qnx-14.3.0-linux-x86_64.tar.xz -- prefix "gnat-qnx/": stripped
+# Result: <out-dir>/gnat-qnx-14.3.0-r2-linux-x86_64.tar.xz -- prefix "gnat-qnx/": stripped
 # host programs, target run-time (static and shared libgnat/libgnarl), no libgcc_s
 # (QNX ships libgcc_s.so.1), links bin/<target>-{as,ld,...} and <target>/bin/*
 # to the SDP binutils and <target-dir>/sysroot to the SDP (re-point them with setup.sh).
@@ -13,7 +13,7 @@ TARGETS=${5:-"aarch64-unknown-nto-qnx8.0.0 x86_64-pc-nto-qnx8.0.0"}
 J=${JOBS:-8}; V=14.3.0; P=/opt/gnat-qnx; SRC=/usr/src/gcc-$V
 log() { echo "[$(date +%H:%M:%S)] $*"; }
 export DEBIAN_FRONTEND=noninteractive
-dpkg -s gnat-14 >/dev/null 2>&1 || { apt-get update -qq >/dev/null
+dpkg -s gnat-14 g++-14 libgmp-dev libmpfr-dev libmpc-dev flex bison texinfo >/dev/null 2>&1 || { apt-get update -qq >/dev/null
   apt-get install -y -qq gnat-14 g++-14 libgmp-dev libmpfr-dev libmpc-dev flex bison texinfo >/dev/null; }
 # gcc/ada calls gnatmake, gnatls, gnatbind unversioned: point them (and gcc) at GNAT 14,
 # the native GNAT of the same major version that a cross GNAT must be built with.
@@ -60,5 +60,5 @@ for T in $TARGETS; do
 done
 log "tarball"
 cp "$(dirname "$0")/setup.sh" $P/setup.sh
-cd /opt && tar cJf $OUT/gnat-qnx-$V-linux-x86_64.tar.xz gnat-qnx
+cd /opt && tar cJf $OUT/gnat-qnx-$V-r2-linux-x86_64.tar.xz gnat-qnx
 log "done"; ls -la $OUT

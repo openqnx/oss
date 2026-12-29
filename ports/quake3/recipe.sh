@@ -5,7 +5,7 @@
 # retail/demo pak files are not free; the engine runs any pk3 it is given.
 # ioquake3 makes no releases any more ("rolling" builds of master): a
 # pinned commit of master.
-VERSION=1.36-git-20261012; GIT=https://github.com/ioquake/ioq3.git; COMMIT=87a99d18206e878a20289f05ac3c16005dcae5c3
+VERSION=1.36-git-20261226; GIT=https://github.com/ioquake/ioq3.git; COMMIT=d145e39361b1463814d27476c319438b9e65877e
 DEPS="sdl2"
 CMAKE_ARGS_EXTRA=( -DBUILD_SERVER=ON -DBUILD_CLIENT=ON -DBUILD_GAME_LIBRARIES=ON
                    # QVM bytecode needs q3lcc/q3asm run on the build machine:

@@ -1,0 +1,19 @@
+Set stderr line-buffered with setvbuf instead of setlinebuf
+
+setlinebuf() is a BSD/GNU extension that QNX's C library does not have
+("'setlinebuf' was not declared in this scope"). setvbuf() with _IOLBF is
+the standard C call for the same thing.
+
+Upstream-Status: Pending
+
+--- a/sherpa-onnx/csrc/parse-options.h
++++ b/sherpa-onnx/csrc/parse-options.h
+@@ -29,7 +29,7 @@
+     // This is just a convenient place to set the stderr to line
+     // buffering mode, since it's called at program start.
+     // This helps ensure different programs' output is not mixed up.
+-    setlinebuf(stderr);
++    setvbuf(stderr, nullptr, _IOLBF, BUFSIZ);
+ #endif
+     RegisterStandard("config", &config_,
+                      "Configuration file to read (this "

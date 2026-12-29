@@ -1,0 +1,74 @@
+Leave the ALSA raw MIDI driver out on QNX.
+
+fluid_alsa.c holds three drivers: the "alsa" audio driver (PCM), the
+"alsa_seq" MIDI driver (sequencer) and the "alsa_raw" MIDI driver (raw
+MIDI). QNX's libasound -- the ALSA-compatible API in front of io-snd --
+provides the PCM and the sequencer interfaces, but no raw MIDI one: there
+is no <alsa/rawmidi.h> and no snd_rawmidi_* or snd_ctl_rawmidi_* function,
+so the file does not compile ("unknown type name snd_rawmidi_t"). The raw
+MIDI driver and its entry in the MIDI driver table are compiled out on
+QNX; the audio driver and the sequencer driver are unchanged.
+
+Upstream-Status: QNX-specific
+
+--- a/src/drivers/fluid_alsa.c
++++ b/src/drivers/fluid_alsa.c
+@@ -98,6 +98,14 @@ static const fluid_alsa_formats_t fluid_alsa_formats[] =
+ 
+ 
+ 
++/* QNX's libasound (the ALSA-compatible API of io-snd) has the PCM and the
++ * sequencer interfaces but no raw MIDI one (no <alsa/rawmidi.h>, no
++ * snd_rawmidi_*): the "alsa_raw" MIDI driver is left out there. */
++#ifndef __QNXNTO__
++#define FLUID_ALSA_RAWMIDI 1
++#endif
++
++#ifdef FLUID_ALSA_RAWMIDI
+ /*
+  * fluid_alsa_rawmidi_driver_t
+  *
+@@ -116,6 +124,7 @@ typedef struct
+ 
+ 
+ static fluid_thread_return_t fluid_alsa_midi_run(void *d);
++#endif /* FLUID_ALSA_RAWMIDI */
+ 
+ 
+ /*
+@@ -634,6 +643,8 @@ error_recovery:
+  *
+  */
+ 
++#ifdef FLUID_ALSA_RAWMIDI
++
+ 
+ void fluid_alsa_rawmidi_driver_settings(fluid_settings_t *settings)
+ {
+@@ -918,6 +929,8 @@ fluid_alsa_midi_run(void *d)
+     return FLUID_THREAD_RETURN_VALUE;
+ }
+ 
++#endif /* FLUID_ALSA_RAWMIDI */
++
+ /**************************************************************
+  *
+  *        Alsa sequencer
+--- a/src/drivers/fluid_mdriver.c
++++ b/src/drivers/fluid_mdriver.c
+@@ -44,6 +44,7 @@ static const fluid_mdriver_definition_t fluid_midi_drivers[] =
+         delete_fluid_alsa_seq_driver,
+         fluid_alsa_seq_driver_settings
+     },
++#ifndef __QNXNTO__ /* no raw MIDI interface in QNX's libasound */
+     {
+         "alsa_raw",
+         new_fluid_alsa_rawmidi_driver,
+@@ -51,6 +52,7 @@ static const fluid_mdriver_definition_t fluid_midi_drivers[] =
+         fluid_alsa_rawmidi_driver_settings
+     },
+ #endif
++#endif
+ #if JACK_SUPPORT
+     {
+         "jack",

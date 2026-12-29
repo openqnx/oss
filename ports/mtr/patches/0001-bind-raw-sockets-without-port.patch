@@ -1,0 +1,113 @@
+packet: bind raw sockets without a port.
+
+UDP probes failed on FreeBSD's network stack, which QNX 8's io-sock is, with
+"Address not available" (https://github.com/traviscross/mtr/issues/654):
+mtr-packet writes the source port of the probe into the local address and
+binds the raw socket to that. A raw socket has no port, and the stack looks
+the address up by comparing the whole structure with the interfaces' own
+addresses, whose port is 0. The port of the probe is in the UDP header that
+mtr-packet writes itself, so the one given to bind() is not needed anywhere.
+IPv6 raw sockets are bound the same way. The comparison with the current
+address uses the port-less address too, so the socket is not bound again for
+every probe. Datagram sockets (Linux without rights) keep the port: there
+the kernel does write the header.
+
+Upstream-Status: to be submitted (issue 654 is open)
+
+--- a/packet/construct_unix.c
++++ b/packet/construct_unix.c
+@@ -577,6 +577,24 @@ int compute_packet_size(
+     return packet_size;
+ }
+ 
++/*
++    The address to bind a send socket to.  A raw socket has no port, and
++    FreeBSD's network stack compares the whole address structure with
++    those of the interfaces: with the probe's source port in it, bind()
++    fails with EADDRNOTAVAIL.
++*/
++static
++void make_bind_address(
++    struct sockaddr_storage *bind_addr,
++    const struct sockaddr_storage *local_addr,
++    bool is_raw)
++{
++    memcpy(bind_addr, local_addr, sizeof(struct sockaddr_storage));
++    if (is_raw) {
++        *sockaddr_port_offset(bind_addr) = 0;
++    }
++}
++
+ /*  Construct a packet for an IPv4 probe  */
+ static
+ int construct_ip4_packet(
+@@ -592,6 +610,7 @@ int construct_ip4_packet(
+     int tos, ttl;
+     bool bind_send_socket = true;
+     struct sockaddr_storage current_sockaddr;
++    struct sockaddr_storage bind_addr;
+     int current_sockaddr_len;
+ 
+     if (param->protocol == IPPROTO_TCP) {
+@@ -674,6 +693,8 @@ int construct_ip4_packet(
+        will return an EINVAL error on bind if the socket is already
+        bound, even if the same address is used.
+      */
++    make_bind_address(&bind_addr, &probe->local_addr,
++                      net_state->platform.ip4_socket_raw);
+     current_sockaddr_len = sizeof(struct sockaddr_in);
+     if (getsockname(send_socket, (struct sockaddr *) &current_sockaddr,
+                     &current_sockaddr_len) == 0) {
+@@ -681,7 +702,7 @@ int construct_ip4_packet(
+ 
+         if (net_state->platform.ip4_socket_raw) {
+             if (memcmp(&current_sockaddr,
+-                       &probe->local_addr, sizeof(struct sockaddr_in)) == 0) {
++                       &bind_addr, sizeof(struct sockaddr_in)) == 0) {
+                 bind_send_socket = false;
+             }
+         } else {
+@@ -708,7 +729,7 @@ int construct_ip4_packet(
+ #endif
+ 
+     /*  Bind to our local address  */
+-    if (bind_send_socket && bind(send_socket, (struct sockaddr *)&probe->local_addr,
++    if (bind_send_socket && bind(send_socket, (struct sockaddr *) &bind_addr,
+                 sizeof(struct sockaddr_in))) {
+         return -1;
+     }
+@@ -745,6 +766,7 @@ int construct_ip6_packet(
+     bool is_stream_protocol = false;
+     bool bind_send_socket = true;
+     struct sockaddr_storage current_sockaddr;
++    struct sockaddr_storage bind_addr;
+     int current_sockaddr_len;
+ 
+     if (param->protocol == IPPROTO_TCP) {
+@@ -800,6 +822,8 @@ int construct_ip6_packet(
+        will return an EINVAL error on bind if the socket is already
+        bound, even if the same address is used.
+      */
++    make_bind_address(&bind_addr, &probe->local_addr,
++                      net_state->platform.ip6_socket_raw);
+     current_sockaddr_len = sizeof(struct sockaddr_in6);
+     if (getsockname(send_socket, (struct sockaddr *) &current_sockaddr,
+                     &current_sockaddr_len) == 0) {
+@@ -807,7 +831,7 @@ int construct_ip6_packet(
+ 
+         if (net_state->platform.ip6_socket_raw) {
+             if (memcmp(&current_sockaddr,
+-                       &probe->local_addr, sizeof(struct sockaddr_in6)) == 0) {
++                       &bind_addr, sizeof(struct sockaddr_in6)) == 0) {
+                 bind_send_socket = false;
+             }
+         } else {
+@@ -820,7 +844,7 @@ int construct_ip6_packet(
+ 
+     /*  Bind to our local address  */
+     if (bind_send_socket) {
+-        if (bind(send_socket, (struct sockaddr *) &probe->local_addr,
++        if (bind(send_socket, (struct sockaddr *) &bind_addr,
+                  sizeof(struct sockaddr_in6))) {
+             return -1;
+         }

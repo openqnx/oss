@@ -129,7 +129,7 @@ The complete list is `stage/<arch>/.manifest/perl-io-html` after a build.
 ls dists/8.0/*/ | grep '^perl-io-html-'
 ```
 
-This writes `perl-io-html-<ver>-r0.tar.gz` (run time) and `perl-io-html-dev-<ver>-r0.tar.gz` (headers, pkg-config, CMake files, static libraries), the matching `.apk` files, and updates the repository index. The run-time dependencies recorded in the package are computed from the binaries.
+This writes `perl-io-html-<ver>-r0.tar.gz` (run time), the matching `.apk` files, and updates the repository index. The run-time dependencies recorded in the package are computed from the binaries.
 
 ## Run it on a target
 
@@ -195,6 +195,10 @@ Results recorded in [`tests/results/`](../../tests/results/) (`scripts/record-re
 | aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | perl-html-tagset 3.24-r1 | ✅ PASS | 2026-11-27 | [log](../../tests/logs/8.0.6/aarch64le/perl-html-tagset-3.24-r1.log) |
 | aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | perl-io-html 1.004-r1 | ✅ PASS | 2026-11-27 | [log](../../tests/logs/8.0.6/aarch64le/perl-io-html-1.004-r1.log) |
 | aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | perl-encode-locale 1.05-r1 | ✅ PASS | 2026-12-11 | [log](../../tests/logs/8.0.6/aarch64le/perl-encode-locale-1.05-r1.log) |
+| aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | perl-encode-locale 1.05-r2 | ✅ PASS | 2026-12-29 | [log](../../tests/logs/8.0.6/aarch64le/perl-encode-locale-1.05-r2.log) |
+| aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | perl-html-parser 3.87-r2 | ✅ PASS | 2026-12-29 | [log](../../tests/logs/8.0.6/aarch64le/perl-html-parser-3.87-r2.log) |
+| aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | perl-html-tagset 3.24-r2 | ✅ PASS | 2026-12-29 | [log](../../tests/logs/8.0.6/aarch64le/perl-html-tagset-3.24-r2.log) |
+| aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | perl-io-html 1.004-r2 | ✅ PASS | 2026-12-29 | [log](../../tests/logs/8.0.6/aarch64le/perl-io-html-1.004-r2.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image | apk:local-dists | perl-html-parser 3.86-r0 | ✅ PASS | 2026-11-04 | [log](../../tests/logs/x86_64/perl-html-parser-3.86-r0.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image | apk:local-dists | perl-encode-locale 1.05-r0 | ✅ PASS | 2026-11-05 | [log](../../tests/logs/x86_64/perl-encode-locale-1.05-r0.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image | apk:local-dists | perl-html-tagset 3.24-r0 | ✅ PASS | 2026-11-05 | [log](../../tests/logs/x86_64/perl-html-tagset-3.24-r0.log) |
@@ -208,6 +212,10 @@ Results recorded in [`tests/results/`](../../tests/results/) (`scripts/record-re
 | x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | perl-html-tagset 3.24-r1 | ✅ PASS | 2026-11-27 | [log](../../tests/logs/8.0.6/x86_64/perl-html-tagset-3.24-r1.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | perl-io-html 1.004-r1 | ✅ PASS | 2026-11-27 | [log](../../tests/logs/8.0.6/x86_64/perl-io-html-1.004-r1.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | perl-encode-locale 1.05-r1 | ✅ PASS | 2026-12-11 | [log](../../tests/logs/8.0.6/x86_64/perl-encode-locale-1.05-r1.log) |
+| x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | perl-encode-locale 1.05-r2 | ✅ PASS | 2026-12-29 | [log](../../tests/logs/8.0.6/x86_64/perl-encode-locale-1.05-r2.log) |
+| x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | perl-html-parser 3.87-r2 | ✅ PASS | 2026-12-29 | [log](../../tests/logs/8.0.6/x86_64/perl-html-parser-3.87-r2.log) |
+| x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | perl-html-tagset 3.24-r2 | ✅ PASS | 2026-12-29 | [log](../../tests/logs/8.0.6/x86_64/perl-html-tagset-3.24-r2.log) |
+| x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | perl-io-html 1.004-r2 | ✅ PASS | 2026-12-29 | [log](../../tests/logs/8.0.6/x86_64/perl-io-html-1.004-r2.log) |
 
 The targets are stock QNX SDP 8.0 QEMU images; [docs/qemu-test-vms.md](../../docs/qemu-test-vms.md) shows how to build the same ones and run the same commands yourself.
 

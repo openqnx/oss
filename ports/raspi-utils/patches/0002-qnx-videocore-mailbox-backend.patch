@@ -1,0 +1,497 @@
+QNX: the VideoCore mailbox without /dev/vcio
+
+vcgencmd and vcmailbox send their property messages with
+ioctl(IOCTL_MBOX_PROPERTY) on /dev/vcio, the device of Linux's
+raspberrypi firmware driver. QNX's BSP for the Raspberry Pi 5 has no
+mailbox driver or resource manager: its own mbox-bcm utility maps the
+mailbox registers and exchanges the message itself, and a QNX ioctl()
+could not carry the request anyway (it passes the 8 bytes of the pointer,
+not the buffer behind it).
+
+qnx/vcio_qnx.c does the same for these tools: it maps the BCM2712's
+mailbox (mmap_device_memory), takes a physically contiguous, uncached
+message buffer below 1 GiB from the typed memory the BSP's startup
+provides ("below1G"; the firmware addresses 1 GiB), posts the buffer's
+address on the property channel and waits for the firmware to send it
+back. The protocol is the documented one (raspberrypi/firmware wiki,
+"Mailboxes" and "Mailbox property interface"). The return value follows
+Linux's ioctl: 0 on "request successful", -1 with the answer still copied
+back otherwise.
+
+Without a driver nothing arbitrates the mailbox between processes, so the
+tools serialise their exchanges with a named semaphore. It is only opened
+on a machine whose name says it is a Raspberry Pi 5 family board (as the
+BSP's startup sets it), so that the address is never touched elsewhere;
+on other machines the tools say why they cannot work.
+
+Mapping device memory needs root.
+
+Upstream-Status: QNX-specific
+
+--- a/vcgencmd/CMakeLists.txt	2026-12-22 20:56:05.000000000 +0900
++++ b/vcgencmd/CMakeLists.txt	2026-12-27 01:37:07.811952885 +0900
+@@ -6,6 +6,11 @@
+ project(vcgencmd)
+ 
+ add_executable(vcgencmd vcgencmd.c)
++if(CMAKE_SYSTEM_NAME STREQUAL "QNX")
++    # no /dev/vcio on QNX: the mailbox backend of ../qnx
++    target_sources(vcgencmd PRIVATE ../qnx/vcio_qnx.c)
++    target_include_directories(vcgencmd PRIVATE ../qnx)
++endif()
+ install(TARGETS vcgencmd RUNTIME DESTINATION ${CMAKE_INSTALL_BINDIR})
+ install(FILES vcgencmd.1 DESTINATION ${CMAKE_INSTALL_MANDIR}/man1)
+ install(FILES vcgencmd-completion.bash RENAME vcgencmd DESTINATION "${CMAKE_INSTALL_DATAROOTDIR}/bash-completion/completions")
+--- a/vcgencmd/vcgencmd.c	2026-12-27 01:37:27.235261390 +0900
++++ b/vcgencmd/vcgencmd.c	2026-12-27 01:37:27.246569173 +0900
+@@ -36,6 +36,10 @@
+ #include <fcntl.h>
+ #include <unistd.h>
+ #include <sys/ioctl.h>		/* ioctl */
++#ifdef __QNXNTO__
++#include <errno.h>
++#include "vcio_qnx.h"
++#endif
+ 
+ #define countof(x) (sizeof x/sizeof *x)
+ 
+@@ -50,7 +54,12 @@
+ 
+ static int mbox_property(int file_desc, void *buf)
+ {
++#ifdef __QNXNTO__
++   int ret_val = vcio_qnx_property(buf);
++   (void)file_desc;
++#else
+    int ret_val = ioctl(file_desc, IOCTL_MBOX_PROPERTY, buf);
++#endif
+ 
+    if (ret_val < 0) {
+       printf("ioctl_set_msg failed:%d\n", ret_val);
+@@ -59,6 +68,22 @@
+ }
+ 
+ 
++#ifdef __QNXNTO__
++/* QNX has no /dev/vcio: the mailbox registers are used directly */
++static int mbox_open()
++{
++   if (vcio_qnx_open() != 0) {
++      printf("Can't open the VideoCore mailbox: %s\n", vcio_qnx_strerror(errno));
++      exit(-1);
++   }
++   return 0;
++}
++
++static void mbox_close(int file_desc) {
++  (void)file_desc;
++  vcio_qnx_close();
++}
++#else
+ static int mbox_open()
+ {
+    int file_desc;
+@@ -79,6 +104,7 @@
+ static void mbox_close(int file_desc) {
+   close(file_desc);
+ }
++#endif
+ 
+ 
+ #define GET_GENCMD_RESULT 0x00030080
+--- a/vcmailbox/CMakeLists.txt	2026-12-22 20:56:05.000000000 +0900
++++ b/vcmailbox/CMakeLists.txt	2026-12-27 01:37:07.812025010 +0900
+@@ -6,6 +6,11 @@
+ project(vcmailbox)
+ 
+ add_executable(vcmailbox vcmailbox.c)
++if(CMAKE_SYSTEM_NAME STREQUAL "QNX")
++    # no /dev/vcio on QNX: the mailbox backend of ../qnx
++    target_sources(vcmailbox PRIVATE ../qnx/vcio_qnx.c)
++    target_include_directories(vcmailbox PRIVATE ../qnx)
++endif()
+ target_link_libraries(vcmailbox)
+ 
+ install(TARGETS vcmailbox RUNTIME DESTINATION ${CMAKE_INSTALL_BINDIR})
+--- a/vcmailbox/vcmailbox.c	2026-12-27 01:37:27.235380023 +0900
++++ b/vcmailbox/vcmailbox.c	2026-12-27 01:37:27.246690553 +0900
+@@ -36,6 +36,10 @@
+ #include <stdint.h>
+ #include <sys/mman.h>
+ #include <sys/ioctl.h>		/* ioctl */
++#ifdef __QNXNTO__
++#include <errno.h>
++#include "vcio_qnx.h"
++#endif
+ 
+ #define DEVICE_FILE_NAME "/dev/vcio"
+ #define MAJOR_NUM 100
+@@ -47,7 +51,12 @@
+ 
+ static int mbox_property(int file_desc, void *buf)
+ {
++#ifdef __QNXNTO__
++   int ret_val = vcio_qnx_property(buf);
++   (void)file_desc;
++#else
+    int ret_val = ioctl(file_desc, IOCTL_MBOX_PROPERTY, buf);
++#endif
+ 
+    if (ret_val < 0) {
+       printf("ioctl_set_msg failed:%d\n", ret_val);
+@@ -56,6 +65,22 @@
+ }
+ 
+ 
++#ifdef __QNXNTO__
++/* QNX has no /dev/vcio: the mailbox registers are used directly */
++static int mbox_open()
++{
++   if (vcio_qnx_open() != 0) {
++      printf("Can't open the VideoCore mailbox: %s\n", vcio_qnx_strerror(errno));
++      exit(-1);
++   }
++   return 0;
++}
++
++static void mbox_close(int file_desc) {
++  (void)file_desc;
++  vcio_qnx_close();
++}
++#else
+ static int mbox_open()
+ {
+    int file_desc;
+@@ -73,6 +98,7 @@
+ static void mbox_close(int file_desc) {
+   close(file_desc);
+ }
++#endif
+ 
+ 
+ #define MAX_WORDS 256
+--- a/qnx/vcio_qnx.c	1970-01-01 09:00:00.000000000 +0900
++++ b/qnx/vcio_qnx.c	2026-12-27 01:39:24.902842268 +0900
+@@ -0,0 +1,275 @@
++/*
++ * The VideoCore mailbox property interface on QNX.
++ *
++ * Copyright (c) 2026, openqnx-oss contributors
++ * SPDX-License-Identifier: BSD-3-Clause
++ *
++ * The mailbox ("ARM mailbox" of the BCM283x family, also in the BCM2712) is
++ * two FIFOs of 32 bit words: mailbox 0 carries words from the VideoCore to
++ * the ARM, mailbox 1 from the ARM to the VideoCore. A word is the address
++ * of a message buffer (a multiple of 16) with a channel number in its low
++ * four bits; channel 8 is the property channel. The firmware writes its
++ * answer into the same buffer and sends the same word back.
++ * (https://github.com/raspberrypi/firmware/wiki/Mailboxes and
++ * .../Mailbox-property-interface; the register address is the mailbox node
++ * of the BCM2712 device tree.)
++ *
++ * The buffer has to be physically contiguous and below 1 GiB, where the
++ * firmware can reach it: it is taken from the typed memory the BSP's
++ * startup names "below1G", mapped uncached so that no cache maintenance is
++ * needed around the exchange.
++ *
++ * There is no driver that owns the mailbox, so two programs using it at
++ * the same moment could take each other's answers. The programs built
++ * from this file serialise themselves with a named semaphore; a program
++ * that does not know about it (the BSP's mbox-bcm) is not kept out.
++ */
++#include <errno.h>
++#include <fcntl.h>
++#include <semaphore.h>
++#include <stdint.h>
++#include <string.h>
++#include <time.h>
++#include <unistd.h>
++#include <sys/mman.h>
++#include <sys/utsname.h>
++
++#include "vcio_qnx.h"
++
++#define MBOX_PHYS       0x107c013880ULL  /* mailbox@7c013880, soc bus at 0x10_00000000 */
++#define MBOX_SIZE       0x40
++
++/* word indices into the two mailboxes */
++#define MBOX0_READ      (0x00 / 4)
++#define MBOX0_STATUS    (0x18 / 4)
++#define MBOX1_WRITE     (0x20 / 4)
++#define MBOX1_STATUS    (0x38 / 4)
++
++#define STATUS_FULL     0x80000000u
++#define STATUS_EMPTY    0x40000000u
++#define CHANNEL_MASK    0xfu
++#define CHANNEL_PROPERTY 8u
++
++#define CODE_REQUEST    0x00000000u
++#define CODE_SUCCESS    0x80000000u
++
++#define FIRMWARE_LIMIT  0x40000000ULL    /* the firmware addresses 1 GiB */
++#define LOCK_NAME       "/vcio-mailbox"
++#define TIMEOUT_MS      2000
++
++static volatile uint32_t *mbox;
++static uint32_t *msg;
++static uint32_t msg_phys;
++static sem_t *lock = SEM_FAILED;
++
++static int is_bcm2712_pi(void)
++{
++    /* The machine name the BSP's startup sets: RaspberryPi5,
++     * RaspberryPiCM5, RaspberryPi500, RaspberryPiCM5Lite. */
++    struct utsname u;
++
++    if (uname(&u) != 0)
++        return 0;
++    return strstr(u.machine, "RaspberryPi5") != NULL ||
++           strstr(u.machine, "RaspberryPiCM5") != NULL;
++}
++
++static void *alloc_below_1g(size_t size, uint32_t *phys)
++{
++    static const char *const names[] = { "/sysram&below1G", "below1G" };
++    unsigned i;
++
++    for (i = 0; i < sizeof(names) / sizeof(names[0]); i++)
++    {
++        off_t offset = 0;
++        size_t contig = 0;
++        void *p;
++        int fd = posix_typed_mem_open(names[i], O_RDWR,
++                                      POSIX_TYPED_MEM_ALLOCATE_CONTIG);
++
++        if (fd < 0)
++            continue;
++        p = mmap(NULL, size, PROT_READ | PROT_WRITE | PROT_NOCACHE,
++                   MAP_SHARED, fd, 0);
++        close(fd);
++        if (p == MAP_FAILED)
++            continue;
++        if (mem_offset(p, NOFD, size, &offset, &contig) == 0 &&
++            contig >= size && (offset & CHANNEL_MASK) == 0 &&
++            (uint64_t)offset + size <= FIRMWARE_LIMIT)
++        {
++            *phys = (uint32_t)offset;
++            return p;
++        }
++        munmap(p, size);
++        errno = ENOMEM;
++    }
++    return NULL;
++}
++
++int vcio_qnx_open(void)
++{
++    int err;
++
++    if (mbox != NULL)
++        return 0;
++    if (!is_bcm2712_pi())
++    {
++        errno = ENODEV;
++        return -1;
++    }
++    mbox = mmap_device_memory(NULL, MBOX_SIZE,
++                              PROT_READ | PROT_WRITE | PROT_NOCACHE, 0,
++                              MBOX_PHYS);
++    if (mbox == MAP_FAILED)
++    {
++        mbox = NULL;
++        return -1;
++    }
++    msg = alloc_below_1g(VCIO_QNX_MAX_MSG, &msg_phys);
++    if (msg == NULL)
++    {
++        err = errno;
++        munmap((void *)mbox, MBOX_SIZE);
++        mbox = NULL;
++        errno = err ? err : ENOMEM;
++        return -1;
++    }
++    lock = sem_open(LOCK_NAME, O_CREAT, 0666, 1);
++    return 0;
++}
++
++void vcio_qnx_close(void)
++{
++    if (lock != SEM_FAILED)
++    {
++        sem_close(lock);
++        lock = SEM_FAILED;
++    }
++    if (msg != NULL)
++    {
++        munmap(msg, VCIO_QNX_MAX_MSG);
++        msg = NULL;
++    }
++    if (mbox != NULL)
++    {
++        munmap((void *)mbox, MBOX_SIZE);
++        mbox = NULL;
++    }
++}
++
++static int64_t now_ms(void)
++{
++    struct timespec ts;
++
++    clock_gettime(CLOCK_MONOTONIC, &ts);
++    return (int64_t)ts.tv_sec * 1000 + ts.tv_nsec / 1000000;
++}
++
++/* Wait until none of the bits is set in a status register. */
++static int wait_clear(unsigned reg, uint32_t bits, int64_t deadline)
++{
++    while (mbox[reg] & bits)
++    {
++        if (now_ms() > deadline)
++            return -1;
++        usleep(100);
++    }
++    return 0;
++}
++
++static int exchange(void)
++{
++    const uint32_t word = msg_phys | CHANNEL_PROPERTY;
++    const int64_t deadline = now_ms() + TIMEOUT_MS;
++
++    if (wait_clear(MBOX1_STATUS, STATUS_FULL, deadline) != 0)
++        return -1;
++    mbox[MBOX1_WRITE] = word;
++    for (;;)
++    {
++        if (wait_clear(MBOX0_STATUS, STATUS_EMPTY, deadline) != 0)
++            return -1;
++        /* An answer on another channel, or to another buffer, is not
++         * ours. The two top bits of the address are an alias the firmware
++         * may add. */
++        if (((mbox[MBOX0_READ] ^ word) & ~0xc0000000u) == 0)
++            return 0;
++    }
++}
++
++int vcio_qnx_property(void *buf)
++{
++    uint32_t size;
++    int locked = 0;
++    int ret;
++
++    if (mbox == NULL || msg == NULL)
++    {
++        errno = EBADF;
++        return -1;
++    }
++    memcpy(&size, buf, sizeof(size));
++    if (size < 3 * sizeof(uint32_t) || size > VCIO_QNX_MAX_MSG)
++    {
++        errno = size > VCIO_QNX_MAX_MSG ? EMSGSIZE : EINVAL;
++        return -1;
++    }
++
++    if (lock != SEM_FAILED)
++    {
++        /* A program killed while it held the semaphore must not block
++         * every later one: after the timeout the request goes ahead. */
++        struct timespec ts;
++        int r;
++
++        clock_gettime(CLOCK_REALTIME, &ts);
++        ts.tv_sec += 3;
++        while ((r = sem_timedwait(lock, &ts)) == -1 && errno == EINTR)
++            ;
++        locked = r == 0;
++    }
++
++    memcpy(msg, buf, size);
++    msg[1] = CODE_REQUEST;
++    ret = exchange();
++    if (ret == 0)
++        memcpy(buf, msg, size);
++
++    if (lock != SEM_FAILED)
++    {
++        int value = 1;
++
++        /* Not locked and still at 0: left taken by a program that died. */
++        if (locked || (sem_getvalue(lock, &value) == 0 && value <= 0))
++            sem_post(lock);
++    }
++
++    if (ret != 0)
++    {
++        errno = ETIMEDOUT;
++        return -1;
++    }
++    if (msg[1] != CODE_SUCCESS)
++    {
++        errno = EINVAL;
++        return -1;
++    }
++    return 0;
++}
++
++const char *vcio_qnx_strerror(int err)
++{
++    switch (err)
++    {
++    case ENODEV:
++        return "this machine is not a Raspberry Pi 5 (BCM2712)";
++    case EPERM:
++    case EACCES:
++        return "not allowed to map device memory (run as root)";
++    case ENOMEM:
++        return "no message buffer below 1 GiB (typed memory \"below1G\")";
++    default:
++        return strerror(err);
++    }
++}
+--- a/qnx/vcio_qnx.h	1970-01-01 09:00:00.000000000 +0900
++++ b/qnx/vcio_qnx.h	2026-12-27 01:36:33.979096769 +0900
+@@ -0,0 +1,44 @@
++/*
++ * The VideoCore mailbox property interface on QNX.
++ *
++ * Copyright (c) 2026, openqnx-oss contributors
++ * SPDX-License-Identifier: BSD-3-Clause
++ *
++ * Linux has a driver for the firmware mailbox and gives programs the
++ * /dev/vcio device: ioctl(fd, IOCTL_MBOX_PROPERTY, buf) sends a property
++ * message and returns the firmware's answer in the same buffer. The QNX BSP
++ * of the Raspberry Pi 5 has no such driver; a program talks to the mailbox
++ * registers itself. These functions do what the open()/ioctl()/close() of
++ * /dev/vcio do.
++ */
++#ifndef VCIO_QNX_H
++#define VCIO_QNX_H
++
++#include <stdint.h>
++
++/* The largest property message, in bytes (vcgencmd's is 4124). */
++#define VCIO_QNX_MAX_MSG 0x2000
++
++/*
++ * Map the mailbox and get a message buffer the firmware can reach.
++ * Returns 0, or -1 with errno set: ENODEV when the machine is not a
++ * Raspberry Pi with a BCM2712, else the error of the failed mapping
++ * (EPERM/EACCES: not allowed to map device memory -- run as root).
++ */
++int vcio_qnx_open(void);
++
++/*
++ * Send the property message at buf (its first word is its size in bytes)
++ * and copy the answer back into buf. Returns 0 when the firmware answered
++ * "request successful"; -1 with errno EINVAL when it answered with an error
++ * (the answer is still copied back, as Linux's ioctl does), ETIMEDOUT when
++ * it did not answer, EMSGSIZE for a message larger than VCIO_QNX_MAX_MSG.
++ */
++int vcio_qnx_property(void *buf);
++
++void vcio_qnx_close(void);
++
++/* A text for the errno of a failed vcio_qnx_open(). */
++const char *vcio_qnx_strerror(int err);
++
++#endif

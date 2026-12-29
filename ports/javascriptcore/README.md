@@ -1,4 +1,4 @@
-# javascriptcore 2.54.5
+# javascriptcore 2.54.6
 
 > WebKit's JavaScriptCore JavaScript engine (standalone JSCOnly port)
 
@@ -6,8 +6,8 @@
 
 | | |
 |---|---|
-| Upstream | https://webkitgtk.org/releases/webkitgtk-2.54.5.tar.xz |
-| SHA-256 | `006a84c92c71a7f168d4dce7db8b3cbe7bd92fe6cb5c87565cdbfd56aedbd7b1` |
+| Upstream | https://webkitgtk.org/releases/webkitgtk-2.54.6.tar.xz |
+| SHA-256 | `805aa90870a94c22832cf2630acb92af3e9ef7fc8992bc70134c443483d1ca1b` |
 | Build system | CMake |
 | QNX patches | 6 |
 | Build dependencies | [`icu`](../icu/) |
@@ -77,10 +77,10 @@ source ./env.sh aarch64le              # or x86_64; once per shell
 ### 2. Get the upstream source
 
 ```bash
-URL=https://webkitgtk.org/releases/webkitgtk-2.54.5.tar.xz
+URL=https://webkitgtk.org/releases/webkitgtk-2.54.6.tar.xz
 mkdir -p dist src/javascriptcore
 curl -fL -o dist/$(basename $URL) $URL
-echo "006a84c92c71a7f168d4dce7db8b3cbe7bd92fe6cb5c87565cdbfd56aedbd7b1  dist/$(basename $URL)" | sha256sum -c -
+echo "805aa90870a94c22832cf2630acb92af3e9ef7fc8992bc70134c443483d1ca1b  dist/$(basename $URL)" | sha256sum -c -
 tar xf dist/$(basename $URL) -C src/javascriptcore --strip-components=1
 ```
 
@@ -330,6 +330,7 @@ Results recorded in [`tests/results/`](../../tests/results/) (`scripts/record-re
 | aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | javascriptcore 2.54.3-r1 | ✅ PASS | 2026-11-27 | [log](../../tests/logs/8.0.6/aarch64le/javascriptcore-2.54.3-r1.log) |
 | aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | javascriptcore 2.54.5-r0 | ✅ PASS | 2026-12-18 | [log](../../tests/logs/8.0.6/aarch64le/javascriptcore-2.54.5-r0.log) |
 | aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | javascriptcore 2.54.5-r1 | ✅ PASS | 2026-12-24 | [log](../../tests/logs/8.0.6/aarch64le/javascriptcore-2.54.5-r1.log) |
+| aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | javascriptcore 2.54.6-r0 | ✅ PASS | 2026-12-29 | [log](../../tests/logs/8.0.6/aarch64le/javascriptcore-2.54.6-r0.log) |
 | x86_64 | QEMU x86_64 (mkqnximage image + SDP runtime libraries) | bundle | – | ✅ PASS | 2026-10-30 | – |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image | apk:local-dists | javascriptcore 2.44.4-r0 | ✅ PASS | 2026-11-01 | [log](../../tests/logs/x86_64/javascriptcore-2.44.4-r0.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | javascriptcore 2.44.4-r0 | ✅ PASS | 2026-11-21 | [log](../../tests/logs/8.0.6/x86_64/javascriptcore-2.44.4-r0.log) |
@@ -337,23 +338,24 @@ Results recorded in [`tests/results/`](../../tests/results/) (`scripts/record-re
 | x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | javascriptcore 2.54.3-r1 | ✅ PASS | 2026-11-27 | [log](../../tests/logs/8.0.6/x86_64/javascriptcore-2.54.3-r1.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | javascriptcore 2.54.5-r0 | ✅ PASS | 2026-12-18 | [log](../../tests/logs/8.0.6/x86_64/javascriptcore-2.54.5-r0.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | javascriptcore 2.54.5-r1 | ✅ PASS | 2026-12-24 | [log](../../tests/logs/8.0.6/x86_64/javascriptcore-2.54.5-r1.log) |
+| x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | javascriptcore 2.54.6-r0 | ✅ PASS | 2026-12-29 | [log](../../tests/logs/8.0.6/x86_64/javascriptcore-2.54.6-r0.log) |
 
 The targets are stock QNX SDP 8.0 QEMU images; [docs/qemu-test-vms.md](../../docs/qemu-test-vms.md) shows how to build the same ones and run the same commands yourself.
 
 ## Versions
 
-This recipe builds **2.54.5**. Kept from earlier: `2.44.4` ([recipe and patches](versions/2.44.4/)), `2.54.3` ([recipe and patches](versions/2.54.3/)). Every version stays available: packages in `dists/8.0/<arch>/` (`apk add javascriptcore=<version>`), sources in `ported/javascriptcore/<version>/`, results per version in `tests/results/`. Newer upstream releases: `scripts/check-updates javascriptcore`; port one with `scripts/port-update javascriptcore`.
+This recipe builds **2.54.6**. Kept from earlier: `2.44.4` ([recipe and patches](versions/2.44.4/)), `2.54.3` ([recipe and patches](versions/2.54.3/)), `2.54.5` ([recipe and patches](versions/2.54.5/)). Every version stays available: packages in `dists/8.0/<arch>/` (`apk add javascriptcore=<version>`), sources in `ported/javascriptcore/<version>/`, results per version in `tests/results/`. Newer upstream releases: `scripts/check-updates javascriptcore`; port one with `scripts/port-update javascriptcore`.
 
 <details><summary>recipe.sh</summary>
 
 ```bash
-VERSION=2.54.5
+VERSION=2.54.6
 # WebKit's own release tarball; the JSCOnly port builds JavaScriptCore, WTF and
 # bmalloc without any of the web engine or platform integration.  Worth having
 # on its own -- a scripting engine for HMI code -- and it settles whether this
 # codebase compiles for QNX at all before the GTK port's much longer build.
-TARBALL=https://webkitgtk.org/releases/webkitgtk-2.54.5.tar.xz
-SHA256=006a84c92c71a7f168d4dce7db8b3cbe7bd92fe6cb5c87565cdbfd56aedbd7b1
+TARBALL=https://webkitgtk.org/releases/webkitgtk-2.54.6.tar.xz
+SHA256=805aa90870a94c22832cf2630acb92af3e9ef7fc8992bc70134c443483d1ca1b
 DEPS="icu"
 BUILDSYS=cmake
 # -DENABLE_JIT=OFF / -DENABLE_C_LOOP=ON: the interpreter, not the JIT.  JSC's

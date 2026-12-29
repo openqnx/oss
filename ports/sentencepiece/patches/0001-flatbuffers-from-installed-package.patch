@@ -1,0 +1,47 @@
+Let the build use an installed FlatBuffers instead of downloading one.
+
+The CMake build always fetched a FlatBuffers snapshot from GitHub at
+configure time and built flatc from it for the build machine's compiler,
+while abseil and protobuf can be taken from installed packages
+(SPM_ABSL_PROVIDER, SPM_PROTOBUF_PROVIDER). A cross build for QNX has the
+FlatBuffers headers of the target in its staging tree and cannot run a
+flatc built for the target. SPM_FLATBUFFERS_PROVIDER=package takes the
+headers of the installed package (the code only uses the header-only
+runtime) and the schema compiler named by SPM_FLATC_EXECUTABLE.
+
+Upstream-Status: Pending
+
+--- a/CMakeLists.txt
++++ b/CMakeLists.txt
+@@ -59,6 +59,9 @@
+ set(SPM_PROTOBUF_PROVIDER "module" CACHE STRING "Provider of protobuf library")
+ set_property(CACHE SPM_PROTOBUF_PROVIDER PROPERTY STRINGS "module" "package")
+ 
++set(SPM_FLATBUFFERS_PROVIDER "module" CACHE STRING "Provider of flatbuffers library")
++set_property(CACHE SPM_FLATBUFFERS_PROVIDER PROPERTY STRINGS "module" "package")
++
+ # ==============================================================================
+ # 3. Compiler Flags, C++ Standard & Platform Configurations
+ # ==============================================================================
+@@ -256,6 +259,21 @@
+ endif()
+ 
+ # FlatBuffers
++if (SPM_FLATBUFFERS_PROVIDER STREQUAL "package" AND NOT TARGET flatbuffers)
++  # The installed FlatBuffers headers (the runtime is header-only) and the
++  # flatc named by SPM_FLATC_EXECUTABLE, which has to be of the same version.
++  find_package(flatbuffers CONFIG REQUIRED)
++  if (NOT SPM_FLATC_EXECUTABLE)
++    message(FATAL_ERROR "SPM_FLATBUFFERS_PROVIDER=package needs SPM_FLATC_EXECUTABLE")
++  endif()
++  if (TARGET flatbuffers::flatbuffers)
++    get_target_property(SPM_FLATBUFFERS_INCLUDE_DIRS flatbuffers::flatbuffers INTERFACE_INCLUDE_DIRECTORIES)
++  else()
++    get_target_property(SPM_FLATBUFFERS_INCLUDE_DIRS flatbuffers::flatbuffers_shared INTERFACE_INCLUDE_DIRECTORIES)
++  endif()
++  add_library(flatbuffers INTERFACE IMPORTED GLOBAL)
++  set_target_properties(flatbuffers PROPERTIES INTERFACE_INCLUDE_DIRECTORIES "${SPM_FLATBUFFERS_INCLUDE_DIRS}")
++endif()
+ if (NOT TARGET flatbuffers)
+   include(FetchContent)
+   set(FLATBUFFERS_BUILD_TESTS OFF CACHE BOOL "Disable flatbuffers tests" FORCE)

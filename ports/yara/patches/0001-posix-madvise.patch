@@ -1,0 +1,27 @@
+Use posix_madvise() where there is no madvise().
+
+yr_filemap_map_fd() tells the kernel that a mapped file is read
+sequentially with madvise(MADV_SEQUENTIAL). QNX has neither madvise() nor
+the MADV_* constants, only the POSIX forms (posix_madvise(),
+POSIX_MADV_SEQUENTIAL), so libyara/filemap.c did not compile. The call is
+advisory: use madvise() where MADV_SEQUENTIAL is defined, posix_madvise()
+where only the POSIX constant is.
+
+Upstream-Status: Pending
+
+--- a/libyara/filemap.c
++++ b/libyara/filemap.c
+@@ -246,7 +246,13 @@
+       return ERROR_COULD_NOT_MAP_FILE;
+     }
+ 
++#if defined(MADV_SEQUENTIAL)
+     madvise((void*) pmapped_file->data, pmapped_file->size, MADV_SEQUENTIAL);
++#elif defined(POSIX_MADV_SEQUENTIAL)
++    // Systems with the POSIX call only (QNX has no madvise()).
++    posix_madvise(
++        (void*) pmapped_file->data, pmapped_file->size, POSIX_MADV_SEQUENTIAL);
++#endif
+   }
+   else
+   {

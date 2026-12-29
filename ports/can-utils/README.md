@@ -1,4 +1,4 @@
-# can-utils 2025.01
+# can-utils 2026.12
 
 > SocketCAN tools: candump, cansend, cangen, canplayer, cansniffer, canbusload, log converters
 
@@ -6,7 +6,7 @@
 
 | | |
 |---|---|
-| Upstream | https://github.com/linux-can/can-utils.git (tag `v2025.01`) |
+| Upstream | https://github.com/linux-can/can-utils.git (tag `v2026.12`) |
 | Build system | custom (see recipe) |
 | QNX patches | 2 |
 | Build dependencies | [`qnx-socketcan`](../qnx-socketcan/) |
@@ -73,7 +73,7 @@ source ./env.sh aarch64le              # or x86_64; once per shell
 ### 2. Get the upstream source
 
 ```bash
-git clone --depth 1 -b v2025.01 --recurse-submodules --shallow-submodules \
+git clone --depth 1 -b v2026.12 --recurse-submodules --shallow-submodules \
     https://github.com/linux-can/can-utils.git src/can-utils
 ```
 
@@ -141,20 +141,21 @@ do_install() {
 
 Why the configuration looks like this (from [`recipe.sh`](recipe.sh)):
 
-- can-utils, the Linux SocketCAN user-space tools. QNX 8.0 has no SocketCAN of its own (io-sock has no PF_CAN; QNX's CAN is a resource manager per controller). The tools here run on qnx-socketcan: its libqsocketcan gives them socket(PF_CAN, SOCK_RAW, CAN_RAW) and <linux/can.h>, and its daemon qcand the CAN buses (virtual ones, as Linux's vcan: start `qcand`, then `candump vcan0`, `cansend vcan0 123#11`). Built -- the CAN_RAW tools and the ones that work on CAN data: candump, cansend, cangen, canplayer, cansniffer, canbusload, cansequence, canfdtest, canlogserver asc2log, log2asc, log2long    candump log files <-> Vector ASC, long form can-calc-bit-timing           bit-timing registers for CAN controllers Not built: what needs a Linux kernel protocol or driver that qnx-socketcan does not provide -- bcmserver, cangw (CAN_BCM, CAN gateway via netlink), isotp* (CAN_ISOTP), j1939*/testj1939/isobusfs (CAN_J1939), slcan* (the slcan tty line discipline), mcp251xfd-dump.
+- can-utils, the Linux SocketCAN user-space tools. QNX 8.0 has no SocketCAN of its own (io-sock has no PF_CAN; QNX's CAN is a resource manager per controller). The tools here run on qnx-socketcan: its libqsocketcan gives them socket(PF_CAN, SOCK_RAW, CAN_RAW) and <linux/can.h>, and its daemon qcand the CAN buses (virtual ones, as Linux's vcan: start `qcand`, then `candump vcan0`, `cansend vcan0 123#11`). Built -- the CAN_RAW tools and the ones that work on CAN data: candump, cansend, cangen, canplayer, cansniffer, canbusload, cansequence, canfdtest, canlogserver, canerrsim (sends CAN error frames) asc2log, log2asc, log2long    candump log files <-> Vector ASC, long form can-calc-bit-timing           bit-timing registers for CAN controllers Not built: what needs a Linux kernel protocol or driver that qnx-socketcan does not provide -- bcmserver, cangw (CAN_BCM, CAN gateway via netlink), isotp* (CAN_ISOTP), j1939*/testj1939/isobusfs (CAN_J1939), slcan* (the slcan tty line discipline), mcp251xfd-dump.
 - Include path: qnx/ (the patch: <sys/epoll.h> on poll()), qnx-socketcan's <linux/types.h>, <linux/socket.h>, <linux/sockios.h>, then the Linux UAPI CAN headers can-utils ships (include/linux/can.h, ...). libqsocketcan goes before libsocket: it defines socket(), bind(), read(), ... for CAN sockets and passes every other descriptor on.
 
 Or all of steps 2–4 at once: `./scripts/qnxbuild -a $QNX_ARCH can-utils`.
 
 ### 5. What it installs
 
-13 files under `/usr/local`, 13 programs.
+14 files under `/usr/local`, 14 programs.
 
 ```
 /usr/local/bin/asc2log
 /usr/local/bin/can-calc-bit-timing
 /usr/local/bin/canbusload
 /usr/local/bin/candump
+/usr/local/bin/canerrsim
 /usr/local/bin/canfdtest
 /usr/local/bin/cangen
 /usr/local/bin/canlogserver
@@ -175,7 +176,7 @@ The complete list is `stage/<arch>/.manifest/can-utils` after a build.
 ls dists/8.0/*/ | grep '^can-utils-'
 ```
 
-This writes `can-utils-<ver>-r0.tar.gz` (run time) and `can-utils-dev-<ver>-r0.tar.gz` (headers, pkg-config, CMake files, static libraries), the matching `.apk` files, and updates the repository index. The run-time dependencies recorded in the package are computed from the binaries.
+This writes `can-utils-<ver>-r0.tar.gz` (run time), the matching `.apk` files, and updates the repository index. The run-time dependencies recorded in the package are computed from the binaries.
 
 ## Run it on a target
 
@@ -245,6 +246,8 @@ PASS can-utils
    - cangen -D i: the payload counts 0000 .. 1300 in order
    - canplayer: the log replayed on vcan1, 20 frames in order
    - cansequence: 50 frames sent and received in sequence
+   - canerrsim: the bus-off error frame is received
+   - candump -N: nanosecond timestamps
 
 Results recorded in [`tests/results/`](../../tests/results/) (`scripts/record-results`, `scripts/verify-on-target`):
 
@@ -255,17 +258,19 @@ Results recorded in [`tests/results/`](../../tests/results/) (`scripts/record-re
 | aarch64le | QEMU aarch64le, vanilla mkqnximage image | apk:local-dists | can-utils 2025.01-r2 | ✅ PASS | 2026-11-12 | [log](../../tests/logs/aarch64le/can-utils-2025.01-r2.log) |
 | aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | can-utils 2025.01-r0 | ✅ PASS | 2026-11-24 | [log](../../tests/logs/8.0.6/aarch64le/can-utils-2025.01-r0.log) |
 | aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | can-utils 2025.01-r1 | ✅ PASS | 2026-11-27 | [log](../../tests/logs/8.0.6/aarch64le/can-utils-2025.01-r1.log) |
+| aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | can-utils 2026.12-r0 | ✅ PASS | 2026-12-29 | [log](../../tests/logs/8.0.6/aarch64le/can-utils-2026.12-r0.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image | apk:local-dists | can-utils 2025.01-r0 | ✅ PASS | 2026-11-01 | [log](../../tests/logs/x86_64/can-utils-2025.01-r0.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image | apk:local-dists | can-utils 2025.01-r1 | ✅ PASS | 2026-11-11 | [log](../../tests/logs/x86_64/can-utils-2025.01-r1.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image | apk:local-dists | can-utils 2025.01-r2 | ✅ PASS | 2026-11-11 | [log](../../tests/logs/x86_64/can-utils-2025.01-r2.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | can-utils 2025.01-r0 | ✅ PASS | 2026-11-24 | [log](../../tests/logs/8.0.6/x86_64/can-utils-2025.01-r0.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | can-utils 2025.01-r1 | ✅ PASS | 2026-11-27 | [log](../../tests/logs/8.0.6/x86_64/can-utils-2025.01-r1.log) |
+| x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | can-utils 2026.12-r0 | ✅ PASS | 2026-12-29 | [log](../../tests/logs/8.0.6/x86_64/can-utils-2026.12-r0.log) |
 
 The targets are stock QNX SDP 8.0 QEMU images; [docs/qemu-test-vms.md](../../docs/qemu-test-vms.md) shows how to build the same ones and run the same commands yourself.
 
 ## Versions
 
-This recipe builds **2025.01**. Every version stays available: packages in `dists/8.0/<arch>/` (`apk add can-utils=<version>`), sources in `ported/can-utils/<version>/`, results per version in `tests/results/`. Newer upstream releases: `scripts/check-updates can-utils`; port one with `scripts/port-update can-utils`.
+This recipe builds **2026.12**. Kept from earlier: `2025.01` ([recipe and patches](versions/2025.01/)). Every version stays available: packages in `dists/8.0/<arch>/` (`apk add can-utils=<version>`), sources in `ported/can-utils/<version>/`, results per version in `tests/results/`. Newer upstream releases: `scripts/check-updates can-utils`; port one with `scripts/port-update can-utils`.
 
 <details><summary>recipe.sh</summary>
 
@@ -280,17 +285,17 @@ This recipe builds **2025.01**. Every version stays available: packages in `dist
 #
 # Built -- the CAN_RAW tools and the ones that work on CAN data:
 #   candump, cansend, cangen, canplayer, cansniffer, canbusload,
-#   cansequence, canfdtest, canlogserver
+#   cansequence, canfdtest, canlogserver, canerrsim (sends CAN error frames)
 #   asc2log, log2asc, log2long    candump log files <-> Vector ASC, long form
 #   can-calc-bit-timing           bit-timing registers for CAN controllers
 # Not built: what needs a Linux kernel protocol or driver that qnx-socketcan
 # does not provide -- bcmserver, cangw (CAN_BCM, CAN gateway via netlink),
 # isotp* (CAN_ISOTP), j1939*/testj1939/isobusfs (CAN_J1939), slcan*
 # (the slcan tty line discipline), mcp251xfd-dump.
-VERSION=2025.01; GIT=https://github.com/linux-can/can-utils.git; REF=v2025.01
+VERSION=2026.12; GIT=https://github.com/linux-can/can-utils.git; REF=v2026.12
 DEPS="qnx-socketcan"
 BUILDSYS=custom
-CU_SOCK_TOOLS="candump cansend cangen canplayer cansniffer canbusload cansequence canfdtest canlogserver"
+CU_SOCK_TOOLS="candump cansend cangen canplayer cansniffer canbusload cansequence canfdtest canlogserver canerrsim"
 CU_TOOLS="$CU_SOCK_TOOLS asc2log log2asc log2long can-calc-bit-timing"
 # Include path: qnx/ (the patch: <sys/epoll.h> on poll()), qnx-socketcan's
 # <linux/types.h>, <linux/socket.h>, <linux/sockios.h>, then the Linux UAPI

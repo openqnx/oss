@@ -1,0 +1,34 @@
+Count the processors with sysconf() on QNX.
+
+system_is_multiprocessor() counts "processor" lines of /proc/cpuinfo on
+every system that is not Windows, macOS or Solaris. QNX has no
+/proc/cpuinfo, so the function always answered "one processor" and the
+stretcher never used its per-channel worker threads. On QNX the number of
+online processors comes from sysconf(_SC_NPROCESSORS_ONLN).
+
+Upstream-Status: QNX-specific
+
+--- a/src/common/sysutils.cpp
++++ b/src/common/sysutils.cpp
+@@ -124,6 +124,13 @@ system_is_multiprocessor()
+     }
+ 
+ #else /* !__sun, !__APPLE__, !_WIN32 */
++#ifdef __QNXNTO__
++
++    // QNX has no /proc/cpuinfo: ask for the processors that are online
++    long n = sysconf(_SC_NPROCESSORS_ONLN);
++    count = (n > 0 ? int(n) : 1);
++
++#else /* !__QNXNTO__ */
+ 
+     //...
+ 
+@@ -141,6 +148,7 @@ system_is_multiprocessor()
+ 
+     fclose(cpuinfo);
+ 
++#endif /* !__QNXNTO__ */
+ #endif /* !__sun, !__APPLE__, !_WIN32 */
+ #endif /* !__APPLE__, !_WIN32 */
+ #endif /* !_WIN32 */

@@ -1,0 +1,21 @@
+Include <net/if_dl.h> on QNX for struct sockaddr_dl.
+
+QNX has no IP_PKTINFO; like OpenBSD it reports the receiving interface of
+a datagram with IP_RECVIF, as a struct sockaddr_dl. The header that
+declares the structure is included only when BSD is defined, which QNX
+does not define, and airscan-wsdd.c stops with "invalid use of undefined
+type 'struct sockaddr_dl'".
+
+Upstream-Status: QNX-specific
+
+--- a/airscan-wsdd.c
++++ b/airscan-wsdd.c
+@@ -20,7 +20,7 @@
+ #include <netinet/in.h>
+ #include <net/if.h>
+ 
+-#ifdef BSD
++#if defined(BSD) || defined(__QNXNTO__)
+ #   include <net/if_dl.h>
+ #endif
+ 

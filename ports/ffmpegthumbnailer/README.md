@@ -1,4 +1,4 @@
-# ffmpegthumbnailer 2.4.2
+# ffmpegthumbnailer 2.4.3
 
 > Lightweight video thumbnailer library and tool using FFmpeg
 
@@ -6,7 +6,7 @@
 
 | | |
 |---|---|
-| Upstream | https://github.com/dirkvdb/ffmpegthumbnailer.git (tag `v2.4.2`) |
+| Upstream | https://github.com/dirkvdb/ffmpegthumbnailer.git (tag `v2.4.3`) |
 | Build system | CMake |
 | QNX patches | 0 |
 | Build dependencies | [`ffmpeg`](../ffmpeg/) [`libpng`](../libpng/) [`libjpeg-turbo`](../libjpeg-turbo/) |
@@ -81,7 +81,7 @@ source ./env.sh aarch64le              # or x86_64; once per shell
 ### 2. Get the upstream source
 
 ```bash
-git clone --depth 1 -b v2.4.2 --recurse-submodules --shallow-submodules \
+git clone --depth 1 -b v2.4.3 --recurse-submodules --shallow-submodules \
     https://github.com/dirkvdb/ffmpegthumbnailer.git src/ffmpegthumbnailer
 ```
 
@@ -113,7 +113,7 @@ Or all of steps 2–4 at once: `./scripts/qnxbuild -a $QNX_ARCH ffmpegthumbnaile
 ```
 /usr/local/lib/libffmpegthumbnailer.so
 /usr/local/lib/libffmpegthumbnailer.so.5
-/usr/local/lib/libffmpegthumbnailer.so.5.2.0
+/usr/local/lib/libffmpegthumbnailer.so.5.3.0
 /usr/local/bin/ffmpegthumbnailer
 ```
 
@@ -201,22 +201,24 @@ Results recorded in [`tests/results/`](../../tests/results/) (`scripts/record-re
 | aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | ffmpegthumbnailer 2.2.3-r0 | ✅ PASS | 2026-11-21 | [log](../../tests/logs/8.0.6/aarch64le/ffmpegthumbnailer-2.2.3-r0.log) |
 | aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | ffmpegthumbnailer 2.4.2-r0 | ✅ PASS | 2026-11-24 | [log](../../tests/logs/8.0.6/aarch64le/ffmpegthumbnailer-2.4.2-r0.log) |
 | aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | ffmpegthumbnailer 2.4.2-r1 | ✅ PASS | 2026-11-27 | [log](../../tests/logs/8.0.6/aarch64le/ffmpegthumbnailer-2.4.2-r1.log) |
+| aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | ffmpegthumbnailer 2.4.3-r0 | ✅ PASS | 2026-12-29 | [log](../../tests/logs/8.0.6/aarch64le/ffmpegthumbnailer-2.4.3-r0.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image | apk:local-dists | ffmpegthumbnailer 2.2.3-r0 | ✅ PASS | 2026-10-31 | [log](../../tests/logs/x86_64/ffmpegthumbnailer-2.2.3-r0.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image | apk:local-dists | ffmpegthumbnailer 2.2.3-r0 | ✅ PASS | 2026-11-01 | [log](../../tests/logs/x86_64/ffmpegthumbnailer-2.2.3-r0.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | ffmpegthumbnailer 2.2.3-r0 | ✅ PASS | 2026-11-21 | [log](../../tests/logs/8.0.6/x86_64/ffmpegthumbnailer-2.2.3-r0.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | ffmpegthumbnailer 2.4.2-r0 | ✅ PASS | 2026-11-24 | [log](../../tests/logs/8.0.6/x86_64/ffmpegthumbnailer-2.4.2-r0.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | ffmpegthumbnailer 2.4.2-r1 | ✅ PASS | 2026-11-27 | [log](../../tests/logs/8.0.6/x86_64/ffmpegthumbnailer-2.4.2-r1.log) |
+| x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | ffmpegthumbnailer 2.4.3-r0 | ✅ PASS | 2026-12-29 | [log](../../tests/logs/8.0.6/x86_64/ffmpegthumbnailer-2.4.3-r0.log) |
 
 The targets are stock QNX SDP 8.0 QEMU images; [docs/qemu-test-vms.md](../../docs/qemu-test-vms.md) shows how to build the same ones and run the same commands yourself.
 
 ## Versions
 
-This recipe builds **2.4.2**. Kept from earlier: `2.2.3` ([recipe and patches](versions/2.2.3/)). Every version stays available: packages in `dists/8.0/<arch>/` (`apk add ffmpegthumbnailer=<version>`), sources in `ported/ffmpegthumbnailer/<version>/`, results per version in `tests/results/`. Newer upstream releases: `scripts/check-updates ffmpegthumbnailer`; port one with `scripts/port-update ffmpegthumbnailer`.
+This recipe builds **2.4.3**. Kept from earlier: `2.2.3` ([recipe and patches](versions/2.2.3/)), `2.4.2` ([recipe and patches](versions/2.4.2/)). Every version stays available: packages in `dists/8.0/<arch>/` (`apk add ffmpegthumbnailer=<version>`), sources in `ported/ffmpegthumbnailer/<version>/`, results per version in `tests/results/`. Newer upstream releases: `scripts/check-updates ffmpegthumbnailer`; port one with `scripts/port-update ffmpegthumbnailer`.
 
 <details><summary>recipe.sh</summary>
 
 ```bash
-VERSION=2.4.2; GIT=https://github.com/dirkvdb/ffmpegthumbnailer.git; REF=v2.4.2
+VERSION=2.4.3; GIT=https://github.com/dirkvdb/ffmpegthumbnailer.git; REF=v2.4.3
 DEPS="ffmpeg libpng libjpeg-turbo"
 CMAKE_ARGS_EXTRA=( -DBUILD_SHARED_LIBS=ON -DENABLE_GIO=OFF -DENABLE_THUMBNAILER=OFF
                    -DENABLE_TESTS=OFF )

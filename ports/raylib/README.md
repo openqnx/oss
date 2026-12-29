@@ -8,7 +8,7 @@
 |---|---|
 | Upstream | https://github.com/raysan5/raylib.git (tag `6.2`) |
 | Build system | CMake |
-| QNX patches | 2 |
+| QNX patches | 3 |
 | Build dependencies | [`sdl2`](../sdl2/) |
 | Run-time dependencies | [`sdl2`](../sdl2/) |
 | Targets | QNX SDP 8.0 — `aarch64le`, `x86_64` |
@@ -87,11 +87,12 @@ git clone --depth 1 -b 6.2 --recurse-submodules --shallow-submodules \
 
 ### 3. Apply the QNX patches
 
-2 patch(es), each a separate file in [`patches/`](patches/), applied in order:
+3 patch(es), each a separate file in [`patches/`](patches/), applied in order:
 
 ```bash
 patch -p1 -d src/raylib < ports/raylib/patches/0001-miniaudio-qnx-alsa.patch
 patch -p1 -d src/raylib < ports/raylib/patches/0002-rlsw-read-screen-pixels.patch
+patch -p1 -d src/raylib < ports/raylib/patches/0003-rlsw-self-include-by-name.patch
 ```
 
 **[`0001-miniaudio-qnx-alsa.patch`](patches/0001-miniaudio-qnx-alsa.patch)** — miniaudio: use the ALSA backend on QNX (libasound.so.5), not PulseAudio
@@ -121,6 +122,21 @@ Touches: `src/external/miniaudio.h` · Upstream status: QNX-specific
 > not QNX-specific.
 
 Touches: `src/rlgl.h` · Upstream status: Pending
+
+**[`0003-rlsw-self-include-by-name.patch`](patches/0003-rlsw-self-include-by-name.patch)** — rlsw: include itself by name, not through __FILE__
+
+> rlsw.h builds its rasterizer variants by including itself again
+> ("#include __FILE__", 44 times). This tree compiles everything with
+> -ffile-prefix-map, which keeps the build directory out of the packages; it
+> also rewrites __FILE__, so the self-include asked for a path that does not
+> exist ("fatal error: /oss/src-<arch>/raylib/src/external/rlsw.h: No such
+> file or directory") whenever the header is reached through an absolute
+> path. Naming the header ("rlsw.h" is searched next to the including file
+> first, which is rlsw.h itself) gives the same file without depending on
+> __FILE__. Not QNX-specific: any build with -ffile-prefix-map or
+> -fmacro-prefix-map hits it.
+
+Touches: `src/external/rlsw.h` · Upstream status: Pending
 
 ### 4. Configure, build and install into the staging tree
 
@@ -246,10 +262,10 @@ Results recorded in [`tests/results/`](../../tests/results/) (`scripts/record-re
 |---|---|---|---|---|---|---|
 | aarch64le | QEMU aarch64le, vanilla mkqnximage image | apk:local-dists | raylib 6.2-r1 | ✅ PASS | 2026-11-03 | [log](../../tests/logs/aarch64le/raylib-6.2-r1.log) |
 | aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | raylib 6.2-r0 | ✅ PASS | 2026-11-25 | [log](../../tests/logs/8.0.6/aarch64le/raylib-6.2-r0.log) |
-| aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | raylib 6.2-r1 | ✅ PASS | 2026-11-28 | [log](../../tests/logs/8.0.6/aarch64le/raylib-6.2-r1.log) |
+| aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | raylib 6.2-r1 | ✅ PASS | 2026-12-29 | [log](../../tests/logs/8.0.6/aarch64le/raylib-6.2-r1.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image | apk:local-dists | raylib 6.2-r1 | ✅ PASS | 2026-11-03 | [log](../../tests/logs/x86_64/raylib-6.2-r1.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | raylib 6.2-r0 | ✅ PASS | 2026-11-24 | [log](../../tests/logs/8.0.6/x86_64/raylib-6.2-r0.log) |
-| x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | raylib 6.2-r1 | ✅ PASS | 2026-11-27 | [log](../../tests/logs/8.0.6/x86_64/raylib-6.2-r1.log) |
+| x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | raylib 6.2-r1 | ✅ PASS | 2026-12-29 | [log](../../tests/logs/8.0.6/x86_64/raylib-6.2-r1.log) |
 
 The targets are stock QNX SDP 8.0 QEMU images; [docs/qemu-test-vms.md](../../docs/qemu-test-vms.md) shows how to build the same ones and run the same commands yourself.
 

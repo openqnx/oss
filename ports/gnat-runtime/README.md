@@ -127,7 +127,7 @@ The complete list is `stage/<arch>/.manifest/gnat-runtime` after a build.
 ls dists/8.0/*/ | grep '^gnat-runtime-'
 ```
 
-This writes `gnat-runtime-<ver>-r0.tar.gz` (run time) and `gnat-runtime-dev-<ver>-r0.tar.gz` (headers, pkg-config, CMake files, static libraries), the matching `.apk` files, and updates the repository index. The run-time dependencies recorded in the package are computed from the binaries.
+This writes `gnat-runtime-<ver>-r0.tar.gz` (run time), the matching `.apk` files, and updates the repository index. The run-time dependencies recorded in the package are computed from the binaries.
 
 ## Run it on a target
 
@@ -184,7 +184,11 @@ Results recorded in [`tests/results/`](../../tests/results/) (`scripts/record-re
 | Arch | Target | Installed from | Version | Result | Date | Log |
 |---|---|---|---|---|---|---|
 | aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | gnat-runtime 14.3.0-r0 | ✅ PASS | 2026-12-22 | [log](../../tests/logs/8.0.6/aarch64le/gnat-runtime-14.3.0-r0.log) |
+| aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | gnat-runtime 14.3.0-r1 | ❌ FAIL | 2026-12-29 | [log](../../tests/logs/8.0.6/aarch64le/gnat-runtime-14.3.0-r1.log) |
+| aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | gnat-runtime 14.3.0-r2 | ✅ PASS | 2026-12-29 | [log](../../tests/logs/8.0.6/aarch64le/gnat-runtime-14.3.0-r2.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | gnat-runtime 14.3.0-r0 | ✅ PASS | 2026-12-22 | [log](../../tests/logs/8.0.6/x86_64/gnat-runtime-14.3.0-r0.log) |
+| x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | gnat-runtime 14.3.0-r1 | ✅ PASS | 2026-12-29 | [log](../../tests/logs/8.0.6/x86_64/gnat-runtime-14.3.0-r1.log) |
+| x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | gnat-runtime 14.3.0-r2 | ✅ PASS | 2026-12-29 | [log](../../tests/logs/8.0.6/x86_64/gnat-runtime-14.3.0-r2.log) |
 
 The targets are stock QNX SDP 8.0 QEMU images; [docs/qemu-test-vms.md](../../docs/qemu-test-vms.md) shows how to build the same ones and run the same commands yourself.
 
@@ -207,8 +211,8 @@ This recipe builds **14.3.0**. Every version stays available: packages in `dists
 # points it at this SDP with its setup.sh.
 VERSION=14.3.0
 BUILDSYS=custom
-GNAT_TARBALL=gnat-qnx-14.3.0-linux-x86_64.tar.xz
-GNAT_SHA256=a29791dd6f886ab90925c286bfcf4f17e885b0fc63c05f42e5d4a3025b283349
+GNAT_TARBALL=gnat-qnx-14.3.0-r2-linux-x86_64.tar.xz
+GNAT_SHA256=e15c2b74e11ac0cb5e51a232ba5d27446b5f6104e17511ad1a836b6ed5e78acd
 _gnat_adalib() {
   echo "$WS/hosttools/gnat-qnx/lib/gcc/$QNX_TRIPLE/$VERSION/adalib"
 }

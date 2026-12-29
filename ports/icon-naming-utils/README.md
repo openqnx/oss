@@ -193,10 +193,10 @@ Results recorded in [`tests/results/`](../../tests/results/) (`scripts/record-re
 |---|---|---|---|---|---|---|
 | aarch64le | QEMU aarch64le, vanilla mkqnximage image | apk:local-dists | icon-naming-utils 0.8.90-r0 | ✅ PASS | 2026-11-10 | [log](../../tests/logs/aarch64le/icon-naming-utils-0.8.90-r0.log) |
 | aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | icon-naming-utils 0.8.90-r0 | ✅ PASS | 2026-11-24 | [log](../../tests/logs/8.0.6/aarch64le/icon-naming-utils-0.8.90-r0.log) |
-| aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | icon-naming-utils 0.8.90-r1 | ✅ PASS | 2026-12-12 | [log](../../tests/logs/8.0.6/aarch64le/icon-naming-utils-0.8.90-r1.log) |
+| aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | icon-naming-utils 0.8.90-r1 | ✅ PASS | 2026-12-29 | [log](../../tests/logs/8.0.6/aarch64le/icon-naming-utils-0.8.90-r1.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image | apk:local-dists | icon-naming-utils 0.8.90-r0 | ✅ PASS | 2026-11-04 | [log](../../tests/logs/x86_64/icon-naming-utils-0.8.90-r0.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | icon-naming-utils 0.8.90-r0 | ✅ PASS | 2026-11-24 | [log](../../tests/logs/8.0.6/x86_64/icon-naming-utils-0.8.90-r0.log) |
-| x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | icon-naming-utils 0.8.90-r1 | ✅ PASS | 2026-12-12 | [log](../../tests/logs/8.0.6/x86_64/icon-naming-utils-0.8.90-r1.log) |
+| x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | icon-naming-utils 0.8.90-r1 | ✅ PASS | 2026-12-29 | [log](../../tests/logs/8.0.6/x86_64/icon-naming-utils-0.8.90-r1.log) |
 
 The targets are stock QNX SDP 8.0 QEMU images; [docs/qemu-test-vms.md](../../docs/qemu-test-vms.md) shows how to build the same ones and run the same commands yourself.
 
@@ -222,7 +222,7 @@ BUILDSYS=autotools
 # configure requires XML::Simple in the perl it runs -- the build machine's,
 # which may not have it: the perl-xml-simple port's copy in staging (pure
 # Perl) is on PERL5LIB for that check.
-CONF_ENV=( PERL=/usr/bin/perl PERL5LIB="$STAGE_SYSROOT/usr/local/lib/perl5/site_perl/5.40.2" )
+CONF_ENV=( PERL=/usr/bin/perl PERL5LIB="$STAGE_SYSROOT/usr/local/lib/perl5/site_perl/5.44.0" )
 do_install() {
   make -C "$B" DESTDIR="$STAGE" install || return 1
   # #!/usr/bin/perl -w is the build machine's (hazard 105).

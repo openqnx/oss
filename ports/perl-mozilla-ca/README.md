@@ -133,7 +133,7 @@ The complete list is `stage/<arch>/.manifest/perl-mozilla-ca` after a build.
 ls dists/8.0/*/ | grep '^perl-mozilla-ca-'
 ```
 
-This writes `perl-mozilla-ca-<ver>-r0.tar.gz` (run time) and `perl-mozilla-ca-dev-<ver>-r0.tar.gz` (headers, pkg-config, CMake files, static libraries), the matching `.apk` files, and updates the repository index. The run-time dependencies recorded in the package are computed from the binaries.
+This writes `perl-mozilla-ca-<ver>-r0.tar.gz` (run time), the matching `.apk` files, and updates the repository index. The run-time dependencies recorded in the package are computed from the binaries.
 
 ## Run it on a target
 
@@ -195,11 +195,13 @@ Results recorded in [`tests/results/`](../../tests/results/) (`scripts/record-re
 | aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | perl-mozilla-ca 20261105-r0 | ✅ PASS | 2026-11-25 | [log](../../tests/logs/8.0.6/aarch64le/perl-mozilla-ca-20261105-r0.log) |
 | aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | perl-mozilla-ca 20261105-r1 | ✅ PASS | 2026-12-11 | [log](../../tests/logs/8.0.6/aarch64le/perl-mozilla-ca-20261105-r1.log) |
 | aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | perl-mozilla-ca 20261204-r0 | ✅ PASS | 2026-12-22 | [log](../../tests/logs/8.0.6/aarch64le/perl-mozilla-ca-20261204-r0.log) |
+| aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | perl-mozilla-ca 20261204-r1 | ✅ PASS | 2026-12-29 | [log](../../tests/logs/8.0.6/aarch64le/perl-mozilla-ca-20261204-r1.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image | apk:local-dists | perl-mozilla-ca 20261020-r0 | ✅ PASS | 2026-11-01 | [log](../../tests/logs/x86_64/perl-mozilla-ca-20261020-r0.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | perl-mozilla-ca 20261020-r0 | ✅ PASS | 2026-11-21 | [log](../../tests/logs/8.0.6/x86_64/perl-mozilla-ca-20261020-r0.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | perl-mozilla-ca 20261105-r0 | ✅ PASS | 2026-11-24 | [log](../../tests/logs/8.0.6/x86_64/perl-mozilla-ca-20261105-r0.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | perl-mozilla-ca 20261105-r1 | ✅ PASS | 2026-12-11 | [log](../../tests/logs/8.0.6/x86_64/perl-mozilla-ca-20261105-r1.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | perl-mozilla-ca 20261204-r0 | ✅ PASS | 2026-12-21 | [log](../../tests/logs/8.0.6/x86_64/perl-mozilla-ca-20261204-r0.log) |
+| x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | perl-mozilla-ca 20261204-r1 | ✅ PASS | 2026-12-29 | [log](../../tests/logs/8.0.6/x86_64/perl-mozilla-ca-20261204-r1.log) |
 
 The targets are stock QNX SDP 8.0 QEMU images; [docs/qemu-test-vms.md](../../docs/qemu-test-vms.md) shows how to build the same ones and run the same commands yourself.
 

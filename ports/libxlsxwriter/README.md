@@ -94,7 +94,7 @@ DESTDIR=$STAGE cmake --install build/$QNX_ARCH/libxlsxwriter
 
 Why the configuration looks like this (from [`recipe.sh`](recipe.sh)):
 
-- libxlsxwriter: <what it is, in one line>. Ported by request; see ports/libxlsxwriter/README.md. <why it is built the way it is: options, what is left out and why>
+- libxlsxwriter: C library that writes Excel .xlsx files.
 - minizip (carried by libxlsxwriter) calls fopen64/fseeko64/ftello64, which QNX does not have: on 64-bit QNX off_t is 64 bits already, so the plain functions are used (IOAPI_NO_64). Without it the library builds, but linking a program to it fails.
 
 Or all of steps 2–4 at once: `./scripts/qnxbuild -a $QNX_ARCH libxlsxwriter`.
@@ -112,7 +112,7 @@ The complete list is `stage/<arch>/.manifest/libxlsxwriter` after a build.
 ls dists/8.0/*/ | grep '^libxlsxwriter-'
 ```
 
-This writes `libxlsxwriter-<ver>-r0.tar.gz` (run time) and `libxlsxwriter-dev-<ver>-r0.tar.gz` (headers, pkg-config, CMake files, static libraries), the matching `.apk` files, and updates the repository index. The run-time dependencies recorded in the package are computed from the binaries.
+This writes `libxlsxwriter-dev-<ver>-r0.tar.gz` (headers, pkg-config, CMake files, static libraries), the matching `.apk` files, and updates the repository index. The run-time dependencies recorded in the package are computed from the binaries.
 
 ## Run it on a target
 
@@ -187,8 +187,7 @@ This recipe builds **1.2.5**. Every version stays available: packages in `dists/
 <details><summary>recipe.sh</summary>
 
 ```bash
-# libxlsxwriter: <what it is, in one line>. Ported by request; see ports/libxlsxwriter/README.md.
-# <why it is built the way it is: options, what is left out and why>
+# libxlsxwriter: C library that writes Excel .xlsx files.
 VERSION=1.2.5; GIT=https://github.com/jmcnamara/libxlsxwriter.git; REF=v1.2.5
 # minizip (carried by libxlsxwriter) calls fopen64/fseeko64/ftello64, which QNX does not
 # have: on 64-bit QNX off_t is 64 bits already, so the plain functions are used

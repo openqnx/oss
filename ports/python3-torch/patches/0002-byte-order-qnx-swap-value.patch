@@ -14,6 +14,8 @@ widely included header.
 
 Upstream-Status: QNX-specific
 
+diff --git a/torch/csrc/utils/byte_order.h b/torch/csrc/utils/byte_order.h
+index bc6e081..cab9802 100644
 --- a/torch/csrc/utils/byte_order.h
 +++ b/torch/csrc/utils/byte_order.h
 @@ -22,9 +22,9 @@

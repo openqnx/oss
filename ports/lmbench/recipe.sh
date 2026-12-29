@@ -1,4 +1,4 @@
-VERSION=3.0-git-20260929; GIT=https://github.com/intel/lmbench.git; COMMIT=27b43aeec9dc0bb45f420388c78e42dde4c23bf0
+VERSION=3.0-git-20261120; GIT=https://github.com/intel/lmbench.git; COMMIT=106eafd753226d10bfe5b542392bce44c06f3adb
 BUILDSYS=custom
 # lmbench builds through its scripts/build wrapper, which takes the compiler
 # and an OS name for the output directory (bin/<OS>).

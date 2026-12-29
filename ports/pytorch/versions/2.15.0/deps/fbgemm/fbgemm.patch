@@ -1,0 +1,29 @@
+QNX change from qnx-ports/build-files, copied unchanged:
+  ports/pytorch/patches/fbgemm.patch
+  at revision 6f1507550d656edafbf8bcc826a196da1b00c459.
+
+Applied by ports/pytorch/recipe.sh, inside the PyTorch submodule it is named for.
+The reasons for the individual changes are in that file's history in
+qnx-ports/build-files.
+
+Context lines refreshed for the revision PyTorch 2.15 pins; the changed lines
+are the same.
+
+Upstream-Status: QNX-specific
+
+--- a/CMakeLists.txt
++++ b/CMakeLists.txt
+@@ -44,6 +44,13 @@
+   set(${outputvar} ${_tempvar} PARENT_SCOPE)
+ endfunction()
+ 
++if(QNX)
++  # Suppress "maybe-uninitialized" and "alloc-size-larger-than" warnings
++  add_compile_options(
++      -Wno-maybe-uninitialized
++      -Wno-alloc-size-larger-than
++  )
++endif()
+ 
+ ################################################################################
+ # FBGEMM Build Kickstart

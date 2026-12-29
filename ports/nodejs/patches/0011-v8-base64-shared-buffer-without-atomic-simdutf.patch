@@ -1,0 +1,77 @@
+v8: Uint8Array base64 on shared buffers without simdutf's atomic functions
+
+simdutf declares and builds atomic_base64_to_binary_safe() and
+atomic_binary_to_base64() only with a C++ library that has std::atomic_ref
+(__cpp_lib_atomic_ref); libc++ 18 does not, so the simdutf library of this
+tree does not have them. V8 calls them for typed arrays on a
+SharedArrayBuffer, which another thread may be using. Do what these functions
+do: convert in private memory and copy from or to the shared buffer with
+relaxed atomic accesses -- base::Relaxed_Memcpy(), as V8 does elsewhere for
+shared buffers. Unshared buffers take the same path as before.
+
+Upstream-Status: suitable for upstream (C++ library without std::atomic_ref)
+
+---
+
+diff --git a/deps/v8/src/builtins/builtins-typed-array.cc b/deps/v8/src/builtins/builtins-typed-array.cc
+index 3ab036e7..83ce838b 100644
+--- a/deps/v8/src/builtins/builtins-typed-array.cc
++++ b/deps/v8/src/builtins/builtins-typed-array.cc
+@@ -3,6 +3,7 @@
+ // found in the LICENSE file.
+ 
+ #include "simdutf.h"
++#include "src/base/atomicops.h"
+ #include "src/base/logging.h"
+ #include "src/base/macros.h"
+ #include "src/builtins/builtins-utils-inl.h"
+@@ -522,10 +523,27 @@ simdutf::result ArrayBufferSetFromBase64(
+   output_length = array_length;
+   simdutf::result simd_result;
+   if (typed_array->buffer()->is_shared()) {
++#if SIMDUTF_ATOMIC_REF
+     simd_result = simdutf::atomic_base64_to_binary_safe(
+         reinterpret_cast<const T>(input_vector), input_length,
+         reinterpret_cast<char*>(typed_array->DataPtr()), output_length,
+         alphabet, last_chunk_handling, /*decode_up_to_bad_char*/ true);
++#else
++    // simdutf has its atomic functions only with a C++ library that has
++    // std::atomic_ref. As they do: decode into private memory, then copy to
++    // the shared buffer with relaxed atomic stores. More than input_length
++    // bytes never come out; the few extra ones keep the limit clear of the
++    // sizes near which simdutf reports malformed padding differently.
++    output_length = std::min(array_length, input_length + 4);
++    std::unique_ptr<char[]> decoded = std::make_unique<char[]>(output_length);
++    simd_result = simdutf::base64_to_binary_safe(
++        reinterpret_cast<const T>(input_vector), input_length, decoded.get(),
++        output_length, alphabet, last_chunk_handling,
++        /*decode_up_to_bad_char*/ true);
++    base::Relaxed_Memcpy(
++        reinterpret_cast<base::Atomic8*>(typed_array->DataPtr()),
++        decoded.get(), output_length);
++#endif  // SIMDUTF_ATOMIC_REF
+   } else {
+     simd_result = simdutf::base64_to_binary_safe(
+         reinterpret_cast<const T>(input_vector), input_length,
+@@ -858,9 +876,21 @@ BUILTIN(Uint8ArrayPrototypeToBase64) {
+ 
+     size_t simd_result_size;
+     if (uint8array->buffer()->is_shared()) {
++#if SIMDUTF_ATOMIC_REF
+       simd_result_size = simdutf::atomic_binary_to_base64(
+           reinterpret_cast<const char*>(uint8array->DataPtr()), length,
+           reinterpret_cast<char*>(output->GetChars(no_gc)), alphabet);
++#else
++      // Read the shared buffer once, with relaxed atomic loads.
++      std::unique_ptr<char[]> bytes = std::make_unique<char[]>(length);
++      base::Relaxed_Memcpy(
++          bytes.get(),
++          reinterpret_cast<const base::Atomic8*>(uint8array->DataPtr()),
++          length);
++      simd_result_size = simdutf::binary_to_base64(
++          bytes.get(), length, reinterpret_cast<char*>(output->GetChars(no_gc)),
++          alphabet);
++#endif  // SIMDUTF_ATOMIC_REF
+     } else {
+       simd_result_size = simdutf::binary_to_base64(
+           reinterpret_cast<const char*>(uint8array->DataPtr()), length,

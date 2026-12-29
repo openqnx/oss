@@ -1,0 +1,82 @@
+QNX: CPUTemperature reads the sensorsd resource manager
+
+CPUTemperature's default sensor file is Linux's sysfs thermal zone, which
+QNX does not have, so CPUTemperature() raised FileNotFoundError there. On
+QNX the temperature sensors are the files of the sensorsd resource manager
+(the qnx-sensors package): /dev/sensors/soc on a Raspberry Pi 5,
+/dev/sensors/cpu-package on an Intel PC. They hold degrees Celsius with two
+decimals ("44.65"), not milli-degrees, so a file under /dev/sensors is not
+divided by 1000. Other platforms, and a sensor_file given by the caller that
+is not under /dev/sensors, behave as before.
+
+Upstream-Status: QNX-specific
+
+--- a/gpiozero/internal_devices.py	2026-07-27 18:28:31.000000000 +0900
++++ b/gpiozero/internal_devices.py	2026-12-27 01:28:51.624757414 +0900
+@@ -11,6 +11,7 @@
+ 
+ import os
+ import io
++import sys
+ import warnings
+ import subprocess
+ from datetime import datetime, time
+@@ -237,7 +238,9 @@
+         The file from which to read the temperature. This defaults to the
+         sysfs file :file:`/sys/class/thermal/thermal_zone0/temp`. Whatever
+         file is specified is expected to contain a single line containing the
+-        temperature in milli-degrees celsius.
++        temperature in milli-degrees celsius. On QNX the default is the SoC
++        (or CPU package) sensor under :file:`/dev/sensors`, the files of the
++        sensorsd resource manager, which hold degrees celsius.
+ 
+     :param float min_temp:
+         The temperature at which :attr:`value` will read 0.0. This defaults to
+@@ -260,9 +263,11 @@
+         See :doc:`api_pins` for more information (this is an advanced feature
+         which most users can ignore).
+     """
+-    def __init__(self, sensor_file='/sys/class/thermal/thermal_zone0/temp', *,
++    def __init__(self, sensor_file=None, *,
+             min_temp=0.0, max_temp=100.0, threshold=80.0, event_delay=5.0,
+             pin_factory=None):
++        if sensor_file is None:
++            sensor_file = self._default_sensor_file()
+         self.sensor_file = sensor_file
+         super().__init__(event_delay=event_delay, pin_factory=pin_factory)
+         try:
+@@ -288,13 +293,33 @@
+         except DeviceClosed:
+             return super().__repr__()
+ 
++    QNX_SENSORS_DIR = '/dev/sensors'
++
++    @classmethod
++    def _default_sensor_file(cls):
++        if sys.platform.startswith('qnx'):
++            # QNX has no sysfs. The temperature sensors there are the files
++            # of the sensorsd resource manager (the qnx-sensors package):
++            # the SoC sensor of a Raspberry Pi 5, or the CPU package sensor
++            # of an Intel PC.
++            for name in ('soc', 'cpu-package'):
++                path = os.path.join(cls.QNX_SENSORS_DIR, name)
++                if os.path.exists(path):
++                    return path
++            return os.path.join(cls.QNX_SENSORS_DIR, 'soc')
++        return '/sys/class/thermal/thermal_zone0/temp'
++
+     @property
+     def temperature(self):
+         """
+         Returns the current CPU temperature in degrees celsius.
+         """
+         with io.open(self.sensor_file, 'r') as f:
+-            return float(f.read().strip()) / 1000
++            value = float(f.read().strip())
++        if self.sensor_file.startswith(self.QNX_SENSORS_DIR + '/'):
++            # sensorsd's files hold degrees ("44.65"), not milli-degrees
++            return value
++        return value / 1000
+ 
+     @property
+     def value(self):

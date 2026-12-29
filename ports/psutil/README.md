@@ -8,7 +8,7 @@
 |---|---|
 | Upstream | https://github.com/giampaolo/psutil.git (tag `release-7.2.2`) |
 | Build system | custom (see recipe) |
-| QNX patches | 2 |
+| QNX patches | 3 |
 | Build dependencies | [`python3`](../python3/) |
 | Run-time dependencies | none (QNX SDP only) |
 | Targets | QNX SDP 8.0 — `aarch64le`, `x86_64` |
@@ -84,11 +84,12 @@ git clone --depth 1 -b release-7.2.2 --recurse-submodules --shallow-submodules \
 
 ### 3. Apply the QNX patches
 
-2 patch(es), each a separate file in [`patches/`](patches/), applied in order:
+3 patch(es), each a separate file in [`patches/`](patches/), applied in order:
 
 ```bash
 patch -p1 -d src/psutil < ports/psutil/patches/0001-qnx-platform-from-qnx-ports.patch
 patch -p1 -d src/psutil < ports/psutil/patches/0002-qnx-fixes.patch
+patch -p1 -d src/psutil < ports/psutil/patches/0003-qnx-sensors-disks-no-false-zeros.patch
 ```
 
 **[`0001-qnx-platform-from-qnx-ports.patch`](patches/0001-qnx-platform-from-qnx-ports.patch)** — QNX platform module for psutil, from qnx-ports
@@ -134,6 +135,29 @@ Touches: `psutil/__init__.py`, `psutil/_common.py`, `psutil/_ntuples.py`, `psuti
 
 Touches: `psutil/arch/qnx/proc.c`, `psutil/_common.py`, `psutil/_ntuples.py`, `psutil/_psqnx.py`, `setup.py` · Upstream status: QNX-specific
 
+**[`0003-qnx-sensors-disks-no-false-zeros.patch`](patches/0003-qnx-sensors-disks-no-false-zeros.patch)** — QNX: temperatures, partitions, disk I/O, file descriptors; no made-up zeros
+
+> What monitoring programs ask for and the QNX module could not answer:
+>
+>  - sensors_temperatures() reads /dev/sensors/all, the list of the sensorsd
+>    service (port qnx-sensors); without the service the result is empty.
+>  - disk_partitions() returned an empty list: it now reads the output of the
+>    mount command.
+>  - disk_io_counters() was missing: physical reads and writes of each mounted
+>    partition's file system, from DCMD_FSYS_STATISTICS. QNX has no times.
+>  - num_fds() returned 0: debug_process_t has the number of connections that
+>    are file descriptors.
+>  - virtual_memory() has "used", as on all other platforms.
+>  - num_ctx_switches(), open_files(), environ() and both net_connections()
+>    returned zeros or empty results, which read as "there are none". They
+>    raise NotImplementedError; as_dict() leaves such attributes out.
+>  - per_cpu_times() measures the time since boot with CLOCK_MONOTONIC: a
+>    change of the wall clock showed as CPU load.
+>  - cpu_times() of procnto (process 1) counted its idle threads: an idle
+>    machine showed it at 100% of every CPU.
+
+Touches: `psutil/_ntuples.py`, `psutil/_psqnx.py`, `psutil/_psutil_qnx.c`, `psutil/arch/qnx/disk.c`, `psutil/arch/qnx/init.h`, `psutil/arch/qnx/proc.c` · Upstream status: QNX-specific
+
 ### 4. Configure, build and install into the staging tree
 
 This component uses its own build steps (`do_configure`, `do_build`, `do_install`), run with `S` = the source tree, `B` = the build directory:
@@ -159,7 +183,7 @@ do_install() { qnx_py_install; }
 
 Why the configuration looks like this (from [`recipe.sh`](recipe.sh)):
 
-- psutil: process and system utilities for Python, with the QNX platform module from github.com/qnx-ports/psutil (patches/0001: _psutil_qnx and _psqnx.py -- CPU count and frequency, memory from /proc/vm/stats, network interfaces, processes through /proc/<pid>/as) plus fixes to it (0002-).
+- psutil: process and system utilities for Python, with the QNX platform module from github.com/qnx-ports/psutil (patches/0001: _psutil_qnx and _psqnx.py -- CPU count and frequency, memory from /proc/vm/stats, network interfaces, processes through /proc/<pid>/as) plus fixes to it (0002-) and temperatures, partitions and disk I/O (0003-).
 - A setuptools C extension, cross compiled: setup.py picks the platform module from sys.platform, which is the build machine's -- patches/0002 takes it from _PYTHON_HOST_PLATFORM (set by qnx_py_wheel) instead. The target's Python headers come first on the include path (the venv's own are the build machine's, whose pyconfig.h is Linux's).
 
 Or all of steps 2–4 at once: `./scripts/qnxbuild -a $QNX_ARCH psutil`.
@@ -177,7 +201,7 @@ The complete list is `stage/<arch>/.manifest/psutil` after a build.
 ls dists/8.0/*/ | grep '^psutil-'
 ```
 
-This writes `psutil-<ver>-r0.tar.gz` (run time) and `psutil-dev-<ver>-r0.tar.gz` (headers, pkg-config, CMake files, static libraries), the matching `.apk` files, and updates the repository index. The run-time dependencies recorded in the package are computed from the binaries.
+This writes `psutil-<ver>-r0.tar.gz` (run time), the matching `.apk` files, and updates the repository index. The run-time dependencies recorded in the package are computed from the binaries.
 
 ## Run it on a target
 
@@ -234,6 +258,14 @@ PASS psutil
    - cpu_freq(): one entry per CPU
    - cpu_times(): idle + busy within uptime x CPUs
    - disk_usage('/') total = statvfs blocks x frsize
+   - virtual_memory().used = total - available
+   - disk_partitions(all=True): … mounts
+   - disk_partitions(): … on block devices
+   - disk_io_counters(): one entry per partition
+   - 4 MiB written and synced to …: … bytes more, … writes
+   - sensors_temperatures(): …
+   - temperatures are plausible
+   - as_dict() leaves them out
    - net_if_addrs(): 127.0.0.1 on …
    - net_io_counters(): counters for the loopback
    - net_if_stats(): loopback is up, MTU …
@@ -243,15 +275,7 @@ PASS psutil
    - name() is the executable's base name
    - qnx-arg
    - create_time() within the last 2 minutes
-   - ready
-   - num_threads() … -> … with one more thread; threads() lists …
-   - memory_info(): rss grows by ~64 MiB for a 64 MiB buffer
-   - memory_percent()
-   - child's ppid() is this process
-   - child in pids(), pid_exists()
-   - Process().children() lists it
-   - terminate() + wait(): exit status …, gone
-   - ... and 2 more
+   - ... and 12 more
 
 Results recorded in [`tests/results/`](../../tests/results/) (`scripts/record-results`, `scripts/verify-on-target`):
 
@@ -260,9 +284,11 @@ Results recorded in [`tests/results/`](../../tests/results/) (`scripts/record-re
 | aarch64le | QEMU aarch64le, vanilla mkqnximage image | apk:local-dists | psutil 7.2.2-r0 | ✅ PASS | 2026-11-01 | [log](../../tests/logs/aarch64le/psutil-7.2.2-r0.log) |
 | aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | psutil 7.2.2-r0 | ✅ PASS | 2026-11-25 | [log](../../tests/logs/8.0.6/aarch64le/psutil-7.2.2-r0.log) |
 | aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | psutil 7.2.2-r1 | ✅ PASS | 2026-11-27 | [log](../../tests/logs/8.0.6/aarch64le/psutil-7.2.2-r1.log) |
+| aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | psutil 7.2.2-r2 | ✅ PASS | 2026-12-29 | [log](../../tests/logs/8.0.6/aarch64le/psutil-7.2.2-r2.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image | apk:local-dists | psutil 7.2.2-r0 | ✅ PASS | 2026-11-01 | [log](../../tests/logs/x86_64/psutil-7.2.2-r0.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | psutil 7.2.2-r0 | ✅ PASS | 2026-11-24 | [log](../../tests/logs/8.0.6/x86_64/psutil-7.2.2-r0.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | psutil 7.2.2-r1 | ✅ PASS | 2026-11-27 | [log](../../tests/logs/8.0.6/x86_64/psutil-7.2.2-r1.log) |
+| x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | psutil 7.2.2-r2 | ✅ PASS | 2026-12-29 | [log](../../tests/logs/8.0.6/x86_64/psutil-7.2.2-r2.log) |
 
 The targets are stock QNX SDP 8.0 QEMU images; [docs/qemu-test-vms.md](../../docs/qemu-test-vms.md) shows how to build the same ones and run the same commands yourself.
 
@@ -276,7 +302,8 @@ This recipe builds **7.2.2**. Every version stays available: packages in `dists/
 # psutil: process and system utilities for Python, with the QNX platform
 # module from github.com/qnx-ports/psutil (patches/0001: _psutil_qnx and
 # _psqnx.py -- CPU count and frequency, memory from /proc/vm/stats, network
-# interfaces, processes through /proc/<pid>/as) plus fixes to it (0002-).
+# interfaces, processes through /proc/<pid>/as) plus fixes to it (0002-) and
+# temperatures, partitions and disk I/O (0003-).
 VERSION=7.2.2; GIT=https://github.com/giampaolo/psutil.git; REF=release-7.2.2
 DEPS="python3"
 RUNTIME_DEPS="python3"

@@ -1,0 +1,30 @@
+ui, packet: strchr(), not index().
+
+index() was dropped from POSIX in 2008 and QNX's libc does not have it: the
+calls were compiled as an undeclared function and the link of mtr-packet
+failed. strchr() is the same function under its standard name.
+
+Upstream-Status: suitable for upstream
+
+--- a/packet/command.c
++++ b/packet/command.c
+@@ -393,7 +393,7 @@ void dispatch_buffer_commands(
+         buffer->incoming_buffer[buffer->incoming_read_position] = 0;
+ 
+         /*  Find the next newline, which terminates command requests  */
+-        end_of_command = index(buffer->incoming_buffer, '\n');
++        end_of_command = strchr(buffer->incoming_buffer, '\n');
+         if (end_of_command == NULL) {
+             /*
+                No newlines found, so any data we've read so far is
+--- a/ui/cmdpipe.c
++++ b/ui/cmdpipe.c
+@@ -824,7 +824,7 @@ void consume_reply_buffer(
+      */
+     while (true) {
+         /*  If no newline is found, our reply isn't yet complete  */
+-        end_of_reply = index(reply_start, '\n');
++        end_of_reply = strchr(reply_start, '\n');
+         if (end_of_reply == NULL) {
+             /*  No complete replies remaining  */
+             break;

@@ -1,4 +1,4 @@
-# sentencepiece 0.2.1
+# sentencepiece 0.2.3
 
 > Unsupervised text tokenizer for neural network-based text generation
 
@@ -6,10 +6,10 @@
 
 | | |
 |---|---|
-| Upstream | https://github.com/google/sentencepiece.git (tag `v0.2.1`) |
+| Upstream | https://github.com/google/sentencepiece.git (tag `v0.2.3`) |
 | Build system | CMake |
-| QNX patches | 1 |
-| Build dependencies | [`protobuf`](../protobuf/) [`abseil`](../abseil/) |
+| QNX patches | 2 |
+| Build dependencies | [`protobuf`](../protobuf/) [`abseil`](../abseil/) [`flatbuffers`](../flatbuffers/) |
 | Run-time dependencies | [`abseil`](../abseil/) [`protobuf`](../protobuf/) |
 | Targets | QNX SDP 8.0 — `aarch64le`, `x86_64` |
 | On-target test | [`test_sentencepiece`](../../tests/src/) |
@@ -67,39 +67,56 @@ source ./env.sh aarch64le              # or x86_64; once per shell
 
 `env.sh` sets up the cross compiler (`qcc`/`q++`), the staging tree `stage/<arch>/usr/local` (= `/usr/local` on the target), pkg-config, and the CMake/Meson toolchain files.
 
-**Build the dependencies first** (3 component(s)), or let `qnxbuild` do it:
+**Build the dependencies first** (4 component(s)), or let `qnxbuild` do it:
 
 ```bash
-./scripts/qnxbuild protobuf abseil
+./scripts/qnxbuild protobuf abseil flatbuffers
 ```
 
-<details><summary>Full build chain (3)</summary>
+<details><summary>Full build chain (4)</summary>
 
-[`abseil`](../abseil/) [`protobuf`](../protobuf/) [`zlib`](../zlib/)
+[`abseil`](../abseil/) [`flatbuffers`](../flatbuffers/) [`protobuf`](../protobuf/) [`zlib`](../zlib/)
 </details>
 
 ### 2. Get the upstream source
 
 ```bash
-git clone --depth 1 -b v0.2.1 --recurse-submodules --shallow-submodules \
+git clone --depth 1 -b v0.2.3 --recurse-submodules --shallow-submodules \
     https://github.com/google/sentencepiece.git src/sentencepiece
 ```
 
 ### 3. Apply the QNX patches
 
-1 patch(es), each a separate file in [`patches/`](patches/), applied in order:
+2 patch(es), each a separate file in [`patches/`](patches/), applied in order:
 
 ```bash
-patch -p1 -d src/sentencepiece < ports/sentencepiece/patches/0001-qnx-byte-order.patch
+patch -p1 -d src/sentencepiece < ports/sentencepiece/patches/0001-flatbuffers-from-installed-package.patch
+patch -p1 -d src/sentencepiece < ports/sentencepiece/patches/0002-pkgconfig-requires-abseil.patch
 ```
 
-**[`0001-qnx-byte-order.patch`](patches/0001-qnx-byte-order.patch)** — Take the byte order from the compiler on QNX: there is no <endian.h>.
+**[`0001-flatbuffers-from-installed-package.patch`](patches/0001-flatbuffers-from-installed-package.patch)** — Let the build use an installed FlatBuffers instead of downloading one.
 
-> QNX has no <endian.h> (its BSD byte-order names are in <sys/param.h>), so
-> common.h did not compile. On QNX the byte order is taken from the
-> compiler's own __BYTE_ORDER__, which GCC defines on every target.
+> The CMake build always fetched a FlatBuffers snapshot from GitHub at
+> configure time and built flatc from it for the build machine's compiler,
+> while abseil and protobuf can be taken from installed packages
+> (SPM_ABSL_PROVIDER, SPM_PROTOBUF_PROVIDER). A cross build for QNX has the
+> FlatBuffers headers of the target in its staging tree and cannot run a
+> flatc built for the target. SPM_FLATBUFFERS_PROVIDER=package takes the
+> headers of the installed package (the code only uses the header-only
+> runtime) and the schema compiler named by SPM_FLATC_EXECUTABLE.
 
-Touches: `src/common.h` · Upstream status: QNX-specific
+Touches: `CMakeLists.txt` · Upstream status: Pending
+
+**[`0002-pkgconfig-requires-abseil.patch`](patches/0002-pkgconfig-requires-abseil.patch)** — pkg-config: name the Abseil libraries the public headers use
+
+> sentencepiece_processor.h includes absl/status/status.h and
+> absl/strings/string_view.h since 0.2.2 and its functions return
+> absl::Status, whose inline members call into libabsl_status. A program that
+> links only what sentencepiece.pc names fails with "undefined reference to
+> symbol absl::status_internal::StatusRep::Unref ... DSO missing from command
+> line". The two Abseil modules are added to Requires.
+
+Touches: `sentencepiece.pc.in` · Upstream status: Pending
 
 ### 4. Configure, build and install into the staging tree
 
@@ -110,28 +127,28 @@ S=src/sentencepiece; B=build/$QNX_ARCH/sentencepiece; mkdir -p $B
 ```
 
 ```bash
-do_patch() { mv "$SRCROOT/third_party/absl" "$SRCROOT/third_party/absl.org"; }
-```
-
-```bash
 do_configure() {
-  mkdir -p "$B/qnx-inc/third_party" && ln -sfn "$STAGE_SYSROOT$PREFIX/include/absl" "$B/qnx-inc/third_party/absl" || return 1
-  CXXFLAGS="-I$B/qnx-inc" cmake -S "$S" -B "$B" -G Ninja -DCMAKE_TOOLCHAIN_FILE="$TOOLCHAIN_DIR/qnx-$QNX_ARCH.cmake" \
-    -DCMAKE_BUILD_TYPE=Release -DCMAKE_INSTALL_PREFIX="$PREFIX" -DCMAKE_POLICY_VERSION_MINIMUM=3.5 "${CMAKE_ARGS_EXTRA[@]}"
+  local flatc; flatc=$(_host_flatc) || return 1
+  echo "using host flatc: $flatc ($("$flatc" --version 2>&1))"
+  cmake -S "$S" -B "$B" -G Ninja -DCMAKE_TOOLCHAIN_FILE="$TOOLCHAIN_DIR/qnx-$QNX_ARCH.cmake" \
+    -DCMAKE_BUILD_TYPE=Release -DCMAKE_INSTALL_PREFIX="$PREFIX" -DCMAKE_POLICY_VERSION_MINIMUM=3.5 \
+    -Dabsl_DIR="$STAGE_SYSROOT$PREFIX/lib/cmake/absl" -DProtobuf_PROTOC_EXECUTABLE="$(_host_protoc)" \
+    -DSPM_FLATC_EXECUTABLE="$flatc" "${CMAKE_ARGS_EXTRA[@]}"
 }
 ```
 
 Why the configuration looks like this (from [`recipe.sh`](recipe.sh)):
 
-- sentencepiece: Google's unsupervised text tokenizer and detokenizer (BPE and unigram language-model subword units) -- libsentencepiece, its trainer library and the spm_train/spm_encode/spm_decode/spm_export_vocab commands. QNX's branch (github.com/qnx-ports/sentencepiece, qnx-mediapipe-v0.10.26) only adapts v0.1.96 for MediaPipe's build; this port needs no QNX changes. 0.2.1, not 0.2.2: 0.2.2 needs abseil's StatusBuilder (abseil 2026), and this tree has one abseil, 20240722 (ports/abseil). It is linked as that package, and protobuf as the staged one, instead of the copies sentencepiece can embed (a protobuf-lite 3.x and abseil): libsentencepiece.so exports what it embeds, and a program that also uses protobuf or abseil would get two versions of the same symbols.
-- With the abseil package, sentencepiece's CMake replaces its own minimal third_party/absl (its sources include "third_party/absl/...") with a symbolic link into the staging tree -- in the source tree both architectures share. Moved aside first (the CMake then skips the link); the link is made in each architecture's build tree instead and put on the include path.
-- protobuf_generate_cpp() runs protoc on the build machine: the host protoc the protobuf recipe built (29.6, the version its generated code must match).
+- sentencepiece: Google's unsupervised text tokenizer and detokenizer (BPE and unigram language-model subword units) -- libsentencepiece, its trainer library and the spm_train/spm_encode/spm_decode/spm_normalize/ spm_export_vocab/spm_eval commands. QNX's branch (github.com/qnx-ports/sentencepiece, qnx-mediapipe-v0.10.26) only adapts v0.1.96 for MediaPipe's build; this port needs no QNX source changes (0.2.3 takes the byte order from abseil, not from <endian.h>). abseil, protobuf and FlatBuffers are the staged components instead of the copies sentencepiece can fetch and embed: libsentencepiece.so exports what it embeds, and a program that also uses protobuf or abseil would get two versions of the same symbols. ports/python3-sentencepiece is the same version and is updated together with this component.
+- flatbuffers: headers only (the model converter of "SentencePiece Lite", which is part of libsentencepiece_train); nothing of it is linked.
+- protobuf_generate_cpp() runs protoc on the build machine: the host protoc the protobuf recipe built (the version its generated code must match).
+- The schema of the Lite model format is compiled on the build machine too, and the generated header refuses FlatBuffers headers of another version (FLATBUFFERS_VERSION_* static_assert): a flatc for the build machine, of the version the staged headers name, built once and kept in build/host.
 
 Or all of steps 2–4 at once: `./scripts/qnxbuild -a $QNX_ARCH sentencepiece`.
 
 ### 5. What it installs
 
-17 files under `/usr/local`: 6 shared-library entries, 5 programs, 3 headers.
+23 files under `/usr/local`: 6 shared-library entries, 6 programs, 4 headers.
 
 ```
 /usr/local/lib/libsentencepiece.so
@@ -142,6 +159,7 @@ Or all of steps 2–4 at once: `./scripts/qnxbuild -a $QNX_ARCH sentencepiece`.
 /usr/local/lib/libsentencepiece_train.so.0.0.0
 /usr/local/bin/spm_decode
 /usr/local/bin/spm_encode
+/usr/local/bin/spm_eval
 /usr/local/bin/spm_export_vocab
 /usr/local/bin/spm_normalize
 /usr/local/bin/spm_train
@@ -227,54 +245,83 @@ Results recorded in [`tests/results/`](../../tests/results/) (`scripts/record-re
 | aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | sentencepiece 0.2.1-r1 | ✅ PASS | 2026-11-28 | [log](../../tests/logs/8.0.6/aarch64le/sentencepiece-0.2.1-r1.log) |
 | aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | sentencepiece 0.2.1-r2 | ✅ PASS | 2026-12-22 | [log](../../tests/logs/8.0.6/aarch64le/sentencepiece-0.2.1-r2.log) |
 | aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | sentencepiece 0.2.1-r3 | ✅ PASS | 2026-12-25 | [log](../../tests/logs/8.0.6/aarch64le/sentencepiece-0.2.1-r3.log) |
+| aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | sentencepiece 0.2.3-r0 | ✅ PASS | 2026-12-29 | [log](../../tests/logs/8.0.6/aarch64le/sentencepiece-0.2.3-r0.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image | apk:local-dists | sentencepiece 0.2.1-r0 | ✅ PASS | 2026-11-01 | [log](../../tests/logs/x86_64/sentencepiece-0.2.1-r0.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image | apk:local-dists | sentencepiece 0.2.1-r1 | ✅ PASS | 2026-11-03 | [log](../../tests/logs/x86_64/sentencepiece-0.2.1-r1.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | sentencepiece 0.2.1-r0 | ✅ PASS | 2026-11-24 | [log](../../tests/logs/8.0.6/x86_64/sentencepiece-0.2.1-r0.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | sentencepiece 0.2.1-r1 | ✅ PASS | 2026-11-27 | [log](../../tests/logs/8.0.6/x86_64/sentencepiece-0.2.1-r1.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | sentencepiece 0.2.1-r2 | ✅ PASS | 2026-12-21 | [log](../../tests/logs/8.0.6/x86_64/sentencepiece-0.2.1-r2.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | sentencepiece 0.2.1-r3 | ✅ PASS | 2026-12-25 | [log](../../tests/logs/8.0.6/x86_64/sentencepiece-0.2.1-r3.log) |
+| x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | sentencepiece 0.2.3-r0 | ✅ PASS | 2026-12-29 | [log](../../tests/logs/8.0.6/x86_64/sentencepiece-0.2.3-r0.log) |
 
 The targets are stock QNX SDP 8.0 QEMU images; [docs/qemu-test-vms.md](../../docs/qemu-test-vms.md) shows how to build the same ones and run the same commands yourself.
 
 ## Versions
 
-This recipe builds **0.2.1**. Every version stays available: packages in `dists/8.0/<arch>/` (`apk add sentencepiece=<version>`), sources in `ported/sentencepiece/<version>/`, results per version in `tests/results/`. Newer upstream releases: `scripts/check-updates sentencepiece`; port one with `scripts/port-update sentencepiece`.
+This recipe builds **0.2.3**. Kept from earlier: `0.2.1` ([recipe and patches](versions/0.2.1/)). Every version stays available: packages in `dists/8.0/<arch>/` (`apk add sentencepiece=<version>`), sources in `ported/sentencepiece/<version>/`, results per version in `tests/results/`. Newer upstream releases: `scripts/check-updates sentencepiece`; port one with `scripts/port-update sentencepiece`.
 
 <details><summary>recipe.sh</summary>
 
 ```bash
 # sentencepiece: Google's unsupervised text tokenizer and detokenizer (BPE and
 # unigram language-model subword units) -- libsentencepiece, its trainer
-# library and the spm_train/spm_encode/spm_decode/spm_export_vocab commands.
+# library and the spm_train/spm_encode/spm_decode/spm_normalize/
+# spm_export_vocab/spm_eval commands.
 # QNX's branch (github.com/qnx-ports/sentencepiece, qnx-mediapipe-v0.10.26)
-# only adapts v0.1.96 for MediaPipe's build; this port needs no QNX changes.
+# only adapts v0.1.96 for MediaPipe's build; this port needs no QNX source
+# changes (0.2.3 takes the byte order from abseil, not from <endian.h>).
 #
-# 0.2.1, not 0.2.2: 0.2.2 needs abseil's StatusBuilder (abseil 2026), and
-# this tree has one abseil, 20240722 (ports/abseil). It is linked as that
-# package, and protobuf as the staged one, instead of the copies sentencepiece
-# can embed (a protobuf-lite 3.x and abseil): libsentencepiece.so exports
-# what it embeds, and a program that also uses protobuf or abseil would get
-# two versions of the same symbols.
-VERSION=0.2.1; GIT=https://github.com/google/sentencepiece.git; REF=v0.2.1
-DEPS="protobuf abseil"
+# abseil, protobuf and FlatBuffers are the staged components instead of the
+# copies sentencepiece can fetch and embed: libsentencepiece.so exports what
+# it embeds, and a program that also uses protobuf or abseil would get two
+# versions of the same symbols. ports/python3-sentencepiece is the same
+# version and is updated together with this component.
+VERSION=0.2.3; GIT=https://github.com/google/sentencepiece.git; REF=v0.2.3
+# flatbuffers: headers only (the model converter of "SentencePiece Lite",
+# which is part of libsentencepiece_train); nothing of it is linked.
+DEPS="protobuf abseil flatbuffers"
 BUILDSYS=cmake
-# With the abseil package, sentencepiece's CMake replaces its own minimal
-# third_party/absl (its sources include "third_party/absl/...") with a
-# symbolic link into the staging tree -- in the source tree both
-# architectures share. Moved aside first (the CMake then skips the link);
-# the link is made in each architecture's build tree instead and put on the
-# include path.
-do_patch() { mv "$SRCROOT/third_party/absl" "$SRCROOT/third_party/absl.org"; }
 # protobuf_generate_cpp() runs protoc on the build machine: the host protoc the
-# protobuf recipe built (29.6, the version its generated code must match).
+# protobuf recipe built (the version its generated code must match).
 _host_protoc() { find "$BUILD_DIR/host/protobuf" -maxdepth 1 -name 'protoc*' -type f -perm -u+x | head -1; }
-CMAKE_ARGS_EXTRA=( -DSPM_ENABLE_SHARED=ON -DSPM_ENABLE_TCMALLOC=OFF -DSPM_BUILD_TEST=OFF
-                   -DSPM_ABSL_PROVIDER=package -DSPM_PROTOBUF_PROVIDER=package
-                   -Dabsl_DIR="$STAGE$PREFIX/lib/cmake/absl" -DProtobuf_PROTOC_EXECUTABLE="$(_host_protoc)" )
+# The schema of the Lite model format is compiled on the build machine too,
+# and the generated header refuses FlatBuffers headers of another version
+# (FLATBUFFERS_VERSION_* static_assert): a flatc for the build machine, of the
+# version the staged headers name, built once and kept in build/host.
+_host_flatc() {
+  local h="$STAGE_SYSROOT$PREFIX/include/flatbuffers/base.h" v
+  v=$(sed -n 's/^#define FLATBUFFERS_VERSION_\(MAJOR\|MINOR\|REVISION\) \([0-9]*\).*/\2/p' "$h" | paste -sd. -)
+  [ -n "$v" ] || { echo "no FlatBuffers version in $h: build ports/flatbuffers first" >&2; return 1; }
+  local src="$SRC_DIR/flatbuffers-host-v$v" hb="$BUILD_DIR/host/flatbuffers-v$v"
+  if [ ! -x "$hb/flatc" ]; then
+    [ -f "$src/CMakeLists.txt" ] || { rm -rf "$src"; git clone -q --depth 1 -b "v$v" https://github.com/google/flatbuffers.git "$src" >&2 || return 1; }
+    ( unset CC CXX CFLAGS CXXFLAGS LDFLAGS
+      cmake -S "$src" -B "$hb" -G Ninja -DCMAKE_BUILD_TYPE=Release -DFLATBUFFERS_BUILD_TESTS=OFF \
+        -DFLATBUFFERS_BUILD_FLATLIB=OFF -DFLATBUFFERS_BUILD_FLATHASH=OFF -DFLATBUFFERS_INSTALL=OFF >&2 &&
+      cmake --build "$hb" -j"$(nproc)" --target flatc >&2 ) || return 1
+  fi
+  echo "$hb/flatc"
+}
+CMAKE_ARGS_EXTRA=(
+  -DSPM_ENABLE_SHARED=ON -DSPM_ENABLE_TCMALLOC=OFF -DSPM_BUILD_TEST=OFF
+  -DSPM_ABSL_PROVIDER=package -DSPM_PROTOBUF_PROVIDER=package
+  # patches/0001: the staged FlatBuffers headers, no download at configure time.
+  -DSPM_FLATBUFFERS_PROVIDER=package
+  # lite/ builds static libraries and two tools that are not installed; the
+  # Lite processor and converter are compiled into libsentencepiece_train
+  # from src/ in any case.
+  -DSPM_ENABLE_LITE=OFF
+  # The SDP's compiler has no libgomp to link: the suffix-array code of the
+  # trainer (libsais) runs single-threaded, as before.
+  -DCMAKE_DISABLE_FIND_PACKAGE_OpenMP=ON
+)
 do_configure() {
-  mkdir -p "$B/qnx-inc/third_party" && ln -sfn "$STAGE_SYSROOT$PREFIX/include/absl" "$B/qnx-inc/third_party/absl" || return 1
-  CXXFLAGS="-I$B/qnx-inc" cmake -S "$S" -B "$B" -G Ninja -DCMAKE_TOOLCHAIN_FILE="$TOOLCHAIN_DIR/qnx-$QNX_ARCH.cmake" \
-    -DCMAKE_BUILD_TYPE=Release -DCMAKE_INSTALL_PREFIX="$PREFIX" -DCMAKE_POLICY_VERSION_MINIMUM=3.5 "${CMAKE_ARGS_EXTRA[@]}"
+  local flatc; flatc=$(_host_flatc) || return 1
+  echo "using host flatc: $flatc ($("$flatc" --version 2>&1))"
+  cmake -S "$S" -B "$B" -G Ninja -DCMAKE_TOOLCHAIN_FILE="$TOOLCHAIN_DIR/qnx-$QNX_ARCH.cmake" \
+    -DCMAKE_BUILD_TYPE=Release -DCMAKE_INSTALL_PREFIX="$PREFIX" -DCMAKE_POLICY_VERSION_MINIMUM=3.5 \
+    -Dabsl_DIR="$STAGE_SYSROOT$PREFIX/lib/cmake/absl" -DProtobuf_PROTOC_EXECUTABLE="$(_host_protoc)" \
+    -DSPM_FLATC_EXECUTABLE="$flatc" "${CMAKE_ARGS_EXTRA[@]}"
 }
 ```
 </details>

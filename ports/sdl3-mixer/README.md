@@ -9,8 +9,8 @@
 | Upstream | https://github.com/libsdl-org/SDL_mixer.git (tag `release-3.2.6`) |
 | Build system | CMake |
 | QNX patches | 0 |
-| Build dependencies | [`sdl3`](../sdl3/) [`opusfile`](../opusfile/) [`wavpack`](../wavpack/) |
-| Run-time dependencies | [`opusfile`](../opusfile/) [`sdl3`](../sdl3/) [`wavpack`](../wavpack/) |
+| Build dependencies | [`sdl3`](../sdl3/) [`opusfile`](../opusfile/) [`wavpack`](../wavpack/) [`fluidsynth`](../fluidsynth/) |
+| Run-time dependencies | [`fluidsynth`](../fluidsynth/) [`opusfile`](../opusfile/) [`sdl3`](../sdl3/) [`wavpack`](../wavpack/) |
 | Targets | QNX SDP 8.0 — `aarch64le`, `x86_64` |
 | On-target test | [`test_sdl3_mixer`](../../tests/src/) |
 
@@ -67,15 +67,15 @@ source ./env.sh aarch64le              # or x86_64; once per shell
 
 `env.sh` sets up the cross compiler (`qcc`/`q++`), the staging tree `stage/<arch>/usr/local` (= `/usr/local` on the target), pkg-config, and the CMake/Meson toolchain files.
 
-**Build the dependencies first** (38 component(s)), or let `qnxbuild` do it:
+**Build the dependencies first** (42 component(s)), or let `qnxbuild` do it:
 
 ```bash
-./scripts/qnxbuild sdl3 opusfile wavpack
+./scripts/qnxbuild sdl3 opusfile wavpack fluidsynth
 ```
 
-<details><summary>Full build chain (38)</summary>
+<details><summary>Full build chain (42)</summary>
 
-[`bzip2`](../bzip2/) [`expat`](../expat/) [`gdbm`](../gdbm/) [`gettext`](../gettext/) [`libffi`](../libffi/) [`libiconv`](../libiconv/) [`libogg`](../libogg/) [`libunistring`](../libunistring/) [`libx11`](../libx11/) [`libxau`](../libxau/) [`libxcb`](../libxcb/) [`libxcursor`](../libxcursor/) [`libxdmcp`](../libxdmcp/) [`libxext`](../libxext/) [`libxfixes`](../libxfixes/) [`libxi`](../libxi/) [`libxkbcommon`](../libxkbcommon/) [`libxml2`](../libxml2/) [`libxrandr`](../libxrandr/) [`libxrender`](../libxrender/) [`libxscrnsaver`](../libxscrnsaver/) [`libxtst`](../libxtst/) [`ncurses`](../ncurses/) [`openssl`](../openssl/) [`opus`](../opus/) [`opusfile`](../opusfile/) [`pthread-stubs`](../pthread-stubs/) [`python3`](../python3/) [`readline`](../readline/) [`sdl3`](../sdl3/) [`sqlite`](../sqlite/) [`wavpack`](../wavpack/) [`xcb-proto`](../xcb-proto/) [`xorgproto`](../xorgproto/) [`xtrans`](../xtrans/) [`xz`](../xz/) [`zlib`](../zlib/) [`zstd`](../zstd/)
+[`bzip2`](../bzip2/) [`expat`](../expat/) [`flac`](../flac/) [`fluidsynth`](../fluidsynth/) [`gdbm`](../gdbm/) [`gettext`](../gettext/) [`libffi`](../libffi/) [`libiconv`](../libiconv/) [`libogg`](../libogg/) [`libsndfile`](../libsndfile/) [`libunistring`](../libunistring/) [`libvorbis`](../libvorbis/) [`libx11`](../libx11/) [`libxau`](../libxau/) [`libxcb`](../libxcb/) [`libxcursor`](../libxcursor/) [`libxdmcp`](../libxdmcp/) [`libxext`](../libxext/) [`libxfixes`](../libxfixes/) [`libxi`](../libxi/) [`libxkbcommon`](../libxkbcommon/) [`libxml2`](../libxml2/) [`libxrandr`](../libxrandr/) [`libxrender`](../libxrender/) [`libxscrnsaver`](../libxscrnsaver/) [`libxtst`](../libxtst/) [`ncurses`](../ncurses/) [`openssl`](../openssl/) [`opus`](../opus/) [`opusfile`](../opusfile/) [`pthread-stubs`](../pthread-stubs/) [`python3`](../python3/) [`readline`](../readline/) [`sdl3`](../sdl3/) [`sqlite`](../sqlite/) [`wavpack`](../wavpack/) [`xcb-proto`](../xcb-proto/) [`xorgproto`](../xorgproto/) [`xtrans`](../xtrans/) [`xz`](../xz/) [`zlib`](../zlib/) [`zstd`](../zstd/)
 </details>
 
 ### 2. Get the upstream source
@@ -118,7 +118,7 @@ cmake -S src/sdl3-mixer -B build/$QNX_ARCH/sdl3-mixer -G Ninja \
       -DSDLMIXER_GME=OFF \
       -DSDLMIXER_MIDI=ON \
       -DSDLMIXER_MIDI_TIMIDITY=ON \
-      -DSDLMIXER_MIDI_FLUIDSYNTH=OFF
+      -DSDLMIXER_MIDI_FLUIDSYNTH=ON
 cmake --build build/$QNX_ARCH/sdl3-mixer -j$(nproc)
 DESTDIR=$STAGE cmake --install build/$QNX_ARCH/sdl3-mixer
 ```
@@ -126,7 +126,7 @@ DESTDIR=$STAGE cmake --install build/$QNX_ARCH/sdl3-mixer
 Why the configuration looks like this (from [`recipe.sh`](recipe.sh)):
 
 - SDL3_mixer: audio mixing and decoding for SDL3, the SDL3 counterpart of sdl2-mixer. SDL_mixer 3 is a new API (MIX_Mixer, MIX_Audio, MIX_Track) with its own soname (libSDL3_mixer.so.0) and headers (SDL3_mixer/), so it installs next to sdl2-mixer.
-- The decoders chosen as in sdl2-mixer: WAV/AIFF/AU/VOC (built in), FLAC (dr_flac), MP3 (dr_mp3), Ogg Vorbis (stb_vorbis), MIDI (Timidity) -- all bundled with SDL_mixer, no library needed -- plus Opus through the ported opusfile and WavPack through the ported wavpack. Linked, not dlopened (SDLMIXER_DEPS_SHARED=OFF: what is loaded at run time is invisible to the package's dependencies); SDLMIXER_STRICT=ON makes a missing one a configure error. The library alternatives for the bundled decoders (libFLAC, mpg123, vorbisfile) are off so the same decoder is used on every build; MOD (libxmp), game-music-emu and FluidSynth are off: not ported here. Tests and examples are not installed.
+- The decoders chosen as in sdl2-mixer: WAV/AIFF/AU/VOC (built in), FLAC (dr_flac), MP3 (dr_mp3), Ogg Vorbis (stb_vorbis), MIDI (Timidity) -- all bundled with SDL_mixer, no library needed -- plus Opus through the ported opusfile, WavPack through the ported wavpack and FluidSynth (MIDI with a SoundFont the application or SDL_SOUNDFONTS names; Timidity otherwise) through the ported fluidsynth. Linked, not dlopened (SDLMIXER_DEPS_SHARED=OFF: what is loaded at run time is invisible to the package's dependencies); SDLMIXER_STRICT=ON makes a missing one a configure error. The library alternatives for the bundled decoders (libFLAC, mpg123, vorbisfile) are off so the same decoder is used on every build; MOD (libxmp) and game-music-emu are off. Tests and examples are not installed.
 
 Or all of steps 2–4 at once: `./scripts/qnxbuild -a $QNX_ARCH sdl3-mixer`.
 
@@ -229,7 +229,9 @@ Results recorded in [`tests/results/`](../../tests/results/) (`scripts/record-re
 | Arch | Target | Installed from | Version | Result | Date | Log |
 |---|---|---|---|---|---|---|
 | aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | sdl3-mixer 3.2.6-r0 | ✅ PASS | 2026-12-24 | [log](../../tests/logs/8.0.6/aarch64le/sdl3-mixer-3.2.6-r0.log) |
+| aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | sdl3-mixer 3.2.6-r1 | ✅ PASS | 2026-12-29 | [log](../../tests/logs/8.0.6/aarch64le/sdl3-mixer-3.2.6-r1.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | sdl3-mixer 3.2.6-r0 | ✅ PASS | 2026-12-24 | [log](../../tests/logs/8.0.6/x86_64/sdl3-mixer-3.2.6-r0.log) |
+| x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | sdl3-mixer 3.2.6-r1 | ✅ PASS | 2026-12-29 | [log](../../tests/logs/8.0.6/x86_64/sdl3-mixer-3.2.6-r1.log) |
 
 The targets are stock QNX SDP 8.0 QEMU images; [docs/qemu-test-vms.md](../../docs/qemu-test-vms.md) shows how to build the same ones and run the same commands yourself.
 
@@ -245,17 +247,18 @@ This recipe builds **3.2.6**. Every version stays available: packages in `dists/
 # with its own soname (libSDL3_mixer.so.0) and headers (SDL3_mixer/), so it
 # installs next to sdl2-mixer.
 VERSION=3.2.6; GIT=https://github.com/libsdl-org/SDL_mixer.git; REF=release-3.2.6
-DEPS="sdl3 opusfile wavpack"
+DEPS="sdl3 opusfile wavpack fluidsynth"
 # The decoders chosen as in sdl2-mixer: WAV/AIFF/AU/VOC (built in), FLAC
 # (dr_flac), MP3 (dr_mp3), Ogg Vorbis (stb_vorbis), MIDI (Timidity) -- all
 # bundled with SDL_mixer, no library needed -- plus Opus through the ported
-# opusfile and WavPack through the ported wavpack. Linked, not dlopened
+# opusfile, WavPack through the ported wavpack and FluidSynth (MIDI with a
+# SoundFont the application or SDL_SOUNDFONTS names; Timidity otherwise)
+# through the ported fluidsynth. Linked, not dlopened
 # (SDLMIXER_DEPS_SHARED=OFF: what is loaded at run time is invisible to the
 # package's dependencies); SDLMIXER_STRICT=ON makes a missing one a configure
 # error. The library alternatives for the bundled decoders (libFLAC, mpg123,
 # vorbisfile) are off so the same decoder is used on every build; MOD
-# (libxmp), game-music-emu and FluidSynth are off: not ported here. Tests and
-# examples are not installed.
+# (libxmp) and game-music-emu are off. Tests and examples are not installed.
 CMAKE_ARGS_EXTRA=( -DBUILD_SHARED_LIBS=ON -DSDLMIXER_TESTS=OFF -DSDLMIXER_EXAMPLES=OFF
                    -DSDLMIXER_VENDORED=OFF -DSDLMIXER_DEPS_SHARED=OFF -DSDLMIXER_STRICT=ON
                    -DSDLMIXER_FLAC=ON -DSDLMIXER_FLAC_DRFLAC=ON -DSDLMIXER_FLAC_LIBFLAC=OFF
@@ -263,7 +266,7 @@ CMAKE_ARGS_EXTRA=( -DBUILD_SHARED_LIBS=ON -DSDLMIXER_TESTS=OFF -DSDLMIXER_EXAMPL
                    -DSDLMIXER_VORBIS_STB=ON -DSDLMIXER_VORBIS_VORBISFILE=OFF -DSDLMIXER_VORBIS_TREMOR=OFF
                    -DSDLMIXER_OPUS=ON -DSDLMIXER_WAVPACK=ON -DSDLMIXER_WAVPACK_DSD=OFF
                    -DSDLMIXER_MOD=OFF -DSDLMIXER_GME=OFF
-                   -DSDLMIXER_MIDI=ON -DSDLMIXER_MIDI_TIMIDITY=ON -DSDLMIXER_MIDI_FLUIDSYNTH=OFF )
+                   -DSDLMIXER_MIDI=ON -DSDLMIXER_MIDI_TIMIDITY=ON -DSDLMIXER_MIDI_FLUIDSYNTH=ON )
 ```
 </details>
 

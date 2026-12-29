@@ -1,0 +1,70 @@
+ruff: build for QNX without jemalloc and without the clearscreen crate
+
+Two dependencies of the ruff program do not build for QNX:
+
+- The global allocator is replaced with jemalloc on every 64-bit target
+  except a few named ones. jemalloc (tikv-jemalloc-sys builds the C library
+  with its own configure script) has no QNX support: QNX is added to the
+  targets that keep the allocator of the C library.
+
+- "ruff check --watch" clears the terminal with the clearscreen crate,
+  which needs the nix crate. nix has no QNX support (no errno table for
+  the target: "unresolved import self::consts"). On QNX the dependency is
+  left out and the screen is cleared with the ANSI sequences for cursor
+  home, erase display and erase scroll-back.
+
+Upstream-Status: QNX-specific
+
+--- a/crates/ruff/Cargo.toml
++++ b/crates/ruff/Cargo.toml
+@@ -45,7 +45,6 @@ bitflags = { workspace = true }
+ cachedir = { workspace = true }
+ clap = { workspace = true, features = ["derive", "env", "wrap_help"] }
+ clap_complete_command = { workspace = true }
+-clearscreen = { workspace = true }
+ colored = { workspace = true }
+ filetime = { workspace = true }
+ globwalk = { workspace = true }
+@@ -71,9 +70,12 @@ tracing = { workspace = true, features = ["log"] }
+ walkdir = { workspace = true }
+ wild = { workspace = true }
+ 
+-[target.'cfg(all(not(target_os = "windows"), not(target_os = "openbsd"), not(target_os = "aix"), not(target_os = "android"), any(target_arch = "x86_64", target_arch = "aarch64", target_arch = "powerpc64", target_arch = "riscv64")))'.dependencies]
++[target.'cfg(all(not(target_os = "windows"), not(target_os = "openbsd"), not(target_os = "aix"), not(target_os = "android"), not(target_os = "qnx"), any(target_arch = "x86_64", target_arch = "aarch64", target_arch = "powerpc64", target_arch = "riscv64")))'.dependencies]
+ tikv-jemallocator = { workspace = true }
+ 
++[target.'cfg(not(target_os = "qnx"))'.dependencies]
++clearscreen = { workspace = true }
++
+ [target.'cfg(target_os = "windows")'.dependencies]
+ mimalloc = { workspace = true }
+ 
+--- a/crates/ruff/src/main.rs
++++ b/crates/ruff/src/main.rs
+@@ -17,6 +17,7 @@ static GLOBAL: mimalloc::MiMalloc = mimalloc::MiMalloc;
+     not(target_os = "openbsd"),
+     not(target_os = "aix"),
+     not(target_os = "android"),
++    not(target_os = "qnx"),
+     any(
+         target_arch = "x86_64",
+         target_arch = "aarch64",
+--- a/crates/ruff/src/printer.rs
++++ b/crates/ruff/src/printer.rs
+@@ -440,8 +440,15 @@ impl Printer {
+     }
+ 
+     pub(crate) fn clear_screen() -> Result<()> {
+-        #[cfg(not(target_family = "wasm"))]
++        #[cfg(not(any(target_family = "wasm", target_os = "qnx")))]
+         clearscreen::clear()?;
++        // QNX: cursor home, erase the screen and the scroll-back buffer
++        #[cfg(target_os = "qnx")]
++        {
++            let mut stdout = std::io::stdout();
++            std::io::Write::write_all(&mut stdout, b"\x1b[H\x1b[2J\x1b[3J")?;
++            std::io::Write::flush(&mut stdout)?;
++        }
+         Ok(())
+     }
+ }

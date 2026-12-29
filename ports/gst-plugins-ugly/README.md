@@ -9,8 +9,8 @@
 | Upstream | see recipe.sh |
 | Build system | Meson |
 | QNX patches | 0 |
-| Build dependencies | [`gst-plugins-base`](../gst-plugins-base/) [`x264`](../x264/) |
-| Run-time dependencies | [`gettext`](../gettext/) [`glib`](../glib/) [`gst-plugins-base`](../gst-plugins-base/) [`gstreamer`](../gstreamer/) [`x264`](../x264/) |
+| Build dependencies | [`gst-plugins-base`](../gst-plugins-base/) [`x264`](../x264/) [`libcdio`](../libcdio/) [`libdvdread`](../libdvdread/) |
+| Run-time dependencies | [`gettext`](../gettext/) [`glib`](../glib/) [`gst-plugins-base`](../gst-plugins-base/) [`gstreamer`](../gstreamer/) [`libcdio`](../libcdio/) [`libdvdread`](../libdvdread/) [`x264`](../x264/) |
 | Targets | QNX SDP 8.0 — `aarch64le`, `x86_64` |
 | On-target test | [`test_gst_plugins_ugly`](../../tests/src/) |
 
@@ -67,15 +67,15 @@ source ./env.sh aarch64le              # or x86_64; once per shell
 
 `env.sh` sets up the cross compiler (`qcc`/`q++`), the staging tree `stage/<arch>/usr/local` (= `/usr/local` on the target), pkg-config, and the CMake/Meson toolchain files.
 
-**Build the dependencies first** (26 component(s)), or let `qnxbuild` do it:
+**Build the dependencies first** (28 component(s)), or let `qnxbuild` do it:
 
 ```bash
-./scripts/qnxbuild gst-plugins-base x264
+./scripts/qnxbuild gst-plugins-base x264 libcdio libdvdread
 ```
 
-<details><summary>Full build chain (26)</summary>
+<details><summary>Full build chain (28)</summary>
 
-[`bzip2`](../bzip2/) [`expat`](../expat/) [`gdbm`](../gdbm/) [`gettext`](../gettext/) [`glib`](../glib/) [`gst-plugins-base`](../gst-plugins-base/) [`gstreamer`](../gstreamer/) [`libffi`](../libffi/) [`libiconv`](../libiconv/) [`libogg`](../libogg/) [`libtheora`](../libtheora/) [`libunistring`](../libunistring/) [`libvorbis`](../libvorbis/) [`libxml2`](../libxml2/) [`ncurses`](../ncurses/) [`openssl`](../openssl/) [`opus`](../opus/) [`orc`](../orc/) [`pcre2`](../pcre2/) [`python3`](../python3/) [`readline`](../readline/) [`sqlite`](../sqlite/) [`x264`](../x264/) [`xz`](../xz/) [`zlib`](../zlib/) [`zstd`](../zstd/)
+[`bzip2`](../bzip2/) [`expat`](../expat/) [`gdbm`](../gdbm/) [`gettext`](../gettext/) [`glib`](../glib/) [`gst-plugins-base`](../gst-plugins-base/) [`gstreamer`](../gstreamer/) [`libcdio`](../libcdio/) [`libdvdread`](../libdvdread/) [`libffi`](../libffi/) [`libiconv`](../libiconv/) [`libogg`](../libogg/) [`libtheora`](../libtheora/) [`libunistring`](../libunistring/) [`libvorbis`](../libvorbis/) [`libxml2`](../libxml2/) [`ncurses`](../ncurses/) [`openssl`](../openssl/) [`opus`](../opus/) [`orc`](../orc/) [`pcre2`](../pcre2/) [`python3`](../python3/) [`readline`](../readline/) [`sqlite`](../sqlite/) [`x264`](../x264/) [`xz`](../xz/) [`zlib`](../zlib/) [`zstd`](../zstd/)
 </details>
 
 ### 2. Get the upstream source
@@ -100,9 +100,9 @@ meson setup build/$QNX_ARCH/gst-plugins-ugly src/gst-plugins-ugly/subprojects/gs
       -Dnls=enabled \
       -Dgpl=enabled \
       -Dx264=enabled \
+      -Dcdio=enabled \
+      -Ddvdread=enabled \
       -Da52dec=disabled \
-      -Dcdio=disabled \
-      -Ddvdread=disabled \
       -Dmpeg2dec=disabled \
       -Dsidplay=disabled
 ninja -C build/$QNX_ARCH/gst-plugins-ugly
@@ -117,7 +117,7 @@ Or all of steps 2–4 at once: `./scripts/qnxbuild -a $QNX_ARCH gst-plugins-ugly
 
 ### 5. What it installs
 
-63 files under `/usr/local`.
+69 files under `/usr/local`.
 
 The complete list is `stage/<arch>/.manifest/gst-plugins-ugly` after a build.
 
@@ -196,6 +196,7 @@ Results recorded in [`tests/results/`](../../tests/results/) (`scripts/record-re
 | aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | gst-plugins-ugly 1.26.11-r0 | ✅ PASS | 2026-12-08 | [log](../../tests/logs/8.0.6/aarch64le/gst-plugins-ugly-1.26.11-r0.log) |
 | aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | gst-plugins-ugly 1.28.10-r0 | ✅ PASS | 2026-12-18 | [log](../../tests/logs/8.0.6/aarch64le/gst-plugins-ugly-1.28.10-r0.log) |
 | aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | gst-plugins-ugly 1.28.10-r1 | ✅ PASS | 2026-12-24 | [log](../../tests/logs/8.0.6/aarch64le/gst-plugins-ugly-1.28.10-r1.log) |
+| aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | gst-plugins-ugly 1.28.10-r2 | ✅ PASS | 2026-12-29 | [log](../../tests/logs/8.0.6/aarch64le/gst-plugins-ugly-1.28.10-r2.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image | apk:local-dists | gst-plugins-ugly 1.24.10-r0 | ✅ PASS | 2026-10-31 | [log](../../tests/logs/x86_64/gst-plugins-ugly-1.24.10-r0.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image | apk:local-dists | gst-plugins-ugly 1.24.10-r0 | ✅ PASS | 2026-11-01 | [log](../../tests/logs/x86_64/gst-plugins-ugly-1.24.10-r0.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | gst-plugins-ugly 1.24.10-r0 | ✅ PASS | 2026-11-24 | [log](../../tests/logs/8.0.6/x86_64/gst-plugins-ugly-1.24.10-r0.log) |
@@ -203,6 +204,7 @@ Results recorded in [`tests/results/`](../../tests/results/) (`scripts/record-re
 | x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | gst-plugins-ugly 1.26.11-r0 | ✅ PASS | 2026-12-08 | [log](../../tests/logs/8.0.6/x86_64/gst-plugins-ugly-1.26.11-r0.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | gst-plugins-ugly 1.28.10-r0 | ✅ PASS | 2026-12-18 | [log](../../tests/logs/8.0.6/x86_64/gst-plugins-ugly-1.28.10-r0.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | gst-plugins-ugly 1.28.10-r1 | ✅ PASS | 2026-12-24 | [log](../../tests/logs/8.0.6/x86_64/gst-plugins-ugly-1.28.10-r1.log) |
+| x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | gst-plugins-ugly 1.28.10-r2 | ✅ PASS | 2026-12-29 | [log](../../tests/logs/8.0.6/x86_64/gst-plugins-ugly-1.28.10-r2.log) |
 
 The targets are stock QNX SDP 8.0 QEMU images; [docs/qemu-test-vms.md](../../docs/qemu-test-vms.md) shows how to build the same ones and run the same commands yourself.
 
@@ -216,15 +218,17 @@ This recipe builds **1.28.10**. Kept from earlier: `1.24.10` ([recipe and patche
 VERSION=1.28.10
 SRCROOT="$SRC_DIR/gstreamer"
 SUBDIR=subprojects/gst-plugins-ugly
-DEPS="gst-plugins-base x264"
+DEPS="gst-plugins-base x264 libcdio libdvdread"
 BUILDSYS=meson
 MESON_ARGS_EXTRA=(
   -Dtests=disabled -Ddoc=disabled -Dnls=enabled
   -Dgpl=enabled                 # x264 is GPL; the plugin set refuses to build it otherwise
   -Dx264=enabled
-  # not ported: the DVD/legacy-codec corner of this plugin set
-  -Da52dec=disabled -Dcdio=disabled
-  -Ddvdread=disabled -Dmpeg2dec=disabled -Dsidplay=disabled
+  # cdiocddasrc reads audio CD images through libcdio (libcdio has no QNX
+  # drive driver); dvdreadsrc reads DVD titles through libdvdread
+  -Dcdio=enabled -Ddvdread=enabled
+  # not ported: the legacy-codec corner of this plugin set
+  -Da52dec=disabled -Dmpeg2dec=disabled -Dsidplay=disabled
 )
 
 # GStreamer 1.26 requires meson >= 1.4, newer than the build image's default

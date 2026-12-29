@@ -1,4 +1,4 @@
-# python3-webcolors 25.10.0
+# python3-webcolors 26.12.0
 
 > HTML and CSS color names and value formats
 
@@ -6,8 +6,8 @@
 
 | | |
 |---|---|
-| Upstream | https://files.pythonhosted.org/packages/e2/cc/e097523dd85c9cf5d354f78310927f1656c422bd7b2613b2db3e3f9a0f2c/webcolors-25.10.0-py3-none-any.whl |
-| SHA-256 | `032c727334856fc0b968f63daa252a1ac93d33db2f5267756623c210e57a4f1d` |
+| Upstream | https://files.pythonhosted.org/packages/c7/d9/b46dcbf5e267c194ed17e37cca85a67ff6cdaf5e885a403293376e8d4ab8/webcolors-26.12.0-py3-none-any.whl |
+| SHA-256 | `dfc3030135848330f096f3a126b0666aa3cb25ba7c2cbd65a49e58f5f76eb3ea` |
 | Build system | custom (see recipe) |
 | QNX patches | 0 |
 | Build dependencies | [`python3`](../python3/) |
@@ -79,10 +79,10 @@ source ./env.sh aarch64le              # or x86_64; once per shell
 ### 2. Get the upstream source
 
 ```bash
-URL=https://files.pythonhosted.org/packages/e2/cc/e097523dd85c9cf5d354f78310927f1656c422bd7b2613b2db3e3f9a0f2c/webcolors-25.10.0-py3-none-any.whl
+URL=https://files.pythonhosted.org/packages/c7/d9/b46dcbf5e267c194ed17e37cca85a67ff6cdaf5e885a403293376e8d4ab8/webcolors-26.12.0-py3-none-any.whl
 mkdir -p dist src/python3-webcolors
 curl -fL -o dist/$(basename $URL) $URL
-echo "032c727334856fc0b968f63daa252a1ac93d33db2f5267756623c210e57a4f1d  dist/$(basename $URL)" | sha256sum -c -
+echo "dfc3030135848330f096f3a126b0666aa3cb25ba7c2cbd65a49e58f5f76eb3ea  dist/$(basename $URL)" | sha256sum -c -
 tar xf dist/$(basename $URL) -C src/python3-webcolors --strip-components=1
 ```
 
@@ -115,7 +115,7 @@ Or all of steps 2–4 at once: `./scripts/qnxbuild -a $QNX_ARCH python3-webcolor
 
 ### 5. What it installs
 
-11 files under `/usr/local`.
+12 files under `/usr/local`.
 
 The complete list is `stage/<arch>/.manifest/python3-webcolors` after a build.
 
@@ -126,7 +126,7 @@ The complete list is `stage/<arch>/.manifest/python3-webcolors` after a build.
 ls dists/8.0/*/ | grep '^python3-webcolors-'
 ```
 
-This writes `python3-webcolors-<ver>-r0.tar.gz` (run time) and `python3-webcolors-dev-<ver>-r0.tar.gz` (headers, pkg-config, CMake files, static libraries), the matching `.apk` files, and updates the repository index. The run-time dependencies recorded in the package are computed from the binaries.
+This writes `python3-webcolors-<ver>-r0.tar.gz` (run time), the matching `.apk` files, and updates the repository index. The run-time dependencies recorded in the package are computed from the binaries.
 
 ## Run it on a target
 
@@ -181,6 +181,8 @@ PASS python3-webcolors
    - 100%
    - 50%
    - orange in CSS 2.1
+   - CSS 4 names by default: rebeccapurple
+   - 25%
    - jsonschema color format
 
 Results recorded in [`tests/results/`](../../tests/results/) (`scripts/record-results`, `scripts/verify-on-target`):
@@ -188,13 +190,15 @@ Results recorded in [`tests/results/`](../../tests/results/) (`scripts/record-re
 | Arch | Target | Installed from | Version | Result | Date | Log |
 |---|---|---|---|---|---|---|
 | aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | python3-webcolors 25.10.0-r0 | ✅ PASS | 2026-12-12 | [log](../../tests/logs/8.0.6/aarch64le/python3-webcolors-25.10.0-r0.log) |
+| aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | python3-webcolors 26.12.0-r0 | ✅ PASS | 2026-12-29 | [log](../../tests/logs/8.0.6/aarch64le/python3-webcolors-26.12.0-r0.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | python3-webcolors 25.10.0-r0 | ✅ PASS | 2026-12-13 | [log](../../tests/logs/8.0.6/x86_64/python3-webcolors-25.10.0-r0.log) |
+| x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | python3-webcolors 26.12.0-r0 | ✅ PASS | 2026-12-29 | [log](../../tests/logs/8.0.6/x86_64/python3-webcolors-26.12.0-r0.log) |
 
 The targets are stock QNX SDP 8.0 QEMU images; [docs/qemu-test-vms.md](../../docs/qemu-test-vms.md) shows how to build the same ones and run the same commands yourself.
 
 ## Versions
 
-This recipe builds **25.10.0**. Every version stays available: packages in `dists/8.0/<arch>/` (`apk add python3-webcolors=<version>`), sources in `ported/python3-webcolors/<version>/`, results per version in `tests/results/`. Newer upstream releases: `scripts/check-updates python3-webcolors`; port one with `scripts/port-update python3-webcolors`.
+This recipe builds **26.12.0**. Kept from earlier: `25.10.0` ([recipe and patches](versions/25.10.0/)). Every version stays available: packages in `dists/8.0/<arch>/` (`apk add python3-webcolors=<version>`), sources in `ported/python3-webcolors/<version>/`, results per version in `tests/results/`. Newer upstream releases: `scripts/check-updates python3-webcolors`; port one with `scripts/port-update python3-webcolors`.
 
 <details><summary>recipe.sh</summary>
 
@@ -203,9 +207,9 @@ This recipe builds **25.10.0**. Every version stays available: packages in `dist
 # percentages). A jsonschema format checker (jupyter-events).
 # Pure Python: the published wheel is platform independent, so it is
 # installed as released (see scripts/lib/pywheel.sh).
-VERSION=25.10.0
-TARBALL=https://files.pythonhosted.org/packages/e2/cc/e097523dd85c9cf5d354f78310927f1656c422bd7b2613b2db3e3f9a0f2c/webcolors-25.10.0-py3-none-any.whl
-SHA256=032c727334856fc0b968f63daa252a1ac93d33db2f5267756623c210e57a4f1d
+VERSION=26.12.0
+TARBALL=https://files.pythonhosted.org/packages/c7/d9/b46dcbf5e267c194ed17e37cca85a67ff6cdaf5e885a403293376e8d4ab8/webcolors-26.12.0-py3-none-any.whl
+SHA256=dfc3030135848330f096f3a126b0666aa3cb25ba7c2cbd65a49e58f5f76eb3ea
 DEPS="python3"
 # Python modules are imported, not linked: what they need is named here.
 RUNTIME_DEPS="python3"

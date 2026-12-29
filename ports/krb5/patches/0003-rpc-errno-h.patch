@@ -1,0 +1,40 @@
+rpc: include <errno.h>, not <sys/errno.h>
+
+Three files of the RPC library include <sys/errno.h>. QNX has only the
+standard <errno.h>, which is what the rest of the tree uses.
+
+Upstream-Status: Pending
+
+--- a/src/lib/rpc/clnt_generic.c
++++ b/src/lib/rpc/clnt_generic.c
+@@ -40,7 +40,7 @@
+ #include <string.h>
+ #include <gssrpc/rpc.h>
+ #include <sys/socket.h>
+-#include <sys/errno.h>
++#include <errno.h>
+ #include <netdb.h>
+ 
+ /*
+--- a/src/lib/rpc/auth_gssapi.c
++++ b/src/lib/rpc/auth_gssapi.c
+@@ -5,7 +5,7 @@
+ 
+ #include <stdio.h>
+ #include <string.h>
+-#include <sys/errno.h>
++#include <errno.h>
+ 
+ #include <gssapi/gssapi.h>
+ #include <gssapi/gssapi_generic.h>
+--- a/src/lib/rpc/bindresvport.c
++++ b/src/lib/rpc/bindresvport.c
+@@ -37,7 +37,7 @@
+ #include <stdint.h>
+ #include <unistd.h>
+ #include <sys/types.h>
+-#include <sys/errno.h>
++#include <errno.h>
+ #include <sys/socket.h>
+ #include <netinet/in.h>
+ #include <gssrpc/rpc.h>

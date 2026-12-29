@@ -1,0 +1,70 @@
+QNX: the C API's selection index type does not take the name sel_t
+
+duckdb.h declares "typedef uint32_t sel_t" at file scope. QNX's
+<sys/types.h> has a sel_t of its own (unsigned short), so every file that
+includes duckdb.h failed with "conflicting declaration 'typedef uint32_t
+sel_t'" -- DuckDB itself and any program using the C API. The C API now
+names the type duckdb_sel_t (the same uint32_t; on the other systems sel_t
+is still declared and duckdb_sel_t is its alias), and
+duckdb_selection_vector_get_data_ptr() returns duckdb_sel_t *.
+
+Upstream-Status: Pending
+
+--- a/src/include/duckdb.h
++++ b/src/include/duckdb.h
+@@ -1383,7 +1383,13 @@
+  */
+ #ifndef DUCKDB_TYPEDEF_SEL_T
+ #define DUCKDB_TYPEDEF_SEL_T
++#ifdef __QNXNTO__
++// QNX's <sys/types.h> declares a sel_t of its own (unsigned short).
++typedef uint32_t duckdb_sel_t;
++#else
+ typedef uint32_t sel_t;
++typedef sel_t duckdb_sel_t;
++#endif
+ #endif
+ 
+ /* --- Constants for common_handles --- */
+@@ -10352,7 +10358,7 @@
+  * @param sel The selection vector.
+  * @return sel_t*
+  */
+-DUCKDB_C_API sel_t *duckdb_selection_vector_get_data_ptr(duckdb_selection_vector sel);
++DUCKDB_C_API duckdb_sel_t *duckdb_selection_vector_get_data_ptr(duckdb_selection_vector sel);
+ #endif
+ 
+ /* --- Struct definitions for vector --- */
+--- a/src/include/duckdb_extension.h
++++ b/src/include/duckdb_extension.h
+@@ -720,7 +720,7 @@
+ 	void (*duckdb_vector_reference_vector)(duckdb_vector to_vector, duckdb_vector from_vector);
+ 	duckdb_selection_vector (*duckdb_create_selection_vector)(idx_t size);
+ 	void (*duckdb_destroy_selection_vector)(duckdb_selection_vector sel);
+-	sel_t *(*duckdb_selection_vector_get_data_ptr)(duckdb_selection_vector sel);
++	duckdb_sel_t *(*duckdb_selection_vector_get_data_ptr)(duckdb_selection_vector sel);
+ 	void (*duckdb_vector_copy_sel)(duckdb_vector src, duckdb_vector dst, duckdb_selection_vector sel, idx_t src_count,
+ 	                               idx_t src_offset, idx_t dst_offset);
+ 	void (*duckdb_unsafe_vector_assign_string_element_len)(duckdb_vector vector, idx_t index, const char *str,
+--- a/src/include/duckdb/main/capi/extension_api.hpp
++++ b/src/include/duckdb/main/capi/extension_api.hpp
+@@ -628,7 +628,7 @@
+ 	void (*duckdb_vector_reference_vector)(duckdb_vector to_vector, duckdb_vector from_vector);
+ 	duckdb_selection_vector (*duckdb_create_selection_vector)(idx_t size);
+ 	void (*duckdb_destroy_selection_vector)(duckdb_selection_vector sel);
+-	sel_t *(*duckdb_selection_vector_get_data_ptr)(duckdb_selection_vector sel);
++	duckdb_sel_t *(*duckdb_selection_vector_get_data_ptr)(duckdb_selection_vector sel);
+ 	void (*duckdb_vector_copy_sel)(duckdb_vector src, duckdb_vector dst, duckdb_selection_vector sel, idx_t src_count,
+ 	                               idx_t src_offset, idx_t dst_offset);
+ 	void (*duckdb_unsafe_vector_assign_string_element_len)(duckdb_vector vector, idx_t index, const char *str,
+--- a/src/main/capi/v1/data_chunk-c.cpp
++++ b/src/main/capi/v1/data_chunk-c.cpp
+@@ -284,7 +284,7 @@
+ 	delete reinterpret_cast<duckdb::SelectionVector *>(sel);
+ }
+ 
+-sel_t *duckdb_selection_vector_get_data_ptr(duckdb_selection_vector sel) {
++duckdb_sel_t *duckdb_selection_vector_get_data_ptr(duckdb_selection_vector sel) {
+ 	return reinterpret_cast<duckdb::SelectionVector *>(sel)->data();
+ }
+ 

@@ -1,7 +1,7 @@
 # fcft: font loading and glyph rasterization on fontconfig, FreeType and
 # pixman, with HarfBuzz/utf8proc text shaping -- the font library of the foot
 # terminal.
-VERSION=3.3.3; GIT=https://codeberg.org/dnkl/fcft.git; REF=3.3.3
+VERSION=3.4.0; GIT=https://codeberg.org/dnkl/fcft.git; REF=3.4.0
 DEPS="tllist fontconfig freetype harfbuzz utf8proc pixman"
 BUILDSYS=meson
 # - grapheme and run shaping on (foot uses both; HarfBuzz and utf8proc are here);

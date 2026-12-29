@@ -1,5 +1,5 @@
-# libhangul: <what it is, in one line>. Ported by request; see ports/libhangul/README.md.
-# <why it is built the way it is: options, what is left out and why>
+# libhangul: Hangul input (keyboard automata) and Hanja lookup library.
+# The patch makes loading the Hanja table quick on QNX (seconds before).
 VERSION=0.2.0; GIT=https://github.com/libhangul/libhangul.git; REF=libhangul-0.2.0
 # iconv is not in QNX's C library: libhangul converts with the ported libiconv, which has
 # to be named at link time (the build does not look for it).

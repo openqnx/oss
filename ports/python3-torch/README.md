@@ -1,4 +1,4 @@
-# python3-torch 2.15.0
+# python3-torch 2.16.0
 
 > PyTorch for Python: tensors, autograd, neural networks (import torch), on the pytorch component's libtorch
 
@@ -6,7 +6,7 @@
 
 | | |
 |---|---|
-| Upstream | https://github.com/pytorch/pytorch.git (tag `v2.15.0`) |
+| Upstream | https://github.com/pytorch/pytorch.git (tag `v2.16.0`) |
 | Build system | custom (see recipe) |
 | QNX patches | 3 |
 | Build dependencies | [`pytorch`](../pytorch/) [`python3`](../python3/) [`numpy`](../numpy/) [`python3-typing-extensions`](../python3-typing-extensions/) [`python3-sympy`](../python3-sympy/) [`python3-networkx`](../python3-networkx/) [`python3-jinja2`](../python3-jinja2/) [`python3-fsspec`](../python3-fsspec/) [`python3-filelock`](../python3-filelock/) [`python3-setuptools`](../python3-setuptools/) |
@@ -78,7 +78,7 @@ source ./env.sh aarch64le              # or x86_64; once per shell
 ### 2. Get the upstream source
 
 ```bash
-git clone --depth 1 -b v2.15.0 --recurse-submodules --shallow-submodules \
+git clone --depth 1 -b v2.16.0 --recurse-submodules --shallow-submodules \
     https://github.com/pytorch/pytorch.git src/python3-torch
 ```
 
@@ -266,14 +266,14 @@ Why the configuration looks like this (from [`recipe.sh`](recipe.sh)):
 - numpy: torch.from_numpy()/Tensor.numpy() are compiled in (USE_NUMPY) against numpy's C API headers. The others are what the torch wheel requires at run time (upstream's metadata: tools/metadata/dependencies.py).
 - Python modules are imported, not linked: what they need is named here. libtorch lives in opt/pytorch/lib, which packages do not list as provided libraries, so the pytorch component is named here too.
 - Where things are on a target. QNX's loader does not expand $ORIGIN (the run path upstream gives these binaries), so they get absolute run paths: libtorch's directory, and torch/lib for _C -> libtorch_python.so and torch_shm_manager -> libshm.so.
-- The wheel, by PyTorch's own build (pyproject.toml: scikit-build-core, which configures, builds and installs the CMake project and collects the Python packages torch, torchgen and functorch), run by the build venv with the target's sysconfig data (qnx_py_wheel): the extension suffix (.cpython-314.so) and the wheel's platform come from there. - cmake.python-hints=false, search.site-packages=false: scikit-build-core otherwise gives CMake the build machine's Python headers and puts the venv's site-packages on CMAKE_PREFIX_PATH. - PYTORCH_BUILD_VERSION/NUMBER: torch.__version__ is "2.15.0", as in upstream's release wheels (the tag's version.txt says 2.15.0a0, and a build from git appends the commit). - BUILD_PYTHON_ONLY is not set in the environment (BUILD_LIBTORCHLESS=ON is given to CMake instead): from the environment it also adds upstream's separate libtorch wheel ("torch_no_python") to the wheel's requirements, which is not how libtorch is installed here. - --skip-dependency-check: the build requirements are in the venv; CMake and Ninja are the build image's, not Python packages. - build.tool-args=-k0: Ninja goes on after a failed file, so one run of this half-hour build lists every file that does not compile. - LDFLAGS: the absolute run paths (see PT_LIBDIR above). CMake keeps them when it replaces its build run path at install. And -rpath-link to the staged libtorch: torch_shm_manager is linked with libshm.so, which needs libtorch_cpu.so, and the linker has to find that to link a program ("libtorch_cpu.so, needed by lib/libshm.so, not found").
+- The wheel, by PyTorch's own build (pyproject.toml: scikit-build-core, which configures, builds and installs the CMake project and collects the Python packages torch, torchgen and functorch), run by the build venv with the target's sysconfig data (qnx_py_wheel): the extension suffix (.cpython-314.so) and the wheel's platform come from there. - cmake.python-hints=false, search.site-packages=false: scikit-build-core otherwise gives CMake the build machine's Python headers and puts the venv's site-packages on CMAKE_PREFIX_PATH. - PYTORCH_BUILD_VERSION/NUMBER: torch.__version__ is "2.16.0", as in upstream's release wheels (the tag's version.txt says 2.16.0a0, and a build from git appends the commit). - BUILD_PYTHON_ONLY is not set in the environment (BUILD_LIBTORCHLESS=ON is given to CMake instead): from the environment it also adds upstream's separate libtorch wheel ("torch_no_python") to the wheel's requirements, which is not how libtorch is installed here. - --skip-dependency-check: the build requirements are in the venv; CMake and Ninja are the build image's, not Python packages. - build.tool-args=-k0: Ninja goes on after a failed file, so one run of this half-hour build lists every file that does not compile. - LDFLAGS: the absolute run paths (see PT_LIBDIR above). CMake keeps them when it replaces its build run path at install. And -rpath-link to the staged libtorch: torch_shm_manager is linked with libshm.so, which needs libtorch_cpu.so, and the linker has to find that to link a program ("libtorch_cpu.so, needed by lib/libshm.so, not found").
 - The wheel is unpacked into site-packages, then: - what belongs to the pytorch component is taken out: the C++ headers and CMake package files (torch/include, torch/share/cmake; pytorch has them in /usr/local/opt/pytorch) and the static third_party libraries; - libnnapi_backend.so (the Android NNAPI delegate) is left out; - torch/lib/libtorch_global_deps.so becomes a link to the pytorch component's: "import torch" loads it by that path first, and in upstream's split the libtorch wheel puts it there; - RECORD lists what is left.
 
 Or all of steps 2–4 at once: `./scripts/qnxbuild -a $QNX_ARCH python3-torch`.
 
 ### 5. What it installs
 
-2802 files under `/usr/local`, 2 programs.
+2846 files under `/usr/local`, 2 programs.
 
 ```
 /usr/local/bin/torchfrtrace
@@ -289,7 +289,7 @@ The complete list is `stage/<arch>/.manifest/python3-torch` after a build.
 ls dists/8.0/*/ | grep '^python3-torch-'
 ```
 
-This writes `python3-torch-<ver>-r0.tar.gz` (run time) and `python3-torch-dev-<ver>-r0.tar.gz` (headers, pkg-config, CMake files, static libraries), the matching `.apk` files, and updates the repository index. The run-time dependencies recorded in the package are computed from the binaries.
+This writes `python3-torch-<ver>-r0.tar.gz` (run time), the matching `.apk` files, and updates the repository index. The run-time dependencies recorded in the package are computed from the binaries.
 
 ## Run it on a target
 
@@ -338,8 +338,8 @@ PASS python3-torch
 2. **Staging audits** (`scripts/check-all`) over what it installs: every undefined symbol resolvable, no library taken from the SDP where this tree builds one, development links present, no duplicate files, no host binaries or build paths, no private copies of libc, every DT_NEEDED a plain soname.
 3. **On the target**: [`test_python3_torch`](../../tests/src/) -- a program linked against python3-torch the way an application would be -- run on QNX 8.0, each check printing `ok`/`FAIL`:
 
-   - torch.__version__ is 2.15.0 (…)
-   - the installed distribution \"torch\" is 2.15.0
+   - torch.__version__ is 2.16.0 (…)
+   - the installed distribution \"torch\" is 2.16.0
    - torch.__config__.show() describes the build
    - CPU only: torch.cuda.is_available() is False
    - built with the numpy bridge
@@ -372,20 +372,22 @@ Results recorded in [`tests/results/`](../../tests/results/) (`scripts/record-re
 | aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | python3-torch 2.15.0-r0 | ❌ FAIL | 2026-12-15 | [log](../../tests/logs/8.0.6/aarch64le/python3-torch-2.15.0-r0.log) |
 | aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | python3-torch 2.15.0-r1 | ✅ PASS | 2026-12-16 | [log](../../tests/logs/8.0.6/aarch64le/python3-torch-2.15.0-r1.log) |
 | aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | python3-torch 2.15.0-r1 | ✅ PASS | 2026-12-18 | [log](../../tests/logs/8.0.6/aarch64le/python3-torch-2.15.0-r1.log) |
+| aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | python3-torch 2.16.0-r0 | ✅ PASS | 2026-12-29 | [log](../../tests/logs/8.0.6/aarch64le/python3-torch-2.16.0-r0.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | python3-torch 2.15.0-r0 | ❌ FAIL | 2026-12-15 | [log](../../tests/logs/8.0.6/x86_64/python3-torch-2.15.0-r0.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | python3-torch 2.15.0-r1 | ✅ PASS | 2026-12-16 | [log](../../tests/logs/8.0.6/x86_64/python3-torch-2.15.0-r1.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | python3-torch 2.15.0-r1 | ✅ PASS | 2026-12-18 | [log](../../tests/logs/8.0.6/x86_64/python3-torch-2.15.0-r1.log) |
+| x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | python3-torch 2.16.0-r0 | ✅ PASS | 2026-12-29 | [log](../../tests/logs/8.0.6/x86_64/python3-torch-2.16.0-r0.log) |
 
 The targets are stock QNX SDP 8.0 QEMU images; [docs/qemu-test-vms.md](../../docs/qemu-test-vms.md) shows how to build the same ones and run the same commands yourself.
 
 ## Versions
 
-This recipe builds **2.15.0**. Every version stays available: packages in `dists/8.0/<arch>/` (`apk add python3-torch=<version>`), sources in `ported/python3-torch/<version>/`, results per version in `tests/results/`. Newer upstream releases: `scripts/check-updates python3-torch`; port one with `scripts/port-update python3-torch`.
+This recipe builds **2.16.0**. Kept from earlier: `2.15.0` ([recipe and patches](versions/2.15.0/)). Every version stays available: packages in `dists/8.0/<arch>/` (`apk add python3-torch=<version>`), sources in `ported/python3-torch/<version>/`, results per version in `tests/results/`. Newer upstream releases: `scripts/check-updates python3-torch`; port one with `scripts/port-update python3-torch`.
 
 <details><summary>recipe.sh</summary>
 
 ```bash
-VERSION=2.15.0; GIT=https://github.com/pytorch/pytorch.git; REF=v2.15.0
+VERSION=2.16.0; GIT=https://github.com/pytorch/pytorch.git; REF=v2.16.0
 # PyTorch's Python package (import torch: tensors, autograd, torch.nn,
 # torch.optim, torch.jit, save/load, the numpy bridge) for the ported python3
 # and numpy -- as a component of its own, so that the pytorch component (the
@@ -495,8 +497,8 @@ do_configure() {
 #  - cmake.python-hints=false, search.site-packages=false: scikit-build-core
 #    otherwise gives CMake the build machine's Python headers and puts the
 #    venv's site-packages on CMAKE_PREFIX_PATH.
-#  - PYTORCH_BUILD_VERSION/NUMBER: torch.__version__ is "2.15.0", as in
-#    upstream's release wheels (the tag's version.txt says 2.15.0a0, and a
+#  - PYTORCH_BUILD_VERSION/NUMBER: torch.__version__ is "2.16.0", as in
+#    upstream's release wheels (the tag's version.txt says 2.16.0a0, and a
 #    build from git appends the commit).
 #  - BUILD_PYTHON_ONLY is not set in the environment (BUILD_LIBTORCHLESS=ON
 #    is given to CMake instead): from the environment it also adds upstream's

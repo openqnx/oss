@@ -1,0 +1,29 @@
+Get the program name on QNX.
+
+os_progname_init() reads /proc/self/exe on Linux and uses sysctl() on the
+BSDs; every other system stops the build with "#error FIX ME". QNX has
+neither (its /proc has no "exe" link), but its C library keeps the
+program's name in __progname. The name only selects per-program settings
+in the configuration file and names the trace files.
+
+Upstream-Status: Pending
+
+--- a/airscan-os.c
++++ b/airscan-os.c
+@@ -101,6 +101,16 @@
+     if (rc < 0) {
+         os_progname_buf[0] = '\0'; /* Just a paranoia */
+     }
++#elif defined(__QNXNTO__)
++    /* The C library keeps the program's name (the last component of
++       argv[0]) in __progname */
++    extern char *__progname;
++
++    if (__progname == NULL) {
++        return;
++    }
++    strncpy(os_progname_buf, __progname, sizeof(os_progname_buf) - 1);
++    os_progname_buf[sizeof(os_progname_buf) - 1] = '\0';
+ #else
+     /* This is nice to have but not critical. The caller already has
+        to handle os_progname returning NULL. The error is left as a

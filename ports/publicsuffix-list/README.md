@@ -1,4 +1,4 @@
-# publicsuffix-list 20261031
+# publicsuffix-list 20261223
 
 > Public Suffix List: the cross-vendor database of public domain suffixes
 
@@ -115,7 +115,7 @@ The complete list is `stage/<arch>/.manifest/publicsuffix-list` after a build.
 ls dists/8.0/*/ | grep '^publicsuffix-list-'
 ```
 
-This writes `publicsuffix-list-<ver>-r0.tar.gz` (run time) and `publicsuffix-list-dev-<ver>-r0.tar.gz` (headers, pkg-config, CMake files, static libraries), the matching `.apk` files, and updates the repository index. The run-time dependencies recorded in the package are computed from the binaries.
+This writes `publicsuffix-list-<ver>-r0.tar.gz` (run time), the matching `.apk` files, and updates the repository index. The run-time dependencies recorded in the package are computed from the binaries.
 
 ## Run it on a target
 
@@ -179,15 +179,17 @@ Results recorded in [`tests/results/`](../../tests/results/) (`scripts/record-re
 | aarch64le | QEMU aarch64le, vanilla mkqnximage image | apk:local-dists | publicsuffix-list 20261031-r0 | ✅ PASS | 2026-11-05 | [log](../../tests/logs/aarch64le/publicsuffix-list-20261031-r0.log) |
 | aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | publicsuffix-list 20261031-r0 | ✅ PASS | 2026-11-25 | [log](../../tests/logs/8.0.6/aarch64le/publicsuffix-list-20261031-r0.log) |
 | aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | publicsuffix-list 20261031-r1 | ✅ PASS | 2026-11-27 | [log](../../tests/logs/8.0.6/aarch64le/publicsuffix-list-20261031-r1.log) |
+| aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | publicsuffix-list 20261223-r0 | ✅ PASS | 2026-12-29 | [log](../../tests/logs/8.0.6/aarch64le/publicsuffix-list-20261223-r0.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image | apk:local-dists | publicsuffix-list 20261031-r0 | ✅ PASS | 2026-11-04 | [log](../../tests/logs/x86_64/publicsuffix-list-20261031-r0.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | publicsuffix-list 20261031-r0 | ✅ PASS | 2026-11-24 | [log](../../tests/logs/8.0.6/x86_64/publicsuffix-list-20261031-r0.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | publicsuffix-list 20261031-r1 | ✅ PASS | 2026-11-27 | [log](../../tests/logs/8.0.6/x86_64/publicsuffix-list-20261031-r1.log) |
+| x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | publicsuffix-list 20261223-r0 | ✅ PASS | 2026-12-29 | [log](../../tests/logs/8.0.6/x86_64/publicsuffix-list-20261223-r0.log) |
 
 The targets are stock QNX SDP 8.0 QEMU images; [docs/qemu-test-vms.md](../../docs/qemu-test-vms.md) shows how to build the same ones and run the same commands yourself.
 
 ## Versions
 
-This recipe builds **20261031**. Every version stays available: packages in `dists/8.0/<arch>/` (`apk add publicsuffix-list=<version>`), sources in `ported/publicsuffix-list/<version>/`, results per version in `tests/results/`. Newer upstream releases: `scripts/check-updates publicsuffix-list`; port one with `scripts/port-update publicsuffix-list`.
+This recipe builds **20261223**. Kept from earlier: `20261031` ([recipe and patches](versions/20261031/)). Every version stays available: packages in `dists/8.0/<arch>/` (`apk add publicsuffix-list=<version>`), sources in `ported/publicsuffix-list/<version>/`, results per version in `tests/results/`. Newer upstream releases: `scripts/check-updates publicsuffix-list`; port one with `scripts/port-update publicsuffix-list`.
 
 <details><summary>recipe.sh</summary>
 
@@ -199,7 +201,7 @@ This recipe builds **20261031**. Every version stays available: packages in `dis
 # consumers use) and upstream's test_psl.txt checks. Data, the same for
 # every architecture; libpsl reads it with psl_load_file() or psl
 # --load-psl-file. Upstream has no releases: VERSION is the commit's date.
-VERSION=20261031; GIT=https://github.com/publicsuffix/list.git; COMMIT=73f8cc701c084fe07d888ec552b2f0b53281a674
+VERSION=20261223; GIT=https://github.com/publicsuffix/list.git; COMMIT=fb7b2f6c14cfb03225337305b59adbc9a0fadc1e
 BUILDSYS=custom
 do_build() { :; }
 do_install() { local d="$STAGE$PREFIX/share/publicsuffix"

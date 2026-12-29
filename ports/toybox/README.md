@@ -197,7 +197,7 @@ The complete list is `stage/<arch>/.manifest/toybox` after a build.
 ls dists/8.0/*/ | grep '^toybox-'
 ```
 
-This writes `toybox-<ver>-r0.tar.gz` (run time) and `toybox-dev-<ver>-r0.tar.gz` (headers, pkg-config, CMake files, static libraries), the matching `.apk` files, and updates the repository index. The run-time dependencies recorded in the package are computed from the binaries.
+This writes `toybox-<ver>-r0.tar.gz` (run time), the matching `.apk` files, and updates the repository index. The run-time dependencies recorded in the package are computed from the binaries.
 
 ## Run it on a target
 

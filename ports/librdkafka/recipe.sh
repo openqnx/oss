@@ -1,5 +1,4 @@
-# librdkafka: <what it is, in one line>. Ported by request; see ports/librdkafka/README.md.
-# <why it is built the way it is: options, what is left out and why>
+# librdkafka: Apache Kafka client library for C and C++ (producer, consumer, admin).
 VERSION=2.16.0; GIT=https://github.com/confluentinc/librdkafka.git; REF=v2.16.0
 # SASL (Cyrus) is not ported: the client is built without it (SASL PLAIN/SCRAM/OAUTHBEARER
 # are librdkafka's own and stay). The examples and the test suite are not built.

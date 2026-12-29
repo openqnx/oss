@@ -9,9 +9,9 @@
 # A PyO3 extension module built with maturin for the QNX target
 # (scripts/lib/pyrust.sh); Cargo.lock in the source distribution pins the
 # crates.
-VERSION=1.0.0
-TARBALL=https://files.pythonhosted.org/packages/14/7e/21d62ed8a9fc28de1eeb6fac2049363ba00094c203f61469d5b58463b41c/caio-1.0.0.tar.gz
-SHA256=73c0f37b67fd058ecbe46b981177eda48f76c28b98501aae6fb3390b2bc3f815
+VERSION=1.0.1
+TARBALL=https://files.pythonhosted.org/packages/01/37/18ad0f6c09e961e8f53e1f6920d1a685cbd520300793c2585a2b8ba97fdd/caio-1.0.1.tar.gz
+SHA256=7a71249332b24f2aea622739aca7a658fe21cedacfea5673bebbbd1933474758
 DEPS="python3 python3-maturin rust"
 # Python modules are imported, not linked: what they need is named here.
 RUNTIME_DEPS="python3"

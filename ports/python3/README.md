@@ -254,6 +254,7 @@ ac_cv_little_endian_double=yes \
 ac_cv_header_sys_timerfd_h=no \
 ac_cv_func_timerfd_create=no \
 ac_cv_header_sys_termio_h=no \
+py_cv_module__tkinter=n/a \
 $OLDPWD/src/python3/configure --host=$QNX_TRIPLE --prefix=/usr/local \
     --enable-shared \
     --without-ensurepip \
@@ -383,6 +384,7 @@ Results recorded in [`tests/results/`](../../tests/results/) (`scripts/record-re
 | aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | python3 3.14.0-r7 | ✅ PASS | 2026-12-13 | [log](../../tests/logs/8.0.6/aarch64le/python3-3.14.0-r7.log) |
 | aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | python3 3.14.0-r8 | ✅ PASS | 2026-12-24 | [log](../../tests/logs/8.0.6/aarch64le/python3-3.14.0-r8.log) |
 | aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | python3 3.14.0-r9 | ✅ PASS | 2026-12-24 | [log](../../tests/logs/8.0.6/aarch64le/python3-3.14.0-r9.log) |
+| aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | python3 3.14.0-r10 | ✅ PASS | 2026-12-29 | [log](../../tests/logs/8.0.6/aarch64le/python3-3.14.0-r10.log) |
 | x86_64 | QEMU x86_64 (mkqnximage image + SDP runtime libraries) | bundle | – | ✅ PASS | 2026-10-30 | – |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image | apk:local-dists | – | ✅ PASS | 2026-10-30 | – |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image | apk:local-dists | python3 3.14.0-r0 | ✅ PASS | 2026-10-31 | [log](../../tests/logs/x86_64/python3-3.14.0-r0.log) |
@@ -398,6 +400,7 @@ Results recorded in [`tests/results/`](../../tests/results/) (`scripts/record-re
 | x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | python3 3.14.0-r7 | ✅ PASS | 2026-12-13 | [log](../../tests/logs/8.0.6/x86_64/python3-3.14.0-r7.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | python3 3.14.0-r8 | ✅ PASS | 2026-12-23 | [log](../../tests/logs/8.0.6/x86_64/python3-3.14.0-r8.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | python3 3.14.0-r9 | ✅ PASS | 2026-12-24 | [log](../../tests/logs/8.0.6/x86_64/python3-3.14.0-r9.log) |
+| x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | python3 3.14.0-r10 | ✅ PASS | 2026-12-29 | [log](../../tests/logs/8.0.6/x86_64/python3-3.14.0-r10.log) |
 
 The targets are stock QNX SDP 8.0 QEMU images; [docs/qemu-test-vms.md](../../docs/qemu-test-vms.md) shows how to build the same ones and run the same commands yourself.
 
@@ -443,6 +446,9 @@ CONF_ENV=(
   # header ends in "#error termio/termios incompatibility" when both are pulled
   # in. The termios module includes both if configure finds sys/termio.h.
   ac_cv_header_sys_termio_h=no
+  # _tkinter is its own component, python3-tkinter: found here (tcl and tk are
+  # staged), it would make Python itself depend on Tk and the X11 libraries.
+  py_cv_module__tkinter=n/a
 )
 CONF_ARGS_EXTRA=(
   --enable-shared --without-ensurepip --disable-test-modules

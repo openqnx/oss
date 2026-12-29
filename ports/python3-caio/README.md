@@ -1,4 +1,4 @@
-# python3-caio 1.0.0
+# python3-caio 1.0.1
 
 > Asynchronous file I/O for asyncio (thread-pool backend)
 
@@ -6,8 +6,8 @@
 
 | | |
 |---|---|
-| Upstream | https://files.pythonhosted.org/packages/14/7e/21d62ed8a9fc28de1eeb6fac2049363ba00094c203f61469d5b58463b41c/caio-1.0.0.tar.gz |
-| SHA-256 | `73c0f37b67fd058ecbe46b981177eda48f76c28b98501aae6fb3390b2bc3f815` |
+| Upstream | https://files.pythonhosted.org/packages/01/37/18ad0f6c09e961e8f53e1f6920d1a685cbd520300793c2585a2b8ba97fdd/caio-1.0.1.tar.gz |
+| SHA-256 | `7a71249332b24f2aea622739aca7a658fe21cedacfea5673bebbbd1933474758` |
 | Build system | custom (see recipe) |
 | QNX patches | 0 |
 | Build dependencies | [`python3`](../python3/) [`python3-maturin`](../python3-maturin/) [`rust`](../rust/) |
@@ -79,10 +79,10 @@ source ./env.sh aarch64le              # or x86_64; once per shell
 ### 2. Get the upstream source
 
 ```bash
-URL=https://files.pythonhosted.org/packages/14/7e/21d62ed8a9fc28de1eeb6fac2049363ba00094c203f61469d5b58463b41c/caio-1.0.0.tar.gz
+URL=https://files.pythonhosted.org/packages/01/37/18ad0f6c09e961e8f53e1f6920d1a685cbd520300793c2585a2b8ba97fdd/caio-1.0.1.tar.gz
 mkdir -p dist src/python3-caio
 curl -fL -o dist/$(basename $URL) $URL
-echo "73c0f37b67fd058ecbe46b981177eda48f76c28b98501aae6fb3390b2bc3f815  dist/$(basename $URL)" | sha256sum -c -
+echo "7a71249332b24f2aea622739aca7a658fe21cedacfea5673bebbbd1933474758  dist/$(basename $URL)" | sha256sum -c -
 tar xf dist/$(basename $URL) -C src/python3-caio --strip-components=1
 ```
 
@@ -139,7 +139,7 @@ The complete list is `stage/<arch>/.manifest/python3-caio` after a build.
 ls dists/8.0/*/ | grep '^python3-caio-'
 ```
 
-This writes `python3-caio-<ver>-r0.tar.gz` (run time) and `python3-caio-dev-<ver>-r0.tar.gz` (headers, pkg-config, CMake files, static libraries), the matching `.apk` files, and updates the repository index. The run-time dependencies recorded in the package are computed from the binaries.
+This writes `python3-caio-<ver>-r0.tar.gz` (run time), the matching `.apk` files, and updates the repository index. The run-time dependencies recorded in the package are computed from the binaries.
 
 ## Run it on a target
 
@@ -213,16 +213,18 @@ Results recorded in [`tests/results/`](../../tests/results/) (`scripts/record-re
 | aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | python3-caio 1.0.0-r0 | ✅ PASS | 2026-12-22 | [log](../../tests/logs/8.0.6/aarch64le/python3-caio-1.0.0-r0.log) |
 | aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | python3-caio 1.0.0-r1 | ✅ PASS | 2026-12-24 | [log](../../tests/logs/8.0.6/aarch64le/python3-caio-1.0.0-r1.log) |
 | aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | python3-caio 1.0.0-r2 | ✅ PASS | 2026-12-25 | [log](../../tests/logs/8.0.6/aarch64le/python3-caio-1.0.0-r2.log) |
+| aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | python3-caio 1.0.1-r0 | ✅ PASS | 2026-12-29 | [log](../../tests/logs/8.0.6/aarch64le/python3-caio-1.0.1-r0.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | python3-caio 0.12.10-r0 | ✅ PASS | 2026-12-12 | [log](../../tests/logs/8.0.6/x86_64/python3-caio-0.12.10-r0.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | python3-caio 1.0.0-r0 | ✅ PASS | 2026-12-21 | [log](../../tests/logs/8.0.6/x86_64/python3-caio-1.0.0-r0.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | python3-caio 1.0.0-r1 | ✅ PASS | 2026-12-23 | [log](../../tests/logs/8.0.6/x86_64/python3-caio-1.0.0-r1.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | python3-caio 1.0.0-r2 | ✅ PASS | 2026-12-25 | [log](../../tests/logs/8.0.6/x86_64/python3-caio-1.0.0-r2.log) |
+| x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | python3-caio 1.0.1-r0 | ✅ PASS | 2026-12-29 | [log](../../tests/logs/8.0.6/x86_64/python3-caio-1.0.1-r0.log) |
 
 The targets are stock QNX SDP 8.0 QEMU images; [docs/qemu-test-vms.md](../../docs/qemu-test-vms.md) shows how to build the same ones and run the same commands yourself.
 
 ## Versions
 
-This recipe builds **1.0.0**. Kept from earlier: `0.12.10` ([recipe and patches](versions/0.12.10/)). Every version stays available: packages in `dists/8.0/<arch>/` (`apk add python3-caio=<version>`), sources in `ported/python3-caio/<version>/`, results per version in `tests/results/`. Newer upstream releases: `scripts/check-updates python3-caio`; port one with `scripts/port-update python3-caio`.
+This recipe builds **1.0.1**. Kept from earlier: `0.12.10` ([recipe and patches](versions/0.12.10/)), `1.0.0` ([recipe and patches](versions/1.0.0/)). Every version stays available: packages in `dists/8.0/<arch>/` (`apk add python3-caio=<version>`), sources in `ported/python3-caio/<version>/`, results per version in `tests/results/`. Newer upstream releases: `scripts/check-updates python3-caio`; port one with `scripts/port-update python3-caio`.
 
 <details><summary>recipe.sh</summary>
 
@@ -238,9 +240,9 @@ This recipe builds **1.0.0**. Kept from earlier: `0.12.10` ([recipe and patches]
 # A PyO3 extension module built with maturin for the QNX target
 # (scripts/lib/pyrust.sh); Cargo.lock in the source distribution pins the
 # crates.
-VERSION=1.0.0
-TARBALL=https://files.pythonhosted.org/packages/14/7e/21d62ed8a9fc28de1eeb6fac2049363ba00094c203f61469d5b58463b41c/caio-1.0.0.tar.gz
-SHA256=73c0f37b67fd058ecbe46b981177eda48f76c28b98501aae6fb3390b2bc3f815
+VERSION=1.0.1
+TARBALL=https://files.pythonhosted.org/packages/01/37/18ad0f6c09e961e8f53e1f6920d1a685cbd520300793c2585a2b8ba97fdd/caio-1.0.1.tar.gz
+SHA256=7a71249332b24f2aea622739aca7a658fe21cedacfea5673bebbbd1933474758
 DEPS="python3 python3-maturin rust"
 # Python modules are imported, not linked: what they need is named here.
 RUNTIME_DEPS="python3"

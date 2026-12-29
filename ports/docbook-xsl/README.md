@@ -124,7 +124,7 @@ The complete list is `stage/<arch>/.manifest/docbook-xsl` after a build.
 ls dists/8.0/*/ | grep '^docbook-xsl-'
 ```
 
-This writes `docbook-xsl-<ver>-r0.tar.gz` (run time) and `docbook-xsl-dev-<ver>-r0.tar.gz` (headers, pkg-config, CMake files, static libraries), the matching `.apk` files, and updates the repository index. The run-time dependencies recorded in the package are computed from the binaries.
+This writes `docbook-xsl-<ver>-r0.tar.gz` (run time), the matching `.apk` files, and updates the repository index. The run-time dependencies recorded in the package are computed from the binaries.
 
 ## Run it on a target
 

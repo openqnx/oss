@@ -9,8 +9,8 @@
 | Upstream | https://code.videolan.org/videolan/vlc.git (tag `3.0.24`) |
 | Build system | custom (see recipe) |
 | QNX patches | 48 |
-| Build dependencies | [`bzip2`](../bzip2/) [`libiconv`](../libiconv/) [`lz4`](../lz4/) [`openssl`](../openssl/) [`xz`](../xz/) [`zstd`](../zstd/) |
-| Run-time dependencies | [`libiconv`](../libiconv/) [`xz`](../xz/) |
+| Build dependencies | [`bzip2`](../bzip2/) [`libiconv`](../libiconv/) [`lz4`](../lz4/) [`openssl`](../openssl/) [`xz`](../xz/) [`zstd`](../zstd/) [`libbluray`](../libbluray/) [`fluidsynth`](../fluidsynth/) |
+| Run-time dependencies | [`fluidsynth`](../fluidsynth/) [`libbluray`](../libbluray/) [`libiconv`](../libiconv/) [`xz`](../xz/) |
 | Targets | QNX SDP 8.0 — `aarch64le`, `x86_64` |
 | On-target test | [`test_vlc`](../../tests/src/) |
 
@@ -67,15 +67,15 @@ source ./env.sh aarch64le              # or x86_64; once per shell
 
 `env.sh` sets up the cross compiler (`qcc`/`q++`), the staging tree `stage/<arch>/usr/local` (= `/usr/local` on the target), pkg-config, and the CMake/Meson toolchain files.
 
-**Build the dependencies first** (9 component(s)), or let `qnxbuild` do it:
+**Build the dependencies first** (28 component(s)), or let `qnxbuild` do it:
 
 ```bash
-./scripts/qnxbuild bzip2 libiconv lz4 openssl xz zstd
+./scripts/qnxbuild bzip2 libiconv lz4 openssl xz zstd libbluray fluidsynth
 ```
 
-<details><summary>Full build chain (9)</summary>
+<details><summary>Full build chain (28)</summary>
 
-[`bzip2`](../bzip2/) [`gettext`](../gettext/) [`libiconv`](../libiconv/) [`libunistring`](../libunistring/) [`lz4`](../lz4/) [`ncurses`](../ncurses/) [`openssl`](../openssl/) [`xz`](../xz/) [`zstd`](../zstd/)
+[`brotli`](../brotli/) [`bzip2`](../bzip2/) [`expat`](../expat/) [`flac`](../flac/) [`fluidsynth`](../fluidsynth/) [`fontconfig`](../fontconfig/) [`freetype`](../freetype/) [`gdbm`](../gdbm/) [`gettext`](../gettext/) [`libbluray`](../libbluray/) [`libffi`](../libffi/) [`libiconv`](../libiconv/) [`libogg`](../libogg/) [`libpng`](../libpng/) [`libsndfile`](../libsndfile/) [`libunistring`](../libunistring/) [`libvorbis`](../libvorbis/) [`libxml2`](../libxml2/) [`lz4`](../lz4/) [`ncurses`](../ncurses/) [`openssl`](../openssl/) [`opus`](../opus/) [`python3`](../python3/) [`readline`](../readline/) [`sqlite`](../sqlite/) [`xz`](../xz/) [`zlib`](../zlib/) [`zstd`](../zstd/)
 </details>
 
 ### 2. Get the upstream source
@@ -912,10 +912,13 @@ do_configure() {
   EGL_CFLAGS="-DDUMMY_EGL_CFLAG" EGL_LIBS="-lEGL -lscreen" \
   GLES2_CFLAGS="-DDUMMY_GLES2_CFLAG" GLES2_LIBS="-lEGL -lGLESv2 -lscreen" PROTOC="$h/protoc" \
   ALSA_CFLAGS=" " ALSA_LIBS="-lasound" \
+  BLURAY_CFLAGS="-I$STAGE$PREFIX/include" BLURAY_LIBS="-L$STAGE$PREFIX/lib -lbluray" \
+  FLUIDSYNTH_CFLAGS="-I$STAGE$PREFIX/include" FLUIDSYNTH_LIBS="-L$STAGE$PREFIX/lib -lfluidsynth" \
   "$S/configure" --host="$(_vlc_host)" --build=x86_64-linux-gnu --prefix="$PREFIX" \
     --with-contrib="$B/contrib/../$(_vlc_host)" --disable-a52 --disable-xcb --disable-sdl-image --enable-gles2 \
     --disable-qt --disable-skins2 --disable-lua --disable-vdpau \
-    --enable-alsa --disable-pulse --disable-sndio --disable-jack --enable-run-as-root
+    --enable-alsa --disable-pulse --disable-sndio --disable-jack --enable-run-as-root \
+    --enable-bluray --enable-fluidsynth
 }
 ```
 
@@ -931,7 +934,7 @@ do_install() { make -C "$B/build" DESTDIR="$STAGE" install && \
 
 Why the configuration looks like this (from [`recipe.sh`](recipe.sh)):
 
-- VLC 3.0.24 with qnx-ports' QNX support (patches/: a Screen + EGL/GLES2 video output, QNX fixes in the core and modules, and QNX recipes in VLC's contrib system). Built the way the fork's qnx/ makefiles do it: 1. ./bootstrap; fetch every contrib tarball (VLC's contrib system checks each one against its own SHA512 list); 2. build protoc natively from the contrib protobuf (the cross build of the protobuf contrib needs a matching protoc); 3. build the contribs for the target, then VLC against them. Audio output: the ALSA module, on the SDP's libasound (an ALSA-compatible API, playing through io-snd); patches/0066 defines the IEC958 rate codes its headers lack. There is no alsa.pc and pkg-config is confined to the contrib tree, so configure gets ALSA_CFLAGS/ALSA_LIBS directly. Pulse, sndio and JACK do not exist on QNX. The Qt GUI is left out (it needs a Qt 5 contrib build): libvlc, the plugins and the command-line player (cvlc) are built. Beyond its contribs, VLC links these components' shared libraries (found on the toolchain's default library path), so its package depends on them.
+- VLC 3.0.24 with qnx-ports' QNX support (patches/: a Screen + EGL/GLES2 video output, QNX fixes in the core and modules, and QNX recipes in VLC's contrib system). Built the way the fork's qnx/ makefiles do it: 1. ./bootstrap; fetch every contrib tarball (VLC's contrib system checks each one against its own SHA512 list); 2. build protoc natively from the contrib protobuf (the cross build of the protobuf contrib needs a matching protoc); 3. build the contribs for the target, then VLC against them. Audio output: the ALSA module, on the SDP's libasound (an ALSA-compatible API, playing through io-snd); patches/0066 defines the IEC958 rate codes its headers lack. There is no alsa.pc and pkg-config is confined to the contrib tree, so configure gets ALSA_CFLAGS/ALSA_LIBS directly. Pulse, sndio and JACK do not exist on QNX. The Qt GUI is left out (it needs a Qt 5 contrib build): libvlc, the plugins and the command-line player (cvlc) are built. Beyond its contribs, VLC links these components' shared libraries (found on the toolchain's default library path), so its package depends on them. Two modules are built against ported components instead of contribs: - libbluray: the Blu-ray access module (bluray://; an image file or a directory tree, unencrypted). The contrib copy is switched off for QNX (patches/0014); - fluidsynth: the MIDI decoder (needs a SoundFont: --soundfont <file>). Like ALSA they are not in the contrib tree, so configure gets their CFLAGS/LIBS directly.
 - The contribs find each other through the pkg-config paths VLC's contrib Makefile sets; env.sh's PKG_CONFIG_* (this tree's staging) must not apply -- its sysroot was prefixed to the contribs' own paths ("libopenjp2 >= 2.1.0 not found" for FFmpeg). SDL 1.2 and SDL_image are left out: they only serve the SDL image decoder module, and SDL_image's configure found no SDL.h for the contrib SDL 1.2. The contribs get -D_QNX_SOURCE through CFLAGS/CXXFLAGS (their Meson cross file and configure scripts take them from there): without it QNX's headers hide POSIX interfaces such as clock_gettime, and dav1d's configure stopped. The make that runs first in PATH may be the SDP's 4.4, which hands its children a "fifo:" jobserver; contribs built with CMake run gmake, which can be the build machine's 4.3 and stops on it ("invalid --jobserver-auth string"). The pipe style is understood by both.
 - --enable-run-as-root: QNX targets usually run everything as root, and vlc otherwise stops with "VLC is not supposed to be run as root". Video on QNX Screen: egl_qnx + gles2 draw into a window from qnx_window (patches/0061), the Screen window provider for the command-line player.
 - vlc-plugin.pc carries -L for the contrib tree in the build directory (where libintl/libiconv were found): meaningless on any other machine, and scripts/check-artifacts rejects build paths in installed metadata. vlc.desktop starts "vlc", which looks for a graphical interface module; none is built (the Qt interface needs Qt 5, skins2 needs X11), so from a menu or a file manager it only printed "no suitable interface module" and exited. Start cvlc there instead: it plays the file in a Screen window.
@@ -940,7 +943,7 @@ Or all of steps 2–4 at once: `./scripts/qnxbuild -a $QNX_ARCH vlc`.
 
 ### 5. What it installs
 
-573 files under `/usr/local`: 4 shared-library entries, 4 programs, 98 headers.
+575 files under `/usr/local`: 4 shared-library entries, 4 programs, 98 headers.
 
 ```
 /usr/local/lib/libvlc.so
@@ -1040,11 +1043,13 @@ Results recorded in [`tests/results/`](../../tests/results/) (`scripts/record-re
 | aarch64le | QEMU aarch64le, vanilla mkqnximage image | apk:local-dists | vlc 3.0.21-r1 | ✅ PASS | 2026-11-03 | [log](../../tests/logs/aarch64le/vlc-3.0.21-r1.log) |
 | aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | vlc 3.0.21-r0 | ✅ PASS | 2026-11-21 | [log](../../tests/logs/8.0.6/aarch64le/vlc-3.0.21-r0.log) |
 | aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | vlc 3.0.24-r0 | ✅ PASS | 2026-11-28 | [log](../../tests/logs/8.0.6/aarch64le/vlc-3.0.24-r0.log) |
+| aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | vlc 3.0.24-r1 | ✅ PASS | 2026-12-29 | [log](../../tests/logs/8.0.6/aarch64le/vlc-3.0.24-r1.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image | apk:local-dists | vlc 3.0.21-r0 | ✅ PASS | 2026-10-31 | [log](../../tests/logs/x86_64/vlc-3.0.21-r0.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image | apk:local-dists | vlc 3.0.21-r0 | ✅ PASS | 2026-11-01 | [log](../../tests/logs/x86_64/vlc-3.0.21-r0.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image | apk:local-dists | vlc 3.0.21-r2 | ✅ PASS | 2026-11-03 | [log](../../tests/logs/x86_64/vlc-3.0.21-r2.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | vlc 3.0.21-r0 | ✅ PASS | 2026-11-21 | [log](../../tests/logs/8.0.6/x86_64/vlc-3.0.21-r0.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | vlc 3.0.24-r0 | ✅ PASS | 2026-11-28 | [log](../../tests/logs/8.0.6/x86_64/vlc-3.0.24-r0.log) |
+| x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | vlc 3.0.24-r1 | ✅ PASS | 2026-12-29 | [log](../../tests/logs/8.0.6/x86_64/vlc-3.0.24-r1.log) |
 
 The targets are stock QNX SDP 8.0 QEMU images; [docs/qemu-test-vms.md](../../docs/qemu-test-vms.md) shows how to build the same ones and run the same commands yourself.
 
@@ -1073,7 +1078,14 @@ VERSION=3.0.24; GIT=https://code.videolan.org/videolan/vlc.git; REF=3.0.24
 # and the command-line player (cvlc) are built.
 # Beyond its contribs, VLC links these components' shared libraries (found on
 # the toolchain's default library path), so its package depends on them.
-DEPS="bzip2 libiconv lz4 openssl xz zstd"
+# Two modules are built against ported components instead of contribs:
+# - libbluray: the Blu-ray access module (bluray://; an image file or a
+#   directory tree, unencrypted). The contrib copy is switched off for QNX
+#   (patches/0014);
+# - fluidsynth: the MIDI decoder (needs a SoundFont: --soundfont <file>).
+# Like ALSA they are not in the contrib tree, so configure gets their
+# CFLAGS/LIBS directly.
+DEPS="bzip2 libiconv lz4 openssl xz zstd libbluray fluidsynth"
 BUILDSYS=custom
 _vlc_host() { echo "$QNX_TRIPLE"; }
 do_patch() {
@@ -1125,10 +1137,13 @@ do_configure() {
   EGL_CFLAGS="-DDUMMY_EGL_CFLAG" EGL_LIBS="-lEGL -lscreen" \
   GLES2_CFLAGS="-DDUMMY_GLES2_CFLAG" GLES2_LIBS="-lEGL -lGLESv2 -lscreen" PROTOC="$h/protoc" \
   ALSA_CFLAGS=" " ALSA_LIBS="-lasound" \
+  BLURAY_CFLAGS="-I$STAGE$PREFIX/include" BLURAY_LIBS="-L$STAGE$PREFIX/lib -lbluray" \
+  FLUIDSYNTH_CFLAGS="-I$STAGE$PREFIX/include" FLUIDSYNTH_LIBS="-L$STAGE$PREFIX/lib -lfluidsynth" \
   "$S/configure" --host="$(_vlc_host)" --build=x86_64-linux-gnu --prefix="$PREFIX" \
     --with-contrib="$B/contrib/../$(_vlc_host)" --disable-a52 --disable-xcb --disable-sdl-image --enable-gles2 \
     --disable-qt --disable-skins2 --disable-lua --disable-vdpau \
-    --enable-alsa --disable-pulse --disable-sndio --disable-jack --enable-run-as-root
+    --enable-alsa --disable-pulse --disable-sndio --disable-jack --enable-run-as-root \
+    --enable-bluray --enable-fluidsynth
 }
 # --enable-run-as-root: QNX targets usually run everything as root, and vlc
 # otherwise stops with "VLC is not supposed to be run as root".

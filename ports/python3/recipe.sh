@@ -33,6 +33,9 @@ CONF_ENV=(
   # header ends in "#error termio/termios incompatibility" when both are pulled
   # in. The termios module includes both if configure finds sys/termio.h.
   ac_cv_header_sys_termio_h=no
+  # _tkinter is its own component, python3-tkinter: found here (tcl and tk are
+  # staged), it would make Python itself depend on Tk and the X11 libraries.
+  py_cv_module__tkinter=n/a
 )
 CONF_ARGS_EXTRA=(
   --enable-shared --without-ensurepip --disable-test-modules

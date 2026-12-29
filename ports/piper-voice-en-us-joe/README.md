@@ -127,7 +127,7 @@ The complete list is `stage/<arch>/.manifest/piper-voice-en-us-joe` after a buil
 ls dists/8.0/*/ | grep '^piper-voice-en-us-joe-'
 ```
 
-This writes `piper-voice-en-us-joe-<ver>-r0.tar.gz` (run time) and `piper-voice-en-us-joe-dev-<ver>-r0.tar.gz` (headers, pkg-config, CMake files, static libraries), the matching `.apk` files, and updates the repository index. The run-time dependencies recorded in the package are computed from the binaries.
+This writes `piper-voice-en-us-joe-<ver>-r0.tar.gz` (run time), the matching `.apk` files, and updates the repository index. The run-time dependencies recorded in the package are computed from the binaries.
 
 ## Run it on a target
 

@@ -1,0 +1,19 @@
+Why: <sys/platform.h> of QNX defines __SIZE_T and similar macros, which GCC's own
+<stddef.h> reads as "size_t is declared already". A header that asks for one type only
+(#define __need_size_t, as gmp.h does) then gets no size_t at all after any QNX header.
+On QNX pass on to the system's <stddef.h>, as the SDP's own compiler does.
+
+--- a/gcc/ginclude/stddef.h
++++ b/gcc/ginclude/stddef.h
+@@ -1,3 +1,6 @@
++#ifdef __QNX__
++#include_next <stddef.h>
++#else
+ /* Copyright (C) 1989-2024 Free Software Foundation, Inc.
+ 
+ This file is part of GCC.
+@@ -474,3 +477,4 @@
+ 
+ #endif /* !_STDDEF_H && !_STDDEF_H_ && !_ANSI_STDDEF_H && !__STDDEF_H__
+ 	  || __need_XXX was not defined before */
++#endif /* !__QNX__ */

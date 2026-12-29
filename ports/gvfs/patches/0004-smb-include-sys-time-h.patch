@@ -1,0 +1,18 @@
+smb backend: include <sys/time.h> for struct timeval.
+
+do_set_attribute() fills a struct timeval array for smbc utimes. The
+file relied on another header to bring <sys/time.h> in; on QNX none
+does ("array type has incomplete element type 'struct timeval'").
+
+Upstream-Status: Pending
+
+--- a/daemon/gvfsbackendsmb.c
++++ b/daemon/gvfsbackendsmb.c
+@@ -24,6 +24,7 @@
+ 
+ #include <sys/types.h>
+ #include <sys/stat.h>
++#include <sys/time.h>
+ #include <errno.h>
+ #include <unistd.h>
+ #include <fcntl.h>

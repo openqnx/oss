@@ -13,7 +13,7 @@ BUILDSYS=autotools
 # configure requires XML::Simple in the perl it runs -- the build machine's,
 # which may not have it: the perl-xml-simple port's copy in staging (pure
 # Perl) is on PERL5LIB for that check.
-CONF_ENV=( PERL=/usr/bin/perl PERL5LIB="$STAGE_SYSROOT/usr/local/lib/perl5/site_perl/5.40.2" )
+CONF_ENV=( PERL=/usr/bin/perl PERL5LIB="$STAGE_SYSROOT/usr/local/lib/perl5/site_perl/5.44.0" )
 do_install() {
   make -C "$B" DESTDIR="$STAGE" install || return 1
   # #!/usr/bin/perl -w is the build machine's (hazard 105).

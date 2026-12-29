@@ -1,4 +1,4 @@
-# xnnpack 0-git-20250209
+# xnnpack 0-git-20260909
 
 > Optimized neural network inference operators for ARM and x86
 
@@ -8,7 +8,7 @@
 |---|---|
 | Upstream | https://github.com/google/XNNPACK.git |
 | Build system | CMake |
-| QNX patches | 2 |
+| QNX patches | 1 |
 | Build dependencies | [`cpuinfo`](../cpuinfo/) [`pthreadpool`](../pthreadpool/) [`fxdiv`](../fxdiv/) |
 | Run-time dependencies | [`pthreadpool`](../pthreadpool/) |
 | Targets | QNX SDP 8.0 — `aarch64le`, `x86_64` |
@@ -82,27 +82,22 @@ git clone --depth 1 --recurse-submodules --shallow-submodules \
 
 ### 3. Apply the QNX patches
 
-2 patch(es), each a separate file in [`patches/`](patches/), applied in order:
+1 patch(es), each a separate file in [`patches/`](patches/), applied in order:
 
 ```bash
-patch -p1 -d src/xnnpack < ports/xnnpack/patches/0001-qnx-from-qnx-ports.patch
-patch -p1 -d src/xnnpack < ports/xnnpack/patches/0002-qnx-no-cpuinfo-sme.patch
+patch -p1 -d src/xnnpack < ports/xnnpack/patches/0001-qnx-system-name.patch
 ```
 
-**[`0001-qnx-from-qnx-ports.patch`](patches/0001-qnx-from-qnx-ports.patch)** — Allow QNX build.
+**[`0001-qnx-system-name.patch`](patches/0001-qnx-system-name.patch)** — XNNPACK: accept QNX as a target system
 
-> Imported from qnx-ports/XNNPACK (e55b3998cadb...qnx_master); original authorship kept.
+> XNNPACK's CMakeLists.txt stops with "Unrecognized CMAKE_SYSTEM_NAME value
+> QNX": it lists the systems it knows. Nothing else in its build is specific
+> to the system name on this path (the generic POSIX code is used: pthreads,
+> mmap, sysconf), so QNX only has to be added to the list.
 >
->
-> ---
->  CMakeLists.txt | 2 +-
->  1 file changed, 1 insertion(+), 1 deletion(-)
+> The same one-line change qnx-ports/XNNPACK carries.
 
-Touches: `CMakeLists.txt` · Upstream status: QNX-specific (carried in the qnx-ports fork)
-
-**[`0002-qnx-no-cpuinfo-sme.patch`](patches/0002-qnx-no-cpuinfo-sme.patch)** — if defined(__QNX__)
-
-Touches: `src/configs/hardware-config.c`
+Touches: `CMakeLists.txt` · Upstream status: QNX-specific
 
 ### 4. Configure, build and install into the staging tree
 
@@ -121,19 +116,26 @@ cmake -S src/xnnpack -B build/$QNX_ARCH/xnnpack -G Ninja \
       -DFXDIV_SOURCE_DIR="$STAGE$PREFIX" \
       -DXNNPACK_ENABLE_KLEIDIAI=OFF \
       -DXNNPACK_ENABLE_AVXVNNIINT8=OFF \
-      -DXNNPACK_ENABLE_AVX512FP16=OFF \
       -DXNNPACK_ENABLE_AVX256VNNIGFNI=OFF \
+      -DXNNPACK_ENABLE_AVX512AMX=OFF \
+      -DXNNPACK_ENABLE_AVX512FP16=OFF \
       -DXNNPACK_ENABLE_AVX512BF16=OFF \
+      -DXNNPACK_ENABLE_ARM_SME=OFF \
+      -DXNNPACK_ENABLE_ARM_SME2=OFF \
       -DXNNPACK_BUILD_ALL_MICROKERNELS=OFF
 cmake --build build/$QNX_ARCH/xnnpack -j$(nproc)
 DESTDIR=$STAGE cmake --install build/$QNX_ARCH/xnnpack
 ```
 
+Why the configuration looks like this (from [`recipe.sh`](recipe.sh)):
+
+- XNNPACK has no releases; pinned to the commit TensorFlow Lite 2.22.1 uses (ports/tensorflow-lite), with the cpuinfo and pthreadpool of the same pins.
+
 Or all of steps 2–4 at once: `./scripts/qnxbuild -a $QNX_ARCH xnnpack`.
 
 ### 5. What it installs
 
-4 files under `/usr/local`: 1 shared-library entries, 2 headers.
+3 files under `/usr/local`: 1 shared-library entries, 1 headers.
 
 ```
 /usr/local/lib/libXNNPACK.so
@@ -213,26 +215,35 @@ Results recorded in [`tests/results/`](../../tests/results/) (`scripts/record-re
 | aarch64le | QEMU aarch64le, vanilla mkqnximage image | apk:local-dists | xnnpack 0_git20250209-r1 | ✅ PASS | 2026-11-01 | [log](../../tests/logs/aarch64le/xnnpack-0_git20250209-r1.log) |
 | aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | xnnpack 0_git20250209-r0 | ✅ PASS | 2026-11-25 | [log](../../tests/logs/8.0.6/aarch64le/xnnpack-0_git20250209-r0.log) |
 | aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | xnnpack 0_git20250209-r1 | ✅ PASS | 2026-11-28 | [log](../../tests/logs/8.0.6/aarch64le/xnnpack-0_git20250209-r1.log) |
+| aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | xnnpack 0_git20260909-r0 | ✅ PASS | 2026-12-29 | [log](../../tests/logs/8.0.6/aarch64le/xnnpack-0_git20260909-r0.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image | apk:local-dists | xnnpack 0_git20250209-r0 | ✅ PASS | 2026-10-31 | [log](../../tests/logs/x86_64/xnnpack-0_git20250209-r0.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image | apk:local-dists | xnnpack 0_git20250209-r1 | ✅ PASS | 2026-11-01 | [log](../../tests/logs/x86_64/xnnpack-0_git20250209-r1.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | xnnpack 0_git20250209-r0 | ✅ PASS | 2026-11-24 | [log](../../tests/logs/8.0.6/x86_64/xnnpack-0_git20250209-r0.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | xnnpack 0_git20250209-r1 | ✅ PASS | 2026-11-27 | [log](../../tests/logs/8.0.6/x86_64/xnnpack-0_git20250209-r1.log) |
+| x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | xnnpack 0_git20260909-r0 | ✅ PASS | 2026-12-29 | [log](../../tests/logs/8.0.6/x86_64/xnnpack-0_git20260909-r0.log) |
 
 The targets are stock QNX SDP 8.0 QEMU images; [docs/qemu-test-vms.md](../../docs/qemu-test-vms.md) shows how to build the same ones and run the same commands yourself.
 
 ## Versions
 
-This recipe builds **0-git-20250209**. Every version stays available: packages in `dists/8.0/<arch>/` (`apk add xnnpack=<version>`), sources in `ported/xnnpack/<version>/`, results per version in `tests/results/`. Newer upstream releases: `scripts/check-updates xnnpack`; port one with `scripts/port-update xnnpack`.
+This recipe builds **0-git-20260909**. Kept from earlier: `0-git-20250209` ([recipe and patches](versions/0-git-20250209/)). Every version stays available: packages in `dists/8.0/<arch>/` (`apk add xnnpack=<version>`), sources in `ported/xnnpack/<version>/`, results per version in `tests/results/`. Newer upstream releases: `scripts/check-updates xnnpack`; port one with `scripts/port-update xnnpack`.
 
 <details><summary>recipe.sh</summary>
 
 ```bash
-VERSION=0-git-20250209; GIT=https://github.com/google/XNNPACK.git; COMMIT=e55b3998cadb320188759aaada27328cbacc3253
+VERSION=0-git-20260909; GIT=https://github.com/google/XNNPACK.git; COMMIT=d89ef6669a14db203b3b7935b1b3862cb63fb6df
+# XNNPACK has no releases; pinned to the commit TensorFlow Lite 2.22.1 uses
+# (ports/tensorflow-lite), with the cpuinfo and pthreadpool of the same pins.
 DEPS="cpuinfo pthreadpool fxdiv"
 CMAKE_ARGS_EXTRA=( -DXNNPACK_BUILD_TESTS=OFF -DXNNPACK_BUILD_BENCHMARKS=OFF -DXNNPACK_USE_SYSTEM_LIBS=ON
                    -DXNNPACK_LIBRARY_TYPE=shared -DCMAKE_POSITION_INDEPENDENT_CODE=ON -DCPUINFO_SOURCE_DIR="$STAGE$PREFIX" -DPTHREADPOOL_SOURCE_DIR="$STAGE$PREFIX" -DFXDIV_SOURCE_DIR="$STAGE$PREFIX" -DXNNPACK_ENABLE_KLEIDIAI=OFF
-                   # GCC 12 (the QNX 8 compiler) does not know these newest x86 ISA extensions.
-                   -DXNNPACK_ENABLE_AVXVNNIINT8=OFF -DXNNPACK_ENABLE_AVX512FP16=OFF -DXNNPACK_ENABLE_AVX256VNNIGFNI=OFF -DXNNPACK_ENABLE_AVX512BF16=OFF -DXNNPACK_BUILD_ALL_MICROKERNELS=OFF )
+                   # The SDP's compiler is GCC 12: it cannot build the kernels for these
+                   # newest x86 extensions (upstream turns some off by itself, from the
+                   # compiler version), nor Arm SME/SME2, which the cpuinfo QNX layer
+                   # reports as absent.
+                   -DXNNPACK_ENABLE_AVXVNNIINT8=OFF -DXNNPACK_ENABLE_AVX256VNNIGFNI=OFF
+                   -DXNNPACK_ENABLE_AVX512AMX=OFF -DXNNPACK_ENABLE_AVX512FP16=OFF -DXNNPACK_ENABLE_AVX512BF16=OFF
+                   -DXNNPACK_ENABLE_ARM_SME=OFF -DXNNPACK_ENABLE_ARM_SME2=OFF -DXNNPACK_BUILD_ALL_MICROKERNELS=OFF )
 ```
 </details>
 

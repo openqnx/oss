@@ -1,0 +1,23 @@
+meson: accept a system that has statvfs() but no statfs().
+
+The configuration stops with "unable to determine number of arguments to
+statfs()" when neither the 2-argument nor the 4-argument call compiles.
+QNX has no statfs() at all, only statvfs(). The one user, metabuilder.c,
+already falls back to statvfs() (with f_basetype) when HAVE_STATFS is not
+defined, so the missing function is an error only when statvfs() is
+missing as well.
+
+Upstream-Status: Pending
+
+--- a/meson.build
++++ b/meson.build
+@@ -122,6 +122,9 @@
+   config_h.set('STATFS_ARGS', 2)
+ elif cc.compiles(statfs_code.format('statfs("/", &st, sizeof (st), 0)'))
+   config_h.set('STATFS_ARGS', 4)
++elif cc.has_function('statvfs')
++  # no statfs() at all (QNX): the code that uses it falls back to statvfs()
++  message('no statfs(): using statvfs()')
+ else
+   error('unable to determine number of arguments to statfs()')
+ endif

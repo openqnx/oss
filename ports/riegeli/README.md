@@ -1,4 +1,4 @@
-# riegeli 0_git20231212
+# riegeli 0_git20261218
 
 > File format for storing a sequence of records, typically protocol buffers
 
@@ -8,7 +8,7 @@
 |---|---|
 | Upstream | https://github.com/google/riegeli.git |
 | Build system | custom (see recipe) |
-| QNX patches | 4 |
+| QNX patches | 0 |
 | Build dependencies | [`abseil`](../abseil/) [`protobuf`](../protobuf/) [`brotli`](../brotli/) [`zstd`](../zstd/) [`snappy`](../snappy/) [`xz`](../xz/) [`zlib`](../zlib/) [`bzip2`](../bzip2/) [`lz4`](../lz4/) [`highwayhash`](../highwayhash/) |
 | Run-time dependencies | [`abseil`](../abseil/) [`brotli`](../brotli/) [`bzip2`](../bzip2/) [`highwayhash`](../highwayhash/) [`lz4`](../lz4/) [`protobuf`](../protobuf/) [`snappy`](../snappy/) [`xz`](../xz/) [`zlib`](../zlib/) [`zstd`](../zstd/) |
 | Targets | QNX SDP 8.0 — `aarch64le`, `x86_64` |
@@ -87,59 +87,7 @@ git clone --depth 1 --recurse-submodules --shallow-submodules \
 
 ### 3. Apply the QNX patches
 
-4 patch(es), each a separate file in [`patches/`](patches/), applied in order:
-
-```bash
-patch -p1 -d src/riegeli < ports/riegeli/patches/0001-qnx-from-qnx-ports.patch
-patch -p1 -d src/riegeli < ports/riegeli/patches/0002-installed-header-paths.patch
-patch -p1 -d src/riegeli < ports/riegeli/patches/0003-protobuf-error-collector.patch
-patch -p1 -d src/riegeli < ports/riegeli/patches/0004-protobuf-descriptor-names-string-view.patch
-```
-
-**[`0001-qnx-from-qnx-ports.patch`](patches/0001-qnx-from-qnx-ports.patch)** — riegeli on QNX, from QNX's port (github.com/qnx-ports/riegeli, tag
-
-> qnx-e54e4300-r0, commit 8eebcced): the CRC-32C digester computes with
-> abseil's absl::ExtendCrc32c() instead of the standalone crc32c library,
-> which is not ported to QNX; abseil is a dependency already, and QNX checked
-> that the result matches absl::ComputeCrc32c() bit for bit.
-
-Touches: `riegeli/digests/crc32c_digester.h` · Upstream status: Inappropriate [QNX's port, kept as QNX published it]
-
-**[`0002-installed-header-paths.patch`](patches/0002-installed-header-paths.patch)** — Include zlib's and LZ4's headers by their installed names, not Bazel paths.
-
-> Two sources name a dependency's header by the path it has in riegeli's
-> Bazel workspace rather than where the library installs it: the Adler-32
-> and CRC-32 digesters include zlib's "src/zconf.h" (zlib_reader.cc and
-> zlib_writer.cc already include "zconf.h"), and lz4_reader.h, a public
-> header, includes "third_party/lz4/lib/lz4.h". Outside Bazel (this port
-> builds with CMake, against the installed zlib and lz4) they are "zconf.h"
-> and "lz4.h".
-
-Touches: `riegeli/digests/adler32_digester.cc`, `riegeli/digests/crc32_digester.cc`, `riegeli/lz4/lz4_reader.h` · Upstream status: Pending
-
-**[`0003-protobuf-error-collector.patch`](patches/0003-protobuf-error-collector.patch)** — Override protobuf's RecordError(), the error-collector hook since protobuf 22.
-
-> protobuf 22 renamed the error-collector hooks and took string_view
-> arguments: io::ErrorCollector::AddError(int, ColumnNumber, const string&)
-> became RecordError(int, ColumnNumber, absl::string_view), and
-> DescriptorPool::ErrorCollector::AddError(...) RecordError(...); the old
-> names were removed in protobuf 26. This tree's protobuf is 29.3, so the
-> two collectors riegeli defines (text parsing, records metadata) override
-> the new names. Upstream riegeli made the same change later.
-
-Touches: `riegeli/messages/text_parse.cc`, `riegeli/messages/text_parse.h`, `riegeli/records/record_reader.cc` · Upstream status: Pending
-
-**[`0004-protobuf-descriptor-names-string-view.patch`](patches/0004-protobuf-descriptor-names-string-view.patch)** — Copy a descriptor name into the set of file names (string_view since protobuf 30).
-
-> Since protobuf 30 the descriptor name getters (FileDescriptor::name() and
-> the others) return absl::string_view instead of const std::string&.
-> RecordWriter's FileDescriptorCollector inserts the file name into a
-> flat_hash_set<std::string>, whose insert() takes no string_view ("no
-> matching function for call to ... insert(std::string_view)"). Make the
-> std::string explicitly; with the older protobuf this is the copy the set
-> made anyway. Upstream riegeli made the same kind of change later.
-
-Touches: `riegeli/records/record_writer.cc` · Upstream status: Pending
+None — the upstream source builds for QNX unmodified; everything QNX-specific is in the configuration below and in the shared toolchain files.
 
 ### 4. Configure, build and install into the staging tree
 
@@ -167,14 +115,14 @@ do_install() { DESTDIR="$STAGE" cmake --install "$B"; }
 
 Why the configuration looks like this (from [`recipe.sh`](recipe.sh)):
 
-- riegeli: Google's file format for sequences of records (protocol buffer messages or plain strings) with compression, checksums and recovery from damage -- libriegeli (its readers and writers, records, chunk encodings, Brotli/Zstd/Snappy/xz/zlib/bzip2/LZ4 compression) and describe_riegeli_file. With QNX's change (patches/0001, from github.com/qnx-ports/riegeli, tag qnx-e54e4300-r0; upstream commit e54e4300 of 2023-12-12 is what QNX's port is based on, and it builds against this tree's abseil 20240722).
-- Upstream builds only with Bazel. files/CMakeLists.txt builds the library from the same sources (all of riegeli/ except the TensorFlow ops). The protobuf code is generated with the host protoc the protobuf recipe built (the version its generated code must match). Left out: ReaderCFile()/ WriterCFile() (a Reader/Writer as a stdio FILE*), made with glibc's fopencookie(), which QNX's C library does not have. snappy is built without RTTI, so riegeli's snappy stream adapters are too. patches/0002: zlib's and LZ4's headers by their installed names (riegeli named them by Bazel paths); patches/0003: protobuf's error-collector interface since 22 (RecordError); patches/0004: descriptor names are string_view since protobuf 30.
+- riegeli: Google's file format for sequences of records (protocol buffer messages or plain strings) with compression, checksums and recovery from damage -- libriegeli (its readers and writers, records, chunk encodings, Brotli/Zstd/Snappy/xz/zlib/bzip2/LZ4 compression) and describe_riegeli_file. riegeli has no releases: pinned to a commit of its master branch. No patches: what the port changed in the 2023 commit is upstream now (CRC-32C with abseil, the installed names of zlib's and LZ4's headers, protobuf's newer interfaces).
+- Upstream builds only with Bazel. files/CMakeLists.txt builds the library from the same sources (all of riegeli/ except the TensorFlow ops). The protobuf code is generated with the host protoc the protobuf recipe built (the version its generated code must match). Left out: ReaderCFile()/ WriterCFile() (a Reader/Writer as a stdio FILE*), made with glibc's fopencookie(), which QNX's C library does not have. snappy is built without RTTI, so riegeli's snappy stream adapters are too. Also left out: the MD5 and SHA digesters (headers only), which include BoringSSL's <openssl/base.h>, and riegeli/gcs, which needs google-cloud-cpp.
 
 Or all of steps 2–4 at once: `./scripts/qnxbuild -a $QNX_ARCH riegeli`.
 
 ### 5. What it installs
 
-186 files under `/usr/local`: 3 shared-library entries, 1 programs, 182 headers.
+226 files under `/usr/local`: 3 shared-library entries, 1 programs, 222 headers.
 
 ```
 /usr/local/lib/libriegeli.so
@@ -262,18 +210,20 @@ Results recorded in [`tests/results/`](../../tests/results/) (`scripts/record-re
 | aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | riegeli 0_git20231212-r1 | ✅ PASS | 2026-11-28 | [log](../../tests/logs/8.0.6/aarch64le/riegeli-0_git20231212-r1.log) |
 | aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | riegeli 0_git20231212-r2 | ✅ PASS | 2026-12-22 | [log](../../tests/logs/8.0.6/aarch64le/riegeli-0_git20231212-r2.log) |
 | aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | riegeli 0_git20231212-r3 | ✅ PASS | 2026-12-25 | [log](../../tests/logs/8.0.6/aarch64le/riegeli-0_git20231212-r3.log) |
+| aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | riegeli 0_git20261218-r0 | ✅ PASS | 2026-12-29 | [log](../../tests/logs/8.0.6/aarch64le/riegeli-0_git20261218-r0.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image | apk:local-dists | riegeli 0_git20231212-r0 | ✅ PASS | 2026-11-01 | [log](../../tests/logs/x86_64/riegeli-0_git20231212-r0.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image | apk:local-dists | riegeli 0_git20231212-r1 | ✅ PASS | 2026-11-03 | [log](../../tests/logs/x86_64/riegeli-0_git20231212-r1.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | riegeli 0_git20231212-r0 | ✅ PASS | 2026-11-24 | [log](../../tests/logs/8.0.6/x86_64/riegeli-0_git20231212-r0.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | riegeli 0_git20231212-r1 | ✅ PASS | 2026-11-27 | [log](../../tests/logs/8.0.6/x86_64/riegeli-0_git20231212-r1.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | riegeli 0_git20231212-r2 | ✅ PASS | 2026-12-21 | [log](../../tests/logs/8.0.6/x86_64/riegeli-0_git20231212-r2.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | riegeli 0_git20231212-r3 | ✅ PASS | 2026-12-25 | [log](../../tests/logs/8.0.6/x86_64/riegeli-0_git20231212-r3.log) |
+| x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | riegeli 0_git20261218-r0 | ✅ PASS | 2026-12-29 | [log](../../tests/logs/8.0.6/x86_64/riegeli-0_git20261218-r0.log) |
 
 The targets are stock QNX SDP 8.0 QEMU images; [docs/qemu-test-vms.md](../../docs/qemu-test-vms.md) shows how to build the same ones and run the same commands yourself.
 
 ## Versions
 
-This recipe builds **0_git20231212**. Every version stays available: packages in `dists/8.0/<arch>/` (`apk add riegeli=<version>`), sources in `ported/riegeli/<version>/`, results per version in `tests/results/`. Newer upstream releases: `scripts/check-updates riegeli`; port one with `scripts/port-update riegeli`.
+This recipe builds **0_git20261218**. Kept from earlier: `0_git20231212` ([recipe and patches](versions/0_git20231212/)). Every version stays available: packages in `dists/8.0/<arch>/` (`apk add riegeli=<version>`), sources in `ported/riegeli/<version>/`, results per version in `tests/results/`. Newer upstream releases: `scripts/check-updates riegeli`; port one with `scripts/port-update riegeli`.
 
 <details><summary>recipe.sh</summary>
 
@@ -282,10 +232,11 @@ This recipe builds **0_git20231212**. Every version stays available: packages in
 # messages or plain strings) with compression, checksums and recovery from
 # damage -- libriegeli (its readers and writers, records, chunk encodings,
 # Brotli/Zstd/Snappy/xz/zlib/bzip2/LZ4 compression) and describe_riegeli_file.
-# With QNX's change (patches/0001, from github.com/qnx-ports/riegeli, tag
-# qnx-e54e4300-r0; upstream commit e54e4300 of 2023-12-12 is what QNX's port
-# is based on, and it builds against this tree's abseil 20240722).
-VERSION=0_git20231212; GIT=https://github.com/google/riegeli.git; COMMIT=e54e4300f61cc113e5da816952d20ae070fe7219
+# riegeli has no releases: pinned to a commit of its master branch. No patches:
+# what the port changed in the 2023 commit is upstream now (CRC-32C with
+# abseil, the installed names of zlib's and LZ4's headers, protobuf's newer
+# interfaces).
+VERSION=0_git20261218; GIT=https://github.com/google/riegeli.git; COMMIT=d5998e2f886bc4c4be2a61f9bb729ad02b176d4d
 DEPS="abseil protobuf brotli zstd snappy xz zlib bzip2 lz4 highwayhash"
 BUILDSYS=custom
 # Upstream builds only with Bazel. files/CMakeLists.txt builds the library
@@ -294,10 +245,9 @@ BUILDSYS=custom
 # (the version its generated code must match). Left out: ReaderCFile()/
 # WriterCFile() (a Reader/Writer as a stdio FILE*), made with glibc's
 # fopencookie(), which QNX's C library does not have. snappy is built without
-# RTTI, so riegeli's snappy stream adapters are too. patches/0002: zlib's and
-# LZ4's headers by their installed names (riegeli named them by Bazel paths);
-# patches/0003: protobuf's error-collector interface since 22 (RecordError);
-# patches/0004: descriptor names are string_view since protobuf 30.
+# RTTI, so riegeli's snappy stream adapters are too. Also left out: the MD5
+# and SHA digesters (headers only), which include BoringSSL's <openssl/base.h>,
+# and riegeli/gcs, which needs google-cloud-cpp.
 _host_protoc() { find "$BUILD_DIR/host/protobuf" -maxdepth 1 -name 'protoc*' -type f -perm -u+x | head -1; }
 do_configure() {
   cmake -S "$RECIPE_DIR/riegeli/files" -B "$B" -G Ninja -DCMAKE_TOOLCHAIN_FILE="$TOOLCHAIN_DIR/qnx-$QNX_ARCH.cmake" \

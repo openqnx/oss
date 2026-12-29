@@ -1,0 +1,34 @@
+Use the sysctl input module on QNX
+
+QNX's io-sock is FreeBSD's network stack: sysctl(NET_RT_IFLIST) returns the
+same if_msghdr records. Its struct if_data has no receive/transmit quota (that
+is Darwin's).
+
+Upstream-Status: Pending
+
+diff --git a/configure.ac b/configure.ac
+index 200bd57..20ef94e 100644
+--- a/configure.ac
++++ b/configure.ac
+@@ -196,7 +196,7 @@ case ${target_os} in
+ 	AC_DEFINE_UNQUOTED(SYS_SUNOS, "1", [operating system])
+     ;;
+ 
+-    *bsd*|dragonfly*)
++    *bsd*|dragonfly*|nto-qnx*)
+ 	AC_DEFINE_UNQUOTED(SYS_BSD, "1", [operating system])
+     ;;
+ 
+diff --git a/src/in_sysctl.c b/src/in_sysctl.c
+index 1cc10b9..4a54371 100644
+--- a/src/in_sysctl.c
++++ b/src/in_sysctl.c
+@@ -232,7 +232,7 @@ sysctl_read(void)
+ 		snprintf(info_buf, sizeof(info_buf), "%ju", (uintmax_t)ifm->ifm_data.ifi_metric);
+ 		element_update_info(e, "Metric", info_buf);
+ 
+-#if !(defined(__NetBSD__) || defined(__FreeBSD__) || defined(__OpenBSD__))
++#if !(defined(__NetBSD__) || defined(__FreeBSD__) || defined(__OpenBSD__) || defined(__QNX__))
+ 		snprintf(info_buf, sizeof(info_buf), "%u", ifm->ifm_data.ifi_recvquota);
+ 		element_update_info(e, "RX-Quota", info_buf);
+ 

@@ -1,0 +1,24 @@
+Find the time zone database of the tzdata port on QNX
+
+QNX has no /usr/share/zoneinfo; the tzdata port installs the database in
+/usr/local/share/zoneinfo. Without it every function that takes a time zone
+failed: "Cannot locate or parse timezone 'UTC': discover_tz_dir failed to
+find zoneinfo".
+
+Upstream-Status: QNX-specific
+
+--- a/cpp/src/arrow/vendored/datetime/tz.cpp
++++ b/cpp/src/arrow/vendored/datetime/tz.cpp
+@@ -499,7 +499,12 @@
+         throw runtime_error("discover_tz_dir failed to find zoneinfo\n");
+ #  elif !defined(__APPLE__)
+     CONSTDATA auto tz_dir_default = "/usr/share/zoneinfo";
++#    ifdef __QNX__
++    // where the tzdata component installs it
++    CONSTDATA auto tz_dir_buildroot = "/usr/local/share/zoneinfo";
++#    else
+     CONSTDATA auto tz_dir_buildroot = "/usr/share/zoneinfo/uclibc";
++#    endif
+ 
+     // Check special path which is valid for buildroot with uclibc builds
+     if(stat(tz_dir_buildroot, &sb) == 0 && S_ISDIR(sb.st_mode))

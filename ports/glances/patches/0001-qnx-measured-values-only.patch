@@ -1,0 +1,143 @@
+QNX: show only what is measured
+
+- cpu and percpu: psutil cannot tell user from system time on QNX and has all
+  busy time as "system" and 0 as "user". Show total and idle, as on systems
+  that do not report "user".
+- Process status: psutil gives the kernel's thread state. Glances shows the
+  first letter and counts "running" and "sleeping", so "receive" and "reply",
+  which are waiting states, looked like "R". Map them to psutil's constants.
+- system: show the release of QNX.
+
+Upstream-Status: QNX-specific
+
+diff --git a/glances/globals.py b/glances/globals.py
+index e40afda..75ee142 100644
+--- a/glances/globals.py
++++ b/glances/globals.py
+@@ -58,6 +58,7 @@ LINUX = sys.platform.startswith('linux')
+ MACOS = sys.platform.startswith('darwin')
+ SUNOS = sys.platform.startswith('sunos')
+ WINDOWS = sys.platform.startswith('win')
++QNX = sys.platform.startswith('qnx')
+ WSL = "linux" in platform.system().lower() and "microsoft" in platform.uname()[3].lower()
+ 
+ # Types
+diff --git a/glances/plugins/cpu/model.py b/glances/plugins/cpu/model.py
+index dc62a50..f7f17fe 100755
+--- a/glances/plugins/cpu/model.py
++++ b/glances/plugins/cpu/model.py
+@@ -35,6 +35,7 @@ from __future__ import annotations
+ from typing import Any, ClassVar
+ 
+ from glances.cpu_sampler import busy_percent, sampler
++from glances.globals import QNX
+ from glances.plugins.plugin.base import GlancesPluginBase
+ 
+ _DEFAULT_PERCENT_THRESHOLDS = {"careful": 50.0, "warning": 70.0, "critical": 90.0}
+@@ -204,6 +205,10 @@ class PluginModel(GlancesPluginBase[dict]):
+         out: dict[str, Any] = {}
+         # cpu_times_percent fields (subset declared in fields_description).
+         for name in ("user", "system", "idle", "nice", "iowait", "irq", "steal", "guest", "dpc"):
++            # QNX does not tell user from system time: psutil has it all as
++            # "system" and 0 as "user". Only total and idle are measured.
++            if QNX and name in ("user", "system"):
++                continue
+             if hasattr(agg, name):
+                 out[name] = getattr(agg, name)
+ 
+diff --git a/glances/plugins/percpu/model.py b/glances/plugins/percpu/model.py
+index 3b4e76d..2a9d54d 100755
+--- a/glances/plugins/percpu/model.py
++++ b/glances/plugins/percpu/model.py
+@@ -35,6 +35,7 @@ import sys
+ from typing import Any, ClassVar
+ 
+ from glances.cpu_sampler import busy_percent, sampler
++from glances.globals import QNX
+ from glances.plugins.plugin.base import GlancesPluginBase
+ 
+ 
+@@ -51,6 +52,9 @@ def _os_headers() -> list[str]:
+         return base + ["iowait", "idle", "irq", "nice", "steal", "guest"]
+     if p == "darwin":
+         return base + ["idle", "nice"]
++    if p.startswith("qnx"):
++        # user and system time are not told apart
++        return ["idle"]
+     if "bsd" in p:
+         return base + ["idle", "irq", "nice"]
+     if p in ("win32", "cygwin"):
+@@ -230,6 +234,8 @@ class PluginModel(GlancesPluginBase[list]):
+                 "dpc",
+                 "interrupt",
+             ):
++                if QNX and name in ("user", "system"):
++                    continue
+                 # Real fields only: hasattr() would read psutil 8.0's deprecated `interrupt` alias
+                 if name in cpu_times._fields:
+                     entry[name] = getattr(cpu_times, name)
+diff --git a/glances/plugins/percpu/render_curses.py b/glances/plugins/percpu/render_curses.py
+index 1443696..3d3f8bf 100644
+--- a/glances/plugins/percpu/render_curses.py
++++ b/glances/plugins/percpu/render_curses.py
+@@ -70,6 +70,9 @@ def _os_headers() -> list[str]:
+         return base + ["iowait", "idle", "irq", "nice", "steal", "guest"]
+     if p == "darwin":
+         return base + ["idle", "nice"]
++    if p.startswith("qnx"):
++        # user and system time are not told apart
++        return ["idle"]
+     if "bsd" in p:
+         return base + ["idle", "irq", "nice"]
+     if p in ("win32", "cygwin"):
+diff --git a/glances/plugins/system/model.py b/glances/plugins/system/model.py
+index fb8ed4e..848f2c2 100644
+--- a/glances/plugins/system/model.py
++++ b/glances/plugins/system/model.py
+@@ -103,7 +103,7 @@ class PluginModel(GlancesPluginBase[dict]):
+         if os_name == "Linux":
+             stats["linux_distro"] = _linux_distro()
+             stats["os_version"] = platform.release()
+-        elif os_name.endswith("BSD") or os_name == "SunOS":
++        elif os_name.endswith("BSD") or os_name in ("SunOS", "QNX"):
+             stats["os_version"] = platform.release()
+         elif os_name == "Darwin":
+             stats["os_version"] = platform.mac_ver()[0]
+diff --git a/glances/processes.py b/glances/processes.py
+index d99b2ba..8e36fd4 100644
+--- a/glances/processes.py
++++ b/glances/processes.py
+@@ -15,6 +15,7 @@ from glances.globals import (
+     BSD,
+     LINUX,
+     MACOS,
++    QNX,
+     WINDOWS,
+     dictlist_first_key_value,
+     list_of_namedtuple_to_list_of_dict,
+@@ -50,6 +51,16 @@ sort_for_human = {
+ PF_KTHREAD = 0x00200000
+ 
+ 
++# On QNX psutil gives the kernel's thread state. Everything that is not here is
++# a thread that waits for something ("receive", "reply", "condvar"...).
++QNX_STATUS = {
++    'running': psutil.STATUS_RUNNING,
++    'ready': psutil.STATUS_RUNNING,
++    'stopped': psutil.STATUS_STOPPED,
++    'dead': psutil.STATUS_ZOMBIE,
++}
++
++
+ class GlancesProcesses:
+     """Get processed stats using the psutil library."""
+ 
+@@ -547,6 +558,8 @@ class GlancesProcesses:
+                 info = p.as_dict(attrs=attrs, ad_value=None)
+             except (psutil.NoSuchProcess, SystemError):
+                 continue
++            if QNX and info.get('status') is not None:
++                info['status'] = QNX_STATUS.get(info['status'], psutil.STATUS_SLEEPING)
+             yield p, info
+ 
+     @staticmethod

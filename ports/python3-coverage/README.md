@@ -1,4 +1,4 @@
-# python3-coverage 7.18.0
+# python3-coverage 7.18.1
 
 > Code coverage measurement for Python
 
@@ -6,8 +6,8 @@
 
 | | |
 |---|---|
-| Upstream | https://files.pythonhosted.org/packages/17/f6/f3064179ce394e3013e95d0c04b9c479893b0ae59cba2a3da35e82618065/coverage-7.18.0-py3-none-any.whl |
-| SHA-256 | `b4f867fe47373534b6caed43cbe3882a0f14766aa272e448a1cfc78595538185` |
+| Upstream | https://files.pythonhosted.org/packages/e4/2d/27ee839feb643c61e1c836a1f259e7e8189368a27dfdd10729c4c1d8296e/coverage-7.18.1-py3-none-any.whl |
+| SHA-256 | `486a562b751ef2c6126841d18bfdea0b74ad499ddebf2ed9b0ed229102f85610` |
 | Build system | custom (see recipe) |
 | QNX patches | 0 |
 | Build dependencies | [`python3`](../python3/) |
@@ -79,10 +79,10 @@ source ./env.sh aarch64le              # or x86_64; once per shell
 ### 2. Get the upstream source
 
 ```bash
-URL=https://files.pythonhosted.org/packages/17/f6/f3064179ce394e3013e95d0c04b9c479893b0ae59cba2a3da35e82618065/coverage-7.18.0-py3-none-any.whl
+URL=https://files.pythonhosted.org/packages/e4/2d/27ee839feb643c61e1c836a1f259e7e8189368a27dfdd10729c4c1d8296e/coverage-7.18.1-py3-none-any.whl
 mkdir -p dist src/python3-coverage
 curl -fL -o dist/$(basename $URL) $URL
-echo "b4f867fe47373534b6caed43cbe3882a0f14766aa272e448a1cfc78595538185  dist/$(basename $URL)" | sha256sum -c -
+echo "486a562b751ef2c6126841d18bfdea0b74ad499ddebf2ed9b0ed229102f85610  dist/$(basename $URL)" | sha256sum -c -
 tar xf dist/$(basename $URL) -C src/python3-coverage --strip-components=1
 ```
 
@@ -126,7 +126,7 @@ The complete list is `stage/<arch>/.manifest/python3-coverage` after a build.
 ls dists/8.0/*/ | grep '^python3-coverage-'
 ```
 
-This writes `python3-coverage-<ver>-r0.tar.gz` (run time) and `python3-coverage-dev-<ver>-r0.tar.gz` (headers, pkg-config, CMake files, static libraries), the matching `.apk` files, and updates the repository index. The run-time dependencies recorded in the package are computed from the binaries.
+This writes `python3-coverage-<ver>-r0.tar.gz` (run time), the matching `.apk` files, and updates the repository index. The run-time dependencies recorded in the package are computed from the binaries.
 
 ## Run it on a target
 
@@ -267,6 +267,7 @@ Results recorded in [`tests/results/`](../../tests/results/) (`scripts/record-re
 | aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | python3-tornado 6.6.2-r0 | ✅ PASS | 2026-12-12 | [log](../../tests/logs/8.0.6/aarch64le/python3-tornado-6.6.2-r0.log) |
 | aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | python3-idna 3.22-r0 | ✅ PASS | 2026-12-21 | [log](../../tests/logs/8.0.6/aarch64le/python3-idna-3.22-r0.log) |
 | aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | python3-pygments 2.21.1-r0 | ✅ PASS | 2026-12-25 | [log](../../tests/logs/8.0.6/aarch64le/python3-pygments-2.21.1-r0.log) |
+| aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | python3-coverage 7.18.1-r0 | ✅ PASS | 2026-12-29 | [log](../../tests/logs/8.0.6/aarch64le/python3-coverage-7.18.1-r0.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image | apk:local-dists | python3-astor 0.8.1-r0 | ✅ PASS | 2026-11-01 | [log](../../tests/logs/x86_64/python3-astor-0.8.1-r0.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image | apk:local-dists | python3-async-generator 1.10-r0 | ✅ PASS | 2026-11-01 | [log](../../tests/logs/x86_64/python3-async-generator-1.10-r0.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image | apk:local-dists | python3-click 8.5.0-r0 | ✅ PASS | 2026-11-01 | [log](../../tests/logs/x86_64/python3-click-8.5.0-r0.log) |
@@ -338,12 +339,13 @@ Results recorded in [`tests/results/`](../../tests/results/) (`scripts/record-re
 | x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | python3-tornado 6.6.2-r0 | ✅ PASS | 2026-12-12 | [log](../../tests/logs/8.0.6/x86_64/python3-tornado-6.6.2-r0.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | python3-idna 3.22-r0 | ✅ PASS | 2026-12-21 | [log](../../tests/logs/8.0.6/x86_64/python3-idna-3.22-r0.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | python3-pygments 2.21.1-r0 | ✅ PASS | 2026-12-25 | [log](../../tests/logs/8.0.6/x86_64/python3-pygments-2.21.1-r0.log) |
+| x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | python3-coverage 7.18.1-r0 | ✅ PASS | 2026-12-29 | [log](../../tests/logs/8.0.6/x86_64/python3-coverage-7.18.1-r0.log) |
 
 The targets are stock QNX SDP 8.0 QEMU images; [docs/qemu-test-vms.md](../../docs/qemu-test-vms.md) shows how to build the same ones and run the same commands yourself.
 
 ## Versions
 
-This recipe builds **7.18.0**. Kept from earlier: `7.17.0` ([recipe and patches](versions/7.17.0/)), `7.17.4` ([recipe and patches](versions/7.17.4/)), `7.17.5` ([recipe and patches](versions/7.17.5/)). Every version stays available: packages in `dists/8.0/<arch>/` (`apk add python3-coverage=<version>`), sources in `ported/python3-coverage/<version>/`, results per version in `tests/results/`. Newer upstream releases: `scripts/check-updates python3-coverage`; port one with `scripts/port-update python3-coverage`.
+This recipe builds **7.18.1**. Kept from earlier: `7.17.0` ([recipe and patches](versions/7.17.0/)), `7.17.4` ([recipe and patches](versions/7.17.4/)), `7.17.5` ([recipe and patches](versions/7.17.5/)), `7.18.0` ([recipe and patches](versions/7.18.0/)). Every version stays available: packages in `dists/8.0/<arch>/` (`apk add python3-coverage=<version>`), sources in `ported/python3-coverage/<version>/`, results per version in `tests/results/`. Newer upstream releases: `scripts/check-updates python3-coverage`; port one with `scripts/port-update python3-coverage`.
 
 <details><summary>recipe.sh</summary>
 
@@ -351,9 +353,9 @@ This recipe builds **7.18.0**. Kept from earlier: `7.17.0` ([recipe and patches]
 # coverage: code coverage measurement for Python (the pure-Python tracer; no C tracer).
 # Pure Python: the published wheel is platform independent, so it is
 # installed as released (see scripts/lib/pywheel.sh).
-VERSION=7.18.0
-TARBALL=https://files.pythonhosted.org/packages/17/f6/f3064179ce394e3013e95d0c04b9c479893b0ae59cba2a3da35e82618065/coverage-7.18.0-py3-none-any.whl
-SHA256=b4f867fe47373534b6caed43cbe3882a0f14766aa272e448a1cfc78595538185
+VERSION=7.18.1
+TARBALL=https://files.pythonhosted.org/packages/e4/2d/27ee839feb643c61e1c836a1f259e7e8189368a27dfdd10729c4c1d8296e/coverage-7.18.1-py3-none-any.whl
+SHA256=486a562b751ef2c6126841d18bfdea0b74ad499ddebf2ed9b0ed229102f85610
 DEPS="python3"
 # Python modules are imported, not linked: what they need is named here.
 RUNTIME_DEPS="python3"

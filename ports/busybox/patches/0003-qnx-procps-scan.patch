@@ -1,0 +1,156 @@
+QNX: read processes through /proc/PID/ctl, for ps and pstree
+
+procps_scan() reads /proc/PID/stat, which QNX does not have: every process
+was skipped as "probably exited" and "busybox ps" printed only its header.
+Give QNX its own procps_scan(): parent, group, session, user, times and
+sizes come from the process manager through devctl() on /proc/PID/ctl, the
+name from /proc/PID/exefile and the arguments from /proc/PID/cmdline, which
+read_cmdline() already understands. This serves every applet that lists
+processes; pstree and ps are the ones enabled here.
+
+Upstream-Status: Pending
+---
+diff --git a/libbb/procps.c b/libbb/procps.c
+index de640d2..f41e180 100644
+--- a/libbb/procps.c
++++ b/libbb/procps.c
+@@ -267,6 +267,130 @@ if (memcmp(buf+4, S, sizeof(S)-1) == 0) { \
+ }
+ #endif
+ 
++#ifdef __QNX__
++/* QNX has no /proc/PID/stat, status or task/. What they hold comes from the
++ * process manager instead, through devctl() on /proc/PID/ctl. Fields QNX has
++ * no counterpart for (tty, nice, start_time in ticks) stay 0, "not known".
++ */
++# include <devctl.h>
++# include <sys/procfs.h>
++# include <sys/states.h>
++
++static unsigned long qnx_ns_to_ticks(uint64_t ns)
++{
++	return ns / (1000000000ULL / bb_clk_tck());
++}
++
++procps_status_t* FAST_FUNC procps_scan(procps_status_t* sp, int flags)
++{
++	if (!sp)
++		sp = alloc_procps_scan();
++
++	for (;;) {
++		struct dirent *entry;
++		char buf[PROCPS_BUFSIZE];
++		char filename[sizeof("/proc/%u/cmdline") + sizeof(int)*3];
++		procfs_info info;
++		unsigned pid;
++		int fd, n;
++
++		entry = readdir(sp->dir);
++		if (entry == NULL) {
++			free_procps_scan(sp);
++			return NULL;
++		}
++		pid = bb_strtou(entry->d_name, NULL, 10);
++		if (errno)
++			continue;
++
++		memset(&sp->vsz, 0, sizeof(*sp) - offsetof(procps_status_t, vsz));
++		sp->pid = pid;
++		IF_FEATURE_SHOW_THREADS(sp->main_thread_pid = pid;)
++		if (!(flags & ~PSSCAN_PID))
++			break; /* we needed only pid, we got it */
++
++		sprintf(filename, "/proc/%u/ctl", pid);
++		fd = open(filename, O_RDONLY);
++		if (fd < 0)
++			continue; /* process probably exited */
++		memset(&info, 0, sizeof(info));
++		if (devctl(fd, DCMD_PROC_INFO, &info, sizeof(info), NULL) != EOK) {
++			close(fd);
++			continue;
++		}
++		/* The process manager, pid 1, is its own parent on QNX. Say 0, as
++		 * Linux does for init: code that walks from a process to its
++		 * children would never end otherwise.
++		 */
++		sp->ppid = (info.parent == info.pid) ? 0 : info.parent;
++		sp->pgid = info.pgrp;
++		sp->sid = info.sid;
++		sp->uid = info.euid;
++		sp->gid = info.egid;
++#if ENABLE_FEATURE_PS_ADDITIONAL_COLUMNS
++		sp->ruid = info.uid;
++		sp->rgid = info.gid;
++#endif
++		sp->utime = qnx_ns_to_ticks(info.utime);
++		sp->stime = qnx_ns_to_ticks(info.stime);
++
++		if (flags & (PSSCAN_VSZ | PSSCAN_RSS)) {
++			procfs_asinfo as;
++
++			memset(&as, 0, sizeof(as));
++			if (devctl(fd, DCMD_PROC_ASINFO, &as, sizeof(as), NULL) == EOK) {
++				sp->vsz = as.as_used >> 10;
++				sp->rss = as.rss >> 10;
++			}
++		}
++		if (flags & PSSCAN_STATE) {
++			procfs_status st;
++
++			/* The first thread at or after tid 1 stands for the process */
++			memset(&st, 0, sizeof(st));
++			st.tid = 1;
++			sp->state[0] = 'S';
++			if (info.num_threads == 0)
++				sp->state[0] = 'Z';
++			else if (devctl(fd, DCMD_PROC_TIDSTATUS, &st, sizeof(st), NULL) == EOK) {
++				if (st.state == STATE_RUNNING || st.state == STATE_READY)
++					sp->state[0] = 'R';
++				else if (st.state == STATE_STOPPED)
++					sp->state[0] = 'T';
++			}
++			sp->state[1] = ' ';
++			sp->state[2] = ' ';
++		}
++		close(fd);
++
++		if (flags & (PSSCAN_COMM | PSSCAN_EXE)) {
++			sprintf(filename, "/proc/%u/exefile", pid);
++			n = read_to_buf(filename, buf);
++			if (flags & PSSCAN_COMM)
++				safe_strncpy(sp->comm, n > 0 && buf[0] ? bb_basename(buf) : "?", sizeof(sp->comm));
++			if (flags & PSSCAN_EXE) {
++				free(sp->exe);
++				sp->exe = n > 0 ? xstrdup(buf) : NULL;
++			}
++		}
++		if (flags & (PSSCAN_ARGV0 | PSSCAN_ARGVN)) {
++			free(sp->argv0);
++			sp->argv0 = NULL;
++			sp->argv_len = 0;
++			sprintf(filename, "/proc/%u/cmdline", pid);
++			n = read_to_buf(filename, buf);
++			if (n > 0) {
++				if (flags & PSSCAN_ARGVN)
++					sp->argv_len = n;
++				sp->argv0 = xmemdup(buf, n + 1);
++			}
++		}
++		break;
++	}
++
++	return sp;
++}
++#else /* !__QNX__ */
+ procps_status_t* FAST_FUNC procps_scan(procps_status_t* sp, int flags)
+ {
+ 	if (!sp)
+@@ -555,6 +679,8 @@ procps_status_t* FAST_FUNC procps_scan(procps_status_t* sp, int flags)
+ 	return sp;
+ }
+ 
++#endif /* !__QNX__ */
++
+ int FAST_FUNC read_cmdline(char *buf, int col, unsigned pid, const char *comm)
+ {
+ 	int sz;

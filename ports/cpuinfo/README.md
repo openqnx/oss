@@ -1,4 +1,4 @@
-# cpuinfo 0-git-20240417
+# cpuinfo 0-git-20260730
 
 > C library for detecting CPU features relevant to performance tuning
 
@@ -8,7 +8,7 @@
 |---|---|
 | Upstream | https://github.com/pytorch/cpuinfo.git |
 | Build system | CMake |
-| QNX patches | 2 |
+| QNX patches | 3 |
 | Build dependencies | none |
 | Run-time dependencies | none (QNX SDP only) |
 | Targets | QNX SDP 8.0 — `aarch64le`, `x86_64` |
@@ -78,32 +78,53 @@ git clone --depth 1 --recurse-submodules --shallow-submodules \
 
 ### 3. Apply the QNX patches
 
-2 patch(es), each a separate file in [`patches/`](patches/), applied in order:
+3 patch(es), each a separate file in [`patches/`](patches/), applied in order:
 
 ```bash
-patch -p1 -d src/cpuinfo < ports/cpuinfo/patches/0001-qnx-from-qnx-ports.patch
-patch -p1 -d src/cpuinfo < ports/cpuinfo/patches/0002-qnx-topology-and-current-cpu.patch
+patch -p1 -d src/cpuinfo < ports/cpuinfo/patches/0001-qnx-layer.patch
+patch -p1 -d src/cpuinfo < ports/cpuinfo/patches/0002-qnx-x86-avx2-fma3-from-cpuid.patch
+patch -p1 -d src/cpuinfo < ports/cpuinfo/patches/0003-qnx-topology-and-current-cpu.patch
 ```
 
-**[`0001-qnx-from-qnx-ports.patch`](patches/0001-qnx-from-qnx-ports.patch)** — Import QNX port
+**[`0001-qnx-layer.patch`](patches/0001-qnx-layer.patch)** — cpuinfo: a QNX layer
 
-> Imported from qnx-ports/cpuinfo (3c8b1533ac03dd6531ab6e7b9245d488f13a82a5...qnx); original authorship kept.
+> cpuinfo has no QNX support: on QNX it builds as an "unsupported platform",
+> cpuinfo_initialize() always fails, and XNNPACK and ruy then cannot detect
+> the processor.
 >
+> This is the QNX layer of qnx-ports/build-files (ports/pytorch/patches/
+> v2.3.1/cpuinfo.patch, revision 6f1507550d656edafbf8bcc826a196da1b00c459,
+> where the reasons for the individual changes are recorded), in the form
+> ports/executorch carries and regenerated against the cpuinfo commit
+> TensorFlow Lite 2.22.1 pins (8ce83db8); the changes are the same:
+> - src/qnx/api.c describes the processors, the core and the caches from the
+>   system page;
+> - src/api.c and src/init.c hand out its tables on QNX;
+> - the feature queries of include/cpuinfo.h do not read cpuinfo_isa there (the
+>   layer does not fill it, and on ARM nothing defines it): they answer from
+>   the system page, with a constant, or "absent";
+> - CMakeLists.txt accepts QNX and compiles the layer.
+
+Touches: `CMakeLists.txt`, `include/cpuinfo.h`, `src/api.c`, `src/init.c`, `src/qnx/api.c`, `src/qnx/api.h` · Upstream status: QNX-specific
+
+**[`0002-qnx-x86-avx2-fma3-from-cpuid.patch`](patches/0002-qnx-x86-avx2-fma3-from-cpuid.patch)** — cpuinfo: on QNX x86_64, take AVX2 and FMA3 from CPUID
+
+> The QNX layer answers cpuinfo_has_x86_avx2() and cpuinfo_has_x86_fma3() with
+> a constant "true" on every x86_64 system. XNNPACK chooses its micro-kernels
+> from these answers when it initialises, so on a processor without AVX2 or
+> FMA3 (an older or low-power CPU, or an emulated one) the XNNPACK delegate
+> would run AVX2/FMA3 code and the process would end with an illegal
+> instruction.
 >
-> ---
->  CMakeLists.txt    |   18 +-
->  include/cpuinfo.h |  252 +++---
->  src/api.c         |   98 ++-
->  src/init.c        |   14 +-
->  src/qnx/api.c     | 1876 +++++++++++++++++++++++++++++++++++++++++++++
->  src/qnx/api.h     |   36 +
->  6 files changed, 2183 insertions(+), 111 deletions(-)
->  create mode 100644 src/qnx/api.c
->  create mode 100644 src/qnx/api.h
+> The layer already runs CPUID for the processor signature and the cache
+> sizes. Read the two feature bits there as well (FMA3: leaf 1 ECX bit 12,
+> AVX2: leaf 7 subleaf 0 EBX bit 5), valid only when the system page reports
+> AVX as usable, which is what cpuinfo_has_x86_avx() answers from. Before
+> cpuinfo_initialize() both read as absent.
 
-Touches: `CMakeLists.txt`, `include/cpuinfo.h`, `src/api.c`, `src/init.c`, `src/qnx/api.c`, `src/qnx/api.h` … · Upstream status: QNX-specific (carried in the qnx-ports fork)
+Touches: `include/cpuinfo.h`, `src/qnx/api.c` · Upstream status: QNX-specific
 
-**[`0002-qnx-topology-and-current-cpu.patch`](patches/0002-qnx-topology-and-current-cpu.patch)** — QNX: fill in the cluster, package, cache counts and the current processor.
+**[`0003-qnx-topology-and-current-cpu.patch`](patches/0003-qnx-topology-and-current-cpu.patch)** — QNX: fill in the cluster, package, cache counts and the current processor.
 
 > The QNX layer left the cluster and package descriptions empty (TODO) and the
 > cache counts at zero, so cpuinfo_get_package(0) reported no processors and
@@ -133,7 +154,7 @@ DESTDIR=$STAGE cmake --install build/$QNX_ARCH/cpuinfo
 
 Why the configuration looks like this (from [`recipe.sh`](recipe.sh)):
 
-- pytorch/cpuinfo has no releases; pinned to the commit the qnx-ports QNX branch is based on.
+- pytorch/cpuinfo has no releases; pinned to the commit TensorFlow Lite 2.22.1 uses (ports/tensorflow-lite), together with pthreadpool and xnnpack. patches/: the QNX layer (cpuinfo has none), from qnx-ports.
 
 Or all of steps 2–4 at once: `./scripts/qnxbuild -a $QNX_ARCH cpuinfo`.
 
@@ -218,22 +239,26 @@ Results recorded in [`tests/results/`](../../tests/results/) (`scripts/record-re
 | aarch64le | QEMU aarch64le, vanilla mkqnximage image | apk:local-dists | cpuinfo 0_git20240417-r0 | ✅ PASS | 2026-11-01 | [log](../../tests/logs/aarch64le/cpuinfo-0_git20240417-r0.log) |
 | aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | cpuinfo 0_git20240417-r0 | ✅ PASS | 2026-11-24 | [log](../../tests/logs/8.0.6/aarch64le/cpuinfo-0_git20240417-r0.log) |
 | aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | cpuinfo 0_git20240417-r1 | ✅ PASS | 2026-11-27 | [log](../../tests/logs/8.0.6/aarch64le/cpuinfo-0_git20240417-r1.log) |
+| aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | cpuinfo 0_git20260730-r0 | ✅ PASS | 2026-12-29 | [log](../../tests/logs/8.0.6/aarch64le/cpuinfo-0_git20260730-r0.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image | apk:local-dists | cpuinfo 0_git20240417-r0 | ✅ PASS | 2026-10-31 | [log](../../tests/logs/x86_64/cpuinfo-0_git20240417-r0.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image | apk:local-dists | cpuinfo 0_git20240417-r0 | ✅ PASS | 2026-11-01 | [log](../../tests/logs/x86_64/cpuinfo-0_git20240417-r0.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | cpuinfo 0_git20240417-r0 | ✅ PASS | 2026-11-24 | [log](../../tests/logs/8.0.6/x86_64/cpuinfo-0_git20240417-r0.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | cpuinfo 0_git20240417-r1 | ✅ PASS | 2026-11-27 | [log](../../tests/logs/8.0.6/x86_64/cpuinfo-0_git20240417-r1.log) |
+| x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | cpuinfo 0_git20260730-r0 | ✅ PASS | 2026-12-29 | [log](../../tests/logs/8.0.6/x86_64/cpuinfo-0_git20260730-r0.log) |
 
 The targets are stock QNX SDP 8.0 QEMU images; [docs/qemu-test-vms.md](../../docs/qemu-test-vms.md) shows how to build the same ones and run the same commands yourself.
 
 ## Versions
 
-This recipe builds **0-git-20240417**. Every version stays available: packages in `dists/8.0/<arch>/` (`apk add cpuinfo=<version>`), sources in `ported/cpuinfo/<version>/`, results per version in `tests/results/`. Newer upstream releases: `scripts/check-updates cpuinfo`; port one with `scripts/port-update cpuinfo`.
+This recipe builds **0-git-20260730**. Kept from earlier: `0-git-20240417` ([recipe and patches](versions/0-git-20240417/)). Every version stays available: packages in `dists/8.0/<arch>/` (`apk add cpuinfo=<version>`), sources in `ported/cpuinfo/<version>/`, results per version in `tests/results/`. Newer upstream releases: `scripts/check-updates cpuinfo`; port one with `scripts/port-update cpuinfo`.
 
 <details><summary>recipe.sh</summary>
 
 ```bash
-# pytorch/cpuinfo has no releases; pinned to the commit the qnx-ports QNX branch is based on.
-VERSION=0-git-20240417; GIT=https://github.com/pytorch/cpuinfo.git; COMMIT=3c8b1533ac03dd6531ab6e7b9245d488f13a82a5
+# pytorch/cpuinfo has no releases; pinned to the commit TensorFlow Lite 2.22.1
+# uses (ports/tensorflow-lite), together with pthreadpool and xnnpack. patches/:
+# the QNX layer (cpuinfo has none), from qnx-ports.
+VERSION=0-git-20260730; GIT=https://github.com/pytorch/cpuinfo.git; COMMIT=8ce83db858065145192c97af90cb668ad72a12e9
 CMAKE_ARGS_EXTRA=( -DCPUINFO_BUILD_TOOLS=OFF -DCPUINFO_BUILD_UNIT_TESTS=OFF -DCPUINFO_BUILD_MOCK_TESTS=OFF
                    -DCPUINFO_BUILD_BENCHMARKS=OFF -DCPUINFO_LIBRARY_TYPE=shared -DCMAKE_POSITION_INDEPENDENT_CODE=ON )
 ```

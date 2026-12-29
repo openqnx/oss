@@ -1,0 +1,42 @@
+Read physical memory with mmap_device_memory() on QNX.
+
+dmidecode opens /dev/mem and refuses to go on unless it is a character device
+that mmap() accepts. On QNX physical memory is mapped by address with
+mmap_device_memory(), which needs root or the "map physical memory" ability.
+The mapping is read only and is removed at once.
+
+diff --git a/util.c b/util.c
+index 7903c3e..b5b3dc5 100644
+--- a/util.c
++++ b/util.c
+@@ -183,6 +183,30 @@ void *mem_chunk(off_t base, size_t len, const char *devmem)
+ 	void *mmp;
+ #endif
+ 
++#ifdef __QNX__
++	/*
++	 * Physical memory is mapped by address, without a device file. A file
++	 * given with option -d or --from-dump is still read as a file.
++	 */
++	if (strcmp(devmem, "/dev/mem") == 0)
++	{
++		mmoffset = base % sysconf(_SC_PAGESIZE);
++		mmp = mmap_device_memory(NULL, mmoffset + len, PROT_READ, 0,
++					 base - mmoffset);
++		if (mmp == MAP_FAILED)
++		{
++			perror("Can't map physical memory");
++			return NULL;
++		}
++		if ((p = malloc(len)) == NULL)
++			perror("malloc");
++		else
++			safe_memcpy(p, (u8 *)mmp + mmoffset, len);
++		munmap_device_memory(mmp, mmoffset + len);
++		return p;
++	}
++#endif /* __QNX__ */
++
+ 	/*
+ 	 * Safety check: if running as root, devmem is expected to be a
+ 	 * character device file.

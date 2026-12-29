@@ -1,0 +1,31 @@
+Name the platform on QNX without <features.h>.
+
+platform.hpp includes glibc's <features.h> on every system that is not
+Windows, macOS or FreeBSD, to tell glibc from musl. QNX has no such header,
+so nothing that includes platform.hpp compiled. QNX is added to the systems
+that skip the check, and DuckDBPlatform() names it "qnx" (qnx_amd64,
+qnx_arm64) instead of "linux": extensions built for Linux cannot be loaded
+by a QNX process.
+
+Upstream-Status: Pending
+
+--- a/src/include/duckdb/common/platform.hpp
++++ b/src/include/duckdb/common/platform.hpp
+@@ -15,7 +15,7 @@
+ #define DUCKDB_QUOTE_DEFINE(x)      DUCKDB_QUOTE_DEFINE_IMPL(x)
+ #endif
+ 
+-#if defined(_WIN32) || defined(__APPLE__) || defined(__FreeBSD__)
++#if defined(_WIN32) || defined(__APPLE__) || defined(__FreeBSD__) || defined(__QNX__)
+ #else
+ #if !defined(_GNU_SOURCE)
+ #define _GNU_SOURCE
+@@ -58,6 +58,8 @@
+ 	os = "osx";
+ #elif defined(__FreeBSD__)
+ 	os = "freebsd";
++#elif defined(__QNX__)
++	os = "qnx";
+ #endif
+ #if defined(__aarch64__) || defined(__ARM_ARCH_ISA_A64)
+ 	arch = "arm64";

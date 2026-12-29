@@ -1,0 +1,55 @@
+Find the interface addresses on QNX: libsocket and BSD socket addresses.
+
+- getifaddrs()/freeifaddrs() are in libsocket on QNX, not in libc, and
+  ctypes.util.find_library() finds no library on a QNX target (it asks
+  ldconfig, gcc or ld). The loader is asked for libsocket by its soname.
+- QNX's struct sockaddr starts with sa_len and a one-byte sa_family, like
+  the BSDs (io-sock is the FreeBSD stack). With the Linux layout the family
+  was read from both bytes and no address was recognised: QNX takes the
+  BSD structures.
+
+Upstream-Status: QNX-specific
+
+--- a/ifaddr/_posix.py
++++ b/ifaddr/_posix.py
+@@ -20,6 +20,7 @@
+ 
+ 
+ import os
++import sys
+ import ctypes.util
+ import ipaddress
+ import collections
+@@ -44,7 +45,12 @@ ifaddrs._fields_ = [
+     ('ifa_netmask', ctypes.POINTER(shared.sockaddr)),
+ ]
+ 
+-libc = ctypes.CDLL(ctypes.util.find_library("socket" if os.uname()[0] == "SunOS" else "c"), use_errno=True)  # type: ignore
++if sys.platform.startswith("qnx"):
++    # getifaddrs() is in libsocket, and find_library() finds nothing on a QNX
++    # target (no ldconfig, gcc or ld): the loader is asked by soname.
++    libc = ctypes.CDLL("libsocket.so.4", use_errno=True)
++else:
++    libc = ctypes.CDLL(ctypes.util.find_library("socket" if os.uname()[0] == "SunOS" else "c"), use_errno=True)  # type: ignore
+ 
+ 
+ def get_adapters(include_unconfigured: bool = False) -> Iterable[shared.Adapter]:
+--- a/ifaddr/_shared.py
++++ b/ifaddr/_shared.py
+@@ -23,6 +23,7 @@ import ctypes
+ import socket
+ import ipaddress
+ import platform
++import sys
+ 
+ from typing import List, Optional, Tuple, Union
+ 
+@@ -118,7 +119,7 @@ class IP(object):
+         )
+ 
+ 
+-if platform.system() == "Darwin" or "BSD" in platform.system():
++if platform.system() == "Darwin" or "BSD" in platform.system() or sys.platform.startswith("qnx"):
+ 
+     # BSD derived systems use marginally different structures
+     # than either Linux or Windows.

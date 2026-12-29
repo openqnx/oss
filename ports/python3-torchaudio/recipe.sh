@@ -10,7 +10,7 @@ VERSION=2.11.1; GIT=https://github.com/pytorch/audio.git; REF=v2.11.1
 # its README says 2.11 "works with torch 2.11 and with every future torch
 # release" (built against PyTorch's stable C ABI, TORCH_TARGET_VERSION 2.10;
 # requirement torch>=2.11) and that there will be no release per torch
-# version -- so there is no 2.15 and 2.11.1 is the one for torch 2.15.0.
+# version -- so there is no 2.15 or 2.16 and 2.11.1 is the one for torch 2.16.0.
 #
 # What is built (upstream's setup.py, unchanged): torchaudio/lib/_torchaudio.so
 # and libtorchaudio.so, which torchaudio loads with torch.ops.load_library;
@@ -38,13 +38,13 @@ PT_LIBDIR="$PREFIX/opt/pytorch/lib"
 # code (cpp_extension) runs, none of its files is packaged, and its headers and
 # libraries are not used (see the sitecustomize below). The same wheel as
 # python3-torchvision's.
-HOST_TORCH_WHL=torch-2.15.0+cpu-cp314-cp314-manylinux_2_28_x86_64.whl
-HOST_TORCH_URL=https://download-r2.pytorch.org/whl/cpu/torch-2.15.0%2Bcpu-cp314-cp314-manylinux_2_28_x86_64.whl
-HOST_TORCH_SHA256=f089c94912c955269a20e5fee6b6a371209b610849c9ece26e908a748d87a723
+HOST_TORCH_WHL=torch-2.16.0+cpu-cp314-cp314-manylinux_2_28_x86_64.whl
+HOST_TORCH_URL=https://download-r2.pytorch.org/whl/cpu/torch-2.16.0%2Bcpu-cp314-cp314-manylinux_2_28_x86_64.whl
+HOST_TORCH_SHA256=829879eec072385f61e5bd371a2e55fd8e6e23068e58eb6562ea5c933a3fd47e
 do_configure() {
   local pt="$STAGE$PREFIX/opt/pytorch" sp="$STAGE$PREFIX/lib/python$QNX_PYV/site-packages" w="$WS/dist/$HOST_TORCH_WHL"
   local tv; tv=$(sed -n 's/^VERSION=\([^;]*\).*/\1/p' "$WS/ports/pytorch/recipe.sh")
-  [ "$tv" = 2.15.0 ] || { echo "ports/pytorch builds $tv, the build-machine torch here is 2.15.0: update HOST_TORCH_*"; return 1; }
+  [ "$tv" = 2.16.0 ] || { echo "ports/pytorch builds $tv, the build-machine torch here is 2.16.0: update HOST_TORCH_*"; return 1; }
   [ -f "$pt/lib/libtorch_cpu.so" ] && [ -f "$pt/include/torch/csrc/stable/library.h" ] || { echo "no staged libtorch in $pt: build the pytorch component first"; return 1; }
   [ -f "$sp/torch/__init__.py" ] || { echo "no staged torch package: build python3-torch first"; return 1; }
   mkdir -p "$WS/dist"

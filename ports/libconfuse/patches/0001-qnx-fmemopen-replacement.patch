@@ -1,0 +1,36 @@
+Read a configuration from memory through a temporary file on QNX.
+
+cfg_parse_buf() and included buffers are read through fmemopen(). The SDP has
+neither that nor funopen(), and the build stopped with "no fmemopen()
+replacement". Both callers only read, so a temporary file does the same, as in
+upstream's replacement for Windows.
+
+diff --git a/src/fmemopen.c b/src/fmemopen.c
+index 3826848..ea660c7 100644
+--- a/src/fmemopen.c
++++ b/src/fmemopen.c
+@@ -176,6 +176,24 @@ FILE *fmemopen(void *buf, size_t len, const char *type)
+ 	return fp;
+ }
+ 
++#elif defined(__QNX__)
++/* Neither fmemopen() nor funopen(): a temporary file, only read by callers. */
++FILE *fmemopen(void *buf, size_t len, const char *type)
++{
++	FILE *fp = tmpfile();
++
++	(void)type;
++	if (!fp)
++		return NULL;
++
++	if (fwrite(buf, 1, len, fp) != len || fseek(fp, 0, SEEK_SET) != 0) {
++		fclose(fp);
++		return NULL;
++	}
++
++	return fp;
++}
++
+ #else
+ #error Sorry, this platform currently has no fmemopen() replacement.
+ #endif

@@ -92,7 +92,7 @@ DESTDIR=$STAGE cmake --install build/$QNX_ARCH/geos
 
 Why the configuration looks like this (from [`recipe.sh`](recipe.sh)):
 
-- geos: <what it is, in one line>. Ported by request; see ports/geos/README.md. <why it is built the way it is: options, what is left out and why>
+- geos: geometry engine: the C++ port of JTS (intersections, buffers, unions, validity) with a C API.
 
 Or all of steps 2–4 at once: `./scripts/qnxbuild -a $QNX_ARCH geos`.
 
@@ -192,10 +192,10 @@ This recipe builds **3.15.1**. Every version stays available: packages in `dists
 <details><summary>recipe.sh</summary>
 
 ```bash
-# geos: <what it is, in one line>. Ported by request; see ports/geos/README.md.
-# <why it is built the way it is: options, what is left out and why>
+# geos: geometry engine: the C++ port of JTS (intersections, buffers, unions, validity)
+# with a C API.
 VERSION=3.15.1; GIT=https://github.com/libgeos/geos.git; REF=3.15.1
-DEPS=""            # components it needs first (ports/<name>), space separated
+DEPS=""
 BUILDSYS=cmake
 CMAKE_ARGS_EXTRA=( -DBUILD_TESTING=OFF )
 ```

@@ -1,4 +1,4 @@
-# python3-scikit-build 0.19.1
+# python3-scikit-build 1.0.1
 
 > Build system for Python extensions that drives CMake from setuptools (classic scikit-build)
 
@@ -6,11 +6,11 @@
 
 | | |
 |---|---|
-| Upstream | https://files.pythonhosted.org/packages/c7/ce/8ec52888f74a3e849a56bfe0a6d48d93646ac95ad4ff22915639a4393ea6/scikit_build-0.19.1.tar.gz |
-| SHA-256 | `b9a8d07fca2d5d10d93220bc57a685161d72af1fc76285d55c564ddaa862e584` |
+| Upstream | https://files.pythonhosted.org/packages/7b/d0/dda9a59a5c01258d52830b0012b491fa591b98c9103865c0eab14b57e39c/scikit_build-1.0.1.tar.gz |
+| SHA-256 | `5c89d4ee1ee66af27b4a97b1abc302e773923d2e2ff44287074135d3e617e438` |
 | Build system | custom (see recipe) |
-| QNX patches | 1 |
-| Build dependencies | [`python3`](../python3/) [`python3-distro`](../python3-distro/) [`python3-packaging`](../python3-packaging/) [`python3-setuptools`](../python3-setuptools/) [`python3-wheel`](../python3-wheel/) |
+| QNX patches | 0 |
+| Build dependencies | [`python3`](../python3/) [`python3-scikit-build-core`](../python3-scikit-build-core/) [`python3-setuptools`](../python3-setuptools/) |
 | Run-time dependencies | none (QNX SDP only) |
 | Targets | QNX SDP 8.0 — `aarch64le`, `x86_64` |
 | On-target test | [`test_python3_scikit_build`](../../tests/src/) |
@@ -68,44 +68,27 @@ source ./env.sh aarch64le              # or x86_64; once per shell
 **Build the dependencies first** (19 component(s)), or let `qnxbuild` do it:
 
 ```bash
-./scripts/qnxbuild python3 python3-distro python3-packaging python3-setuptools python3-wheel
+./scripts/qnxbuild python3 python3-scikit-build-core python3-setuptools
 ```
 
 <details><summary>Full build chain (19)</summary>
 
-[`bzip2`](../bzip2/) [`expat`](../expat/) [`gdbm`](../gdbm/) [`gettext`](../gettext/) [`libffi`](../libffi/) [`libiconv`](../libiconv/) [`libunistring`](../libunistring/) [`ncurses`](../ncurses/) [`openssl`](../openssl/) [`python3`](../python3/) [`python3-distro`](../python3-distro/) [`python3-packaging`](../python3-packaging/) [`python3-setuptools`](../python3-setuptools/) [`python3-wheel`](../python3-wheel/) [`readline`](../readline/) [`sqlite`](../sqlite/) [`xz`](../xz/) [`zlib`](../zlib/) [`zstd`](../zstd/)
+[`bzip2`](../bzip2/) [`expat`](../expat/) [`gdbm`](../gdbm/) [`gettext`](../gettext/) [`libffi`](../libffi/) [`libiconv`](../libiconv/) [`libunistring`](../libunistring/) [`ncurses`](../ncurses/) [`openssl`](../openssl/) [`python3`](../python3/) [`python3-packaging`](../python3-packaging/) [`python3-pathspec`](../python3-pathspec/) [`python3-scikit-build-core`](../python3-scikit-build-core/) [`python3-setuptools`](../python3-setuptools/) [`readline`](../readline/) [`sqlite`](../sqlite/) [`xz`](../xz/) [`zlib`](../zlib/) [`zstd`](../zstd/)
 </details>
 
 ### 2. Get the upstream source
 
 ```bash
-URL=https://files.pythonhosted.org/packages/c7/ce/8ec52888f74a3e849a56bfe0a6d48d93646ac95ad4ff22915639a4393ea6/scikit_build-0.19.1.tar.gz
+URL=https://files.pythonhosted.org/packages/7b/d0/dda9a59a5c01258d52830b0012b491fa591b98c9103865c0eab14b57e39c/scikit_build-1.0.1.tar.gz
 mkdir -p dist src/python3-scikit-build
 curl -fL -o dist/$(basename $URL) $URL
-echo "b9a8d07fca2d5d10d93220bc57a685161d72af1fc76285d55c564ddaa862e584  dist/$(basename $URL)" | sha256sum -c -
+echo "5c89d4ee1ee66af27b4a97b1abc302e773923d2e2ff44287074135d3e617e438  dist/$(basename $URL)" | sha256sum -c -
 tar xf dist/$(basename $URL) -C src/python3-scikit-build --strip-components=1
 ```
 
 ### 3. Apply the QNX patches
 
-1 patch(es), each a separate file in [`patches/`](patches/), applied in order:
-
-```bash
-patch -p1 -d src/python3-scikit-build < ports/python3-scikit-build/patches/0001-qnx-platform.patch
-```
-
-**[`0001-qnx-platform.patch`](patches/0001-qnx-platform.patch)** — Know QNX as a platform (the BSD/Unix defaults).
-
-> skbuild.platform_specifics.get_platform() picks the CMake generators to
-> try from platform.system(). QNX was not in its list, so every build
-> driven by scikit-build stopped on a QNX host with "Unsupported platform:
-> qnx. Please contact the scikit-build team." QNX is handled like the BSDs:
-> the plain Unix platform, which tries Ninja and then Unix Makefiles.
->
-> The same change is carried in the qnx-ports fork of scikit-build (branch
-> qnx-0.19.1, "Add QNX Support").
-
-Touches: `skbuild/platform_specifics/platform_factory.py` · Upstream status: QNX-specific (carried in the qnx-ports fork)
+None — the upstream source builds for QNX unmodified; everything QNX-specific is in the configuration below and in the shared toolchain files.
 
 ### 4. Configure, build and install into the staging tree
 
@@ -129,14 +112,14 @@ do_install() { qnx_py_install; }
 
 Why the configuration looks like this (from [`recipe.sh`](recipe.sh)):
 
-- scikit-build: the setuptools wrapper that builds a Python package's C/C++/Fortran/Cython extensions with CMake -- skbuild.setup() in a package's setup.py runs CMake (configure, build, install into a private directory) and hands the results to setuptools; it also ships the CMake modules such projects use (FindPythonExtensions, UseCython, FindNumPy, ...). 0.19.1 is the last release of this "classic" implementation, which the setup.py files written for it need. scikit-build 1.0 is a different thing: a thin layer over scikit-build-core (ports/python3-scikit-build-core). Pure Python. Built from the source distribution (hatchling with the hatch-vcs and hatch-fancy-pypi-readme plugins, installed into the build's own host environment), which takes the patch. Patch 0001: QNX is a platform scikit-build knows. At run time it imports distutils, which Python 3.12 and later take from setuptools.
+- scikit-build: skbuild.setup() for a package's setup.py -- the package's C/C++/Fortran/Cython extensions are built with CMake and the results are handed to setuptools; it also ships the CMake modules such projects use (FindPythonExtensions, UseCython, FindNumPy, FindF2PY, ...). From 1.0 on this is a thin layer over scikit-build-core (ports/python3-scikit-build-core): skbuild.setup() is the setup() of scikit-build-core's setuptools plugin, the CMake modules are offered through the "cmake.module" entry point, and of the classic modules only what setup.py files commonly use is kept (skbuild.constants: skbuild_plat_name, CMAKE_INSTALL_DIR; skbuild.cmaker: get_cmake_version; skbuild.exceptions: SKBuildError). The platform table of the classic implementation is gone, and with it the QNX patch 0.19.1 needed. Pure Python. Built from the source distribution (hatchling with the hatch-vcs and hatch-fancy-pypi-readme plugins, installed into the build's own host environment).
 - Python modules are imported, not linked: what they need is named here.
 
 Or all of steps 2–4 at once: `./scripts/qnxbuild -a $QNX_ARCH python3-scikit-build`.
 
 ### 5. What it installs
 
-49 files under `/usr/local`.
+26 files under `/usr/local`.
 
 The complete list is `stage/<arch>/.manifest/python3-scikit-build` after a build.
 
@@ -147,7 +130,7 @@ The complete list is `stage/<arch>/.manifest/python3-scikit-build` after a build
 ls dists/8.0/*/ | grep '^python3-scikit-build-'
 ```
 
-This writes `python3-scikit-build-<ver>-r0.tar.gz` (run time) and `python3-scikit-build-dev-<ver>-r0.tar.gz` (headers, pkg-config, CMake files, static libraries), the matching `.apk` files, and updates the repository index. The run-time dependencies recorded in the package are computed from the binaries.
+This writes `python3-scikit-build-<ver>-r0.tar.gz` (run time), the matching `.apk` files, and updates the repository index. The run-time dependencies recorded in the package are computed from the binaries.
 
 ## Run it on a target
 
@@ -196,54 +179,63 @@ PASS python3-scikit-build
 2. **Staging audits** (`scripts/check-all`) over what it installs: every undefined symbol resolvable, no library taken from the SDP where this tree builds one, development links present, no duplicate files, no host binaries or build paths, no private copies of libc, every DT_NEEDED a plain soname.
 3. **On the target**: [`test_python3_scikit_build`](../../tests/src/) -- a program linked against python3-scikit-build the way an application would be -- run on QNX 8.0, each check printing `ok`/`FAIL`:
 
-   - scikit-build 0.19.1
-   - skbuild.setup is there
-   - Unix Makefiles
-   - options: bdist_wheel is left for setuptools, the CMake executable is taken
-   - -DFOO:BOOL=ON
-   - to_unix_path
-   - pkg/data/one.json
-   - a missing MANIFEST.in gives no files
-   - a CMake that cannot be run: SKBuildError
+   - scikit-build 1.0.1
+   - setup
+   - skbuild.setup wraps the setup() of scikit-build-core's setuptools plugin
+   - the plugin's setup() keywords are registered: …
+   - entry point cmake.module: skbuild
+   - outside skbuild.setup() the entry point names the empty directory
+   - inside skbuild.setup() it names the CMake modules
    - FindPythonExtensions.cmake
+   - skbuild.constants warns that it is kept for old setup.py files
+   - skbuild_plat_name() is …
+   - CMAKE_INSTALL_DIR() is …
+   - SKBUILD_DIR
+   - SKBuildError is setuptools' SetupError
+   - a CMake that cannot be run: SKBuildError
+   - skbuild.…: DeprecationWarning, and an attribute gives AttributeError
+   - skbuild.setup() builds the wheel of a pure Python package
+   - the wheel holds the package: …
 
 Results recorded in [`tests/results/`](../../tests/results/) (`scripts/record-results`, `scripts/verify-on-target`):
 
 | Arch | Target | Installed from | Version | Result | Date | Log |
 |---|---|---|---|---|---|---|
 | aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | python3-scikit-build 0.19.1-r0 | ✅ PASS | 2026-12-11 | [log](../../tests/logs/8.0.6/aarch64le/python3-scikit-build-0.19.1-r0.log) |
+| aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | python3-scikit-build 1.0.1-r0 | ✅ PASS | 2026-12-29 | [log](../../tests/logs/8.0.6/aarch64le/python3-scikit-build-1.0.1-r0.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | python3-scikit-build 0.19.1-r0 | ✅ PASS | 2026-12-10 | [log](../../tests/logs/8.0.6/x86_64/python3-scikit-build-0.19.1-r0.log) |
+| x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | python3-scikit-build 1.0.1-r0 | ✅ PASS | 2026-12-29 | [log](../../tests/logs/8.0.6/x86_64/python3-scikit-build-1.0.1-r0.log) |
 
 The targets are stock QNX SDP 8.0 QEMU images; [docs/qemu-test-vms.md](../../docs/qemu-test-vms.md) shows how to build the same ones and run the same commands yourself.
 
 ## Versions
 
-This recipe builds **0.19.1**. Every version stays available: packages in `dists/8.0/<arch>/` (`apk add python3-scikit-build=<version>`), sources in `ported/python3-scikit-build/<version>/`, results per version in `tests/results/`. Newer upstream releases: `scripts/check-updates python3-scikit-build`; port one with `scripts/port-update python3-scikit-build`.
+This recipe builds **1.0.1**. Kept from earlier: `0.19.1` ([recipe and patches](versions/0.19.1/)). Every version stays available: packages in `dists/8.0/<arch>/` (`apk add python3-scikit-build=<version>`), sources in `ported/python3-scikit-build/<version>/`, results per version in `tests/results/`. Newer upstream releases: `scripts/check-updates python3-scikit-build`; port one with `scripts/port-update python3-scikit-build`.
 
 <details><summary>recipe.sh</summary>
 
 ```bash
-# scikit-build: the setuptools wrapper that builds a Python package's
-# C/C++/Fortran/Cython extensions with CMake -- skbuild.setup() in a
-# package's setup.py runs CMake (configure, build, install into a private
-# directory) and hands the results to setuptools; it also ships the CMake
-# modules such projects use (FindPythonExtensions, UseCython, FindNumPy,
-# ...).
-# 0.19.1 is the last release of this "classic" implementation, which the
-# setup.py files written for it need. scikit-build 1.0 is a different
-# thing: a thin layer over scikit-build-core (ports/python3-scikit-build-core).
+# scikit-build: skbuild.setup() for a package's setup.py -- the package's
+# C/C++/Fortran/Cython extensions are built with CMake and the results are
+# handed to setuptools; it also ships the CMake modules such projects use
+# (FindPythonExtensions, UseCython, FindNumPy, FindF2PY, ...).
+# From 1.0 on this is a thin layer over scikit-build-core
+# (ports/python3-scikit-build-core): skbuild.setup() is the setup() of
+# scikit-build-core's setuptools plugin, the CMake modules are offered
+# through the "cmake.module" entry point, and of the classic modules only
+# what setup.py files commonly use is kept (skbuild.constants:
+# skbuild_plat_name, CMAKE_INSTALL_DIR; skbuild.cmaker: get_cmake_version;
+# skbuild.exceptions: SKBuildError). The platform table of the classic
+# implementation is gone, and with it the QNX patch 0.19.1 needed.
 # Pure Python. Built from the source distribution (hatchling with the
 # hatch-vcs and hatch-fancy-pypi-readme plugins, installed into the build's
-# own host environment), which takes the patch. Patch 0001: QNX is a
-# platform scikit-build knows.
-# At run time it imports distutils, which Python 3.12 and later take from
-# setuptools.
-VERSION=0.19.1
-TARBALL=https://files.pythonhosted.org/packages/c7/ce/8ec52888f74a3e849a56bfe0a6d48d93646ac95ad4ff22915639a4393ea6/scikit_build-0.19.1.tar.gz
-SHA256=b9a8d07fca2d5d10d93220bc57a685161d72af1fc76285d55c564ddaa862e584
-DEPS="python3 python3-distro python3-packaging python3-setuptools python3-wheel"
+# own host environment).
+VERSION=1.0.1
+TARBALL=https://files.pythonhosted.org/packages/7b/d0/dda9a59a5c01258d52830b0012b491fa591b98c9103865c0eab14b57e39c/scikit_build-1.0.1.tar.gz
+SHA256=5c89d4ee1ee66af27b4a97b1abc302e773923d2e2ff44287074135d3e617e438
+DEPS="python3 python3-scikit-build-core python3-setuptools"
 # Python modules are imported, not linked: what they need is named here.
-RUNTIME_DEPS="python3 python3-distro python3-packaging python3-setuptools python3-wheel"
+RUNTIME_DEPS="python3 python3-scikit-build-core python3-setuptools"
 BUILDSYS=custom
 source "$WS/scripts/lib/pywheel.sh"
 do_fetch() { qnx_py_fetch_sdist; }

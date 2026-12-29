@@ -1,0 +1,21 @@
+Accept interface names of three letters
+
+A list of devices that ends in " all" is reduced to "all". The check compares
+find(" all") with length - 4, and for a value of three characters both are
+string::npos: "nload lo0" (or re0, wm0) showed every interface instead of the
+one asked for.
+
+Upstream-Status: Pending
+
+--- a/src/settingfilter.cpp
++++ b/src/settingfilter.cpp
+@@ -94,7 +94,8 @@
+ void SettingFilterExclusive::substituteExclusive(string& value)
+ {
+     if(value.find(m_exclusive + " ") == 0 ||
+-       value.find(string(" ") + m_exclusive) == value.length() - (m_exclusive.length() + 1) ||
++       (value.length() > m_exclusive.length() &&
++        value.find(string(" ") + m_exclusive) == value.length() - (m_exclusive.length() + 1)) ||
+        value.find(string(" ") + m_exclusive + " ") != string::npos
+       )
+         value = m_exclusive;

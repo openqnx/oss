@@ -108,7 +108,7 @@ DESTDIR=$STAGE cmake --install build/$QNX_ARCH/libnfc
 
 Why the configuration looks like this (from [`recipe.sh`](recipe.sh)):
 
-- libnfc: <what it is, in one line>. Ported by request; see ports/libnfc/README.md. <why it is built the way it is: options, what is left out and why>
+- libnfc: NFC reader library and its nfc-* programs.
 - Readers on a serial line (PN532 UART, ACR122S, ARYGON) are built. The two USB drivers (ACR122 USB, PN53x USB) need the old libusb 0.1 API, which is not ported, and are off; PC/SC is off as upstream has it.
 
 Or all of steps 2–4 at once: `./scripts/qnxbuild -a $QNX_ARCH libnfc`.
@@ -218,8 +218,7 @@ This recipe builds **1.8.0**. Every version stays available: packages in `dists/
 <details><summary>recipe.sh</summary>
 
 ```bash
-# libnfc: <what it is, in one line>. Ported by request; see ports/libnfc/README.md.
-# <why it is built the way it is: options, what is left out and why>
+# libnfc: NFC reader library and its nfc-* programs.
 VERSION=1.8.0; GIT=https://github.com/nfc-tools/libnfc.git; REF=libnfc-1.8.0
 # Readers on a serial line (PN532 UART, ACR122S, ARYGON) are built. The two USB drivers
 # (ACR122 USB, PN53x USB) need the old libusb 0.1 API, which is not ported, and are off;

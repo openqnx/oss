@@ -1,4 +1,4 @@
-# python3-debugpy 1.8.22
+# python3-debugpy 1.8.23
 
 > Debug Adapter Protocol implementation for Python
 
@@ -6,8 +6,8 @@
 
 | | |
 |---|---|
-| Upstream | https://files.pythonhosted.org/packages/44/9d/3cb6693342acf96802dba89934a5b8da43c201d764ebd1f2c0514a3d42bd/debugpy-1.8.22.tar.gz |
-| SHA-256 | `e489c7268e1c7b41e13b438d9c533d2a7af73fb59bf8cd30fead8286c1c39c4e` |
+| Upstream | https://files.pythonhosted.org/packages/b9/df/62636635a1611edd5cbaac9f0c1eeedde0fe0947bd8a118902a6a70ab8e2/debugpy-1.8.23.tar.gz |
+| SHA-256 | `d4c40b0cb666e65218873ffaafa355fe03fd7f23f4aba1b2e79f4c5086c99c8c` |
 | Build system | custom (see recipe) |
 | QNX patches | 0 |
 | Build dependencies | [`python3`](../python3/) |
@@ -79,10 +79,10 @@ source ./env.sh aarch64le              # or x86_64; once per shell
 ### 2. Get the upstream source
 
 ```bash
-URL=https://files.pythonhosted.org/packages/44/9d/3cb6693342acf96802dba89934a5b8da43c201d764ebd1f2c0514a3d42bd/debugpy-1.8.22.tar.gz
+URL=https://files.pythonhosted.org/packages/b9/df/62636635a1611edd5cbaac9f0c1eeedde0fe0947bd8a118902a6a70ab8e2/debugpy-1.8.23.tar.gz
 mkdir -p dist src/python3-debugpy
 curl -fL -o dist/$(basename $URL) $URL
-echo "e489c7268e1c7b41e13b438d9c533d2a7af73fb59bf8cd30fead8286c1c39c4e  dist/$(basename $URL)" | sha256sum -c -
+echo "d4c40b0cb666e65218873ffaafa355fe03fd7f23f4aba1b2e79f4c5086c99c8c  dist/$(basename $URL)" | sha256sum -c -
 tar xf dist/$(basename $URL) -C src/python3-debugpy --strip-components=1
 ```
 
@@ -142,7 +142,7 @@ The complete list is `stage/<arch>/.manifest/python3-debugpy` after a build.
 ls dists/8.0/*/ | grep '^python3-debugpy-'
 ```
 
-This writes `python3-debugpy-<ver>-r0.tar.gz` (run time) and `python3-debugpy-dev-<ver>-r0.tar.gz` (headers, pkg-config, CMake files, static libraries), the matching `.apk` files, and updates the repository index. The run-time dependencies recorded in the package are computed from the binaries.
+This writes `python3-debugpy-<ver>-r0.tar.gz` (run time), the matching `.apk` files, and updates the repository index. The run-time dependencies recorded in the package are computed from the binaries.
 
 ## Run it on a target
 
@@ -210,13 +210,15 @@ Results recorded in [`tests/results/`](../../tests/results/) (`scripts/record-re
 | Arch | Target | Installed from | Version | Result | Date | Log |
 |---|---|---|---|---|---|---|
 | aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | python3-debugpy 1.8.22-r0 | ✅ PASS | 2026-12-12 | [log](../../tests/logs/8.0.6/aarch64le/python3-debugpy-1.8.22-r0.log) |
+| aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | python3-debugpy 1.8.23-r0 | ✅ PASS | 2026-12-29 | [log](../../tests/logs/8.0.6/aarch64le/python3-debugpy-1.8.23-r0.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | python3-debugpy 1.8.22-r0 | ✅ PASS | 2026-12-13 | [log](../../tests/logs/8.0.6/x86_64/python3-debugpy-1.8.22-r0.log) |
+| x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | python3-debugpy 1.8.23-r0 | ✅ PASS | 2026-12-29 | [log](../../tests/logs/8.0.6/x86_64/python3-debugpy-1.8.23-r0.log) |
 
 The targets are stock QNX SDP 8.0 QEMU images; [docs/qemu-test-vms.md](../../docs/qemu-test-vms.md) shows how to build the same ones and run the same commands yourself.
 
 ## Versions
 
-This recipe builds **1.8.22**. Every version stays available: packages in `dists/8.0/<arch>/` (`apk add python3-debugpy=<version>`), sources in `ported/python3-debugpy/<version>/`, results per version in `tests/results/`. Newer upstream releases: `scripts/check-updates python3-debugpy`; port one with `scripts/port-update python3-debugpy`.
+This recipe builds **1.8.23**. Kept from earlier: `1.8.22` ([recipe and patches](versions/1.8.22/)). Every version stays available: packages in `dists/8.0/<arch>/` (`apk add python3-debugpy=<version>`), sources in `ported/python3-debugpy/<version>/`, results per version in `tests/results/`. Newer upstream releases: `scripts/check-updates python3-debugpy`; port one with `scripts/port-update python3-debugpy`.
 
 <details><summary>recipe.sh</summary>
 
@@ -239,9 +241,9 @@ This recipe builds **1.8.22**. Every version stays available: packages in `dists
 # a release Python's own flags do: without them the Python headers' asserts
 # leave the build machine's include paths in the extensions.
 # Its console scripts are written as launchers in bin/ (qnx_py_scripts).
-VERSION=1.8.22
-TARBALL=https://files.pythonhosted.org/packages/44/9d/3cb6693342acf96802dba89934a5b8da43c201d764ebd1f2c0514a3d42bd/debugpy-1.8.22.tar.gz
-SHA256=e489c7268e1c7b41e13b438d9c533d2a7af73fb59bf8cd30fead8286c1c39c4e
+VERSION=1.8.23
+TARBALL=https://files.pythonhosted.org/packages/b9/df/62636635a1611edd5cbaac9f0c1eeedde0fe0947bd8a118902a6a70ab8e2/debugpy-1.8.23.tar.gz
+SHA256=d4c40b0cb666e65218873ffaafa355fe03fd7f23f4aba1b2e79f4c5086c99c8c
 DEPS="python3"
 RUNTIME_DEPS="python3"
 BUILDSYS=custom

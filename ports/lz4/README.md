@@ -1,4 +1,4 @@
-# lz4 1.11.1
+# lz4 1.12.0
 
 > Fast lossless compression library and tool (LZ4)
 
@@ -6,7 +6,7 @@
 
 | | |
 |---|---|
-| Upstream | https://github.com/lz4/lz4.git (tag `v1.11.1`) |
+| Upstream | https://github.com/lz4/lz4.git (tag `v1.12.0`) |
 | Build system | CMake |
 | QNX patches | 0 |
 | Build dependencies | none |
@@ -72,7 +72,7 @@ No other component has to be built first.
 ### 2. Get the upstream source
 
 ```bash
-git clone --depth 1 -b v1.11.1 --recurse-submodules --shallow-submodules \
+git clone --depth 1 -b v1.12.0 --recurse-submodules --shallow-submodules \
     https://github.com/lz4/lz4.git src/lz4
 ```
 
@@ -107,7 +107,7 @@ Or all of steps 2–4 at once: `./scripts/qnxbuild -a $QNX_ARCH lz4`.
 ```
 /usr/local/lib/liblz4.so
 /usr/local/lib/liblz4.so.1
-/usr/local/lib/liblz4.so.1.11.1
+/usr/local/lib/liblz4.so.1.12.0
 ```
 
 The complete list is `stage/<arch>/.manifest/lz4` after a build.
@@ -181,22 +181,24 @@ Results recorded in [`tests/results/`](../../tests/results/) (`scripts/record-re
 | aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | lz4 1.10.0-r0 | ✅ PASS | 2026-11-21 | [log](../../tests/logs/8.0.6/aarch64le/lz4-1.10.0-r0.log) |
 | aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | lz4 1.11.1-r0 | ✅ PASS | 2026-11-24 | [log](../../tests/logs/8.0.6/aarch64le/lz4-1.11.1-r0.log) |
 | aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | lz4 1.11.1-r1 | ✅ PASS | 2026-11-27 | [log](../../tests/logs/8.0.6/aarch64le/lz4-1.11.1-r1.log) |
+| aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | lz4 1.12.0-r0 | ✅ PASS | 2026-12-29 | [log](../../tests/logs/8.0.6/aarch64le/lz4-1.12.0-r0.log) |
 | x86_64 | QEMU x86_64 (mkqnximage image + SDP runtime libraries) | bundle | – | ✅ PASS | 2026-10-30 | – |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image | apk:local-dists | lz4 1.10.0-r0 | ✅ PASS | 2026-11-01 | [log](../../tests/logs/x86_64/lz4-1.10.0-r0.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | lz4 1.10.0-r0 | ✅ PASS | 2026-11-21 | [log](../../tests/logs/8.0.6/x86_64/lz4-1.10.0-r0.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | lz4 1.11.1-r0 | ✅ PASS | 2026-11-24 | [log](../../tests/logs/8.0.6/x86_64/lz4-1.11.1-r0.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | lz4 1.11.1-r1 | ✅ PASS | 2026-11-27 | [log](../../tests/logs/8.0.6/x86_64/lz4-1.11.1-r1.log) |
+| x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | lz4 1.12.0-r0 | ✅ PASS | 2026-12-29 | [log](../../tests/logs/8.0.6/x86_64/lz4-1.12.0-r0.log) |
 
 The targets are stock QNX SDP 8.0 QEMU images; [docs/qemu-test-vms.md](../../docs/qemu-test-vms.md) shows how to build the same ones and run the same commands yourself.
 
 ## Versions
 
-This recipe builds **1.11.1**. Kept from earlier: `1.10.0` ([recipe and patches](versions/1.10.0/)). Every version stays available: packages in `dists/8.0/<arch>/` (`apk add lz4=<version>`), sources in `ported/lz4/<version>/`, results per version in `tests/results/`. Newer upstream releases: `scripts/check-updates lz4`; port one with `scripts/port-update lz4`.
+This recipe builds **1.12.0**. Kept from earlier: `1.10.0` ([recipe and patches](versions/1.10.0/)), `1.11.1` ([recipe and patches](versions/1.11.1/)). Every version stays available: packages in `dists/8.0/<arch>/` (`apk add lz4=<version>`), sources in `ported/lz4/<version>/`, results per version in `tests/results/`. Newer upstream releases: `scripts/check-updates lz4`; port one with `scripts/port-update lz4`.
 
 <details><summary>recipe.sh</summary>
 
 ```bash
-VERSION=1.11.1; GIT=https://github.com/lz4/lz4.git; REF=v1.11.1
+VERSION=1.12.0; GIT=https://github.com/lz4/lz4.git; REF=v1.12.0
 SUBDIR=build/cmake
 CMAKE_ARGS_EXTRA=( -DBUILD_SHARED_LIBS=ON -DBUILD_STATIC_LIBS=ON
                    -DLZ4_BUILD_CLI=OFF -DLZ4_BUILD_LEGACY_LZ4C=OFF

@@ -1,0 +1,31 @@
+Restart getopt() with optreset on QNX
+
+The options are parsed twice. QNX's getopt() is BSD-derived: the second pass
+needs optreset = 1 as on the BSDs, declared in <getopt.h>.
+
+Upstream-Status: Pending
+
+diff --git a/ttyplot.c b/ttyplot.c
+index 4694681..abbd3dd 100644
+--- a/ttyplot.c
++++ b/ttyplot.c
+@@ -39,6 +39,10 @@
+ #include <sys/stat.h>
+ #include <fcntl.h>
+ 
++#ifdef __QNX__
++#include <getopt.h>  // optreset
++#endif
++
+ #ifdef __OpenBSD__
+ #include <err.h>
+ #endif
+@@ -1218,7 +1222,7 @@ int main(int argc, char *argv[]) {
+     // in addition.
+     optind = 1;
+ #if defined(__OpenBSD__) || defined(__FreeBSD__) || defined(__NetBSD__) || \
+-    defined(__DragonFly__) || defined(__APPLE__)
++    defined(__DragonFly__) || defined(__APPLE__) || defined(__QNX__)
+     optreset = 1;
+ #endif
+ 

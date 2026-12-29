@@ -1,0 +1,63 @@
+Find the addresses of the interface on QNX.
+
+iftop tells sent from received by the MAC address of the interface, and by its
+IP addresses where there is no link-level header. The network stack of QNX has
+the BSD interface, but the code for the BSDs is selected by the names of those
+systems, so no MAC address was found; the IPv6 address is looked up only with
+USE_GETIFADDRS, which configure never sets. Take both from getifaddrs(). An
+interface without a 6-byte link address (loopback) has no MAC address, instead
+of one of zeros.
+
+Print the bytes of the MAC address as unsigned: where char is signed, 8c came
+out as ffffff8c.
+
+diff --git a/addrs_ioctl.c b/addrs_ioctl.c
+index 870c83b..2812838 100644
+--- a/addrs_ioctl.c
++++ b/addrs_ioctl.c
+@@ -25,6 +25,11 @@
+ #include <net/if_dl.h>
+ #endif
+ 
++#ifdef __QNX__
++#define USE_GETIFADDRS
++#include <net/if_dl.h>
++#endif
++
+ #ifdef USE_GETIFADDRS
+ #include <ifaddrs.h>
+ #endif
+@@ -108,6 +113,20 @@ get_addrs_ioctl(char *interface, char if_hw_addr[], struct in_addr *if_ip_addr,
+       got_hw_addr = 1;
+     }
+   }
++#elif defined __QNX__
++  /* The AF_LINK entry of the interface; none on the loopback interface. */
++  if (getifaddrs(&ifas) == 0) {
++    for (ifa = ifas; ifa != NULL && !got_hw_addr; ifa = ifa->ifa_next) {
++      struct sockaddr_dl *sdl = (struct sockaddr_dl *) ifa->ifa_addr;
++
++      if (sdl != NULL && sdl->sdl_family == AF_LINK && sdl->sdl_alen == 6
++            && strcmp(ifa->ifa_name, interface) == 0) {
++        memcpy(if_hw_addr, LLADDR(sdl), 6);
++        got_hw_addr = 1;
++      }
++    }
++    freeifaddrs(ifas);
++  }
+ #else
+   fprintf(stderr, "Cannot obtain hardware address on this platform\n");
+ #endif
+diff --git a/iftop.c b/iftop.c
+index a090dcf..c755e9a 100644
+--- a/iftop.c
++++ b/iftop.c
+@@ -713,7 +713,7 @@ void packet_init() {
+     if(have_hw_addr) {
+       fprintf(stderr, "MAC address is:");
+       for (i = 0; i < 6; ++i)
+-	fprintf(stderr, "%c%02x", i ? ':' : ' ', (unsigned int)if_hw_addr[i]);
++	fprintf(stderr, "%c%02x", i ? ':' : ' ', (unsigned int)(unsigned char)if_hw_addr[i]);
+       fprintf(stderr, "\n");
+     }
+     

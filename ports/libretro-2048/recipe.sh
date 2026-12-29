@@ -1,5 +1,5 @@
 # 2048 (the puzzle game). A libretro core: a shared library RetroArch loads.
-VERSION=0-git-20241227; GIT=https://github.com/libretro/libretro-2048.git; COMMIT=86e02d3c2dd76858db7370f5df1ccfc33b3abee1
+VERSION=0-git-20260819; GIT=https://github.com/libretro/libretro-2048.git; COMMIT=39333f7b13dc4daea7c151d9c38d22b961246343
 BUILDSYS=custom
 # Makefile.libretro: the plain Makefile in this repository is an NMake file
 # for MSVC ("Makefile:1: *** missing separator").

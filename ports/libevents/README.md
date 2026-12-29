@@ -114,7 +114,7 @@ The complete list is `stage/<arch>/.manifest/libevents` after a build.
 ls dists/8.0/*/ | grep '^libevents-'
 ```
 
-This writes `libevents-<ver>-r0.tar.gz` (run time) and `libevents-dev-<ver>-r0.tar.gz` (headers, pkg-config, CMake files, static libraries), the matching `.apk` files, and updates the repository index. The run-time dependencies recorded in the package are computed from the binaries.
+This writes `libevents-dev-<ver>-r0.tar.gz` (headers, pkg-config, CMake files, static libraries), the matching `.apk` files, and updates the repository index. The run-time dependencies recorded in the package are computed from the binaries.
 
 ## Run it on a target
 

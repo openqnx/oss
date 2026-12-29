@@ -1,4 +1,4 @@
-VERSION=0.5.1+rpt20250722; GIT=https://github.com/raspberrypi/libcamera.git; REF=v0.5.1+rpt20250722
+VERSION=0.8.0+rpt20261104; GIT=https://github.com/raspberrypi/libcamera.git; REF=v0.8.0+rpt20261104
 # libcamera's Raspberry Pi image processing algorithms (auto white balance,
 # auto exposure) for the Camera Module 3 on QNX -- the part qnx-ports ports,
 # built as librpi_camera_ipa with qnx-ports' own CMakeLists (files/), not

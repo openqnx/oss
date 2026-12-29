@@ -15,7 +15,7 @@ SHA256=55bec6a738d115c0cfd56be3a80a2c3e98cd8618ec4c9b63afa1880ee9f06180
 DEPS="python3"
 # Python modules are imported, not linked: jax's setup.py names jaxlib,
 # ml_dtypes, numpy, opt_einsum and scipy.
-RUNTIME_DEPS="python3 python3-jaxlib numpy python3-scipy python3-ml-dtypes python3-opt-einsum"
+RUNTIME_DEPS="python3 python3-jaxlib numpy python3-scipy python3-ml-dtypes python3-opt-einsum python3-flatbuffers"
 BUILDSYS=custom
 source "$WS/scripts/lib/pywheel.sh"
 do_build() { JAX_RELEASE=1 qnx_py_wheel_pure; }

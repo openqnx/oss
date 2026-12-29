@@ -1,0 +1,22 @@
+Put HAVE_SYS_SELECT_H in the configuration header
+
+ConfigureChecks.cmake looks for <sys/select.h>, and wsutil/ws_pipe.c
+includes it under HAVE_SYS_SELECT_H, but cmakeconfig.h.in has no line for
+the macro: it is never defined. Where no other header happens to bring
+fd_set, struct timeval and select() along -- QNX -- ws_pipe.c does not
+compile ("unknown type name 'fd_set'").
+
+Upstream-Status: Pending
+
+--- a/cmakeconfig.h.in
++++ b/cmakeconfig.h.in
+@@ -327,6 +327,9 @@
+ /* Define to 1 if `__st_birthtime' is a member of `struct stat'. */
+ #cmakedefine HAVE_STRUCT_STAT___ST_BIRTHTIME 1
+ 
++/* Define to 1 if you have the <sys/select.h> header file. */
++#cmakedefine HAVE_SYS_SELECT_H 1
++
+ /* Define to 1 if you have the <sys/socket.h> header file. */
+ #cmakedefine HAVE_SYS_SOCKET_H 1
+ 

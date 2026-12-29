@@ -1,20 +1,20 @@
-VERSION=5.40.2
+VERSION=5.44.0
 # Also linked at run time (found by scripts/gen-dependency-index): libxcrypt
 DEPS="libxcrypt"
-TARBALL=https://www.cpan.org/src/5.0/perl-5.40.2.tar.gz
-SHA256=10d4647cfbb543a7f9ae3e5f6851ec49305232ea7621aed24c7cfbb0bef4b70d
+TARBALL=https://www.cpan.org/src/5.0/perl-5.44.0.tar.gz
+SHA256=3b855066b92491cb40e86affb1ca57d1a388aa43e51b91c7806a32c2f65f96c3
 BUILDSYS=custom
 # Perl cannot cross compile with its own Configure (it runs probes on the
 # target). perl-cross replaces Configure with a cross-capable one: its tree is
 # unpacked over the perl source (do_fetch). perl-cross knows QNX (osname
 # "nto", cnf/hints/nto) since 1.6.2 -- the change qnx-ports carried for 1.6.1
-# went upstream -- so only the perl patch in patches/ remains. This is the perl
-# version the QNX Everywhere 8.0.4r1 image ships; it also covers qnx-ports'
-# perl5 port.
-PERLCROSS_URL=https://github.com/arsv/perl-cross/releases/download/1.6.2/perl-cross-1.6.2.tar.gz
-PERLCROSS_SHA256=131f7496152ee32067dbac2bc9b44b2f582fc778140e545701b3b2faee782f1d
+# went upstream -- so only the perl patches in patches/ remain; 1.6.5 is the
+# first release with 5.44.0's changes (cnf/diffs/perl5-5.44.0). It also covers
+# qnx-ports' perl5 port.
+PERLCROSS_URL=https://github.com/arsv/perl-cross/releases/download/1.6.5/perl-cross-1.6.5.tar.gz
+PERLCROSS_SHA256=81130cd4b8c6d9eb2a1959f37d44391a46ad6a6794fc41fed5441f74e85e3dd0
 do_fetch() {
-  local tb="$WS/dist/perl-5.40.2.tar.gz" pc="$WS/dist/perl-cross-1.6.2.tar.gz"
+  local tb="$WS/dist/perl-5.44.0.tar.gz" pc="$WS/dist/perl-cross-1.6.5.tar.gz"
   mkdir -p "$WS/dist" "$SRCROOT"
   [ -f "$tb" ] || curl -fsSL -o "$tb" "$TARBALL" || return 1
   [ -f "$pc" ] || curl -fsSL -o "$pc" "$PERLCROSS_URL" || return 1

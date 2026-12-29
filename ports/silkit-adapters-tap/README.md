@@ -117,7 +117,7 @@ The complete list is `stage/<arch>/.manifest/silkit-adapters-tap` after a build.
 ls dists/8.0/*/ | grep '^silkit-adapters-tap-'
 ```
 
-This writes `silkit-adapters-tap-<ver>-r0.tar.gz` (run time) and `silkit-adapters-tap-dev-<ver>-r0.tar.gz` (headers, pkg-config, CMake files, static libraries), the matching `.apk` files, and updates the repository index. The run-time dependencies recorded in the package are computed from the binaries.
+This writes `silkit-adapters-tap-<ver>-r0.tar.gz` (run time), the matching `.apk` files, and updates the repository index. The run-time dependencies recorded in the package are computed from the binaries.
 
 ## Run it on a target
 

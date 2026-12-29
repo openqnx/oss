@@ -9,9 +9,9 @@
 | Upstream | https://download.qt.io/archive/qt/6.8/6.8.1/single/qt-everywhere-src-6.8.1.tar.xz |
 | SHA-256 | `45e3a9f6d33c92ffe65a1fde1a8eba5b228112df675f7f9026eaa332b2e2edff` |
 | Build system | custom (see recipe) |
-| QNX patches | 3 |
+| QNX patches | 4 |
 | Build dependencies | [`zlib`](../zlib/) [`libpng`](../libpng/) [`libjpeg-turbo`](../libjpeg-turbo/) [`freetype`](../freetype/) [`harfbuzz`](../harfbuzz/) [`pcre2`](../pcre2/) [`openssl`](../openssl/) [`icu`](../icu/) [`double-conversion`](../double-conversion/) [`ffmpeg`](../ffmpeg/) [`fontconfig`](../fontconfig/) [`gstreamer`](../gstreamer/) [`gst-plugins-base`](../gst-plugins-base/) [`gst-plugins-bad`](../gst-plugins-bad/) [`libtiff`](../libtiff/) [`libwebp`](../libwebp/) [`zstd`](../zstd/) [`wayland`](../wayland/) [`libxkbcommon`](../libxkbcommon/) |
-| Run-time dependencies | [`brotli`](../brotli/) [`double-conversion`](../double-conversion/) [`ffmpeg`](../ffmpeg/) [`fontconfig`](../fontconfig/) [`freetype`](../freetype/) [`glib`](../glib/) [`gst-plugins-bad`](../gst-plugins-bad/) [`gst-plugins-base`](../gst-plugins-base/) [`gstreamer`](../gstreamer/) [`harfbuzz`](../harfbuzz/) [`icu`](../icu/) [`libjpeg-turbo`](../libjpeg-turbo/) [`libpng`](../libpng/) [`libtiff`](../libtiff/) [`libwebp`](../libwebp/) [`libxkbcommon`](../libxkbcommon/) [`openssl`](../openssl/) [`pcre2`](../pcre2/) [`postgresql`](../postgresql/) [`zlib`](../zlib/) [`zstd`](../zstd/) |
+| Run-time dependencies | [`brotli`](../brotli/) [`double-conversion`](../double-conversion/) [`ffmpeg`](../ffmpeg/) [`fontconfig`](../fontconfig/) [`freetype`](../freetype/) [`glib`](../glib/) [`gst-plugins-bad`](../gst-plugins-bad/) [`gst-plugins-base`](../gst-plugins-base/) [`gstreamer`](../gstreamer/) [`harfbuzz`](../harfbuzz/) [`icu`](../icu/) [`krb5`](../krb5/) [`libjpeg-turbo`](../libjpeg-turbo/) [`libpng`](../libpng/) [`libtiff`](../libtiff/) [`libwebp`](../libwebp/) [`libxkbcommon`](../libxkbcommon/) [`mariadb-connector-c`](../mariadb-connector-c/) [`openssl`](../openssl/) [`pcre2`](../pcre2/) [`postgresql`](../postgresql/) [`zlib`](../zlib/) [`zstd`](../zstd/) |
 | Targets | QNX SDP 8.0 — `aarch64le`, `x86_64` |
 | On-target test | [`test_qt6_languageserver`](../../tests/src/) |
 
@@ -68,15 +68,15 @@ source ./env.sh aarch64le              # or x86_64; once per shell
 
 `env.sh` sets up the cross compiler (`qcc`/`q++`), the staging tree `stage/<arch>/usr/local` (= `/usr/local` on the target), pkg-config, and the CMake/Meson toolchain files.
 
-**Build the dependencies first** (70 component(s)), or let `qnxbuild` do it:
+**Build the dependencies first** (80 component(s)), or let `qnxbuild` do it:
 
 ```bash
 ./scripts/qnxbuild zlib libpng libjpeg-turbo freetype harfbuzz pcre2 openssl icu double-conversion ffmpeg fontconfig gstreamer gst-plugins-base gst-plugins-bad libtiff libwebp zstd wayland libxkbcommon
 ```
 
-<details><summary>Full build chain (70)</summary>
+<details><summary>Full build chain (80)</summary>
 
-[`aom`](../aom/) [`brotli`](../brotli/) [`bzip2`](../bzip2/) [`cairo`](../cairo/) [`dav1d`](../dav1d/) [`double-conversion`](../double-conversion/) [`expat`](../expat/) [`fdk-aac`](../fdk-aac/) [`ffmpeg`](../ffmpeg/) [`fontconfig`](../fontconfig/) [`freetype`](../freetype/) [`fribidi`](../fribidi/) [`gdbm`](../gdbm/) [`gettext`](../gettext/) [`giflib`](../giflib/) [`glib`](../glib/) [`graphite2`](../graphite2/) [`gst-plugins-bad`](../gst-plugins-bad/) [`gst-plugins-base`](../gst-plugins-base/) [`gstreamer`](../gstreamer/) [`harfbuzz`](../harfbuzz/) [`icu`](../icu/) [`lame`](../lame/) [`libdrm-headers`](../libdrm-headers/) [`libffi`](../libffi/) [`libiconv`](../libiconv/) [`libjpeg-turbo`](../libjpeg-turbo/) [`libogg`](../libogg/) [`libpng`](../libpng/) [`libsrtp`](../libsrtp/) [`libtheora`](../libtheora/) [`libtiff`](../libtiff/) [`libunistring`](../libunistring/) [`libvorbis`](../libvorbis/) [`libvpx`](../libvpx/) [`libwebp`](../libwebp/) [`libx11`](../libx11/) [`libxau`](../libxau/) [`libxcb`](../libxcb/) [`libxdmcp`](../libxdmcp/) [`libxext`](../libxext/) [`libxft`](../libxft/) [`libxkbcommon`](../libxkbcommon/) [`libxml2`](../libxml2/) [`libxrender`](../libxrender/) [`lzo`](../lzo/) [`mpg123`](../mpg123/) [`ncurses`](../ncurses/) [`openh264`](../openh264/) [`openssl`](../openssl/) [`opus`](../opus/) [`orc`](../orc/) [`pango`](../pango/) [`pcre2`](../pcre2/) [`pixman`](../pixman/) [`pthread-stubs`](../pthread-stubs/) [`python3`](../python3/) [`readline`](../readline/) [`sqlite`](../sqlite/) [`svt-av1`](../svt-av1/) [`wayland`](../wayland/) [`wayland-protocols`](../wayland-protocols/) [`x264`](../x264/) [`x265`](../x265/) [`xcb-proto`](../xcb-proto/) [`xorgproto`](../xorgproto/) [`xtrans`](../xtrans/) [`xz`](../xz/) [`zlib`](../zlib/) [`zstd`](../zstd/)
+[`aom`](../aom/) [`brotli`](../brotli/) [`bzip2`](../bzip2/) [`cairo`](../cairo/) [`dav1d`](../dav1d/) [`double-conversion`](../double-conversion/) [`expat`](../expat/) [`fdk-aac`](../fdk-aac/) [`ffmpeg`](../ffmpeg/) [`flac`](../flac/) [`fluidsynth`](../fluidsynth/) [`fontconfig`](../fontconfig/) [`freetype`](../freetype/) [`fribidi`](../fribidi/) [`gdbm`](../gdbm/) [`gettext`](../gettext/) [`giflib`](../giflib/) [`glib`](../glib/) [`graphite2`](../graphite2/) [`gst-plugins-bad`](../gst-plugins-bad/) [`gst-plugins-base`](../gst-plugins-base/) [`gstreamer`](../gstreamer/) [`harfbuzz`](../harfbuzz/) [`icu`](../icu/) [`lame`](../lame/) [`libdrm-headers`](../libdrm-headers/) [`libdvdnav`](../libdvdnav/) [`libdvdread`](../libdvdread/) [`libffi`](../libffi/) [`libiconv`](../libiconv/) [`libjpeg-turbo`](../libjpeg-turbo/) [`libnice`](../libnice/) [`libogg`](../libogg/) [`libopenmpt`](../libopenmpt/) [`libpng`](../libpng/) [`libsndfile`](../libsndfile/) [`libsrtp`](../libsrtp/) [`libtheora`](../libtheora/) [`libtiff`](../libtiff/) [`libunistring`](../libunistring/) [`libvorbis`](../libvorbis/) [`libvpx`](../libvpx/) [`libwebp`](../libwebp/) [`libx11`](../libx11/) [`libxau`](../libxau/) [`libxcb`](../libxcb/) [`libxdmcp`](../libxdmcp/) [`libxext`](../libxext/) [`libxft`](../libxft/) [`libxkbcommon`](../libxkbcommon/) [`libxml2`](../libxml2/) [`libxrender`](../libxrender/) [`lzo`](../lzo/) [`mpg123`](../mpg123/) [`ncurses`](../ncurses/) [`openh264`](../openh264/) [`openssl`](../openssl/) [`opus`](../opus/) [`orc`](../orc/) [`pango`](../pango/) [`pcre2`](../pcre2/) [`pixman`](../pixman/) [`portaudio`](../portaudio/) [`pthread-stubs`](../pthread-stubs/) [`python3`](../python3/) [`readline`](../readline/) [`sqlite`](../sqlite/) [`srt`](../srt/) [`svt-av1`](../svt-av1/) [`usrsctp`](../usrsctp/) [`wayland`](../wayland/) [`wayland-protocols`](../wayland-protocols/) [`x264`](../x264/) [`x265`](../x265/) [`xcb-proto`](../xcb-proto/) [`xorgproto`](../xorgproto/) [`xtrans`](../xtrans/) [`xz`](../xz/) [`zlib`](../zlib/) [`zstd`](../zstd/)
 </details>
 
 ### 2. Get the upstream source
@@ -91,12 +91,13 @@ tar xf dist/$(basename $URL) -C src/qt6 --strip-components=1
 
 ### 3. Apply the QNX patches
 
-3 patch(es), each a separate file in [`patches/`](patches/), applied in order:
+4 patch(es), each a separate file in [`patches/`](patches/), applied in order:
 
 ```bash
 patch -p1 -d src/qt6 < ports/qt6/patches/0001-qtmultimedia-alsa-backend-on-qnx-8.patch
 patch -p1 -d src/qt6 < ports/qt6/patches/0002-qtgui-wayland-xkbcommon-on-qnx.patch
 patch -p1 -d src/qt6 < ports/qt6/patches/0003-qtbase-tls-openssl-4.patch
+patch -p1 -d src/qt6 < ports/qt6/patches/0004-qtbase-qprocess-pipe-size.patch
 ```
 
 **[`0001-qtmultimedia-alsa-backend-on-qnx-8.patch`](patches/0001-qtmultimedia-alsa-backend-on-qnx-8.patch)** — qtmultimedia: use the ALSA backend on QNX SDP 8
@@ -141,6 +142,17 @@ Touches: `qtbase/src/gui/configure.cmake` · Upstream status: QNX-specific
 > ---
 
 Touches: `qtbase/src/plugins/tls/openssl/qsslsocket_openssl_symbols.cpp`, `qtbase/src/plugins/tls/openssl/qx509_openssl.cpp` · Upstream status: Pending
+
+**[`0004-qtbase-qprocess-pipe-size.patch`](patches/0004-qtbase-qprocess-pipe-size.patch)** — Why: QProcess lost most of what a short-lived program wrote. It asks a pipe
+
+> with ioctl(FIONREAD) how much there is to read; QNX's pipe manager can answer
+> ENOTTY, and QProcess then read one byte at a time. When the program ended
+> before the rest was read, waitForFinished() returned with the output cut
+> ("fro" of "from-child"). Without an answer read as much as a pipe can hold
+> (65011 bytes were measured): the descriptor does not block, and the unused
+> part of the buffer is given back.
+
+Touches: `qtbase/src/corelib/io/qprocess_unix.cpp`
 
 ### 4. Configure, build and install into the staging tree
 
@@ -195,7 +207,7 @@ Or all of steps 2–4 at once: `./scripts/qnxbuild -a $QNX_ARCH qt6`.
 
 ### 5. What it installs
 
-10897 files under `/usr/local`: 264 shared-library entries, 16 programs, 5196 headers.
+10904 files under `/usr/local`: 264 shared-library entries, 16 programs, 5196 headers.
 
 ```
 /usr/local/lib/libQt6Charts.so
@@ -290,11 +302,13 @@ Results recorded in [`tests/results/`](../../tests/results/) (`scripts/record-re
 | aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | qt6 6.8.1-r1 | ✅ PASS | 2026-12-08 | [log](../../tests/logs/8.0.6/aarch64le/qt6-6.8.1-r1.log) |
 | aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | qt6 6.8.1-r2 | ✅ PASS | 2026-12-24 | [log](../../tests/logs/8.0.6/aarch64le/qt6-6.8.1-r2.log) |
 | aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | qt6 6.8.1-r3 | ✅ PASS | 2026-12-24 | [log](../../tests/logs/8.0.6/aarch64le/qt6-6.8.1-r3.log) |
+| aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | qt6 6.8.1-r4 | ✅ PASS | 2026-12-29 | [log](../../tests/logs/8.0.6/aarch64le/qt6-6.8.1-r4.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image | apk:local-dists | qt6 6.8.1-r2 | ✅ PASS | 2026-11-05 | [log](../../tests/logs/x86_64/qt6-6.8.1-r2.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | qt6 6.8.1-r0 | ✅ PASS | 2026-11-24 | [log](../../tests/logs/8.0.6/x86_64/qt6-6.8.1-r0.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | qt6 6.8.1-r1 | ✅ PASS | 2026-12-08 | [log](../../tests/logs/8.0.6/x86_64/qt6-6.8.1-r1.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | qt6 6.8.1-r2 | ✅ PASS | 2026-12-23 | [log](../../tests/logs/8.0.6/x86_64/qt6-6.8.1-r2.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | qt6 6.8.1-r3 | ✅ PASS | 2026-12-24 | [log](../../tests/logs/8.0.6/x86_64/qt6-6.8.1-r3.log) |
+| x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | qt6 6.8.1-r4 | ✅ PASS | 2026-12-29 | [log](../../tests/logs/8.0.6/x86_64/qt6-6.8.1-r4.log) |
 
 The targets are stock QNX SDP 8.0 QEMU images; [docs/qemu-test-vms.md](../../docs/qemu-test-vms.md) shows how to build the same ones and run the same commands yourself.
 

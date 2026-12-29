@@ -1,14 +1,11 @@
-PyTorch: QNX changes of qnx-ports/pytorch (branch qnx_v2.3.1), carried to 2.15
+PyTorch: QNX changes of qnx-ports/pytorch (branch qnx_v2.3.1), carried to 2.16
 
-The ten commits of the QNX branch as one diff against PyTorch 2.15.0. What
+The ten commits of the QNX branch as one diff against PyTorch 2.16.0. What
 each part is for:
 
 - CMakeLists.txt: QNX has no libdl (dlopen is in libc), so "dl" is not put on
   the link line there.
-- aten/src/ATen/CMakeLists.txt: SLEEF is built unless the lite interpreter is
-  (the QNX branch's condition), not unless the build is a mobile one.
-- qnnpack (CMakeLists.txt, math.h), cmake/Dependencies.cmake,
-  cmake/External/nnpack.cmake: QNX is accepted as a platform and qcc ("QCC")
+- qnnpack (CMakeLists.txt, math.h), cmake/Dependencies.cmake: QNX is accepted as a platform and qcc ("QCC")
   is treated like GCC; math.h undefines min/max on QNX as it does for MSVC.
 - c10/core/Scalar.h: int64_t is long on 64-bit QNX, as on Linux, so the
   long long constructor is needed there too.
@@ -29,20 +26,25 @@ each part is for:
   ENDIAN_SWAP16/32/64 macros are used.
 - test/: on QNX the tests name their model files without the build host's
   absolute path, backend_interface.cpp is left out of the test backend
-  library, test_codegen_unboxing gets the C++ API include directory, and
-  ATen's basic test is listed with the CUDA tests.
+  library, and ATen's basic test is listed with the CUDA tests.
 
 Left out, compared with the 2.3.1 patch: test/edge/CMakeLists.txt and
 tools/setup_helpers/env.py (both files are gone upstream), and the two files
 the QNX branch added for its own build, scripts/build_mobile_qnx_arm.sh and
 qnx_patches/pytorch.patch (a copy of these same changes): they describe the
-2.3.1 tree and this build does not use them.
+2.3.1 tree and this build does not use them. Since 2.16 also
+aten/src/ATen/CMakeLists.txt (SLEEF is built in every non-Emscripten build
+now; the mobile condition the QNX branch replaced is gone),
+cmake/External/nnpack.cmake and test/mobile/lightweight_dispatch (both
+removed upstream).
 
 Upstream-Status: QNX-specific (from qnx-ports)
 
+diff --git a/CMakeLists.txt b/CMakeLists.txt
+index e6478b3..28a62c0 100644
 --- a/CMakeLists.txt
 +++ b/CMakeLists.txt
-@@ -1480,7 +1480,7 @@
+@@ -1360,7 +1360,7 @@ if(ANDROID AND (NOT ANDROID_DEBUG_SYMBOLS))
    endif()
  endif()
  
@@ -51,20 +53,11 @@ Upstream-Status: QNX-specific (from qnx-ports)
    list(APPEND Caffe2_DEPENDENCY_LIBS dl)
  endif()
  
---- a/aten/src/ATen/CMakeLists.txt
-+++ b/aten/src/ATen/CMakeLists.txt
-@@ -801,7 +801,7 @@
-     list(APPEND ATen_CPU_DEPENDENCY_LIBS ${ACL_LIBRARIES})
- endif()
- 
--if(NOT EMSCRIPTEN AND NOT INTERN_BUILD_MOBILE)
-+if(NOT EMSCRIPTEN AND NOT BUILD_LITE_INTERPRETER)
-   if(NOT MSVC)
-     # Bump up optimization level for sleef to -O1, since at -O0 the compiler
-     # excessively spills intermediate vector registers to the stack
+diff --git a/aten/src/ATen/native/quantized/cpu/qnnpack/CMakeLists.txt b/aten/src/ATen/native/quantized/cpu/qnnpack/CMakeLists.txt
+index cd46687..7793a18 100644
 --- a/aten/src/ATen/native/quantized/cpu/qnnpack/CMakeLists.txt
 +++ b/aten/src/ATen/native/quantized/cpu/qnnpack/CMakeLists.txt
-@@ -26,7 +26,7 @@
+@@ -26,7 +26,7 @@ IF(CMAKE_SYSTEM_NAME STREQUAL "Darwin" AND CMAKE_OSX_ARCHITECTURES MATCHES "^(x8
    SET(PYTORCH_QNNPACK_TARGET_PROCESSOR "${CMAKE_OSX_ARCHITECTURES}")
  ENDIF()
  
@@ -73,7 +66,7 @@ Upstream-Status: QNX-specific (from qnx-ports)
    # TODO: See https://github.com/pytorch/pytorch/issues/56285
    set_source_files_properties(
      src/operator-run.c
-@@ -62,7 +62,7 @@
+@@ -62,7 +62,7 @@ endif()
  
  if(NOT CMAKE_SYSTEM_NAME)
    message(FATAL_ERROR "CMAKE_SYSTEM_NAME not defined")
@@ -82,6 +75,8 @@ Upstream-Status: QNX-specific (from qnx-ports)
    message(FATAL_ERROR "Unrecognized CMAKE_SYSTEM_NAME = ${CMAKE_SYSTEM_NAME}")
  endif()
  
+diff --git a/aten/src/ATen/native/quantized/cpu/qnnpack/src/qnnpack/math.h b/aten/src/ATen/native/quantized/cpu/qnnpack/src/qnnpack/math.h
+index 8242354..a3b94a8 100644
 --- a/aten/src/ATen/native/quantized/cpu/qnnpack/src/qnnpack/math.h
 +++ b/aten/src/ATen/native/quantized/cpu/qnnpack/src/qnnpack/math.h
 @@ -9,7 +9,7 @@
@@ -93,9 +88,11 @@ Upstream-Status: QNX-specific (from qnx-ports)
  #undef min
  #undef max
  #endif
+diff --git a/aten/src/ATen/test/CMakeLists.txt b/aten/src/ATen/test/CMakeLists.txt
+index 4c76f75..9899bfb 100644
 --- a/aten/src/ATen/test/CMakeLists.txt
 +++ b/aten/src/ATen/test/CMakeLists.txt
-@@ -10,7 +10,6 @@
+@@ -11,7 +11,6 @@ list(APPEND ATen_CPU_TEST_SRCS
    ${CMAKE_CURRENT_SOURCE_DIR}/accelerator_graph_test.cpp
    ${CMAKE_CURRENT_SOURCE_DIR}/apply_utils_test.cpp
    ${CMAKE_CURRENT_SOURCE_DIR}/atest.cpp
@@ -103,7 +100,7 @@ Upstream-Status: QNX-specific (from qnx-ports)
    ${CMAKE_CURRENT_SOURCE_DIR}/broadcast_test.cpp
    ${CMAKE_CURRENT_SOURCE_DIR}/cpu_allocator_test.cpp
    ${CMAKE_CURRENT_SOURCE_DIR}/cpu_generator_test.cpp
-@@ -55,6 +54,7 @@
+@@ -57,6 +56,7 @@ list(APPEND ATen_CPU_TEST_SRCS
    )
  
  list(APPEND ATen_CUDA_TEST_SRCS
@@ -111,9 +108,11 @@ Upstream-Status: QNX-specific (from qnx-ports)
    ${CMAKE_CURRENT_SOURCE_DIR}/cuda_allocator_test.cpp
    ${CMAKE_CURRENT_SOURCE_DIR}/cuda_apply_test.cpp
    ${CMAKE_CURRENT_SOURCE_DIR}/cuda_atomic_ops_test.cu
+diff --git a/c10/core/Scalar.h b/c10/core/Scalar.h
+index 18753ca..46a24ba 100644
 --- a/c10/core/Scalar.h
 +++ b/c10/core/Scalar.h
-@@ -72,10 +72,10 @@
+@@ -72,10 +72,10 @@ class C10_API Scalar {
    Scalar(long vv) : Scalar(vv, true) {}
  #endif
  #if (defined(__linux__) && !defined(__ANDROID__)) || defined(__NetBSD__) || \
@@ -126,9 +125,11 @@ Upstream-Status: QNX-specific (from qnx-ports)
  #if LONG_MAX != INT_MAX
    Scalar(long long vv) : Scalar(vv, true) {}
  #endif /* not 32-bit system */
+diff --git a/c10/test/util/exception_test.cpp b/c10/test/util/exception_test.cpp
+index 6a7dbca..addb80e 100644
 --- a/c10/test/util/exception_test.cpp
 +++ b/c10/test/util/exception_test.cpp
-@@ -37,8 +37,14 @@
+@@ -37,8 +37,14 @@ TEST(ExceptionTest, TORCH_INTERNAL_ASSERT_DEBUG_ONLY) {
  // On these platforms there's no assert
  #if !defined(__ANDROID__) && !defined(__APPLE__)
  TEST(ExceptionTest, CUDA_KERNEL_ASSERT) {
@@ -143,9 +144,11 @@ Upstream-Status: QNX-specific (from qnx-ports)
  }
  #endif
  
+diff --git a/caffe2/CMakeLists.txt b/caffe2/CMakeLists.txt
+index b31d732..d17c95f 100644
 --- a/caffe2/CMakeLists.txt
 +++ b/caffe2/CMakeLists.txt
-@@ -530,7 +530,7 @@
+@@ -462,7 +462,7 @@ if(CMAKE_COMPILER_IS_GNUCXX)
  endif()
  
  # Enable conditional FP16 arithmetic intrinsics
@@ -154,7 +157,7 @@ Upstream-Status: QNX-specific (from qnx-ports)
  set_source_files_properties(${TORCH_ROOT}/aten/src/ATen/native/BlasKernel.cpp PROPERTIES COMPILE_OPTIONS -march=armv8.2-a+fp16)
  endif()
  
-@@ -1789,6 +1789,10 @@
+@@ -1689,6 +1689,10 @@ if(MSVC AND BUILD_SHARED_LIBS)
    target_compile_definitions(torch_cpu PRIVATE ONNX_BUILD_MAIN_LIB)
  endif()
  
@@ -165,9 +168,11 @@ Upstream-Status: QNX-specific (from qnx-ports)
  caffe2_interface_library(torch_cpu torch_cpu_library)
  
  if(USE_CUDA)
+diff --git a/cmake/Dependencies.cmake b/cmake/Dependencies.cmake
+index bb30688..83450a6 100644
 --- a/cmake/Dependencies.cmake
 +++ b/cmake/Dependencies.cmake
-@@ -359,7 +359,7 @@
+@@ -339,7 +339,7 @@ if(USE_PYTORCH_QNNPACK OR USE_XNNPACK)
        set(DISABLE_NNPACK_AND_FAMILY ON)
      endif()
    else()
@@ -176,20 +181,11 @@ Upstream-Status: QNX-specific (from qnx-ports)
        message(WARNING
          "Target platform \"${CMAKE_SYSTEM_NAME}\" is not supported in {Q/X}NNPACK. "
          "Supported platforms are Android, iOS, Linux, and macOS. "
---- a/cmake/External/nnpack.cmake
-+++ b/cmake/External/nnpack.cmake
-@@ -40,7 +40,7 @@
- # (3) Android, iOS, Linux, macOS - supported
- ##############################################################################
- 
--if(ANDROID OR IOS OR ${CMAKE_SYSTEM_NAME} STREQUAL "Linux" OR ${CMAKE_SYSTEM_NAME} STREQUAL "Darwin")
-+if(ANDROID OR IOS OR ${CMAKE_SYSTEM_NAME} STREQUAL "Linux" OR ${CMAKE_SYSTEM_NAME} STREQUAL "Darwin" OR QNX)
-   message(STATUS "Brace yourself, we are building NNPACK")
-   set(CAFFE2_THIRD_PARTY_ROOT ${PROJECT_SOURCE_DIR}/third_party)
- 
+diff --git a/test/cpp/lite_interpreter_runtime/CMakeLists.txt b/test/cpp/lite_interpreter_runtime/CMakeLists.txt
+index 5c27dd8..496bb74 100644
 --- a/test/cpp/lite_interpreter_runtime/CMakeLists.txt
 +++ b/test/cpp/lite_interpreter_runtime/CMakeLists.txt
-@@ -7,10 +7,16 @@
+@@ -7,10 +7,16 @@ set(LITE_INTERPRETER_RUNTIME_TEST_DIR
    ${TORCH_ROOT}/test/cpp/lite_interpreter_runtime/test_mobile_profiler.cpp
  )
  
@@ -210,9 +206,11 @@ Upstream-Status: QNX-specific (from qnx-ports)
  target_link_libraries(backend_with_compiler_runtime PRIVATE torch)
  
  add_executable(
+diff --git a/test/cpp/lite_interpreter_runtime/test_lite_interpreter_runtime.cpp b/test/cpp/lite_interpreter_runtime/test_lite_interpreter_runtime.cpp
+index b6467b7..2ebc90a 100644
 --- a/test/cpp/lite_interpreter_runtime/test_lite_interpreter_runtime.cpp
 +++ b/test/cpp/lite_interpreter_runtime/test_lite_interpreter_runtime.cpp
-@@ -16,9 +16,14 @@
+@@ -16,9 +16,14 @@ namespace mobile {
  
  TEST(RunTimeTest, LoadAndForward) {
    // Load check in model: sequence.ptl
@@ -227,7 +225,7 @@ Upstream-Status: QNX-specific (from qnx-ports)
  
    //  sequence.ptl source code:
    //  class A(torch.nn.Module):
-@@ -53,6 +58,10 @@
+@@ -53,6 +58,10 @@ TEST(RunTimeTest, LoadAndForward) {
  }
  
  TEST(RunTimeTest, Delegate) {
@@ -238,7 +236,7 @@ Upstream-Status: QNX-specific (from qnx-ports)
    std::string filePath(__FILE__);
    auto testModelFile = filePath.substr(0, filePath.find_last_of("/\\") + 1);
    // "delegate_test.ptl" is generated from test/cpp/jit/test_backend.cpp,
-@@ -66,6 +75,7 @@
+@@ -66,6 +75,7 @@ TEST(RunTimeTest, Delegate) {
    //        return x + h
    //  )");
    testModelFile.append("delegate_test.ptl");
@@ -246,7 +244,7 @@ Upstream-Status: QNX-specific (from qnx-ports)
    auto mlm = _load_for_mobile(testModelFile);
    std::vector<IValue> inputs;
    inputs.emplace_back(2.0 * at::ones({}));
-@@ -76,6 +86,10 @@
+@@ -76,6 +86,10 @@ TEST(RunTimeTest, Delegate) {
  }
  
  TEST(RunTimeTest, DelegateException) {
@@ -257,7 +255,7 @@ Upstream-Status: QNX-specific (from qnx-ports)
    std::string filePath(__FILE__);
    auto testModelFile = filePath.substr(0, filePath.find_last_of("/\\") + 1);
    /*
-@@ -138,6 +152,7 @@
+@@ -138,6 +152,7 @@ TEST(RunTimeTest, DelegateException) {
     *
     */
    testModelFile.append("delegated_submodule_with_debug_info.ptl");
@@ -265,9 +263,11 @@ Upstream-Status: QNX-specific (from qnx-ports)
    auto mlm = _load_for_mobile(testModelFile);
    std::vector<IValue> inputs;
    inputs.emplace_back(torch::rand({2, 4}));
+diff --git a/test/cpp/lite_interpreter_runtime/test_mobile_profiler.cpp b/test/cpp/lite_interpreter_runtime/test_mobile_profiler.cpp
+index 11e0ef6..6ae1b45 100644
 --- a/test/cpp/lite_interpreter_runtime/test_mobile_profiler.cpp
 +++ b/test/cpp/lite_interpreter_runtime/test_mobile_profiler.cpp
-@@ -45,15 +45,24 @@
+@@ -60,15 +60,24 @@ class CapturingWarningHandler : public c10::WarningHandler {
  } // namespace
  
  TEST(MobileProfiler, ModuleHierarchy) {
@@ -292,7 +292,7 @@ Upstream-Status: QNX-specific (from qnx-ports)
    {
      KinetoEdgeCPUProfiler profiler(
          bc,
-@@ -99,15 +108,24 @@
+@@ -114,15 +123,24 @@ TEST(MobileProfiler, ModuleHierarchy) {
  }
  
  TEST(MobileProfiler, Backend) {
@@ -317,7 +317,7 @@ Upstream-Status: QNX-specific (from qnx-ports)
    {
      KinetoEdgeCPUProfiler profiler(
          bc,
-@@ -133,15 +151,24 @@
+@@ -148,15 +166,24 @@ TEST(MobileProfiler, Backend) {
  }
  
  TEST(MobileProfiler, BackendMemoryEvents) {
@@ -342,7 +342,7 @@ Upstream-Status: QNX-specific (from qnx-ports)
    {
      mobile::KinetoEdgeCPUProfiler profiler(
          bc,
-@@ -165,8 +192,13 @@
+@@ -180,8 +207,13 @@ TEST(MobileProfiler, BackendMemoryEvents) {
  }
  
  TEST(MobileProfiler, ProfilerEvent) {
@@ -356,7 +356,7 @@ Upstream-Status: QNX-specific (from qnx-ports)
  
    std::vector<IValue> inputs;
    inputs.emplace_back(at::rand({64, 64}));
-@@ -177,7 +209,11 @@
+@@ -192,7 +224,11 @@ TEST(MobileProfiler, ProfilerEvent) {
        torch::profiler::ProfilerPerfEvents.begin(),
        torch::profiler::ProfilerPerfEvents.end());
  
@@ -368,21 +368,8 @@ Upstream-Status: QNX-specific (from qnx-ports)
    {
      // Bail if something goes wrong here
      try {
---- a/test/mobile/lightweight_dispatch/CMakeLists.txt
-+++ b/test/mobile/lightweight_dispatch/CMakeLists.txt
-@@ -8,7 +8,11 @@
-   ${TEST_ROOT}/test_codegen_unboxing.cpp
- )
- 
--target_include_directories(test_codegen_unboxing PRIVATE ${ATen_CPU_INCLUDE})
-+if(QNX)
-+  target_include_directories(test_codegen_unboxing PRIVATE ${ATen_CPU_INCLUDE} ${TORCH_ROOT}/torch/csrc/api/include)
-+else()
-+  target_include_directories(test_codegen_unboxing PRIVATE ${ATen_CPU_INCLUDE})
-+endif()
- 
- target_compile_definitions(test_codegen_unboxing PRIVATE USE_GTEST)
- 
+diff --git a/torch/csrc/utils/byte_order.h b/torch/csrc/utils/byte_order.h
+index d586270..bc6e081 100644
 --- a/torch/csrc/utils/byte_order.h
 +++ b/torch/csrc/utils/byte_order.h
 @@ -21,6 +21,10 @@
@@ -396,9 +383,11 @@ Upstream-Status: QNX-specific (from qnx-ports)
  #elif defined(__GNUC__) && !defined(__MINGW32__)
  #include <byteswap.h>
  #define thp_bswap16(x) bswap_16(x)
+diff --git a/torch/headeronly/macros/Macros.h b/torch/headeronly/macros/Macros.h
+index 67d9158..466efed 100644
 --- a/torch/headeronly/macros/Macros.h
 +++ b/torch/headeronly/macros/Macros.h
-@@ -555,6 +555,30 @@
+@@ -607,6 +607,30 @@ __host__ __device__
      abort();                     \
    }
  #else
@@ -427,9 +416,9 @@ Upstream-Status: QNX-specific (from qnx-ports)
 +  }
 +#else // __QNX__
  #if defined(USE_ROCM) && defined(__HIP_DEVICE_COMPILE__)
- namespace torch::headeronly::detail {
+ HIDDEN_NAMESPACE_BEGIN(torch, headeronly, detail)
  // Compile-time string fragment for CUDA_KERNEL_ASSERT message pieces.
-@@ -666,6 +690,7 @@
+@@ -718,6 +742,7 @@ HIDDEN_NAMESPACE_END(torch, headeronly, detail)
      __assert_fail(                                                       \
          #cond, __FILE__, static_cast<unsigned int>(__LINE__), __func__); \
    }
@@ -437,9 +426,11 @@ Upstream-Status: QNX-specific (from qnx-ports)
  #endif //  C10_USE_ROCM_KERNEL_ASSERT && USE_ROCM
  #endif // __APPLE__
  
+diff --git a/torch/headeronly/util/BFloat16.h b/torch/headeronly/util/BFloat16.h
+index 1802022..f9f824c 100644
 --- a/torch/headeronly/util/BFloat16.h
 +++ b/torch/headeronly/util/BFloat16.h
-@@ -478,4 +478,10 @@
+@@ -478,4 +478,10 @@ class numeric_limits<c10::BFloat16> {
    }
  };
  
@@ -450,9 +441,11 @@ Upstream-Status: QNX-specific (from qnx-ports)
 +#endif
 +
  } // namespace std
+diff --git a/torch/headeronly/util/Half.h b/torch/headeronly/util/Half.h
+index e7cda81..5389424 100644
 --- a/torch/headeronly/util/Half.h
 +++ b/torch/headeronly/util/Half.h
-@@ -785,4 +785,10 @@
+@@ -780,4 +780,10 @@ class numeric_limits<c10::Half> {
    }
  };
  
@@ -463,9 +456,11 @@ Upstream-Status: QNX-specific (from qnx-ports)
 +#endif
 +
  } // namespace std
+diff --git a/torch/headeronly/util/complex.h b/torch/headeronly/util/complex.h
+index 34d4ddf..ccc76e8 100644
 --- a/torch/headeronly/util/complex.h
 +++ b/torch/headeronly/util/complex.h
-@@ -253,7 +253,7 @@
+@@ -252,7 +252,7 @@ struct alignas(sizeof(T) * 2) complex {
      U c = rhs.real();
      U d = rhs.imag();
  

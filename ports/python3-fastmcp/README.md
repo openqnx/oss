@@ -1,4 +1,4 @@
-# python3-fastmcp 4.2.10
+# python3-fastmcp 4.2.11
 
 > FastMCP: build MCP servers and clients in Python (complete installation)
 
@@ -6,11 +6,11 @@
 
 | | |
 |---|---|
-| Upstream | https://files.pythonhosted.org/packages/77/b5/95a84488e6190a1f99f46d3c22e221014aa99206b00ff92017dd5116a134/fastmcp-4.2.10-py3-none-any.whl |
-| SHA-256 | `1a1d4388480eb09ea4597a414cf3400b89bd06d12d9d47d4ac70fc072964deb6` |
+| Upstream | https://files.pythonhosted.org/packages/58/72/30445a4b1c1b5e57b3e4953d6d90e01a14f0aa489db17cd32f83565b2026/fastmcp-4.2.11-py3-none-any.whl |
+| SHA-256 | `e27edb678f0c30f586ba97f504e84bbb4726e2ca0e20ae5f75e82579e17f7a3f` |
 | Build system | custom (see recipe) |
 | QNX patches | 0 |
-| Build dependencies | [`python3`](../python3/) [`python3-fastmcp-slim`](../python3-fastmcp-slim/) [`python3-aiofile`](../python3-aiofile/) [`python3-anyio`](../python3-anyio/) [`python3-cachetools`](../python3-cachetools/) [`python3-certifi`](../python3-certifi/) [`python3-cyclopts`](../python3-cyclopts/) [`python3-email-validator`](../python3-email-validator/) [`python3-exceptiongroup`](../python3-exceptiongroup/) [`python3-griffelib`](../python3-griffelib/) [`python3-httpx2`](../python3-httpx2/) [`python3-joserfc`](../python3-joserfc/) [`python3-jsonref`](../python3-jsonref/) [`python3-jsonschema`](../python3-jsonschema/) [`python3-jsonschema-path`](../python3-jsonschema-path/) [`python3-mcp`](../python3-mcp/) [`python3-mcp-types`](../python3-mcp-types/) [`python3-openapi-pydantic`](../python3-openapi-pydantic/) [`python3-opentelemetry-api`](../python3-opentelemetry-api/) [`python3-packaging`](../python3-packaging/) [`python3-platformdirs`](../python3-platformdirs/) [`python3-py-key-value-aio`](../python3-py-key-value-aio/) [`python3-pydantic`](../python3-pydantic/) [`python3-pydantic-settings`](../python3-pydantic-settings/) [`python3-pyperclip`](../python3-pyperclip/) [`python3-python-dotenv`](../python3-python-dotenv/) [`python3-python-multipart`](../python3-python-multipart/) [`python3-pyyaml`](../python3-pyyaml/) [`python3-rich`](../python3-rich/) [`python3-starlette`](../python3-starlette/) [`python3-typing-extensions`](../python3-typing-extensions/) [`python3-uncalled-for`](../python3-uncalled-for/) [`python3-uvicorn`](../python3-uvicorn/) [`python3-watchfiles`](../python3-watchfiles/) [`python3-websockets`](../python3-websockets/) |
+| Build dependencies | [`python3`](../python3/) [`python3-fastmcp-slim`](../python3-fastmcp-slim/) [`python3-aiofile`](../python3-aiofile/) [`python3-anyio`](../python3-anyio/) [`python3-cachetools`](../python3-cachetools/) [`python3-certifi`](../python3-certifi/) [`python3-cyclopts`](../python3-cyclopts/) [`python3-email-validator`](../python3-email-validator/) [`python3-exceptiongroup`](../python3-exceptiongroup/) [`python3-griffelib`](../python3-griffelib/) [`python3-httpx2`](../python3-httpx2/) [`python3-joserfc`](../python3-joserfc/) [`python3-jsonref`](../python3-jsonref/) [`python3-jsonschema`](../python3-jsonschema/) [`python3-jsonschema-path`](../python3-jsonschema-path/) [`python3-mcp`](../python3-mcp/) [`python3-mcp-types`](../python3-mcp-types/) [`python3-openapi-pydantic`](../python3-openapi-pydantic/) [`python3-opentelemetry-api`](../python3-opentelemetry-api/) [`python3-packaging`](../python3-packaging/) [`python3-platformdirs`](../python3-platformdirs/) [`python3-py-key-value-aio`](../python3-py-key-value-aio/) [`python3-pydantic`](../python3-pydantic/) [`python3-pydantic-settings`](../python3-pydantic-settings/) [`python3-pyperclip`](../python3-pyperclip/) [`python3-python-dotenv`](../python3-python-dotenv/) [`python3-python-multipart`](../python3-python-multipart/) [`python3-pyyaml`](../python3-pyyaml/) [`python3-rich`](../python3-rich/) [`python3-starlette`](../python3-starlette/) [`python3-truststore`](../python3-truststore/) [`python3-typing-extensions`](../python3-typing-extensions/) [`python3-uncalled-for`](../python3-uncalled-for/) [`python3-uvicorn`](../python3-uvicorn/) [`python3-watchfiles`](../python3-watchfiles/) [`python3-websockets`](../python3-websockets/) |
 | Run-time dependencies | none (QNX SDP only) |
 | Targets | QNX SDP 8.0 — `aarch64le`, `x86_64` |
 | On-target test | [`test_python3_fastmcp`](../../tests/src/) |
@@ -68,7 +68,7 @@ source ./env.sh aarch64le              # or x86_64; once per shell
 **Build the dependencies first** (77 component(s)), or let `qnxbuild` do it:
 
 ```bash
-./scripts/qnxbuild python3 python3-fastmcp-slim python3-aiofile python3-anyio python3-cachetools python3-certifi python3-cyclopts python3-email-validator python3-exceptiongroup python3-griffelib python3-httpx2 python3-joserfc python3-jsonref python3-jsonschema python3-jsonschema-path python3-mcp python3-mcp-types python3-openapi-pydantic python3-opentelemetry-api python3-packaging python3-platformdirs python3-py-key-value-aio python3-pydantic python3-pydantic-settings python3-pyperclip python3-python-dotenv python3-python-multipart python3-pyyaml python3-rich python3-starlette python3-typing-extensions python3-uncalled-for python3-uvicorn python3-watchfiles python3-websockets
+./scripts/qnxbuild python3 python3-fastmcp-slim python3-aiofile python3-anyio python3-cachetools python3-certifi python3-cyclopts python3-email-validator python3-exceptiongroup python3-griffelib python3-httpx2 python3-joserfc python3-jsonref python3-jsonschema python3-jsonschema-path python3-mcp python3-mcp-types python3-openapi-pydantic python3-opentelemetry-api python3-packaging python3-platformdirs python3-py-key-value-aio python3-pydantic python3-pydantic-settings python3-pyperclip python3-python-dotenv python3-python-multipart python3-pyyaml python3-rich python3-starlette python3-truststore python3-typing-extensions python3-uncalled-for python3-uvicorn python3-watchfiles python3-websockets
 ```
 
 <details><summary>Full build chain (77)</summary>
@@ -79,10 +79,10 @@ source ./env.sh aarch64le              # or x86_64; once per shell
 ### 2. Get the upstream source
 
 ```bash
-URL=https://files.pythonhosted.org/packages/77/b5/95a84488e6190a1f99f46d3c22e221014aa99206b00ff92017dd5116a134/fastmcp-4.2.10-py3-none-any.whl
+URL=https://files.pythonhosted.org/packages/58/72/30445a4b1c1b5e57b3e4953d6d90e01a14f0aa489db17cd32f83565b2026/fastmcp-4.2.11-py3-none-any.whl
 mkdir -p dist src/python3-fastmcp
 curl -fL -o dist/$(basename $URL) $URL
-echo "1a1d4388480eb09ea4597a414cf3400b89bd06d12d9d47d4ac70fc072964deb6  dist/$(basename $URL)" | sha256sum -c -
+echo "e27edb678f0c30f586ba97f504e84bbb4726e2ca0e20ae5f75e82579e17f7a3f  dist/$(basename $URL)" | sha256sum -c -
 tar xf dist/$(basename $URL) -C src/python3-fastmcp --strip-components=1
 ```
 
@@ -126,7 +126,7 @@ The complete list is `stage/<arch>/.manifest/python3-fastmcp` after a build.
 ls dists/8.0/*/ | grep '^python3-fastmcp-'
 ```
 
-This writes `python3-fastmcp-<ver>-r0.tar.gz` (run time) and `python3-fastmcp-dev-<ver>-r0.tar.gz` (headers, pkg-config, CMake files, static libraries), the matching `.apk` files, and updates the repository index. The run-time dependencies recorded in the package are computed from the binaries.
+This writes `python3-fastmcp-<ver>-r0.tar.gz` (run time), the matching `.apk` files, and updates the repository index. The run-time dependencies recorded in the package are computed from the binaries.
 
 ## Run it on a target
 
@@ -192,14 +192,16 @@ Results recorded in [`tests/results/`](../../tests/results/) (`scripts/record-re
 |---|---|---|---|---|---|---|
 | aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | python3-fastmcp 4.2.8-r0 | ✅ PASS | 2026-12-15 | [log](../../tests/logs/8.0.6/aarch64le/python3-fastmcp-4.2.8-r0.log) |
 | aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | python3-fastmcp 4.2.10-r0 | ✅ PASS | 2026-12-21 | [log](../../tests/logs/8.0.6/aarch64le/python3-fastmcp-4.2.10-r0.log) |
+| aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | python3-fastmcp 4.2.11-r0 | ✅ PASS | 2026-12-29 | [log](../../tests/logs/8.0.6/aarch64le/python3-fastmcp-4.2.11-r0.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | python3-fastmcp 4.2.8-r0 | ✅ PASS | 2026-12-15 | [log](../../tests/logs/8.0.6/x86_64/python3-fastmcp-4.2.8-r0.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | python3-fastmcp 4.2.10-r0 | ✅ PASS | 2026-12-21 | [log](../../tests/logs/8.0.6/x86_64/python3-fastmcp-4.2.10-r0.log) |
+| x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | python3-fastmcp 4.2.11-r0 | ✅ PASS | 2026-12-29 | [log](../../tests/logs/8.0.6/x86_64/python3-fastmcp-4.2.11-r0.log) |
 
 The targets are stock QNX SDP 8.0 QEMU images; [docs/qemu-test-vms.md](../../docs/qemu-test-vms.md) shows how to build the same ones and run the same commands yourself.
 
 ## Versions
 
-This recipe builds **4.2.10**. Kept from earlier: `4.2.8` ([recipe and patches](versions/4.2.8/)). Every version stays available: packages in `dists/8.0/<arch>/` (`apk add python3-fastmcp=<version>`), sources in `ported/python3-fastmcp/<version>/`, results per version in `tests/results/`. Newer upstream releases: `scripts/check-updates python3-fastmcp`; port one with `scripts/port-update python3-fastmcp`.
+This recipe builds **4.2.11**. Kept from earlier: `4.2.10` ([recipe and patches](versions/4.2.10/)), `4.2.8` ([recipe and patches](versions/4.2.8/)). Every version stays available: packages in `dists/8.0/<arch>/` (`apk add python3-fastmcp=<version>`), sources in `ported/python3-fastmcp/<version>/`, results per version in `tests/results/`. Newer upstream releases: `scripts/check-updates python3-fastmcp`; port one with `scripts/port-update python3-fastmcp`.
 
 <details><summary>recipe.sh</summary>
 
@@ -210,12 +212,12 @@ This recipe builds **4.2.10**. Kept from earlier: `4.2.8` ([recipe and patches](
 # command comes with fastmcp-slim.
 # Pure Python: the published wheel is platform independent, so it is
 # installed as released (see scripts/lib/pywheel.sh).
-VERSION=4.2.10
-TARBALL=https://files.pythonhosted.org/packages/77/b5/95a84488e6190a1f99f46d3c22e221014aa99206b00ff92017dd5116a134/fastmcp-4.2.10-py3-none-any.whl
-SHA256=1a1d4388480eb09ea4597a414cf3400b89bd06d12d9d47d4ac70fc072964deb6
-DEPS="python3 python3-fastmcp-slim python3-aiofile python3-anyio python3-cachetools python3-certifi python3-cyclopts python3-email-validator python3-exceptiongroup python3-griffelib python3-httpx2 python3-joserfc python3-jsonref python3-jsonschema python3-jsonschema-path python3-mcp python3-mcp-types python3-openapi-pydantic python3-opentelemetry-api python3-packaging python3-platformdirs python3-py-key-value-aio python3-pydantic python3-pydantic-settings python3-pyperclip python3-python-dotenv python3-python-multipart python3-pyyaml python3-rich python3-starlette python3-typing-extensions python3-uncalled-for python3-uvicorn python3-watchfiles python3-websockets"
+VERSION=4.2.11
+TARBALL=https://files.pythonhosted.org/packages/58/72/30445a4b1c1b5e57b3e4953d6d90e01a14f0aa489db17cd32f83565b2026/fastmcp-4.2.11-py3-none-any.whl
+SHA256=e27edb678f0c30f586ba97f504e84bbb4726e2ca0e20ae5f75e82579e17f7a3f
+DEPS="python3 python3-fastmcp-slim python3-aiofile python3-anyio python3-cachetools python3-certifi python3-cyclopts python3-email-validator python3-exceptiongroup python3-griffelib python3-httpx2 python3-joserfc python3-jsonref python3-jsonschema python3-jsonschema-path python3-mcp python3-mcp-types python3-openapi-pydantic python3-opentelemetry-api python3-packaging python3-platformdirs python3-py-key-value-aio python3-pydantic python3-pydantic-settings python3-pyperclip python3-python-dotenv python3-python-multipart python3-pyyaml python3-rich python3-starlette python3-truststore python3-typing-extensions python3-uncalled-for python3-uvicorn python3-watchfiles python3-websockets"
 # Python modules are imported, not linked: what they need is named here.
-RUNTIME_DEPS="python3 python3-fastmcp-slim python3-aiofile python3-anyio python3-cachetools python3-certifi python3-cyclopts python3-email-validator python3-exceptiongroup python3-griffelib python3-httpx2 python3-joserfc python3-jsonref python3-jsonschema python3-jsonschema-path python3-mcp python3-mcp-types python3-openapi-pydantic python3-opentelemetry-api python3-packaging python3-platformdirs python3-py-key-value-aio python3-pydantic python3-pydantic-settings python3-pyperclip python3-python-dotenv python3-python-multipart python3-pyyaml python3-rich python3-starlette python3-typing-extensions python3-uncalled-for python3-uvicorn python3-watchfiles python3-websockets"
+RUNTIME_DEPS="python3 python3-fastmcp-slim python3-aiofile python3-anyio python3-cachetools python3-certifi python3-cyclopts python3-email-validator python3-exceptiongroup python3-griffelib python3-httpx2 python3-joserfc python3-jsonref python3-jsonschema python3-jsonschema-path python3-mcp python3-mcp-types python3-openapi-pydantic python3-opentelemetry-api python3-packaging python3-platformdirs python3-py-key-value-aio python3-pydantic python3-pydantic-settings python3-pyperclip python3-python-dotenv python3-python-multipart python3-pyyaml python3-rich python3-starlette python3-truststore python3-typing-extensions python3-uncalled-for python3-uvicorn python3-watchfiles python3-websockets"
 BUILDSYS=custom
 source "$WS/scripts/lib/pywheel.sh"
 do_fetch() { qnx_py_fetch_wheel; }

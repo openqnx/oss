@@ -1,0 +1,21 @@
+fast_float: do not include <endian.h> on QNX.
+
+The bundled fast_float includes <endian.h> on every system it has no
+special case for. QNX has no <endian.h> (the BSD names are in
+<sys/param.h>). The header only needs the byte order, and takes it from the
+compiler's __BYTE_ORDER__, which GCC always defines, right after the
+include: on QNX nothing is included.
+
+Upstream-Status: Pending
+
+--- a/third_party/fast_float/fast_float/fast_float.h
++++ b/third_party/fast_float/fast_float/fast_float.h
+@@ -132,6 +132,8 @@
+ #include <sys/byteorder.h>
+ #elif defined(__MVS__)
+ #include <sys/endian.h>
++#elif defined(__QNX__)
++// no <endian.h>: the compiler's __BYTE_ORDER__ is used below
+ #else
+ #include <endian.h>
+ #endif

@@ -8,17 +8,17 @@
 #
 # Built -- the CAN_RAW tools and the ones that work on CAN data:
 #   candump, cansend, cangen, canplayer, cansniffer, canbusload,
-#   cansequence, canfdtest, canlogserver
+#   cansequence, canfdtest, canlogserver, canerrsim (sends CAN error frames)
 #   asc2log, log2asc, log2long    candump log files <-> Vector ASC, long form
 #   can-calc-bit-timing           bit-timing registers for CAN controllers
 # Not built: what needs a Linux kernel protocol or driver that qnx-socketcan
 # does not provide -- bcmserver, cangw (CAN_BCM, CAN gateway via netlink),
 # isotp* (CAN_ISOTP), j1939*/testj1939/isobusfs (CAN_J1939), slcan*
 # (the slcan tty line discipline), mcp251xfd-dump.
-VERSION=2025.01; GIT=https://github.com/linux-can/can-utils.git; REF=v2025.01
+VERSION=2026.12; GIT=https://github.com/linux-can/can-utils.git; REF=v2026.12
 DEPS="qnx-socketcan"
 BUILDSYS=custom
-CU_SOCK_TOOLS="candump cansend cangen canplayer cansniffer canbusload cansequence canfdtest canlogserver"
+CU_SOCK_TOOLS="candump cansend cangen canplayer cansniffer canbusload cansequence canfdtest canlogserver canerrsim"
 CU_TOOLS="$CU_SOCK_TOOLS asc2log log2asc log2long can-calc-bit-timing"
 # Include path: qnx/ (the patch: <sys/epoll.h> on poll()), qnx-socketcan's
 # <linux/types.h>, <linux/socket.h>, <linux/sockios.h>, then the Linux UAPI

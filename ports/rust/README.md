@@ -188,7 +188,7 @@ The complete list is `stage/<arch>/.manifest/rust` after a build.
 ls dists/8.0/*/ | grep '^rust-'
 ```
 
-This writes `rust-<ver>-r0.tar.gz` (run time) and `rust-dev-<ver>-r0.tar.gz` (headers, pkg-config, CMake files, static libraries), the matching `.apk` files, and updates the repository index. The run-time dependencies recorded in the package are computed from the binaries.
+This writes `rust-dev-<ver>-r0.tar.gz` (headers, pkg-config, CMake files, static libraries), the matching `.apk` files, and updates the repository index. The run-time dependencies recorded in the package are computed from the binaries.
 
 ## Run it on a target
 

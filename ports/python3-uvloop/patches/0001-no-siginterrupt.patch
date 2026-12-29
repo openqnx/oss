@@ -1,0 +1,21 @@
+Work without signal.siginterrupt()
+
+QNX has no siginterrupt(), so Python's signal module does not have the
+function either, and "import uvloop" failed: "module 'signal' has no
+attribute 'siginterrupt'". add_signal_handler() only asks it to restart
+system calls that a handler interrupted; Python restarts them itself after
+EINTR (PEP 475), and so does libuv.
+
+Upstream-Status: Pending
+
+--- a/uvloop/includes/stdlib.pxi
++++ b/uvloop/includes/stdlib.pxi
+@@ -148,7 +148,7 @@
+ 
+ cdef int signal_NSIG = signal.NSIG
+ cdef signal_signal = signal.signal
+-cdef signal_siginterrupt = signal.siginterrupt
++cdef signal_siginterrupt = getattr(signal, 'siginterrupt', lambda sig, flag: None)
+ cdef signal_set_wakeup_fd = signal.set_wakeup_fd
+ cdef signal_default_int_handler = signal.default_int_handler
+ cdef signal_SIG_DFL = signal.SIG_DFL

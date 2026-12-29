@@ -45,7 +45,7 @@ Upstream-Status: QNX-specific
  	unless(open(FH," LIBRARY/EXTRACT=ERRNO/OUTPUT=SYS\$OUTPUT $file |")) {
              warn "Cannot open '$file'";
              return;
-@@ -111,7 +111,7 @@
+@@ -112,7 +112,7 @@
      # When cross-compiling we may store a path for gcc's "sysroot" option:
      my $sysroot = $Config{sysroot} || '';
      my $linux_errno_h;
@@ -54,7 +54,7 @@ Upstream-Status: QNX-specific
  	# Some Linuxes have weird errno.hs which generate
  	# no #file or #line directives
  	($linux_errno_h) = grep { -e $_ } map { "$_/errno.h" }
-@@ -120,9 +120,9 @@
+@@ -121,9 +121,9 @@
      }
  
      # VMS keeps its include files in system libraries
@@ -66,7 +66,7 @@ Upstream-Status: QNX-specific
  	# OS/390 C compiler doesn't generate #file or #line directives
          # and it does not tag the header as 1047 (EBCDIC), so make a local
          # copy and tag it
-@@ -135,18 +135,18 @@
+@@ -136,18 +136,18 @@
  	if ($dep =~ /(\S+errno\.h)/) {
  	     push(@file, $1);
  	}
@@ -88,7 +88,7 @@ Upstream-Status: QNX-specific
  	# avoid problem where cpp returns non-POSIX pathnames
  	push(@file, '/system/include_library/errno.h');
      } else {
-@@ -172,7 +172,7 @@
+@@ -173,7 +173,7 @@
  
  	my $pat = '^#\s*(?:line)?\s*\d+\s+"([^"]+)"';
  	while(<CPPO>) {
@@ -97,7 +97,7 @@ Upstream-Status: QNX-specific
  		if (/$pat/o) {
  		   my $f = $1;
  		   $f =~ s,\\\\,/,g;
-@@ -234,7 +234,7 @@
+@@ -235,7 +235,7 @@
  	    $inhibit_linemarkers = ' -P';
  	}
  

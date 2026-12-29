@@ -1,0 +1,107 @@
+setup.py: system libraries from a prefix other than /usr (cross builds)
+
+GRPC_PYTHON_BUILD_SYSTEM_OPENSSL/ZLIB/CARES/RE2/ABSL take the headers from
+/usr/include and list the abseil libraries from /usr/lib* of the machine
+that runs setup.py. In a cross build those are the build machine's files:
+its headers do not belong on the target compiler's command line, and its
+abseil is not the target's. GRPC_PYTHON_BUILD_SYSTEM_PREFIX names the
+directory to use instead (default /usr, as before).
+
+The system include directory is also moved to the end of the list: it can
+hold other versions of what stays bundled (upb, utf8_range, xxhash), which
+have to be found in this source tree first.
+
+With the system abseil, third_party/abseil-cpp/absl/log/initialize.cc is no
+longer compiled into the module: libabsl_log_initialize provides
+absl::InitializeLog(), and the bundled source need not match the system
+headers.
+
+Upstream-Status: Pending
+---
+--- a/setup.py
++++ b/setup.py
+@@ -192,6 +192,11 @@
+ # runtime, the shared library must be installed
+ BUILD_WITH_SYSTEM_ABSL = os.environ.get("GRPC_PYTHON_BUILD_SYSTEM_ABSL", False)
+ 
++# Export this variable when the system libraries selected above are not in
++# /usr of the build machine, as in a cross build: their headers are then taken
++# from <prefix>/include and the abseil libraries are listed from <prefix>/lib*.
++BUILD_SYSTEM_PREFIX = os.environ.get("GRPC_PYTHON_BUILD_SYSTEM_PREFIX", "/usr")
++
+ # Export this variable to force building the python extension with a statically linked libstdc++.
+ # At least on linux, this is normally not needed as we can build manylinux-compatible wheels on linux just fine
+ # without statically linking libstdc++ (which leads to a slight increase in the wheel size).
+@@ -375,25 +380,30 @@
+     CORE_C_FILES = filter(
+         lambda x: "third_party/boringssl" not in x, CORE_C_FILES
+     )
+-    SSL_INCLUDE = (os.path.join("/usr", "include", "openssl"),)
++    SSL_INCLUDE = (os.path.join(BUILD_SYSTEM_PREFIX, "include"),)
+ 
+ if BUILD_WITH_SYSTEM_ZLIB:
+     CORE_C_FILES = filter(lambda x: "third_party/zlib" not in x, CORE_C_FILES)
+-    ZLIB_INCLUDE = (os.path.join("/usr", "include"),)
++    ZLIB_INCLUDE = (os.path.join(BUILD_SYSTEM_PREFIX, "include"),)
+ 
+ if BUILD_WITH_SYSTEM_CARES:
+     CORE_C_FILES = filter(lambda x: "third_party/cares" not in x, CORE_C_FILES)
+-    CARES_INCLUDE = (os.path.join("/usr", "include"),)
++    CARES_INCLUDE = (os.path.join(BUILD_SYSTEM_PREFIX, "include"),)
+ 
+ if BUILD_WITH_SYSTEM_RE2:
+     CORE_C_FILES = filter(lambda x: "third_party/re2" not in x, CORE_C_FILES)
+-    RE2_INCLUDE = (os.path.join("/usr", "include", "re2"),)
++    RE2_INCLUDE = (os.path.join(BUILD_SYSTEM_PREFIX, "include"),)
+ 
+ if BUILD_WITH_SYSTEM_ABSL:
+     CORE_C_FILES = filter(
+         lambda x: "third_party/abseil-cpp" not in x, CORE_C_FILES
+     )
+-    ABSL_INCLUDE = (os.path.join("/usr", "include"),)
++    ABSL_INCLUDE = (os.path.join(BUILD_SYSTEM_PREFIX, "include"),)
++
++# The system include directory goes last, once: it may also hold other
++# versions of what stays bundled (upb, utf8_range, xxhash, gRPC's own headers),
++# and those must be found in this source tree first.
++_SYSTEM_INCLUDE = (os.path.join(BUILD_SYSTEM_PREFIX, "include"),)
+ 
+ EXTENSION_INCLUDE_DIRECTORIES = (
+     (PYTHON_STEM,)
+@@ -411,6 +421,11 @@
+     + CEL_C_INCLUDE
+     + ZLIB_INCLUDE
+ )
++if _SYSTEM_INCLUDE[0] in EXTENSION_INCLUDE_DIRECTORIES:
++    EXTENSION_INCLUDE_DIRECTORIES = (
++        tuple(d for d in EXTENSION_INCLUDE_DIRECTORIES if d != _SYSTEM_INCLUDE[0])
++        + _SYSTEM_INCLUDE
++    )
+ 
+ EXTENSION_LIBRARIES = ()
+ if "linux" in sys.platform:
+@@ -438,7 +453,9 @@
+ if BUILD_WITH_SYSTEM_ABSL:
+     EXTENSION_LIBRARIES += tuple(
+         lib.stem[3:]
+-        for lib in sorted(pathlib.Path("/usr").glob("lib*/libabsl_*.so"))
++        for lib in sorted(
++            pathlib.Path(BUILD_SYSTEM_PREFIX).glob("lib*/libabsl_*.so")
++        )
+     )
+ 
+ DEFINE_MACROS = (("_WIN32_WINNT", 0x600),)
+@@ -558,7 +575,12 @@
+                 + list(GRPCIO_CC_SRCS)
+                 + core_c_files
+                 + asm_files
+-                + ["third_party/abseil-cpp/absl/log/initialize.cc"]
++                # absl::InitializeLog(): from the system abseil when that is used
++                + (
++                    []
++                    if BUILD_WITH_SYSTEM_ABSL
++                    else ["third_party/abseil-cpp/absl/log/initialize.cc"]
++                )
+             ),
+             include_dirs=list(EXTENSION_INCLUDE_DIRECTORIES),
+             libraries=list(EXTENSION_LIBRARIES),

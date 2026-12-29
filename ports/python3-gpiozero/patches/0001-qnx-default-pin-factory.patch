@@ -1,0 +1,45 @@
+QNX: try the gpiozero_qnx pin factory first
+
+On QNX none of the built-in default pin factories can work: lgpio, RPi.GPIO
+and the native factory are built on Linux kernel interfaces (gpiochip
+character devices, /dev/gpiomem, sysfs GPIO, /proc/device-tree), and pigpio
+on a daemon that needs the same. Without GPIOZERO_PIN_FACTORY every device
+would end in "Unable to load any default pin factory!".
+
+The QNX pin factory lives in a package of its own, gpiozero_qnx (it drives
+the board's GPIO registers, mapped with mmap_device_memory()), and registers
+itself as the "qnx" entry point of the gpiozero_pin_factories group, so
+GPIOZERO_PIN_FACTORY=qnx already selects it. This change puts it at the
+head of the default list when sys.platform is QNX, so that a script written
+for Raspberry Pi OS (from gpiozero import LED; LED(17).on()) runs unchanged.
+When the package is not installed, or the machine is not a Raspberry Pi, the
+usual fallback warnings and error follow; the mock factory is selected with
+GPIOZERO_PIN_FACTORY=mock as everywhere else.
+
+Upstream-Status: QNX-specific
+
+--- a/gpiozero/devices.py	2026-07-27 18:28:31.000000000 +0900
++++ b/gpiozero/devices.py	2026-12-27 01:28:39.411860054 +0900
+@@ -10,6 +10,7 @@
+ # SPDX-License-Identifier: BSD-3-Clause
+ 
+ import os
++import sys
+ import atexit
+ import weakref
+ import warnings
+@@ -284,6 +285,14 @@
+             'pigpio':  'gpiozero.pins.pigpio:PiGPIOFactory',
+             'native':  'gpiozero.pins.native:NativeFactory',
+         }
++        if sys.platform.startswith('qnx'):
++            # QNX has none of the Linux interfaces the factories above are
++            # built on (gpiochip character devices, /dev/gpiomem, sysfs,
++            # /proc/device-tree): the factory of the gpiozero_qnx package
++            # (the board's GPIO registers, mapped with mmap_device_memory)
++            # is tried first.
++            default_factories = {
++                'qnx': 'gpiozero_qnx:QNXFactory', **default_factories}
+         name = os.environ.get('GPIOZERO_PIN_FACTORY')
+         if name is None:
+             # If no factory is explicitly specified, try various names in

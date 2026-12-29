@@ -1,0 +1,56 @@
+v8: hex decoding on arm64 without std::optional of a NEON type
+
+std::optional<uint8x16_t> does not compile for QNX aarch64: GCC's NEON vector
+types are none of the kinds of type libc++'s is_object knows ("instantiation
+of optional with a non-object type is undefined behavior"). A small class with
+the two members the code uses takes its place.
+
+Upstream-Status: suitable for upstream (GCC with libc++)
+
+---
+
+diff --git a/deps/v8/src/objects/simd.cc b/deps/v8/src/objects/simd.cc
+index de78032a..d40064fe 100644
+--- a/deps/v8/src/objects/simd.cc
++++ b/deps/v8/src/objects/simd.cc
+@@ -883,7 +883,21 @@ bool Uint8ArrayFromHexWithSSE(const base::Vector<T>& input_vector,
+ 
+ #ifdef NEON64
+ 
+-inline std::optional<uint8x16_t> HexToUint8FastWithNeon(uint8x16_t nibbles) {
++// What HexToUint8FastWithNeon returns. Not a std::optional: libc++ rejects one
++// of a NEON type with GCC, whose vector types std::is_object does not know.
++class MaybeUint8x16 {
++ public:
++  MaybeUint8x16() = default;
++  MaybeUint8x16(uint8x16_t value) : value_(value), has_value_(true) {}
++  bool has_value() const { return has_value_; }
++  uint8x16_t value() const { return value_; }
++
++ private:
++  uint8x16_t value_ = vdupq_n_u8(0);
++  bool has_value_ = false;
++};
++
++inline MaybeUint8x16 HexToUint8FastWithNeon(uint8x16_t nibbles) {
+   // Example:
+   // nibbles: (0x36, 0x66, 0x46, 0x32, 0x31, 0x32, 0x31, 0x32, 0x36, 0x66, 0x66,
+   // 0x32, 0x31, 0x32, 0x31, 0x66)
+@@ -1000,7 +1014,7 @@ bool Uint8ArrayFromHexWithNeon(const base::Vector<T>& input_vector,
+     // mapping low nibbles to uint8_t values.
+     // (0x06, 0x0f, 0x0f, 0x02, 0x01, 0x02, 0x01, 0x02, 0x06, 0x0f, 0x0f, 0x02,
+     // 0x01, 0x02, 0x01, 0x0f)
+-    std::optional<uint8x16_t> maybe_uint8_low_nibbles =
++    MaybeUint8x16 maybe_uint8_low_nibbles =
+         HexToUint8FastWithNeon(lo_nibbles);
+ 
+     // Check if it is {} (includes invalid hex values)
+@@ -1012,7 +1026,7 @@ bool Uint8ArrayFromHexWithNeon(const base::Vector<T>& input_vector,
+     // mapping high nibbles to uint8_t values.
+     // (0x06, 0x06, 0x06, 0x06, 0x06, 0x07, 0x06, 0x07, 0x06, 0x06, 0x06, 0x06,
+     // 0x06, 0x07, 0x06, 0x0f)
+-    std::optional<uint8x16_t> maybe_uint8_high_nibbles =
++    MaybeUint8x16 maybe_uint8_high_nibbles =
+         HexToUint8FastWithNeon(hi_nibbles);
+ 
+     // Check if it is {} (includes invalid hex values)

@@ -1,0 +1,23 @@
+xdg-desktop-portal.pc: interfaces_dir is a build-time location.
+
+Portal backends read the D-Bus interface descriptions from interfaces_dir
+while they are built. In a cross build that directory is inside the
+sysroot, but pkg-config puts the sysroot only in front of -I and -L, not
+of other variables, so the backend looks for the files in the build
+machine's own /usr. Say so in the variable with ${pc_sysrootdir}, as
+wayland-protocols does for pkgdatadir; without a sysroot it expands to
+nothing.
+
+Upstream-Status: Pending
+
+--- a/meson.build
++++ b/meson.build
+@@ -245,7 +245,7 @@
+     'prefix': get_option('prefix'),
+     'datarootdir': dataroot_dir,
+     'datadir': '${prefix}/@0@'.format(get_option('datadir')),
+-    'interfaces_dir': '${datadir}/dbus-1/interfaces/',
++    'interfaces_dir': '${pc_sysrootdir}${datadir}/dbus-1/interfaces/',
+   },
+ )
+ 

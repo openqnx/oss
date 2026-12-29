@@ -1,4 +1,4 @@
-# dav1d 1.5.5
+# dav1d 1.6.0
 
 > Fast cross-platform AV1 video decoder library
 
@@ -6,7 +6,7 @@
 
 | | |
 |---|---|
-| Upstream | https://code.videolan.org/videolan/dav1d.git (tag `1.5.5`) |
+| Upstream | https://code.videolan.org/videolan/dav1d.git (tag `1.6.0`) |
 | Build system | Meson |
 | QNX patches | 0 |
 | Build dependencies | none |
@@ -72,7 +72,7 @@ No other component has to be built first.
 ### 2. Get the upstream source
 
 ```bash
-git clone --depth 1 -b 1.5.5 --recurse-submodules --shallow-submodules \
+git clone --depth 1 -b 1.6.0 --recurse-submodules --shallow-submodules \
     https://code.videolan.org/videolan/dav1d.git src/dav1d
 ```
 
@@ -180,22 +180,24 @@ Results recorded in [`tests/results/`](../../tests/results/) (`scripts/record-re
 | aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | dav1d 1.5.0-r0 | ✅ PASS | 2026-11-21 | [log](../../tests/logs/8.0.6/aarch64le/dav1d-1.5.0-r0.log) |
 | aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | dav1d 1.5.5-r0 | ✅ PASS | 2026-11-24 | [log](../../tests/logs/8.0.6/aarch64le/dav1d-1.5.5-r0.log) |
 | aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | dav1d 1.5.5-r1 | ✅ PASS | 2026-11-27 | [log](../../tests/logs/8.0.6/aarch64le/dav1d-1.5.5-r1.log) |
+| aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | dav1d 1.6.0-r0 | ✅ PASS | 2026-12-29 | [log](../../tests/logs/8.0.6/aarch64le/dav1d-1.6.0-r0.log) |
 | x86_64 | QEMU x86_64 (mkqnximage image + SDP runtime libraries) | bundle | – | ✅ PASS | 2026-10-30 | – |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image | apk:local-dists | dav1d 1.5.0-r0 | ✅ PASS | 2026-11-01 | [log](../../tests/logs/x86_64/dav1d-1.5.0-r0.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | dav1d 1.5.0-r0 | ✅ PASS | 2026-11-21 | [log](../../tests/logs/8.0.6/x86_64/dav1d-1.5.0-r0.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | dav1d 1.5.5-r0 | ✅ PASS | 2026-11-24 | [log](../../tests/logs/8.0.6/x86_64/dav1d-1.5.5-r0.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | dav1d 1.5.5-r1 | ✅ PASS | 2026-11-27 | [log](../../tests/logs/8.0.6/x86_64/dav1d-1.5.5-r1.log) |
+| x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | dav1d 1.6.0-r0 | ✅ PASS | 2026-12-29 | [log](../../tests/logs/8.0.6/x86_64/dav1d-1.6.0-r0.log) |
 
 The targets are stock QNX SDP 8.0 QEMU images; [docs/qemu-test-vms.md](../../docs/qemu-test-vms.md) shows how to build the same ones and run the same commands yourself.
 
 ## Versions
 
-This recipe builds **1.5.5**. Kept from earlier: `1.5.0` ([recipe and patches](versions/1.5.0/)). Every version stays available: packages in `dists/8.0/<arch>/` (`apk add dav1d=<version>`), sources in `ported/dav1d/<version>/`, results per version in `tests/results/`. Newer upstream releases: `scripts/check-updates dav1d`; port one with `scripts/port-update dav1d`.
+This recipe builds **1.6.0**. Kept from earlier: `1.5.0` ([recipe and patches](versions/1.5.0/)), `1.5.5` ([recipe and patches](versions/1.5.5/)). Every version stays available: packages in `dists/8.0/<arch>/` (`apk add dav1d=<version>`), sources in `ported/dav1d/<version>/`, results per version in `tests/results/`. Newer upstream releases: `scripts/check-updates dav1d`; port one with `scripts/port-update dav1d`.
 
 <details><summary>recipe.sh</summary>
 
 ```bash
-VERSION=1.5.5; GIT=https://code.videolan.org/videolan/dav1d.git; REF=1.5.5
+VERSION=1.6.0; GIT=https://code.videolan.org/videolan/dav1d.git; REF=1.6.0
 BUILDSYS=meson
 MESON_ARGS_EXTRA=( -Denable_tools=false -Denable_tests=false -Denable_examples=false )
 ```

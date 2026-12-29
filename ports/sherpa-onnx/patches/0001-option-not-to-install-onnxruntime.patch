@@ -1,0 +1,34 @@
+Option to not install a copy of the pre-installed onnxruntime
+
+With a pre-installed onnxruntime (SHERPA_ONNXRUNTIME_LIB_DIR) the install
+step copies every libonnxruntime* file of that directory into its own lib
+directory. As a packaged component next to an onnxruntime package this
+ships the same libraries (the same sonames) a second time. The new option
+SHERPA_ONNX_INSTALL_ONNXRUNTIME (ON by default: unchanged behaviour) turns
+the copy off.
+
+Upstream-Status: Pending
+
+--- a/cmake/onnxruntime.cmake
++++ b/cmake/onnxruntime.cmake
+@@ -249,7 +249,9 @@
+ 
+     message(STATUS "onnxruntime lib files: ${onnxruntime_lib_files}")
+ 
+-    install(FILES ${onnxruntime_lib_files} DESTINATION lib)
++    if(SHERPA_ONNX_INSTALL_ONNXRUNTIME)
++      install(FILES ${onnxruntime_lib_files} DESTINATION lib)
++    endif()
+ 
+     if(WIN32)
+       install(FILES ${onnxruntime_lib_files} DESTINATION bin)
+--- a/CMakeLists.txt
++++ b/CMakeLists.txt
+@@ -80,6 +80,7 @@
+ option(SHERPA_ONNX_ENABLE_SPEAKER_DIARIZATION "Whether to build speaker diarization related code" ON)
+ option(SHERPA_ONNX_LINK_LIBSTDCPP_STATICALLY "True to link libstdc++ statically. Used only when BUILD_SHARED_LIBS is OFF on Linux" ON)
+ option(SHERPA_ONNX_USE_PRE_INSTALLED_ONNXRUNTIME_IF_AVAILABLE "True to use pre-installed onnxruntime if available" ON)
++option(SHERPA_ONNX_INSTALL_ONNXRUNTIME "Whether to install a copy of the pre-installed onnxruntime libraries" ON)
+ option(SHERPA_ONNX_ENABLE_SANITIZER "Whether to enable ubsan and asan" OFF)
+ option(SHERPA_ONNX_BUILD_C_API_EXAMPLES "Whether to enable C API examples" ${SUGGEST_BUILD_BINARIES})
+ option(SHERPA_ONNX_ENABLE_RKNN "Whether to build for RKNN NPU " OFF)

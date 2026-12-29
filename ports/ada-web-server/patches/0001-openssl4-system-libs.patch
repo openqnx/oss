@@ -1,0 +1,189 @@
+Build with OpenSSL 4, the installed zlib and OpenSSL, and GNAT 14; no libdl
+
+Why:
+- OpenSSL 4 has no TLSv1_method, TLSv1_1_method, TLSv1_2_method and no
+  ERR_remove_state. The versions of AWS.Net.SSL.Method stay: the generic method
+  is used and the lowest and highest protocol version are set to the wanted one.
+- The static library always carried its own copy of zlib, and the library
+  projects ssl_lib and crypto_lib wrote the directory of the libraries on the
+  build machine into the installed project. zlib, libssl and libcrypto are now
+  named by pragma Linker_Options in the units that import them.
+- SOAP.Parameters builds its list with container aggregates of a type derived from
+  a vector, which GNAT 14 does not accept: plain Append.
+- dlopen is in libc on QNX; there is no libdl.
+Upstream-Status: OpenSSL part suitable; rest QNX packaging
+
+diff --git a/config/ssl/aws-net-ssl__openssl.adb b/config/ssl/aws-net-ssl__openssl.adb
+index 64c24f6..808780c 100644
+--- a/config/ssl/aws-net-ssl__openssl.adb
++++ b/config/ssl/aws-net-ssl__openssl.adb
+@@ -2389,6 +2389,34 @@ package body AWS.Net.SSL is
+ 
+          Error_If (Context = TSSL.Null_CTX);
+ 
++         --  OpenSSL 4 has no TLSv1_x_method: the generic method with the
++         --  lowest and the highest version set to the wanted one.
++
++         declare
++            SET_MIN_PROTO_VERSION : constant := 123;
++            SET_MAX_PROTO_VERSION : constant := 124;
++            Version : constant C.long :=
++                        (case Security_Mode is
++                            when TLS | TLS_Server | TLS_Client => 0,
++                            when TLSv1 | TLSv1_Server | TLSv1_Client =>
++                              16#0301#,
++                            when TLSv1_1 | TLSv1_1_Server | TLSv1_1_Client =>
++                              16#0302#,
++                            when TLSv1_2 | TLSv1_2_Server | TLSv1_2_Client =>
++                              16#0303#);
++         begin
++            if Version /= 0 then
++               Error_If
++                 (TSSL.SSL_CTX_ctrl
++                    (Context, SET_MIN_PROTO_VERSION, Version,
++                     TSSL.Null_Pointer) = 0);
++               Error_If
++                 (TSSL.SSL_CTX_ctrl
++                    (Context, SET_MAX_PROTO_VERSION, Version,
++                     TSSL.Null_Pointer) = 0);
++            end if;
++         end;
++
+          if not Ticket_Support then
+             Error_If
+               (TSSL.SSL_CTX_set_options (Context, TSSL.SSL_OP_NO_TICKET) = 0);
+diff --git a/config/ssl/openssl/wrappers.c b/config/ssl/openssl/wrappers.c
+index 7b061ab..01b88c7 100644
+--- a/config/ssl/openssl/wrappers.c
++++ b/config/ssl/openssl/wrappers.c
+@@ -102,6 +102,12 @@ void __aws_SSL_set_tmp_rsa_callback(SSL *ssl,
+   SSL_set_tmp_rsa_callback(ssl, tmp_rsa_callback);
+ }
+ 
++/* OpenSSL 4 has no ERR_remove_state; it has had no effect since 1.1 */
++void __aws_ERR_remove_state(int pid)
++{
++  (void) pid;
++}
++
+ #if (OPENSSL_VERSION_NUMBER >= 0x10100000L)
+ int __aws_SSL_library_init(void)
+ {
+diff --git a/config/ssl/ssl-thin__openssl.ads b/config/ssl/ssl-thin__openssl.ads
+index 09bf151..be3bd61 100644
+--- a/config/ssl/ssl-thin__openssl.ads
++++ b/config/ssl/ssl-thin__openssl.ads
+@@ -36,6 +36,9 @@ with OS_Lib;
+ 
+ package SSL.Thin is
+ 
++   pragma Linker_Options ("-lssl");
++   pragma Linker_Options ("-lcrypto");
++
+    use Interfaces.C;
+ 
+    package Cstr renames Interfaces.C.Strings;
+@@ -806,31 +809,31 @@ package SSL.Thin is
+      with Import, Convention => C, External_Name => "__aws_TLS_client_method";
+ 
+    function TLSv1_method         return SSL_Method
+-     with Import, Convention => C, External_Name => "TLSv1_method";
++     with Import, Convention => C, External_Name => "__aws_TLS_method";
+ 
+    function TLSv1_server_method  return SSL_Method
+-     with Import, Convention => C, External_Name => "TLSv1_server_method";
++     with Import, Convention => C, External_Name => "__aws_TLS_server_method";
+ 
+    function TLSv1_client_method  return SSL_Method
+-     with Import, Convention => C, External_Name => "TLSv1_client_method";
++     with Import, Convention => C, External_Name => "__aws_TLS_client_method";
+ 
+    function TLSv1_1_method         return SSL_Method
+-     with Import, Convention => C, External_Name => "TLSv1_1_method";
++     with Import, Convention => C, External_Name => "__aws_TLS_method";
+ 
+    function TLSv1_1_server_method  return SSL_Method
+-     with Import, Convention => C, External_Name => "TLSv1_1_server_method";
++     with Import, Convention => C, External_Name => "__aws_TLS_server_method";
+ 
+    function TLSv1_1_client_method  return SSL_Method
+-     with Import, Convention => C, External_Name => "TLSv1_1_client_method";
++     with Import, Convention => C, External_Name => "__aws_TLS_client_method";
+ 
+    function TLSv1_2_method         return SSL_Method
+-     with Import, Convention => C, External_Name => "TLSv1_2_method";
++     with Import, Convention => C, External_Name => "__aws_TLS_method";
+ 
+    function TLSv1_2_server_method  return SSL_Method
+-     with Import, Convention => C, External_Name => "TLSv1_2_server_method";
++     with Import, Convention => C, External_Name => "__aws_TLS_server_method";
+ 
+    function TLSv1_2_client_method  return SSL_Method
+-     with Import, Convention => C, External_Name => "TLSv1_2_client_method";
++     with Import, Convention => C, External_Name => "__aws_TLS_client_method";
+ 
+    function SSL_CTX_new (Meth : SSL_Method) return SSL_CTX
+      with Import, Convention => C, External_Name => "SSL_CTX_new";
+@@ -898,7 +901,7 @@ package SSL.Thin is
+      with Import, Convention => C, External_Name => "ERR_error_string_n";
+ 
+    procedure ERR_remove_state (pid : int := 0)
+-     with Import, Convention => C, External_Name => "ERR_remove_state";
++     with Import, Convention => C, External_Name => "__aws_ERR_remove_state";
+ 
+    -----------------------------------------
+    -- Connection handler control routines --
+diff --git a/include/zlib-thin.ads b/include/zlib-thin.ads
+index 20b1663..f9d9583 100644
+--- a/include/zlib-thin.ads
++++ b/include/zlib-thin.ads
+@@ -12,6 +12,8 @@ with System;
+ 
+ private package ZLib.Thin is
+ 
++   pragma Linker_Options ("-lz");
++
+    --  From zconf.h
+ 
+    MAX_MEM_LEVEL : constant := 9;
+diff --git a/src/soap/soap-parameters.adb b/src/soap/soap-parameters.adb
+index 6171b44..637bf6a 100644
+--- a/src/soap/soap-parameters.adb
++++ b/src/soap/soap-parameters.adb
+@@ -46,7 +46,9 @@ package body SOAP.Parameters is
+ 
+    function "+" (O : Types.Object'Class) return List is
+    begin
+-      return [Types."+" (O)];
++      return Result : List do
++         Result.Append (Types."+" (O));
++      end return;
+    end "+";
+ 
+    --------------
+@@ -387,7 +389,11 @@ package body SOAP.Parameters is
+ 
+    function To_List (Set : Types.Object_Set) return List is
+    begin
+-      return [for E of Set => E];
++      return Result : List do
++         for E of Set loop
++            Result.Append (E);
++         end loop;
++      end return;
+    end To_List;
+ 
+ end SOAP.Parameters;
+diff --git a/ssl/dl_lib.gpr b/ssl/dl_lib.gpr
+index 14246ce..e44d4da 100644
+--- a/ssl/dl_lib.gpr
++++ b/ssl/dl_lib.gpr
+@@ -29,7 +29,7 @@ project DL_Lib is
+    for Source_Files use ();
+ 
+    case Shared.S_Target is
+-      when "Windows_NT" | "vxworks" | "freebsd" =>
++      when "Windows_NT" | "vxworks" | "freebsd" | "UNIX" =>
+          null;
+ 
+       when others =>

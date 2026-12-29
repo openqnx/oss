@@ -98,7 +98,7 @@ S=src/python3-torchvision; B=build/$QNX_ARCH/python3-torchvision; mkdir -p $B
 do_configure() {
   local pt="$STAGE$PREFIX/opt/pytorch" sp="$STAGE$PREFIX/lib/python$QNX_PYV/site-packages" w="$WS/dist/$HOST_TORCH_WHL"
   local tv; tv=$(sed -n 's/^VERSION=\([^;]*\).*/\1/p' "$WS/ports/pytorch/recipe.sh")
-  [ "$tv" = 2.15.0 ] || { echo "ports/pytorch builds $tv, the build-machine torch here is 2.15.0: update HOST_TORCH_*"; return 1; }
+  [ "$tv" = 2.16.0 ] || { echo "ports/pytorch builds $tv, the build-machine torch here is 2.16.0: update HOST_TORCH_*"; return 1; }
   [ -f "$pt/lib/libtorch_cpu.so" ] && [ -f "$pt/include/torch/csrc/stable/library.h" ] || { echo "no staged libtorch in $pt: build the pytorch component first"; return 1; }
   [ -f "$sp/torch/__init__.py" ] || { echo "no staged torch package: build python3-torch first"; return 1; }
   mkdir -p "$WS/dist"
@@ -151,7 +151,7 @@ do_install() {
 
 Why the configuration looks like this (from [`recipe.sh`](recipe.sh)):
 
-- torchvision: datasets-free image tools for PyTorch -- the C++ operators (torchvision.ops: nms, roi_align, roi_pool, ps_roi_*, deform_conv2d), image file decoding and encoding (torchvision.io: JPEG, PNG, WebP, GIF), transforms (v1 and v2) and the model definitions, for the python3-torch component. Which release: 0.29.2 is upstream's newest (no 0.30 tag exists; main is 0.30.0a0). From 0.29 on torchvision is built against PyTorch's stable C ABI (setup.py: TORCH_TARGET_VERSION 2.14, requirement torch>=2.14), so 0.29 is the release for torch 2.14 and every later torch, 2.15.0 here included. What is built (upstream's setup.py, unchanged): two extension modules that torchvision loads with torch.ops.load_library -- _C_stable (the operators) and image_stable (decoders/encoders, linked to the ported libjpeg-turbo, libpng and libwebp; GIF by the giflib copy in torchvision's sources). Both are Python limited-API modules (_C_stable.so, image_stable.so, the names of upstream's wheels) that link libtorch, not libtorch_python. Not built: CUDA/ROCm/MPS kernels and nvJPEG (CPU only, like the pytorch component). Video decoding is no longer part of torchvision (0.29 has no io/video sources; upstream moved it to torchcodec), so ffmpeg is not involved.
+- torchvision: datasets-free image tools for PyTorch -- the C++ operators (torchvision.ops: nms, roi_align, roi_pool, ps_roi_*, deform_conv2d), image file decoding and encoding (torchvision.io: JPEG, PNG, WebP, GIF), transforms (v1 and v2) and the model definitions, for the python3-torch component. Which release: 0.29.2 is upstream's newest (no 0.30 tag exists; main is 0.30.0a0). From 0.29 on torchvision is built against PyTorch's stable C ABI (setup.py: TORCH_TARGET_VERSION 2.14, requirement torch>=2.14), so 0.29 is the release for torch 2.14 and every later torch, 2.16.0 here included. What is built (upstream's setup.py, unchanged): two extension modules that torchvision loads with torch.ops.load_library -- _C_stable (the operators) and image_stable (decoders/encoders, linked to the ported libjpeg-turbo, libpng and libwebp; GIF by the giflib copy in torchvision's sources). Both are Python limited-API modules (_C_stable.so, image_stable.so, the names of upstream's wheels) that link libtorch, not libtorch_python. Not built: CUDA/ROCm/MPS kernels and nvJPEG (CPU only, like the pytorch component). Video decoding is no longer part of torchvision (0.29 has no io/video sources; upstream moved it to torchcodec), so ffmpeg is not involved.
 - Imported, not linked: torch (whose libtorch lives in opt/pytorch, which no package lists as provided -- porting-hazards 222), numpy, pillow. libpng, libjpeg-turbo and libwebp are found from the modules' DT_NEEDED.
 - Where the pytorch component installs libtorch on a target. QNX's loader does not expand $ORIGIN and takes DT_RPATH first, so the modules get this absolute run path.
 - setup.py imports torch and builds with torch.utils.cpp_extension. A cross build cannot import the target's torch, so the build venv gets upstream's Linux CPU wheel of the same release, for the build machine only: its Python code (cpp_extension) runs, none of its files is packaged, and its headers and libraries are not used (see the sitecustomize below).
@@ -175,7 +175,7 @@ The complete list is `stage/<arch>/.manifest/python3-torchvision` after a build.
 ls dists/8.0/*/ | grep '^python3-torchvision-'
 ```
 
-This writes `python3-torchvision-<ver>-r0.tar.gz` (run time) and `python3-torchvision-dev-<ver>-r0.tar.gz` (headers, pkg-config, CMake files, static libraries), the matching `.apk` files, and updates the repository index. The run-time dependencies recorded in the package are computed from the binaries.
+This writes `python3-torchvision-<ver>-r0.tar.gz` (run time), the matching `.apk` files, and updates the repository index. The run-time dependencies recorded in the package are computed from the binaries.
 
 ## Run it on a target
 
@@ -257,8 +257,10 @@ Results recorded in [`tests/results/`](../../tests/results/) (`scripts/record-re
 |---|---|---|---|---|---|---|
 | aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | python3-torchvision 0.29.2-r0 | ✅ PASS | 2026-12-19 | [log](../../tests/logs/8.0.6/aarch64le/python3-torchvision-0.29.2-r0.log) |
 | aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | python3-torchvision 0.29.2-r0 | ✅ PASS | 2026-12-22 | [log](../../tests/logs/8.0.6/aarch64le/python3-torchvision-0.29.2-r0.log) |
+| aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | python3-torchvision 0.29.2-r1 | ✅ PASS | 2026-12-29 | [log](../../tests/logs/8.0.6/aarch64le/python3-torchvision-0.29.2-r1.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | python3-torchvision 0.29.2-r0 | ✅ PASS | 2026-12-19 | [log](../../tests/logs/8.0.6/x86_64/python3-torchvision-0.29.2-r0.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | python3-torchvision 0.29.2-r0 | ✅ PASS | 2026-12-21 | [log](../../tests/logs/8.0.6/x86_64/python3-torchvision-0.29.2-r0.log) |
+| x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | python3-torchvision 0.29.2-r1 | ✅ PASS | 2026-12-29 | [log](../../tests/logs/8.0.6/x86_64/python3-torchvision-0.29.2-r1.log) |
 
 The targets are stock QNX SDP 8.0 QEMU images; [docs/qemu-test-vms.md](../../docs/qemu-test-vms.md) shows how to build the same ones and run the same commands yourself.
 
@@ -279,7 +281,7 @@ VERSION=0.29.2; GIT=https://github.com/pytorch/vision.git; REF=v0.29.2
 # Which release: 0.29.2 is upstream's newest (no 0.30 tag exists; main is
 # 0.30.0a0). From 0.29 on torchvision is built against PyTorch's stable C ABI
 # (setup.py: TORCH_TARGET_VERSION 2.14, requirement torch>=2.14), so 0.29 is
-# the release for torch 2.14 and every later torch, 2.15.0 here included.
+# the release for torch 2.14 and every later torch, 2.16.0 here included.
 #
 # What is built (upstream's setup.py, unchanged): two extension modules that
 # torchvision loads with torch.ops.load_library -- _C_stable (the operators)
@@ -307,13 +309,13 @@ PT_LIBDIR="$PREFIX/opt/pytorch/lib"
 # Linux CPU wheel of the same release, for the build machine only: its Python
 # code (cpp_extension) runs, none of its files is packaged, and its headers and
 # libraries are not used (see the sitecustomize below).
-HOST_TORCH_WHL=torch-2.15.0+cpu-cp314-cp314-manylinux_2_28_x86_64.whl
-HOST_TORCH_URL=https://download-r2.pytorch.org/whl/cpu/torch-2.15.0%2Bcpu-cp314-cp314-manylinux_2_28_x86_64.whl
-HOST_TORCH_SHA256=f089c94912c955269a20e5fee6b6a371209b610849c9ece26e908a748d87a723
+HOST_TORCH_WHL=torch-2.16.0+cpu-cp314-cp314-manylinux_2_28_x86_64.whl
+HOST_TORCH_URL=https://download-r2.pytorch.org/whl/cpu/torch-2.16.0%2Bcpu-cp314-cp314-manylinux_2_28_x86_64.whl
+HOST_TORCH_SHA256=829879eec072385f61e5bd371a2e55fd8e6e23068e58eb6562ea5c933a3fd47e
 do_configure() {
   local pt="$STAGE$PREFIX/opt/pytorch" sp="$STAGE$PREFIX/lib/python$QNX_PYV/site-packages" w="$WS/dist/$HOST_TORCH_WHL"
   local tv; tv=$(sed -n 's/^VERSION=\([^;]*\).*/\1/p' "$WS/ports/pytorch/recipe.sh")
-  [ "$tv" = 2.15.0 ] || { echo "ports/pytorch builds $tv, the build-machine torch here is 2.15.0: update HOST_TORCH_*"; return 1; }
+  [ "$tv" = 2.16.0 ] || { echo "ports/pytorch builds $tv, the build-machine torch here is 2.16.0: update HOST_TORCH_*"; return 1; }
   [ -f "$pt/lib/libtorch_cpu.so" ] && [ -f "$pt/include/torch/csrc/stable/library.h" ] || { echo "no staged libtorch in $pt: build the pytorch component first"; return 1; }
   [ -f "$sp/torch/__init__.py" ] || { echo "no staged torch package: build python3-torch first"; return 1; }
   mkdir -p "$WS/dist"

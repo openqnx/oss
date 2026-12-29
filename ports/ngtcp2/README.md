@@ -1,4 +1,4 @@
-# ngtcp2 1.27.0
+# ngtcp2 1.27.1
 
 > QUIC protocol library in C, with an OpenSSL crypto backend
 
@@ -6,7 +6,7 @@
 
 | | |
 |---|---|
-| Upstream | https://github.com/ngtcp2/ngtcp2.git (tag `v1.27.0`) |
+| Upstream | https://github.com/ngtcp2/ngtcp2.git (tag `v1.27.1`) |
 | Build system | CMake |
 | QNX patches | 0 |
 | Build dependencies | [`openssl`](../openssl/) |
@@ -76,7 +76,7 @@ source ./env.sh aarch64le              # or x86_64; once per shell
 ### 2. Get the upstream source
 
 ```bash
-git clone --depth 1 -b v1.27.0 --recurse-submodules --shallow-submodules \
+git clone --depth 1 -b v1.27.1 --recurse-submodules --shallow-submodules \
     https://github.com/ngtcp2/ngtcp2.git src/ngtcp2
 ```
 
@@ -121,7 +121,7 @@ Or all of steps 2–4 at once: `./scripts/qnxbuild -a $QNX_ARCH ngtcp2`.
 ```
 /usr/local/lib/libngtcp2.so
 /usr/local/lib/libngtcp2.so.16
-/usr/local/lib/libngtcp2.so.16.13.0
+/usr/local/lib/libngtcp2.so.16.13.1
 /usr/local/lib/libngtcp2_crypto_ossl.so
 /usr/local/lib/libngtcp2_crypto_ossl.so.0
 /usr/local/lib/libngtcp2_crypto_ossl.so.0.3.3
@@ -215,14 +215,16 @@ Results recorded in [`tests/results/`](../../tests/results/) (`scripts/record-re
 |---|---|---|---|---|---|---|
 | aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | ngtcp2 1.27.0-r0 | ✅ PASS | 2026-12-21 | [log](../../tests/logs/8.0.6/aarch64le/ngtcp2-1.27.0-r0.log) |
 | aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | ngtcp2 1.27.0-r1 | ✅ PASS | 2026-12-24 | [log](../../tests/logs/8.0.6/aarch64le/ngtcp2-1.27.0-r1.log) |
+| aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | ngtcp2 1.27.1-r0 | ✅ PASS | 2026-12-29 | [log](../../tests/logs/8.0.6/aarch64le/ngtcp2-1.27.1-r0.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | ngtcp2 1.27.0-r0 | ✅ PASS | 2026-12-21 | [log](../../tests/logs/8.0.6/x86_64/ngtcp2-1.27.0-r0.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | ngtcp2 1.27.0-r1 | ✅ PASS | 2026-12-23 | [log](../../tests/logs/8.0.6/x86_64/ngtcp2-1.27.0-r1.log) |
+| x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | ngtcp2 1.27.1-r0 | ✅ PASS | 2026-12-29 | [log](../../tests/logs/8.0.6/x86_64/ngtcp2-1.27.1-r0.log) |
 
 The targets are stock QNX SDP 8.0 QEMU images; [docs/qemu-test-vms.md](../../docs/qemu-test-vms.md) shows how to build the same ones and run the same commands yourself.
 
 ## Versions
 
-This recipe builds **1.27.0**. Every version stays available: packages in `dists/8.0/<arch>/` (`apk add ngtcp2=<version>`), sources in `ported/ngtcp2/<version>/`, results per version in `tests/results/`. Newer upstream releases: `scripts/check-updates ngtcp2`; port one with `scripts/port-update ngtcp2`.
+This recipe builds **1.27.1**. Kept from earlier: `1.27.0` ([recipe and patches](versions/1.27.0/)). Every version stays available: packages in `dists/8.0/<arch>/` (`apk add ngtcp2=<version>`), sources in `ported/ngtcp2/<version>/`, results per version in `tests/results/`. Newer upstream releases: `scripts/check-updates ngtcp2`; port one with `scripts/port-update ngtcp2`.
 
 <details><summary>recipe.sh</summary>
 
@@ -230,7 +232,7 @@ This recipe builds **1.27.0**. Every version stays available: packages in `dists
 # ngtcp2: QUIC protocol library in C (RFC 9000/9001/9002), with its TLS glue
 # library libngtcp2_crypto_ossl for OpenSSL 3.5's own QUIC TLS API; together
 # with nghttp3 the base of HTTP/3 in curl. Libraries only.
-VERSION=1.27.0; GIT=https://github.com/ngtcp2/ngtcp2.git; REF=v1.27.0
+VERSION=1.27.1; GIT=https://github.com/ngtcp2/ngtcp2.git; REF=v1.27.1
 DEPS="openssl"
 # Crypto backend: this workspace's OpenSSL (3.5), which has the QUIC TLS
 # callbacks (SSL_set_quic_tls_cbs) ngtcp2's "ossl" backend uses: it builds

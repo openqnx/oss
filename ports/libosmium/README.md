@@ -110,7 +110,7 @@ DESTDIR=$STAGE cmake --install build/$QNX_ARCH/libosmium
 
 Why the configuration looks like this (from [`recipe.sh`](recipe.sh)):
 
-- libosmium: <what it is, in one line>. Ported by request; see ports/libosmium/README.md. <why it is built the way it is: options, what is left out and why>
+- libosmium: header-only C++ library to read, write and process OpenStreetMap data.
 - Header-only: the examples, unit tests and per-header compile checks (which want GDAL, GEOS, PROJ and more) are not built; a program that uses libosmium links what it reads.
 
 Or all of steps 2–4 at once: `./scripts/qnxbuild -a $QNX_ARCH libosmium`.
@@ -128,7 +128,7 @@ The complete list is `stage/<arch>/.manifest/libosmium` after a build.
 ls dists/8.0/*/ | grep '^libosmium-'
 ```
 
-This writes `libosmium-<ver>-r0.tar.gz` (run time) and `libosmium-dev-<ver>-r0.tar.gz` (headers, pkg-config, CMake files, static libraries), the matching `.apk` files, and updates the repository index. The run-time dependencies recorded in the package are computed from the binaries.
+This writes `libosmium-dev-<ver>-r0.tar.gz` (headers, pkg-config, CMake files, static libraries), the matching `.apk` files, and updates the repository index. The run-time dependencies recorded in the package are computed from the binaries.
 
 ## Run it on a target
 
@@ -198,8 +198,7 @@ This recipe builds **2.23.1**. Every version stays available: packages in `dists
 <details><summary>recipe.sh</summary>
 
 ```bash
-# libosmium: <what it is, in one line>. Ported by request; see ports/libosmium/README.md.
-# <why it is built the way it is: options, what is left out and why>
+# libosmium: header-only C++ library to read, write and process OpenStreetMap data.
 VERSION=2.23.1; GIT=https://github.com/osmcode/libosmium.git; REF=v2.23.1
 # Header-only: the examples, unit tests and per-header compile checks (which want GDAL,
 # GEOS, PROJ and more) are not built; a program that uses libosmium links what it reads.

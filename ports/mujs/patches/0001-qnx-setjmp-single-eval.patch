@@ -1,0 +1,62 @@
+Use _setjmp/_longjmp on QNX: its setjmp macro evaluates the buffer argument twice
+
+QNX's <setjmp.h> defines setjmp(env) as
+"(__sigjmp_prolog((env), 1), _setjmp(env))": the argument is evaluated
+twice. js_try(J) passes js_savetry(J), so every try pushed two levels of
+the try stack and popped one, and js_throw() jumped to a buffer that was
+never filled: libc's check of the buffer aborted the program.
+
+On QNX js_try, js_trypc and js_throw's longjmp use the POSIX
+_setjmp/_longjmp pair, which takes the buffer once and saves no signal mask.
+
+Upstream-Status: QNX-specific
+
+--- a/jsi.h
++++ b/jsi.h
+@@ -184,8 +184,13 @@
+ 
+ void *js_savetrypc(js_State *J, js_Instruction *pc);
+ 
++#if defined(__QNX__)
++#define js_trypc(J, PC) \
++	_setjmp(js_savetrypc(J, PC))
++#else
+ #define js_trypc(J, PC) \
+ 	setjmp(js_savetrypc(J, PC))
++#endif
+ 
+ /* String buffer */
+ 
+--- a/jsrun.c
++++ b/jsrun.c
+@@ -1475,7 +1475,11 @@
+ 		J->bot = J->trybuf[J->trytop].bot;
+ 		J->strict = J->trybuf[J->trytop].strict;
+ 		js_pushvalue(J, v);
++#if defined(__QNX__)
++		_longjmp(J->trybuf[J->trytop].buf, 1);
++#else
+ 		longjmp(J->trybuf[J->trytop].buf, 1);
++#endif
+ 	}
+ 	if (J->panic)
+ 		J->panic(J);
+--- a/mujs.h
++++ b/mujs.h
+@@ -69,8 +69,16 @@
+ 
+ void *js_savetry(js_State *J); /* returns a jmp_buf */
+ 
++#if defined(__QNX__)
++/* QNX's setjmp() is a macro that evaluates its argument twice: js_savetry()
++ * would push two try levels. _setjmp() takes it once (paired with _longjmp()
++ * in js_throw). */
++#define js_try(J) \
++	_setjmp(js_savetry(J))
++#else
+ #define js_try(J) \
+ 	setjmp(js_savetry(J))
++#endif
+ 
+ void js_endtry(js_State *J);
+ 

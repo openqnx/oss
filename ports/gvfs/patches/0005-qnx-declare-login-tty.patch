@@ -1,0 +1,22 @@
+sftp backend: declare login_tty() on QNX.
+
+pty_open.c gets login_tty() from <utmp.h> or <util.h>. QNX has the
+function in its C library but declares it in <unix.h>, which nothing
+here includes, so the call was an implicit declaration. Declare it:
+<unix.h> itself also brings in termcap and 4.4BSD macros that this file
+has no use for.
+
+Upstream-Status: Inappropriate [QNX specific]
+
+--- a/daemon/pty_open.c
++++ b/daemon/pty_open.c
+@@ -69,6 +69,9 @@
+ #ifdef HAVE_UTIL_H
+ #include <util.h>
+ #endif
++#ifdef __QNXNTO__
++extern int login_tty (int fd);	/* <unix.h> */
++#endif
+ #include <glib.h>
+ #include "pty_open.h"
+ 

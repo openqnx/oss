@@ -1,4 +1,4 @@
-# python3-maturin 1.17.0
+# python3-maturin 1.17.1
 
 > Build tool for Rust extension modules of Python (build host, with the QNX 8 targets)
 
@@ -6,8 +6,8 @@
 
 | | |
 |---|---|
-| Upstream | https://files.pythonhosted.org/packages/dc/fa/f7a63339dad04bee8035a0bdbb9bbf51a5f133ddc8cbcb281ff85b98a24a/maturin-1.17.0.tar.gz |
-| SHA-256 | `6e87a58a05273777d737c76bf2a49af8fb7cfb9520b86f65cefc1791aea01279` |
+| Upstream | https://files.pythonhosted.org/packages/89/17/39cd6bba018da98310eae72f30312d867c72b2aabe73a11fc6fccb1e6a9a/maturin-1.17.1.tar.gz |
+| SHA-256 | `329324a2607b5d17a45c10642e8df224e0ba1821f55d3aa4f5cc4cd596a64c51` |
 | Build system | custom (see recipe) |
 | QNX patches | 1 |
 | Build dependencies | [`rust`](../rust/) |
@@ -74,10 +74,10 @@ source ./env.sh aarch64le              # or x86_64; once per shell
 ### 2. Get the upstream source
 
 ```bash
-URL=https://files.pythonhosted.org/packages/dc/fa/f7a63339dad04bee8035a0bdbb9bbf51a5f133ddc8cbcb281ff85b98a24a/maturin-1.17.0.tar.gz
+URL=https://files.pythonhosted.org/packages/89/17/39cd6bba018da98310eae72f30312d867c72b2aabe73a11fc6fccb1e6a9a/maturin-1.17.1.tar.gz
 mkdir -p dist src/python3-maturin
 curl -fL -o dist/$(basename $URL) $URL
-echo "6e87a58a05273777d737c76bf2a49af8fb7cfb9520b86f65cefc1791aea01279  dist/$(basename $URL)" | sha256sum -c -
+echo "329324a2607b5d17a45c10642e8df224e0ba1821f55d3aa4f5cc4cd596a64c51  dist/$(basename $URL)" | sha256sum -c -
 tar xf dist/$(basename $URL) -C src/python3-maturin --strip-components=1
 ```
 
@@ -168,7 +168,7 @@ The complete list is `stage/<arch>/.manifest/python3-maturin` after a build.
 ls dists/8.0/*/ | grep '^python3-maturin-'
 ```
 
-This writes `python3-maturin-<ver>-r0.tar.gz` (run time) and `python3-maturin-dev-<ver>-r0.tar.gz` (headers, pkg-config, CMake files, static libraries), the matching `.apk` files, and updates the repository index. The run-time dependencies recorded in the package are computed from the binaries.
+This writes `python3-maturin-dev-<ver>-r0.tar.gz` (headers, pkg-config, CMake files, static libraries), the matching `.apk` files, and updates the repository index. The run-time dependencies recorded in the package are computed from the binaries.
 
 ## Run it on a target
 
@@ -238,16 +238,18 @@ Results recorded in [`tests/results/`](../../tests/results/) (`scripts/record-re
 | aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | python3-maturin 1.16.0-r0 | ✅ PASS | 2026-12-21 | [log](../../tests/logs/8.0.6/aarch64le/python3-maturin-1.16.0-r0.log) |
 | aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | python3-maturin 1.16.0-r1 | ✅ PASS | 2026-12-24 | [log](../../tests/logs/8.0.6/aarch64le/python3-maturin-1.16.0-r1.log) |
 | aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | python3-maturin 1.17.0-r0 | ✅ PASS | 2026-12-25 | [log](../../tests/logs/8.0.6/aarch64le/python3-maturin-1.17.0-r0.log) |
+| aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | python3-maturin 1.17.1-r0 | ✅ PASS | 2026-12-29 | [log](../../tests/logs/8.0.6/aarch64le/python3-maturin-1.17.1-r0.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | python3-maturin 1.16.0-r0 | ✅ PASS | 2026-12-12 | [log](../../tests/logs/8.0.6/x86_64/python3-maturin-1.16.0-r0.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | python3-maturin 1.16.0-r0 | ✅ PASS | 2026-12-21 | [log](../../tests/logs/8.0.6/x86_64/python3-maturin-1.16.0-r0.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | python3-maturin 1.16.0-r1 | ✅ PASS | 2026-12-23 | [log](../../tests/logs/8.0.6/x86_64/python3-maturin-1.16.0-r1.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | python3-maturin 1.17.0-r0 | ✅ PASS | 2026-12-25 | [log](../../tests/logs/8.0.6/x86_64/python3-maturin-1.17.0-r0.log) |
+| x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | python3-maturin 1.17.1-r0 | ✅ PASS | 2026-12-29 | [log](../../tests/logs/8.0.6/x86_64/python3-maturin-1.17.1-r0.log) |
 
 The targets are stock QNX SDP 8.0 QEMU images; [docs/qemu-test-vms.md](../../docs/qemu-test-vms.md) shows how to build the same ones and run the same commands yourself.
 
 ## Versions
 
-This recipe builds **1.17.0**. Kept from earlier: `1.16.0` ([recipe and patches](versions/1.16.0/)). Every version stays available: packages in `dists/8.0/<arch>/` (`apk add python3-maturin=<version>`), sources in `ported/python3-maturin/<version>/`, results per version in `tests/results/`. Newer upstream releases: `scripts/check-updates python3-maturin`; port one with `scripts/port-update python3-maturin`.
+This recipe builds **1.17.1**. Kept from earlier: `1.16.0` ([recipe and patches](versions/1.16.0/)), `1.17.0` ([recipe and patches](versions/1.17.0/)). Every version stays available: packages in `dists/8.0/<arch>/` (`apk add python3-maturin=<version>`), sources in `ported/python3-maturin/<version>/`, results per version in `tests/results/`. Newer upstream releases: `scripts/check-updates python3-maturin`; port one with `scripts/port-update python3-maturin`.
 
 <details><summary>recipe.sh</summary>
 
@@ -265,9 +267,9 @@ This recipe builds **1.17.0**. Kept from earlier: `1.16.0` ([recipe and patches]
 # yet: its crates need QNX changes this port does not have (platform-info:
 # QNX's utsname has no domainname; fs4: no allocate() for QNX; libc held
 # at 0.2.186 conflicts with cargo-zigbuild's ^0.2.189).
-VERSION=1.17.0
-TARBALL=https://files.pythonhosted.org/packages/dc/fa/f7a63339dad04bee8035a0bdbb9bbf51a5f133ddc8cbcb281ff85b98a24a/maturin-1.17.0.tar.gz
-SHA256=6e87a58a05273777d737c76bf2a49af8fb7cfb9520b86f65cefc1791aea01279
+VERSION=1.17.1
+TARBALL=https://files.pythonhosted.org/packages/89/17/39cd6bba018da98310eae72f30312d867c72b2aabe73a11fc6fccb1e6a9a/maturin-1.17.1.tar.gz
+SHA256=329324a2607b5d17a45c10642e8df224e0ba1821f55d3aa4f5cc4cd596a64c51
 DEPS="rust"
 BUILDSYS=custom
 source "$WS/scripts/lib/pyrust.sh"

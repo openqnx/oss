@@ -1,0 +1,19 @@
+yoga: do not turn warnings into errors
+
+The bundled yoga (the layout engine of the classic user interface's
+candidate window) is compiled with -Werror. GCC 12 with libc++ reports
+-Warray-bounds inside std::vector for yoga/node/Node.cpp, a false positive
+of that compiler's inlining, and the build stops there. The warnings stay.
+
+Upstream-Status: QNX-specific
+
+--- a/third_party/yoga/cmake/project-defaults.cmake
++++ b/third_party/yoga/cmake/project-defaults.cmake
+@@ -33,7 +33,6 @@ add_compile_options(
+     -fexceptions
+     # Enable warnings and warnings as errors
+     -Wall
+-    -Werror
+     # Disable RTTI
+     $<$<COMPILE_LANGUAGE:CXX>:-fno-rtti>
+     # Use -O2 (prioritize speed)

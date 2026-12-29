@@ -1,4 +1,4 @@
-VERSION=2.15.0; GIT=https://github.com/pytorch/pytorch.git; REF=v2.15.0
+VERSION=2.16.0; GIT=https://github.com/pytorch/pytorch.git; REF=v2.16.0
 # Fetched like any git component, with its submodules. Eigen is no longer one
 # of them (2.15 names a release in third_party/eigen_pin.txt and takes it only
 # on request): it is used by USE_EIGEN_SPARSE and by the mobile Eigen BLAS
@@ -18,7 +18,7 @@ do_fetch() {
 # inside each submodule (qnx-ports/build-files ports/pytorch/patches).
 #
 # Needs on the build host: CMake 3.27 or later, Python 3.11 or later with
-# pyyaml and typing_extensions (the code generators). PyTorch 2.15 is C++20 and
+# pyyaml and typing_extensions (the code generators). PyTorch 2.16 is C++20 and
 # asks for GCC 11.3 or later; the SDP's compiler is GCC 12.2.
 #
 # Two generators must run on the build host: SLEEF's helper programs, built
@@ -71,7 +71,7 @@ do_configure() {
     -DPython_EXECUTABLE=/usr/bin/python3 $(_pt_noavx) \
     -DCMAKE_DISABLE_FIND_PACKAGE_Backtrace=ON
 }
-# Options no longer passed, PyTorch 2.15 has none of them: BUILD_CAFFE2,
+# Options no longer passed, PyTorch 2.16 has none of them: BUILD_CAFFE2,
 # USE_OPENCV, USE_LMDB, USE_LEVELDB, PYTHON_EXECUTABLE.
 # USE_XNNPACK: on by default up to 2.3.1 and part of this package since; 2.15
 # turned the default off, so it is asked for.
@@ -109,7 +109,9 @@ _pt_noavx() {
     printf -- '-D%s_HAS_%s_%s=OFF ' $l $v $n
   done; done; done
 }
-do_build() { cmake --build "$B" -j"$(nproc)"; }
+# -k 0: Ninja goes on after a failed file (and still fails at the end), so one
+# run of this long build lists every file that does not compile.
+do_build() { cmake --build "$B" -j"$(nproc)" -- -k 0; }
 # Run path. PyTorch's CMakeLists sets CMAKE_INSTALL_RPATH to $ORIGIN itself
 # (a -D is overridden), and QNX's loader does not expand $ORIGIN: libtorch.so
 # found libtorch_cpu.so and libc10.so, and libtorch_cpu.so libc10.so, only

@@ -1,4 +1,4 @@
-# python3-regex 2026.12.23
+# python3-regex 2026.12.30
 
 > Alternative regular expression module for Python (fuzzy matching, Unicode properties)
 
@@ -6,8 +6,8 @@
 
 | | |
 |---|---|
-| Upstream | https://files.pythonhosted.org/packages/07/c4/4f9c38260e34c1c27d95a58e3a9df2e8a5718aa97a9d909e9bedcb134219/regex-2026.12.23.tar.gz |
-| SHA-256 | `eb23d2a9bb8380da2fd1020325c225f4d1131e748e965fce793b84b6b002fbbd` |
+| Upstream | https://files.pythonhosted.org/packages/d4/32/6003765a6c8e8200eb498262521ffef1b43e6bcf73ec62d4550298f6289f/regex-2026.12.30.tar.gz |
+| SHA-256 | `540657d7eb936d72d65213d4aaa92911dcb9d0ec400d650a3617eb6acd2def7f` |
 | Build system | custom (see recipe) |
 | QNX patches | 0 |
 | Build dependencies | [`python3`](../python3/) |
@@ -79,10 +79,10 @@ source ./env.sh aarch64le              # or x86_64; once per shell
 ### 2. Get the upstream source
 
 ```bash
-URL=https://files.pythonhosted.org/packages/07/c4/4f9c38260e34c1c27d95a58e3a9df2e8a5718aa97a9d909e9bedcb134219/regex-2026.12.23.tar.gz
+URL=https://files.pythonhosted.org/packages/d4/32/6003765a6c8e8200eb498262521ffef1b43e6bcf73ec62d4550298f6289f/regex-2026.12.30.tar.gz
 mkdir -p dist src/python3-regex
 curl -fL -o dist/$(basename $URL) $URL
-echo "eb23d2a9bb8380da2fd1020325c225f4d1131e748e965fce793b84b6b002fbbd  dist/$(basename $URL)" | sha256sum -c -
+echo "540657d7eb936d72d65213d4aaa92911dcb9d0ec400d650a3617eb6acd2def7f  dist/$(basename $URL)" | sha256sum -c -
 tar xf dist/$(basename $URL) -C src/python3-regex --strip-components=1
 ```
 
@@ -133,7 +133,7 @@ The complete list is `stage/<arch>/.manifest/python3-regex` after a build.
 ls dists/8.0/*/ | grep '^python3-regex-'
 ```
 
-This writes `python3-regex-<ver>-r0.tar.gz` (run time) and `python3-regex-dev-<ver>-r0.tar.gz` (headers, pkg-config, CMake files, static libraries), the matching `.apk` files, and updates the repository index. The run-time dependencies recorded in the package are computed from the binaries.
+This writes `python3-regex-<ver>-r0.tar.gz` (run time), the matching `.apk` files, and updates the repository index. The run-time dependencies recorded in the package are computed from the binaries.
 
 ## Run it on a target
 
@@ -215,16 +215,18 @@ Results recorded in [`tests/results/`](../../tests/results/) (`scripts/record-re
 | aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | python3-regex 2026.12.10-r0 | ✅ PASS | 2026-12-21 | [log](../../tests/logs/8.0.6/aarch64le/python3-regex-2026.12.10-r0.log) |
 | aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | python3-regex 2026.12.19-r0 | ✅ PASS | 2026-12-24 | [log](../../tests/logs/8.0.6/aarch64le/python3-regex-2026.12.19-r0.log) |
 | aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | python3-regex 2026.12.23-r0 | ✅ PASS | 2026-12-25 | [log](../../tests/logs/8.0.6/aarch64le/python3-regex-2026.12.23-r0.log) |
+| aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | python3-regex 2026.12.30-r0 | ✅ PASS | 2026-12-29 | [log](../../tests/logs/8.0.6/aarch64le/python3-regex-2026.12.30-r0.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | python3-regex 2026.12.8-r0 | ✅ PASS | 2026-12-10 | [log](../../tests/logs/8.0.6/x86_64/python3-regex-2026.12.8-r0.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | python3-regex 2026.12.10-r0 | ✅ PASS | 2026-12-21 | [log](../../tests/logs/8.0.6/x86_64/python3-regex-2026.12.10-r0.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | python3-regex 2026.12.19-r0 | ✅ PASS | 2026-12-24 | [log](../../tests/logs/8.0.6/x86_64/python3-regex-2026.12.19-r0.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | python3-regex 2026.12.23-r0 | ✅ PASS | 2026-12-25 | [log](../../tests/logs/8.0.6/x86_64/python3-regex-2026.12.23-r0.log) |
+| x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | python3-regex 2026.12.30-r0 | ✅ PASS | 2026-12-29 | [log](../../tests/logs/8.0.6/x86_64/python3-regex-2026.12.30-r0.log) |
 
 The targets are stock QNX SDP 8.0 QEMU images; [docs/qemu-test-vms.md](../../docs/qemu-test-vms.md) shows how to build the same ones and run the same commands yourself.
 
 ## Versions
 
-This recipe builds **2026.12.23**. Kept from earlier: `2026.12.10` ([recipe and patches](versions/2026.12.10/)), `2026.12.19` ([recipe and patches](versions/2026.12.19/)), `2026.12.8` ([recipe and patches](versions/2026.12.8/)). Every version stays available: packages in `dists/8.0/<arch>/` (`apk add python3-regex=<version>`), sources in `ported/python3-regex/<version>/`, results per version in `tests/results/`. Newer upstream releases: `scripts/check-updates python3-regex`; port one with `scripts/port-update python3-regex`.
+This recipe builds **2026.12.30**. Kept from earlier: `2026.12.10` ([recipe and patches](versions/2026.12.10/)), `2026.12.19` ([recipe and patches](versions/2026.12.19/)), `2026.12.23` ([recipe and patches](versions/2026.12.23/)), `2026.12.8` ([recipe and patches](versions/2026.12.8/)). Every version stays available: packages in `dists/8.0/<arch>/` (`apk add python3-regex=<version>`), sources in `ported/python3-regex/<version>/`, results per version in `tests/results/`. Newer upstream releases: `scripts/check-updates python3-regex`; port one with `scripts/port-update python3-regex`.
 
 <details><summary>recipe.sh</summary>
 
@@ -234,9 +236,9 @@ This recipe builds **2026.12.23**. Kept from earlier: `2026.12.10` ([recipe and 
 # overlapped matches, nested sets, variable-length lookbehind. Its matcher
 # regex._regex is a setuptools C extension (two C files, no dependencies),
 # cross compiled like netifaces (scripts/lib/pywheel.sh).
-VERSION=2026.12.23
-TARBALL=https://files.pythonhosted.org/packages/07/c4/4f9c38260e34c1c27d95a58e3a9df2e8a5718aa97a9d909e9bedcb134219/regex-2026.12.23.tar.gz
-SHA256=eb23d2a9bb8380da2fd1020325c225f4d1131e748e965fce793b84b6b002fbbd
+VERSION=2026.12.30
+TARBALL=https://files.pythonhosted.org/packages/d4/32/6003765a6c8e8200eb498262521ffef1b43e6bcf73ec62d4550298f6289f/regex-2026.12.30.tar.gz
+SHA256=540657d7eb936d72d65213d4aaa92911dcb9d0ec400d650a3617eb6acd2def7f
 DEPS="python3"
 RUNTIME_DEPS="python3"
 BUILDSYS=custom

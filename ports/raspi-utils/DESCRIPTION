@@ -1,0 +1,1 @@
+Raspberry Pi tools for the Raspberry Pi 5 on QNX: vcgencmd and vcmailbox (VideoCore firmware queries: temperature, voltages, clocks, throttling, board revision) and pinctrl (the RP1 header GPIOs)

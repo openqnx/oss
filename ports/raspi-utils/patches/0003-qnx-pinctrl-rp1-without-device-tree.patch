@@ -1,0 +1,197 @@
+QNX: pinctrl finds the RP1 without a device tree
+
+gpiolib finds the GPIO chips in the device tree the Linux kernel exports
+(/sys/firmware/devicetree/base, /sys/bus/gpio/devices) and maps their
+registers through /dev/gpiomem<n> or /dev/mem. QNX has none of these: it
+does not keep the device tree at run time, and device registers are mapped
+by physical address with mmap_device_memory().
+
+On QNX, when the scans find nothing, the chip is taken from a small table
+instead: a board the BSP's startup names RaspberryPi5, RaspberryPiCM5,
+RaspberryPi500 or RaspberryPiCM5Lite has an RP1 whose GPIO block is at
+0x1f000d0000 (the "rp1" chip, 54 GPIOs, the 40-pin header on its first
+bank). For the Raspberry Pi 5 the gpio-line-names of its device tree are
+supplied too, so that the output reads as on Raspberry Pi OS
+("ID_SDA/GPIO0", "FAN_PWM", ...); the header pin numbers (-p, -P) come
+from gpiolib's own table for the rp1 chip, as on Linux.
+
+The SoC's own GPIO chips (brcmstb, bcm2712 pinctrl) are not in the table:
+their layout differs between the BCM2712 steppings and is read from the
+device tree on Linux; the BSP's gpio-bcm and gpio-aon-bcm utilities show
+them. "pinctrl -c <chip> funcs" needs no hardware and works for every
+chip on any machine.
+
+gpiochip_firmware.c (the firmware's expander GPIOs of older boards, not
+used here) is still compiled: it returns Linux's EREMOTEIO, which QNX's
+errno.h does not have, so that is defined as EIO.
+
+Mapping device memory needs root.
+
+Upstream-Status: QNX-specific
+
+--- a/pinctrl/gpiochip_firmware.c	2026-12-22 20:56:05.000000000 +0900
++++ b/pinctrl/gpiochip_firmware.c	2026-12-27 04:54:23.947081670 +0900
+@@ -11,6 +11,11 @@
+ #include "util.h"
+ 
+ #define DEVICE_FILE_NAME        "/dev/vcio"
++
++#ifndef EREMOTEIO
++/* Linux's "remote I/O error"; QNX's errno.h has no such code */
++#define EREMOTEIO EIO
++#endif
+ #define MAJOR_NUM               100
+ 
+ #define NUM_GPIOS               8
+--- a/pinctrl/gpiolib.c	2026-12-22 20:56:05.000000000 +0900
++++ b/pinctrl/gpiolib.c	2026-12-27 01:49:37.391347708 +0900
+@@ -10,6 +10,10 @@
+ #include <sys/mman.h>
+ #include <unistd.h>
+ 
++#ifdef __QNXNTO__
++#include <sys/utsname.h>
++#endif
++
+ #include "gpiochip.h"
+ #include "util.h"
+ 
+@@ -422,6 +426,75 @@
+     return NULL;
+ }
+ 
++#ifdef __QNXNTO__
++/*
++ * QNX has no device tree to find the GPIO chips in, and no /dev/gpiomem:
++ * the chip is known from the machine name, its registers are mapped by
++ * their physical address.
++ *
++ * The boards with an RP1 are named RaspberryPi5, RaspberryPiCM5,
++ * RaspberryPi500 and RaspberryPiCM5Lite by the BSP's startup. The RP1's
++ * GPIO block is at 0xd0000 in its peripheral window, which the BCM2712
++ * sees at 0x1f_0000_0000.
++ */
++#define QNX_RP1_GPIO_PHYS 0x1f000d0000ULL
++
++/* gpio-line-names of the rp1_gpio node in the Raspberry Pi 5's device tree */
++static const char qnx_rpi5_rp1_names[] =
++    "ID_SDA\0" "ID_SCL\0" "GPIO2\0" "GPIO3\0" "GPIO4\0" "GPIO5\0"
++    "GPIO6\0" "GPIO7\0" "GPIO8\0" "GPIO9\0" "GPIO10\0" "GPIO11\0"
++    "GPIO12\0" "GPIO13\0" "GPIO14\0" "GPIO15\0" "GPIO16\0" "GPIO17\0"
++    "GPIO18\0" "GPIO19\0" "GPIO20\0" "GPIO21\0" "GPIO22\0" "GPIO23\0"
++    "GPIO24\0" "GPIO25\0" "GPIO26\0" "GPIO27\0" "PCIE_RP1_WAKE\0" "FAN_TACH\0"
++    "HOST_SDA\0" "HOST_SCL\0" "ETH_RST_N\0" "-\0" "CD0_IO0_MICCLK\0" "CD0_IO0_MICDAT0\0"
++    "RP1_PCIE_CLKREQ_N\0" "-\0" "CD0_SDA\0" "CD0_SCL\0" "CD1_SDA\0" "CD1_SCL\0"
++    "USB_VBUS_EN\0" "USB_OC_N\0" "RP1_STAT_LED\0" "FAN_PWM\0" "CD1_IO0_MICCLK\0" "2712_WAKE\0"
++    "CD1_IO1_MICDAT1\0" "EN_MAX_USB_CUR\0" "-\0" "-\0" "-\0" "-\0";
++
++static const char *gpio_qnx_machine(void)
++{
++    static struct utsname u;
++
++    if (!u.machine[0] && uname(&u) != 0)
++        u.machine[0] = '\0';
++    return u.machine;
++}
++
++static void gpio_add_qnx_chips(void)
++{
++    const char *machine = gpio_qnx_machine();
++    const GPIO_CHIP_T *chip;
++    GPIO_CHIP_INSTANCE_T *inst;
++
++    if (!strstr(machine, "RaspberryPi5") && !strstr(machine, "RaspberryPiCM5"))
++        return;
++    chip = gpio_find_chip("rp1");
++    if (!chip)
++        return;
++    inst = gpio_create_instance(chip, QNX_RP1_GPIO_PHYS, NULL, "rp1/gpio@d0000");
++    if (inst)
++        inst->mem_fd = -1;
++}
++
++static char *gpio_qnx_line_names(const GPIO_CHIP_INSTANCE_T *inst, size_t *len)
++{
++    char *names;
++
++    /* The header pins are the same on every board; the other lines are
++     * only known for the Raspberry Pi 5 itself. */
++    if (strcmp(inst->chip->name, "rp1") != 0 ||
++        strcmp(gpio_qnx_machine(), "RaspberryPi5") != 0)
++        return NULL;
++    names = malloc(sizeof(qnx_rpi5_rp1_names));
++    if (!names)
++        return NULL;
++    memcpy(names, qnx_rpi5_rp1_names, sizeof(qnx_rpi5_rp1_names));
++    /* without the terminator the compiler adds after the last name's own */
++    *len = sizeof(qnx_rpi5_rp1_names) - 1;
++    return names;
++}
++#endif
++
+ static GPIO_CHIP_INSTANCE_T *gpio_add_chip_instance(const char *dtnode, const char *gpiomem_idx)
+ {
+     char pathbuf[FILENAME_MAX];
+@@ -554,6 +627,12 @@
+         }
+     }
+ 
++#ifdef __QNXNTO__
++    // No device tree on QNX: neither scan finds anything
++    if (!num_gpio_chips)
++        gpio_add_qnx_chips();
++#endif
++
+     gpio_base = 0;
+     num_gpios = 0;
+ 
+@@ -583,6 +662,10 @@
+             return -1;
+ 
+         names = dt_read_prop(inst->dtnode, "gpio-line-names", &names_len);
++#ifdef __QNXNTO__
++        if (!names)
++            names = gpio_qnx_line_names(inst, &names_len);
++#endif
+         end = names + names_len;
+ 
+         for (gpio = 0, p = names; gpio < inst->num_gpios; gpio++)
+@@ -725,6 +808,12 @@
+         if (!chip->interface->gpio_probe_instance || !chip->size)
+             continue;
+ 
++#ifdef __QNXNTO__
++        /* A chip named with -c has no address: there is nothing to map */
++        if (!inst->phys_addr)
++            return ENODEV;
++#endif
++
+         align = inst->phys_addr & (pagesize - 1);
+ 
+         if (inst->mem_fd >= 0)
+@@ -740,6 +829,17 @@
+         }
+         else
+         {
++#ifdef __QNXNTO__
++            /* Device registers are mapped by their physical address */
++            (void)mem_fd;
++            gpio_map = mmap_device_memory(
++                NULL,                   /* Any address in our space will do */
++                chip->size + align,     /* Map length */
++                PROT_READ | PROT_WRITE | PROT_NOCACHE,
++                0,
++                inst->phys_addr - align /* Address of the GPIO peripheral */
++                );
++#else
+             if (mem_fd < 0)
+             {
+                 mem_fd = open("/dev/mem", O_RDWR|O_SYNC);
+@@ -754,6 +854,7 @@
+                 mem_fd,                 /* File to map */
+                 inst->phys_addr - align /* Offset to GPIO peripheral */
+                 );
++#endif
+         }
+ 
+         if (gpio_map == MAP_FAILED)

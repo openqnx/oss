@@ -1,0 +1,30 @@
+Start the screen where termios has no FLUSHO
+
+QNX has no output discard flag (FLUSHO), so Python's termios does not have the
+constant and both display modules stopped with an AttributeError when the
+screen started.
+
+Upstream-Status: Pending
+
+--- a/urwid/display/_posix_raw_display.py
++++ b/urwid/display/_posix_raw_display.py
+@@ -532,7 +532,7 @@
+             # FLUSHO is cleared too, because with IEXTEN off no ctrl o can clear it.
+             # ISIG stays as it is for tty_signal_keys().
+             mode = termios.tcgetattr(fd)
+-            mode[tty.LFLAG] &= ~(termios.IEXTEN | termios.FLUSHO)
++            mode[tty.LFLAG] &= ~(termios.IEXTEN | getattr(termios, "FLUSHO", 0))
+             termios.tcsetattr(fd, termios.TCSANOW, mode)
+ 
+         # before the mode queries, so a ctrl c typed while they wait for replies already has its kept meaning
+--- a/urwid/display/curses.py
++++ b/urwid/display/curses.py
+@@ -298,7 +298,7 @@
+             # and ctrl y (VDSUSP).
+             # FLUSHO is cleared too, because with IEXTEN off no ctrl o can clear it.
+             mode = termios.tcgetattr(fd)
+-            self._cleared_lflag = mode[tty.LFLAG] & (termios.IEXTEN | termios.FLUSHO)
++            self._cleared_lflag = mode[tty.LFLAG] & (termios.IEXTEN | getattr(termios, "FLUSHO", 0))
+             mode[tty.LFLAG] &= ~self._cleared_lflag
+             termios.tcsetattr(fd, termios.TCSANOW, mode)
+             # cbreak() and halfdelay() in _getch() apply the mode curses saved last.

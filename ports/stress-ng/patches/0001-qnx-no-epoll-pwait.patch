@@ -1,0 +1,20 @@
+Leave epoll_pwait() out of the syscall stressor on QNX.
+
+The stressor assumes that a system with epoll_create() has epoll_pwait() too.
+The epoll library of QNX has epoll_create(), epoll_ctl() and epoll_wait() only,
+and the program did not link.
+
+diff --git a/stress-syscall.c b/stress-syscall.c
+index c9aadfa..632ef37 100644
+--- a/stress-syscall.c
++++ b/stress-syscall.c
+@@ -1510,7 +1510,8 @@ static int syscall_epoll_ctl(void)
+ #if defined(HAVE_SYS_EPOLL_H) &&	\
+     defined(EPOLL_CTL_ADD) &&		\
+     defined(EPOLLIN) &&			\
+-    defined(HAVE_EPOLL_CREATE)
++    defined(HAVE_EPOLL_CREATE) &&	\
++    !defined(__QNX__)
+ #define HAVE_SYSCALL_EPOLL_PWAIT
+ static int syscall_epoll_pwait(void)
+ {

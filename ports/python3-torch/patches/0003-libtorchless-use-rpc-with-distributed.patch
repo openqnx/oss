@@ -12,9 +12,11 @@ Same condition as torch_cpu's.
 Upstream-Status: not submitted (a build with BUILD_LIBTORCHLESS=ON and
 USE_DISTRIBUTED=OFF on any platform has it)
 
+diff --git a/torch/CMakeLists.txt b/torch/CMakeLists.txt
+index e5897ce..add08ad 100644
 --- a/torch/CMakeLists.txt
 +++ b/torch/CMakeLists.txt
-@@ -362,7 +362,7 @@
+@@ -356,7 +356,7 @@ if(BUILD_LIBTORCHLESS)
      target_compile_definitions(torch_python PRIVATE USE_C10D_GLOO)
    endif()
  

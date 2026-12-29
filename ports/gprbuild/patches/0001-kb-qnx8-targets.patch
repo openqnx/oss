@@ -1,0 +1,196 @@
+QNX SDP 8.0 targets in the gprconfig knowledge base
+
+Why: the knowledge base knows QNX only as <cpu>-nto-qnx and matches target
+names with "qnx[0-9]*$". The compilers for SDP 8.0 report
+aarch64-unknown-nto-qnx8.0.0 and x86_64-pc-nto-qnx8.0.0: none of the QNX rules
+(shared libraries, -soname, rpath, partial link, response files) matched them,
+so library projects could not be built, and x86_64 QNX had no target set.
+- the version may contain dots, and both triplets belong to a target set
+  (aarch64-qnx, x86_64-qnx);
+- FSF GCC (not only GNAT Pro) with a QNX prefix is found as C and C++ compiler;
+- ar, ranlib and nm have the prefix of the compiler: in a cross toolchain the
+  build machine's ar writes no usable archive index for QNX objects; with the
+  native compiler the prefix is empty and the plain names are used.
+Upstream-Status: Pending
+
+diff --git a/kb/db/compilers.xml b/kb/db/compilers.xml
+index e6e898a..cfdf6c9 100644
+--- a/kb/db/compilers.xml
++++ b/kb/db/compilers.xml
+@@ -20,7 +20,7 @@
+   <!--    GCC 3.x & 4.x (not for GNAT Pro)-->
+   <compiler_description>
+     <name>GCC</name>
+-    <executable prefix="1">(.*-wrs-.*|.*-sysgo.*|.*-elf-.*|.*-eabi-.*|.*-eabispe-.*|avr-.*|.*-elinos-linux.*|.*-linux-gnu-|.*mingw32.*|.*-xcoff-.*|.*linux-android.*|arm-linux-gnueabi-|arm-linux-gnueabihf-|e500v2-gnu-linux-|powerpc-.*-linux.*-|.*-darwin.*-|.*-freebsd.*)?gcc(-\d+)?</executable>
++    <executable prefix="1">(.*-wrs-.*|.*-sysgo.*|.*-elf-.*|.*-eabi-.*|.*-eabispe-.*|avr-.*|.*-elinos-linux.*|.*-linux-gnu-|.*mingw32.*|.*-xcoff-.*|.*linux-android.*|arm-linux-gnueabi-|arm-linux-gnueabihf-|e500v2-gnu-linux-|powerpc-.*-linux.*-|.*-darwin.*-|.*-freebsd.*|.*-qnx.*)?gcc(-\d+)?</executable>
+     <version>
+       <external>$EXEC -v</external>
+       <nogrep regexp="for GNAT Pro"></nogrep>
+@@ -121,7 +121,7 @@
+   <!--  G++ compilers for GNAT Pro  -->
+   <compiler_description>
+     <name>G++_Pro</name>
+-    <executable prefix="1">(.*-elf-.*|.*-eabi-.*|.*-wrs-.*|.*-fastos.*|.*-freebsd.*|.*-linux-gnu.*-|.*-linux-android.*|.*-rtems.*)?g\+\+</executable>
++    <executable prefix="1">(.*-elf-.*|.*-eabi-.*|.*-wrs-.*|.*-fastos.*|.*-freebsd.*|.*-qnx.*|.*-linux-gnu.*-|.*-linux-android.*|.*-rtems.*)?g\+\+</executable>
+     <version>
+       <external>${PREFIX}g++ -v</external>
+ 
+diff --git a/kb/db/cross.xml b/kb/db/cross.xml
+index 5f95b66..3ee315a 100644
+--- a/kb/db/cross.xml
++++ b/kb/db/cross.xml
+@@ -41,7 +41,7 @@
+        <target name="^.*-freebsd.*$" />
+        <target name="^.*-generic-linux-gnu$" />
+        <target name="^.*-pikeos.*$" />
+-       <target name="^.*-qnx[0-9]*$" />
++       <target name="^.*-qnx[0-9.]*$" />
+        <target name="^.*-rtems.*$" />
+        <target name="^arm-linux-androideabi" />
+        <target name="^arm-linux-gnueabi" />
+diff --git a/kb/db/gnat.xml b/kb/db/gnat.xml
+index b96278b..c2d846d 100644
+--- a/kb/db/gnat.xml
++++ b/kb/db/gnat.xml
+@@ -257,7 +257,7 @@
+       <target name="^x86_64-.*darwin.*$" />
+       <target name="^.*android.*$" />
+       <target name="^.*-fastos.*$" />
+-      <target name="^.*-qnx[0-9]*$" />
++      <target name="^.*-qnx[0-9.]*$" />
+       <target name="^.*freebsd.*$" />
+       <target name="^.*netbsd.*$" />
+       <target name="^.*dragonfly.*$" />
+diff --git a/kb/db/linker.xml b/kb/db/linker.xml
+index 7f276f2..e4b7fd1 100644
+--- a/kb/db/linker.xml
++++ b/kb/db/linker.xml
+@@ -1027,6 +1027,55 @@
+     </config>
+   </configuration>
+ 
++  <!-- QNX with the version in the triplet (<cpu>-<vendor>-nto-qnx8.0.0): the
++       binutils carry the compiler's prefix in a cross toolchain, none on QNX -->
++  <configuration>
++    <compilers>
++      <compiler language="Ada" />
++    </compilers>
++    <targets>
++      <target name="^.*-nto-qnx[0-9]+[.][0-9.]*$" />
++    </targets>
++    <config>
++   for Archive_Builder  use ("${PREFIX(ada)}ar", "cr");
++   for Archive_Builder_Append_Option use ("q");
++   for Archive_Indexer  use ("${PREFIX(ada)}ranlib");
++   for Archive_Suffix   use ".a";
++   for Object_Lister use ("${PREFIX(ada)}nm", "-g");
++   for Object_Lister_Matcher use " [TDRBS] (.*)";
++
++   package Linker is
++      for Export_File_Format use "GNU";
++      for Export_File_Switch use "-Wl,--version-script=";
++   end Linker;
++    </config>
++  </configuration>
++
++  <configuration>
++    <compilers>
++      <compiler language="C" />
++    </compilers>
++    <compilers negate="true">
++      <compiler language="Ada" />
++    </compilers>
++    <targets>
++      <target name="^.*-nto-qnx[0-9]+[.][0-9.]*$" />
++    </targets>
++    <config>
++   for Archive_Builder  use ("${PREFIX(c)}ar", "cr");
++   for Archive_Builder_Append_Option use ("q");
++   for Archive_Indexer  use ("${PREFIX(c)}ranlib");
++   for Archive_Suffix   use ".a";
++   for Object_Lister use ("${PREFIX(c)}nm", "-g");
++   for Object_Lister_Matcher use " [TDRBS] (.*)";
++
++   package Linker is
++      for Export_File_Format use "GNU";
++      for Export_File_Switch use "-Wl,--version-script=";
++   end Linker;
++    </config>
++  </configuration>
++
+   <!-- Do not use the native ar on cross linuxes.
+        ??? This will be simplified when switching to the new scheme for
+        cross linuxes; then we'll have a simple way to check if a toolchain
+@@ -1228,7 +1277,7 @@
+        <target name="^.*netbsd.*$" />
+        <target name="^.*dragonfly.*$" />
+        <target name="^.*-fastos.*$" />
+-       <target name="^.*qnx[0-9]*$" />
++       <target name="^.*qnx[0-9.]*$" />
+     </targets>
+     <config>
+    for Library_Builder  use "${GPRCONFIG_PREFIX}libexec/gprbuild/gprlib";
+@@ -1293,7 +1342,7 @@
+   <configuration>
+     <targets>
+        <target name="^.*linux.*$" except="linux-android" />
+-       <target name="^.*qnx[0-9]*$" />
++       <target name="^.*qnx[0-9.]*$" />
+        <target name="^.*-fastos.*$" />
+        <target name="^.*freebsd.*$" />
+        <target name="^.*openbsd.*$" />
+@@ -1342,7 +1391,7 @@
+      <targets>
+        <target name="^.*-linux.*$" />
+        <target name="^.*-fastos.*$" />
+-       <target name="^.*-qnx[0-9]*"/>
++       <target name="^.*-qnx[0-9.]*"/>
+      </targets>
+     <config>
+      GCC_Prefix := "${PREFIX(ada)}";
+@@ -1406,7 +1455,7 @@
+        <!-- The Android exception was added in OA23-038 due to a conflict with
+             -pie; is it still valid? -->
+        <target name="linux" except="androideabi" />
+-       <target name="^.*qnx[0-9]*$" />
++       <target name="^.*qnx[0-9.]*$" />
+        <target name="darwin" />
+        <target name="mingw" />
+     </targets>
+@@ -1430,7 +1479,7 @@
+        <!-- The Android exception was added in OA23-038 due to a conflict with
+             -pie; is it still valid? -->
+        <target name="linux" except="androideabi" />
+-       <target name="^.*qnx[0-9]*$" />
++       <target name="^.*qnx[0-9.]*$" />
+        <target name="darwin" />
+        <target name="mingw" />
+        <!-- LLVM version of the "mingw" triplet -->
+@@ -1888,7 +1937,7 @@
+        <target name="^.*openbsd.*$" />
+        <target name="^.*netbsd.*$" />
+        <target name="^.*dragonfly.*$" />
+-       <target name="^.*-qnx[0-9]*"/>
++       <target name="^.*-qnx[0-9.]*"/>
+      </targets>
+     <config>
+    package Linker is
+diff --git a/kb/db/targetset.xml b/kb/db/targetset.xml
+index b5d1267..ca99fe4 100644
+--- a/kb/db/targetset.xml
++++ b/kb/db/targetset.xml
+@@ -520,6 +520,14 @@
+   <targetset canonical="aarch64-qnx">
+     <target>aarch64-qnx</target>
+     <target>aarch64-nto-qnx</target>
++    <target>aarch64-unknown-nto-qnx[0-9.]*</target>
++  </targetset>
++
++  <!-- x86_64-qnx  -->
++  <targetset canonical="x86_64-qnx">
++    <target>x86_64-qnx</target>
++    <target>x86_64-nto-qnx</target>
++    <target>x86_64-pc-nto-qnx[0-9.]*</target>
+   </targetset>
+ 
+   <!-- arm-qnx  -->

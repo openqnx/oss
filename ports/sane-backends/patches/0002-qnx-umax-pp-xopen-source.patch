@@ -1,0 +1,23 @@
+umax_pp tool: do not define an empty _XOPEN_SOURCE on QNX.
+
+tools/umax_pp.c starts with "#define _XOPEN_SOURCE" (no value). QNX's
+<sys/platform.h> accepts only the values 500, 600 and 700 and stops with
+"#error This version of XOPEN_SOURCE is not supported" for anything else.
+The build already asks for the full API with _QNX_SOURCE, so the define
+is simply left out there.
+
+Upstream-Status: QNX-specific
+
+--- a/tools/umax_pp.c
++++ b/tools/umax_pp.c
+@@ -6,7 +6,10 @@
+ */
+ 
+ /* For putenv */
++/* QNX accepts only _XOPEN_SOURCE 500, 600 or 700, not an empty value */
++#ifndef __QNXNTO__
+ #define _XOPEN_SOURCE
++#endif
+ #include <stdlib.h>
+ #include <unistd.h>
+ #include <string.h>

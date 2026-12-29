@@ -9,10 +9,10 @@
 | Upstream | see recipe.sh |
 | Build system | Meson |
 | QNX patches | 0 |
-| Build dependencies | [`gst-plugins-base`](../gst-plugins-base/) [`x265`](../x265/) [`openh264`](../openh264/) [`aom`](../aom/) [`svt-av1`](../svt-av1/) [`fdk-aac`](../fdk-aac/) [`libwebp`](../libwebp/) [`openssl`](../openssl/) [`pango`](../pango/) [`cairo`](../cairo/) [`wayland`](../wayland/) [`wayland-protocols`](../wayland-protocols/) [`libdrm-headers`](../libdrm-headers/) [`libsrtp`](../libsrtp/) |
-| Run-time dependencies | [`aom`](../aom/) [`fdk-aac`](../fdk-aac/) [`glib`](../glib/) [`gst-plugins-base`](../gst-plugins-base/) [`gstreamer`](../gstreamer/) [`libsrtp`](../libsrtp/) [`libwebp`](../libwebp/) [`openh264`](../openh264/) [`svt-av1`](../svt-av1/) [`wayland`](../wayland/) [`x265`](../x265/) |
+| Build dependencies | [`gst-plugins-base`](../gst-plugins-base/) [`x265`](../x265/) [`openh264`](../openh264/) [`aom`](../aom/) [`svt-av1`](../svt-av1/) [`fdk-aac`](../fdk-aac/) [`libwebp`](../libwebp/) [`openssl`](../openssl/) [`pango`](../pango/) [`cairo`](../cairo/) [`wayland`](../wayland/) [`wayland-protocols`](../wayland-protocols/) [`libdrm-headers`](../libdrm-headers/) [`libsrtp`](../libsrtp/) [`srt`](../srt/) [`fluidsynth`](../fluidsynth/) [`libopenmpt`](../libopenmpt/) [`libdvdnav`](../libdvdnav/) [`libdvdread`](../libdvdread/) [`libnice`](../libnice/) [`usrsctp`](../usrsctp/) |
+| Run-time dependencies | [`aom`](../aom/) [`fdk-aac`](../fdk-aac/) [`fluidsynth`](../fluidsynth/) [`gettext`](../gettext/) [`glib`](../glib/) [`gst-plugins-base`](../gst-plugins-base/) [`gstreamer`](../gstreamer/) [`libdvdnav`](../libdvdnav/) [`libdvdread`](../libdvdread/) [`libnice`](../libnice/) [`libopenmpt`](../libopenmpt/) [`libsrtp`](../libsrtp/) [`libwebp`](../libwebp/) [`openh264`](../openh264/) [`openssl`](../openssl/) [`srt`](../srt/) [`svt-av1`](../svt-av1/) [`usrsctp`](../usrsctp/) [`wayland`](../wayland/) [`x265`](../x265/) |
 | Targets | QNX SDP 8.0 — `aarch64le`, `x86_64` |
-| On-target test | [`test_gst_plugins_bad`](../../tests/src/) |
+| On-target test | [`test_gst_webrtc`](../../tests/src/) |
 
 ## Install and remove on a target
 
@@ -31,8 +31,8 @@ Each package's page gives the exact file, URL, SHA-256 and dependencies per arch
 ```sh
 # on the QNX target, as root
 apk add gst-plugins-bad gst-plugins-bad-dev
-apk add qnx-test-gst-plugins-bad && /usr/local/bin/qnx-port-tests/test_gst_plugins_bad    # its on-target test, from tests-8.0.6-<arch>-g
-apk del gst-plugins-bad gst-plugins-bad-dev qnx-test-gst-plugins-bad
+apk add qnx-test-gst-webrtc && /usr/local/bin/qnx-port-tests/test_gst_webrtc    # its on-target test, from tests-8.0.6-<arch>-g
+apk del gst-plugins-bad gst-plugins-bad-dev qnx-test-gst-webrtc
 ```
 
 By hand (B-2), from the release `packages-8.0.6-<arch>-g`; take `<file>` and `<sha256>` from the package's page (or its release's `INDEX`: `name|version|depends|file|sha256|...`), and install its dependencies first, the same way:
@@ -67,15 +67,15 @@ source ./env.sh aarch64le              # or x86_64; once per shell
 
 `env.sh` sets up the cross compiler (`qcc`/`q++`), the staging tree `stage/<arch>/usr/local` (= `/usr/local` on the target), pkg-config, and the CMake/Meson toolchain files.
 
-**Build the dependencies first** (60 component(s)), or let `qnxbuild` do it:
+**Build the dependencies first** (71 component(s)), or let `qnxbuild` do it:
 
 ```bash
-./scripts/qnxbuild gst-plugins-base x265 openh264 aom svt-av1 fdk-aac libwebp openssl pango cairo wayland wayland-protocols libdrm-headers libsrtp
+./scripts/qnxbuild gst-plugins-base x265 openh264 aom svt-av1 fdk-aac libwebp openssl pango cairo wayland wayland-protocols libdrm-headers libsrtp srt fluidsynth libopenmpt libdvdnav libdvdread libnice usrsctp
 ```
 
-<details><summary>Full build chain (60)</summary>
+<details><summary>Full build chain (71)</summary>
 
-[`aom`](../aom/) [`brotli`](../brotli/) [`bzip2`](../bzip2/) [`cairo`](../cairo/) [`expat`](../expat/) [`fdk-aac`](../fdk-aac/) [`fontconfig`](../fontconfig/) [`freetype`](../freetype/) [`fribidi`](../fribidi/) [`gdbm`](../gdbm/) [`gettext`](../gettext/) [`giflib`](../giflib/) [`glib`](../glib/) [`graphite2`](../graphite2/) [`gst-plugins-base`](../gst-plugins-base/) [`gstreamer`](../gstreamer/) [`harfbuzz`](../harfbuzz/) [`icu`](../icu/) [`libdrm-headers`](../libdrm-headers/) [`libffi`](../libffi/) [`libiconv`](../libiconv/) [`libjpeg-turbo`](../libjpeg-turbo/) [`libogg`](../libogg/) [`libpng`](../libpng/) [`libsrtp`](../libsrtp/) [`libtheora`](../libtheora/) [`libunistring`](../libunistring/) [`libvorbis`](../libvorbis/) [`libwebp`](../libwebp/) [`libx11`](../libx11/) [`libxau`](../libxau/) [`libxcb`](../libxcb/) [`libxdmcp`](../libxdmcp/) [`libxext`](../libxext/) [`libxft`](../libxft/) [`libxml2`](../libxml2/) [`libxrender`](../libxrender/) [`lzo`](../lzo/) [`ncurses`](../ncurses/) [`openh264`](../openh264/) [`openssl`](../openssl/) [`opus`](../opus/) [`orc`](../orc/) [`pango`](../pango/) [`pcre2`](../pcre2/) [`pixman`](../pixman/) [`pthread-stubs`](../pthread-stubs/) [`python3`](../python3/) [`readline`](../readline/) [`sqlite`](../sqlite/) [`svt-av1`](../svt-av1/) [`wayland`](../wayland/) [`wayland-protocols`](../wayland-protocols/) [`x265`](../x265/) [`xcb-proto`](../xcb-proto/) [`xorgproto`](../xorgproto/) [`xtrans`](../xtrans/) [`xz`](../xz/) [`zlib`](../zlib/) [`zstd`](../zstd/)
+[`aom`](../aom/) [`brotli`](../brotli/) [`bzip2`](../bzip2/) [`cairo`](../cairo/) [`expat`](../expat/) [`fdk-aac`](../fdk-aac/) [`flac`](../flac/) [`fluidsynth`](../fluidsynth/) [`fontconfig`](../fontconfig/) [`freetype`](../freetype/) [`fribidi`](../fribidi/) [`gdbm`](../gdbm/) [`gettext`](../gettext/) [`giflib`](../giflib/) [`glib`](../glib/) [`graphite2`](../graphite2/) [`gst-plugins-base`](../gst-plugins-base/) [`gstreamer`](../gstreamer/) [`harfbuzz`](../harfbuzz/) [`icu`](../icu/) [`libdrm-headers`](../libdrm-headers/) [`libdvdnav`](../libdvdnav/) [`libdvdread`](../libdvdread/) [`libffi`](../libffi/) [`libiconv`](../libiconv/) [`libjpeg-turbo`](../libjpeg-turbo/) [`libnice`](../libnice/) [`libogg`](../libogg/) [`libopenmpt`](../libopenmpt/) [`libpng`](../libpng/) [`libsndfile`](../libsndfile/) [`libsrtp`](../libsrtp/) [`libtheora`](../libtheora/) [`libunistring`](../libunistring/) [`libvorbis`](../libvorbis/) [`libwebp`](../libwebp/) [`libx11`](../libx11/) [`libxau`](../libxau/) [`libxcb`](../libxcb/) [`libxdmcp`](../libxdmcp/) [`libxext`](../libxext/) [`libxft`](../libxft/) [`libxml2`](../libxml2/) [`libxrender`](../libxrender/) [`lzo`](../lzo/) [`mpg123`](../mpg123/) [`ncurses`](../ncurses/) [`openh264`](../openh264/) [`openssl`](../openssl/) [`opus`](../opus/) [`orc`](../orc/) [`pango`](../pango/) [`pcre2`](../pcre2/) [`pixman`](../pixman/) [`portaudio`](../portaudio/) [`pthread-stubs`](../pthread-stubs/) [`python3`](../python3/) [`readline`](../readline/) [`sqlite`](../sqlite/) [`srt`](../srt/) [`svt-av1`](../svt-av1/) [`usrsctp`](../usrsctp/) [`wayland`](../wayland/) [`wayland-protocols`](../wayland-protocols/) [`x265`](../x265/) [`xcb-proto`](../xcb-proto/) [`xorgproto`](../xorgproto/) [`xtrans`](../xtrans/) [`xz`](../xz/) [`zlib`](../zlib/) [`zstd`](../zstd/)
 </details>
 
 ### 2. Get the upstream source
@@ -102,7 +102,7 @@ do_configure() { qnx_sdp_pc && qnx_meson_setup; }
 
 Why the configuration looks like this (from [`recipe.sh`](recipe.sh)):
 
-- libsrtp: the srtpenc/srtpdec elements (SRTP/SRTCP, RFC 3711) for RTSP and RTP streaming and webrtcbin.
+- libsrtp: the srtpenc/srtpdec elements (SRTP/SRTCP, RFC 3711) for RTSP and RTP streaming and webrtcbin. libnice + usrsctp: webrtcbin (WebRTC peer connections: ICE through libnice, DTLS-SRTP media, data channels as SCTP inside DTLS) and the sctpenc/sctpdec elements. srt: srtsrc/srtsink. fluidsynth: fluiddec (MIDI to audio; needs a SoundFont at run time). libopenmpt: openmptdec (tracker modules). libdvdnav/libdvdread: rsndvdsrc/rsndvdbin (resindvd).
 - This plugin set probes for well over a hundred optional dependencies, most of them desktop-Linux only. Turn the auto-detection off and name what we ported.
 - waylandsink (video in a window on the desktop: labwc / any Wayland compositor) needs only drm_fourcc.h from libdrm; the SDP's libdrm.so is found through scripts/lib/sdp-pc.sh, as for wlroots.
 - y4m (y4mdec) moved to gst-plugins-good in 1.28: enabled there. GStreamer 1.26 requires meson >= 1.4, newer than the build image's default
@@ -111,7 +111,7 @@ Or all of steps 2–4 at once: `./scripts/qnxbuild -a $QNX_ARCH gst-plugins-bad`
 
 ### 5. What it installs
 
-401 files under `/usr/local`: 53 shared-library entries, 117 headers.
+431 files under `/usr/local`: 56 shared-library entries, 121 headers.
 
 ```
 /usr/local/lib/libgstadaptivedemux-1.0.so
@@ -169,12 +169,12 @@ QNX has no `ld.so.conf`; make the libraries findable with `. /data/oss/etc/oss-e
 
 ### Test
 
-[`test_gst_plugins_bad`](../../tests/src/) links gst-plugins-bad the way an application would and checks its core API on the target. It is a package of its own, `qnx-test-gst-plugins-bad`, in the tests repository (`test_suites/8.0/<arch>/`, `scripts/qnxpkg --tests`; on GitHub the release `tests-8.0.6-<arch>-g`), which apk-setup adds next to the package repository:
+[`test_gst_webrtc`](../../tests/src/) links gst-plugins-bad the way an application would and checks its core API on the target. It is a package of its own, `qnx-test-gst-webrtc`, in the tests repository (`test_suites/8.0/<arch>/`, `scripts/qnxpkg --tests`; on GitHub the release `tests-8.0.6-<arch>-g`), which apk-setup adds next to the package repository:
 
 ```sh
 # on the target
-apk add qnx-test-gst-plugins-bad
-/usr/local/bin/qnx-port-tests/test_gst_plugins_bad
+apk add qnx-test-gst-webrtc
+/usr/local/bin/qnx-port-tests/test_gst_webrtc
 ```
 
 ```
@@ -183,49 +183,36 @@ apk add qnx-test-gst-plugins-bad
 PASS gst-plugins-bad
 ```
 
-`apk add qnx-port-tests` adds `run-on-target.sh`, which runs every installed test. Without apk: `./tests/build-tests.sh $QNX_ARCH`, copy `stage/$QNX_ARCH/usr/local/bin/qnx-port-tests/test_gst_plugins_bad` over and run it with `LD_LIBRARY_PATH=/usr/local/lib`; `./tests/make-bundle.sh && ./tests/deploy-and-run.sh <arch> <target>` runs every test at once.
+`apk add qnx-port-tests` adds `run-on-target.sh`, which runs every installed test. Without apk: `./tests/build-tests.sh $QNX_ARCH`, copy `stage/$QNX_ARCH/usr/local/bin/qnx-port-tests/test_gst_webrtc` over and run it with `LD_LIBRARY_PATH=/usr/local/lib`; `./tests/make-bundle.sh && ./tests/deploy-and-run.sh <arch> <target>` runs every test at once.
 
 ## How it was verified
 
 1. **Built** from the original source with the patches above for `aarch64le`, `x86_64`, by `scripts/qnxbuild` from a clean build directory.
 2. **Staging audits** (`scripts/check-all`) over what it installs: every undefined symbol resolvable, no library taken from the SDP where this tree builds one, development links present, no duplicate files, no host binaries or build paths, no private copies of libc, every DT_NEEDED a plain soname.
-3. **On the target**: [`test_gst_plugins_bad`](../../tests/src/) -- a program linked against gst-plugins-bad the way an application would be -- run on QNX 8.0, each check printing `ok`/`FAIL`:
+3. **On the target**: [`test_gst_webrtc`](../../tests/src/) -- a program linked against gst-plugins-bad the way an application would be -- run on QNX 8.0, each check printing `ok`/`FAIL`:
 
-   - openh264 elements
-   - videoparsersbad and MPEG-TS elements
-   - freeverb, x265enc
-   - 10 H.264 access units
-   - codecparsers reads the SPS: 160x120
-   - baseline/main/high profile
-   - first access unit holds an IDR slice
-   - first access unit captured
-   - 10 frames through mpegtsmux/tsdemux/openh264dec
-   - decoded 160x120
-   - freeverb: mono in, stereo out
-   - srtpenc, srtpdec (bad: srtp, libsrtp)
+   - two webrtcbin elements
+   - pipeline to READY
+   - create-data-channel \"chat\" on the offerer
+   - pipeline to PLAYING
+   - offer: one m=application section for webrtc-datachannel, a=sctp-port:5000
+   - offer: SHA-256 fingerprint, ICE credentials, a=setup:actpass
+   - answer: the same section with a=setup:active
+   - the data channel opens on the offerer (ICE, DTLS and the SCTP association are up)
+   - the answerer is told about a data channel labelled \"chat\"
+   - \"ping from the offerer\" arrives at the answerer
+   - \"pong from the answerer\" arrives at the offerer
+   - 4000 bytes of binary data arrive unchanged
+   - finished within 60 s
 
 Results recorded in [`tests/results/`](../../tests/results/) (`scripts/record-results`, `scripts/verify-on-target`):
 
 | Arch | Target | Installed from | Version | Result | Date | Log |
 |---|---|---|---|---|---|---|
 | aarch64le | QEMU aarch64le, vanilla mkqnximage image | apk:local-dists | gst-plugins-bad 1.24.10-r0 | ✅ PASS | 2026-10-31 | [log](../../tests/logs/aarch64le/gst-plugins-bad-1.24.10-r0.log) |
-| aarch64le | QEMU aarch64le, vanilla mkqnximage image | apk:local-dists | gst-plugins-bad 1.24.10-r0 | ✅ PASS | 2026-11-01 | [log](../../tests/logs/aarch64le/gst-plugins-bad-1.24.10-r0.log) |
-| aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | gst-plugins-bad 1.24.10-r0 | ✅ PASS | 2026-11-21 | [log](../../tests/logs/8.0.6/aarch64le/gst-plugins-bad-1.24.10-r0.log) |
-| aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | gst-plugins-bad 1.24.10-r1 | ✅ PASS | 2026-11-23 | [log](../../tests/logs/8.0.6/aarch64le/gst-plugins-bad-1.24.10-r1.log) |
-| aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | gst-plugins-bad 1.24.10-r2 | ✅ PASS | 2026-11-24 | [log](../../tests/logs/8.0.6/aarch64le/gst-plugins-bad-1.24.10-r2.log) |
-| aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | gst-plugins-bad 1.24.10-r3 | ✅ PASS | 2026-11-27 | [log](../../tests/logs/8.0.6/aarch64le/gst-plugins-bad-1.24.10-r3.log) |
-| aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | gst-plugins-bad 1.26.11-r0 | ✅ PASS | 2026-12-08 | [log](../../tests/logs/8.0.6/aarch64le/gst-plugins-bad-1.26.11-r0.log) |
-| aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | gst-plugins-bad 1.28.10-r0 | ✅ PASS | 2026-12-18 | [log](../../tests/logs/8.0.6/aarch64le/gst-plugins-bad-1.28.10-r0.log) |
-| aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | gst-plugins-bad 1.28.10-r1 | ✅ PASS | 2026-12-22 | [log](../../tests/logs/8.0.6/aarch64le/gst-plugins-bad-1.28.10-r1.log) |
+| aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | gst-plugins-bad 1.28.10-r2 | ✅ PASS | 2026-12-29 | [log](../../tests/logs/8.0.6/aarch64le/gst-plugins-bad-1.28.10-r2.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image | apk:local-dists | gst-plugins-bad 1.24.10-r0 | ✅ PASS | 2026-10-31 | [log](../../tests/logs/x86_64/gst-plugins-bad-1.24.10-r0.log) |
-| x86_64 | QEMU x86_64, vanilla mkqnximage image | apk:local-dists | gst-plugins-bad 1.24.10-r0 | ✅ PASS | 2026-11-01 | [log](../../tests/logs/x86_64/gst-plugins-bad-1.24.10-r0.log) |
-| x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | gst-plugins-bad 1.24.10-r0 | ✅ PASS | 2026-11-21 | [log](../../tests/logs/8.0.6/x86_64/gst-plugins-bad-1.24.10-r0.log) |
-| x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | gst-plugins-bad 1.24.10-r1 | ✅ PASS | 2026-11-23 | [log](../../tests/logs/8.0.6/x86_64/gst-plugins-bad-1.24.10-r1.log) |
-| x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | gst-plugins-bad 1.24.10-r2 | ✅ PASS | 2026-11-24 | [log](../../tests/logs/8.0.6/x86_64/gst-plugins-bad-1.24.10-r2.log) |
-| x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | gst-plugins-bad 1.24.10-r3 | ✅ PASS | 2026-11-27 | [log](../../tests/logs/8.0.6/x86_64/gst-plugins-bad-1.24.10-r3.log) |
-| x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | gst-plugins-bad 1.26.11-r0 | ✅ PASS | 2026-12-08 | [log](../../tests/logs/8.0.6/x86_64/gst-plugins-bad-1.26.11-r0.log) |
-| x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | gst-plugins-bad 1.28.10-r0 | ✅ PASS | 2026-12-18 | [log](../../tests/logs/8.0.6/x86_64/gst-plugins-bad-1.28.10-r0.log) |
-| x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | gst-plugins-bad 1.28.10-r1 | ✅ PASS | 2026-12-21 | [log](../../tests/logs/8.0.6/x86_64/gst-plugins-bad-1.28.10-r1.log) |
+| x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | gst-plugins-bad 1.28.10-r2 | ✅ PASS | 2026-12-29 | [log](../../tests/logs/8.0.6/x86_64/gst-plugins-bad-1.28.10-r2.log) |
 
 The targets are stock QNX SDP 8.0 QEMU images; [docs/qemu-test-vms.md](../../docs/qemu-test-vms.md) shows how to build the same ones and run the same commands yourself.
 
@@ -241,7 +228,14 @@ SRCROOT="$SRC_DIR/gstreamer"
 SUBDIR=subprojects/gst-plugins-bad
 # libsrtp: the srtpenc/srtpdec elements (SRTP/SRTCP, RFC 3711) for RTSP and
 # RTP streaming and webrtcbin.
-DEPS="gst-plugins-base x265 openh264 aom svt-av1 fdk-aac libwebp openssl pango cairo wayland wayland-protocols libdrm-headers libsrtp"
+# libnice + usrsctp: webrtcbin (WebRTC peer connections: ICE through
+# libnice, DTLS-SRTP media, data channels as SCTP inside DTLS) and the
+# sctpenc/sctpdec elements.
+# srt: srtsrc/srtsink. fluidsynth: fluiddec
+# (MIDI to audio; needs a SoundFont at run time). libopenmpt: openmptdec
+# (tracker modules). libdvdnav/libdvdread: rsndvdsrc/rsndvdbin (resindvd).
+DEPS="gst-plugins-base x265 openh264 aom svt-av1 fdk-aac libwebp openssl pango cairo wayland wayland-protocols libdrm-headers libsrtp
+      srt fluidsynth libopenmpt libdvdnav libdvdread libnice usrsctp"
 BUILDSYS=meson
 # This plugin set probes for well over a hundred optional dependencies, most of
 # them desktop-Linux only. Turn the auto-detection off and name what we ported.
@@ -253,6 +247,13 @@ MESON_ARGS_EXTRA=(
   -Dx265=enabled -Dopenh264=enabled -Daom=enabled
   -Dsvtav1=enabled -Dfdkaac=enabled -Dwebp=enabled
   -Dsrtp=enabled
+  # webrtcbin with its DTLS elements (OpenSSL). The build makes the sctp
+  # plugin mandatory with webrtc; it is linked against the usrsctp component
+  # (libusrsctp.so.2) instead of the copy inside the plugin set, which has
+  # no QNX configuration ("Unknown system: qnx").
+  -Dwebrtc=enabled -Dsctp=enabled -Dsctp-internal-usrsctp=disabled
+  -Ddtls=enabled
+  -Dsrt=enabled -Dfluidsynth=enabled -Dopenmpt=enabled -Dresindvd=enabled
   # pure-C element sets with no external dependency
   -Dvideoparsers=enabled -Dmpegtsdemux=enabled -Dmpegtsmux=enabled
   -Dmpegpsmux=enabled -Dclosedcaption=enabled -Dcodecalpha=enabled

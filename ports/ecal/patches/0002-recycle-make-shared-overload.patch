@@ -1,0 +1,24 @@
+recycle: do not take the address of std::make_shared
+
+shared_pool's default constructor passes std::make_shared<value_type> as
+the allocation function. With libc++ (the C++ library of QNX) that name is
+an overload set (the array forms are templates of the same name), so the
+conversion to std::function fails: "no matching function for call to
+std::function<...>::function(<unresolved overloaded function type>)".
+ecaludp and tcp_pubsub, which are part of the eCAL core library, use this
+constructor. A lambda that calls std::make_shared<value_type>() is passed
+instead.
+
+Upstream-Status: Pending
+
+--- a/thirdparty/recycle/recycle/src/recycle/shared_pool.hpp
++++ b/thirdparty/recycle/recycle/src/recycle/shared_pool.hpp
+@@ -73,7 +73,7 @@ public:
+                                       uint8_t>::type = 0>
+     shared_pool() :
+         m_pool(std::make_shared<impl>(
+-            allocate_function(std::make_shared<value_type>)))
++            allocate_function([]() { return std::make_shared<value_type>(); })))
+     {
+     }
+ 

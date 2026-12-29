@@ -161,7 +161,7 @@ The complete list is `stage/<arch>/.manifest/python3-ml-dtypes` after a build.
 ls dists/8.0/*/ | grep '^python3-ml-dtypes-'
 ```
 
-This writes `python3-ml-dtypes-<ver>-r0.tar.gz` (run time) and `python3-ml-dtypes-dev-<ver>-r0.tar.gz` (headers, pkg-config, CMake files, static libraries), the matching `.apk` files, and updates the repository index. The run-time dependencies recorded in the package are computed from the binaries.
+This writes `python3-ml-dtypes-<ver>-r0.tar.gz` (run time), the matching `.apk` files, and updates the repository index. The run-time dependencies recorded in the package are computed from the binaries.
 
 ## Run it on a target
 

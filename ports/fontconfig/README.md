@@ -1,4 +1,4 @@
-# fontconfig 2.18.4
+# fontconfig 2.19.0
 
 > Library for font configuration, discovery and customization
 
@@ -6,7 +6,7 @@
 
 | | |
 |---|---|
-| Upstream | https://gitlab.freedesktop.org/fontconfig/fontconfig.git (tag `2.18.4`) |
+| Upstream | https://gitlab.freedesktop.org/fontconfig/fontconfig.git (tag `2.19.0`) |
 | Build system | Meson |
 | QNX patches | 1 |
 | Build dependencies | [`freetype`](../freetype/) [`expat`](../expat/) |
@@ -81,7 +81,7 @@ source ./env.sh aarch64le              # or x86_64; once per shell
 ### 2. Get the upstream source
 
 ```bash
-git clone --depth 1 -b 2.18.4 --recurse-submodules --shallow-submodules \
+git clone --depth 1 -b 2.19.0 --recurse-submodules --shallow-submodules \
     https://gitlab.freedesktop.org/fontconfig/fontconfig.git src/fontconfig
 ```
 
@@ -152,7 +152,7 @@ Or all of steps 2–4 at once: `./scripts/qnxbuild -a $QNX_ARCH fontconfig`.
 ```
 /usr/local/lib/libfontconfig.so
 /usr/local/lib/libfontconfig.so.1
-/usr/local/lib/libfontconfig.so.1.17.0
+/usr/local/lib/libfontconfig.so.1.18.0
 /usr/local/bin/fc-cache
 /usr/local/bin/fc-cat
 /usr/local/bin/fc-conflist
@@ -241,6 +241,7 @@ Results recorded in [`tests/results/`](../../tests/results/) (`scripts/record-re
 | aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | fontconfig 2.18.4-r1 | ✅ PASS | 2026-12-08 | [log](../../tests/logs/8.0.6/aarch64le/fontconfig-2.18.4-r1.log) |
 | aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | fontconfig 2.18.4-r2 | ✅ PASS | 2026-12-12 | [log](../../tests/logs/8.0.6/aarch64le/fontconfig-2.18.4-r2.log) |
 | aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | fontconfig 2.18.4-r3 | ✅ PASS | 2026-12-24 | [log](../../tests/logs/8.0.6/aarch64le/fontconfig-2.18.4-r3.log) |
+| aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | fontconfig 2.19.0-r0 | ✅ PASS | 2026-12-29 | [log](../../tests/logs/8.0.6/aarch64le/fontconfig-2.19.0-r0.log) |
 | x86_64 | QEMU x86_64 (mkqnximage image + SDP runtime libraries) | bundle | – | ✅ PASS | 2026-10-30 | – |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image | apk:local-dists | fontconfig 2.15.0-r0 | ✅ PASS | 2026-11-01 | [log](../../tests/logs/x86_64/fontconfig-2.15.0-r0.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | fontconfig 2.15.0-r0 | ✅ PASS | 2026-11-21 | [log](../../tests/logs/8.0.6/x86_64/fontconfig-2.15.0-r0.log) |
@@ -248,17 +249,18 @@ Results recorded in [`tests/results/`](../../tests/results/) (`scripts/record-re
 | x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | fontconfig 2.18.4-r1 | ✅ PASS | 2026-12-08 | [log](../../tests/logs/8.0.6/x86_64/fontconfig-2.18.4-r1.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | fontconfig 2.18.4-r2 | ✅ PASS | 2026-12-12 | [log](../../tests/logs/8.0.6/x86_64/fontconfig-2.18.4-r2.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | fontconfig 2.18.4-r3 | ✅ PASS | 2026-12-24 | [log](../../tests/logs/8.0.6/x86_64/fontconfig-2.18.4-r3.log) |
+| x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | fontconfig 2.19.0-r0 | ✅ PASS | 2026-12-29 | [log](../../tests/logs/8.0.6/x86_64/fontconfig-2.19.0-r0.log) |
 
 The targets are stock QNX SDP 8.0 QEMU images; [docs/qemu-test-vms.md](../../docs/qemu-test-vms.md) shows how to build the same ones and run the same commands yourself.
 
 ## Versions
 
-This recipe builds **2.18.4**. Kept from earlier: `2.15.0` ([recipe and patches](versions/2.15.0/)). Every version stays available: packages in `dists/8.0/<arch>/` (`apk add fontconfig=<version>`), sources in `ported/fontconfig/<version>/`, results per version in `tests/results/`. Newer upstream releases: `scripts/check-updates fontconfig`; port one with `scripts/port-update fontconfig`.
+This recipe builds **2.19.0**. Kept from earlier: `2.15.0` ([recipe and patches](versions/2.15.0/)), `2.18.4` ([recipe and patches](versions/2.18.4/)). Every version stays available: packages in `dists/8.0/<arch>/` (`apk add fontconfig=<version>`), sources in `ported/fontconfig/<version>/`, results per version in `tests/results/`. Newer upstream releases: `scripts/check-updates fontconfig`; port one with `scripts/port-update fontconfig`.
 
 <details><summary>recipe.sh</summary>
 
 ```bash
-VERSION=2.18.4; GIT=https://gitlab.freedesktop.org/fontconfig/fontconfig.git; REF=2.18.4
+VERSION=2.19.0; GIT=https://gitlab.freedesktop.org/fontconfig/fontconfig.git; REF=2.19.0
 DEPS="freetype expat"
 BUILDSYS=meson
 # fc-cache, fc-list, fc-match, fc-query, ...: needed to build the font cache

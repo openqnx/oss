@@ -1,0 +1,24 @@
+Do not build the machine monitoring agent (ecal_mma) on QNX
+
+ecal_mma collects CPU, memory, disk and network figures; apart from the
+Windows implementation there is only one for Linux, which includes
+<sys/sysinfo.h> and reads the Linux /proc files (/proc/uptime,
+/proc/meminfo, /proc/net/dev, /proc/diskstats). QNX has neither. The directory is already
+skipped on macOS for the same reason; QNX is skipped with it. The other
+programs do not depend on it.
+
+Upstream-Status: QNX-specific
+
+diff --git a/CMakeLists.txt b/CMakeLists.txt
+index 7aa2d29..89add04 100644
+--- a/CMakeLists.txt
++++ b/CMakeLists.txt
+@@ -461,7 +461,7 @@ if(ECAL_BUILD_APPS)
+   add_subdirectory(app/sys/sys_cli)
+   add_subdirectory(app/sys/sys_client_cli)
+   add_subdirectory(app/sys/sys_client_core)
+-  if(NOT APPLE)
++  if(NOT APPLE AND NOT QNXNTO)
+     add_subdirectory(app/mma)
+   endif()
+ endif()

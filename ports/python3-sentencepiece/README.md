@@ -1,4 +1,4 @@
-# python3-sentencepiece 0.2.1
+# python3-sentencepiece 0.2.3
 
 > Python module of the SentencePiece text tokenizer (encode, decode, train)
 
@@ -6,12 +6,12 @@
 
 | | |
 |---|---|
-| Upstream | https://files.pythonhosted.org/packages/15/15/2e7a025fc62d764b151ae6d0f2a92f8081755ebe8d4a64099accc6f77ba6/sentencepiece-0.2.1.tar.gz |
-| SHA-256 | `8138cec27c2f2282f4a34d9a016e3374cd40e5c6e9cb335063db66a0a3b71fad` |
+| Upstream | https://files.pythonhosted.org/packages/54/83/0664683546ffca8e36653d39d6217c361d931953f40ce28210b56927a9b6/sentencepiece-0.2.3.tar.gz |
+| SHA-256 | `21618ad31f0453a1ebf5ec58defed99758d54af0b670546ecac639ddd8b86fbd` |
 | Build system | custom (see recipe) |
-| QNX patches | 0 |
-| Build dependencies | [`python3`](../python3/) [`sentencepiece`](../sentencepiece/) |
-| Run-time dependencies | [`sentencepiece`](../sentencepiece/) |
+| QNX patches | 1 |
+| Build dependencies | [`python3`](../python3/) [`sentencepiece`](../sentencepiece/) [`protobuf`](../protobuf/) [`abseil`](../abseil/) |
+| Run-time dependencies | [`abseil`](../abseil/) [`protobuf`](../protobuf/) [`sentencepiece`](../sentencepiece/) |
 | Targets | QNX SDP 8.0 — `aarch64le`, `x86_64` |
 | On-target test | [`test_python3_sentencepiece`](../../tests/src/) |
 
@@ -65,30 +65,49 @@ source ./env.sh aarch64le              # or x86_64; once per shell
 
 `env.sh` sets up the cross compiler (`qcc`/`q++`), the staging tree `stage/<arch>/usr/local` (= `/usr/local` on the target), pkg-config, and the CMake/Meson toolchain files.
 
-**Build the dependencies first** (18 component(s)), or let `qnxbuild` do it:
+**Build the dependencies first** (19 component(s)), or let `qnxbuild` do it:
 
 ```bash
-./scripts/qnxbuild python3 sentencepiece
+./scripts/qnxbuild python3 sentencepiece protobuf abseil
 ```
 
-<details><summary>Full build chain (18)</summary>
+<details><summary>Full build chain (19)</summary>
 
-[`abseil`](../abseil/) [`bzip2`](../bzip2/) [`expat`](../expat/) [`gdbm`](../gdbm/) [`gettext`](../gettext/) [`libffi`](../libffi/) [`libiconv`](../libiconv/) [`libunistring`](../libunistring/) [`ncurses`](../ncurses/) [`openssl`](../openssl/) [`protobuf`](../protobuf/) [`python3`](../python3/) [`readline`](../readline/) [`sentencepiece`](../sentencepiece/) [`sqlite`](../sqlite/) [`xz`](../xz/) [`zlib`](../zlib/) [`zstd`](../zstd/)
+[`abseil`](../abseil/) [`bzip2`](../bzip2/) [`expat`](../expat/) [`flatbuffers`](../flatbuffers/) [`gdbm`](../gdbm/) [`gettext`](../gettext/) [`libffi`](../libffi/) [`libiconv`](../libiconv/) [`libunistring`](../libunistring/) [`ncurses`](../ncurses/) [`openssl`](../openssl/) [`protobuf`](../protobuf/) [`python3`](../python3/) [`readline`](../readline/) [`sentencepiece`](../sentencepiece/) [`sqlite`](../sqlite/) [`xz`](../xz/) [`zlib`](../zlib/) [`zstd`](../zstd/)
 </details>
 
 ### 2. Get the upstream source
 
 ```bash
-URL=https://files.pythonhosted.org/packages/15/15/2e7a025fc62d764b151ae6d0f2a92f8081755ebe8d4a64099accc6f77ba6/sentencepiece-0.2.1.tar.gz
+URL=https://files.pythonhosted.org/packages/54/83/0664683546ffca8e36653d39d6217c361d931953f40ce28210b56927a9b6/sentencepiece-0.2.3.tar.gz
 mkdir -p dist src/python3-sentencepiece
 curl -fL -o dist/$(basename $URL) $URL
-echo "8138cec27c2f2282f4a34d9a016e3374cd40e5c6e9cb335063db66a0a3b71fad  dist/$(basename $URL)" | sha256sum -c -
+echo "21618ad31f0453a1ebf5ec58defed99758d54af0b670546ecac639ddd8b86fbd  dist/$(basename $URL)" | sha256sum -c -
 tar xf dist/$(basename $URL) -C src/python3-sentencepiece --strip-components=1
 ```
 
 ### 3. Apply the QNX patches
 
-None — the upstream source builds for QNX unmodified; everything QNX-specific is in the configuration below and in the shared toolchain files.
+1 patch(es), each a separate file in [`patches/`](patches/), applied in order:
+
+```bash
+patch -p1 -d src/python3-sentencepiece < ports/python3-sentencepiece/patches/0001-link-installed-sentencepiece.patch
+```
+
+**[`0001-link-installed-sentencepiece.patch`](patches/0001-link-installed-sentencepiece.patch)** — Build the module against the installed sentencepiece libraries on request.
+
+> setup.py only knows static libraries: it links libsentencepiece.a and every
+> abseil, protobuf and FlatBuffers archive of a CMake build directory next to
+> it, or runs build_bundled.sh, which builds the bundled C++ sources with the
+> build machine's compiler and downloads protobuf, abseil and FlatBuffers. A
+> QNX package of the module is cross built and uses the shared libraries of
+> the sentencepiece component, as the 0.2.1 module did through pkg-config.
+> With SENTENCEPIECE_USE_INSTALLED set in the environment the extension is
+> compiled against the installed headers and linked with the libraries
+> pkg-config names; the internal headers the binding needs are taken from the
+> bundled sources of the same version.
+
+Touches: `setup.py` · Upstream status: Inappropriate [packaging for a cross-built shared library]
 
 ### 4. Configure, build and install into the staging tree
 
@@ -100,14 +119,17 @@ S=src/python3-sentencepiece; B=build/$QNX_ARCH/python3-sentencepiece; mkdir -p $
 
 ```bash
 do_configure() {
-  qnx_py_venv "setuptools>=61" || return 1
-  pkg-config --exists sentencepiece || { echo "sentencepiece.pc not found: build ports/sentencepiece first"; return 1; }
+  qnx_py_venv "setuptools>=61" "pybind11==3.0.4" || return 1
+  pkg-config --exact-version="$VERSION" sentencepiece || {
+    echo "sentencepiece.pc $VERSION not found (found: $(pkg-config --modversion sentencepiece 2>&1)): build ports/sentencepiece first"; return 1; }
 }
 ```
 
 ```bash
 do_build() {
   rm -rf "$S/build"
+  # patches/0001: link the staged shared libraries (pkg-config).
+  SENTENCEPIECE_USE_INSTALLED=1 \
   CFLAGS="-O2 -D_QNX_SOURCE -I$STAGE$PREFIX/include/python$QNX_PYV" \
   CXXFLAGS="-O2 -D_QNX_SOURCE -I$STAGE$PREFIX/include/python$QNX_PYV" \
   LDCXXSHARED="q++ -V${QCC_TARGET}_cxx -shared" qnx_py_wheel
@@ -120,15 +142,15 @@ do_install() { qnx_py_install; }
 
 Why the configuration looks like this (from [`recipe.sh`](recipe.sh)):
 
-- sentencepiece (Python): the Python module of the SentencePiece tokenizer -- SentencePieceProcessor (encode text to pieces or ids, decode, sampling, n-best) and SentencePieceTrainer (train BPE, unigram, char and word models), the same code as the spm_* tools. The version of ports/sentencepiece: the extension module (_sentencepiece, a SWIG wrapper that the source distribution carries generated) is linked against that port's shared libraries, libsentencepiece and libsentencepiece_train, which setup.py finds through pkg-config. The two are updated together. Built as a wheel with the target's compiler and the staged Python headers (scripts/lib/pywheel.sh), like the other extension modules.
+- sentencepiece (Python): the Python module of the SentencePiece tokenizer -- SentencePieceProcessor (encode text to pieces or ids, decode, sampling, n-best) and SentencePieceTrainer (train BPE, unigram, char and word models), the same code as the spm_* tools. The version of ports/sentencepiece: the extension module (_sentencepiece, a pybind11 binding since 0.2.2) is linked against that port's shared libraries, libsentencepiece and libsentencepiece_train. The two are updated together: the binding includes internal headers of the C++ sources (the copy of the same version in the source distribution) whose code is in those libraries. Built as a wheel with the target's compiler and the staged Python headers (scripts/lib/pywheel.sh), like the other extension modules.
 - The module loads libsentencepiece and libsentencepiece_train.
-- When pkg-config does not find sentencepiece, setup.py builds the copy of the C++ sources it carries, for the build machine: stop here instead.
+- pybind11 3.0.4, not the 3.1.0 of the pybind11 component: the project requires pybind11 below 3.1 (3.1 keeps every string argument alive through a per-call set, which makes the batch calls 2-3 times slower). The headers are only used at build time. Without the installed library of the same version setup.py would build the C++ sources it carries for the build machine: stop here instead.
 
 Or all of steps 2–4 at once: `./scripts/qnxbuild -a $QNX_ARCH python3-sentencepiece`.
 
 ### 5. What it installs
 
-15 files under `/usr/local`.
+16 files under `/usr/local`.
 
 The complete list is `stage/<arch>/.manifest/python3-sentencepiece` after a build.
 
@@ -139,7 +161,7 @@ The complete list is `stage/<arch>/.manifest/python3-sentencepiece` after a buil
 ls dists/8.0/*/ | grep '^python3-sentencepiece-'
 ```
 
-This writes `python3-sentencepiece-<ver>-r0.tar.gz` (run time) and `python3-sentencepiece-dev-<ver>-r0.tar.gz` (headers, pkg-config, CMake files, static libraries), the matching `.apk` files, and updates the repository index. The run-time dependencies recorded in the package are computed from the binaries.
+This writes `python3-sentencepiece-<ver>-r0.tar.gz` (run time), the matching `.apk` files, and updates the repository index. The run-time dependencies recorded in the package are computed from the binaries.
 
 ## Run it on a target
 
@@ -188,7 +210,7 @@ PASS python3-sentencepiece
 2. **Staging audits** (`scripts/check-all`) over what it installs: every undefined symbol resolvable, no library taken from the SDP where this tree builds one, development links present, no duplicate files, no host binaries or build paths, no private copies of libc, every DT_NEEDED a plain soname.
 3. **On the target**: [`test_python3_sentencepiece`](../../tests/src/) -- a program linked against python3-sentencepiece the way an application would be -- run on QNX 8.0, each check printing `ok`/`FAIL`:
 
-   - sentencepiece 0.2.1
+   - sentencepiece 0.2.3
    - a BPE model trained from an iterator of 40 sentences (… bytes)
    - 64 pieces
    - <unk> <s> </s> are 0 1 2
@@ -208,13 +230,15 @@ Results recorded in [`tests/results/`](../../tests/results/) (`scripts/record-re
 | Arch | Target | Installed from | Version | Result | Date | Log |
 |---|---|---|---|---|---|---|
 | aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | python3-sentencepiece 0.2.1-r0 | ✅ PASS | 2026-12-11 | [log](../../tests/logs/8.0.6/aarch64le/python3-sentencepiece-0.2.1-r0.log) |
+| aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | python3-sentencepiece 0.2.3-r0 | ✅ PASS | 2026-12-29 | [log](../../tests/logs/8.0.6/aarch64le/python3-sentencepiece-0.2.3-r0.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | python3-sentencepiece 0.2.1-r0 | ✅ PASS | 2026-12-10 | [log](../../tests/logs/8.0.6/x86_64/python3-sentencepiece-0.2.1-r0.log) |
+| x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | python3-sentencepiece 0.2.3-r0 | ✅ PASS | 2026-12-29 | [log](../../tests/logs/8.0.6/x86_64/python3-sentencepiece-0.2.3-r0.log) |
 
 The targets are stock QNX SDP 8.0 QEMU images; [docs/qemu-test-vms.md](../../docs/qemu-test-vms.md) shows how to build the same ones and run the same commands yourself.
 
 ## Versions
 
-This recipe builds **0.2.1**. Every version stays available: packages in `dists/8.0/<arch>/` (`apk add python3-sentencepiece=<version>`), sources in `ported/python3-sentencepiece/<version>/`, results per version in `tests/results/`. Newer upstream releases: `scripts/check-updates python3-sentencepiece`; port one with `scripts/port-update python3-sentencepiece`.
+This recipe builds **0.2.3**. Kept from earlier: `0.2.1` ([recipe and patches](versions/0.2.1/)). Every version stays available: packages in `dists/8.0/<arch>/` (`apk add python3-sentencepiece=<version>`), sources in `ported/python3-sentencepiece/<version>/`, results per version in `tests/results/`. Newer upstream releases: `scripts/check-updates python3-sentencepiece`; port one with `scripts/port-update python3-sentencepiece`.
 
 <details><summary>recipe.sh</summary>
 
@@ -224,29 +248,37 @@ This recipe builds **0.2.1**. Every version stays available: packages in `dists/
 # n-best) and SentencePieceTrainer (train BPE, unigram, char and word
 # models), the same code as the spm_* tools.
 # The version of ports/sentencepiece: the extension module (_sentencepiece,
-# a SWIG wrapper that the source distribution carries generated) is linked
-# against that port's shared libraries, libsentencepiece and
-# libsentencepiece_train, which setup.py finds through pkg-config. The two
-# are updated together.
+# a pybind11 binding since 0.2.2) is linked against that port's shared
+# libraries, libsentencepiece and libsentencepiece_train. The two are
+# updated together: the binding includes internal headers of the C++
+# sources (the copy of the same version in the source distribution) whose
+# code is in those libraries.
 # Built as a wheel with the target's compiler and the staged Python headers
 # (scripts/lib/pywheel.sh), like the other extension modules.
-VERSION=0.2.1
-TARBALL=https://files.pythonhosted.org/packages/15/15/2e7a025fc62d764b151ae6d0f2a92f8081755ebe8d4a64099accc6f77ba6/sentencepiece-0.2.1.tar.gz
-SHA256=8138cec27c2f2282f4a34d9a016e3374cd40e5c6e9cb335063db66a0a3b71fad
-DEPS="python3 sentencepiece"
+VERSION=0.2.3
+TARBALL=https://files.pythonhosted.org/packages/54/83/0664683546ffca8e36653d39d6217c361d931953f40ce28210b56927a9b6/sentencepiece-0.2.3.tar.gz
+SHA256=21618ad31f0453a1ebf5ec58defed99758d54af0b670546ecac639ddd8b86fbd
+DEPS="python3 sentencepiece protobuf abseil"
 # The module loads libsentencepiece and libsentencepiece_train.
 RUNTIME_DEPS="python3 sentencepiece"
 BUILDSYS=custom
 source "$WS/scripts/lib/pywheel.sh"
 do_fetch() { qnx_py_fetch_sdist; }
-# When pkg-config does not find sentencepiece, setup.py builds the copy of
-# the C++ sources it carries, for the build machine: stop here instead.
+# pybind11 3.0.4, not the 3.1.0 of the pybind11 component: the project
+# requires pybind11 below 3.1 (3.1 keeps every string argument alive through
+# a per-call set, which makes the batch calls 2-3 times slower). The headers
+# are only used at build time.
+# Without the installed library of the same version setup.py would build the
+# C++ sources it carries for the build machine: stop here instead.
 do_configure() {
-  qnx_py_venv "setuptools>=61" || return 1
-  pkg-config --exists sentencepiece || { echo "sentencepiece.pc not found: build ports/sentencepiece first"; return 1; }
+  qnx_py_venv "setuptools>=61" "pybind11==3.0.4" || return 1
+  pkg-config --exact-version="$VERSION" sentencepiece || {
+    echo "sentencepiece.pc $VERSION not found (found: $(pkg-config --modversion sentencepiece 2>&1)): build ports/sentencepiece first"; return 1; }
 }
 do_build() {
   rm -rf "$S/build"
+  # patches/0001: link the staged shared libraries (pkg-config).
+  SENTENCEPIECE_USE_INSTALLED=1 \
   CFLAGS="-O2 -D_QNX_SOURCE -I$STAGE$PREFIX/include/python$QNX_PYV" \
   CXXFLAGS="-O2 -D_QNX_SOURCE -I$STAGE$PREFIX/include/python$QNX_PYV" \
   LDCXXSHARED="q++ -V${QCC_TARGET}_cxx -shared" qnx_py_wheel

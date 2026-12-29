@@ -1,0 +1,58 @@
+Read the interfaces with the BSD sysctl reader on QNX
+
+QNX's io-sock is FreeBSD's network stack: sysctl(NET_RT_IFLIST) returns the
+same if_msghdr records, with 64-bit counters. Two corrections to the reader:
+the name in sockaddr_dl is not null-terminated (the link level address follows
+it, so a name could carry bytes of the MAC address), and a name was compared
+over the record's length only, so vtnet10 was given the counters of vtnet1.
+
+Upstream-Status: Pending
+
+diff --git a/configure.in b/configure.in
+index c6d9f43..2932b9f 100644
+--- a/configure.in
++++ b/configure.in
+@@ -38,7 +38,7 @@ case $host_os in
+ 
+         AC_CHECK_FUNCS([memset])
+         ;;
+-    *bsd*)
++    *bsd*|*nto-qnx*)
+         AC_DEFINE(HAVE_BSD, 1, [Define to 1 if your build target is BSD.])
+         AM_CONDITIONAL(HAVE_BSD, true)
+         
+diff --git a/src/devreader-bsd.cpp b/src/devreader-bsd.cpp
+index b542704..ffcb9b8 100644
+--- a/src/devreader-bsd.cpp
++++ b/src/devreader-bsd.cpp
+@@ -66,7 +66,10 @@ list<string> DevReaderBsd::findAllDevices()
+         return interfaceNames;
+             
+     if(sysctl(mib, 6, buf, &needed, NULL, 0) < 0)
++    {
++        free(buf);
+         return interfaceNames;
++    }
+             
+     lim = buf + needed;
+             
+@@ -91,7 +94,8 @@ list<string> DevReaderBsd::findAllDevices()
+         if(sdl->sdl_family != AF_LINK)
+             continue;
+         
+-        interfaceNames.push_back(string(sdl->sdl_data));
++        // sdl_data is not null-terminated: the link level address follows the name
++        interfaceNames.push_back(string(sdl->sdl_data, sdl->sdl_nlen));
+     }
+ 
+     free(buf);
+@@ -148,7 +152,8 @@ void DevReaderBsd::readFromDevice(DataFrame& dataFrame)
+                 if(sdl->sdl_family != AF_LINK)
+                     continue;
+                     
+-                if(strncmp(m_deviceName.c_str(), sdl->sdl_data, sdl->sdl_nlen) == 0)
++                // the whole name: vtnet1 is not vtnet10
++                if(m_deviceName == string(sdl->sdl_data, sdl->sdl_nlen))
+                 {
+                     dataFrame.setTotalDataIn(ifm->ifm_data.ifi_ibytes);
+                     dataFrame.setTotalDataOut(ifm->ifm_data.ifi_obytes);

@@ -1,0 +1,56 @@
+Why: three C files of the Ada run-time choose their POSIX code with
+"defined (__unix__)", which the QNX compilers do not define, so QNX got the
+stubs for unknown systems: GNAT.Expect could start no program (gprconfig,
+and with it gprbuild, found no compiler on the target: "Spawn failed for
+gcc -dumpmachine"), GNAT.Ctrl_C installed no handler, and
+GNAT.OS_Lib.Is_Symbolic_Link was always False. QNX has fork, select,
+waitpid, sigaction and lstat. The POSIX code is used as it is, but for SA_RESTART,
+which QNX does not have.
+
+--- a/gcc/ada/adaint.c
++++ b/gcc/ada/adaint.c
+@@ -2377,7 +2377,8 @@
+ #if defined (__vxworks)
+        attr->symbolic_link = 0;
+ 
+-#elif defined (_AIX) || defined (__APPLE__) || defined (__unix__)
++#elif defined (_AIX) || defined (__APPLE__) || defined (__unix__) \
++  || defined (__QNX__)
+        int ret;
+        GNAT_STRUCT_STAT statbuf;
+        ret = GNAT_LSTAT (name, &statbuf);
+--- a/gcc/ada/ctrl_c.c
++++ b/gcc/ada/ctrl_c.c
+@@ -45,7 +45,8 @@
+ 
+ /* POSIX implementation */
+ 
+-#if (defined (__unix__) || defined (_AIX) || defined (__APPLE__)) \
++#if (defined (__unix__) || defined (_AIX) || defined (__APPLE__) \
++     || defined (__QNX__)) \
+  || defined (VMS) && !defined (__vxworks)
+ 
+ #ifdef VMS
+@@ -88,8 +89,9 @@
+   if (sigint_intercepted == 0)
+     {
+       act.sa_handler = __gnat_int_handler;
+-#if defined (__Lynx__) || defined (VMS) || defined(__DJGPP__)
+-      /* LynxOS, VMS and DJGPP do not support SA_RESTART. */
++#if defined (__Lynx__) || defined (VMS) || defined(__DJGPP__) \
++  || defined (__QNX__)
++      /* LynxOS, VMS, DJGPP and QNX do not support SA_RESTART. */
+       act.sa_flags = 0;
+ #else
+       act.sa_flags = SA_RESTART;
+--- a/gcc/ada/expect.c
++++ b/gcc/ada/expect.c
+@@ -317,7 +317,7 @@
+ 
+   return ready;
+ }
+-#elif defined (__unix__)
++#elif defined (__unix__) || defined (__QNX__)
+ 
+ #ifdef __hpux__
+ #include <sys/ptyio.h>

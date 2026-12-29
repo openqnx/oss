@@ -1,0 +1,476 @@
+PyTorch: QNX changes of qnx-ports/pytorch (branch qnx_v2.3.1), carried to 2.15
+
+The ten commits of the QNX branch as one diff against PyTorch 2.15.0. What
+each part is for:
+
+- CMakeLists.txt: QNX has no libdl (dlopen is in libc), so "dl" is not put on
+  the link line there.
+- aten/src/ATen/CMakeLists.txt: SLEEF is built unless the lite interpreter is
+  (the QNX branch's condition), not unless the build is a mobile one.
+- qnnpack (CMakeLists.txt, math.h), cmake/Dependencies.cmake,
+  cmake/External/nnpack.cmake: QNX is accepted as a platform and qcc ("QCC")
+  is treated like GCC; math.h undefines min/max on QNX as it does for MSVC.
+- c10/core/Scalar.h: int64_t is long on 64-bit QNX, as on Linux, so the
+  long long constructor is needed there too.
+- torch/headeronly/macros/Macros.h (2.3.1: c10/macros/Macros.h): QNX has no
+  __assert_fail; the kernel-assert macros call __assert of its <assert.h>,
+  which takes the same arguments. 2.15 has two more such macros than 2.3.1
+  (CUDA_KERNEL_ASSERT_MSG, CUDA_KERNEL_ASSERT_PRINTF); they get the same
+  treatment. c10/test/util/exception_test.cpp: no fixed text is expected from
+  that assertion on QNX.
+- torch/headeronly/util/Half.h, BFloat16.h (2.3.1: c10/util/Half-inl.h,
+  BFloat16-inl.h): an isnan overload for each type on QNX.
+- torch/headeronly/util/complex.h (2.3.1: c10/util/complex.h): std::abs is
+  not taken to be constexpr on QNX although the compiler is GCC (the C++
+  library is libc++).
+- caffe2/CMakeLists.txt: BlasKernel.cpp gets its FP16 -march on aarch64 QNX
+  as on Linux; -Wnonnull is not an error for torch_cpu.
+- torch/csrc/utils/byte_order.h: QNX has no <byteswap.h>; its
+  ENDIAN_SWAP16/32/64 macros are used.
+- test/: on QNX the tests name their model files without the build host's
+  absolute path, backend_interface.cpp is left out of the test backend
+  library, test_codegen_unboxing gets the C++ API include directory, and
+  ATen's basic test is listed with the CUDA tests.
+
+Left out, compared with the 2.3.1 patch: test/edge/CMakeLists.txt and
+tools/setup_helpers/env.py (both files are gone upstream), and the two files
+the QNX branch added for its own build, scripts/build_mobile_qnx_arm.sh and
+qnx_patches/pytorch.patch (a copy of these same changes): they describe the
+2.3.1 tree and this build does not use them.
+
+Upstream-Status: QNX-specific (from qnx-ports)
+
+--- a/CMakeLists.txt
++++ b/CMakeLists.txt
+@@ -1480,7 +1480,7 @@
+   endif()
+ endif()
+ 
+-if(NOT APPLE AND UNIX)
++if(NOT APPLE AND NOT QNX AND UNIX)
+   list(APPEND Caffe2_DEPENDENCY_LIBS dl)
+ endif()
+ 
+--- a/aten/src/ATen/CMakeLists.txt
++++ b/aten/src/ATen/CMakeLists.txt
+@@ -801,7 +801,7 @@
+     list(APPEND ATen_CPU_DEPENDENCY_LIBS ${ACL_LIBRARIES})
+ endif()
+ 
+-if(NOT EMSCRIPTEN AND NOT INTERN_BUILD_MOBILE)
++if(NOT EMSCRIPTEN AND NOT BUILD_LITE_INTERPRETER)
+   if(NOT MSVC)
+     # Bump up optimization level for sleef to -O1, since at -O0 the compiler
+     # excessively spills intermediate vector registers to the stack
+--- a/aten/src/ATen/native/quantized/cpu/qnnpack/CMakeLists.txt
++++ b/aten/src/ATen/native/quantized/cpu/qnnpack/CMakeLists.txt
+@@ -26,7 +26,7 @@
+   SET(PYTORCH_QNNPACK_TARGET_PROCESSOR "${CMAKE_OSX_ARCHITECTURES}")
+ ENDIF()
+ 
+-if(CMAKE_CXX_COMPILER_ID MATCHES "Clang" OR CMAKE_CXX_COMPILER_ID STREQUAL "GNU")
++if(CMAKE_CXX_COMPILER_ID MATCHES "Clang" OR CMAKE_CXX_COMPILER_ID STREQUAL "GNU" OR CMAKE_CXX_COMPILER_ID STREQUAL "QCC")
+   # TODO: See https://github.com/pytorch/pytorch/issues/56285
+   set_source_files_properties(
+     src/operator-run.c
+@@ -62,7 +62,7 @@
+ 
+ if(NOT CMAKE_SYSTEM_NAME)
+   message(FATAL_ERROR "CMAKE_SYSTEM_NAME not defined")
+-elseif(NOT CMAKE_SYSTEM_NAME MATCHES "^(Darwin|Linux|Android)$")
++elseif(NOT CMAKE_SYSTEM_NAME MATCHES "^(Darwin|Linux|Android|QNX)$")
+   message(FATAL_ERROR "Unrecognized CMAKE_SYSTEM_NAME = ${CMAKE_SYSTEM_NAME}")
+ endif()
+ 
+--- a/aten/src/ATen/native/quantized/cpu/qnnpack/src/qnnpack/math.h
++++ b/aten/src/ATen/native/quantized/cpu/qnnpack/src/qnnpack/math.h
+@@ -9,7 +9,7 @@
+ #pragma once
+ 
+ #include <stddef.h>
+-#ifdef _MSC_VER
++#if defined (_MSC_VER) || defined (__QNX__)
+ #undef min
+ #undef max
+ #endif
+--- a/aten/src/ATen/test/CMakeLists.txt
++++ b/aten/src/ATen/test/CMakeLists.txt
+@@ -10,7 +10,6 @@
+   ${CMAKE_CURRENT_SOURCE_DIR}/accelerator_graph_test.cpp
+   ${CMAKE_CURRENT_SOURCE_DIR}/apply_utils_test.cpp
+   ${CMAKE_CURRENT_SOURCE_DIR}/atest.cpp
+-  ${CMAKE_CURRENT_SOURCE_DIR}/basic.cpp
+   ${CMAKE_CURRENT_SOURCE_DIR}/broadcast_test.cpp
+   ${CMAKE_CURRENT_SOURCE_DIR}/cpu_allocator_test.cpp
+   ${CMAKE_CURRENT_SOURCE_DIR}/cpu_generator_test.cpp
+@@ -55,6 +54,7 @@
+   )
+ 
+ list(APPEND ATen_CUDA_TEST_SRCS
++  ${CMAKE_CURRENT_SOURCE_DIR}/basic.cpp
+   ${CMAKE_CURRENT_SOURCE_DIR}/cuda_allocator_test.cpp
+   ${CMAKE_CURRENT_SOURCE_DIR}/cuda_apply_test.cpp
+   ${CMAKE_CURRENT_SOURCE_DIR}/cuda_atomic_ops_test.cu
+--- a/c10/core/Scalar.h
++++ b/c10/core/Scalar.h
+@@ -72,10 +72,10 @@
+   Scalar(long vv) : Scalar(vv, true) {}
+ #endif
+ #if (defined(__linux__) && !defined(__ANDROID__)) || defined(__NetBSD__) || \
+-    defined(__FreeBSD__) || defined(__OpenBSD__)
++    defined(__FreeBSD__) || defined(__OpenBSD__) || defined(__QNX__)
+   static_assert(
+       sizeof(void*) != 8 || std::is_same_v<long, int64_t>,
+-      "int64_t is the same as long on 64 bit Linux and BSDs");
++      "int64_t is the same as long on 64 bit Linux, BSDs and QNX");
+ #if LONG_MAX != INT_MAX
+   Scalar(long long vv) : Scalar(vv, true) {}
+ #endif /* not 32-bit system */
+--- a/c10/test/util/exception_test.cpp
++++ b/c10/test/util/exception_test.cpp
+@@ -37,8 +37,14 @@
+ // On these platforms there's no assert
+ #if !defined(__ANDROID__) && !defined(__APPLE__)
+ TEST(ExceptionTest, CUDA_KERNEL_ASSERT) {
++  // On this platform there is no __assert_fail
++#if defined(__QNX__)
++  // This function always throws even in NDEBUG mode
++  ASSERT_DEATH_IF_SUPPORTED({ CUDA_KERNEL_ASSERT(false); }, "");
++#else
+   // This function always throws even in NDEBUG mode
+   ASSERT_DEATH_IF_SUPPORTED({ CUDA_KERNEL_ASSERT(false); }, "Assert");
++#endif
+ }
+ #endif
+ 
+--- a/caffe2/CMakeLists.txt
++++ b/caffe2/CMakeLists.txt
+@@ -530,7 +530,7 @@
+ endif()
+ 
+ # Enable conditional FP16 arithmetic intrinsics
+-if(CPU_AARCH64 AND LINUX)
++if(CPU_AARCH64 AND (LINUX OR QNX))
+ set_source_files_properties(${TORCH_ROOT}/aten/src/ATen/native/BlasKernel.cpp PROPERTIES COMPILE_OPTIONS -march=armv8.2-a+fp16)
+ endif()
+ 
+@@ -1789,6 +1789,10 @@
+   target_compile_definitions(torch_cpu PRIVATE ONNX_BUILD_MAIN_LIB)
+ endif()
+ 
++if(QNX)
++  target_compile_options(torch_cpu PRIVATE "-Wno-error=nonnull")
++endif()
++
+ caffe2_interface_library(torch_cpu torch_cpu_library)
+ 
+ if(USE_CUDA)
+--- a/cmake/Dependencies.cmake
++++ b/cmake/Dependencies.cmake
+@@ -359,7 +359,7 @@
+       set(DISABLE_NNPACK_AND_FAMILY ON)
+     endif()
+   else()
+-    if(NOT IOS AND NOT (CMAKE_SYSTEM_NAME MATCHES "^(Android|Linux|Darwin|Windows)$"))
++    if(NOT IOS AND NOT (CMAKE_SYSTEM_NAME MATCHES "^(Android|Linux|Darwin|Windows|QNX)$"))
+       message(WARNING
+         "Target platform \"${CMAKE_SYSTEM_NAME}\" is not supported in {Q/X}NNPACK. "
+         "Supported platforms are Android, iOS, Linux, and macOS. "
+--- a/cmake/External/nnpack.cmake
++++ b/cmake/External/nnpack.cmake
+@@ -40,7 +40,7 @@
+ # (3) Android, iOS, Linux, macOS - supported
+ ##############################################################################
+ 
+-if(ANDROID OR IOS OR ${CMAKE_SYSTEM_NAME} STREQUAL "Linux" OR ${CMAKE_SYSTEM_NAME} STREQUAL "Darwin")
++if(ANDROID OR IOS OR ${CMAKE_SYSTEM_NAME} STREQUAL "Linux" OR ${CMAKE_SYSTEM_NAME} STREQUAL "Darwin" OR QNX)
+   message(STATUS "Brace yourself, we are building NNPACK")
+   set(CAFFE2_THIRD_PARTY_ROOT ${PROJECT_SOURCE_DIR}/third_party)
+ 
+--- a/test/cpp/lite_interpreter_runtime/CMakeLists.txt
++++ b/test/cpp/lite_interpreter_runtime/CMakeLists.txt
+@@ -7,10 +7,16 @@
+   ${TORCH_ROOT}/test/cpp/lite_interpreter_runtime/test_mobile_profiler.cpp
+ )
+ 
+-add_library(backend_with_compiler_runtime SHARED
+-        ${TORCH_ROOT}/test/cpp/jit/test_backend_compiler_lib.cpp
+-        ${TORCH_ROOT}/torch/csrc/jit/backends/backend_interface.cpp
+-        )
++if(QNX)
++  add_library(backend_with_compiler_runtime SHARED
++          ${TORCH_ROOT}/test/cpp/jit/test_backend_compiler_lib.cpp
++          )
++else()
++  add_library(backend_with_compiler_runtime SHARED
++          ${TORCH_ROOT}/test/cpp/jit/test_backend_compiler_lib.cpp
++          ${TORCH_ROOT}/torch/csrc/jit/backends/backend_interface.cpp
++          )
++endif()
+ target_link_libraries(backend_with_compiler_runtime PRIVATE torch)
+ 
+ add_executable(
+--- a/test/cpp/lite_interpreter_runtime/test_lite_interpreter_runtime.cpp
++++ b/test/cpp/lite_interpreter_runtime/test_lite_interpreter_runtime.cpp
+@@ -16,9 +16,14 @@
+ 
+ TEST(RunTimeTest, LoadAndForward) {
+   // Load check in model: sequence.ptl
++#if defined(__QNX__)
++  // Don't compile an absolute path when building for a target.
++  auto testModelFile = "sequence.ptl";
++#else
+   std::string filePath(__FILE__);
+   auto testModelFile = filePath.substr(0, filePath.find_last_of("/\\") + 1);
+   testModelFile.append("sequence.ptl");
++#endif
+ 
+   //  sequence.ptl source code:
+   //  class A(torch.nn.Module):
+@@ -53,6 +58,10 @@
+ }
+ 
+ TEST(RunTimeTest, Delegate) {
++#if defined(__QNX__)
++  // Don't compile an absolute path when building for a target.
++  auto testModelFile = "delegate_test.ptl";
++#else
+   std::string filePath(__FILE__);
+   auto testModelFile = filePath.substr(0, filePath.find_last_of("/\\") + 1);
+   // "delegate_test.ptl" is generated from test/cpp/jit/test_backend.cpp,
+@@ -66,6 +75,7 @@
+   //        return x + h
+   //  )");
+   testModelFile.append("delegate_test.ptl");
++#endif
+   auto mlm = _load_for_mobile(testModelFile);
+   std::vector<IValue> inputs;
+   inputs.emplace_back(2.0 * at::ones({}));
+@@ -76,6 +86,10 @@
+ }
+ 
+ TEST(RunTimeTest, DelegateException) {
++#if defined(__QNX__)
++  // Don't compile an absolute path when building for a target.
++  auto testModelFile = "delegated_submodule_with_debug_info.ptl";
++#else
+   std::string filePath(__FILE__);
+   auto testModelFile = filePath.substr(0, filePath.find_last_of("/\\") + 1);
+   /*
+@@ -138,6 +152,7 @@
+    *
+    */
+   testModelFile.append("delegated_submodule_with_debug_info.ptl");
++#endif
+   auto mlm = _load_for_mobile(testModelFile);
+   std::vector<IValue> inputs;
+   inputs.emplace_back(torch::rand({2, 4}));
+--- a/test/cpp/lite_interpreter_runtime/test_mobile_profiler.cpp
++++ b/test/cpp/lite_interpreter_runtime/test_mobile_profiler.cpp
+@@ -45,15 +45,24 @@
+ } // namespace
+ 
+ TEST(MobileProfiler, ModuleHierarchy) {
++#if defined(__QNX__)
++  // Don't compile an absolute path when building for a target.
++  auto testModelFile = "to_be_profiled_module.ptl";
++#else
+   auto testModelFile = torch::testing::getResourcePath(
+       "test/cpp/lite_interpreter_runtime/to_be_profiled_module.ptl");
++#endif
+ 
+   std::vector<IValue> inputs;
+   inputs.emplace_back(at::rand({64, 64}));
+   inputs.emplace_back(at::rand({64, 64}));
+   std::string trace_file_name("/tmp/test_trace.trace");
+ 
++#if defined(__QNX__)
++  mobile::Module bc = _load_for_mobile(testModelFile);
++#else
+   mobile::Module bc = _load_for_mobile(testModelFile.string());
++#endif
+   {
+     KinetoEdgeCPUProfiler profiler(
+         bc,
+@@ -99,15 +108,24 @@
+ }
+ 
+ TEST(MobileProfiler, Backend) {
++#if defined(__QNX__)
++  // Don't compile an absolute path when building for a target.
++  auto testModelFile = "test_backend_for_profiling.ptl";
++#else
+   auto testModelFile = torch::testing::getResourcePath(
+       "test/cpp/lite_interpreter_runtime/test_backend_for_profiling.ptl");
++#endif
+ 
+   std::vector<IValue> inputs;
+   inputs.emplace_back(at::rand({64, 64}));
+   inputs.emplace_back(at::rand({64, 64}));
+   std::string trace_file_name("/tmp/test_trace_backend.trace");
+ 
++#if defined(__QNX__)
++  mobile::Module bc = _load_for_mobile(testModelFile);
++#else
+   mobile::Module bc = _load_for_mobile(testModelFile.string());
++#endif
+   {
+     KinetoEdgeCPUProfiler profiler(
+         bc,
+@@ -133,15 +151,24 @@
+ }
+ 
+ TEST(MobileProfiler, BackendMemoryEvents) {
++#if defined(__QNX__)
++  // Don't compile an absolute path when building for a target.
++  auto testModelFile = "test_backend_for_profiling.ptl";
++#else
+   auto testModelFile = torch::testing::getResourcePath(
+       "test/cpp/lite_interpreter_runtime/test_backend_for_profiling.ptl");
++#endif
+ 
+   std::vector<IValue> inputs;
+   inputs.emplace_back(at::rand({64, 64}));
+   inputs.emplace_back(at::rand({64, 64}));
+   std::string trace_file_name("/tmp/test_trace_backend_memory.trace");
+ 
++#if defined(__QNX__)
++  mobile::Module bc = _load_for_mobile(testModelFile);
++#else
+   mobile::Module bc = _load_for_mobile(testModelFile.string());
++#endif
+   {
+     mobile::KinetoEdgeCPUProfiler profiler(
+         bc,
+@@ -165,8 +192,13 @@
+ }
+ 
+ TEST(MobileProfiler, ProfilerEvent) {
++#if defined(__QNX__)
++  // Don't compile an absolute path when building for a target.
++  auto testModelFile = "test_backend_for_profiling.ptl";
++#else
+   auto testModelFile = torch::testing::getResourcePath(
+       "test/cpp/lite_interpreter_runtime/test_backend_for_profiling.ptl");
++#endif
+ 
+   std::vector<IValue> inputs;
+   inputs.emplace_back(at::rand({64, 64}));
+@@ -177,7 +209,11 @@
+       torch::profiler::ProfilerPerfEvents.begin(),
+       torch::profiler::ProfilerPerfEvents.end());
+ 
++#if defined(__QNX__)
++  mobile::Module bc = _load_for_mobile(testModelFile);
++#else
+   mobile::Module bc = _load_for_mobile(testModelFile.string());
++#endif
+   {
+     // Bail if something goes wrong here
+     try {
+--- a/test/mobile/lightweight_dispatch/CMakeLists.txt
++++ b/test/mobile/lightweight_dispatch/CMakeLists.txt
+@@ -8,7 +8,11 @@
+   ${TEST_ROOT}/test_codegen_unboxing.cpp
+ )
+ 
+-target_include_directories(test_codegen_unboxing PRIVATE ${ATen_CPU_INCLUDE})
++if(QNX)
++  target_include_directories(test_codegen_unboxing PRIVATE ${ATen_CPU_INCLUDE} ${TORCH_ROOT}/torch/csrc/api/include)
++else()
++  target_include_directories(test_codegen_unboxing PRIVATE ${ATen_CPU_INCLUDE})
++endif()
+ 
+ target_compile_definitions(test_codegen_unboxing PRIVATE USE_GTEST)
+ 
+--- a/torch/csrc/utils/byte_order.h
++++ b/torch/csrc/utils/byte_order.h
+@@ -21,6 +21,10 @@
+ #define thp_bswap16(x) OSSwapInt16(x)
+ #define thp_bswap32(x) OSSwapInt32(x)
+ #define thp_bswap64(x) OSSwapInt64(x)
++#elif defined (__QNX__)
++#define thp_bswap16(x) ENDIAN_SWAP16(x)
++#define thp_bswap32(x) ENDIAN_SWAP32(x)
++#define thp_bswap64(x) ENDIAN_SWAP64(x)
+ #elif defined(__GNUC__) && !defined(__MINGW32__)
+ #include <byteswap.h>
+ #define thp_bswap16(x) bswap_16(x)
+--- a/torch/headeronly/macros/Macros.h
++++ b/torch/headeronly/macros/Macros.h
+@@ -555,6 +555,30 @@
+     abort();                     \
+   }
+ #else
++#if defined(__QNX__)
++// QNX has no __assert_fail: its <assert.h> reports through __assert, which
++// takes the same arguments.
++#define CUDA_KERNEL_ASSERT(cond)                                         \
++  if (C10_UNLIKELY(!(cond))) {                                           \
++    __assert(                                                            \
++        #cond, __FILE__, static_cast<unsigned int>(__LINE__), __func__); \
++  }
++#define CUDA_KERNEL_ASSERT_MSG(cond, msg)                              \
++  if (C10_UNLIKELY(!(cond))) {                                         \
++    __assert(                                                          \
++        msg, __FILE__, static_cast<unsigned int>(__LINE__), __func__); \
++  }
++#define CUDA_KERNEL_ASSERT_PRINTF(cond, msg, ...)                        \
++  if (C10_UNLIKELY(!(cond))) {                                           \
++    __assert(                                                            \
++        #cond, __FILE__, static_cast<unsigned int>(__LINE__), __func__); \
++  }
++#define SYCL_KERNEL_ASSERT(cond)                                         \
++  if (C10_UNLIKELY(!(cond))) {                                           \
++    __assert(                                                            \
++        #cond, __FILE__, static_cast<unsigned int>(__LINE__), __func__); \
++  }
++#else // __QNX__
+ #if defined(USE_ROCM) && defined(__HIP_DEVICE_COMPILE__)
+ namespace torch::headeronly::detail {
+ // Compile-time string fragment for CUDA_KERNEL_ASSERT message pieces.
+@@ -666,6 +690,7 @@
+     __assert_fail(                                                       \
+         #cond, __FILE__, static_cast<unsigned int>(__LINE__), __func__); \
+   }
++#endif // __QNX__
+ #endif //  C10_USE_ROCM_KERNEL_ASSERT && USE_ROCM
+ #endif // __APPLE__
+ 
+--- a/torch/headeronly/util/BFloat16.h
++++ b/torch/headeronly/util/BFloat16.h
+@@ -478,4 +478,10 @@
+   }
+ };
+ 
++#if defined(__QNX__)
++inline bool isnan(c10::BFloat16& val) {
++  return std::isnan(static_cast<float>(val));
++}
++#endif
++
+ } // namespace std
+--- a/torch/headeronly/util/Half.h
++++ b/torch/headeronly/util/Half.h
+@@ -785,4 +785,10 @@
+   }
+ };
+ 
++#if defined(__QNX__)
++inline bool isnan(c10::Half& val) {
++  return std::isnan(static_cast<float>(val));
++}
++#endif
++
+ } // namespace std
+--- a/torch/headeronly/util/complex.h
++++ b/torch/headeronly/util/complex.h
+@@ -253,7 +253,7 @@
+     U c = rhs.real();
+     U d = rhs.imag();
+ 
+-#if defined(__GNUC__) && !defined(__clang__)
++#if defined(__GNUC__) && !defined(__clang__) && !defined(__QNX__)
+     // std::abs is already constexpr by gcc
+     auto abs_c = std::abs(c);
+     auto abs_d = std::abs(d);

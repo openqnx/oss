@@ -1,4 +1,4 @@
-# dump1090 0-git-20240121
+# dump1090 0-git-20261221
 
 > Mode S (ADS-B) aircraft transponder decoder for RTL-SDR devices
 
@@ -141,7 +141,7 @@ The complete list is `stage/<arch>/.manifest/dump1090` after a build.
 ls dists/8.0/*/ | grep '^dump1090-'
 ```
 
-This writes `dump1090-<ver>-r0.tar.gz` (run time) and `dump1090-dev-<ver>-r0.tar.gz` (headers, pkg-config, CMake files, static libraries), the matching `.apk` files, and updates the repository index. The run-time dependencies recorded in the package are computed from the binaries.
+This writes `dump1090-<ver>-r0.tar.gz` (run time), the matching `.apk` files, and updates the repository index. The run-time dependencies recorded in the package are computed from the binaries.
 
 ## Run it on a target
 
@@ -205,23 +205,25 @@ Results recorded in [`tests/results/`](../../tests/results/) (`scripts/record-re
 | aarch64le | QEMU aarch64le, vanilla mkqnximage image | apk:local-dists | dump1090 0_git20240121-r0 | ✅ PASS | 2026-11-01 | [log](../../tests/logs/aarch64le/dump1090-0_git20240121-r0.log) |
 | aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | dump1090 0_git20240121-r0 | ✅ PASS | 2026-11-24 | [log](../../tests/logs/8.0.6/aarch64le/dump1090-0_git20240121-r0.log) |
 | aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | dump1090 0_git20240121-r1 | ✅ PASS | 2026-11-27 | [log](../../tests/logs/8.0.6/aarch64le/dump1090-0_git20240121-r1.log) |
+| aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | dump1090 0_git20261221-r0 | ✅ PASS | 2026-12-29 | [log](../../tests/logs/8.0.6/aarch64le/dump1090-0_git20261221-r0.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image | apk:local-dists | dump1090 0_git20240121-r0 | ✅ PASS | 2026-10-31 | [log](../../tests/logs/x86_64/dump1090-0_git20240121-r0.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image | apk:local-dists | dump1090 0_git20240121-r0 | ✅ PASS | 2026-11-01 | [log](../../tests/logs/x86_64/dump1090-0_git20240121-r0.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | dump1090 0_git20240121-r0 | ✅ PASS | 2026-11-24 | [log](../../tests/logs/8.0.6/x86_64/dump1090-0_git20240121-r0.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | dump1090 0_git20240121-r1 | ✅ PASS | 2026-11-27 | [log](../../tests/logs/8.0.6/x86_64/dump1090-0_git20240121-r1.log) |
+| x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | dump1090 0_git20261221-r0 | ✅ PASS | 2026-12-29 | [log](../../tests/logs/8.0.6/x86_64/dump1090-0_git20261221-r0.log) |
 
 The targets are stock QNX SDP 8.0 QEMU images; [docs/qemu-test-vms.md](../../docs/qemu-test-vms.md) shows how to build the same ones and run the same commands yourself.
 
 ## Versions
 
-This recipe builds **0-git-20240121**. Every version stays available: packages in `dists/8.0/<arch>/` (`apk add dump1090=<version>`), sources in `ported/dump1090/<version>/`, results per version in `tests/results/`. Newer upstream releases: `scripts/check-updates dump1090`; port one with `scripts/port-update dump1090`.
+This recipe builds **0-git-20261221**. Kept from earlier: `0-git-20240121` ([recipe and patches](versions/0-git-20240121/)). Every version stays available: packages in `dists/8.0/<arch>/` (`apk add dump1090=<version>`), sources in `ported/dump1090/<version>/`, results per version in `tests/results/`. Newer upstream releases: `scripts/check-updates dump1090`; port one with `scripts/port-update dump1090`.
 
 <details><summary>recipe.sh</summary>
 
 ```bash
 # antirez/dump1090 -- the original Mode S decoder for RTL-SDR dongles; this is
 # the tree the qnx-ports port is based on. No releases; pinned commit.
-VERSION=0-git-20240121; GIT=https://github.com/antirez/dump1090.git; COMMIT=0c3bb23eb447d4ae47c7013346fa6fa97482bb1d
+VERSION=0-git-20261221; GIT=https://github.com/antirez/dump1090.git; COMMIT=f263dee8e600100097b500e7d42f7108bf933718
 DEPS="rtl-sdr"
 BUILDSYS=custom
 do_build() { cp -a "$S/." "$B/" && make -C "$B" CC="qcc -V$QCC_TARGET" CFLAGS="-O2 -D_QNX_SOURCE -DQNX=1 -I$STAGE$PREFIX/include" \

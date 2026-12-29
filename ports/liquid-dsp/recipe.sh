@@ -1,5 +1,4 @@
-# liquid-dsp: <what it is, in one line>. Ported by request; see ports/liquid-dsp/README.md.
-# <why it is built the way it is: options, what is left out and why>
+# liquid-dsp: digital signal processing library for software-defined radio.
 VERSION=1.8.4; GIT=https://github.com/jgaeddert/liquid-dsp.git; REF=v1.8.4
 # The SIMD variants (SSE/AVX, NEON) are found upstream by compiling and RUNNING test
 # programs, which a cross build cannot do: the search is off and the portable C code

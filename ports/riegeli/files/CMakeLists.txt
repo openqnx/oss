@@ -1,7 +1,7 @@
 # riegeli is built with Bazel upstream; this is the same library as one CMake
 # shared library, libriegeli.so, plus the describe_riegeli_file command.
-# Every C++ package of riegeli/ except tensorflow/ (TensorFlow ops) and the
-# benchmark goes in; the Bazel BUILD files list the same sources.
+# Every C++ package of riegeli/ except tensorflow/ (TensorFlow ops), gcs/
+# (google-cloud-cpp) and the benchmark goes in; the Bazel BUILD files list the same sources.
 cmake_minimum_required(VERSION 3.16)
 project(riegeli CXX)
 set(CMAKE_CXX_STANDARD 17)
@@ -36,7 +36,7 @@ riegeli_proto(META_PB riegeli/records/records_metadata.proto)
 riegeli_proto(SUMMARY_PB riegeli/records/tools/riegeli_summary.proto)
 
 set(DIRS base brotli bytes bzip2 chunk_encoding containers csv digests endian
-         lines lz4 messages ordered_varint records snappy text varint xz zlib zstd)
+         lines lz4 messages records snappy snappy/framed snappy/hadoop varint xz zlib zstd)
 set(SRCS)
 foreach(d ${DIRS})
   file(GLOB s "${R}/riegeli/${d}/*.cc")
@@ -60,9 +60,12 @@ target_include_directories(riegeli PUBLIC $<BUILD_INTERFACE:${R}> $<BUILD_INTERF
 target_link_libraries(riegeli PUBLIC
   absl::base absl::core_headers absl::dynamic_annotations absl::config absl::strings absl::str_format
   absl::cord absl::status absl::statusor absl::crc32c absl::flat_hash_map absl::flat_hash_set
-  absl::node_hash_map absl::node_hash_set absl::inlined_vector absl::hash absl::any_invocable
+  absl::node_hash_map absl::node_hash_set absl::linked_hash_map absl::chunked_queue
+  absl::fixed_array absl::inlined_vector absl::hash absl::any_invocable
   absl::function_ref absl::type_traits absl::bits absl::optional absl::variant absl::span
   absl::compare absl::utility absl::synchronization absl::time absl::memory
+  absl::absl_check absl::absl_log absl::die_if_null absl::cleanup absl::no_destructor absl::fast_type_id
+  absl::strings_resize_and_overwrite absl::overload
   protobuf::libprotobuf
   # Public: riegeli headers call the compression libraries inline.
   ${LIB_brotlienc} ${LIB_brotlidec} ${LIB_brotlicommon} ${LIB_zstd} ${LIB_snappy} ${LIB_lzma}
@@ -75,6 +78,8 @@ install(TARGETS riegeli describe_riegeli_file
   LIBRARY DESTINATION ${CMAKE_INSTALL_LIBDIR} RUNTIME DESTINATION ${CMAKE_INSTALL_BINDIR})
 install(DIRECTORY "${R}/riegeli" DESTINATION ${CMAKE_INSTALL_INCLUDEDIR}
   FILES_MATCHING PATTERN "*.h" PATTERN "*.proto" PATTERN "tensorflow" EXCLUDE
+  PATTERN "gcs" EXCLUDE PATTERN "openssl_digester.h" EXCLUDE PATTERN "md5_digester.h" EXCLUDE
+  PATTERN "sha*_digester.h" EXCLUDE
   PATTERN "reader_cfile.h" EXCLUDE PATTERN "writer_cfile.h" EXCLUDE)
 install(FILES "${CMAKE_BINARY_DIR}/riegeli/records/records_metadata.pb.h"
   DESTINATION ${CMAKE_INSTALL_INCLUDEDIR}/riegeli/records)

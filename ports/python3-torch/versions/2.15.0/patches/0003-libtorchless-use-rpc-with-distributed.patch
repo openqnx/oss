@@ -1,0 +1,25 @@
+torch_python: USE_RPC only with USE_DISTRIBUTED when libtorch is prebuilt
+
+With BUILD_LIBTORCHLESS (the Python bindings built against an installed
+libtorch) torch/CMakeLists.txt repeats the compile definitions torch_cpu
+would have exported. caffe2/CMakeLists.txt gives torch_cpu USE_RPC only
+inside if(USE_DISTRIBUTED); the repeated one is unconditional (NOT WIN32).
+The QNX libtorch is built with USE_DISTRIBUTED=OFF, so the bindings got
+USE_RPC without the distributed headers: "torch/csrc/jit/python/
+pybind_utils.h:505: error: 'distributed' is not a member of 'torch'".
+Same condition as torch_cpu's.
+
+Upstream-Status: not submitted (a build with BUILD_LIBTORCHLESS=ON and
+USE_DISTRIBUTED=OFF on any platform has it)
+
+--- a/torch/CMakeLists.txt
++++ b/torch/CMakeLists.txt
+@@ -362,7 +362,7 @@
+     target_compile_definitions(torch_python PRIVATE USE_C10D_GLOO)
+   endif()
+ 
+-  if(NOT WIN32)
++  if(USE_DISTRIBUTED AND NOT WIN32)
+     target_compile_definitions(torch_python PRIVATE USE_RPC)
+   endif()
+ 

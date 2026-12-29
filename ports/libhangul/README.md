@@ -6,7 +6,7 @@
 |---|---|
 | Upstream | https://github.com/libhangul/libhangul.git (tag `libhangul-0.2.0`) |
 | Build system | CMake |
-| QNX patches | 0 |
+| QNX patches | 1 |
 | Build dependencies | [`libiconv`](../libiconv/) |
 | Run-time dependencies | [`libiconv`](../libiconv/) |
 | Targets | QNX SDP 8.0 — `aarch64le`, `x86_64` |
@@ -80,7 +80,24 @@ git clone --depth 1 -b libhangul-0.2.0 --recurse-submodules --shallow-submodules
 
 ### 3. Apply the QNX patches
 
-None — the upstream source builds for QNX unmodified; everything QNX-specific is in the configuration below and in the shared toolchain files.
+1 patch(es), each a separate file in [`patches/`](patches/), applied in order:
+
+```bash
+patch -p1 -d src/libhangul < ports/libhangul/patches/0001-hanja-table-load-few-file-calls.patch
+```
+
+**[`0001-hanja-table-load-few-file-calls.patch`](patches/0001-hanja-table-load-few-file-calls.patch)** — libhangul: load the Hanja table with few file system calls.
+
+> hanja_table_load() reads hanja.txt (6 MB, 300000 lines) twice through stdio
+> and calls ftell() after every line of the second pass. On QNX the stdio
+> buffer is 1 KiB and both a read and ftell() are messages to the file system,
+> so loading took seconds, and an input method that loads the table at the
+> first Hangul key does not answer meanwhile.
+>
+> Use a 64 KiB buffer and count the offset from the line lengths; the
+> resulting table is the same.
+
+Touches: `hangul/hanja.c` · Upstream status: Pending
 
 ### 4. Configure, build and install into the staging tree
 
@@ -98,7 +115,7 @@ DESTDIR=$STAGE cmake --install build/$QNX_ARCH/libhangul
 
 Why the configuration looks like this (from [`recipe.sh`](recipe.sh)):
 
-- libhangul: <what it is, in one line>. Ported by request; see ports/libhangul/README.md. <why it is built the way it is: options, what is left out and why>
+- libhangul: Hangul input (keyboard automata) and Hanja lookup library. The patch makes loading the Hanja table quick on QNX (seconds before).
 - iconv is not in QNX's C library: libhangul converts with the ported libiconv, which has to be named at link time (the build does not look for it).
 
 Or all of steps 2–4 at once: `./scripts/qnxbuild -a $QNX_ARCH libhangul`.
@@ -184,7 +201,9 @@ Results recorded in [`tests/results/`](../../tests/results/) (`scripts/record-re
 | Arch | Target | Installed from | Version | Result | Date | Log |
 |---|---|---|---|---|---|---|
 | aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | libhangul 0.2.0-r0 | ✅ PASS | 2026-12-04 | [log](../../tests/logs/8.0.6/aarch64le/libhangul-0.2.0-r0.log) |
+| aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | libhangul 0.2.0-r1 | ✅ PASS | 2026-12-29 | [log](../../tests/logs/8.0.6/aarch64le/libhangul-0.2.0-r1.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | libhangul 0.2.0-r0 | ✅ PASS | 2026-12-04 | [log](../../tests/logs/8.0.6/x86_64/libhangul-0.2.0-r0.log) |
+| x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | libhangul 0.2.0-r1 | ✅ PASS | 2026-12-29 | [log](../../tests/logs/8.0.6/x86_64/libhangul-0.2.0-r1.log) |
 
 The targets are stock QNX SDP 8.0 QEMU images; [docs/qemu-test-vms.md](../../docs/qemu-test-vms.md) shows how to build the same ones and run the same commands yourself.
 
@@ -195,8 +214,8 @@ This recipe builds **0.2.0**. Every version stays available: packages in `dists/
 <details><summary>recipe.sh</summary>
 
 ```bash
-# libhangul: <what it is, in one line>. Ported by request; see ports/libhangul/README.md.
-# <why it is built the way it is: options, what is left out and why>
+# libhangul: Hangul input (keyboard automata) and Hanja lookup library.
+# The patch makes loading the Hanja table quick on QNX (seconds before).
 VERSION=0.2.0; GIT=https://github.com/libhangul/libhangul.git; REF=libhangul-0.2.0
 # iconv is not in QNX's C library: libhangul converts with the ported libiconv, which has
 # to be named at link time (the build does not look for it).

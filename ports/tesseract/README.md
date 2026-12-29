@@ -8,7 +8,7 @@
 |---|---|
 | Upstream | https://github.com/tesseract-ocr/tesseract.git (tag `5.5.6`) |
 | Build system | CMake |
-| QNX patches | 1 |
+| QNX patches | 0 |
 | Build dependencies | [`leptonica`](../leptonica/) [`libarchive`](../libarchive/) [`libtiff`](../libtiff/) |
 | Run-time dependencies | [`leptonica`](../leptonica/) [`libarchive`](../libarchive/) |
 | Targets | QNX SDP 8.0 — `aarch64le`, `x86_64` |
@@ -87,24 +87,7 @@ git clone --depth 1 -b 5.5.6 --recurse-submodules --shallow-submodules \
 
 ### 3. Apply the QNX patches
 
-1 patch(es), each a separate file in [`patches/`](patches/), applied in order:
-
-```bash
-patch -p1 -d src/tesseract < ports/tesseract/patches/0001-gcc12-neon-dotprod-target.patch
-```
-
-**[`0001-gcc12-neon-dotprod-target.patch`](patches/0001-gcc12-neon-dotprod-target.patch)** — Name armv8.2-a in the dotprod target attribute for GCC 10-12.
-
-> The NEON dot-product kernel (src/arch/intsimdmatrixneon.cpp) marks its
-> function __attribute__((target("+dotprod"))) for GCC >= 10. GCC 12 (the
-> SDP 8.0.6 aarch64 compiler) still refuses to inline arm_neon.h's vdotq_s32,
-> which it declares for "arch=armv8.2-a+dotprod", into that function ("inlining
-> failed in call to always_inline vdotq_s32: target specific option
-> mismatch"), and the aarch64le build stops. For GCC 10-12 the attribute names
-> the architecture level as well; GCC 13+ keeps upstream's form. The kernel
-> is still chosen at run time only on CPUs with the instruction (SIMDDetect).
-
-Touches: `src/arch/intsimdmatrixneon.cpp` · Upstream status: Pending
+None — the upstream source builds for QNX unmodified; everything QNX-specific is in the configuration below and in the shared toolchain files.
 
 ### 4. Configure, build and install into the staging tree
 
@@ -222,10 +205,10 @@ Results recorded in [`tests/results/`](../../tests/results/) (`scripts/record-re
 |---|---|---|---|---|---|---|
 | aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | tesseract 5.5.5-r0 | ✅ PASS | 2026-12-21 | [log](../../tests/logs/8.0.6/aarch64le/tesseract-5.5.5-r0.log) |
 | aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | tesseract-data-eng 4.1.0-r0 | ✅ PASS | 2026-12-22 | [log](../../tests/logs/8.0.6/aarch64le/tesseract-data-eng-4.1.0-r0.log) |
-| aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | tesseract 5.5.6-r0 | ✅ PASS | 2026-12-24 | [log](../../tests/logs/8.0.6/aarch64le/tesseract-5.5.6-r0.log) |
+| aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | tesseract 5.5.6-r0 | ✅ PASS | 2026-12-29 | [log](../../tests/logs/8.0.6/aarch64le/tesseract-5.5.6-r0.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | tesseract 5.5.5-r0 | ✅ PASS | 2026-12-21 | [log](../../tests/logs/8.0.6/x86_64/tesseract-5.5.5-r0.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | tesseract-data-eng 4.1.0-r0 | ✅ PASS | 2026-12-21 | [log](../../tests/logs/8.0.6/x86_64/tesseract-data-eng-4.1.0-r0.log) |
-| x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | tesseract 5.5.6-r0 | ✅ PASS | 2026-12-24 | [log](../../tests/logs/8.0.6/x86_64/tesseract-5.5.6-r0.log) |
+| x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | tesseract 5.5.6-r0 | ✅ PASS | 2026-12-29 | [log](../../tests/logs/8.0.6/x86_64/tesseract-5.5.6-r0.log) |
 
 The targets are stock QNX SDP 8.0 QEMU images; [docs/qemu-test-vms.md](../../docs/qemu-test-vms.md) shows how to build the same ones and run the same commands yourself.
 

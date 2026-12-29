@@ -1,0 +1,309 @@
+Read the PCI devices through the QNX PCI server.
+
+The PCI Library has no access method for QNX: configure stops with "your OS is
+not supported". The new method "qnx-pci" uses the client library of the
+system's PCI server (<pci/pci.h>, libpci.so): pci_device_find() lists the
+devices and pci_device_cfg_rd8/16/32() read their configuration space.
+
+- Read only. Writes fail; lspci never writes.
+- The calls are in a file of their own (qnx-cfg.c), since <pci/pci.h> and the
+  library's pci.h both define PCI_FUNC, PCI_SLOT and PCI_LIB_VERSION.
+- The method refuses to start when the raw header does not match what the
+  server says about the device, rather than printing wrong registers.
+- BAR sizes are not shown: the configuration space holds only the addresses.
+
+diff --git a/lib/Makefile b/lib/Makefile
+index 3ed5e45..e6e059e 100644
+--- a/lib/Makefile
++++ b/lib/Makefile
+@@ -99,6 +99,10 @@ ifdef PCI_HAVE_PM_RT_THREAD_SMART_DM
+ OBJS += rt-thread-smart-dm
+ endif
+ 
++ifdef PCI_HAVE_PM_QNX_PCI
++OBJS += qnx-pci qnx-cfg
++endif
++
+ all: $(PCILIB) $(PCILIBPC)
+ 
+ ifeq ($(SHARED),no)
+diff --git a/lib/configure b/lib/configure
+index 4e44746..80b2b71 100755
+--- a/lib/configure
++++ b/lib/configure
+@@ -243,6 +243,14 @@ case $sys in
+ 		IDSDIR="/etc/pci"
+ 		LIBRESOLV=
+ 		;;
++	qnx*|nto-qnx*)
++		echo_n " qnx-pci"
++		echo >>$c '#define PCI_HAVE_PM_QNX_PCI'
++		echo >>$c '#define PCI_HAVE_64BIT_ADDRESS'
++		# libpci here is the client library of the system's PCI server.
++		echo >>$m 'WITH_LIBS+=-lpci'
++		LIBRESOLV=
++		;;
+ 	*)
+ 		echo " Unfortunately, your OS is not supported by the PCI Library"
+ 		exit 1
+diff --git a/lib/init.c b/lib/init.c
+index d20cb9b..2f0c6cb 100644
+--- a/lib/init.c
++++ b/lib/init.c
+@@ -168,6 +168,11 @@ static struct pci_methods *pci_methods[PCI_ACCESS_MAX] = {
+ #else
+   NULL,
+ #endif
++#ifdef PCI_HAVE_PM_QNX_PCI
++  &pm_qnx_pci,
++#else
++  NULL,
++#endif
+ };
+ 
+ // If PCI_ACCESS_AUTO is selected, we probe the access methods in this order
+@@ -187,6 +192,7 @@ static int probe_sequence[] = {
+   PCI_ACCESS_WIN32_SYSDBG,
+   PCI_ACCESS_AOS_EXPANSION,
+   PCI_ACCESS_RT_THREAD_SMART_DM,
++  PCI_ACCESS_QNX_PCI,
+   // Low-level methods poking the hardware directly
+   PCI_ACCESS_ECAM,
+   PCI_ACCESS_I386_TYPE1,
+diff --git a/lib/internal.h b/lib/internal.h
+index d889735..8b8cbdb 100644
+--- a/lib/internal.h
++++ b/lib/internal.h
+@@ -146,6 +146,6 @@ extern struct pci_methods pm_intel_conf1, pm_intel_conf2, pm_linux_proc,
+ 	pm_dump, pm_linux_sysfs, pm_darwin, pm_sylixos_device, pm_hurd,
+ 	pm_mmio_conf1, pm_mmio_conf1_ext, pm_ecam,
+ 	pm_win32_cfgmgr32, pm_win32_kldbg, pm_win32_sysdbg, pm_aos_expansion,
+-	pm_rt_thread_smart_dm;
++	pm_rt_thread_smart_dm, pm_qnx_pci;
+ 
+ #endif
+diff --git a/lib/pci.h b/lib/pci.h
+index db0477d..cef12b9 100644
+--- a/lib/pci.h
++++ b/lib/pci.h
+@@ -57,6 +57,7 @@ enum pci_access_type {
+   PCI_ACCESS_ECAM,			/* PCIe ECAM via /dev/mem */
+   PCI_ACCESS_AOS_EXPANSION,		/* AmigaOS Expansion library */
+   PCI_ACCESS_RT_THREAD_SMART_DM,	/* RT-Thread Smart pci */
++  PCI_ACCESS_QNX_PCI,		/* QNX PCI server */
+   PCI_ACCESS_MAX
+ };
+ 
+diff --git a/lib/qnx-cfg.c b/lib/qnx-cfg.c
+new file mode 100644
+index 0000000..b80ec7d
+--- /dev/null
++++ b/lib/qnx-cfg.c
+@@ -0,0 +1,55 @@
++/*
++ *	The PCI Library -- Calls into the QNX PCI server
++ *
++ *	Can be freely distributed and used under the terms of the GNU GPL v2+.
++ *
++ *	SPDX-License-Identifier: GPL-2.0-or-later
++ */
++
++#include <pci/pci.h>
++
++#include "qnx-cfg.h"
++
++uint32_t
++qnx_cfg_find(unsigned int idx)
++{
++  pci_bdf_t bdf = pci_device_find(idx, PCI_VID_ANY, PCI_DID_ANY, PCI_CCODE_ANY);
++
++  return bdf == PCI_BDF_NONE ? QNX_CFG_NONE : (uint32_t) bdf;
++}
++
++uint32_t
++qnx_cfg_bdf(int bus, int dev, int func)
++{
++  return PCI_BDF(bus, dev, func);
++}
++
++int
++qnx_cfg_ident(uint32_t bdf, uint16_t *vendor, uint16_t *device)
++{
++  pci_vid_t vid;
++  pci_did_t did;
++
++  if (pci_device_read_vid(bdf, &vid) != PCI_ERR_OK ||
++      pci_device_read_did(bdf, &did) != PCI_ERR_OK)
++    return 0;
++  *vendor = vid;
++  *device = did;
++  return 1;
++}
++
++int
++qnx_cfg_read(uint32_t bdf, int pos, void *buf, int len)
++{
++  switch (len)
++    {
++    case 1:
++      return pci_device_cfg_rd8(bdf, pos, buf) == PCI_ERR_OK;
++    case 2:
++      return pci_device_cfg_rd16(bdf, pos, buf) == PCI_ERR_OK;
++    case 4:
++      return pci_device_cfg_rd32(bdf, pos, buf) == PCI_ERR_OK;
++    default:
++      return 0;
++    }
++}
+diff --git a/lib/qnx-cfg.h b/lib/qnx-cfg.h
+new file mode 100644
+index 0000000..482a068
+--- /dev/null
++++ b/lib/qnx-cfg.h
+@@ -0,0 +1,20 @@
++/*
++ *	The PCI Library -- Interface to the QNX PCI server
++ *
++ *	Can be freely distributed and used under the terms of the GNU GPL v2+.
++ *
++ *	SPDX-License-Identifier: GPL-2.0-or-later
++ */
++
++#include <stdint.h>
++
++/*
++ * Plain C types only: the system's <pci/pci.h> and the PCI Library's own
++ * pci.h define some of the same names, so no file includes both.
++ */
++#define QNX_CFG_NONE UINT32_MAX
++
++uint32_t qnx_cfg_find(unsigned int idx);
++uint32_t qnx_cfg_bdf(int bus, int dev, int func);
++int qnx_cfg_ident(uint32_t bdf, uint16_t *vendor, uint16_t *device);
++int qnx_cfg_read(uint32_t bdf, int pos, void *buf, int len);
+diff --git a/lib/qnx-pci.c b/lib/qnx-pci.c
+new file mode 100644
+index 0000000..c961739
+--- /dev/null
++++ b/lib/qnx-pci.c
+@@ -0,0 +1,105 @@
++/*
++ *	The PCI Library -- Access via the QNX PCI server
++ *
++ *	Can be freely distributed and used under the terms of the GNU GPL v2+.
++ *
++ *	SPDX-License-Identifier: GPL-2.0-or-later
++ */
++
++#include <string.h>
++
++#include "internal.h"
++#include "qnx-cfg.h"
++
++static uint32_t
++qnx_bdf(struct pci_dev *d)
++{
++  /* Set by the scan; a device made by pci_get_dev() has none (0). */
++  uint32_t bdf = (uint32_t)(uintptr_t) d->backend_data;
++
++  return bdf ? bdf : qnx_cfg_bdf(d->bus, d->dev, d->func);
++}
++
++static int
++qnx_detect(struct pci_access *a)
++{
++  uint32_t bdf = qnx_cfg_find(0);
++  u16 vendor, device, id;
++
++  if (bdf == QNX_CFG_NONE)
++    {
++      a->debug("...no PCI server, no permission or no device");
++      return 0;
++    }
++
++  /*
++   * Everything the library shows comes from raw configuration reads: make sure
++   * that they agree with what the server says about the same device.
++   */
++  if (!qnx_cfg_ident(bdf, &vendor, &device) ||
++      !qnx_cfg_read(bdf, PCI_VENDOR_ID, &id, 2) || id != vendor ||
++      !qnx_cfg_read(bdf, PCI_DEVICE_ID, &id, 2) || id != device)
++    {
++      a->warning("The PCI server does not give access to the configuration header");
++      return 0;
++    }
++  return 1;
++}
++
++static void
++qnx_init(struct pci_access *a UNUSED)
++{
++}
++
++static void
++qnx_cleanup(struct pci_access *a UNUSED)
++{
++}
++
++static void
++qnx_scan(struct pci_access *a)
++{
++  uint32_t bdf;
++  unsigned int idx;
++
++  for (idx = 0; (bdf = qnx_cfg_find(idx)) != QNX_CFG_NONE; idx++)
++    {
++      struct pci_dev *d = pci_alloc_dev(a);
++
++      d->bus = (bdf >> 8) & 0xff;
++      d->dev = (bdf >> 3) & 0x1f;
++      d->func = bdf & 7;
++      d->backend_data = (void *)(uintptr_t) bdf;
++      pci_link_dev(a, d);
++    }
++}
++
++static int
++qnx_read(struct pci_dev *d, int pos, byte *buf, int len)
++{
++  if (d->domain)
++    return 0;
++  if (!(len == 1 || len == 2 || len == 4))
++    return pci_generic_block_read(d, pos, buf, len);
++  if (pos >= 4096)
++    return 0;
++  return qnx_cfg_read(qnx_bdf(d), pos, buf, len);
++}
++
++static int
++qnx_write(struct pci_dev *d UNUSED, int pos UNUSED, byte *buf UNUSED, int len UNUSED)
++{
++  return 0;
++}
++
++struct pci_methods pm_qnx_pci = {
++  .name = "qnx-pci",
++  .help = "The QNX PCI server (read only)",
++  .detect = qnx_detect,
++  .init = qnx_init,
++  .cleanup = qnx_cleanup,
++  .scan = qnx_scan,
++  .fill_info = pci_generic_fill_info,
++  .read = qnx_read,
++  .write = qnx_write,
++};
+diff --git a/lib/sysdep.h b/lib/sysdep.h
+index 7f22427..a1f8ef5 100644
+--- a/lib/sysdep.h
++++ b/lib/sysdep.h
+@@ -91,6 +91,10 @@ typedef u16 word;
+ #include <endian.h>
+ #endif
+ 
++#ifdef PCI_OS_QNX
++#include <sys/param.h>
++#endif
++
+ #ifdef PCI_OS_DJGPP
+   #define BIG_ENDIAN 4321
+   #define LITTLE_ENDIAN	1234

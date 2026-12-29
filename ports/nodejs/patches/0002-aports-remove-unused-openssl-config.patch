@@ -19,14 +19,12 @@ from the tarball.
 Signed-off-by: Stephen Gallagher <sgallagh@redhat.com>
 Signed-off-by: rpm-build <rpm-build>
 ---
- node.gyp | 17 -----------------
- 1 file changed, 17 deletions(-)
 
 diff --git a/node.gyp b/node.gyp
-index 1147495..da6ea50 100644
+index 77fd3a15..2e55acc1 100644
 --- a/node.gyp
 +++ b/node.gyp
-@@ -822,23 +822,6 @@
+@@ -831,23 +831,6 @@
                ],
              },
            ],
@@ -50,7 +48,3 @@ index 1147495..da6ea50 100644
           }],
        ],
      }, # node_core_target_name
--- 
-2.47.0
-
-

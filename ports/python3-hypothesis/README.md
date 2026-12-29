@@ -1,4 +1,4 @@
-# python3-hypothesis 6.155.7
+# python3-hypothesis 6.179.0
 
 > Property-based testing library for Python
 
@@ -6,11 +6,10 @@
 
 | | |
 |---|---|
-| Upstream | https://files.pythonhosted.org/packages/01/f8/c151e196d4f397ed9436a071e52666c70a2f021138dea828b0a461e245db/hypothesis-6.155.7-py3-none-any.whl |
-| SHA-256 | `9f634bdb1f9e9b8ab6ba09431cf2deedb750c96978125a6fb3c5a0f6c6db4131` |
+| Upstream | https://github.com/HypothesisWorks/hypothesis.git (tag `v6.179.0`) |
 | Build system | custom (see recipe) |
 | QNX patches | 0 |
-| Build dependencies | [`python3`](../python3/) [`python3-sortedcontainers`](../python3-sortedcontainers/) |
+| Build dependencies | [`python3`](../python3/) [`python3-sortedcontainers`](../python3-sortedcontainers/) [`python3-maturin`](../python3-maturin/) [`rust`](../rust/) |
 | Run-time dependencies | none (QNX SDP only) |
 | Targets | QNX SDP 8.0 — `aarch64le`, `x86_64` |
 | On-target test | [`test_python3_hypothesis`](../../tests/src/) |
@@ -65,57 +64,72 @@ source ./env.sh aarch64le              # or x86_64; once per shell
 
 `env.sh` sets up the cross compiler (`qcc`/`q++`), the staging tree `stage/<arch>/usr/local` (= `/usr/local` on the target), pkg-config, and the CMake/Meson toolchain files.
 
-**Build the dependencies first** (16 component(s)), or let `qnxbuild` do it:
+**Build the dependencies first** (18 component(s)), or let `qnxbuild` do it:
 
 ```bash
-./scripts/qnxbuild python3 python3-sortedcontainers
+./scripts/qnxbuild python3 python3-sortedcontainers python3-maturin rust
 ```
 
-<details><summary>Full build chain (16)</summary>
+<details><summary>Full build chain (18)</summary>
 
-[`bzip2`](../bzip2/) [`expat`](../expat/) [`gdbm`](../gdbm/) [`gettext`](../gettext/) [`libffi`](../libffi/) [`libiconv`](../libiconv/) [`libunistring`](../libunistring/) [`ncurses`](../ncurses/) [`openssl`](../openssl/) [`python3`](../python3/) [`python3-sortedcontainers`](../python3-sortedcontainers/) [`readline`](../readline/) [`sqlite`](../sqlite/) [`xz`](../xz/) [`zlib`](../zlib/) [`zstd`](../zstd/)
+[`bzip2`](../bzip2/) [`expat`](../expat/) [`gdbm`](../gdbm/) [`gettext`](../gettext/) [`libffi`](../libffi/) [`libiconv`](../libiconv/) [`libunistring`](../libunistring/) [`ncurses`](../ncurses/) [`openssl`](../openssl/) [`python3`](../python3/) [`python3-maturin`](../python3-maturin/) [`python3-sortedcontainers`](../python3-sortedcontainers/) [`readline`](../readline/) [`rust`](../rust/) [`sqlite`](../sqlite/) [`xz`](../xz/) [`zlib`](../zlib/) [`zstd`](../zstd/)
 </details>
 
 ### 2. Get the upstream source
 
 ```bash
-URL=https://files.pythonhosted.org/packages/01/f8/c151e196d4f397ed9436a071e52666c70a2f021138dea828b0a461e245db/hypothesis-6.155.7-py3-none-any.whl
-mkdir -p dist src/python3-hypothesis
-curl -fL -o dist/$(basename $URL) $URL
-echo "9f634bdb1f9e9b8ab6ba09431cf2deedb750c96978125a6fb3c5a0f6c6db4131  dist/$(basename $URL)" | sha256sum -c -
-tar xf dist/$(basename $URL) -C src/python3-hypothesis --strip-components=1
+git clone --depth 1 -b v6.179.0 --recurse-submodules --shallow-submodules \
+    https://github.com/HypothesisWorks/hypothesis.git src/python3-hypothesis
 ```
+
+The project lives in the `hypothesis/` subdirectory of the repository.
 
 ### 3. Apply the QNX patches
 
 None — the upstream source builds for QNX unmodified; everything QNX-specific is in the configuration below and in the shared toolchain files.
 
+More QNX changes, outside the main source tree:
+
+- [`crate-patches/`](crate-patches/) — 1 patches for Rust crates the build uses, each applied to the released crate at the version Cargo.lock pins
+
 ### 4. Configure, build and install into the staging tree
 
-This component uses its own build steps (`do_build`, `do_install`), run with `S` = the source tree, `B` = the build directory:
+This component uses its own build steps (`do_configure`, `do_build`, `do_install`), run with `S` = the source tree, `B` = the build directory:
 
 ```bash
-S=src/python3-hypothesis; B=build/$QNX_ARCH/python3-hypothesis; mkdir -p $B
+S=src/python3-hypothesis/hypothesis; B=build/$QNX_ARCH/python3-hypothesis; mkdir -p $B
 ```
 
 ```bash
-do_build() { :; }
+do_patch() { qnx_pyrust_crates "$SRCROOT/hypothesis/rust"; }
 ```
 
 ```bash
-do_install() { qnx_py_install_pure && qnx_py_scripts "$SRCROOT"/*.whl; }
+do_configure() { qnx_py_venv; }
+```
+
+```bash
+do_build() { qnx_maturin_wheel; }
+```
+
+```bash
+do_install() {
+  qnx_py_install && qnx_py_scripts "$B"/wheel/*.whl || return 1
+  ls "$STAGE$PREFIX/lib/python$QNX_PYV/site-packages/hypothesis/"_native*.so >/dev/null
+}
 ```
 
 Why the configuration looks like this (from [`recipe.sh`](recipe.sh)):
 
-- Hypothesis: property-based testing for Python -- a test states a property that must hold for all inputs of a described kind (strategies: integers, text, lists, dates, composed and recursive data, ...), Hypothesis generates the inputs, and reduces a failing one to a minimal example. Also rule-based state machine tests (hypothesis.stateful) and a pytest plugin (found by pytest through its entry point). 6.155.7: the last release that is pure Python. From 6.156.1 on, Hypothesis has a compiled core (hypothesis._native, Rust built with maturin and PyO3) and publishes platform wheels only; the Rust package declares rust-version 1.91, and ports/rust is 1.90. Pure Python: the published wheel is platform independent, so it is installed as released (see scripts/lib/pywheel.sh). Its console script, "hypothesis" (hypothesis write/fuzz/codemod), is written as a launcher in bin/ (qnx_py_scripts); it needs the optional click package and says so when click is not installed.
+- Hypothesis: property-based testing for Python -- a test states a property that must hold for all inputs of a described kind (strategies: integers, text, lists, dates, composed and recursive data, ...), Hypothesis generates the inputs, and reduces a failing one to a minimal example. Also rule-based state machine tests (hypothesis.stateful) and a pytest plugin (found by pytest through its entry point). From 6.156.1 on, Hypothesis has a compiled core (hypothesis._native: its float and geometry helpers in Rust, PyO3) and publishes platform wheels only, no source distribution. The source is therefore the release tag of its repository, where hypothesis/ is the Python package: a maturin project (python-source src/, the crate in rust/), built for the QNX target like python3-rpds-py (scripts/lib/pyrust.sh). Not in the package: the web page of the HypoFuzz dashboard (hypothesis/extra/hypofuzz/frontend/dist), which upstream's wheels carry built from frontend/ with npm and the repository does not keep. "hypothesis fuzz", which serves it, needs packages that are not ports here (hypercorn, trio, libcst, black, psutil, watchdog). Its console script, "hypothesis" (hypothesis write/fuzz/codemod), is written as a launcher in bin/ (qnx_py_scripts); it needs the optional click package and says so when click is not installed.
 - Python modules are imported, not linked: what they need is named here.
+- libc held at 0.2.191 (the lock has 0.2.186), target-lexicon at 0.13.6 with crate-patches/ (the lock has 0.13.5; see scripts/lib/pyrust.sh). The crate declares rust-version 1.91 (ports/rust is 1.100).
 
 Or all of steps 2–4 at once: `./scripts/qnxbuild -a $QNX_ARCH python3-hypothesis`.
 
 ### 5. What it installs
 
-116 files under `/usr/local`, 1 programs.
+143 files under `/usr/local`, 1 programs.
 
 ```
 /usr/local/bin/hypothesis
@@ -130,7 +144,7 @@ The complete list is `stage/<arch>/.manifest/python3-hypothesis` after a build.
 ls dists/8.0/*/ | grep '^python3-hypothesis-'
 ```
 
-This writes `python3-hypothesis-<ver>-r0.tar.gz` (run time) and `python3-hypothesis-dev-<ver>-r0.tar.gz` (headers, pkg-config, CMake files, static libraries), the matching `.apk` files, and updates the repository index. The run-time dependencies recorded in the package are computed from the binaries.
+This writes `python3-hypothesis-<ver>-r0.tar.gz` (run time), the matching `.apk` files, and updates the repository index. The run-time dependencies recorded in the package are computed from the binaries.
 
 ## Run it on a target
 
@@ -180,7 +194,13 @@ PASS python3-hypothesis
 3. **On the target**: [`test_python3_hypothesis`](../../tests/src/) -- a program linked against python3-hypothesis the way an application would be -- run on QNX 8.0, each check printing `ok`/`FAIL`:
 
    - the hypothesis command asks for the click package
-   - hypothesis 6.155.7
+   - hypothesis 6.179.0
+   - hypothesis._native is an extension module of the installation (…), version …
+   - cathetus: (5, 3) -> 4, a side longer than the hypotenuse -> NaN, (inf, 1) -> inf
+   - next_up/next_down: the neighbours of 1.0, and 0.0 after -0.0
+   - float_to_int/int_to_float: the bit patterns of 1.0 (64 and 32 bit) and 2.0
+   - float_of: 0.1 rounded to 32 bits is …
+   - float_to_int(1e300, 32) raises OverflowError
    - a true property ran on … generated pairs (max_examples=100)
    - the pairs vary: … different, negative and large values among them
    - derandomize: a second run generates the same examples
@@ -203,13 +223,15 @@ Results recorded in [`tests/results/`](../../tests/results/) (`scripts/record-re
 | Arch | Target | Installed from | Version | Result | Date | Log |
 |---|---|---|---|---|---|---|
 | aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | python3-hypothesis 6.155.7-r0 | ✅ PASS | 2026-12-11 | [log](../../tests/logs/8.0.6/aarch64le/python3-hypothesis-6.155.7-r0.log) |
+| aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | python3-hypothesis 6.179.0-r0 | ✅ PASS | 2026-12-29 | [log](../../tests/logs/8.0.6/aarch64le/python3-hypothesis-6.179.0-r0.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | python3-hypothesis 6.155.7-r0 | ✅ PASS | 2026-12-10 | [log](../../tests/logs/8.0.6/x86_64/python3-hypothesis-6.155.7-r0.log) |
+| x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | python3-hypothesis 6.179.0-r0 | ✅ PASS | 2026-12-29 | [log](../../tests/logs/8.0.6/x86_64/python3-hypothesis-6.179.0-r0.log) |
 
 The targets are stock QNX SDP 8.0 QEMU images; [docs/qemu-test-vms.md](../../docs/qemu-test-vms.md) shows how to build the same ones and run the same commands yourself.
 
 ## Versions
 
-This recipe builds **6.155.7**. Every version stays available: packages in `dists/8.0/<arch>/` (`apk add python3-hypothesis=<version>`), sources in `ported/python3-hypothesis/<version>/`, results per version in `tests/results/`. Newer upstream releases: `scripts/check-updates python3-hypothesis`; port one with `scripts/port-update python3-hypothesis`.
+This recipe builds **6.179.0**. Kept from earlier: `6.155.7` ([recipe and patches](versions/6.155.7/)). Every version stays available: packages in `dists/8.0/<arch>/` (`apk add python3-hypothesis=<version>`), sources in `ported/python3-hypothesis/<version>/`, results per version in `tests/results/`. Newer upstream releases: `scripts/check-updates python3-hypothesis`; port one with `scripts/port-update python3-hypothesis`.
 
 <details><summary>recipe.sh</summary>
 
@@ -220,26 +242,38 @@ This recipe builds **6.155.7**. Every version stays available: packages in `dist
 # generates the inputs, and reduces a failing one to a minimal example.
 # Also rule-based state machine tests (hypothesis.stateful) and a pytest
 # plugin (found by pytest through its entry point).
-# 6.155.7: the last release that is pure Python. From 6.156.1 on, Hypothesis
-# has a compiled core (hypothesis._native, Rust built with maturin and PyO3)
-# and publishes platform wheels only; the Rust package declares
-# rust-version 1.91, and ports/rust is 1.90.
-# Pure Python: the published wheel is platform independent, so it is
-# installed as released (see scripts/lib/pywheel.sh).
+# From 6.156.1 on, Hypothesis has a compiled core (hypothesis._native: its
+# float and geometry helpers in Rust, PyO3) and publishes platform wheels
+# only, no source distribution. The source is therefore the release tag of
+# its repository, where hypothesis/ is the Python package: a maturin
+# project (python-source src/, the crate in rust/), built for the QNX target
+# like python3-rpds-py (scripts/lib/pyrust.sh).
+# Not in the package: the web page of the HypoFuzz dashboard
+# (hypothesis/extra/hypofuzz/frontend/dist), which upstream's wheels carry
+# built from frontend/ with npm and the repository does not keep.
+# "hypothesis fuzz", which serves it, needs packages that are not ports here
+# (hypercorn, trio, libcst, black, psutil, watchdog).
 # Its console script, "hypothesis" (hypothesis write/fuzz/codemod), is
 # written as a launcher in bin/ (qnx_py_scripts); it needs the optional
 # click package and says so when click is not installed.
-VERSION=6.155.7
-TARBALL=https://files.pythonhosted.org/packages/01/f8/c151e196d4f397ed9436a071e52666c70a2f021138dea828b0a461e245db/hypothesis-6.155.7-py3-none-any.whl
-SHA256=9f634bdb1f9e9b8ab6ba09431cf2deedb750c96978125a6fb3c5a0f6c6db4131
-DEPS="python3 python3-sortedcontainers"
+VERSION=6.179.0; GIT=https://github.com/HypothesisWorks/hypothesis.git; REF=v6.179.0
+SUBDIR=hypothesis
+DEPS="python3 python3-sortedcontainers python3-maturin rust"
 # Python modules are imported, not linked: what they need is named here.
 RUNTIME_DEPS="python3 python3-sortedcontainers"
 BUILDSYS=custom
-source "$WS/scripts/lib/pywheel.sh"
-do_fetch() { qnx_py_fetch_wheel; }
-do_build() { :; }
-do_install() { qnx_py_install_pure && qnx_py_scripts "$SRCROOT"/*.whl; }
+source "$WS/scripts/lib/pyrust.sh"
+# libc held at 0.2.191 (the lock has 0.2.186), target-lexicon at 0.13.6
+# with crate-patches/ (the lock has 0.13.5; see scripts/lib/pyrust.sh).
+# The crate declares rust-version 1.91 (ports/rust is 1.100).
+PYRUST_CRATES="libc|0.2.191|- target-lexicon|0.13.6|8c447be3a2abfa84b2d91680c56600bd6b2873866de27b36ec911be705e291da"
+do_patch() { qnx_pyrust_crates "$SRCROOT/hypothesis/rust"; }
+do_configure() { qnx_py_venv; }
+do_build() { qnx_maturin_wheel; }
+do_install() {
+  qnx_py_install && qnx_py_scripts "$B"/wheel/*.whl || return 1
+  ls "$STAGE$PREFIX/lib/python$QNX_PYV/site-packages/hypothesis/"_native*.so >/dev/null
+}
 ```
 </details>
 

@@ -64,15 +64,15 @@ source ./env.sh aarch64le              # or x86_64; once per shell
 
 `env.sh` sets up the cross compiler (`qcc`/`q++`), the staging tree `stage/<arch>/usr/local` (= `/usr/local` on the target), pkg-config, and the CMake/Meson toolchain files.
 
-**Build the dependencies first** (83 component(s)), or let `qnxbuild` do it:
+**Build the dependencies first** (88 component(s)), or let `qnxbuild` do it:
 
 ```bash
 ./scripts/qnxbuild native-toolchain cmake ninja meson python3 python3-pip python3-setuptools python3-wheel python3-virtualenv numpy pygame git gdb nodejs npm
 ```
 
-<details><summary>Full build chain (83)</summary>
+<details><summary>Full build chain (88)</summary>
 
-[`ada`](../ada/) [`aom`](../aom/) [`binutils`](../binutils/) [`brotli`](../brotli/) [`bzip2`](../bzip2/) [`c-ares`](../c-ares/) [`cmake`](../cmake/) [`curl`](../curl/) [`dav1d`](../dav1d/) [`expat`](../expat/) [`freetype`](../freetype/) [`gdb`](../gdb/) [`gdbm`](../gdbm/) [`gettext`](../gettext/) [`giflib`](../giflib/) [`git`](../git/) [`glib`](../glib/) [`gmp`](../gmp/) [`graphite2`](../graphite2/) [`harfbuzz`](../harfbuzz/) [`highway`](../highway/) [`icu`](../icu/) [`lcms2`](../lcms2/) [`libavif`](../libavif/) [`libffi`](../libffi/) [`libiconv`](../libiconv/) [`libjpeg-turbo`](../libjpeg-turbo/) [`libjxl`](../libjxl/) [`libogg`](../libogg/) [`libpng`](../libpng/) [`libtiff`](../libtiff/) [`libunistring`](../libunistring/) [`libuv`](../libuv/) [`libwebp`](../libwebp/) [`libxcrypt`](../libxcrypt/) [`libxml2`](../libxml2/) [`libyuv`](../libyuv/) [`llvm`](../llvm/) [`make`](../make/) [`meson`](../meson/) [`mpfr`](../mpfr/) [`msgpack-c`](../msgpack-c/) [`native-toolchain`](../native-toolchain/) [`ncurses`](../ncurses/) [`nghttp2`](../nghttp2/) [`nghttp3`](../nghttp3/) [`ngtcp2`](../ngtcp2/) [`ninja`](../ninja/) [`nodejs`](../nodejs/) [`npm`](../npm/) [`numpy`](../numpy/) [`openblas`](../openblas/) [`openssl`](../openssl/) [`opus`](../opus/) [`opusfile`](../opusfile/) [`pcre2`](../pcre2/) [`perl`](../perl/) [`perl-error`](../perl-error/) [`pkgconf`](../pkgconf/) [`pygame`](../pygame/) [`python3`](../python3/) [`python3-distlib`](../python3-distlib/) [`python3-filelock`](../python3-filelock/) [`python3-packaging`](../python3-packaging/) [`python3-pip`](../python3-pip/) [`python3-platformdirs`](../python3-platformdirs/) [`python3-python-discovery`](../python3-python-discovery/) [`python3-setuptools`](../python3-setuptools/) [`python3-virtualenv`](../python3-virtualenv/) [`python3-wheel`](../python3-wheel/) [`readline`](../readline/) [`sdl2`](../sdl2/) [`sdl2-image`](../sdl2-image/) [`sdl2-mixer`](../sdl2-mixer/) [`sdl2-ttf`](../sdl2-ttf/) [`simdjson`](../simdjson/) [`simdutf`](../simdutf/) [`sqlite`](../sqlite/) [`wavpack`](../wavpack/) [`xxhash`](../xxhash/) [`xz`](../xz/) [`zlib`](../zlib/) [`zstd`](../zstd/)
+[`ada`](../ada/) [`aom`](../aom/) [`binutils`](../binutils/) [`brotli`](../brotli/) [`bzip2`](../bzip2/) [`c-ares`](../c-ares/) [`cmake`](../cmake/) [`curl`](../curl/) [`dav1d`](../dav1d/) [`expat`](../expat/) [`flac`](../flac/) [`fluidsynth`](../fluidsynth/) [`freetype`](../freetype/) [`gdb`](../gdb/) [`gdbm`](../gdbm/) [`gettext`](../gettext/) [`giflib`](../giflib/) [`git`](../git/) [`glib`](../glib/) [`gmp`](../gmp/) [`graphite2`](../graphite2/) [`harfbuzz`](../harfbuzz/) [`highway`](../highway/) [`icu`](../icu/) [`lcms2`](../lcms2/) [`libavif`](../libavif/) [`libffi`](../libffi/) [`libiconv`](../libiconv/) [`libjpeg-turbo`](../libjpeg-turbo/) [`libjxl`](../libjxl/) [`libogg`](../libogg/) [`libpng`](../libpng/) [`libsndfile`](../libsndfile/) [`libtiff`](../libtiff/) [`libunistring`](../libunistring/) [`libuv`](../libuv/) [`libvorbis`](../libvorbis/) [`libwebp`](../libwebp/) [`libxcrypt`](../libxcrypt/) [`libxml2`](../libxml2/) [`libyuv`](../libyuv/) [`llvm`](../llvm/) [`make`](../make/) [`meson`](../meson/) [`mpfr`](../mpfr/) [`msgpack-c`](../msgpack-c/) [`native-toolchain`](../native-toolchain/) [`ncurses`](../ncurses/) [`nghttp2`](../nghttp2/) [`nghttp3`](../nghttp3/) [`ngtcp2`](../ngtcp2/) [`ninja`](../ninja/) [`nodejs`](../nodejs/) [`npm`](../npm/) [`numpy`](../numpy/) [`openblas`](../openblas/) [`openssl`](../openssl/) [`opus`](../opus/) [`opusfile`](../opusfile/) [`pcre2`](../pcre2/) [`perl`](../perl/) [`perl-error`](../perl-error/) [`pkgconf`](../pkgconf/) [`pygame`](../pygame/) [`python3`](../python3/) [`python3-distlib`](../python3-distlib/) [`python3-filelock`](../python3-filelock/) [`python3-packaging`](../python3-packaging/) [`python3-pip`](../python3-pip/) [`python3-platformdirs`](../python3-platformdirs/) [`python3-python-discovery`](../python3-python-discovery/) [`python3-setuptools`](../python3-setuptools/) [`python3-virtualenv`](../python3-virtualenv/) [`python3-wheel`](../python3-wheel/) [`readline`](../readline/) [`rust`](../rust/) [`sdl2`](../sdl2/) [`sdl2-image`](../sdl2-image/) [`sdl2-mixer`](../sdl2-mixer/) [`sdl2-ttf`](../sdl2-ttf/) [`simdjson`](../simdjson/) [`simdutf`](../simdutf/) [`sqlite`](../sqlite/) [`wavpack`](../wavpack/) [`xxhash`](../xxhash/) [`xz`](../xz/) [`zlib`](../zlib/) [`zstd`](../zstd/)
 </details>
 
 ### 2. Get the upstream source
@@ -127,7 +127,7 @@ The complete list is `stage/<arch>/.manifest/oss-desktop-developer` after a buil
 ls dists/8.0/*/ | grep '^oss-desktop-developer-'
 ```
 
-This writes `oss-desktop-developer-<ver>-r0.tar.gz` (run time) and `oss-desktop-developer-dev-<ver>-r0.tar.gz` (headers, pkg-config, CMake files, static libraries), the matching `.apk` files, and updates the repository index. The run-time dependencies recorded in the package are computed from the binaries.
+This writes `oss-desktop-developer-<ver>-r0.tar.gz` (run time), the matching `.apk` files, and updates the repository index. The run-time dependencies recorded in the package are computed from the binaries.
 
 ## Run it on a target
 
@@ -198,23 +198,25 @@ Results recorded in [`tests/results/`](../../tests/results/) (`scripts/record-re
 | aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | oss-desktop-applications 2.0-r0 | ✅ PASS | 2026-12-04 | [log](../../tests/logs/8.0.6/aarch64le/oss-desktop-applications-2.0-r0.log) |
 | aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | oss-desktop-core 2.0-r0 | ✅ PASS | 2026-12-04 | [log](../../tests/logs/8.0.6/aarch64le/oss-desktop-core-2.0-r0.log) |
 | aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | oss-desktop-extras 2.0-r0 | ✅ PASS | 2026-12-04 | [log](../../tests/logs/8.0.6/aarch64le/oss-desktop-extras-2.0-r0.log) |
-| aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | oss-desktop-flutter 2.0-r0 | ✅ PASS | 2026-12-04 | [log](../../tests/logs/8.0.6/aarch64le/oss-desktop-flutter-2.0-r0.log) |
 | aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | oss-desktop-preferences 2.0-r0 | ✅ PASS | 2026-12-04 | [log](../../tests/logs/8.0.6/aarch64le/oss-desktop-preferences-2.0-r0.log) |
 | aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | oss-desktop-theme 2.0-r0 | ✅ PASS | 2026-12-04 | [log](../../tests/logs/8.0.6/aarch64le/oss-desktop-theme-2.0-r0.log) |
 | aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | oss-desktop-utilities 2.0-r0 | ✅ PASS | 2026-12-04 | [log](../../tests/logs/8.0.6/aarch64le/oss-desktop-utilities-2.0-r0.log) |
 | aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | oss-desktop-graphics 2.0-r0 | ✅ PASS | 2026-12-08 | [log](../../tests/logs/8.0.6/aarch64le/oss-desktop-graphics-2.0-r0.log) |
-| aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | oss-desktop-developer 2.0-r0 | ✅ PASS | 2026-12-24 | [log](../../tests/logs/8.0.6/aarch64le/oss-desktop-developer-2.0-r0.log) |
+| aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | oss-desktop-developer 2.0-r0 | ✅ PASS | 2026-12-29 | [log](../../tests/logs/8.0.6/aarch64le/oss-desktop-developer-2.0-r0.log) |
+| aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | oss-desktop-flutter 2.0-r0 | ✅ PASS | 2026-12-29 | [log](../../tests/logs/8.0.6/aarch64le/oss-desktop-flutter-2.0-r0.log) |
+| aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | oss-desktop-preferences 2.0-r1 | ✅ PASS | 2026-12-29 | [log](../../tests/logs/8.0.6/aarch64le/oss-desktop-preferences-2.0-r1.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | oss-desktop-developer 2.0-r0 | ✅ PASS | 2026-12-03 | [log](../../tests/logs/8.0.6/x86_64/oss-desktop-developer-2.0-r0.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | oss-desktop 2.0-r0 | ✅ PASS | 2026-12-04 | [log](../../tests/logs/8.0.6/x86_64/oss-desktop-2.0-r0.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | oss-desktop-applications 2.0-r0 | ✅ PASS | 2026-12-04 | [log](../../tests/logs/8.0.6/x86_64/oss-desktop-applications-2.0-r0.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | oss-desktop-core 2.0-r0 | ✅ PASS | 2026-12-04 | [log](../../tests/logs/8.0.6/x86_64/oss-desktop-core-2.0-r0.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | oss-desktop-extras 2.0-r0 | ✅ PASS | 2026-12-04 | [log](../../tests/logs/8.0.6/x86_64/oss-desktop-extras-2.0-r0.log) |
-| x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | oss-desktop-flutter 2.0-r0 | ✅ PASS | 2026-12-04 | [log](../../tests/logs/8.0.6/x86_64/oss-desktop-flutter-2.0-r0.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | oss-desktop-preferences 2.0-r0 | ✅ PASS | 2026-12-04 | [log](../../tests/logs/8.0.6/x86_64/oss-desktop-preferences-2.0-r0.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | oss-desktop-theme 2.0-r0 | ✅ PASS | 2026-12-04 | [log](../../tests/logs/8.0.6/x86_64/oss-desktop-theme-2.0-r0.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | oss-desktop-utilities 2.0-r0 | ✅ PASS | 2026-12-04 | [log](../../tests/logs/8.0.6/x86_64/oss-desktop-utilities-2.0-r0.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | oss-desktop-graphics 2.0-r0 | ✅ PASS | 2026-12-08 | [log](../../tests/logs/8.0.6/x86_64/oss-desktop-graphics-2.0-r0.log) |
-| x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | oss-desktop-developer 2.0-r0 | ✅ PASS | 2026-12-24 | [log](../../tests/logs/8.0.6/x86_64/oss-desktop-developer-2.0-r0.log) |
+| x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | oss-desktop-developer 2.0-r0 | ✅ PASS | 2026-12-29 | [log](../../tests/logs/8.0.6/x86_64/oss-desktop-developer-2.0-r0.log) |
+| x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | oss-desktop-flutter 2.0-r0 | ✅ PASS | 2026-12-29 | [log](../../tests/logs/8.0.6/x86_64/oss-desktop-flutter-2.0-r0.log) |
+| x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | oss-desktop-preferences 2.0-r1 | ✅ PASS | 2026-12-29 | [log](../../tests/logs/8.0.6/x86_64/oss-desktop-preferences-2.0-r1.log) |
 
 The targets are stock QNX SDP 8.0 QEMU images; [docs/qemu-test-vms.md](../../docs/qemu-test-vms.md) shows how to build the same ones and run the same commands yourself.
 

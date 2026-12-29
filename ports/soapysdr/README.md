@@ -92,7 +92,7 @@ DESTDIR=$STAGE cmake --install build/$QNX_ARCH/soapysdr
 
 Why the configuration looks like this (from [`recipe.sh`](recipe.sh)):
 
-- soapysdr: <what it is, in one line>. Ported by request; see ports/soapysdr/README.md. <why it is built the way it is: options, what is left out and why>
+- soapysdr: vendor-neutral API and driver loader for software-defined radio devices, with SoapySDRUtil.
 
 Or all of steps 2–4 at once: `./scripts/qnxbuild -a $QNX_ARCH soapysdr`.
 
@@ -187,10 +187,10 @@ This recipe builds **soapy-sdr-0.9.0**. Every version stays available: packages 
 <details><summary>recipe.sh</summary>
 
 ```bash
-# soapysdr: <what it is, in one line>. Ported by request; see ports/soapysdr/README.md.
-# <why it is built the way it is: options, what is left out and why>
+# soapysdr: vendor-neutral API and driver loader for software-defined radio devices, with
+# SoapySDRUtil.
 VERSION=soapy-sdr-0.9.0; GIT=https://github.com/pothosware/SoapySDR.git; REF=soapy-sdr-0.9.0
-DEPS=""            # components it needs first (ports/<name>), space separated
+DEPS=""
 BUILDSYS=cmake
 CMAKE_ARGS_EXTRA=( -DBUILD_TESTING=OFF )
 ```

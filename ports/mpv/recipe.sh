@@ -11,12 +11,14 @@
 #   sdl            SDL2, whose QNX driver draws on QNX Screen directly, with
 #                  or without a compositor running (mpv picks it by itself
 #                  when there is no Wayland display);
+#   sixel          SIXEL graphics in a terminal (libsixel);
 #   null, image, tct, kitty, libmpv (always built).
 # Audio outputs: alsa, on the SDP's libasound (an ALSA-compatible API,
 # playing through io-snd), plus null and pcm (a WAV file).
 VERSION=0.42.0; GIT=https://github.com/mpv-player/mpv.git; REF=v0.42.0
 DEPS="ffmpeg libass libplacebo lua5.2 zlib libiconv lcms2 zimg libjpeg-turbo curl
-      wayland wayland-protocols libxkbcommon linux-headers-input-codes sdl2"
+      wayland wayland-protocols libxkbcommon linux-headers-input-codes sdl2
+      mujs uchardet rubberband libsixel libbluray libdvdnav libdvdread libcdio libcdio-paranoia"
 # The on-screen display, the controller and subtitles without embedded
 # fonts are drawn by libass with a font fontconfig finds.
 RUNTIME_DEPS="font-dejavu"
@@ -32,6 +34,21 @@ BUILDSYS=meson
 #   av:// input, lavfi sources).
 # - cplugins (C plugins loaded with dlopen()) stays on "auto": built when
 #   the linker takes -rdynamic.
+# - javascript: user scripts in JavaScript (*.js) through MuJS, next to Lua.
+# - uchardet: the character set of subtitle files without a declared
+#   encoding is detected (needs iconv, which is on).
+# - rubberband: the "rubberband" audio filter (pitch-correct speed change
+#   and pitch shifting of higher quality than the built-in scaletempo2).
+# - sixel: the "sixel" video output draws in a terminal that understands
+#   SIXEL graphics (next to tct and kitty).
+# - libbluray (bd://, bluray://), dvdnav (dvd://, menus through
+#   libdvdnav) and dvda (DVD-Audio through libdvdread): discs are read from
+#   an image file or a directory tree given with --bluray-device /
+#   --dvd-device; encrypted discs are not handled (no libaacs, no
+#   libdvdcss).
+# - cdda (cdda://): audio CD extraction through libcdio-paranoia. libcdio
+#   has no QNX drive driver, so the source is an image (--cdda-device with a
+#   CUE/BIN, NRG or TOC file), not a drive.
 # What is off, and why:
 # - Linux kernel interfaces QNX does not have: drm/gbm/egl-drm (KMS),
 #   vaapi, vdpau, dmabuf-wayland (dma-buf hardware frames), dvbin (DVB
@@ -45,10 +62,8 @@ BUILDSYS=meson
 # - libarchive: stream/stream_libarchive.c needs locale_t, newlocale() and
 #   uselocale(), which QNX's C library does not have (its <locale.h> has no
 #   locale_t; only the C++ library carries one internally).
-# - not ported here: mujs (javascript), uchardet, rubberband, libbluray,
-#   libdvdnav/libdvdread (dvdnav, dvda), libcdio (cdda), vapoursynth,
-#   subrandr, libsixel (sixel), libcaca is ported but stays off (tct and
-#   kitty already draw in a terminal).
+# - not ported here: vapoursynth, subrandr. libcaca is ported but stays
+#   off (tct, kitty and sixel already draw in a terminal).
 # - no man page (rst2man is not a build tool here; "mpv --help",
 #   "--list-options" and "--h=<pattern>" are the built-in reference), no
 #   HTML/PDF manual.
@@ -69,9 +84,9 @@ MESON_ARGS_EXTRA=( -Db_asneeded=false -Dcplayer=true -Dlibmpv=true -Dbuild-date=
   -Dpipewire=disabled -Dpulse=disabled -Djack=disabled -Dsndio=disabled -Dopenal=disabled
   -Dx11=disabled -Dxv=disabled -Dgl-x11=disabled -Degl-x11=disabled -Dx11-clipboard=disabled
   -Dvulkan=disabled -Dshaderc=disabled -Dspirv-cross=disabled
-  -Dlibarchive=disabled -Djavascript=disabled -Duchardet=disabled -Drubberband=disabled
-  -Dlibbluray=disabled -Ddvdnav=disabled -Ddvda=disabled -Dcdda=disabled
-  -Dvapoursynth=disabled -Dsubrandr=disabled -Dsixel=disabled -Dcaca=disabled
+  -Djavascript=enabled -Duchardet=enabled -Drubberband=enabled -Dsixel=enabled
+  -Dlibbluray=enabled -Ddvdnav=enabled -Ddvda=enabled -Dcdda=enabled
+  -Dlibarchive=disabled -Dvapoursynth=disabled -Dsubrandr=disabled -Dcaca=disabled
   -Dmanpage-build=disabled -Dhtml-build=disabled -Dpdf-build=disabled )
 # The version string comes from "git describe --dirty", which says
 # "v0.42.0-dirty" for a checkout with the QNX patches applied; without a

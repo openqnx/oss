@@ -89,7 +89,7 @@ DESTDIR=$STAGE cmake --install build/$QNX_ARCH/protozero
 
 Why the configuration looks like this (from [`recipe.sh`](recipe.sh)):
 
-- protozero: <what it is, in one line>. Ported by request; see ports/protozero/README.md. <why it is built the way it is: options, what is left out and why>
+- protozero: header-only C++ library to read and write protocol buffer data without code generation.
 
 Or all of steps 2–4 at once: `./scripts/qnxbuild -a $QNX_ARCH protozero`.
 
@@ -106,7 +106,7 @@ The complete list is `stage/<arch>/.manifest/protozero` after a build.
 ls dists/8.0/*/ | grep '^protozero-'
 ```
 
-This writes `protozero-<ver>-r0.tar.gz` (run time) and `protozero-dev-<ver>-r0.tar.gz` (headers, pkg-config, CMake files, static libraries), the matching `.apk` files, and updates the repository index. The run-time dependencies recorded in the package are computed from the binaries.
+This writes `protozero-dev-<ver>-r0.tar.gz` (headers, pkg-config, CMake files, static libraries), the matching `.apk` files, and updates the repository index. The run-time dependencies recorded in the package are computed from the binaries.
 
 ## Run it on a target
 
@@ -176,10 +176,10 @@ This recipe builds **1.8.2**. Every version stays available: packages in `dists/
 <details><summary>recipe.sh</summary>
 
 ```bash
-# protozero: <what it is, in one line>. Ported by request; see ports/protozero/README.md.
-# <why it is built the way it is: options, what is left out and why>
+# protozero: header-only C++ library to read and write protocol buffer data without code
+# generation.
 VERSION=1.8.2; GIT=https://github.com/mapbox/protozero.git; REF=v1.8.2
-DEPS=""            # components it needs first (ports/<name>), space separated
+DEPS=""
 BUILDSYS=cmake
 CMAKE_ARGS_EXTRA=( -DBUILD_TESTING=OFF )
 ```

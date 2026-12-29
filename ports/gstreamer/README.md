@@ -8,7 +8,7 @@
 |---|---|
 | Upstream | https://gitlab.freedesktop.org/gstreamer/gstreamer.git (tag `1.28.10`) |
 | Build system | Meson |
-| QNX patches | 1 |
+| QNX patches | 2 |
 | Build dependencies | [`glib`](../glib/) [`libxml2`](../libxml2/) |
 | Run-time dependencies | [`gettext`](../gettext/) [`glib`](../glib/) |
 | Targets | QNX SDP 8.0 — `aarch64le`, `x86_64` |
@@ -89,10 +89,11 @@ The project lives in the `subprojects/gstreamer/` subdirectory of the repository
 
 ### 3. Apply the QNX patches
 
-1 patch(es), each a separate file in [`patches/`](patches/), applied in order:
+2 patch(es), each a separate file in [`patches/`](patches/), applied in order:
 
 ```bash
 patch -p1 -d src/gstreamer < ports/gstreamer/patches/0001-gst-plugins-base-alsa-qnx-libasound.patch
+patch -p1 -d src/gstreamer < ports/gstreamer/patches/0002-gst-plugins-bad-sctp-qnx-sconn-len.patch
 ```
 
 **[`0001-gst-plugins-base-alsa-qnx-libasound.patch`](patches/0001-gst-plugins-base-alsa-qnx-libasound.patch)** — gst-plugins-base: the ALSA plugin on QNX's libasound
@@ -108,6 +109,17 @@ patch -p1 -d src/gstreamer < ports/gstreamer/patches/0001-gst-plugins-base-alsa-
 > unchanged. Elsewhere (alsa.pc found, full alsa-lib) nothing changes.
 
 Touches: `subprojects/gst-plugins-base/ext/alsa/gstalsaplugin.c`, `subprojects/gst-plugins-base/ext/alsa/meson.build` · Upstream status: Pending
+
+**[`0002-gst-plugins-bad-sctp-qnx-sconn-len.patch`](patches/0002-gst-plugins-bad-sctp-qnx-sconn-len.patch)** — gst-plugins-bad: sctp: set the address length byte on QNX
+
+> usrsctp gives struct sockaddr_conn the BSD layout (sconn_len, sconn_family)
+> on systems whose socket addresses carry a length byte, and there
+> usrsctp_sendv() rejects a destination address whose sconn_len is not the
+> size of the structure (EINVAL). The plugin fills in sconn_len on macOS
+> only; QNX socket addresses have the length byte too (sa_len), so without
+> it sctpenc, and with it the data channels of webrtcbin, cannot send.
+
+Touches: `subprojects/gst-plugins-bad/ext/sctp/sctpassociation.c` · Upstream status: Pending
 
 ### 4. Configure, build and install into the staging tree
 
@@ -246,7 +258,7 @@ Results recorded in [`tests/results/`](../../tests/results/) (`scripts/record-re
 | aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | gstreamer 1.24.10-r1 | ✅ PASS | 2026-11-27 | [log](../../tests/logs/8.0.6/aarch64le/gstreamer-1.24.10-r1.log) |
 | aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | gstreamer 1.26.11-r0 | ✅ PASS | 2026-12-08 | [log](../../tests/logs/8.0.6/aarch64le/gstreamer-1.26.11-r0.log) |
 | aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | gstreamer 1.28.10-r0 | ✅ PASS | 2026-12-18 | [log](../../tests/logs/8.0.6/aarch64le/gstreamer-1.28.10-r0.log) |
-| aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | gstreamer 1.28.10-r1 | ✅ PASS | 2026-12-24 | [log](../../tests/logs/8.0.6/aarch64le/gstreamer-1.28.10-r1.log) |
+| aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | gstreamer 1.28.10-r1 | ✅ PASS | 2026-12-29 | [log](../../tests/logs/8.0.6/aarch64le/gstreamer-1.28.10-r1.log) |
 | x86_64 | QEMU x86_64 (mkqnximage image + SDP runtime libraries) | bundle | – | ✅ PASS | 2026-10-30 | – |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image | apk:local-dists | – | ✅ PASS | 2026-10-30 | – |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image | apk:local-dists | gstreamer 1.24.10-r0 | ✅ PASS | 2026-11-01 | [log](../../tests/logs/x86_64/gstreamer-1.24.10-r0.log) |
@@ -254,7 +266,7 @@ Results recorded in [`tests/results/`](../../tests/results/) (`scripts/record-re
 | x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | gstreamer 1.24.10-r1 | ✅ PASS | 2026-11-27 | [log](../../tests/logs/8.0.6/x86_64/gstreamer-1.24.10-r1.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | gstreamer 1.26.11-r0 | ✅ PASS | 2026-12-08 | [log](../../tests/logs/8.0.6/x86_64/gstreamer-1.26.11-r0.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | gstreamer 1.28.10-r0 | ✅ PASS | 2026-12-18 | [log](../../tests/logs/8.0.6/x86_64/gstreamer-1.28.10-r0.log) |
-| x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | gstreamer 1.28.10-r1 | ✅ PASS | 2026-12-24 | [log](../../tests/logs/8.0.6/x86_64/gstreamer-1.28.10-r1.log) |
+| x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | gstreamer 1.28.10-r1 | ✅ PASS | 2026-12-29 | [log](../../tests/logs/8.0.6/x86_64/gstreamer-1.28.10-r1.log) |
 
 The targets are stock QNX SDP 8.0 QEMU images; [docs/qemu-test-vms.md](../../docs/qemu-test-vms.md) shows how to build the same ones and run the same commands yourself.
 

@@ -1,0 +1,43 @@
+Do not call setmode() on QNX.
+
+The stdin/stdout paths of the reader and the writer switch the stream to
+binary mode with setmode() wherever <fcntl.h> defines O_BINARY. QNX
+defines O_BINARY (as 0: there is no text mode) but has no setmode(), so
+the library does not link ("undefined reference to `setmode'"). Nothing
+needs switching on QNX.
+
+Upstream-Status: QNX-specific
+
+--- a/src/chunk.c
++++ b/src/chunk.c
+@@ -180,7 +180,7 @@ open_binary_file(
+ 
+     if (filename == NULL || strcmp(filename, "-") == 0) {
+         /* for windows */
+-#if defined(O_BINARY)
++#if defined(O_BINARY) && !defined(__QNXNTO__)
+ # if HAVE__SETMODE
+         _setmode(fileno(stdin), O_BINARY);
+ # else
+--- a/src/decoder.c
++++ b/src/decoder.c
+@@ -236,7 +236,7 @@ sixel_decoder_decode(
+ 
+     if (strcmp(decoder->input, "-") == 0) {
+         /* for windows */
+-#if defined(O_BINARY)
++#if defined(O_BINARY) && !defined(__QNXNTO__)
+ # if HAVE__SETMODE
+         _setmode(fileno(stdin), O_BINARY);
+ # else
+--- a/src/writer.c
++++ b/src/writer.c
+@@ -189,7 +189,7 @@ write_png_to_file(
+     }
+ 
+     if (strcmp(filename, "-") == 0) {
+-#if defined(O_BINARY)
++#if defined(O_BINARY) && !defined(__QNXNTO__)
+ # if HAVE__SETMODE
+         _setmode(fileno(stdout), O_BINARY);
+ # else

@@ -1,0 +1,83 @@
+QNX: accept the QNX compiler driver as a GNU compiler
+
+CMake identifies qcc/q++ as "QCC". SetupCxxFlags.cmake knows MSVC, Clang,
+GNU and Intel and stops with "Unknown compiler: QCC" otherwise. The driver
+runs GCC: the GNU branches (warning flags, -fno-semantic-interposition,
+-ftree-vectorize) apply.
+
+Upstream-Status: Pending
+
+--- a/cpp/cmake_modules/SetupCxxFlags.cmake
++++ b/cpp/cmake_modules/SetupCxxFlags.cmake
+@@ -79,7 +79,7 @@
+   if(CMAKE_SIZEOF_VOID_P EQUAL 8)
+     # Check for AVX extensions on 64-bit systems only, as 32-bit support seems iffy
+     list(JOIN ARROW_AVX2_FLAGS " " ARROW_AVX2_FLAGS_COMMAND_LINE)
+-    if(MINGW AND CMAKE_CXX_COMPILER_ID STREQUAL "GNU")
++    if(MINGW AND CMAKE_CXX_COMPILER_ID MATCHES "^(GNU|QCC)$")
+       # https://gcc.gnu.org/bugzilla/show_bug.cgi?id=54412
+       message(STATUS "Disable AVX2 support on gcc / MINGW for now")
+     else()
+@@ -323,7 +323,7 @@
+     set(CXX_COMMON_FLAGS "${CXX_COMMON_FLAGS} -Wno-constant-logical-operand")
+     set(CXX_COMMON_FLAGS "${CXX_COMMON_FLAGS} -Wno-return-stack-address")
+     set(CXX_COMMON_FLAGS "${CXX_COMMON_FLAGS} -Wdate-time")
+-  elseif(CMAKE_CXX_COMPILER_ID STREQUAL "GNU")
++  elseif(CMAKE_CXX_COMPILER_ID MATCHES "^(GNU|QCC)$")
+     set(CXX_COMMON_FLAGS "${CXX_COMMON_FLAGS} -Wall")
+     set(CXX_COMMON_FLAGS "${CXX_COMMON_FLAGS} -Wno-conversion")
+     set(CXX_COMMON_FLAGS "${CXX_COMMON_FLAGS} -Wno-sign-conversion")
+@@ -360,7 +360,7 @@
+     set(CXX_COMMON_FLAGS "${CXX_COMMON_FLAGS} -Weverything")
+     set(CXX_COMMON_FLAGS "${CXX_COMMON_FLAGS} -Wno-c++98-compat")
+     set(CXX_COMMON_FLAGS "${CXX_COMMON_FLAGS} -Wno-c++98-compat-pedantic")
+-  elseif(CMAKE_CXX_COMPILER_ID STREQUAL "GNU")
++  elseif(CMAKE_CXX_COMPILER_ID MATCHES "^(GNU|QCC)$")
+     set(CXX_COMMON_FLAGS "${CXX_COMMON_FLAGS} -Wall")
+     set(CXX_COMMON_FLAGS "${CXX_COMMON_FLAGS} -Wpedantic")
+     set(CXX_COMMON_FLAGS "${CXX_COMMON_FLAGS} -Wextra")
+@@ -388,7 +388,7 @@
+     set(CXX_COMMON_FLAGS "${CXX_COMMON_FLAGS} /W3")
+   elseif(CMAKE_CXX_COMPILER_ID STREQUAL "AppleClang"
+          OR CMAKE_CXX_COMPILER_ID STREQUAL "Clang"
+-         OR CMAKE_CXX_COMPILER_ID STREQUAL "GNU")
++         OR CMAKE_CXX_COMPILER_ID MATCHES "^(GNU|QCC)$")
+     set(CXX_COMMON_FLAGS "${CXX_COMMON_FLAGS} -Wall")
+   elseif(CMAKE_CXX_COMPILER_ID STREQUAL "Intel" OR CMAKE_CXX_COMPILER_ID STREQUAL
+                                                    "IntelLLVM")
+@@ -414,7 +414,7 @@
+   # (required for protobuf, see https://github.com/protocolbuffers/protobuf/issues/6885)
+   set(CXX_COMMON_FLAGS "${CXX_COMMON_FLAGS} /wd4065")
+ 
+-elseif(CMAKE_CXX_COMPILER_ID STREQUAL "GNU")
++elseif(CMAKE_CXX_COMPILER_ID MATCHES "^(GNU|QCC)$")
+   if(CMAKE_CXX_COMPILER_VERSION VERSION_EQUAL "7.0" OR CMAKE_CXX_COMPILER_VERSION
+                                                        VERSION_GREATER "7.0")
+     # Without this, gcc >= 7 warns related to changes in C++17
+@@ -553,7 +553,7 @@
+     find_program(LD_MOLD ld.mold)
+     if(LD_MOLD)
+       unset(MOLD_LINKER_FLAGS)
+-      if(CMAKE_CXX_COMPILER_ID STREQUAL "GNU")
++      if(CMAKE_CXX_COMPILER_ID MATCHES "^(GNU|QCC)$")
+         if(CMAKE_CXX_COMPILER_VERSION VERSION_GREATER_EQUAL "12.1.0")
+           set(MOLD_LINKER_FLAGS "-fuse-ld=mold")
+         else()
+@@ -587,7 +587,7 @@
+   find_program(LD_LLD ld.lld)
+   if(LD_LLD)
+     unset(LLD_LINKER_FLAGS)
+-    if(CMAKE_CXX_COMPILER_ID STREQUAL "GNU")
++    if(CMAKE_CXX_COMPILER_ID MATCHES "^(GNU|QCC)$")
+       if(CMAKE_CXX_COMPILER_VERSION VERSION_GREATER_EQUAL "9.1.0")
+         set(LLD_LINKER_FLAGS "-fuse-ld=lld")
+       else()
+@@ -643,7 +643,7 @@
+   if(CMAKE_CXX_FLAGS_RELWITHDEBINFO MATCHES "-O3")
+     string(APPEND CXX_RELWITHDEBINFO_FLAGS " -O2")
+   endif()
+-  if(CMAKE_CXX_COMPILER_ID STREQUAL "GNU")
++  if(CMAKE_CXX_COMPILER_ID MATCHES "^(GNU|QCC)$")
+     string(APPEND C_RELEASE_FLAGS " -ftree-vectorize")
+     string(APPEND CXX_RELEASE_FLAGS " -ftree-vectorize")
+     string(APPEND C_RELWITHDEBINFO_FLAGS " -ftree-vectorize")

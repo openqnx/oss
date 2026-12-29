@@ -1,14 +1,24 @@
-VERSION=24.14.1; GIT=https://github.com/nodejs/node.git; REF=v24.14.1
-# Node.js 24 with qnx-ports' QNX support. patches/0001: the qnx-ports/node
-# fork's QNX commit (libuv, V8 and the build files learn QNX); 0002-0006:
-# QNX's aports changes the QNX Everywhere image builds with. The shared
-# libraries of this tree are used instead of the bundled copies, as aports does.
+VERSION=26.15.1; GIT=https://github.com/nodejs/node.git; REF=v26.15.1
+# Node.js 26 with qnx-ports' QNX support. patches/0001: the qnx-ports/node
+# fork's QNX commit (made for 24.14.1, carried to 26: V8 and the build files
+# learn QNX); 0002-0003: QNX's aports changes the QNX Everywhere image builds
+# with. The shared libraries of this tree are used instead of the bundled
+# copies, as aports does. Node 26 reads JSON strings into std::string
+# (simdjson 5), so the simdjson component must be 5.x.
+#
+# Temporal (on by default in V8 14) is Rust: deps/crates (temporal_rs, ICU4X;
+# all crates vendored, cargo runs with --frozen) is built as a static library
+# for the build host and for QNX with the toolchain of ports/rust
+# (scripts/lib/rust.sh); configure takes the QNX triple from
+# CARGO_BUILD_TARGET. node:ffi uses this tree's libffi (--shared-ffi; Node's
+# bundled libffi build knows Linux, macOS and Windows only).
 #
 # Cross build: V8's build runs generator programs (mksnapshot, torque, ...) on
 # the build host, so configure gets the host compiler for those (CC_host) and
 # the QNX compiler for the target.
-DEPS="libuv ada brotli zlib openssl c-ares nghttp2 simdjson simdutf sqlite zstd icu"
+DEPS="libuv ada brotli zlib openssl c-ares nghttp2 simdjson simdutf sqlite zstd icu libffi rust"
 BUILDSYS=custom
+source "$WS/scripts/lib/rust.sh"
 # V8's gyp files test host_os for the host toolset (mksnapshot, torque run on
 # the build machine). toolchain.gypi gives it a default of OS, but in a cross
 # build that default is not in scope where v8.gyp reads it ("name 'host_os' is
@@ -43,8 +53,11 @@ _host() { env -u CC -u CXX -u CFLAGS -u CXXFLAGS -u CPPFLAGS -u LDFLAGS -u LIBS 
 # the staged headers, so after a component moves to a new version -- ICU's
 # symbols carry its major version -- libraries left from the old one no longer
 # link ("undefined reference to icu_NN::...").
+# simdutf as C++20: only then does it have the atomic base64 functions, which V8,
+# compiled as C++20, calls on the build host ("undefined reference to
+# simdutf::atomic_base64_to_binary_safe" linking mksnapshot).
 _node_hostlibs() {
-  local H="$1" n want=""
+  local H="$1" n want=" simdutf-c++20"
   for n in $NODE_HOST_LIBS; do
     want="$want $n=$( (VERSION=; source "$WS/ports/$n/recipe.sh" >/dev/null 2>&1; echo "$VERSION") )"
   done
@@ -60,7 +73,8 @@ _node_hostlibs() {
            mkdir -p "$d" && tar xf "$t" -C "$d" --strip-components=1
       fi || exit 1
       if [ -f "$d/CMakeLists.txt" ]; then
-        _host cmake -S "$d" -B "$d/_b" -G Ninja --no-warn-unused-cli -DCMAKE_BUILD_TYPE=Release \
+        std=(); [ "$n" = simdutf ] && std=( -DSIMDUTF_CXX_STANDARD=20 )
+        _host cmake -S "$d" -B "$d/_b" -G Ninja "${std[@]}" --no-warn-unused-cli -DCMAKE_BUILD_TYPE=Release \
           -DCMAKE_INSTALL_PREFIX="$H" -DCMAKE_INSTALL_LIBDIR=lib -DBUILD_SHARED_LIBS=ON -DBUILD_TESTING=OFF \
           -DENABLE_LIB_ONLY=ON -DADA_TESTING=OFF -DADA_TOOLS=OFF -DADA_BENCHMARKS=OFF -DSIMDJSON_DEVELOPER_MODE=OFF \
           -DSIMDUTF_TESTS=OFF -DSIMDUTF_TOOLS=OFF -DLIBUV_BUILD_TESTS=OFF -DCARES_BUILD_TOOLS=OFF && \
@@ -82,14 +96,14 @@ do_configure() {
   _node_hostlibs "$HL" || return 1
   # Node builds in the source tree (out/); the other architecture's objects
   # must not be reused.
-  rm -rf "$S/out" && cd "$S" && PKG_CONFIG_SYSROOT_DIR="$R" GYP_DEFINES="host_os=linux" CC="$QNX_HOST/usr/bin/$QNX_TRIPLE-gcc" CXX="$QNX_HOST/usr/bin/$QNX_TRIPLE-g++" CC_host=gcc CXX_host=g++ \
+  rm -rf "$S/out" && cd "$S" && qnx_rust_env env CARGO_BUILD_TARGET="$(qnx_rust_triple)" PKG_CONFIG_SYSROOT_DIR="$R" GYP_DEFINES="host_os=linux" CC="$QNX_HOST/usr/bin/$QNX_TRIPLE-gcc" CXX="$QNX_HOST/usr/bin/$QNX_TRIPLE-g++" CC_host=gcc CXX_host=g++ \
   CFLAGS="-D_QNX_SOURCE -D_LARGEFILE_SOURCE -D_FILE_OFFSET_BITS=64 -DOPENSSL_NO_ENGINE -idirafter $STAGE$PREFIX/include" \
   CXXFLAGS="-D_QNX_SOURCE -D_LARGEFILE_SOURCE -D_FILE_OFFSET_BITS=64 -DOPENSSL_NO_ENGINE -idirafter $STAGE$PREFIX/include" \
   LDFLAGS="-L$STAGE$PREFIX/lib" PKG_CONFIG_LIBDIR="$PKG_CONFIG_LIBDIR" \
   python3 configure.py --prefix="$PREFIX" --dest-os=qnx --dest-cpu="$([ "$QNX_CPU" = aarch64 ] && echo arm64 || echo x64)" \
     --cross-compiling --use-prefix-to-find-headers --shared-libuv --shared-ada --shared-brotli --shared-zlib \
-    --shared-openssl --shared-cares --shared-nghttp2 --shared-simdjson --shared-simdutf --shared-sqlite --shared-zstd \
-    --openssl-use-def-ca-store --with-intl=system-icu --without-corepack --without-npm \
+    --shared-openssl --shared-cares --shared-nghttp2 --shared-simdjson --shared-simdutf --shared-sqlite --shared-zstd --shared-ffi \
+    --openssl-use-def-ca-store --with-intl=system-icu --without-npm \
     --shared-libuv-includes="$R$PREFIX/include" --shared-libuv-libpath="$STAGE$PREFIX/lib"
 }
 # The target compilers are the SDP's GCC driver (<triple>-gcc/g++) rather than
@@ -111,8 +125,27 @@ do_configure() {
 # copy, and under -j it ran before the host binary was linked (Error 127,
 # "gen-regexp-special-case: No such file").
 NODE_HOST_TOOLS="gen-regexp-special-case torque bytecode_builtins_list_generator"
-do_build() { local HL="$BUILD_DIR/host/node-$VERSION-libs"
-  LDFLAGS_host="-L$HL/lib -Wl,-rpath,$HL/lib -Wl,--disable-new-dtags" make -C "$S/out" BUILDTYPE=Release -j"$(nproc)" $NODE_HOST_TOOLS && \
-  LDFLAGS_host="-L$HL/lib -Wl,-rpath,$HL/lib -Wl,--disable-new-dtags" make -C "$S/out" BUILDTYPE=Release -j"$(nproc)"; }
+# cargo (the node_crates action) comes from ports/rust's toolchain. The panic
+# messages of the crates name their source files: the cargo home and this
+# workspace are mapped to fixed names so that node does not carry the build
+# machine's paths.
+# -k: make goes on after a failed file (and still fails at the end), so one run
+# of this long build lists every file that does not compile.
+do_build() { local HL="$BUILD_DIR/host/node-$VERSION-libs" t T ch
+  t=$(qnx_rust_triple); T=$(echo "$t" | tr 'a-z-' 'A-Z_'); ch=${CARGO_HOME:-$HOME/.cargo}
+  _node_make() { qnx_rust_env env "CARGO_TARGET_${T}_RUSTFLAGS=--remap-path-prefix=$ch=/cargo --remap-path-prefix=$WS=/oss" \
+    LDFLAGS_host="-L$HL/lib -Wl,-rpath,$HL/lib -Wl,--disable-new-dtags" make -C "$S/out" BUILDTYPE=Release -j"$(nproc)" "$@"; }
+  _node_make $NODE_HOST_TOOLS && _node_make -k; }
 do_install() { install -d "$STAGE$PREFIX/bin" && install -m755 "$S/out/Release/node" "$STAGE$PREFIX/bin/" && \
-  cd "$S" && python3 tools/install.py install --dest-dir "$STAGE" --prefix "$PREFIX" --headers-only; }
+  cd "$S" && python3 tools/install.py install --dest-dir "$STAGE" --prefix "$PREFIX" --headers-only || return 1
+  # Node's LICENSE names what it bundles, but not the Rust crates of Temporal
+  # (deps/crates: temporal_rs, ICU4X, ...): their own notices go next to it.
+  local d f D="$STAGE$PREFIX/share/doc/nodejs"
+  install -Dm644 "$S/LICENSE" "$D/LICENSE" || return 1
+  for d in "$S"/deps/crates/vendor/*/; do
+    for f in "$d"LICENSE* "$d"COPYRIGHT*; do
+      [ -f "$f" ] && { printf '==== %s (%s)\n\n' "$(basename "$d")" "$(basename "$f")"; cat "$f"; echo; }
+    done
+  done > "$D/LICENSE.crates"
+  [ "$(grep -c '^==== ' "$D/LICENSE.crates")" -ge 46 ]   # one or more for each crate
+}

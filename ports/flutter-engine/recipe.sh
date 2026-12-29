@@ -1,4 +1,4 @@
-VERSION=3.50.3; GIT=https://github.com/flutter/flutter.git; REF=3.50.3
+VERSION=3.50.4; GIT=https://github.com/flutter/flutter.git; REF=3.50.4
 # The Flutter engine for QNX: libflutter_engine.so (the embedder API,
 # shell/platform/embedder/embedder.h), release mode, GLES rendering (Skia
 # GL and Impeller GLES, loaded at run time) with the CPU (Skia raster) as

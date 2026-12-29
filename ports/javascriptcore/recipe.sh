@@ -1,10 +1,10 @@
-VERSION=2.54.5
+VERSION=2.54.6
 # WebKit's own release tarball; the JSCOnly port builds JavaScriptCore, WTF and
 # bmalloc without any of the web engine or platform integration.  Worth having
 # on its own -- a scripting engine for HMI code -- and it settles whether this
 # codebase compiles for QNX at all before the GTK port's much longer build.
-TARBALL=https://webkitgtk.org/releases/webkitgtk-2.54.5.tar.xz
-SHA256=006a84c92c71a7f168d4dce7db8b3cbe7bd92fe6cb5c87565cdbfd56aedbd7b1
+TARBALL=https://webkitgtk.org/releases/webkitgtk-2.54.6.tar.xz
+SHA256=805aa90870a94c22832cf2630acb92af3e9ef7fc8992bc70134c443483d1ca1b
 DEPS="icu"
 BUILDSYS=cmake
 # -DENABLE_JIT=OFF / -DENABLE_C_LOOP=ON: the interpreter, not the JIT.  JSC's

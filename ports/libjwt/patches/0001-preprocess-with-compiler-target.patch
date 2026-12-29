@@ -1,0 +1,54 @@
+Pass the compiler target to the preprocessing commands.
+
+jwt-builder.i, jwt-checker.i, jwe-builder.i and jwe-checker.i are made by
+running "${CMAKE_C_COMPILER} -E" by hand. QNX's compiler driver, qcc, picks
+the target (x86_64 or aarch64le) with -V<target>, which CMake keeps in
+CMAKE_C_COMPILER_TARGET and adds to its own compile and link rules only:
+the hand-written commands ran qcc without a target. Add the target option
+(CMAKE_C_COMPILE_OPTIONS_TARGET, "-V" for qcc and "--target=" for clang)
+when the toolchain sets one.
+
+Upstream-Status: Pending
+
+--- a/CMakeLists.txt
++++ b/CMakeLists.txt
+@@ -125,27 +125,35 @@
+ 	add_definitions(-DUSE_KCAPI_MD)
+ endif()
+ 
++# A cross compiler that takes its target as an option (qcc -V<target>, clang
++# --target=<triple>) needs it for preprocessing too: CMake adds it to compile
++# and link rules itself, but not to these commands.
++set(JWT_CPP_TARGET "")
++if (CMAKE_C_COMPILER_TARGET AND CMAKE_C_COMPILE_OPTIONS_TARGET)
++	set(JWT_CPP_TARGET "${CMAKE_C_COMPILE_OPTIONS_TARGET}${CMAKE_C_COMPILER_TARGET}")
++endif()
++
+ add_custom_command(
+ 	OUTPUT jwt-builder.i
+-	COMMAND bash -c "${CMAKE_C_COMPILER} -E -DJWT_BUILDER ${CMAKE_SOURCE_DIR}/libjwt/jwt-common.c -o jwt-builder.i ${CMAKE_C_FLAGS}"
++	COMMAND bash -c "${CMAKE_C_COMPILER} ${JWT_CPP_TARGET} -E -DJWT_BUILDER ${CMAKE_SOURCE_DIR}/libjwt/jwt-common.c -o jwt-builder.i ${CMAKE_C_FLAGS}"
+ 		-o jwt-builder.i
+ 	DEPENDS libjwt/jwt-common.c)
+ 
+ add_custom_command(
+ 	OUTPUT jwt-checker.i
+-	COMMAND bash -c "${CMAKE_C_COMPILER} -E -DJWT_CHECKER ${CMAKE_SOURCE_DIR}/libjwt/jwt-common.c -o jwt-checker.i ${CMAKE_C_FLAGS}"
++	COMMAND bash -c "${CMAKE_C_COMPILER} ${JWT_CPP_TARGET} -E -DJWT_CHECKER ${CMAKE_SOURCE_DIR}/libjwt/jwt-common.c -o jwt-checker.i ${CMAKE_C_FLAGS}"
+ 		-o jwt-checker.i
+ 	DEPENDS libjwt/jwt-common.c)
+ 
+ add_custom_command(
+ 	OUTPUT jwe-builder.i
+-	COMMAND bash -c "${CMAKE_C_COMPILER} -E -DJWE_BUILDER ${CMAKE_SOURCE_DIR}/libjwt/jwe-common.c -o jwe-builder.i ${CMAKE_C_FLAGS}"
++	COMMAND bash -c "${CMAKE_C_COMPILER} ${JWT_CPP_TARGET} -E -DJWE_BUILDER ${CMAKE_SOURCE_DIR}/libjwt/jwe-common.c -o jwe-builder.i ${CMAKE_C_FLAGS}"
+ 		-o jwe-builder.i
+ 	DEPENDS libjwt/jwe-common.c)
+ 
+ add_custom_command(
+ 	OUTPUT jwe-checker.i
+-	COMMAND bash -c "${CMAKE_C_COMPILER} -E -DJWE_CHECKER ${CMAKE_SOURCE_DIR}/libjwt/jwe-common.c -o jwe-checker.i ${CMAKE_C_FLAGS}"
++	COMMAND bash -c "${CMAKE_C_COMPILER} ${JWT_CPP_TARGET} -E -DJWE_CHECKER ${CMAKE_SOURCE_DIR}/libjwt/jwe-common.c -o jwe-checker.i ${CMAKE_C_FLAGS}"
+ 		-o jwe-checker.i
+ 	DEPENDS libjwt/jwe-common.c)
+ 

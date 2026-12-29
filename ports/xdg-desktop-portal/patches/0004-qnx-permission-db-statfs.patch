@@ -1,0 +1,32 @@
+permission-db: no statfs() magic-number test on QNX.
+
+is_on_nfs() compares statfs().f_type with the Linux NFS magic number to
+avoid mmap() on NFS. QNX has no <sys/statfs.h> and its statvfs() names
+the file system by string; the function answers "no" there.
+
+Upstream-Status: QNX-specific
+
+--- a/document-portal/permission-db.c
++++ b/document-portal/permission-db.c
+@@ -238,6 +238,13 @@
+ static gboolean
+ is_on_nfs (const char *path)
+ {
++#ifdef __QNXNTO__
++  /* QNX's statvfs() tells the file system by name, not by the Linux magic
++   * number tested below, and its NFS client has not the mmap() problem
++   * this test is for.
++   */
++  return FALSE;
++#else
+   struct statfs statfs_buffer;
+   int statfs_result;
+   g_autofree char *dirname = NULL;
+@@ -249,6 +256,7 @@
+     return FALSE;
+ 
+   return statfs_buffer.f_type == 0x6969;
++#endif
+ }
+ 
+ static gboolean

@@ -98,7 +98,7 @@ S=src/python3-torchaudio; B=build/$QNX_ARCH/python3-torchaudio; mkdir -p $B
 do_configure() {
   local pt="$STAGE$PREFIX/opt/pytorch" sp="$STAGE$PREFIX/lib/python$QNX_PYV/site-packages" w="$WS/dist/$HOST_TORCH_WHL"
   local tv; tv=$(sed -n 's/^VERSION=\([^;]*\).*/\1/p' "$WS/ports/pytorch/recipe.sh")
-  [ "$tv" = 2.15.0 ] || { echo "ports/pytorch builds $tv, the build-machine torch here is 2.15.0: update HOST_TORCH_*"; return 1; }
+  [ "$tv" = 2.16.0 ] || { echo "ports/pytorch builds $tv, the build-machine torch here is 2.16.0: update HOST_TORCH_*"; return 1; }
   [ -f "$pt/lib/libtorch_cpu.so" ] && [ -f "$pt/include/torch/csrc/stable/library.h" ] || { echo "no staged libtorch in $pt: build the pytorch component first"; return 1; }
   [ -f "$sp/torch/__init__.py" ] || { echo "no staged torch package: build python3-torch first"; return 1; }
   mkdir -p "$WS/dist"
@@ -146,7 +146,7 @@ do_install() {
 
 Why the configuration looks like this (from [`recipe.sh`](recipe.sh)):
 
-- torchaudio: audio signal processing for PyTorch -- transforms (Spectrogram, MelSpectrogram, MFCC, Resample, ...), torchaudio.functional (filters, resampling, pitch, ...), Kaldi-compatible features (torchaudio.compliance.kaldi), the model definitions, and the C++ operators (lfilter, overdrive, RNN-T loss, forced alignment), for the python3-torch component. Which release: 2.11.1 is upstream's newest. TorchAudio is in maintenance: its README says 2.11 "works with torch 2.11 and with every future torch release" (built against PyTorch's stable C ABI, TORCH_TARGET_VERSION 2.10; requirement torch>=2.11) and that there will be no release per torch version -- so there is no 2.15 and 2.11.1 is the one for torch 2.15.0. What is built (upstream's setup.py, unchanged): torchaudio/lib/_torchaudio.so and libtorchaudio.so, which torchaudio loads with torch.ops.load_library; limited-API modules that link libtorch, not libtorch_python. RNN-T and forced alignment are on (upstream's default). Not built: CUDA kernels and the CUDA CTC decoder (CPU only), OpenMP (the pytorch component is built without it). Not part of this release at all: audio file I/O through FFmpeg or SoX. TorchAudio 2.9 removed both backends; torchaudio.load()/save() now call TorchCodec, which is not ported, and raise ImportError naming it. Sound files are read and written with python3-soundfile (libsndfile) instead.
+- torchaudio: audio signal processing for PyTorch -- transforms (Spectrogram, MelSpectrogram, MFCC, Resample, ...), torchaudio.functional (filters, resampling, pitch, ...), Kaldi-compatible features (torchaudio.compliance.kaldi), the model definitions, and the C++ operators (lfilter, overdrive, RNN-T loss, forced alignment), for the python3-torch component. Which release: 2.11.1 is upstream's newest. TorchAudio is in maintenance: its README says 2.11 "works with torch 2.11 and with every future torch release" (built against PyTorch's stable C ABI, TORCH_TARGET_VERSION 2.10; requirement torch>=2.11) and that there will be no release per torch version -- so there is no 2.15 or 2.16 and 2.11.1 is the one for torch 2.16.0. What is built (upstream's setup.py, unchanged): torchaudio/lib/_torchaudio.so and libtorchaudio.so, which torchaudio loads with torch.ops.load_library; limited-API modules that link libtorch, not libtorch_python. RNN-T and forced alignment are on (upstream's default). Not built: CUDA kernels and the CUDA CTC decoder (CPU only), OpenMP (the pytorch component is built without it). Not part of this release at all: audio file I/O through FFmpeg or SoX. TorchAudio 2.9 removed both backends; torchaudio.load()/save() now call TorchCodec, which is not ported, and raise ImportError naming it. Sound files are read and written with python3-soundfile (libsndfile) instead.
 - Imported, not linked: torch, whose libtorch lives in opt/pytorch, which no package lists as provided (porting-hazards 222).
 - Where the pytorch component installs libtorch on a target. QNX's loader does not expand $ORIGIN and takes DT_RPATH first, so the modules get this absolute run path.
 - setup.py imports torch and builds with torch.utils.cpp_extension. A cross build cannot import the target's torch, so the build venv gets upstream's Linux CPU wheel of the same release, for the build machine only: its Python code (cpp_extension) runs, none of its files is packaged, and its headers and libraries are not used (see the sitecustomize below). The same wheel as python3-torchvision's.
@@ -169,7 +169,7 @@ The complete list is `stage/<arch>/.manifest/python3-torchaudio` after a build.
 ls dists/8.0/*/ | grep '^python3-torchaudio-'
 ```
 
-This writes `python3-torchaudio-<ver>-r0.tar.gz` (run time) and `python3-torchaudio-dev-<ver>-r0.tar.gz` (headers, pkg-config, CMake files, static libraries), the matching `.apk` files, and updates the repository index. The run-time dependencies recorded in the package are computed from the binaries.
+This writes `python3-torchaudio-<ver>-r0.tar.gz` (run time), the matching `.apk` files, and updates the repository index. The run-time dependencies recorded in the package are computed from the binaries.
 
 ## Run it on a target
 
@@ -251,8 +251,10 @@ Results recorded in [`tests/results/`](../../tests/results/) (`scripts/record-re
 |---|---|---|---|---|---|---|
 | aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | python3-torchaudio 2.11.1-r0 | ✅ PASS | 2026-12-19 | [log](../../tests/logs/8.0.6/aarch64le/python3-torchaudio-2.11.1-r0.log) |
 | aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | python3-torchaudio 2.11.1-r0 | ✅ PASS | 2026-12-21 | [log](../../tests/logs/8.0.6/aarch64le/python3-torchaudio-2.11.1-r0.log) |
+| aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | python3-torchaudio 2.11.1-r1 | ✅ PASS | 2026-12-29 | [log](../../tests/logs/8.0.6/aarch64le/python3-torchaudio-2.11.1-r1.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | python3-torchaudio 2.11.1-r0 | ✅ PASS | 2026-12-19 | [log](../../tests/logs/8.0.6/x86_64/python3-torchaudio-2.11.1-r0.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | python3-torchaudio 2.11.1-r0 | ✅ PASS | 2026-12-21 | [log](../../tests/logs/8.0.6/x86_64/python3-torchaudio-2.11.1-r0.log) |
+| x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | python3-torchaudio 2.11.1-r1 | ✅ PASS | 2026-12-29 | [log](../../tests/logs/8.0.6/x86_64/python3-torchaudio-2.11.1-r1.log) |
 
 The targets are stock QNX SDP 8.0 QEMU images; [docs/qemu-test-vms.md](../../docs/qemu-test-vms.md) shows how to build the same ones and run the same commands yourself.
 
@@ -275,7 +277,7 @@ VERSION=2.11.1; GIT=https://github.com/pytorch/audio.git; REF=v2.11.1
 # its README says 2.11 "works with torch 2.11 and with every future torch
 # release" (built against PyTorch's stable C ABI, TORCH_TARGET_VERSION 2.10;
 # requirement torch>=2.11) and that there will be no release per torch
-# version -- so there is no 2.15 and 2.11.1 is the one for torch 2.15.0.
+# version -- so there is no 2.15 or 2.16 and 2.11.1 is the one for torch 2.16.0.
 #
 # What is built (upstream's setup.py, unchanged): torchaudio/lib/_torchaudio.so
 # and libtorchaudio.so, which torchaudio loads with torch.ops.load_library;
@@ -303,13 +305,13 @@ PT_LIBDIR="$PREFIX/opt/pytorch/lib"
 # code (cpp_extension) runs, none of its files is packaged, and its headers and
 # libraries are not used (see the sitecustomize below). The same wheel as
 # python3-torchvision's.
-HOST_TORCH_WHL=torch-2.15.0+cpu-cp314-cp314-manylinux_2_28_x86_64.whl
-HOST_TORCH_URL=https://download-r2.pytorch.org/whl/cpu/torch-2.15.0%2Bcpu-cp314-cp314-manylinux_2_28_x86_64.whl
-HOST_TORCH_SHA256=f089c94912c955269a20e5fee6b6a371209b610849c9ece26e908a748d87a723
+HOST_TORCH_WHL=torch-2.16.0+cpu-cp314-cp314-manylinux_2_28_x86_64.whl
+HOST_TORCH_URL=https://download-r2.pytorch.org/whl/cpu/torch-2.16.0%2Bcpu-cp314-cp314-manylinux_2_28_x86_64.whl
+HOST_TORCH_SHA256=829879eec072385f61e5bd371a2e55fd8e6e23068e58eb6562ea5c933a3fd47e
 do_configure() {
   local pt="$STAGE$PREFIX/opt/pytorch" sp="$STAGE$PREFIX/lib/python$QNX_PYV/site-packages" w="$WS/dist/$HOST_TORCH_WHL"
   local tv; tv=$(sed -n 's/^VERSION=\([^;]*\).*/\1/p' "$WS/ports/pytorch/recipe.sh")
-  [ "$tv" = 2.15.0 ] || { echo "ports/pytorch builds $tv, the build-machine torch here is 2.15.0: update HOST_TORCH_*"; return 1; }
+  [ "$tv" = 2.16.0 ] || { echo "ports/pytorch builds $tv, the build-machine torch here is 2.16.0: update HOST_TORCH_*"; return 1; }
   [ -f "$pt/lib/libtorch_cpu.so" ] && [ -f "$pt/include/torch/csrc/stable/library.h" ] || { echo "no staged libtorch in $pt: build the pytorch component first"; return 1; }
   [ -f "$sp/torch/__init__.py" ] || { echo "no staged torch package: build python3-torch first"; return 1; }
   mkdir -p "$WS/dist"

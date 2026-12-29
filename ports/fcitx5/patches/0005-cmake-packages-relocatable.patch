@@ -1,0 +1,98 @@
+Installed CMake packages: paths relative to the package files
+
+The installed CMake packages name absolute install paths:
+- Fcitx5UtilsConfig.cmake sets FCITX_INSTALL_CMAKECONFIG_DIR to
+  /usr/local/lib/cmake, and add-ons include
+  "${FCITX_INSTALL_CMAKECONFIG_DIR}/Fcitx5Utils/Fcitx5CompilerSettings.cmake";
+- the exported targets Fcitx5::Utils, Fcitx5::Config and Fcitx5::Core carry
+  /usr/local/include/Fcitx5/... as their include directory
+  (CMAKE_INSTALL_FULL_INCLUDEDIR);
+- each Fcitx5Module<Name>Config.cmake does the same for the module's
+  public header.
+In a cross build the packages are found in the staging tree, and those
+paths name the build machine's own /usr/local: configuring an add-on stops
+with 'Imported target "Fcitx5::Core" includes non-existent path'. The
+directory of the config files is now taken from where the file itself is,
+the exported targets use the relative include directory (CMake then makes
+it relative to the package), and the module packages find their header
+directory relative to themselves. A normal installation gets the same
+paths as before.
+
+Upstream-Status: Pending
+
+--- a/src/lib/fcitx-config/CMakeLists.txt
++++ b/src/lib/fcitx-config/CMakeLists.txt
+@@ -42,7 +42,7 @@ set_target_properties(Fcitx5Config
+ target_include_directories(Fcitx5Config PUBLIC
+     $<BUILD_INTERFACE:${CMAKE_CURRENT_SOURCE_DIR}/..>
+     $<BUILD_INTERFACE:${CMAKE_CURRENT_BINARY_DIR}/..>
+-    $<INSTALL_INTERFACE:${CMAKE_INSTALL_FULL_INCLUDEDIR}/Fcitx5/Config>)
++    $<INSTALL_INTERFACE:${CMAKE_INSTALL_INCLUDEDIR}/Fcitx5/Config>)
+ target_link_libraries(Fcitx5Config PUBLIC Fcitx5::Utils)
+ 
+ configure_file(Fcitx5Config.pc.in ${CMAKE_CURRENT_BINARY_DIR}/Fcitx5Config.pc @ONLY)
+--- a/src/lib/fcitx-utils/CMakeLists.txt
++++ b/src/lib/fcitx-utils/CMakeLists.txt
+@@ -159,7 +159,7 @@ set_target_properties(Fcitx5Utils
+ target_include_directories(Fcitx5Utils PUBLIC
+     $<BUILD_INTERFACE:${CMAKE_CURRENT_SOURCE_DIR}/..>
+     $<BUILD_INTERFACE:${CMAKE_CURRENT_BINARY_DIR}/..>
+-    $<INSTALL_INTERFACE:${CMAKE_INSTALL_FULL_INCLUDEDIR}/Fcitx5/Utils>)
++    $<INSTALL_INTERFACE:${CMAKE_INSTALL_INCLUDEDIR}/Fcitx5/Utils>)
+ target_link_libraries(Fcitx5Utils PRIVATE LibIntl::LibIntl Pthread::Pthread)
+ if(LIBKVM_FOUND)
+     target_link_libraries(Fcitx5Utils PRIVATE LibKVM::LibKVM)
+--- a/src/lib/fcitx-utils/Fcitx5Macros.cmake
++++ b/src/lib/fcitx-utils/Fcitx5Macros.cmake
+@@ -117,6 +117,12 @@ macro(fcitx5_export_module EXPORTNAME)
+         set(FEM_LIB_INSTALL_DIR "${FCITX_INSTALL_LIBDIR}")
+     endif()
+     set(FEM_EXPORTNAME "${EXPORTNAME}")
++    # The installed config file finds the headers relative to itself, so that
++    # the package also works from a staging tree (cross build).
++    set(_MODULE_HEADER_RELDIR "")
++    if (IS_ABSOLUTE "${_MODULE_HEADER_DIR}" AND IS_ABSOLUTE "${FEM_LIB_INSTALL_DIR}")
++        file(RELATIVE_PATH _MODULE_HEADER_RELDIR "${FEM_LIB_INSTALL_DIR}/cmake/Fcitx5Module${EXPORTNAME}" "${_MODULE_HEADER_DIR}")
++    endif()
+     add_library(${FEM_TARGET}-interface INTERFACE)
+     add_library(Fcitx5::Module::${EXPORTNAME} ALIAS ${FEM_TARGET}-interface)
+     set_target_properties(${FEM_TARGET}-interface PROPERTIES INTERFACE_INCLUDE_DIRECTORIES "${FEM_BUILD_INCLUDE_DIRECTORIES}")
+--- a/src/lib/fcitx-utils/Fcitx5ModuleTemplate.cmake.in
++++ b/src/lib/fcitx-utils/Fcitx5ModuleTemplate.cmake.in
+@@ -4,4 +4,10 @@ endif()
+ 
+ add_library(@FEM_TARGET@-interface INTERFACE)
+ add_library(Fcitx5::Module::@FEM_EXPORTNAME@ ALIAS @FEM_TARGET@-interface)
+-set_target_properties(@FEM_TARGET@-interface PROPERTIES INTERFACE_INCLUDE_DIRECTORIES "@_MODULE_HEADER_DIR@")
++if ("@_MODULE_HEADER_RELDIR@" STREQUAL "" OR NOT EXISTS "${CMAKE_CURRENT_LIST_DIR}/@_MODULE_HEADER_RELDIR@")
++    set(_fcitx5_module_header_dir "@_MODULE_HEADER_DIR@")
++else()
++    get_filename_component(_fcitx5_module_header_dir "${CMAKE_CURRENT_LIST_DIR}/@_MODULE_HEADER_RELDIR@" ABSOLUTE)
++endif()
++set_target_properties(@FEM_TARGET@-interface PROPERTIES INTERFACE_INCLUDE_DIRECTORIES "${_fcitx5_module_header_dir}")
++unset(_fcitx5_module_header_dir)
+--- a/src/lib/fcitx-utils/Fcitx5UtilsConfig.cmake.in
++++ b/src/lib/fcitx-utils/Fcitx5UtilsConfig.cmake.in
+@@ -4,7 +4,10 @@ include("${CMAKE_CURRENT_LIST_DIR}/Fcitx5UtilsTargets.cmake")
+ include("${CMAKE_CURRENT_LIST_DIR}/Fcitx5Macros.cmake")
+ 
+ set(FCITX_SYS_INSTALL_PREFIX "@FCITX_INSTALL_PREFIX@")
+-set(FCITX_INSTALL_CMAKECONFIG_DIR "@FCITX_INSTALL_CMAKECONFIG_DIR@")
++# The directory this file was found in, not the configured install path: in
++# a cross build the packages are in a staging tree, and add-ons include
++# "${FCITX_INSTALL_CMAKECONFIG_DIR}/Fcitx5Utils/Fcitx5CompilerSettings.cmake".
++get_filename_component(FCITX_INSTALL_CMAKECONFIG_DIR "${CMAKE_CURRENT_LIST_DIR}/.." ABSOLUTE)
+ 
+ set(_default_FCITX_INSTALL_USE_FCITX_SYS_PATHS Off)
+ if (NOT DEFINED FCITX_INSTALL_USE_FCITX_SYS_PATHS)
+--- a/src/lib/fcitx/CMakeLists.txt
++++ b/src/lib/fcitx/CMakeLists.txt
+@@ -87,7 +87,7 @@ endif()
+ target_include_directories(Fcitx5Core PUBLIC
+     $<BUILD_INTERFACE:${CMAKE_CURRENT_SOURCE_DIR}/..>
+     $<BUILD_INTERFACE:${CMAKE_CURRENT_BINARY_DIR}/..>
+-    $<INSTALL_INTERFACE:${CMAKE_INSTALL_FULL_INCLUDEDIR}/Fcitx5/Core>)
++    $<INSTALL_INTERFACE:${CMAKE_INSTALL_INCLUDEDIR}/Fcitx5/Core>)
+ target_link_libraries(Fcitx5Core PUBLIC Fcitx5::Config Fcitx5::Utils PRIVATE LibIntl::LibIntl)
+ if (ENABLE_KEYBOARD)
+     target_link_libraries(Fcitx5Core PRIVATE XKBCommon::XKBCommon)

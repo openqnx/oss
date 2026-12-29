@@ -1,0 +1,71 @@
+v8: static_asserts in discarded branches, for GCC 12
+
+Inside a template, GCC before 13 evaluates a static_assert that does not
+depend on a template parameter even when it is in the discarded branch of an
+"if constexpr" (C++ issue CWG2518 allows it since): "static assertion failed"
+for the pointer-compression branch of the Smi comparisons in a build without
+pointer compression, and for the typed array element types IterableForEach
+leaves out. The condition of the branch is made part of the assertion, so
+each one still checks the same thing wherever its branch is compiled.
+
+Upstream-Status: suitable for upstream (GCC 12; V8 asks for a newer one)
+
+---
+
+diff --git a/deps/v8/src/builtins/builtins-iterator-inl.h b/deps/v8/src/builtins/builtins-iterator-inl.h
+index a8632ba9..151c5220 100644
+--- a/deps/v8/src/builtins/builtins-iterator-inl.h
++++ b/deps/v8/src/builtins/builtins-iterator-inl.h
+@@ -251,10 +251,12 @@ MaybeDirectHandle<Object> IterableForEach(Isolate* isolate,
+ #define TYPED_ARRAY_CASE(Type, type, TYPE, ctype)                           \
+   case TYPE##_ELEMENTS:                                                     \
+   case RAB_GSAB_##TYPE##_ELEMENTS: {                                        \
+-    if constexpr (!(std::is_same_v<ctype, uint64_t> ||                      \
+-                    (!std::is_same_v<int, int64_t> &&                       \
+-                     (std::is_same_v<ctype, int64_t> ||                     \
+-                      std::is_same_v<ctype, uint32_t>)))) {                 \
++    constexpr bool kFitsVisitors =                                          \
++        !(std::is_same_v<ctype, uint64_t> ||                                \
++          (!std::is_same_v<int, int64_t> &&                                 \
++           (std::is_same_v<ctype, int64_t> ||                               \
++            std::is_same_v<ctype, uint32_t>)));                             \
++    if constexpr (kFitsVisitors) {                                          \
+       for (size_t i = 0; i < len; ++i) {                                    \
+         if (typed_array->WasDetached()) {                                   \
+           isolate->Throw(*isolate->factory()->NewTypeError(                 \
+@@ -272,10 +274,14 @@ MaybeDirectHandle<Object> IterableForEach(Isolate* isolate,
+             return MaybeDirectHandle<Object>();                             \
+           }                                                                 \
+         } else {                                                            \
+-          static_assert(std::numeric_limits<ctype>::max() <=                \
+-                        std::numeric_limits<int>::max());                   \
+-          static_assert(std::numeric_limits<ctype>::min() >=                \
+-                        std::numeric_limits<int>::min());                   \
++          static_assert(!kFitsVisitors ||                                   \
++                        std::is_floating_point_v<ctype> ||                  \
++                        std::numeric_limits<ctype>::max() <=                \
++                            std::numeric_limits<int>::max());               \
++          static_assert(!kFitsVisitors ||                                   \
++                        std::is_floating_point_v<ctype> ||                  \
++                        std::numeric_limits<ctype>::min() >=                \
++                            std::numeric_limits<int>::min());               \
+           if (!int_visitor(static_cast<int>(val))) {                        \
+             return MaybeDirectHandle<Object>();                             \
+           }                                                                 \
+diff --git a/deps/v8/src/compiler/turboshaft/assembler.h b/deps/v8/src/compiler/turboshaft/assembler.h
+index 85ca7d42..6eed29a1 100644
+--- a/deps/v8/src/compiler/turboshaft/assembler.h
++++ b/deps/v8/src/compiler/turboshaft/assembler.h
+@@ -1835,8 +1835,10 @@ class AssemblerOpInterface : public Next {
+     if constexpr (kTaggedSize == kInt64Size) {                             \
+       return IntPtrOpName(l, r);                                           \
+     } else {                                                               \
+-      static_assert(kTaggedSize == kInt32Size);                            \
+-      static_assert(v8::internal::SmiValuesAre31Bits());                   \
++      static_assert(kTaggedSize == kInt64Size ||                           \
++                    kTaggedSize == kInt32Size);                            \
++      static_assert(kTaggedSize == kInt64Size ||                           \
++                    v8::internal::SmiValuesAre31Bits());                   \
+       return Int32OpName(TruncateWordPtrToWord32(l),                       \
+                          TruncateWordPtrToWord32(r));                      \
+     }                                                                      \

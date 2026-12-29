@@ -1,0 +1,25 @@
+Read the configuration from the directory it is installed to.
+
+meson installs airscan.conf and the dll.d entry under <sysconfdir>/sane.d,
+but the backend looks for airscan.conf in "/etc/sane.d/" whatever the
+prefix is (CONFIG_SANE_CONFIG_DIR, which airscan.h only sets when the
+build has not). With a prefix of /usr/local the installed airscan.conf was
+never read. Pass the installation directory to the compiler.
+
+Upstream-Status: Pending
+
+--- a/meson.build
++++ b/meson.build
+@@ -39,6 +39,12 @@
+   'sane_strstatus.c',
+ ]
+ 
++# The backend reads its configuration from the directory it is installed to
++add_project_arguments(
++  '-DCONFIG_SANE_CONFIG_DIR="' + join_paths(get_option('prefix'), get_option('sysconfdir'), 'sane.d') + '/"',
++  language: ['c', 'cpp']
++)
++
+ cc = meson.get_compiler('c')
+ m_dep = cc.find_library('m', required : false)
+ 

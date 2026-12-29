@@ -1,0 +1,47 @@
+Build the module against the installed sentencepiece libraries on request.
+
+setup.py only knows static libraries: it links libsentencepiece.a and every
+abseil, protobuf and FlatBuffers archive of a CMake build directory next to
+it, or runs build_bundled.sh, which builds the bundled C++ sources with the
+build machine's compiler and downloads protobuf, abseil and FlatBuffers. A
+QNX package of the module is cross built and uses the shared libraries of
+the sentencepiece component, as the 0.2.1 module did through pkg-config.
+With SENTENCEPIECE_USE_INSTALLED set in the environment the extension is
+compiled against the installed headers and linked with the libraries
+pkg-config names; the internal headers the binding needs are taken from the
+bundled sources of the same version.
+
+Upstream-Status: Inappropriate [packaging for a cross-built shared library]
+
+--- a/setup.py
++++ b/setup.py
+@@ -99,6 +99,29 @@
+   """Override build_extension to run cmake."""
+ 
+   def build_extension(self, ext):
++    if os.environ.get('SENTENCEPIECE_USE_INSTALLED'):
++      # Link the installed shared libraries of the same version (found with
++      # pkg-config) instead of static libraries built here. The internal
++      # headers the binding includes (util.h, filesystem.h, the Lite
++      # processor and converter) come from the sources this distribution
++      # carries; their code is in the two installed libraries.
++      pc = ['sentencepiece', 'protobuf-lite', 'absl_status', 'absl_statusor',
++            'absl_strings', 'absl_synchronization', 'absl_flat_hash_map',
++            'absl_random_random', 'absl_span', 'absl_function_ref']
++      def pkgconfig(arg):
++        return subprocess.check_output(['pkg-config', arg] + pc).decode().split()
++      cflags = ['-std=c++20', '-I./sentencepiece/src', '-I./sentencepiece/lite',
++                '-I./sentencepiece', '-Wno-unused-function'] + pkgconfig('--cflags')
++      if is_gil_disabled():
++        cflags.append('-DPy_GIL_DISABLED')
++      libs = ['-Wl,--as-needed'] + pkgconfig('--libs')
++      print('## cflags={}'.format(' '.join(cflags)))
++      print('## libs={}'.format(' '.join(libs)))
++      ext.extra_compile_args = cflags
++      ext.extra_link_args = libs
++      _build_ext.build_extension(self, ext)
++      return
++
+     cflags, libs = get_cflags_and_libs('../build')
+     abseil_libs = find_abseil_lib('../build')
+ 

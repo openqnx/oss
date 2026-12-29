@@ -1,0 +1,20 @@
+Do not link libstdc++ next to libc++ on QNX.
+
+The Rakefile adds "-lstdc++" to every program. The C++ runtime of the QNX
+compiler is libc++ (the driver links it itself, and every C++ library the
+programs use is built against it), so the explicit flag made each program
+load a second, unused C++ runtime (NEEDED libstdc++.so.6 and libc++.so.2).
+The compiler driver's own choice is enough.
+
+Upstream-Status: QNX-specific
+
+--- a/Rakefile
++++ b/Rakefile
+@@ -1226,7 +1226,6 @@
+   :stdcppfs,
+   :qt_non_gui,
+   :gmp,
+-  "-lstdc++",
+ ]
+ 
+ $common_libs += [:cmark]   if c?(:BUILD_GUI)

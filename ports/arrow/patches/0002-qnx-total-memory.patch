@@ -1,0 +1,25 @@
+QNX: report the installed memory
+
+arrow::internal::GetTotalMemoryBytes() knows Windows, macOS and Linux and
+returns 0 on every other system. QNX gives the number of physical pages
+with sysconf(_SC_PHYS_PAGES).
+
+Upstream-Status: Pending
+
+--- a/cpp/src/arrow/util/io_util.cc
++++ b/cpp/src/arrow/util/io_util.cc
+@@ -2237,6 +2237,14 @@
+     return -1;
+   }
+   return static_cast<int64_t>(info.totalram * info.mem_unit);
++#elif defined(__QNXNTO__)
++  const long pages = sysconf(_SC_PHYS_PAGES);
++  const long page_size = sysconf(_SC_PAGESIZE);
++  if (pages <= 0 || page_size <= 0) {
++    ARROW_LOG(WARNING) << "Failed to resolve total RAM size: " << std::strerror(errno);
++    return -1;
++  }
++  return static_cast<int64_t>(pages) * static_cast<int64_t>(page_size);
+ #else
+   return 0;
+ #endif

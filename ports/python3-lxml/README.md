@@ -1,4 +1,4 @@
-# python3-lxml 6.1.3
+# python3-lxml 6.2.1
 
 > Pythonic XML processing library combining libxml2/libxslt with ElementTree
 
@@ -6,8 +6,8 @@
 
 | | |
 |---|---|
-| Upstream | https://files.pythonhosted.org/packages/23/ad/28ecd7cb894d172f3c9c80a075eeeb2017ac62e3632cee05a5f9493547eb/lxml-6.1.3.tar.gz |
-| SHA-256 | `45222d94ddd511536f3b2f7d9deae3b2339b4ce0f075f1ca25703b07cad9dd21` |
+| Upstream | https://files.pythonhosted.org/packages/7c/b6/bf9f4746ced527642368ca56a9afe7f8c640fbf672c0f3d64d90f3d4a11f/lxml-6.2.1.tar.gz |
+| SHA-256 | `6cb01e7459e7a99d0e446ef323ec4e2c50549407d606756d1ed5f3e0dc82b8c6` |
 | Build system | custom (see recipe) |
 | QNX patches | 0 |
 | Build dependencies | [`python3`](../python3/) [`libxml2`](../libxml2/) [`libxslt`](../libxslt/) [`zlib`](../zlib/) |
@@ -79,10 +79,10 @@ source ./env.sh aarch64le              # or x86_64; once per shell
 ### 2. Get the upstream source
 
 ```bash
-URL=https://files.pythonhosted.org/packages/23/ad/28ecd7cb894d172f3c9c80a075eeeb2017ac62e3632cee05a5f9493547eb/lxml-6.1.3.tar.gz
+URL=https://files.pythonhosted.org/packages/7c/b6/bf9f4746ced527642368ca56a9afe7f8c640fbf672c0f3d64d90f3d4a11f/lxml-6.2.1.tar.gz
 mkdir -p dist src/python3-lxml
 curl -fL -o dist/$(basename $URL) $URL
-echo "45222d94ddd511536f3b2f7d9deae3b2339b4ce0f075f1ca25703b07cad9dd21  dist/$(basename $URL)" | sha256sum -c -
+echo "6cb01e7459e7a99d0e446ef323ec4e2c50549407d606756d1ed5f3e0dc82b8c6  dist/$(basename $URL)" | sha256sum -c -
 tar xf dist/$(basename $URL) -C src/python3-lxml --strip-components=1
 ```
 
@@ -99,7 +99,7 @@ S=src/python3-lxml; B=build/$QNX_ARCH/python3-lxml; mkdir -p $B
 ```
 
 ```bash
-do_configure() { qnx_py_venv "setuptools>=77" "Cython>=3.2.9,<3.3"; }
+do_configure() { qnx_py_venv "setuptools>=77" "Cython>=3.3.2,<3.4"; }
 ```
 
 ```bash
@@ -133,7 +133,7 @@ The complete list is `stage/<arch>/.manifest/python3-lxml` after a build.
 ls dists/8.0/*/ | grep '^python3-lxml-'
 ```
 
-This writes `python3-lxml-<ver>-r0.tar.gz` (run time) and `python3-lxml-dev-<ver>-r0.tar.gz` (headers, pkg-config, CMake files, static libraries), the matching `.apk` files, and updates the repository index. The run-time dependencies recorded in the package are computed from the binaries.
+This writes `python3-lxml-<ver>-r0.tar.gz` (run time), the matching `.apk` files, and updates the repository index. The run-time dependencies recorded in the package are computed from the binaries.
 
 ## Run it on a target
 
@@ -212,16 +212,18 @@ Results recorded in [`tests/results/`](../../tests/results/) (`scripts/record-re
 | aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | python3-lxml 6.1.3-r0 | ✅ PASS | 2026-11-25 | [log](../../tests/logs/8.0.6/aarch64le/python3-lxml-6.1.3-r0.log) |
 | aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | python3-lxml 6.1.3-r1 | ✅ PASS | 2026-11-28 | [log](../../tests/logs/8.0.6/aarch64le/python3-lxml-6.1.3-r1.log) |
 | aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | python3-lxml 6.1.3-r2 | ✅ PASS | 2026-12-08 | [log](../../tests/logs/8.0.6/aarch64le/python3-lxml-6.1.3-r2.log) |
+| aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | python3-lxml 6.2.1-r0 | ✅ PASS | 2026-12-29 | [log](../../tests/logs/8.0.6/aarch64le/python3-lxml-6.2.1-r0.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image | apk:local-dists | python3-lxml 6.1.3-r0 | ✅ PASS | 2026-11-01 | [log](../../tests/logs/x86_64/python3-lxml-6.1.3-r0.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | python3-lxml 6.1.3-r0 | ✅ PASS | 2026-11-24 | [log](../../tests/logs/8.0.6/x86_64/python3-lxml-6.1.3-r0.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | python3-lxml 6.1.3-r1 | ✅ PASS | 2026-11-27 | [log](../../tests/logs/8.0.6/x86_64/python3-lxml-6.1.3-r1.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | python3-lxml 6.1.3-r2 | ✅ PASS | 2026-12-08 | [log](../../tests/logs/8.0.6/x86_64/python3-lxml-6.1.3-r2.log) |
+| x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | python3-lxml 6.2.1-r0 | ✅ PASS | 2026-12-29 | [log](../../tests/logs/8.0.6/x86_64/python3-lxml-6.2.1-r0.log) |
 
 The targets are stock QNX SDP 8.0 QEMU images; [docs/qemu-test-vms.md](../../docs/qemu-test-vms.md) shows how to build the same ones and run the same commands yourself.
 
 ## Versions
 
-This recipe builds **6.1.3**. Every version stays available: packages in `dists/8.0/<arch>/` (`apk add python3-lxml=<version>`), sources in `ported/python3-lxml/<version>/`, results per version in `tests/results/`. Newer upstream releases: `scripts/check-updates python3-lxml`; port one with `scripts/port-update python3-lxml`.
+This recipe builds **6.2.1**. Kept from earlier: `6.1.3` ([recipe and patches](versions/6.1.3/)). Every version stays available: packages in `dists/8.0/<arch>/` (`apk add python3-lxml=<version>`), sources in `ported/python3-lxml/<version>/`, results per version in `tests/results/`. Newer upstream releases: `scripts/check-updates python3-lxml`; port one with `scripts/port-update python3-lxml`.
 
 <details><summary>recipe.sh</summary>
 
@@ -233,15 +235,15 @@ This recipe builds **6.1.3**. Every version stays available: packages in `dists/
 # pkg-config in staging). The source distribution carries the C files
 # Cython generated; the build still asks for Cython (pyproject.toml), which
 # the build venv provides.
-VERSION=6.1.3
-TARBALL=https://files.pythonhosted.org/packages/23/ad/28ecd7cb894d172f3c9c80a075eeeb2017ac62e3632cee05a5f9493547eb/lxml-6.1.3.tar.gz
-SHA256=45222d94ddd511536f3b2f7d9deae3b2339b4ce0f075f1ca25703b07cad9dd21
+VERSION=6.2.1
+TARBALL=https://files.pythonhosted.org/packages/7c/b6/bf9f4746ced527642368ca56a9afe7f8c640fbf672c0f3d64d90f3d4a11f/lxml-6.2.1.tar.gz
+SHA256=6cb01e7459e7a99d0e446ef323ec4e2c50549407d606756d1ed5f3e0dc82b8c6
 DEPS="python3 libxml2 libxslt zlib"
 RUNTIME_DEPS="python3"
 BUILDSYS=custom
 source "$WS/scripts/lib/pywheel.sh"
 do_fetch() { qnx_py_fetch_sdist; }
-do_configure() { qnx_py_venv "setuptools>=77" "Cython>=3.2.9,<3.3"; }
+do_configure() { qnx_py_venv "setuptools>=77" "Cython>=3.3.2,<3.4"; }
 do_build() {
   rm -rf "$S/build"   # setuptools' build tree is in the source: no stale objects
   CFLAGS="-O2 -D_QNX_SOURCE -I$STAGE$PREFIX/include/python$QNX_PYV" \

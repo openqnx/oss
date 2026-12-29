@@ -1,0 +1,28 @@
+Why: on aarch64 every start of node ended in SIGSEGV inside QNX's dynamic
+loader, before main(). V8 aligns its embedded builtins to 64 KiB (the largest
+page size of an arm64 Linux); the linker then splits the program text into two
+executable PT_LOAD segments, and QNX 8.0 cannot start a program with two of
+them (a ten-line C program with a ".balign 65536" in .text shows the same).
+The alignment serves Linux's remapping of the builtins only. QNX has 4 KiB
+pages: align to that, and the text stays one segment.
+
+--- a/deps/v8/src/snapshot/embedded/platform-embedded-file-writer-generic.cc
++++ b/deps/v8/src/snapshot/embedded/platform-embedded-file-writer-generic.cc
+@@ -70,7 +70,7 @@
+   if (target_os_ == EmbeddedTargetOs::kAndroid) {
+     fprintf(fp_, ".balign 16384\n");
+   } else {
+-    fprintf(fp_, ".balign 65536\n");
++    fprintf(fp_, ".balign 4096\n");  // QNX: see the patch text
+   }
+ #else
+   fprintf(fp_, ".balign 4096\n");
+@@ -87,7 +87,7 @@
+   if (target_os_ == EmbeddedTargetOs::kAndroid) {
+     fprintf(fp_, ".balign 16384\n");
+   } else {
+-    fprintf(fp_, ".balign 65536\n");
++    fprintf(fp_, ".balign 4096\n");  // QNX: see the patch text
+   }
+ #else
+   fprintf(fp_, ".balign 4096\n");

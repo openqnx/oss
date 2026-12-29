@@ -1,0 +1,179 @@
+Use QNX's termios: speeds as numbers, IHFLOW/OHFLOW, PARSTK, locks that may be missing.
+
+QNX's <termios.h> differs from the Linux/BSD one the library is written for:
+
+- There are B constants up to B115200 only, and each is the rate itself
+  (speed_t is the number of bits per second). B230400/B460800 are left out
+  of the table where they do not exist, and a rate that is not in the
+  table is passed to cfsetospeed()/cfsetispeed() as it is and read back
+  with cfgetospeed(), so sp_set_baudrate() takes any rate the driver can
+  produce instead of answering "not supported".
+- There is no CRTSCTS. RTS/CTS flow control is IHFLOW|OHFLOW in c_cflag.
+  set_config() sets CRTSCTS in c_iflag; with the QNX values that would be
+  IGNBRK|BRKINT. On QNX the flag goes to c_cflag, where get_config() reads
+  it (both bits must be set to report flow control).
+- Mark/space parity is PARSTK (with PARODD for mark), used as CMSPAR.
+- -std=c99 hides strdup, realpath, PATH_MAX and the termios flags above
+  unless _QNX_SOURCE is defined.
+- sp_open() takes an advisory lock with flock() and then asks for
+  TIOCEXCL. A QNX resource manager that implements neither answers ENOSYS
+  (ENOTSUP), which says the device cannot be locked, not that someone
+  else holds it: the port is opened without the lock, as the library
+  already does when TIOCEXCL answers EINVAL/ENOTTY. A lock held by
+  another process (EWOULDBLOCK) still fails.
+
+Upstream-Status: QNX-specific
+
+--- a/libserialport_internal.h
++++ b/libserialport_internal.h
+@@ -36,6 +36,16 @@
+ #define _POSIX_C_SOURCE 199309L
+ #endif
+ 
++#ifdef __QNXNTO__
++/*
++ * For what -std=c99 hides in the QNX headers: strdup, realpath, PATH_MAX,
++ * the timer macros, clock_gettime, and the QNX termios flags.
++ */
++#ifndef _QNX_SOURCE
++#define _QNX_SOURCE 1
++#endif
++#endif
++
+ #ifdef LIBSERIALPORT_ATBUILD
+ /* If building with autoconf, include the generated config.h. */
+ #include <config.h>
+@@ -111,6 +121,22 @@
+ #endif
+ #endif
+ 
++/*
++ * RTS/CTS flow control. QNX has no CRTSCTS: it has one c_cflag bit for each
++ * direction, IHFLOW (RTS, input) and OHFLOW (CTS, output).
++ * HWFLOW_FIELD is the termios field set_config() changes.
++ */
++#ifdef __QNXNTO__
++#define CRTSCTS (IHFLOW | OHFLOW)
++#define HWFLOW_FIELD c_cflag
++/* Mark/space ("stick") parity is PARSTK, with PARODD choosing mark. */
++#ifndef CMSPAR
++#define CMSPAR PARSTK
++#endif
++#else
++#define HWFLOW_FIELD c_iflag
++#endif
++
+ /* TIOCINQ/TIOCOUTQ is not available everywhere. */
+ #if !defined(TIOCINQ) && defined(FIONREAD)
+ #define TIOCINQ FIONREAD
+--- a/serialport.c
++++ b/serialport.c
+@@ -36,8 +36,10 @@ static const struct std_baudrate std_baudrates[] = {
+ 	BAUD(50), BAUD(75), BAUD(110), BAUD(134), BAUD(150), BAUD(200),
+ 	BAUD(300), BAUD(600), BAUD(1200), BAUD(1800), BAUD(2400), BAUD(4800),
+ 	BAUD(9600), BAUD(19200), BAUD(38400), BAUD(57600), BAUD(115200),
++#ifdef B230400
+ 	BAUD(230400),
+-#if !defined(__APPLE__) && !defined(__OpenBSD__)
++#endif
++#if !defined(__APPLE__) && !defined(__OpenBSD__) && defined(B460800)
+ 	BAUD(460800),
+ #endif
+ #endif
+@@ -586,9 +588,19 @@ SP_API enum sp_return sp_open(struct sp_port *port, enum sp_mode flags)
+ 	 * descriptor is already locked by another process.
+ 	 */
+ #ifdef HAVE_FLOCK
++#ifdef __QNXNTO__
++	/*
++	 * A QNX resource manager without advisory locks answers ENOSYS (or
++	 * ENOTSUP): the device cannot be locked, which is not the same as
++	 * being locked by somebody else (EWOULDBLOCK).
++	 */
++	if (flock(port->fd, LOCK_EX | LOCK_NB) < 0 && errno != ENOSYS && errno != ENOTSUP)
++		RETURN_FAIL("flock() failed");
++#else
+ 	if (flock(port->fd, LOCK_EX | LOCK_NB) < 0)
+ 		RETURN_FAIL("flock() failed");
+ #endif
++#endif
+ 
+ #ifdef TIOCEXCL
+ 	/*
+@@ -596,7 +608,16 @@ SP_API enum sp_return sp_open(struct sp_port *port, enum sp_mode flags)
+ 	 * lead to EINVAL or ENOTTY.
+ 	 * These errors aren't fatal and can be ignored.
+ 	 */
+-	if (ioctl(port->fd, TIOCEXCL) < 0 && errno != EINVAL && errno != ENOTTY)
++	if (ioctl(port->fd, TIOCEXCL) < 0 && errno != EINVAL && errno != ENOTTY
++#ifdef __QNXNTO__
++			/*
++			 * The answers of a QNX driver that does not know the request,
++			 * and of QNX to a port opened read-only (flock() above has
++			 * locked it already).
++			 */
++			&& errno != ENOSYS && errno != EBADF
++#endif
++			)
+ 		RETURN_FAIL("ioctl() failed");
+ #endif
+ 
+@@ -1821,6 +1842,9 @@ static enum sp_return get_config(struct sp_port *port, struct port_data *data,
+ 	if (i == NUM_STD_BAUDRATES) {
+ #ifdef __APPLE__
+ 		config->baudrate = (int)data->term.c_ispeed;
++#elif defined(__QNXNTO__)
++		/* speed_t is the rate itself. */
++		config->baudrate = (int)cfgetospeed(&data->term);
+ #elif defined(USE_TERMIOS_SPEED)
+ 		TRY(get_baudrate(port->fd, &config->baudrate));
+ #else
+@@ -1858,7 +1882,7 @@ static enum sp_return get_config(struct sp_port *port, struct port_data *data,
+ 
+ 	config->stopbits = (data->term.c_cflag & CSTOPB) ? 2 : 1;
+ 
+-	if (data->term.c_cflag & CRTSCTS) {
++	if ((data->term.c_cflag & CRTSCTS) == CRTSCTS) {
+ 		config->rts = SP_RTS_FLOW_CONTROL;
+ 		config->cts = SP_CTS_FLOW_CONTROL;
+ 	} else {
+@@ -2082,6 +2106,14 @@ static enum sp_return set_config(struct sp_port *port, struct port_data *data,
+ 			if (cfsetspeed(&data->term, B9600) < 0)
+ 				RETURN_FAIL("cfsetspeed() failed");
+ 			baud_nonstd = config->baudrate;
++#elif defined(__QNXNTO__)
++			/* speed_t is the rate itself: any rate the driver can
++			 * divide its clock to is set like a standard one. */
++			if (cfsetospeed(&data->term, (speed_t)config->baudrate) < 0)
++				RETURN_FAIL("cfsetospeed() failed");
++
++			if (cfsetispeed(&data->term, (speed_t)config->baudrate) < 0)
++				RETURN_FAIL("cfsetispeed() failed");
+ #elif defined(USE_TERMIOS_SPEED)
+ 			baud_nonstd = 1;
+ #else
+@@ -2179,12 +2211,12 @@ static enum sp_return set_config(struct sp_port *port, struct port_data *data,
+ 				data->cts_flow = 1;
+ 
+ 			if (data->rts_flow && data->cts_flow)
+-				data->term.c_iflag |= CRTSCTS;
++				data->term.HWFLOW_FIELD |= CRTSCTS;
+ 			else
+-				data->term.c_iflag &= ~CRTSCTS;
++				data->term.HWFLOW_FIELD &= ~CRTSCTS;
+ 		} else {
+ 			/* Asymmetric use of RTS/CTS not supported. */
+-			if (data->term.c_iflag & CRTSCTS) {
++			if (data->term.HWFLOW_FIELD & CRTSCTS) {
+ 				/* Flow control can only be disabled for both RTS & CTS together. */
+ 				if (config->rts >= 0 && config->rts != SP_RTS_FLOW_CONTROL) {
+ 					if (config->cts != SP_CTS_IGNORE)
+@@ -2203,7 +2235,7 @@ static enum sp_return set_config(struct sp_port *port, struct port_data *data,
+ 
+ 			if (config->rts >= 0) {
+ 				if (config->rts == SP_RTS_FLOW_CONTROL) {
+-					data->term.c_iflag |= CRTSCTS;
++					data->term.HWFLOW_FIELD |= CRTSCTS;
+ 				} else {
+ 					controlbits = TIOCM_RTS;
+ 					if (ioctl(port->fd, config->rts == SP_RTS_ON ? TIOCMBIS : TIOCMBIC,

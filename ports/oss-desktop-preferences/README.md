@@ -9,7 +9,7 @@
 | Upstream | see recipe.sh |
 | Build system | custom (see recipe) |
 | QNX patches | 0 |
-| Build dependencies | [`cups`](../cups/) [`cups-filters`](../cups-filters/) [`ippusbxd`](../ippusbxd/) [`avahi`](../avahi/) [`chrony`](../chrony/) [`tzdata`](../tzdata/) [`libpaper`](../libpaper/) |
+| Build dependencies | [`cups`](../cups/) [`cups-filters`](../cups-filters/) [`cups-browsed`](../cups-browsed/) [`ippusbxd`](../ippusbxd/) [`avahi`](../avahi/) [`chrony`](../chrony/) [`tzdata`](../tzdata/) [`libpaper`](../libpaper/) |
 | Run-time dependencies | none (QNX SDP only) |
 | Targets | QNX SDP 8.0 — `aarch64le`, `x86_64` |
 | On-target test | [`test_oss_desktop`](../../tests/src/) |
@@ -64,15 +64,15 @@ source ./env.sh aarch64le              # or x86_64; once per shell
 
 `env.sh` sets up the cross compiler (`qcc`/`q++`), the staging tree `stage/<arch>/usr/local` (= `/usr/local` on the target), pkg-config, and the CMake/Meson toolchain files.
 
-**Build the dependencies first** (43 component(s)), or let `qnxbuild` do it:
+**Build the dependencies first** (44 component(s)), or let `qnxbuild` do it:
 
 ```bash
-./scripts/qnxbuild cups cups-filters ippusbxd avahi chrony tzdata libpaper
+./scripts/qnxbuild cups cups-filters cups-browsed ippusbxd avahi chrony tzdata libpaper
 ```
 
-<details><summary>Full build chain (43)</summary>
+<details><summary>Full build chain (44)</summary>
 
-[`avahi`](../avahi/) [`brotli`](../brotli/) [`bzip2`](../bzip2/) [`chrony`](../chrony/) [`cups`](../cups/) [`cups-filters`](../cups-filters/) [`dbus`](../dbus/) [`expat`](../expat/) [`fontconfig`](../fontconfig/) [`freetype`](../freetype/) [`gdbm`](../gdbm/) [`gettext`](../gettext/) [`giflib`](../giflib/) [`glib`](../glib/) [`gobject-introspection`](../gobject-introspection/) [`ippusbxd`](../ippusbxd/) [`lcms2`](../lcms2/) [`libcupsfilters`](../libcupsfilters/) [`libdaemon`](../libdaemon/) [`libexif`](../libexif/) [`libffi`](../libffi/) [`libiconv`](../libiconv/) [`libjpeg-turbo`](../libjpeg-turbo/) [`libpaper`](../libpaper/) [`libpng`](../libpng/) [`libppd`](../libppd/) [`libtiff`](../libtiff/) [`libunistring`](../libunistring/) [`libusb`](../libusb/) [`libwebp`](../libwebp/) [`libxcrypt`](../libxcrypt/) [`libxml2`](../libxml2/) [`ncurses`](../ncurses/) [`openssl`](../openssl/) [`pcre2`](../pcre2/) [`pdfio`](../pdfio/) [`python3`](../python3/) [`readline`](../readline/) [`sqlite`](../sqlite/) [`tzdata`](../tzdata/) [`xz`](../xz/) [`zlib`](../zlib/) [`zstd`](../zstd/)
+[`avahi`](../avahi/) [`brotli`](../brotli/) [`bzip2`](../bzip2/) [`chrony`](../chrony/) [`cups`](../cups/) [`cups-browsed`](../cups-browsed/) [`cups-filters`](../cups-filters/) [`dbus`](../dbus/) [`expat`](../expat/) [`fontconfig`](../fontconfig/) [`freetype`](../freetype/) [`gdbm`](../gdbm/) [`gettext`](../gettext/) [`giflib`](../giflib/) [`glib`](../glib/) [`gobject-introspection`](../gobject-introspection/) [`ippusbxd`](../ippusbxd/) [`lcms2`](../lcms2/) [`libcupsfilters`](../libcupsfilters/) [`libdaemon`](../libdaemon/) [`libexif`](../libexif/) [`libffi`](../libffi/) [`libiconv`](../libiconv/) [`libjpeg-turbo`](../libjpeg-turbo/) [`libpaper`](../libpaper/) [`libpng`](../libpng/) [`libppd`](../libppd/) [`libtiff`](../libtiff/) [`libunistring`](../libunistring/) [`libusb`](../libusb/) [`libwebp`](../libwebp/) [`libxcrypt`](../libxcrypt/) [`libxml2`](../libxml2/) [`ncurses`](../ncurses/) [`openssl`](../openssl/) [`pcre2`](../pcre2/) [`pdfio`](../pdfio/) [`python3`](../python3/) [`readline`](../readline/) [`sqlite`](../sqlite/) [`tzdata`](../tzdata/) [`xz`](../xz/) [`zlib`](../zlib/) [`zstd`](../zstd/)
 </details>
 
 ### 2. Get the upstream source
@@ -127,7 +127,7 @@ The complete list is `stage/<arch>/.manifest/oss-desktop-preferences` after a bu
 ls dists/8.0/*/ | grep '^oss-desktop-preferences-'
 ```
 
-This writes `oss-desktop-preferences-<ver>-r0.tar.gz` (run time) and `oss-desktop-preferences-dev-<ver>-r0.tar.gz` (headers, pkg-config, CMake files, static libraries), the matching `.apk` files, and updates the repository index. The run-time dependencies recorded in the package are computed from the binaries.
+This writes `oss-desktop-preferences-<ver>-r0.tar.gz` (run time), the matching `.apk` files, and updates the repository index. The run-time dependencies recorded in the package are computed from the binaries.
 
 ## Run it on a target
 
@@ -198,22 +198,24 @@ Results recorded in [`tests/results/`](../../tests/results/) (`scripts/record-re
 | aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | oss-desktop-applications 2.0-r0 | ✅ PASS | 2026-12-04 | [log](../../tests/logs/8.0.6/aarch64le/oss-desktop-applications-2.0-r0.log) |
 | aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | oss-desktop-core 2.0-r0 | ✅ PASS | 2026-12-04 | [log](../../tests/logs/8.0.6/aarch64le/oss-desktop-core-2.0-r0.log) |
 | aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | oss-desktop-extras 2.0-r0 | ✅ PASS | 2026-12-04 | [log](../../tests/logs/8.0.6/aarch64le/oss-desktop-extras-2.0-r0.log) |
-| aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | oss-desktop-flutter 2.0-r0 | ✅ PASS | 2026-12-04 | [log](../../tests/logs/8.0.6/aarch64le/oss-desktop-flutter-2.0-r0.log) |
 | aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | oss-desktop-preferences 2.0-r0 | ✅ PASS | 2026-12-04 | [log](../../tests/logs/8.0.6/aarch64le/oss-desktop-preferences-2.0-r0.log) |
 | aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | oss-desktop-theme 2.0-r0 | ✅ PASS | 2026-12-04 | [log](../../tests/logs/8.0.6/aarch64le/oss-desktop-theme-2.0-r0.log) |
 | aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | oss-desktop-utilities 2.0-r0 | ✅ PASS | 2026-12-04 | [log](../../tests/logs/8.0.6/aarch64le/oss-desktop-utilities-2.0-r0.log) |
 | aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | oss-desktop-graphics 2.0-r0 | ✅ PASS | 2026-12-08 | [log](../../tests/logs/8.0.6/aarch64le/oss-desktop-graphics-2.0-r0.log) |
-| aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | oss-desktop-developer 2.0-r0 | ✅ PASS | 2026-12-24 | [log](../../tests/logs/8.0.6/aarch64le/oss-desktop-developer-2.0-r0.log) |
+| aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | oss-desktop-developer 2.0-r0 | ✅ PASS | 2026-12-29 | [log](../../tests/logs/8.0.6/aarch64le/oss-desktop-developer-2.0-r0.log) |
+| aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | oss-desktop-flutter 2.0-r0 | ✅ PASS | 2026-12-29 | [log](../../tests/logs/8.0.6/aarch64le/oss-desktop-flutter-2.0-r0.log) |
+| aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | oss-desktop-preferences 2.0-r1 | ✅ PASS | 2026-12-29 | [log](../../tests/logs/8.0.6/aarch64le/oss-desktop-preferences-2.0-r1.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | oss-desktop 2.0-r0 | ✅ PASS | 2026-12-04 | [log](../../tests/logs/8.0.6/x86_64/oss-desktop-2.0-r0.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | oss-desktop-applications 2.0-r0 | ✅ PASS | 2026-12-04 | [log](../../tests/logs/8.0.6/x86_64/oss-desktop-applications-2.0-r0.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | oss-desktop-core 2.0-r0 | ✅ PASS | 2026-12-04 | [log](../../tests/logs/8.0.6/x86_64/oss-desktop-core-2.0-r0.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | oss-desktop-extras 2.0-r0 | ✅ PASS | 2026-12-04 | [log](../../tests/logs/8.0.6/x86_64/oss-desktop-extras-2.0-r0.log) |
-| x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | oss-desktop-flutter 2.0-r0 | ✅ PASS | 2026-12-04 | [log](../../tests/logs/8.0.6/x86_64/oss-desktop-flutter-2.0-r0.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | oss-desktop-preferences 2.0-r0 | ✅ PASS | 2026-12-04 | [log](../../tests/logs/8.0.6/x86_64/oss-desktop-preferences-2.0-r0.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | oss-desktop-theme 2.0-r0 | ✅ PASS | 2026-12-04 | [log](../../tests/logs/8.0.6/x86_64/oss-desktop-theme-2.0-r0.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | oss-desktop-utilities 2.0-r0 | ✅ PASS | 2026-12-04 | [log](../../tests/logs/8.0.6/x86_64/oss-desktop-utilities-2.0-r0.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | oss-desktop-graphics 2.0-r0 | ✅ PASS | 2026-12-08 | [log](../../tests/logs/8.0.6/x86_64/oss-desktop-graphics-2.0-r0.log) |
-| x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | oss-desktop-developer 2.0-r0 | ✅ PASS | 2026-12-24 | [log](../../tests/logs/8.0.6/x86_64/oss-desktop-developer-2.0-r0.log) |
+| x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | oss-desktop-developer 2.0-r0 | ✅ PASS | 2026-12-29 | [log](../../tests/logs/8.0.6/x86_64/oss-desktop-developer-2.0-r0.log) |
+| x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | oss-desktop-flutter 2.0-r0 | ✅ PASS | 2026-12-29 | [log](../../tests/logs/8.0.6/x86_64/oss-desktop-flutter-2.0-r0.log) |
+| x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | oss-desktop-preferences 2.0-r1 | ✅ PASS | 2026-12-29 | [log](../../tests/logs/8.0.6/x86_64/oss-desktop-preferences-2.0-r1.log) |
 
 The targets are stock QNX SDP 8.0 QEMU images; [docs/qemu-test-vms.md](../../docs/qemu-test-vms.md) shows how to build the same ones and run the same commands yourself.
 
@@ -241,8 +243,8 @@ This recipe builds **2.0**. Every version stays available: packages in `dists/8.
 #   system-config-printer or another printer set-up program
 #   qnx-pi-config (raspi-config's counterpart: to be written)
 VERSION=2.0
-DEPS="cups cups-filters ippusbxd avahi chrony tzdata libpaper"
-RUNTIME_DEPS="cups cups-filters ippusbxd avahi chrony tzdata libpaper"
+DEPS="cups cups-filters cups-browsed ippusbxd avahi chrony tzdata libpaper"
+RUNTIME_DEPS="cups cups-filters cups-browsed ippusbxd avahi chrony tzdata libpaper"
 BUILDSYS=custom
 do_fetch() { mkdir -p "$SRCROOT" && cp -a "$RECIPE_DIR/oss-desktop-preferences/files/." "$SRCROOT/"; }
 do_build() { :; }

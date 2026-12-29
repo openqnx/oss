@@ -1,4 +1,4 @@
-# mavlink 0_git20261204
+# mavlink 0_git20261227
 
 **🟢 Standalone** — Builds with only the QNX SDP and runs on a stock QNX 8.0 target. Nothing else from this repository is needed, at build time or at run time.
 
@@ -102,7 +102,7 @@ Or all of steps 2–4 at once: `./scripts/qnxbuild -a $QNX_ARCH mavlink`.
 
 ### 5. What it installs
 
-478 files under `/usr/local`, 478 headers.
+479 files under `/usr/local`, 479 headers.
 
 The complete list is `stage/<arch>/.manifest/mavlink` after a build.
 
@@ -113,7 +113,7 @@ The complete list is `stage/<arch>/.manifest/mavlink` after a build.
 ls dists/8.0/*/ | grep '^mavlink-'
 ```
 
-This writes `mavlink-<ver>-r0.tar.gz` (run time) and `mavlink-dev-<ver>-r0.tar.gz` (headers, pkg-config, CMake files, static libraries), the matching `.apk` files, and updates the repository index. The run-time dependencies recorded in the package are computed from the binaries.
+This writes `mavlink-dev-<ver>-r0.tar.gz` (headers, pkg-config, CMake files, static libraries), the matching `.apk` files, and updates the repository index. The run-time dependencies recorded in the package are computed from the binaries.
 
 ## Run it on a target
 
@@ -173,13 +173,15 @@ Results recorded in [`tests/results/`](../../tests/results/) (`scripts/record-re
 | Arch | Target | Installed from | Version | Result | Date | Log |
 |---|---|---|---|---|---|---|
 | aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | mavlink 0_git20261204-r0 | ✅ PASS | 2026-12-10 | [log](../../tests/logs/8.0.6/aarch64le/mavlink-0_git20261204-r0.log) |
+| aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | mavlink 0_git20261227-r0 | ✅ PASS | 2026-12-29 | [log](../../tests/logs/8.0.6/aarch64le/mavlink-0_git20261227-r0.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | mavlink 0_git20261204-r0 | ✅ PASS | 2026-12-10 | [log](../../tests/logs/8.0.6/x86_64/mavlink-0_git20261204-r0.log) |
+| x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | mavlink 0_git20261227-r0 | ✅ PASS | 2026-12-29 | [log](../../tests/logs/8.0.6/x86_64/mavlink-0_git20261227-r0.log) |
 
 The targets are stock QNX SDP 8.0 QEMU images; [docs/qemu-test-vms.md](../../docs/qemu-test-vms.md) shows how to build the same ones and run the same commands yourself.
 
 ## Versions
 
-This recipe builds **0_git20261204**. Every version stays available: packages in `dists/8.0/<arch>/` (`apk add mavlink=<version>`), sources in `ported/mavlink/<version>/`, results per version in `tests/results/`. Newer upstream releases: `scripts/check-updates mavlink`; port one with `scripts/port-update mavlink`.
+This recipe builds **0_git20261227**. Kept from earlier: `0_git20261204` ([recipe and patches](versions/0_git20261204/)). Every version stays available: packages in `dists/8.0/<arch>/` (`apk add mavlink=<version>`), sources in `ported/mavlink/<version>/`, results per version in `tests/results/`. Newer upstream releases: `scripts/check-updates mavlink`; port one with `scripts/port-update mavlink`.
 
 <details><summary>recipe.sh</summary>
 
@@ -190,7 +192,7 @@ This recipe builds **0_git20261204**. Every version stays available: packages in
 # include/mavlink/, so a program includes <mavlink/common/mavlink.h>.
 # Upstream publishes no releases: this is a commit of the generated-headers repository,
 # and the version is the date it was taken.
-VERSION=0_git20261204; GIT=https://github.com/mavlink/c_library_v2.git; COMMIT=1a82fdbcbb05c6b6004056fec99c99d700e079b6
+VERSION=0_git20261227; GIT=https://github.com/mavlink/c_library_v2.git; COMMIT=17d42c31e8ca30a9e6dd85a8393953878f414bf3
 DEPS=""
 BUILDSYS=custom
 do_build() { :; }

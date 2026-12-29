@@ -1,0 +1,25 @@
+Link libiconv on QNX.
+
+cupsppd.c converts PPD strings with iconv(). This workspace's <iconv.h> is
+GNU libiconv's, a library of its own (iconv_open is libiconv_open in
+libiconv.so), as on FreeBSD and macOS where setup.py already adds it.
+Without it the module has no NEEDED libiconv and "import cups" fails with
+an unresolved libiconv_open. The target is taken from sysconfig as well:
+sys.platform is the build machine's when cross compiling.
+
+Upstream-Status: QNX-specific
+
+--- a/setup.py
++++ b/setup.py
+@@ -41,6 +41,11 @@
+ 
+ if sys.platform == "darwin" or sys.platform.startswith("freebsd"):
+     libraries.append ("iconv")
++# QNX: iconv is the separate libiconv, as on FreeBSD. When cross compiling,
++# sys.platform is the build machine's; the target's is sysconfig's.
++import sysconfig
++if sys.platform.startswith("qnx") or sysconfig.get_platform().startswith("qnx"):
++    libraries.append ("iconv")
+ 
+ setup (name="pycups",
+        version=VERSION,

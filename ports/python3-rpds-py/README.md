@@ -1,4 +1,4 @@
-# python3-rpds-py 2026.9.1
+# python3-rpds-py 2026.12.2
 
 > Persistent immutable data structures for Python (HashTrieMap, List, ...), in Rust
 
@@ -6,8 +6,8 @@
 
 | | |
 |---|---|
-| Upstream | https://files.pythonhosted.org/packages/42/68/3bd46b8a5e01d3c2ebdf9c5e9497912e3fe0cde02bac21a7130ca866e403/rpds_py-2026.9.1.tar.gz |
-| SHA-256 | `4793ef7f78268b124b73fa933440f01d258bbae01de9fa53e9080c9ab0425a12` |
+| Upstream | https://files.pythonhosted.org/packages/df/04/a77c9b884034402146cfca306ee4d350f2d42551f21a4b8a31a51755f740/rpds_py-2026.12.2.tar.gz |
+| SHA-256 | `25ef24f80492d603a231817ccbbb31c89807cc871b4cc092f326eb16d2682f81` |
 | Build system | custom (see recipe) |
 | QNX patches | 0 |
 | Build dependencies | [`python3`](../python3/) [`python3-maturin`](../python3-maturin/) [`rust`](../rust/) |
@@ -79,10 +79,10 @@ source ./env.sh aarch64le              # or x86_64; once per shell
 ### 2. Get the upstream source
 
 ```bash
-URL=https://files.pythonhosted.org/packages/42/68/3bd46b8a5e01d3c2ebdf9c5e9497912e3fe0cde02bac21a7130ca866e403/rpds_py-2026.9.1.tar.gz
+URL=https://files.pythonhosted.org/packages/df/04/a77c9b884034402146cfca306ee4d350f2d42551f21a4b8a31a51755f740/rpds_py-2026.12.2.tar.gz
 mkdir -p dist src/python3-rpds-py
 curl -fL -o dist/$(basename $URL) $URL
-echo "4793ef7f78268b124b73fa933440f01d258bbae01de9fa53e9080c9ab0425a12  dist/$(basename $URL)" | sha256sum -c -
+echo "25ef24f80492d603a231817ccbbb31c89807cc871b4cc092f326eb16d2682f81  dist/$(basename $URL)" | sha256sum -c -
 tar xf dist/$(basename $URL) -C src/python3-rpds-py --strip-components=1
 ```
 
@@ -121,7 +121,7 @@ do_install() { qnx_py_install; }
 Why the configuration looks like this (from [`recipe.sh`](recipe.sh)):
 
 - rpds-py (module rpds): persistent (immutable, structurally shared) data structures from the Rust rpds crate -- HashTrieMap, HashTrieSet, List, Queue and Stack. Used by referencing and jsonschema for their registries. A PyO3 extension module built with maturin for the QNX target (scripts/lib/pyrust.sh); Cargo.lock in the source distribution pins the crates.
-- libc held at 0.2.191 (the lock has 0.2.177), target-lexicon at 0.13.6 with crate-patches/ (the lock has 0.13.3; see scripts/lib/pyrust.sh). pyo3 0.29, rpds 1.2 and archery 1.2 need Rust 1.85 at most (ports/rust is 1.100).
+- libc held at 0.2.191 (the lock has 0.2.177), target-lexicon at 0.13.6 with crate-patches/ (the lock has 0.13.3; see scripts/lib/pyrust.sh). pyo3 0.30, rpds 1.2 and archery 1.2 need Rust 1.85 at most (ports/rust is 1.100).
 
 Or all of steps 2–4 at once: `./scripts/qnxbuild -a $QNX_ARCH python3-rpds-py`.
 
@@ -138,7 +138,7 @@ The complete list is `stage/<arch>/.manifest/python3-rpds-py` after a build.
 ls dists/8.0/*/ | grep '^python3-rpds-py-'
 ```
 
-This writes `python3-rpds-py-<ver>-r0.tar.gz` (run time) and `python3-rpds-py-dev-<ver>-r0.tar.gz` (headers, pkg-config, CMake files, static libraries), the matching `.apk` files, and updates the repository index. The run-time dependencies recorded in the package are computed from the binaries.
+This writes `python3-rpds-py-<ver>-r0.tar.gz` (run time), the matching `.apk` files, and updates the repository index. The run-time dependencies recorded in the package are computed from the binaries.
 
 ## Run it on a target
 
@@ -211,15 +211,17 @@ Results recorded in [`tests/results/`](../../tests/results/) (`scripts/record-re
 | aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | python3-rpds-py 2026.9.1-r0 | ✅ PASS | 2026-12-12 | [log](../../tests/logs/8.0.6/aarch64le/python3-rpds-py-2026.9.1-r0.log) |
 | aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | python3-rpds-py 2026.9.1-r1 | ✅ PASS | 2026-12-24 | [log](../../tests/logs/8.0.6/aarch64le/python3-rpds-py-2026.9.1-r1.log) |
 | aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | python3-rpds-py 2026.9.1-r2 | ✅ PASS | 2026-12-25 | [log](../../tests/logs/8.0.6/aarch64le/python3-rpds-py-2026.9.1-r2.log) |
+| aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | python3-rpds-py 2026.12.2-r0 | ✅ PASS | 2026-12-29 | [log](../../tests/logs/8.0.6/aarch64le/python3-rpds-py-2026.12.2-r0.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | python3-rpds-py 2026.9.1-r0 | ✅ PASS | 2026-12-12 | [log](../../tests/logs/8.0.6/x86_64/python3-rpds-py-2026.9.1-r0.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | python3-rpds-py 2026.9.1-r1 | ✅ PASS | 2026-12-23 | [log](../../tests/logs/8.0.6/x86_64/python3-rpds-py-2026.9.1-r1.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | python3-rpds-py 2026.9.1-r2 | ✅ PASS | 2026-12-25 | [log](../../tests/logs/8.0.6/x86_64/python3-rpds-py-2026.9.1-r2.log) |
+| x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | python3-rpds-py 2026.12.2-r0 | ✅ PASS | 2026-12-29 | [log](../../tests/logs/8.0.6/x86_64/python3-rpds-py-2026.12.2-r0.log) |
 
 The targets are stock QNX SDP 8.0 QEMU images; [docs/qemu-test-vms.md](../../docs/qemu-test-vms.md) shows how to build the same ones and run the same commands yourself.
 
 ## Versions
 
-This recipe builds **2026.9.1**. Every version stays available: packages in `dists/8.0/<arch>/` (`apk add python3-rpds-py=<version>`), sources in `ported/python3-rpds-py/<version>/`, results per version in `tests/results/`. Newer upstream releases: `scripts/check-updates python3-rpds-py`; port one with `scripts/port-update python3-rpds-py`.
+This recipe builds **2026.12.2**. Kept from earlier: `2026.9.1` ([recipe and patches](versions/2026.9.1/)). Every version stays available: packages in `dists/8.0/<arch>/` (`apk add python3-rpds-py=<version>`), sources in `ported/python3-rpds-py/<version>/`, results per version in `tests/results/`. Newer upstream releases: `scripts/check-updates python3-rpds-py`; port one with `scripts/port-update python3-rpds-py`.
 
 <details><summary>recipe.sh</summary>
 
@@ -230,16 +232,16 @@ This recipe builds **2026.9.1**. Every version stays available: packages in `dis
 # A PyO3 extension module built with maturin for the QNX target
 # (scripts/lib/pyrust.sh); Cargo.lock in the source distribution pins the
 # crates.
-VERSION=2026.9.1
-TARBALL=https://files.pythonhosted.org/packages/42/68/3bd46b8a5e01d3c2ebdf9c5e9497912e3fe0cde02bac21a7130ca866e403/rpds_py-2026.9.1.tar.gz
-SHA256=4793ef7f78268b124b73fa933440f01d258bbae01de9fa53e9080c9ab0425a12
+VERSION=2026.12.2
+TARBALL=https://files.pythonhosted.org/packages/df/04/a77c9b884034402146cfca306ee4d350f2d42551f21a4b8a31a51755f740/rpds_py-2026.12.2.tar.gz
+SHA256=25ef24f80492d603a231817ccbbb31c89807cc871b4cc092f326eb16d2682f81
 DEPS="python3 python3-maturin rust"
 RUNTIME_DEPS="python3"
 BUILDSYS=custom
 source "$WS/scripts/lib/pyrust.sh"
 # libc held at 0.2.191 (the lock has 0.2.177), target-lexicon at 0.13.6
 # with crate-patches/ (the lock has 0.13.3; see scripts/lib/pyrust.sh).
-# pyo3 0.29, rpds 1.2 and archery 1.2 need Rust 1.85 at most (ports/rust
+# pyo3 0.30, rpds 1.2 and archery 1.2 need Rust 1.85 at most (ports/rust
 # is 1.100).
 PYRUST_CRATES="libc|0.2.191|- target-lexicon|0.13.6|8c447be3a2abfa84b2d91680c56600bd6b2873866de27b36ec911be705e291da"
 do_fetch() { qnx_py_fetch_sdist; }

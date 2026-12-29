@@ -1,0 +1,23 @@
+coal: accept OctoMap 2
+
+The OctoMap dependency is asked for as version 1.8.0. OctoMap's package
+version file only accepts requests of its own major version, so OctoMap
+2.0 is refused ("not compatible with requested version 1.8.0") and coal is
+built without octree support, silently. The version is no longer part of
+the request; the pkg-config requirement "octomap >= 1.8" stays, and the
+octree code already asks for the OctoMap version where it matters
+(OCTOMAP_VERSION_AT_LEAST).
+
+Upstream-Status: Pending
+
+--- a/CMakeLists.txt
++++ b/CMakeLists.txt
+@@ -176,7 +176,7 @@ else()
+ endif()
+ 
+ # Optional dependencies
+-ADD_PROJECT_DEPENDENCY(octomap 1.8.0 PKG_CONFIG_REQUIRES "octomap >= 1.8")
++ADD_PROJECT_DEPENDENCY(octomap PKG_CONFIG_REQUIRES "octomap >= 1.8")
+ if(octomap_FOUND)
+   set(COAL_HAS_OCTOMAP TRUE)
+   string(REPLACE "." ";" VERSION_LIST ${octomap_VERSION})

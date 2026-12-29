@@ -1,4 +1,4 @@
-# flutter-engine 3.50.3
+# flutter-engine 3.50.4
 
 > The Flutter engine (embedder API, software rendering) for QNX
 
@@ -6,7 +6,7 @@
 
 | | |
 |---|---|
-| Upstream | https://github.com/flutter/flutter.git (tag `3.50.3`) |
+| Upstream | https://github.com/flutter/flutter.git (tag `3.50.4`) |
 | Build system | custom (see recipe) |
 | QNX patches | 8 |
 | Build dependencies | none |
@@ -72,7 +72,7 @@ No other component has to be built first.
 ### 2. Get the upstream source
 
 ```bash
-git clone --depth 1 -b 3.50.3 --recurse-submodules --shallow-submodules \
+git clone --depth 1 -b 3.50.4 --recurse-submodules --shallow-submodules \
     https://github.com/flutter/flutter.git src/flutter-engine
 ```
 
@@ -295,19 +295,21 @@ Results recorded in [`tests/results/`](../../tests/results/) (`scripts/record-re
 |---|---|---|---|---|---|---|
 | aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | flutter-engine 3.50.1-r0 | ✅ PASS | 2026-11-28 | [log](../../tests/logs/8.0.6/aarch64le/flutter-engine-3.50.1-r0.log) |
 | aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | flutter-engine 3.50.3-r0 | ✅ PASS | 2026-12-12 | [log](../../tests/logs/8.0.6/aarch64le/flutter-engine-3.50.3-r0.log) |
+| aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | flutter-engine 3.50.4-r0 | ✅ PASS | 2026-12-29 | [log](../../tests/logs/8.0.6/aarch64le/flutter-engine-3.50.4-r0.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | flutter-engine 3.50.1-r0 | ✅ PASS | 2026-11-28 | [log](../../tests/logs/8.0.6/x86_64/flutter-engine-3.50.1-r0.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | flutter-engine 3.50.3-r0 | ✅ PASS | 2026-12-12 | [log](../../tests/logs/8.0.6/x86_64/flutter-engine-3.50.3-r0.log) |
+| x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | flutter-engine 3.50.4-r0 | ✅ PASS | 2026-12-29 | [log](../../tests/logs/8.0.6/x86_64/flutter-engine-3.50.4-r0.log) |
 
 The targets are stock QNX SDP 8.0 QEMU images; [docs/qemu-test-vms.md](../../docs/qemu-test-vms.md) shows how to build the same ones and run the same commands yourself.
 
 ## Versions
 
-This recipe builds **3.50.3**. Kept from earlier: `3.50.1` ([recipe and patches](versions/3.50.1/)). Every version stays available: packages in `dists/8.0/<arch>/` (`apk add flutter-engine=<version>`), sources in `ported/flutter-engine/<version>/`, results per version in `tests/results/`. Newer upstream releases: `scripts/check-updates flutter-engine`; port one with `scripts/port-update flutter-engine`.
+This recipe builds **3.50.4**. Kept from earlier: `3.50.1` ([recipe and patches](versions/3.50.1/)), `3.50.3` ([recipe and patches](versions/3.50.3/)). Every version stays available: packages in `dists/8.0/<arch>/` (`apk add flutter-engine=<version>`), sources in `ported/flutter-engine/<version>/`, results per version in `tests/results/`. Newer upstream releases: `scripts/check-updates flutter-engine`; port one with `scripts/port-update flutter-engine`.
 
 <details><summary>recipe.sh</summary>
 
 ```bash
-VERSION=3.50.3; GIT=https://github.com/flutter/flutter.git; REF=3.50.3
+VERSION=3.50.4; GIT=https://github.com/flutter/flutter.git; REF=3.50.4
 # The Flutter engine for QNX: libflutter_engine.so (the embedder API,
 # shell/platform/embedder/embedder.h), release mode, GLES rendering (Skia
 # GL and Impeller GLES, loaded at run time) with the CPU (Skia raster) as

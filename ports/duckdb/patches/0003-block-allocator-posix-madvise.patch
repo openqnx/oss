@@ -1,0 +1,24 @@
+Block allocator: posix_madvise() on QNX, which has no madvise().
+
+QNX declares posix_madvise() and POSIX_MADV_DONTNEED in <sys/mman.h> but
+neither madvise() nor MADV_DONTNEED, so block_allocator.cpp did not
+compile. The call tells the system that the pages of a freed block are not
+needed; the POSIX call says the same. It is advisory (the system may keep
+the pages), which is allowed here: a block handed out again carries no
+promise about its contents. The block allocator is only active when the
+block_allocator_size setting is not 0, which is the default.
+
+Upstream-Status: Pending
+
+--- a/src/storage/block_allocator.cpp
++++ b/src/storage/block_allocator.cpp
+@@ -74,6 +74,9 @@
+ #elif defined(__MVS__)
+ 	// the madvice functionality is not available on z/OS in any form
+ 	success = true;
++#elif defined(__QNX__)
++	// no madvise(): the POSIX call, which is advisory
++	success = posix_madvise(pointer, size, POSIX_MADV_DONTNEED) == 0;
+ #else
+ 	success = madvise(pointer, size, MADV_DONTNEED) == 0;
+ #endif

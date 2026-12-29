@@ -1,0 +1,35 @@
+Provide memrchr() on QNX.
+
+airscan-http.c calls memrchr(), a GNU extension that QNX's C library does
+not have: the call is compiled as an implicitly declared function that
+returns int and the library does not link. Add a small local version.
+
+Upstream-Status: QNX-specific
+
+--- a/airscan-http.c
++++ b/airscan-http.c
+@@ -25,6 +25,24 @@
+ #include <avahi-common/domain.h>
+ #include <gnutls/gnutls.h>
+ 
++#ifdef __QNXNTO__
++/* QNX's C library has no memrchr(): find the last c in the n bytes at s
++ */
++static void*
++memrchr (const void *s, int c, size_t n)
++{
++    const unsigned char *p = (const unsigned char*) s + n;
++
++    while (n-- > 0) {
++        if (*--p == (unsigned char) c) {
++            return (void*) p;
++        }
++    }
++
++    return NULL;
++}
++#endif
++
+ /******************** Constants ********************/
+ /* I/O buffer size
+  */

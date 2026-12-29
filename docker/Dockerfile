@@ -68,6 +68,12 @@ RUN apt-get update && DEBIAN_FRONTEND=noninteractive apt-get install -y --no-ins
       libdbus-glib-1-dev-bin \
     && rm -rf /var/lib/apt/lists/*
 
+# GNAT 14 (the native Ada compiler): the first step of building gprbuild, and
+# the build-machine programs of ada-web-server and gnat (ports/gprbuild/files/ada-env.sh).
+RUN apt-get update && DEBIAN_FRONTEND=noninteractive apt-get install -y --no-install-recommends \
+      gnat-14=14.2.0-4ubuntu2~24.04.2 \
+    && rm -rf /var/lib/apt/lists/*
+
 # run.sh passes the caller's uid/gid so files written to the bind-mounted
 # workspace stay owned by the user who ran it.
 ARG UID=1000

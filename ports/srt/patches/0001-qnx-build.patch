@@ -1,0 +1,85 @@
+Build on QNX: system detection, byte order header, no <features.h>.
+
+SRT's CMakeLists.txt knows a fixed list of systems and stops on any other
+("Unsupported system: QNX"). QNX is a POSIX system for its purposes
+(pthreads, clock_gettime(CLOCK_MONOTONIC), symbolic links for the library
+names), so it joins the POSIX group; no system macro is defined, which
+makes the sources take their portable paths: srt_epoll watches system
+sockets with select(), as on every system that is neither Linux nor a BSD
+(QNX's epoll is itself a compatibility layer on top of poll()), and the
+close-on-exec flag is set with SOCK_CLOEXEC or fcntl(). CMake reports the
+QNX compiler driver as "QCC"; it is GCC, so it is listed with the
+GNU-compatible compilers (warning flags, C++11 default).
+
+srtcore/utilities.h takes the byte order conversions (htobe32(), be64toh(),
+...) from <endian.h> or <sys/endian.h>, neither of which QNX has: there
+they are in <net/netbyte.h>, with BYTE_ORDER in <sys/param.h>.
+
+srtcore/srt_compat.c includes glibc's <features.h> on every __unix__
+system that is not a BSD or Solaris; QNX defines __unix__ and has no such
+header. The strerror_r() used after it is already the POSIX one for C
+libraries other than glibc.
+
+Upstream-Status: QNX-specific
+
+--- a/CMakeLists.txt
++++ b/CMakeLists.txt
+@@ -48,8 +48,11 @@ set_if(GNU_OS       ${CMAKE_SYSTEM_NAME} MATCHES "GNU") # Use GNU_OS to not conf
+ set_if(ANDROID     ${SYSNAME_LC} MATCHES "android")
+ set_if(OHOS        ${CMAKE_SYSTEM_NAME} MATCHES "OHOS")
+ set_if(SUNOS       "${SYSNAME_LC}" MATCHES "sunos")
+-set_if(POSIX       LINUX OR DARWIN OR BSD OR SUNOS OR ANDROID OR OHOS OR (CYGWIN AND CYGWIN_USE_POSIX) OR GNU_OS)
+-set_if(SYMLINKABLE LINUX OR DARWIN OR BSD OR SUNOS OR CYGWIN OR GNU_OS)
++# CMake sets the variable QNX on QNX; "${CMAKE_SYSTEM_NAME} MATCHES" would
++# compare that variable's value ("1"), not the name.
++set_if(QNXNTO      QNX)
++set_if(POSIX       LINUX OR DARWIN OR BSD OR SUNOS OR ANDROID OR OHOS OR (CYGWIN AND CYGWIN_USE_POSIX) OR GNU_OS OR QNXNTO)
++set_if(SYMLINKABLE LINUX OR DARWIN OR BSD OR SUNOS OR CYGWIN OR GNU_OS OR QNXNTO)
+ set_if(NEED_DESTINATION  ${CMAKE_VERSION} VERSION_LESS "3.14.0")
+ 
+ include(GNUInstallDirs)
+@@ -573,7 +576,7 @@ endif()
+ 
+ if (USING_DEFAULT_COMPILER_PREFIX)
+ # Detect if the compiler is GNU compatible for flags
+-if (CMAKE_CXX_COMPILER_ID MATCHES "GNU|Intel|Clang|AppleClang")
++if (CMAKE_CXX_COMPILER_ID MATCHES "GNU|Intel|Clang|AppleClang|QCC")
+ 	message(STATUS "COMPILER: ${CMAKE_CXX_COMPILER_ID} (${CMAKE_CXX_COMPILER}) - GNU compat")
+ 	set(HAVE_COMPILER_GNU_COMPAT 1)
+ 
+@@ -826,6 +829,10 @@ elseif(GNU)
+ elseif(SUNOS)
+ 	add_definitions(-DSUNOS=1)
+ 	message(STATUS "DETECTED SYSTEM: SunOS|Solaris;  SUNOS=1" )
++elseif(QNXNTO)
++	# No system macro: the sources then take their portable paths
++	# (select() for the system sockets of srt_epoll, fcntl(FD_CLOEXEC)).
++	message(STATUS "DETECTED SYSTEM: QNX" )
+ else()
+ 	message(FATAL_ERROR "Unsupported system: ${CMAKE_SYSTEM_NAME}")
+ endif()
+--- a/srtcore/srt_compat.c
++++ b/srtcore/srt_compat.c
+@@ -22,7 +22,7 @@ written by
+ #include <string.h>
+ #include <stdio.h>
+ #include <errno.h>
+-#if defined(__unix__) && !defined(BSD) && !defined(SUNOS)
++#if defined(__unix__) && !defined(BSD) && !defined(SUNOS) && !defined(__QNXNTO__)
+ #include <features.h>
+ #endif
+ 
+--- a/srtcore/utilities.h
++++ b/srtcore/utilities.h
+@@ -112,6 +112,11 @@ written by
+ #	define __LITTLE_ENDIAN LITTLE_ENDIAN
+ #	define __PDP_ENDIAN    PDP_ENDIAN
+ 
++#elif defined(__QNXNTO__)
++
++#	include <sys/param.h>
++#	include <net/netbyte.h>
++
+ #elif defined(__OpenBSD__)
+ 
+ #	include <sys/endian.h>

@@ -1,0 +1,27 @@
+_tkinter: include <sys/select.h> and <sys/time.h> for select().
+
+_tkinter.c's Sleep() waits with select() on a struct timeval, but the file
+includes neither <sys/select.h> nor <sys/time.h>; it relies on <stdlib.h>
+or <sys/types.h> bringing them along, as glibc's do. QNX's headers do not,
+and the module stops with "storage size of 't' isn't known" and an
+implicit declaration of select(). POSIX names these two headers for
+select(), fd_set and struct timeval; configure has already looked for both.
+
+Upstream-Status: Pending
+
+--- a/Modules/_tkinter.c
++++ b/Modules/_tkinter.c
+@@ -77,6 +77,13 @@
+ #define TCL_SIZE_MAX INT_MAX
+ #endif
+ 
++#ifdef HAVE_SYS_SELECT_H
++#  include <sys/select.h>         // select(), fd_set
++#endif
++#ifdef HAVE_SYS_TIME_H
++#  include <sys/time.h>           // struct timeval
++#endif
++
+ #if !(defined(MS_WINDOWS) || defined(__CYGWIN__))
+ #define HAVE_CREATEFILEHANDLER
+ #endif

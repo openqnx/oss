@@ -122,7 +122,7 @@ DESTDIR=$STAGE cmake --install build/$QNX_ARCH/librdkafka
 
 Why the configuration looks like this (from [`recipe.sh`](recipe.sh)):
 
-- librdkafka: <what it is, in one line>. Ported by request; see ports/librdkafka/README.md. <why it is built the way it is: options, what is left out and why>
+- librdkafka: Apache Kafka client library for C and C++ (producer, consumer, admin).
 - SASL (Cyrus) is not ported: the client is built without it (SASL PLAIN/SCRAM/OAUTHBEARER are librdkafka's own and stay). The examples and the test suite are not built.
 
 Or all of steps 2–4 at once: `./scripts/qnxbuild -a $QNX_ARCH librdkafka`.
@@ -222,8 +222,7 @@ This recipe builds **2.16.0**. Every version stays available: packages in `dists
 <details><summary>recipe.sh</summary>
 
 ```bash
-# librdkafka: <what it is, in one line>. Ported by request; see ports/librdkafka/README.md.
-# <why it is built the way it is: options, what is left out and why>
+# librdkafka: Apache Kafka client library for C and C++ (producer, consumer, admin).
 VERSION=2.16.0; GIT=https://github.com/confluentinc/librdkafka.git; REF=v2.16.0
 # SASL (Cyrus) is not ported: the client is built without it (SASL PLAIN/SCRAM/OAUTHBEARER
 # are librdkafka's own and stay). The examples and the test suite are not built.

@@ -1,6 +1,6 @@
-# geos: <what it is, in one line>. Ported by request; see ports/geos/README.md.
-# <why it is built the way it is: options, what is left out and why>
+# geos: geometry engine: the C++ port of JTS (intersections, buffers, unions, validity)
+# with a C API.
 VERSION=3.15.1; GIT=https://github.com/libgeos/geos.git; REF=3.15.1
-DEPS=""            # components it needs first (ports/<name>), space separated
+DEPS=""
 BUILDSYS=cmake
 CMAKE_ARGS_EXTRA=( -DBUILD_TESTING=OFF )

@@ -103,7 +103,7 @@ DESTDIR=$STAGE cmake --install build/$QNX_ARCH/rtklib
 
 Why the configuration looks like this (from [`recipe.sh`](recipe.sh)):
 
-- rtklib: <what it is, in one line>. Ported by request; see ports/rtklib/README.md. <why it is built the way it is: options, what is left out and why>
+- rtklib: precise satellite positioning (RTK, PPP) from GNSS data: library and console programs.
 - The console programs and the library only (rnx2rtkp, rtkrcv, str2str, convbin, pos2kml): the Qt applications are not built, although Qt is in the staging tree.
 
 Or all of steps 2–4 at once: `./scripts/qnxbuild -a $QNX_ARCH rtklib`.
@@ -130,7 +130,7 @@ The complete list is `stage/<arch>/.manifest/rtklib` after a build.
 ls dists/8.0/*/ | grep '^rtklib-'
 ```
 
-This writes `rtklib-<ver>-r0.tar.gz` (run time) and `rtklib-dev-<ver>-r0.tar.gz` (headers, pkg-config, CMake files, static libraries), the matching `.apk` files, and updates the repository index. The run-time dependencies recorded in the package are computed from the binaries.
+This writes `rtklib-<ver>-r0.tar.gz` (run time), the matching `.apk` files, and updates the repository index. The run-time dependencies recorded in the package are computed from the binaries.
 
 ## Run it on a target
 
@@ -203,8 +203,8 @@ This recipe builds **2.5.1**. Every version stays available: packages in `dists/
 <details><summary>recipe.sh</summary>
 
 ```bash
-# rtklib: <what it is, in one line>. Ported by request; see ports/rtklib/README.md.
-# <why it is built the way it is: options, what is left out and why>
+# rtklib: precise satellite positioning (RTK, PPP) from GNSS data: library and console
+# programs.
 VERSION=2.5.1; GIT=https://github.com/rtklibexplorer/RTKLIB.git; REF=v2.5.1
 # The console programs and the library only (rnx2rtkp, rtkrcv, str2str, convbin, pos2kml):
 # the Qt applications are not built, although Qt is in the staging tree.

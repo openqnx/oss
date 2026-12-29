@@ -1,0 +1,53 @@
+Undefine QNX's min() and max() macros before functions of those names.
+
+QNX's <stdlib.h> defines min(a,b) and max(a,b) as macros for C programs
+(with _QNX_SOURCE, which this build needs for the rest of the API). The
+ricoh2 and sm3840 drivers define static functions called min and max:
+the macro expands inside the function's own declaration and the compiler
+stops with "expected ')' before 'v1'". Drop the macros where the functions
+are defined; the calls then reach the functions, as on other systems.
+
+Upstream-Status: QNX-specific
+
+--- a/backend/ricoh2_buffer.c
++++ b/backend/ricoh2_buffer.c
+@@ -140,6 +140,11 @@
+   return self->size - self->current_position;
+ }
+ 
++/* QNX's <stdlib.h> defines min() as a macro */
++#ifdef min
++#undef min
++#endif
++
+ inline static SANE_Int
+ min (SANE_Int v1, SANE_Int v2)
+ {
+--- a/backend/sm3840.c
++++ b/backend/sm3840.c
+@@ -128,6 +128,11 @@
+ };
+ 
+ /*--------------------------------------------------------------------------*/
++/* QNX's <stdlib.h> defines min() as a macro */
++#ifdef min
++#undef min
++#endif
++
+ static int
+ min (int a, int b)
+ {
+--- a/backend/sm3840_lib.c
++++ b/backend/sm3840_lib.c
+@@ -276,6 +276,11 @@
+ }
+ #endif
+ 
++/* QNX's <stdlib.h> defines max() as a macro */
++#ifdef max
++#undef max
++#endif
++
+ static int
+ max (int a, int b)
+ {

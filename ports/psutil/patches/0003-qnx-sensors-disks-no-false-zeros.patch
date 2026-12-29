@@ -1,0 +1,360 @@
+QNX: temperatures, partitions, disk I/O, file descriptors; no made-up zeros
+
+What monitoring programs ask for and the QNX module could not answer:
+
+ - sensors_temperatures() reads /dev/sensors/all, the list of the sensorsd
+   service (port qnx-sensors); without the service the result is empty.
+ - disk_partitions() returned an empty list: it now reads the output of the
+   mount command.
+ - disk_io_counters() was missing: physical reads and writes of each mounted
+   partition's file system, from DCMD_FSYS_STATISTICS. QNX has no times.
+ - num_fds() returned 0: debug_process_t has the number of connections that
+   are file descriptors.
+ - virtual_memory() has "used", as on all other platforms.
+ - num_ctx_switches(), open_files(), environ() and both net_connections()
+   returned zeros or empty results, which read as "there are none". They
+   raise NotImplementedError; as_dict() leaves such attributes out.
+ - per_cpu_times() measures the time since boot with CLOCK_MONOTONIC: a
+   change of the wall clock showed as CPU load.
+ - cpu_times() of procnto (process 1) counted its idle threads: an idle
+   machine showed it at 100% of every CPU.
+
+Upstream-Status: QNX-specific
+
+diff --git a/psutil/_ntuples.py b/psutil/_ntuples.py
+index 25ee957..7918dfc 100644
+--- a/psutil/_ntuples.py
++++ b/psutil/_ntuples.py
+@@ -453,7 +453,12 @@ elif QNX:
+     pthread = nt("pthread", ("id", "system_and_user_time"))
+ 
+     # psutil.virtual_memory()
+-    svmem = nt("svmem", ("total", "available", "percent", "free"))
++    svmem = nt("svmem", ("total", "available", "percent", "used", "free"))
++
++    # psutil.disk_io_counters()
++    sdiskio = nt(
++        "sdiskio", ("read_count", "write_count", "read_bytes", "write_bytes")
++    )
+ 
+     # psutil.cpu_times()
+     scputimes = nt("scputimes", ("user", "system", "idle"))
+diff --git a/psutil/_psqnx.py b/psutil/_psqnx.py
+index 353a32b..6e34757 100644
+--- a/psutil/_psqnx.py
++++ b/psutil/_psqnx.py
+@@ -7,6 +7,8 @@
+ import errno
+ import functools
+ import os
++import re
++import subprocess
+ import time
+ 
+ from . import _common
+@@ -17,6 +19,7 @@ from ._common import ENCODING
+ from ._common import AccessDenied
+ from ._common import NoSuchProcess
+ from ._common import ZombieProcess
++from ._common import debug
+ from ._common import get_procfs_path
+ from ._common import memoize_when_activated
+ 
+@@ -97,6 +100,7 @@ procbasicinfo_map = dict(
+     suid=9,
+     sgid=10,
+     status=11,
++    num_fds=12,
+ )
+ 
+ 
+@@ -131,7 +135,7 @@ def virtual_memory():
+     free = stats.get("pages_free", 0)
+ 
+     # Parse the stats
+-    return ntp.svmem(total, available, percent, free)
++    return ntp.svmem(total, available, percent, total - available, free)
+ 
+ 
+ def swap_memory():
+@@ -156,7 +160,8 @@ def per_cpu_times():
+     """
+     ncpu = cext.cpu_count_logical()
+     idle = dict(cext.proc_threads(1))
+-    elapsed = max(0.0, time.time() - cext.boot_time())
++    # time since boot, whatever happens to the wall clock
++    elapsed = time.clock_gettime(time.CLOCK_MONOTONIC)
+     ret = []
+     for i in range(1, ncpu + 1):
+         it = idle.get(i, 0) / 1e9
+@@ -195,17 +200,57 @@ def cpu_freq():
+ # =====================================================================
+ 
+ 
+-# disk_usage = _psposix.disk_usage
+-# disk_io_counters = cext.disk_io_counters
+-
+-
+ disk_usage = _psposix.disk_usage
+ 
+ 
+ def disk_partitions(all=False):
+-    """Return mounted disk partitions as a list of namedtuples."""
+-    # Not supported
+-    return []
++    """Return mounted disk partitions as a list of namedtuples.
++
++    QNX has no mount table to read; its mount command asks the resource
++    managers and prints "<device> on <mount point> type <type> [(options)]".
++    """
++    out = subprocess.run(
++        ["mount"],
++        stdin=subprocess.DEVNULL,
++        stdout=subprocess.PIPE,
++        stderr=subprocess.DEVNULL,
++        check=False,
++    ).stdout.decode(ENCODING, "surrogateescape")
++    ret = []
++    for line in out.splitlines():
++        m = re.match(r"(\S+) on (.+?) type (\S+)\s*(.*)$", line)
++        if m is None:
++            continue
++        device, mountpoint, fstype, opts = m.groups()
++        # without "all": only what is on a block device
++        if not all and not device.startswith("/dev/"):
++            continue
++        ret.append(
++            ntp.sdiskpart(device, mountpoint, fstype, opts.strip("() "))
++        )
++    return ret
++
++
++def disk_io_counters():
++    """Return a {device: (reads, writes, bytes read, bytes written)} dict.
++
++    The numbers are the physical I/O of the mounted file systems (since each
++    was mounted): there is one entry per mounted partition, not per drive.
++    """
++    ret = {}
++    for part in disk_partitions():
++        name = part.device[len("/dev/") :]
++        if name in ret:
++            continue
++        try:
++            # the device: asked through the mount point, all are 0
++            counters = cext.fsys_io_counters(part.device)
++        except OSError as err:
++            debug(err)
++            continue
++        if counters is not None:
++            ret[name] = counters
++    return ret
+ 
+ 
+ # =====================================================================
+@@ -213,6 +258,31 @@ def disk_partitions(all=False):
+ # =====================================================================
+ 
+ 
++def sensors_temperatures():
++    """Return temperatures from the sensorsd service (/dev/sensors/all).
++
++    Each line has, separated by tabs: name, milli-degrees Celsius ("-": no
++    reading now), critical milli-degrees (0: unknown), chip, description of
++    the chip, label. Without the service there are no sensors.
++    """
++    ret = {}
++    try:
++        with open("/dev/sensors/all", encoding="utf-8", errors="replace") as f:
++            lines = f.read().splitlines()
++    except FileNotFoundError:
++        return ret
++    for line in lines:
++        fields = line.split("\t")
++        if len(fields) < 6 or fields[1] == "-":
++            continue
++        name, current, critical, chip, _, label = fields[:6]
++        critical = int(critical) / 1000 or None
++        ret.setdefault(chip or name, []).append(
++            (label or name, int(current) / 1000, None, critical)
++        )
++    return ret
++
++
+ def sensors_battery():
+     """Return battery information."""
+     # Not supported
+@@ -253,8 +323,8 @@ def net_connections(kind='inet'):
+     """System-wide network connections."""
+     # Not supported
+     # Technically possible to do, but requires headers unavailable in this
+-    # current version
+-    return []
++    # current version. An empty list would say that there are none.
++    raise NotImplementedError("net_connections() is not available on QNX")
+ 
+ 
+ # =====================================================================
+@@ -382,7 +452,7 @@ class Process:
+         # Not supported
+         # Theres no way QNX let's us read someone elses ENV variables without
+         # root
+-        return {}
++        raise NotImplementedError("environ() is not available on QNX")
+ 
+     @wrap_exceptions
+     def ppid(self):
+@@ -441,9 +511,15 @@ class Process:
+     @wrap_exceptions
+     def cpu_times(self):
+         # debug_process_t times are nanoseconds
++        # procnto's time includes its idle threads (1..N, one per CPU), which
++        # is the time nothing ran: without them, as in cpu_times()
++        idle = 0
++        if self.pid == 1:
++            ncpu = cext.cpu_count_logical()
++            idle = sum(t for tid, t in cext.proc_threads(1) if tid <= ncpu)
+         rawtuple = self._proc_basic_info()
+         return ntp.pcputimes(
+-            rawtuple[procbasicinfo_map['utime']] / 1e9,
++            max(0, rawtuple[procbasicinfo_map['utime']] - idle) / 1e9,
+             rawtuple[procbasicinfo_map['stime']] / 1e9,
+             # children user / system times are not retrievable (set to 0)
+             0.0,
+@@ -458,7 +534,7 @@ class Process:
+     @wrap_exceptions
+     def num_ctx_switches(self):
+         # Doubt we have this information
+-        return ntp.pctxsw(0, 0)
++        raise NotImplementedError("num_ctx_switches() is not available on QNX")
+ 
+     @wrap_exceptions
+     def num_threads(self):
+@@ -467,18 +543,18 @@ class Process:
+     @wrap_exceptions
+     def open_files(self):
+         # Not supported
+-        return []
++        raise NotImplementedError("open_files() is not available on QNX")
+ 
+     @wrap_exceptions
+     def net_connections(self, kind='inet'):
+         # Not supported
+         # Technically possible to do, but requires headers unavailable in this
+         # current version
+-        return []
++        raise NotImplementedError("net_connections() is not available on QNX")
+ 
+     @wrap_exceptions
+     def num_fds(self):
+-        return 0
++        return self._proc_basic_info()[procbasicinfo_map['num_fds']]
+ 
+     @wrap_exceptions
+     def wait(self, timeout=None):
+diff --git a/psutil/_psutil_qnx.c b/psutil/_psutil_qnx.c
+index 383da39..9ca2c6a 100644
+--- a/psutil/_psutil_qnx.c
++++ b/psutil/_psutil_qnx.c
+@@ -23,6 +23,7 @@ static PyMethodDef mod_methods[] = {
+     {"boot_time", psutil_boot_time, METH_VARARGS},
+     {"cpu_count_logical", psutil_cpu_count_logical, METH_VARARGS},
+     {"cpu_freq", psutil_cpu_freq, METH_VARARGS},
++    {"fsys_io_counters", psutil_fsys_io_counters, METH_VARARGS},
+     {"proc_basic_info", psutil_proc_basic_info, METH_VARARGS},
+     {"proc_threads", psutil_proc_threads, METH_VARARGS},
+     {"proc_priority_get", psutil_proc_priority_get, METH_VARARGS},
+diff --git a/psutil/arch/qnx/disk.c b/psutil/arch/qnx/disk.c
+new file mode 100644
+index 0000000..48dd555
+--- /dev/null
++++ b/psutil/arch/qnx/disk.c
+@@ -0,0 +1,53 @@
++/*
++ * Copyright (c) 2026, Giampaolo Rodola'. All rights reserved.
++ * Use of this source code is governed by a BSD-style license that can be
++ * found in the LICENSE file.
++ */
++
++#include <Python.h>
++#include <devctl.h>
++#include <errno.h>
++#include <fcntl.h>
++#include <string.h>
++#include <unistd.h>
++#include <sys/dcmd_blk.h>
++#include <sys/fs_stats.h>
++
++#include "../../arch/all/init.h"
++
++// Physical I/O of the file system mounted at a path since it was mounted:
++// (read count, write count, read bytes, write bytes). None if the file
++// system keeps no such statistics.
++PyObject *
++psutil_fsys_io_counters(PyObject *self, PyObject *args) {
++    struct fs_stats st;
++    const char *path;
++    int fd;
++    int err;
++
++    if (!PyArg_ParseTuple(args, "s", &path))
++        return NULL;
++
++    fd = open(path, O_RDONLY);
++    if (fd == -1)
++        return PyErr_SetFromErrnoWithFilename(PyExc_OSError, path);
++    memset(&st, 0, sizeof(st));
++    Py_BEGIN_ALLOW_THREADS
++    err = devctl(fd, DCMD_FSYS_STATISTICS, &st, sizeof(st), NULL);
++    close(fd);
++    Py_END_ALLOW_THREADS
++
++    if (err == ENOTTY || err == ENOSYS || err == ENOTSUP || err == EINVAL)
++        Py_RETURN_NONE;
++    if (err != EOK) {
++        errno = err;
++        return PyErr_SetFromErrnoWithFilename(PyExc_OSError, path);
++    }
++    return Py_BuildValue(
++        "(KKKK)",
++        (unsigned long long)st.s_buf_rphys,
++        (unsigned long long)st.s_buf_wphys,
++        (unsigned long long)st.s_buf_rphys_bytes,
++        (unsigned long long)st.s_buf_wphys_bytes
++    );
++}
+diff --git a/psutil/arch/qnx/init.h b/psutil/arch/qnx/init.h
+index e7d53fa..0145a8f 100644
+--- a/psutil/arch/qnx/init.h
++++ b/psutil/arch/qnx/init.h
+@@ -12,6 +12,7 @@ PyObject *psutil_boot_time(PyObject *self, PyObject *args);
+ PyObject *psutil_cpu_count_logical(PyObject *self, PyObject *args);
+ PyObject *psutil_cpu_count_cores(PyObject *self, PyObject *args);
+ PyObject *psutil_cpu_freq(PyObject *self, PyObject *args);
++PyObject *psutil_fsys_io_counters(PyObject *self, PyObject *args);
+ PyObject *psutil_proc_basic_info(PyObject *self, PyObject *args);
+ PyObject *psutil_proc_priority_get(PyObject *self, PyObject *args);
+ PyObject *psutil_proc_priority_set(PyObject *self, PyObject *args);
+diff --git a/psutil/arch/qnx/proc.c b/psutil/arch/qnx/proc.c
+index ec1a10e..b9c73e4 100644
+--- a/psutil/arch/qnx/proc.c
++++ b/psutil/arch/qnx/proc.c
+@@ -57,7 +57,7 @@ psutil_proc_basic_info(PyObject *self, PyObject *args) {
+     close(fd);
+ 
+     return Py_BuildValue(
+-        "iKKKBiiiiiiB",
++        "iKKKBiiiiiiBI",
+         p_info.parent,
+         p_info.start_time,
+         p_info.utime,
+@@ -69,7 +69,8 @@ psutil_proc_basic_info(PyObject *self, PyObject *args) {
+         p_info.egid,
+         p_info.suid,
+         p_info.sgid,
+-        t_info.state
++        t_info.state,
++        p_info.num_fdcons
+     );
+ }
+ 

@@ -16,7 +16,14 @@ VERSION=3.0.24; GIT=https://code.videolan.org/videolan/vlc.git; REF=3.0.24
 # and the command-line player (cvlc) are built.
 # Beyond its contribs, VLC links these components' shared libraries (found on
 # the toolchain's default library path), so its package depends on them.
-DEPS="bzip2 libiconv lz4 openssl xz zstd"
+# Two modules are built against ported components instead of contribs:
+# - libbluray: the Blu-ray access module (bluray://; an image file or a
+#   directory tree, unencrypted). The contrib copy is switched off for QNX
+#   (patches/0014);
+# - fluidsynth: the MIDI decoder (needs a SoundFont: --soundfont <file>).
+# Like ALSA they are not in the contrib tree, so configure gets their
+# CFLAGS/LIBS directly.
+DEPS="bzip2 libiconv lz4 openssl xz zstd libbluray fluidsynth"
 BUILDSYS=custom
 _vlc_host() { echo "$QNX_TRIPLE"; }
 do_patch() {
@@ -68,10 +75,13 @@ do_configure() {
   EGL_CFLAGS="-DDUMMY_EGL_CFLAG" EGL_LIBS="-lEGL -lscreen" \
   GLES2_CFLAGS="-DDUMMY_GLES2_CFLAG" GLES2_LIBS="-lEGL -lGLESv2 -lscreen" PROTOC="$h/protoc" \
   ALSA_CFLAGS=" " ALSA_LIBS="-lasound" \
+  BLURAY_CFLAGS="-I$STAGE$PREFIX/include" BLURAY_LIBS="-L$STAGE$PREFIX/lib -lbluray" \
+  FLUIDSYNTH_CFLAGS="-I$STAGE$PREFIX/include" FLUIDSYNTH_LIBS="-L$STAGE$PREFIX/lib -lfluidsynth" \
   "$S/configure" --host="$(_vlc_host)" --build=x86_64-linux-gnu --prefix="$PREFIX" \
     --with-contrib="$B/contrib/../$(_vlc_host)" --disable-a52 --disable-xcb --disable-sdl-image --enable-gles2 \
     --disable-qt --disable-skins2 --disable-lua --disable-vdpau \
-    --enable-alsa --disable-pulse --disable-sndio --disable-jack --enable-run-as-root
+    --enable-alsa --disable-pulse --disable-sndio --disable-jack --enable-run-as-root \
+    --enable-bluray --enable-fluidsynth
 }
 # --enable-run-as-root: QNX targets usually run everything as root, and vlc
 # otherwise stops with "VLC is not supposed to be run as root".

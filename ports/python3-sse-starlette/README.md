@@ -1,4 +1,4 @@
-# python3-sse-starlette 4.0.1
+# python3-sse-starlette 5.0.0
 
 > Server-sent events (SSE) for Starlette and FastAPI
 
@@ -6,8 +6,8 @@
 
 | | |
 |---|---|
-| Upstream | https://files.pythonhosted.org/packages/35/a0/be6debe162562af0b4cfbe5eaf75b153bd506d10bb7027ee5f559718b5aa/sse_starlette-4.0.1-py3-none-any.whl |
-| SHA-256 | `6541e721b83e15231fff916d9880249e60a857076ef4366e0006b379584074c5` |
+| Upstream | https://files.pythonhosted.org/packages/19/85/a2172fa76f52ed61a6d81b7a9e4762f4d0de4fc1bbcb01d3950d0dacea99/sse_starlette-5.0.0-py3-none-any.whl |
+| SHA-256 | `b661fdea3bca44a2f5e3c0bfdcdab74437ae2562351e65dd14322acbe27608fd` |
 | Build system | custom (see recipe) |
 | QNX patches | 0 |
 | Build dependencies | [`python3`](../python3/) [`python3-anyio`](../python3-anyio/) [`python3-starlette`](../python3-starlette/) |
@@ -79,10 +79,10 @@ source ./env.sh aarch64le              # or x86_64; once per shell
 ### 2. Get the upstream source
 
 ```bash
-URL=https://files.pythonhosted.org/packages/35/a0/be6debe162562af0b4cfbe5eaf75b153bd506d10bb7027ee5f559718b5aa/sse_starlette-4.0.1-py3-none-any.whl
+URL=https://files.pythonhosted.org/packages/19/85/a2172fa76f52ed61a6d81b7a9e4762f4d0de4fc1bbcb01d3950d0dacea99/sse_starlette-5.0.0-py3-none-any.whl
 mkdir -p dist src/python3-sse-starlette
 curl -fL -o dist/$(basename $URL) $URL
-echo "6541e721b83e15231fff916d9880249e60a857076ef4366e0006b379584074c5  dist/$(basename $URL)" | sha256sum -c -
+echo "b661fdea3bca44a2f5e3c0bfdcdab74437ae2562351e65dd14322acbe27608fd  dist/$(basename $URL)" | sha256sum -c -
 tar xf dist/$(basename $URL) -C src/python3-sse-starlette --strip-components=1
 ```
 
@@ -126,7 +126,7 @@ The complete list is `stage/<arch>/.manifest/python3-sse-starlette` after a buil
 ls dists/8.0/*/ | grep '^python3-sse-starlette-'
 ```
 
-This writes `python3-sse-starlette-<ver>-r0.tar.gz` (run time) and `python3-sse-starlette-dev-<ver>-r0.tar.gz` (headers, pkg-config, CMake files, static libraries), the matching `.apk` files, and updates the repository index. The run-time dependencies recorded in the package are computed from the binaries.
+This writes `python3-sse-starlette-<ver>-r0.tar.gz` (run time), the matching `.apk` files, and updates the repository index. The run-time dependencies recorded in the package are computed from the binaries.
 
 ## Run it on a target
 
@@ -179,11 +179,12 @@ PASS python3-sse-starlette
    - sep=\"\\n\" for LF line ends
    - a comment and a bare data event
    - CRLF in the data splits lines too
+   - JSONServerSentEvent encodes a pydantic model with its alias: …
    - status, content type, no-store and X-Accel-Buffering
    - event
    - ping comments while the generator waits (…), then the event
    - data: 1
-   - sse-starlette 4.0.1 with close_handler_timeout=5.0
+   - sse-starlette 5.0.0 with close_handler_timeout=5.0
    - close handler ran to completion after http.disconnect (…)
    - the generator's finally ran (stream cancelled)
 
@@ -193,14 +194,16 @@ Results recorded in [`tests/results/`](../../tests/results/) (`scripts/record-re
 |---|---|---|---|---|---|---|
 | aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | python3-sse-starlette 3.7.1-r0 | ✅ PASS | 2026-12-12 | [log](../../tests/logs/8.0.6/aarch64le/python3-sse-starlette-3.7.1-r0.log) |
 | aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | python3-sse-starlette 4.0.1-r0 | ✅ PASS | 2026-12-21 | [log](../../tests/logs/8.0.6/aarch64le/python3-sse-starlette-4.0.1-r0.log) |
+| aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | python3-sse-starlette 5.0.0-r0 | ✅ PASS | 2026-12-29 | [log](../../tests/logs/8.0.6/aarch64le/python3-sse-starlette-5.0.0-r0.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | python3-sse-starlette 3.7.1-r0 | ✅ PASS | 2026-12-12 | [log](../../tests/logs/8.0.6/x86_64/python3-sse-starlette-3.7.1-r0.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | python3-sse-starlette 4.0.1-r0 | ✅ PASS | 2026-12-21 | [log](../../tests/logs/8.0.6/x86_64/python3-sse-starlette-4.0.1-r0.log) |
+| x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | python3-sse-starlette 5.0.0-r0 | ✅ PASS | 2026-12-29 | [log](../../tests/logs/8.0.6/x86_64/python3-sse-starlette-5.0.0-r0.log) |
 
 The targets are stock QNX SDP 8.0 QEMU images; [docs/qemu-test-vms.md](../../docs/qemu-test-vms.md) shows how to build the same ones and run the same commands yourself.
 
 ## Versions
 
-This recipe builds **4.0.1**. Kept from earlier: `3.7.1` ([recipe and patches](versions/3.7.1/)). Every version stays available: packages in `dists/8.0/<arch>/` (`apk add python3-sse-starlette=<version>`), sources in `ported/python3-sse-starlette/<version>/`, results per version in `tests/results/`. Newer upstream releases: `scripts/check-updates python3-sse-starlette`; port one with `scripts/port-update python3-sse-starlette`.
+This recipe builds **5.0.0**. Kept from earlier: `3.7.1` ([recipe and patches](versions/3.7.1/)), `4.0.1` ([recipe and patches](versions/4.0.1/)). Every version stays available: packages in `dists/8.0/<arch>/` (`apk add python3-sse-starlette=<version>`), sources in `ported/python3-sse-starlette/<version>/`, results per version in `tests/results/`. Newer upstream releases: `scripts/check-updates python3-sse-starlette`; port one with `scripts/port-update python3-sse-starlette`.
 
 <details><summary>recipe.sh</summary>
 
@@ -210,9 +213,9 @@ This recipe builds **4.0.1**. Kept from earlier: `3.7.1` ([recipe and patches](v
 # disconnect detection and graceful shutdown. Used by the mcp SDK.
 # Pure Python: the published wheel is platform independent, so it is
 # installed as released (see scripts/lib/pywheel.sh).
-VERSION=4.0.1
-TARBALL=https://files.pythonhosted.org/packages/35/a0/be6debe162562af0b4cfbe5eaf75b153bd506d10bb7027ee5f559718b5aa/sse_starlette-4.0.1-py3-none-any.whl
-SHA256=6541e721b83e15231fff916d9880249e60a857076ef4366e0006b379584074c5
+VERSION=5.0.0
+TARBALL=https://files.pythonhosted.org/packages/19/85/a2172fa76f52ed61a6d81b7a9e4762f4d0de4fc1bbcb01d3950d0dacea99/sse_starlette-5.0.0-py3-none-any.whl
+SHA256=b661fdea3bca44a2f5e3c0bfdcdab74437ae2562351e65dd14322acbe27608fd
 DEPS="python3 python3-anyio python3-starlette"
 # Python modules are imported, not linked: what they need is named here.
 RUNTIME_DEPS="python3 python3-anyio python3-starlette"

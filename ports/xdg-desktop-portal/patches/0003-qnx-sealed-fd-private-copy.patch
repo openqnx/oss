@@ -1,0 +1,275 @@
+Sealed file descriptors on QNX: a private copy instead of a sealed memfd.
+
+XdpSealedFd holds data (a notification icon or sound, a launcher icon)
+that the sender must not be able to change after the portal has validated
+it. On Linux that is a memfd with F_SEAL_* seals; QNX has neither
+memfd_create() nor seals. There the data is copied into a file of the
+portal's own in the user's runtime directory (mode 0600), which gives the
+same guarantee: the sender has no handle on the copy. The file is removed
+when the object is finalized. It keeps its name until then because the
+sound validator gives GStreamer a URI: "file:///proc/self/fd/N" on Linux,
+the file's own path (asked with g_unix_fd_query_path()) on QNX.
+
+Upstream-Status: QNX-specific
+
+--- a/src/xdp-sealed-fd.c
++++ b/src/xdp-sealed-fd.c
+@@ -34,13 +34,29 @@
+ 
+ #include "xdp-utils.h"
+ 
++#ifdef __QNXNTO__
++/* QNX has neither memfd_create() nor file seals. What a sealed fd is for --
++ * data that its sender can no longer change once the portal has looked at
++ * it -- is kept by copying the data into a file of the portal's own, in the
++ * user's runtime directory, which only this user can open. The file keeps
++ * its name while the object lives, because the sound validator can only
++ * hand a name to GStreamer.
++ */
++#include <glib/gstdio.h>
++
++#define QNX_SEALED_FD_MAX_SIZE (64 * 1024 * 1024)
++#else
+ #define REQUIRED_SEALS (F_SEAL_GROW | F_SEAL_WRITE | F_SEAL_SHRINK)
++#endif
+ 
+ struct _XdpSealedFd
+ {
+   GObject parent_instance;
+ 
+   int fd;
++#ifdef __QNXNTO__
++  char *path;
++#endif
+ };
+ 
+ G_DEFINE_FINAL_TYPE (XdpSealedFd, xdp_sealed_fd, G_TYPE_OBJECT);
+@@ -54,6 +70,12 @@
+   if (!g_clear_fd (&sealed_fd->fd, &error))
+     g_warning ("Error closing sealed fd: %s", error->message);
+ 
++#ifdef __QNXNTO__
++  if (sealed_fd->path != NULL)
++    g_unlink (sealed_fd->path);
++  g_clear_pointer (&sealed_fd->path, g_free);
++#endif
++
+   G_OBJECT_CLASS (xdp_sealed_fd_parent_class)->finalize (object);
+ }
+ 
+@@ -71,6 +93,165 @@
+   sealed_fd->fd = -1;
+ }
+ 
++#ifdef __QNXNTO__
++static XdpSealedFd *
++sealed_fd_new_private_file (GError **error)
++{
++  g_autoptr(XdpSealedFd) sealed_fd = NULL;
++  g_autofree char *path = NULL;
++  int saved_errno;
++  int fd;
++
++  path = g_build_filename (g_get_user_runtime_dir (), "xdp-sealed-fd-XXXXXX", NULL);
++  fd = g_mkstemp_full (path, O_RDWR | O_CLOEXEC, 0600);
++  if (fd == -1)
++    {
++      saved_errno = errno;
++      g_set_error (error,
++                   G_IO_ERROR,
++                   g_io_error_from_errno (saved_errno),
++                   "mkstemp %s: %s", path, g_strerror (saved_errno));
++      return NULL;
++    }
++
++  sealed_fd = g_object_new (XDP_TYPE_SEALED_FD, NULL);
++  sealed_fd->fd = fd;
++  sealed_fd->path = g_steal_pointer (&path);
++
++  return g_steal_pointer (&sealed_fd);
++}
++
++static gboolean
++sealed_fd_append (XdpSealedFd  *sealed_fd,
++                  const char   *data,
++                  gsize         len,
++                  GError      **error)
++{
++  int saved_errno;
++
++  while (len > 0)
++    {
++      ssize_t res = write (sealed_fd->fd, data, len);
++
++      if (res < 0 && errno == EINTR)
++        continue;
++
++      if (res <= 0)
++        {
++          saved_errno = res < 0 ? errno : EIO;
++          g_set_error (error,
++                       G_IO_ERROR,
++                       g_io_error_from_errno (saved_errno),
++                       "write: %s", g_strerror (saved_errno));
++          return FALSE;
++        }
++
++      data += res;
++      len -= res;
++    }
++
++  return TRUE;
++}
++
++static gboolean
++sealed_fd_rewind (XdpSealedFd  *sealed_fd,
++                  GError      **error)
++{
++  int saved_errno;
++
++  if (lseek (sealed_fd->fd, 0, SEEK_SET) == (off_t) -1)
++    {
++      saved_errno = errno;
++      g_set_error (error,
++                   G_IO_ERROR,
++                   g_io_error_from_errno (saved_errno),
++                   "lseek: %s", g_strerror (saved_errno));
++      return FALSE;
++    }
++
++  return TRUE;
++}
++
++XdpSealedFd *
++xdp_sealed_fd_new_take_memfd (int      memfd,
++                              GError **error)
++{
++  g_autoptr(XdpSealedFd) sealed_fd = NULL;
++  g_autofd int fd = g_steal_fd (&memfd);
++  g_autofree char *buffer = NULL;
++  const gsize buffer_size = 64 * 1024;
++  off_t offset = 0;
++  int saved_errno;
++
++  g_return_val_if_fail (fd != -1, NULL);
++
++  sealed_fd = sealed_fd_new_private_file (error);
++  if (sealed_fd == NULL)
++    return NULL;
++
++  buffer = g_malloc (buffer_size);
++
++  for (;;)
++    {
++      ssize_t res = pread (fd, buffer, buffer_size, offset);
++
++      if (res < 0 && errno == EINTR)
++        continue;
++
++      if (res < 0)
++        {
++          saved_errno = errno;
++          g_set_error (error,
++                       G_IO_ERROR,
++                       g_io_error_from_errno (saved_errno),
++                       "pread: %s", g_strerror (saved_errno));
++          return NULL;
++        }
++
++      if (res == 0)
++        break;
++
++      offset += res;
++      if (offset > QNX_SEALED_FD_MAX_SIZE)
++        {
++          g_set_error_literal (error, G_IO_ERROR, G_IO_ERROR_INVALID_ARGUMENT,
++                               "The data behind the file descriptor is too large");
++          return NULL;
++        }
++
++      if (!sealed_fd_append (sealed_fd, buffer, res, error))
++        return NULL;
++    }
++
++  if (!sealed_fd_rewind (sealed_fd, error))
++    return NULL;
++
++  return g_steal_pointer (&sealed_fd);
++}
++
++XdpSealedFd *
++xdp_sealed_fd_new_from_bytes (GBytes  *bytes,
++                              GError **error)
++{
++  g_autoptr(XdpSealedFd) sealed_fd = NULL;
++  gconstpointer bytes_data;
++  gsize bytes_len;
++
++  g_return_val_if_fail (bytes != NULL, NULL);
++
++  sealed_fd = sealed_fd_new_private_file (error);
++  if (sealed_fd == NULL)
++    return NULL;
++
++  bytes_data = g_bytes_get_data (bytes, &bytes_len);
++
++  if (!sealed_fd_append (sealed_fd, bytes_data, bytes_len, error) ||
++      !sealed_fd_rewind (sealed_fd, error))
++    return NULL;
++
++  return g_steal_pointer (&sealed_fd);
++}
++#else /* !__QNXNTO__ */
+ XdpSealedFd *
+ xdp_sealed_fd_new_take_memfd (int      memfd,
+                               GError **error)
+@@ -197,6 +378,8 @@
+   return g_steal_pointer (&sealed_fd);
+ }
+ 
++#endif /* __QNXNTO__ */
++
+ XdpSealedFd *
+ xdp_sealed_fd_new_from_handle (GVariant     *handle,
+                                GUnixFDList  *fd_list,
+--- a/src/validate-sound.c
++++ b/src/validate-sound.c
+@@ -27,6 +27,9 @@
+ #include <unistd.h>
+ 
+ #include <glib/gstdio.h>
++#ifdef __QNXNTO__
++#include <glib-unix.h>
++#endif
+ /* The gst headers currently contain a non-exhaustive switch */
+ #pragma GCC diagnostic push
+ #pragma GCC diagnostic ignored "-Wswitch-enum"
+@@ -65,7 +68,28 @@
+       return 1;
+     }
+ 
++#ifdef __QNXNTO__
++  {
++    /* QNX has no /proc/self/fd: the portal hands over a private copy that
++     * still has a name, which the file's resource manager tells.
++     */
++    g_autofree char *fd_path = g_unix_fd_query_path (input_fd, &error);
++
++    if (fd_path == NULL)
++      {
++        g_printerr ("validate-sound: No path for the input: %s\n", error->message);
++        return 1;
++      }
++    uri = g_filename_to_uri (fd_path, NULL, &error);
++    if (uri == NULL)
++      {
++        g_printerr ("validate-sound: %s\n", error->message);
++        return 1;
++      }
++  }
++#else
+   uri = g_strdup_printf ("file:///proc/self/fd/%d", input_fd);
++#endif
+   info = gst_discoverer_discover_uri (discoverer, uri, &error);
+   result = gst_discoverer_info_get_result (info);
+ 

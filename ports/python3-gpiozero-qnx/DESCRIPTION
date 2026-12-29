@@ -1,0 +1,1 @@
+gpiozero pin factory for the Raspberry Pi 5 on QNX: header GPIOs through the RP1 registers (levels, pulls, edge detection, software PWM), with a register simulator for machines without the board

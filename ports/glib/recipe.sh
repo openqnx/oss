@@ -1,4 +1,4 @@
-VERSION=2.90.2; GIT=https://gitlab.gnome.org/GNOME/glib.git; REF=2.90.2
+VERSION=2.90.3; GIT=https://gitlab.gnome.org/GNOME/glib.git; REF=2.90.3
 DEPS="libffi pcre2 gettext zlib"
 # apk: compile the GSettings schemas whenever a package changes this directory
 # (ports/glib/apk.trigger; manual installs: docs/packages.md)

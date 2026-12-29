@@ -1,4 +1,4 @@
-# pytorch 2.15.0
+# pytorch 2.16.0
 
 > PyTorch tensor computation and deep learning library
 
@@ -6,9 +6,9 @@
 
 | | |
 |---|---|
-| Upstream | https://github.com/pytorch/pytorch.git (tag `v2.15.0`) |
+| Upstream | https://github.com/pytorch/pytorch.git (tag `v2.16.0`) |
 | Build system | custom (see recipe) |
-| QNX patches | 2 |
+| QNX patches | 4 |
 | Build dependencies | [`python3`](../python3/) [`protobuf`](../protobuf/) [`openblas`](../openblas/) |
 | Run-time dependencies | [`abseil`](../abseil/) [`openblas`](../openblas/) [`protobuf`](../protobuf/) |
 | Targets | QNX SDP 8.0 — `aarch64le`, `x86_64` |
@@ -81,30 +81,29 @@ source ./env.sh aarch64le              # or x86_64; once per shell
 ### 2. Get the upstream source
 
 ```bash
-git clone --depth 1 -b v2.15.0 --recurse-submodules --shallow-submodules \
+git clone --depth 1 -b v2.16.0 --recurse-submodules --shallow-submodules \
     https://github.com/pytorch/pytorch.git src/pytorch
 ```
 
 ### 3. Apply the QNX patches
 
-2 patch(es), each a separate file in [`patches/`](patches/), applied in order:
+4 patch(es), each a separate file in [`patches/`](patches/), applied in order:
 
 ```bash
 patch -p1 -d src/pytorch < ports/pytorch/patches/0001-qnx-from-qnx-ports.patch
 patch -p1 -d src/pytorch < ports/pytorch/patches/0002-kineto-qnx-thread-id.patch
+patch -p1 -d src/pytorch < ports/pytorch/patches/0003-typeindex-libcxx-inline-namespace.patch
+patch -p1 -d src/pytorch < ports/pytorch/patches/0004-upsample-neon-weights-array.patch
 ```
 
-**[`0001-qnx-from-qnx-ports.patch`](patches/0001-qnx-from-qnx-ports.patch)** — PyTorch: QNX changes of qnx-ports/pytorch (branch qnx_v2.3.1), carried to 2.15
+**[`0001-qnx-from-qnx-ports.patch`](patches/0001-qnx-from-qnx-ports.patch)** — PyTorch: QNX changes of qnx-ports/pytorch (branch qnx_v2.3.1), carried to 2.16
 
-> The ten commits of the QNX branch as one diff against PyTorch 2.15.0. What
+> The ten commits of the QNX branch as one diff against PyTorch 2.16.0. What
 > each part is for:
 >
 > - CMakeLists.txt: QNX has no libdl (dlopen is in libc), so "dl" is not put on
 >   the link line there.
-> - aten/src/ATen/CMakeLists.txt: SLEEF is built unless the lite interpreter is
->   (the QNX branch's condition), not unless the build is a mobile one.
-> - qnnpack (CMakeLists.txt, math.h), cmake/Dependencies.cmake,
->   cmake/External/nnpack.cmake: QNX is accepted as a platform and qcc ("QCC")
+> - qnnpack (CMakeLists.txt, math.h), cmake/Dependencies.cmake: QNX is accepted as a platform and qcc ("QCC")
 >   is treated like GCC; math.h undefines min/max on QNX as it does for MSVC.
 > - c10/core/Scalar.h: int64_t is long on 64-bit QNX, as on Linux, so the
 >   long long constructor is needed there too.
@@ -125,16 +124,19 @@ patch -p1 -d src/pytorch < ports/pytorch/patches/0002-kineto-qnx-thread-id.patch
 >   ENDIAN_SWAP16/32/64 macros are used.
 > - test/: on QNX the tests name their model files without the build host's
 >   absolute path, backend_interface.cpp is left out of the test backend
->   library, test_codegen_unboxing gets the C++ API include directory, and
->   ATen's basic test is listed with the CUDA tests.
+>   library, and ATen's basic test is listed with the CUDA tests.
 >
 > Left out, compared with the 2.3.1 patch: test/edge/CMakeLists.txt and
 > tools/setup_helpers/env.py (both files are gone upstream), and the two files
 > the QNX branch added for its own build, scripts/build_mobile_qnx_arm.sh and
 > qnx_patches/pytorch.patch (a copy of these same changes): they describe the
-> 2.3.1 tree and this build does not use them.
+> 2.3.1 tree and this build does not use them. Since 2.16 also
+> aten/src/ATen/CMakeLists.txt (SLEEF is built in every non-Emscripten build
+> now; the mobile condition the QNX branch replaced is gone),
+> cmake/External/nnpack.cmake and test/mobile/lightweight_dispatch (both
+> removed upstream).
 
-Touches: `CMakeLists.txt`, `aten/src/ATen/CMakeLists.txt`, `aten/src/ATen/native/quantized/cpu/qnnpack/CMakeLists.txt`, `aten/src/ATen/native/quantized/cpu/qnnpack/src/qnnpack/math.h`, `aten/src/ATen/test/CMakeLists.txt`, `c10/core/Scalar.h` … · Upstream status: QNX-specific (from qnx-ports)
+Touches: `CMakeLists.txt`, `aten/src/ATen/native/quantized/cpu/qnnpack/CMakeLists.txt`, `aten/src/ATen/native/quantized/cpu/qnnpack/src/qnnpack/math.h`, `aten/src/ATen/test/CMakeLists.txt`, `c10/core/Scalar.h`, `c10/test/util/exception_test.cpp` … · Upstream status: QNX-specific (from qnx-ports)
 
 **[`0002-kineto-qnx-thread-id.patch`](patches/0002-kineto-qnx-thread-id.patch)** — kineto: thread id on QNX
 
@@ -143,10 +145,40 @@ Touches: `CMakeLists.txt`, `aten/src/ATen/CMakeLists.txt`, `aten/src/ATen/native
 >
 > This is the kineto change of qnx-ports/build-files
 > (ports/pytorch/patches/v2.3.1/kineto.patch). Up to 2.3.1 kineto was a
-> submodule and the change was applied inside it; in 2.15 third_party/kineto is
-> part of the PyTorch tree, so it is a patch of the tree.
+> submodule and the change was applied inside it; in 2.15 it was
+> third_party/kineto of the PyTorch tree and since 2.16 it is
+> torch/csrc/profiler/kineto, so it is a patch of the tree.
 
-Touches: `third_party/kineto/libkineto/src/ThreadUtil.cpp` · Upstream status: QNX-specific (from qnx-ports)
+Touches: `torch/csrc/profiler/kineto/libkineto/src/ThreadUtil.cpp` · Upstream status: QNX-specific (from qnx-ports)
+
+**[`0003-typeindex-libcxx-inline-namespace.patch`](patches/0003-typeindex-libcxx-inline-namespace.patch)** — TypeIndex: find the string_view alias of libc++ in __PRETTY_FUNCTION__
+
+> fully_qualified_type_name_impl() cuts the text GCC appends for its return
+> type, "; std::string_view = ...", and asserts that it is there. QNX's C++
+> library is libc++, whose names live in an inline namespace, so GCC writes
+> "; std::__2::string_view = std::__2::basic_string_view<char>" and every file
+> that asks for a type name stops with "static assertion failed". Search for
+> "::string_view = " and go back to the "; std" in front of it: the same
+> position as before with libstdc++.
+>
+>
+> ---
+
+Touches: `c10/util/TypeIndex.h` · Upstream status: suitable for upstream (GCC with libc++)
+
+**[`0004-upsample-neon-weights-array.patch`](patches/0004-upsample-neon-weights-array.patch)** — UpSample (NEON): keep the weight vectors in an array, not a std::vector
+
+> std::vector<uint8x16_t>::resize() does not compile for QNX aarch64 in C++20:
+> GCC's NEON vector types are none of the kinds of type libc++'s is_object
+> knows, so a pointer to one is no bidirectional iterator ("reverse_iterator<It>
+> requires It to be a bidirectional iterator"). The buffer is allocated once,
+> zero-filled, and only its address is passed on: std::unique_ptr<uint8x16_t[]>
+> does the same.
+>
+>
+> ---
+
+Touches: `aten/src/ATen/native/cpu/UpSampleKernelNEONAntialias.h` · Upstream status: suitable for upstream (GCC with libc++)
 
 More QNX changes, outside the main source tree:
 
@@ -205,7 +237,7 @@ do_configure() {
 ```
 
 ```bash
-do_build() { cmake --build "$B" -j"$(nproc)"; }
+do_build() { cmake --build "$B" -j"$(nproc)" -- -k 0; }
 ```
 
 ```bash
@@ -229,16 +261,17 @@ do_install() {
 Why the configuration looks like this (from [`recipe.sh`](recipe.sh)):
 
 - Fetched like any git component, with its submodules. Eigen is no longer one of them (2.15 names a release in third_party/eigen_pin.txt and takes it only on request): it is used by USE_EIGEN_SPARSE and by the mobile Eigen BLAS alone, both off in this build, so it is not fetched.
-- PyTorch as a C++ library (libtorch). No Python bindings, no CUDA/ROCm, CPU kernels only. qnx-ports ports 2.3.1 to QNX 8.0 (kept in versions/2.3.1); its QNX changes are carried to this release here. patches/: PyTorch's own QNX changes (qnx-ports/pytorch qnx_v2.3.1), and the one for third_party/kineto, which is part of the PyTorch tree since it stopped being a submodule. deps/<submodule>/*.patch: QNX changes to the third_party submodules, applied inside each submodule (qnx-ports/build-files ports/pytorch/patches). Needs on the build host: CMake 3.27 or later, Python 3.11 or later with pyyaml and typing_extensions (the code generators). PyTorch 2.15 is C++20 and asks for GCC 11.3 or later; the SDP's compiler is GCC 12.2. Two generators must run on the build host: SLEEF's helper programs, built natively from PyTorch's own third_party copy, and protoc, the protobuf component's build-host protoc. libtorch_cpu also links the openblas component, which PyTorch's CMake finds on its own.
+- PyTorch as a C++ library (libtorch). No Python bindings, no CUDA/ROCm, CPU kernels only. qnx-ports ports 2.3.1 to QNX 8.0 (kept in versions/2.3.1); its QNX changes are carried to this release here. patches/: PyTorch's own QNX changes (qnx-ports/pytorch qnx_v2.3.1), and the one for third_party/kineto, which is part of the PyTorch tree since it stopped being a submodule. deps/<submodule>/*.patch: QNX changes to the third_party submodules, applied inside each submodule (qnx-ports/build-files ports/pytorch/patches). Needs on the build host: CMake 3.27 or later, Python 3.11 or later with pyyaml and typing_extensions (the code generators). PyTorch 2.16 is C++20 and asks for GCC 11.3 or later; the SDP's compiler is GCC 12.2. Two generators must run on the build host: SLEEF's helper programs, built natively from PyTorch's own third_party copy, and protoc, the protobuf component's build-host protoc. libtorch_cpu also links the openblas component, which PyTorch's CMake finds on its own.
 - Like TFLite, PyTorch installs the third_party libraries it builds (cpuinfo, fmt, sleef, XNNPACK, pthreadpool, fp16, FXdiv headers) next to itself, over the components of those names; it gets its own prefix, /usr/local/opt/pytorch. Its libraries find each other there by an absolute run path, set in do_install.
-- Options no longer passed, PyTorch 2.15 has none of them: BUILD_CAFFE2, USE_OPENCV, USE_LMDB, USE_LEVELDB, PYTHON_EXECUTABLE. USE_XNNPACK: on by default up to 2.3.1 and part of this package since; 2.15 turned the default off, so it is asked for. CMAKE_LINK_LIBRARY_USING_WHOLE_ARCHIVE: 2.15 links static libraries whole with $<LINK_LIBRARY:WHOLE_ARCHIVE,...> (cpuinfo into c10, and caffe2_interface_library). CMake defines that link feature per platform and its QNX platform file does not, which stops the generate step ("Feature 'WHOLE_ARCHIVE' ... is not supported"); given here in the GNU ld form CMake uses on Linux. Protobuf: the protobuf component (29.3) with its build-host protoc, not the bundled third_party/protobuf -- generating the ONNX sources with one protoc and compiling them against the other's headers failed ("generated by a newer version of protoc"). XNNPACK: a copy of the bundled third_party/XNNPACK headers goes in CFLAGS/CXXFLAGS as -I, which is searched ahead of the toolchain's -isystem staging directory; otherwise the xnnpack component's newer staged xnnpack.h won and its API lacks what PyTorch calls ("'xnn_create_add_nd_qs8' was not declared"). A copy, because PyTorch's targets also name third_party/XNNPACK/ include with -isystem, and GCC ignores a -I for a directory it already has as a system one. deps/sleef: SLEEF only knows GNU/Clang flags and CMake calls qcc "QCC". Backtrace: CMake's FindBacktrace takes QNX's unrelated <backtrace.h> (bt_* API) for glibc's and c10 then had no include directory for it; without it c10 builds with SUPPORTS_BACKTRACE=0. CPU-feature checks (cmake/Modules/FindAVX.cmake): up to 2.3.1 they were try_run()s, which a cross build cannot run, and were answered "no" here. In 2.15 they only compile, which a cross compiler does whatever CPU the target has, and that would add the AVX2/AVX-512 kernels. Their results are given instead, as before: no AVX/AVX2/AVX-512 assumed at build time, so the generic code paths are compiled in. (The kernels are chosen at run time by cpuinfo, and its QNX layer reports AVX2 as present on every x86_64.)
+- Options no longer passed, PyTorch 2.16 has none of them: BUILD_CAFFE2, USE_OPENCV, USE_LMDB, USE_LEVELDB, PYTHON_EXECUTABLE. USE_XNNPACK: on by default up to 2.3.1 and part of this package since; 2.15 turned the default off, so it is asked for. CMAKE_LINK_LIBRARY_USING_WHOLE_ARCHIVE: 2.15 links static libraries whole with $<LINK_LIBRARY:WHOLE_ARCHIVE,...> (cpuinfo into c10, and caffe2_interface_library). CMake defines that link feature per platform and its QNX platform file does not, which stops the generate step ("Feature 'WHOLE_ARCHIVE' ... is not supported"); given here in the GNU ld form CMake uses on Linux. Protobuf: the protobuf component (29.3) with its build-host protoc, not the bundled third_party/protobuf -- generating the ONNX sources with one protoc and compiling them against the other's headers failed ("generated by a newer version of protoc"). XNNPACK: a copy of the bundled third_party/XNNPACK headers goes in CFLAGS/CXXFLAGS as -I, which is searched ahead of the toolchain's -isystem staging directory; otherwise the xnnpack component's newer staged xnnpack.h won and its API lacks what PyTorch calls ("'xnn_create_add_nd_qs8' was not declared"). A copy, because PyTorch's targets also name third_party/XNNPACK/ include with -isystem, and GCC ignores a -I for a directory it already has as a system one. deps/sleef: SLEEF only knows GNU/Clang flags and CMake calls qcc "QCC". Backtrace: CMake's FindBacktrace takes QNX's unrelated <backtrace.h> (bt_* API) for glibc's and c10 then had no include directory for it; without it c10 builds with SUPPORTS_BACKTRACE=0. CPU-feature checks (cmake/Modules/FindAVX.cmake): up to 2.3.1 they were try_run()s, which a cross build cannot run, and were answered "no" here. In 2.15 they only compile, which a cross compiler does whatever CPU the target has, and that would add the AVX2/AVX-512 kernels. Their results are given instead, as before: no AVX/AVX2/AVX-512 assumed at build time, so the generic code paths are compiled in. (The kernels are chosen at run time by cpuinfo, and its QNX layer reports AVX2 as present on every x86_64.)
+- -k 0: Ninja goes on after a failed file (and still fails at the end), so one run of this long build lists every file that does not compile.
 - Run path. PyTorch's CMakeLists sets CMAKE_INSTALL_RPATH to $ORIGIN itself (a -D is overridden), and QNX's loader does not expand $ORIGIN: libtorch.so found libtorch_cpu.so and libc10.so, and libtorch_cpu.so libc10.so, only when something else had already loaded them or LD_LIBRARY_PATH named opt/pytorch/lib. So each library gets the absolute run path of where the package installs, $PT_PREFIX/lib. chrpath (the build image's) rewrites the string in place and cannot make it longer than "$ORIGIN"; the -Wl,-rpath,$PT_PREFIX/lib in do_configure's LDFLAGS gives every library that path at link time (CMake keeps it when it swaps its build run path for $ORIGIN at install), so the string has room, and chrpath then leaves that path alone: no $ORIGIN and no build-machine path. The other libraries they need (openblas, protobuf, abseil) are in $PREFIX/lib, the loader's own path.
 
 Or all of steps 2–4 at once: `./scripts/qnxbuild -a $QNX_ARCH pytorch`.
 
 ### 5. What it installs
 
-9603 files under `/usr/local`.
+9665 files under `/usr/local`.
 
 The complete list is `stage/<arch>/.manifest/pytorch` after a build.
 
@@ -317,6 +350,7 @@ Results recorded in [`tests/results/`](../../tests/results/) (`scripts/record-re
 | aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | pytorch 2.15.0-r1 | ✅ PASS | 2026-12-18 | [log](../../tests/logs/8.0.6/aarch64le/pytorch-2.15.0-r1.log) |
 | aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | pytorch 2.15.0-r2 | ✅ PASS | 2026-12-21 | [log](../../tests/logs/8.0.6/aarch64le/pytorch-2.15.0-r2.log) |
 | aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | pytorch 2.15.0-r3 | ✅ PASS | 2026-12-25 | [log](../../tests/logs/8.0.6/aarch64le/pytorch-2.15.0-r3.log) |
+| aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | pytorch 2.16.0-r0 | ✅ PASS | 2026-12-29 | [log](../../tests/logs/8.0.6/aarch64le/pytorch-2.16.0-r0.log) |
 | x86_64 | QEMU x86_64 (mkqnximage image + SDP runtime libraries) | bundle | – | ✅ PASS | 2026-10-30 | – |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image | apk:local-dists | – | ✅ PASS | 2026-10-30 | – |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image | apk:local-dists | pytorch 2.3.1-r1 | ✅ PASS | 2026-11-01 | [log](../../tests/logs/x86_64/pytorch-2.3.1-r1.log) |
@@ -327,17 +361,18 @@ Results recorded in [`tests/results/`](../../tests/results/) (`scripts/record-re
 | x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | pytorch 2.15.0-r1 | ✅ PASS | 2026-12-18 | [log](../../tests/logs/8.0.6/x86_64/pytorch-2.15.0-r1.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | pytorch 2.15.0-r2 | ✅ PASS | 2026-12-21 | [log](../../tests/logs/8.0.6/x86_64/pytorch-2.15.0-r2.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | pytorch 2.15.0-r3 | ✅ PASS | 2026-12-25 | [log](../../tests/logs/8.0.6/x86_64/pytorch-2.15.0-r3.log) |
+| x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | pytorch 2.16.0-r0 | ✅ PASS | 2026-12-29 | [log](../../tests/logs/8.0.6/x86_64/pytorch-2.16.0-r0.log) |
 
 The targets are stock QNX SDP 8.0 QEMU images; [docs/qemu-test-vms.md](../../docs/qemu-test-vms.md) shows how to build the same ones and run the same commands yourself.
 
 ## Versions
 
-This recipe builds **2.15.0**. Kept from earlier: `2.3.1` ([recipe and patches](versions/2.3.1/)). Every version stays available: packages in `dists/8.0/<arch>/` (`apk add pytorch=<version>`), sources in `ported/pytorch/<version>/`, results per version in `tests/results/`. Newer upstream releases: `scripts/check-updates pytorch`; port one with `scripts/port-update pytorch`.
+This recipe builds **2.16.0**. Kept from earlier: `2.15.0` ([recipe and patches](versions/2.15.0/)), `2.3.1` ([recipe and patches](versions/2.3.1/)). Every version stays available: packages in `dists/8.0/<arch>/` (`apk add pytorch=<version>`), sources in `ported/pytorch/<version>/`, results per version in `tests/results/`. Newer upstream releases: `scripts/check-updates pytorch`; port one with `scripts/port-update pytorch`.
 
 <details><summary>recipe.sh</summary>
 
 ```bash
-VERSION=2.15.0; GIT=https://github.com/pytorch/pytorch.git; REF=v2.15.0
+VERSION=2.16.0; GIT=https://github.com/pytorch/pytorch.git; REF=v2.16.0
 # Fetched like any git component, with its submodules. Eigen is no longer one
 # of them (2.15 names a release in third_party/eigen_pin.txt and takes it only
 # on request): it is used by USE_EIGEN_SPARSE and by the mobile Eigen BLAS
@@ -357,7 +392,7 @@ do_fetch() {
 # inside each submodule (qnx-ports/build-files ports/pytorch/patches).
 #
 # Needs on the build host: CMake 3.27 or later, Python 3.11 or later with
-# pyyaml and typing_extensions (the code generators). PyTorch 2.15 is C++20 and
+# pyyaml and typing_extensions (the code generators). PyTorch 2.16 is C++20 and
 # asks for GCC 11.3 or later; the SDP's compiler is GCC 12.2.
 #
 # Two generators must run on the build host: SLEEF's helper programs, built
@@ -410,7 +445,7 @@ do_configure() {
     -DPython_EXECUTABLE=/usr/bin/python3 $(_pt_noavx) \
     -DCMAKE_DISABLE_FIND_PACKAGE_Backtrace=ON
 }
-# Options no longer passed, PyTorch 2.15 has none of them: BUILD_CAFFE2,
+# Options no longer passed, PyTorch 2.16 has none of them: BUILD_CAFFE2,
 # USE_OPENCV, USE_LMDB, USE_LEVELDB, PYTHON_EXECUTABLE.
 # USE_XNNPACK: on by default up to 2.3.1 and part of this package since; 2.15
 # turned the default off, so it is asked for.
@@ -448,7 +483,9 @@ _pt_noavx() {
     printf -- '-D%s_HAS_%s_%s=OFF ' $l $v $n
   done; done; done
 }
-do_build() { cmake --build "$B" -j"$(nproc)"; }
+# -k 0: Ninja goes on after a failed file (and still fails at the end), so one
+# run of this long build lists every file that does not compile.
+do_build() { cmake --build "$B" -j"$(nproc)" -- -k 0; }
 # Run path. PyTorch's CMakeLists sets CMAKE_INSTALL_RPATH to $ORIGIN itself
 # (a -D is overridden), and QNX's loader does not expand $ORIGIN: libtorch.so
 # found libtorch_cpu.so and libc10.so, and libtorch_cpu.so libc10.so, only

@@ -16,9 +16,9 @@
 # a release Python's own flags do: without them the Python headers' asserts
 # leave the build machine's include paths in the extensions.
 # Its console scripts are written as launchers in bin/ (qnx_py_scripts).
-VERSION=1.8.22
-TARBALL=https://files.pythonhosted.org/packages/44/9d/3cb6693342acf96802dba89934a5b8da43c201d764ebd1f2c0514a3d42bd/debugpy-1.8.22.tar.gz
-SHA256=e489c7268e1c7b41e13b438d9c533d2a7af73fb59bf8cd30fead8286c1c39c4e
+VERSION=1.8.23
+TARBALL=https://files.pythonhosted.org/packages/b9/df/62636635a1611edd5cbaac9f0c1eeedde0fe0947bd8a118902a6a70ab8e2/debugpy-1.8.23.tar.gz
+SHA256=d4c40b0cb666e65218873ffaafa355fe03fd7f23f4aba1b2e79f4c5086c99c8c
 DEPS="python3"
 RUNTIME_DEPS="python3"
 BUILDSYS=custom

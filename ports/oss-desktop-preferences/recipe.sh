@@ -15,8 +15,8 @@
 #   system-config-printer or another printer set-up program
 #   qnx-pi-config (raspi-config's counterpart: to be written)
 VERSION=2.0
-DEPS="cups cups-filters ippusbxd avahi chrony tzdata libpaper"
-RUNTIME_DEPS="cups cups-filters ippusbxd avahi chrony tzdata libpaper"
+DEPS="cups cups-filters cups-browsed ippusbxd avahi chrony tzdata libpaper"
+RUNTIME_DEPS="cups cups-filters cups-browsed ippusbxd avahi chrony tzdata libpaper"
 BUILDSYS=custom
 do_fetch() { mkdir -p "$SRCROOT" && cp -a "$RECIPE_DIR/oss-desktop-preferences/files/." "$SRCROOT/"; }
 do_build() { :; }

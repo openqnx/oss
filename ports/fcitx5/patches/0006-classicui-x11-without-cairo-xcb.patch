@@ -1,0 +1,340 @@
+X11 windows of classicui without cairo's XCB surface
+
+The candidate window, the menus and the tray icon on X11 are painted into
+an image surface and then copied to the window through a cairo XCB surface
+(cairo-xcb, required as soon as ENABLE_X11 is on). The cairo built for QNX
+has no XCB surface: that backend, like the MIT-SHM part of the Xlib one,
+is written for System V shared memory (shmget/shmat), which QNX does not
+have.
+
+cairo-xcb is optional now. Without it the window has no surface of its
+own: the content image is created as a plain ARGB32 image surface and
+render() sends it with xcb_put_image() (Z format, 24 or 32 bit deep
+windows with 32 bits per pixel, in strips that fit the connection's
+maximum request size, byte-swapped if the server's image byte order is not
+the host's). The tray icon on a tray without an alpha visual is composed
+over the window's background, read back with xcb_get_image() after the
+clear. With cairo-xcb present the code is as before.
+
+Upstream-Status: Pending
+
+--- a/CMakeLists.txt
++++ b/CMakeLists.txt
+@@ -143,7 +143,9 @@ if (ENABLE_X11)
+     set(REQUIRED_XKBCOMMON_COMPONENTS ${REQUIRED_XKBCOMMON_COMPONENTS} X11)
+     find_package(XCB REQUIRED COMPONENTS XCB AUX XKB XFIXES ICCCM XINERAMA RANDR EWMH KEYSYMS)
+     find_package(XCBImdkit 1.0.3 REQUIRED)
+-    pkg_check_modules(CairoXCB REQUIRED IMPORTED_TARGET cairo-xcb)
++    # Optional: without cairo's XCB surface the X11 windows of classicui are
++    # drawn into an image and sent with xcb_put_image().
++    pkg_check_modules(CairoXCB IMPORTED_TARGET cairo-xcb)
+     pkg_check_modules(XkbFile REQUIRED IMPORTED_TARGET "xkbfile")
+ endif()
+ 
+--- a/src/ui/classic/CMakeLists.txt
++++ b/src/ui/classic/CMakeLists.txt
+@@ -23,8 +23,11 @@ if (ENABLE_X11)
+     set(CLASSICUI_SRCS ${CLASSICUI_SRCS}
+         xcbui.cpp xcbwindow.cpp xcbtraywindow.cpp xcbinputwindow.cpp
+         xcbcandidatemenu.cpp xcbmenu.cpp)
+-    set(CLASSICUI_LIBS ${CLASSICUI_LIBS} PkgConfig::CairoXCB Fcitx5::Module::XCB
+-        XCB::AUX XCB::ICCCM XCB::XINERAMA XCB::RANDR XCB::EWMH)
++    set(CLASSICUI_LIBS ${CLASSICUI_LIBS} Fcitx5::Module::XCB
++        XCB::XCB XCB::AUX XCB::ICCCM XCB::XINERAMA XCB::RANDR XCB::EWMH)
++    if (TARGET PkgConfig::CairoXCB)
++        set(CLASSICUI_LIBS ${CLASSICUI_LIBS} PkgConfig::CairoXCB)
++    endif()
+ endif()
+ 
+ if (ENABLE_DBUS)
+@@ -39,6 +42,9 @@ add_fcitx5_addon(classicui
+ 
+ if (ENABLE_X11)
+ target_compile_definitions(classicui PRIVATE -DFCITX_XCB_EWMH)
++if (NOT TARGET PkgConfig::CairoXCB)
++    target_compile_definitions(classicui PRIVATE -DFCITX_NO_CAIRO_XCB)
++endif()
+ endif()
+ 
+ target_link_libraries(classicui
+--- a/src/ui/classic/xcbtraywindow.cpp
++++ b/src/ui/classic/xcbtraywindow.cpp
+@@ -414,6 +414,24 @@ void XCBTrayWindow::render() {
+     if (trayDepth_ != 32) {
+         xcb_clear_area(ui_->connection(), false, wid_, 0, 0, width(), height());
+     }
++#ifdef FCITX_NO_CAIRO_XCB
++    if (trayDepth_ == 32) {
++        // Clear, then the icon over it: the icon as it is.
++        putImage(contentSurface_.get());
++    } else if (auto background = getImage()) {
++        // The icon over the tray's background, which the window shows after
++        // the clear above.
++        cairo_surface_set_device_scale(background.get(), scale_, scale_);
++        auto *cr = cairo_create(background.get());
++        cairo_set_operator(cr, CAIRO_OPERATOR_OVER);
++        cairo_set_source_surface(cr, contentSurface_.get(), 0, 0);
++        cairo_paint(cr);
++        cairo_destroy(cr);
++        putImage(background.get());
++    } else {
++        putImage(contentSurface_.get());
++    }
++#else
+     auto *cr = cairo_create(surface_.get());
+     if (trayDepth_ == 32) {
+         cairo_set_operator(cr, CAIRO_OPERATOR_CLEAR);
+@@ -424,6 +442,7 @@ void XCBTrayWindow::render() {
+     cairo_paint(cr);
+     cairo_destroy(cr);
+     cairo_surface_flush(surface_.get());
++#endif
+     CLASSICUI_DEBUG() << "Render";
+ }
+ 
+--- a/src/ui/classic/xcbwindow.cpp
++++ b/src/ui/classic/xcbwindow.cpp
+@@ -10,7 +10,11 @@
+ #include <cmath>
+ #include <cstdint>
+ #include <cstring>
++#include <utility>
++#include <vector>
++#ifndef FCITX_NO_CAIRO_XCB
+ #include <cairo-xcb.h>
++#endif
+ #include <cairo.h>
+ #include <xcb/xcb.h>
+ #include <xcb/xcb_aux.h>
+@@ -107,6 +111,12 @@ void XCBWindow::createWindow(xcb_visualid_t vid, bool overrideRedirect) {
+             return filterEvent(event);
+         });
+ 
++#ifdef FCITX_NO_CAIRO_XCB
++    // No surface for the window itself: render() sends the content image.
++    depth_ = depth ? depth : screen->root_depth;
++    gc_ = xcb_generate_id(conn);
++    xcb_create_gc(conn, gc_, wid_, 0, nullptr);
++#else
+     surface_.reset(cairo_xcb_surface_create(
+         conn, wid_,
+         vid ? xcb_aux_find_visual_by_id(screen, vid)
+@@ -116,6 +126,7 @@ void XCBWindow::createWindow(xcb_visualid_t vid, bool overrideRedirect) {
+         cairo_surface_set_device_scale(surface_.get(), scale_, scale_);
+         ui_->setCairoDevice(cairo_surface_get_device(surface_.get()));
+     }
++#endif
+     contentSurface_.reset();
+ 
+     postCreateWindow();
+@@ -124,6 +135,12 @@ void XCBWindow::createWindow(xcb_visualid_t vid, bool overrideRedirect) {
+ void XCBWindow::destroyWindow() {
+     auto *conn = ui_->connection();
+     eventFilter_.reset();
++#ifdef FCITX_NO_CAIRO_XCB
++    if (gc_) {
++        xcb_free_gc(conn, gc_);
++        gc_ = 0;
++    }
++#endif
+     if (wid_) {
+         xcb_destroy_window(conn, wid_);
+         wid_ = 0;
+@@ -157,8 +174,10 @@ void XCBWindow::resize(unsigned int width, unsigned int height) {
+         xcb_configure_window(ui_->connection(), wid_,
+                              XCB_CONFIG_WINDOW_WIDTH | XCB_CONFIG_WINDOW_HEIGHT,
+                              vals);
++#ifndef FCITX_NO_CAIRO_XCB
+         cairo_xcb_surface_set_size(surface_.get(), newPhysicalWidth,
+                                    newPhysicalHeight);
++#endif
+         physicalWidth_ = newPhysicalWidth;
+         physicalHeight_ = newPhysicalHeight;
+     }
+@@ -169,7 +188,7 @@ void XCBWindow::resize(unsigned int width, unsigned int height) {
+ }
+ 
+ cairo_surface_t *XCBWindow::prerender() {
+-#if 1
++#ifndef FCITX_NO_CAIRO_XCB
+     contentSurface_.reset(cairo_surface_create_similar_image(
+         surface_.get(), CAIRO_FORMAT_ARGB32, physicalWidth_, physicalHeight_));
+ #else
+@@ -180,6 +199,141 @@ cairo_surface_t *XCBWindow::prerender() {
+     return contentSurface_.get();
+ }
+ 
++#ifdef FCITX_NO_CAIRO_XCB
++
++namespace {
++
++// The server's bits per pixel for a depth (0 if it has no such format).
++uint8_t bitsPerPixelForDepth(const xcb_setup_t *setup, uint8_t depth) {
++    for (auto iter = xcb_setup_pixmap_formats_iterator(setup); iter.rem;
++         xcb_format_next(&iter)) {
++        if (iter.data->depth == depth) {
++            return iter.data->bits_per_pixel;
++        }
++    }
++    return 0;
++}
++
++bool hostIsLsbFirst() {
++    const uint16_t probe = 1;
++    uint8_t first;
++    memcpy(&first, &probe, 1);
++    return first == 1;
++}
++
++// Whether the 32 bit pixels of the server are in another byte order than
++// cairo's, which are native-endian.
++bool needByteSwap(const xcb_setup_t *setup) {
++    return (setup->image_byte_order == XCB_IMAGE_ORDER_LSB_FIRST) !=
++           hostIsLsbFirst();
++}
++
++void swapPixels(uint8_t *data, size_t pixels) {
++    for (size_t i = 0; i < pixels; i++, data += 4) {
++        std::swap(data[0], data[3]);
++        std::swap(data[1], data[2]);
++    }
++}
++
++} // namespace
++
++void XCBWindow::putImage(cairo_surface_t *image) {
++    auto *conn = ui_->connection();
++    const auto *setup = xcb_get_setup(conn);
++    // A cairo ARGB32 image is the Z format of a 24 or 32 bit deep window
++    // with 32 bits per pixel (premultiplied alpha is what a 32 bit visual
++    // takes; a 24 bit one ignores the top byte).
++    if (!wid_ || !gc_ || !image ||
++        cairo_image_surface_get_format(image) != CAIRO_FORMAT_ARGB32 ||
++        (depth_ != 24 && depth_ != 32) ||
++        bitsPerPixelForDepth(setup, depth_) != 32) {
++        return;
++    }
++    cairo_surface_flush(image);
++    const int width = cairo_image_surface_get_width(image);
++    const int height = cairo_image_surface_get_height(image);
++    const int stride = cairo_image_surface_get_stride(image);
++    const uint8_t *data = cairo_image_surface_get_data(image);
++    if (!data || width <= 0 || height <= 0 || stride != width * 4) {
++        return;
++    }
++    // As many rows per request as the connection takes.
++    const uint64_t maxBytes =
++        static_cast<uint64_t>(xcb_get_maximum_request_length(conn)) * 4;
++    const uint64_t headerBytes = sizeof(xcb_put_image_request_t) + 8;
++    int rows = 1;
++    if (maxBytes > headerBytes + stride) {
++        rows = std::min<uint64_t>(height, (maxBytes - headerBytes) / stride);
++    }
++    const bool swap = needByteSwap(setup);
++    std::vector<uint8_t> swapped;
++    for (int y = 0; y < height; y += rows) {
++        const int n = std::min(rows, height - y);
++        const uint8_t *strip = data + static_cast<size_t>(y) * stride;
++        if (swap) {
++            swapped.assign(strip, strip + static_cast<size_t>(n) * stride);
++            swapPixels(swapped.data(), static_cast<size_t>(n) * width);
++            strip = swapped.data();
++        }
++        xcb_put_image(conn, XCB_IMAGE_FORMAT_Z_PIXMAP, wid_, gc_, width, n, 0,
++                      y, 0, depth_, static_cast<uint32_t>(n) * stride, strip);
++    }
++    xcb_flush(conn);
++}
++
++UniqueCPtr<cairo_surface_t, cairo_surface_destroy> XCBWindow::getImage() {
++    UniqueCPtr<cairo_surface_t, cairo_surface_destroy> image;
++    auto *conn = ui_->connection();
++    const auto *setup = xcb_get_setup(conn);
++    if (!wid_ || (depth_ != 24 && depth_ != 32) ||
++        bitsPerPixelForDepth(setup, depth_) != 32) {
++        return image;
++    }
++    auto reply = makeUniqueCPtr(xcb_get_image_reply(
++        conn,
++        xcb_get_image(conn, XCB_IMAGE_FORMAT_Z_PIXMAP, wid_, 0, 0,
++                      physicalWidth_, physicalHeight_, ~0U),
++        nullptr));
++    if (!reply ||
++        xcb_get_image_data_length(reply.get()) <
++            physicalWidth_ * physicalHeight_ * 4) {
++        return image;
++    }
++    image.reset(cairo_image_surface_create(CAIRO_FORMAT_ARGB32, physicalWidth_,
++                                           physicalHeight_));
++    if (cairo_surface_status(image.get()) != CAIRO_STATUS_SUCCESS ||
++        cairo_image_surface_get_stride(image.get()) != physicalWidth_ * 4) {
++        image.reset();
++        return image;
++    }
++    cairo_surface_flush(image.get());
++    uint8_t *data = cairo_image_surface_get_data(image.get());
++    const size_t pixels =
++        static_cast<size_t>(physicalWidth_) * physicalHeight_;
++    memcpy(data, xcb_get_image_data(reply.get()), pixels * 4);
++    if (needByteSwap(setup)) {
++        swapPixels(data, pixels);
++    }
++    if (depth_ == 24) {
++        // The top byte of a 24 bit deep pixel is undefined: opaque.
++        for (size_t i = 0; i < pixels; i++) {
++            uint32_t pixel;
++            memcpy(&pixel, data + i * 4, 4);
++            pixel |= 0xff000000U;
++            memcpy(data + i * 4, &pixel, 4);
++        }
++    }
++    cairo_surface_mark_dirty(image.get());
++    return image;
++}
++
++void XCBWindow::render() {
++    putImage(contentSurface_.get());
++    CLASSICUI_DEBUG() << "Render";
++}
++
++#else
++
+ void XCBWindow::render() {
+     auto *cr = cairo_create(surface_.get());
+     cairo_set_operator(cr, CAIRO_OPERATOR_SOURCE);
+@@ -189,6 +343,8 @@ void XCBWindow::render() {
+     CLASSICUI_DEBUG() << "Render";
+ }
+ 
++#endif
++
+ double XCBWindow::logicalFromPhysical(double value) const {
+     return std::floor(value / scale_);
+ }
+--- a/src/ui/classic/xcbwindow.h
++++ b/src/ui/classic/xcbwindow.h
+@@ -45,6 +45,13 @@ protected:
+     int physicalSizeFromLogical(double size) const;
+     Rect physicalFromLogical(const Rect &rect) const;
+     static double scaleForDPI(int dpi);
++#ifdef FCITX_NO_CAIRO_XCB
++    // Without cairo's XCB surface: send an ARGB32 image surface of the
++    // window's size to the window, and read the window back as one (opaque
++    // if the window is 24 bit deep).
++    void putImage(cairo_surface_t *image);
++    UniqueCPtr<cairo_surface_t, cairo_surface_destroy> getImage();
++#endif
+ 
+     XCBUI *ui_;
+     xcb_window_t wid_ = 0;
+@@ -56,6 +63,10 @@ protected:
+     int physicalWidth_ = 1;
+     int physicalHeight_ = 1;
+     double scale_ = 1.0;
++#ifdef FCITX_NO_CAIRO_XCB
++    uint8_t depth_ = 0;
++    xcb_gcontext_t gc_ = 0;
++#endif
+ };
+ 
+ } // namespace fcitx::classicui

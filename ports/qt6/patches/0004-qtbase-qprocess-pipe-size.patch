@@ -1,0 +1,21 @@
+Why: QProcess lost most of what a short-lived program wrote. It asks a pipe
+with ioctl(FIONREAD) how much there is to read; QNX's pipe manager can answer
+ENOTTY, and QProcess then read one byte at a time. When the program ended
+before the rest was read, waitForFinished() returned with the output cut
+("fro" of "from-child"). Without an answer read as much as a pipe can hold
+(65011 bytes were measured): the descriptor does not block, and the unused
+part of the buffer is given back.
+
+--- a/qtbase/src/corelib/io/qprocess_unix.cpp
++++ b/qtbase/src/corelib/io/qprocess_unix.cpp
+@@ -1008,6 +1008,10 @@
+     qint64 available = 0;
+     if (::ioctl(channel->pipe[0], FIONREAD, (char *) &nbytes) >= 0)
+         available = (qint64) nbytes;
++#if defined(Q_OS_QNX)
++    else
++        available = 65536; // unknown: the read does not block, and a pipe holds less than this
++#endif
+ #if defined (QPROCESS_DEBUG)
+     qDebug("QProcessPrivate::bytesAvailableInChannel(%d) == %lld", int(channel - &stdinChannel), available);
+ #endif

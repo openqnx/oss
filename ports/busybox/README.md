@@ -8,7 +8,7 @@
 |---|---|
 | Upstream | https://github.com/vda-linux/busybox_mirror.git (tag `1_38_0`) |
 | Build system | custom (see recipe) |
-| QNX patches | 2 |
+| QNX patches | 3 |
 | Build dependencies | none |
 | Run-time dependencies | none (QNX SDP only) |
 | Targets | QNX SDP 8.0 — `aarch64le`, `x86_64` |
@@ -75,11 +75,12 @@ git clone --depth 1 -b 1_38_0 --recurse-submodules --shallow-submodules \
 
 ### 3. Apply the QNX patches
 
-2 patch(es), each a separate file in [`patches/`](patches/), applied in order:
+3 patch(es), each a separate file in [`patches/`](patches/), applied in order:
 
 ```bash
 patch -p1 -d src/busybox < ports/busybox/patches/0001-qnx-from-qnx-ports.patch
 patch -p1 -d src/busybox < ports/busybox/patches/0002-qnx-long-bit.patch
+patch -p1 -d src/busybox < ports/busybox/patches/0003-qnx-procps-scan.patch
 ```
 
 **[`0001-qnx-from-qnx-ports.patch`](patches/0001-qnx-from-qnx-ports.patch)** — migrate qnx patch from aports
@@ -109,6 +110,20 @@ Touches: `coreutils/ls.c`, `coreutils/stat.c`, `coreutils/uname.c`, `include/lib
 > on QNX when the C library leaves it out.
 
 Touches: `include/platform.h` · Upstream status: QNX-specific
+
+**[`0003-qnx-procps-scan.patch`](patches/0003-qnx-procps-scan.patch)** — QNX: read processes through /proc/PID/ctl, for ps and pstree
+
+> procps_scan() reads /proc/PID/stat, which QNX does not have: every process
+> was skipped as "probably exited" and "busybox ps" printed only its header.
+> Give QNX its own procps_scan(): parent, group, session, user, times and
+> sizes come from the process manager through devctl() on /proc/PID/ctl, the
+> name from /proc/PID/exefile and the arguments from /proc/PID/cmdline, which
+> read_cmdline() already understands. This serves every applet that lists
+> processes; pstree and ps are the ones enabled here.
+>
+> ---
+
+Touches: `libbb/procps.c` · Upstream status: Pending
 
 ### 4. Configure, build and install into the staging tree
 
@@ -156,7 +171,7 @@ The complete list is `stage/<arch>/.manifest/busybox` after a build.
 ls dists/8.0/*/ | grep '^busybox-'
 ```
 
-This writes `busybox-<ver>-r0.tar.gz` (run time) and `busybox-dev-<ver>-r0.tar.gz` (headers, pkg-config, CMake files, static libraries), the matching `.apk` files, and updates the repository index. The run-time dependencies recorded in the package are computed from the binaries.
+This writes `busybox-<ver>-r0.tar.gz` (run time), the matching `.apk` files, and updates the repository index. The run-time dependencies recorded in the package are computed from the binaries.
 
 ## Run it on a target
 
@@ -209,6 +224,9 @@ PASS busybox
    - tar -czf / -xzf round trip (diff -r identical)
    - gzip -9 / gunzip round trip
    - bzip2 / bunzip2 round trip
+   - ps: arguments of the child
+   - pstree -p: shows the child
+   - pstree -p PID: starts at PID
 
 Results recorded in [`tests/results/`](../../tests/results/) (`scripts/record-results`, `scripts/verify-on-target`):
 
@@ -219,11 +237,13 @@ Results recorded in [`tests/results/`](../../tests/results/) (`scripts/record-re
 | aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | busybox 1.36.1-r0 | ✅ PASS | 2026-11-21 | [log](../../tests/logs/8.0.6/aarch64le/busybox-1.36.1-r0.log) |
 | aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | busybox 1.38.0-r0 | ✅ PASS | 2026-11-24 | [log](../../tests/logs/8.0.6/aarch64le/busybox-1.38.0-r0.log) |
 | aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | busybox 1.38.0-r1 | ✅ PASS | 2026-11-27 | [log](../../tests/logs/8.0.6/aarch64le/busybox-1.38.0-r1.log) |
+| aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | busybox 1.38.0-r2 | ✅ PASS | 2026-12-29 | [log](../../tests/logs/8.0.6/aarch64le/busybox-1.38.0-r2.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image | apk:local-dists | busybox 1.36.1-r0 | ✅ PASS | 2026-10-31 | [log](../../tests/logs/x86_64/busybox-1.36.1-r0.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image | apk:local-dists | busybox 1.36.1-r0 | ✅ PASS | 2026-11-01 | [log](../../tests/logs/x86_64/busybox-1.36.1-r0.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | busybox 1.36.1-r0 | ✅ PASS | 2026-11-21 | [log](../../tests/logs/8.0.6/x86_64/busybox-1.36.1-r0.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | busybox 1.38.0-r0 | ✅ PASS | 2026-11-24 | [log](../../tests/logs/8.0.6/x86_64/busybox-1.38.0-r0.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | busybox 1.38.0-r1 | ✅ PASS | 2026-11-27 | [log](../../tests/logs/8.0.6/x86_64/busybox-1.38.0-r1.log) |
+| x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | busybox 1.38.0-r2 | ✅ PASS | 2026-12-29 | [log](../../tests/logs/8.0.6/x86_64/busybox-1.38.0-r2.log) |
 
 The targets are stock QNX SDP 8.0 QEMU images; [docs/qemu-test-vms.md](../../docs/qemu-test-vms.md) shows how to build the same ones and run the same commands yourself.
 

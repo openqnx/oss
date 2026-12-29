@@ -12,9 +12,11 @@ Description: compile v8 without zlib static lib
 Author: Jérémy Lal <kapouer@melix.org>
 Last-Update: 2023-12-16
 Forwarded: https://github.com/nodejs/node/issues/33848
+diff --git a/tools/v8_gypfiles/features.gypi b/tools/v8_gypfiles/features.gypi
+index cc8a5f49..e6a8b2c2 100644
 --- a/tools/v8_gypfiles/features.gypi
 +++ b/tools/v8_gypfiles/features.gypi
-@@ -295,7 +295,7 @@
+@@ -284,7 +284,7 @@
  
      # Compile V8 using zlib as dependency.
      # Sets -DV8_USE_ZLIB
@@ -23,14 +25,15 @@ Forwarded: https://github.com/nodejs/node/issues/33848
  
      # Enable Sparkplug
      # Sets -DV8_ENABLE_SPARKPLUG.
+diff --git a/tools/v8_gypfiles/v8.gyp b/tools/v8_gypfiles/v8.gyp
+index 1487797c..5a256dbc 100644
 --- a/tools/v8_gypfiles/v8.gyp
 +++ b/tools/v8_gypfiles/v8.gyp
-@@ -1072,7 +1072,6 @@
-         'run_torque',
+@@ -1123,7 +1123,6 @@
+         'run_torque#target',
          'v8_internal_headers',
          'v8_maybe_icu',
 -        'v8_zlib',
          'v8_pch',
-         'fp16',
-         'highway',
-
+       ],
+       'includes': ['inspector.gypi'],

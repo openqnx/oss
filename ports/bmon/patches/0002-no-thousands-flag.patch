@@ -1,0 +1,48 @@
+Print numbers without the thousands flag (')
+
+printf() of QNX does not know the ' flag and prints the format itself: the
+rates showed as "%'*.*fKiB". bmon sets only LC_CTYPE, so the flag never
+grouped anything on other systems either.
+
+Upstream-Status: Pending
+
+--- a/src/out_curses.c
++++ b/src/out_curses.c
+@@ -179,7 +179,7 @@
+ 
+ static char *float2str(double value, int width, int prec, char *buf, size_t len)
+ {
+-	snprintf(buf, len, "%'*.*f", width, value == 0.0f ? 0 : prec, value);
++	snprintf(buf, len, "%*.*f", width, value == 0.0f ? 0 : prec, value);
+ 
+ 	return buf;
+ }
+@@ -795,7 +795,7 @@
+     memset(buf, 0, strlen(buf));
+ 	for (i = (g->g_cfg.gc_height - 1); i >= 0; i--) {
+ 		move(++row, ncol);
+-        sprintf(buf, "%'8.2f ", tbl->gt_scale[i]);
++        sprintf(buf, "%8.2f ", tbl->gt_scale[i]);
+         addstr(buf);
+         apply_layout(layout);
+         put_graph_row(g, tbl->gt_table + (i * graph_row_size(&g->g_cfg)),
+--- a/src/unit.c
++++ b/src/unit.c
+@@ -189,7 +189,7 @@
+ 
+ 	if (byte_unit) {
+ 		v = unit_value2str(bytes, byte_unit, &ustr, &prec);
+-		snprintf(buf, len, "%'.*f%3s", prec, v, ustr);
++		snprintf(buf, len, "%.*f%3s", prec, v, ustr);
+ 	} else
+ 		snprintf(buf, len, "%" PRIu64, bytes);
+ 
+@@ -204,7 +204,7 @@
+ 
+ 	if (bit_unit) {
+ 		v = unit_value2str(bits, bit_unit, &ustr, &prec);
+-		snprintf(buf, len, "%'.*f%3s", prec, v, ustr);
++		snprintf(buf, len, "%.*f%3s", prec, v, ustr);
+ 	} else
+ 		snprintf(buf, len, "%" PRIu64, bits);
+ 

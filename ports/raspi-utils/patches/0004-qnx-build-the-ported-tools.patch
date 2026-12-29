@@ -1,0 +1,33 @@
+QNX: build the tools that have a QNX backend
+
+The top-level CMakeLists.txt adds every tool. Most of them are built on
+Linux kernel interfaces QNX has no counterpart for -- the run-time device
+tree and configfs overlays (dtoverlay, dtparam, dtmerge, ovmerge,
+overlaycheck), the VCHIQ log (vclog), the firmware's OTP/EEPROM and crypto
+devices (otpset, rpieepromab, rpifwcrypto, rpi-manufacture-info,
+rpi-pmic), the PIO driver (piolib), DRM statistics (rpi-gpu-usage) -- or
+are scripts around Linux commands (raspinfo, kdtc, otamaker, eeptools).
+On QNX only pinctrl, vcgencmd and vcmailbox are added.
+
+Upstream-Status: QNX-specific
+
+--- a/CMakeLists.txt	2026-12-22 20:56:05.000000000 +0900
++++ b/CMakeLists.txt	2026-12-27 01:38:39.768682138 +0900
+@@ -4,6 +4,17 @@
+ 
+ option(ENABLE_WERROR "Treat compiler warnings as errors" OFF)
+ 
++if(CMAKE_SYSTEM_NAME STREQUAL "QNX")
++    # The tools that have a QNX backend. The others are built on Linux
++    # kernel interfaces QNX has no counterpart for (the run-time device
++    # tree and its overlays, the VCHIQ log, the firmware's OTP and EEPROM
++    # devices, PIO) or are scripts around Linux commands.
++    add_subdirectory(pinctrl)
++    add_subdirectory(vcgencmd)
++    add_subdirectory(vcmailbox)
++    return()
++endif()
++
+ # List of subsidiary CMakeLists
+ add_subdirectory(dtapply)
+ add_subdirectory(dtmerge)

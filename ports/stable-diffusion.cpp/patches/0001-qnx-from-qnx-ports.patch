@@ -6,13 +6,13 @@ that backend is built (not here: the SDP has no Vulkan).
 Upstream-Status: Inappropriate [QNX's port, kept as QNX published it]
 
 diff --git a/CMakeLists.txt b/CMakeLists.txt
-index 2804bad46..83c262539 100644
+index 14e4887..4deed87 100644
 --- a/CMakeLists.txt
 +++ b/CMakeLists.txt
-@@ -311,6 +311,19 @@ endif()
- add_subdirectory(thirdparty)
+@@ -427,6 +427,19 @@ sd_add_thirdparty()
  
- target_link_libraries(${SD_LIB} PUBLIC ggml zip)
+ target_sources(${SD_LIB} PRIVATE $<TARGET_OBJECTS:zip>)
+ target_link_libraries(${SD_LIB} PUBLIC ggml)
 +
 +# On QNX the ggml-vulkan static archive contains SPIR-V shader data objects that
 +# self-register via C++ global constructors with no externally-referenced symbols.
@@ -26,14 +26,14 @@ index 2804bad46..83c262539 100644
 +    add_dependencies(${SD_LIB} ggml-vulkan)
 +endif()
 +
- target_include_directories(${SD_LIB} PUBLIC . src include)
- target_include_directories(${SD_LIB} PUBLIC . thirdparty)
- target_compile_features(${SD_LIB} PUBLIC c_std_11 cxx_std_17)
+ find_package(Threads REQUIRED)
+ target_link_libraries(${SD_LIB} PRIVATE Threads::Threads)
+ if(WIN32)
 diff --git a/examples/server/CMakeLists.txt b/examples/server/CMakeLists.txt
-index 5c462258b..2126f810c 100644
+index b27a540..c9723da 100644
 --- a/examples/server/CMakeLists.txt
 +++ b/examples/server/CMakeLists.txt
-@@ -103,5 +103,8 @@ endif()
+@@ -126,5 +126,8 @@ sd_add_download(${TARGET})
  if(WIN32 AND NOT MSVC)
      target_link_libraries(${TARGET} PRIVATE ws2_32)
  endif()

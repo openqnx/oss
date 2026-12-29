@@ -1,0 +1,50 @@
+vcgencmd, vcmailbox: print the usage without opening the mailbox
+
+Both tools open the mailbox device first and only then look at their
+arguments, so called without arguments on a machine that has no VideoCore
+mailbox (or by a user who may not open it) they end with "Can't open
+device file" instead of the usage text. The usage does not need the
+device: check the arguments first.
+
+Upstream-Status: Pending
+
+--- a/vcgencmd/vcgencmd.c	2026-12-22 20:56:05.000000000 +0900
++++ b/vcgencmd/vcgencmd.c	2026-12-27 01:37:27.235261390 +0900
+@@ -130,7 +130,7 @@
+ 
+ int main(int argc, char *argv[])
+ {
+-   int mb = mbox_open();
++   int mb;
+    int i;
+    char command[MAX_STRING] = {};
+    char result[MAX_STRING] = {};
+@@ -142,6 +142,8 @@
+       return 0;
+    }
+ 
++   mb = mbox_open();
++
+    for (i = 1; i < argc; i++)
+    {
+       char *c = command + strlen(command);
+--- a/vcmailbox/vcmailbox.c	2026-12-22 20:56:05.000000000 +0900
++++ b/vcmailbox/vcmailbox.c	2026-12-27 01:37:27.235380023 +0900
+@@ -79,7 +79,7 @@
+ 
+ int main(int argc, char *argv[])
+ {
+-  int mb = mbox_open();
++  int mb;
+   unsigned words[MAX_WORDS] = {};
+   int i;
+ 
+@@ -89,6 +89,8 @@
+     return 1;
+   }
+ 
++  mb = mbox_open();
++
+   words[0] = (argc+2) * sizeof words[0];
+   words[1] = 0; // process request
+   for (i=1; i<argc; i++)

@@ -1,4 +1,4 @@
-# libretro-2048 0-git-20241227
+# libretro-2048 0-git-20260819
 
 > 2048 puzzle game as a libretro core for RetroArch
 
@@ -114,7 +114,7 @@ The complete list is `stage/<arch>/.manifest/libretro-2048` after a build.
 ls dists/8.0/*/ | grep '^libretro-2048-'
 ```
 
-This writes `libretro-2048-<ver>-r0.tar.gz` (run time) and `libretro-2048-dev-<ver>-r0.tar.gz` (headers, pkg-config, CMake files, static libraries), the matching `.apk` files, and updates the repository index. The run-time dependencies recorded in the package are computed from the binaries.
+This writes `libretro-2048-<ver>-r0.tar.gz` (run time), the matching `.apk` files, and updates the repository index. The run-time dependencies recorded in the package are computed from the binaries.
 
 ## Run it on a target
 
@@ -171,22 +171,24 @@ Results recorded in [`tests/results/`](../../tests/results/) (`scripts/record-re
 | aarch64le | QEMU aarch64le, vanilla mkqnximage image | apk:local-dists | libretro-2048 0_git20241227-r0 | ✅ PASS | 2026-11-01 | [log](../../tests/logs/aarch64le/libretro-2048-0_git20241227-r0.log) |
 | aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | libretro-2048 0_git20241227-r0 | ✅ PASS | 2026-11-24 | [log](../../tests/logs/8.0.6/aarch64le/libretro-2048-0_git20241227-r0.log) |
 | aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | libretro-2048 0_git20241227-r1 | ✅ PASS | 2026-11-27 | [log](../../tests/logs/8.0.6/aarch64le/libretro-2048-0_git20241227-r1.log) |
+| aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | libretro-2048 0_git20260819-r0 | ✅ PASS | 2026-12-29 | [log](../../tests/logs/8.0.6/aarch64le/libretro-2048-0_git20260819-r0.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image | apk:local-dists | libretro-2048 0_git20241227-r0 | ✅ PASS | 2026-10-31 | [log](../../tests/logs/x86_64/libretro-2048-0_git20241227-r0.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image | apk:local-dists | libretro-2048 0_git20241227-r0 | ✅ PASS | 2026-11-01 | [log](../../tests/logs/x86_64/libretro-2048-0_git20241227-r0.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | libretro-2048 0_git20241227-r0 | ✅ PASS | 2026-11-24 | [log](../../tests/logs/8.0.6/x86_64/libretro-2048-0_git20241227-r0.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | libretro-2048 0_git20241227-r1 | ✅ PASS | 2026-11-27 | [log](../../tests/logs/8.0.6/x86_64/libretro-2048-0_git20241227-r1.log) |
+| x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | libretro-2048 0_git20260819-r0 | ✅ PASS | 2026-12-29 | [log](../../tests/logs/8.0.6/x86_64/libretro-2048-0_git20260819-r0.log) |
 
 The targets are stock QNX SDP 8.0 QEMU images; [docs/qemu-test-vms.md](../../docs/qemu-test-vms.md) shows how to build the same ones and run the same commands yourself.
 
 ## Versions
 
-This recipe builds **0-git-20241227**. Every version stays available: packages in `dists/8.0/<arch>/` (`apk add libretro-2048=<version>`), sources in `ported/libretro-2048/<version>/`, results per version in `tests/results/`. Newer upstream releases: `scripts/check-updates libretro-2048`; port one with `scripts/port-update libretro-2048`.
+This recipe builds **0-git-20260819**. Kept from earlier: `0-git-20241227` ([recipe and patches](versions/0-git-20241227/)). Every version stays available: packages in `dists/8.0/<arch>/` (`apk add libretro-2048=<version>`), sources in `ported/libretro-2048/<version>/`, results per version in `tests/results/`. Newer upstream releases: `scripts/check-updates libretro-2048`; port one with `scripts/port-update libretro-2048`.
 
 <details><summary>recipe.sh</summary>
 
 ```bash
 # 2048 (the puzzle game). A libretro core: a shared library RetroArch loads.
-VERSION=0-git-20241227; GIT=https://github.com/libretro/libretro-2048.git; COMMIT=86e02d3c2dd76858db7370f5df1ccfc33b3abee1
+VERSION=0-git-20260819; GIT=https://github.com/libretro/libretro-2048.git; COMMIT=39333f7b13dc4daea7c151d9c38d22b961246343
 BUILDSYS=custom
 # Makefile.libretro: the plain Makefile in this repository is an NMake file
 # for MSVC ("Makefile:1: *** missing separator").

@@ -1,0 +1,27 @@
+v8: maglev IsSafeInteger with constexpr builtins
+
+IsSafeInteger(double) is constexpr and calls std::isfinite and std::trunc,
+which the standard makes constexpr only in C++23; libstdc++ allows it
+earlier, QNX's libc++ 18 does not ("call to non-'constexpr' function"). The
+compiler's builtins are the same operations.
+
+Upstream-Status: suitable for upstream (GCC with libc++)
+
+---
+
+diff --git a/deps/v8/src/maglev/maglev-range.h b/deps/v8/src/maglev/maglev-range.h
+index 83cdb291..0d1970f4 100644
+--- a/deps/v8/src/maglev/maglev-range.h
++++ b/deps/v8/src/maglev/maglev-range.h
+@@ -25,8 +25,9 @@ inline constexpr bool IsSafeInteger(int64_t value) {
+ }
+ 
+ inline constexpr bool IsSafeInteger(double value) {
+-  if (!std::isfinite(value)) return false;
+-  if (value != std::trunc(value)) return false;
++  // The builtins: std::isfinite and std::trunc are constexpr only in C++23.
++  if (!__builtin_isfinite(value)) return false;
++  if (value != __builtin_trunc(value)) return false;
+   double max = static_cast<double>(kMaxSafeInteger);
+   double min = static_cast<double>(kMinSafeInteger);
+   return value >= min && value <= max;

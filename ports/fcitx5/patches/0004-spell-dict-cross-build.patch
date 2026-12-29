@@ -1,0 +1,37 @@
+Cross builds: compile the English spell dictionary with a build-machine program
+
+en_dict.fscd is compiled at build time by comp-spell-dict, a program this
+build has just made -- for the target, so a cross build cannot run it
+("Exec format error"). SPELL_DICT_COMPILER names a program of the build
+machine that takes the same command line (--comp-dict <input> <output>);
+without it nothing changes. comp-spell-dict itself is still built and
+installed for the target.
+
+Upstream-Status: Pending
+
+--- a/src/modules/spell/CMakeLists.txt
++++ b/src/modules/spell/CMakeLists.txt
+@@ -40,10 +40,22 @@ fcitx5_download(spell-en-download ${SPELL_EN_DICT_URL} ${SPELL_EN_DICT_TAR}
+ fcitx5_extract(spell-en-extract "${SPELL_EN_DICT_TAR}" DEPENDS spell-en-download
+   OUTPUT ${SPELL_EN_DICT_SRC})
+ 
++# A cross build cannot run the comp-spell-dict it has just built for the
++# target. SPELL_DICT_COMPILER names a program of the build machine that takes
++# the same command line (--comp-dict <input file> <output file>) and writes
++# the same file; comp-spell-dict itself is still built and installed.
++set(SPELL_DICT_COMPILER "" CACHE STRING
++    "Program (a list: interpreter and script) that compiles en_dict.txt in place of the comp-spell-dict built here")
++if (SPELL_DICT_COMPILER)
++  set(SPELL_DICT_COMPILER_COMMAND ${SPELL_DICT_COMPILER})
++else()
++  set(SPELL_DICT_COMPILER_COMMAND Fcitx5::comp-spell-dict)
++endif()
++
+ add_custom_command(
+   OUTPUT "${SPELL_EN_DICT}"
+   DEPENDS "${SPELL_EN_DICT_SRC}" Fcitx5::comp-spell-dict spell-en-extract
+-  COMMAND Fcitx5::comp-spell-dict --comp-dict
++  COMMAND ${SPELL_DICT_COMPILER_COMMAND} --comp-dict
+   "${SPELL_EN_DICT_SRC}" "${SPELL_EN_DICT}")
+ add_custom_target(spell_en_dict ALL DEPENDS "${SPELL_EN_DICT}")
+ install(FILES "${SPELL_EN_DICT}" DESTINATION "${FCITX_INSTALL_PKGDATADIR}/spell")

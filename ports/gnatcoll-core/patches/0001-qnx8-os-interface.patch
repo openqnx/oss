@@ -1,0 +1,328 @@
+QNX SDP 8.0: values and calls that differ from Linux
+
+Why: GNATCOLL.OS and GNATCOLL.Mmap carry Linux numbers in Ada and use a few
+calls that QNX does not have.
+- open flags: the values of the QNX <fcntl.h>. With the Linux ones O_CREAT was
+  0100, which is not a create flag here.
+- mmap protection: PROT_READ is 0x100 on QNX, not 1; the C wrapper translates.
+- sendfile does not exist; the fallback to read/write is taken on EINVAL or on
+  ENOSYS with the Linux number 38 (89 on QNX), so the wrapper returns EINVAL.
+- struct dirent has d_offset and no d_type; inode 0 does not mean the end.
+- no SA_RESTART: read, write and waitpid continue after EINTR in C wrappers.
+- madvise is posix_madvise; pipe2 exists; the path of the running program is
+  the content of /proc/self/exefile; dlopen is in libc (no -ldl).
+- getRSS.c did not know QNX: the current size is reported as 0 (unknown), the
+  peak is getrusage's, as on other unix systems.
+The unix case of the project file names the QNX constants directly: the port
+builds for QNX only.
+Upstream-Status: QNX-specific
+
+diff --git a/core/gnatcoll_core.gpr b/core/gnatcoll_core.gpr
+index daffc6a..8271c69 100644
+--- a/core/gnatcoll_core.gpr
++++ b/core/gnatcoll_core.gpr
+@@ -154,7 +154,7 @@ library project GNATCOLL_Core is
+    end case;
+    case OS is
+       when "unix" =>
+-         Extra_Libs := Extra_Libs & ("-ldl"); --  For gnatcoll.plugins
++         null;  --  QNX: dlopen (gnatcoll.plugins) is in libc
+       when others =>
+          null;
+    end case;
+@@ -374,7 +374,7 @@ library project GNATCOLL_Core is
+       case OS is
+          when "unix" =>
+             for Specification  ("GNATCOLL.OS.Libc_Constants")
+-              use "gnatcoll-os-libc_constants__linux.ads";
++              use "gnatcoll-os-libc_constants__qnx.ads";
+             for Implementation ("GNATCOLL.OS.FS.Open_Pipe")
+               use "gnatcoll-os-fs-open_pipe__linux.adb";
+          when "osx" =>
+diff --git a/core/src/executable_path.c b/core/src/executable_path.c
+index d241077..9d6d754 100644
+--- a/core/src/executable_path.c
++++ b/core/src/executable_path.c
+@@ -59,6 +59,21 @@ c_executable_path (char *buffer, int size)
+     return readlink("/proc/self/exe", buffer, (size_t) size);
+ }
+ 
++#elif defined (__QNX__)
++/* QNX implementation: a file that holds the path, not a symbolic link */
++#include <fcntl.h>
++#include <unistd.h>
++int
++c_executable_path (char *buffer, int size)
++{
++    int fd = open("/proc/self/exefile", O_RDONLY), len;
++    if (fd == -1) return 0;
++    len = (int) read(fd, buffer, (size_t) size);
++    close(fd);
++    while (len > 0 && (buffer[len - 1] == 0 || buffer[len - 1] == 10)) len--;
++    return len < 0 ? 0 : len;
++}
++
+ #else
+ /* Dummy implementation */
+ int
+diff --git a/core/src/gnatcoll_support.c b/core/src/gnatcoll_support.c
+index 92ec54b..db25b84 100644
+--- a/core/src/gnatcoll_support.c
++++ b/core/src/gnatcoll_support.c
+@@ -53,6 +53,11 @@ void *
+ gnatcoll_mmap (void *start, long length, int prot, int flags,
+                int fd, long offset)
+ {
++#ifdef __QNX__
++  /* GNATCOLL.Mmap.System passes the Linux values 1, 2, 4 */
++  prot = ((prot & 1) ? PROT_READ : 0) | ((prot & 2) ? PROT_WRITE : 0)
++         | ((prot & 4) ? PROT_EXEC : 0);
++#endif
+   return mmap (start, (size_t)length, prot, flags, fd, (off_t)offset);
+ }
+ 
+@@ -61,6 +66,13 @@ int gnatcoll_munmap (void *start, long length)
+   return munmap (start, (size_t)length);
+ }
+ 
++#if defined(HAVE_MADVISE) && defined(__QNX__)
++#define MADV_NORMAL POSIX_MADV_NORMAL
++#define MADV_RANDOM POSIX_MADV_RANDOM
++#define MADV_SEQUENTIAL POSIX_MADV_SEQUENTIAL
++#define madvise posix_madvise
++#endif
++
+ #ifdef HAVE_MADVISE
+ 
+ void gnatcoll_madvise(void* addr, size_t len, int advice) {
+diff --git a/core/src/os/gnatcoll-os-fs.adb b/core/src/os/gnatcoll-os-fs.adb
+index 3ac7c6e..fd5c899 100644
+--- a/core/src/os/gnatcoll-os-fs.adb
++++ b/core/src/os/gnatcoll-os-fs.adb
+@@ -99,7 +99,7 @@ package body GNATCOLL.OS.FS is
+          Buffer : System.Address;
+          Size   : size_t)
+          return int;
+-      pragma Import (C, C_Read, "read");
++      pragma Import (C, C_Read, "__gnatcoll_read");
+ 
+       Result : int;
+    begin
+@@ -195,7 +195,7 @@ package body GNATCOLL.OS.FS is
+          Buffer : System.Address;
+          Size   : size_t)
+          return int;
+-      pragma Import (C, C_Write, "write");
++      pragma Import (C, C_Write, "__gnatcoll_write");
+ 
+       Result : int;
+    begin
+@@ -218,7 +218,7 @@ package body GNATCOLL.OS.FS is
+          Buffer : System.Address;
+          Size   : size_t)
+          return int;
+-      pragma Import (C, C_Write, "write");
++      pragma Import (C, C_Write, "__gnatcoll_write");
+ 
+       Result : int;
+    begin
+diff --git a/core/src/os/gnatcoll-os-fs.ads b/core/src/os/gnatcoll-os-fs.ads
+index 878c4e4..864ae34 100644
+--- a/core/src/os/gnatcoll-os-fs.ads
++++ b/core/src/os/gnatcoll-os-fs.ads
+@@ -147,7 +147,7 @@ package GNATCOLL.OS.FS is
+        Buffer : System.Address;
+        Size   : Interfaces.C.size_t)
+       return Integer;
+-   pragma Import (C, Unsafe_Read, "read");
++   pragma Import (C, Unsafe_Read, "__gnatcoll_read");
+    --  Read data from FD and put it in Buffer. The call is blocking and
+    --  end-of-file is reached when Unsafe_Read returns 0, otherwise the
+    --  returned value is the number of bytes read.
+diff --git a/core/src/os/unix/gnatcoll-os-libc.ads b/core/src/os/unix/gnatcoll-os-libc.ads
+index 9b5ec0e..40ee90d 100644
+--- a/core/src/os/unix/gnatcoll-os-libc.ads
++++ b/core/src/os/unix/gnatcoll-os-libc.ads
+@@ -244,7 +244,7 @@ package GNATCOLL.OS.Libc is
+                     return Integer
+    with Import        => True,
+         Convention    => C,
+-        External_Name => "waitpid";
++        External_Name => "__gnatcoll_waitpid";
+ 
+    EPERM : constant Integer := 1;
+    --  EPERM is set to 1 on all supported system
+diff --git a/core/src/os/unix/gnatcoll-os-libc_constants__qnx.ads b/core/src/os/unix/gnatcoll-os-libc_constants__qnx.ads
+new file mode 100644
+index 0000000..b7d3c96
+--- /dev/null
++++ b/core/src/os/unix/gnatcoll-os-libc_constants__qnx.ads
+@@ -0,0 +1,40 @@
++------------------------------------------------------------------------------
++--                              G N A T C O L L                             --
++--                                                                          --
++--                     Copyright (C) 2020-2021, AdaCore                     --
++--                                                                          --
++-- This library is free software;  you can redistribute it and/or modify it --
++-- under terms of the  GNU General Public License  as published by the Free --
++-- Software  Foundation;  either version 3,  or (at your  option) any later --
++-- version. This library is distributed in the hope that it will be useful, --
++-- but WITHOUT ANY WARRANTY;  without even the implied warranty of MERCHAN- --
++-- TABILITY or FITNESS FOR A PARTICULAR PURPOSE.                            --
++--                                                                          --
++-- As a special exception under Section 7 of GPL version 3, you are granted --
++-- additional permissions described in the GCC Runtime Library Exception,   --
++-- version 3.1, as published by the Free Software Foundation.               --
++--                                                                          --
++-- You should have received a copy of the GNU General Public License and    --
++-- a copy of the GCC Runtime Library Exception along with this program;     --
++-- see the files COPYING3 and COPYING.RUNTIME respectively.  If not, see    --
++-- <http://www.gnu.org/licenses/>.                                          --
++--                                                                          --
++------------------------------------------------------------------------------
++
++--  QNX SDP 8.0 <fcntl.h>
++
++package GNATCOLL.OS.Libc_Constants is
++
++   --  File open modes
++   O_RDONLY   : constant := 8#00000000#;
++   O_WRONLY   : constant := 8#00000001#;
++   O_RDWR     : constant := 8#00000002#;
++   O_CREAT    : constant := 8#00000400#;
++   O_EXCL     : constant := 8#00002000#;
++   O_NOCTTY   : constant := 8#00004000#;
++   O_TRUNC    : constant := 8#00001000#;
++   O_APPEND   : constant := 8#00000010#;
++   O_NONBLOCK : constant := 8#00000200#;
++   O_CLOEXEC  : constant := 8#00020000#;
++
++end GNATCOLL.OS.Libc_Constants;
+diff --git a/core/src/os/unix/libc-wrappers.c b/core/src/os/unix/libc-wrappers.c
+index 32bc217..5f8690a 100644
+--- a/core/src/os/unix/libc-wrappers.c
++++ b/core/src/os/unix/libc-wrappers.c
+@@ -28,6 +28,7 @@
+ 
+ #include <sys/stat.h>
+ #include <sys/statvfs.h>
++#include <sys/wait.h>
+ #if defined(__linux__)
+ #include <sys/sendfile.h>
+ #endif
+@@ -351,6 +352,11 @@ ssize_t __gnatcoll_sendfile(int in_fd, int out_fd, size_t count, int *errcode) {
+     *errcode = 0;
+   }
+   return res;
++#elif defined(__QNX__)
++  /* No sendfile. The callers fall back to read/write on EINVAL or ENOSYS, but
++     GNATCOLL.OS.Libc has the Linux number of ENOSYS (38; it is 89 here). */
++  *errcode = EINVAL;
++  return -1;
+ #else
+   *errcode = ENOSYS;
+   return -1;
+@@ -365,7 +371,7 @@ unix-like systems this should be done by a separate system calls.
+ */
+ int __gnatcoll_pipe(int* fds)
+ {
+-#if defined(__linux__) && defined(O_CLOEXEC)
++#if (defined(__linux__) || defined(__QNX__)) && defined(O_CLOEXEC)
+   return pipe2(fds, O_CLOEXEC);
+ #else
+   return pipe(fds);
+@@ -409,13 +415,24 @@ void __gnatcoll_readdir(DIR *dirp, struct gnatcoll_dirent *buf)
+   if (result != NULL)
+   {
+      buf->inode = (uint_64) result->d_ino;
+-#if defined(__APPLE__)
++#if defined(__QNX__)
++     /* The caller reads inode 0 as the end of the directory; resource managers
++        (/dev, /proc) may give 0 for an entry that exists. It also takes a non-zero
++        errno for an error, although readdir succeeded. */
++     if (buf->inode == 0) buf->inode = 1;
++     errno = 0;
++     buf->offset = (uint_64) result->d_offset;
++#elif defined(__APPLE__)
+      buf->offset = 0;
+ #else
+      buf->offset = (uint_64) result->d_off;
+ #endif
+      buf->reclen = (uint_32) result->d_reclen;
++#if defined(__QNX__)
++     buf->file_type = 0;  /* no d_type: unknown (the caller uses stat) */
++#else
+      buf->file_type = (unsigned char) result->d_type;
++#endif
+      strncpy(buf->name, result->d_name, GNATCOLL_DIRENT_NAME_MAX);
+      buf->name[GNATCOLL_DIRENT_NAME_MAX - 1] = '\0';
+   } else {
+@@ -451,6 +468,30 @@ int __gnatcoll_rmdir(const char *pathname)
+     return 0;
+ }
+ 
++/* read, write and waitpid that continue after a signal: where sigaction has no
++   SA_RESTART (QNX), the SIGCHLD handler of GNATCOLL.OS.Process.Wait_For_Processes
++   makes them fail with EINTR. */
++ssize_t __gnatcoll_read(int fd, void *buffer, size_t size)
++{
++  ssize_t ret;
++  do ret = read(fd, buffer, size); while (ret == -1 && errno == EINTR);
++  return ret;
++}
++
++ssize_t __gnatcoll_write(int fd, const void *buffer, size_t size)
++{
++  ssize_t ret;
++  do ret = write(fd, buffer, size); while (ret == -1 && errno == EINTR);
++  return ret;
++}
++
++int __gnatcoll_waitpid(int pid, unsigned int *status, int options)
++{
++  int ret;
++  do ret = waitpid(pid, (int *) status, options); while (ret == -1 && errno == EINTR);
++  return ret;
++}
++
+ /* Wrappers around errno are necessary as errno maybe a MACRO */
+ int __gnatcoll_errno()
+ {
+diff --git a/core/src/os/unix/process-wrappers.c b/core/src/os/unix/process-wrappers.c
+index e34443c..db7640f 100644
+--- a/core/src/os/unix/process-wrappers.c
++++ b/core/src/os/unix/process-wrappers.c
+@@ -30,6 +30,11 @@
+ #include <sys/time.h>
+ #include <signal.h>
+ 
++/* QNX has no SA_RESTART: the wrappers in libc-wrappers.c continue after EINTR */
++#ifndef SA_RESTART
++#define SA_RESTART 0
++#endif
++
+ typedef long long int sint_64;
+ 
+ /* The following functions are used to implement
+diff --git a/minimal/src/getRSS.c b/minimal/src/getRSS.c
+index cc73974..188fdfd 100644
+--- a/minimal/src/getRSS.c
++++ b/minimal/src/getRSS.c
+@@ -9,7 +9,7 @@
+ #include <windows.h>
+ #include <psapi.h>
+ 
+-#elif defined(__unix__) || defined(__unix) || defined(unix) || (defined(__APPLE__) && defined(__MACH__))
++#elif defined(__unix__) || defined(__unix) || defined(unix) || defined(__QNX__) || (defined(__APPLE__) && defined(__MACH__))
+ #include <unistd.h>
+ #include <sys/resource.h>
+ 
+@@ -68,7 +68,7 @@ size_t gnatcoll_getPeakRSS( )
+ 	close( fd );
+ 	return (size_t)(psinfo.pr_rssize * 1024L);
+ 
+-#elif defined(__unix__) || defined(__unix) || defined(unix) || (defined(__APPLE__) && defined(__MACH__))
++#elif defined(__unix__) || defined(__unix) || defined(unix) || defined(__QNX__) || (defined(__APPLE__) && defined(__MACH__))
+ 	/* BSD, Linux, and OSX -------------------------------------- */
+ 	struct rusage rusage;
+ 	getrusage( RUSAGE_SELF, &rusage );

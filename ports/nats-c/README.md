@@ -92,7 +92,7 @@ DESTDIR=$STAGE cmake --install build/$QNX_ARCH/nats-c
 
 Why the configuration looks like this (from [`recipe.sh`](recipe.sh)):
 
-- nats-c: <what it is, in one line>. Ported by request; see ports/nats-c/README.md. <why it is built the way it is: options, what is left out and why>
+- nats-c: C client library for the NATS messaging system.
 
 Or all of steps 2–4 at once: `./scripts/qnxbuild -a $QNX_ARCH nats-c`.
 
@@ -190,10 +190,9 @@ This recipe builds **3.15.0**. Every version stays available: packages in `dists
 <details><summary>recipe.sh</summary>
 
 ```bash
-# nats-c: <what it is, in one line>. Ported by request; see ports/nats-c/README.md.
-# <why it is built the way it is: options, what is left out and why>
+# nats-c: C client library for the NATS messaging system.
 VERSION=3.15.0; GIT=https://github.com/nats-io/nats.c.git; REF=v3.15.0
-DEPS=""            # components it needs first (ports/<name>), space separated
+DEPS=""
 BUILDSYS=cmake
 CMAKE_ARGS_EXTRA=( -DBUILD_TESTING=OFF )
 ```

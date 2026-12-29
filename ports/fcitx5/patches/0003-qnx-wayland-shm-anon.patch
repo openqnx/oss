@@ -1,0 +1,63 @@
+QNX: wl_shm buffers from shm_open(SHM_ANON), sized with ftruncate()
+
+The buffers of the Wayland candidate window and menus come from
+memfd_create() on Linux and shm_open(SHM_ANON) on FreeBSD; everything else
+falls back to a temporary file in XDG_RUNTIME_DIR, which is then sized with
+posix_fallocate(). QNX has no memfd_create() (and no <sys/syscall.h>), but
+its shm_open(SHM_ANON) creates the same kind of unnamed shared memory
+object, which lives as long as a descriptor or mapping of it does and can
+be passed to the compositor. Such an object is sized with ftruncate();
+posix_fallocate() is for files of a file system.
+
+Upstream-Status: QNX-specific
+
+--- a/src/ui/classic/buffer.cpp
++++ b/src/ui/classic/buffer.cpp
+@@ -16,7 +16,10 @@
+ #include <string>
+ #include <vector>
+ #include <cairo.h>
++#if !defined(__QNX__)
++// Only for __NR_memfd_create below; QNX has neither the header nor the call.
+ #include <sys/syscall.h>
++#endif
+ #include <wayland-client.h>
+ #include "fcitx-utils/environ.h"
+ #include "fcitx-utils/fs.h"
+@@ -77,6 +80,18 @@ UnixFD openShm() {
+     }
+ #endif
+ 
++    // QNX has no memfd_create(); shm_open(SHM_ANON) gives the same kind of
++    // unnamed shared memory object.
++#if defined(__QNX__) && defined(SHM_ANON)
++    RETRY_ON_EINTR(ret = shm_open(SHM_ANON, O_CREAT | O_RDWR, 0600));
++    if (ret >= 0) {
++        if (int flags = fcntl(ret, F_GETFD); flags != -1) {
++            fcntl(ret, F_SETFD, flags | FD_CLOEXEC);
++        }
++        return UnixFD::own(ret);
++    }
++#endif
++
+     auto path = getEnvironment("XDG_RUNTIME_DIR");
+     if (!path) {
+         throw std::runtime_error("XDG_RUNTIME_DIR is not set");
+@@ -126,9 +141,17 @@ Buffer::Buffer(WlShm *shm, uint32_t width, uint32_t height,
+         return;
+     }
+ 
++#if defined(__QNX__)
++    // A shared memory object is sized with ftruncate() on QNX;
++    // posix_fallocate() is for files of a file system.
++    if (ftruncate(fd.fd(), alloc) != 0) {
++        return;
++    }
++#else
+     if (posix_fallocate(fd.fd(), 0, alloc) != 0) {
+         return;
+     }
++#endif
+     uint8_t *data = (uint8_t *)mmap(nullptr, alloc, PROT_READ | PROT_WRITE,
+                                     MAP_SHARED, fd.fd(), 0);
+ 

@@ -4,7 +4,7 @@
 # include/mavlink/, so a program includes <mavlink/common/mavlink.h>.
 # Upstream publishes no releases: this is a commit of the generated-headers repository,
 # and the version is the date it was taken.
-VERSION=0_git20261204; GIT=https://github.com/mavlink/c_library_v2.git; COMMIT=1a82fdbcbb05c6b6004056fec99c99d700e079b6
+VERSION=0_git20261227; GIT=https://github.com/mavlink/c_library_v2.git; COMMIT=17d42c31e8ca30a9e6dd85a8393953878f414bf3
 DEPS=""
 BUILDSYS=custom
 do_build() { :; }

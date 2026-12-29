@@ -1,0 +1,36 @@
+UDP socket options on QNX as on the BSD systems
+
+QNX's network stack is FreeBSD's: setsockopt(SO_RCVBUF) fails with ENOBUFS
+when the size is above the system maximum (2 MiB), it is not reduced to it.
+SRT asks for 12 MB, so no socket could be bound or connected: "Connection
+setup failure: unable to create/configure SRT socket". QNX takes the BSD
+branch, with 1 MiB as the fallback size, and BSD's receive time-out.
+
+Upstream-Status: Pending
+
+--- a/srtcore/channel.cpp
++++ b/srtcore/channel.cpp
+@@ -377,9 +377,13 @@ void srt::CChannel::setUDPSockOpt()
+                  << " startSNDBUF=" << startSNDBUF << " m_mcfg.iUDPSndBufSize=" << m_mcfg.iUDPSndBufSize
+                  << " endSNDBUF=" << endSNDBUF);
+     }
+-#elif defined(BSD) || TARGET_OS_MAC
++#elif defined(BSD) || TARGET_OS_MAC || defined(__QNXNTO__)
+     // BSD system will fail setsockopt if the requested buffer size exceeds system maximum value
++#if defined(__QNXNTO__)
++    int maxsize = 1024 * 1024; // the system maximum (kern.ipc.maxsockbuf) is 2 MiB, bookkeeping included
++#else
+     int maxsize = 64000;
++#endif
+     if (-1 == ::setsockopt(
+                  m_iSocket, SOL_SOCKET, SO_RCVBUF, (const char*)&m_mcfg.iUDPRcvBufSize, sizeof m_mcfg.iUDPRcvBufSize))
+         ::setsockopt(m_iSocket, SOL_SOCKET, SO_RCVBUF, (const char*)&maxsize, sizeof maxsize);
+@@ -542,7 +546,7 @@ void srt::CChannel::setUDPSockOpt()
+ #else
+     timeval tv;
+     tv.tv_sec = 0;
+-#if defined(BSD) || TARGET_OS_MAC
++#if defined(BSD) || TARGET_OS_MAC || defined(__QNXNTO__)
+     // Known BSD bug as the day I wrote this code.
+     // A small time out value will cause the socket to block forever.
+     tv.tv_usec = 10000;

@@ -1,0 +1,77 @@
+Give the lux algorithm the full image luminance it now expects.
+
+Between v0.5.1 and v0.8.0 the lux algorithm stopped reading the Y histogram:
+it divides the sum by the pixel count of the first floating AGC region, which
+libcamera's own IPA modules (vc4.cpp, pisp.cpp) fill with the luminance of the
+full image. The QNX entry point did not, so with any tuning file that has
+"rpi.lux" the lux estimate was 0/0: exposure ran to its maximum and, on the
+Pi 5, the Bayesian AWB returned wrong gains. Fill the region on the Pi 4 the
+way vc4.cpp does. On the Pi 5 the camera driver, not this library, programs
+the front end's floating regions, so use the histogram mean, the value the lux
+algorithm itself used before.
+
+Also copy all the Pi 5 floating regions: the loop was bounded by numRegions(),
+which is 0 there (upstream fixed the same loop in pisp.cpp).
+
+Upstream-Status: QNX-specific (the qnx-ports entry point)
+
+--- a/src/ipa/rpi/qnx/rpi_camera_ipa.cpp
++++ b/src/ipa/rpi/qnx/rpi_camera_ipa.cpp
+@@ -314,7 +314,16 @@
+         LOG_ERROR("No AGC algorithm - not copying statistics");
+         handle->statistics->agcRegions.init(0);
+     } else {
+-        handle->statistics->agcRegions.init(hw.agcRegions);
++        // The lux algorithm reads the luminance of the full image from the first
++        // floating region. The gains are those the last frame ended up with.
++        struct AwbStatus awbStatus = {};
++        if (handle->rpiMetadata.get("awb.status", awbStatus) != 0) {
++            awbStatus.gainR = awbStatus.gainG = awbStatus.gainB = 1.0;
++        }
++        RPiController::RgbySums fullImage;
++        uint32_t countedSum = 0;
++        uint32_t notCountedSum = 0;
++        handle->statistics->agcRegions.init(hw.agcRegions, 1);
+         const std::vector<double, NothrowAllocator<double>> &weights = agc->getWeights();
+         for (i = 0; i < handle->statistics->agcRegions.numRegions(); i++) {
+             uint64_t rSum = (stats->agc_stats[i].r_sum << scale) * weights[i];
+@@ -325,7 +334,18 @@
+             handle->statistics->agcRegions.set(i, { { rSum, gSum, bSum },
+                                                     counted,
+                                                     notcounted });
++
++            fullImage.rSum += stats->agc_stats[i].r_sum << scale;
++            fullImage.gSum += stats->agc_stats[i].g_sum << scale;
++            fullImage.bSum += stats->agc_stats[i].b_sum << scale;
++            countedSum += stats->agc_stats[i].counted;
++            notCountedSum += stats->agc_stats[i].notcounted;
+         }
++        fullImage.ySum = fullImage.rSum * awbStatus.gainR * 0.299 +
++                         fullImage.gSum * awbStatus.gainG * 0.587 +
++                         fullImage.bSum * awbStatus.gainB * 0.114;
++        // An empty region would make the lux estimate 0/0
++        handle->statistics->agcRegions.setFloating(0, { fullImage, std::max(countedSum, 1u), notCountedSum });
+     }
+ 
+     handle->statistics->focusRegions.init(hw.focusRegions);
+@@ -384,11 +404,19 @@
+ 
+     /* AGC region sums only get collected on floating zones. */
+     handle->statistics->agcRegions.init({ 0, 0 }, PISP_FLOATING_STATS_NUM_ZONES);
+-    for (i = 0; i < handle->statistics->agcRegions.numRegions(); i++)
++    for (i = 0; i < PISP_FLOATING_STATS_NUM_ZONES; i++)
+         handle->statistics->agcRegions.setFloating(i,
+                            { { 0, 0, 0, stats->agc.floating[i].Y_sum },
+                              stats->agc.floating[i].counted, 0 });
+ 
++    // The lux algorithm reads the luminance of the full image from the first
++    // floating region. libcamera programs the front end to collect it there;
++    // here the caller owns the front end, so take the mean of the histogram,
++    // which is what the lux algorithm itself used up to v0.5.1.
++    const RPiController::Histogram &yHist = handle->statistics->yHist;
++    double meanY = yHist.total() ? yHist.interQuantileMean(0, 1) * (65536 / yHist.bins()) : 0.0;
++    handle->statistics->agcRegions.setFloating(0, { { 0, 0, 0, static_cast<uint64_t>(meanY) }, 1, 0 });
++
+     handle->statistics->focusRegions.init({ PISP_CDAF_STATS_SIZE, PISP_CDAF_STATS_SIZE });
+     for (i = 0; i < handle->statistics->focusRegions.numRegions(); i++)
+         handle->statistics->focusRegions.set(i, { stats->cdaf.foms[i] >> 20, 0, 0 });

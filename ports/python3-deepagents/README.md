@@ -1,4 +1,4 @@
-# python3-deepagents 0.7.56
+# python3-deepagents 0.7.58
 
 > Deep Agents: LangGraph agents with planning, a virtual file system and subagents
 
@@ -6,11 +6,11 @@
 
 | | |
 |---|---|
-| Upstream | https://files.pythonhosted.org/packages/49/fe/3b83b69dfff70ab14042607fcaa31c89db1fb0b7cbfbf025b2b95c35ad4f/deepagents-0.7.56-py3-none-any.whl |
-| SHA-256 | `a806f0f5c30ff95e916a9af93ebe56676c13f52e7b3df26ba1f2dbe0d01cfb1c` |
+| Upstream | https://files.pythonhosted.org/packages/83/f1/f90953682381d4f153deaece11b899029945fe98a420957de90ba5f60b5f/deepagents-0.7.58-py3-none-any.whl |
+| SHA-256 | `860f1ae7c4e3e10ededdf605bcc833134109f7a20b0c3b8bbcfd07d5e7a7e9b9` |
 | Build system | custom (see recipe) |
 | QNX patches | 0 |
-| Build dependencies | [`python3`](../python3/) [`python3-langchain`](../python3-langchain/) [`python3-langchain-anthropic`](../python3-langchain-anthropic/) [`python3-langchain-core`](../python3-langchain-core/) [`python3-langgraph`](../python3-langgraph/) [`python3-langsmith`](../python3-langsmith/) [`python3-packaging`](../python3-packaging/) [`python3-wcmatch`](../python3-wcmatch/) |
+| Build dependencies | [`python3`](../python3/) [`python3-bracex`](../python3-bracex/) [`python3-langchain`](../python3-langchain/) [`python3-langchain-anthropic`](../python3-langchain-anthropic/) [`python3-langchain-core`](../python3-langchain-core/) [`python3-langgraph`](../python3-langgraph/) [`python3-langsmith`](../python3-langsmith/) [`python3-packaging`](../python3-packaging/) [`python3-wcmatch`](../python3-wcmatch/) |
 | Run-time dependencies | none (QNX SDP only) |
 | Targets | QNX SDP 8.0 — `aarch64le`, `x86_64` |
 | On-target test | [`test_python3_deepagents`](../../tests/src/) |
@@ -68,7 +68,7 @@ source ./env.sh aarch64le              # or x86_64; once per shell
 **Build the dependencies first** (62 component(s)), or let `qnxbuild` do it:
 
 ```bash
-./scripts/qnxbuild python3 python3-langchain python3-langchain-anthropic python3-langchain-core python3-langgraph python3-langsmith python3-packaging python3-wcmatch
+./scripts/qnxbuild python3 python3-bracex python3-langchain python3-langchain-anthropic python3-langchain-core python3-langgraph python3-langsmith python3-packaging python3-wcmatch
 ```
 
 <details><summary>Full build chain (62)</summary>
@@ -79,10 +79,10 @@ source ./env.sh aarch64le              # or x86_64; once per shell
 ### 2. Get the upstream source
 
 ```bash
-URL=https://files.pythonhosted.org/packages/49/fe/3b83b69dfff70ab14042607fcaa31c89db1fb0b7cbfbf025b2b95c35ad4f/deepagents-0.7.56-py3-none-any.whl
+URL=https://files.pythonhosted.org/packages/83/f1/f90953682381d4f153deaece11b899029945fe98a420957de90ba5f60b5f/deepagents-0.7.58-py3-none-any.whl
 mkdir -p dist src/python3-deepagents
 curl -fL -o dist/$(basename $URL) $URL
-echo "a806f0f5c30ff95e916a9af93ebe56676c13f52e7b3df26ba1f2dbe0d01cfb1c  dist/$(basename $URL)" | sha256sum -c -
+echo "860f1ae7c4e3e10ededdf605bcc833134109f7a20b0c3b8bbcfd07d5e7a7e9b9  dist/$(basename $URL)" | sha256sum -c -
 tar xf dist/$(basename $URL) -C src/python3-deepagents --strip-components=1
 ```
 
@@ -126,7 +126,7 @@ The complete list is `stage/<arch>/.manifest/python3-deepagents` after a build.
 ls dists/8.0/*/ | grep '^python3-deepagents-'
 ```
 
-This writes `python3-deepagents-<ver>-r0.tar.gz` (run time) and `python3-deepagents-dev-<ver>-r0.tar.gz` (headers, pkg-config, CMake files, static libraries), the matching `.apk` files, and updates the repository index. The run-time dependencies recorded in the package are computed from the binaries.
+This writes `python3-deepagents-<ver>-r0.tar.gz` (run time), the matching `.apk` files, and updates the repository index. The run-time dependencies recorded in the package are computed from the binaries.
 
 ## Run it on a target
 
@@ -188,14 +188,16 @@ Results recorded in [`tests/results/`](../../tests/results/) (`scripts/record-re
 |---|---|---|---|---|---|---|
 | aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | python3-deepagents 0.7.53-r0 | ✅ PASS | 2026-12-21 | [log](../../tests/logs/8.0.6/aarch64le/python3-deepagents-0.7.53-r0.log) |
 | aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | python3-deepagents 0.7.56-r0 | ✅ PASS | 2026-12-25 | [log](../../tests/logs/8.0.6/aarch64le/python3-deepagents-0.7.56-r0.log) |
+| aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | python3-deepagents 0.7.58-r0 | ✅ PASS | 2026-12-29 | [log](../../tests/logs/8.0.6/aarch64le/python3-deepagents-0.7.58-r0.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | python3-deepagents 0.7.53-r0 | ✅ PASS | 2026-12-21 | [log](../../tests/logs/8.0.6/x86_64/python3-deepagents-0.7.53-r0.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | python3-deepagents 0.7.56-r0 | ✅ PASS | 2026-12-25 | [log](../../tests/logs/8.0.6/x86_64/python3-deepagents-0.7.56-r0.log) |
+| x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | python3-deepagents 0.7.58-r0 | ✅ PASS | 2026-12-29 | [log](../../tests/logs/8.0.6/x86_64/python3-deepagents-0.7.58-r0.log) |
 
 The targets are stock QNX SDP 8.0 QEMU images; [docs/qemu-test-vms.md](../../docs/qemu-test-vms.md) shows how to build the same ones and run the same commands yourself.
 
 ## Versions
 
-This recipe builds **0.7.56**. Kept from earlier: `0.7.53` ([recipe and patches](versions/0.7.53/)). Every version stays available: packages in `dists/8.0/<arch>/` (`apk add python3-deepagents=<version>`), sources in `ported/python3-deepagents/<version>/`, results per version in `tests/results/`. Newer upstream releases: `scripts/check-updates python3-deepagents`; port one with `scripts/port-update python3-deepagents`.
+This recipe builds **0.7.58**. Kept from earlier: `0.7.53` ([recipe and patches](versions/0.7.53/)), `0.7.56` ([recipe and patches](versions/0.7.56/)). Every version stays available: packages in `dists/8.0/<arch>/` (`apk add python3-deepagents=<version>`), sources in `ported/python3-deepagents/<version>/`, results per version in `tests/results/`. Newer upstream releases: `scripts/check-updates python3-deepagents`; port one with `scripts/port-update python3-deepagents`.
 
 <details><summary>recipe.sh</summary>
 
@@ -212,12 +214,12 @@ This recipe builds **0.7.56**. Kept from earlier: `0.7.53` ([recipe and patches]
 # an ImportError naming the package; other providers work.
 # Pure Python: the published wheel is platform independent, so it is
 # installed as released (see scripts/lib/pywheel.sh).
-VERSION=0.7.56
-TARBALL=https://files.pythonhosted.org/packages/49/fe/3b83b69dfff70ab14042607fcaa31c89db1fb0b7cbfbf025b2b95c35ad4f/deepagents-0.7.56-py3-none-any.whl
-SHA256=a806f0f5c30ff95e916a9af93ebe56676c13f52e7b3df26ba1f2dbe0d01cfb1c
-DEPS="python3 python3-langchain python3-langchain-anthropic python3-langchain-core python3-langgraph python3-langsmith python3-packaging python3-wcmatch"
+VERSION=0.7.58
+TARBALL=https://files.pythonhosted.org/packages/83/f1/f90953682381d4f153deaece11b899029945fe98a420957de90ba5f60b5f/deepagents-0.7.58-py3-none-any.whl
+SHA256=860f1ae7c4e3e10ededdf605bcc833134109f7a20b0c3b8bbcfd07d5e7a7e9b9
+DEPS="python3 python3-bracex python3-langchain python3-langchain-anthropic python3-langchain-core python3-langgraph python3-langsmith python3-packaging python3-wcmatch"
 # Python modules are imported, not linked: what they need is named here.
-RUNTIME_DEPS="python3 python3-langchain python3-langchain-anthropic python3-langchain-core python3-langgraph python3-langsmith python3-packaging python3-wcmatch"
+RUNTIME_DEPS="python3 python3-bracex python3-langchain python3-langchain-anthropic python3-langchain-core python3-langgraph python3-langsmith python3-packaging python3-wcmatch"
 BUILDSYS=custom
 source "$WS/scripts/lib/pywheel.sh"
 do_fetch() { qnx_py_fetch_wheel; }

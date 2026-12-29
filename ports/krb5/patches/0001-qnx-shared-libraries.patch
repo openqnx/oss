@@ -1,0 +1,22 @@
+Build shared libraries on QNX.
+
+config/shlib.conf lists, per operating system, how a shared library is
+linked; a system that is not in the list gets static libraries only, and
+then the GSS-API mechanism and the KDC database, preauthentication and
+authorization-data plugins (loaded with dlopen) cannot be built. QNX is an
+ELF system with the GNU linker: sonames, version scripts, -z nodelete and
+--no-undefined work as on Linux, so it takes the same settings.
+
+Upstream-Status: Pending
+
+--- a/src/config/shlib.conf
++++ b/src/config/shlib.conf
+@@ -265,7 +265,7 @@
+ 	lib_unload_prevented=yes
+ 	;;
+ 
+-*-*-linux* | *-*-gnu* | *-*-k*bsd*-gnu)
++*-*-linux* | *-*-gnu* | *-*-k*bsd*-gnu | *-*-nto-qnx*)
+ 	PICFLAGS=-fPIC
+ 	SHLIBVEXT='.so.$(LIBMAJOR).$(LIBMINOR)'
+ 	SHLIBSEXT='.so.$(LIBMAJOR)'

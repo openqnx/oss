@@ -119,7 +119,7 @@ cd -
 
 Why the configuration looks like this (from [`recipe.sh`](recipe.sh)):
 
-- libmtp: <what it is, in one line>. Ported by request; see ports/libmtp/README.md. <why it is built the way it is: options, what is left out and why>
+- libmtp: access to MTP devices (phones, media players) over USB, with its mtp-* programs.
 
 Or all of steps 2–4 at once: `./scripts/qnxbuild -a $QNX_ARCH libmtp`.
 
@@ -232,8 +232,7 @@ This recipe builds **1.1.23**. Every version stays available: packages in `dists
 <details><summary>recipe.sh</summary>
 
 ```bash
-# libmtp: <what it is, in one line>. Ported by request; see ports/libmtp/README.md.
-# <why it is built the way it is: options, what is left out and why>
+# libmtp: access to MTP devices (phones, media players) over USB, with its mtp-* programs.
 VERSION=1.1.23; GIT=https://github.com/libmtp/libmtp.git; REF=v1.1.23
 DEPS="libusb libgcrypt libiconv"
 BUILDSYS=autotools

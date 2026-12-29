@@ -1,0 +1,31 @@
+FindGStreamer: do not require the optional components.
+
+2.54.6 moved "gl" and "mpegts" to OPTIONAL_COMPONENTS in
+GStreamerChecks.cmake, so that a build with USE_GSTREAMER_GL=OFF needs no
+libgstgl.  But CMake lists optional components in
+GStreamer_FIND_COMPONENTS too, and FindGStreamer.cmake makes every entry of
+that list a required variable, so configuring still stops when
+gstreamer-gl-1.0 is absent (no EGL/GLES-backed libgstgl is built for QNX):
+
+    Could NOT find GStreamer (missing: GSTREAMER_GL_LIBRARIES)
+
+Require a component's variables only when CMake marks it as required
+(GStreamer_FIND_REQUIRED_<component>).  GStreamerChecks.cmake itself stops
+when an enabled feature lacks its optional component.
+
+Upstream-Status: Pending
+
+--- a/Source/cmake/FindGStreamer.cmake
++++ b/Source/cmake/FindGStreamer.cmake
+@@ -135,7 +135,10 @@
+     set(_gst_component "GSTREAMER_${_component}")
+     string(TOUPPER ${_gst_component} _UPPER_NAME)
+ 
+-    list(APPEND _GSTREAMER_REQUIRED_VARS ${_UPPER_NAME}_INCLUDE_DIRS ${_UPPER_NAME}_LIBRARIES)
++    # The list also holds the OPTIONAL_COMPONENTS: those may be missing.
++    if (GStreamer_FIND_REQUIRED_${_component})
++        list(APPEND _GSTREAMER_REQUIRED_VARS ${_UPPER_NAME}_INCLUDE_DIRS ${_UPPER_NAME}_LIBRARIES)
++    endif ()
+ endforeach ()
+ 
+ include(FindPackageHandleStandardArgs)

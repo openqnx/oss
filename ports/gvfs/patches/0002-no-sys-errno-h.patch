@@ -1,0 +1,18 @@
+gvfsdaemon: do not include <sys/errno.h>.
+
+<errno.h>, included on the next line, is the standard header;
+<sys/errno.h> is where some C libraries keep its contents and does not
+exist on QNX.
+
+Upstream-Status: Pending
+
+--- a/daemon/gvfsdaemon.c
++++ b/daemon/gvfsdaemon.c
+@@ -24,7 +24,6 @@
+ 
+ #include <sys/types.h>
+ #include <sys/socket.h>
+-#include <sys/errno.h>
+ #include <errno.h>
+ #ifdef HAVE_ADMIN
+ #include <sys/fsuid.h>

@@ -1,0 +1,1 @@
+The Raspberry Pi GPIO library for Python: LEDs, buttons, motors, sensors and SPI devices on a pin factory (mock pins everywhere; real pins on QNX with python3-gpiozero-qnx)

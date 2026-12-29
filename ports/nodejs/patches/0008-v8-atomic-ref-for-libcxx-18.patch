@@ -1,0 +1,231 @@
+v8: std::atomic_ref for C++ libraries without it
+
+V8 uses std::atomic_ref (C++20) for its atomic accesses. QNX 8.0's C++
+library is libc++ 18, and libc++ has it only since version 19: "'atomic_ref'
+is not a member of 'std'". A small header provides the operations V8 uses,
+only where libc++ does not have the class; the build machine's tools
+(libstdc++) keep the library's own. cppgc/allocation.h is a public header, so
+the new one is installed with it, for addons.
+
+Upstream-Status: QNX-specific (C++ library version)
+
+---
+
+diff --git a/deps/v8/include/cppgc/allocation.h b/deps/v8/include/cppgc/allocation.h
+index 450db004..962d2b7a 100644
+--- a/deps/v8/include/cppgc/allocation.h
++++ b/deps/v8/include/cppgc/allocation.h
+@@ -14,6 +14,7 @@
+ 
+ #include "cppgc/custom-space.h"
+ #include "cppgc/internal/api-constants.h"
++#include "cppgc/internal/atomic-ref.h"
+ #include "cppgc/internal/gc-info.h"
+ #include "cppgc/type-traits.h"
+ #include "v8config.h"  // NOLINT(build/include_directory)
+diff --git a/deps/v8/include/cppgc/internal/atomic-ref.h b/deps/v8/include/cppgc/internal/atomic-ref.h
+new file mode 100644
+index 00000000..66fe7088
+--- /dev/null
++++ b/deps/v8/include/cppgc/internal/atomic-ref.h
+@@ -0,0 +1,104 @@
++// std::atomic_ref (C++20) for C++ libraries that do not have it: libc++ only
++// has it since version 19. Does nothing where <atomic> provides it. Holds what
++// V8 uses, on the compiler's __atomic builtins.
++
++#ifndef INCLUDE_CPPGC_INTERNAL_ATOMIC_REF_H_
++#define INCLUDE_CPPGC_INTERNAL_ATOMIC_REF_H_
++
++#include <atomic>
++#include <type_traits>
++
++#if defined(_LIBCPP_VERSION) && _LIBCPP_VERSION < 190000 && \
++    !defined(__cpp_lib_atomic_ref)
++
++namespace std {
++
++template <typename T>
++class atomic_ref {
++  static_assert(is_trivially_copyable_v<T>);
++
++  // The builtins take the memory order as an int; the constants are matched
++  // by name, so the values of std::memory_order do not matter.
++  static constexpr int Order(memory_order order) {
++    switch (order) {
++      case memory_order_relaxed:
++        return __ATOMIC_RELAXED;
++      case memory_order_consume:
++        return __ATOMIC_CONSUME;
++      case memory_order_acquire:
++        return __ATOMIC_ACQUIRE;
++      case memory_order_release:
++        return __ATOMIC_RELEASE;
++      case memory_order_acq_rel:
++        return __ATOMIC_ACQ_REL;
++      default:
++        return __ATOMIC_SEQ_CST;
++    }
++  }
++  // The order of the failed exchange, which stores nothing.
++  static constexpr memory_order FailureOrder(memory_order order) {
++    return order == memory_order_acq_rel   ? memory_order_acquire
++           : order == memory_order_release ? memory_order_relaxed
++                                           : order;
++  }
++
++ public:
++  using value_type = T;
++  static constexpr size_t required_alignment =
++      sizeof(T) <= sizeof(void*) && sizeof(T) > alignof(T) ? sizeof(T)
++                                                           : alignof(T);
++
++  explicit atomic_ref(T& object) noexcept : ptr_(&object) {}
++  atomic_ref(const atomic_ref&) noexcept = default;
++  atomic_ref& operator=(const atomic_ref&) = delete;
++
++  __attribute__((always_inline)) T load(
++      memory_order order = memory_order_seq_cst) const noexcept {
++    T value;
++    __atomic_load(ptr_, &value, Order(order));
++    return value;
++  }
++  __attribute__((always_inline)) void store(
++      T value, memory_order order = memory_order_seq_cst) const noexcept {
++    __atomic_store(ptr_, &value, Order(order));
++  }
++  __attribute__((always_inline)) T exchange(
++      T value, memory_order order = memory_order_seq_cst) const noexcept {
++    T old;
++    __atomic_exchange(ptr_, &value, &old, Order(order));
++    return old;
++  }
++  __attribute__((always_inline)) bool compare_exchange_strong(
++      T& expected, T desired, memory_order success,
++      memory_order failure) const noexcept {
++    return __atomic_compare_exchange(ptr_, &expected, &desired, false,
++                                     Order(success), Order(failure));
++  }
++  __attribute__((always_inline)) bool compare_exchange_strong(
++      T& expected, T desired,
++      memory_order order = memory_order_seq_cst) const noexcept {
++    return compare_exchange_strong(expected, desired, order,
++                                   FailureOrder(order));
++  }
++  __attribute__((always_inline)) T fetch_add(
++      T value, memory_order order = memory_order_seq_cst) const noexcept
++    requires(is_integral_v<T> && !is_same_v<T, bool>)
++  {
++    return __atomic_fetch_add(ptr_, value, Order(order));
++  }
++  __attribute__((always_inline)) T fetch_or(
++      T value, memory_order order = memory_order_seq_cst) const noexcept
++    requires(is_integral_v<T> && !is_same_v<T, bool>)
++  {
++    return __atomic_fetch_or(ptr_, value, Order(order));
++  }
++
++ private:
++  T* ptr_;
++};
++
++}  // namespace std
++
++#endif  // libc++ without std::atomic_ref
++
++#endif  // INCLUDE_CPPGC_INTERNAL_ATOMIC_REF_H_
+diff --git a/deps/v8/src/base/atomicops.h b/deps/v8/src/base/atomicops.h
+index da2580e8..e1f1c16b 100644
+--- a/deps/v8/src/base/atomicops.h
++++ b/deps/v8/src/base/atomicops.h
+@@ -9,6 +9,7 @@
+ 
+ #include <atomic>
+ 
++#include "include/cppgc/internal/atomic-ref.h"
+ #include "src/base/base-export.h"
+ #include "src/base/macros.h"
+ 
+diff --git a/deps/v8/src/base/memcopy.h b/deps/v8/src/base/memcopy.h
+index 8254318f..4059ed84 100644
+--- a/deps/v8/src/base/memcopy.h
++++ b/deps/v8/src/base/memcopy.h
+@@ -10,6 +10,7 @@
+ 
+ #include <atomic>
+ 
++#include "include/cppgc/internal/atomic-ref.h"
+ #include "include/v8config.h"
+ #include "src/base/base-export.h"
+ #include "src/base/bits.h"
+diff --git a/deps/v8/src/heap/cppgc/heap-object-header.h b/deps/v8/src/heap/cppgc/heap-object-header.h
+index 1d89bff0..6df7491a 100644
+--- a/deps/v8/src/heap/cppgc/heap-object-header.h
++++ b/deps/v8/src/heap/cppgc/heap-object-header.h
+@@ -9,6 +9,7 @@
+ 
+ #include <atomic>
+ 
++#include "include/cppgc/internal/atomic-ref.h"
+ #include "include/cppgc/internal/gc-info.h"
+ #include "include/cppgc/internal/member-storage.h"
+ #include "include/cppgc/internal/name-trait.h"
+diff --git a/deps/v8/src/heap/cppgc/heap-page.h b/deps/v8/src/heap/cppgc/heap-page.h
+index 313f2f5c..f815af26 100644
+--- a/deps/v8/src/heap/cppgc/heap-page.h
++++ b/deps/v8/src/heap/cppgc/heap-page.h
+@@ -7,6 +7,7 @@
+ 
+ #include <atomic>
+ 
++#include "include/cppgc/internal/atomic-ref.h"
+ #include "include/cppgc/internal/base-page-handle.h"
+ #include "src/base/hashing.h"
+ #include "src/base/iterator.h"
+diff --git a/deps/v8/src/heap/cppgc/object-start-bitmap.h b/deps/v8/src/heap/cppgc/object-start-bitmap.h
+index 112ed653..3cd45f15 100644
+--- a/deps/v8/src/heap/cppgc/object-start-bitmap.h
++++ b/deps/v8/src/heap/cppgc/object-start-bitmap.h
+@@ -10,6 +10,7 @@
+ 
+ #include <array>
+ 
++#include "include/cppgc/internal/atomic-ref.h"
+ #include "include/cppgc/internal/write-barrier.h"
+ #include "src/base/atomic-utils.h"
+ #include "src/base/bits.h"
+diff --git a/deps/v8/src/heap/sweeper.cc b/deps/v8/src/heap/sweeper.cc
+index 79fce8ec..f4f682a2 100644
+--- a/deps/v8/src/heap/sweeper.cc
++++ b/deps/v8/src/heap/sweeper.cc
+@@ -10,6 +10,7 @@
+ #include <optional>
+ #include <vector>
+ 
++#include "include/cppgc/internal/atomic-ref.h"
+ #include "src/base/atomic-utils.h"
+ #include "src/base/logging.h"
+ #include "src/common/globals.h"
+diff --git a/deps/v8/src/objects/simd.cc b/deps/v8/src/objects/simd.cc
+index ef2b8118..de78032a 100644
+--- a/deps/v8/src/objects/simd.cc
++++ b/deps/v8/src/objects/simd.cc
+@@ -4,6 +4,7 @@
+ 
+ #include "src/objects/simd.h"
+ 
++#include "include/cppgc/internal/atomic-ref.h"
+ #include "src/base/cpu.h"
+ #include "src/codegen/cpu-features.h"
+ #include "src/objects/compressed-slots.h"
+diff --git a/tools/install.py b/tools/install.py
+index 573d7423..1cc9aedb 100755
+--- a/tools/install.py
++++ b/tools/install.py
+@@ -218,6 +218,7 @@ def headers(options, action):
+       # ones, so they need to be included as well.
+       'include/cppgc/internal/api-constants.h',
+       'include/cppgc/internal/atomic-entry-flag.h',
++      'include/cppgc/internal/atomic-ref.h',
+       'include/cppgc/internal/base-page-handle.h',
+       'include/cppgc/internal/caged-heap-local-data.h',
+       'include/cppgc/internal/caged-heap.h',

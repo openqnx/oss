@@ -5,15 +5,15 @@
 # pkg-config in staging). The source distribution carries the C files
 # Cython generated; the build still asks for Cython (pyproject.toml), which
 # the build venv provides.
-VERSION=6.1.3
-TARBALL=https://files.pythonhosted.org/packages/23/ad/28ecd7cb894d172f3c9c80a075eeeb2017ac62e3632cee05a5f9493547eb/lxml-6.1.3.tar.gz
-SHA256=45222d94ddd511536f3b2f7d9deae3b2339b4ce0f075f1ca25703b07cad9dd21
+VERSION=6.2.1
+TARBALL=https://files.pythonhosted.org/packages/7c/b6/bf9f4746ced527642368ca56a9afe7f8c640fbf672c0f3d64d90f3d4a11f/lxml-6.2.1.tar.gz
+SHA256=6cb01e7459e7a99d0e446ef323ec4e2c50549407d606756d1ed5f3e0dc82b8c6
 DEPS="python3 libxml2 libxslt zlib"
 RUNTIME_DEPS="python3"
 BUILDSYS=custom
 source "$WS/scripts/lib/pywheel.sh"
 do_fetch() { qnx_py_fetch_sdist; }
-do_configure() { qnx_py_venv "setuptools>=77" "Cython>=3.2.9,<3.3"; }
+do_configure() { qnx_py_venv "setuptools>=77" "Cython>=3.3.2,<3.4"; }
 do_build() {
   rm -rf "$S/build"   # setuptools' build tree is in the source: no stale objects
   CFLAGS="-O2 -D_QNX_SOURCE -I$STAGE$PREFIX/include/python$QNX_PYV" \

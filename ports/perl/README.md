@@ -1,4 +1,4 @@
-# perl 5.40.2
+# perl 5.44.0
 
 > Perl 5 programming language interpreter
 
@@ -6,8 +6,8 @@
 
 | | |
 |---|---|
-| Upstream | https://www.cpan.org/src/5.0/perl-5.40.2.tar.gz |
-| SHA-256 | `10d4647cfbb543a7f9ae3e5f6851ec49305232ea7621aed24c7cfbb0bef4b70d` |
+| Upstream | https://www.cpan.org/src/5.0/perl-5.44.0.tar.gz |
+| SHA-256 | `3b855066b92491cb40e86affb1ca57d1a388aa43e51b91c7806a32c2f65f96c3` |
 | Build system | custom (see recipe) |
 | QNX patches | 4 |
 | Build dependencies | [`libxcrypt`](../libxcrypt/) |
@@ -77,10 +77,10 @@ source ./env.sh aarch64le              # or x86_64; once per shell
 ### 2. Get the upstream source
 
 ```bash
-URL=https://www.cpan.org/src/5.0/perl-5.40.2.tar.gz
+URL=https://www.cpan.org/src/5.0/perl-5.44.0.tar.gz
 mkdir -p dist src/perl
 curl -fL -o dist/$(basename $URL) $URL
-echo "10d4647cfbb543a7f9ae3e5f6851ec49305232ea7621aed24c7cfbb0bef4b70d  dist/$(basename $URL)" | sha256sum -c -
+echo "3b855066b92491cb40e86affb1ca57d1a388aa43e51b91c7806a32c2f65f96c3  dist/$(basename $URL)" | sha256sum -c -
 tar xf dist/$(basename $URL) -C src/perl --strip-components=1
 ```
 
@@ -141,6 +141,9 @@ Touches: `numeric.c` · Upstream status: Inappropriate [works around a QNX C lib
 > locale answers "UTF-8", which makes perl treat C as a UTF-8 locale and then
 > panic on QNX's mixed LC_ALL names ("'C;ctype:POSIX' needs an '='"; re/charset,
 > POSIX/mb and 8 more test files failed with it).
+> HAS_BROKEN_LANGINFO_CODESET is perl's own switch for such a CODESET (Darwin
+> uses it): perl finds a locale's UTF-8ness with mbtowc(), and an empty answer
+> to CODESET goes to the caller; since 5.44 it is otherwise a panic.
 
 Touches: `perl_langinfo.h` · Upstream status: Pending
 
@@ -175,14 +178,14 @@ do_install() { make -C "$B" DESTDIR="$STAGE" install; }
 Why the configuration looks like this (from [`recipe.sh`](recipe.sh)):
 
 - Also linked at run time (found by scripts/gen-dependency-index): libxcrypt
-- Perl cannot cross compile with its own Configure (it runs probes on the target). perl-cross replaces Configure with a cross-capable one: its tree is unpacked over the perl source (do_fetch). perl-cross knows QNX (osname "nto", cnf/hints/nto) since 1.6.2 -- the change qnx-ports carried for 1.6.1 went upstream -- so only the perl patch in patches/ remains. This is the perl version the QNX Everywhere 8.0.4r1 image ships; it also covers qnx-ports' perl5 port.
+- Perl cannot cross compile with its own Configure (it runs probes on the target). perl-cross replaces Configure with a cross-capable one: its tree is unpacked over the perl source (do_fetch). perl-cross knows QNX (osname "nto", cnf/hints/nto) since 1.6.2 -- the change qnx-ports carried for 1.6.1 went upstream -- so only the perl patches in patches/ remain; 1.6.5 is the first release with 5.44.0's changes (cnf/diffs/perl5-5.44.0). It also covers qnx-ports' perl5 port.
 - The preprocessor is the cross-GCC driver, not qcc: for qcc, -P means "preprocess to a file" (try.i), not "no line markers". perl-cross's probes run "$cpp -P" and read stdout, and Errno_pm.PL adds -P for GCC >= 5, so with qcc every signal-name probe and every errno value came back empty: perl had no %SIG names ("No such signal: SIGHUP") and an empty %! (hazard 131). Errno_pm.PL's first pass needs line markers, hence cpprun/cppstdin without -P. gccversion: perl-cross asks qcc and gets "0.0", so Errno_pm.PL did not add -P to its second pass either, and GCC split each '"EEXIST" [[17]]' line with line markers -- an empty %! again.
 
 Or all of steps 2–4 at once: `./scripts/qnxbuild -a $QNX_ARCH perl`.
 
 ### 5. What it installs
 
-2762 files under `/usr/local`, 30 programs.
+2864 files under `/usr/local`, 30 programs.
 
 ```
 /usr/local/bin/corelist
@@ -278,6 +281,8 @@ Results recorded in [`tests/results/`](../../tests/results/) (`scripts/record-re
 | aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | perl 5.40.2-r2 | ✅ PASS | 2026-12-11 | [log](../../tests/logs/8.0.6/aarch64le/perl-5.40.2-r2.log) |
 | aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | perl 5.40.2-r3 | ❌ FAIL | 2026-12-11 | [log](../../tests/logs/8.0.6/aarch64le/perl-5.40.2-r3.log) |
 | aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | perl 5.40.2-r4 | ✅ PASS | 2026-12-12 | [log](../../tests/logs/8.0.6/aarch64le/perl-5.40.2-r4.log) |
+| aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | perl 5.44.0-r0 | ❌ FAIL | 2026-12-29 | [log](../../tests/logs/8.0.6/aarch64le/perl-5.44.0-r0.log) |
+| aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | perl 5.44.0-r1 | ✅ PASS | 2026-12-29 | [log](../../tests/logs/8.0.6/aarch64le/perl-5.44.0-r1.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image | apk:local-dists | perl 5.40.2-r0 | ✅ PASS | 2026-10-31 | [log](../../tests/logs/x86_64/perl-5.40.2-r0.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image | apk:local-dists | perl 5.40.2-r2 | ✅ PASS | 2026-11-01 | [log](../../tests/logs/x86_64/perl-5.40.2-r2.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | perl 5.40.2-r0 | ✅ PASS | 2026-11-24 | [log](../../tests/logs/8.0.6/x86_64/perl-5.40.2-r0.log) |
@@ -286,33 +291,35 @@ Results recorded in [`tests/results/`](../../tests/results/) (`scripts/record-re
 | x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | perl 5.40.2-r2 | ✅ PASS | 2026-12-11 | [log](../../tests/logs/8.0.6/x86_64/perl-5.40.2-r2.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | perl 5.40.2-r3 | ✅ PASS | 2026-12-11 | [log](../../tests/logs/8.0.6/x86_64/perl-5.40.2-r3.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | perl 5.40.2-r4 | ✅ PASS | 2026-12-12 | [log](../../tests/logs/8.0.6/x86_64/perl-5.40.2-r4.log) |
+| x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | perl 5.44.0-r0 | ❌ FAIL | 2026-12-29 | [log](../../tests/logs/8.0.6/x86_64/perl-5.44.0-r0.log) |
+| x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | perl 5.44.0-r1 | ✅ PASS | 2026-12-29 | [log](../../tests/logs/8.0.6/x86_64/perl-5.44.0-r1.log) |
 
 The targets are stock QNX SDP 8.0 QEMU images; [docs/qemu-test-vms.md](../../docs/qemu-test-vms.md) shows how to build the same ones and run the same commands yourself.
 
 ## Versions
 
-This recipe builds **5.40.2**. Every version stays available: packages in `dists/8.0/<arch>/` (`apk add perl=<version>`), sources in `ported/perl/<version>/`, results per version in `tests/results/`. Newer upstream releases: `scripts/check-updates perl`; port one with `scripts/port-update perl`.
+This recipe builds **5.44.0**. Kept from earlier: `5.40.2` ([recipe and patches](versions/5.40.2/)). Every version stays available: packages in `dists/8.0/<arch>/` (`apk add perl=<version>`), sources in `ported/perl/<version>/`, results per version in `tests/results/`. Newer upstream releases: `scripts/check-updates perl`; port one with `scripts/port-update perl`.
 
 <details><summary>recipe.sh</summary>
 
 ```bash
-VERSION=5.40.2
+VERSION=5.44.0
 # Also linked at run time (found by scripts/gen-dependency-index): libxcrypt
 DEPS="libxcrypt"
-TARBALL=https://www.cpan.org/src/5.0/perl-5.40.2.tar.gz
-SHA256=10d4647cfbb543a7f9ae3e5f6851ec49305232ea7621aed24c7cfbb0bef4b70d
+TARBALL=https://www.cpan.org/src/5.0/perl-5.44.0.tar.gz
+SHA256=3b855066b92491cb40e86affb1ca57d1a388aa43e51b91c7806a32c2f65f96c3
 BUILDSYS=custom
 # Perl cannot cross compile with its own Configure (it runs probes on the
 # target). perl-cross replaces Configure with a cross-capable one: its tree is
 # unpacked over the perl source (do_fetch). perl-cross knows QNX (osname
 # "nto", cnf/hints/nto) since 1.6.2 -- the change qnx-ports carried for 1.6.1
-# went upstream -- so only the perl patch in patches/ remains. This is the perl
-# version the QNX Everywhere 8.0.4r1 image ships; it also covers qnx-ports'
-# perl5 port.
-PERLCROSS_URL=https://github.com/arsv/perl-cross/releases/download/1.6.2/perl-cross-1.6.2.tar.gz
-PERLCROSS_SHA256=131f7496152ee32067dbac2bc9b44b2f582fc778140e545701b3b2faee782f1d
+# went upstream -- so only the perl patches in patches/ remain; 1.6.5 is the
+# first release with 5.44.0's changes (cnf/diffs/perl5-5.44.0). It also covers
+# qnx-ports' perl5 port.
+PERLCROSS_URL=https://github.com/arsv/perl-cross/releases/download/1.6.5/perl-cross-1.6.5.tar.gz
+PERLCROSS_SHA256=81130cd4b8c6d9eb2a1959f37d44391a46ad6a6794fc41fed5441f74e85e3dd0
 do_fetch() {
-  local tb="$WS/dist/perl-5.40.2.tar.gz" pc="$WS/dist/perl-cross-1.6.2.tar.gz"
+  local tb="$WS/dist/perl-5.44.0.tar.gz" pc="$WS/dist/perl-cross-1.6.5.tar.gz"
   mkdir -p "$WS/dist" "$SRCROOT"
   [ -f "$tb" ] || curl -fsSL -o "$tb" "$TARBALL" || return 1
   [ -f "$pc" ] || curl -fsSL -o "$pc" "$PERLCROSS_URL" || return 1

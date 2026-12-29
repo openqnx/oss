@@ -1,7 +1,8 @@
 # psutil: process and system utilities for Python, with the QNX platform
 # module from github.com/qnx-ports/psutil (patches/0001: _psutil_qnx and
 # _psqnx.py -- CPU count and frequency, memory from /proc/vm/stats, network
-# interfaces, processes through /proc/<pid>/as) plus fixes to it (0002-).
+# interfaces, processes through /proc/<pid>/as) plus fixes to it (0002-) and
+# temperatures, partitions and disk I/O (0003-).
 VERSION=7.2.2; GIT=https://github.com/giampaolo/psutil.git; REF=release-7.2.2
 DEPS="python3"
 RUNTIME_DEPS="python3"

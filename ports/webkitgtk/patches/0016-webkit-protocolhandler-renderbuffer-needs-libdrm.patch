@@ -11,7 +11,7 @@ Upstream-Status: Pending
 
 --- a/Source/WebKit/UIProcess/API/glib/WebKitProtocolHandler.cpp
 +++ b/Source/WebKit/UIProcess/API/glib/WebKitProtocolHandler.cpp
-@@ -757,7 +757,7 @@
+@@ -756,7 +756,7 @@
          if (hasEGLContext)
              addEGLInfo(hardwareAccelerationObject);
      } else {

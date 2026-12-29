@@ -1,0 +1,22 @@
+QProcess: UnixProcessFlag::DisableCoreDumps only from Qt 6.9.
+
+The enumerator was added to QProcess::UnixProcessFlag in Qt 6.9, but the
+sip file lists it for every Qt from 6.6 on, so the generated code does
+not compile against Qt 6.8 ("'DisableCoreDumps' is not a member of
+'QProcess::UnixProcessFlag'"). Give it the version condition the other
+Qt 6.9 enumerators have.
+
+Upstream-Status: Pending
+
+--- a/sip/QtCore/qprocess.sip	2026-12-27 21:09:41.785655239 +0900
++++ b/sip/QtCore/qprocess.sip	2026-12-27 21:09:41.799391615 +0900
+@@ -216,7 +216,9 @@
+         CreateNewSession,
+         DisconnectControllingTerminal,
+         ResetIds,
++%If (Qt_6_9_0 -)
+         DisableCoreDumps,
++%End
+     };
+ 
+ %End

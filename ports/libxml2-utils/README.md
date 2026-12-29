@@ -128,7 +128,7 @@ The complete list is `stage/<arch>/.manifest/libxml2-utils` after a build.
 ls dists/8.0/*/ | grep '^libxml2-utils-'
 ```
 
-This writes `libxml2-utils-<ver>-r0.tar.gz` (run time) and `libxml2-utils-dev-<ver>-r0.tar.gz` (headers, pkg-config, CMake files, static libraries), the matching `.apk` files, and updates the repository index. The run-time dependencies recorded in the package are computed from the binaries.
+This writes `libxml2-utils-<ver>-r0.tar.gz` (run time), the matching `.apk` files, and updates the repository index. The run-time dependencies recorded in the package are computed from the binaries.
 
 ## Run it on a target
 

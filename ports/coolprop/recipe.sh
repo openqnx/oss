@@ -1,6 +1,6 @@
-# coolprop: <what it is, in one line>. Ported by request; see ports/coolprop/README.md.
-# <why it is built the way it is: options, what is left out and why>
-VERSION=8.1.0; GIT=https://github.com/CoolProp/CoolProp.git; REF=v8.1.0
+# CoolProp: thermophysical properties of pure fluids, mixtures, brines and
+# humid air (equations of state, transport properties).
+VERSION=8.2.0; GIT=https://github.com/CoolProp/CoolProp.git; REF=v8.2.0
 # Upstream's default configuration builds no library at all (every output is an option):
 # the shared library with the C interface (CoolPropLib.h) is what is built here. The
 # language wrappers (Python, MATLAB, ...) are not.

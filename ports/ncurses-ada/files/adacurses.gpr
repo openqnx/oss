@@ -1,0 +1,33 @@
+--  AdaCurses: the Ada binding of ncurses, over the installed ncurses component.
+library project AdaCurses is
+
+   type Library_Kinds is ("static", "static-pic", "relocatable");
+   Kind : Library_Kinds := External ("LIBRARY_TYPE", "static");
+
+   Curses_Libs := ("-lformw", "-lmenuw", "-lpanelw", "-lncursesw");
+
+   for Languages use ("Ada", "C");
+   for Source_Dirs use ("ada_src");
+   for Object_Dir use "obj/" & Kind;
+   for Library_Dir use "lib/" & Kind;
+   for Library_Name use "adacurses";
+   for Library_Kind use Kind;
+
+   case Kind is
+      when "relocatable" =>
+         for Library_Version use "libadacurses.so.6.6";
+         for Library_Options use Curses_Libs;
+      when others =>
+         null;
+   end case;
+
+   package Compiler is
+      for Default_Switches ("Ada") use ("-O2", "-gnatafno", "-gnatVa", "-gnatws");
+      for Default_Switches ("C") use ("-O2", "-DHAVE_CONFIG_H");
+   end Compiler;
+
+   package Linker is
+      for Linker_Options use Curses_Libs;
+   end Linker;
+
+end AdaCurses;

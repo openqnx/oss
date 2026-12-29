@@ -127,6 +127,10 @@ ninja -C build/$QNX_ARCH/gtk3
 DESTDIR=$STAGE ninja -C build/$QNX_ARCH/gtk3 install
 ```
 
+Why the configuration looks like this (from [`recipe.sh`](recipe.sh)):
+
+- apk.trigger: immodules.cache rewritten whenever a package adds or removes an input method module (fcitx5-gtk's); GTK 3 loads such modules only from it.
+
 Or all of steps 2–4 at once: `./scripts/qnxbuild -a $QNX_ARCH gtk3`.
 
 ### 5. What it installs
@@ -244,6 +248,7 @@ Results recorded in [`tests/results/`](../../tests/results/) (`scripts/record-re
 | aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | gtk3 3.24.52-r0 | ✅ PASS | 2026-12-04 | [log](../../tests/logs/8.0.6/aarch64le/gtk3-3.24.52-r0.log) |
 | aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | gtk3 3.24.52-r1 | ✅ PASS | 2026-12-18 | [log](../../tests/logs/8.0.6/aarch64le/gtk3-3.24.52-r1.log) |
 | aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | gtk3 3.24.52-r2 | ✅ PASS | 2026-12-24 | [log](../../tests/logs/8.0.6/aarch64le/gtk3-3.24.52-r2.log) |
+| aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | gtk3 3.24.52-r3 | ✅ PASS | 2026-12-29 | [log](../../tests/logs/8.0.6/aarch64le/gtk3-3.24.52-r3.log) |
 | x86_64 | QEMU x86_64 (mkqnximage image + SDP runtime libraries) | bundle | – | ✅ PASS | 2026-10-30 | – |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image | apk:local-dists | gtk3 3.24.43-r0 | ✅ PASS | 2026-10-31 | [log](../../tests/logs/x86_64/gtk3-3.24.43-r0.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image | apk:local-dists | gtk3 3.24.43-r1 | ✅ PASS | 2026-11-01 | [log](../../tests/logs/x86_64/gtk3-3.24.43-r1.log) |
@@ -252,6 +257,7 @@ Results recorded in [`tests/results/`](../../tests/results/) (`scripts/record-re
 | x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | gtk3 3.24.52-r0 | ✅ PASS | 2026-12-04 | [log](../../tests/logs/8.0.6/x86_64/gtk3-3.24.52-r0.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | gtk3 3.24.52-r1 | ✅ PASS | 2026-12-18 | [log](../../tests/logs/8.0.6/x86_64/gtk3-3.24.52-r1.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | gtk3 3.24.52-r2 | ✅ PASS | 2026-12-24 | [log](../../tests/logs/8.0.6/x86_64/gtk3-3.24.52-r2.log) |
+| x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | gtk3 3.24.52-r3 | ✅ PASS | 2026-12-29 | [log](../../tests/logs/8.0.6/x86_64/gtk3-3.24.52-r3.log) |
 
 The targets are stock QNX SDP 8.0 QEMU images; [docs/qemu-test-vms.md](../../docs/qemu-test-vms.md) shows how to build the same ones and run the same commands yourself.
 
@@ -264,6 +270,9 @@ This recipe builds **3.24.52**. Kept from earlier: `3.24.43` ([recipe and patche
 ```bash
 VERSION=3.24.52; GIT=https://gitlab.gnome.org/GNOME/gtk.git; REF=3.24.52
 DEPS="glib cairo pango gdk-pixbuf at-spi2-core libepoxy wayland wayland-protocols libxkbcommon fribidi harfbuzz fontconfig libx11 libxext libxi libxrandr libxcursor libxfixes libxcomposite libxdamage libxinerama"
+# apk.trigger: immodules.cache rewritten whenever a package adds or removes an
+# input method module (fcitx5-gtk's); GTK 3 loads such modules only from it.
+APK_TRIGGERS="/usr/local/lib/gtk-3.0/3.0.0/immodules"
 BUILDSYS=meson
 MESON_ARGS_EXTRA=(
   # All three backends.  Wayland is the target desktop's native one.  X11 was

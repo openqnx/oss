@@ -1,0 +1,274 @@
+Identify callers on QNX without /proc, pidfds and pid namespaces.
+
+- xdp-app-info.c: Flatpak, Snap and linyaps apps are recognised through
+  /proc/<pid>/root and Linux namespaces; on QNX every caller is a host
+  app. The path behind a file descriptor a caller passes in is read from
+  the /proc/self/fd link; QNX has no such link, so the path is asked from
+  the file's resource manager with g_unix_fd_query_path() (the QNX port of
+  GLib implements it with iofdinfo()). The identity check that follows
+  (same device and inode as the descriptor) is unchanged. O_PATH does not
+  exist either, so that branch is compiled only where the flag does.
+- xdp-utils.c: pidfd_open(), the PIDFD_GET_PID_NAMESPACE ioctl and the
+  /proc walkers have no QNX counterpart; the functions answer "not
+  supported" there, and mapping pids between namespaces is the identity.
+  <sys/random.h> and getrandom() are missing: the key comes from
+  /dev/urandom. <sys/syscall.h> is not included.
+- xdp-app-info-host.c: do not try (and warn about) getting a pidfd for
+  each caller.
+- xdp-utils.h: include <dirent.h> for the DIR in a prototype, which other
+  C libraries bring in indirectly.
+
+Upstream-Status: QNX-specific
+
+--- a/src/xdp-app-info.c
++++ b/src/xdp-app-info.c
+@@ -32,6 +32,7 @@
+ #include <string.h>
+ 
+ #include <gio/gunixfdlist.h>
++#include <glib-unix.h>
+ #include <json-glib/json-glib.h>
+ 
+ #include "xdp-app-info-flatpak-private.h"
+@@ -326,6 +327,10 @@
+   g_autofd int pidfd_owned = pidfd;
+   g_autoptr(GError) local_error = NULL;
+ 
++#ifndef __QNXNTO__
++  /* Flatpak, Snap and linyaps apps are recognised through /proc and Linux
++   * namespaces; on QNX every caller is a host app.
++   */
+   app_info = xdp_app_info_flatpak_new (sender, pid, &pidfd_owned, &local_error);
+ 
+   if (!app_info && !g_error_matches (local_error, XDP_APP_INFO_ERROR,
+@@ -357,6 +362,7 @@
+       return NULL;
+     }
+   g_clear_error (&local_error);
++#endif /* !__QNXNTO__ */
+ 
+   if (app_info == NULL)
+     app_info = xdp_app_info_host_new (sender, pid, &pidfd_owned);
+@@ -572,6 +578,31 @@
+   return XDP_APP_INFO_GET_CLASS (app_info)->remap_path (app_info, path);
+ }
+ 
++#ifdef __QNXNTO__
++/* QNX has no /proc/self/fd: the resource manager that owns the file
++ * descriptor is asked for the path it was opened by.
++ */
++static char *
++query_fd_path (XdpAppInfo  *app_info,
++               int          fd,
++               GError     **error)
++{
++  g_autofree char *fd_path = NULL;
++
++  fd_path = g_unix_fd_query_path (fd, error);
++  if (fd_path == NULL)
++    return NULL;
++
++  if (fd_path[0] != '/')
++    {
++      g_set_error (error, G_IO_ERROR, G_IO_ERROR_INVALID_FILENAME,
++                   "Not a regular file or directory: %s", fd_path);
++      return NULL;
++    }
++
++  return xdp_app_info_remap_path (app_info, fd_path);
++}
++#else
+ static char *
+ verify_proc_self_fd (XdpAppInfo  *app_info,
+                      const char  *proc_path,
+@@ -635,6 +666,7 @@
+   /* remap from sandbox to host if needed */
+   return xdp_app_info_remap_path (app_info, path_buffer);
+ }
++#endif /* __QNXNTO__ */
+ 
+ static gboolean
+ check_same_file (const char   *path,
+@@ -741,14 +773,19 @@
+         }
+     }
+ 
++#ifdef __QNXNTO__
++  path = query_fd_path (app_info, fd, error);
++#else
+   proc_path = g_strdup_printf ("/proc/self/fd/%d", fd);
+ 
+   /* Must be able to read valid path from /proc/self/fd */
+   /* This is an absolute and (at least at open time) symlink-expanded path */
+   path = verify_proc_self_fd (app_info, proc_path, error);
++#endif
+   if (path == NULL)
+     return NULL;
+ 
++#ifdef O_PATH
+   if ((fd_flags & O_PATH) == O_PATH)
+     {
+       int read_access_mode;
+@@ -799,6 +836,7 @@
+         writable = TRUE;
+     }
+   else /* Regular file with no O_PATH */
++#endif /* O_PATH */
+     {
+       int accmode = fd_flags & O_ACCMODE;
+ 
+--- a/src/xdp-app-info-host.c
++++ b/src/xdp-app-info-host.c
+@@ -210,6 +210,11 @@
+   if (*pidfd >= 0)
+     return;
+ 
++#ifdef __QNXNTO__
++  /* QNX has no pidfds: host apps are known by their pid alone */
++  return;
++#endif
++
+   /* There are no security guarantees for host apps, so let's just make sure
+    * we get the pidfd from the pid. It is racy (pid could be recycled) but it
+    * doesn't matter here.
+--- a/src/xdp-utils.c
++++ b/src/xdp-utils.c
+@@ -29,7 +29,9 @@
+ #include <stdint.h>
+ #include <stdio.h>
+ #include <string.h>
++#ifndef __QNXNTO__
+ #include <sys/random.h>
++#endif
+ 
+ #include <gio/gio.h>
+ #include <gio/gunixoutputstream.h>
+@@ -43,13 +45,15 @@
+ #else
+ #include <unistd.h>
+ 
++#ifndef __QNXNTO__
+ #include <sys/syscall.h>
+ #endif
++#endif
+ 
+ #define PIDFS_IOCTL_MAGIC 0xFF
+ #define PIDFD_GET_PID_NAMESPACE _IO(PIDFS_IOCTL_MAGIC, 5)
+ 
+-#if !HAVE_PIDFD_OPEN
++#if !HAVE_PIDFD_OPEN && !defined(__QNXNTO__)
+ static int
+ pidfd_open (pid_t        pid,
+             unsigned int flags)
+@@ -860,6 +864,69 @@
+   return FALSE;
+ }
+ 
++#ifdef __QNXNTO__
++/* QNX has neither pidfds nor pid namespaces: a process is known by its pid,
++ * and every pid already is the one the portal sees.
++ */
++gboolean
++xdp_pid_to_pidfd (pid_t    pid,
++                  int     *pidfd_out,
++                  GError **error)
++{
++  g_set_error (error, G_IO_ERROR, G_IO_ERROR_NOT_SUPPORTED,
++               "No pidfd for pid %d: not supported on this system", pid);
++  return FALSE;
++}
++
++pid_t
++xdp_pidfd_to_pid (int      pidfd,
++                  GError **error)
++{
++  g_set_error_literal (error, G_IO_ERROR, G_IO_ERROR_NOT_SUPPORTED,
++                       "pidfds are not supported on this system");
++  return -1;
++}
++
++gboolean
++xdp_pidfds_to_pids (const int  *pidfds,
++                    pid_t      *pids,
++                    gint        count,
++                    GError    **error)
++{
++  g_set_error_literal (error, G_IO_ERROR, G_IO_ERROR_NOT_SUPPORTED,
++                       "pidfds are not supported on this system");
++  return FALSE;
++}
++
++gboolean
++xdp_pidfd_get_pidns (int      pidfd,
++                     ino_t   *ns,
++                     GError **error)
++{
++  g_set_error_literal (error, G_IO_ERROR, G_IO_ERROR_NOT_SUPPORTED,
++                       "pid namespaces are not supported on this system");
++  return FALSE;
++}
++
++gboolean
++xdp_map_pids (ino_t    pidns,
++              pid_t   *pids,
++              guint    n_pids,
++              GError **error)
++{
++  return TRUE;
++}
++
++gboolean
++xdp_map_tids (ino_t    pidns,
++              pid_t    owner_pid,
++              pid_t   *tids,
++              guint    n_tids,
++              GError **error)
++{
++  return TRUE;
++}
++#else /* !__QNXNTO__ */
+ gboolean
+ xdp_pid_to_pidfd (pid_t    pid,
+                   int     *pidfd_out,
+@@ -1394,6 +1461,7 @@
+ 
+   return map_pids_proc (pidns, tids, n_tids, proc_dir, error);
+ }
++#endif /* __QNXNTO__ */
+ 
+ int
+ xdp_get_portal_call_fd (GUnixFDList  *fd_list,
+@@ -1518,8 +1586,23 @@
+ {
+   uint8_t key[16];
+ 
++#ifdef __QNXNTO__
++  /* QNX has no getrandom(): the random device gives the same bytes */
++  g_autofd int fd = -1;
++  ssize_t res = -1;
++
++  fd = open ("/dev/urandom", O_RDONLY | O_CLOEXEC);
++  if (fd >= 0)
++    res = read (fd, key, sizeof (key));
++
++  if (res != sizeof (key))
++    {
++      if (res >= 0)
++        errno = EIO;
++#else
+   if (getrandom (key, sizeof (key), 0) != sizeof (key))
+     {
++#endif
+       g_set_error (error, G_IO_ERROR, g_io_error_from_errno (errno),
+                    "Failed to get random data: %s", g_strerror (errno));
+       return NULL;
+--- a/src/xdp-utils.h
++++ b/src/xdp-utils.h
+@@ -23,6 +23,7 @@
+ 
+ #pragma once
+ 
++#include <dirent.h>
+ #include <errno.h>
+ #include <stdint.h>
+ #include <stdio.h>

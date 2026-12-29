@@ -1,15 +1,26 @@
 #undef QNX's <stdlib.h> min()/max() before defining fcft's own
 
 QNX's <stdlib.h> defines min() and max() macros (for C, under the default
-_QNX_SOURCE extensions); fcft.c and svg-backend-nanosvg.c define their own and the redefinition is an
-error under the project's -Werror. #undef them first; the definitions are the
-same expressions.
+_QNX_SOURCE extensions); fcft.c, colr.c and svg-backend-nanosvg.c define
+their own and the redefinition is an error under the project's -Werror.
+#undef them first; the definitions are the same expressions.
 
 Upstream-Status: QNX-specific
+--- a/colr.c
++++ b/colr.c
+@@ -14,6 +14,8 @@
+ #include "srgb.h"
+ #include "fcft/stride.h"
+ 
++#undef min   /* QNX's <stdlib.h> defines min() and max() */
++#undef max
+ #define min(x, y) ((x) < (y) ? (x) : (y))
+ #define max(x, y) ((x) > (y) ? (x) : (y))
+ #define Colr_MAX_RECURSION 64u
 --- a/fcft.c
 +++ b/fcft.c
-@@ -48,6 +48,8 @@
-  #include "3rd-party/freetype-rsvg/rsvg-port.h"
+@@ -53,6 +53,8 @@
+  #include "colr.h"
  #endif
  
 +#undef min   /* QNX's <stdlib.h> defines min() and max() */

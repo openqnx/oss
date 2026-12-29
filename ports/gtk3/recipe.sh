@@ -1,5 +1,8 @@
 VERSION=3.24.52; GIT=https://gitlab.gnome.org/GNOME/gtk.git; REF=3.24.52
 DEPS="glib cairo pango gdk-pixbuf at-spi2-core libepoxy wayland wayland-protocols libxkbcommon fribidi harfbuzz fontconfig libx11 libxext libxi libxrandr libxcursor libxfixes libxcomposite libxdamage libxinerama"
+# apk.trigger: immodules.cache rewritten whenever a package adds or removes an
+# input method module (fcitx5-gtk's); GTK 3 loads such modules only from it.
+APK_TRIGGERS="/usr/local/lib/gtk-3.0/3.0.0/immodules"
 BUILDSYS=meson
 MESON_ARGS_EXTRA=(
   # All three backends.  Wayland is the target desktop's native one.  X11 was

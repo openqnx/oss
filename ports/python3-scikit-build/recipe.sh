@@ -1,24 +1,24 @@
-# scikit-build: the setuptools wrapper that builds a Python package's
-# C/C++/Fortran/Cython extensions with CMake -- skbuild.setup() in a
-# package's setup.py runs CMake (configure, build, install into a private
-# directory) and hands the results to setuptools; it also ships the CMake
-# modules such projects use (FindPythonExtensions, UseCython, FindNumPy,
-# ...).
-# 0.19.1 is the last release of this "classic" implementation, which the
-# setup.py files written for it need. scikit-build 1.0 is a different
-# thing: a thin layer over scikit-build-core (ports/python3-scikit-build-core).
+# scikit-build: skbuild.setup() for a package's setup.py -- the package's
+# C/C++/Fortran/Cython extensions are built with CMake and the results are
+# handed to setuptools; it also ships the CMake modules such projects use
+# (FindPythonExtensions, UseCython, FindNumPy, FindF2PY, ...).
+# From 1.0 on this is a thin layer over scikit-build-core
+# (ports/python3-scikit-build-core): skbuild.setup() is the setup() of
+# scikit-build-core's setuptools plugin, the CMake modules are offered
+# through the "cmake.module" entry point, and of the classic modules only
+# what setup.py files commonly use is kept (skbuild.constants:
+# skbuild_plat_name, CMAKE_INSTALL_DIR; skbuild.cmaker: get_cmake_version;
+# skbuild.exceptions: SKBuildError). The platform table of the classic
+# implementation is gone, and with it the QNX patch 0.19.1 needed.
 # Pure Python. Built from the source distribution (hatchling with the
 # hatch-vcs and hatch-fancy-pypi-readme plugins, installed into the build's
-# own host environment), which takes the patch. Patch 0001: QNX is a
-# platform scikit-build knows.
-# At run time it imports distutils, which Python 3.12 and later take from
-# setuptools.
-VERSION=0.19.1
-TARBALL=https://files.pythonhosted.org/packages/c7/ce/8ec52888f74a3e849a56bfe0a6d48d93646ac95ad4ff22915639a4393ea6/scikit_build-0.19.1.tar.gz
-SHA256=b9a8d07fca2d5d10d93220bc57a685161d72af1fc76285d55c564ddaa862e584
-DEPS="python3 python3-distro python3-packaging python3-setuptools python3-wheel"
+# own host environment).
+VERSION=1.0.1
+TARBALL=https://files.pythonhosted.org/packages/7b/d0/dda9a59a5c01258d52830b0012b491fa591b98c9103865c0eab14b57e39c/scikit_build-1.0.1.tar.gz
+SHA256=5c89d4ee1ee66af27b4a97b1abc302e773923d2e2ff44287074135d3e617e438
+DEPS="python3 python3-scikit-build-core python3-setuptools"
 # Python modules are imported, not linked: what they need is named here.
-RUNTIME_DEPS="python3 python3-distro python3-packaging python3-setuptools python3-wheel"
+RUNTIME_DEPS="python3 python3-scikit-build-core python3-setuptools"
 BUILDSYS=custom
 source "$WS/scripts/lib/pywheel.sh"
 do_fetch() { qnx_py_fetch_sdist; }

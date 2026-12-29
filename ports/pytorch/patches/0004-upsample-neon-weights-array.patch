@@ -1,0 +1,48 @@
+UpSample (NEON): keep the weight vectors in an array, not a std::vector
+
+std::vector<uint8x16_t>::resize() does not compile for QNX aarch64 in C++20:
+GCC's NEON vector types are none of the kinds of type libc++'s is_object
+knows, so a pointer to one is no bidirectional iterator ("reverse_iterator<It>
+requires It to be a bidirectional iterator"). The buffer is allocated once,
+zero-filled, and only its address is passed on: std::unique_ptr<uint8x16_t[]>
+does the same.
+
+Upstream-Status: suitable for upstream (GCC with libc++)
+
+---
+
+diff --git a/aten/src/ATen/native/cpu/UpSampleKernelNEONAntialias.h b/aten/src/ATen/native/cpu/UpSampleKernelNEONAntialias.h
+index 59ce910..4d2d2d6 100644
+--- a/aten/src/ATen/native/cpu/UpSampleKernelNEONAntialias.h
++++ b/aten/src/ATen/native/cpu/UpSampleKernelNEONAntialias.h
+@@ -10,6 +10,7 @@
+ #include <cpuinfo.h>
+ 
+ #include <algorithm>
++#include <memory>
+ #include <vector>
+ 
+ #ifndef AT_PER_OPERATOR_HEADERS
+@@ -401,9 +402,9 @@ void NeonResampleHorizontal(const at::Tensor& unpacked_output,
+   for (const auto i : c10::irange(xout)) {
+     std::copy(kk + i * ksize, kk + (i + 1) * ksize, kp.begin() + i * 4 * groups);
+   }
+-  std::vector<uint8x16_t> wdot;
++  std::unique_ptr<uint8x16_t[]> wdot;
+   if (kernel != NeonHorizontalKernel::Mla) {
+-    wdot.resize(xout * 2 * groups);
++    wdot = std::make_unique<uint8x16_t[]>(xout * 2 * groups);
+     for (const auto i : c10::irange(xout * groups)) {
+       uint8_t w_hi[16], w_lo[16];
+       for (const auto t : c10::irange(4)) {
+@@ -436,8 +437,8 @@ void NeonResampleHorizontal(const at::Tensor& unpacked_output,
+     }
+     int64_t x_done = 0;
+     switch (kernel) {
+-      case NeonHorizontalKernel::Udot: x_done = neon_horizontal_udot(args, wdot.data()); break;
+-      case NeonHorizontalKernel::Usdot: x_done = neon_horizontal_usdot(args, wdot.data()); break;
++      case NeonHorizontalKernel::Udot: x_done = neon_horizontal_udot(args, wdot.get()); break;
++      case NeonHorizontalKernel::Usdot: x_done = neon_horizontal_usdot(args, wdot.get()); break;
+       default: x_done = neon_horizontal_mla(args, kp.data());
+     }
+     // Remaining output pixels of these rows, one at a time.

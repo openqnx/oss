@@ -1,0 +1,332 @@
+QNX backend: the i2c-dev requests through the I2C devctl commands
+
+smbus2 talks to the Linux i2c-dev driver: ioctl(I2C_SLAVE), ioctl(I2C_SMBUS)
+and ioctl(I2C_RDWR) on /dev/i2c-N. QNX has no such ioctls. A QNX I2C driver
+is a resource manager (/dev/i2cN) that takes the devctl() commands of the
+public header <hw/i2c.h>, each of which carries the slave address and the
+data in one buffer.
+
+smbus2/_qnx_i2c.py provides an ioctl() for QNX that carries out the same
+requests with DCMD_I2C_SEND, DCMD_I2C_RECV and DCMD_I2C_SENDRECV (called
+with ctypes), so the SMBus class and its API stay as they are; on QNX
+smbus2.py imports it in place of fcntl.ioctl and opens /dev/i2cN for bus
+number N. The SMBus block read, the block process call and PEC cannot be
+expressed with these commands: they are left out of the functionality mask
+and raise OSError(ENOTSUP). Other systems are unchanged.
+
+Upstream-Status: QNX-specific
+
+
+--- a/smbus2/_qnx_i2c.py
++++ b/smbus2/_qnx_i2c.py
+@@ -0,0 +1,272 @@
++"""smbus2 on QNX: the Linux i2c-dev requests done with the QNX I2C devctls.
++
++A QNX I2C driver is a resource manager (``/dev/i2c1``) that takes the
++devctl() commands of ``<hw/i2c.h>``: every command carries the slave address
++and the data in one buffer (a header followed by the bytes). The functions
++here take the ``ioctl()`` calls smbus2 makes on Linux (I2C_SLAVE, I2C_FUNCS,
++I2C_SMBUS, I2C_RDWR) and carry them out with DCMD_I2C_SEND, DCMD_I2C_RECV and
++DCMD_I2C_SENDRECV, so the SMBus class itself is unchanged.
++
++What an SMBus transfer becomes on the bus:
++
++==================  ====================================================
++quick               a write of no data bytes (address only)
++byte                read: 1 byte; write: the command byte
++byte data           read: write the command, repeated start, read 1 byte;
++                    write: command, value
++word data           as byte data with 2 bytes, low byte first
++process call        write command and 2 bytes, repeated start, read 2
++block write         command, length, data
++I2C block           read: write the command, repeated start, read N bytes;
++                    write: command, data
++==================  ====================================================
++
++Not available: the SMBus block read and block process call (the slave
++decides the length of the answer inside the transfer, which the QNX commands
++cannot express) and packet error checking (PEC). They are not in the
++functionality mask (``SMBus.funcs``) and raise OSError(ENOTSUP).
++"""
++
++import ctypes
++import errno
++import os
++import struct
++
++# <hw/i2c.h>: _DCMD_I2C is _DCMD_MISC (0x05); the size of the header structure
++# and the direction are part of the command number.
++DCMD_I2C_SET_BUS_SPEED = 0x80040502  # __DIOT (_DCMD_I2C, 2, unsigned)
++DCMD_I2C_SEND = 0x80100505           # __DIOT (_DCMD_I2C, 5, i2c_send_t)
++DCMD_I2C_RECV = 0xC0100506           # __DIOTF(_DCMD_I2C, 6, i2c_recv_t)
++DCMD_I2C_SENDRECV = 0xC0140507       # __DIOTF(_DCMD_I2C, 7, i2c_sendrecv_t)
++DCMD_I2C_DRIVER_INFO = 0x40100508    # __DIOF (_DCMD_I2C, 8, i2c_driver_info_t)
++
++I2C_ADDRFMT_10BIT = 0x0001
++I2C_ADDRFMT_7BIT = 0x0002
++MAX_I2C_DATA_LEN = 4096
++
++# i2c_send_t and i2c_recv_t: slave.addr, slave.fmt, len, stop
++_SEND_HDR = struct.Struct("=IIII")
++# i2c_sendrecv_t: slave.addr, slave.fmt, send_len, recv_len, stop
++_SENDRECV_HDR = struct.Struct("=IIIII")
++# i2c_driver_info_t: speed_mode, addr_mode, verbosity, caps
++_DRIVER_INFO = struct.Struct("=IIII")
++
++# The Linux requests and constants smbus2 uses (uapi/linux/i2c-dev.h, i2c.h)
++I2C_SLAVE = 0x0703
++I2C_FUNCS = 0x0705
++I2C_SLAVE_FORCE = 0x0706
++I2C_RDWR = 0x0707
++I2C_PEC = 0x0708
++I2C_SMBUS = 0x0720
++I2C_SMBUS_READ = 1
++I2C_SMBUS_QUICK = 0
++I2C_SMBUS_BYTE = 1
++I2C_SMBUS_BYTE_DATA = 2
++I2C_SMBUS_WORD_DATA = 3
++I2C_SMBUS_PROC_CALL = 4
++I2C_SMBUS_BLOCK_DATA = 5
++I2C_SMBUS_BLOCK_PROC_CALL = 7
++I2C_SMBUS_I2C_BLOCK_DATA = 8
++I2C_SMBUS_BLOCK_MAX = 32
++I2C_M_RD = 0x0001
++I2C_M_TEN = 0x0010
++
++I2C_FUNC_I2C = 0x00000001
++I2C_FUNC_10BIT_ADDR = 0x00000002
++I2C_FUNC_SMBUS_QUICK = 0x00010000
++I2C_FUNC_SMBUS_BYTE = 0x00060000
++I2C_FUNC_SMBUS_BYTE_DATA = 0x00180000
++I2C_FUNC_SMBUS_WORD_DATA = 0x00600000
++I2C_FUNC_SMBUS_PROC_CALL = 0x00800000
++I2C_FUNC_SMBUS_WRITE_BLOCK_DATA = 0x02000000
++I2C_FUNC_SMBUS_I2C_BLOCK = 0x0C000000
++
++_libc = None
++# The slave address chosen with I2C_SLAVE, per file descriptor (a QNX driver
++# keeps no address: each command names it).
++_address = {}
++
++
++def _devctl(fd, dcmd, buf):
++    """devctl(fd, dcmd, buf, len(buf), NULL); *buf* is a ctypes buffer that
++    the driver may write its answer into. Raises OSError with the error
++    number devctl() returned."""
++    global _libc
++    if _libc is None:
++        _libc = ctypes.CDLL(None)
++        _libc.devctl.restype = ctypes.c_int
++        _libc.devctl.argtypes = [ctypes.c_int, ctypes.c_int, ctypes.c_void_p,
++                                 ctypes.c_size_t, ctypes.c_void_p]
++    # the command number is an int with the direction in the top bits
++    rc = _libc.devctl(fd, ctypes.c_int(dcmd & 0xFFFFFFFF).value, buf, len(buf), None)
++    if rc != 0:
++        raise OSError(rc, os.strerror(rc))
++
++
++def _fmt(address, ten_bit=False):
++    return I2C_ADDRFMT_10BIT if (ten_bit or address > 0x7F) else I2C_ADDRFMT_7BIT
++
++
++def _check_len(n):
++    if n > MAX_I2C_DATA_LEN:
++        raise OSError(errno.EMSGSIZE, "more than %d bytes in one I2C transfer" % MAX_I2C_DATA_LEN)
++
++
++def send(fd, address, data, stop=True, ten_bit=False):
++    """Write *data* (bytes) to the slave."""
++    data = bytes(data)
++    _check_len(len(data))
++    buf = ctypes.create_string_buffer(
++        _SEND_HDR.pack(address, _fmt(address, ten_bit), len(data), 1 if stop else 0) + data,
++        _SEND_HDR.size + len(data))
++    _devctl(fd, DCMD_I2C_SEND, buf)
++
++
++def recv(fd, address, length, stop=True, ten_bit=False):
++    """Read *length* bytes from the slave."""
++    _check_len(length)
++    buf = ctypes.create_string_buffer(
++        _SEND_HDR.pack(address, _fmt(address, ten_bit), length, 1 if stop else 0),
++        _SEND_HDR.size + length)
++    _devctl(fd, DCMD_I2C_RECV, buf)
++    return buf.raw[_SEND_HDR.size:_SEND_HDR.size + length]
++
++
++def sendrecv(fd, address, data, length, stop=True, ten_bit=False):
++    """Write *data*, then, after a repeated start, read *length* bytes."""
++    data = bytes(data)
++    _check_len(len(data))
++    _check_len(length)
++    # one data area after the header: the bytes to send on the way in, the
++    # bytes received on the way out
++    buf = ctypes.create_string_buffer(
++        _SENDRECV_HDR.pack(address, _fmt(address, ten_bit), len(data), length, 1 if stop else 0) + data,
++        _SENDRECV_HDR.size + max(len(data), length))
++    _devctl(fd, DCMD_I2C_SENDRECV, buf)
++    return buf.raw[_SENDRECV_HDR.size:_SENDRECV_HDR.size + length]
++
++
++def driver_info(fd):
++    """(speed_mode, addr_mode, verbosity, caps) of the driver."""
++    buf = ctypes.create_string_buffer(_DRIVER_INFO.size)
++    _devctl(fd, DCMD_I2C_DRIVER_INFO, buf)
++    return _DRIVER_INFO.unpack(buf.raw)
++
++
++def set_bus_speed(fd, hz):
++    """Set the bus clock (100000, 400000, ...), for every user of the bus."""
++    buf = ctypes.create_string_buffer(struct.pack("=I", hz), 4)
++    _devctl(fd, DCMD_I2C_SET_BUS_SPEED, buf)
++
++
++def _funcs(fd):
++    funcs = (I2C_FUNC_I2C | I2C_FUNC_SMBUS_QUICK | I2C_FUNC_SMBUS_BYTE | I2C_FUNC_SMBUS_BYTE_DATA
++             | I2C_FUNC_SMBUS_WORD_DATA | I2C_FUNC_SMBUS_PROC_CALL
++             | I2C_FUNC_SMBUS_WRITE_BLOCK_DATA | I2C_FUNC_SMBUS_I2C_BLOCK)
++    try:
++        if driver_info(fd)[1] & I2C_ADDRFMT_10BIT:
++            funcs |= I2C_FUNC_10BIT_ADDR
++    except OSError:
++        pass  # a driver without DCMD_I2C_DRIVER_INFO: 7-bit addresses
++    return funcs
++
++
++def _smbus(fd, msg):
++    """One i2c_smbus_ioctl_data transfer (read_write, command, size, data)."""
++    try:
++        address = _address[fd]
++    except KeyError:
++        raise OSError(errno.EINVAL, "no slave address set")
++    read = msg.read_write == I2C_SMBUS_READ
++    command = msg.command
++    size = msg.size
++    data = msg.data.contents
++    if size == I2C_SMBUS_QUICK:
++        send(fd, address, b"")
++    elif size == I2C_SMBUS_BYTE:
++        if read:
++            data.byte = recv(fd, address, 1)[0]
++        else:
++            send(fd, address, bytes([command]))
++    elif size == I2C_SMBUS_BYTE_DATA:
++        if read:
++            data.byte = sendrecv(fd, address, bytes([command]), 1)[0]
++        else:
++            send(fd, address, bytes([command, data.byte]))
++    elif size == I2C_SMBUS_WORD_DATA:
++        if read:
++            data.word = struct.unpack("<H", sendrecv(fd, address, bytes([command]), 2))[0]
++        else:
++            send(fd, address, bytes([command]) + struct.pack("<H", data.word))
++    elif size == I2C_SMBUS_PROC_CALL:
++        answer = sendrecv(fd, address, bytes([command]) + struct.pack("<H", data.word), 2)
++        data.word = struct.unpack("<H", answer)[0]
++    elif size == I2C_SMBUS_BLOCK_DATA and not read:
++        length = data.block[0]
++        if not 1 <= length <= I2C_SMBUS_BLOCK_MAX:
++            raise OSError(errno.EINVAL, "block length %d" % length)
++        send(fd, address, bytes([command, length]) + bytes(data.block[1:length + 1]))
++    elif size == I2C_SMBUS_I2C_BLOCK_DATA:
++        length = data.block[0]
++        if not 1 <= length <= I2C_SMBUS_BLOCK_MAX:
++            raise OSError(errno.EINVAL, "block length %d" % length)
++        if read:
++            answer = sendrecv(fd, address, bytes([command]), length)
++            for i in range(length):
++                data.block[i + 1] = answer[i]
++        else:
++            send(fd, address, bytes([command]) + bytes(data.block[1:length + 1]))
++    else:
++        # the SMBus block read and block process call
++        raise OSError(errno.ENOTSUP, "SMBus transfer type %d is not available on QNX" % size)
++
++
++def _rdwr(fd, data):
++    """An i2c_rdwr_ioctl_data sequence: the messages one after the other,
++    a stop only after the last. A write followed by a read from the same
++    address is one DCMD_I2C_SENDRECV (repeated start between them)."""
++    n = data.nmsgs
++    i = 0
++    while i < n:
++        m = data.msgs[i]
++        ten = bool(m.flags & I2C_M_TEN)
++        if m.flags & I2C_M_RD:
++            answer = recv(fd, m.addr, m.len, stop=(i == n - 1), ten_bit=ten)
++            ctypes.memmove(m.buf, answer, m.len)
++            i += 1
++            continue
++        out = ctypes.string_at(m.buf, m.len)
++        nxt = data.msgs[i + 1] if i + 1 < n else None
++        if nxt is not None and (nxt.flags & I2C_M_RD) and nxt.addr == m.addr:
++            answer = sendrecv(fd, m.addr, out, nxt.len, stop=(i + 1 == n - 1), ten_bit=ten)
++            ctypes.memmove(nxt.buf, answer, nxt.len)
++            i += 2
++        else:
++            send(fd, m.addr, out, stop=(i == n - 1), ten_bit=ten)
++            i += 1
++
++
++def ioctl(fd, request, arg=0):
++    """The i2c-dev requests of Linux, as smbus2 calls fcntl.ioctl()."""
++    if request in (I2C_SLAVE, I2C_SLAVE_FORCE):
++        if not 0 <= int(arg) <= 0x3FF:
++            raise OSError(errno.EINVAL, "I2C address %r" % (arg,))
++        _address[fd] = int(arg)
++    elif request == I2C_FUNCS:
++        arg.value = _funcs(fd)
++    elif request == I2C_SMBUS:
++        _smbus(fd, arg)
++    elif request == I2C_RDWR:
++        _rdwr(fd, arg)
++    elif request == I2C_PEC:
++        if arg:
++            raise OSError(errno.ENOTSUP, "packet error checking is not available on QNX")
++    else:
++        raise OSError(errno.ENOTTY, "request 0x%04x" % request)
++    return 0
++
++
++def forget(fd):
++    """Drop the address remembered for a file descriptor about to be closed
++    (before close(): another thread may get the same number right after)."""
++    _address.pop(fd, None)
+
+--- a/smbus2/smbus2.py
++++ b/smbus2/smbus2.py
+@@ -22,7 +22,16 @@
+ 
+ import os
+ import sys
+-from fcntl import ioctl
++if sys.platform.startswith("qnx"):
++    # QNX has no i2c-dev ioctls: the same requests through the I2C devctls
++    from ._qnx_i2c import ioctl, forget as _forget_fd
++    _I2C_DEV = "/dev/i2c{}"
++else:
++    from fcntl import ioctl
++    _I2C_DEV = "/dev/i2c-{}"
++
++    def _forget_fd(fd):
++        pass
+ from ctypes import c_uint32, c_uint8, c_uint16, c_ulong, c_char, POINTER, Structure, Array, Union, create_string_buffer, string_at
+ 
+ 
+@@ -306,7 +315,7 @@
+         :raise TypeError: if type(bus) is not in (int, str)
+         """
+         if isinstance(bus, int):
+-            filepath = "/dev/i2c-{}".format(bus)
++            filepath = _I2C_DEV.format(bus)
+         elif isinstance(bus, str):
+             filepath = bus
+         else:
+@@ -321,6 +330,7 @@
+         """
+         if self.fd:
++            _forget_fd(self.fd)
+             os.close(self.fd)
+             self.fd = None
+             self._pec = 0
+             self.address = None

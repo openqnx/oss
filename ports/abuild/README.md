@@ -175,7 +175,7 @@ The complete list is `stage/<arch>/.manifest/abuild` after a build.
 ls dists/8.0/*/ | grep '^abuild-'
 ```
 
-This writes `abuild-<ver>-r0.tar.gz` (run time) and `abuild-dev-<ver>-r0.tar.gz` (headers, pkg-config, CMake files, static libraries), the matching `.apk` files, and updates the repository index. The run-time dependencies recorded in the package are computed from the binaries.
+This writes `abuild-<ver>-r0.tar.gz` (run time), the matching `.apk` files, and updates the repository index. The run-time dependencies recorded in the package are computed from the binaries.
 
 ## Run it on a target
 

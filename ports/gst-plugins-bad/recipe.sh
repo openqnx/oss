@@ -3,7 +3,14 @@ SRCROOT="$SRC_DIR/gstreamer"
 SUBDIR=subprojects/gst-plugins-bad
 # libsrtp: the srtpenc/srtpdec elements (SRTP/SRTCP, RFC 3711) for RTSP and
 # RTP streaming and webrtcbin.
-DEPS="gst-plugins-base x265 openh264 aom svt-av1 fdk-aac libwebp openssl pango cairo wayland wayland-protocols libdrm-headers libsrtp"
+# libnice + usrsctp: webrtcbin (WebRTC peer connections: ICE through
+# libnice, DTLS-SRTP media, data channels as SCTP inside DTLS) and the
+# sctpenc/sctpdec elements.
+# srt: srtsrc/srtsink. fluidsynth: fluiddec
+# (MIDI to audio; needs a SoundFont at run time). libopenmpt: openmptdec
+# (tracker modules). libdvdnav/libdvdread: rsndvdsrc/rsndvdbin (resindvd).
+DEPS="gst-plugins-base x265 openh264 aom svt-av1 fdk-aac libwebp openssl pango cairo wayland wayland-protocols libdrm-headers libsrtp
+      srt fluidsynth libopenmpt libdvdnav libdvdread libnice usrsctp"
 BUILDSYS=meson
 # This plugin set probes for well over a hundred optional dependencies, most of
 # them desktop-Linux only. Turn the auto-detection off and name what we ported.
@@ -15,6 +22,13 @@ MESON_ARGS_EXTRA=(
   -Dx265=enabled -Dopenh264=enabled -Daom=enabled
   -Dsvtav1=enabled -Dfdkaac=enabled -Dwebp=enabled
   -Dsrtp=enabled
+  # webrtcbin with its DTLS elements (OpenSSL). The build makes the sctp
+  # plugin mandatory with webrtc; it is linked against the usrsctp component
+  # (libusrsctp.so.2) instead of the copy inside the plugin set, which has
+  # no QNX configuration ("Unknown system: qnx").
+  -Dwebrtc=enabled -Dsctp=enabled -Dsctp-internal-usrsctp=disabled
+  -Ddtls=enabled
+  -Dsrt=enabled -Dfluidsynth=enabled -Dopenmpt=enabled -Dresindvd=enabled
   # pure-C element sets with no external dependency
   -Dvideoparsers=enabled -Dmpegtsdemux=enabled -Dmpegtsmux=enabled
   -Dmpegpsmux=enabled -Dclosedcaption=enabled -Dcodecalpha=enabled

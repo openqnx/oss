@@ -108,4 +108,3 @@ diff -ru a/src/unix.rs b/src/unix.rs
          if unsafe { libc::madvise(ptr, len, advice) } != 0 {
              Err(io::Error::last_os_error())
          } else {
-b/src에만: unix.rs.orig

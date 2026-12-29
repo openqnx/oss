@@ -1,0 +1,63 @@
+Describe QNX's platform features.
+
+airscan.h selects, per operating system, how the backend wakes its event
+loop, watches for network address changes, joins multicast groups and
+converts byte order; it knows Linux and the BSDs, and on anything else
+there is no <endian.h> choice at all (le16toh() undeclared in the BMP
+decoder and in the IP address code) and no address-change notification.
+QNX 8 has eventfd() (libeventfd), a BSD-derived network stack with the
+AF_ROUTE routing socket (RTM_NEWADDR/RTM_DELADDR) and struct ip_mreqn,
+and the le/be conversion functions in <net/netbyte.h>.
+
+Upstream-Status: Pending
+
+--- a/airscan.h
++++ b/airscan.h
+@@ -609,6 +609,7 @@
+  *   OS_HAVE_IP_MREQN     - OS defines struct ip_mreqn
+  *   OS_HAVE_ENDIAN_H     - #include <endian.h> works
+  *   OS_HAVE_SYS_ENDIAN_H - #include <sys/endian.h> works
++ *   OS_HAVE_NET_NETBYTE_H - #include <net/netbyte.h> works (QNX)
+  */
+ #ifdef  __linux__
+ #   define OS_HAVE_EVENTFD              1
+@@ -618,6 +619,17 @@
+ #   define OS_HAVE_ENDIAN_H             1
+ #endif
+ 
++/* QNX: eventfd() comes from libeventfd, the network stack is BSD-derived
++ * (AF_ROUTE routing socket, struct ip_mreqn), and the byte order
++ * conversions (le16toh ...) are in <net/netbyte.h>
++ */
++#ifdef __QNXNTO__
++#   define OS_HAVE_EVENTFD              1
++#   define OS_HAVE_AF_ROUTE             1
++#   define OS_HAVE_IP_MREQN             1
++#   define OS_HAVE_NET_NETBYTE_H        1
++#endif
++
+ #ifdef BSD
+ #   define OS_HAVE_AF_ROUTE             1
+ #   ifdef __FreeBSD__
+--- a/airscan-bmp.c
++++ b/airscan-bmp.c
+@@ -15,6 +15,8 @@
+ #   include <endian.h>
+ #elif defined(OS_HAVE_SYS_ENDIAN_H)
+ #   include <sys/endian.h>
++#elif defined(OS_HAVE_NET_NETBYTE_H)
++#   include <net/netbyte.h>
+ #endif
+ 
+ /* BITMAPFILEHEADER structure, see MSDN for details
+--- a/airscan-ip.c
++++ b/airscan-ip.c
+@@ -18,6 +18,8 @@
+ #   include <endian.h>
+ #elif defined(OS_HAVE_SYS_ENDIAN_H)
+ #   include <sys/endian.h>
++#elif defined(OS_HAVE_NET_NETBYTE_H)
++#   include <net/netbyte.h>
+ #endif
+ 
+ /* Format ip_straddr from IP address (struct in_addr or struct in6_addr)

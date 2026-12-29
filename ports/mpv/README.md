@@ -9,8 +9,8 @@
 | Upstream | https://github.com/mpv-player/mpv.git (tag `v0.42.0`) |
 | Build system | Meson |
 | QNX patches | 5 |
-| Build dependencies | [`ffmpeg`](../ffmpeg/) [`libass`](../libass/) [`libplacebo`](../libplacebo/) [`lua5.2`](../lua5.2/) [`zlib`](../zlib/) [`libiconv`](../libiconv/) [`lcms2`](../lcms2/) [`zimg`](../zimg/) [`libjpeg-turbo`](../libjpeg-turbo/) [`curl`](../curl/) [`wayland`](../wayland/) [`wayland-protocols`](../wayland-protocols/) [`libxkbcommon`](../libxkbcommon/) [`linux-headers-input-codes`](../linux-headers-input-codes/) [`sdl2`](../sdl2/) |
-| Run-time dependencies | [`curl`](../curl/) [`ffmpeg`](../ffmpeg/) [`lcms2`](../lcms2/) [`libass`](../libass/) [`libiconv`](../libiconv/) [`libjpeg-turbo`](../libjpeg-turbo/) [`libplacebo`](../libplacebo/) [`libxkbcommon`](../libxkbcommon/) [`lua5.2`](../lua5.2/) [`sdl2`](../sdl2/) [`wayland`](../wayland/) [`zimg`](../zimg/) [`zlib`](../zlib/) |
+| Build dependencies | [`ffmpeg`](../ffmpeg/) [`libass`](../libass/) [`libplacebo`](../libplacebo/) [`lua5.2`](../lua5.2/) [`zlib`](../zlib/) [`libiconv`](../libiconv/) [`lcms2`](../lcms2/) [`zimg`](../zimg/) [`libjpeg-turbo`](../libjpeg-turbo/) [`curl`](../curl/) [`wayland`](../wayland/) [`wayland-protocols`](../wayland-protocols/) [`libxkbcommon`](../libxkbcommon/) [`linux-headers-input-codes`](../linux-headers-input-codes/) [`sdl2`](../sdl2/) [`mujs`](../mujs/) [`uchardet`](../uchardet/) [`rubberband`](../rubberband/) [`libsixel`](../libsixel/) [`libbluray`](../libbluray/) [`libdvdnav`](../libdvdnav/) [`libdvdread`](../libdvdread/) [`libcdio`](../libcdio/) [`libcdio-paranoia`](../libcdio-paranoia/) |
+| Run-time dependencies | [`curl`](../curl/) [`ffmpeg`](../ffmpeg/) [`fftw`](../fftw/) [`lcms2`](../lcms2/) [`libass`](../libass/) [`libbluray`](../libbluray/) [`libcdio`](../libcdio/) [`libcdio-paranoia`](../libcdio-paranoia/) [`libdvdnav`](../libdvdnav/) [`libdvdread`](../libdvdread/) [`libiconv`](../libiconv/) [`libjpeg-turbo`](../libjpeg-turbo/) [`libplacebo`](../libplacebo/) [`libsamplerate`](../libsamplerate/) [`libsixel`](../libsixel/) [`libxkbcommon`](../libxkbcommon/) [`lua5.2`](../lua5.2/) [`mujs`](../mujs/) [`rubberband`](../rubberband/) [`sdl2`](../sdl2/) [`uchardet`](../uchardet/) [`wayland`](../wayland/) [`zimg`](../zimg/) [`zlib`](../zlib/) |
 | Targets | QNX SDP 8.0 — `aarch64le`, `x86_64` |
 | On-target test | [`test_mpv`](../../tests/src/) |
 
@@ -67,15 +67,15 @@ source ./env.sh aarch64le              # or x86_64; once per shell
 
 `env.sh` sets up the cross compiler (`qcc`/`q++`), the staging tree `stage/<arch>/usr/local` (= `/usr/local` on the target), pkg-config, and the CMake/Meson toolchain files.
 
-**Build the dependencies first** (54 component(s)), or let `qnxbuild` do it:
+**Build the dependencies first** (67 component(s)), or let `qnxbuild` do it:
 
 ```bash
-./scripts/qnxbuild ffmpeg libass libplacebo lua5.2 zlib libiconv lcms2 zimg libjpeg-turbo curl wayland wayland-protocols libxkbcommon linux-headers-input-codes sdl2
+./scripts/qnxbuild ffmpeg libass libplacebo lua5.2 zlib libiconv lcms2 zimg libjpeg-turbo curl wayland wayland-protocols libxkbcommon linux-headers-input-codes sdl2 mujs uchardet rubberband libsixel libbluray libdvdnav libdvdread libcdio libcdio-paranoia
 ```
 
-<details><summary>Full build chain (54)</summary>
+<details><summary>Full build chain (67)</summary>
 
-[`brotli`](../brotli/) [`bzip2`](../bzip2/) [`c-ares`](../c-ares/) [`curl`](../curl/) [`dav1d`](../dav1d/) [`expat`](../expat/) [`ffmpeg`](../ffmpeg/) [`fontconfig`](../fontconfig/) [`freetype`](../freetype/) [`fribidi`](../fribidi/) [`gdbm`](../gdbm/) [`gettext`](../gettext/) [`glib`](../glib/) [`graphite2`](../graphite2/) [`harfbuzz`](../harfbuzz/) [`icu`](../icu/) [`lame`](../lame/) [`lcms2`](../lcms2/) [`libass`](../libass/) [`libffi`](../libffi/) [`libiconv`](../libiconv/) [`libjpeg-turbo`](../libjpeg-turbo/) [`libogg`](../libogg/) [`libplacebo`](../libplacebo/) [`libpng`](../libpng/) [`libtheora`](../libtheora/) [`libunistring`](../libunistring/) [`libvorbis`](../libvorbis/) [`libvpx`](../libvpx/) [`libxkbcommon`](../libxkbcommon/) [`libxml2`](../libxml2/) [`linux-headers-input-codes`](../linux-headers-input-codes/) [`lua5.2`](../lua5.2/) [`mpg123`](../mpg123/) [`ncurses`](../ncurses/) [`nghttp2`](../nghttp2/) [`nghttp3`](../nghttp3/) [`ngtcp2`](../ngtcp2/) [`openh264`](../openh264/) [`openssl`](../openssl/) [`opus`](../opus/) [`pcre2`](../pcre2/) [`python3`](../python3/) [`readline`](../readline/) [`sdl2`](../sdl2/) [`sqlite`](../sqlite/) [`wayland`](../wayland/) [`wayland-protocols`](../wayland-protocols/) [`x264`](../x264/) [`x265`](../x265/) [`xz`](../xz/) [`zimg`](../zimg/) [`zlib`](../zlib/) [`zstd`](../zstd/)
+[`brotli`](../brotli/) [`bzip2`](../bzip2/) [`c-ares`](../c-ares/) [`curl`](../curl/) [`dav1d`](../dav1d/) [`expat`](../expat/) [`ffmpeg`](../ffmpeg/) [`fftw`](../fftw/) [`flac`](../flac/) [`fontconfig`](../fontconfig/) [`freetype`](../freetype/) [`fribidi`](../fribidi/) [`gdbm`](../gdbm/) [`gettext`](../gettext/) [`glib`](../glib/) [`graphite2`](../graphite2/) [`harfbuzz`](../harfbuzz/) [`icu`](../icu/) [`lame`](../lame/) [`lcms2`](../lcms2/) [`libass`](../libass/) [`libbluray`](../libbluray/) [`libcdio`](../libcdio/) [`libcdio-paranoia`](../libcdio-paranoia/) [`libdvdnav`](../libdvdnav/) [`libdvdread`](../libdvdread/) [`libffi`](../libffi/) [`libiconv`](../libiconv/) [`libjpeg-turbo`](../libjpeg-turbo/) [`libogg`](../libogg/) [`libplacebo`](../libplacebo/) [`libpng`](../libpng/) [`libsamplerate`](../libsamplerate/) [`libsixel`](../libsixel/) [`libsndfile`](../libsndfile/) [`libtheora`](../libtheora/) [`libunistring`](../libunistring/) [`libvorbis`](../libvorbis/) [`libvpx`](../libvpx/) [`libxkbcommon`](../libxkbcommon/) [`libxml2`](../libxml2/) [`linux-headers-input-codes`](../linux-headers-input-codes/) [`lua5.2`](../lua5.2/) [`mpg123`](../mpg123/) [`mujs`](../mujs/) [`ncurses`](../ncurses/) [`nghttp2`](../nghttp2/) [`nghttp3`](../nghttp3/) [`ngtcp2`](../ngtcp2/) [`openh264`](../openh264/) [`openssl`](../openssl/) [`opus`](../opus/) [`pcre2`](../pcre2/) [`python3`](../python3/) [`readline`](../readline/) [`rubberband`](../rubberband/) [`sdl2`](../sdl2/) [`sqlite`](../sqlite/) [`uchardet`](../uchardet/) [`wayland`](../wayland/) [`wayland-protocols`](../wayland-protocols/) [`x264`](../x264/) [`x265`](../x265/) [`xz`](../xz/) [`zimg`](../zimg/) [`zlib`](../zlib/) [`zstd`](../zstd/)
 </details>
 
 ### 2. Get the upstream source
@@ -186,9 +186,9 @@ do_configure() {
 
 Why the configuration looks like this (from [`recipe.sh`](recipe.sh)):
 
-- mpv: a command-line media player (and libmpv, its client library) on FFmpeg, libass and libplacebo -- the usual formats, subtitles, Lua scripts and the on-screen controller, a JSON IPC socket. Video outputs built: gpu, gpu-next  OpenGL ES through EGL on a Wayland surface (labwc): the SDP's libEGL with its Wayland platform, as GTK 4 and the compositor itself use it; wlshm          software rendering into wl_shm buffers -- any Wayland compositor, no GL (patches/0003: QNX has no memfd_create(), the buffers come from shm_open(SHM_ANON)); sdl            SDL2, whose QNX driver draws on QNX Screen directly, with or without a compositor running (mpv picks it by itself when there is no Wayland display); null, image, tct, kitty, libmpv (always built). Audio outputs: alsa, on the SDP's libasound (an ALSA-compatible API, playing through io-snd), plus null and pcm (a WAV file).
+- mpv: a command-line media player (and libmpv, its client library) on FFmpeg, libass and libplacebo -- the usual formats, subtitles, Lua scripts and the on-screen controller, a JSON IPC socket. Video outputs built: gpu, gpu-next  OpenGL ES through EGL on a Wayland surface (labwc): the SDP's libEGL with its Wayland platform, as GTK 4 and the compositor itself use it; wlshm          software rendering into wl_shm buffers -- any Wayland compositor, no GL (patches/0003: QNX has no memfd_create(), the buffers come from shm_open(SHM_ANON)); sdl            SDL2, whose QNX driver draws on QNX Screen directly, with or without a compositor running (mpv picks it by itself when there is no Wayland display); sixel          SIXEL graphics in a terminal (libsixel); null, image, tct, kitty, libmpv (always built). Audio outputs: alsa, on the SDP's libasound (an ALSA-compatible API, playing through io-snd), plus null and pcm (a WAV file).
 - The on-screen display, the controller and subtitles without embedded fonts are drawn by libass with a font fontconfig finds.
-- What is on, beyond the outputs above: - lua=lua5.2: the scripts that come with mpv (on-screen controller, stats, console, auto profiles, ytdl hook) and the user's. mpv takes Lua 5.1, 5.2 or LuaJIT; named, so that "auto" cannot pick another one staged. - libcurl: mpv's own http/https stream reader. FFmpeg is built here without a TLS library, so this is what plays https:// URLs. - iconv (subtitle character sets), zlib, lcms2 (ICC profiles), zimg (the high quality software scaler), jpeg (screenshots), libavdevice (the av:// input, lavfi sources). - cplugins (C plugins loaded with dlopen()) stays on "auto": built when the linker takes -rdynamic. What is off, and why: - Linux kernel interfaces QNX does not have: drm/gbm/egl-drm (KMS), vaapi, vdpau, dmabuf-wayland (dma-buf hardware frames), dvbin (DVB tuners), oss-audio. - sound servers that are not on QNX: pipewire, pulse, jack, sndio; openal and sdl2-audio are left out because alsa already reaches io-snd. - x11 and everything on it (xv, gl-x11, egl-x11, the X11 clipboard): the desktop is Wayland; X clients would go through Xwayland for no gain. - vulkan: libplacebo is built with its OpenGL renderer only. shaderc/spirv-cross belong to the Direct3D 11 output. - libarchive: stream/stream_libarchive.c needs locale_t, newlocale() and uselocale(), which QNX's C library does not have (its <locale.h> has no locale_t; only the C++ library carries one internally). - not ported here: mujs (javascript), uchardet, rubberband, libbluray, libdvdnav/libdvdread (dvdnav, dvda), libcdio (cdda), vapoursynth, subrandr, libsixel (sixel), libcaca is ported but stays off (tct and kitty already draw in a terminal). - no man page (rst2man is not a build tool here; "mpv --help", "--list-options" and "--h=<pattern>" are the built-in reference), no HTML/PDF manual. - build-date=false: no time stamp in the binary (reproducible packages). b_asneeded=false: mpv is C and has no need of libgcc_s itself, so with --as-needed the linker drops it (the cross file's -shared-libgcc) and then takes the long double helpers that a shared library of the link wants (__mulxc3 / __multf3) from libgcc.a, where they are hidden: "hidden symbol ... is referenced by DSO".
+- What is on, beyond the outputs above: - lua=lua5.2: the scripts that come with mpv (on-screen controller, stats, console, auto profiles, ytdl hook) and the user's. mpv takes Lua 5.1, 5.2 or LuaJIT; named, so that "auto" cannot pick another one staged. - libcurl: mpv's own http/https stream reader. FFmpeg is built here without a TLS library, so this is what plays https:// URLs. - iconv (subtitle character sets), zlib, lcms2 (ICC profiles), zimg (the high quality software scaler), jpeg (screenshots), libavdevice (the av:// input, lavfi sources). - cplugins (C plugins loaded with dlopen()) stays on "auto": built when the linker takes -rdynamic. - javascript: user scripts in JavaScript (*.js) through MuJS, next to Lua. - uchardet: the character set of subtitle files without a declared encoding is detected (needs iconv, which is on). - rubberband: the "rubberband" audio filter (pitch-correct speed change and pitch shifting of higher quality than the built-in scaletempo2). - sixel: the "sixel" video output draws in a terminal that understands SIXEL graphics (next to tct and kitty). - libbluray (bd://, bluray://), dvdnav (dvd://, menus through libdvdnav) and dvda (DVD-Audio through libdvdread): discs are read from an image file or a directory tree given with --bluray-device / --dvd-device; encrypted discs are not handled (no libaacs, no libdvdcss). - cdda (cdda://): audio CD extraction through libcdio-paranoia. libcdio has no QNX drive driver, so the source is an image (--cdda-device with a CUE/BIN, NRG or TOC file), not a drive. What is off, and why: - Linux kernel interfaces QNX does not have: drm/gbm/egl-drm (KMS), vaapi, vdpau, dmabuf-wayland (dma-buf hardware frames), dvbin (DVB tuners), oss-audio. - sound servers that are not on QNX: pipewire, pulse, jack, sndio; openal and sdl2-audio are left out because alsa already reaches io-snd. - x11 and everything on it (xv, gl-x11, egl-x11, the X11 clipboard): the desktop is Wayland; X clients would go through Xwayland for no gain. - vulkan: libplacebo is built with its OpenGL renderer only. shaderc/spirv-cross belong to the Direct3D 11 output. - libarchive: stream/stream_libarchive.c needs locale_t, newlocale() and uselocale(), which QNX's C library does not have (its <locale.h> has no locale_t; only the C++ library carries one internally). - not ported here: vapoursynth, subrandr. libcaca is ported but stays off (tct, kitty and sixel already draw in a terminal). - no man page (rst2man is not a build tool here; "mpv --help", "--list-options" and "--h=<pattern>" are the built-in reference), no HTML/PDF manual. - build-date=false: no time stamp in the binary (reproducible packages). b_asneeded=false: mpv is C and has no need of libgcc_s itself, so with --as-needed the linker drops it (the cross file's -shared-libgcc) and then takes the long double helpers that a shared library of the link wants (__mulxc3 / __multf3) from libgcc.a, where they are hidden: "hidden symbol ... is referenced by DSO".
 - The version string comes from "git describe --dirty", which says "v0.42.0-dirty" for a checkout with the QNX patches applied; without a .git directory common/meson.build falls back to the release number.
 - EGL and libasound are SDP libraries without pkg-config files, and mpv asks for "egl" and "alsa" by pkg-config: egl.pc from scripts/lib/sdp-pc.sh, and an alsa.pc next to it (sdl2.pc also names alsa in Requires.private). The version is the one the SDP's <alsa/version.h> states.
 
@@ -289,8 +289,10 @@ Results recorded in [`tests/results/`](../../tests/results/) (`scripts/record-re
 |---|---|---|---|---|---|---|
 | aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | mpv 0.42.0-r0 | ❌ FAIL | 2026-12-10 | – |
 | aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | mpv 0.42.0-r1 | ✅ PASS | 2026-12-10 | [log](../../tests/logs/8.0.6/aarch64le/mpv-0.42.0-r1.log) |
+| aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | mpv 0.42.0-r2 | ✅ PASS | 2026-12-29 | [log](../../tests/logs/8.0.6/aarch64le/mpv-0.42.0-r2.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | mpv 0.42.0-r0 | ❌ FAIL | 2026-12-10 | – |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | mpv 0.42.0-r1 | ✅ PASS | 2026-12-10 | [log](../../tests/logs/8.0.6/x86_64/mpv-0.42.0-r1.log) |
+| x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | mpv 0.42.0-r2 | ✅ PASS | 2026-12-29 | [log](../../tests/logs/8.0.6/x86_64/mpv-0.42.0-r2.log) |
 
 The targets are stock QNX SDP 8.0 QEMU images; [docs/qemu-test-vms.md](../../docs/qemu-test-vms.md) shows how to build the same ones and run the same commands yourself.
 
@@ -314,12 +316,14 @@ This recipe builds **0.42.0**. Every version stays available: packages in `dists
 #   sdl            SDL2, whose QNX driver draws on QNX Screen directly, with
 #                  or without a compositor running (mpv picks it by itself
 #                  when there is no Wayland display);
+#   sixel          SIXEL graphics in a terminal (libsixel);
 #   null, image, tct, kitty, libmpv (always built).
 # Audio outputs: alsa, on the SDP's libasound (an ALSA-compatible API,
 # playing through io-snd), plus null and pcm (a WAV file).
 VERSION=0.42.0; GIT=https://github.com/mpv-player/mpv.git; REF=v0.42.0
 DEPS="ffmpeg libass libplacebo lua5.2 zlib libiconv lcms2 zimg libjpeg-turbo curl
-      wayland wayland-protocols libxkbcommon linux-headers-input-codes sdl2"
+      wayland wayland-protocols libxkbcommon linux-headers-input-codes sdl2
+      mujs uchardet rubberband libsixel libbluray libdvdnav libdvdread libcdio libcdio-paranoia"
 # The on-screen display, the controller and subtitles without embedded
 # fonts are drawn by libass with a font fontconfig finds.
 RUNTIME_DEPS="font-dejavu"
@@ -335,6 +339,21 @@ BUILDSYS=meson
 #   av:// input, lavfi sources).
 # - cplugins (C plugins loaded with dlopen()) stays on "auto": built when
 #   the linker takes -rdynamic.
+# - javascript: user scripts in JavaScript (*.js) through MuJS, next to Lua.
+# - uchardet: the character set of subtitle files without a declared
+#   encoding is detected (needs iconv, which is on).
+# - rubberband: the "rubberband" audio filter (pitch-correct speed change
+#   and pitch shifting of higher quality than the built-in scaletempo2).
+# - sixel: the "sixel" video output draws in a terminal that understands
+#   SIXEL graphics (next to tct and kitty).
+# - libbluray (bd://, bluray://), dvdnav (dvd://, menus through
+#   libdvdnav) and dvda (DVD-Audio through libdvdread): discs are read from
+#   an image file or a directory tree given with --bluray-device /
+#   --dvd-device; encrypted discs are not handled (no libaacs, no
+#   libdvdcss).
+# - cdda (cdda://): audio CD extraction through libcdio-paranoia. libcdio
+#   has no QNX drive driver, so the source is an image (--cdda-device with a
+#   CUE/BIN, NRG or TOC file), not a drive.
 # What is off, and why:
 # - Linux kernel interfaces QNX does not have: drm/gbm/egl-drm (KMS),
 #   vaapi, vdpau, dmabuf-wayland (dma-buf hardware frames), dvbin (DVB
@@ -348,10 +367,8 @@ BUILDSYS=meson
 # - libarchive: stream/stream_libarchive.c needs locale_t, newlocale() and
 #   uselocale(), which QNX's C library does not have (its <locale.h> has no
 #   locale_t; only the C++ library carries one internally).
-# - not ported here: mujs (javascript), uchardet, rubberband, libbluray,
-#   libdvdnav/libdvdread (dvdnav, dvda), libcdio (cdda), vapoursynth,
-#   subrandr, libsixel (sixel), libcaca is ported but stays off (tct and
-#   kitty already draw in a terminal).
+# - not ported here: vapoursynth, subrandr. libcaca is ported but stays
+#   off (tct, kitty and sixel already draw in a terminal).
 # - no man page (rst2man is not a build tool here; "mpv --help",
 #   "--list-options" and "--h=<pattern>" are the built-in reference), no
 #   HTML/PDF manual.
@@ -372,9 +389,9 @@ MESON_ARGS_EXTRA=( -Db_asneeded=false -Dcplayer=true -Dlibmpv=true -Dbuild-date=
   -Dpipewire=disabled -Dpulse=disabled -Djack=disabled -Dsndio=disabled -Dopenal=disabled
   -Dx11=disabled -Dxv=disabled -Dgl-x11=disabled -Degl-x11=disabled -Dx11-clipboard=disabled
   -Dvulkan=disabled -Dshaderc=disabled -Dspirv-cross=disabled
-  -Dlibarchive=disabled -Djavascript=disabled -Duchardet=disabled -Drubberband=disabled
-  -Dlibbluray=disabled -Ddvdnav=disabled -Ddvda=disabled -Dcdda=disabled
-  -Dvapoursynth=disabled -Dsubrandr=disabled -Dsixel=disabled -Dcaca=disabled
+  -Djavascript=enabled -Duchardet=enabled -Drubberband=enabled -Dsixel=enabled
+  -Dlibbluray=enabled -Ddvdnav=enabled -Ddvda=enabled -Dcdda=enabled
+  -Dlibarchive=disabled -Dvapoursynth=disabled -Dsubrandr=disabled -Dcaca=disabled
   -Dmanpage-build=disabled -Dhtml-build=disabled -Dpdf-build=disabled )
 # The version string comes from "git describe --dirty", which says
 # "v0.42.0-dirty" for a checkout with the QNX patches applied; without a

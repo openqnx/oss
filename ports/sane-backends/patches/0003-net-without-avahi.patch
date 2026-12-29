@@ -1,0 +1,61 @@
+net: do not lock the Avahi thread when there is none
+
+Without a D-Bus system bus net_avahi_init() gives up ("Avahi init failed,
+support disabled") and leaves avahi_thread NULL, but sane_init() and
+sane_open() went on to lock it: libavahi-common's assertion ended every
+program that uses the net driver.
+
+Upstream-Status: Pending
+
+--- a/backend/net.c
++++ b/backend/net.c
+@@ -1072,12 +1072,14 @@
+ 	      continue;
+ 	    }
+ #if WITH_AVAHI
+-	  avahi_threaded_poll_lock (avahi_thread);
++	  if (avahi_thread)
++	    avahi_threaded_poll_lock (avahi_thread);
+ #endif /* WITH_AVAHI */
+ 	  DBG (2, "sane_init: trying to add %s\n", device_name);
+ 	  add_device (device_name, 0);
+ #if WITH_AVAHI
+-	  avahi_threaded_poll_unlock (avahi_thread);
++	  if (avahi_thread)
++	    avahi_threaded_poll_unlock (avahi_thread);
+ #endif /* WITH_AVAHI */
+ 	}
+ 
+@@ -1123,12 +1125,14 @@
+ 		  continue;
+ #endif /* ENABLE_IPV6 */
+ #if WITH_AVAHI
+-	      avahi_threaded_poll_lock (avahi_thread);
++	      if (avahi_thread)
++	        avahi_threaded_poll_lock (avahi_thread);
+ #endif /* WITH_AVAHI */
+ 	      DBG (2, "sane_init: trying to add %s\n", host);
+ 	      add_device (host, 0);
+ #if WITH_AVAHI
+-	      avahi_threaded_poll_unlock (avahi_thread);
++	      if (avahi_thread)
++	        avahi_threaded_poll_unlock (avahi_thread);
+ #endif /* WITH_AVAHI */
+ 	    }
+ 	  free (copy);
+@@ -1546,11 +1550,13 @@
+ 	   "sane_open: device %s not found, trying to register it anyway\n",
+ 	   nd_name);
+ #if WITH_AVAHI
+-      avahi_threaded_poll_lock (avahi_thread);
++      if (avahi_thread)
++        avahi_threaded_poll_lock (avahi_thread);
+ #endif /* WITH_AVAHI */
+       status = add_device (nd_name, &dev);
+ #if WITH_AVAHI
+-      avahi_threaded_poll_unlock (avahi_thread);
++      if (avahi_thread)
++        avahi_threaded_poll_unlock (avahi_thread);
+ #endif /* WITH_AVAHI */
+       if (status != SANE_STATUS_GOOD)
+ 	{

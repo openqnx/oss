@@ -10,8 +10,8 @@
 # points it at this SDP with its setup.sh.
 VERSION=14.3.0
 BUILDSYS=custom
-GNAT_TARBALL=gnat-qnx-14.3.0-linux-x86_64.tar.xz
-GNAT_SHA256=a29791dd6f886ab90925c286bfcf4f17e885b0fc63c05f42e5d4a3025b283349
+GNAT_TARBALL=gnat-qnx-14.3.0-r2-linux-x86_64.tar.xz
+GNAT_SHA256=e15c2b74e11ac0cb5e51a232ba5d27446b5f6104e17511ad1a836b6ed5e78acd
 _gnat_adalib() {
   echo "$WS/hosttools/gnat-qnx/lib/gcc/$QNX_TRIPLE/$VERSION/adalib"
 }

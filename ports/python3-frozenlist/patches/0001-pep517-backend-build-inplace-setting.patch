@@ -1,0 +1,56 @@
+Let the build backend compile the extension in place when asked
+
+The in-tree PEP 517 backend copies the source into a temporary directory
+with a random name and compiles the Cython extension there. The generated
+C++ file records its own path (__FILE__, for tracebacks), so that random
+name ends up in _frozenlist.so and no two builds give the same file.
+The same backend in yarl and propcache has a "build-inplace" config
+setting (and <NAME>_BUILD_INPLACE) that skips the temporary copy; this
+adds it here. The recipe then builds in a copy of the source at a fixed
+place in the build tree. The default (temporary directory) is unchanged.
+
+Upstream-Status: Backport [the same backend in aio-libs/yarl and aio-libs/propcache]
+--- a/packaging/pep517_backend/_backend.py
++++ b/packaging/pep517_backend/_backend.py
+@@ -79,6 +79,12 @@
+ PURE_PYTHON_ENV_VAR = 'FROZENLIST_NO_EXTENSIONS'
+ """Environment variable name toggle used to opt out of making C-exts."""
+ 
++BUILD_INPLACE_CONFIG_SETTING = 'build-inplace'
++"""Config setting name toggle for building C-exts in-place."""
++
++BUILD_INPLACE_ENV_VAR = 'FROZENLIST_BUILD_INPLACE'
++"""Environment variable name toggle for building C-exts in-place."""
++
+ IS_CPYTHON = _system_implementation.name == "cpython"
+ """A flag meaning that the current interpreter implementation is CPython."""
+ 
+@@ -134,6 +140,19 @@
+     )
+ 
+ 
++def _build_inplace(
++        config_settings: _ConfigDict | None = None,
++        *,
++        default: bool = False,
++) -> bool:
++    return _get_setting_value(
++        config_settings,
++        BUILD_INPLACE_CONFIG_SETTING,
++        BUILD_INPLACE_ENV_VAR,
++        default=default,
++    )
++
++
+ @contextmanager
+ def patched_distutils_cmd_install() -> Iterator[None]:
+     """Make `install_lib` of `install` cmd always use `platlib`.
+@@ -316,7 +335,7 @@
+     """
+     with maybe_prebuild_c_extensions(
+             line_trace_cython_when_unset=False,
+-            build_inplace=False,
++            build_inplace=_build_inplace(config_settings, default=False),
+             config_settings=config_settings,
+     ):
+         return _setuptools_build_wheel(

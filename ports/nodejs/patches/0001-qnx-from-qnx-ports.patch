@@ -4,35 +4,27 @@ Date: Wed, 15 Apr 2026 20:21:06 +0000
 Subject: [PATCH] initial qnx support
 
 Imported from qnx-ports (nodejs/node v24.14.1...qnx-v24.14.1); original authorship kept.
+Carried to Node.js 26.15.1: the common.gypi OS list gained "zos" upstream.
 
 
 Upstream-Status: QNX-specific (from qnx-ports)
 
 ---
- common.gypi                                 | 17 ++++++++++++++++-
- configure.py                                |  2 +-
- deps/v8/src/base/platform/memory.h          |  5 ++++-
- deps/v8/src/base/platform/platform-posix.cc |  8 ++++++--
- deps/v8/src/base/platform/platform-qnx.cc   |  2 +-
- src/debug_utils.cc                          |  2 +-
- src/node_credentials.cc                     |  8 ++++----
- tools/v8_gypfiles/v8.gyp                    | 10 +++++-----
- 8 files changed, 38 insertions(+), 16 deletions(-)
 
 diff --git a/common.gypi b/common.gypi
-index 283c60eab356..2326e0291492 100644
+index 87281135..d7e3704c 100644
 --- a/common.gypi
 +++ b/common.gypi
-@@ -508,7 +508,7 @@
+@@ -599,7 +599,7 @@
          'cflags': [ '-pthread' ],
          'ldflags': [ '-pthread' ],
        }],
--      [ 'OS in "linux freebsd openbsd solaris android aix os400 cloudabi openharmony"', {
-+      [ 'OS in "linux freebsd openbsd solaris android aix os400 cloudabi openharmony qnx"', {
+-      [ 'OS in "linux freebsd openbsd solaris android aix os400 cloudabi openharmony zos"', {
++      [ 'OS in "linux freebsd openbsd solaris android aix os400 cloudabi openharmony zos qnx"', {
          'cflags': [ '-Wall', '-Wextra', '-Wno-unused-parameter', ],
          'cflags_cc': [
            '-fno-rtti',
-@@ -639,6 +639,21 @@
+@@ -772,6 +772,21 @@
            }],
          ],
        }],
@@ -55,10 +47,10 @@ index 283c60eab356..2326e0291492 100644
          'defines': ['_DARWIN_USE_64_BIT_INODE=1'],
          'xcode_settings': {
 diff --git a/configure.py b/configure.py
-index 98a8b147e4cb..ed1004903863 100755
+index ecd32518..5733da67 100755
 --- a/configure.py
 +++ b/configure.py
-@@ -45,7 +45,7 @@
+@@ -45,7 +45,7 @@ from utils import SearchFiles
  parser = argparse.ArgumentParser()
  
  valid_os = ('win', 'mac', 'solaris', 'freebsd', 'openbsd', 'linux',
@@ -68,7 +60,7 @@ index 98a8b147e4cb..ed1004903863 100755
                'ppc64', 'x64', 'x86', 'x86_64', 's390x', 'riscv64', 'loong64')
  valid_arm_float_abi = ('soft', 'softfp', 'hard')
 diff --git a/deps/v8/src/base/platform/memory.h b/deps/v8/src/base/platform/memory.h
-index 32161ba81974..69b742bbf94c 100644
+index 32161ba8..69b742bb 100644
 --- a/deps/v8/src/base/platform/memory.h
 +++ b/deps/v8/src/base/platform/memory.h
 @@ -27,7 +27,10 @@
@@ -84,10 +76,10 @@ index 32161ba81974..69b742bbf94c 100644
  #endif
  
 diff --git a/deps/v8/src/base/platform/platform-posix.cc b/deps/v8/src/base/platform/platform-posix.cc
-index 5c93b3aaafe3..66bf0d540a71 100644
+index 93639103..5f5e9001 100644
 --- a/deps/v8/src/base/platform/platform-posix.cc
 +++ b/deps/v8/src/base/platform/platform-posix.cc
-@@ -72,7 +72,7 @@
+@@ -74,7 +74,7 @@
  #include <sys/resource.h>
  #endif
  
@@ -96,7 +88,7 @@ index 5c93b3aaafe3..66bf0d540a71 100644
  #include <sys/syscall.h>
  #endif
  
-@@ -867,7 +867,7 @@ int OS::GetCurrentThreadIdInternal() {
+@@ -939,7 +939,7 @@ int OS::GetCurrentThreadIdInternal() {
    return static_cast<int>(thread_self());
  #elif V8_OS_FUCHSIA
    return static_cast<int>(zx_thread_self());
@@ -105,7 +97,7 @@ index 5c93b3aaafe3..66bf0d540a71 100644
    return static_cast<int>(pthread_self());
  #elif V8_OS_ZOS
    return gettid();
-@@ -1388,6 +1388,10 @@ Stack::StackSlot Stack::ObtainCurrentThreadStackStart() {
+@@ -1464,6 +1464,10 @@ Stack::StackSlot Stack::ObtainCurrentThreadStackStart() {
    }
    void* stack_start = reinterpret_cast<uint8_t*>(stack.ss_sp) + stack.ss_size;
    return stack_start;
@@ -117,7 +109,7 @@ index 5c93b3aaafe3..66bf0d540a71 100644
    pthread_attr_t attr;
    int error = pthread_getattr_np(pthread_self(), &attr);
 diff --git a/deps/v8/src/base/platform/platform-qnx.cc b/deps/v8/src/base/platform/platform-qnx.cc
-index d4671c0feeaa..8efd082c03dd 100644
+index d4671c0f..8efd082c 100644
 --- a/deps/v8/src/base/platform/platform-qnx.cc
 +++ b/deps/v8/src/base/platform/platform-qnx.cc
 @@ -5,7 +5,7 @@
@@ -130,7 +122,7 @@ index d4671c0feeaa..8efd082c03dd 100644
  #include <semaphore.h>
  #include <signal.h>
 diff --git a/src/debug_utils.cc b/src/debug_utils.cc
-index 2166e54aba3b..31f043c8ef7e 100644
+index 2166e54a..31f043c8 100644
 --- a/src/debug_utils.cc
 +++ b/src/debug_utils.cc
 @@ -14,7 +14,7 @@
@@ -143,7 +135,7 @@ index 2166e54aba3b..31f043c8ef7e 100644
  #else
  #define HAVE_EXECINFO_H 1
 diff --git a/src/node_credentials.cc b/src/node_credentials.cc
-index 0c7978a4843c..cc7df7a02db0 100644
+index d1f7c6e2..da423800 100644
 --- a/src/node_credentials.cc
 +++ b/src/node_credentials.cc
 @@ -219,8 +219,8 @@ static const char* name_by_gid(gid_t gid) {
@@ -169,10 +161,10 @@ index 0c7978a4843c..cc7df7a02db0 100644
      Utf8Value name(isolate, value);
      return gid_by_name(*name);
 diff --git a/tools/v8_gypfiles/v8.gyp b/tools/v8_gypfiles/v8.gyp
-index 3b749ba71c94..2e7cf32f34f7 100644
+index 824e0b31..1487797c 100644
 --- a/tools/v8_gypfiles/v8.gyp
 +++ b/tools/v8_gypfiles/v8.gyp
-@@ -1579,11 +1579,11 @@
+@@ -1674,11 +1674,11 @@
                    '-lrt'
                  ],
                }],

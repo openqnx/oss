@@ -9,12 +9,15 @@ CODESET is now also a macro of its own name. CODESET stays missing: QNX's C
 locale answers "UTF-8", which makes perl treat C as a UTF-8 locale and then
 panic on QNX's mixed LC_ALL names ("'C;ctype:POSIX' needs an '='"; re/charset,
 POSIX/mb and 8 more test files failed with it).
+HAS_BROKEN_LANGINFO_CODESET is perl's own switch for such a CODESET (Darwin
+uses it): perl finds a locale's UTF-8ness with mbtowc(), and an empty answer
+to CODESET goes to the caller; since 5.44 it is otherwise a panic.
 
 Upstream-Status: Pending
 
 --- a/perl_langinfo.h
 +++ b/perl_langinfo.h
-@@ -14,6 +14,67 @@
+@@ -14,6 +14,68 @@
  
  #endif
  
@@ -23,6 +26,7 @@ Upstream-Status: Pending
 + * "#ifndef" tests below took every item for missing and gave it a negative
 + * stand-in, so langinfo() returned an empty string for all of them.
 + * CODESET is left out on purpose: see the patch header. */
++#  define HAS_BROKEN_LANGINFO_CODESET
 +#  define ABDAY_1 ABDAY_1
 +#  define ABDAY_2 ABDAY_2
 +#  define ABDAY_3 ABDAY_3

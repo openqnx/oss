@@ -1,0 +1,55 @@
+Build the platform layer for QNX.
+
+src/CMakeLists.txt picks the Linux sources for every Unix that is not
+macOS or FreeBSD, and socket_linux.c includes <linux/version.h>. QNX's
+network stack (io-sock) is FreeBSD's, so QNX gets the BSD socket layer,
+with the POSIX thread and time sources and the termios serial port.
+
+socket_bsd.c fills pollfd.events with POLL_IN, a SIGPOLL si_code that
+happens to be 1 on FreeBSD; QNX's <poll.h> does not declare it. The poll()
+event is POLLIN.
+
+Upstream-Status: QNX-specific
+
+--- a/lib60870-C/src/CMakeLists.txt
++++ b/lib60870-C/src/CMakeLists.txt
+@@ -49,6 +49,16 @@ set (lib_bsd_SRCS
+ ./hal/memory/lib_memory.c
+ )
+ 
++# QNX: BSD sockets (io-sock is the FreeBSD network stack), POSIX threads
++# and semaphores, termios serial ports
++set (lib_qnx_SRCS
++./hal/serial/linux/serial_port_linux.c
++./hal/socket/bsd/socket_bsd.c
++./hal/thread/linux/thread_linux.c
++./hal/time/unix/time.c
++./hal/memory/lib_memory.c
++)
++
+ set (lib_macos_SRCS
+ ./hal/serial/linux/serial_port_linux.c
+ ./hal/socket/bsd/socket_bsd.c
+@@ -92,6 +102,11 @@ set (library_SRCS
+     ${lib_common_SRCS}
+     ${lib_bsd_SRCS}
+ )
++ELSEIF(CMAKE_SYSTEM_NAME STREQUAL "QNX")
++set (library_SRCS
++    ${lib_common_SRCS}
++    ${lib_qnx_SRCS}
++)
+ ELSE()
+ set (library_SRCS
+     ${lib_common_SRCS}
+--- a/lib60870-C/src/hal/socket/bsd/socket_bsd.c
++++ b/lib60870-C/src/hal/socket/bsd/socket_bsd.c
+@@ -146,7 +146,7 @@ Handleset_waitReady(HandleSet self, unsigned int timeoutMs)
+                 if (sock)
+                 {
+                     self->fds[i].fd = sock->fd;
+-                    self->fds[i].events = POLL_IN;
++                    self->fds[i].events = POLLIN;
+                 }
+             }
+         }

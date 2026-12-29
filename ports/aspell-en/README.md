@@ -145,7 +145,7 @@ Why the configuration looks like this (from [`recipe.sh`](recipe.sh)):
 
 - aspell-en: the English dictionaries for GNU Aspell, from SCOWL (Kevin Atkinson's word lists, release 2026.02.25) -- en_US, en_GB (-ise and -ize), en_CA, en_AU, with their variant and accent sub-dictionaries, the affix and phonetic (soundslike) data. Without a dictionary aspell, and Enchant's aspell provider on top of it, know no language at all: this is what makes spell checking work in gspell (Mousepad) and every Enchant user.
 - aspell: the program and library that read these files (lib/aspell-0.60).
-- The word lists ship compressed (.cwl, prezip) and Aspell reads compiled dictionaries (.rws), which only the aspell program makes ("aspell create master"). That program must run on the build machine, so a native aspell of the same release as the aspell component (0.60.8.1, pinned checksum) is built first, without NLS, curses or shared libraries, into the source tree. The compiled form depends on byte order and on the hash function (64-bit, aspell's default, as in the aspell component): both QNX targets are 64-bit little-endian like the build machine, so the same .rws files serve both; the on-target test checks words through the QNX aspell against them.
+- The word lists ship compressed (.cwl, prezip) and Aspell reads compiled dictionaries (.rws), which only the aspell program makes ("aspell create master"). That program must run on the build machine, so a native aspell of the same release as the aspell component (0.60.8.3, pinned checksum) is built first, without NLS, curses or shared libraries, into the source tree. The compiled form depends on byte order and on the hash function (64-bit, aspell's default, as in the aspell component): both QNX targets are 64-bit little-endian like the build machine, so the same .rws files serve both; the on-target test checks words through the QNX aspell against them.
 - The dictionary's own configure asks the aspell it is given where dictionaries go; the native one would answer with its build prefix, so the target's directories (the aspell component's dict-dir and data-dir, both $PREFIX/lib/aspell-0.60) are passed to make instead.
 
 Or all of steps 2–4 at once: `./scripts/qnxbuild -a $QNX_ARCH aspell-en`.
@@ -232,8 +232,8 @@ Results recorded in [`tests/results/`](../../tests/results/) (`scripts/record-re
 
 | Arch | Target | Installed from | Version | Result | Date | Log |
 |---|---|---|---|---|---|---|
-| aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | aspell-en 2026.02.25-r0 | ✅ PASS | 2026-12-21 | [log](../../tests/logs/8.0.6/aarch64le/aspell-en-2026.02.25-r0.log) |
-| x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | aspell-en 2026.02.25-r0 | ✅ PASS | 2026-12-21 | [log](../../tests/logs/8.0.6/x86_64/aspell-en-2026.02.25-r0.log) |
+| aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | aspell-en 2026.02.25-r0 | ✅ PASS | 2026-12-29 | [log](../../tests/logs/8.0.6/aarch64le/aspell-en-2026.02.25-r0.log) |
+| x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | aspell-en 2026.02.25-r0 | ✅ PASS | 2026-12-29 | [log](../../tests/logs/8.0.6/x86_64/aspell-en-2026.02.25-r0.log) |
 
 The targets are stock QNX SDP 8.0 QEMU images; [docs/qemu-test-vms.md](../../docs/qemu-test-vms.md) shows how to build the same ones and run the same commands yourself.
 
@@ -260,13 +260,13 @@ BUILDSYS=custom
 # The word lists ship compressed (.cwl, prezip) and Aspell reads compiled
 # dictionaries (.rws), which only the aspell program makes ("aspell create
 # master"). That program must run on the build machine, so a native aspell of
-# the same release as the aspell component (0.60.8.1, pinned checksum) is
+# the same release as the aspell component (0.60.8.3, pinned checksum) is
 # built first, without NLS, curses or shared libraries, into the source tree.
 # The compiled form depends on byte order and on the hash function (64-bit,
 # aspell's default, as in the aspell component): both QNX targets are 64-bit
 # little-endian like the build machine, so the same .rws files serve both; the
 # on-target test checks words through the QNX aspell against them.
-_NATIVE_ASPELL="https://ftp.gnu.org/gnu/aspell/aspell-0.60.8.1.tar.gz aspell-0.60.8.1.tar.gz d6da12b34d42d457fa604e435ad484a74b2effcd120ff40acd6bb3fb2887d21b"
+_NATIVE_ASPELL="https://ftp.gnu.org/gnu/aspell/aspell-0.60.8.3.tar.gz aspell-0.60.8.3.tar.gz 0534eae11132405120d11e46bf595bd5dd189bc124ba77a5dd6aae861b48a162"
 do_patch() {
   local n="$SRCROOT/qnx-native" url f sum
   read -r url f sum <<<"$_NATIVE_ASPELL"

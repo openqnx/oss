@@ -1,4 +1,4 @@
-# lmbench 3.0-git-20260929
+# lmbench 3.0-git-20261120
 
 > Suite of micro-benchmarks for operating system and hardware performance
 
@@ -230,21 +230,23 @@ Results recorded in [`tests/results/`](../../tests/results/) (`scripts/record-re
 | aarch64le | QEMU aarch64le, vanilla mkqnximage image | apk:local-dists | lmbench 3.0_git20260929-r0 | ✅ PASS | 2026-11-01 | [log](../../tests/logs/aarch64le/lmbench-3.0_git20260929-r0.log) |
 | aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | lmbench 3.0_git20260929-r0 | ✅ PASS | 2026-11-24 | [log](../../tests/logs/8.0.6/aarch64le/lmbench-3.0_git20260929-r0.log) |
 | aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | lmbench 3.0_git20260929-r1 | ✅ PASS | 2026-11-27 | [log](../../tests/logs/8.0.6/aarch64le/lmbench-3.0_git20260929-r1.log) |
+| aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | lmbench 3.0_git20261120-r0 | ✅ PASS | 2026-12-29 | [log](../../tests/logs/8.0.6/aarch64le/lmbench-3.0_git20261120-r0.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image | apk:local-dists | lmbench 3.0_git20260929-r0 | ✅ PASS | 2026-10-31 | [log](../../tests/logs/x86_64/lmbench-3.0_git20260929-r0.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image | apk:local-dists | lmbench 3.0_git20260929-r0 | ✅ PASS | 2026-11-01 | [log](../../tests/logs/x86_64/lmbench-3.0_git20260929-r0.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | lmbench 3.0_git20260929-r0 | ✅ PASS | 2026-11-24 | [log](../../tests/logs/8.0.6/x86_64/lmbench-3.0_git20260929-r0.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | lmbench 3.0_git20260929-r1 | ✅ PASS | 2026-11-27 | [log](../../tests/logs/8.0.6/x86_64/lmbench-3.0_git20260929-r1.log) |
+| x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | lmbench 3.0_git20261120-r0 | ✅ PASS | 2026-12-29 | [log](../../tests/logs/8.0.6/x86_64/lmbench-3.0_git20261120-r0.log) |
 
 The targets are stock QNX SDP 8.0 QEMU images; [docs/qemu-test-vms.md](../../docs/qemu-test-vms.md) shows how to build the same ones and run the same commands yourself.
 
 ## Versions
 
-This recipe builds **3.0-git-20260929**. Every version stays available: packages in `dists/8.0/<arch>/` (`apk add lmbench=<version>`), sources in `ported/lmbench/<version>/`, results per version in `tests/results/`. Newer upstream releases: `scripts/check-updates lmbench`; port one with `scripts/port-update lmbench`.
+This recipe builds **3.0-git-20261120**. Kept from earlier: `3.0-git-20260929` ([recipe and patches](versions/3.0-git-20260929/)). Every version stays available: packages in `dists/8.0/<arch>/` (`apk add lmbench=<version>`), sources in `ported/lmbench/<version>/`, results per version in `tests/results/`. Newer upstream releases: `scripts/check-updates lmbench`; port one with `scripts/port-update lmbench`.
 
 <details><summary>recipe.sh</summary>
 
 ```bash
-VERSION=3.0-git-20260929; GIT=https://github.com/intel/lmbench.git; COMMIT=27b43aeec9dc0bb45f420388c78e42dde4c23bf0
+VERSION=3.0-git-20261120; GIT=https://github.com/intel/lmbench.git; COMMIT=106eafd753226d10bfe5b542392bce44c06f3adb
 BUILDSYS=custom
 # lmbench builds through its scripts/build wrapper, which takes the compiler
 # and an OS name for the output directory (bin/<OS>).

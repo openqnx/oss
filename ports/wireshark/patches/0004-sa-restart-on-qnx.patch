@@ -1,0 +1,35 @@
+tshark, dumpcap: SA_RESTART on QNX
+
+QNX 8.0 does not implement SA_RESTART; its <signal.h> leaves the name
+undefined, and the signal handler setup of tshark and dumpcap does not
+compile. Define it as 0 there: no restart is requested, which is what QNX
+does anyway.
+
+Upstream-Status: QNX-specific
+
+--- a/tshark.c
++++ b/tshark.c
+@@ -29,6 +29,10 @@
+ 
+ #ifndef _WIN32
+ #include <signal.h>
++#if defined(__QNXNTO__) && !defined(SA_RESTART)
++/* QNX does not implement SA_RESTART and does not define the name */
++#define SA_RESTART 0
++#endif
+ #endif
+ 
+ #include <glib.h>
+--- a/dumpcap.c
++++ b/dumpcap.c
+@@ -27,6 +27,10 @@
+ #include <wsutil/ws_getopt.h>
+ 
+ #include <signal.h>
++#if defined(__QNXNTO__) && !defined(SA_RESTART)
++/* QNX does not implement SA_RESTART and does not define the name */
++#define SA_RESTART 0
++#endif
+ #include <errno.h>
+ 
+ #include <wsutil/array.h>

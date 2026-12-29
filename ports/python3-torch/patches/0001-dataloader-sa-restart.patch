@@ -10,6 +10,8 @@ on QNX.
 
 Upstream-Status: QNX-specific
 
+diff --git a/torch/csrc/DataLoader.cpp b/torch/csrc/DataLoader.cpp
+index bdb5c43..7653415 100644
 --- a/torch/csrc/DataLoader.cpp
 +++ b/torch/csrc/DataLoader.cpp
 @@ -25,6 +25,14 @@

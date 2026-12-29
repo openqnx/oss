@@ -1,0 +1,57 @@
+libhangul: load the Hanja table with few file system calls.
+
+hanja_table_load() reads hanja.txt (6 MB, 300000 lines) twice through stdio
+and calls ftell() after every line of the second pass. On QNX the stdio
+buffer is 1 KiB and both a read and ftell() are messages to the file system,
+so loading took seconds, and an input method that loads the table at the
+first Hangul key does not answer meanwhile.
+
+Use a 64 KiB buffer and count the offset from the line lengths; the
+resulting table is the same.
+
+Upstream-Status: Pending
+
+--- a/hangul/hanja.c
++++ b/hangul/hanja.c
+@@ -489,6 +489,7 @@ hanja_table_load(const char* filename)
+     char* save_ptr = NULL;
+     char* key;
+     long offset;
++    long pos;
+     unsigned i;
+     FILE* file;
+     HanjaIndex* keytable;
+@@ -506,6 +507,12 @@ hanja_table_load(const char* filename)
+ 	return NULL;
+     }
+ 
++#ifdef __QNX__
++    /* BUFSIZ is 1024 on QNX and every read is a message to the file system;
++     * this table is 6 MB and is read twice. */
++    setvbuf(file, NULL, _IOFBF, 65536);
++#endif
++
+     nkeys = 0;
+     while (fgets(buf, sizeof(buf), file) != NULL) {
+ 	/* skip comments and empty lines */
+@@ -530,7 +537,11 @@ hanja_table_load(const char* filename)
+ 
+     i = 0;
+     offset = ftell(file);
++    pos = offset;
+     while (fgets(buf, sizeof(buf), file) != NULL) {
++	/* count the bytes instead of calling ftell() for each of the 300000
++	 * lines: on QNX each call asks the file system */
++	pos += strlen(buf);
+ 	/* skip comments and empty lines */
+ 	if (buf[0] == '#' || buf[0] == '\r' || buf[0] == '\n' || buf[0] == '\0')
+ 	    continue;
+@@ -547,7 +558,7 @@ hanja_table_load(const char* filename)
+ 	    strncpy(last_key, key, key_size);
+ 	    i++;
+ 	}
+-	offset = ftell(file);
++	offset = pos;
+     }
+ 
+     table = malloc(sizeof(*table));

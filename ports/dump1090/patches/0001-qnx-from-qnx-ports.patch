@@ -15,7 +15,7 @@ diff --git a/dump1090.c b/dump1090.c
 index ed9b2bfce..25221c726 100644
 --- a/dump1090.c
 +++ b/dump1090.c
-@@ -274,7 +274,9 @@ void modesInitConfig(void) {
+@@ -313,7 +313,9 @@ void modesInitConfig(void) {
      Modes.interactive_rows = MODES_INTERACTIVE_ROWS;
      Modes.interactive_ttl = MODES_INTERACTIVE_TTL;
      Modes.aggressive = 0;
@@ -23,9 +23,9 @@ index ed9b2bfce..25221c726 100644
      Modes.interactive_rows = getTermRows();
 +    #endif
      Modes.loop = 0;
+     Modes.ppm_error = 0;
  }
- 
-@@ -1830,7 +1832,6 @@ void interactiveShowData(void) {
+@@ -2222,7 +2224,6 @@ void interactiveShowData(void) {
      memset(progress,' ',3);
      progress[time(NULL)%3] = '.';
      progress[3] = '\0';

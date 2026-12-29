@@ -102,7 +102,7 @@ DESTDIR=$STAGE cmake --install build/$QNX_ARCH/proj
 
 Why the configuration looks like this (from [`recipe.sh`](recipe.sh)):
 
-- proj: <what it is, in one line>. Ported by request; see ports/proj/README.md. <why it is built the way it is: options, what is left out and why>
+- proj: conversion of coordinates between map projections and reference systems, with its programs.
 - proj.db (the coordinate reference system database) is made at build time by running sqlite3 on the build machine: the QNX sqlite3 in the staging tree cannot run here, so a small host program (files/host-sqlite3, Python's sqlite3 module) is named instead. The command-line programs are built; the tests (which download googletest) are not.
 
 Or all of steps 2–4 at once: `./scripts/qnxbuild -a $QNX_ARCH proj`.
@@ -209,8 +209,8 @@ This recipe builds **9.9.1**. Kept from earlier: `9.9.0` ([recipe and patches](v
 <details><summary>recipe.sh</summary>
 
 ```bash
-# proj: <what it is, in one line>. Ported by request; see ports/proj/README.md.
-# <why it is built the way it is: options, what is left out and why>
+# proj: conversion of coordinates between map projections and reference systems, with its
+# programs.
 VERSION=9.9.1; GIT=https://github.com/OSGeo/PROJ.git; REF=9.9.1
 # proj.db (the coordinate reference system database) is made at build time by running
 # sqlite3 on the build machine: the QNX sqlite3 in the staging tree cannot run here, so a

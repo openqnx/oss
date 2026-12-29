@@ -1,7 +1,7 @@
 # ngtcp2: QUIC protocol library in C (RFC 9000/9001/9002), with its TLS glue
 # library libngtcp2_crypto_ossl for OpenSSL 3.5's own QUIC TLS API; together
 # with nghttp3 the base of HTTP/3 in curl. Libraries only.
-VERSION=1.27.0; GIT=https://github.com/ngtcp2/ngtcp2.git; REF=v1.27.0
+VERSION=1.27.1; GIT=https://github.com/ngtcp2/ngtcp2.git; REF=v1.27.1
 DEPS="openssl"
 # Crypto backend: this workspace's OpenSSL (3.5), which has the QUIC TLS
 # callbacks (SSL_set_quic_tls_cbs) ngtcp2's "ossl" backend uses: it builds

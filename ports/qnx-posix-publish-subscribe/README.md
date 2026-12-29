@@ -147,7 +147,7 @@ The complete list is `stage/<arch>/.manifest/qnx-posix-publish-subscribe` after 
 ls dists/8.0/*/ | grep '^qnx-posix-publish-subscribe-'
 ```
 
-This writes `qnx-posix-publish-subscribe-<ver>-r0.tar.gz` (run time) and `qnx-posix-publish-subscribe-dev-<ver>-r0.tar.gz` (headers, pkg-config, CMake files, static libraries), the matching `.apk` files, and updates the repository index. The run-time dependencies recorded in the package are computed from the binaries.
+This writes `qnx-posix-publish-subscribe-<ver>-r0.tar.gz` (run time), the matching `.apk` files, and updates the repository index. The run-time dependencies recorded in the package are computed from the binaries.
 
 ## Run it on a target
 

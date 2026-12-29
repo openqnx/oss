@@ -1,0 +1,32 @@
+TypeIndex: find the string_view alias of libc++ in __PRETTY_FUNCTION__
+
+fully_qualified_type_name_impl() cuts the text GCC appends for its return
+type, "; std::string_view = ...", and asserts that it is there. QNX's C++
+library is libc++, whose names live in an inline namespace, so GCC writes
+"; std::__2::string_view = std::__2::basic_string_view<char>" and every file
+that asks for a type name stops with "static assertion failed". Search for
+"::string_view = " and go back to the "; std" in front of it: the same
+position as before with libstdc++.
+
+Upstream-Status: suitable for upstream (GCC with libc++)
+
+---
+
+diff --git a/c10/util/TypeIndex.h b/c10/util/TypeIndex.h
+index 0840143..f15639e 100644
+--- a/c10/util/TypeIndex.h
++++ b/c10/util/TypeIndex.h
+@@ -52,7 +52,12 @@ inline constexpr std::string_view fully_qualified_type_name_impl() {
+ #endif
+ #if defined(__GNUC__) && !defined(__clang__)
+   // GCC appends the expansion of the std::string_view return type alias.
+-  constexpr auto alias_pos = fun_sig.rfind("; std::string_view = ");
++  // libc++ declares std::string_view in an inline namespace, which GCC prints
++  // ("; std::__2::string_view = " on QNX): look for the alias name first.
++  constexpr auto alias_name = fun_sig.rfind("::string_view = ");
++  constexpr auto alias_pos = alias_name == std::string_view::npos
++      ? std::string_view::npos
++      : fun_sig.rfind("; std", alias_name);
+ #if !defined(__CUDA_ARCH__) && !defined(__CUDA_ARCH_LIST__)
+   static_assert(alias_pos != std::string_view::npos);
+ #endif

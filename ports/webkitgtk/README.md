@@ -1,4 +1,4 @@
-# webkitgtk 2.54.5
+# webkitgtk 2.54.6
 
 > WebKitGTK web content engine for GTK applications
 
@@ -6,8 +6,8 @@
 
 | | |
 |---|---|
-| Upstream | https://webkitgtk.org/releases/webkitgtk-2.54.5.tar.xz |
-| SHA-256 | `006a84c92c71a7f168d4dce7db8b3cbe7bd92fe6cb5c87565cdbfd56aedbd7b1` |
+| Upstream | https://webkitgtk.org/releases/webkitgtk-2.54.6.tar.xz |
+| SHA-256 | `805aa90870a94c22832cf2630acb92af3e9ef7fc8992bc70134c443483d1ca1b` |
 | Build system | CMake |
 | QNX patches | 11 |
 | Build dependencies | [`gtk3`](../gtk3/) [`glib`](../glib/) [`cairo`](../cairo/) [`fontconfig`](../fontconfig/) [`freetype`](../freetype/) [`libgcrypt`](../libgcrypt/) [`libtasn1`](../libtasn1/) [`harfbuzz`](../harfbuzz/) [`icu`](../icu/) [`libjpeg-turbo`](../libjpeg-turbo/) [`libepoxy`](../libepoxy/) [`libxml2`](../libxml2/) [`libpng`](../libpng/) [`sqlite`](../sqlite/) [`zlib`](../zlib/) [`libwebp`](../libwebp/) [`libxslt`](../libxslt/) [`libsoup`](../libsoup/) [`gstreamer`](../gstreamer/) [`gst-plugins-base`](../gst-plugins-base/) [`hyphen`](../hyphen/) [`woff2`](../woff2/) [`libx11`](../libx11/) [`wayland`](../wayland/) [`wayland-protocols`](../wayland-protocols/) [`libxkbcommon`](../libxkbcommon/) [`at-spi2-core`](../at-spi2-core/) [`gst-plugins-bad`](../gst-plugins-bad/) [`lcms2`](../lcms2/) [`libavif`](../libavif/) [`libjxl`](../libjxl/) [`libsecret`](../libsecret/) [`expat`](../expat/) |
@@ -68,24 +68,24 @@ source ./env.sh aarch64le              # or x86_64; once per shell
 
 `env.sh` sets up the cross compiler (`qcc`/`q++`), the staging tree `stage/<arch>/usr/local` (= `/usr/local` on the target), pkg-config, and the CMake/Meson toolchain files.
 
-**Build the dependencies first** (92 component(s)), or let `qnxbuild` do it:
+**Build the dependencies first** (103 component(s)), or let `qnxbuild` do it:
 
 ```bash
 ./scripts/qnxbuild gtk3 glib cairo fontconfig freetype libgcrypt libtasn1 harfbuzz icu libjpeg-turbo libepoxy libxml2 libpng sqlite zlib libwebp libxslt libsoup gstreamer gst-plugins-base hyphen woff2 libx11 wayland wayland-protocols libxkbcommon at-spi2-core gst-plugins-bad lcms2 libavif libjxl libsecret expat
 ```
 
-<details><summary>Full build chain (92)</summary>
+<details><summary>Full build chain (103)</summary>
 
-[`aom`](../aom/) [`at-spi2-core`](../at-spi2-core/) [`brotli`](../brotli/) [`bzip2`](../bzip2/) [`cairo`](../cairo/) [`dav1d`](../dav1d/) [`dbus`](../dbus/) [`expat`](../expat/) [`fdk-aac`](../fdk-aac/) [`fontconfig`](../fontconfig/) [`freetype`](../freetype/) [`fribidi`](../fribidi/) [`gdbm`](../gdbm/) [`gdk-pixbuf`](../gdk-pixbuf/) [`gettext`](../gettext/) [`giflib`](../giflib/) [`glib`](../glib/) [`graphite2`](../graphite2/) [`gst-plugins-bad`](../gst-plugins-bad/) [`gst-plugins-base`](../gst-plugins-base/) [`gstreamer`](../gstreamer/) [`gtk3`](../gtk3/) [`harfbuzz`](../harfbuzz/) [`highway`](../highway/) [`hyphen`](../hyphen/) [`icu`](../icu/) [`lcms2`](../lcms2/) [`libavif`](../libavif/) [`libdrm-headers`](../libdrm-headers/) [`libepoxy`](../libepoxy/) [`libffi`](../libffi/) [`libgcrypt`](../libgcrypt/) [`libgpg-error`](../libgpg-error/) [`libiconv`](../libiconv/) [`libidn2`](../libidn2/) [`libjpeg-turbo`](../libjpeg-turbo/) [`libjxl`](../libjxl/) [`libogg`](../libogg/) [`libpng`](../libpng/) [`libpsl`](../libpsl/) [`libsecret`](../libsecret/) [`libsoup`](../libsoup/) [`libsrtp`](../libsrtp/) [`libtasn1`](../libtasn1/) [`libtheora`](../libtheora/) [`libunistring`](../libunistring/) [`libvorbis`](../libvorbis/) [`libwebp`](../libwebp/) [`libx11`](../libx11/) [`libxau`](../libxau/) [`libxcb`](../libxcb/) [`libxcomposite`](../libxcomposite/) [`libxcursor`](../libxcursor/) [`libxdamage`](../libxdamage/) [`libxdmcp`](../libxdmcp/) [`libxext`](../libxext/) [`libxfixes`](../libxfixes/) [`libxft`](../libxft/) [`libxi`](../libxi/) [`libxinerama`](../libxinerama/) [`libxkbcommon`](../libxkbcommon/) [`libxml2`](../libxml2/) [`libxrandr`](../libxrandr/) [`libxrender`](../libxrender/) [`libxslt`](../libxslt/) [`libxtst`](../libxtst/) [`libyuv`](../libyuv/) [`lzo`](../lzo/) [`ncurses`](../ncurses/) [`nghttp2`](../nghttp2/) [`openh264`](../openh264/) [`openssl`](../openssl/) [`opus`](../opus/) [`orc`](../orc/) [`pango`](../pango/) [`pcre2`](../pcre2/) [`pixman`](../pixman/) [`pthread-stubs`](../pthread-stubs/) [`python3`](../python3/) [`readline`](../readline/) [`sqlite`](../sqlite/) [`svt-av1`](../svt-av1/) [`wayland`](../wayland/) [`wayland-protocols`](../wayland-protocols/) [`woff2`](../woff2/) [`x265`](../x265/) [`xcb-proto`](../xcb-proto/) [`xorgproto`](../xorgproto/) [`xtrans`](../xtrans/) [`xz`](../xz/) [`zlib`](../zlib/) [`zstd`](../zstd/)
+[`aom`](../aom/) [`at-spi2-core`](../at-spi2-core/) [`brotli`](../brotli/) [`bzip2`](../bzip2/) [`cairo`](../cairo/) [`dav1d`](../dav1d/) [`dbus`](../dbus/) [`expat`](../expat/) [`fdk-aac`](../fdk-aac/) [`flac`](../flac/) [`fluidsynth`](../fluidsynth/) [`fontconfig`](../fontconfig/) [`freetype`](../freetype/) [`fribidi`](../fribidi/) [`gdbm`](../gdbm/) [`gdk-pixbuf`](../gdk-pixbuf/) [`gettext`](../gettext/) [`giflib`](../giflib/) [`glib`](../glib/) [`graphite2`](../graphite2/) [`gst-plugins-bad`](../gst-plugins-bad/) [`gst-plugins-base`](../gst-plugins-base/) [`gstreamer`](../gstreamer/) [`gtk3`](../gtk3/) [`harfbuzz`](../harfbuzz/) [`highway`](../highway/) [`hyphen`](../hyphen/) [`icu`](../icu/) [`lcms2`](../lcms2/) [`libavif`](../libavif/) [`libdrm-headers`](../libdrm-headers/) [`libdvdnav`](../libdvdnav/) [`libdvdread`](../libdvdread/) [`libepoxy`](../libepoxy/) [`libffi`](../libffi/) [`libgcrypt`](../libgcrypt/) [`libgpg-error`](../libgpg-error/) [`libiconv`](../libiconv/) [`libidn2`](../libidn2/) [`libjpeg-turbo`](../libjpeg-turbo/) [`libjxl`](../libjxl/) [`libnice`](../libnice/) [`libogg`](../libogg/) [`libopenmpt`](../libopenmpt/) [`libpng`](../libpng/) [`libpsl`](../libpsl/) [`libsecret`](../libsecret/) [`libsndfile`](../libsndfile/) [`libsoup`](../libsoup/) [`libsrtp`](../libsrtp/) [`libtasn1`](../libtasn1/) [`libtheora`](../libtheora/) [`libunistring`](../libunistring/) [`libvorbis`](../libvorbis/) [`libwebp`](../libwebp/) [`libx11`](../libx11/) [`libxau`](../libxau/) [`libxcb`](../libxcb/) [`libxcomposite`](../libxcomposite/) [`libxcursor`](../libxcursor/) [`libxdamage`](../libxdamage/) [`libxdmcp`](../libxdmcp/) [`libxext`](../libxext/) [`libxfixes`](../libxfixes/) [`libxft`](../libxft/) [`libxi`](../libxi/) [`libxinerama`](../libxinerama/) [`libxkbcommon`](../libxkbcommon/) [`libxml2`](../libxml2/) [`libxrandr`](../libxrandr/) [`libxrender`](../libxrender/) [`libxslt`](../libxslt/) [`libxtst`](../libxtst/) [`libyuv`](../libyuv/) [`lzo`](../lzo/) [`mpg123`](../mpg123/) [`ncurses`](../ncurses/) [`nghttp2`](../nghttp2/) [`openh264`](../openh264/) [`openssl`](../openssl/) [`opus`](../opus/) [`orc`](../orc/) [`pango`](../pango/) [`pcre2`](../pcre2/) [`pixman`](../pixman/) [`portaudio`](../portaudio/) [`pthread-stubs`](../pthread-stubs/) [`python3`](../python3/) [`readline`](../readline/) [`sqlite`](../sqlite/) [`srt`](../srt/) [`svt-av1`](../svt-av1/) [`usrsctp`](../usrsctp/) [`wayland`](../wayland/) [`wayland-protocols`](../wayland-protocols/) [`woff2`](../woff2/) [`x265`](../x265/) [`xcb-proto`](../xcb-proto/) [`xorgproto`](../xorgproto/) [`xtrans`](../xtrans/) [`xz`](../xz/) [`zlib`](../zlib/) [`zstd`](../zstd/)
 </details>
 
 ### 2. Get the upstream source
 
 ```bash
-URL=https://webkitgtk.org/releases/webkitgtk-2.54.5.tar.xz
+URL=https://webkitgtk.org/releases/webkitgtk-2.54.6.tar.xz
 mkdir -p dist src/webkitgtk
 curl -fL -o dist/$(basename $URL) $URL
-echo "006a84c92c71a7f168d4dce7db8b3cbe7bd92fe6cb5c87565cdbfd56aedbd7b1  dist/$(basename $URL)" | sha256sum -c -
+echo "805aa90870a94c22832cf2630acb92af3e9ef7fc8992bc70134c443483d1ca1b  dist/$(basename $URL)" | sha256sum -c -
 tar xf dist/$(basename $URL) -C src/webkitgtk --strip-components=1
 ```
 
@@ -95,7 +95,7 @@ tar xf dist/$(basename $URL) -C src/webkitgtk --strip-components=1
 
 ```bash
 patch -p1 -d src/webkitgtk < ports/webkitgtk/patches/0001-skia-qnx-platform.patch
-patch -p1 -d src/webkitgtk < ports/webkitgtk/patches/0002-gstreamer-gl-only-with-use-gstreamer-gl.patch
+patch -p1 -d src/webkitgtk < ports/webkitgtk/patches/0002-gstreamer-optional-components.patch
 patch -p1 -d src/webkitgtk < ports/webkitgtk/patches/0010-qnx-madvise-posix-madvise.patch
 patch -p1 -d src/webkitgtk < ports/webkitgtk/patches/0011-qnx-wtf-memory-status.patch
 patch -p1 -d src/webkitgtk < ports/webkitgtk/patches/0012-jsc-float16-isnan-libcxx.patch
@@ -125,21 +125,22 @@ patch -p1 -d src/webkitgtk < ports/webkitgtk/patches/0018-webkit-backingstore-eg
 
 Touches: `Source/ThirdParty/skia/include/private/SkFeatures.h`, `Source/ThirdParty/skia/src/core/SkAutoLocaleSetter.h` · Upstream status: Pending
 
-**[`0002-gstreamer-gl-only-with-use-gstreamer-gl.patch`](patches/0002-gstreamer-gl-only-with-use-gstreamer-gl.patch)** — Look for libgstgl only when USE_GSTREAMER_GL is on.
+**[`0002-gstreamer-optional-components.patch`](patches/0002-gstreamer-optional-components.patch)** — FindGStreamer: do not require the optional components.
 
-> GStreamerChecks.cmake puts "gl" in the required GStreamer components for every
-> ENABLE_VIDEO build, so -DUSE_GSTREAMER_GL=OFF no longer configures when
-> gstreamer-gl-1.0 is absent:
+> 2.54.6 moved "gl" and "mpegts" to OPTIONAL_COMPONENTS in
+> GStreamerChecks.cmake, so that a build with USE_GSTREAMER_GL=OFF needs no
+> libgstgl.  But CMake lists optional components in
+> GStreamer_FIND_COMPONENTS too, and FindGStreamer.cmake makes every entry of
+> that list a required variable, so configuring still stops when
+> gstreamer-gl-1.0 is absent (no EGL/GLES-backed libgstgl is built for QNX):
 >
 >     Could NOT find GStreamer (missing: GSTREAMER_GL_LIBRARIES)
 >
-> Nothing else needs it in that case: every <gst/gl/...> include and the
-> GSTREAMER_GL_LIBRARIES link in WebCore/platform/GStreamer.cmake are already
-> under USE(GSTREAMER_GL) / USE_GSTREAMER_GL, and the same file checks
-> "USE_GSTREAMER_GL AND NOT PC_GSTREAMER_GL_FOUND" itself.  QNX has no
-> EGL/GLES-backed libgstgl in this tree, so video decodes into system memory.
+> Require a component's variables only when CMake marks it as required
+> (GStreamer_FIND_REQUIRED_<component>).  GStreamerChecks.cmake itself stops
+> when an enabled feature lacks its optional component.
 
-Touches: `Source/cmake/GStreamerChecks.cmake` · Upstream status: Pending
+Touches: `Source/cmake/FindGStreamer.cmake` · Upstream status: Pending
 
 **[`0010-qnx-madvise-posix-madvise.patch`](patches/0010-qnx-madvise-posix-madvise.patch)** — bmalloc, WTF: madvise() through posix_madvise() on QNX.
 
@@ -317,10 +318,10 @@ Or all of steps 2–4 at once: `./scripts/qnxbuild -a $QNX_ARCH webkitgtk`.
 ```
 /usr/local/lib/libjavascriptcoregtk-4.1.so
 /usr/local/lib/libjavascriptcoregtk-4.1.so.0
-/usr/local/lib/libjavascriptcoregtk-4.1.so.0.11.12
+/usr/local/lib/libjavascriptcoregtk-4.1.so.0.11.13
 /usr/local/lib/libwebkit2gtk-4.1.so
 /usr/local/lib/libwebkit2gtk-4.1.so.0
-/usr/local/lib/libwebkit2gtk-4.1.so.0.24.8
+/usr/local/lib/libwebkit2gtk-4.1.so.0.24.9
 /usr/local/bin/WebKitWebDriver
 ```
 
@@ -382,7 +383,7 @@ PASS webkitgtk
 2. **Staging audits** (`scripts/check-all`) over what it installs: every undefined symbol resolvable, no library taken from the SDP where this tree builds one, development links present, no duplicate files, no host binaries or build paths, no private copies of libc, every DT_NEEDED a plain soname.
 3. **On the target**: [`test_webkitgtk`](../../tests/src/) -- a program linked against webkitgtk the way an application would be -- run on QNX 8.0, each check printing `ok`/`FAIL`:
 
-   - libwebkit2gtk-4.1 is 2.54.5
+   - libwebkit2gtk-4.1 is 2.54.6
    - libjavascriptcoregtk-4.1 is 2.54
    - jsc_context_new
    - 6 * 7 = 42
@@ -422,6 +423,7 @@ Results recorded in [`tests/results/`](../../tests/results/) (`scripts/record-re
 | aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | webkitgtk 2.54.3-r3 | ✅ PASS | 2026-12-12 | [log](../../tests/logs/8.0.6/aarch64le/webkitgtk-2.54.3-r3.log) |
 | aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | webkitgtk 2.54.5-r0 | ✅ PASS | 2026-12-18 | [log](../../tests/logs/8.0.6/aarch64le/webkitgtk-2.54.5-r0.log) |
 | aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | webkitgtk 2.54.5-r1 | ✅ PASS | 2026-12-24 | [log](../../tests/logs/8.0.6/aarch64le/webkitgtk-2.54.5-r1.log) |
+| aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | webkitgtk 2.54.6-r0 | ✅ PASS | 2026-12-29 | [log](../../tests/logs/8.0.6/aarch64le/webkitgtk-2.54.6-r0.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image | apk:local-dists | webkitgtk 2.44.4-r0 | ✅ PASS | 2026-10-31 | [log](../../tests/logs/x86_64/webkitgtk-2.44.4-r0.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image | apk:local-dists | webkitgtk 2.44.4-r0 | ✅ PASS | 2026-11-01 | [log](../../tests/logs/x86_64/webkitgtk-2.44.4-r0.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | webkitgtk 2.44.4-r0 | ✅ PASS | 2026-11-21 | [log](../../tests/logs/8.0.6/x86_64/webkitgtk-2.44.4-r0.log) |
@@ -432,23 +434,24 @@ Results recorded in [`tests/results/`](../../tests/results/) (`scripts/record-re
 | x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | webkitgtk 2.54.3-r3 | ✅ PASS | 2026-12-12 | [log](../../tests/logs/8.0.6/x86_64/webkitgtk-2.54.3-r3.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | webkitgtk 2.54.5-r0 | ✅ PASS | 2026-12-18 | [log](../../tests/logs/8.0.6/x86_64/webkitgtk-2.54.5-r0.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | webkitgtk 2.54.5-r1 | ✅ PASS | 2026-12-24 | [log](../../tests/logs/8.0.6/x86_64/webkitgtk-2.54.5-r1.log) |
+| x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | webkitgtk 2.54.6-r0 | ✅ PASS | 2026-12-29 | [log](../../tests/logs/8.0.6/x86_64/webkitgtk-2.54.6-r0.log) |
 
 The targets are stock QNX SDP 8.0 QEMU images; [docs/qemu-test-vms.md](../../docs/qemu-test-vms.md) shows how to build the same ones and run the same commands yourself.
 
 ## Versions
 
-This recipe builds **2.54.5**. Kept from earlier: `2.44.4` ([recipe and patches](versions/2.44.4/)), `2.54.3` ([recipe and patches](versions/2.54.3/)). Every version stays available: packages in `dists/8.0/<arch>/` (`apk add webkitgtk=<version>`), sources in `ported/webkitgtk/<version>/`, results per version in `tests/results/`. Newer upstream releases: `scripts/check-updates webkitgtk`; port one with `scripts/port-update webkitgtk`.
+This recipe builds **2.54.6**. Kept from earlier: `2.44.4` ([recipe and patches](versions/2.44.4/)), `2.54.3` ([recipe and patches](versions/2.54.3/)), `2.54.5` ([recipe and patches](versions/2.54.5/)). Every version stays available: packages in `dists/8.0/<arch>/` (`apk add webkitgtk=<version>`), sources in `ported/webkitgtk/<version>/`, results per version in `tests/results/`. Newer upstream releases: `scripts/check-updates webkitgtk`; port one with `scripts/port-update webkitgtk`.
 
 <details><summary>recipe.sh</summary>
 
 ```bash
-VERSION=2.54.5
+VERSION=2.54.6
 # Since 2.46 the GTK port renders with Skia, built from the copy in
 # Source/ThirdParty/skia (static, CPU raster here); Cairo is still linked, but
 # only for GTK's own API.  GBM is optional: without it the web process draws
 # into shared-memory buffers (or, with compositing off, paints without it).
-TARBALL=https://webkitgtk.org/releases/webkitgtk-2.54.5.tar.xz
-SHA256=006a84c92c71a7f168d4dce7db8b3cbe7bd92fe6cb5c87565cdbfd56aedbd7b1
+TARBALL=https://webkitgtk.org/releases/webkitgtk-2.54.6.tar.xz
+SHA256=805aa90870a94c22832cf2630acb92af3e9ef7fc8992bc70134c443483d1ca1b
 # Also linked at run time (found by scripts/gen-dependency-index): gst-plugins-bad lcms2 libavif libjxl libsecret
 DEPS="gtk3 glib cairo fontconfig freetype libgcrypt libtasn1 harfbuzz icu
       libjpeg-turbo libepoxy libxml2 libpng sqlite zlib libwebp libxslt

@@ -101,7 +101,7 @@ DESTDIR=$STAGE cmake --install build/$QNX_ARCH/liquid-dsp
 
 Why the configuration looks like this (from [`recipe.sh`](recipe.sh)):
 
-- liquid-dsp: <what it is, in one line>. Ported by request; see ports/liquid-dsp/README.md. <why it is built the way it is: options, what is left out and why>
+- liquid-dsp: digital signal processing library for software-defined radio.
 - The SIMD variants (SSE/AVX, NEON) are found upstream by compiling and RUNNING test programs, which a cross build cannot do: the search is off and the portable C code is built. The examples, the autotest and the benchmark programs are not built. ENABLE_TIMESTAMPS (on upstream) compiles the build machine's host name and the build time into the library: off, so the build is reproducible and names no machine.
 
 Or all of steps 2–4 at once: `./scripts/qnxbuild -a $QNX_ARCH liquid-dsp`.
@@ -197,8 +197,7 @@ This recipe builds **1.8.4**. Every version stays available: packages in `dists/
 <details><summary>recipe.sh</summary>
 
 ```bash
-# liquid-dsp: <what it is, in one line>. Ported by request; see ports/liquid-dsp/README.md.
-# <why it is built the way it is: options, what is left out and why>
+# liquid-dsp: digital signal processing library for software-defined radio.
 VERSION=1.8.4; GIT=https://github.com/jgaeddert/liquid-dsp.git; REF=v1.8.4
 # The SIMD variants (SSE/AVX, NEON) are found upstream by compiling and RUNNING test
 # programs, which a cross build cannot do: the search is off and the portable C code

@@ -126,7 +126,7 @@ The complete list is `stage/<arch>/.manifest/python3-annotated-types` after a bu
 ls dists/8.0/*/ | grep '^python3-annotated-types-'
 ```
 
-This writes `python3-annotated-types-<ver>-r0.tar.gz` (run time) and `python3-annotated-types-dev-<ver>-r0.tar.gz` (headers, pkg-config, CMake files, static libraries), the matching `.apk` files, and updates the repository index. The run-time dependencies recorded in the package are computed from the binaries.
+This writes `python3-annotated-types-<ver>-r0.tar.gz` (run time), the matching `.apk` files, and updates the repository index. The run-time dependencies recorded in the package are computed from the binaries.
 
 ## Run it on a target
 

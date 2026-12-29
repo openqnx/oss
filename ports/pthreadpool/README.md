@@ -1,4 +1,4 @@
-# pthreadpool 0-git-20250207
+# pthreadpool 0-git-20260909
 
 > Portable thread pool library in C
 
@@ -98,7 +98,7 @@ do_install() { DESTDIR="$STAGE" cmake --install "$B" && rm -f "$STAGE$PREFIX/inc
 
 Why the configuration looks like this (from [`recipe.sh`](recipe.sh)):
 
-- Pinned to the commits XNNPACK (as ported by qnx-ports) builds with.
+- Pinned to the commit the xnnpack component's XNNPACK (and TensorFlow Lite 2.22.1) builds with.
 - pthreadpool builds fxdiv from FXDIV_SOURCE_DIR and, with it, installs fxdiv.h -- the fxdiv component's header. Leave that one to fxdiv.
 
 Or all of steps 2–4 at once: `./scripts/qnxbuild -a $QNX_ARCH pthreadpool`.
@@ -186,22 +186,25 @@ Results recorded in [`tests/results/`](../../tests/results/) (`scripts/record-re
 | aarch64le | QEMU aarch64le, vanilla mkqnximage image | apk:local-dists | pthreadpool 0_git20250207-r0 | ✅ PASS | 2026-11-01 | [log](../../tests/logs/aarch64le/pthreadpool-0_git20250207-r0.log) |
 | aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | pthreadpool 0_git20250207-r0 | ✅ PASS | 2026-11-25 | [log](../../tests/logs/8.0.6/aarch64le/pthreadpool-0_git20250207-r0.log) |
 | aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | pthreadpool 0_git20250207-r1 | ✅ PASS | 2026-11-27 | [log](../../tests/logs/8.0.6/aarch64le/pthreadpool-0_git20250207-r1.log) |
+| aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | pthreadpool 0_git20260909-r0 | ✅ PASS | 2026-12-29 | [log](../../tests/logs/8.0.6/aarch64le/pthreadpool-0_git20260909-r0.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image | apk:local-dists | pthreadpool 0_git20250207-r0 | ✅ PASS | 2026-10-31 | [log](../../tests/logs/x86_64/pthreadpool-0_git20250207-r0.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image | apk:local-dists | pthreadpool 0_git20250207-r0 | ✅ PASS | 2026-11-01 | [log](../../tests/logs/x86_64/pthreadpool-0_git20250207-r0.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | pthreadpool 0_git20250207-r0 | ✅ PASS | 2026-11-24 | [log](../../tests/logs/8.0.6/x86_64/pthreadpool-0_git20250207-r0.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | pthreadpool 0_git20250207-r1 | ✅ PASS | 2026-11-27 | [log](../../tests/logs/8.0.6/x86_64/pthreadpool-0_git20250207-r1.log) |
+| x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | pthreadpool 0_git20260909-r0 | ✅ PASS | 2026-12-29 | [log](../../tests/logs/8.0.6/x86_64/pthreadpool-0_git20260909-r0.log) |
 
 The targets are stock QNX SDP 8.0 QEMU images; [docs/qemu-test-vms.md](../../docs/qemu-test-vms.md) shows how to build the same ones and run the same commands yourself.
 
 ## Versions
 
-This recipe builds **0-git-20250207**. Every version stays available: packages in `dists/8.0/<arch>/` (`apk add pthreadpool=<version>`), sources in `ported/pthreadpool/<version>/`, results per version in `tests/results/`. Newer upstream releases: `scripts/check-updates pthreadpool`; port one with `scripts/port-update pthreadpool`.
+This recipe builds **0-git-20260909**. Kept from earlier: `0-git-20250207` ([recipe and patches](versions/0-git-20250207/)). Every version stays available: packages in `dists/8.0/<arch>/` (`apk add pthreadpool=<version>`), sources in `ported/pthreadpool/<version>/`, results per version in `tests/results/`. Newer upstream releases: `scripts/check-updates pthreadpool`; port one with `scripts/port-update pthreadpool`.
 
 <details><summary>recipe.sh</summary>
 
 ```bash
-# Pinned to the commits XNNPACK (as ported by qnx-ports) builds with.
-VERSION=0-git-20250207; GIT=https://github.com/google/pthreadpool.git; COMMIT=f94ab76fe99754960035d520dce28e15b647e8cf
+# Pinned to the commit the xnnpack component's XNNPACK (and TensorFlow Lite
+# 2.22.1) builds with.
+VERSION=0-git-20260909; GIT=https://github.com/google/pthreadpool.git; COMMIT=15a6644ba1c45f1acc16ac1e883efc3e56c6bed2
 DEPS="fxdiv"
 CMAKE_ARGS_EXTRA=( -DPTHREADPOOL_BUILD_TESTS=OFF -DPTHREADPOOL_BUILD_BENCHMARKS=OFF -DPTHREADPOOL_LIBRARY_TYPE=shared
                    -DFXDIV_SOURCE_DIR="$SRC_DIR/fxdiv" -DPTHREADPOOL_SYNC_PRIMITIVE=condvar )

@@ -92,7 +92,7 @@ DESTDIR=$STAGE cmake --install build/$QNX_ARCH/rabbitmq-c
 
 Why the configuration looks like this (from [`recipe.sh`](recipe.sh)):
 
-- rabbitmq-c: <what it is, in one line>. Ported by request; see ports/rabbitmq-c/README.md. <why it is built the way it is: options, what is left out and why>
+- rabbitmq-c: C client library for AMQP 0-9-1 brokers such as RabbitMQ.
 
 Or all of steps 2–4 at once: `./scripts/qnxbuild -a $QNX_ARCH rabbitmq-c`.
 
@@ -191,10 +191,9 @@ This recipe builds **0.18.2**. Kept from earlier: `0.18.1` ([recipe and patches]
 <details><summary>recipe.sh</summary>
 
 ```bash
-# rabbitmq-c: <what it is, in one line>. Ported by request; see ports/rabbitmq-c/README.md.
-# <why it is built the way it is: options, what is left out and why>
+# rabbitmq-c: C client library for AMQP 0-9-1 brokers such as RabbitMQ.
 VERSION=0.18.2; GIT=https://github.com/alanxz/rabbitmq-c.git; REF=v0.18.2
-DEPS=""            # components it needs first (ports/<name>), space separated
+DEPS=""
 BUILDSYS=cmake
 CMAKE_ARGS_EXTRA=( -DBUILD_TESTING=OFF )
 ```

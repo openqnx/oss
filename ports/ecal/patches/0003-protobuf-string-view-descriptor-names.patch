@@ -1,0 +1,363 @@
+protobuf serialization: descriptor names are string_view since protobuf 30
+
+Since protobuf 30 the name accessors of the descriptor classes
+(Descriptor::name(), full_name(), FileDescriptor::name(),
+Message::GetTypeName(), ...) return a string_view instead of a
+const std::string&. eCAL 6.1.1 passes them to functions and structures
+that take std::string, which no longer converts implicitly: the dynamic
+protobuf decoder, the protobuf service server and client helpers and with
+them ecal_mon_cli, ecal_play, ecal_rec and ecal_sys do not compile against
+protobuf 37.
+
+This is the source part of the upstream change that made eCAL build with
+protobuf 36 (commit d0e3807, "Update protobuf to v36.2 and add abseil,
+build with C++17", after 6.1.1): explicit std::string() conversions. It
+builds with older protobuf as well.
+
+Upstream-Status: Backport
+
+diff --git a/serialization/protobuf/protobuf/include/ecal/msg/protobuf/client_protobuf_utils.h b/serialization/protobuf/protobuf/include/ecal/msg/protobuf/client_protobuf_utils.h
+index 5114bc2..377f745 100644
+--- a/serialization/protobuf/protobuf/include/ecal/msg/protobuf/client_protobuf_utils.h
++++ b/serialization/protobuf/protobuf/include/ecal/msg/protobuf/client_protobuf_utils.h
+@@ -52,7 +52,7 @@ namespace eCAL
+     {
+       struct U : T {};  // Temporary subclass to access protected GetDescriptor()
+       U temp_instance;
+-      return temp_instance.GetDescriptor()->full_name();
++      return std::string(temp_instance.GetDescriptor()->full_name());
+     }
+ 
+     /**
+@@ -81,10 +81,10 @@ namespace eCAL
+       for (int i = 0; i < service_descriptor->method_count(); ++i)
+       {
+         const google::protobuf::MethodDescriptor* method_descriptor = service_descriptor->method(i);
+-        const std::string& method_name = method_descriptor->name();
++        const std::string method_name(method_descriptor->name());
+ 
+-        const std::string& request_type_name = method_descriptor->input_type()->name();
+-        const std::string& response_type_name = method_descriptor->output_type()->name();
++        const std::string request_type_name(method_descriptor->input_type()->name());
++        const std::string response_type_name(method_descriptor->output_type()->name());
+ 
+         std::string request_type_descriptor;
+         std::string response_type_descriptor;
+diff --git a/serialization/protobuf/protobuf/include/ecal/msg/protobuf/ecal_proto_hlp.h b/serialization/protobuf/protobuf/include/ecal/msg/protobuf/ecal_proto_hlp.h
+index b750397..710c5b8 100644
+--- a/serialization/protobuf/protobuf/include/ecal/msg/protobuf/ecal_proto_hlp.h
++++ b/serialization/protobuf/protobuf/include/ecal/msg/protobuf/ecal_proto_hlp.h
+@@ -91,7 +91,7 @@ namespace protobuf
+         const google::protobuf::EnumDescriptor* edesc = sfdesc->enum_type(0);
+         const google::protobuf::FileDescriptor* efdesc = edesc->file();
+ 
+-        if (!HasFile(fset_, efdesc->name()))
++        if (!HasFile(fset_, std::string(efdesc->name())))
+         {
+           google::protobuf::FileDescriptorProto* epdesc = fset_.add_file();
+           efdesc->CopyTo(epdesc);
+@@ -104,7 +104,7 @@ namespace protobuf
+         const google::protobuf::ServiceDescriptor* svdesc = sfdesc->service(0);
+         const google::protobuf::FileDescriptor*    svfdesc = svdesc->file();
+ 
+-        if (!HasFile(fset_, svfdesc->name()))
++        if (!HasFile(fset_, std::string(svfdesc->name())))
+         {
+           google::protobuf::FileDescriptorProto* svpdesc = fset_.add_file();
+           svfdesc->CopyTo(svpdesc);
+@@ -112,7 +112,7 @@ namespace protobuf
+       }
+     }
+ 
+-    if (HasFile(fset_, fdesc->name())) return(true);
++    if (HasFile(fset_, std::string(fdesc->name()))) return(true);
+ 
+     google::protobuf::FileDescriptorProto* pdesc = fset_.add_file();
+     fdesc->CopyTo(pdesc);
+@@ -140,7 +140,7 @@ namespace protobuf
+ 
+   inline std::string GetProtoMessageTypeName(const google::protobuf::Message& msg_)
+   {
+-    return msg_.GetTypeName();
++    return std::string(msg_.GetTypeName());
+   }
+ 
+   inline std::vector<std::string> GetProtoMessageFieldNames(const std::vector<const google::protobuf::FieldDescriptor*>& fields_)
+@@ -149,7 +149,7 @@ namespace protobuf
+     std::transform(fields_.begin(), fields_.end(), std::back_inserter(names_vec), 
+       [](const google::protobuf::FieldDescriptor* field) 
+     {
+-      return field->name();
++      return std::string(field->name());
+     }
+     );
+     return names_vec;
+@@ -162,7 +162,7 @@ namespace protobuf
+     for (int i = 0; i < count; ++i)
+     {
+       auto field = descriptor->field(i);
+-      names_vec.push_back(field->name());
++      names_vec.emplace_back(field->name());
+     }
+     return names_vec;
+   }
+diff --git a/serialization/protobuf/protobuf/include/ecal/msg/protobuf/server.h b/serialization/protobuf/protobuf/include/ecal/msg/protobuf/server.h
+index 13cc5fb..e36ee6c 100644
+--- a/serialization/protobuf/protobuf/include/ecal/msg/protobuf/server.h
++++ b/serialization/protobuf/protobuf/include/ecal/msg/protobuf/server.h
+@@ -136,7 +136,7 @@ namespace eCAL
+         if (!service_)
+           throw std::runtime_error("CServiceServer: Null service instance.");
+ 
+-        return service_->GetDescriptor()->full_name();
++        return std::string(service_->GetDescriptor()->full_name());
+       }
+ 
+       /**
+@@ -154,17 +154,20 @@ namespace eCAL
+         for (int i = 0; i < service_descriptor->method_count(); ++i)
+         {
+           const google::protobuf::MethodDescriptor* method_descriptor = service_descriptor->method(i);
+-          std::string method_name = method_descriptor->name();
++          const std::string method_name(method_descriptor->name());
+           m_methods[method_name] = method_descriptor;
+ 
++          const std::string input_type_name(method_descriptor->input_type()->name());
++          const std::string output_type_name(method_descriptor->output_type()->name());
++
+           std::string input_type_desc, output_type_desc;
+-          dyn_decoder.GetServiceMessageDescFromType(service_descriptor, method_descriptor->input_type()->name(), input_type_desc, error_s);
+-          dyn_decoder.GetServiceMessageDescFromType(service_descriptor, method_descriptor->output_type()->name(), output_type_desc, error_s);
++          dyn_decoder.GetServiceMessageDescFromType(service_descriptor, input_type_name, input_type_desc, error_s);
++          dyn_decoder.GetServiceMessageDescFromType(service_descriptor, output_type_name, output_type_desc, error_s);
+ 
+           SServiceMethodInformation method_info{
+             method_name,
+-            SDataTypeInformation{method_descriptor->input_type()->name(), "proto", input_type_desc},
+-            SDataTypeInformation{method_descriptor->output_type()->name(), "proto", output_type_desc}
++            SDataTypeInformation{input_type_name, "proto", input_type_desc},
++            SDataTypeInformation{output_type_name, "proto", output_type_desc}
+           };
+ 
+           SetMethodCallback(method_info,
+diff --git a/serialization/protobuf/protobuf/src/ecal_proto_decoder.cpp b/serialization/protobuf/protobuf/src/ecal_proto_decoder.cpp
+index d9053cf..fb8e159 100644
+--- a/serialization/protobuf/protobuf/src/ecal_proto_decoder.cpp
++++ b/serialization/protobuf/protobuf/src/ecal_proto_decoder.cpp
+@@ -49,11 +49,11 @@ namespace protobuf
+ 
+     if (!is_Array_)
+     {
+-      visitor->ScalarMessageStart({ name_, prefix_, (int)index_, msg_.GetTypeName()}, GetProtoMessageFieldNames(descriptor));
++      visitor->ScalarMessageStart({ name_, prefix_, (int)index_, std::string(msg_.GetTypeName())}, GetProtoMessageFieldNames(descriptor));
+     }
+     else
+     {
+-      visitor->ArrayMessageStart({ name_, prefix_, (int)index_, msg_.GetTypeName()}, GetProtoMessageFieldNames(descriptor));
++      visitor->ArrayMessageStart({ name_, prefix_, (int)index_, std::string(msg_.GetTypeName())}, GetProtoMessageFieldNames(descriptor));
+     }
+ 
+     std::string complete_message_name = CreateCompleteMessageName(name_, prefix_);
+@@ -62,7 +62,9 @@ namespace protobuf
+     for (int i = 0; i < count; ++i)
+     {
+       auto field = descriptor->field(i);
+-      std::string child_message_name = CreateCompleteMessageName(field->name(), complete_message_name);
++      const std::string field_name(field->name());
++      const std::string field_type_name(field->type_name());
++      const std::string child_message_name = CreateCompleteMessageName(field_name, complete_message_name);
+ 
+       if (visitor->AcceptMessage(child_message_name))
+       {
+@@ -74,7 +76,7 @@ namespace protobuf
+         {
+           accept_complete_array = visitor->AcceptMessage(child_message_name + "[*]");
+           fsize = ref_ptr->FieldSize(msg_, field);
+-          visitor->ArrayStart({ field->name(), complete_message_name, field->number(), field->type_name() }, field->type(), fsize);
++          visitor->ArrayStart({ field_name, complete_message_name, field->number(), field_type_name }, field->type(), fsize);
+         }
+ 
+         const google::protobuf::FieldDescriptor::CppType fdt = field->cpp_type();
+@@ -83,7 +85,7 @@ namespace protobuf
+         case google::protobuf::FieldDescriptor::CPPTYPE_INT32:      // TYPE_INT32, TYPE_SINT32, TYPE_SFIXED32
+           if (field->is_repeated())
+           {
+-            MessageInfo info{field->name(), complete_message_name, 0, field->type_name()};
++            MessageInfo info{field_name, complete_message_name, 0, field_type_name};
+             for (int fnum = 0; fnum < fsize; ++fnum)
+             {
+               if (accept_complete_array || visitor->AcceptMessage(child_message_name + "[" + std::to_string(fnum) +"]"))
+@@ -95,13 +97,13 @@ namespace protobuf
+           }
+           else
+           {
+-            visitor->ScalarValueIntegral({ field->name(), complete_message_name, field->number(), field->type_name() }, ref_ptr->GetInt32(msg_, field));
++            visitor->ScalarValueIntegral({ field_name, complete_message_name, field->number(), field_type_name }, ref_ptr->GetInt32(msg_, field));
+           }
+           break;
+         case google::protobuf::FieldDescriptor::CPPTYPE_UINT32:     // TYPE_UINT32, TYPE_FIXED32
+           if (field->is_repeated())
+           {
+-            MessageInfo info{field->name(), complete_message_name, 0, field->type_name()};
++            MessageInfo info{field_name, complete_message_name, 0, field_type_name};
+             for (int fnum = 0; fnum < fsize; ++fnum)
+             {
+               if (accept_complete_array || visitor->AcceptMessage(child_message_name + "[" + std::to_string(fnum) + "]"))
+@@ -113,13 +115,13 @@ namespace protobuf
+           }
+           else
+           {
+-            visitor->ScalarValueIntegral({field->name(), complete_message_name, field->number(), field->type_name()}, ref_ptr->GetUInt32(msg_, field));
++            visitor->ScalarValueIntegral({field_name, complete_message_name, field->number(), field_type_name}, ref_ptr->GetUInt32(msg_, field));
+           }
+           break;
+         case google::protobuf::FieldDescriptor::CPPTYPE_INT64:      // TYPE_INT64, TYPE_SINT64, TYPE_SFIXED64
+           if (field->is_repeated())
+           {
+-            MessageInfo info{field->name(), complete_message_name, 0, field->type_name()};
++            MessageInfo info{field_name, complete_message_name, 0, field_type_name};
+             for (int fnum = 0; fnum < fsize; ++fnum)
+             {
+               if (accept_complete_array || visitor->AcceptMessage(child_message_name + "[" + std::to_string(fnum) + "]"))
+@@ -131,13 +133,13 @@ namespace protobuf
+           }
+           else
+           {
+-            visitor->ScalarValueIntegral({field->name(), complete_message_name, field->number(), field->type_name() }, ref_ptr->GetInt64(msg_, field));
++            visitor->ScalarValueIntegral({field_name, complete_message_name, field->number(), field_type_name }, ref_ptr->GetInt64(msg_, field));
+           }
+           break;
+         case google::protobuf::FieldDescriptor::CPPTYPE_UINT64:     // TYPE_UINT64, TYPE_FIXED64
+           if (field->is_repeated())
+           {
+-            MessageInfo info{field->name(), complete_message_name, 0, field->type_name()};
++            MessageInfo info{field_name, complete_message_name, 0, field_type_name};
+             for (int fnum = 0; fnum < fsize; ++fnum)
+             {
+               if (accept_complete_array || visitor->AcceptMessage(child_message_name + "[" + std::to_string(fnum) + "]"))
+@@ -149,13 +151,13 @@ namespace protobuf
+           }
+           else
+           {
+-            visitor->ScalarValueIntegral({field->name(), complete_message_name, field->number(), field->type_name() }, ref_ptr->GetUInt64(msg_, field));
++            visitor->ScalarValueIntegral({field_name, complete_message_name, field->number(), field_type_name }, ref_ptr->GetUInt64(msg_, field));
+           }
+           break;
+         case google::protobuf::FieldDescriptor::CPPTYPE_FLOAT:      // TYPE_FLOAT
+           if (field->is_repeated())
+           {
+-            MessageInfo info{field->name(), complete_message_name, 0, field->type_name()};
++            MessageInfo info{field_name, complete_message_name, 0, field_type_name};
+             for (int fnum = 0; fnum < fsize; ++fnum)
+             {
+               if (accept_complete_array || visitor->AcceptMessage(child_message_name + "[" + std::to_string(fnum) + "]"))
+@@ -167,13 +169,13 @@ namespace protobuf
+           }
+           else
+           {
+-            visitor->ScalarValueIntegral({field->name(), complete_message_name, field->number(), field->type_name() }, ref_ptr->GetFloat(msg_, field));
++            visitor->ScalarValueIntegral({field_name, complete_message_name, field->number(), field_type_name }, ref_ptr->GetFloat(msg_, field));
+           }
+           break;
+         case google::protobuf::FieldDescriptor::CPPTYPE_DOUBLE:     // TYPE_DOUBLE
+           if (field->is_repeated())
+           {
+-            MessageInfo info{field->name(), complete_message_name, 0, field->type_name()};
++            MessageInfo info{field_name, complete_message_name, 0, field_type_name};
+             for (int fnum = 0; fnum < fsize; ++fnum)
+             {
+               if (accept_complete_array || visitor->AcceptMessage(child_message_name + "[" + std::to_string(fnum) + "]"))
+@@ -185,13 +187,13 @@ namespace protobuf
+           }
+           else
+           {
+-            visitor->ScalarValueIntegral({field->name(), complete_message_name, field->number(), field->type_name() }, ref_ptr->GetDouble(msg_, field));
++            visitor->ScalarValueIntegral({field_name, complete_message_name, field->number(), field_type_name }, ref_ptr->GetDouble(msg_, field));
+           }
+           break;
+         case google::protobuf::FieldDescriptor::CPPTYPE_BOOL:       // TYPE_BOOL
+           if (field->is_repeated())
+           {
+-            MessageInfo info{field->name(), complete_message_name, 0, field->type_name()};
++            MessageInfo info{field_name, complete_message_name, 0, field_type_name};
+             for (int fnum = 0; fnum < fsize; ++fnum)
+             {
+               if (accept_complete_array || visitor->AcceptMessage(child_message_name + "[" + std::to_string(fnum) + "]"))
+@@ -203,31 +205,31 @@ namespace protobuf
+           }
+           else
+           {
+-            visitor->ScalarValueIntegral({field->name(), complete_message_name, field->number() , field->type_name()}, ref_ptr->GetBool(msg_, field));
++            visitor->ScalarValueIntegral({field_name, complete_message_name, field->number() , field_type_name}, ref_ptr->GetBool(msg_, field));
+           }
+           break;
+         case google::protobuf::FieldDescriptor::CPPTYPE_ENUM:       // TYPE_ENUM
+           if (field->is_repeated())
+           {
+-            MessageInfo info{field->name(), complete_message_name, 0, field->type_name()};
++            MessageInfo info{field_name, complete_message_name, 0, field_type_name};
+             for (int fnum = 0; fnum < fsize; ++fnum)
+             {
+               if (accept_complete_array || visitor->AcceptMessage(child_message_name + "[" + std::to_string(fnum) + "]"))
+               {
+                 info.id = fnum;
+-                visitor->ArrayValueEnum(info, ref_ptr->GetRepeatedEnum(msg_, field, fnum)->number(), ref_ptr->GetRepeatedEnum(msg_, field, fnum)->name());
++                visitor->ArrayValueEnum(info, ref_ptr->GetRepeatedEnum(msg_, field, fnum)->number(), std::string(ref_ptr->GetRepeatedEnum(msg_, field, fnum)->name()));
+               }
+             }
+           }
+           else
+           {
+-            visitor->ScalarValueEnum({field->name(), complete_message_name, field->number(), field->type_name() }, ref_ptr->GetEnum(msg_, field)->number(), ref_ptr->GetEnum(msg_, field)->name());
++            visitor->ScalarValueEnum({field_name, complete_message_name, field->number(), field_type_name }, ref_ptr->GetEnum(msg_, field)->number(), std::string(ref_ptr->GetEnum(msg_, field)->name()));
+           }
+           break;
+         case google::protobuf::FieldDescriptor::CPPTYPE_STRING:     // TYPE_STRING, TYPE_BYTES
+           if (field->is_repeated())
+           {
+-            MessageInfo info{field->name(), complete_message_name, 0, field->type_name()};
++            MessageInfo info{field_name, complete_message_name, 0, field_type_name};
+             for (int fnum = 0; fnum < fsize; ++fnum)
+             {
+               if (accept_complete_array || visitor->AcceptMessage(child_message_name + "[" + std::to_string(fnum) + "]"))
+@@ -248,11 +250,11 @@ namespace protobuf
+           {
+             if (field->type() == google::protobuf::FieldDescriptor::TYPE_STRING)
+             {
+-              visitor->ScalarValueString({field->name(), complete_message_name, field->number(), field->type_name()}, ref_ptr->GetString(msg_, field));
++              visitor->ScalarValueString({field_name, complete_message_name, field->number(), field_type_name}, ref_ptr->GetString(msg_, field));
+             }
+             else // TYPE_BYTES
+             {
+-              visitor->ScalarValueBytes({field->name(), complete_message_name, field->number(), field->type_name() }, ref_ptr->GetString(msg_, field));
++              visitor->ScalarValueBytes({field_name, complete_message_name, field->number(), field_type_name }, ref_ptr->GetString(msg_, field));
+             }
+           }
+           break;
+@@ -266,13 +268,13 @@ namespace protobuf
+               {
+                 const google::protobuf::Message& msg = ref_ptr->GetRepeatedMessage(msg_, field, fnum);
+                 std::stringstream name;
+-                name << field->name() << "[" << fnum << "]";
++                name << field_name << "[" << fnum << "]";
+ 
+                 // do not process default messages to avoid infinite recursions.
+                 std::vector<const google::protobuf::FieldDescriptor*> msg_fields;
+                 msg.GetReflection()->ListFields(msg, &msg_fields);
+                 
+-                if (prefix_.find(field->name()) == std::string::npos || !msg_fields.empty())
++                if (prefix_.find(field_name) == std::string::npos || !msg_fields.empty())
+                   ProcProtoMsg(msg, name.str(), complete_message_name, true, fnum);
+               }
+             }
+@@ -285,8 +287,8 @@ namespace protobuf
+             std::vector<const google::protobuf::FieldDescriptor*> msg_fields;
+             msg.GetReflection()->ListFields(msg, &msg_fields);
+ 
+-            if (prefix_.find(field->name()) == std::string::npos || !msg_fields.empty())
+-              ProcProtoMsg(msg, field->name(), complete_message_name, false, field->number());
++            if (prefix_.find(field_name) == std::string::npos || !msg_fields.empty())
++              ProcProtoMsg(msg, field_name, complete_message_name, false, field->number());
+           }
+         }
+         break;

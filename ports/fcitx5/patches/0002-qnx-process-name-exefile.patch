@@ -1,0 +1,38 @@
+QNX: the name of a process from /proc/<pid>/exefile
+
+getProcessName() reads the symbolic link /proc/<pid>/exe. QNX's process
+file system has no such link: /proc/<pid>/exefile is a file whose content
+is the path of the program. The name is used to tell the programs that
+connect through XIM and the IBus front end apart (per-program settings).
+
+Upstream-Status: QNX-specific
+
+--- a/src/lib/fcitx-utils/misc.cpp
++++ b/src/lib/fcitx-utils/misc.cpp
+@@ -143,6 +143,26 @@ std::string getProcessName(pid_t pid) {
+ #elif defined(_WIN32)
+     FCITX_UNUSED(pid);
+     return {};
++#elif defined(__QNX__)
++    // QNX's /proc/<pid>/exefile is not a symbolic link: it is a file whose
++    // content is the path of the program.
++    auto path = std::format("/proc/{}/exefile", pid);
++    std::string exe;
++    if (std::FILE *file = std::fopen(path.c_str(), "r")) {
++        char buffer[1024];
++        size_t len;
++        while ((len = std::fread(buffer, 1, sizeof(buffer), file)) > 0) {
++            exe.append(buffer, len);
++        }
++        std::fclose(file);
++    }
++    while (!exe.empty() && (exe.back() == '\0' || exe.back() == '\n')) {
++        exe.pop_back();
++    }
++    if (exe.empty()) {
++        return {};
++    }
++    return fs::baseName(exe);
+ #else
+     auto path = std::format("/proc/{}/exe", pid);
+     if (auto link = fs::readlink(path)) {

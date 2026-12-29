@@ -1,4 +1,4 @@
-# python3-fastmcp-slim 4.2.10
+# python3-fastmcp-slim 4.2.11
 
 > FastMCP framework code: MCP servers and clients from Python functions
 
@@ -6,8 +6,8 @@
 
 | | |
 |---|---|
-| Upstream | https://files.pythonhosted.org/packages/ef/1b/79540a36ae7a96785e2dab0967fc3462abb9f58cf268b37c56fd16b8c57d/fastmcp_slim-4.2.10-py3-none-any.whl |
-| SHA-256 | `9f766c00705f6922cd005a5d177439dc7957538ef4870457b9ca7b85b918b2d5` |
+| Upstream | https://files.pythonhosted.org/packages/24/9a/136f034a821ce1382911ebae93a5a5f27407a36da4b5760db5824afdacc7/fastmcp_slim-4.2.11-py3-none-any.whl |
+| SHA-256 | `a7ca6d08c609a645ffb8931c37b4a5c7efbabdc8a965871f9ae3885c658e3649` |
 | Build system | custom (see recipe) |
 | QNX patches | 0 |
 | Build dependencies | [`python3`](../python3/) [`python3-exceptiongroup`](../python3-exceptiongroup/) [`python3-mcp-types`](../python3-mcp-types/) [`python3-platformdirs`](../python3-platformdirs/) [`python3-pydantic`](../python3-pydantic/) [`python3-pydantic-settings`](../python3-pydantic-settings/) [`python3-email-validator`](../python3-email-validator/) [`python3-python-dotenv`](../python3-python-dotenv/) [`python3-rich`](../python3-rich/) [`python3-typing-extensions`](../python3-typing-extensions/) |
@@ -79,10 +79,10 @@ source ./env.sh aarch64le              # or x86_64; once per shell
 ### 2. Get the upstream source
 
 ```bash
-URL=https://files.pythonhosted.org/packages/ef/1b/79540a36ae7a96785e2dab0967fc3462abb9f58cf268b37c56fd16b8c57d/fastmcp_slim-4.2.10-py3-none-any.whl
+URL=https://files.pythonhosted.org/packages/24/9a/136f034a821ce1382911ebae93a5a5f27407a36da4b5760db5824afdacc7/fastmcp_slim-4.2.11-py3-none-any.whl
 mkdir -p dist src/python3-fastmcp-slim
 curl -fL -o dist/$(basename $URL) $URL
-echo "9f766c00705f6922cd005a5d177439dc7957538ef4870457b9ca7b85b918b2d5  dist/$(basename $URL)" | sha256sum -c -
+echo "a7ca6d08c609a645ffb8931c37b4a5c7efbabdc8a965871f9ae3885c658e3649  dist/$(basename $URL)" | sha256sum -c -
 tar xf dist/$(basename $URL) -C src/python3-fastmcp-slim --strip-components=1
 ```
 
@@ -115,7 +115,7 @@ Or all of steps 2–4 at once: `./scripts/qnxbuild -a $QNX_ARCH python3-fastmcp-
 
 ### 5. What it installs
 
-295 files under `/usr/local`, 1 programs.
+298 files under `/usr/local`, 1 programs.
 
 ```
 /usr/local/bin/fastmcp
@@ -130,7 +130,7 @@ The complete list is `stage/<arch>/.manifest/python3-fastmcp-slim` after a build
 ls dists/8.0/*/ | grep '^python3-fastmcp-slim-'
 ```
 
-This writes `python3-fastmcp-slim-<ver>-r0.tar.gz` (run time) and `python3-fastmcp-slim-dev-<ver>-r0.tar.gz` (headers, pkg-config, CMake files, static libraries), the matching `.apk` files, and updates the repository index. The run-time dependencies recorded in the package are computed from the binaries.
+This writes `python3-fastmcp-slim-<ver>-r0.tar.gz` (run time), the matching `.apk` files, and updates the repository index. The run-time dependencies recorded in the package are computed from the binaries.
 
 ## Run it on a target
 
@@ -200,14 +200,16 @@ Results recorded in [`tests/results/`](../../tests/results/) (`scripts/record-re
 |---|---|---|---|---|---|---|
 | aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | python3-fastmcp-slim 4.2.8-r0 | ✅ PASS | 2026-12-12 | [log](../../tests/logs/8.0.6/aarch64le/python3-fastmcp-slim-4.2.8-r0.log) |
 | aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | python3-fastmcp-slim 4.2.10-r0 | ✅ PASS | 2026-12-21 | [log](../../tests/logs/8.0.6/aarch64le/python3-fastmcp-slim-4.2.10-r0.log) |
+| aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | python3-fastmcp-slim 4.2.11-r0 | ✅ PASS | 2026-12-29 | [log](../../tests/logs/8.0.6/aarch64le/python3-fastmcp-slim-4.2.11-r0.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | python3-fastmcp-slim 4.2.8-r0 | ✅ PASS | 2026-12-12 | [log](../../tests/logs/8.0.6/x86_64/python3-fastmcp-slim-4.2.8-r0.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | python3-fastmcp-slim 4.2.10-r0 | ✅ PASS | 2026-12-21 | [log](../../tests/logs/8.0.6/x86_64/python3-fastmcp-slim-4.2.10-r0.log) |
+| x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | python3-fastmcp-slim 4.2.11-r0 | ✅ PASS | 2026-12-29 | [log](../../tests/logs/8.0.6/x86_64/python3-fastmcp-slim-4.2.11-r0.log) |
 
 The targets are stock QNX SDP 8.0 QEMU images; [docs/qemu-test-vms.md](../../docs/qemu-test-vms.md) shows how to build the same ones and run the same commands yourself.
 
 ## Versions
 
-This recipe builds **4.2.10**. Kept from earlier: `4.2.8` ([recipe and patches](versions/4.2.8/)). Every version stays available: packages in `dists/8.0/<arch>/` (`apk add python3-fastmcp-slim=<version>`), sources in `ported/python3-fastmcp-slim/<version>/`, results per version in `tests/results/`. Newer upstream releases: `scripts/check-updates python3-fastmcp-slim`; port one with `scripts/port-update python3-fastmcp-slim`.
+This recipe builds **4.2.11**. Kept from earlier: `4.2.10` ([recipe and patches](versions/4.2.10/)), `4.2.8` ([recipe and patches](versions/4.2.8/)). Every version stays available: packages in `dists/8.0/<arch>/` (`apk add python3-fastmcp-slim=<version>`), sources in `ported/python3-fastmcp-slim/<version>/`, results per version in `tests/results/`. Newer upstream releases: `scripts/check-updates python3-fastmcp-slim`; port one with `scripts/port-update python3-fastmcp-slim`.
 
 <details><summary>recipe.sh</summary>
 
@@ -223,9 +225,9 @@ This recipe builds **4.2.10**. Kept from earlier: `4.2.8` ([recipe and patches](
 # (qnx_py_scripts); it needs the fastmcp port's dependencies.
 # Pure Python: the published wheel is platform independent, so it is
 # installed as released (see scripts/lib/pywheel.sh).
-VERSION=4.2.10
-TARBALL=https://files.pythonhosted.org/packages/ef/1b/79540a36ae7a96785e2dab0967fc3462abb9f58cf268b37c56fd16b8c57d/fastmcp_slim-4.2.10-py3-none-any.whl
-SHA256=9f766c00705f6922cd005a5d177439dc7957538ef4870457b9ca7b85b918b2d5
+VERSION=4.2.11
+TARBALL=https://files.pythonhosted.org/packages/24/9a/136f034a821ce1382911ebae93a5a5f27407a36da4b5760db5824afdacc7/fastmcp_slim-4.2.11-py3-none-any.whl
+SHA256=a7ca6d08c609a645ffb8931c37b4a5c7efbabdc8a965871f9ae3885c658e3649
 DEPS="python3 python3-exceptiongroup python3-mcp-types python3-platformdirs python3-pydantic python3-pydantic-settings python3-email-validator python3-python-dotenv python3-rich python3-typing-extensions"
 # Python modules are imported, not linked: what they need is named here.
 RUNTIME_DEPS="python3 python3-exceptiongroup python3-mcp-types python3-platformdirs python3-pydantic python3-pydantic-settings python3-email-validator python3-python-dotenv python3-rich python3-typing-extensions"

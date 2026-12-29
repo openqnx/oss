@@ -1,0 +1,19 @@
+pkg-config: name the Abseil libraries the public headers use
+
+sentencepiece_processor.h includes absl/status/status.h and
+absl/strings/string_view.h since 0.2.2 and its functions return
+absl::Status, whose inline members call into libabsl_status. A program that
+links only what sentencepiece.pc names fails with "undefined reference to
+symbol absl::status_internal::StatusRep::Unref ... DSO missing from command
+line". The two Abseil modules are added to Requires.
+
+Upstream-Status: Pending
+
+--- a/sentencepiece.pc.in
++++ b/sentencepiece.pc.in
+@@ -9,4 +9,5 @@
+ Version: @PROJECT_VERSION@
+ Libs: -L${libdir} -lsentencepiece -lsentencepiece_train
+ Cflags: -I${includedir}
++Requires: absl_status absl_strings
+ Requires.private: @libprotobuf_lite@

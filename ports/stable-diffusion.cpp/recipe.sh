@@ -1,9 +1,9 @@
 # stable-diffusion.cpp: Stable Diffusion / FLUX image generation in C/C++ on
 # ggml, CPU inference (the sd command and the library), with QNX's changes
-# (patches/0001, from github.com/qnx-ports/stable-diffusion.cpp; the commit
-# QNX's port is based on).
-VERSION=0_git20260601; GIT=https://github.com/leejet/stable-diffusion.cpp.git; COMMIT=7948df8ac1070f5f6881b8d34675821893eb97d6
-DEPS=""
+# (patches/0001, from github.com/qnx-ports/stable-diffusion.cpp, carried to
+# this newer commit). The commands download models over HTTPS with openssl.
+VERSION=0_git20261227; GIT=https://github.com/leejet/stable-diffusion.cpp.git; COMMIT=400a53052b71177602590abfb33f8a39829d7d0a
+DEPS="openssl"
 BUILDSYS=cmake
 # It carries its own ggml (libggml*.so, ggml.h), as stable-diffusion.cpp and
 # whisper.cpp each do, in versions that are not interchangeable: each gets a

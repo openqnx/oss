@@ -1,0 +1,75 @@
+Build with the run-time library of GCC 14
+
+Why: this release expects the GNAT run-time of a later compiler. GNAT 14 has no
+Ada.Calendar.Conversions.To_Unix_Time_64 (To_Unix_Time returns a 64-bit long on
+the 64-bit systems this is built for), and struct timeval is declared in
+GNAT.Sockets.Thin_Common or in System.C_Time, depending on the 14.x build: a
+declaration of its own does for both. The third difference,
+GNAT.Source_Info.Line as a static function (GPR.Snames), is handled in the
+recipe, which writes the numbers.
+Upstream-Status: Inappropriate [older compiler]
+
+diff --git a/gpr/src/gpr-compilation-protocol.adb b/gpr/src/gpr-compilation-protocol.adb
+index 158a916..aef8cb8 100644
+--- a/gpr/src/gpr-compilation-protocol.adb
++++ b/gpr/src/gpr-compilation-protocol.adb
+@@ -979,7 +979,7 @@ package body GPR.Compilation.Protocol is
+         (Path_Name,
+          To_Ada
+            (Long_Long_Integer
+-              (Conversions.To_Unix_Time_64
++              (Conversions.To_Unix_Time
+                  (Time_Of
+                     (TS (1, 4), TS (5, 6), TS (7, 8),
+                      TS (9, 10), TS (11, 12), TS (13, 14))))));
+diff --git a/gpr/src/gpr-util-put_resource_usage__unix.adb b/gpr/src/gpr-util-put_resource_usage__unix.adb
+index a0c2db4..03860f2 100644
+--- a/gpr/src/gpr-util-put_resource_usage__unix.adb
++++ b/gpr/src/gpr-util-put_resource_usage__unix.adb
+@@ -22,17 +22,22 @@
+ --                                                                          --
+ ------------------------------------------------------------------------------
+ 
+-pragma Warnings (Off, "is an internal GNAT unit");
+-with GNAT.Sockets.Thin_Common;
+-pragma Warnings (On, "is an internal GNAT unit");
++with Interfaces;
+ 
+ separate (GPR.Util)
+ procedure Put_Resource_Usage (Filename : String) is
+-   package STC renames GNAT.Sockets.Thin_Common;
++
++   --  struct timeval of 64-bit systems: tv_usec has 32 or (little-endian) 64
++   --  bits, its value is below 1_000_000
++   type timeval is record
++      tv_sec  : Long_Integer;
++      tv_usec : Interfaces.Integer_32;
++      Unused  : Interfaces.Integer_32;
++   end record with Convention => C;
+ 
+    type Rusage is record
+-      ru_utime    : STC.timeval;  -- user time used
+-      ru_stime    : STC.timeval;  -- system time used
++      ru_utime    : timeval;  -- user time used
++      ru_stime    : timeval;  -- system time used
+       ru_maxrss   : Long_Integer; -- maximum resident set size
+       ru_ixrss    : Long_Integer; -- integral shared memory size
+       ru_idrss    : Long_Integer; -- integral unshared data size
+@@ -66,7 +71,7 @@ procedure Put_Resource_Usage (Filename : String) is
+       Longs : array (1 .. 14) of Long_Integer
+         with Import, Convention => C, Address => Usage.ru_maxrss'Address;
+ 
+-      procedure Print (This : STC.timeval);
++      procedure Print (This : timeval);
+ 
+       function Getrusage (Who : Integer; usage : out Rusage) return Integer
+         with Import, Convention => C;
+@@ -75,7 +80,7 @@ procedure Put_Resource_Usage (Filename : String) is
+       -- Print --
+       -----------
+ 
+-      procedure Print (This : STC.timeval) is
++      procedure Print (This : timeval) is
+ 
+          function No_1st_Space (S : String) return String is
+            (if S /= "" and then S (S'First) = ' '

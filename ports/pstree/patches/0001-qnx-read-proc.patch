@@ -1,0 +1,128 @@
+QNX: read the process table directly
+
+pstree runs "ps" on systems it has no code for. A QNX image does not need to
+have ps, and QNX's has other columns than "ps -ef" of the HP-UX branch taken
+by default. Read /proc instead, as the Linux branch does: DCMD_PROC_INFO on
+/proc/PID/ctl gives parent, group, user and number of threads, and
+/proc/PID/cmdline the arguments (/proc/PID/exefile when there are none).
+
+Upstream-Status: Pending
+---
+diff --git a/pstree.c b/pstree.c
+index 78d78ae..4d150ea 100644
+--- a/pstree.c
++++ b/pstree.c
+@@ -125,6 +125,23 @@ extern getargs(struct ProcInfo *, int, char *, int);
+ #  define PSCMD 	"ps laxw"
+ #  define PSFORMAT 	"%*s %ld %ld %ld %*d %*g %*d %*d %*21c %*s %[^\n]"
+ /************************************************************************/
++#elif defined(__QNX__)	/* QNX: the process manager is asked directly */
++#  define USE_GetProcessesDirect
++#  include <ctype.h>
++#  include <devctl.h>
++#  include <dirent.h>
++#  include <errno.h>
++#  include <fcntl.h>
++#  include <stdint.h>
++#  include <sys/procfs.h>
++#  define UID2USER
++#  define HAS_PGID
++/* Only for -f, which reads the output of this command from a file */
++#  define PSCMD 	"ps -A -o uid,pid,ppid,pgid,args"
++#  define PSFORMAT 	"%ld %ld %ld %ld %[^\n]"
++#  define PSVARS	&P[i].uid, &P[i].pid, &P[i].ppid, &P[i].pgid, P[i].cmd
++#  define PSVARSN	5
++/************************************************************************/
+ #else			/* HP-UX, A/UX etc. */
+ #  define PSCMD 	"ps -ef"
+ #  define PSFORMAT 	"%s %ld %ld %*20c %*s %[^\n]"
+@@ -449,6 +466,89 @@ static int GetProcessesDirect(void) {
+ }
+ #endif /* __linux */
+ 
++#ifdef __QNX__
++static ssize_t ReadProcFile(long pid, const char *what, char *buf, size_t size) {
++  char path[64];
++  ssize_t n;
++  int fd;
++
++  snprintf(path, sizeof(path), "/proc/%ld/%s", pid, what);
++  fd = open(path, O_RDONLY);
++  if (fd == -1) return -1;
++  n = read(fd, buf, size - 1);
++  close(fd);
++  buf[n > 0 ? n : 0] = '\0';
++  return n;
++}
++
++static int GetProcessesDirect(void) {
++  DIR *dir;
++  struct dirent *de;
++  int num = 0, max = 0;
++
++  dir = opendir("/proc");
++  if (dir == NULL) {
++    fprintf(stderr, "%s: Cannot open /proc: %s\n", Progname, strerror(errno));
++    exit(1);
++  }
++  while ((de = readdir(dir)) != NULL) {
++    procfs_info info;
++    struct Proc *p;
++    char path[64];
++    ssize_t n;
++    long pid;
++    int fd, err;
++
++    if (!isdigit((unsigned char)de->d_name[0])) continue; /* "self", "boot" */
++    pid = atol(de->d_name);
++    snprintf(path, sizeof(path), "/proc/%ld/ctl", pid);
++    fd = open(path, O_RDONLY);
++    if (fd == -1) continue; /* process vanished since readdir() */
++    memset(&info, 0, sizeof(info));
++    err = devctl(fd, DCMD_PROC_INFO, &info, sizeof(info), NULL);
++    close(fd);
++    if (err != EOK) continue;
++
++    if (num == max) {
++      max = max ? 2 * max : 128;
++      P = realloc(P, max * sizeof(struct Proc));
++      if (P == NULL) {
++	fprintf(stderr, "Problems with realloc.\n");
++	exit(1);
++      }
++    }
++    p = &P[num];
++    memset(p, 0, sizeof(*p));
++    p->uid  = info.euid;
++    p->pid  = info.pid;
++    p->ppid = info.parent; /* pid 1 is its own parent; MakeTree() allows that */
++    p->pgid = info.pgrp;
++    p->thcount = info.num_threads;
++    uid2user(p->uid, p->name, sizeof(p->name));
++
++    n = ReadProcFile(pid, "cmdline", p->cmd, sizeof(p->cmd));
++    if (n > 0) { /* arguments end in NUL */
++      while (n > 0 && p->cmd[n-1] == '\0') n--;
++      while (n-- > 0) if (iscntrl((unsigned char)p->cmd[n])) p->cmd[n] = ' ';
++    }
++    if (p->cmd[0] == '\0' &&
++	ReadProcFile(pid, "exefile", p->cmd, sizeof(p->cmd)) <= 0)
++      snprintf(p->cmd, sizeof(p->cmd), "?");
++
++#ifdef DEBUG
++    if (debug) fprintf(stderr,
++		       "uid=%5ld, name=%8s, pid=%5ld, ppid=%5ld, pgid=%5ld, thcount=%ld, cmd='%s'\n",
++		       p->uid, p->name, p->pid, p->ppid, p->pgid, p->thcount, p->cmd);
++#endif
++    p->parent = p->child = p->sister = -1;
++    p->print  = FALSE;
++    num++;
++  }
++  closedir(dir);
++  return num;
++}
++#endif /* __QNX__ */
++
+ static int GetProcesses(void) {
+   FILE *tn;
+   int i = 0;

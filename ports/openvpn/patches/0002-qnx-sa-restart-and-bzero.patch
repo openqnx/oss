@@ -1,0 +1,35 @@
+QNX: SA_RESTART and bzero()
+
+QNX 8.0 does not implement SA_RESTART; its <signal.h> leaves the name
+undefined, and sig.c does not compile. Define it as 0 for the QNX target:
+no restart is requested, which is what QNX does anyway, and openvpn's
+event loop already handles interrupted calls.
+
+QNX has no bzero() either (neither a declaration nor the function); the
+routing socket code in route.c uses it. Map it to memset().
+
+Upstream-Status: QNX-specific
+
+--- a/src/openvpn/syshead.h
++++ b/src/openvpn/syshead.h
+@@ -298,6 +298,20 @@
+ 
+ #endif /* TARGET_FREEBSD */
+ 
++#ifdef TARGET_QNX
++/* QNX has no bzero(), which the routing socket code uses */
++#include <string.h>
++#ifndef bzero
++#define bzero(p, n) memset((p), 0, (n))
++#endif
++/* QNX does not implement SA_RESTART and its <signal.h> does not define it:
++ * a handler never restarts the interrupted call, which the event loop
++ * handles (EINTR) */
++#ifndef SA_RESTART
++#define SA_RESTART 0
++#endif
++#endif /* TARGET_QNX */
++
+ #ifdef TARGET_NETBSD
+ 
+ #ifdef HAVE_NET_IF_TUN_H

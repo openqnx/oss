@@ -1,6 +1,6 @@
 # pinocchio 4.2.0
 
-> Rigid body dynamics library (kinematics, RNEA, CRBA, ABA, URDF models) on Eigen
+> Rigid body dynamics library (kinematics, RNEA, CRBA, ABA, URDF models, collision and distance queries on Coal) on Eigen
 
 **🔴 Dependent** — Needs other components **to build and at run time**. `oss-get` installs the run-time ones with it.
 
@@ -9,10 +9,10 @@
 | Upstream | https://github.com/stack-of-tasks/pinocchio.git (tag `v4.2.0`) |
 | Build system | CMake |
 | QNX patches | 0 |
-| Build dependencies | [`eigen`](../eigen/) [`boost`](../boost/) [`urdfdom`](../urdfdom/) [`urdfdom_headers`](../urdfdom_headers/) [`console_bridge`](../console_bridge/) [`tinyxml2`](../tinyxml2/) |
-| Run-time dependencies | [`boost`](../boost/) [`urdfdom`](../urdfdom/) |
+| Build dependencies | [`eigen`](../eigen/) [`boost`](../boost/) [`urdfdom`](../urdfdom/) [`urdfdom_headers`](../urdfdom_headers/) [`console_bridge`](../console_bridge/) [`tinyxml2`](../tinyxml2/) [`coal`](../coal/) [`octomap`](../octomap/) |
+| Run-time dependencies | [`boost`](../boost/) [`coal`](../coal/) [`octomap`](../octomap/) [`urdfdom`](../urdfdom/) |
 | Targets | QNX SDP 8.0 — `aarch64le`, `x86_64` |
-| On-target test | [`test_pinocchio`](../../tests/src/) |
+| On-target test | [`test_pinocchio_collision`](../../tests/src/) |
 
 ## Install and remove on a target
 
@@ -31,8 +31,8 @@ Each package's page gives the exact file, URL, SHA-256 and dependencies per arch
 ```sh
 # on the QNX target, as root
 apk add pinocchio pinocchio-dev
-apk add qnx-test-pinocchio && /usr/local/bin/qnx-port-tests/test_pinocchio    # its on-target test, from tests-8.0.6-<arch>-p
-apk del pinocchio pinocchio-dev qnx-test-pinocchio
+apk add qnx-test-pinocchio-collision && /usr/local/bin/qnx-port-tests/test_pinocchio_collision    # its on-target test, from tests-8.0.6-<arch>-p
+apk del pinocchio pinocchio-dev qnx-test-pinocchio-collision
 ```
 
 By hand (B-2), from the release `packages-8.0.6-<arch>-p`; take `<file>` and `<sha256>` from the package's page (or its release's `INDEX`: `name|version|depends|file|sha256|...`), and install its dependencies first, the same way:
@@ -67,15 +67,15 @@ source ./env.sh aarch64le              # or x86_64; once per shell
 
 `env.sh` sets up the cross compiler (`qcc`/`q++`), the staging tree `stage/<arch>/usr/local` (= `/usr/local` on the target), pkg-config, and the CMake/Meson toolchain files.
 
-**Build the dependencies first** (13 component(s)), or let `qnxbuild` do it:
+**Build the dependencies first** (17 component(s)), or let `qnxbuild` do it:
 
 ```bash
-./scripts/qnxbuild eigen boost urdfdom urdfdom_headers console_bridge tinyxml2
+./scripts/qnxbuild eigen boost urdfdom urdfdom_headers console_bridge tinyxml2 coal octomap
 ```
 
-<details><summary>Full build chain (13)</summary>
+<details><summary>Full build chain (17)</summary>
 
-[`boost`](../boost/) [`bzip2`](../bzip2/) [`console_bridge`](../console_bridge/) [`eigen`](../eigen/) [`gettext`](../gettext/) [`libiconv`](../libiconv/) [`libunistring`](../libunistring/) [`ncurses`](../ncurses/) [`tinyxml2`](../tinyxml2/) [`urdfdom`](../urdfdom/) [`urdfdom_headers`](../urdfdom_headers/) [`xz`](../xz/) [`zlib`](../zlib/)
+[`assimp`](../assimp/) [`boost`](../boost/) [`bzip2`](../bzip2/) [`coal`](../coal/) [`console_bridge`](../console_bridge/) [`eigen`](../eigen/) [`gettext`](../gettext/) [`libiconv`](../libiconv/) [`libunistring`](../libunistring/) [`ncurses`](../ncurses/) [`octomap`](../octomap/) [`qhull`](../qhull/) [`tinyxml2`](../tinyxml2/) [`urdfdom`](../urdfdom/) [`urdfdom_headers`](../urdfdom_headers/) [`xz`](../xz/) [`zlib`](../zlib/)
 </details>
 
 ### 2. Get the upstream source
@@ -103,16 +103,19 @@ do_build() { cmake --build "$B" -j2; }
 
 Why the configuration looks like this (from [`recipe.sh`](recipe.sh)):
 
-- pinocchio: rigid body dynamics for poly-articulated systems (forward kinematics, Jacobians, RNEA, CRBA, ABA and their analytical derivatives) on Eigen, with a URDF parser built on urdfdom. Built: the C++ libraries (pinocchio_default, pinocchio_parsers and the pinocchio umbrella target) and the headers. Left out: the Python bindings (need eigenpy and a target Python build of Boost.Python), collision support (BUILD_WITH_COLLISION_SUPPORT needs coal/hpp-fcl, which is not ported here and would be a port of its own), SDF, CasADi/CppAD/autodiff, OpenMP, examples, utils, tests and benchmarks.
+- pinocchio: rigid body dynamics for poly-articulated systems (forward kinematics, Jacobians, RNEA, CRBA, ABA and their analytical derivatives) on Eigen, with a URDF parser built on urdfdom. Built: the C++ libraries (pinocchio_default, pinocchio_parsers, pinocchio_collision and the pinocchio umbrella target) and the headers. Collision support (BUILD_WITH_COLLISION_SUPPORT): geometry objects on the joints of a model, collision and distance queries and the broad-phase managers, on Coal; the URDF parser then also reads the collision and visual geometry of a robot description (meshes through Coal's loader). Left out: the Python bindings (need eigenpy and a target Python build of Boost.Python), SDF, CasADi/CppAD/autodiff, OpenMP (and with it the parallel collision algorithms), examples, utils, tests and benchmarks.
+- octomap: Coal's headers (octrees) make libpinocchio_collision link it directly.
 - The explicit template instantiations of the main library need 2-3 GB of memory per compiler process: two jobs, not one per core.
 
 Or all of steps 2–4 at once: `./scripts/qnxbuild -a $QNX_ARCH pinocchio`.
 
 ### 5. What it installs
 
-702 files under `/usr/local`: 6 shared-library entries, 688 headers.
+728 files under `/usr/local`: 8 shared-library entries, 712 headers.
 
 ```
+/usr/local/lib/libpinocchio_collision.so
+/usr/local/lib/libpinocchio_collision.so.4.2.0
 /usr/local/lib/libpinocchio_default.so
 /usr/local/lib/libpinocchio_default.so.4.2.0
 /usr/local/lib/libpinocchio_parsers.so
@@ -157,12 +160,12 @@ QNX has no `ld.so.conf`; make the libraries findable with `. /data/oss/etc/oss-e
 
 ### Test
 
-[`test_pinocchio`](../../tests/src/) links pinocchio the way an application would and checks its core API on the target. It is a package of its own, `qnx-test-pinocchio`, in the tests repository (`test_suites/8.0/<arch>/`, `scripts/qnxpkg --tests`; on GitHub the release `tests-8.0.6-<arch>-p`), which apk-setup adds next to the package repository:
+[`test_pinocchio_collision`](../../tests/src/) links pinocchio the way an application would and checks its core API on the target. It is a package of its own, `qnx-test-pinocchio-collision`, in the tests repository (`test_suites/8.0/<arch>/`, `scripts/qnxpkg --tests`; on GitHub the release `tests-8.0.6-<arch>-p`), which apk-setup adds next to the package repository:
 
 ```sh
 # on the target
-apk add qnx-test-pinocchio
-/usr/local/bin/qnx-port-tests/test_pinocchio
+apk add qnx-test-pinocchio-collision
+/usr/local/bin/qnx-port-tests/test_pinocchio_collision
 ```
 
 ```
@@ -171,61 +174,31 @@ apk add qnx-test-pinocchio
 PASS pinocchio
 ```
 
-`apk add qnx-port-tests` adds `run-on-target.sh`, which runs every installed test. Without apk: `./tests/build-tests.sh $QNX_ARCH`, copy `stage/$QNX_ARCH/usr/local/bin/qnx-port-tests/test_pinocchio` over and run it with `LD_LIBRARY_PATH=/usr/local/lib`; `./tests/make-bundle.sh && ./tests/deploy-and-run.sh <arch> <target>` runs every test at once.
+`apk add qnx-port-tests` adds `run-on-target.sh`, which runs every installed test. Without apk: `./tests/build-tests.sh $QNX_ARCH`, copy `stage/$QNX_ARCH/usr/local/bin/qnx-port-tests/test_pinocchio_collision` over and run it with `LD_LIBRARY_PATH=/usr/local/lib`; `./tests/make-bundle.sh && ./tests/deploy-and-run.sh <arch> <target>` runs every test at once.
 
 ## How it was verified
 
 1. **Built** from the original source with the patches above for `aarch64le`, `x86_64`, by `scripts/qnxbuild` from a clean build directory.
 2. **Staging audits** (`scripts/check-all`) over what it installs: every undefined symbol resolvable, no library taken from the SDP where this tree builds one, development links present, no duplicate files, no host binaries or build paths, no private copies of libc, every DT_NEEDED a plain soname.
-3. **On the target**: [`test_pinocchio`](../../tests/src/) -- a program linked against pinocchio the way an application would be -- run on QNX 8.0, each check printing `ok`/`FAIL`:
+3. **On the target**: [`test_pinocchio_collision`](../../tests/src/) -- a program linked against pinocchio the way an application would be -- run on QNX 8.0, each check printing `ok`/`FAIL`:
 
-   - pinocchio 4.2.0
-   - model dimensions
-   - joint lookup by name
-   - kinematic tree
-   - total mass
-   - tip frame exists
-   - FK: shoulder at the origin
-   - FK: elbow position
-   - FK: tip position
-   - FK: tip orientation
-   - FK: q = 0 hangs straight down
-   - FK: q1 = pi/2 is horizontal
-   - tip Jacobian (LOCAL_WORLD_ALIGNED)
-   - frame velocity = J * v
-   - centre of mass
-   - potential energy
-   - RNEA: no torque hanging at rest
-   - RNEA: static torque held horizontal
-   - free flyer: nq = 7, nv = 6
-   - free flyer: neutral configuration
-   - free flyer: integrate a translation
-   - free flyer: integrate a quarter turn about Z
-   - free flyer: difference inverts integrate
-   - URDF: string parsed
-   - URDF: robot name
-   - ... and 8 more
+   - model: one prismatic joint along X
+   - the pairs are (moving, fixed sphere) and (moving, box)
+   - q = 0: nearest points of the spheres are (0.2, 0, 0) and (0.7, 0, 0)
+   - q = 0: no collision
+   - q = 0: geometry placements
+   - q = 0.6: the spheres collide, the box pair does not
+   - q = 0.6: the moving sphere is at (0.6, 0, 0)
+   - q = 0.6: the same answer with stopAtFirstCollision
+   - q = 0.6 with the sphere pair deactivated: no collision reported
+   - activated again: collision
 
 Results recorded in [`tests/results/`](../../tests/results/) (`scripts/record-results`, `scripts/verify-on-target`):
 
 | Arch | Target | Installed from | Version | Result | Date | Log |
 |---|---|---|---|---|---|---|
-| aarch64le | QEMU aarch64le, vanilla mkqnximage image | apk:local-dists | pinocchio 3.9.0-r0 | ✅ PASS | 2026-11-13 | [log](../../tests/logs/aarch64le/pinocchio-3.9.0-r0.log) |
-| aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | pinocchio 3.9.0-r0 | ✅ PASS | 2026-11-25 | [log](../../tests/logs/8.0.6/aarch64le/pinocchio-3.9.0-r0.log) |
-| aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | pinocchio 3.9.0-r1 | ✅ PASS | 2026-11-27 | [log](../../tests/logs/8.0.6/aarch64le/pinocchio-3.9.0-r1.log) |
-| aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | pinocchio 3.9.0-r2 | ✅ PASS | 2026-12-08 | [log](../../tests/logs/8.0.6/aarch64le/pinocchio-3.9.0-r2.log) |
-| aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | pinocchio 4.1.0-r0 | ✅ PASS | 2026-12-22 | [log](../../tests/logs/8.0.6/aarch64le/pinocchio-4.1.0-r0.log) |
-| aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | pinocchio 4.1.0-r1 | ✅ PASS | 2026-12-25 | [log](../../tests/logs/8.0.6/aarch64le/pinocchio-4.1.0-r1.log) |
-| aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | pinocchio 4.2.0-r0 | ✅ PASS | 2026-12-25 | [log](../../tests/logs/8.0.6/aarch64le/pinocchio-4.2.0-r0.log) |
-| aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | pinocchio 4.2.0-r1 | ✅ PASS | 2026-12-25 | [log](../../tests/logs/8.0.6/aarch64le/pinocchio-4.2.0-r1.log) |
-| x86_64 | QEMU x86_64, vanilla mkqnximage image | apk:local-dists | pinocchio 3.9.0-r0 | ✅ PASS | 2026-11-13 | [log](../../tests/logs/x86_64/pinocchio-3.9.0-r0.log) |
-| x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | pinocchio 3.9.0-r0 | ✅ PASS | 2026-11-24 | [log](../../tests/logs/8.0.6/x86_64/pinocchio-3.9.0-r0.log) |
-| x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | pinocchio 3.9.0-r1 | ✅ PASS | 2026-11-27 | [log](../../tests/logs/8.0.6/x86_64/pinocchio-3.9.0-r1.log) |
-| x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | pinocchio 3.9.0-r2 | ✅ PASS | 2026-12-08 | [log](../../tests/logs/8.0.6/x86_64/pinocchio-3.9.0-r2.log) |
-| x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | pinocchio 4.1.0-r0 | ✅ PASS | 2026-12-21 | [log](../../tests/logs/8.0.6/x86_64/pinocchio-4.1.0-r0.log) |
-| x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | pinocchio 4.1.0-r1 | ✅ PASS | 2026-12-25 | [log](../../tests/logs/8.0.6/x86_64/pinocchio-4.1.0-r1.log) |
-| x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | pinocchio 4.2.0-r0 | ✅ PASS | 2026-12-25 | [log](../../tests/logs/8.0.6/x86_64/pinocchio-4.2.0-r0.log) |
-| x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | pinocchio 4.2.0-r1 | ✅ PASS | 2026-12-25 | [log](../../tests/logs/8.0.6/x86_64/pinocchio-4.2.0-r1.log) |
+| aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | pinocchio 4.2.0-r2 | ✅ PASS | 2026-12-29 | [log](../../tests/logs/8.0.6/aarch64le/pinocchio-4.2.0-r2.log) |
+| x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | pinocchio 4.2.0-r2 | ✅ PASS | 2026-12-29 | [log](../../tests/logs/8.0.6/x86_64/pinocchio-4.2.0-r2.log) |
 
 The targets are stock QNX SDP 8.0 QEMU images; [docs/qemu-test-vms.md](../../docs/qemu-test-vms.md) shows how to build the same ones and run the same commands yourself.
 
@@ -240,20 +213,24 @@ This recipe builds **4.2.0**. Kept from earlier: `3.9.0` ([recipe and patches](v
 # kinematics, Jacobians, RNEA, CRBA, ABA and their analytical derivatives) on
 # Eigen, with a URDF parser built on urdfdom.
 #
-# Built: the C++ libraries (pinocchio_default, pinocchio_parsers and the
-# pinocchio umbrella target) and the headers.
+# Built: the C++ libraries (pinocchio_default, pinocchio_parsers,
+# pinocchio_collision and the pinocchio umbrella target) and the headers.
+# Collision support (BUILD_WITH_COLLISION_SUPPORT): geometry objects on the
+# joints of a model, collision and distance queries and the broad-phase
+# managers, on Coal; the URDF parser then also reads the collision and
+# visual geometry of a robot description (meshes through Coal's loader).
 # Left out: the Python bindings (need eigenpy and a target Python build of
-# Boost.Python), collision support (BUILD_WITH_COLLISION_SUPPORT needs
-# coal/hpp-fcl, which is not ported here and would be a port of its own),
-# SDF, CasADi/CppAD/autodiff, OpenMP, examples, utils, tests and benchmarks.
+# Boost.Python), SDF, CasADi/CppAD/autodiff, OpenMP (and with it the
+# parallel collision algorithms), examples, utils, tests and benchmarks.
 VERSION=4.2.0; GIT=https://github.com/stack-of-tasks/pinocchio.git; REF=v4.2.0
-DEPS="eigen boost urdfdom urdfdom_headers console_bridge tinyxml2"
+# octomap: Coal's headers (octrees) make libpinocchio_collision link it directly.
+DEPS="eigen boost urdfdom urdfdom_headers console_bridge tinyxml2 coal octomap"
 BUILDSYS=cmake
 CMAKE_ARGS_EXTRA=( -DBUILD_SHARED_LIBS=ON -DBUILD_TESTING=OFF
                    -DBUILD_PYTHON_INTERFACE=OFF -DBUILD_WITH_LIBPYTHON=OFF
                    -DBUILD_EXAMPLES=OFF -DBUILD_UTILS=OFF -DBUILD_BENCHMARK=OFF
                    -DBUILD_WITH_URDF_SUPPORT=ON -DBUILD_WITH_SDF_SUPPORT=OFF
-                   -DBUILD_WITH_COLLISION_SUPPORT=OFF
+                   -DBUILD_WITH_COLLISION_SUPPORT=ON
                    -DBUILD_WITH_OPENMP_SUPPORT=OFF
                    -DINSTALL_DOCUMENTATION=OFF -DBUILD_DOCUMENTATION=OFF )
 # The explicit template instantiations of the main library need 2-3 GB of

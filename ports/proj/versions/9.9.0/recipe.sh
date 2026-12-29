@@ -1,5 +1,5 @@
-# proj: <what it is, in one line>. Ported by request; see ports/proj/README.md.
-# <why it is built the way it is: options, what is left out and why>
+# proj: conversion of coordinates between map projections and reference systems, with its
+# programs.
 VERSION=9.9.0; GIT=https://github.com/OSGeo/PROJ.git; REF=9.9.0
 # proj.db (the coordinate reference system database) is made at build time by running
 # sqlite3 on the build machine: the QNX sqlite3 in the staging tree cannot run here, so a

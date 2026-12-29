@@ -117,7 +117,7 @@ The complete list is `stage/<arch>/.manifest/pthread-stubs` after a build.
 ls dists/8.0/*/ | grep '^pthread-stubs-'
 ```
 
-This writes `pthread-stubs-<ver>-r0.tar.gz` (run time) and `pthread-stubs-dev-<ver>-r0.tar.gz` (headers, pkg-config, CMake files, static libraries), the matching `.apk` files, and updates the repository index. The run-time dependencies recorded in the package are computed from the binaries.
+This writes `pthread-stubs-dev-<ver>-r0.tar.gz` (headers, pkg-config, CMake files, static libraries), the matching `.apk` files, and updates the repository index. The run-time dependencies recorded in the package are computed from the binaries.
 
 ## Run it on a target
 

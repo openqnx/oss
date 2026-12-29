@@ -1,0 +1,60 @@
+Bind to each CPU with QNX's run mask
+
+cpuid reads every logical CPU by moving itself there first. QNX has none of
+the affinity calls the program knows (sched_setaffinity(), cpuset_t); a
+thread's CPU is chosen with ThreadCtl(_NTO_TCTL_RUNMASK), and the number of
+CPUs is in the system page. A CPU number past the last one gives EINVAL, which
+is how the caller's loop over the CPUs ends.
+
+Upstream-Status: Pending
+
+diff --git a/cpuid.c b/cpuid.c
+index ce99763..9701419 100644
+--- a/cpuid.c
++++ b/cpuid.c
+@@ -91,6 +91,8 @@
+ #define USE_SCHED_SETAFFINITY_NP
+ #elif defined(__HAIKU__)
+ #define USE_PTHREAD_SETAFFINITY_NP
++#elif defined(__QNX__)
++#define USE_QNX_RUNMASK
+ #else
+ // Default is sched_setaffinity
+ #endif
+@@ -150,6 +152,11 @@
+ #include <sched.h>
+ #elif defined(USE_PTHREAD_SETAFFINITY_NP)
+ #include <pthread.h>
++#elif defined(USE_QNX_RUNMASK)
++#include <stdint.h>
++#include <strings.h>
++#include <sys/neutrino.h>
++#include <sys/syspage.h>
+ #else
+ #include <sys/cpuset.h>
+ #include <sched.h>
+@@ -11770,6 +11777,8 @@ static unsigned long  get_nr_cpu_ids(void)
+    } else {
+        return sysconf(_SC_NPROCESSORS_CONF);
+    }
++#elif defined(USE_QNX_RUNMASK)
++   return _syspage_ptr->num_cpu;
+ #else
+    unsigned long  result = sysconf(_SC_NPROCESSORS_CONF);
+    if (result > CPU_SETSIZE) result = CPU_SETSIZE;
+@@ -11831,6 +11840,15 @@ static int  real_setup(unsigned int  cpu,
+          CPUSET_SET(cpu, &cpuset);
+          pthread_t thread = pthread_self();
+          status = pthread_setaffinity_np(thread, sizeof(cpuset_t), &cpuset);
++#elif defined(USE_QNX_RUNMASK)
++         int       status = -1;
++         uint64_t  mask;
++         if (cpu < nr_cpu_ids && cpu < 64) {
++            mask = (uint64_t)1 << cpu;
++            status = ThreadCtl(_NTO_TCTL_RUNMASK, (void*)(uintptr_t)mask);
++         } else {
++            errno = EINVAL;
++         }
+ #else
+          cpu_set_t  cpuset;
+          CPU_ZERO(&cpuset);

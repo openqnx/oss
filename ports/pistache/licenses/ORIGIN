@@ -1,0 +1,9 @@
+# pistache 0.4.26: license texts, copied unchanged from pistache-0.4.26-orig.tar.gz
+# file<TAB>path in the source<TAB>sha256
+LICENSE	pistache-0.4.26/LICENSE	c6596eb7be8581c18be736c846fb9173b69eccf6ef94c5135893ec56bd92ba08
+LICENSES/Apache-2.0.txt	pistache-0.4.26/LICENSES/Apache-2.0.txt	074e6e32c86a4c0ef8b3ed25b721ca23aca83df277cd88106ef7177c354615ff
+LICENSES/CC0-1.0.txt	pistache-0.4.26/LICENSES/CC0-1.0.txt	a2010f343487d3f7618affe54f789f5487602331c0a8d03f49e9a7c547cf0499
+LICENSES/LicenseRef-unDraw.txt	pistache-0.4.26/LICENSES/LicenseRef-unDraw.txt	85fd5e3e262869d1b393baf97fadab174481f4166f9f1e7675748b38fc585170
+LICENSES/MIT.txt	pistache-0.4.26/LICENSES/MIT.txt	b85dcd3e453d05982552c52b5fc9e0bdd6d23c6f8e844b984a88af32570b0cc0
+version.txt.license	pistache-0.4.26/version.txt.license	f436cda30fa35c131e93898b9b4269470e7be3ee4e186b904b9a7ad85b45bb38
+THIRD-PARTY-LICENSES.txt	texts of bundled third-party directories, joined (the ==== line before each is its path)	cc83606a18ada5c2cfdf7b4d55a9e49acc842a226e29b48fe64e2d62fe780b40

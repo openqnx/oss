@@ -1,0 +1,62 @@
+The terminal size request (TIOCGWINSZ) for QNX, taken from the libc crate.
+
+Upstream-Status: Inappropriate (term_size is no longer maintained)
+
+--- a/src/platform/mod.rs
++++ b/src/platform/mod.rs
+@@ -8,6 +8,8 @@
+           target_os = "freebsd",
+           target_os = "netbsd",
+           target_os = "openbsd",
++          target_os = "nto",
++          target_os = "qnx",
+           target_os = "solaris"))]
+ mod unix;
+ #[cfg(any(target_os = "linux",
+@@ -19,6 +21,8 @@
+           target_os = "freebsd",
+           target_os = "netbsd",
+           target_os = "openbsd",
++          target_os = "nto",
++          target_os = "qnx",
+           target_os = "solaris"))]
+ pub use self::unix::{dimensions, dimensions_stdout, dimensions_stdin, dimensions_stderr};
+ 
+@@ -37,6 +41,8 @@
+               target_os = "freebsd",
+               target_os = "netbsd",
+               target_os = "openbsd",
++              target_os = "nto",
++              target_os = "qnx",
+               target_os = "solaris",
+               target_os = "windows")))]
+ mod unsupported;
+@@ -49,6 +55,8 @@
+               target_os = "freebsd",
+               target_os = "netbsd",
+               target_os = "openbsd",
++              target_os = "nto",
++              target_os = "qnx",
+               target_os = "solaris",
+               target_os = "windows")))]
+ pub use self::unsupported::{dimensions, dimensions_stdout, dimensions_stdin, dimensions_stderr};
+\ 파일 끝 개행 문자 없음
+--- a/src/platform/unix.rs
++++ b/src/platform/unix.rs
+@@ -18,6 +18,9 @@
+ #[cfg(target_os = "solaris")]
+ static TIOCGWINSZ: c_ulong = 0x5468;
+ 
++#[cfg(any(target_os = "nto", target_os = "qnx"))]
++static TIOCGWINSZ: c_ulong = ::libc::TIOCGWINSZ as c_ulong;
++
+ extern "C" {
+     fn ioctl(fd: c_int, request: c_ulong, ...) -> c_int;
+ }
+@@ -200,4 +203,4 @@
+     } else {
+         Some((w.ws_col as usize, w.ws_row as usize))
+     }
+-}
+\ 파일 끝 개행 문자 없음
++}

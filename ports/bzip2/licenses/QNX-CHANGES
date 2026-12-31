@@ -1,0 +1,4 @@
+bzip2 1.0.8 for QNX SDP 8.0.6, built by the openqnx/oss project (https://github.com/openqnx/oss)
+
+The source files are not changed; the program is configured and built for QNX.
+Original source: https://gitlab.com/bzip2/bzip2.git (bzip2-1.0.8)

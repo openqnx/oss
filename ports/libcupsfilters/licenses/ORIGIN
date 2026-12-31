@@ -1,0 +1,5 @@
+# libcupsfilters 2.2.1: license texts, copied unchanged from https://github.com/OpenPrinting/libcupsfilters/releases/download/2.2.1/libcupsfilters-2.2.1.tar.xz
+# file<TAB>path in the source<TAB>sha256
+COPYING	libcupsfilters-2.2.1/COPYING	78cf92bd6a800263e865dcb3ea764cc3b0f7759d9a0bf3a0fb1253aacd1a1199
+LICENSE	libcupsfilters-2.2.1/LICENSE	cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30
+NOTICE	libcupsfilters-2.2.1/NOTICE	e03a505494f245983c77a0f682fd900799f373ef738d3aa93ff32a3d61096b05

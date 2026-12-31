@@ -1,0 +1,7 @@
+cpio 2.15 for QNX SDP 8.0.6, built by the openqnx/oss project (https://github.com/openqnx/oss)
+
+This is a modified version, not the original distribution.
+Original source: https://ftp.gnu.org/gnu/cpio/cpio-2.15.tar.gz
+
+Changes (ports/cpio/, date of the last change of each patch):
+- 2026-12-03 patches/0001-qnx-makedev-two-arguments.patch: makedev() with two arguments on QNX.

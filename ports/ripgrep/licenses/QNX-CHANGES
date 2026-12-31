@@ -1,0 +1,9 @@
+ripgrep 16.0.0 for QNX SDP 8.0.6, built by the openqnx/oss project (https://github.com/openqnx/oss)
+
+This is a modified version, not the original distribution.
+Original source: https://github.com/BurntSushi/ripgrep.git (16.0.0)
+
+Changes (ports/ripgrep/, date of the last change of each patch):
+- 2026-12-29 crate-patches/memmap2-0.9.12-qnx-posix-madvise.patch: Use posix_madvise() on QNX, which has no madvise().
+
+Further changes are made by do_patch() in ports/ripgrep/recipe.sh (2026-12-24).

@@ -1,0 +1,8 @@
+# python3-turbohtml 1.19.0: license texts, copied unchanged from https://files.pythonhosted.org/packages/e8/19/9295c8f67f0d205c0b67a9853e78c8f4d9e09790405e3759151c00517226/turbohtml-1.19.0.tar.gz
+# file<TAB>path in the source<TAB>sha256
+LICENSE	turbohtml-1.19.0/LICENSE	5840a0ff8a97e784126cd64a25c7221c4dcc0071a33d86d8d7af75c79f94d30b
+docs/license.rst	turbohtml-1.19.0/docs/license.rst	1b154d8a0a15a32172a8cc17ea163c2cddd2a6a474d6b9bcb60b165e5783fbb3
+licenses/LICENSE-CHARDETNG	turbohtml-1.19.0/licenses/LICENSE-CHARDETNG	d9cefbcb25bc2f84a6ed4f73b2546c30cb75cb40d70041e63eee6b8a3f618a91
+licenses/LICENSE-LIBPHONENUMBER	turbohtml-1.19.0/licenses/LICENSE-LIBPHONENUMBER	a6cba85bc92e0cff7a450b1d873c0eaa2e9fc96bf472df0247a26bec77bf3ff9
+licenses/LICENSE-WHATLANG	turbohtml-1.19.0/licenses/LICENSE-WHATLANG	fbfa92cce72b52288d9bd40e610814b292a8c64a96cbdcde4c8511454d6959a2
+licenses/LICENSE-WHATWG	turbohtml-1.19.0/licenses/LICENSE-WHATWG	3ab1bbc6eff0482ed368f40c415d0ff9be1fb3314d964a4ed9395351814e35aa

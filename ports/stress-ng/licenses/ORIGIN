@@ -1,0 +1,4 @@
+# stress-ng 0.22.03: license texts, copied unchanged from stress-ng-0.22.03-orig.tar.gz
+# file<TAB>path in the source<TAB>sha256
+COPYING	stress-ng-0.22.03/COPYING	8177f97513213526df2cf6184d8ff986c675afb514d4e68a404010521b880643
+debian/copyright	stress-ng-0.22.03/debian/copyright	4368766e8c2b6baf30be166aa5ad6867bf8b1ce0ef05aafd408f6547be1b1621

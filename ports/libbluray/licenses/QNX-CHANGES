@@ -1,0 +1,7 @@
+libbluray 1.5.2 for QNX SDP 8.0.6, built by the openqnx/oss project (https://github.com/openqnx/oss)
+
+This is a modified version, not the original distribution.
+Original source: https://code.videolan.org/videolan/libbluray.git (1.5.2)
+
+Changes (ports/libbluray/, date of the last change of each patch):
+- 2026-12-29 patches/0001-qnx-mutex-helper-names.patch: Rename the static mutex helpers that clash with QNX's C library.

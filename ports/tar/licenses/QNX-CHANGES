@@ -1,0 +1,8 @@
+tar 1.35 for QNX SDP 8.0.6, built by the openqnx/oss project (https://github.com/openqnx/oss)
+
+This is a modified version, not the original distribution.
+Original source: https://ftp.gnu.org/gnu/tar/tar-1.35.tar.xz
+
+Changes (ports/tar/, date of the last change of each patch):
+- 2026-10-30 patches/0001-aports-dir_open.patch: QNX change from QNX's aports (core/tar/dir_open.patch).
+- 2026-10-30 patches/0002-aports-fix-qnx-makedev.patch: QNX change from QNX's aports (core/tar/fix-qnx-makedev.patch).

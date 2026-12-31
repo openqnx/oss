@@ -1,0 +1,7 @@
+java-common 1.0 for QNX SDP 8.0.6, built by the openqnx/oss project (https://github.com/openqnx/oss)
+
+This is a modified version, not the original distribution.
+Original source: https://github.com/qnx-ports/aports (extra/java-common 1.0)
+
+Changes (2026-12-07): the work of the trigger is in a script of its own, java-common-update, which also runs without apk; it
+sorts by version number and finds dangling links without "sort -V" and "find -L". Both files are in ports/java-common/.

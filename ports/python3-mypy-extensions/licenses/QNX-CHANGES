@@ -1,0 +1,4 @@
+python3-mypy-extensions 1.2.0 for QNX SDP 8.0.6, built by the openqnx/oss project (https://github.com/openqnx/oss)
+
+The source files are not changed; the program is configured and built for QNX.
+Original source: https://files.pythonhosted.org/packages/b5/99/7b1adac7e97ce7bbda34792dc6e9b2f5cc5cffd1875883f78a818b2a2687/mypy_extensions-1.2.0-py3-none-any.whl

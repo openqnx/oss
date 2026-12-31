@@ -1,0 +1,11 @@
+vsomeip 3.8.0 for QNX SDP 8.0.6, built by the openqnx/oss project (https://github.com/openqnx/oss)
+
+This is a modified version, not the original distribution.
+Original source: https://github.com/COVESA/vsomeip.git (3.8.0)
+
+Changes (ports/vsomeip/, date of the last change of each patch):
+- 2026-11-24 patches/0001-qnx8-native-accept4.patch: vsomeip: use QNX 8.0's own accept4().
+- 2026-11-24 patches/0003-qnx-sd-without-netlink.patch: Send SD offers on QNX, which has no netlink route notification.
+- 2026-11-24 patches/0005-qnx-uds-peer-credentials.patch: Get the peer credentials of a UNIX domain socket with getpeereid() on QNX.
+- 2026-11-24 patches/0006-qnx-socket-options.patch: Build the 3.8 socket options on QNX: SO_BINDTODEVICE, IP_PKTINFO, SO_RCVBUFFORCE.
+- 2026-11-24 patches/0007-qnx-cmake-wrap-flags.patch: Link libvsomeip3 on QNX with only the syscall wrappers QNX has.

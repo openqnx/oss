@@ -1,0 +1,4 @@
+# gettext 1.0: license texts, copied unchanged from gettext-1.0.tar.gz
+# file<TAB>path in the source<TAB>sha256
+COPYING	gettext-1.0/COPYING	e79e9c8a0c85d735ff98185918ec94ed7d175efc377012787aebcf3b80f0d90b
+THIRD-PARTY-LICENSES.txt	texts of bundled third-party directories, joined (the ==== line before each is its path)	173b5b9bfd9de97a90ce0574402d301df1fb006fec1f6360bf6e3e3267ab8b83

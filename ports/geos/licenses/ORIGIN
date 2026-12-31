@@ -1,0 +1,4 @@
+# geos 3.15.1: license texts, copied unchanged from geos-3.15.1-orig.tar.gz
+# file<TAB>path in the source<TAB>sha256
+COPYING	geos-3.15.1/COPYING	dc626520dcd53a22f727af3ee42c770e56c97a64fe3adb063799d8ab032fe551
+THIRD-PARTY-LICENSES.txt	texts of bundled third-party directories, joined (the ==== line before each is its path)	4b491e7a1ce2e5e8079bcd8b9fdb10e1e3c696b908579e3b770818ec5fd5371f

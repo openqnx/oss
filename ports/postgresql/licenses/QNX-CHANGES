@@ -1,0 +1,11 @@
+postgresql 19.0 for QNX SDP 8.0.6, built by the openqnx/oss project (https://github.com/openqnx/oss)
+
+This is a modified version, not the original distribution.
+Original source: https://ftp.postgresql.org/pub/source/v19.0/postgresql-19.0.tar.bz2
+
+Changes (ports/postgresql/, date of the last change of each patch):
+- 2026-12-16 patches/0001-qnx-platform.patch: Build for QNX: a host system branch, port header and PGXS makefile
+- 2026-12-16 patches/0002-qnx-shared-memory.patch: Shared memory without System V IPC on QNX
+- 2026-12-16 patches/0003-qnx-locale-objects.patch: Locale objects for QNX, which has only the C locale; setlocale() names
+- 2026-12-16 patches/0004-qnx-no-sa-restart.patch: SA_RESTART is 0 on QNX, which does not restart interrupted calls
+- 2026-12-16 patches/0005-qnx-poll-not-epoll.patch: Wait events with poll() and a self-pipe on QNX, not epoll and signalfd

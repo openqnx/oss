@@ -1,0 +1,11 @@
+vulkan-tools 1.4.370.0 for QNX SDP 8.0.6, built by the openqnx/oss project (https://github.com/openqnx/oss)
+
+This is a modified version, not the original distribution.
+Original source: https://github.com/KhronosGroup/Vulkan-Tools.git (vulkan-sdk-1.4.370.0)
+
+Changes (ports/vulkan-tools/, date of the last change of each patch):
+- 2026-12-31 patches/0001-vulkaninfo-qnx-screen-surface.patch: vulkaninfo: build the QNX Screen surface code on QNX
+- 2026-12-31 patches/0002-vkcube-qnx-screen-platform.patch: vkcube: QNX as a platform (QNX Screen window system)
+- 2026-12-31 patches/0003-mock-icd-qnx-platform.patch: mock ICD: build on QNX, with the QNX Screen extensions
+
+Further changes are made by do_patch() in ports/vulkan-tools/recipe.sh (2026-12-31).

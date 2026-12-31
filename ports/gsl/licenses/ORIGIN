@@ -1,0 +1,5 @@
+# gsl 2.9: license texts, copied unchanged from gsl-2.9-orig.tar.gz
+# file<TAB>path in the source<TAB>sha256
+COPYING	gsl-2.9/COPYING	8ceb4b9ee5adedde47b31e975c1d90c73ad27b6b165a1dcd80c7c545eb65b903
+doc/fdl.rst	gsl-2.9/doc/fdl.rst	9d45179c22d746dc6931be376bba158761e78bb52892ef5ddb5a054d5d09d54f
+doc/gpl.rst	gsl-2.9/doc/gpl.rst	0a419a20be68fc0dafdfbb471170b5b57c481e049f7d240933351c5520293e20

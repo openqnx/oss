@@ -1,0 +1,4 @@
+# rsync 3.5.3: license texts, copied unchanged from https://download.samba.org/pub/rsync/src/rsync-3.5.3.tar.gz
+# file<TAB>path in the source<TAB>sha256
+COPYING	rsync-3.5.3/COPYING	85c19ea50a224c2d0067a69c083584e5717b40b76610ec1218f91385775067dd
+THIRD-PARTY-LICENSES.txt	texts of bundled third-party directories, joined (the ==== line before each is its path)	26d5a01f3b1a5f9add2f009df362905ded1a25baca979bebf62437865851b8cf

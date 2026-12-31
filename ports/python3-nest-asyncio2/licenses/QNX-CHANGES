@@ -1,0 +1,4 @@
+python3-nest-asyncio2 1.7.4 for QNX SDP 8.0.6, built by the openqnx/oss project (https://github.com/openqnx/oss)
+
+The source files are not changed; the program is configured and built for QNX.
+Original source: https://files.pythonhosted.org/packages/09/ed/559d2915dce85794bc0c36064043da170da50cd98746dcbddd85d5932017/nest_asyncio2-1.7.4-py3-none-any.whl

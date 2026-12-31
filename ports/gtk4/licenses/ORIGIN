@@ -1,0 +1,4 @@
+# gtk4 4.16.13: license texts, copied unchanged from gtk4-4.16.13-orig.tar.gz
+# file<TAB>path in the source<TAB>sha256
+COPYING	gtk4-4.16.13/COPYING	b7993225104d90ddd8024fd838faf300bea5e83d91203eab98e29512acebd69c
+THIRD-PARTY-LICENSES.txt	texts of bundled third-party directories, joined (the ==== line before each is its path)	0e369a6ad5c670781449de53492ea18511804e0372217e3c7355e1b883440fc4

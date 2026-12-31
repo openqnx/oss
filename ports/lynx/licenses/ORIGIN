@@ -1,0 +1,5 @@
+# lynx 2.9.2: license texts, copied unchanged from lynx-2.9.2-orig.tar.gz
+# file<TAB>path in the source<TAB>sha256
+COPYING	lynx-2.9.2/COPYING	8406a30ff3134ec23cf752d1ceda92ddaabbe41b4f2dc07ea3cfa139de12d6d6
+COPYING.asc	lynx-2.9.2/COPYING.asc	54eba3c2a1d6f8f457d220249b4f21d03aac54cc182e882e2ca919114198b1ac
+THIRD-PARTY-LICENSES.txt	texts of bundled third-party directories, joined (the ==== line before each is its path)	93e5c2ba6710b8e08c02470dc2d50dec2326947882555a8565e6c208c61e2bce

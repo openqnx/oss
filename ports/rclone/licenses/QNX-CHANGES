@@ -1,0 +1,14 @@
+rclone 1.76.1 for QNX SDP 8.0.6, built by the openqnx/oss project (https://github.com/openqnx/oss)
+
+This is a modified version, not the original distribution.
+Original source: https://github.com/rclone/rclone.git (90b51bb9bccc1df9ab0edb9524b30345315ab00b)
+
+Changes (ports/rclone/, date of the last change of each patch):
+- 2026-12-31 go-patches/0001-sftp-attrs-uid.patch: QNX: uid_t and gid_t are signed 32-bit integers.
+- 2026-12-31 go-patches/0002-sftp-ls-uid.patch: QNX: uid_t and gid_t are signed 32-bit integers.
+- 2026-12-31 go-patches/0003-squashfs-device-uid.patch: QNX: uid_t and gid_t are signed 32-bit integers.
+- 2026-12-31 go-patches/0004-nfs-stat-ids.patch: QNX: uid_t and gid_t are signed 32-bit integers.
+- 2026-12-31 go-patches/0005-bbolt-madvise.patch: QNX: package syscall has no MADV_* values, golang.org/x/sys/unix has
+
+Further changes are made by do_patch() in ports/rclone/recipe.sh (2026-12-31).
+- 2026-12-31 go-patches/0006-bbolt-qnx-mapping.patch: Make the bbolt database work on QNX, whose mappings differ from Linux in two ways.

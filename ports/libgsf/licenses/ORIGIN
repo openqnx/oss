@@ -1,0 +1,4 @@
+# libgsf 1.14.62: license texts, copied unchanged from https://gitlab.gnome.org/GNOME/libgsf.git LIBGSF_1_14_62
+# file<TAB>path in the source<TAB>sha256
+COPYING	top/COPYING	47b40bff3f8b04aced8f03233b3276f025f1799db0bb5dcadb1d9c5c1e1f8d84
+debian/copyright	top/debian/copyright	d60622b9422891978d24277795d4c7a211d7294a724c03732b388cf404e3dadf

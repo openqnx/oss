@@ -1,0 +1,4 @@
+python3-colcon-cmake 0.2.30 for QNX SDP 8.0.6, built by the openqnx/oss project (https://github.com/openqnx/oss)
+
+The source files are not changed; the program is configured and built for QNX.
+Original source: https://files.pythonhosted.org/packages/00/65/71f1b811a60c6f116729c2ae4806c2bc47fa17bb5ac697db39f5439121de/colcon_cmake-0.2.30-py3-none-any.whl

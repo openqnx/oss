@@ -1,0 +1,6 @@
+# dlt-daemon 3.0.0: license texts, copied unchanged from dlt-daemon-3.0.0-orig.tar.gz
+# file<TAB>path in the source<TAB>sha256
+COPYING	dlt-daemon-3.0.0/COPYING	a9d481ec4b9b19f470c3ff3a4044e579d0ca801c744cb1361d116f2c8621511d
+LICENSE	dlt-daemon-3.0.0/LICENSE	393eaf2b92b3d49bea139e39b6fd205b6e99c499999986aec5554586a830dfdd
+debian/copyright	dlt-daemon-3.0.0/debian/copyright	f4863a4543912de639d344b949cab64ef178babeef002c6071b32dc43b582ad8
+THIRD-PARTY-LICENSES.txt	texts of bundled third-party directories, joined (the ==== line before each is its path)	4fa31dcda711852b0ea81e98d5ca0ff830f9ea79191495de01eff8805548afff

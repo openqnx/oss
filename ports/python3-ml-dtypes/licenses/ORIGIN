@@ -1,0 +1,5 @@
+# python3-ml-dtypes 0.7.0: license texts, copied unchanged from ml_dtypes-0.7.0.tar.gz
+# file<TAB>path in the source<TAB>sha256
+LICENSE	ml_dtypes-0.7.0/LICENSE	de744f9027b165db1f266656266b030191a8fb135ffb8615c60021bb37030351
+LICENSE.eigen	ml_dtypes-0.7.0/LICENSE.eigen	3f3d9e0024b1921b067d6f7f88deb4a60cbe7a78e76c64e3f1d7fc3b779b9d04
+THIRD-PARTY-LICENSES.txt	texts of bundled third-party directories, joined (the ==== line before each is its path)	dbd98beaef35523b3486e6049e0aec28bdd2d6641ea5aa17297603401bb817d5

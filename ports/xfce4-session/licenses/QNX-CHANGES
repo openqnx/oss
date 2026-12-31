@@ -1,0 +1,9 @@
+xfce4-session 4.20.5 for QNX SDP 8.0.6, built by the openqnx/oss project (https://github.com/openqnx/oss)
+
+This is a modified version, not the original distribution.
+Original source: https://archive.xfce.org/src/xfce/xfce4-session/4.20/xfce4-session-4.20.5.tar.bz2
+
+Changes (ports/xfce4-session/, date of the last change of each patch):
+- 2026-12-22 patches/0001-aports-0001-Fix-logout-shutdown-and-restart.patch: QNX change from QNX's aports (extra/xfce4-session/0001-Fix-logout-shutdown-and-restart.patch).
+- 2026-10-30 patches/0002-session-editor-only-with-x11.patch: Build the settings dialog's session editor only with X11.
+- 2026-11-18 patches/0003-qnx-shutdown-from-path.patch: Power off and restart: shutdown found in PATH, sudo only when not root

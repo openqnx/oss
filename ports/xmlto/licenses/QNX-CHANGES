@@ -1,0 +1,8 @@
+xmlto 0.0.29 for QNX SDP 8.0.6, built by the openqnx/oss project (https://github.com/openqnx/oss)
+
+This is a modified version, not the original distribution.
+Original source: https://pagure.io/xmlto.git (0.0.29)
+
+Changes (ports/xmlto/, date of the last change of each patch):
+- 2026-11-02 patches/0001-cross-getopt-check.patch: configure: do not run the target's getopt when cross compiling
+- 2026-11-02 patches/0002-getopt-with-arguments.patch: xmlto: allow a getopt command with arguments ("busybox getopt")

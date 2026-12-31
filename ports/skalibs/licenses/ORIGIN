@@ -1,0 +1,4 @@
+# skalibs 2.16.0.0: license texts, copied unchanged from skalibs-2.16.0.0-orig.tar.gz
+# file<TAB>path in the source<TAB>sha256
+COPYING	skalibs-2.16.0.0/COPYING	26bee3a3c78ae6a29c81c18832cadb1a4433cf8a786624312f11667d93fcce41
+doc/license.html	skalibs-2.16.0.0/doc/license.html	0fbcab5d23077abf02c9f517f7768e50135ca850fbeb8bd179764af2a1429327

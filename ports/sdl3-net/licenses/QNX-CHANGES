@@ -1,0 +1,8 @@
+sdl3-net 3.2.0 for QNX SDP 8.0.6, built by the openqnx/oss project (https://github.com/openqnx/oss)
+
+This is a modified version, not the original distribution.
+Original source: https://github.com/libsdl-org/SDL_net.git (release-3.2.0)
+
+Changes (ports/sdl3-net/, date of the last change of each patch):
+- 2026-12-22 patches/0001-pkgconfig-install-prefix.patch: sdl3-net.pc: prefix is the install prefix, not CMAKE_PREFIX_PATH
+- 2026-12-22 patches/0002-check-so-error-on-connect.patch: Check SO_ERROR before taking a writable socket as connected

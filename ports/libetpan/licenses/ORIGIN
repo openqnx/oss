@@ -1,0 +1,4 @@
+# libetpan 2.0.1: license texts, copied unchanged from https://github.com/dinhvh/libetpan.git 2.0.1
+# file<TAB>path in the source<TAB>sha256
+COPYRIGHT	top/COPYRIGHT	d2e380acec49057718ee754eb9c9a5cfc11ae458725765b258c0fe16b34f2e6f
+THIRD-PARTY-LICENSES.txt	texts of bundled third-party directories, joined (the ==== line before each is its path)	366182ee2428257bc0386ab13d0ce4665469d94958406a0f3fe6a015ce85007b

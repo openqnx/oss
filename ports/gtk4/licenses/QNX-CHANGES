@@ -1,0 +1,7 @@
+gtk4 4.16.13 for QNX SDP 8.0.6, built by the openqnx/oss project (https://github.com/openqnx/oss)
+
+This is a modified version, not the original distribution.
+Original source: https://download.gnome.org/sources/gtk/4.16/gtk-4.16.13.tar.xz
+
+Changes (ports/gtk4/, date of the last change of each patch):
+- 2026-10-30 patches/0001-qnx-no-linux-headers.patch: GTK 4: Wayland backend without Linux headers.

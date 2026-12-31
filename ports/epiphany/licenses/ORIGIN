@@ -1,0 +1,4 @@
+# epiphany 43.1: license texts, copied unchanged from epiphany-43.1-orig.tar.gz
+# file<TAB>path in the source<TAB>sha256
+COPYING	epiphany-43.1/COPYING	8ceb4b9ee5adedde47b31e975c1d90c73ad27b6b165a1dcd80c7c545eb65b903
+THIRD-PARTY-LICENSES.txt	texts of bundled third-party directories, joined (the ==== line before each is its path)	6e1573a29fca8cf384e98fe54a7012fa69f0ca8d0e8eda0a9c9253800a0ea97a

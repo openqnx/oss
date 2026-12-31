@@ -1,0 +1,8 @@
+lnav 0.14.1 for QNX SDP 8.0.6, built by the openqnx/oss project (https://github.com/openqnx/oss)
+
+This is a modified version, not the original distribution.
+Original source: https://github.com/tstack/lnav/releases/download/v0.14.1/lnav-0.14.1.tar.gz
+
+Changes (ports/lnav/, date of the last change of each patch):
+- 2026-12-31 patches/0001-qnx.patch: Build on QNX.
+- 2026-12-31 patches/0002-log-null-strings.patch: Do not pass a null pointer to a "%s" conversion in the log.

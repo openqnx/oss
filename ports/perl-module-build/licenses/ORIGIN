@@ -1,0 +1,4 @@
+# perl-module-build 0.4234: license texts, copied unchanged from perl-module-build-0.4234-orig.tar.gz
+# file<TAB>path in the source<TAB>sha256
+LICENSE	perl-module-build-0.4234/LICENSE	af1570e8af55af52b4e86d040e2a993cb684566275c43c4d7a8b0cc5a90e08a4
+THIRD-PARTY-LICENSES.txt	texts of bundled third-party directories, joined (the ==== line before each is its path)	98f9ec8f7621563dfaa278305df04e598b7342e5e55118eefbcb056af72d2fe0

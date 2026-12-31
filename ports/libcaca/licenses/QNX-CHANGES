@@ -1,0 +1,7 @@
+libcaca 0.99.beta20 for QNX SDP 8.0.6, built by the openqnx/oss project (https://github.com/openqnx/oss)
+
+This is a modified version, not the original distribution.
+Original source: https://github.com/cacalabs/libcaca.git (v0.99.beta20)
+
+Changes (ports/libcaca/, date of the last change of each patch):
+- 2026-11-05 patches/0001-common-image-no-internal-alloc.patch: Do not call libcaca's internal _caca_alloc2d() from img2txt/cacaview

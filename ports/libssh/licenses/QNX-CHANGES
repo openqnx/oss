@@ -1,0 +1,7 @@
+libssh 0.11.5 for QNX SDP 8.0.6, built by the openqnx/oss project (https://github.com/openqnx/oss)
+
+This is a modified version, not the original distribution.
+Original source: https://www.libssh.org/files/0.11/libssh-0.11.5.tar.xz
+
+Changes (ports/libssh/, date of the last change of each patch):
+- 2026-10-30 patches/0001-ttyopts-b230400-optional.patch: Treat B230400 as optional.

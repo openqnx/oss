@@ -1,0 +1,4 @@
+# python3-babel 2.19.0: license texts, copied unchanged from babel-2.19.0-py3-none-any.whl
+# file<TAB>path in the source<TAB>sha256
+LICENSE	babel-2.19.0.dist-info/licenses/LICENSE	86bad5758c7859ba06251f8f12eee885eca31369923dfb2b87a7c13c3634d870
+THIRD-PARTY-LICENSES.txt	texts of bundled third-party directories, joined (the ==== line before each is its path)	c2b26d03d2f03681746c0929cbea4bf1ac1bc26fea1de2bf1d2a72e86a6a62bd

@@ -1,0 +1,8 @@
+skalibs 2.16.0.0 for QNX SDP 8.0.6, built by the openqnx/oss project (https://github.com/openqnx/oss)
+
+This is a modified version, not the original distribution.
+Original source: https://github.com/skarnet/skalibs.git (v2.16.0.0)
+
+Changes (ports/skalibs/, date of the last change of each patch):
+- 2026-12-05 patches/0001-qnx-from-qnx-ports.patch: add sys/param.h in places to look for endianness
+- 2026-11-02 patches/0002-sig-catch-no-sa-restart.patch: sig_catch: define SA_RESTART to 0 where the system lacks it

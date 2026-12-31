@@ -1,0 +1,4 @@
+# picotool 2.3.1: license texts, copied unchanged from picotool-2.3.1-orig.tar.gz
+# file<TAB>path in the source<TAB>sha256
+LICENSE.TXT	picotool-2.3.1/LICENSE.TXT	483f865953435b66c443dee7558debe3cc3cf8fcbb6a112fd9fc6a795d53f1f6
+THIRD-PARTY-LICENSES.txt	texts of bundled third-party directories, joined (the ==== line before each is its path)	8ad33800dfd2810dee7f7626126ed3c7d76f8e7b8420ae07e0952be0d0781bc9

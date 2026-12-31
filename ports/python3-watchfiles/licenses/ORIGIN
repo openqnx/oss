@@ -1,0 +1,4 @@
+# python3-watchfiles 1.3.0: license texts, copied unchanged from the files upstream ships in this package
+# file<TAB>path in the source<TAB>sha256
+watchfiles-1.3.0.dist-info/licenses/LICENSE	pkgroot/x86_64/python3-watchfiles/usr/local/lib/python3.14/site-packages/watchfiles-1.3.0.dist-info/licenses/LICENSE	4fd78355b67ce2677ede9fb6f63a250f377bb7e22088136a5f4699adb4bc069f
+THIRD-PARTY-CRATES.txt	collected from the Rust crates it names	034c1c0702293ceac96e219053567d66aadf278685c7ee3dce1e0f48aa3160c8

@@ -1,0 +1,12 @@
+lazygit 0.69.0 for QNX SDP 8.0.6, built by the openqnx/oss project (https://github.com/openqnx/oss)
+
+This is a modified version, not the original distribution.
+Original source: https://github.com/jesseduffield/lazygit.git (2edbc5edcdf0fe93cdb046454191a621ed71dcbb)
+
+Changes (ports/lazygit/, date of the last change of each patch):
+- 2026-12-31 go-patches/0001-pty-window-size.patch: QNX: the TIOC*WINSZ numbers of package syscall are negative; use the ones of
+- 2026-12-31 go-patches/0002-update-check-off.patch: The package system updates lazygit: the default asks nothing of the network at
+- 2026-12-31 go-patches/0003-afero-stat-ids.patch: QNX: uid_t and gid_t are signed 32-bit integers.
+- 2026-12-31 go-patches/0004-gocui-window-size.patch: QNX has no system call numbers: ask for the window size with the ioctl call of
+
+Further changes are made by do_patch() in ports/lazygit/recipe.sh (2026-12-31).

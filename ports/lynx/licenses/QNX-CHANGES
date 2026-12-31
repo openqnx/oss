@@ -1,0 +1,7 @@
+lynx 2.9.2 for QNX SDP 8.0.6, built by the openqnx/oss project (https://github.com/openqnx/oss)
+
+This is a modified version, not the original distribution.
+Original source: https://invisible-mirror.net/archives/lynx/tarballs/lynx2.9.2.tar.bz2
+
+Changes (ports/lynx/, date of the last change of each patch):
+- 2026-11-05 patches/0001-include-pwd-h.patch: Include <pwd.h> for getpwnam() whenever it exists.

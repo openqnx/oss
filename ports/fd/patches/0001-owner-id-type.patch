@@ -1,0 +1,23 @@
+QNX: uid_t and gid_t are signed 32-bit integers; std::fs::Metadata has them
+as u32 everywhere.
+
+--- a/src/filter/owner.rs
++++ b/src/filter/owner.rs
+@@ -40,7 +40,7 @@
+                 Ok(uid)
+             } else {
+                 User::from_name(s)?
+-                    .map(|user| user.uid.as_raw())
++                    .map(|user| user.uid.as_raw() as u32)
+                     .ok_or_else(|| anyhow!("'{}' is not a recognized user name", s))
+             }
+         })?;
+@@ -49,7 +49,7 @@
+                 Ok(gid)
+             } else {
+                 Group::from_name(s)?
+-                    .map(|group| group.gid.as_raw())
++                    .map(|group| group.gid.as_raw() as u32)
+                     .ok_or_else(|| anyhow!("'{}' is not a recognized group name", s))
+             }
+         })?;

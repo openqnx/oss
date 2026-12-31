@@ -1,0 +1,8 @@
+bash 5.3.9 for QNX SDP 8.0.6, built by the openqnx/oss project (https://github.com/openqnx/oss)
+
+This is a modified version, not the original distribution.
+Original source: https://ftp.gnu.org/gnu/bash/bash-5.3.tar.gz
+
+Changes (ports/bash/, date of the last change of each patch):
+- 2026-12-04 patches/0000-gnu-official-patches.patch: GNU's official patches bash53-001 to bash53-009 (https://ftp.gnu.org/gnu/bash/bash-5.3-patches/), applied in order; patchlevel.h is now 9.
+- 2026-11-22 patches/0001-qnx8-drop-qnx4-watcom-flags.patch: Do not apply the QNX 4 (Watcom) compiler flags to QNX Neutrino.

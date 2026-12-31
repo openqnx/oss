@@ -1,0 +1,9 @@
+hyperfine 2.0.0 for QNX SDP 8.0.6, built by the openqnx/oss project (https://github.com/openqnx/oss)
+
+This is a modified version, not the original distribution.
+Original source: https://github.com/sharkdp/hyperfine.git (b33755fe1fca8bcc1f182c773ca3ab040bfe517d)
+
+Changes (ports/hyperfine/, date of the last change of each patch):
+- 2026-12-31 crate-patches/platform-info-2.2.0-0001-no-domainname.patch: QNX: struct utsname has no domainname, as on the BSDs.
+
+Further changes are made by do_patch() in ports/hyperfine/recipe.sh (2026-12-31).

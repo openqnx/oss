@@ -1,0 +1,5 @@
+# linux-headers-input-codes 6.12: license texts, copied unchanged from https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git/plain/include/uapi/linux/input-event-codes.h?h=v6.12
+# file<TAB>path in the source<TAB>sha256
+LICENSE-EXCERPT.txt	input-event-codes-6.12.h 1-15 (lines)	c3e7b3d2b9d1c244915ae9e0143a162cfe0d31a42eba203914f1d5178b9624e1
+GPL-2.0-only.txt	SPDX license list 3.27.0 (the source names this license without its text)	aaf135472f81c5b4a0dca9367e5bb5e9750032b5bebe5442b36e4c0a47430df3
+Linux-syscall-note.txt	SPDX license list 3.27.0 (the source names this license without its text)	5bcef4fedbfc08776630e65d5d0d074dd31208037eddb167ca46a9ec4f737764

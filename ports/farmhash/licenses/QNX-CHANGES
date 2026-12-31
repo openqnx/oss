@@ -1,0 +1,11 @@
+farmhash 1.1-git-20190513 for QNX SDP 8.0.6, built by the openqnx/oss project (https://github.com/openqnx/oss)
+
+This is a modified version, not the original distribution.
+Original source: https://github.com/google/farmhash.git (0d859a811870d10f53a594927d0d0b97573ad06d)
+
+Changes (ports/farmhash/, date of the last change of each patch):
+- 2026-12-05 patches/0001-qnx-from-qnx-ports.patch: Import farmhash port
+- 2026-10-30 patches/0002-qnx-bswap-builtins.patch: Use GCC's byte-swap builtins on QNX.
+- 2026-11-01 patches/0003-qnx-endianness-test-spelling.patch: Fix the misspelled byte-order test in farmhash.h.
+
+Further changes are made by do_patch() in ports/farmhash/recipe.sh (2026-11-01).

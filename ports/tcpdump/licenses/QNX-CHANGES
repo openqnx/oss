@@ -1,0 +1,7 @@
+tcpdump 4.99.7 for QNX SDP 8.0.6, built by the openqnx/oss project (https://github.com/openqnx/oss)
+
+This is a modified version, not the original distribution.
+Original source: https://www.tcpdump.org/release/tcpdump-4.99.7.tar.gz
+
+Changes (ports/tcpdump/, date of the last change of each patch):
+- 2026-11-02 patches/0001-qnx-sa-restart.patch: Define SA_RESTART as 0 where the system lacks it.

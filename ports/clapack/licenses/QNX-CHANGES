@@ -1,0 +1,7 @@
+clapack 3.2.1 for QNX SDP 8.0.6, built by the openqnx/oss project (https://github.com/openqnx/oss)
+
+This is a modified version, not the original distribution.
+Original source: https://github.com/hunter-packages/clapack.git (3cb7c7c0fccf2480c292875c2d1f099deedd1c41)
+
+Changes (ports/clapack/, date of the last change of each patch):
+- 2026-12-05 patches/0001-qnx-from-qnx-ports.patch: ADDED: From GL, support for corss compiling for QNX.

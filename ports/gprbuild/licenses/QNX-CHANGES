@@ -1,0 +1,9 @@
+gprbuild 26.0.0 for QNX SDP 8.0.6, built by the openqnx/oss project (https://github.com/openqnx/oss)
+
+This is a modified version, not the original distribution.
+
+Changes (ports/gprbuild/, date of the last change of each patch):
+- 2026-12-29 patches/0001-kb-qnx8-targets.patch: QNX SDP 8.0 targets in the gprconfig knowledge base
+- 2026-12-29 patches/0002-gnat14-runtime.patch: Build with the run-time library of GCC 14
+
+Further changes are made by do_patch() in ports/gprbuild/recipe.sh (2026-12-29).

@@ -1,0 +1,4 @@
+# wget 1.25.0: license texts, copied unchanged from wget-1.25.0-orig.tar.gz
+# file<TAB>path in the source<TAB>sha256
+COPYING	wget-1.25.0/COPYING	f7dc7522e7e1be9227f3dc8de8b39a4d1d2471968c893af15f00c1a2076a0eec
+doc/fdl.texi	wget-1.25.0/doc/fdl.texi	eccd9a40af140a495c8bb9928a9568ceb29b8099a5774f5eb31c738083e467d0

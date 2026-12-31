@@ -1,0 +1,13 @@
+QNX 8 (io-sock) has no AF_NS; the constant is not used by anything here.
+
+--- a/src/net/types.rs
++++ b/src/net/types.rs
+@@ -696,7 +696,7 @@
+     #[cfg(any(target_os = "emscripten", target_os = "fuchsia"))]
+     pub const NFC: Self = Self(c::AF_NFC as _);
+     /// `AF_NS`
+-    #[cfg(any(apple, solarish, netbsdlike, target_os = "aix", target_os = "nto"))]
++    #[cfg(any(apple, solarish, netbsdlike, target_os = "aix"))]
+     pub const NS: Self = Self(c::AF_NS as _);
+     /// `AF_OROUTE`
+     #[cfg(target_os = "netbsd")]

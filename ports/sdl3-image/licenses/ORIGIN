@@ -1,0 +1,4 @@
+# sdl3-image 3.4.10: license texts, copied unchanged from sdl3-image-3.4.10-orig.tar.gz
+# file<TAB>path in the source<TAB>sha256
+LICENSE.txt	sdl3-image-3.4.10/LICENSE.txt	e36997fe492c48e7ed873065cc3a694f38e8189a328d3709099ffdc9a8843f4c
+THIRD-PARTY-LICENSES.txt	texts of bundled third-party directories, joined (the ==== line before each is its path)	a3a41482e9f9d5786f990b400dbd44caad546c094ddaad9e8af2f2c0e4f73a15

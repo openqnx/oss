@@ -1,0 +1,7 @@
+psmisc 23.7 for QNX SDP 8.0.6, built by the openqnx/oss project (https://github.com/openqnx/oss)
+
+This is a modified version, not the original distribution.
+Original source: https://gitlab.com/psmisc/psmisc.git (v23.7)
+
+Changes (ports/psmisc/, date of the last change of each patch):
+- 2026-12-31 patches/0001-qnx-process-info.patch: QNX: killall reads the process manager, not Linux's /proc files

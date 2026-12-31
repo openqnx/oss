@@ -1,0 +1,4 @@
+python3-fastapi 0.170.5 for QNX SDP 8.0.6, built by the openqnx/oss project (https://github.com/openqnx/oss)
+
+The source files are not changed; the program is configured and built for QNX.
+Original source: https://files.pythonhosted.org/packages/dd/16/275779cc40f1e2c61dd31ac1858ec1828a6c28bece30e70dac5eef4b84bb/fastapi-0.170.5-py3-none-any.whl

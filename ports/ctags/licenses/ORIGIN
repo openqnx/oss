@@ -1,0 +1,4 @@
+# ctags 6.2.1: license texts, copied unchanged from ctags-6.2.1-orig.tar.gz
+# file<TAB>path in the source<TAB>sha256
+COPYING	ctags-6.2.1/COPYING	dcc100d4161cc0b7177545ab6e47216f84857cda3843847c792a25289852dcaa
+THIRD-PARTY-LICENSES.txt	texts of bundled third-party directories, joined (the ==== line before each is its path)	f2650b0adcf891ac98c55dd0cb0d30c9d259abcb1dcb91c5793000884c812377

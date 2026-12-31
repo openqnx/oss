@@ -1,0 +1,13 @@
+alire 2.1.1 for QNX SDP 8.0.6, built by the openqnx/oss project (https://github.com/openqnx/oss)
+
+This is a modified version, not the original distribution.
+Original source: https://github.com/alire-project/alire.git (v2.1.1)
+
+Changes (ports/alire/, date of the last change of each patch):
+- 2026-12-31 patches/0001-qnx-operating-system.patch: QNX as an operating system of alr
+- 2026-12-31 patches/0002-host-arch-from-compiler-target.patch: Host architecture: fall back to what alr was compiled for
+- 2026-12-31 patches/0003-den-unix-helper-as-c.patch: den: build the Unix helper as C
+- 2026-12-31 patches/0004-gnatcoll-getrss-qnx.patch: gnatcoll: getRSS.c knows QNX
+- 2026-12-31 patches/0005-toml-slicer-variables-for-in-out.patch: toml_slicer: objects passed as "in out" are variables
+
+Further changes are made by do_patch() in ports/alire/recipe.sh (2026-12-31).

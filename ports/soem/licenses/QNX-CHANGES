@@ -1,0 +1,8 @@
+soem 2.0.1 for QNX SDP 8.0.6, built by the openqnx/oss project (https://github.com/openqnx/oss)
+
+This is a modified version, not the original distribution.
+Original source: https://github.com/OpenEtherCATsociety/SOEM.git (v2.0.1)
+
+Changes (ports/soem/, date of the last change of each patch):
+- 2026-11-02 patches/0001-qnx-os-layer.patch: Add a QNX OS layer: POSIX osal, NIC driver on BPF through libpcap.
+- 2026-11-02 patches/0002-install-dirs.patch: Install the CMake package, script and documents in standard places.

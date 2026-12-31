@@ -1,0 +1,20 @@
+zenoh-c 1.10.2 for QNX SDP 8.0.6, built by the openqnx/oss project (https://github.com/openqnx/oss)
+
+This is a modified version, not the original distribution.
+Original source: https://github.com/eclipse-zenoh/zenoh-c.git (1.10.2)
+
+Changes (ports/zenoh-c/, date of the last change of each patch):
+- 2026-11-24 crate-patches/ctor-0.4.3-qnx-init-array.patch: ctor 0.4.3: support QNX (target_os = "nto") through .init_array
+- 2026-10-30 crate-patches/pnet_datalink-0.35.0-qnx-backend.patch: pnet_datalink: a QNX backend (interface listing).
+- 2026-10-30 crate-patches/pnet_sys-0.35.0-qnx-tv-usec.patch: pnet_sys: tv_usec is a C int on QNX.
+- 2026-11-24 crate-patches/quinn-udp-0.5.16-qnx-ip-recvtos.patch: quinn-udp: IP_RECVTOS on QNX.
+- 2026-12-24 crate-patches/ring-0.17.14-qnx.patch: ring: build for QNX -- its assembly, and SystemRandom through getrandom.
+- 2026-11-24 crate-patches/socket2-0.5.10-qnx-ipv6-multicast.patch: socket2: IPv6 multicast join/leave on QNX.
+- 2026-11-24 crate-patches/socket2-0.5.10-qnx8-tcp-keepalive.patch: socket2 0.5.10: TCP keep-alive idle time on QNX 8
+- 2026-11-24 crate-patches/socket2-0.6.5-qnx8-tcp-keepidle.patch: socket2 0.6.5: TCP keep-alive idle time on QNX 8
+- 2026-11-24 crate-patches/tokio-1.53.2-qnx-peer-cred.patch: tokio 1.53.2: build the NetBSD peer-credential code for NetBSD only
+- 2026-11-24 crate-patches/zenoh-cc83980-qnx-bind-to-device.patch: zenoh-util: bind-to-device stubs for every non-Linux system.
+- 2026-11-24 crate-patches/zenoh-cc83980-qnx-udp-pktinfo.patch: zenoh-link-udp: on QNX, the IPv4 destination address through IP_RECVDSTADDR.
+- 2026-12-24 patches/0001-qnx-soname.patch: zenoh-c: give libzenohc.so its SONAME on QNX too.
+
+Further changes are made by do_patch() in ports/zenoh-c/recipe.sh (2026-12-24).

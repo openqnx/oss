@@ -1,0 +1,5 @@
+# python3-jedi 0.20.2: license texts, copied unchanged from https://files.pythonhosted.org/packages/23/e3/9128c281649c71379718df4f3bf56ab9963a328a51ced875182047fb3e92/jedi-0.20.2-py2.py3-none-any.whl
+# file<TAB>path in the source<TAB>sha256
+AUTHORS.txt	jedi-0.20.2.dist-info/licenses/AUTHORS.txt	8035dee399fc12d5e99af66c0f1fe024d4bb59165fa4539f192ff012ad001a9d
+LICENSE.txt	jedi-0.20.2.dist-info/licenses/LICENSE.txt	78e60cd0b8f28694f30195482c33d76908d846b0d15278deb7332aa22ba8e412
+THIRD-PARTY-LICENSES.txt	texts of bundled third-party directories, joined (the ==== line before each is its path)	d7c7f9926fcbb8a9858300b1a75fa0531747b32da17b599f37c0446205cf75fc

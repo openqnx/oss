@@ -1,0 +1,11 @@
+qt6 6.8.1 for QNX SDP 8.0.6, built by the openqnx/oss project (https://github.com/openqnx/oss)
+
+This is a modified version, not the original distribution.
+Original source: https://download.qt.io/archive/qt/6.8/6.8.1/single/qt-everywhere-src-6.8.1.tar.xz
+
+Changes (ports/qt6/, date of the last change of each patch):
+- 2026-10-30 patches/0001-qtmultimedia-alsa-backend-on-qnx-8.patch: qtmultimedia: use the ALSA backend on QNX SDP 8
+- 2026-11-10 patches/0002-qtgui-wayland-xkbcommon-on-qnx.patch: QtGui: look for Wayland and xkbcommon on QNX too
+- 2026-12-24 patches/0003-qtbase-tls-openssl-4.patch: qtbase: build the OpenSSL TLS backend against OpenSSL 4
+- 2026-12-29 patches/0004-qtbase-qprocess-pipe-size.patch: Why: QProcess lost most of what a short-lived program wrote. It asks a pipe
+- 2026-12-31 patches/0005-qtgui-clipboard-on-qnx.patch: QtGui: enable the clipboard feature on QNX

@@ -1,0 +1,20 @@
+# librdkafka 2.16.0: license texts, copied unchanged from librdkafka-2.16.0-orig.tar.gz
+# file<TAB>path in the source<TAB>sha256
+LICENSE	librdkafka-2.16.0/LICENSE	c545fe812d514aa0151449062eecfc181b8c9d49b6c0b540593110bf79749eaa
+LICENSE.cjson	librdkafka-2.16.0/LICENSE.cjson	cf71db3b634e5ba91135a2586bc29f4e25eb1fae2da2d8a007416e1cca26258c
+LICENSE.crc32c	librdkafka-2.16.0/LICENSE.crc32c	e656e5c30757446ff679353dc564b683b17a3f5b023b05afecd66d536a479a04
+LICENSE.fnv1a	librdkafka-2.16.0/LICENSE.fnv1a	b139b565d9375700817b289437bf2e72508e94ed32b439373d1ee74489fe6606
+LICENSE.hdrhistogram	librdkafka-2.16.0/LICENSE.hdrhistogram	791fbc8e3f15eac5035a5e09c5e31b0af2841c71891d5d1401a4770c70472936
+LICENSE.lz4	librdkafka-2.16.0/LICENSE.lz4	d488a29d1b3d4fe1f91c368032ab980ce871638e2537b5d69c129f65c5a2ae76
+LICENSE.murmur2	librdkafka-2.16.0/LICENSE.murmur2	60ee0bcfa41a71413b7b9af2d0a8dca689012e5c39dd056031e5f977f8caaef9
+LICENSE.nanopb	librdkafka-2.16.0/LICENSE.nanopb	14c2cd11a18dc5eb86c1b6f35f39c09f9a909de044aa8dcb4e4276486a196334
+LICENSE.opentelemetry	librdkafka-2.16.0/LICENSE.opentelemetry	a2b5c8febb48912033135426fc235ec90bfcc23007b1e3aed9c3dae6fadbcd2b
+LICENSE.pycrc	librdkafka-2.16.0/LICENSE.pycrc	dbc7b34593b58baaf58286a31ee8a668cda5030e745992c48e29ce54878acd1a
+LICENSE.queue	librdkafka-2.16.0/LICENSE.queue	cbf6ed3c5e15c63b893eda59add51344dbc92fba5e00142f9af833aa5896ad17
+LICENSE.regexp	librdkafka-2.16.0/LICENSE.regexp	73f69af2e26b1f386e89412035653abf38c8aa0e55356920ffe925873df7164b
+LICENSE.snappy	librdkafka-2.16.0/LICENSE.snappy	864f888ca28018591b1efdef16e43d6e053230e030062b1283d321c003cf69c3
+LICENSE.tinycthread	librdkafka-2.16.0/LICENSE.tinycthread	3ea2a53e28481396ebc723686596c06007df34b3f298961e144950d5312184aa
+LICENSE.wingetopt	librdkafka-2.16.0/LICENSE.wingetopt	b014a77424a8b8f070ce43bdfcd62fe2575b65be33b49e49e742cc61a4f60ecc
+LICENSES.txt	librdkafka-2.16.0/LICENSES.txt	b9e4616bb9dd0c9ce3fa52e81c7bfc596e60b8855a1df5dce5fa50732b1ccdec
+debian/copyright	librdkafka-2.16.0/debian/copyright	1d671f7c3c7b83105f9fc0858a418b11f7af9177860e3399becd31db5d27bf98
+THIRD-PARTY-LICENSES.txt	texts of bundled third-party directories, joined (the ==== line before each is its path)	4fe822113ec375bd7af888f57a77e4c54e46aaf0fa00a122282634181a9be977

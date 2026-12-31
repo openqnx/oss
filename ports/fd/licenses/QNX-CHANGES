@@ -1,0 +1,13 @@
+fd 10.5.2 for QNX SDP 8.0.6, built by the openqnx/oss project (https://github.com/openqnx/oss)
+
+This is a modified version, not the original distribution.
+Original source: https://github.com/sharkdp/fd.git (b2a287b3993768e0ec52f0852916917f23fb2a38)
+
+Changes (ports/fd/, date of the last change of each patch):
+- 2026-12-31 crate-patches/nix-0.30.1-qnx.patch: QNX 8 support for the nix crate 0.30.1 (target_os = "qnx").
+- 2026-12-31 crate-patches/nix-0.30.1-readlink-type.patch: QNX: readlink() and readlinkat() return int in the libc crate.
+- 2026-12-31 crate-patches/nix-0.31.3-qnx.patch: QNX 8 support for the nix crate 0.31.3 (target_os = "qnx").
+- 2026-12-31 crate-patches/nix-0.31.3-readlink-type.patch: QNX: readlink() and readlinkat() return int in the libc crate.
+- 2026-12-31 patches/0001-owner-id-type.patch: QNX: uid_t and gid_t are signed 32-bit integers; std::fs::Metadata has them
+
+Further changes are made by do_patch() in ports/fd/recipe.sh (2026-12-31).

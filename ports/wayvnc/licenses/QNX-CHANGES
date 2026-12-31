@@ -1,0 +1,8 @@
+wayvnc 0.10.2 for QNX SDP 8.0.6, built by the openqnx/oss project (https://github.com/openqnx/oss)
+
+This is a modified version, not the original distribution.
+Original source: https://github.com/any1/wayvnc.git (v0.10.2)
+
+Changes (ports/wayvnc/, date of the last change of each patch):
+- 2026-12-02 patches/0001-qnx-drm-fourcc-header-only.patch: build: use only the DRM format header on QNX
+- 2026-12-02 patches/0002-qnx-min-max-macros.patch: QNX: MIN() and MAX()

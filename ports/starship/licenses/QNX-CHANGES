@@ -1,0 +1,19 @@
+starship 1.28.1 for QNX SDP 8.0.6, built by the openqnx/oss project (https://github.com/openqnx/oss)
+
+This is a modified version, not the original distribution.
+Original source: https://github.com/starship/starship.git (0403b337f33fd8c73a4528ff58fb1f2b2ebaa02b)
+
+Changes (ports/starship/, date of the last change of each patch):
+- 2026-12-31 crate-patches/errno-0.2.8-qnx.patch: QNX: errno is *__get_errno_ptr().
+- 2026-12-31 crate-patches/gix-index-0.59.0-qnx.patch: QNX struct stat has st_mtim and st_ctim (struct timespec), not st_mtime and
+- 2026-12-31 crate-patches/gix-sec-0.17.0-qnx.patch: uid_t is a signed number on QNX.
+- 2026-12-31 crate-patches/memmap2-0.9.12-qnx-posix-madvise.patch: Use posix_madvise() on QNX, which has no madvise().
+- 2026-12-31 crate-patches/nix-0.31.4-qnx.patch: QNX 8 support for the nix crate 0.31.4 (target_os = "qnx").
+- 2026-12-31 crate-patches/nix-0.31.4-readlink-type.patch: QNX: readlink() and readlinkat() return int in the libc crate.
+- 2026-12-31 crate-patches/nix-0.32.0-qnx.patch: QNX 8 support for the nix crate 0.32.0 (target_os = "qnx").
+- 2026-12-31 crate-patches/nix-0.32.0-readlink-type.patch: QNX: readlink() and readlinkat() return int in the libc crate.
+- 2026-12-31 crate-patches/open-5.4.5-qnx.patch: QNX: xdg-open and the other desktop launchers, as on the other Unix systems.
+- 2026-12-31 crate-patches/systemstat-0.2.8-qnx.patch: QNX: the size of the memory and what is free, from sysconf(); everything else
+- 2026-12-31 patches/0001-owner-id-type.patch: QNX: uid_t and gid_t are signed 32-bit integers; std::fs::Metadata has them
+
+Further changes are made by do_patch() in ports/starship/recipe.sh (2026-12-31).

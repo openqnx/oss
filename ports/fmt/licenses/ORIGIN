@@ -1,0 +1,4 @@
+# fmt 12.2.1: license texts, copied unchanged from fmt-12.2.1-orig.tar.gz
+# file<TAB>path in the source<TAB>sha256
+LICENSE	fmt-12.2.1/LICENSE	a65fcc5a1095fc33cc37e4fff69366e49d7e92f613558a2b95ed1b70e33758b4
+doc/LICENSE-exception	fmt-12.2.1/doc/LICENSE-exception	07580f2a3b35709ce703d523f447b242f6dfec7582a8c0df102c7fa2849375f8

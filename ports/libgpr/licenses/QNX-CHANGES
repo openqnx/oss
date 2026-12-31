@@ -1,0 +1,9 @@
+libgpr 26.0.0 for QNX SDP 8.0.6, built by the openqnx/oss project (https://github.com/openqnx/oss)
+
+This is a modified version, not the original distribution.
+Original source: https://github.com/AdaCore/gprbuild.git (v26.0.0)
+
+Changes (ports/libgpr/, date of the last change of each patch):
+- 2026-12-29 patches/0001-gnat14-runtime.patch: Build with the run-time library of GCC 14
+
+Further changes are made by do_patch() in ports/libgpr/recipe.sh (2026-12-29).

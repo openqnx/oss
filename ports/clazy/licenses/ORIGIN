@@ -1,0 +1,12 @@
+# clazy 1.17.1: license texts, copied unchanged from clazy-1.17.1-orig.tar.gz
+# file<TAB>path in the source<TAB>sha256
+LICENSES/BSD-2-Clause.txt	clazy-1.17.1/LICENSES/BSD-2-Clause.txt	24a7109c41c79a79ecfc245fa0c63d60b5a3bc0a08d88a33250a22e8445c2a70
+LICENSES/CC-BY-SA-4.0.txt	clazy-1.17.1/LICENSES/CC-BY-SA-4.0.txt	cde7883b9050a1104f4ac19a1572aafd6e5d7323b68351aaf51fbf4beba54966
+LICENSES/CC0-1.0.txt	clazy-1.17.1/LICENSES/CC0-1.0.txt	a2010f343487d3f7618affe54f789f5487602331c0a8d03f49e9a7c547cf0499
+LICENSES/LGPL-2.0-or-later.txt	clazy-1.17.1/LICENSES/LGPL-2.0-or-later.txt	e2eb0591a1bd9f9d49bb8c0dbbdae232b6ee9e1b2f5584617b0f2d6072464afe
+LICENSES/LGPL-2.1-only.txt	clazy-1.17.1/LICENSES/LGPL-2.1-only.txt	6aee5c3d7c55f3d8ff45b1245b8427efaf0a59e9c52d7139c79bff7056e9a611
+LICENSES/LGPL-3.0-only.txt	clazy-1.17.1/LICENSES/LGPL-3.0-only.txt	18a78fc7bd236653ab5e2ff3393e3d5f20468ccc5500dc2d7b057c3f313a7b2b
+LICENSES/LicenseRef-Qt-Commercial.txt	clazy-1.17.1/LICENSES/LicenseRef-Qt-Commercial.txt	272bc0fa06a23d3c807375f95f8d6ccd98541321d2882732668ab139c16f9bf4
+LICENSES/MIT.txt	clazy-1.17.1/LICENSES/MIT.txt	b85dcd3e453d05982552c52b5fc9e0bdd6d23c6f8e844b984a88af32570b0cc0
+LICENSES/Qt-LGPL-exception-1.1.txt	clazy-1.17.1/LICENSES/Qt-LGPL-exception-1.1.txt	79949ee74297883df6e4e7c4bfe1e75a6e7695376b4a87ffc013e27bda509cb2
+THIRD-PARTY-LICENSES.txt	texts of bundled third-party directories, joined (the ==== line before each is its path)	61112a5aa8507f2a9d26f2ffe539e32aebc214bc69aee1441687333e776621ea

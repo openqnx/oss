@@ -1,0 +1,4 @@
+# sdl3-mixer 3.2.6: license texts, copied unchanged from sdl3-mixer-3.2.6-orig.tar.gz
+# file<TAB>path in the source<TAB>sha256
+LICENSE.txt	sdl3-mixer-3.2.6/LICENSE.txt	e36997fe492c48e7ed873065cc3a694f38e8189a328d3709099ffdc9a8843f4c
+THIRD-PARTY-LICENSES.txt	texts of bundled third-party directories, joined (the ==== line before each is its path)	883a3a1b6550d3e258be98bab903834634768b875b1a9840d7c805791c53ff23

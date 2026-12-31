@@ -1,0 +1,10 @@
+sudo 1.9.17p2 for QNX SDP 8.0.6, built by the openqnx/oss project (https://github.com/openqnx/oss)
+
+This is a modified version, not the original distribution.
+Original source: https://www.sudo.ws/dist/sudo-1.9.17p2.tar.gz
+
+Changes (ports/sudo/, date of the last change of each patch):
+- 2026-10-30 patches/0001-export-compat-usershell.patch: Export all three compat getusershell functions from libsudo_util.
+- 2026-10-30 patches/0002-qnx-pututline-void.patch: Cope with QNX's void pututline().
+- 2026-11-01 patches/0003-qnx-no-rlimit-fsize.patch: QNX rejects setrlimit(RLIMIT_FSIZE): do not try to raise it
+- 2026-12-24 patches/0004-openssl-4-asn1-string-length.patch: iolog hostcheck: take the IP address SAN length through ASN1_STRING_length()

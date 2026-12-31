@@ -1,0 +1,4 @@
+# python3-markupsafe 3.0.4: license texts, copied unchanged from markupsafe-3.0.4.tar.gz
+# file<TAB>path in the source<TAB>sha256
+LICENSE.txt	markupsafe-3.0.4/LICENSE.txt	489a8e1108509ed98a37bb983e11e0f7e1d31f0bd8f99a79c8448e7ff37d07ea
+docs/license.rst	markupsafe-3.0.4/docs/license.rst	6fc7e80b75b5999783a328d90976a2585e0956c4a348c3c888453938ceca742d

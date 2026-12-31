@@ -1,0 +1,7 @@
+gd 2.3.3 for QNX SDP 8.0.6, built by the openqnx/oss project (https://github.com/openqnx/oss)
+
+This is a modified version, not the original distribution.
+Original source: https://github.com/libgd/libgd.git (gd-2.3.3)
+
+Changes (ports/gd/, date of the last change of each patch):
+- 2026-11-05 patches/0001-libavif-1-cmake.patch: Accept libavif 1.x in CMake (find_package without a 0.x version)

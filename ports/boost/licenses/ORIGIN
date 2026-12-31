@@ -1,0 +1,4 @@
+# boost 1.89.0: license texts, copied unchanged from boost-1.89.0-orig.tar.gz
+# file<TAB>path in the source<TAB>sha256
+LICENSE_1_0.txt	boost-1.89.0/LICENSE_1_0.txt	c9bff75738922193e67fa726fa225535870d2aa1059f91452c411736284ad566
+THIRD-PARTY-LICENSES.txt	texts of bundled third-party directories, joined (the ==== line before each is its path)	883bad17f670533a5e4220bc37d33786082e9fc8ae1fadca955ebb26bcbbba53

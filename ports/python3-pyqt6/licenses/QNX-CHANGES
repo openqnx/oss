@@ -1,0 +1,8 @@
+python3-pyqt6 6.12.2 for QNX SDP 8.0.6, built by the openqnx/oss project (https://github.com/openqnx/oss)
+
+This is a modified version, not the original distribution.
+Original source: https://files.pythonhosted.org/packages/7d/3a/3292d889d083f3edc9604d1a3d9c9b8d418239657c81eb93d55922cc0ae3/pyqt6-6.12.2.tar.gz
+
+Changes (ports/python3-pyqt6/, date of the last change of each patch):
+- 2026-12-29 patches/0001-qprocess-disablecoredumps-from-qt-6-9.patch: QProcess: UnixProcessFlag::DisableCoreDumps only from Qt 6.9.
+- 2026-12-31 patches/0002-clipboard-is-a-qt-feature.patch: Bind the clipboard only where Qt has one.

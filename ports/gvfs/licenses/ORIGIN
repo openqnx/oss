@@ -1,0 +1,4 @@
+# gvfs 1.62.0: license texts, copied unchanged from gvfs-1.62.0-orig.tar.gz
+# file<TAB>path in the source<TAB>sha256
+COPYING	gvfs-1.62.0/COPYING	45cf336e2e48176993babc5aabf44437390f40e6a86a472c6abfc7ce9c035db4
+THIRD-PARTY-LICENSES.txt	texts of bundled third-party directories, joined (the ==== line before each is its path)	b9e92bbee14d38f85ac1f81917f644f0935a2dee9df59bde7ef1073483bec5ca

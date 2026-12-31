@@ -1,0 +1,19 @@
+build: warnings are not errors
+
+Upstream compiles the library with -Werror to keep its headers warning-free
+with the compilers it tests. GCC 12 with QNX's libc++ is not one of them: a
+warning from a C++ library header must not stop the build. The warnings stay on.
+
+Upstream-Status: Inappropriate (build policy)
+
+--- a/CMakeLists.txt
++++ b/CMakeLists.txt
+@@ -315,7 +315,7 @@ if(MSVC)
+     # equivalent in -Wall -Wextra.
+     set(BTCPP_WARNING_FLAGS /W4 /WX /permissive- /wd4702)
+ else()
+-    set(BTCPP_WARNING_FLAGS -Wall -Wextra -Wpedantic -Wnull-dereference -Werror)
++    set(BTCPP_WARNING_FLAGS -Wall -Wextra -Wpedantic -Wnull-dereference)
+ endif()
+ target_compile_options(${BTCPP_LIBRARY} PRIVATE ${BTCPP_WARNING_FLAGS})
+ add_compile_options(${BTCPP_WARNING_FLAGS})

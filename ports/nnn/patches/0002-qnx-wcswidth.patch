@@ -1,0 +1,35 @@
+Provide wcswidth() on QNX.
+
+QNX's C library has wcwidth() but no wcswidth(). Add it for this file as
+POSIX defines it: the sum of the widths, -1 if a character cannot be printed.
+
+Upstream-Status: QNX-specific
+
+diff --git a/src/nnn.c b/src/nnn.c
+index d72abe2..eabf19e 100644
+--- a/src/nnn.c
++++ b/src/nnn.c
+@@ -69,6 +69,23 @@
+ #define _XOPEN_SOURCE_EXTENDED
+ #endif
+ #endif
++#ifdef __QNX__ /* the C library has wcwidth(), but no wcswidth() */
++#include <wchar.h>
++static int qnx_wcswidth(const wchar_t *s, size_t n)
++{
++	int c, w = 0;
++
++	for (; n > 0 && *s; ++s, --n) {
++		c = wcwidth(*s);
++		if (c < 0)
++			return -1;
++		w += c;
++	}
++	return w;
++}
++#define wcswidth(s, n) qnx_wcswidth(s, n)
++#endif
++
+ #ifndef __USE_XOPEN /* Fix wcswidth() failure, ncursesw/curses.h includes whcar.h on Ubuntu 14.04 */
+ #define __USE_XOPEN
+ #endif

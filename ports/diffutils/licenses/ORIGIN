@@ -1,0 +1,4 @@
+# diffutils 3.12: license texts, copied unchanged from diffutils-3.12-orig.tar.gz
+# file<TAB>path in the source<TAB>sha256
+COPYING	diffutils-3.12/COPYING	8ceb4b9ee5adedde47b31e975c1d90c73ad27b6b165a1dcd80c7c545eb65b903
+doc/fdl.texi	diffutils-3.12/doc/fdl.texi	e9b240f08ba15251403c1a791e56d597b10497f567e0b5b70b738c7bd6e62293

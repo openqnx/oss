@@ -1,0 +1,6 @@
+# openocd 0.12.0: license texts, copied unchanged from openocd-0.12.0-orig.tar.gz
+# file<TAB>path in the source<TAB>sha256
+COPYING	openocd-0.12.0/COPYING	1b8f7e37ee5afbbf95c2a4d62b12b25232e29538692663b434318503a9a88419
+LICENSES/license-rules.txt	openocd-0.12.0/LICENSES/license-rules.txt	0a37155eb8bc0cb94477a0cae4f030e39da9317374e8a9f597e9229fd09aff78
+doc/fdl.texi	openocd-0.12.0/doc/fdl.texi	522f8b2b923754029ba8d72e096194fa87398a6a8b9e206adc985bc18dfdedd4
+THIRD-PARTY-LICENSES.txt	texts of bundled third-party directories, joined (the ==== line before each is its path)	73ab33e45f32d1702edfe8db3fc1d8dc9517995cbb3f31aa02644b33aabc4c75

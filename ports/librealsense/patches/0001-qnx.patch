@@ -1,0 +1,307 @@
+QNX support
+
+Build:
+- take SQLite, yaml-cpp and libusb from the target, and Fast-CDR from the source
+  tree, instead of downloading them while configuring; no connection test
+  against the vendor's server either. The libraries are linked by name because
+  the targets are exported into the installed CMake package.
+- use the libusb backend (RSUSB): QNX has no V4L2, udev or uvcvideo.
+- the processor comes from CMake; qcc has no -dumpmachine.
+- realsense2.pc had no name and a Debian library directory.
+Code:
+- network_adapter_watcher needs netlink and eventfd: no notifications, as on
+  macOS and Android (used for cameras behind DDS, which is off).
+- executable name from /proc/self/exefile; special folders as on Linux; the
+  operating system's name.
+- QNX has no SA_RESTART.
+- libusb handle: LIBUSB_ERROR_NOT_SUPPORTED from
+  libusb_set_auto_detach_kernel_driver() is not an error. libusb's QNX backend
+  cannot detach drivers; without this no camera could be opened.
+- the installed libdeflate instead of a copy downloaded while configuring,
+  whose functions librealsense2.so exported.
+Ideas taken from the qnx-ports fork (github.com/qnx-ports/librealsense, branch
+qnx-v2.58.1, commit 9a70f02): system SQLite, no adapter watcher, no SA_RESTART.
+
+Upstream-Status: Pending
+
+--- a/CMake/connectivity_check.cmake
++++ b/CMake/connectivity_check.cmake
+@@ -1,3 +1,7 @@
++if(CMAKE_SYSTEM_NAME STREQUAL "QNX")
++    # A cross build with all dependencies present: nothing to ask the network.
++    set(INTERNET_CONNECTION OFF)
++else()
+ # License: Apache 2.0. See LICENSE file in root directory.
+ # Copyright(c) 2019 Intel Corporation. All Rights Reserved.
+ message(STATUS "Checking internet connection...")
+@@ -10,3 +14,4 @@ else()
+     message(STATUS "Internet connection identified")
+     set(INTERNET_CONNECTION ON)
+ endif()
++endif()
+--- a/CMake/external_fastcdr.cmake
++++ b/CMake/external_fastcdr.cmake
+@@ -10,7 +10,10 @@ set(FASTCDR_SOURCE_DIR ${CMAKE_BINARY_DIR}/third-party/fastcdr)
+ function(get_fastcdr_only)
+     message(STATUS "Fetching fastcdr...")
+ 
+-    if(NOT EXISTS ${FASTCDR_SOURCE_DIR}/CMakeLists.txt)
++    if(CMAKE_SYSTEM_NAME STREQUAL "QNX")
++        # unpacked with the sources (see the recipe)
++        set(FASTCDR_SOURCE_DIR ${PROJECT_SOURCE_DIR}/third-party/fastcdr)
++    elseif(NOT EXISTS ${FASTCDR_SOURCE_DIR}/CMakeLists.txt)
+         find_package(Git REQUIRED)
+         execute_process(
+             COMMAND ${GIT_EXECUTABLE} clone --depth 1 --branch v1.0.25
+--- a/CMake/external_sqlite3.cmake
++++ b/CMake/external_sqlite3.cmake
+@@ -1,3 +1,13 @@
++if(CMAKE_SYSTEM_NAME STREQUAL "QNX")
++    # The installed library, by name: the target is exported.
++    find_path(SQLITE3_INC sqlite3.h REQUIRED)
++    if(NOT TARGET sqlite3_lib)
++        add_library(sqlite3_lib INTERFACE)
++        target_include_directories(sqlite3_lib INTERFACE $<BUILD_INTERFACE:${SQLITE3_INC}>)
++        target_link_libraries(sqlite3_lib INTERFACE sqlite3)
++    endif()
++    set(HEADER_DIR_SQLITE3 ${SQLITE3_INC})
++else()
+ # Fetch and build SQLite3 for rosbag2 storage support
+ 
+ set(SQLITE3_VERSION "3.49.1")
+@@ -33,3 +43,4 @@ if(UNIX)
+     find_package(Threads REQUIRED)
+     target_link_libraries(sqlite3_lib PRIVATE Threads::Threads ${CMAKE_DL_LIBS})
+ endif()
++endif()
+--- a/CMake/external_yaml_cpp.cmake
++++ b/CMake/external_yaml_cpp.cmake
+@@ -1,3 +1,12 @@
++if(CMAKE_SYSTEM_NAME STREQUAL "QNX")
++    # The installed library, by name: the target is exported.
++    find_path(YAML_CPP_INC yaml-cpp/yaml.h REQUIRED)
++    if(NOT TARGET yaml_cpp)
++        add_library(yaml_cpp INTERFACE)
++        target_link_libraries(yaml_cpp INTERFACE yaml-cpp)
++    endif()
++    set(HEADER_DIR_YAML_CPP ${YAML_CPP_INC})
++else()
+ # Fetch yaml-cpp headers for rosbag2 metadata parsing
+ 
+ if(NOT TARGET yaml_cpp)
+@@ -18,3 +27,4 @@ set(yaml_cpp_SOURCE_DIR ${SOURCE_DIR})
+ set(HEADER_DIR_YAML_CPP
+     ${yaml_cpp_SOURCE_DIR}/include
+ )
++endif()
+--- a/CMake/install_config.cmake
++++ b/CMake/install_config.cmake
+@@ -48,4 +48,6 @@ install(FILES "${CMAKE_CURRENT_BINARY_DIR}/config/realsense2.pc"
+         DESTINATION "${CMAKE_INSTALL_LIBDIR}/pkgconfig"
+ )
+ 
+-install(CODE "execute_process(COMMAND ldconfig)")
++if(NOT CMAKE_SYSTEM_NAME STREQUAL "QNX")
++    install(CODE "execute_process(COMMAND ldconfig)")
++endif()
+--- a/CMake/libusb_config.cmake
++++ b/CMake/libusb_config.cmake
+@@ -5,8 +5,14 @@ if (NOT TARGET usb)
+     find_package_handle_standard_args(usb "libusb not found; using internal version" LIBUSB_LIB LIBUSB_INC)
+     if (USB_FOUND AND NOT USE_EXTERNAL_USB)
+         add_library(usb INTERFACE)
++        if(CMAKE_SYSTEM_NAME STREQUAL "QNX")
++            # by name: the target is exported
++            target_include_directories(usb INTERFACE $<BUILD_INTERFACE:${LIBUSB_INC}>)
++            target_link_libraries(usb INTERFACE usb-1.0)
++        else()
+         target_include_directories(usb INTERFACE ${LIBUSB_INC})
+         target_link_libraries(usb INTERFACE ${LIBUSB_LIB})
++        endif()
+     else()
+         include(CMake/external_libusb.cmake)
+     endif()
+--- a/CMake/unix_config.cmake
++++ b/CMake/unix_config.cmake
+@@ -24,6 +24,11 @@ macro(os_set_flags)
+     set(CMAKE_CXX_FLAGS "${CMAKE_CXX_FLAGS} -ffp-contract=off")
+ 
+     execute_process(COMMAND ${CMAKE_C_COMPILER} -dumpmachine OUTPUT_VARIABLE MACHINE)
++    if(CMAKE_SYSTEM_NAME STREQUAL "QNX")
++        # qcc has no -dumpmachine
++        set(MACHINE "${CMAKE_SYSTEM_PROCESSOR}-qnx")
++        string(REPLACE "aarch64le" "aarch64" MACHINE "${MACHINE}")
++    endif()
+     if(${MACHINE} MATCHES "arm64-*" OR ${MACHINE} MATCHES "aarch64-*")
+         if(BUILD_WITH_NEON)
+             message(STATUS "Building for ARM64 with NEON optimizations")
+@@ -104,7 +109,7 @@ macro(os_set_flags)
+ 
+     endif()
+ 	
+-    if(APPLE)
++    if(APPLE OR CMAKE_SYSTEM_NAME STREQUAL "QNX")
+         set(FORCE_RSUSB_BACKEND ON)
+     endif()
+     
+--- a/config/librealsense.pc.in
++++ b/config/librealsense.pc.in
+@@ -2,9 +2,9 @@ prefix=@CMAKE_INSTALL_PREFIX@
+ exec_prefix=${prefix}
+ includedir=${prefix}/include
+ #TODO: libdir=${exec_prefix}/lib@MULTI_ARCH_SUFFIX@
+-libdir= ${prefix}/lib/x86_64-linux-gnu
++libdir=${prefix}/lib
+ 
+-Name:
++Name: @LRS_LIB_NAME@
+ Description: Intel(R) RealSense(tm) Cross Platform API
+ Version: @REALSENSE_VERSION_STRING@
+ URL: https://github.com/realsenseai/librealsense
+--- a/src/libusb/handle-libusb.h
++++ b/src/libusb/handle-libusb.h
+@@ -62,7 +62,8 @@ namespace librealsense
+ #else
+                     sts = libusb_set_auto_detach_kernel_driver(_handle, true);
+ #endif
+-                    if(sts != LIBUSB_SUCCESS)
++                    // where libusb cannot detach drivers there is nothing to configure
++                    if(sts != LIBUSB_SUCCESS && sts != LIBUSB_ERROR_NOT_SUPPORTED)
+                     {
+                         auto rs_sts = libusb_status_to_rs(sts);
+                         std::stringstream msg;
+--- a/src/media/CMakeLists.txt
++++ b/src/media/CMakeLists.txt
+@@ -69,6 +69,9 @@ if(BUILD_ROSBAG2)
+ 
+     # libdeflate: portable PNG (zlib) compression for CompressedImage topics —
+     # byte-identical output on every architecture
++    if(CMAKE_SYSTEM_NAME STREQUAL "QNX")
++        target_link_libraries(${LRS_TARGET} PRIVATE deflate)
++    else()
+     include(${PROJECT_SOURCE_DIR}/CMake/external_libdeflate.cmake)
+     set(LIBDEFLATE_DIR "${LIBDEFLATE_SOURCE_DIR}")
+     set(LIBDEFLATE_SOURCES
+@@ -87,6 +90,7 @@ if(BUILD_ROSBAG2)
+         # C sources: -fvisibility-inlines-hidden from hide_sources_symbols is C++-only
+         set_source_files_properties(${LIBDEFLATE_SOURCES} PROPERTIES COMPILE_FLAGS "-fvisibility=hidden")
+     endif()
++    endif()
+ 
+     target_sources(${LRS_TARGET} PRIVATE ${ROS2_SOURCE_FILES})
+     hide_sources_symbols( ${ROS2_SOURCE_FILES} )
+--- a/third-party/rsutils/src/control-c-handler.cpp
++++ b/third-party/rsutils/src/control-c-handler.cpp
+@@ -5,6 +5,9 @@
+ #include <rsutils/easylogging/easyloggingpp.h>
+ 
+ #include <signal.h>
++#if defined( __QNX__ ) && ! defined( SA_RESTART )
++#define SA_RESTART 0  // QNX does not restart interrupted calls
++#endif
+ #include <atomic>
+ #include <stdexcept>
+ 
+--- a/third-party/rsutils/src/executable-name.cpp
++++ b/third-party/rsutils/src/executable-name.cpp
+@@ -7,6 +7,8 @@
+ #include <fstream>
+ #elif defined( _WIN32 )
+ #include <Windows.h>
++#elif defined( __QNX__ )
++#include <fstream>
+ #elif defined( __APPLE__ )
+ #include <mach-o/dyld.h>
+ #include <limits.h>  // PATH_MAX is POSIX, rather than MAXPATHLEN
+@@ -25,6 +27,12 @@ std::string executable_path()
+     std::ifstream( "/proc/self/comm" ) >> sp;
+     return sp;
+ 
++#elif defined( __QNX__ )
++
++    std::string sp;
++    std::getline( std::ifstream( "/proc/self/exefile" ), sp, '\0' );
++    return sp;
++
+ #elif defined( _WIN32 )
+ 
+     char buf[MAX_PATH];
+--- a/third-party/rsutils/src/network-adapter-watcher.cpp
++++ b/third-party/rsutils/src/network-adapter-watcher.cpp
+@@ -6,7 +6,7 @@
+ #include <rsutils/signal.h>
+ #include <rsutils/easylogging/easyloggingpp.h>
+ 
+-#if ! defined( __APPLE__ ) && ! defined( __ANDROID__ )
++#if ! defined( __APPLE__ ) && ! defined( __ANDROID__ ) && ! defined( __QNX__ )
+ #ifdef _WIN32
+ 
+ #include <windows.h>
+@@ -34,7 +34,7 @@ namespace os {
+ namespace detail {
+ 
+ 
+-#if ! defined( __APPLE__ ) && ! defined( __ANDROID__ )
++#if ! defined( __APPLE__ ) && ! defined( __ANDROID__ ) && ! defined( __QNX__ )
+ class network_adapter_watcher_singleton
+ {
+     using public_signal = rsutils::public_signal< network_adapter_watcher_singleton >;
+@@ -248,7 +248,7 @@ static rsutils::shared_ptr_singleton< detail::network_adapter_watcher_singleton
+ 
+ 
+ network_adapter_watcher::network_adapter_watcher( callback && cb )
+-#if ! defined( __APPLE__ ) && ! defined( __ANDROID__ )
++#if ! defined( __APPLE__ ) && ! defined( __ANDROID__ ) && ! defined( __QNX__ )
+     : _singleton( detail::the_adapter_watcher.instance() )  // keep it alive
+     , _subscription( _singleton->callbacks.subscribe( std::move( cb ) ) )
+ #endif
+--- a/third-party/rsutils/src/os.cpp
++++ b/third-party/rsutils/src/os.cpp
+@@ -23,6 +23,8 @@ namespace rsutils
+             #else
+             #ifdef __linux__
+             return "Linux";
++            #elif defined( __QNX__ )
++            return "QNX";
+             #else
+             return "Unknown";
+             #endif
+--- a/third-party/rsutils/src/special-folder.cpp
++++ b/third-party/rsutils/src/special-folder.cpp
+@@ -11,7 +11,7 @@
+ #include <KnownFolders.h>
+ #include <shlobj.h>
+ 
+-#elif defined __linux__ || defined __APPLE__
++#elif defined __linux__ || defined __APPLE__ || defined __QNX__
+ 
+ #include <unistd.h>
+ #include <sys/types.h>
+@@ -90,7 +90,7 @@ std::string get_special_folder( special_folder f )
+     }
+ 
+ 
+-#elif defined __linux__ || defined __APPLE__
++#elif defined __linux__ || defined __APPLE__ || defined __QNX__
+ 
+ 
+     if( f == special_folder::temp_folder )
+@@ -136,7 +136,7 @@ std::string get_special_folder( special_folder f )
+     }
+ 
+ 
+-#endif  // defined __linux__ || defined __APPLE__
++#endif  // defined __linux__ || defined __APPLE__ || defined __QNX__
+     return res;
+ }
+ 
+--- a/tools/terminal/auto-complete.h
++++ b/tools/terminal/auto-complete.h
+@@ -19,6 +19,7 @@
+ #else
+     #include <unistd.h>
+     #include <termios.h>
++    #include <sys/select.h>
+     #define NEW_LINE '\n'
+     #define BACKSPACE 127
+     #define BACKSPACE_ALT 8 // alternative for backspace on some terminals

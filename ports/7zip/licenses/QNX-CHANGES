@@ -1,0 +1,8 @@
+7zip 26.07 for QNX SDP 8.0.6, built by the openqnx/oss project (https://github.com/openqnx/oss)
+
+This is a modified version, not the original distribution.
+Original source: https://github.com/ip7z/7zip/releases/download/26.07/7z2607-src.tar.xz
+
+Changes (ports/7zip/, date of the last change of each patch):
+- 2026-12-24 patches/0001-qnx-from-qnx-ports.patch: QNX support from qnx-ports
+- 2026-11-02 patches/0003-qnx-ram-size-from-syspage.patch: System: the RAM size on QNX from the system page

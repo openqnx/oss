@@ -1,0 +1,7 @@
+shaderc 2026.5 for QNX SDP 8.0.6, built by the openqnx/oss project (https://github.com/openqnx/oss)
+
+This is a modified version, not the original distribution.
+Original source: https://github.com/google/shaderc.git (v2026.5)
+
+Changes (ports/shaderc/, date of the last change of each patch):
+- 2026-11-22 patches/0001-use-installed-deps.patch: Option to build against installed SPIRV-Tools and glslang

@@ -1,0 +1,4 @@
+# sentencepiece 0.2.3: license texts, copied unchanged from https://github.com/google/sentencepiece.git v0.2.3
+# file<TAB>path in the source<TAB>sha256
+LICENSE	top/LICENSE	cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30
+THIRD-PARTY-LICENSES.txt	texts of bundled third-party directories, joined (the ==== line before each is its path)	8b0cbf3cfd5b75715c75b0ddf38bcb3a5149f2d47cf6ff726e89ae346cbe4597

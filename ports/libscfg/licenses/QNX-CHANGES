@@ -1,0 +1,7 @@
+libscfg 0.2.0 for QNX SDP 8.0.6, built by the openqnx/oss project (https://github.com/openqnx/oss)
+
+This is a modified version, not the original distribution.
+Original source: https://codeberg.org/emersion/libscfg.git (v0.2.0)
+
+Changes (ports/libscfg/, date of the last change of each patch):
+- 2026-12-01 patches/0001-qnx-skip-memstream-test.patch: Do not build the unit test on QNX (it needs fmemopen() and open_memstream()).

@@ -1,0 +1,10 @@
+# c-ares 1.34.9: license texts, copied unchanged from c-ares-1.34.9-orig.tar.gz
+# file<TAB>path in the source<TAB>sha256
+LICENSE.md	c-ares-1.34.9/LICENSE.md	460f5e768fda3752ca2169a95df062578a10fb126bfd65f3b9b1a1bed2f84807
+LICENSES/APSL-2.0.txt	c-ares-1.34.9/LICENSES/APSL-2.0.txt	2d0c12edaaf8d31fec6796fef99291b12e833b6bef28100975120a53d209e06d
+LICENSES/Autoconf-exception-3.0.txt	c-ares-1.34.9/LICENSES/Autoconf-exception-3.0.txt	f679a0093482b45b83954211a96d2ffa2e4fb33fb879a30ea80b2508854e0974
+LICENSES/BSD-3-Clause.txt	c-ares-1.34.9/LICENSES/BSD-3-Clause.txt	3cf06aba3588c41c514f6946bb2d757b413ff6491647d474800f55edca75dcb4
+LICENSES/FSFAP.txt	c-ares-1.34.9/LICENSES/FSFAP.txt	aaff35faf88ea25b8a10315f6670017e881bc7fe738bf24d9cc192fc47091d5d
+LICENSES/GPL-3.0-or-later.txt	c-ares-1.34.9/LICENSES/GPL-3.0-or-later.txt	3972dc9744f6499f0f9b2dbf76696f2ae7ad8af9b23dde66d6af86c9dfb36986
+LICENSES/LGPL-2.1-or-later.txt	c-ares-1.34.9/LICENSES/LGPL-2.1-or-later.txt	52908627e73fef5ff3e7ed148d6669aebcd3710548c6fa56841123f75a28c770
+LICENSES/MIT.txt	c-ares-1.34.9/LICENSES/MIT.txt	f2a60bcd22282f235328a23d36af62dd32956d7cf4d21a622d71863d6a7ab7ab

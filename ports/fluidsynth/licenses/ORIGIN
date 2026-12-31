@@ -1,0 +1,4 @@
+# fluidsynth 2.6.4: license texts, copied unchanged from fluidsynth-2.6.4-orig.tar.gz
+# file<TAB>path in the source<TAB>sha256
+LICENSE	fluidsynth-2.6.4/LICENSE	20e50fe7aae3e56378ebf0417d9de904f55a0e61e4df315333e632a4d3555d95
+THIRD-PARTY-LICENSES.txt	texts of bundled third-party directories, joined (the ==== line before each is its path)	a9d017b4b947c734f86d5b58979e44e98f5e15abc5275adcdd5f373513bff3b0

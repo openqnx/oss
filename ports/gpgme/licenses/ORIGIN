@@ -1,0 +1,6 @@
+# gpgme 2.3.1: license texts, copied unchanged from gpgme-2.3.1-orig.tar.gz
+# file<TAB>path in the source<TAB>sha256
+COPYING	gpgme-2.3.1/COPYING	32b1062f7da84967e7019d01ab805935caa7ab7321a7ced0e30ebe75e5df1670
+COPYING.LESSER	gpgme-2.3.1/COPYING.LESSER	ca0061fc1381a3ab242310e4b3f56389f28e3d460eb2fd822ed7a21c6f030532
+LICENSES	gpgme-2.3.1/LICENSES	950fbc07a2b8e34514936ad591544e6857b8e68079c92b78b5f8e997f415208a
+doc/gpl.texi	gpgme-2.3.1/doc/gpl.texi	611afb53a19c7122e9f42707f7c1905d26e7e6c4997523253ee64520bfd8e5f9

@@ -1,0 +1,7 @@
+leptonica 1.87.0 for QNX SDP 8.0.6, built by the openqnx/oss project (https://github.com/openqnx/oss)
+
+This is a modified version, not the original distribution.
+Original source: https://github.com/DanBloomberg/leptonica.git (1.87.0)
+
+Changes (ports/leptonica/, date of the last change of each patch):
+- 2026-12-22 patches/0001-relocatable-cmake-include-dirs.patch: Derive Leptonica_INCLUDE_DIRS from the installed config file's location.

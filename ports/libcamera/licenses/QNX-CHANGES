@@ -1,0 +1,9 @@
+libcamera 0.8.0+rpt20261104 for QNX SDP 8.0.6, built by the openqnx/oss project (https://github.com/openqnx/oss)
+
+This is a modified version, not the original distribution.
+Original source: https://github.com/raspberrypi/libcamera.git (v0.8.0+rpt20261104)
+
+Changes (ports/libcamera/, date of the last change of each patch):
+- 2026-12-29 patches/0001-qnx-from-qnx-ports.patch: From: James Choi <email withheld>
+- 2026-11-01 patches/0002-qnx-public-header-c-typedef.patch: Make rpi_camera_ipa.h usable from C.
+- 2026-12-29 patches/0003-qnx-full-image-luminance.patch: Give the lux algorithm the full image luminance it now expects.

@@ -1,0 +1,10 @@
+stringencoders 3.10.3-git-20180306 for QNX SDP 8.0.6, built by the openqnx/oss project (https://github.com/openqnx/oss)
+
+This is a modified version, not the original distribution.
+Original source: https://github.com/client9/stringencoders.git (e1448a9415f4ebf6f559c86718193ba067cbb99d)
+
+Changes (ports/stringencoders/, date of the last change of each patch):
+- 2026-11-02 patches/0001-generators-for-build-machine.patch: Build the table generators for the build machine (cross compiling)
+- 2026-11-02 patches/0002-install-modp-stdint-h.patch: Install modp_stdint.h with the other headers
+
+Further changes are made by do_patch() in ports/stringencoders/recipe.sh (2026-11-02).

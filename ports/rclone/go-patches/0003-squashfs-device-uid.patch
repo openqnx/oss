@@ -1,0 +1,15 @@
+QNX: uid_t and gid_t are signed 32-bit integers.
+
+--- a/vendor/github.com/diskfs/go-diskfs/filesystem/squashfs/finalize_unix.go
++++ b/vendor/github.com/diskfs/go-diskfs/filesystem/squashfs/finalize_unix.go
+@@ -23,8 +23,8 @@
+ 	if sys := fi.Sys(); sys != nil {
+ 		if stat, ok := sys.(*unix.Stat_t); ok {
+ 			links = uint32(stat.Nlink)
+-			uid = stat.Uid
+-			gid = stat.Gid
++			uid = uint32(stat.Uid)
++			gid = uint32(stat.Gid)
+ 		}
+ 	}
+ 	return links, uid, gid

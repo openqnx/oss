@@ -1,0 +1,5 @@
+# piper 1.9.3: license texts, copied unchanged from https://github.com/OHF-Voice/piper1-gpl.git v1.9.3
+# file<TAB>path in the source<TAB>sha256
+COPYING	top/COPYING	0ae0485a5bd37a63e63603596417e4eb0e653334fa6c7f932ca3a0e85d4af227
+licenses/LICENSE.g2pW-Apache-2.0	top/licenses/LICENSE.g2pW-Apache-2.0	b5608a38e122734e65c075ff697203bf492b6f2ef51faa5dcf3b169387bde33f
+THIRD-PARTY-LICENSES.txt	texts of bundled third-party directories, joined (the ==== line before each is its path)	96267a1f655753e51ccb17366742c096aac50d81a691a58324e2a6d64f597270

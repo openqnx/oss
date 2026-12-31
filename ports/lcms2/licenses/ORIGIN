@@ -1,0 +1,4 @@
+# lcms2 2.17: license texts, copied unchanged from lcms2-2.17-orig.tar.gz
+# file<TAB>path in the source<TAB>sha256
+LICENSE	lcms2-2.17/LICENSE	6dbd60437f8ef91d8de1f08ad75882547fd4931bfcc3566a0735f28db1484d31
+THIRD-PARTY-LICENSES.txt	texts of bundled third-party directories, joined (the ==== line before each is its path)	5f478fb5cf81fd2c8fe2b277a4bc04ce1bd829faca1a512e96aaed5705503858

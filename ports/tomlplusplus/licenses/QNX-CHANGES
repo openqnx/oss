@@ -1,0 +1,7 @@
+tomlplusplus 3.5.3 for QNX SDP 8.0.6, built by the openqnx/oss project (https://github.com/openqnx/oss)
+
+This is a modified version, not the original distribution.
+Original source: https://github.com/marzer/tomlplusplus.git (v3.5.3)
+
+Changes (ports/tomlplusplus/, date of the last change of each patch):
+- 2026-12-31 patches/0001-default-fenv-from-writable-copy.patch: Restore the default floating-point environment from a writable copy

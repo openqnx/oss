@@ -1,0 +1,4 @@
+# bmon 5.0: license texts, copied unchanged from the project's repository at this version
+# file<TAB>address<TAB>sha256
+LICENSE.BSD	https://raw.githubusercontent.com/tgraf/bmon/v5.0/LICENSE.BSD	59ae3d59c672bfb955917a8e32f5cacba7f8ce716c499a4c63dc8cd8cb5c4991
+LICENSE.MIT	https://raw.githubusercontent.com/tgraf/bmon/v5.0/LICENSE.MIT	a2a6760c2c6fa779a635e4a7ad00f668862ebcadb2a8a57d16662543e103e08c

@@ -1,0 +1,4 @@
+# restic 0.20.0: license texts, copied unchanged from restic-0.20.0-orig.tar.gz
+# file<TAB>path in the source<TAB>sha256
+LICENSE	restic-0.20.0/LICENSE	6f08a01a9fab5b24e139a09f15cc24a73087c7bc09e3bacf099fdf2d767bf897
+THIRD-PARTY-MODULES.txt	collected from the Go modules it names	e8654df45b1eb6233e202cb7f870d09948dff4a20750aa4b6df99e3f3b0af51f

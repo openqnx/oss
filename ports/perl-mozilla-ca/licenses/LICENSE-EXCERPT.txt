@@ -1,0 +1,123 @@
+==== Mozilla-CA-20261204/META.json (verbatim excerpts, [...]: lines left out)
+
+   "license" : [
+      "open_source"
+   ],
+   "meta-spec" : {
+      "url" : "http://search.cpan.org/perldoc?CPAN::Meta::Spec",
+      "version" : 2
+   },
+   "name" : "Mozilla-CA",
+   "no_index" : {
+      "directory" : [
+         "t",
+         "xt"
+      ]
+   },
+   "prereqs" : {
+      "build" : {},
+      "configure" : {
+         "requires" : {
+            "ExtUtils::MakeMaker" : "0"
+         }
+      },
+      "runtime" : {},
+      "test" : {
+         "requires" : {
+            "Test::More" : "0.94"
+         }
+      }
+   },
+   "release_status" : "stable",
+   "resources" : {
+      "bugtracker" : {
+         "web" : "https://github.com/libwww-perl/Mozilla-CA/issues"
+      },
+      "license" : [
+         "https://www.mozilla.org/media/MPL/2.0/index.txt"
+      ],
+      "repository" : {
+         "type" : "git",
+         "url" : "https://github.com/libwww-perl/Mozilla-CA.git",
+         "web" : "https://github.com/libwww-perl/Mozilla-CA"
+      },
+      "x_IRC" : "irc://irc.perl.org/#lwp"
+   },
+   "version" : "20261204",
+   "x_serialization_backend" : "JSON::PP version 4.16"
+}
+
+==== Mozilla-CA-20261204/META.yml (verbatim excerpts, [...]: lines left out)
+
+license: open_source
+meta-spec:
+  url: http://module-build.sourceforge.net/META-spec-v1.4.html
+  version: '1.4'
+name: Mozilla-CA
+no_index:
+  directory:
+    - t
+    - xt
+resources:
+  IRC: irc://irc.perl.org/#lwp
+  bugtracker: https://github.com/libwww-perl/Mozilla-CA/issues
+  license: https://www.mozilla.org/media/MPL/2.0/index.txt
+  repository: https://github.com/libwww-perl/Mozilla-CA.git
+version: '20261204'
+x_serialization_backend: 'CPAN::Meta::YAML version 0.018'
+
+==== Mozilla-CA-20261204/Makefile.PL (verbatim excerpts, [...]: lines left out)
+
+  license => 'open_source',
+  author => [ 'Gisle Aas <gisle@activestate.com>' ],
+  prereqs => {
+    configure => { requires => {
+      'ExtUtils::MakeMaker' => 0,
+    } },
+    test => { requires => {
+      'Test::More'  => '0.94',
+    } },
+  },
+  resources => {
+    license => [ 'https://www.mozilla.org/media/MPL/2.0/index.txt' ],
+    bugtracker => {
+      web => 'https://github.com/libwww-perl/Mozilla-CA/issues',
+    },
+    repository => {
+      url => 'https://github.com/libwww-perl/Mozilla-CA.git',
+      web => 'https://github.com/libwww-perl/Mozilla-CA',
+      type => 'git',
+    },
+    x_IRC => 'irc://irc.perl.org/#lwp',
+  },
+  no_index => {
+    directory => [ 't', 'xt' ]
+  },
+  dynamic_config => 0,
+);
+
+my %MM_ARGS = (
+  dist => {
+    TAR => '$(PERL) ./maint/make-tarball',
+    TARFLAGS => (
+      -e '.git'
+        ? '-cv --git-time -f'
+        : '-cv --mtime=' . (stat(__FILE__))[9] . ' -f',
+    ),
+    COMPRESS => 'gzip --no-name --best',
+  },
+);
+
+
+==== Mozilla-CA-20261204/README (verbatim excerpts, [...]: lines left out)
+
+LICENSE
+    For the bundled Mozilla CA PEM file the following applies:
+
+        This Source Code Form is subject to the terms of the Mozilla Public
+        License, v. 2.0. If a copy of the MPL was not distributed with this
+        file, You can obtain one at http://mozilla.org/MPL/2.0/.
+
+    The Mozilla::CA distribution itself is available under the same license.
+
+

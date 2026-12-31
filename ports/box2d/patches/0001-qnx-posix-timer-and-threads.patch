@@ -1,0 +1,36 @@
+timer: use the POSIX implementation on QNX
+
+Clock, yield, mutexes, semaphores and threads are chosen by operating system:
+Windows, Linux/Emscripten and macOS have an implementation, and every other
+system gets fallbacks that do nothing: b2GetTicks() returns 0, b2LockMutex()
+does not lock and b2CreateThread() starts no thread. On QNX the library built
+that way without a warning, but the built-in task scheduler (worldDef.workerCount
+greater than 1) had no working lock or worker, and b2World_GetProfile() reported
+0 ms for every step.
+
+QNX has everything the Linux branch uses (clock_gettime, sched_yield, pthreads,
+POSIX semaphores). Its pthread_setname_np() takes the same arguments and allows
+names longer than the 15 characters of Linux.
+
+Upstream-Status: Not yet submitted
+
+--- a/src/timer.c
++++ b/src/timer.c
+@@ -245,7 +245,7 @@ void b2JoinThread( b2Thread* t )
+ 	b2Free( t, sizeof( b2Thread ) );
+ }
+ 
+-#elif defined( __linux__ ) || defined( __EMSCRIPTEN__ )
++#elif defined( __linux__ ) || defined( __EMSCRIPTEN__ ) || defined( __QNX__ )
+ 
+ #include <sched.h>
+ #include <time.h>
+@@ -357,6 +357,8 @@ static void b2SetCurrentThreadName( const char* name )
+ 	char truncated[16];
+ 	snprintf( truncated, sizeof( truncated ), "%.15s", name );
+ 	pthread_setname_np( pthread_self(), truncated );
++#elif defined( __QNX__ )
++	pthread_setname_np( pthread_self(), name );
+ #else
+ 	(void)name;
+ #endif

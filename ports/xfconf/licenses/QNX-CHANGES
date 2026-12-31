@@ -1,0 +1,8 @@
+xfconf 4.20.0 for QNX SDP 8.0.6, built by the openqnx/oss project (https://github.com/openqnx/oss)
+
+This is a modified version, not the original distribution.
+Original source: https://archive.xfce.org/src/xfce/xfconf/4.20/xfconf-4.20.0.tar.bz2
+
+Changes (ports/xfconf/, date of the last change of each patch):
+- 2026-10-30 patches/0001-qnx-sa-restart.patch: Define SA_RESTART as 0 on QNX, where <signal.h> leaves it commented out.
+- 2026-11-01 patches/0002-init-report-proxy-failure.patch: xfconf_init(): report a failed D-Bus proxy instead of returning TRUE

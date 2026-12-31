@@ -1,0 +1,4 @@
+# xxhash 0.8.4: license texts, copied unchanged from xxhash-0.8.4-orig.tar.gz
+# file<TAB>path in the source<TAB>sha256
+LICENSE	xxhash-0.8.4/LICENSE	6ffedbc0f7878612d2b23589f1ff2ab15633e1df7963a5d9fc750ec5500c7e7a
+THIRD-PARTY-LICENSES.txt	texts of bundled third-party directories, joined (the ==== line before each is its path)	d791ae1d517bba2b581f4f857871b7c3d1a787278f3d05f0cddee61cd24376b3

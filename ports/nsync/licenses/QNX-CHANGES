@@ -1,0 +1,7 @@
+nsync 1.30.0 for QNX SDP 8.0.6, built by the openqnx/oss project (https://github.com/openqnx/oss)
+
+This is a modified version, not the original distribution.
+Original source: https://github.com/google/nsync.git (1.30.0)
+
+Changes (ports/nsync/, date of the last change of each patch):
+- 2026-11-02 patches/0001-qcc-is-gcc.patch: Treat QNX's qcc as GCC when picking the compiler's platform directory

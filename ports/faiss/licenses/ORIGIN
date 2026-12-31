@@ -1,0 +1,4 @@
+# faiss 1.16.1: license texts, copied unchanged from faiss-1.16.1-orig.tar.gz
+# file<TAB>path in the source<TAB>sha256
+LICENSE	faiss-1.16.1/LICENSE	52412d7bc7ce4157ea628bbaacb8829e0a9cb3c58f57f99176126bc8cf2bfc85
+THIRD_PARTY_NOTICES	faiss-1.16.1/THIRD_PARTY_NOTICES	b07524ad6a822edd86bd1d4703abc8cfdfe934188670d9f5c2c96676f554e40b

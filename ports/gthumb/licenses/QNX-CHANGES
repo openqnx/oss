@@ -1,0 +1,10 @@
+gthumb 3.12.12 for QNX SDP 8.0.6, built by the openqnx/oss project (https://github.com/openqnx/oss)
+
+This is a modified version, not the original distribution.
+Original source: https://download.gnome.org/sources/gthumb/3.12/gthumb-3.12.12.tar.xz
+
+Changes (ports/gthumb/, date of the last change of each patch):
+- 2026-10-30 patches/0001-aports-001-fix-time_t-type.patch: QNX change from QNX's aports (extra/gthumb/001-fix-time_t-type.patch).
+- 2026-10-30 patches/0002-aports-002-fix-xopen-source.patch: QNX change from QNX's aports (extra/gthumb/002-fix-xopen-source.patch).
+- 2026-10-30 patches/0003-x11-check-compile-only.patch: Detect GDK's X11 backend at compile time, not by running a program.
+- 2026-10-30 patches/0004-help-only-with-itstool.patch: Build the help pages only when itstool is available.

@@ -1,0 +1,5 @@
+# aom 3.15.3: license texts, copied unchanged from aom-3.15.3-orig.tar.gz
+# file<TAB>path in the source<TAB>sha256
+LICENSE	aom-3.15.3/LICENSE	4764a286d8b2faeaf42f4418e7d7a28d58fc8fd4d00a3d0a7f44b0a4099de7f2
+PATENTS	aom-3.15.3/PATENTS	661fb8e504744e95587b556b94a58343448300606a41bea8c7a9b97125696e61
+THIRD-PARTY-LICENSES.txt	texts of bundled third-party directories, joined (the ==== line before each is its path)	a508cc5a14ce2826ced0c2fc8652f67b9f7fbb55af165f5a8e102f923178dc28

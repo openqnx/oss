@@ -1,0 +1,4 @@
+# mc 4.8.33: license texts, copied unchanged from mc-4.8.33-orig.tar.gz
+# file<TAB>path in the source<TAB>sha256
+COPYING	mc-4.8.33/COPYING	5576bbec76296e1c8e081f7037ebd01bdada388635f58d844a2f20d37bbe4284
+doc/COPYING	mc-4.8.33/doc/COPYING	5576bbec76296e1c8e081f7037ebd01bdada388635f58d844a2f20d37bbe4284

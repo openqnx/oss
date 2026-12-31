@@ -1,0 +1,4 @@
+# ruckig 0.19.4: license texts, copied unchanged from ruckig-0.19.4-orig.tar.gz
+# file<TAB>path in the source<TAB>sha256
+LICENSE	ruckig-0.19.4/LICENSE	f0880ac5e5026c92e12c9e2859a7b338c593aaca1a435f29498bd96cbb64d7d3
+THIRD-PARTY-LICENSES.txt	texts of bundled third-party directories, joined (the ==== line before each is its path)	70ebbc94513691e32ee6e29e27e5521a17d0601fb0d0f84676bcf6c4ed1229ab

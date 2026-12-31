@@ -1,0 +1,33 @@
+Do not look for libraries on the build machine
+
+This is a change for QNX, which w3m is cross-compiled for. configure looks for
+libbsd, libsocket, libnsl, libdl and others by their file names in /lib and
+/usr/lib, the directories of the build machine, and links those it finds.
+Leave the search out in a cross build.
+
+Upstream-Status: Pending
+
+--- a/configure.ac
++++ b/configure.ac
+@@ -83,7 +83,8 @@
+ AC_W3M_EXT_BROWSER
+ 
+ dnl Checks for ext libs
+-for lib in bsd BSD 44bsd socket nsl dld dl
++if test x"$cross_compiling" = xyes; then w3m_extlibs=""; else w3m_extlibs="bsd BSD 44bsd socket nsl dld dl"; fi
++for lib in $w3m_extlibs
+ do
+  AC_W3M_EXTLIBS($lib)
+ done
+--- a/configure
++++ b/configure
+@@ -8111,7 +8111,8 @@
+ _ACEOF
+ 
+ 
+-for lib in bsd BSD 44bsd socket nsl dld dl
++if test x"$cross_compiling" = xyes; then w3m_extlibs=""; else w3m_extlibs="bsd BSD 44bsd socket nsl dld dl"; fi
++for lib in $w3m_extlibs
+ do
+  lib=$lib
+  { $as_echo "$as_me:${as_lineno-$LINENO}: checking for -l$lib" >&5

@@ -1,0 +1,5 @@
+# e2fsprogs 1.47.4: license texts, copied unchanged from e2fsprogs-1.47.4-orig.tar.gz
+# file<TAB>path in the source<TAB>sha256
+NOTICE	e2fsprogs-1.47.4/NOTICE	5da5ef153e559c1d990d4c3eedbedd4442db892d37eae1f35fff069de8ec9020
+debian/copyright	e2fsprogs-1.47.4/debian/copyright	2041b5febdc110151ca3372d01b16b85dda1888e33f3f60fce0f59940eed7d19
+THIRD-PARTY-LICENSES.txt	texts of bundled third-party directories, joined (the ==== line before each is its path)	f5d9751ca360632ca204609d961d03f2859325d374093ece119ccf7b663116a2

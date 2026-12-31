@@ -1,0 +1,11 @@
+xwayland 26.1.0 for QNX SDP 8.0.6, built by the openqnx/oss project (https://github.com/openqnx/oss)
+
+This is a modified version, not the original distribution.
+Original source: https://gitlab.freedesktop.org/xorg/xserver.git (xwayland-26.1.0)
+
+Changes (ports/xwayland/, date of the last change of each patch):
+- 2026-10-30 patches/0001-qnx-ospoll-poll.patch: Use the poll() backend on QNX
+- 2026-12-22 patches/0002-qnx-setvbuf.patch: Line-buffer the log with setvbuf on QNX
+- 2026-10-30 patches/0003-no-sa-restart.patch: Install the scheduler signal handler without SA_RESTART where there is none
+- 2026-10-30 patches/0004-qnx-input-event-codes.patch: Take the button codes from linux/input-event-codes.h on QNX
+- 2026-10-30 patches/0005-test-no-sa-restart.patch: simple-xinit: no SA_RESTART where there is none

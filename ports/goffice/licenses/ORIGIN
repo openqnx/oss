@@ -1,0 +1,5 @@
+# goffice 0.10.63: license texts, copied unchanged from https://download.gnome.org/sources/goffice/0.10/goffice-0.10.63.tar.xz
+# file<TAB>path in the source<TAB>sha256
+COPYING	goffice-0.10.63/COPYING	1201747d9256831ebd7cb7a32cb7260399bee1cfb762dad062e7e07b3718a8b7
+COPYING-gpl2	goffice-0.10.63/COPYING-gpl2	f17a20062a12b215c43cfd25b71d8bdf1202a653a742c3366a8621b12394d76c
+COPYING-gpl3	goffice-0.10.63/COPYING-gpl3	8ceb4b9ee5adedde47b31e975c1d90c73ad27b6b165a1dcd80c7c545eb65b903

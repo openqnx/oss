@@ -1,0 +1,7 @@
+coal 3.0.4 for QNX SDP 8.0.6, built by the openqnx/oss project (https://github.com/openqnx/oss)
+
+This is a modified version, not the original distribution.
+Original source: https://github.com/coal-library/coal.git (v3.0.4)
+
+Changes (ports/coal/, date of the last change of each patch):
+- 2026-12-29 patches/0001-accept-octomap-2.patch: coal: accept OctoMap 2

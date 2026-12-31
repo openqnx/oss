@@ -1,0 +1,7 @@
+ngrep 1.49.0 for QNX SDP 8.0.6, built by the openqnx/oss project (https://github.com/openqnx/oss)
+
+This is a modified version, not the original distribution.
+Original source: https://github.com/jpr5/ngrep/archive/refs/tags/v1.49.0.tar.gz
+
+Changes (ports/ngrep/, date of the last change of each patch):
+- 2026-12-31 patches/0001-qnx.patch: Know QNX: its name in configure, and the same system headers as on Linux.

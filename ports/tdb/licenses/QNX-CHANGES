@@ -1,0 +1,7 @@
+tdb 1.4.16 for QNX SDP 8.0.6, built by the openqnx/oss project (https://github.com/openqnx/oss)
+
+This is a modified version, not the original distribution.
+Original source: https://download.samba.org/pub/tdb/tdb-1.4.16.tar.gz
+
+Changes (ports/tdb/, date of the last change of each patch):
+- 2026-11-05 patches/0001-qnx-no-mmap.patch: Never mmap the database on QNX; use pread/pwrite.

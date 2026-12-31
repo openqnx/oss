@@ -1,0 +1,6 @@
+yq 4.55.1 for QNX SDP 8.0.6, built by the openqnx/oss project (https://github.com/openqnx/oss)
+
+This is a modified version, not the original distribution.
+Original source: https://github.com/mikefarah/yq.git (c445872bc57a912fb752f753abb620fd249f8f09)
+
+Changes are made by do_patch() in ports/yq/recipe.sh (2026-12-31).

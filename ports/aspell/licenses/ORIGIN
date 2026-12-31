@@ -1,0 +1,4 @@
+# aspell 0.60.8.3: license texts, copied unchanged from https://github.com/GNUAspell/aspell.git rel-0.60.8.3
+# file<TAB>path in the source<TAB>sha256
+COPYING	top/COPYING	a190dc9c8043755d90f8b0a75fa66b9e42d4af4c980bf5ddc633f0124db3cee7
+THIRD-PARTY-LICENSES.txt	texts of bundled third-party directories, joined (the ==== line before each is its path)	28a32e6a8e100b65efa8cae0c4b1616135f087005c6d3ece954881b29bb3dca6

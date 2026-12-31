@@ -1,0 +1,49 @@
+QNX struct stat has st_mtim and st_ctim (struct timespec), not st_mtime and
+st_mtime_nsec, in the libc crate.
+
+From the QNX port of gitoxide (github.com/qnx-ports/gitoxide, branch
+qnx-gix-index-0.53.0, licensed MIT OR Apache-2.0 like gitoxide).
+
+Upstream-Status: Pending (in the qnx-ports fork)
+
+--- a/src/fs.rs
++++ b/src/fs.rs
+@@ -70,14 +70,14 @@
+     pub fn modified(&self) -> Option<SystemTime> {
+         #[cfg(unix)]
+         {
+-            #[cfg(not(any(target_os = "aix", target_os = "hurd")))]
++            #[cfg(not(any(target_os = "aix", target_os = "hurd", target_os = "nto", target_os = "qnx")))]
+             let seconds = self.0.st_mtime;
+-            #[cfg(any(target_os = "aix", target_os = "hurd"))]
++            #[cfg(any(target_os = "aix", target_os = "hurd", target_os = "nto", target_os = "qnx"))]
+             let seconds = self.0.st_mtim.tv_sec;
+ 
+-            #[cfg(not(any(target_os = "aix", target_os = "hurd")))]
++            #[cfg(not(any(target_os = "aix", target_os = "hurd", target_os = "nto", target_os = "qnx")))]
+             let nanoseconds = self.0.st_mtime_nsec;
+-            #[cfg(any(target_os = "aix", target_os = "hurd"))]
++            #[cfg(any(target_os = "aix", target_os = "hurd", target_os = "nto", target_os = "qnx"))]
+             let nanoseconds = self.0.st_mtim.tv_nsec;
+ 
+             // All operating systems treat the seconds as offset from unix epoch, hence it must
+@@ -97,14 +97,14 @@
+     pub fn created(&self) -> Option<SystemTime> {
+         #[cfg(unix)]
+         {
+-            #[cfg(not(any(target_os = "aix", target_os = "hurd")))]
++            #[cfg(not(any(target_os = "aix", target_os = "hurd", target_os = "nto", target_os = "qnx")))]
+             let seconds = self.0.st_ctime;
+-            #[cfg(any(target_os = "aix", target_os = "hurd"))]
++            #[cfg(any(target_os = "aix", target_os = "hurd", target_os = "nto", target_os = "qnx"))]
+             let seconds = self.0.st_ctim.tv_sec;
+ 
+-            #[cfg(not(any(target_os = "aix", target_os = "hurd")))]
++            #[cfg(not(any(target_os = "aix", target_os = "hurd", target_os = "nto", target_os = "qnx")))]
+             let nanoseconds = self.0.st_ctime_nsec;
+-            #[cfg(any(target_os = "aix", target_os = "hurd"))]
++            #[cfg(any(target_os = "aix", target_os = "hurd", target_os = "nto", target_os = "qnx"))]
+             let nanoseconds = self.0.st_ctim.tv_nsec;
+ 
+             // All operating systems treat the seconds as offset from unix epoch, hence it must
+b/gix-index-0.58.0/src에만: fs.rs.orig

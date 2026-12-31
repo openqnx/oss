@@ -1,0 +1,33 @@
+The same two functions for Linux: the build runs a Linux gh and gen-docs to
+write the completions and the manual pages.
+
+--- a/vendor/github.com/AlecAivazis/survey/v2/terminal/runereader_linux.go
++++ b/vendor/github.com/AlecAivazis/survey/v2/terminal/runereader_linux.go
+@@ -7,8 +7,25 @@
+ 
+ package terminal
+ 
++import (
++	"syscall"
++	"unsafe"
++)
++
+ // These constants are declared here, rather than importing
+ // them from the syscall package as some syscall packages, even
+ // on linux, for example gccgo, do not declare them.
+-const ioctlReadTermios = 0x5401  // syscall.TCGETS
+-const ioctlWriteTermios = 0x5402 // syscall.TCSETS
++const (
++	tcgets = 0x5401 // syscall.TCGETS
++	tcsets = 0x5402 // syscall.TCSETS
++)
++
++func ioctlTermios(fd int, req uintptr, t *syscall.Termios) error {
++	if _, _, err := syscall.Syscall(syscall.SYS_IOCTL, uintptr(fd), req, uintptr(unsafe.Pointer(t))); err != 0 {
++		return err
++	}
++	return nil
++}
++
++func ioctlReadTermios(fd int, t *syscall.Termios) error  { return ioctlTermios(fd, tcgets, t) }
++func ioctlWriteTermios(fd int, t *syscall.Termios) error { return ioctlTermios(fd, tcsets, t) }

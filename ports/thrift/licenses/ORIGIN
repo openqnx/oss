@@ -1,0 +1,6 @@
+# thrift 0.25.0: license texts, copied unchanged from https://github.com/apache/thrift.git v0.25.0
+# file<TAB>path in the source<TAB>sha256
+LICENSE	top/LICENSE	c866aafb79e8d5885eabb9d44a0105c8fcca35d26c5088025b131a908458a8af
+NOTICE	top/NOTICE	c2534e065069887565f871f0648b013a7e5f4a422809faf4ae3c590b7c0bf561
+debian/copyright	top/debian/copyright	2d5d068a47fa2b0565adf5250da2013aa4872d2bd81dd72d438097b1e138e88d
+THIRD-PARTY-LICENSES.txt	texts of bundled third-party directories, joined (the ==== line before each is its path)	3c6b403d26187c2a9f4bd6555721dc902efa63cd4c1d03b9194636bd2bb40fe2

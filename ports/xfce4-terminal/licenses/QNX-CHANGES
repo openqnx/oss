@@ -1,0 +1,8 @@
+xfce4-terminal 1.1.5 for QNX SDP 8.0.6, built by the openqnx/oss project (https://github.com/openqnx/oss)
+
+This is a modified version, not the original distribution.
+Original source: https://archive.xfce.org/src/apps/xfce4-terminal/1.1/xfce4-terminal-1.1.5.tar.xz
+
+Changes (ports/xfce4-terminal/, date of the last change of each patch):
+- 2026-12-05 patches/0001-aports-0001-add-meson-option-to-build-doc.patch: QNX change from QNX's aports (extra/xfce4-terminal/0001-add-meson-option-to-build-doc.patch).
+- 2026-12-05 patches/0002-aports-0002-remove-opening-file-manager-option.patch: QNX change from QNX's aports (extra/xfce4-terminal/0002-remove-opening-file-manager-option.patch).

@@ -1,0 +1,16 @@
+lldpd 1.0.23 for QNX SDP 8.0.6, built by the openqnx/oss project (https://github.com/openqnx/oss)
+
+This is a modified version, not the original distribution.
+Original source: https://github.com/lldpd/lldpd.git (1.0.23)
+
+Changes (ports/lldpd/, date of the last change of each patch):
+- 2026-12-05 patches/0001-recognize-qnx-build-the-bsd-based-network-backend.patch: recognize QNX, build the BSD-based network backend
+- 2026-12-05 patches/0002-open-the-ioctl-socket-before-the-privsep-chroot.patch: open the ioctl socket before the privsep chroot
+- 2026-12-05 patches/0003-proxy-getifaddrs-through-the-privileged-monitor.patch: proxy getifaddrs() through the privileged monitor
+- 2026-12-05 patches/0004-open-the-route-socket-before-the-privsep-chroot.patch: open the route socket before the privsep chroot
+- 2026-12-05 patches/0005-use-the-single-dev-bpf-clone-device.patch: use the single /dev/bpf clone device
+- 2026-12-05 patches/0006-treat-enoent-as-a-stale-control-socket.patch: treat ENOENT as a stale-socket signal in the
+- 2026-11-02 patches/0007-qnx-no-sa-restart.patch: Define SA_RESTART to 0 where the system lacks it (QNX).
+- 2026-11-02 patches/0008-noprivsep-lock-mode.patch: Create the control lock file 0600 when built without privilege separation.
+
+Further changes are made by do_patch() in ports/lldpd/recipe.sh (2026-11-22).

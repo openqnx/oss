@@ -1,0 +1,4 @@
+# portaudio 19.7.0: license texts, copied unchanged from portaudio-19.7.0-orig.tar.gz
+# file<TAB>path in the source<TAB>sha256
+LICENSE.txt	portaudio-19.7.0/LICENSE.txt	ec52a1952d701f94e5135719a47376da4ee0b4a0201f1cafb49f61db6480ac3d
+THIRD-PARTY-LICENSES.txt	texts of bundled third-party directories, joined (the ==== line before each is its path)	6844d375400bbed839d5e4db920e15bf42a668cc08fca3dced18d08aa35f34c2

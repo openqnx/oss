@@ -1,0 +1,19 @@
+hlua_fcn: use _MAX() for the size of an array
+
+This is a change for QNX. MAX() is a statement expression where the system's
+<sys/param.h> does not define it, as on QNX, and cannot give the size of an
+array outside a function. haproxy has _MAX() for such places.
+
+Upstream-Status: Pending
+
+--- a/src/hlua_fcn.c
++++ b/src/hlua_fcn.c
+@@ -55,7 +55,7 @@
+ static int class_proxy_list_ref;
+ static int class_server_list_ref;
+ 
+-#define STATS_LEN (MAX((int)ST_I_PX_MAX, (int)ST_I_INF_MAX))
++#define STATS_LEN (_MAX((int)ST_I_PX_MAX, (int)ST_I_INF_MAX))
+ 
+ static THREAD_LOCAL struct field stats[STATS_LEN];
+ 

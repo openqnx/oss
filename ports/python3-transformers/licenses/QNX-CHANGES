@@ -1,0 +1,7 @@
+python3-transformers 5.27.1 for QNX SDP 8.0.6, built by the openqnx/oss project (https://github.com/openqnx/oss)
+
+This is a modified version, not the original distribution.
+Original source: https://files.pythonhosted.org/packages/ff/fd/cdf354c9faffe2f2f1b5b3bc083dd489131472918d5c3a9cca695429ef45/transformers-5.27.1.tar.gz
+
+Changes (ports/python3-transformers/, date of the last change of each patch):
+- 2026-12-22 patches/0001-default-kernels-when-available.patch: from_pretrained: use kernels by default only where the package is installed

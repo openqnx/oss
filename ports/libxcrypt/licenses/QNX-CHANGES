@@ -1,0 +1,7 @@
+libxcrypt 4.5.2 for QNX SDP 8.0.6, built by the openqnx/oss project (https://github.com/openqnx/oss)
+
+This is a modified version, not the original distribution.
+Original source: https://github.com/besser82/libxcrypt/releases/download/v4.5.2/libxcrypt-4.5.2.tar.xz
+
+Changes (ports/libxcrypt/, date of the last change of each patch):
+- 2026-10-30 patches/0001-aports-printf-null.patch: QNX change from QNX's aports (core/libxcrypt/printf-null.patch).

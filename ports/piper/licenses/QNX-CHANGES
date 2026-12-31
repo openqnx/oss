@@ -1,0 +1,10 @@
+piper 1.9.3 for QNX SDP 8.0.6, built by the openqnx/oss project (https://github.com/openqnx/oss)
+
+This is a modified version, not the original distribution.
+Original source: https://github.com/OHF-Voice/piper1-gpl.git (v1.9.3)
+
+Changes (ports/piper/, date of the last change of each patch):
+- 2026-12-16 patches/0001-system-espeak-ng.patch: Option to use the installed espeak-ng instead of building a private copy.
+- 2026-12-16 patches/0002-optional-japanese-frontend.patch: Option to build libpiper without the Japanese (OpenJTalk) frontend.
+- 2026-11-13 patches/0003-qnx-major-minor-macros.patch: Keep QNX's major()/minor() macros away from uni-algo's version class.
+- 2026-12-22 patches/0004-config-missing-returns-null.patch: piper_create() is a C entry point: a missing or unreadable voice configuration made json::parse throw through it and the caller aborted. Return NULL as for the other load failures.

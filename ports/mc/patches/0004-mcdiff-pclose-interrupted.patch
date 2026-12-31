@@ -1,0 +1,36 @@
+mcdiff: wait for diff without being interrupted by its SIGCHLD.
+
+mcdiff runs diff through popen(). QNX has no SA_RESTART: when diff ends while
+pclose() waits for it, the SIGCHLD handler of mc interrupts the wait, pclose()
+returns -1 and mcdiff says "Two files are needed to compare", now and then.
+Hold the signal back until pclose() is done.
+
+Upstream-Status: suitable for upstream
+
+diff --git a/src/diffviewer/ydiff.c b/src/diffviewer/ydiff.c
+--- a/src/diffviewer/ydiff.c
++++ b/src/diffviewer/ydiff.c
+@@ -30,6 +30,7 @@
+ #include <config.h>
+ 
+ #include <ctype.h>
++#include <signal.h>
+ #include <errno.h>
+ #include <stddef.h>             /* ptrdiff_t */
+ #include <stdlib.h>
+@@ -553,7 +554,15 @@
+ 
+     if (fs != NULL)
+     {
++        sigset_t chld, old;
++
++        /* Without SA_RESTART the end of the child, by its SIGCHLD, interrupts
++           the wait in pclose() (EINTR); pclose() then returns -1. */
++        sigemptyset (&chld);
++        sigaddset (&chld, SIGCHLD);
++        sigprocmask (SIG_BLOCK, &chld, &old);
+         rv = pclose (fs->data);
++        sigprocmask (SIG_SETMASK, &old, NULL);
+         dview_ffree (fs);
+     }
+ 

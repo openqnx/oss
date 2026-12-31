@@ -1,0 +1,8 @@
+z3 5.5.0 for QNX SDP 8.0.6, built by the openqnx/oss project (https://github.com/openqnx/oss)
+
+This is a modified version, not the original distribution.
+Original source: https://github.com/Z3Prover/z3.git (z3-5.5.0)
+
+Changes (ports/z3/, date of the last change of each patch):
+- 2026-12-16 patches/0001-python-soname-on-qnx.patch: Load libz3 by its soname on QNX, as on Linux.
+- 2026-12-16 patches/0002-qcc-sse-fpmath.patch: Treat QCC as GCC in the x86 SSE FP math check.

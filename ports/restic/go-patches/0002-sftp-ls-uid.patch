@@ -1,0 +1,15 @@
+QNX: uid_t and gid_t are signed 32-bit integers.
+
+--- a/vendor/github.com/pkg/sftp/ls_unix.go
++++ b/vendor/github.com/pkg/sftp/ls_unix.go
+@@ -15,8 +15,8 @@
+ 	switch sys := fi.Sys().(type) {
+ 	case *syscall.Stat_t:
+ 		numLinks = uint64(sys.Nlink)
+-		uid = lsFormatID(sys.Uid)
+-		gid = lsFormatID(sys.Gid)
++		uid = lsFormatID(uint32(sys.Uid))
++		gid = lsFormatID(uint32(sys.Gid))
+ 	default:
+ 	}
+ 

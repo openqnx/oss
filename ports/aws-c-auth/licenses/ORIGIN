@@ -1,0 +1,4 @@
+# aws-c-auth 1.2.1: license texts, copied unchanged from aws-c-auth-1.2.1-orig.tar.gz
+# file<TAB>path in the source<TAB>sha256
+LICENSE	aws-c-auth-1.2.1/LICENSE	cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30
+NOTICE	aws-c-auth-1.2.1/NOTICE	f228f9b9f0405035d8bc2dbd9f018533b641136c7110f9e6a34edec7dd52e310

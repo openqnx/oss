@@ -1,0 +1,4 @@
+# python3-bcrypt 5.1.0: license texts, copied unchanged from https://files.pythonhosted.org/packages/56/71/ec2b7986aa3de83aa66d64a7e7d151efef639fba5d731b6cb2001d141b3b/bcrypt-5.1.0.tar.gz
+# file<TAB>path in the source<TAB>sha256
+LICENSE	bcrypt-5.1.0/LICENSE	8173d5c29b4f956d532781d2b86e4e30f83e6b7878dce18c919451d6ba707c90
+THIRD-PARTY-CRATES.txt	collected from the Rust crates it names	f6341ba44aa602e96e50234f7eb5c231836c3c74d2844f546d8642eb18f87fea

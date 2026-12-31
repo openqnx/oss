@@ -1,0 +1,4 @@
+# harfbuzz 15.2.0: license texts, copied unchanged from harfbuzz-15.2.0-orig.tar.gz
+# file<TAB>path in the source<TAB>sha256
+COPYING	harfbuzz-15.2.0/COPYING	ba8f810f2455c2f08e2d56bb49b72f37fcf68f1f4fade38977cfd7372050ad64
+THIRD-PARTY-LICENSES.txt	texts of bundled third-party directories, joined (the ==== line before each is its path)	7ad304f52d2d2e1457aa23fe763a703ff98a6d4a920e88a7e2055f3ccf53ad43

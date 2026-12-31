@@ -1,0 +1,4 @@
+# civetweb 1.16: license texts, copied unchanged from civetweb-1.16-orig.tar.gz
+# file<TAB>path in the source<TAB>sha256
+LICENSE.md	civetweb-1.16/LICENSE.md	bc24af9ffb777f4842f8556ac752efd5ea212c55d2eccfae58cc2c2a24ea1f03
+THIRD-PARTY-LICENSES.txt	texts of bundled third-party directories, joined (the ==== line before each is its path)	80917ae442d02e37530e38bca3036bbca50867a0f4cf59d4130450c66bc18a06

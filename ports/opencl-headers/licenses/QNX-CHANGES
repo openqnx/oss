@@ -1,0 +1,4 @@
+opencl-headers 2026.12.21 for QNX SDP 8.0.6, built by the openqnx/oss project (https://github.com/openqnx/oss)
+
+The source files are not changed; the program is configured and built for QNX.
+Original source: https://github.com/KhronosGroup/OpenCL-Headers.git (v2026.12.21)

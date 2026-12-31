@@ -1,0 +1,5 @@
+# python3-dbus 1.5.1: license texts, copied unchanged from python3-dbus-1.5.1-orig.tar.gz
+# file<TAB>path in the source<TAB>sha256
+COPYING	python3-dbus-1.5.1/COPYING	c5324f0629698cbe01dde8e3b802c3331601ebf98c3c65918520ba5eca66c930
+LICENSES/MIT.txt	python3-dbus-1.5.1/LICENSES/MIT.txt	b85dcd3e453d05982552c52b5fc9e0bdd6d23c6f8e844b984a88af32570b0cc0
+THIRD-PARTY-LICENSES.txt	texts of bundled third-party directories, joined (the ==== line before each is its path)	c4e13338f1175cd202b42ba943e8683ff2d530ff3722b555b511433520044af7

@@ -1,0 +1,19 @@
+openvino 2026.5.1 for QNX SDP 8.0.6, built by the openqnx/oss project (https://github.com/openqnx/oss)
+
+This is a modified version, not the original distribution.
+Original source: https://github.com/openvinotoolkit/openvino.git (2026.5.1)
+
+Changes (ports/openvino/, date of the last change of each patch):
+- 2026-12-22 patches/0001-qnx-from-qnx-ports.patch: OpenVINO on QNX, from QNX's port (github.com/qnx-ports/openvino, branch
+- 2026-12-16 patches/0002-qcc-is-gcc.patch: Treat q++ (CMake compiler id "QCC") as the GCC it drives.
+- 2026-12-22 patches/0003-qnx-aarch64-cpu-features.patch: aarch64 CPU features on QNX from the ID registers (libaa64idreg).
+- 2026-12-22 patches/0004-acl-prebuilt-shared.patch: CPU plugin (aarch64): link a prebuilt shared Arm Compute Library.
+- 2026-12-22 patches/0005-onednn-xbyak-aarch64-qnx.patch: oneDNN (CPU plugin's copy): Xbyak_aarch64 CPU information on QNX.
+- 2026-12-22 patches/0006-qnx-cpu-map.patch: QNX CPU map: physical cores from MPIDR on aarch64; a homogeneous CPU has main cores.
+- 2026-12-16 patches/0007-benchmark-app-qnx-peak-memory.patch: benchmark_app: peak memory with getrusage() on QNX.
+- 2026-12-22 patches/0008-qcc-hardening-link-flags.patch: Hardening link flags in a form q++ accepts.
+- 2026-12-22 patches/0009-kleidiai-qnx-gcc12-ice.patch: KleidiAI without GCC 12's loop vectorizer on QNX (internal compiler error).
+- 2026-12-22 patches/0010-pkgconfig-validate-without-sysroot.patch: Validate the generated openvino.pc without the cross-compiling sysroot.
+- 2026-12-22 patches/0011-cpu-plugin-onednn-includes-first.patch: CPU plugin: its own oneDNN headers before the oneDNN component's (QNX).
+- 2026-12-22 patches/0012-protobuf-release-version-check.patch: Protobuf version check: accept the release number as the CMake package's version.
+- 2026-12-22 patches/0013-qnx-posix-madvise.patch: Use posix_madvise() on QNX for the memory hints new in 2026.5.

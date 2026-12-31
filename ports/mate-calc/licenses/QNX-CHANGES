@@ -1,0 +1,9 @@
+mate-calc 1.28.0 for QNX SDP 8.0.6, built by the openqnx/oss project (https://github.com/openqnx/oss)
+
+This is a modified version, not the original distribution.
+Original source: https://pub.mate-desktop.org/releases/1.28/mate-calc-1.28.0.tar.xz
+
+Changes (ports/mate-calc/, date of the last change of each patch):
+- 2026-10-30 patches/0001-aports-fix-angle-parsing-qnx.patch: QNX change from QNX's aports (extra/mate-calc/fix-angle-parsing-qnx.patch).
+- 2026-10-30 patches/0002-aports-fix-radix-qnx.patch: QNX change from QNX's aports (extra/mate-calc/fix-radix-qnx.patch).
+- 2026-10-30 patches/0003-aports-fix-test-mp-equation-qnx.patch: QNX change from QNX's aports (extra/mate-calc/fix-test-mp-equation-qnx.patch).

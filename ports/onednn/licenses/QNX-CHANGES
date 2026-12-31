@@ -1,0 +1,9 @@
+onednn 3.15 for QNX SDP 8.0.6, built by the openqnx/oss project (https://github.com/openqnx/oss)
+
+This is a modified version, not the original distribution.
+Original source: https://github.com/uxlfoundation/oneDNN.git (v3.15)
+
+Changes (ports/onednn/, date of the last change of each patch):
+- 2026-11-02 patches/0001-qnx-from-qnx-ports.patch: oneDNN on QNX, from QNX's port (github.com/qnx-ports/oneDNN, branch
+- 2026-11-02 patches/0002-xbyak-aarch64-qnx.patch: Xbyak_aarch64: CPU information on QNX from the system page.
+- 2026-12-25 patches/0003-qnx-no-cpu-topology.patch: x64: no Xbyak CpuTopology on QNX, as on macOS.

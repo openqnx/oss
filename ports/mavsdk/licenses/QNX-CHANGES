@@ -1,0 +1,9 @@
+mavsdk 4.8.0 for QNX SDP 8.0.6, built by the openqnx/oss project (https://github.com/openqnx/oss)
+
+This is a modified version, not the original distribution.
+Original source: https://github.com/mavlink/MAVSDK.git (v4.8.0)
+
+Changes (ports/mavsdk/, date of the last change of each patch):
+- 2026-12-22 patches/0001-qnx-serial-termios.patch: Set up the serial port with what QNX's <termios.h> provides.
+- 2026-12-10 patches/0002-qnx-no-stdcxxfs.patch: Do not link libstdc++fs on QNX.
+- 2026-12-10 patches/0003-find-installed-mavlink-headers.patch: Find a MAVLink C library that was installed without CMake files.

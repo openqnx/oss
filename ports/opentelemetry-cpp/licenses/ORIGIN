@@ -1,0 +1,5 @@
+# opentelemetry-cpp 1.30.0: license texts, copied unchanged from opentelemetry-cpp-1.30.0-orig.tar.gz
+# file<TAB>path in the source<TAB>sha256
+LICENSE	opentelemetry-cpp-1.30.0/LICENSE	c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4
+third_party_release	opentelemetry-cpp-1.30.0/third_party_release	01dc165794d181374e0937db4b5ff59276f424bc7b538e5bd8dd55262d659d9f
+THIRD-PARTY-LICENSES.txt	texts of bundled third-party directories, joined (the ==== line before each is its path)	20774d734d8e7366e56470ee3934459d51f0a7ae85f999c2fa6036fedf42aa83

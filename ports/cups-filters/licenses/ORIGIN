@@ -1,0 +1,5 @@
+# cups-filters 2.0.1: license texts, copied unchanged from cups-filters-2.0.1.tar.xz
+# file<TAB>path in the source<TAB>sha256
+COPYING	cups-filters-2.0.1/COPYING	944512aa3c095722752ea2eb1aa6c32ee9ffc3e7f9fb6aab5ea56f6b64ec42ec
+LICENSE	cups-filters-2.0.1/LICENSE	cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30
+NOTICE	cups-filters-2.0.1/NOTICE	b7d18a6c069a42f955018a1f87cc91781845aa0bb703566d9c6f872ec2df36f2

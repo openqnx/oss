@@ -1,0 +1,10 @@
+libass 0.17.5 for QNX SDP 8.0.6, built by the openqnx/oss project (https://github.com/openqnx/oss)
+
+This is a modified version, not the original distribution.
+Original source: https://github.com/libass/libass.git (0.17.5)
+
+Changes (ports/libass/, date of the last change of each patch):
+- 2026-11-22 patches/0001-qnx-nasm-elf-format.patch: libass: assemble x86 code for QNX as ELF.
+- 2026-11-22 patches/0002-qnx-no-clang-cl-flag.patch: libass: no clang-cl flag for qcc.
+
+Further changes are made by do_patch() in ports/libass/recipe.sh (2026-11-22).

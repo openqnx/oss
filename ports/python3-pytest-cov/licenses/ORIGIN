@@ -1,0 +1,4 @@
+# python3-pytest-cov 7.1.0: license texts, copied unchanged from https://files.pythonhosted.org/packages/9d/7a/d968e294073affff457b041c2be9868a40c1c71f4a35fcc1e45e5493067b/pytest_cov-7.1.0-py3-none-any.whl
+# file<TAB>path in the source<TAB>sha256
+AUTHORS.rst	pytest_cov-7.1.0.dist-info/licenses/AUTHORS.rst	d7390c793c73c36265497ffac90a886a235c8b50948454c9af98f1aef2a00d2a
+LICENSE	pytest_cov-7.1.0.dist-info/licenses/LICENSE	835586ae156766a24e3c103fbc55d9af6b1a16df57ca932c97482a2737fd83d5

@@ -1,0 +1,4 @@
+libevents 0_git20260928 for QNX SDP 8.0.6, built by the openqnx/oss project (https://github.com/openqnx/oss)
+
+The source files are not changed; the program is configured and built for QNX.
+Original source: https://github.com/mavlink/libevents.git (0ef305faa4cffdb09f01ca862ebfc108b7ff0cd5)

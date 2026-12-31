@@ -1,0 +1,4 @@
+# libevent 2.1.12: license texts, copied unchanged from libevent-2.1.12-orig.tar.gz
+# file<TAB>path in the source<TAB>sha256
+LICENSE	libevent-2.1.12/LICENSE	ff02effc9b331edcdac387d198691bfa3e575e7d244ad10cb826aa51ef085670
+THIRD-PARTY-LICENSES.txt	texts of bundled third-party directories, joined (the ==== line before each is its path)	c7c0304e178d814c66917580fc69724e3b4ce3ae321d7c3daf1204ef425aa9cc

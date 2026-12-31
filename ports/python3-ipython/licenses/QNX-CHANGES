@@ -1,0 +1,7 @@
+python3-ipython 9.19.1 for QNX SDP 8.0.6, built by the openqnx/oss project (https://github.com/openqnx/oss)
+
+This is a modified version, not the original distribution.
+Original source: https://files.pythonhosted.org/packages/06/1f/e56e6060d8607af0ef806d026914dd8e9ba77c8abd633eef94ce6d9eb529/ipython-9.19.1-py3-none-any.whl
+
+Changes (ports/python3-ipython/, date of the last change of each patch):
+- 2026-12-16 wheel-patches/0001-qnx-no-terminal-walk.patch: Do not look for the terminal's process on QNX.

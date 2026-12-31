@@ -1,0 +1,6 @@
+libxext 1.3.7 for QNX SDP 8.0.6, built by the openqnx/oss project (https://github.com/openqnx/oss)
+
+This is a modified version, not the original distribution.
+Original source: https://gitlab.freedesktop.org/xorg/lib/libxext.git (libXext-1.3.7)
+
+Changes are made by do_patch() in ports/libxext/recipe.sh (2026-11-22).

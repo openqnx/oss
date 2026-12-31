@@ -1,0 +1,4 @@
+# openjpeg 2.5.4: license texts, copied unchanged from openjpeg-2.5.4-orig.tar.gz
+# file<TAB>path in the source<TAB>sha256
+LICENSE	openjpeg-2.5.4/LICENSE	a6af136f3e15038a666b61f376612a07d9a4e48cb7c01adbf3e33b3f14ab49b6
+THIRD-PARTY-LICENSES.txt	texts of bundled third-party directories, joined (the ==== line before each is its path)	89c6bb2b6f1ef45c720e5c996a9e3fb90ba6aa106ee0eff0827981dc911f3711

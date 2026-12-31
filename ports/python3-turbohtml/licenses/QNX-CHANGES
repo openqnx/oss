@@ -1,0 +1,7 @@
+python3-turbohtml 1.19.0 for QNX SDP 8.0.6, built by the openqnx/oss project (https://github.com/openqnx/oss)
+
+This is a modified version, not the original distribution.
+Original source: https://files.pythonhosted.org/packages/e8/19/9295c8f67f0d205c0b67a9853e78c8f4d9e09790405e3759151c00517226/turbohtml-1.19.0.tar.gz
+
+Changes (ports/python3-turbohtml/, date of the last change of each patch):
+- 2026-12-31 patches/0001-qnx-thread-stack-bounds.patch: The calling thread's stack bounds on QNX

@@ -1,0 +1,7 @@
+open62541 1.5.11 for QNX SDP 8.0.6, built by the openqnx/oss project (https://github.com/openqnx/oss)
+
+This is a modified version, not the original distribution.
+Original source: https://github.com/open62541/open62541.git (v1.5.11)
+
+Changes (ports/open62541/, date of the last change of each patch):
+- 2026-11-24 patches/0001-qnx-eventloop-sys-queue.patch: Include <sys/queue.h> on QNX for the POSIX event loop's LIST_* macros.

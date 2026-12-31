@@ -1,0 +1,4 @@
+# netmap 14.0-git-20261027: license texts, copied unchanged from netmap-14.0-git-20261027-orig.tar.gz
+# file<TAB>path in the source<TAB>sha256
+LICENSE	netmap-14.0-git-20261027/LICENSE	1c3100cd787d2dd34776da7ae92855ed854c2bc53420b457742d6dc39f527159
+THIRD-PARTY-LICENSES.txt	texts of bundled third-party directories, joined (the ==== line before each is its path)	8e421b3ba5a6d88a796c29f8105d0f5d96fcc77bedee2ec17bfbd634726449c6

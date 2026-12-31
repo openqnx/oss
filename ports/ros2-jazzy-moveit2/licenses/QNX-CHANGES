@@ -1,0 +1,16 @@
+ros2-jazzy-moveit2 20260128 for QNX SDP 8.0.6, built by the openqnx/oss project (https://github.com/openqnx/oss)
+
+This is a modified version, not the original distribution.
+
+Changes (ports/ros2-jazzy-moveit2/, date of the last change of each patch):
+- ? repo-patches/geometric_shapes-octomap-2.0.patch: geometric_shapes: accept octomap 2.0
+- ? repo-patches/moveit2-octomap-2.0.patch: moveit_core, moveit_ros_occupancy_map_monitor: accept octomap 2.0
+- 2026-12-25 repo-patches/moveit2-osqp-1.0.patch: moveit_core: build the acceleration-limiting smoothing plugin with OSQP 1.0
+- 2026-11-10 repo-patches/moveit2-rclcpp-event-handler.patch: moveit2: rclcpp/event_handler.hpp for rclcpp/qos_event.hpp
+- 2026-11-10 repo-patches/moveit2-shared-ptr-unique.patch: moveit2: shared_ptr::use_count() == 1 for shared_ptr::unique()
+- 2026-11-10 repo-patches/moveit_core-distancemap-key.patch: moveit_core: DistanceMap without a const key type
+- 2026-11-10 repo-patches/moveit_planners_ompl-openmp-optional.patch: moveit_planners_ompl: OpenMP optional
+- 2026-11-10 repo-patches/pilz-ctor-cxx20.patch: pilz_industrial_motion_planner: plain constructor name in PlanningContextBase
+- 2026-11-10 repo-patches/warehouse_ros-tf2-buffer-h.patch: warehouse_ros: tf2_ros/buffer.h with the ros2 component's tf2_ros
+
+Further changes are made by do_patch() in ports/ros2-jazzy-moveit2/recipe.sh (2026-12-25).

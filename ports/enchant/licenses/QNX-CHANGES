@@ -1,0 +1,6 @@
+enchant 2.8.23 for QNX SDP 8.0.6, built by the openqnx/oss project (https://github.com/openqnx/oss)
+
+This is a modified version, not the original distribution.
+Original source: https://github.com/AbiWord/enchant/releases/download/v2.8.23/enchant-2.8.23.tar.gz
+
+Changes are made by do_patch() in ports/enchant/recipe.sh (2026-12-31).

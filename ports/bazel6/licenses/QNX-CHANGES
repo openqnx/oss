@@ -1,0 +1,12 @@
+bazel6 6.6.0 for QNX SDP 8.0.6, built by the openqnx/oss project (https://github.com/openqnx/oss)
+
+This is a modified version, not the original distribution.
+Original source: https://github.com/bazelbuild/bazel/releases/download/6.6.0/bazel-6.6.0-dist.zip
+
+Changes (ports/bazel6/, date of the last change of each patch):
+- 2026-12-22 patches/0001-qnx-support.patch: QNX's own port of Bazel 6.5.0 (qnx-ports/aports, extra/bazel6, its qnx.patch on the upstream 6.5.0 distribution archive; the bazel6 package oss.qnx.com ships): QNX as an operating system Bazel knows -
+- 2026-12-10 patches/0002-qnx-usr-local-java-and-bash.patch: The JDK and bash where this tree installs them: /usr/local.
+- 2026-12-10 patches/0003-bootstrap-javac-proc-full-space.patch: A space before -proc:full in the bootstrap Java rules.
+- 2026-12-10 patches/0004-compile-sh-target-platform.patch: compile.sh: build Bazel for another platform (BAZEL_TARGET_PLATFORM).
+- 2026-12-10 patches/0005-qnx-newlocale-throws.patch: The client does not abort when the ISO-8859-1 locale is not there.
+- 2026-12-10 patches/0006-qnx-dirent-type-of-symlinks.patch: A symbolic link in a directory listing is reported as a link.

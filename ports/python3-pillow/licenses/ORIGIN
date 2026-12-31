@@ -1,0 +1,5 @@
+# python3-pillow 13.0.0: license texts, copied unchanged from pillow-13.0.0.tar.gz
+# file<TAB>path in the source<TAB>sha256
+LICENSE	pillow-13.0.0/LICENSE	15181e7363dca9aed78b79bebebc7fde7f1814b8bd311ea3b87ae8ccadfc185b
+docs/COPYING	pillow-13.0.0/docs/COPYING	d44ce2bbf81806be0eb34ec0ecb0cb013ccd56a94057daf214fb7381adde8f0c
+THIRD-PARTY-LICENSES.txt	texts of bundled third-party directories, joined (the ==== line before each is its path)	c9ae7a425c2ff65d65c407861ba0bab55b2ebb72a6e41e2bc9d9a01142ad439b

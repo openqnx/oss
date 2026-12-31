@@ -1,0 +1,7 @@
+opentelemetry-cpp 1.30.0 for QNX SDP 8.0.6, built by the openqnx/oss project (https://github.com/openqnx/oss)
+
+This is a modified version, not the original distribution.
+Original source: https://github.com/open-telemetry/opentelemetry-cpp.git (v1.30.0)
+
+Changes (ports/opentelemetry-cpp/, date of the last change of each patch):
+- 2026-11-13 patches/0001-qcc-symbol-visibility.patch: Export the generated OTLP protobuf classes when the compiler is QNX qcc.

@@ -1,0 +1,5 @@
+# qpid-proton 0.41.1: license texts, copied unchanged from qpid-proton-0.41.1-orig.tar.gz
+# file<TAB>path in the source<TAB>sha256
+LICENSE.txt	qpid-proton-0.41.1/LICENSE.txt	52310e65489d30afeefc8589479fc02862a875349c19edd165658a915009da82
+NOTICE.txt	qpid-proton-0.41.1/NOTICE.txt	ff4a4582b44b30d321aaffcb6c0733240450efd91ababa5982d1d4e0588724d3
+THIRD-PARTY-LICENSES.txt	texts of bundled third-party directories, joined (the ==== line before each is its path)	265948c81d12fb748a0344a3bdea9421644f4165f74d9e31f7b53df9a1676dbb

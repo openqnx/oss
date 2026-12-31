@@ -1,0 +1,7 @@
+lighttpd 1.4.85 for QNX SDP 8.0.6, built by the openqnx/oss project (https://github.com/openqnx/oss)
+
+This is a modified version, not the original distribution.
+Original source: https://git.lighttpd.net/lighttpd/lighttpd1.4.git (lighttpd-1.4.85)
+
+Changes (ports/lighttpd/, date of the last change of each patch):
+- 2026-11-22 patches/0001-qnx-export-builtin-modules.patch

@@ -1,0 +1,4 @@
+# libffi 3.8.3: license texts, copied unchanged from libffi-3.8.3-orig.tar.gz
+# file<TAB>path in the source<TAB>sha256
+LICENSE	libffi-3.8.3/LICENSE	17b64dc60f3b6897a60f971e288b973f655c2edcdf08b25f3c3dd5549857881c
+LICENSE-BUILDTOOLS	libffi-3.8.3/LICENSE-BUILDTOOLS	e67978cd18816c0cb7d29aaaacde7b7447402c2fb321a051698890a8eaedda94

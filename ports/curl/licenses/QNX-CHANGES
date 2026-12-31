@@ -1,0 +1,7 @@
+curl 8.24.0 for QNX SDP 8.0.6, built by the openqnx/oss project (https://github.com/openqnx/oss)
+
+This is a modified version, not the original distribution.
+Original source: https://github.com/curl/curl.git (curl-8_24_0)
+
+Changes (ports/curl/, date of the last change of each patch):
+- 2026-12-22 patches/0001-qnx-iov-max.patch: Define IOV_MAX from UIO_MAXIOV on QNX for the HTTP/3 code.

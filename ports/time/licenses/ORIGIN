@@ -1,0 +1,4 @@
+# time 1.10: license texts, copied unchanged from time-1.10-orig.tar.gz
+# file<TAB>path in the source<TAB>sha256
+COPYING	time-1.10/COPYING	8ceb4b9ee5adedde47b31e975c1d90c73ad27b6b165a1dcd80c7c545eb65b903
+doc/fdl.texi	time-1.10/doc/fdl.texi	297ad42928811894f3abc955526431b1e7856e6766eecb7de2a5a0aa2915e5cf

@@ -1,0 +1,4 @@
+sleef 3.9.0 for QNX SDP 8.0.6, built by the openqnx/oss project (https://github.com/openqnx/oss)
+
+The source files are not changed; the program is configured and built for QNX.
+Original source: https://github.com/shibatch/sleef.git (906ca7512ee483296780a81a21b9ca715d40dfe1)

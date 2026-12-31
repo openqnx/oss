@@ -1,0 +1,87 @@
+Build where struct dirent has no d_type, and without <fts.h>.
+
+QNX's struct dirent does not carry the type of an entry. The directory list
+already had a branch for such systems (Solaris, Haiku), which asks fstatat()
+for every entry; use it on QNX too, and give the disk usage count the same
+choice: it read d_type on every system.
+
+<fts.h>, which QNX does not have, is a leftover: directories are walked with
+readdir() since the fts functions were dropped.
+
+Upstream-Status: suitable for upstream
+
+diff --git a/src/nnn.c b/src/nnn.c
+index e5315c1..d72abe2 100644
+--- a/src/nnn.c
++++ b/src/nnn.c
+@@ -75,7 +75,6 @@
+ #include <dirent.h>
+ #include <errno.h>
+ #include <fcntl.h>
+-#include <fts.h>
+ #include <libgen.h>
+ #include <limits.h>
+ #ifndef NOLC
+@@ -111,6 +110,11 @@
+ #include <pwd.h>
+ #include <grp.h>
+ 
++/* Systems whose struct dirent does not tell the type of an entry */
++#if defined(__sun) || defined(__HAIKU__) || defined(__QNX__)
++#define NO_D_TYPE
++#endif
++
+ #ifdef MACOS_BELOW_1012
+ #include "../misc/macos-legacy/mach_gettime.h"
+ #endif
+@@ -6899,13 +6903,19 @@ static void du_walk_dir(const char *root, du_group *group, bool count_root, ullo
+ 		if (selforparent(dp->d_name))
+ 			continue;
+ 
+-		const unsigned char dtype = dp->d_type;
+-		bool is_dir = (dtype == DT_DIR);
+-		bool is_reg = (dtype == DT_REG);
++#ifdef NO_D_TYPE
++		const bool known = false;
++		bool is_dir = false;
++		bool is_reg = false;
++#else
++		const bool known = (dp->d_type != DT_UNKNOWN);
++		bool is_dir = (dp->d_type == DT_DIR);
++		bool is_reg = (dp->d_type == DT_REG);
++#endif
+ 		bool sb_valid = false;
+ 
+ 		struct stat sb;
+-		if (dtype == DT_UNKNOWN) {
++		if (!known) {
+ 			if (fstatat(dfd, dp->d_name, &sb, AT_SYMLINK_NOFOLLOW) == -1)
+ 				continue;
+ 			sb_valid = true;
+@@ -7166,7 +7176,7 @@ static int dentfill(char *path, struct entry **ppdents)
+ 	if (!dp)
+ 		goto exit;
+ 
+-#if defined(__sun) || defined(__HAIKU__)
++#ifdef NO_D_TYPE
+ 	flags = AT_SYMLINK_NOFOLLOW; /* no d_type */
+ #else
+ 	if (cfg.blkorder || dp->d_type == DT_UNKNOWN) {
+@@ -7301,7 +7311,7 @@ static int dentfill(char *path, struct entry **ppdents)
+ 		if ((gtimesecs - sb.st_mtime <= 300) || (gtimesecs - sb.st_ctime <= 300))
+ 			entflags |= FILE_YOUNG;
+ 
+-#if !(defined(__sun) || defined(__HAIKU__))
++#ifndef NO_D_TYPE
+ 		if (!flags && dp->d_type == DT_LNK) {
+ 			 /* Do not add sizes for links */
+ 			dentp->mode = (sb.st_mode & ~S_IFMT) | S_IFLNK;
+@@ -7363,7 +7373,7 @@ static int dentfill(char *path, struct entry **ppdents)
+ 
+ 			if (S_ISDIR(sb.st_mode))
+ 				dentp->flags |= DIR_OR_DIRLNK;
+-#if !(defined(__sun) || defined(__HAIKU__)) /* no d_type */
++#ifndef NO_D_TYPE
+ 		} else if (dp->d_type == DT_DIR || ((dp->d_type == DT_LNK
+ 			   || dp->d_type == DT_UNKNOWN) && S_ISDIR(sb.st_mode))) {
+ 			dentp->flags |= DIR_OR_DIRLNK;

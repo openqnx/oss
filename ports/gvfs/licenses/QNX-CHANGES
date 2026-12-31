@@ -1,0 +1,11 @@
+gvfs 1.62.0 for QNX SDP 8.0.6, built by the openqnx/oss project (https://github.com/openqnx/oss)
+
+This is a modified version, not the original distribution.
+Original source: https://download.gnome.org/sources/gvfs/1.62/gvfs-1.62.0.tar.xz
+
+Changes (ports/gvfs/, date of the last change of each patch):
+- 2026-12-29 patches/0001-meson-statvfs-without-statfs.patch: meson: accept a system that has statvfs() but no statfs().
+- 2026-12-29 patches/0002-no-sys-errno-h.patch: gvfsdaemon: do not include <sys/errno.h>.
+- 2026-12-29 patches/0003-qnx-memset-s-for-passwords.patch: Clear passwords with memset_s() on QNX.
+- 2026-12-29 patches/0004-smb-include-sys-time-h.patch: smb backend: include <sys/time.h> for struct timeval.
+- 2026-12-29 patches/0005-qnx-declare-login-tty.patch: sftp backend: declare login_tty() on QNX.

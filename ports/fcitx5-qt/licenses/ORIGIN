@@ -1,0 +1,4 @@
+# fcitx5-qt 5.1.17: license texts, copied unchanged from fcitx5-qt-5.1.17-orig.tar.gz
+# file<TAB>path in the source<TAB>sha256
+LICENSES/BSD-3-Clause.txt	fcitx5-qt-5.1.17/LICENSES/BSD-3-Clause.txt	e11af671c491efac2f94c1d752bea92f4308ca2450c7d11e582e4b48c40e4de1
+LICENSES/LGPL-2.1-or-later.txt	fcitx5-qt-5.1.17/LICENSES/LGPL-2.1-or-later.txt	1ccf09bf2f598308df4bed9cd8e9657dc5cd0973d2800318f2e241486e2edf3f

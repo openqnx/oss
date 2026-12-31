@@ -1,0 +1,4 @@
+# xterm 415: license texts, copied unchanged from https://invisible-island.net/archives/xterm/xterm-415.tgz
+# file<TAB>path in the source<TAB>sha256
+COPYING	xterm-415/COPYING	f272fa007de2cffdb22b4df09e9a3aaec3555d5a6913229b70006ee137ab22b5
+THIRD-PARTY-LICENSES.txt	texts of bundled third-party directories, joined (the ==== line before each is its path)	fec3f0a85eac34bf1dc960cf13d7f165cfcc4fe12d27e35e6ecd1a77365e3752

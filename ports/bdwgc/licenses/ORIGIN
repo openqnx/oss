@@ -1,0 +1,3 @@
+# bdwgc 8.2.12: license texts, copied unchanged from bdwgc-8.2.12-orig.tar.gz
+# file<TAB>path in the source<TAB>sha256
+LICENSE-EXCERPT.txt	bdwgc-8.2.12/README.QUICK, bdwgc-8.2.12/README.md, bdwgc-8.2.12/configure.ac	b6112b06adb329d304367476aab43c05a9e0f5bc1b7b275aca2ca49fea2f2b6a

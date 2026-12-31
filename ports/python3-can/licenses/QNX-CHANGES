@@ -1,0 +1,7 @@
+python3-can 4.7.0 for QNX SDP 8.0.6, built by the openqnx/oss project (https://github.com/openqnx/oss)
+
+This is a modified version, not the original distribution.
+Original source: https://files.pythonhosted.org/packages/eb/ae/6fe4a5d1e970ab695d26657b0dc6c8a432df56a475aff7bab5bbda603bc2/python_can-4.7.0.tar.gz
+
+Changes (ports/python3-can/, date of the last change of each patch):
+- 2026-12-25 patches/0001-qnx-socketcan-socket.patch: socketcan interface on QNX: CAN sockets of qnx-socketcan, no CAN_BCM

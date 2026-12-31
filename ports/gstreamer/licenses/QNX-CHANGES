@@ -1,0 +1,8 @@
+gstreamer 1.28.10 for QNX SDP 8.0.6, built by the openqnx/oss project (https://github.com/openqnx/oss)
+
+This is a modified version, not the original distribution.
+Original source: https://gitlab.freedesktop.org/gstreamer/gstreamer.git (1.28.10)
+
+Changes (ports/gstreamer/, date of the last change of each patch):
+- 2026-12-08 patches/0001-gst-plugins-base-alsa-qnx-libasound.patch: gst-plugins-base: the ALSA plugin on QNX's libasound
+- 2026-12-29 patches/0002-gst-plugins-bad-sctp-qnx-sconn-len.patch: gst-plugins-bad: sctp: set the address length byte on QNX

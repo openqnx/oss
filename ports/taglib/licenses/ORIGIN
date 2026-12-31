@@ -1,0 +1,5 @@
+# taglib 2.3.2: license texts, copied unchanged from taglib-2.3.2-orig.tar.gz
+# file<TAB>path in the source<TAB>sha256
+COPYING.LGPL	taglib-2.3.2/COPYING.LGPL	dc626520dcd53a22f727af3ee42c770e56c97a64fe3adb063799d8ab032fe551
+COPYING.MPL	taglib-2.3.2/COPYING.MPL	53692a2ed6c6a2c6ec9b32dd0b820dfae91e0a1fcdf625ca9ed0bdf8705fcc4f
+THIRD-PARTY-LICENSES.txt	texts of bundled third-party directories, joined (the ==== line before each is its path)	2b58f9becbf06b7003fb6246e2d7f2c8484d2c81f04e67c02ee0a80d869276c3

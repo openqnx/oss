@@ -234,6 +234,9 @@ do_build() { env -u MAKEFLAGS make -C "$B" images LOG=info; }
 do_install() {
   local img; img=$(ls -d "$B"/images/jdk 2>/dev/null) || { echo "no images/jdk in $B"; return 1; }
   install -d "$STAGE$JH" && cp -a "$img"/. "$STAGE$JH"/ || return 1
+  # The demos are not installed: the pictures of SwingSet2 say "Unauthorized
+  # reproduction is prohibited".
+  rm -rf "$STAGE$JH/demo" || return 1
   rm -f "$STAGE$JH/lib/security/cacerts" && \
   ln -sfn "$PREFIX/etc/ssl/certs/java/cacerts" "$STAGE$JH/lib/security/cacerts" && \
   ln -sfn . "$STAGE$JH/jre"
@@ -250,7 +253,7 @@ Or all of steps 2–4 at once: `./scripts/qnxbuild -a $QNX_ARCH openjdk25`.
 
 ### 5. What it installs
 
-494 files under `/usr/local`.
+414 files under `/usr/local`.
 
 The complete list is `stage/<arch>/.manifest/openjdk25` after a build.
 
@@ -322,6 +325,7 @@ Results recorded in [`tests/results/`](../../tests/results/) (`scripts/record-re
 | x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | openjdk25 25.0.2_git-r1 | ✅ PASS | 2026-12-07 | [log](../../tests/logs/8.0.6/x86_64/openjdk25-25.0.2_git-r1.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | openjdk25 25.0.2_git-r2 | ✅ PASS | 2026-12-10 | [log](../../tests/logs/8.0.6/x86_64/openjdk25-25.0.2_git-r2.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | openjdk25 25.0.2_git-r3 | ✅ PASS | 2026-12-11 | [log](../../tests/logs/8.0.6/x86_64/openjdk25-25.0.2_git-r3.log) |
+| x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | openjdk25 25.0.2_git-r4 | ✅ PASS | 2027-01-01 | [log](../../tests/logs/8.0.6/x86_64/openjdk25-25.0.2_git-r4.log) |
 
 The targets are stock QNX SDP 8.0 QEMU images; [docs/qemu-test-vms.md](../../docs/qemu-test-vms.md) shows how to build the same ones and run the same commands yourself.
 
@@ -456,6 +460,9 @@ do_build() { env -u MAKEFLAGS make -C "$B" images LOG=info; }
 do_install() {
   local img; img=$(ls -d "$B"/images/jdk 2>/dev/null) || { echo "no images/jdk in $B"; return 1; }
   install -d "$STAGE$JH" && cp -a "$img"/. "$STAGE$JH"/ || return 1
+  # The demos are not installed: the pictures of SwingSet2 say "Unauthorized
+  # reproduction is prohibited".
+  rm -rf "$STAGE$JH/demo" || return 1
   rm -f "$STAGE$JH/lib/security/cacerts" && \
   ln -sfn "$PREFIX/etc/ssl/certs/java/cacerts" "$STAGE$JH/lib/security/cacerts" && \
   ln -sfn . "$STAGE$JH/jre"

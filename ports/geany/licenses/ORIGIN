@@ -1,0 +1,4 @@
+# geany 2.1: license texts, copied unchanged from geany-2.1-orig.tar.gz
+# file<TAB>path in the source<TAB>sha256
+COPYING	geany-2.1/COPYING	ea71ec4ad43b4dd8a32903c17e1058798471f14beaa2209022986ee6a626e9c5
+THIRD-PARTY-LICENSES.txt	texts of bundled third-party directories, joined (the ==== line before each is its path)	77faee29da9b54ecb91bc020158366d7bb421fef4c9f8e0b29adfc13474dc7df

@@ -1,0 +1,10 @@
+cups 2.4.21 for QNX SDP 8.0.6, built by the openqnx/oss project (https://github.com/openqnx/oss)
+
+This is a modified version, not the original distribution.
+Original source: https://github.com/OpenPrinting/cups.git (v2.4.21)
+
+Changes (ports/cups/, date of the last change of each patch):
+- 2026-12-05 patches/0001-qnx-from-qnx-ports.patch: qnx support
+- 2026-11-02 patches/0002-qnx-pass-ld-library-path.patch: scheduler: pass LD_LIBRARY_PATH to filters and backends on QNX
+
+Further changes are made by do_patch() in ports/cups/recipe.sh (2026-12-18).

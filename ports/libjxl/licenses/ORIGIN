@@ -1,0 +1,6 @@
+# libjxl 0.13.0: license texts, copied unchanged from libjxl-0.13.0-orig.tar.gz
+# file<TAB>path in the source<TAB>sha256
+LICENSE	libjxl-0.13.0/LICENSE	8405932022a556380c2d8c272eff154a923feb197233f348ce5f7334fb0a5ede
+PATENTS	libjxl-0.13.0/PATENTS	91915f8ae056a68a3c5bdf05d9f6f78bb6903e27a8ca3a8434c9e4ac87300575
+debian/copyright	libjxl-0.13.0/debian/copyright	ec6f5bc1043fba8ffa648157b5beee8915865a54f25c5f3201b0e910cd09ebde
+THIRD-PARTY-LICENSES.txt	texts of bundled third-party directories, joined (the ==== line before each is its path)	15e0e29a9b81b6f94de57ba9c59eac8576b2c5c46b7b1b120e61be55abc70785

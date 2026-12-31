@@ -1,0 +1,8 @@
+python3-gpiozero 2.0.1.post3 for QNX SDP 8.0.6, built by the openqnx/oss project (https://github.com/openqnx/oss)
+
+This is a modified version, not the original distribution.
+Original source: https://files.pythonhosted.org/packages/67/63/864a3c36842cf7b05808aadf906763a024a1b13f2a4c8144e3163de91255/gpiozero-2.0.1.post3.tar.gz
+
+Changes (ports/python3-gpiozero/, date of the last change of each patch):
+- 2026-12-29 patches/0001-qnx-default-pin-factory.patch: QNX: try the gpiozero_qnx pin factory first
+- 2026-12-29 patches/0002-qnx-cpu-temperature-from-sensorsd.patch: QNX: CPUTemperature reads the sensorsd resource manager

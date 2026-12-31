@@ -1,0 +1,4 @@
+# libunwind 1.8.3: license texts, copied unchanged from libunwind-1.8.3-orig.tar.gz
+# file<TAB>path in the source<TAB>sha256
+COPYING	libunwind-1.8.3/COPYING	6a0dbbdaec2b3136b7bf045586f4212bdf74e7af688bf9dfe9154607cf5ec156
+LICENSE	libunwind-1.8.3/LICENSE	cb5aedb296c5246d1f22e9099f925a65146f9f0d6b4eebba97fd27a6cdbbab2d

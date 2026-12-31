@@ -1,0 +1,86 @@
+# Build of Dear ImGui as shared libraries (upstream has no build system).
+cmake_minimum_required(VERSION 3.20)
+project(imgui VERSION 1.93.1 LANGUAGES CXX)
+include(GNUInstallDirs)
+include(CMakePackageConfigHelpers)
+
+find_package(SDL2 REQUIRED CONFIG)
+find_package(SDL3 REQUIRED CONFIG)
+
+set(IMGUI_INC ${CMAKE_INSTALL_INCLUDEDIR}/imgui)
+
+add_library(imgui imgui.cpp imgui_draw.cpp imgui_tables.cpp imgui_widgets.cpp
+                  imgui_demo.cpp misc/cpp/imgui_stdlib.cpp)
+target_include_directories(imgui PUBLIC
+  $<BUILD_INTERFACE:${CMAKE_CURRENT_SOURCE_DIR}> $<INSTALL_INTERFACE:${IMGUI_INC}>)
+
+function(imgui_backend name)
+  add_library(${name} ${ARGN})
+  target_include_directories(${name} PUBLIC
+    $<BUILD_INTERFACE:${CMAKE_CURRENT_SOURCE_DIR}/backends> $<INSTALL_INTERFACE:${IMGUI_INC}>)
+  target_link_libraries(${name} PUBLIC imgui)
+endfunction()
+imgui_backend(imgui_sdl2 backends/imgui_impl_sdl2.cpp backends/imgui_impl_sdlrenderer2.cpp)
+target_link_libraries(imgui_sdl2 PUBLIC SDL2::SDL2)
+imgui_backend(imgui_sdl3 backends/imgui_impl_sdl3.cpp backends/imgui_impl_sdlrenderer3.cpp)
+target_link_libraries(imgui_sdl3 PUBLIC SDL3::SDL3)
+imgui_backend(imgui_qnx backends/imgui_impl_qnx.cpp backends/imgui_impl_opengl3.cpp)
+target_compile_definitions(imgui_qnx PUBLIC IMGUI_IMPL_OPENGL_ES3)
+target_link_libraries(imgui_qnx PUBLIC screen EGL GLESv2)
+
+set(targets imgui imgui_sdl2 imgui_sdl3 imgui_qnx)
+set_target_properties(${targets} PROPERTIES
+  VERSION ${PROJECT_VERSION} SOVERSION ${PROJECT_VERSION} POSITION_INDEPENDENT_CODE ON)
+
+install(TARGETS ${targets} EXPORT imguiTargets)
+install(FILES imgui.h imconfig.h imgui_internal.h imstb_rectpack.h imstb_textedit.h imstb_truetype.h
+              misc/cpp/imgui_stdlib.h
+              backends/imgui_impl_sdl2.h backends/imgui_impl_sdlrenderer2.h
+              backends/imgui_impl_sdl3.h backends/imgui_impl_sdlrenderer3.h
+              backends/imgui_impl_qnx.h backends/imgui_impl_opengl3.h
+        DESTINATION ${IMGUI_INC})
+install(DIRECTORY backends misc DESTINATION ${CMAKE_INSTALL_DATADIR}/imgui)
+install(FILES LICENSE.txt docs/README.md docs/FAQ.md docs/BACKENDS.md docs/FONTS.md docs/CHANGELOG.txt
+        DESTINATION ${CMAKE_INSTALL_DATADIR}/doc/imgui)
+
+file(WRITE ${CMAKE_CURRENT_BINARY_DIR}/imguiConfig.cmake
+"include(CMakeFindDependencyMacro)
+# The backend targets are usable where their window library is installed.
+find_package(SDL2 CONFIG QUIET)
+find_package(SDL3 CONFIG QUIET)
+include(\"\${CMAKE_CURRENT_LIST_DIR}/imguiTargets.cmake\")
+")
+write_basic_package_version_file(${CMAKE_CURRENT_BINARY_DIR}/imguiConfigVersion.cmake
+  COMPATIBILITY ExactVersion)
+install(EXPORT imguiTargets NAMESPACE imgui:: DESTINATION ${CMAKE_INSTALL_LIBDIR}/cmake/imgui)
+install(FILES ${CMAKE_CURRENT_BINARY_DIR}/imguiConfig.cmake
+              ${CMAKE_CURRENT_BINARY_DIR}/imguiConfigVersion.cmake
+        DESTINATION ${CMAKE_INSTALL_LIBDIR}/cmake/imgui)
+
+foreach(t ${targets})
+  set(req "")
+  set(cfl "")
+  set(lib "-l${t}")
+  if(t STREQUAL imgui_sdl2)
+    set(req "imgui sdl2")
+  elseif(t STREQUAL imgui_sdl3)
+    set(req "imgui sdl3")
+  elseif(t STREQUAL imgui_qnx)
+    set(req "imgui")
+    set(cfl " -DIMGUI_IMPL_OPENGL_ES3")
+    set(lib "-limgui_qnx -lscreen -lEGL -lGLESv2")
+  endif()
+  file(WRITE ${CMAKE_CURRENT_BINARY_DIR}/${t}.pc
+"prefix=${CMAKE_INSTALL_PREFIX}
+libdir=\${prefix}/${CMAKE_INSTALL_LIBDIR}
+includedir=\${prefix}/${IMGUI_INC}
+
+Name: ${t}
+Description: Dear ImGui, immediate mode graphical user interface
+Version: ${PROJECT_VERSION}
+Requires: ${req}
+Libs: -L\${libdir} ${lib}
+Cflags: -I\${includedir}${cfl}
+")
+  install(FILES ${CMAKE_CURRENT_BINARY_DIR}/${t}.pc DESTINATION ${CMAKE_INSTALL_LIBDIR}/pkgconfig)
+endforeach()

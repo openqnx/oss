@@ -1,0 +1,4 @@
+# x265 4.2: license texts, copied unchanged from x265-4.2-orig.tar.gz
+# file<TAB>path in the source<TAB>sha256
+COPYING	x265-4.2/COPYING	d8afb1bcc7a2cfc603683b168d6987ef0a48e59e0da3693bf55c5d33b67e2b49
+THIRD-PARTY-LICENSES.txt	texts of bundled third-party directories, joined (the ==== line before each is its path)	d295114bd05d044aeb3fa1d28975c4da1086a9f50d32f477817a782f4bfb0b1d

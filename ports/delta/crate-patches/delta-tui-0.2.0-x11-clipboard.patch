@@ -1,0 +1,13 @@
+The clipboard of "delta tui" through X11 only: the Rust Wayland libraries need
+epoll or kqueue and MSG_CMSG_CLOEXEC, which they do not know for QNX.
+
+--- a/Cargo.toml
++++ b/Cargo.toml
+@@ -49,7 +49,6 @@
+ [dependencies.arboard]
+ version = "3.6.1"
+ features = [
+-    "wayland-data-control",
+     "windows-sys",
+ ]
+ default-features = false

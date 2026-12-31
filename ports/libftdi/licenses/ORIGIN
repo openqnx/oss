@@ -1,0 +1,6 @@
+# libftdi 1.5: license texts, copied unchanged from libftdi-1.5-orig.tar.gz
+# file<TAB>path in the source<TAB>sha256
+COPYING-CMAKE-SCRIPTS	libftdi-1.5/COPYING-CMAKE-SCRIPTS	46cde7dc11e64c78d650b4851b88f6704b4665ff60f22a1caf68ceb15e217e5b
+COPYING.GPL	libftdi-1.5/COPYING.GPL	ab15fd526bd8dd18a9e77ebc139656bf4d33e97fc7238cd11bf60e2b9b8666c6
+COPYING.LIB	libftdi-1.5/COPYING.LIB	b7993225104d90ddd8024fd838faf300bea5e83d91203eab98e29512acebd69c
+LICENSE	libftdi-1.5/LICENSE	524f46428bf72bb8c6acfeca4909551fd2e0bdbb5305406d38382f4056095c56

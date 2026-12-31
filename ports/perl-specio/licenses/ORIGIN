@@ -1,0 +1,3 @@
+# perl-specio 0.53: license texts, copied unchanged from the files upstream ships in this package
+# file<TAB>path in the source<TAB>sha256
+LICENSE-EXCERPT.txt	usr/local/lib/perl5/site_perl/5.44.0/Specio.pm, usr/local/lib/perl5/site_perl/5.44.0/Specio/OO.pm, usr/local/lib/perl5/site_perl/5.44.0/Specio/Subs.pm	831e941071921501114898ac2cb3a699d63029d3cf0b504306340070942ad90d

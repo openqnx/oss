@@ -1,0 +1,23 @@
+Take the time since the system's start from CLOCK_MONOTONIC on QNX
+
+This is a change for QNX. get_uptime() asks sysctl() for the boot time, for
+which QNX has no value, and always returned 0. QNX's CLOCK_MONOTONIC counts
+from the start of the system.
+
+Upstream-Status: Pending
+
+--- a/snmplib/system.c
++++ b/snmplib/system.c
+@@ -732,6 +732,12 @@
+         fclose(in);
+     }
+     return uptim;
++#elif defined(__QNX__)
++    struct timespec up;                 /* counts from the start of the system */
++
++    if (clock_gettime(CLOCK_MONOTONIC, &up) != 0)
++        return 0;
++    return up.tv_sec * 100 + up.tv_nsec / 10000000;
+ #else
+     struct timeval  now;
+     long            boottime_csecs, nowtime_csecs;

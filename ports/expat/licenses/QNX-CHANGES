@@ -1,0 +1,4 @@
+expat 2.11.0 for QNX SDP 8.0.6, built by the openqnx/oss project (https://github.com/openqnx/oss)
+
+The source files are not changed; the program is configured and built for QNX.
+Original source: https://github.com/libexpat/libexpat.git (R_2_11_0)

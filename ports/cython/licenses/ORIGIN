@@ -1,0 +1,4 @@
+# cython 3.3.2: license texts, copied unchanged from cython-3.3.2.tar.gz
+# file<TAB>path in the source<TAB>sha256
+COPYING.txt	cython-3.3.2/COPYING.txt	e1eb1c49a8508e8173dac30157e4a6439a44ad8846194746c424fbc3fc2b95d7
+LICENSE.txt	cython-3.3.2/LICENSE.txt	9568a2b155e66ac3e0ba1fd80b52b827b9460e6cf6f233125e7cbca8e206ddc3

@@ -1,0 +1,5 @@
+# pcre 8.45: license texts, copied unchanged from pcre-8.45-orig.tar.gz
+# file<TAB>path in the source<TAB>sha256
+COPYING	pcre-8.45/COPYING	17abe1dbb92b21ab173cf9757dd57b0b15cd8d863b2ccdef635fdbef03077fb0
+LICENCE	pcre-8.45/LICENCE	51b3dea44f63338b84b9c97b3d793826a8397309068cf9379a423216ab8ea5b2
+THIRD-PARTY-LICENSES.txt	texts of bundled third-party directories, joined (the ==== line before each is its path)	a19f28097d363b895765a6a8a4f33b02a6e84c176b2a604e4225d1170f6569a5

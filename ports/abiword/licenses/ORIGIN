@@ -1,0 +1,5 @@
+# abiword 3.0.8: license texts, copied unchanged from abiword-3.0.8-orig.tar.gz
+# file<TAB>path in the source<TAB>sha256
+COPYING	abiword-3.0.8/COPYING	896c102ad336ba1f50510499862ef2c94b5c4fdee28e2a3589566545a2f76146
+COPYRIGHT.TXT	abiword-3.0.8/COPYRIGHT.TXT	385c6677eb3aa83e0ce0c85740cab77d587f3469dbad8444957116ed73bb1b55
+THIRD-PARTY-LICENSES.txt	texts of bundled third-party directories, joined (the ==== line before each is its path)	1a315a1ec0d58ed3e5365d27e8cab8fa1c1e554c91f9d68fcb3f3c29a947e242

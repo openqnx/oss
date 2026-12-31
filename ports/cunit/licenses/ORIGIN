@@ -1,0 +1,4 @@
+# cunit 2.1-3: license texts, copied unchanged from cunit-2.1-3-orig.tar.gz
+# file<TAB>path in the source<TAB>sha256
+COPYING	cunit-2.1-3/COPYING	5d9d73d41a57dd2f34487ef3978a2c13cdb97294baeeb81fcd274796399eb15f
+doc/fdl.html	cunit-2.1-3/doc/fdl.html	9469557dc055033b5180b6b79bf4006d2b7df940b0396bfc01d6dd7390326100

@@ -1,0 +1,4 @@
+# poco 1.15.4: license texts, copied unchanged from poco-1.15.4-orig.tar.gz
+# file<TAB>path in the source<TAB>sha256
+LICENSE	poco-1.15.4/LICENSE	c4b1e1e5f36d8331737231fefcc30f5714326aec7c387ad59a8115eb0ba7d6b5
+THIRD-PARTY-LICENSES.txt	texts of bundled third-party directories, joined (the ==== line before each is its path)	eca5a3143a6d7bdb348cc53d7622b18fd89386214e1d9d0db57b81cef7639882

@@ -1,0 +1,5 @@
+# python3-maturin 1.17.3: license texts, copied unchanged from https://files.pythonhosted.org/packages/98/53/4427f05786a3c7bc83b7bad8ee4ddad0895cd10eb048908673b61318cd24/maturin-1.17.3.tar.gz
+# file<TAB>path in the source<TAB>sha256
+license-apache	maturin-1.17.3/license-apache	a60eea817514531668d7e00765731449fe14d059d3249e0bc93b36de45f759f2
+license-mit	maturin-1.17.3/license-mit	ea7882c559733766ad08343bde1d1ec80a4967c03a738fb8e0058ef6289f7b7c
+THIRD-PARTY-CRATES.txt	collected from the Rust crates it names	2dc3dee775687835541fcfb7e0818d8d6f3abee68e074657882541e861250e90

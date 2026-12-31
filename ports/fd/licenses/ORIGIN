@@ -1,0 +1,5 @@
+# fd 10.5.2: license texts, copied unchanged from fd-10.5.2-orig.tar.gz
+# file<TAB>path in the source<TAB>sha256
+LICENSE-APACHE	fd-10.5.2/LICENSE-APACHE	73c83c60d817e7df1943cb3f0af81e4939a8352c9a96c2fd00451b1116fa635c
+LICENSE-MIT	fd-10.5.2/LICENSE-MIT	322cfc7aa0c774d0eca3b2610f1d414de3ddbd7d8dd4b9dea941a13a6eb07455
+THIRD-PARTY-CRATES.txt	collected from the Rust crates it names	1575f1501a811077f06a360a4272f4c891bded970cc7dd6fcb6b947cdd566686

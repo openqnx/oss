@@ -1,0 +1,8 @@
+libfyaml 0.9.6 for QNX SDP 8.0.6, built by the openqnx/oss project (https://github.com/openqnx/oss)
+
+This is a modified version, not the original distribution.
+Original source: https://github.com/pantoniou/libfyaml/releases/download/v0.9.6/libfyaml-0.9.6.tar.gz
+
+Changes (ports/libfyaml/, date of the last change of each patch):
+- 2026-11-05 patches/0001-qnx-endian.patch: Take the byte order macros from <sys/param.h> on QNX.
+- 2026-11-05 patches/0002-memstream-tmpfile.patch: Use the tmpfile() memory stream on QNX, which has no open_memstream().

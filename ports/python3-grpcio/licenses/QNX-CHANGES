@@ -1,0 +1,9 @@
+python3-grpcio 1.86.1 for QNX SDP 8.0.6, built by the openqnx/oss project (https://github.com/openqnx/oss)
+
+This is a modified version, not the original distribution.
+Original source: https://files.pythonhosted.org/packages/2a/74/da73092a5af63c4b799df7c4062f6523b1a0a934fccdede1cbc2c0445a31/grpcio-1.86.1.tar.gz
+
+Changes (ports/python3-grpcio/, date of the last change of each patch):
+- 2026-12-29 patches/0001-qnx-platform-socket-support.patch: gRPC core: QNX platform definition for the POSIX socket code
+- 2026-12-29 patches/0002-tsi-openssl-4-const-subject-name.patch: tsi: keep X509_get_subject_name()'s result const (OpenSSL 4)
+- 2026-12-29 patches/0003-setup-system-libraries-prefix.patch: setup.py: system libraries from a prefix other than /usr (cross builds)

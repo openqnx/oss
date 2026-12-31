@@ -1,0 +1,9 @@
+dlt-daemon 3.0.0 for QNX SDP 8.0.6, built by the openqnx/oss project (https://github.com/openqnx/oss)
+
+This is a modified version, not the original distribution.
+Original source: https://github.com/COVESA/dlt-daemon.git (v3.0.0)
+
+Changes (ports/dlt-daemon/, date of the last change of each patch):
+- 2026-11-13 patches/0002-qnx-system-libjson.patch: dlt-qnx-system: read the slog2 context map with the libjson port.
+- 2026-11-24 patches/0003-qnx-werror-sign-conversion.patch: DLT: QNX-only code fails the -Werror -Wconversion build of 3.0.0.
+- 2026-11-24 patches/0004-no-werror.patch: dlt-daemon: do not build with -Werror -Wfatal-errors

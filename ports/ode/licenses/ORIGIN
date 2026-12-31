@@ -1,0 +1,6 @@
+# ode 0.16.6: license texts, copied unchanged from ode-0.16.6-orig.tar.gz
+# file<TAB>path in the source<TAB>sha256
+COPYING	ode-0.16.6/COPYING	e51de1c9dca1ea68b0b63171cf2995199802dfc8801d94736298f998eb25b551
+LICENSE-BSD.TXT	ode-0.16.6/LICENSE-BSD.TXT	fe012d262cf04a701cc856e2d12780261a60d7b17f4f7cb9cd589ff65b3f4f32
+LICENSE.TXT	ode-0.16.6/LICENSE.TXT	76568dd3f7e12b18900ce0e767b99e59f4956a2e709a33de899508693a6425d4
+THIRD-PARTY-LICENSES.txt	texts of bundled third-party directories, joined (the ==== line before each is its path)	d523192ce1a8c3052139d604772d5ecb6a3ffdecaa073c172d70edf360ee94c5

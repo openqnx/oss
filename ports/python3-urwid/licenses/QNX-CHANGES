@@ -1,0 +1,7 @@
+python3-urwid 5.4.0 for QNX SDP 8.0.6, built by the openqnx/oss project (https://github.com/openqnx/oss)
+
+This is a modified version, not the original distribution.
+Original source: https://files.pythonhosted.org/packages/43/ae/b34b10f248babacb75cee8f28dacbbc0f24549dd9522c7ea1a22419e8fb6/urwid-5.4.0-py3-none-any.whl
+
+Changes (ports/python3-urwid/, date of the last change of each patch):
+- 2026-12-29 wheel-patches/0001-no-flusho.patch: Start the screen where termios has no FLUSHO

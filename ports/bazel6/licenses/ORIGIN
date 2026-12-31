@@ -1,0 +1,4 @@
+# bazel6 6.6.0: license texts, copied unchanged from bazel-6.6.0-dist.zip
+# file<TAB>path in the source<TAB>sha256
+LICENSE	LICENSE	cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30
+THIRD-PARTY-LICENSES.txt	texts of bundled third-party directories, joined (the ==== line before each is its path)	18561db2c78f2e4e68d66b9aa632bd037addf547f0687a72485fa27cd710cb6e

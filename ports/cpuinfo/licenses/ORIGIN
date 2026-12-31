@@ -1,0 +1,4 @@
+# cpuinfo 0-git-20260730: license texts, copied unchanged from https://github.com/pytorch/cpuinfo.git 8ce83db858065145192c97af90cb668ad72a12e9
+# file<TAB>path in the source<TAB>sha256
+LICENSE	top/LICENSE	8e7e60636c3aa0cb03571a1a841ce5697f9551ff92b3c426c2561613d15ade70
+THIRD-PARTY-LICENSES.txt	texts of bundled third-party directories, joined (the ==== line before each is its path)	f3ed6d7dd59244fe87c375f68e2663252d0d897580032a14221e3936f8921649

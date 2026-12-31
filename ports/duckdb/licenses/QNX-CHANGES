@@ -1,0 +1,11 @@
+duckdb 2.0.1 for QNX SDP 8.0.6, built by the openqnx/oss project (https://github.com/openqnx/oss)
+
+This is a modified version, not the original distribution.
+Original source: https://github.com/duckdb/duckdb.git (v2.0.1)
+
+Changes (ports/duckdb/, date of the last change of each patch):
+- 2026-12-29 patches/0001-qnx-platform-name.patch: Name the platform on QNX without <features.h>.
+- 2026-12-29 patches/0002-fast-float-no-endian-h-on-qnx.patch: fast_float: do not include <endian.h> on QNX.
+- 2026-12-29 patches/0003-block-allocator-posix-madvise.patch: Block allocator: posix_madvise() on QNX, which has no madvise().
+- 2026-12-29 patches/0004-loadable-extensions-with-qcc.patch: QNX: build the loadable extensions with the QNX compiler driver
+- 2026-12-29 patches/0005-c-api-sel-t-name-on-qnx.patch: QNX: the C API's selection index type does not take the name sel_t

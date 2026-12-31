@@ -1,0 +1,7 @@
+datefudge 1.27 for QNX SDP 8.0.6, built by the openqnx/oss project (https://github.com/openqnx/oss)
+
+This is a modified version, not the original distribution.
+Original source: https://deb.debian.org/debian/pool/main/d/datefudge/datefudge_1.27.tar.xz
+
+Changes (ports/datefudge/, date of the last change of each patch):
+- 2026-11-22 patches/0001-qnx-no-features-h.patch: Do not include glibc's <features.h> on QNX.

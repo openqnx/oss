@@ -1,0 +1,7 @@
+capnproto 1.6.1 for QNX SDP 8.0.6, built by the openqnx/oss project (https://github.com/openqnx/oss)
+
+This is a modified version, not the original distribution.
+Original source: https://github.com/capnproto/capnproto.git (v1.6.1)
+
+Changes (ports/capnproto/, date of the last change of each patch):
+- 2026-12-19 patches/0001-qnx-from-qnx-ports.patch: Add INSTALL_TESTS option

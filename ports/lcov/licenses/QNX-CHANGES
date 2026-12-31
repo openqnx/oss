@@ -1,0 +1,7 @@
+lcov 2.6 for QNX SDP 8.0.6, built by the openqnx/oss project (https://github.com/openqnx/oss)
+
+This is a modified version, not the original distribution.
+Original source: https://github.com/linux-test-project/lcov/releases/download/v2.6/lcov-2.6.tar.gz
+
+Changes (ports/lcov/, date of the last change of each patch):
+- 2026-12-31 patches/0001-qnx-no-proc-self-stat.patch: QNX: go on when the process size cannot be read from /proc

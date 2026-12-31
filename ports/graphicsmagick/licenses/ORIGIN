@@ -1,0 +1,4 @@
+# graphicsmagick 1.3.46: license texts, copied unchanged from graphicsmagick-1.3.46-orig.tar.gz
+# file<TAB>path in the source<TAB>sha256
+Copyright.txt	graphicsmagick-1.3.46/Copyright.txt	a610fd86484bf7c80b53f84f9644995c25c74f1dd711f16d2608bbe81176d18b
+THIRD-PARTY-LICENSES.txt	texts of bundled third-party directories, joined (the ==== line before each is its path)	b4bac342dc6b283e3b0067d8c514f9d5e023bdd6119049af127f9d9c3099adc9

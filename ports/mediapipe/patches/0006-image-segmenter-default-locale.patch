@@ -1,22 +1,22 @@
-image_segmenter_create() crashed when display_names_locale was not set
+MpImageSegmenterCreate() crashed when display_names_locale was not set.
 
-image_segmenter.h says of the option "Defaults to English", but the pointer
-went straight into a std::string: with a zero-initialised
-ImageSegmenterOptions that is std::string(NULL), a read of address 0 in
+The pointer goes straight into a std::string: with a zero-initialised
+MpImageSegmenterOptions that is std::string(NULL), a read of address 0 in
 strlen(), before the model is even looked at. The object detector and the
 classifier options (which the image classifier and the gesture recognizer
-use) already test the pointer and take "en"; do the same here.
+use) test the pointer and take "en"; do the same here.
 
 Not specific to QNX.
 
 Upstream-Status: Pending
 
-diff -U3 -N -r a/mediapipe/tasks/c/vision/image_segmenter/image_segmenter.cc b/mediapipe/tasks/c/vision/image_segmenter/image_segmenter.cc
+diff --git a/mediapipe/tasks/c/vision/image_segmenter/image_segmenter.cc b/mediapipe/tasks/c/vision/image_segmenter/image_segmenter.cc
+index 18b0b26..e9dac44 100644
 --- a/mediapipe/tasks/c/vision/image_segmenter/image_segmenter.cc
 +++ b/mediapipe/tasks/c/vision/image_segmenter/image_segmenter.cc
-@@ -61,7 +61,8 @@
+@@ -75,7 +75,8 @@ ImageSegmenter* GetCppSegmenter(MpImageSegmenterPtr wrapper) {
  void CppConvertToImageSegmenterOptions(
-     const ImageSegmenterOptions& in,
+     const MpImageSegmenterOptions& in,
      mediapipe::tasks::vision::image_segmenter::ImageSegmenterOptions* out) {
 -  out->display_names_locale = in.display_names_locale;
 +  out->display_names_locale =

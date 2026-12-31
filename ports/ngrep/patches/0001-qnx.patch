@@ -1,0 +1,40 @@
+Know QNX: its name in configure, and the same system headers as on Linux.
+
+Upstream-Status: Pending
+
+--- a/configure.ac
++++ b/configure.ac
+@@ -267,6 +267,9 @@
+     BASE_PCAP_H="pcap.h"
+     EXTRA_DEFINES="$EXTRA_DEFINES -D_BSD_SOURCE=1"
+ ],
++[*nto* | *qnx*], [
++    AC_SUBST(OS, QNX)
++],
+ [*bsd*], [
+     AC_SUBST(OS, BSD)
+ 
+--- a/configure
++++ b/configure
+@@ -4134,6 +4134,10 @@
+     BASE_PCAP_H="pcap.h"
+     EXTRA_DEFINES="$EXTRA_DEFINES -D_BSD_SOURCE=1"
+  ;; #(
++  *nto* | *qnx*) :
++
++    OS=QNX
++ ;; #(
+   *bsd*) :
+ 
+     OS=BSD
+--- a/ngrep.c
++++ b/ngrep.c
+@@ -35,7 +35,7 @@
+ #include <pwd.h>
+ #endif
+ 
+-#if defined(LINUX) || defined(__GLIBC__) || defined(__GNU__)
++#if defined(LINUX) || defined(__GLIBC__) || defined(__GNU__) || defined(QNX)
+ #include <getopt.h>
+ #include <arpa/inet.h>
+ #include <ctype.h>

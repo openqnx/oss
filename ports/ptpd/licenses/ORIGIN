@@ -1,0 +1,4 @@
+# ptpd 2.3.1: license texts, copied unchanged from ptpd-2.3.1-orig.tar.gz
+# file<TAB>path in the source<TAB>sha256
+COPYRIGHT	ptpd-2.3.1/COPYRIGHT	5e101ac565a8e74ef4efbf7e0c95ef9333e00618c05dbf5fb4ed50a5bab1ff09
+THIRD-PARTY-LICENSES.txt	texts of bundled third-party directories, joined (the ==== line before each is its path)	13febc4bda0bad35906426cf079be8804ae2448505176235fa385a0be78bc066

@@ -1,0 +1,7 @@
+x264 stable for QNX SDP 8.0.6, built by the openqnx/oss project (https://github.com/openqnx/oss)
+
+This is a modified version, not the original distribution.
+Original source: https://code.videolan.org/videolan/x264.git (stable)
+
+Changes (ports/x264/, date of the last change of each patch):
+- 2026-10-30 patches/0001-qnx8-no-msvc-extras.patch: x264: do not put extras/ on the include path for QNX 8.0.

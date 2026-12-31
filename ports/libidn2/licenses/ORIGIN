@@ -1,0 +1,6 @@
+# libidn2 2.3.8: license texts, copied unchanged from libidn2-2.3.8-orig.tar.gz
+# file<TAB>path in the source<TAB>sha256
+COPYING	libidn2-2.3.8/COPYING	3972dc9744f6499f0f9b2dbf76696f2ae7ad8af9b23dde66d6af86c9dfb36986
+COPYING.LESSERv3	libidn2-2.3.8/COPYING.LESSERv3	e3a994d82e644b03a792a930f574002658412f62407f5fee083f2555c5f23118
+COPYING.unicode	libidn2-2.3.8/COPYING.unicode	01d621eef165cf4d3d3dbb737aa0699178d94c6f18cf87e9dde6db3ca7790f46
+COPYINGv2	libidn2-2.3.8/COPYINGv2	edaef632cbb643e4e7a221717a6c441a4c1a7c918e6e4d56debc3d8739b233f6

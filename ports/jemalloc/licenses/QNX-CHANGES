@@ -1,0 +1,8 @@
+jemalloc 5.4.0 for QNX SDP 8.0.6, built by the openqnx/oss project (https://github.com/openqnx/oss)
+
+This is a modified version, not the original distribution.
+Original source: https://github.com/jemalloc/jemalloc/releases/download/5.4.0/jemalloc-5.4.0.tar.bz2
+
+Changes (ports/jemalloc/, date of the last change of each patch):
+- 2026-12-31 patches/0001-configure-match-qnx-version.patch: Recognise QNX by its host name with the version (nto-qnx8.0.0)
+- 2026-12-31 patches/0002-no-sys-syscall.patch: Do not include <sys/syscall.h> on QNX

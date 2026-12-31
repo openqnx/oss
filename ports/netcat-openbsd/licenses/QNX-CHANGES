@@ -1,0 +1,7 @@
+netcat-openbsd 1.239 for QNX SDP 8.0.6, built by the openqnx/oss project (https://github.com/openqnx/oss)
+
+This is a modified version, not the original distribution.
+Original source: https://deb.debian.org/debian/pool/main/n/netcat-openbsd/netcat-openbsd_1.239.orig.tar.gz
+
+Changes (ports/netcat-openbsd/, date of the last change of each patch):
+- 2026-12-22 patches/0001-qnx-without-libbsd.patch: Build without libbsd on QNX: the BSD functions it would supply come from QNX's libc, libsocket and a small header.

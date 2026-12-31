@@ -1,0 +1,9 @@
+lvgl 9.6.1 for QNX SDP 8.0.6, built by the openqnx/oss project (https://github.com/openqnx/oss)
+
+This is a modified version, not the original distribution.
+Original source: https://github.com/lvgl/lvgl.git (v9.6.1)
+
+Changes (ports/lvgl/, date of the last change of each patch):
+- 2026-12-31 patches/0001-qnx-dirent-and-strerror.patch: QNX: directory entries without d_type, <string.h> in the Screen driver
+
+Further changes are made by do_patch() in ports/lvgl/recipe.sh (2026-12-31).

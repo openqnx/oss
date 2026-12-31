@@ -1,0 +1,4 @@
+# openjdk25 25.0.2+10: license texts, copied unchanged from openjdk25-25.0.2+10-orig.tar.gz
+# file<TAB>path in the source<TAB>sha256
+LICENSE	openjdk25-25.0.2+10/LICENSE	4b9abebc4338048a7c2dc184e9f800deb349366bdf28eb23c2677a77b4c87726
+THIRD-PARTY-LICENSES.txt	texts of bundled third-party directories, joined (the ==== line before each is its path)	c2df555a216f07b81f95b0c5b377555fefdead26de27f01e869b84df2ab837a9

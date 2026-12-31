@@ -1,0 +1,4 @@
+# zoxide 0.11.0: license texts, copied unchanged from zoxide-0.11.0-orig.tar.gz
+# file<TAB>path in the source<TAB>sha256
+LICENSE	zoxide-0.11.0/LICENSE	23aa3b08366e4ed6050f3d9950070201802aadbe5675fa1c19f24f4de91cf294
+THIRD-PARTY-CRATES.txt	collected from the Rust crates it names	9e74acceb5038b0e503527dc719e5011630f4bc782342f54533367999130fc31

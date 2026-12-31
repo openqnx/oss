@@ -1,0 +1,4 @@
+# libiconv 1.19.1: license texts, copied unchanged from libiconv-1.19.1-orig.tar.gz
+# file<TAB>path in the source<TAB>sha256
+COPYING	libiconv-1.19.1/COPYING	8ceb4b9ee5adedde47b31e975c1d90c73ad27b6b165a1dcd80c7c545eb65b903
+COPYING.LIB	libiconv-1.19.1/COPYING.LIB	20e50fe7aae3e56378ebf0417d9de904f55a0e61e4df315333e632a4d3555d95

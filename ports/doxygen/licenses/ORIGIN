@@ -1,0 +1,4 @@
+# doxygen 1.19.0: license texts, copied unchanged from https://github.com/doxygen/doxygen.git Release_1_19_0
+# file<TAB>path in the source<TAB>sha256
+LICENSE	top/LICENSE	8177f97513213526df2cf6184d8ff986c675afb514d4e68a404010521b880643
+THIRD-PARTY-LICENSES.txt	texts of bundled third-party directories, joined (the ==== line before each is its path)	9a4d1c98c56b86b0cff01373ee26ee01ec78b69042a0dc8e8b6f2e0c4b7ed7d0

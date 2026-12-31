@@ -1,0 +1,9 @@
+usbmuxd 1.1.1 for QNX SDP 8.0.6, built by the openqnx/oss project (https://github.com/openqnx/oss)
+
+This is a modified version, not the original distribution.
+Original source: https://github.com/libimobiledevice/usbmuxd.git (1.1.1)
+
+Changes (ports/usbmuxd/, date of the last change of each patch):
+- 2026-12-06 patches/0001-libplist-format-names.patch: libplist 2.3 and later declare plist_format_t with PLIST_FORMAT_XML and PLIST_FORMAT_BINARY, which usbmuxd 1.1.1 (2020) declares itself; rename usbmuxd's own enumeration (upstream did the same after 1
+- 2026-12-07 patches/0002-qnx-config-dir-parents.patch: Create the configuration directory with its parents: a QNX image has no /var/lib, so mkdir("/var/lib/lockdown") failed and the daemon stopped.
+- 2026-12-07 patches/0003-qnx-logfile-unbuffered.patch: Keep stderr unbuffered after freopen() for --logfile: QNX's freopen() makes it fully buffered, so log lines reached the file only at exit.

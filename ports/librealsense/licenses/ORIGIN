@@ -1,0 +1,5 @@
+# librealsense 2.59.2: license texts, copied unchanged from librealsense-2.59.2-orig.tar.gz
+# file<TAB>path in the source<TAB>sha256
+LICENSE	librealsense-2.59.2/LICENSE	c7aa1fdf0e38c4827fef17859ddbfac800b8995f3ec875a06dd23c79135f956d
+NOTICE.md	librealsense-2.59.2/NOTICE.md	9a68caf6971537621175b84cd701b586a8a2245e87be0fdd5a472c0532114b96
+THIRD-PARTY-LICENSES.txt	texts of bundled third-party directories, joined (the ==== line before each is its path)	343603ac28f4d0e4e1b43017f73b9bab0aa48390437d9b7ec28ed21088a7a7d2

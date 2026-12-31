@@ -1,0 +1,4 @@
+# fastdds 2.14.8: license texts, copied unchanged from fastdds-2.14.8-orig.tar.gz
+# file<TAB>path in the source<TAB>sha256
+LICENSE	fastdds-2.14.8/LICENSE	cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30
+THIRD-PARTY-LICENSES.txt	texts of bundled third-party directories, joined (the ==== line before each is its path)	4cb9cdc3fa3566b8aa6558e1f749dca3d6158ca2ee6fb2fa5cf8905fba0a2310

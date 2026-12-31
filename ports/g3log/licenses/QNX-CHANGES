@@ -1,0 +1,8 @@
+g3log 2.6.2 for QNX SDP 8.0.6, built by the openqnx/oss project (https://github.com/openqnx/oss)
+
+This is a modified version, not the original distribution.
+Original source: https://github.com/KjellKod/g3log.git (2.6.2)
+
+Changes (ports/g3log/, date of the last change of each patch):
+- 2026-10-30 patches/0001-qnx-stackdump-libbacktrace.patch: Produce stack dumps on QNX with QNX's libbacktrace.
+- 2026-11-01 patches/0002-qnx-dlopen-libbacktrace.patch: Open QNX's libbacktrace at dump time instead of linking it.

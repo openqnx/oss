@@ -1,0 +1,9 @@
+ruff 0.17.8 for QNX SDP 8.0.6, built by the openqnx/oss project (https://github.com/openqnx/oss)
+
+This is a modified version, not the original distribution.
+Original source: https://github.com/astral-sh/ruff.git (0.17.8)
+
+Changes (ports/ruff/, date of the last change of each patch):
+- 2026-12-29 patches/0001-qnx-no-jemalloc-no-clearscreen.patch: ruff: build for QNX without jemalloc and without the clearscreen crate
+
+Further changes are made by do_patch() in ports/ruff/recipe.sh (2026-12-29).

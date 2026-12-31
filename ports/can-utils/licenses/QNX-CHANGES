@@ -1,0 +1,8 @@
+can-utils 2026.12 for QNX SDP 8.0.6, built by the openqnx/oss project (https://github.com/openqnx/oss)
+
+This is a modified version, not the original distribution.
+Original source: https://github.com/linux-can/can-utils.git (v2026.12)
+
+Changes (ports/can-utils/, date of the last change of each patch):
+- 2026-11-11 patches/0001-qnx-epoll-and-libc-compat.patch: QNX: epoll on poll() for candump, and the libc bits Linux has.
+- 2026-11-02 patches/0002-calc-bit-timing-min-max.patch: can-calc-bit-timing: replace QNX's min()/max() macros.

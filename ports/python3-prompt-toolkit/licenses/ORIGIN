@@ -1,0 +1,4 @@
+# python3-prompt-toolkit 3.0.53: license texts, copied unchanged from https://files.pythonhosted.org/packages/54/6f/84908cad2d6aa5144abcf7b42709fe4fdb459bc640ec7ac5786e7693dabc/prompt_toolkit-3.0.53-py3-none-any.whl
+# file<TAB>path in the source<TAB>sha256
+AUTHORS.rst	prompt_toolkit-3.0.53.dist-info/licenses/AUTHORS.rst	d3dc62c6bc8436658495ab89aea37511e7fa9391d282657239c9cfb80dbd42e5
+LICENSE	prompt_toolkit-3.0.53.dist-info/licenses/LICENSE	303574d9bdd85c757d6025017942bf17baeedf2778f62bd7f425d07d880f4c4a

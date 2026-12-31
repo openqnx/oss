@@ -1,0 +1,4 @@
+# orocos-kdl 1.5.4: license texts, copied unchanged from orocos-kdl-1.5.4-orig.tar.gz
+# file<TAB>path in the source<TAB>sha256
+COPYING	orocos-kdl-1.5.4/orocos_kdl/COPYING	72af7f4ab66dd40c9be49ff16f094e22d33579b03d351b5226f43a61160a7563
+THIRD-PARTY-LICENSES.txt	texts of bundled third-party directories, joined (the ==== line before each is its path)	9ab20f27927d9671ca7d76e19314817de5199fd08ee73fee5fbb656c980820e3

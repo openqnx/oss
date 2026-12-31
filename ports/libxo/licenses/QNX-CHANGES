@@ -1,0 +1,8 @@
+libxo 2.3.0 for QNX SDP 8.0.6, built by the openqnx/oss project (https://github.com/openqnx/oss)
+
+This is a modified version, not the original distribution.
+Original source: https://github.com/Juniper/libxo/releases/download/2.3.0/libxo-2.3.0.tar.gz
+
+Changes (ports/libxo/, date of the last change of each patch):
+- 2026-11-02 patches/0001-qnx-printflike.patch: Define __printflike on QNX, as on Linux.
+- 2026-11-02 patches/0002-qnx-syslog-quad.patch: Use <syslog.h> and int64_t on QNX.

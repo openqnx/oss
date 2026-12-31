@@ -1,0 +1,5 @@
+# snappy 1.3.1: license texts, copied unchanged from snappy-1.3.1-orig.tar.gz
+# file<TAB>path in the source<TAB>sha256
+COPYING	snappy-1.3.1/COPYING	55172044f7e241207117448a4d9d6ba1d0925c8ad66b5d4c08c70adfa9cc3de6
+COPYING.notestdata	snappy-1.3.1/COPYING.notestdata	5221a36a801b981fbdfda7b87db64cff231a3b88223a066c325411b539df796f
+THIRD-PARTY-LICENSES.txt	texts of bundled third-party directories, joined (the ==== line before each is its path)	d53b09ccfc783b4db544f684c5c47bfea03cc8012d060c7cee9b6beb2b2318df

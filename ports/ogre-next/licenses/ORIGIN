@@ -1,0 +1,5 @@
+# ogre-next 2.3.3: license texts, copied unchanged from ogre-next-2.3.3-orig.tar.gz
+# file<TAB>path in the source<TAB>sha256
+COPYING	ogre-next-2.3.3/COPYING	df6294031f26c4401ce713be0b0b3c5da27c2f1b7278a0d9833d111273174183
+Docs/License.html	ogre-next-2.3.3/Docs/License.html	a8d606023687a7b9d78a07533d1b7773b1190fe2671b65f4290c26c7d5bf65db
+THIRD-PARTY-LICENSES.txt	texts of bundled third-party directories, joined (the ==== line before each is its path)	ae15d5ae852f6d178f602720eaddc7f505327886a7f938837ff10d8b001e2860

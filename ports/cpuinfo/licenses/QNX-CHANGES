@@ -1,0 +1,9 @@
+cpuinfo 0-git-20260730 for QNX SDP 8.0.6, built by the openqnx/oss project (https://github.com/openqnx/oss)
+
+This is a modified version, not the original distribution.
+Original source: https://github.com/pytorch/cpuinfo.git (8ce83db858065145192c97af90cb668ad72a12e9)
+
+Changes (ports/cpuinfo/, date of the last change of each patch):
+- 2026-12-29 patches/0001-qnx-layer.patch: cpuinfo: a QNX layer
+- 2026-12-29 patches/0002-qnx-x86-avx2-fma3-from-cpuid.patch: cpuinfo: on QNX x86_64, take AVX2 and FMA3 from CPUID
+- ? patches/0003-qnx-topology-and-current-cpu.patch: QNX: fill in the cluster, package, cache counts and the current processor.

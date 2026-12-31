@@ -1,0 +1,10 @@
+wv 1.2.9 for QNX SDP 8.0.6, built by the openqnx/oss project (https://github.com/openqnx/oss)
+
+This is a modified version, not the original distribution.
+Original source: https://deb.debian.org/debian/pool/main/w/wv/wv_1.2.9.orig.tar.gz
+
+Changes (ports/wv/, date of the last change of each patch):
+- 2026-11-28 patches/0001-qnx-no-ansi-flag.patch: wv: -std=gnu89 in place of -ansi.
+- 2026-11-28 patches/0002-qnx-missing-declarations.patch: wv: declare what wvSummary and wvparse.c call (pointers cut to 32 bits).
+
+Further changes are made by do_patch() in ports/wv/recipe.sh (2026-11-28).

@@ -1,0 +1,8 @@
+tinyxml 2.6.2 for QNX SDP 8.0.6, built by the openqnx/oss project (https://github.com/openqnx/oss)
+
+This is a modified version, not the original distribution.
+Original source: https://downloads.sourceforge.net/project/tinyxml/tinyxml/2.6.2/tinyxml_2_6_2.tar.gz
+
+Changes (ports/tinyxml/, date of the last change of each patch):
+- 2026-11-02 patches/0001-always-use-stl.patch: Always build and use the STL interface (TIXML_USE_STL)
+- 2026-11-02 patches/0002-parser-cve-fixes.patch: Fix two parser denial-of-service bugs (CVE-2021-42260, CVE-2023-34194)

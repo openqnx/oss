@@ -1,0 +1,8 @@
+freerdp 3.35.1 for QNX SDP 8.0.6, built by the openqnx/oss project (https://github.com/openqnx/oss)
+
+This is a modified version, not the original distribution.
+Original source: https://github.com/FreeRDP/FreeRDP.git (3.35.1)
+
+Changes (ports/freerdp/, date of the last change of each patch):
+- 2026-12-22 patches/0001-winpr-qnx.patch: WinPR (FreeRDP's portability layer) on QNX: (1) GetCurrentThreadId() static-asserts that pthread_t is pointer-sized, which QNX's int pthread_t is not -- QNX's pthread_t is already the thread id; (2) t
+- 2026-12-06 patches/0002-simd-flags-qcc.patch: FreeRDP's SIMD detection emits the -msse3/-mssse3/-msse4.1/-mavx2 flags for its x86 codec files only for compilers it lists by CMake id; QNX's qcc (id QCC, a GCC driver that takes the same -m options)

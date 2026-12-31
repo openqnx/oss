@@ -1,0 +1,4 @@
+# neovim 0.13.0: license texts, copied unchanged from neovim-0.13.0-orig.tar.gz
+# file<TAB>path in the source<TAB>sha256
+LICENSE.txt	neovim-0.13.0/LICENSE.txt	de23202ef9a51f5e654034190539739a4abece5505f2ce75e780791106707011
+THIRD-PARTY-LICENSES.txt	texts of bundled third-party directories, joined (the ==== line before each is its path)	48357d73de1caed44984f4ce2d2e542d6ab526b9f853ea98c9cc27b683a924fa

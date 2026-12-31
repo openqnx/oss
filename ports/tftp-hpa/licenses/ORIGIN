@@ -1,0 +1,4 @@
+# tftp-hpa 7.2: license texts, copied unchanged from tftp-hpa-7.2-orig.tar.gz
+# file<TAB>path in the source<TAB>sha256
+LICENSES/BSD-3-Clause.txt	tftp-hpa-7.2/LICENSES/BSD-3-Clause.txt	2c8f649586dee0d7a063bcbe46b7606c27111b29c7655a6b89797858c8eac2ed
+LICENSES/BSD-4-Clause-UC.txt	tftp-hpa-7.2/LICENSES/BSD-4-Clause-UC.txt	fc8ce700cb385e975d94ca14f0ad25b4ec2591558d15e96fc428cc63dcbfc956

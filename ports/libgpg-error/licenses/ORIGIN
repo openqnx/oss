@@ -1,0 +1,6 @@
+# libgpg-error 1.62: license texts, copied unchanged from libgpg-error-1.62-orig.tar.gz
+# file<TAB>path in the source<TAB>sha256
+COPYING	libgpg-error-1.62/COPYING	231f7edcc7352d7734a96eef0b8030f77982678c516876fcb81e25b32d68564c
+COPYING.LIB	libgpg-error-1.62/COPYING.LIB	a9bdde5616ecdd1e980b44f360600ee8783b1f99b8cc83a2beb163a0a390e861
+doc/gpl.texi	libgpg-error-1.62/doc/gpl.texi	8397a8504200dd45db1d0663b4d62293f246d8af8257eebec0cd0953035b6bc6
+doc/lgpl.texi	libgpg-error-1.62/doc/lgpl.texi	a43ecd7f34e21cf7b25150ecbbb00511ca77515211b1b8e5e21e8b48dd2ba7f7

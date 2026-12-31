@@ -1,0 +1,16 @@
+valkey 9.2.2 for QNX SDP 8.0.6, built by the openqnx/oss project (https://github.com/openqnx/oss)
+
+This is a modified version, not the original distribution.
+Original source: https://github.com/valkey-io/valkey.git (9.2.2)
+
+Changes (ports/valkey/, date of the last change of each patch):
+- 2026-11-05 patches/0001-qnx-xopen-source.patch: Define _XOPEN_SOURCE 700 on QNX.
+- 2026-12-18 patches/0002-malloc-stats-name.patch: Rename struct malloc_stats, which QNX's <malloc.h> declares.
+- 2026-11-24 patches/0003-iov-max.patch: Fall back to UIO_MAXIOV where IOV_MAX is not defined.
+- 2026-11-24 patches/0004-qnx-epoll.patch: Use the epoll event loop on QNX.
+- 2026-11-24 patches/0005-qnx-timezone.patch: Take the timezone offset from the timezone variable on QNX.
+- 2026-11-05 patches/0006-qnx-bswap-macros.patch: Undefine QNX's bswap16/32/64 macros before endianconv.h's functions.
+- 2026-12-18 patches/0007-qnx-daemonize-gil.patch: Give a daemonized valkey-server a GIL its own thread owns.
+- 2026-11-24 patches/0008-qnx-min-max.patch: Define MIN/MAX where <sys/param.h> does not.
+- 2026-11-24 patches/0009-qnx-no-nested-epoll.patch: Keep valkey-server's event loop out of nested epoll on QNX.
+- 2026-12-24 patches/0010-tls-openssl-4.1-asn1-string-get-length.patch: tls: use ASN1_STRING_get_length() on OpenSSL 4.1

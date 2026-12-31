@@ -1,0 +1,4 @@
+# executorch 1.7.0: license texts, copied unchanged from executorch-1.7.0-orig.tar.gz
+# file<TAB>path in the source<TAB>sha256
+LICENSE	executorch-1.7.0/LICENSE	c58707ea5d5c0ee17af7e16f1377e4d31ad1533492ab0bf9b87ebd9f718f9e7b
+THIRD-PARTY-LICENSES.txt	texts of bundled third-party directories, joined (the ==== line before each is its path)	de0c2fd98734e25b0eafc369abd245bebf3224b08f8e71354c9537fdc1df4a60

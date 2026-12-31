@@ -1,0 +1,17 @@
+QNX has no SA_RESTART: an interrupted call returns EINTR, which the main loop
+handles.
+
+Upstream-Status: Pending
+
+--- a/src/fping.c
++++ b/src/fping.c
+@@ -1498,7 +1498,9 @@
+     sigemptyset(&act.sa_mask);
+     sigaddset(&act.sa_mask, SIGINT);
+     sigaddset(&act.sa_mask, SIGQUIT);
++#ifdef SA_RESTART
+     act.sa_flags = SA_RESTART;
++#endif
+     if (sigaction(SIGQUIT, &act, NULL) || sigaction(SIGINT, &act, NULL)) {
+         crash_and_burn("failure to set signal handler"); /* LCOV_EXCL_LINE */
+     }

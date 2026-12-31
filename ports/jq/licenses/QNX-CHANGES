@@ -1,0 +1,7 @@
+jq 1.8.2 for QNX SDP 8.0.6, built by the openqnx/oss project (https://github.com/openqnx/oss)
+
+This is a modified version, not the original distribution.
+Original source: https://github.com/jqlang/jq/releases/download/jq-1.8.2/jq-1.8.2.tar.gz
+
+Changes (ports/jq/, date of the last change of each patch):
+- 2026-11-23 patches/0001-qnx-xopen-source-value.patch: jq: give _XOPEN_SOURCE a value on QNX.

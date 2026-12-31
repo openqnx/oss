@@ -1,0 +1,4 @@
+# onetbb 2023.3.0: license texts, copied unchanged from https://github.com/uxlfoundation/oneTBB.git v2023.3.0
+# file<TAB>path in the source<TAB>sha256
+LICENSE.txt	top/LICENSE.txt	c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4
+third-party-programs.txt	top/third-party-programs.txt	1634857eb058dce5278c57a832b8974190785145f4be9acdbdb511f3a0c4091c

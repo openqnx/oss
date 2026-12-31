@@ -1,0 +1,4 @@
+# mythes 1.2.4: license texts, copied unchanged from mythes-1.2.4-orig.tar.gz
+# file<TAB>path in the source<TAB>sha256
+COPYING	mythes-1.2.4/COPYING	253031afa265c7bec5d2e195c659129a7ff254f9d57c57a08eba4a9051868840
+WordNet_license.txt	mythes-1.2.4/WordNet_license.txt	b6e01c97ff8cc0df7ff4f74b4514b2e8011562aad3fcb7ed892184278bcbf8e3

@@ -1,0 +1,10 @@
+picotool 2.3.1 for QNX SDP 8.0.6, built by the openqnx/oss project (https://github.com/openqnx/oss)
+
+This is a modified version, not the original distribution.
+Original source: https://github.com/raspberrypi/picotool/archive/refs/tags/2.3.1.tar.gz
+
+Changes (ports/picotool/, date of the last change of each patch):
+- 2026-12-31 patches/0001-qnx-terminal.patch: Use the POSIX code for the terminal and for waiting on QNX
+- 2026-12-31 patches/0002-bundled-mbedtls-first.patch: Search the bundled Mbed TLS headers before installed ones
+
+Further changes are made by do_patch() in ports/picotool/recipe.sh (2026-12-31).

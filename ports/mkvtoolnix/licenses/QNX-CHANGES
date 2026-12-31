@@ -1,0 +1,7 @@
+mkvtoolnix 104.0 for QNX SDP 8.0.6, built by the openqnx/oss project (https://github.com/openqnx/oss)
+
+This is a modified version, not the original distribution.
+Original source: https://mkvtoolnix.download/sources/mkvtoolnix-104.0.tar.xz
+
+Changes (ports/mkvtoolnix/, date of the last change of each patch):
+- 2026-12-29 patches/0001-qnx-no-explicit-libstdcxx.patch: Do not link libstdc++ next to libc++ on QNX.

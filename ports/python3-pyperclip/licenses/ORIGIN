@@ -1,0 +1,4 @@
+# python3-pyperclip 1.11.0: license texts, copied unchanged from the files upstream ships in this package
+# file<TAB>path in the source<TAB>sha256
+pyperclip-1.11.0.dist-info/licenses/AUTHORS.txt	pkgroot/x86_64/python3-pyperclip/usr/local/lib/python3.14/site-packages/pyperclip-1.11.0.dist-info/licenses/AUTHORS.txt	df4ed864ae3275816030fadb3c89a3b72a30de0973325f8faea5414bdd8e6ceb
+pyperclip-1.11.0.dist-info/licenses/LICENSE.txt	pkgroot/x86_64/python3-pyperclip/usr/local/lib/python3.14/site-packages/pyperclip-1.11.0.dist-info/licenses/LICENSE.txt	a72b0acc9389e4c17ced890ef1b03455e04978d39e25636099b93efb76b74ead

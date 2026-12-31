@@ -1,0 +1,4 @@
+# clapack 3.2.1: license texts, copied unchanged from clapack-3.2.1-orig.tar.gz
+# file<TAB>path in the source<TAB>sha256
+COPYING	clapack-3.2.1/COPYING	23014869214a231525b38c39fdb5f82364fa24154ac80fdcab2a79671460fd09
+THIRD-PARTY-LICENSES.txt	texts of bundled third-party directories, joined (the ==== line before each is its path)	a57defd6fa1fdd73614b4695b7ae4341eb73fee95e935915608442f0239f763a

@@ -1,0 +1,14 @@
+QNX: uid_t and gid_t are signed 32-bit integers.
+
+--- a/vendor/github.com/pkg/sftp/attrs_unix.go
++++ b/vendor/github.com/pkg/sftp/attrs_unix.go
+@@ -11,7 +11,7 @@
+ func fileStatFromInfoOs(fi os.FileInfo, flags *uint32, fileStat *FileStat) {
+ 	if statt, ok := fi.Sys().(*syscall.Stat_t); ok {
+ 		*flags |= sshFileXferAttrUIDGID
+-		fileStat.UID = statt.Uid
+-		fileStat.GID = statt.Gid
++		fileStat.UID = uint32(statt.Uid)
++		fileStat.GID = uint32(statt.Gid)
+ 	}
+ }

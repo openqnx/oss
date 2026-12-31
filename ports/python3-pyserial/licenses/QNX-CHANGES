@@ -1,0 +1,7 @@
+python3-pyserial 3.5 for QNX SDP 8.0.6, built by the openqnx/oss project (https://github.com/openqnx/oss)
+
+This is a modified version, not the original distribution.
+Original source: https://files.pythonhosted.org/packages/1e/7d/ae3f0a63f41e4d2f6cb66a5b57197850f919f59e558159a4dd3a818f5082/pyserial-3.5.tar.gz
+
+Changes (ports/python3-pyserial/, date of the last change of each patch):
+- 2026-11-12 patches/0001-qnx-platform.patch: QNX: baud rates as numbers, break ioctls, IHFLOW/OHFLOW hardware flow control, stick parity, /dev/ser* port listing

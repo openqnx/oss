@@ -1,0 +1,7 @@
+# ecal 6.1.2: license texts, copied unchanged from https://github.com/eclipse-ecal/ecal.git v6.1.2
+# file<TAB>path in the source<TAB>sha256
+LICENSE.txt	top/LICENSE.txt	4b3b062f977a4c72470a9967857e1b6587506986809afd13ec88aa86a5e95955
+LICENSES/readme.md	top/LICENSES/readme.md	6d63e8b61ac7157a6ac786b1b71b97ebf8f6388b8e1a731143ae71b104cd01cf
+NOTICE.md	top/NOTICE.md	4e8ee48411dbe6ec612c7831eb1c5c1009f9ba4694dee3a29a4c9ab2add23ce1
+NOTICE.txt	top/NOTICE.txt	f9782b89434165d6e59287be8f049e79049ec4cc97709450e906a60b776762e7
+THIRD-PARTY-LICENSES.txt	texts of bundled third-party directories, joined (the ==== line before each is its path)	821725b10979638b97edac880d66bb2437878d5cb4d92f19ff12dc5fb9a5e3ee

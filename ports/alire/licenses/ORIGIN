@@ -1,0 +1,4 @@
+# alire 2.1.1: license texts, copied unchanged from alire-2.1.1-orig.tar.gz
+# file<TAB>path in the source<TAB>sha256
+LICENSE.txt	alire-2.1.1/LICENSE.txt	3972dc9744f6499f0f9b2dbf76696f2ae7ad8af9b23dde66d6af86c9dfb36986
+THIRD-PARTY-LICENSES.txt	texts of bundled third-party directories, joined (the ==== line before each is its path)	1e4c90daf73da4253aba119d278e3b8ce419c2d67354931620ed0bd48ddea88f

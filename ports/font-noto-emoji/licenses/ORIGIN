@@ -1,0 +1,4 @@
+# font-noto-emoji 2.051: license texts, copied unchanged from v2.051.tar.gz
+# file<TAB>path in the source<TAB>sha256
+LICENSE	noto-emoji-2.051/LICENSE	500bb1ccf43df7bbb522112f9133a52b16e1c35e809632f5d8609b179152de5b
+THIRD-PARTY-LICENSES.txt	texts of bundled third-party directories, joined (the ==== line before each is its path)	ef9473c45435c543ebf82f4248dc5b4519fbeeab7c1b6fc426a344b27a2a2403

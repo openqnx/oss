@@ -1,0 +1,4 @@
+# libpsl 0.23.3: license texts, copied unchanged from libpsl-0.23.3-orig.tar.gz
+# file<TAB>path in the source<TAB>sha256
+LICENSE	libpsl-0.23.3/LICENSE	e7c9f0d8498d28a360a7e8293ea70fd7bd952955b636938322c13d60a03b5a45
+THIRD-PARTY-LICENSES.txt	texts of bundled third-party directories, joined (the ==== line before each is its path)	b0c85f042b4cc4a617fac4f74f4bdd1be5774ce8bf8185cf9ed8ab683305c453

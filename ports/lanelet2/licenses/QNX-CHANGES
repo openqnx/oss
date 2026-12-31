@@ -1,0 +1,8 @@
+lanelet2 1.2.3 for QNX SDP 8.0.6, built by the openqnx/oss project (https://github.com/openqnx/oss)
+
+This is a modified version, not the original distribution.
+
+Changes (ports/lanelet2/, date of the last change of each patch):
+- 2026-11-10 repo-patches/mrt_cmake_modules-no-source-path.patch: mrt_cmake_modules: do not write the build machine's source path into the installed extras file
+
+Further changes are made by do_patch() in ports/lanelet2/recipe.sh (2026-12-08).

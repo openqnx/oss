@@ -1,0 +1,5 @@
+# ccache 4.14.4: license texts, copied unchanged from ccache-4.14.4-orig.tar.gz
+# file<TAB>path in the source<TAB>sha256
+GPL-3.0.txt	ccache-4.14.4/GPL-3.0.txt	80b5112739a423dfac7bed1ca8a1df3cccda3d794425441997d4462b83db4dd5
+LGPL-3.0.txt	ccache-4.14.4/LGPL-3.0.txt	e3a994d82e644b03a792a930f574002658412f62407f5fee083f2555c5f23118
+LICENSE.adoc	ccache-4.14.4/LICENSE.adoc	c482b87a2abbecdf85916b297d0b15fd0cee0598d220f484fbf50fdcac01b90e

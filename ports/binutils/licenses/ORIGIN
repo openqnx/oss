@@ -1,0 +1,7 @@
+# binutils 2.47: license texts, copied unchanged from binutils-2.47-orig.tar.gz
+# file<TAB>path in the source<TAB>sha256
+COPYING	binutils-2.47/COPYING	231f7edcc7352d7734a96eef0b8030f77982678c516876fcb81e25b32d68564c
+COPYING.LIB	binutils-2.47/COPYING.LIB	56bdea73b6145ef6ac5259b3da390b981d840c24cb03b8e1cbc678de7ecfa18d
+COPYING3	binutils-2.47/COPYING3	8ceb4b9ee5adedde47b31e975c1d90c73ad27b6b165a1dcd80c7c545eb65b903
+COPYING3.LIB	binutils-2.47/COPYING3.LIB	a853c2ffec17057872340eee242ae4d96cbf2b520ae27d903e1b2fef1a5f9d1c
+THIRD-PARTY-LICENSES.txt	texts of bundled third-party directories, joined (the ==== line before each is its path)	bc6950bd2928b509e835000e4bdab401b25aef242cdc3069ece4689c4775a1c1

@@ -1,0 +1,7 @@
+up-cpp 1.0.1 for QNX SDP 8.0.6, built by the openqnx/oss project (https://github.com/openqnx/oss)
+
+This is a modified version, not the original distribution.
+Original source: https://github.com/eclipse-uprotocol/up-cpp.git (v1.0.1)
+
+Changes (ports/up-cpp/, date of the last change of each patch):
+- 2026-11-02 patches/0001-cmake-package.patch: CMake: install the up-cpp package, tests optional, no gcov in release builds

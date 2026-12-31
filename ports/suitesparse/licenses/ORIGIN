@@ -1,0 +1,4 @@
+# suitesparse 7.14.1: license texts, copied unchanged from suitesparse-7.14.1-orig.tar.gz
+# file<TAB>path in the source<TAB>sha256
+LICENSE.txt	suitesparse-7.14.1/LICENSE.txt	c07f7bb69aa870c774bd01f040dabd179b7cc8c60021c2c56db9d63d37deabcb
+THIRD-PARTY-LICENSES.txt	texts of bundled third-party directories, joined (the ==== line before each is its path)	511ad8b6bab149d4390b83632685e38192e3436fee91735444dc7c9e4d92497f

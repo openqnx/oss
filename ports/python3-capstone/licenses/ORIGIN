@@ -1,0 +1,4 @@
+# python3-capstone 5.0.9: license texts, copied unchanged from https://files.pythonhosted.org/packages/39/01/6516910f546fbb996068207b9dd0229b14bc8dae223114d5e0e27d3cad11/capstone-5.0.9.tar.gz
+# file<TAB>path in the source<TAB>sha256
+LICENSE.TXT	capstone-5.0.9/LICENSE.TXT	65e9ed46a59976eda8f5bd1ea79a680dea38dd299c760bc9a8d87a764ef5029b
+THIRD-PARTY-LICENSES.txt	texts of bundled third-party directories, joined (the ==== line before each is its path)	f91984151a85b44314169f61525720643eca0e2fef26fb275798f79711d871d4

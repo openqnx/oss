@@ -1,0 +1,6 @@
+# gh 2.108.0: license texts, copied unchanged from gh-2.108.0-orig.tar.gz
+# file<TAB>path in the source<TAB>sha256
+LICENSE	gh-2.108.0/LICENSE	6da4adc42392c8485e40b4251c7e332fc3352df1947c9ffade71dd60b14a7a4f
+docs/license-compliance.md	gh-2.108.0/docs/license-compliance.md	142f073ef027ad68ec88331bb6df44febacbfd85b25334232a159b047e0620ae
+THIRD-PARTY-LICENSES.txt	texts of bundled third-party directories, joined (the ==== line before each is its path)	72e28430fddb999adfb85d06a4cf8ae20af8374b8aa4ab8e21ca690f3f32c63c
+THIRD-PARTY-MODULES.txt	collected from the Go modules it names	1ce1d050c286968ba3c0c217880cdced8b9caa6f2d953872e907b8250d534907

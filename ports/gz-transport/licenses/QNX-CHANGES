@@ -1,0 +1,7 @@
+gz-transport 15.2.1 for QNX SDP 8.0.6, built by the openqnx/oss project (https://github.com/openqnx/oss)
+
+This is a modified version, not the original distribution.
+Original source: https://github.com/gazebosim/gz-transport.git (gz-transport15_15.2.1)
+
+Changes (ports/gz-transport/, date of the last change of each patch):
+- 2026-12-16 patches/0001-qnx-ifr-index.patch: Read the SIOCGIFINDEX result from ifr_index on QNX.

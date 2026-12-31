@@ -1,0 +1,5 @@
+# rclone 1.76.1: license texts, copied unchanged from rclone-1.76.1-orig.tar.gz
+# file<TAB>path in the source<TAB>sha256
+COPYING	rclone-1.76.1/COPYING	8cd2e9e750b90a04b7d82dbbca3930c696ae0309d7c10464f90a44f45754cd04
+THIRD-PARTY-LICENSES.txt	texts of bundled third-party directories, joined (the ==== line before each is its path)	5545052c32edae50af9f8b61f3801268c3adf44bc66fbab98de4b304058baf29
+THIRD-PARTY-MODULES.txt	collected from the Go modules it names	ea24b6d6a02aed7d8ec92ed4b71c03f080dce4b4ae151ec020326ee89d555db2

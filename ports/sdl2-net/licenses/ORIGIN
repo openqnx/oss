@@ -1,0 +1,4 @@
+# sdl2-net 2.4.0: license texts, copied unchanged from sdl2-net-2.4.0-orig.tar.gz
+# file<TAB>path in the source<TAB>sha256
+LICENSE.txt	sdl2-net-2.4.0/LICENSE.txt	1c040b8271b37e5076359f8fd54240e371114112924d2df81ef87c7d6a1dfdfd
+THIRD-PARTY-LICENSES.txt	texts of bundled third-party directories, joined (the ==== line before each is its path)	c9b4a85b50dbd8d46762f0e771c938f9a0955cc01800e0c0cfae3e4118998b1a

@@ -1,0 +1,6 @@
+# elfutils 0.193: license texts, copied unchanged from elfutils-0.193-orig.tar.gz
+# file<TAB>path in the source<TAB>sha256
+COPYING	elfutils-0.193/COPYING	8ceb4b9ee5adedde47b31e975c1d90c73ad27b6b165a1dcd80c7c545eb65b903
+COPYING-GPLV2	elfutils-0.193/COPYING-GPLV2	8177f97513213526df2cf6184d8ff986c675afb514d4e68a404010521b880643
+COPYING-LGPLV3	elfutils-0.193/COPYING-LGPLV3	da7eabb7bafdf7d3ae5e9f223aa5bdc1eece45ac569dc21b3b037520b4464768
+doc/COPYING-GFDL	elfutils-0.193/doc/COPYING-GFDL	62b0aef0fcad4d041e9de52278b2dcbbf999fe0650fa162f37a25cfd969cf4dd

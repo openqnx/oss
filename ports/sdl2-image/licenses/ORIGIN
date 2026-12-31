@@ -1,0 +1,4 @@
+# sdl2-image 2.8.12: license texts, copied unchanged from sdl2-image-2.8.12-orig.tar.gz
+# file<TAB>path in the source<TAB>sha256
+LICENSE.txt	sdl2-image-2.8.12/LICENSE.txt	7826eca0a0f7e591f38dd844e207a200aac81a59b20d8a30c3af8c6282af13e6
+THIRD-PARTY-LICENSES.txt	texts of bundled third-party directories, joined (the ==== line before each is its path)	fed9bca20aa6c042ed978b07b76b56c07f5b2a369926cca35dad4346023c4036

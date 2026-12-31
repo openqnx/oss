@@ -1,0 +1,4 @@
+# libwebsockets 5.1.0: license texts, copied unchanged from libwebsockets-5.1.0-orig.tar.gz
+# file<TAB>path in the source<TAB>sha256
+LICENSE	libwebsockets-5.1.0/LICENSE	e98c88a3de53b32c75d8130e29f5f3c4cdd89fb0c002091748e7d2d626dcb914
+THIRD-PARTY-LICENSES.txt	texts of bundled third-party directories, joined (the ==== line before each is its path)	ed09ca7e170f6d8a049bbec0204840499ef7725d5ae8f5116e451ecba5464099

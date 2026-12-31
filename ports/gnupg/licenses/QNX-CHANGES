@@ -1,0 +1,8 @@
+gnupg 2.5.25 for QNX SDP 8.0.6, built by the openqnx/oss project (https://github.com/openqnx/oss)
+
+This is a modified version, not the original distribution.
+Original source: https://gnupg.org/ftp/gcrypt/gnupg/gnupg-2.5.25.tar.bz2
+
+Changes (ports/gnupg/, date of the last change of each patch):
+- 2026-11-24 patches/0001-printable-os-name-qnx.patch: Report the platform as QNX, not the build machine's uname
+- 2026-11-24 patches/0002-qnx-gpgtar-output-directory-check.patch: gpgtar: check the output directory with lstat() and opendir() on QNX

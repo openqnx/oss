@@ -1,0 +1,4 @@
+# libx11 1.8.14: license texts, copied unchanged from libx11-1.8.14-orig.tar.gz
+# file<TAB>path in the source<TAB>sha256
+COPYING	libx11-1.8.14/COPYING	eda0c2ed1cae0280c7fe79762eaad8ad31c044afc64e71e92ef2c6f3cd7bc395
+THIRD-PARTY-LICENSES.txt	texts of bundled third-party directories, joined (the ==== line before each is its path)	2748c5c17fd1afefc586bd370bf037ce59633ffdfd3509cbd7ff8d7259502634

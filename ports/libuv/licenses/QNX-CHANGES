@@ -1,0 +1,7 @@
+libuv 1.53.0 for QNX SDP 8.0.6, built by the openqnx/oss project (https://github.com/openqnx/oss)
+
+This is a modified version, not the original distribution.
+Original source: https://github.com/libuv/libuv.git (v1.53.0)
+
+Changes (ports/libuv/, date of the last change of each patch):
+- 2026-12-16 patches/0001-qnx-pipe-bind-and-cpu-info.patch: QNX: uv_pipe_bind() and uv_cpu_info().

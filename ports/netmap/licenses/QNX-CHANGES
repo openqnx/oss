@@ -1,0 +1,8 @@
+netmap 14.0-git-20261027 for QNX SDP 8.0.6, built by the openqnx/oss project (https://github.com/openqnx/oss)
+
+This is a modified version, not the original distribution.
+Original source: https://github.com/luigirizzo/netmap.git (37ec6d91d4fd2d0bd3de375fbd2119c56812de57)
+
+Changes (ports/netmap/, date of the last change of each patch):
+- 2026-11-02 patches/0001-qnx-platform.patch: QNX platform support for the netmap applications.
+- 2026-11-02 patches/0002-lb-strchr.patch: lb: strchr() instead of index().

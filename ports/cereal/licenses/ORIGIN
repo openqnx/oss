@@ -1,0 +1,4 @@
+# cereal 1.3.2: license texts, copied unchanged from cereal-1.3.2-orig.tar.gz
+# file<TAB>path in the source<TAB>sha256
+LICENSE	cereal-1.3.2/LICENSE	58604a126af6a671ea390ee3d5b3e42228aa59b2858fb7af1d5b20b31739ccbb
+THIRD-PARTY-LICENSES.txt	texts of bundled third-party directories, joined (the ==== line before each is its path)	c57d6628fa10f2767dc5d3cb86afb97e4e763f15a7892e41951d9217f5bd1a32

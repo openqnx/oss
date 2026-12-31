@@ -1,0 +1,6 @@
+cpp-httplib 0.73.0 for QNX SDP 8.0.6, built by the openqnx/oss project (https://github.com/openqnx/oss)
+
+This is a modified version, not the original distribution.
+Original source: https://github.com/yhirose/cpp-httplib.git (v0.73.0)
+
+Changes are made by do_patch() in ports/cpp-httplib/recipe.sh (2026-12-31).

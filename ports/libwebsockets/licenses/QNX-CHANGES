@@ -1,0 +1,8 @@
+libwebsockets 5.1.0 for QNX SDP 8.0.6, built by the openqnx/oss project (https://github.com/openqnx/oss)
+
+This is a modified version, not the original distribution.
+Original source: https://github.com/warmcat/libwebsockets.git (v5.1.0)
+
+Changes (ports/libwebsockets/, date of the last change of each patch):
+- 2026-12-16 patches/0001-qnx-diskcache-no-d-type.patch: libwebsockets: QNX has no d_type in struct dirent.
+- 2026-12-16 patches/0002-qnx-stub-no-sa-restart.patch: libwebsockets: QNX has no SA_RESTART.

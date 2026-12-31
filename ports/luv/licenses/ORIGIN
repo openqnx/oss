@@ -1,0 +1,4 @@
+# luv 1.53.0-1: license texts, copied unchanged from luv-1.53.0-1-orig.tar.gz
+# file<TAB>path in the source<TAB>sha256
+LICENSE.txt	luv-1.53.0-1/LICENSE.txt	cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30
+THIRD-PARTY-LICENSES.txt	texts of bundled third-party directories, joined (the ==== line before each is its path)	f535aa8876b164d2041cda5e62bfca072f27c00485f16f439b927539953d2cd2

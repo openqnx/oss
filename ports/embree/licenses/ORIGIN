@@ -1,0 +1,9 @@
+# embree 4.5.0: license texts, copied unchanged from embree-4.5.0-orig.tar.gz
+# file<TAB>path in the source<TAB>sha256
+LICENSE.txt	embree-4.5.0/LICENSE.txt	cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30
+third-party-programs-DPCPP.txt	embree-4.5.0/third-party-programs-DPCPP.txt	9063626e7d3dfff306d6033d84b51adadbe459c7482f0296e92f597190ad33ea
+third-party-programs-OIDN.txt	embree-4.5.0/third-party-programs-OIDN.txt	6c82a835b37b99f779cd9a76896cee02d64dcf1eb36e704e5d925bb9daf40a1e
+third-party-programs-TBB.txt	embree-4.5.0/third-party-programs-TBB.txt	12dde7e20fd8439d0b17ad2eb33a5aeb2442f7f4f1ea52692a2401e75bb513ca
+third-party-programs-oneAPI-DPCPP.txt	embree-4.5.0/third-party-programs-oneAPI-DPCPP.txt	f6581550fc752baded435452f508bc75fa6e36c3cd9d6ee69e3752487533e7e0
+third-party-programs.txt	embree-4.5.0/third-party-programs.txt	29688ddc73ea2369e7e94f37f4794bf1b5ccd549b73d0debc022c4533c854a42
+THIRD-PARTY-LICENSES.txt	texts of bundled third-party directories, joined (the ==== line before each is its path)	966d3e1950087b8859b576f7182082307ee98f4e3ea31a181bf7c726acf5bdb7

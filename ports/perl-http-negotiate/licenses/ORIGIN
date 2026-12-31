@@ -1,0 +1,3 @@
+# perl-http-negotiate 6.01: license texts, copied unchanged from perl-http-negotiate-6.01-orig.tar.gz
+# file<TAB>path in the source<TAB>sha256
+LICENSE-EXCERPT.txt	perl-http-negotiate-6.01/META.yml, perl-http-negotiate-6.01/Makefile.PL, perl-http-negotiate-6.01/README	948f6e78d0d89fa5f662b73dc4465ddb7496f0017f550caa3fd2e373b287fd97

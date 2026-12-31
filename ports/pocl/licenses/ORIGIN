@@ -1,0 +1,5 @@
+# pocl 7.2: license texts, copied unchanged from pocl-7.2-orig.tar.gz
+# file<TAB>path in the source<TAB>sha256
+COPYING	pocl-7.2/COPYING	45fb93fabdc1d189c427931d14c1b07b66787e12bf3c582a8931164b41f654ef
+LICENSE.with.3rdparty	pocl-7.2/LICENSE.with.3rdparty	5a6920cb0b0113b79fd5ecd4cd127b83a5afc4183e3542ad295ecc1005514cdd
+THIRD-PARTY-LICENSES.txt	texts of bundled third-party directories, joined (the ==== line before each is its path)	5e16890643fd463eabc231305880d5c0deeabb38938af15b90e482eaf1402684

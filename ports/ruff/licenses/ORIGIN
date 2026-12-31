@@ -1,0 +1,5 @@
+# ruff 0.17.8: license texts, copied unchanged from https://github.com/astral-sh/ruff.git 0.17.8
+# file<TAB>path in the source<TAB>sha256
+LICENSE	top/LICENSE	f8cefa12192e013795946d1156753043cf70aeaf21995c2e0679e6abb7bed54e
+THIRD-PARTY-LICENSES.txt	texts of bundled third-party directories, joined (the ==== line before each is its path)	60c1b150c31e685d4686d8743abcfdf70e3b9f278b622e16b7954f9a0421dd14
+THIRD-PARTY-CRATES.txt	collected from the Rust crates it names	801a85ac3f83c6e291651e81493d3aebfedba6bc8b08776988d7ab0b6a014001

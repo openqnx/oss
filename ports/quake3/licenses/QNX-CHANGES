@@ -1,0 +1,10 @@
+quake3 1.36-git-20261226 for QNX SDP 8.0.6, built by the openqnx/oss project (https://github.com/openqnx/oss)
+
+This is a modified version, not the original distribution.
+Original source: https://github.com/ioquake/ioq3.git (d145e39361b1463814d27476c319438b9e65877e)
+
+Changes (ports/quake3/, date of the last change of each patch):
+- 2026-11-02 patches/0001-qnx-platform.patch: Add QNX to q_platform.h.
+- 2026-11-02 patches/0002-cmake-qcc-is-gcc.patch: Treat CMake's QCC compiler like GCC.
+- 2026-11-02 patches/0003-cmake-default-basedir.patch: Make DEFAULT_BASEDIR settable from CMake.
+- 2026-11-02 patches/0004-qnx-getifaddrs.patch: Find the local addresses with getifaddrs() on QNX too.

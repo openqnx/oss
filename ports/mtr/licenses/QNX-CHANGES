@@ -1,0 +1,10 @@
+mtr 0.97 for QNX SDP 8.0.6, built by the openqnx/oss project (https://github.com/openqnx/oss)
+
+This is a modified version, not the original distribution.
+Original source: https://github.com/traviscross/mtr.git (v0.97)
+
+Changes (ports/mtr/, date of the last change of each patch):
+- 2026-12-29 patches/0001-bind-raw-sockets-without-port.patch: packet: bind raw sockets without a port.
+- 2026-12-29 patches/0002-strchr-not-index.patch: ui, packet: strchr(), not index().
+
+Further changes are made by do_patch() in ports/mtr/recipe.sh (2026-12-29).

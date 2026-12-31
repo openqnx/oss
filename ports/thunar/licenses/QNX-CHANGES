@@ -1,0 +1,6 @@
+thunar 4.20.11 for QNX SDP 8.0.6, built by the openqnx/oss project (https://github.com/openqnx/oss)
+
+This is a modified version, not the original distribution.
+Original source: https://archive.xfce.org/src/xfce/thunar/4.20/thunar-4.20.11.tar.bz2
+
+Changes are made by do_patch() in ports/thunar/recipe.sh (2026-12-22).

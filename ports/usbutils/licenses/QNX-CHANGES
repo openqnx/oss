@@ -1,0 +1,10 @@
+usbutils 020 for QNX SDP 8.0.6, built by the openqnx/oss project (https://github.com/openqnx/oss)
+
+This is a modified version, not the original distribution.
+Original source: https://github.com/gregkh/usbutils.git (v020)
+
+Changes (ports/usbutils/, date of the last change of each patch):
+- 2026-12-31 patches/0001-names-from-usb-ids-without-udev.patch: Read the names from usb.ids where there is no udev.
+- 2026-12-31 patches/0002-build-without-linux-sysfs-and-usbfs.patch: Build where there is no Linux sysfs or usbfs.
+- 2026-12-31 patches/0003-device-strings-from-the-device.patch: Read the device strings from the device when sysfs does not have them.
+- 2026-12-31 patches/0004-report-device-list-error.patch: Say why the list of devices could not be made.

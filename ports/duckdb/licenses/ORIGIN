@@ -1,0 +1,4 @@
+# duckdb 2.0.1: license texts, copied unchanged from https://github.com/duckdb/duckdb.git v2.0.1
+# file<TAB>path in the source<TAB>sha256
+LICENSE	top/LICENSE	075c33400ffcb0c586dd106a029d3e733e9da3693f8fcb9cebfc651c8a2f14e3
+THIRD-PARTY-LICENSES.txt	texts of bundled third-party directories, joined (the ==== line before each is its path)	d3217d04881742047d6cfcf3287fed0b02e98ab94dc7c128f1d0f417e888602d

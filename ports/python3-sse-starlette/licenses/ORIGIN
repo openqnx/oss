@@ -1,0 +1,4 @@
+# python3-sse-starlette 5.0.1: license texts, copied unchanged from https://files.pythonhosted.org/packages/a4/e8/b412574d156627f6f5af0a42a2c4018a0559b6986f80157c6cca1e0299e7/sse_starlette-5.0.1-py3-none-any.whl
+# file<TAB>path in the source<TAB>sha256
+AUTHORS	sse_starlette-5.0.1.dist-info/licenses/AUTHORS	c2ff63d2ecf128bbda8ab1b2016830a5da124202fbb97168685bb9946aed3f1a
+LICENSE	sse_starlette-5.0.1.dist-info/licenses/LICENSE	80af6bfccbebd2c14d4aab96695cab9950e177190cc80f5ef819e99996883e8e

@@ -1,0 +1,5 @@
+# python3-onnxruntime 1.32.0: license texts, copied unchanged from https://github.com/microsoft/onnxruntime.git v1.32.0
+# file<TAB>path in the source<TAB>sha256
+LICENSE	top/LICENSE	2f07c72751aed99790b8a4869cf2311df85a860b22ded05fa22803587a48922c
+ThirdPartyNotices.txt	top/ThirdPartyNotices.txt	d8696258afcf9df7827a5e01d6b6d55ee9b461b4e82020f5f48242deb9cc2270
+THIRD-PARTY-LICENSES.txt	texts of bundled third-party directories, joined (the ==== line before each is its path)	b5046fabc5491fca7c91dd42c61d274d7dca20edf948d411124e336ee08bc017

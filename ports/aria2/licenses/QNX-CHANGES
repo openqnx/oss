@@ -1,0 +1,9 @@
+aria2 1.37.0 for QNX SDP 8.0.6, built by the openqnx/oss project (https://github.com/openqnx/oss)
+
+This is a modified version, not the original distribution.
+Original source: https://github.com/aria2/aria2/releases/download/release-1.37.0/aria2-1.37.0.tar.xz
+
+Changes (ports/aria2/, date of the last change of each patch):
+- 2026-12-31 patches/0001-nettle-4.patch: Build with Nettle 4.
+
+Further changes are made by do_patch() in ports/aria2/recipe.sh (2026-12-31).

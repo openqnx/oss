@@ -1,0 +1,7 @@
+mujs 1.3.7 for QNX SDP 8.0.6, built by the openqnx/oss project (https://github.com/openqnx/oss)
+
+This is a modified version, not the original distribution.
+Original source: https://github.com/ccxvii/mujs.git (1.3.7)
+
+Changes (ports/mujs/, date of the last change of each patch):
+- 2026-12-29 patches/0001-qnx-setjmp-single-eval.patch: Use _setjmp/_longjmp on QNX: its setjmp macro evaluates the buffer argument twice

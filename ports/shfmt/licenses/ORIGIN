@@ -1,0 +1,4 @@
+# shfmt 3.15.0: license texts, copied unchanged from shfmt-3.15.0-orig.tar.gz
+# file<TAB>path in the source<TAB>sha256
+LICENSE	shfmt-3.15.0/LICENSE	ce63850f77649f00d1394045e2794ffb09a5596beabac51c9548edd958845d7c
+THIRD-PARTY-MODULES.txt	collected from the Go modules it names	d36868a26a6092df3283bf775053257c56fe1c9d6e31308009eb4ed9eb8f6f75

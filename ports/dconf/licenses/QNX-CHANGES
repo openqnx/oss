@@ -1,0 +1,7 @@
+dconf 51.0 for QNX SDP 8.0.6, built by the openqnx/oss project (https://github.com/openqnx/oss)
+
+This is a modified version, not the original distribution.
+Original source: https://download.gnome.org/sources/dconf/51/dconf-51.0.tar.xz
+
+Changes (ports/dconf/, date of the last change of each patch):
+- 2026-11-28 patches/0001-no-unit-tests-in-cross-build.patch: build: leave the unit tests out of a cross build

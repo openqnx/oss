@@ -1,0 +1,7 @@
+lcm 1.5.3 for QNX SDP 8.0.6, built by the openqnx/oss project (https://github.com/openqnx/oss)
+
+This is a modified version, not the original distribution.
+Original source: https://github.com/lcm-proj/lcm.git (v1.5.3)
+
+Changes (ports/lcm/, date of the last change of each patch):
+- 2026-10-30 patches/0001-include-sys-socket.patch: Include <sys/socket.h> for struct sockaddr

@@ -1,0 +1,5 @@
+# python3-sympy 1.14.0: license texts, copied unchanged from https://files.pythonhosted.org/packages/a2/09/77d55d46fd61b4a135c444fc97158ef34a095e5681d0a6c10b75bf356191/sympy-1.14.0-py3-none-any.whl
+# file<TAB>path in the source<TAB>sha256
+AUTHORS	sympy-1.14.0.dist-info/licenses/AUTHORS	82b1038521b0696c63c90b31ed4a0a2c9c4c16871c648b157b07ca44b6f18f8d
+LICENSE	sympy-1.14.0.dist-info/licenses/LICENSE	07a5e9819f727b4986ad2829c7a29a6320d42575f720eb24d71b7fef573a0286
+THIRD-PARTY-LICENSES.txt	texts of bundled third-party directories, joined (the ==== line before each is its path)	a3abcc7b2b1fc716296e9cd54919e71ea611e1cfa32f35b7d40d7bd9ca9b71cf

@@ -1,0 +1,8 @@
+# duktape 2.7.0: license texts, copied unchanged from duktape-2.7.0-orig.tar.gz
+# file<TAB>path in the source<TAB>sha256
+LICENSE.txt	duktape-2.7.0/LICENSE.txt	c6b6659630ca6cb837afe982ecc79511bfca878b56296d628b02eb6f18789c29
+licenses/commonjs.txt	duktape-2.7.0/licenses/commonjs.txt	443da9b5b79878ec2e0545af299b5fa9b73732cd57d9f19eda8bd3cf9f44a59a
+licenses/lua.txt	duktape-2.7.0/licenses/lua.txt	f2f1b02dc1c72ec85c0c44c25fc30dab4c29e2b6da654e3ad3fc0165a9fdffe6
+licenses/murmurhash2.txt	duktape-2.7.0/licenses/murmurhash2.txt	f5cc7809b02b801c96be4a0464daa9cdba49800f5351ed83eb6acca1c42981fb
+licenses/splitmix64.txt	duktape-2.7.0/licenses/splitmix64.txt	d4f34e2d8d120a2f4a703cfe07aa5d30504db88fa6fe97dd9279da9b4975f5a6
+licenses/xoroshiro128plus.txt	duktape-2.7.0/licenses/xoroshiro128plus.txt	4bebd2fbf91029bb3c4cf5e934683423f8e74ec928a89ac763bf347bcfc53c76

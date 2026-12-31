@@ -1,0 +1,3 @@
+# perl-datetime 1.70: license texts, copied unchanged from the files upstream ships in this package
+# file<TAB>path in the source<TAB>sha256
+LICENSE-EXCERPT.txt	usr/local/lib/perl5/site_perl/5.44.0/x86_64-nto/DateTime.pm, usr/local/lib/perl5/site_perl/5.44.0/x86_64-nto/DateTime/Types.pm, usr/local/lib/perl5/site_perl/5.44.0/x86_64-nto/DateTime/Duration.pm	a60220ae76ae5f0f26cf07bd943742784942401dfe4b579084814bbb1ba9563a

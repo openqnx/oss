@@ -1,0 +1,5 @@
+# coolprop 8.2.0: license texts, copied unchanged from https://github.com/CoolProp/CoolProp.git v8.2.0
+# file<TAB>path in the source<TAB>sha256
+LICENSE	top/LICENSE	9bf835333ef602af4cb19338b9f9d43671e174fa029b00280e9bdba6ea4719b2
+THIRD_PARTY_NOTICES.md	top/THIRD_PARTY_NOTICES.md	5e2304841d3794d1eb748590f83c919ac4b6e9d406e78e8a8f91dd31097ba3ba
+THIRD-PARTY-LICENSES.txt	texts of bundled third-party directories, joined (the ==== line before each is its path)	0e75c901115eab28c253e392cde3bfe6d60a387396307892b775393109f97349

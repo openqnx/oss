@@ -1,0 +1,8 @@
+fluent-bit 5.2.2 for QNX SDP 8.0.6, built by the openqnx/oss project (https://github.com/openqnx/oss)
+
+This is a modified version, not the original distribution.
+Original source: https://github.com/fluent/fluent-bit.git (v5.2.2)
+
+Changes (ports/fluent-bit/, date of the last change of each patch):
+- 2026-12-06 patches/0001-snappy-qnx-endian.patch: QNX has no <endian.h>. The bundled snappy only needs htole16() and le32toh(), which QNX declares in <net/netbyte.h>; include that on QNX, as the file already does <sys/endian.h> on FreeBSD and <machin
+- 2026-12-06 patches/0002-qnx-portability.patch: QNX portability fixes in fluent-bit and its bundled chunkio and monkey: (1) no <endian.h> -- flb_endian.h and chunkio's crc32.c take QNX's <net/netbyte.h> (htole16/le32toh/be64toh ...), crc32 its byte

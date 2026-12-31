@@ -1,0 +1,14 @@
+ogre-next 2.3.3 for QNX SDP 8.0.6, built by the openqnx/oss project (https://github.com/openqnx/oss)
+
+This is a modified version, not the original distribution.
+Original source: https://github.com/OGRECave/ogre-next.git (v2.3.3)
+
+Changes (ports/ogre-next/, date of the last change of each patch):
+- 2026-12-16 patches/0001-no-x11-search.patch: Do not look for X11 when OGRE_CONFIG_UNIX_NO_X11 is on.
+- 2026-12-16 patches/0002-timer-includes.patch: Include <sys/time.h> and <time.h> in the GLX timer header.
+- 2026-12-16 patches/0003-no-x11-window-events.patch: With OGRE_CONFIG_UNIX_NO_X11, build the window event utilities without X11/XCB.
+- 2026-12-16 patches/0004-neon-booleanmask-include.patch: Include the array math library from the NEON BooleanMask header (as upstream now does).
+- 2026-12-16 patches/0005-std-random.patch: Use C++11 <random> (std::mt19937) instead of <tr1/random>, as upstream now does.
+- 2026-12-16 patches/0006-neon-gcc-casts.patch: Explicit NEON vector casts where OGRE relied on clang's lax conversions (GCC aarch64).
+- 2026-12-16 patches/0007-qcc-plugin-names.patch: Name the OGRE plugins without the lib prefix with QNX's compiler (QCC), as with GCC.
+- 2026-12-16 patches/0008-no-x11-install-glx-headers.patch: With OGRE_CONFIG_UNIX_NO_X11, install GLX/OgreTimerImp.h and OgreErrorDialogImp.h.

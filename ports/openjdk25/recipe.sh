@@ -122,6 +122,9 @@ do_build() { env -u MAKEFLAGS make -C "$B" images LOG=info; }
 do_install() {
   local img; img=$(ls -d "$B"/images/jdk 2>/dev/null) || { echo "no images/jdk in $B"; return 1; }
   install -d "$STAGE$JH" && cp -a "$img"/. "$STAGE$JH"/ || return 1
+  # The demos are not installed: the pictures of SwingSet2 say "Unauthorized
+  # reproduction is prohibited".
+  rm -rf "$STAGE$JH/demo" || return 1
   rm -f "$STAGE$JH/lib/security/cacerts" && \
   ln -sfn "$PREFIX/etc/ssl/certs/java/cacerts" "$STAGE$JH/lib/security/cacerts" && \
   ln -sfn . "$STAGE$JH/jre"

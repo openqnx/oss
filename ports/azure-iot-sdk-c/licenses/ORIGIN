@@ -1,0 +1,5 @@
+# azure-iot-sdk-c LTS_10_2026: license texts, copied unchanged from azure-iot-sdk-c-LTS_10_2026-orig.tar.gz
+# file<TAB>path in the source<TAB>sha256
+LICENSE	azure-iot-sdk-c-LTS_10_2026/LICENSE	be2e9913fad9ff33607287c728f392579e2a6cc83e51b203ef6274c41db02ee7
+thirdpartynotice.txt	azure-iot-sdk-c-LTS_10_2026/thirdpartynotice.txt	f5d69e522ae7d5363e7dd6b0d78142a703d8f8576c8926c336c8443c6dea4d7f
+THIRD-PARTY-LICENSES.txt	texts of bundled third-party directories, joined (the ==== line before each is its path)	83e3bd7a0666110090963c769e6c295aa1cd2c9d952bdeb0b740a8db48d7aa05

@@ -1,0 +1,4 @@
+# cpputest 4.0: license texts, copied unchanged from cpputest-4.0-orig.tar.gz
+# file<TAB>path in the source<TAB>sha256
+COPYING	cpputest-4.0/COPYING	d8fe282e4047197e1fbd6ef2527bde832a1514be6bd82fac7d1296ce184285c8
+THIRD-PARTY-LICENSES.txt	texts of bundled third-party directories, joined (the ==== line before each is its path)	4649bf52900c2431580a08b349e587428f523fdc35350a09a881381905c4499c

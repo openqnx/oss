@@ -1,0 +1,4 @@
+python3-flake8-class-newline 1.6.0 for QNX SDP 8.0.6, built by the openqnx/oss project (https://github.com/openqnx/oss)
+
+The source files are not changed; the program is configured and built for QNX.
+Original source: https://files.pythonhosted.org/packages/94/35/e62c4643382c7c21836cae115604d6c397dbaeae08c8853e5c46e8657cd9/flake8_class_newline-1.6.0-py3-none-any.whl

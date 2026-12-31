@@ -1,0 +1,4 @@
+# python3-jsonpointer 3.13: license texts, copied unchanged from https://files.pythonhosted.org/packages/da/ff/e7a00ac6c2b2d9dbbe6726e3fa8ceedb3c06a6a02eb2861f920bf6258651/jsonpointer-3.13-py3-none-any.whl
+# file<TAB>path in the source<TAB>sha256
+AUTHORS	jsonpointer-3.13.dist-info/licenses/AUTHORS	4d58319d0f59c87bef5b07b3fe4db0f19c2d7d5545b034c6bf7b57c89bbef57f
+LICENSE.txt	jsonpointer-3.13.dist-info/licenses/LICENSE.txt	d8b24f15d472885f788a2d6e985850f264627b86012a17bb242c83f310d907e5

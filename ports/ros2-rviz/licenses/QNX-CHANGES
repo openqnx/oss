@@ -1,0 +1,11 @@
+ros2-rviz 14.1.24 for QNX SDP 8.0.6, built by the openqnx/oss project (https://github.com/openqnx/oss)
+
+This is a modified version, not the original distribution.
+
+Changes (ports/ros2-rviz/, date of the last change of each patch):
+- 2026-11-05 ogre-patches/0100-qnx-screen-egl-gles2.patch: OGRE 1.12.10: an OpenGL ES 2/3 render system on QNX Screen (EGL).
+- 2026-11-05 repo-patches/rviz-no-gz-math.patch: rviz_default_plugins: compute the inertia box with Eigen, not gz-math.
+- 2026-11-05 repo-patches/rviz-qnx-gles.patch: RViz on QNX: OpenGL ES 2/3 on Screen through OGRE's GLES2 render system.
+- 2026-11-05 repo-patches/rviz-qt6.patch: Build RViz 14 (Jazzy) against Qt 6.
+
+Further changes are made by do_patch() in ports/ros2-rviz/recipe.sh (2026-12-16).

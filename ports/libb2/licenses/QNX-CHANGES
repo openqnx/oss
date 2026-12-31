@@ -1,0 +1,7 @@
+libb2 0.98.1 for QNX SDP 8.0.6, built by the openqnx/oss project (https://github.com/openqnx/oss)
+
+This is a modified version, not the original distribution.
+Original source: https://github.com/BLAKE2/libb2/releases/download/v0.98.1/libb2-0.98.1.tar.gz
+
+Changes (ports/libb2/, date of the last change of each patch):
+- 2026-11-05 patches/0001-include-path-flag.patch: Pass the build's src/ directory with -I, not as a bare operand.

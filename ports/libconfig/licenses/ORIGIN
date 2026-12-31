@@ -1,0 +1,7 @@
+# libconfig 1.8.3: license texts, copied unchanged from libconfig-1.8.3-orig.tar.gz
+# file<TAB>path in the source<TAB>sha256
+COPYING.LIB	libconfig-1.8.3/COPYING.LIB	cbbad55f94feadb16061c4f782910bac254460a44f1c8abd2b91452eff085f55
+LICENSE	libconfig-1.8.3/LICENSE	d740b0f9a06ab8fc9935ea887447e0ae448554145d792ee1afd3d826ffa3a30e
+debian/copyright	libconfig-1.8.3/debian/copyright	1c4e651045f5d176c6c30112f4426091ff898c15f548cb55479c6855039bc5ea
+doc/LGPL.texi	libconfig-1.8.3/doc/LGPL.texi	85f335f6f1cdee353f27f7ff3bef482f9c82572f58ede32dcbae762f621d1b17
+THIRD-PARTY-LICENSES.txt	texts of bundled third-party directories, joined (the ==== line before each is its path)	834f7938047982965506447ee35d7f261414cad6f61c84129b62857bdf5ba372

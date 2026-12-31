@@ -1,0 +1,12 @@
+mesa 26.3.3 for QNX SDP 8.0.6, built by the openqnx/oss project (https://github.com/openqnx/oss)
+
+This is a modified version, not the original distribution.
+Original source: https://archive.mesa3d.org/mesa-26.3.3.tar.xz
+
+Changes (ports/mesa/, date of the last change of each patch):
+- 2026-11-23 patches/0001-qnx-dri-without-drm.patch: Build DRI (for EGL on the software rasterizers) on QNX, which has no DRM
+- 2026-11-23 patches/0002-qnx-util-os.patch: Teach Mesa's OS utilities about QNX
+- 2026-11-23 patches/0003-qnx-memstream.patch: u_memstream without open_memstream() on QNX
+- 2026-11-02 patches/0004-qnx-alloca-builtin.patch: Use __builtin_alloca on QNX
+- 2026-11-23 patches/0005-qnx-wsi-no-monotonic-raw.patch: Vulkan Wayland WSI without CLOCK_MONOTONIC_RAW
+- 2026-12-19 patches/0006-egl-wayland-swrast-without-libdrm.patch: EGL Wayland: wl_shm path directly when built without libdrm

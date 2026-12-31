@@ -1,0 +1,4 @@
+# pdfium 0-git-84a8011: license texts, copied unchanged from https://pdfium.googlesource.com/pdfium.git 84a8011ec69d0e2de271c05be7d62979608040d9
+# file<TAB>path in the source<TAB>sha256
+LICENSE	top/LICENSE	1fe9dea718fbd75cf149adaf4d8a22a4335604d964ddb76d1b45383dec8668c9
+THIRD-PARTY-LICENSES.txt	texts of bundled third-party directories, joined (the ==== line before each is its path)	9e3de0e9d4fe3c3d6c9e71d7317645ff3ea77f491f65b50f6171d415e117f32c

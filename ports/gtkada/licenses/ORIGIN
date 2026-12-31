@@ -1,0 +1,4 @@
+# gtkada 26.0.0: license texts, copied unchanged from gtkada-26.0.0-orig.tar.gz
+# file<TAB>path in the source<TAB>sha256
+COPYING.RUNTIME	gtkada-26.0.0/COPYING.RUNTIME	e55c91fe94f61e5ec08a56588a6a598b15d56d3b40fa49568274ee25dd98ef71
+COPYING3	gtkada-26.0.0/COPYING3	8ceb4b9ee5adedde47b31e975c1d90c73ad27b6b165a1dcd80c7c545eb65b903

@@ -1,0 +1,10 @@
+tokei 15.0.0 for QNX SDP 8.0.6, built by the openqnx/oss project (https://github.com/openqnx/oss)
+
+This is a modified version, not the original distribution.
+Original source: https://github.com/XAMPPRocky/tokei.git (c14f744716272fadeb27a74443cdffa0af35f82f)
+
+Changes (ports/tokei/, date of the last change of each patch):
+- 2026-12-31 crate-patches/memmap2-0.9.11-qnx-posix-madvise.patch: Use posix_madvise() on QNX, which has no madvise().
+- 2026-12-31 crate-patches/term_size-0.3.2-qnx.patch: The terminal size request (TIOCGWINSZ) for QNX, taken from the libc crate.
+
+Further changes are made by do_patch() in ports/tokei/recipe.sh (2026-12-31).

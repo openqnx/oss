@@ -1,0 +1,9 @@
+i2c-tools 4.4 for QNX SDP 8.0.6, built by the openqnx/oss project (https://github.com/openqnx/oss)
+
+This is a modified version, not the original distribution.
+Original source: https://mirrors.edge.kernel.org/pub/software/utils/i2c-tools/i2c-tools-4.4.tar.xz
+
+Changes (ports/i2c-tools/, date of the last change of each patch):
+- 2026-12-31 patches/0001-qnx-i2c-dev-on-devctl.patch: QNX: carry the i2c-dev requests out with the I2C devctl() commands
+- 2026-12-31 patches/0002-qnx-bus-list-and-device-files.patch: QNX: find the I2C busses in /dev and open /dev/i2cN
+- 2026-12-31 patches/0003-qnx-i2cdetect-receive-byte-probe.patch: QNX: i2cdetect probes with the receive byte command

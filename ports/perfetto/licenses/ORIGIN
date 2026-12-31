@@ -1,0 +1,5 @@
+# perfetto 60.0: license texts, copied unchanged from perfetto-52.0-orig.tar.gz
+# file<TAB>path in the source<TAB>sha256
+LICENSE	perfetto-52.0/LICENSE	df3384bec476fac3525c723d0c10da9ac9820ef56cbb065ec035d32e9b55bd7a
+debian/copyright	perfetto-52.0/debian/copyright	6979cdeec4c40ec1c93b743d9af77fcd23cdea403855501d96f18f1854c573fb
+THIRD-PARTY-LICENSES.txt	texts of bundled third-party directories, joined (the ==== line before each is its path)	1bd3bb5067a6423f22d4095cc18903fcbf0a4f072ce6f201a577a4c58d44f1a1

@@ -1,0 +1,7 @@
+graphviz 16.1.3 for QNX SDP 8.0.6, built by the openqnx/oss project (https://github.com/openqnx/oss)
+
+This is a modified version, not the original distribution.
+Original source: https://gitlab.com/graphviz/graphviz.git (16.1.3)
+
+Changes (ports/graphviz/, date of the last change of each patch):
+- 2026-11-24 patches/0002-qnx-dl-iterate-phdr.patch: gvconfig: dl_iterate_phdr() from <sys/link.h> on QNX

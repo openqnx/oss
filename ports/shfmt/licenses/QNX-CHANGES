@@ -1,0 +1,9 @@
+shfmt 3.15.0 for QNX SDP 8.0.6, built by the openqnx/oss project (https://github.com/openqnx/oss)
+
+This is a modified version, not the original distribution.
+Original source: https://github.com/mvdan/sh.git (967d10da4ad3279b595dfe8cb514839b2c443314)
+
+Changes (ports/shfmt/, date of the last change of each patch):
+- 2026-12-31 go-patches/0001-release-version.patch: Print the release with --version.
+
+Further changes are made by do_patch() in ports/shfmt/recipe.sh (2026-12-31).

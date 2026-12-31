@@ -1,0 +1,4 @@
+# usbmuxd 1.1.1: license texts, copied unchanged from usbmuxd-1.1.1-orig.tar.gz
+# file<TAB>path in the source<TAB>sha256
+COPYING.GPLv2	usbmuxd-1.1.1/COPYING.GPLv2	7619c753cac95d4740220223bde48a032606fcaccde5e546f9bc444c81ab356d
+COPYING.GPLv3	usbmuxd-1.1.1/COPYING.GPLv3	8ceb4b9ee5adedde47b31e975c1d90c73ad27b6b165a1dcd80c7c545eb65b903

@@ -1,0 +1,7 @@
+rocksdb 11.14.0 for QNX SDP 8.0.6, built by the openqnx/oss project (https://github.com/openqnx/oss)
+
+This is a modified version, not the original distribution.
+Original source: https://github.com/facebook/rocksdb.git (v11.14.0)
+
+Changes (ports/rocksdb/, date of the last change of each patch):
+- 2026-12-16 patches/0001-qnx-platform.patch: Support QNX as a POSIX platform (OS_QNX).

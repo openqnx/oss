@@ -1,0 +1,36 @@
+pdfium 0-git-84a8011 for QNX SDP 8.0.6, built by the openqnx/oss project (https://github.com/openqnx/oss)
+
+This is a modified version, not the original distribution.
+Original source: https://pdfium.googlesource.com/pdfium.git (84a8011ec69d0e2de271c05be7d62979608040d9)
+
+Changes (ports/pdfium/, date of the last change of each patch):
+- 2026-12-05 qnx-patches/0000-qnx-deps-from-qnx-ports.patch: [QNX Base] Update DEPS to support QNX OS
+- 2026-12-05 qnx-patches/build/0001-changes-for-QNX.patch: changes for QNX
+- 2026-12-05 qnx-patches/build/0002-declare-qnx_sdp_root.patch: declare qnx_sdp_root
+- 2026-12-05 qnx-patches/build/0003-declare-qnx_sdp_version.patch: declare qnx_sdp_version
+- 2026-12-05 qnx-patches/build/0004-Provide-error-tolerated-config.patch: Provide error tolerated config
+- 2026-12-05 qnx-patches/pdfium/0001-Add-qnx_build-to-.gitignore.patch: Add '/qnx_build' to .gitignore
+- 2026-12-05 qnx-patches/pdfium/0002-Implement-CFX_GEModule-PlatformIface-for-QNX.patch: Implement CFX_GEModule::PlatformIface for QNX
+- 2026-12-05 qnx-patches/pdfium/0003-Implement-PathService-GetExecutableDir-for-QNX.patch: Implement PathService::GetExecutableDir for QNX
+- 2026-12-05 qnx-patches/pdfium/0004-Include-necessary-headers-for-QNX.patch: Include necessary headers for QNX
+- 2026-12-05 qnx-patches/pdfium2/0001-QNX-LOCAL-PATCH-compile-with-fpermissive.patch: compile with -fpermissive
+- 2026-12-05 qnx-patches/pdfium2/0002-QNX-LOCAL-PATCH-Fix-__builtin_is_constant_evaluated-.patch: Fix __builtin_is_constant_evaluated() for SDP7
+- 2026-12-05 qnx-patches/pdfium2/0003-QNX-LOCAL-PATCH-Fix-the-issue-of-template-argument-t.patch: =?UTF-8?q?[QNX=20LOCAL=20PATCH]=20Fix=20the=20issue=20of=20templa?=
+- 2026-12-05 qnx-patches/third_party_libjpeg_turbo/0001-Define-ELF-for-X86_64.patch: Define 'ELF' for X86_64
+- 2026-12-05 qnx-patches/third_party_zlib/0001-define-ARMV8_OS_QNX.patch: define ARMV8_OS_QNX
+- 2026-12-05 qnx-patches/third_party_zlib/0002-Changes-for-QNX.patch: Changes for QNX
+- 2026-12-05 qnx-patches/v8/0001-Changes-for-QNX.patch: Changes for QNX
+- 2026-12-05 qnx-patches/v8/0002-Remove-unsupported-flag-SA_ONSTACK-for-SDP7.patch: Remove unsupported flag SA_ONSTACK for SDP7
+- 2026-12-05 qnx-patches/v8/0003-Fix-using-iterator_concept-for-SDP7.patch: Fix 'using iterator_concept' for SDP7
+- 2026-12-05 qnx-patches/v8/0004-Add-typename-to-satisfy-SDP7.patch: Add 'typename' to satisfy SDP7
+- 2026-12-05 qnx-patches/v8/0005-Add-typename-to-satisfy-SDP7-2.patch: Add 'typename' to satisfy SDP7 [2]
+- 2026-12-05 qnx-patches/v8/0006-Fix-circular-dependency-for-SDP7.patch: Fix circular dependency for SDP7
+- 2026-12-05 qnx-patches/v8/0007-Access-Cast-with-namesapce-v8-internal-for-SDP7.patch: Access Cast with namesapce v8::internal for SDP7
+- 2026-12-05 qnx-patches/v8/0008-constexpr-FlagValue-T-FlagValue-T-operator-for-SDP7.patch: constexpr FlagValue<T>& FlagValue<T>::operator= for SDP7
+- 2026-12-05 qnx-patches/v8/0009-constxpr-operator-T-for-SDP7.patch: constxpr operator T() for SDP7
+- 2026-12-05 qnx-patches/v8/0010-Enable-calling-UNREACHABLE-from-constexpr-caller-for.patch: Enable calling UNREACHABLE() from constexpr caller for SDP7
+- 2026-12-05 qnx-patches/v8/0011-Remove-unsupported-flag-SA_ONSTACK-for-SDP7.patch: Remove unsupported flag SA_ONSTACK for SDP7
+- 2026-12-05 qnx-patches/v8/0012-Replace-contains-with-count-for-std-containers-for-S.patch: Replace contains() with count() for std containers for SDP7
+- 2026-12-05 qnx-patches/v8/0013-Disable-one-static_assert-for-SDP7.patch: Disable one static_assert for SDP7
+- 2026-12-05 qnx-patches/v8/0014-Fix-tuple-construction-issues-for-SDP7.patch: Fix tuple construction issues for SDP7
+- 2026-12-05 qnx-patches/v8/0015-Fix-the-issue-of-template-argument-type-deduction-fo.patch: Fix the issue of template argument type deduction for SDP7

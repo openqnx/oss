@@ -1,0 +1,56 @@
+vlc 3.0.24 for QNX SDP 8.0.6, built by the openqnx/oss project (https://github.com/openqnx/oss)
+
+This is a modified version, not the original distribution.
+Original source: https://code.videolan.org/videolan/vlc.git (3.0.24)
+
+Changes (ports/vlc/, date of the last change of each patch):
+- 2026-12-05 patches/0010-update-contrib-s-bootstrap-and-build-process-to-su.patch: From: Darcy Phipps <email withheld>
+- 2026-12-05 patches/0012-get-contrib-aom-working-on-qnx.patch: From: Darcy Phipps <email withheld>
+- 2026-12-05 patches/0013-get-contrib-asdcplib-working-on-qnx.patch: From: Darcy Phipps <email withheld>
+- 2026-12-05 patches/0014-disable-contrib-bluray-library-for-qnx-builds.patch: From: Darcy Phipps <email withheld>
+- 2026-12-05 patches/0015-disable-contrib-amf-for-qnx-builds.patch: From: Darcy Phipps <email withheld>
+- 2026-12-05 patches/0016-get-contrib-dvdnav-working-on-qnx.patch: From: Darcy Phipps <email withheld>
+- 2026-12-05 patches/0018-get-contrib-ffmpeg-building-for-qnx.patch: From: Darcy Phipps <email withheld>
+- 2026-12-05 patches/0019-get-contrib-fribidi-building-on-qnx.patch: From: Darcy Phipps <email withheld>
+- 2026-12-05 patches/0020-get-contrib-gcrypt-working-on-qnx.patch: From: Darcy Phipps <email withheld>
+- 2026-12-05 patches/0024-get-contrib-gpg-error-building-with-qnx.patch: From: Darcy Phipps <email withheld>
+- 2026-12-05 patches/0026-get-contrib-libarchive-building-with-qnx8.patch: From: Darcy Phipps <email withheld>
+- 2026-12-05 patches/0027-get-contrib-libass-building-for-qnx.patch: From: Darcy Phipps <email withheld>
+- 2026-12-05 patches/0029-get-contrib-microdns-building-on-qnx.patch: From: Darcy Phipps <email withheld>
+- 2026-12-05 patches/0030-get-contrib-modplug-building-against-qnx.patch: From: Darcy Phipps <email withheld>
+- 2026-12-05 patches/0031-get-contrib-mpcdec-building-on-qnx.patch: From: Darcy Phipps <email withheld>
+- 2026-12-05 patches/0032-get-contrib-nfs-building-on-qnx.patch: From: Darcy Phipps <email withheld>
+- 2026-12-05 patches/0034-get-contrib-protobuf-building-on-64bit-qnx-targets.patch: From: Darcy Phipps <email withheld>
+- 2026-12-05 patches/0035-get-contrib-qt-working-on-qnx8.patch: From: Darcy Phipps <email withheld>
+- 2026-12-05 patches/0036-get-contrib-lua-building-on-qnx.patch: From: Darcy Phipps <email withheld>
+- 2026-12-05 patches/0037-get-contrib-mpcdec-building-on-qnx.patch: From: Darcy Phipps <email withheld>
+- 2026-12-05 patches/0038-get-contrib-sidplay2-building-on-qnx.patch: From: Darcy Phipps <email withheld>
+- 2026-12-05 patches/0039-get-contrib-shout-building-on-qnx.patch: From: Darcy Phipps <email withheld>
+- 2026-12-05 patches/0040-get-contrib-srt-working-on-qnx8.patch: From: Darcy Phipps <email withheld>
+- 2026-12-05 patches/0041-get-contrib-taglib-working-on-qnx8.patch: From: Darcy Phipps <email withheld>
+- 2026-12-05 patches/0043-get-contrib-vpx-working-on-qnx.patch: From: Darcy Phipps <email withheld>
+- 2026-12-05 patches/0044-get-contrib-x264-working-on-qnx.patch: From: Darcy Phipps <email withheld>
+- 2026-12-05 patches/0045-get-contrib-x265-working-on-qnx.patch: From: Darcy Phipps <email withheld>
+- 2026-12-05 patches/0047-cleanup-use-of-am-cppflags.patch: From: Darcy Phipps <email withheld>
+- 2026-12-05 patches/0048-use-libpthread-in-makefiles-instead-of-lpthread.patch: From: Darcy Phipps <email withheld>
+- 2026-12-05 patches/0049-support-qt-builds-w-o-clipboard-support.patch: From: Darcy Phipps <email withheld>
+- 2026-12-05 patches/0050-fix-null-pointer-segfault-s-when-running-in-debug.patch: From: Darcy Phipps <email withheld>
+- 2026-12-05 patches/0051-replacement-for-strerror-l.patch: From: Darcy Phipps <email withheld>
+- 2026-12-05 patches/0052-fix-assert-when-enable-debug-is-on-and-newlocale-i.patch: From: Darcy Phipps <email withheld>
+- 2026-12-05 patches/0053-fix-build-when-hand-written-assembler-doesn-t-use.patch: From: Darcy Phipps <email withheld>
+- 2026-12-05 patches/0055-add-vlc-lib-path.patch: From: Darcy Phipps <email withheld>
+- 2026-12-05 patches/0056-qnx-support.patch: From: Darcy Phipps <email withheld>
+- 2026-12-05 patches/0057-audio-playback-locks-up-on-qnx.patch: From: Darcy Phipps <email withheld>
+- 2026-12-05 patches/0058-plug-vlc-s-build-into-qnx-recursive-build.patch: From: Darcy Phipps <email withheld>
+- 2026-12-05 patches/0059-fix-missing-dependencies-making-qt-plugin.patch: From: Darcy Phipps <email withheld>
+- 2026-11-28 patches/0061-qnx-screen-window.patch: A QNX Screen window provider, so the command-line player shows video
+- 2026-11-28 patches/0062-contrib-tremor-full-githash.patch: contrib: pin tremor by its full commit hash.
+- 2026-11-28 patches/0063-contrib-qnx-ldflags-and-live555-compiler-quoting.patch: contrib: keep qcc's -V out of the global LDFLAGS; quote live555's compilers.
+- 2026-11-28 patches/0064-contrib-qnx-live555-locale-opus-rtcd.patch: contrib: live555 without newlocale() and opus without rtcd on QNX.
+- 2026-11-28 patches/0065-contrib-qnx-asm-compiler-libmd-syslog-sa-restart.patch: contrib: QNX fixes for the aarch64 assembler, libarchive, zvbi and mpg123.
+- 2026-11-28 patches/0066-audio-output-alsa-qnx-iec958-rates.patch: audio_output/alsa: the IEC958 rate codes QNX's libasound lacks.
+- 2026-11-28 patches/0067-contrib-libass-no-clang-cl-flag-on-qnx.patch: contrib: libass on QNX -- no clang-cl flag, no automake rerun.
+- 2026-11-28 patches/0068-contrib-no-librist-on-qnx.patch: contrib: no librist on QNX.
+- 2026-11-28 patches/0069-contrib-x264-fseeko-on-qnx.patch: contrib: x264 uses fseeko on QNX, not fseeko64.
+
+Further changes are made by do_patch() in ports/vlc/recipe.sh (2026-12-29).

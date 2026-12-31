@@ -1,0 +1,8 @@
+xdg-user-dirs 0.20 for QNX SDP 8.0.6, built by the openqnx/oss project (https://github.com/openqnx/oss)
+
+This is a modified version, not the original distribution.
+Original source: https://gitlab.freedesktop.org/xdg/xdg-user-dirs.git (v0.20)
+
+Changes (ports/xdg-user-dirs/, date of the last change of each patch):
+- 2026-11-28 patches/0001-link-libiconv-where-iconv-is-not-in-libc.patch: build: link xdg-user-dirs-update with libiconv where iconv is not in libc
+- 2026-11-28 patches/0002-absolute-xdgconfdir-and-localedir.patch: build: compile in absolute configuration and locale directories

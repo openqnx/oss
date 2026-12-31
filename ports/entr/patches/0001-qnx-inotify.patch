@@ -1,0 +1,71 @@
+inotify: work with QNX's implementation of it.
+
+QNX has inotify as a library (libfsnotify) that talks to a service, fsevmgr.
+The Linux port of entr uses it unchanged except for these differences:
+
+- poll() on the queue also returns when another descriptor of the same queue
+  is closed, which happens each time entr starts the utility (the copy the
+  child has is closed at exec). There is nothing to read then, and read() on
+  the blocking queue would hold entr there: keys without effect, and the next
+  event taken for one of those entr discards after a run. Open the queue
+  non-blocking and take "nothing to read" as an interrupted wait.
+- The creation, removal and rename flags for directory entries are documented
+  for directories only; ask for them only there.
+- Without the service there is no queue. Say so, instead of only "cannot
+  create kqueue".
+
+Upstream-Status: QNX-specific
+
+diff --git a/missing/kqueue_inotify.c b/missing/kqueue_inotify.c
+index 54af644..5c2719e 100644
+--- a/missing/kqueue_inotify.c
++++ b/missing/kqueue_inotify.c
+@@ -72,6 +72,8 @@ fs_sysctl(const int name) {
+ #define EVENT_BUF_LEN (32 * (EVENT_SIZE + 16))
+ #define IN_ALL                                                                                     \
+ 	IN_CLOSE_WRITE | IN_DELETE_SELF | IN_MOVE_SELF | IN_MOVE | IN_ATTRIB | IN_CREATE | IN_DELETE
++/* flags for files; the others are documented for directories only on QNX */
++#define IN_FILE IN_CLOSE_WRITE | IN_DELETE_SELF | IN_MOVE_SELF | IN_ATTRIB
+ 
+ /*
+  * inotify and kqueue ids both have the type `int`
+@@ -81,7 +83,18 @@ kqueue(void) {
+ 	static int inotify_queue;
+ 
+ 	if (inotify_queue == 0)
++#ifdef __QNX__
++		/* poll(2) can report a queue that has nothing to read; see kevent() */
++		inotify_queue = inotify_init1(IN_CLOEXEC | IN_NONBLOCK);
++	if (inotify_queue == -1) {
++		int saved_errno = errno;
++
++		warnx("inotify needs the fsevmgr service to be running");
++		errno = saved_errno;
++	}
++#else
+ 		inotify_queue = inotify_init1(IN_CLOEXEC);
++#endif
+ 	if (getenv("ENTR_INOTIFY_WORKAROUND"))
+ 		warnx("broken inotify workaround enabled");
+ 	else if (getenv("ENTR_INOTIFY_SYMLINK"))
+@@ -142,6 +155,10 @@ kevent(int kq, const struct kevent *changelist, int nchanges, struct kevent *eve
+ 					wd = inotify_add_watch(kq, file->fn, IN_ALL | IN_MODIFY);
+ 				else if (file->is_symlink)
+ 					wd = inotify_add_watch(kq, file->fn, IN_ALL | IN_DONT_FOLLOW);
++#ifdef __QNX__
++				else if (!file->is_dir)
++					wd = inotify_add_watch(kq, file->fn, IN_FILE);
++#endif
+ 				else
+ 					wd = inotify_add_watch(kq, file->fn, IN_ALL);
+ 				if (wd < 0)
+@@ -173,7 +190,8 @@ kevent(int kq, const struct kevent *changelist, int nchanges, struct kevent *eve
+ 			len = read(kq /* ifd */, &buf, EVENT_BUF_LEN);
+ 			if (len < 0) {
+ 				/* SA_RESTART doesn't work for inotify fds */
+-				if (errno == EINTR)
++				/* EAGAIN: woken up with nothing to read */
++				if (errno == EINTR || errno == EAGAIN)
+ 					continue;
+ 				else
+ 					errx(1, "read of fd %d failed", pfd[0].fd);

@@ -1,0 +1,11 @@
+retroarch 1.15-git-20230408 for QNX SDP 8.0.6, built by the openqnx/oss project (https://github.com/openqnx/oss)
+
+This is a modified version, not the original distribution.
+Original source: https://github.com/RetroPie/RetroArch.git (d625ca376267cef2c304a8a8f033f21003c8df02)
+
+Changes (ports/retroarch/, date of the last change of each patch):
+- 2026-12-24 patches/0001-qnx-from-qnx-ports.patch: updated drivers
+- 2026-10-30 patches/0002-qnx-no-libstdcxx.patch: Do not link GNU libstdc++ on QNX.
+- 2026-11-01 patches/0003-qnx-getopt-restart.patch: QNX getopt_long has no GNU "optind = 0" restart: --config was ignored
+- 2026-11-01 patches/0004-qnx-keep-config-option.patch: Keep a --config path over the frontend default config path
+- 2026-11-03 patches/0005-qnx-screen-contexts.patch: QNX Screen contexts: the GLES context works on a plain Screen session, the Vulkan one fails cleanly

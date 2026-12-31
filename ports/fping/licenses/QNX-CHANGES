@@ -1,0 +1,7 @@
+fping 5.6 for QNX SDP 8.0.6, built by the openqnx/oss project (https://github.com/openqnx/oss)
+
+This is a modified version, not the original distribution.
+Original source: https://fping.org/dist/fping-5.6.tar.gz
+
+Changes (ports/fping/, date of the last change of each patch):
+- 2026-12-31 patches/0001-no-sa-restart.patch: QNX has no SA_RESTART: an interrupted call returns EINTR, which the main loop

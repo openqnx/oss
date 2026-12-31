@@ -1,0 +1,4 @@
+# python3-werkzeug 3.1.9: license texts, copied unchanged from https://files.pythonhosted.org/packages/a1/38/df03f564f43cec2684823f3cccae1a652ee7face1cbaa76fb223096e64d7/werkzeug-3.1.9-py3-none-any.whl
+# file<TAB>path in the source<TAB>sha256
+LICENSE.txt	werkzeug-3.1.9.dist-info/licenses/LICENSE.txt	3b49dcee4105eb37bac10faf1be260408fe85d252b8e9df2e0979fc1e094437b
+THIRD-PARTY-LICENSES.txt	texts of bundled third-party directories, joined (the ==== line before each is its path)	19413eecc5bbcda3dc2ba35d956fd398eb3117d7f9048347f937201f9d8894b3

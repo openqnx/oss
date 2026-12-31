@@ -1,0 +1,9 @@
+ntpsec 1.2.6 for QNX SDP 8.0.6, built by the openqnx/oss project (https://github.com/openqnx/oss)
+
+This is a modified version, not the original distribution.
+Original source: https://gitlab.com/NTPsec/ntpsec.git (NTPsec_1_2_6)
+
+Changes (ports/ntpsec/, date of the last change of each patch):
+- 2026-12-05 patches/0001-qnx-from-qnx-ports.patch: Add qnx-support
+- 2026-11-01 patches/0002-pylib-load-libntpc-by-soname.patch: ntp.ntpc: load libntpc by its runtime soname (libntpc.so.1).
+- 2026-11-01 patches/0003-ntpdig-untrusted-reply.patch: ntpdig: mark a reply that fails MAC verification untrusted, instead of crashing.

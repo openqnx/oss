@@ -1,0 +1,8 @@
+openttd 16.0 for QNX SDP 8.0.6, built by the openqnx/oss project (https://github.com/openqnx/oss)
+
+This is a modified version, not the original distribution.
+Original source: https://github.com/OpenTTD/OpenTTD.git (c86acf0b05839aa7b973bef5f8591a60caa8a13a)
+
+Changes (ports/openttd/, date of the last change of each patch):
+- 2026-12-25 patches/0001-qnx-from-qnx-ports.patch: QNX Changes
+- 2026-12-25 patches/0002-qnx-link-libpng.patch: Link libpng on QNX as everywhere else.

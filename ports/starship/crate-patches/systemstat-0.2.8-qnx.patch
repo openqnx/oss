@@ -1,0 +1,129 @@
+QNX: the size of the memory and what is free, from sysconf(); everything else
+is reported as not supported.
+
+--- a/src/data.rs
++++ b/src/data.rs
+@@ -308,7 +308,7 @@
+     pub uncompressed_in_compressor: ByteSize,
+ }
+ 
+-#[cfg(any(target_os = "linux", target_os = "android", target_os = "hurd"))]
++#[cfg(any(target_os = "linux", target_os = "android", target_os = "hurd", target_os = "qnx"))]
+ #[cfg_attr(
+     feature = "serde",
+     derive(Serialize, Deserialize),
+@@ -340,6 +340,7 @@
+     target_os = "illumos",
+     target_os = "solaris",
+     target_os = "hurd",
++    target_os = "qnx",
+ ))]
+ pub type PlatformSwap = PlatformMemory;
+ 
+--- a/src/platform/mod.rs
++++ b/src/platform/mod.rs
+@@ -7,9 +7,14 @@
+ #[cfg(windows)]
+ pub use self::windows::PlatformImpl;
+ 
+-#[cfg(unix)]
++#[cfg(all(unix, not(target_os = "qnx")))]
+ pub mod unix;
+ 
++#[cfg(target_os = "qnx")]
++pub mod qnx;
++#[cfg(target_os = "qnx")]
++pub use self::qnx::PlatformImpl;
++
+ #[cfg(any(target_os = "linux", target_os = "android", target_os = "hurd"))]
+ mod procfs;
+ 
+--- a/src/platform/qnx.rs
++++ b/src/platform/qnx.rs
+@@ -0,0 +1,86 @@
++use super::common::*;
++use crate::data::*;
++use std::{io, path};
++
++pub struct PlatformImpl;
++
++fn unsupported<T>() -> io::Result<T> {
++    Err(io::Error::new(io::ErrorKind::Other, "Not supported"))
++}
++
++fn pages(name: libc::c_int) -> io::Result<ByteSize> {
++    let (n, size) = unsafe { (libc::sysconf(name), libc::sysconf(libc::_SC_PAGESIZE)) };
++    if n <= 0 || size <= 0 {
++        return unsupported();
++    }
++    Ok(ByteSize::b(n as u64 * size as u64))
++}
++
++/// An implementation of `Platform` for QNX: the size of the memory only.
++/// See `Platform` for documentation.
++impl Platform for PlatformImpl {
++    #[inline(always)]
++    fn new() -> Self {
++        PlatformImpl
++    }
++
++    fn cpu_load(&self) -> io::Result<DelayedMeasurement<Vec<CPULoad>>> {
++        unsupported()
++    }
++
++    fn load_average(&self) -> io::Result<LoadAverage> {
++        unsupported()
++    }
++
++    fn memory(&self) -> io::Result<Memory> {
++        Ok(Memory {
++            total: pages(libc::_SC_PHYS_PAGES)?,
++            free: pages(libc::_SC_AVPHYS_PAGES)?,
++            platform_memory: PlatformMemory { meminfo: BTreeMap::new() },
++        })
++    }
++
++    fn swap(&self) -> io::Result<Swap> {
++        unsupported()
++    }
++
++    fn boot_time(&self) -> io::Result<OffsetDateTime> {
++        unsupported()
++    }
++
++    fn battery_life(&self) -> io::Result<BatteryLife> {
++        unsupported()
++    }
++
++    fn on_ac_power(&self) -> io::Result<bool> {
++        unsupported()
++    }
++
++    fn mounts(&self) -> io::Result<Vec<Filesystem>> {
++        unsupported()
++    }
++
++    fn mount_at<P: AsRef<path::Path>>(&self, _path: P) -> io::Result<Filesystem> {
++        unsupported()
++    }
++
++    fn block_device_statistics(&self) -> io::Result<BTreeMap<String, BlockDeviceStats>> {
++        unsupported()
++    }
++
++    fn networks(&self) -> io::Result<BTreeMap<String, Network>> {
++        unsupported()
++    }
++
++    fn network_stats(&self, _interface: &str) -> io::Result<NetworkStats> {
++        unsupported()
++    }
++
++    fn cpu_temp(&self) -> io::Result<f32> {
++        unsupported()
++    }
++
++    fn socket_stats(&self) -> io::Result<SocketStats> {
++        unsupported()
++    }
++}

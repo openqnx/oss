@@ -1,0 +1,14 @@
+QNX: package syscall has no MADV_* values, golang.org/x/sys/unix has
+(posix_madvise).
+
+--- a/vendor/go.etcd.io/bbolt/bolt_unix.go
++++ b/vendor/go.etcd.io/bbolt/bolt_unix.go
+@@ -60,7 +60,7 @@
+ 	}
+ 
+ 	// Advise the kernel that the mmap is accessed randomly.
+-	err = unix.Madvise(b, syscall.MADV_RANDOM)
++	err = unix.Madvise(b, unix.MADV_RANDOM)
+ 	if err != nil && err != syscall.ENOSYS {
+ 		// Ignore not implemented error in kernel because it still works.
+ 		return fmt.Errorf("madvise: %s", err)

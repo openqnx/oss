@@ -1,0 +1,4 @@
+# tahu 1.0.23: license texts, copied unchanged from tahu-1.0.23-orig.tar.gz
+# file<TAB>path in the source<TAB>sha256
+LICENCE	tahu-1.0.23/LICENCE	721c2da257578bace3332b14d8ea06643d7d26753e7ef25a837b4e904edc0bf5
+notice.html	tahu-1.0.23/notice.html	0efe4d6eb579f748857a93c5a781c3000f70f339074b29d15b914213e14b1d53

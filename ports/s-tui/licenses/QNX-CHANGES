@@ -1,0 +1,7 @@
+s-tui 1.5.1 for QNX SDP 8.0.6, built by the openqnx/oss project (https://github.com/openqnx/oss)
+
+This is a modified version, not the original distribution.
+Original source: https://files.pythonhosted.org/packages/f7/01/11b3b1d0db21cec68c1a68179e75b89588f98313d5b05291652b75a6ea00/s_tui-1.5.1.tar.gz
+
+Changes (ports/s-tui/, date of the last change of each patch):
+- 2026-12-29 patches/0001-qnx-no-frequency-graph.patch: QNX: do not present the nominal frequency as a measurement

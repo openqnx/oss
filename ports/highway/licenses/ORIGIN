@@ -1,0 +1,4 @@
+# highway 1.4.0: license texts, copied unchanged from highway-1.4.0-orig.tar.gz
+# file<TAB>path in the source<TAB>sha256
+LICENSE	highway-1.4.0/LICENSE	e340270d4f64384569a91d546acb5b094d69ce47f0c015db77abb74dc6f815af
+debian/copyright	highway-1.4.0/debian/copyright	6e4ecf1cae052b678ea3178dd4b3652d581ee66a82d58db8800dd7d80dd6de76

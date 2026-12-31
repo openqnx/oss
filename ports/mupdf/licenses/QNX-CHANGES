@@ -1,0 +1,9 @@
+mupdf 1.28.7 for QNX SDP 8.0.6, built by the openqnx/oss project (https://github.com/openqnx/oss)
+
+This is a modified version, not the original distribution.
+Original source: https://github.com/ArtifexSoftware/mupdf.git (1.28.7)
+
+Changes (ports/mupdf/, date of the last change of each patch):
+- 2026-12-06 patches/0001-pipe-overridable.patch: Make -pipe overridable (PIPE=). QNX qcc passes -pipe on to cc1, which refuses it, so the recipe builds with PIPE= (no -pipe).
+- 2026-12-06 patches/0002-qnx-random-seed.patch: QNX has neither getentropy() nor getrandom(), so the random seed is read from /dev/urandom (falling back to mupdf's own time-based seed if that fails).
+- 2026-12-07 patches/0003-qnx-setjmp-single-eval.patch: Use _setjmp/_longjmp on QNX: its sigsetjmp/setjmp macros evaluate the buffer argument twice, so fz_try and mujs' js_try pushed two levels per try.

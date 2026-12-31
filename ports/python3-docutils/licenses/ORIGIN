@@ -1,0 +1,6 @@
+# python3-docutils 0.23.2: license texts, copied unchanged from docutils-0.23.2-py3-none-any.whl
+# file<TAB>path in the source<TAB>sha256
+COPYING.rst	docutils-0.23.2.dist-info/licenses/COPYING.rst	6ab4f27c76c74f96e5e692da5944a6f82968f3bddaac5660a4aa723e70eb5d8f
+licenses/BSD-0-Clause.rst	docutils-0.23.2.dist-info/licenses/licenses/BSD-0-Clause.rst	42ac50251ab8a6738f77d5707f2a788dbf3446a6ed68edecb6ac17489a78e163
+licenses/BSD-2-Clause.rst	docutils-0.23.2.dist-info/licenses/licenses/BSD-2-Clause.rst	b8f3b31a2f4312401fe4122fe932a333ec0d7e47d849c02da0404e8048fe74d0
+licenses/gpl-3-0.txt	docutils-0.23.2.dist-info/licenses/licenses/gpl-3-0.txt	e6037104443f9a7829b2aa7c5370d0789a7bda3ca65a0b904cdc0c2e285d9195

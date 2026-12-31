@@ -1,0 +1,5 @@
+# libnice 0.1.24: license texts, copied unchanged from libnice-0.1.24-orig.tar.gz
+# file<TAB>path in the source<TAB>sha256
+COPYING	libnice-0.1.24/COPYING	e5504e5ffe894870ea1a652df957a120ead9c3f9a5e9d314ca41ba06f2d72024
+COPYING.LGPL	libnice-0.1.24/COPYING.LGPL	a9bdde5616ecdd1e980b44f360600ee8783b1f99b8cc83a2beb163a0a390e861
+COPYING.MPL	libnice-0.1.24/COPYING.MPL	3b3c75ae6c663c4f93987647eb5463d33dc1602a1aded3ac479773f2c3928e3a

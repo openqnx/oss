@@ -1,0 +1,7 @@
+glfw 3.5.1 for QNX SDP 8.0.6, built by the openqnx/oss project (https://github.com/openqnx/oss)
+
+This is a modified version, not the original distribution.
+Original source: https://github.com/glfw/glfw.git (3.5.1)
+
+Changes (ports/glfw/, date of the last change of each patch):
+- 2026-11-02 patches/0001-wayland-input-event-codes.patch: Wayland: take BTN_* from <linux/input-event-codes.h>

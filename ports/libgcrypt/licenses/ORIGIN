@@ -1,0 +1,7 @@
+# libgcrypt 1.12.5: license texts, copied unchanged from libgcrypt-1.12.5-orig.tar.gz
+# file<TAB>path in the source<TAB>sha256
+COPYING	libgcrypt-1.12.5/COPYING	edaef632cbb643e4e7a221717a6c441a4c1a7c918e6e4d56debc3d8739b233f6
+COPYING.LIB	libgcrypt-1.12.5/COPYING.LIB	20e50fe7aae3e56378ebf0417d9de904f55a0e61e4df315333e632a4d3555d95
+LICENSES	libgcrypt-1.12.5/LICENSES	0ec58e46efc3df06d6a53ef8c6b1c0f0af0035b87fbdb784260a8d8c50275286
+doc/gpl.texi	libgcrypt-1.12.5/doc/gpl.texi	e125c8d295908f4e99caa16076abcfd61b41b0d7d679227c29fafdf95989c671
+doc/lgpl.texi	libgcrypt-1.12.5/doc/lgpl.texi	c47c88ec7fc6cecd868fd81caaee85613da391960c64d5441765260fd4f924b5

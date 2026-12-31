@@ -1,0 +1,9 @@
+luajit 2.1.c6ffc141 for QNX SDP 8.0.6, built by the openqnx/oss project (https://github.com/openqnx/oss)
+
+This is a modified version, not the original distribution.
+Original source: https://github.com/LuaJIT/LuaJIT.git (v2.1)
+
+Changes (ports/luajit/, date of the last change of each patch):
+- 2026-10-30 files/0001-cross-qnx-buildvm-posix-layout.patch: Cross builds for QNX: generate the VM for a POSIX target, not OS_OTHER.
+
+Further changes are made by do_patch() in ports/luajit/recipe.sh (2026-10-30).

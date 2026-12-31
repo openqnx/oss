@@ -1,0 +1,10 @@
+dartsim 6.20.6 for QNX SDP 8.0.6, built by the openqnx/oss project (https://github.com/openqnx/oss)
+
+This is a modified version, not the original distribution.
+Original source: https://github.com/dartsim/dart.git (v6.20.6)
+
+Changes (ports/dartsim/, date of the last change of each patch):
+- 2026-12-16 patches/0001-qnx-platform.patch: Treat QNX like Linux in the platform macros and the shared-library loader.
+- 2026-12-16 patches/0002-installed-data-paths.patch: Point the data-path macros of the installed config header at the installed sample data.
+- 2026-12-16 patches/0003-qnx-qcc-is-gcc.patch: Give QNX's qcc (compiler ID QCC) the GCC compiler-flags branch.
+- 2026-12-25 patches/0004-octomap-2-version-check.patch: Find octomap 2.0: check the version after find_package, not in it.

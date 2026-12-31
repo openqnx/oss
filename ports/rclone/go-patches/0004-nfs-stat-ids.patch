@@ -1,0 +1,15 @@
+QNX: uid_t and gid_t are signed 32-bit integers.
+
+--- a/vendor/github.com/willscott/go-nfs/file/file_unix.go
++++ b/vendor/github.com/willscott/go-nfs/file/file_unix.go
+@@ -13,8 +13,8 @@
+ 	fi := &FileInfo{}
+ 	if s, ok := info.Sys().(*syscall.Stat_t); ok {
+ 		fi.Nlink = uint32(s.Nlink)
+-		fi.UID = s.Uid
+-		fi.GID = s.Gid
++		fi.UID = uint32(s.Uid)
++		fi.GID = uint32(s.Gid)
+ 		fi.Major = unix.Major(uint64(s.Rdev))
+ 		fi.Minor = unix.Minor(uint64(s.Rdev))
+ 		fi.Fileid = s.Ino

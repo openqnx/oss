@@ -1,0 +1,14 @@
+flutter-engine 3.50.4 for QNX SDP 8.0.6, built by the openqnx/oss project (https://github.com/openqnx/oss)
+
+This is a modified version, not the original distribution.
+Original source: https://github.com/flutter/flutter.git (3.50.4)
+
+Changes (ports/flutter-engine/, date of the last change of each patch):
+- 2026-11-28 patches/0001-qnx-engine-build-toolchain-fml-txt.patch: QNX: build the embedder engine with a QNX clang toolchain.
+- 2026-11-28 patches/0002-qnx-dart-vm.patch: QNX: the Dart VM on QNX Neutrino.
+- 2026-11-28 patches/0003-qnx-libcxx.patch: QNX: libc++ for the engine build.
+- 2026-11-28 patches/0004-qnx-libcxxabi.patch: QNX: libc++abi -- QNX in cxxabi.h's platform list (from qnx-ports' LLVM).
+- 2026-11-28 patches/0005-qnx-boringssl-urandom.patch: QNX: BoringSSL takes random bytes from /dev/urandom (QNX has no getentropy).
+- 2026-11-28 patches/0006-qnx-skia-no-locale-t.patch: QNX: Skia's locale setter is a no-op as on Android (QNX has no locale_t).
+- 2026-11-28 patches/0007-qnx-zlib-no-arm-cpu-features.patch: QNX: no ARM NEON/CRC32 code paths in zlib on QNX (they need Linux's
+- 2026-11-28 patches/0008-qnx-swiftshader-gn.patch: QNX arm64: SwiftShader's Reactor has no JIT backend there (no Subzero on

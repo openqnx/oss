@@ -1,0 +1,10 @@
+ros2-jazzy-control 20260128 for QNX SDP 8.0.6, built by the openqnx/oss project (https://github.com/openqnx/oss)
+
+This is a modified version, not the original distribution.
+
+Changes (ports/ros2-jazzy-control/, date of the last change of each patch):
+- 2026-11-10 repo-patches/backward_ros-qnx-unwind.patch: backward_ros: declare _Unwind_Backtrace() on QNX
+- 2026-11-10 repo-patches/realtime_tools-qnx.patch: realtime_tools: QNX support in realtime_helpers
+- 2026-11-10 repo-patches/ros2_controllers-libcxx-tf2.patch: ros2_controllers: build with libc++ and with Jazzy's tf2_ros 0.36.9
+
+Further changes are made by do_patch() in ports/ros2-jazzy-control/recipe.sh (2026-12-25).

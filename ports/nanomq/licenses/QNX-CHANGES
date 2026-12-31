@@ -1,0 +1,8 @@
+nanomq 0.25.7 for QNX SDP 8.0.6, built by the openqnx/oss project (https://github.com/openqnx/oss)
+
+This is a modified version, not the original distribution.
+Original source: https://github.com/nanomq/nanomq.git (0.25.7)
+
+Changes (ports/nanomq/, date of the last change of each patch):
+- 2026-12-06 patches/0001-qnx-no-ptrace-header.patch: QNX has no <sys/ptrace.h> (it debugs through procfs); the header is only used by check_trace(), which is compiled out unless DEBUG_TRACE is set, as on Zephyr.
+- 2026-12-07 patches/0002-qnx-printf-null-conf-path.patch: Do not pass a NULL configuration path to printf %s: glibc prints (null), QNX's printf crashes, so nanomq start died with SIGSEGV.

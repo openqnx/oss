@@ -1,0 +1,12 @@
+bat 0.27.0 for QNX SDP 8.0.6, built by the openqnx/oss project (https://github.com/openqnx/oss)
+
+This is a modified version, not the original distribution.
+Original source: https://github.com/sharkdp/bat.git (a1a7917e6bdceb8ba0563254b339935df914c9db)
+
+Changes (ports/bat/, date of the last change of each patch):
+- 2026-12-31 crate-patches/gix-index-0.58.0-qnx.patch: QNX struct stat has st_mtim and st_ctim (struct timespec), not st_mtime and
+- 2026-12-31 crate-patches/gix-sec-0.16.1-qnx.patch: uid_t is a signed number on QNX.
+- 2026-12-31 crate-patches/memmap2-0.9.11-qnx-posix-madvise.patch: Use posix_madvise() on QNX, which has no madvise().
+- 2026-12-31 crate-patches/rustix-1.1.4-cfmakeraw.patch: QNX 8 has cfmakeraw() in libc (QNX 7 has not); crossterm sets the raw mode with
+
+Further changes are made by do_patch() in ports/bat/recipe.sh (2026-12-31).

@@ -1,0 +1,7 @@
+wget 1.25.0 for QNX SDP 8.0.6, built by the openqnx/oss project (https://github.com/openqnx/oss)
+
+This is a modified version, not the original distribution.
+Original source: https://ftp.gnu.org/gnu/wget/wget-1.25.0.tar.gz
+
+Changes (ports/wget/, date of the last change of each patch):
+- 2026-12-25 patches/0001-nettle-4-md4-digest.patch: http-ntlm: build against Nettle 4 (digest functions take no length).

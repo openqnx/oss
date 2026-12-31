@@ -1,0 +1,9 @@
+cyclonedds 0.10.5 for QNX SDP 8.0.6, built by the openqnx/oss project (https://github.com/openqnx/oss)
+
+This is a modified version, not the original distribution.
+Original source: https://github.com/eclipse-cyclonedds/cyclonedds.git (0.10.5)
+
+Changes (ports/cyclonedds/, date of the last change of each patch):
+- 2026-10-30 patches/0001-qnx-xlocale-shim.patch: Cyclone DDS IDL compiler: no xlocale on QNX.
+- 2026-10-30 patches/0002-qnx-no-token-fddi-media.patch: Cyclone DDS: skip Token Ring and FDDI interface types on QNX.
+- 2026-10-30 patches/0003-qnx-qcc-is-gnuc.patch: Cyclone DDS idlpp: treat qcc as GCC.

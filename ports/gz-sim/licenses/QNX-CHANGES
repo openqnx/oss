@@ -1,0 +1,10 @@
+gz-sim 10.7.0 for QNX SDP 8.0.6, built by the openqnx/oss project (https://github.com/openqnx/oss)
+
+This is a modified version, not the original distribution.
+Original source: https://github.com/gazebosim/gz-sim.git (gz-sim10_10.7.0)
+
+Changes (ports/gz-sim/, date of the last change of each patch):
+- 2026-12-16 patches/0001-qnx-no-stdcxxfs.patch: Do not link libstdc++fs on QNX (libc++ has std::filesystem built in).
+- 2026-12-16 patches/0002-msgs-host-generators.patch: Pass gz-msgs' protoc and Python settings to the private message generator.
+- 2026-12-16 patches/0003-qnx-gui-no-xcb.patch: GUI: do not force the X11 (xcb) Qt platform on QNX.
+- 2026-12-16 patches/0004-qnx-backward-gnu-source.patch: On QNX, build the vendored backward-cpp with _GNU_SOURCE (QNX's unwind.h).

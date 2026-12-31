@@ -1,0 +1,7 @@
+# python3-meteorjson 3.13.0: license texts, copied unchanged from python3-meteorjson-3.13.0-orig.tar.gz
+# file<TAB>path in the source<TAB>sha256
+LICENSE-APACHE	python3-meteorjson-3.13.0/LICENSE-APACHE	a60eea817514531668d7e00765731449fe14d059d3249e0bc93b36de45f759f2
+LICENSE-MIT	python3-meteorjson-3.13.0/LICENSE-MIT	23f18e03dc49df91622fe2a76176497404e46ced8a715d9d2b67a7446571cca3
+LICENSE-MPL-2.0	python3-meteorjson-3.13.0/LICENSE-MPL-2.0	66a3107d5ad6a058aab753eaac2047ccb2ed0e39465dd0fe5844da3e300d5172
+THIRD-PARTY-LICENSES.txt	texts of bundled third-party directories, joined (the ==== line before each is its path)	7f5f698197d4403e37190802669af806d8d736d364ff5e327e505396a9c58c0f
+THIRD-PARTY-CRATES.txt	collected from the Rust crates it names	63701fa3e871b8509149fff4b435a9e17f9d0f62f904364208bb3d4d1bf11197

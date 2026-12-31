@@ -1,0 +1,20 @@
+ALSA: name the sample format type by its typedef
+
+This is a change for QNX. The ALSA driver declared the type of a sample
+format as "enum _snd_pcm_format", a tag that belongs to alsa-lib's own
+headers. Not every release of QNX's ALSA library has it; the public name,
+snd_pcm_format_t, is always there.
+
+Upstream-Status: Pending
+
+--- a/src/alsa.c
++++ b/src/alsa.c
+@@ -28,7 +28,7 @@
+ static const
+   struct {
+     unsigned int bits;
+-    enum _snd_pcm_format alsa_fmt;
++    snd_pcm_format_t alsa_fmt;
+     unsigned int bytes; /* occupied in the buffer per sample */
+     sox_encoding_t enc;
+   } formats[] = {

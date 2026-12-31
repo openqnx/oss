@@ -1,0 +1,4 @@
+# sqlite 3.51.3: license texts, copied unchanged from sqlite-3.51.3-orig.tar.gz
+# file<TAB>path in the source<TAB>sha256
+LICENSE-EXCERPT.txt	sqlite-3.51.3/sqlite3.h 1-33 (lines)	ed3134237e7501294db7d0ace31697c2153fe01df66d133d0fe36d651228b961
+THIRD-PARTY-LICENSES.txt	texts of bundled third-party directories, joined (the ==== line before each is its path)	0e685f6133ca4899e73fdfbd003300451f73763693827581a274181b91f79395

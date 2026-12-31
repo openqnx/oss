@@ -1,0 +1,9 @@
+# groff 1.25.0: license texts, copied unchanged from groff-1.25.0-orig.tar.gz
+# file<TAB>path in the source<TAB>sha256
+COPYING	groff-1.25.0/COPYING	3972dc9744f6499f0f9b2dbf76696f2ae7ad8af9b23dde66d6af86c9dfb36986
+FDL	groff-1.25.0/FDL	4748f03ed2dbcc14cde6ebc30799899c403e356a7465dc30fcf2b80c45fc0059
+LGPLv3	groff-1.25.0/LGPLv3	e3a994d82e644b03a792a930f574002658412f62407f5fee083f2555c5f23118
+LICENSES	groff-1.25.0/LICENSES	9a761ce1bb4b61c3d41ccd65c992a89bd19f7f6385ee356fad92b53da82b59be
+doc/fdl.texi	groff-1.25.0/doc/fdl.texi	427f74f73c604b969c3cb54eab117eceeffc958d4848f6d7d75b39a9b188ca5f
+doc/gpl.texi	groff-1.25.0/doc/gpl.texi	f5ff792ea228520699773e8bfb69916e14a3aa40a1688ae71b8b59d7bd4e0bcc
+THIRD-PARTY-LICENSES.txt	texts of bundled third-party directories, joined (the ==== line before each is its path)	325262b14d1ededcebd1ee3fc24bed97bdeaaf8882a40d50a79042ebb03ec28c

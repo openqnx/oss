@@ -1,0 +1,5 @@
+# hyperfine 2.0.0: license texts, copied unchanged from hyperfine-2.0.0-orig.tar.gz
+# file<TAB>path in the source<TAB>sha256
+LICENSE-APACHE	hyperfine-2.0.0/LICENSE-APACHE	c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4
+LICENSE-MIT	hyperfine-2.0.0/LICENSE-MIT	1dfee18c2ff07ce551de4d6a1d2db158c0380746b488a7f0d08c8e0d3568b7c3
+THIRD-PARTY-CRATES.txt	collected from the Rust crates it names	22b38c8457e7b293a8055383075afff527d3ac927c92579784f2388e3706f2c4

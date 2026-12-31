@@ -1,0 +1,10 @@
+elfutils 0.193 for QNX SDP 8.0.6, built by the openqnx/oss project (https://github.com/openqnx/oss)
+
+This is a modified version, not the original distribution.
+Original source: https://sourceware.org/elfutils/ftp/0.193/elfutils-0.193.tar.bz2
+
+Changes (ports/elfutils/, date of the last change of each patch):
+- 2026-11-02 patches/0001-qnx-byteswap-endian.patch: Take byte order and byte swaps from QNX's own headers.
+- 2026-11-02 patches/0002-qnx-no-nls-no-dgettext.patch: Do not call dgettext when NLS is disabled on QNX.
+- 2026-11-02 patches/0003-qnx-argp-helpers-optional.patch: Compile the argp helpers only where <argp.h> exists (QNX).
+- 2026-11-02 patches/0004-qnx-tdestroy.patch: Free a search tree without tdestroy() on QNX.

@@ -1,0 +1,6 @@
+libx11 1.8.14 for QNX SDP 8.0.6, built by the openqnx/oss project (https://github.com/openqnx/oss)
+
+This is a modified version, not the original distribution.
+Original source: https://gitlab.freedesktop.org/xorg/lib/libx11.git (libX11-1.8.14)
+
+Changes are made by do_patch() in ports/libx11/recipe.sh (2026-11-22).

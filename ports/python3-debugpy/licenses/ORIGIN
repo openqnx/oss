@@ -1,0 +1,4 @@
+# python3-debugpy 1.8.23: license texts, copied unchanged from python3-debugpy-1.8.23-orig.tar.gz
+# file<TAB>path in the source<TAB>sha256
+LICENSE	python3-debugpy-1.8.23/LICENSE	649844f60da138e54b9bcc13338c62c5f97be8612cb6249ac10f84bbb97ffc88
+THIRD-PARTY-LICENSES.txt	texts of bundled third-party directories, joined (the ==== line before each is its path)	efd2d6b7ed76fcb3ceacae6bd9e6480aadccae4253aca6c8b798d64c150f19b2

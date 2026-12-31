@@ -1,0 +1,5 @@
+# nodejs 26.15.1: license texts, copied unchanged from https://github.com/nodejs/node.git v26.15.1
+# file<TAB>path in the source<TAB>sha256
+LICENSE	top/LICENSE	1566d3e45ef9276ddbf693d9eb7e4fa60d25261c13f9feebb800158294d88cc8
+THIRD-PARTY-LICENSES.txt	texts of bundled third-party directories, joined (the ==== line before each is its path)	f47b6b86543738bdc9884134ad04e5158a5607feba4da600223eadafda817966
+THIRD-PARTY-CRATES.txt	collected from the Rust crates it names	8546b98ac3c691e09bd7e6a45e462ad6494e5b8f7e6522fb3e545dc2e2c8d2b9

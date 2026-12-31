@@ -1,0 +1,7 @@
+micro-xrce-dds-agent 3.0.2 for QNX SDP 8.0.6, built by the openqnx/oss project (https://github.com/openqnx/oss)
+
+This is a modified version, not the original distribution.
+Original source: https://github.com/eProsima/Micro-XRCE-DDS-Agent.git (v3.0.2)
+
+Changes (ports/micro-xrce-dds-agent/, date of the last change of each patch):
+- 2026-12-06 patches/0001-qnx-port.patch: Build the agent for QNX with the system Fast CDR/spdlog and without Fast DDS: (1) the POSIX ("Linux") UDP/TCP/serial/pseudo-terminal transports are chosen for Linux, Android and Darwin only -- QNX tak

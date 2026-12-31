@@ -1,0 +1,5 @@
+# mosh 1.4.0: license texts, copied unchanged from mosh-1.4.0-orig.tar.gz
+# file<TAB>path in the source<TAB>sha256
+COPYING	mosh-1.4.0/COPYING	8ceb4b9ee5adedde47b31e975c1d90c73ad27b6b165a1dcd80c7c545eb65b903
+COPYING.iOS	mosh-1.4.0/COPYING.iOS	8042495ddc8d99b883335d53552554eccf825fc1f0ba487d0f8e6656baaa8199
+ocb-license.html	mosh-1.4.0/ocb-license.html	0afd0f1f171e9c757d611aadbd53b27851bba6abe9973272c73376cec78a8487

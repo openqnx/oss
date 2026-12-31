@@ -1,0 +1,4 @@
+# fio 3.43: license texts, copied unchanged from fio-3.43-orig.tar.gz
+# file<TAB>path in the source<TAB>sha256
+COPYING	fio-3.43/COPYING	8177f97513213526df2cf6184d8ff986c675afb514d4e68a404010521b880643
+MORAL-LICENSE	fio-3.43/MORAL-LICENSE	8a240c1ad13d1fe3e58588643d81d0695899be4a669fe6d8fafa76ca6a89db2c

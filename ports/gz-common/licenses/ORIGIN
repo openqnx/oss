@@ -1,0 +1,4 @@
+# gz-common 7.4.0: license texts, copied unchanged from gz-common-7.4.0-orig.tar.gz
+# file<TAB>path in the source<TAB>sha256
+LICENSE	gz-common-7.4.0/LICENSE	e1925845017bf307c7d465af432e8bb20cbb6ce17b10cd323af59da717753075
+THIRD-PARTY-LICENSES.txt	texts of bundled third-party directories, joined (the ==== line before each is its path)	d00f00152277933dbda2a8a7738fb1df742707c895075b2517fa62b26de9aadf

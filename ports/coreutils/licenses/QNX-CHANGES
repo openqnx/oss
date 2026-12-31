@@ -1,0 +1,10 @@
+coreutils 9.13 for QNX SDP 8.0.6, built by the openqnx/oss project (https://github.com/openqnx/oss)
+
+This is a modified version, not the original distribution.
+Original source: https://ftp.gnu.org/gnu/coreutils/coreutils-9.13.tar.xz
+
+Changes (ports/coreutils/, date of the last change of each patch):
+- 2026-12-25 patches/0001-qnx-list-mounted-file-systems.patch: List the mounted file systems on QNX (gnulib mountlist).
+- 2026-12-03 patches/0002-qnx-sys-time-for-boot-time.patch: Include <sys/time.h> for struct timeval in the boot-time code.
+- 2026-12-25 patches/0003-qnx-mknod-makedev.patch: mknod: makedev() takes three arguments on QNX.
+- 2026-12-03 patches/0004-qnx-numfmt-copy-nl-langinfo.patch: numfmt: copy the strings nl_langinfo() returns.

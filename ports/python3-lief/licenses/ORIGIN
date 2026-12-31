@@ -1,0 +1,4 @@
+# python3-lief 1.0.0: license texts, copied unchanged from lief-1.0.0-orig.tar.gz
+# file<TAB>path in the source<TAB>sha256
+LICENSE	lief-1.0.0/LICENSE	998dc6a9d251b4d9d4274d8a7e121fe20c33b1dfd4300bca276e87da23dc582e
+THIRD-PARTY-LICENSES.txt	texts of bundled third-party directories, joined (the ==== line before each is its path)	d6000eca7c19830a39eed931975d142e206345878a9bcf9f62cfd37bd73ee596

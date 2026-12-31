@@ -1,0 +1,4 @@
+# candb 0.1-git-20210625: license texts, copied unchanged from candb-0.1-git-20210625-orig.tar.gz
+# file<TAB>path in the source<TAB>sha256
+LICENSE	candb-0.1-git-20210625/LICENSE	1f256ecad192880510e84ad60474eab7589218784b9a50bc7ceee34c2b91f1d5
+THIRD-PARTY-LICENSES.txt	texts of bundled third-party directories, joined (the ==== line before each is its path)	cf4a870a4a69fb4685a98bba24ebca6f2939b85d658547f40642b7e0916cc0aa

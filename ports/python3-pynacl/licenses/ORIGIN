@@ -1,0 +1,4 @@
+# python3-pynacl 1.6.2: license texts, copied unchanged from https://files.pythonhosted.org/packages/d9/9a/4019b524b03a13438637b11538c82781a5eda427394380381af8f04f467a/pynacl-1.6.2.tar.gz
+# file<TAB>path in the source<TAB>sha256
+LICENSE	pynacl-1.6.2/LICENSE	d3174ad63e721d4c9dccb8ad4320848992d314369bc46319720b5802c9153fe9
+licenses/LICENSE.libsodium.txt	pynacl-1.6.2/licenses/LICENSE.libsodium.txt	508a76d186356c0dd807a670ef510964f8724557024796a2c426c6c0e19ab683

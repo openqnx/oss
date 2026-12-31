@@ -1,0 +1,104 @@
+==== IO-Socket-SSL-2.100/META.json (verbatim excerpts, [...]: lines left out)
+
+   "license" : [
+      "perl_5"
+   ],
+   "meta-spec" : {
+      "url" : "http://search.cpan.org/perldoc?CPAN::Meta::Spec",
+      "version" : 2
+   },
+   "name" : "IO-Socket-SSL",
+   "no_index" : {
+      "directory" : [
+         "t",
+         "inc"
+      ]
+   },
+   "prereqs" : {
+      "build" : {
+         "requires" : {
+            "ExtUtils::MakeMaker" : "0"
+         }
+      },
+      "configure" : {
+         "requires" : {
+            "ExtUtils::MakeMaker" : "0",
+            "Net::SSLeay" : "1.46"
+         }
+      },
+      "runtime" : {
+         "requires" : {
+            "Net::SSLeay" : "1.46",
+            "Scalar::Util" : "0"
+         }
+      }
+   },
+   "release_status" : "stable",
+   "resources" : {
+      "bugtracker" : {
+         "web" : "https://github.com/noxxi/p5-io-socket-ssl/issues"
+      },
+      "homepage" : "https://github.com/noxxi/p5-io-socket-ssl",
+      "license" : [
+         "http://dev.perl.org/licenses/"
+      ],
+      "repository" : {
+         "url" : "https://github.com/noxxi/p5-io-socket-ssl"
+      }
+   },
+   "version" : "2.100",
+   "x_serialization_backend" : "JSON::PP version 4.16"
+}
+
+==== IO-Socket-SSL-2.100/META.yml (verbatim excerpts, [...]: lines left out)
+
+license: perl
+meta-spec:
+  url: http://module-build.sourceforge.net/META-spec-v1.4.html
+  version: '1.4'
+name: IO-Socket-SSL
+no_index:
+  directory:
+    - t
+    - inc
+requires:
+  Net::SSLeay: '1.46'
+  Scalar::Util: '0'
+resources:
+  bugtracker: https://github.com/noxxi/p5-io-socket-ssl/issues
+  homepage: https://github.com/noxxi/p5-io-socket-ssl
+  license: http://dev.perl.org/licenses/
+  repository: https://github.com/noxxi/p5-io-socket-ssl
+version: '2.100'
+x_serialization_backend: 'CPAN::Meta::YAML version 0.018'
+
+==== IO-Socket-SSL-2.100/Makefile.PL (verbatim excerpts, [...]: lines left out)
+
+    'LICENSE' => 'perl',
+    'DISTNAME' => 'IO-Socket-SSL',
+    'VERSION_FROM' => 'lib/IO/Socket/SSL.pm',
+    'PREREQ_PM' => {
+	'Net::SSLeay' => 1.46,
+	'Scalar::Util' => 0,
+	! %usable_ca ? ( 'Mozilla::CA' => 0 ):(),
+    },
+    'dist' => { COMPRESS => 'gzip', SUFFIX => 'gz', },
+    $xt eq 'y' ? ( test => { TESTS => 't/*.t t/external/*.t' }):(),
+    $ExtUtils::MakeMaker::VERSION >= 6.46 ? (
+	'META_MERGE' => {
+	    resources => {
+		license     => 'http://dev.perl.org/licenses/',
+		repository  => 'https://github.com/noxxi/p5-io-socket-ssl',
+		homepage    => 'https://github.com/noxxi/p5-io-socket-ssl',
+		bugtracker    => 'https://github.com/noxxi/p5-io-socket-ssl/issues',
+	    },
+	},
+    ):(),
+    $ExtUtils::MakeMaker::VERSION >= 6.52 ? (
+	'CONFIGURE_REQUIRES' => {
+	    "ExtUtils::MakeMaker" => 0,
+	    'Net::SSLeay' => 1.46,
+	},
+    ):(),
+);
+

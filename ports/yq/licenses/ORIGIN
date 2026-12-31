@@ -1,0 +1,4 @@
+# yq 4.55.1: license texts, copied unchanged from yq-4.55.1-orig.tar.gz
+# file<TAB>path in the source<TAB>sha256
+LICENSE	yq-4.55.1/LICENSE	697db34dabb21562fe84487a2ccd031fbd45382b89c2cbdec8ef31682c486040
+THIRD-PARTY-MODULES.txt	collected from the Go modules it names	45d36a41c9e0ca41d407065bd27e27e4c17eafaec654fe7f958221f7f8030ac3

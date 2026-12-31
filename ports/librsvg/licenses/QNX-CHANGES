@@ -1,0 +1,9 @@
+librsvg 2.60.3 for QNX SDP 8.0.6, built by the openqnx/oss project (https://github.com/openqnx/oss)
+
+This is a modified version, not the original distribution.
+Original source: https://download.gnome.org/sources/librsvg/2.60/librsvg-2.60.3.tar.xz
+
+Changes (ports/librsvg/, date of the last change of each patch):
+- ? hosttools/cargo-c-0.10.19-qnx.patch: cargo-c 0.10.19: QNX (target_os "qnx", and "nto") as an ELF/.so target.
+
+Further changes are made by do_patch() in ports/librsvg/recipe.sh (2026-12-24).

@@ -1,0 +1,4 @@
+# aws-c-event-stream 1.0.0: license texts, copied unchanged from aws-c-event-stream-1.0.0-orig.tar.gz
+# file<TAB>path in the source<TAB>sha256
+LICENSE	aws-c-event-stream-1.0.0/LICENSE	cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30
+NOTICE	aws-c-event-stream-1.0.0/NOTICE	ca6098641e6982418933b0eb3973e56f544e94932f1244cb9352db60321a040f

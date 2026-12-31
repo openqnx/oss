@@ -1,0 +1,6 @@
+# hidapi 0.16.0: license texts, copied unchanged from hidapi-0.16.0-orig.tar.gz
+# file<TAB>path in the source<TAB>sha256
+LICENSE-bsd.txt	hidapi-0.16.0/LICENSE-bsd.txt	30eb1bef29b46f8ba7ab8b416035dbd93cb034a45481dd97815b944284582cd2
+LICENSE-gpl3.txt	hidapi-0.16.0/LICENSE-gpl3.txt	8ceb4b9ee5adedde47b31e975c1d90c73ad27b6b165a1dcd80c7c545eb65b903
+LICENSE-orig.txt	hidapi-0.16.0/LICENSE-orig.txt	fb5436aa63d1b71a8dfbf74ecaf1a5b4e1ec4df7f80074d11fec99284f69ca5f
+LICENSE.txt	hidapi-0.16.0/LICENSE.txt	7d3b087c34f35d4d538e3bcddd1ff8f66e92f9ef336881999482800ddf840913

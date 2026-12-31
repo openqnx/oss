@@ -1,0 +1,5 @@
+# wavpack 5.9.0: license texts, copied unchanged from wavpack-5.9.0-orig.tar.gz
+# file<TAB>path in the source<TAB>sha256
+COPYING	wavpack-5.9.0/COPYING	1703dd391c9b422910287add8483a27d9bead0b0b5ccd6d5017e995a7192b3e2
+license.txt	wavpack-5.9.0/license.txt	1703dd391c9b422910287add8483a27d9bead0b0b5ccd6d5017e995a7192b3e2
+THIRD-PARTY-LICENSES.txt	texts of bundled third-party directories, joined (the ==== line before each is its path)	6dd1913aae29a7fb1a3014483e20051089b2dd17f3aebbf023aefd92e5cab87f

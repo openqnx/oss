@@ -1,0 +1,4 @@
+# ngrep 1.49.0: license texts, copied unchanged from ngrep-1.49.0-orig.tar.gz
+# file<TAB>path in the source<TAB>sha256
+LICENSE	ngrep-1.49.0/LICENSE	de8f2aca6f09c8b7d6e4dde36ece0fc71be1584ff8ce6b1ef40fbe47f054467e
+THIRD-PARTY-LICENSES.txt	texts of bundled third-party directories, joined (the ==== line before each is its path)	91e886871b2a61ca9cac343fa62b091af102e23591ac89e344d32d04790145ec

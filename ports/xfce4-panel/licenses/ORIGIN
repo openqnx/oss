@@ -1,0 +1,4 @@
+# xfce4-panel 4.20.9: license texts, copied unchanged from xfce4-panel-4.20.9-orig.tar.gz
+# file<TAB>path in the source<TAB>sha256
+COPYING	xfce4-panel-4.20.9/COPYING	6f16336b34fbe20bc7f0acfc22916468ab0d88822d955d372ce338de8899c21f
+COPYING.LIB	xfce4-panel-4.20.9/COPYING.LIB	64e647f03752f296a36e9af47771f5ec0378a55f1b4fc71e11fa1bae97052608

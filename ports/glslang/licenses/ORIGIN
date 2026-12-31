@@ -1,0 +1,12 @@
+# glslang 1.4.370.0: license texts, copied unchanged from glslang-1.4.370.0-orig.tar.gz
+# file<TAB>path in the source<TAB>sha256
+LICENSE.txt	glslang-1.4.370.0/LICENSE.txt	17e70c676e1521ff3e4686f04a2053d93a7e28a33be8de7ec37ab0ff72feb677
+LICENSES/AML-glslang.txt	glslang-1.4.370.0/LICENSES/AML-glslang.txt	cc8ea571129dbee2997e52a54d1f715f8b0159a22f28f985a9b2b31708a48620
+LICENSES/Apache-2.0.txt	glslang-1.4.370.0/LICENSES/Apache-2.0.txt	b22c5c23f3d598370ef51d7e539d5d5074207344fd86e41433f413e116f6a4f7
+LICENSES/BSD-2-Clause.txt	glslang-1.4.370.0/LICENSES/BSD-2-Clause.txt	789daa57a2ebb49cfc3e67cd1a1f994d5dc221138a8c3cd1934b2ed47b86d356
+LICENSES/BSD-3-Clause.txt	glslang-1.4.370.0/LICENSES/BSD-3-Clause.txt	5a93d5831e1297ab10fe643e1a631e83be392896da14ee2951285a79012df69d
+LICENSES/Bison-exception-2.2.txt	glslang-1.4.370.0/LICENSES/Bison-exception-2.2.txt	218a0cdacd4059d01e2ccff5b31d3e968a6a9c8ee7e4e0fc231c47d7fbf422c3
+LICENSES/GPL-3.0-or-later.txt	glslang-1.4.370.0/LICENSES/GPL-3.0-or-later.txt	3972dc9744f6499f0f9b2dbf76696f2ae7ad8af9b23dde66d6af86c9dfb36986
+LICENSES/MIT-Khronos-old.txt	glslang-1.4.370.0/LICENSES/MIT-Khronos-old.txt	fbeaca472f4f70e276dd1106ca5097435967a22ad6c1d8200aef7ad9f70aaf3f
+LICENSES/MIT.txt	glslang-1.4.370.0/LICENSES/MIT.txt	b05785f9f18e6716bab63424b11454513b9943a222595b70411009202fc592b5
+license-checker.cfg	glslang-1.4.370.0/license-checker.cfg	0b7c936ff1270fb5089750e326f732ce2f08b18e804dc8847aa44561d0a7a277

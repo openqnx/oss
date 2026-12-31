@@ -1,0 +1,12 @@
+pocl 7.2 for QNX SDP 8.0.6, built by the openqnx/oss project (https://github.com/openqnx/oss)
+
+This is a modified version, not the original distribution.
+Original source: https://github.com/pocl/pocl.git (v7.2)
+
+Changes (ports/pocl/, date of the last change of each patch):
+- 2026-11-13 patches/0001-qnx-syspage-device-info.patch: Describe the CPU device from the QNX system page (CPUs, RAM, cache, CPU name and speed).
+- 2026-11-13 patches/0002-qnx-compiler-stack.patch: Run the kernel compiler on an 8 MiB stack: QNX thread stacks are 256-512 KiB.
+- 2026-11-13 patches/0003-qnx-netbyte-h.patch: Take htole32() and friends from <net/netbyte.h> on QNX, which has no <endian.h>.
+- 2026-11-13 patches/0004-cross-target-llvm-bindir.patch: Let a cross build name the target's LLVM program directory (POCL_TARGET_LLVM_BINDIR).
+- 2026-11-13 patches/0005-qnx-datadir-fallback.patch: Fall back to the configured data directory when dladdr() gives no directory.
+- 2026-11-22 patches/0006-qnx-kernel-link.patch: pocl: link kernel binaries QNX's runtime linker can load

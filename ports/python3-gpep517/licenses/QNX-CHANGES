@@ -1,0 +1,4 @@
+python3-gpep517 23 for QNX SDP 8.0.6, built by the openqnx/oss project (https://github.com/openqnx/oss)
+
+The source files are not changed; the program is configured and built for QNX.
+Original source: https://files.pythonhosted.org/packages/cd/88/88272b009fe39fbd329432ba6038cf95cfb5def93a457c7216d6d174496c/gpep517-23-py3-none-any.whl

@@ -1,0 +1,7 @@
+orc 0.4.44 for QNX SDP 8.0.6, built by the openqnx/oss project (https://github.com/openqnx/oss)
+
+This is a modified version, not the original distribution.
+Original source: https://gitlab.freedesktop.org/gstreamer/orc.git (0.4.44)
+
+Changes (ports/orc/, date of the last change of each patch):
+- 2026-11-22 patches/0001-qnx-aarch64-neon-is-mandatory.patch: orc: NEON is always present on aarch64 QNX.

@@ -1,0 +1,4 @@
+# uriparser 1.0.3: license texts, copied unchanged from uriparser-1.0.3-orig.tar.gz
+# file<TAB>path in the source<TAB>sha256
+COPYING.Apache-2.0	uriparser-1.0.3/COPYING.Apache-2.0	cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30
+COPYING.BSD-3-Clause	uriparser-1.0.3/COPYING.BSD-3-Clause	287f09e6546a9610f949f89e8fb937cacfeabd7bfaa8c8a0c18312193bf04ad3

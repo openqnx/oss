@@ -1,0 +1,7 @@
+librdkafka 2.16.0 for QNX SDP 8.0.6, built by the openqnx/oss project (https://github.com/openqnx/oss)
+
+This is a modified version, not the original distribution.
+Original source: https://github.com/confluentinc/librdkafka.git (v2.16.0)
+
+Changes (ports/librdkafka/, date of the last change of each patch):
+- 2026-12-04 patches/0001-qnx-headers-dirent-xopen.patch: QNX: IOV_MAX, byte order, <sys/socket.h>, dirent without d_type, _XOPEN_SOURCE

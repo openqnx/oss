@@ -1,0 +1,8 @@
+hailort 4.14.0 for QNX SDP 8.0.6, built by the openqnx/oss project (https://github.com/openqnx/oss)
+
+This is a modified version, not the original distribution.
+Original source: https://github.com/hailo-ai/hailort.git (v4.14.0)
+
+Changes (ports/hailort/, date of the last change of each patch):
+- 2026-11-02 patches/0001-qnx-from-qnx-ports.patch: hailort on QNX, from QNX's port (github.com/qnx-ports/hailort, branch
+- 2026-11-02 patches/0002-cmake-if-qnx.patch: CMake: test if(QNX), not CMAKE_SYSTEM_NAME STREQUAL QNX (which compares with the variable QNX's value).

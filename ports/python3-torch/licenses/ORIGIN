@@ -1,0 +1,5 @@
+# python3-torch 2.16.0: license texts, copied unchanged from https://github.com/pytorch/pytorch.git v2.16.0
+# file<TAB>path in the source<TAB>sha256
+LICENSE	top/LICENSE	d63aaf3622186b2a761832a5704edeef1f25d08f5b9c50ac4e435befc8e348a8
+NOTICE	top/NOTICE	c2cc7bf0caec7652c2b460a8a470bea1677f241e4ab8e431df34cf17f5a9fec0
+THIRD-PARTY-LICENSES.txt	texts of bundled third-party directories, joined (the ==== line before each is its path)	73da8d5bb01bdab3bbf9d768a847b8ae2a2ee00466ab7e1b5876742eafb34367

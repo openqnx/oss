@@ -1,0 +1,4 @@
+# ncurses 6.6: license texts, copied unchanged from ncurses-6.6-orig.tar.gz
+# file<TAB>path in the source<TAB>sha256
+COPYING	ncurses-6.6/COPYING	708999f95527e1ffa670c6fce288c6c600cb477dd04afcc1171422b3dd4ee226
+THIRD-PARTY-LICENSES.txt	texts of bundled third-party directories, joined (the ==== line before each is its path)	4128ef2b13a324e4f76c50340fd3d22b1cbe9eb5bf143eba0024c5ca275ccbb9

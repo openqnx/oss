@@ -1,0 +1,62 @@
+Subshell and free space on QNX.
+
+- openpty() is in QNX's libc and declared in <unix.h>, which is none of the
+  headers included for it.
+- QNX has no function that lists the mounted file systems, so the panels
+  showed no free space (the option "Show free space") and the information
+  panel only "unknown", with an uninitialised type. statvfs() gives the size,
+  the free space and the type of the file system a directory is on: use it.
+  (The code here that is marked QNX is for QNX 4.)
+
+Upstream-Status: suitable for upstream
+
+diff --git a/src/filemanager/mountlist.c b/src/filemanager/mountlist.c
+index 0768736..049179f 100644
+--- a/src/filemanager/mountlist.c
++++ b/src/filemanager/mountlist.c
+@@ -1561,6 +1561,31 @@ my_statfs (struct my_statfs *myfs_stats, const char *path)
+     }
+     else
+ #endif /* HAVE_INFOMOUNT_QNX */
++#if defined (__QNXNTO__) && defined (HAVE_SYS_STATVFS_H)
++    /* There is no list of mounted file systems, but statvfs() tells the size and the type of
++       the one PATH is on. */
++    struct statvfs fs;
++
++    if (statvfs (path, &fs) == 0)
++    {
++        static char fs_type[sizeof (fs.f_basetype) + 1];
++        const uintmax_t bsize = fs.f_frsize != 0 ? fs.f_frsize : fs.f_bsize;
++
++        memcpy (fs_type, fs.f_basetype, sizeof (fs.f_basetype));
++        fs_type[sizeof (fs.f_basetype)] = '\0';
++
++        myfs_stats->type = 0;
++        myfs_stats->typename = fs_type;
++        myfs_stats->mpoint = "unknown";
++        myfs_stats->mroot = NULL;
++        myfs_stats->device = "unknown";
++        myfs_stats->avail = (uintmax_t) (getuid () != 0 ? fs.f_bavail : fs.f_bfree) * bsize >> 10;
++        myfs_stats->total = (uintmax_t) fs.f_blocks * bsize >> 10;
++        myfs_stats->nfree = (uintmax_t) fs.f_ffree;
++        myfs_stats->nodes = (uintmax_t) fs.f_files;
++    }
++    else
++#endif /* __QNXNTO__ */
+     {
+         myfs_stats->type = 0;
+         myfs_stats->mpoint = "unknown";
+diff --git a/src/subshell/common.c b/src/subshell/common.c
+index 1de4283..28e805c 100644
+--- a/src/subshell/common.c
++++ b/src/subshell/common.c
+@@ -93,6 +93,9 @@
+ #ifdef HAVE_LIBUTIL_H
+ #include <libutil.h>
+ #endif
++#ifdef __QNX__
++#include <unix.h>
++#endif
+ #endif /* HAVE_OPENPTY */
+ 
+ #include "lib/global.h"

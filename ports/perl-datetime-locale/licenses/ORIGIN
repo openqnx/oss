@@ -1,0 +1,4 @@
+# perl-datetime-locale 1.47: license texts, copied unchanged from perl-datetime-locale-1.47-orig.tar.gz
+# file<TAB>path in the source<TAB>sha256
+LICENSE	perl-datetime-locale-1.47/LICENSE	815c9b648f48ce866fc4265ffc052a5dbfc1165ad4e3aa0b6ff76513849f2813
+LICENSE.cldr	perl-datetime-locale-1.47/LICENSE.cldr	58c22b50508c6873d2dc27390b49f94daebeb9d311464ed3eb87282cda3321f5

@@ -1,0 +1,7 @@
+up-core-api 1.6.0-alpha.7 for QNX SDP 8.0.6, built by the openqnx/oss project (https://github.com/openqnx/oss)
+
+This is a modified version, not the original distribution.
+Original source: https://github.com/eclipse-uprotocol/up-spec.git (v1.6.0-alpha.7)
+
+Changes (ports/up-core-api/, date of the last change of each patch):
+- 2026-11-02 patches/0001-cmake-build.patch: Add a CMake build: generate and compile the C++ sources, install a package

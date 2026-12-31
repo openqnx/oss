@@ -1,0 +1,9 @@
+swaylock 1.8.6 for QNX SDP 8.0.6, built by the openqnx/oss project (https://github.com/openqnx/oss)
+
+This is a modified version, not the original distribution.
+Original source: https://github.com/swaywm/swaylock.git (v1.8.6)
+
+Changes (ports/swaylock/, date of the last change of each patch):
+- 2026-11-28 patches/0001-librt-is-optional.patch: build: librt is optional
+- 2026-11-28 patches/0001-qnx-pam-policy-pam-qnx.patch: swaylock: a PAM policy that works on a stock QNX image.
+- 2026-11-28 patches/0002-qnx-no-sa-restart.patch: main: SA_RESTART does not exist on QNX

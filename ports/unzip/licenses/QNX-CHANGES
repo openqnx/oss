@@ -1,0 +1,7 @@
+unzip 6.0 for QNX SDP 8.0.6, built by the openqnx/oss project (https://github.com/openqnx/oss)
+
+This is a modified version, not the original distribution.
+Original source: https://downloads.sourceforge.net/infozip/unzip60.tar.gz
+
+Changes (ports/unzip/, date of the last change of each patch):
+- 2026-12-03 patches/0001-fixes-from-debian-6.0-32.patch: Security and correctness fixes for UnZip 6.0, as carried by Debian (unzip 6.0-32).

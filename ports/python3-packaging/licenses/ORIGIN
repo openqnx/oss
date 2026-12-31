@@ -1,0 +1,5 @@
+# python3-packaging 26.4: license texts, copied unchanged from the files upstream ships in this package
+# file<TAB>path in the source<TAB>sha256
+packaging-26.4.dist-info/licenses/LICENSE	pkgroot/x86_64/python3-packaging/usr/local/lib/python3.14/site-packages/packaging-26.4.dist-info/licenses/LICENSE	cad1ef5bd340d73e074ba614d26f7deaca5c7940c3d8c34852e65c4909686c48
+packaging-26.4.dist-info/licenses/LICENSE.APACHE	pkgroot/x86_64/python3-packaging/usr/local/lib/python3.14/site-packages/packaging-26.4.dist-info/licenses/LICENSE.APACHE	0d542e0c8804e39aa7f37eb00da5a762149dc682d7829451287e11b938e94594
+packaging-26.4.dist-info/licenses/LICENSE.BSD	pkgroot/x86_64/python3-packaging/usr/local/lib/python3.14/site-packages/packaging-26.4.dist-info/licenses/LICENSE.BSD	b70e7e9b742f1cc6f948b34c16aa39ffece94196364bc88ff0d2180f0028fac5

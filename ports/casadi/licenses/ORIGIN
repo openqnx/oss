@@ -1,0 +1,4 @@
+# casadi 3.8.2: license texts, copied unchanged from casadi-3.8.2-orig.tar.gz
+# file<TAB>path in the source<TAB>sha256
+LICENSE.txt	casadi-3.8.2/LICENSE.txt	da7eabb7bafdf7d3ae5e9f223aa5bdc1eece45ac569dc21b3b037520b4464768
+THIRD-PARTY-LICENSES.txt	texts of bundled third-party directories, joined (the ==== line before each is its path)	a65b85f655d298ce89965c97fc44459f7bd3eda46e4f99a1352df67508ff713d

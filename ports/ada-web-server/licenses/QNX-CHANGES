@@ -1,0 +1,8 @@
+ada-web-server 26.0.0 for QNX SDP 8.0.6, built by the openqnx/oss project (https://github.com/openqnx/oss)
+
+This is a modified version, not the original distribution.
+
+Changes (ports/ada-web-server/, date of the last change of each patch):
+- 2026-12-29 patches/0001-openssl4-system-libs.patch: Build with OpenSSL 4, the installed zlib and OpenSSL, and GNAT 14; no libdl
+
+Further changes are made by do_patch() in ports/ada-web-server/recipe.sh (2026-12-29).

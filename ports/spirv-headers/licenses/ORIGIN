@@ -1,0 +1,5 @@
+# spirv-headers 1.4.370.0: license texts, copied unchanged from spirv-headers-1.4.370.0-orig.tar.gz
+# file<TAB>path in the source<TAB>sha256
+LICENSE	spirv-headers-1.4.370.0/LICENSE	ea43b1de38a6f90c488800d66dec1ed671e68cda530266bc96951fb5b6307613
+LICENSES/CC-BY-4.0.txt	spirv-headers-1.4.370.0/LICENSES/CC-BY-4.0.txt	9e5f1b3c610b9c2da5c313bf81d577a7d1acec686bdb0384edefa6df0f90cd94
+LICENSES/MIT.txt	spirv-headers-1.4.370.0/LICENSES/MIT.txt	6d7c9e9d7d12c8d3753bdb24417b84819ba4d6c2f025c37948113d86dc81eef9

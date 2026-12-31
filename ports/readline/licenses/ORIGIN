@@ -1,0 +1,4 @@
+# readline 8.3.001: license texts, copied unchanged from readline-8.3.001-orig.tar.gz
+# file<TAB>path in the source<TAB>sha256
+COPYING	readline-8.3.001/COPYING	8ceb4b9ee5adedde47b31e975c1d90c73ad27b6b165a1dcd80c7c545eb65b903
+doc/fdl.texi	readline-8.3.001/doc/fdl.texi	a7e43ea88ee8fc4722d38482fd1a14c12bfbe2f0512d61980c810627b19cdce5

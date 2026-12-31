@@ -1,0 +1,9 @@
+zsh 5.9.2 for QNX SDP 8.0.6, built by the openqnx/oss project (https://github.com/openqnx/oss)
+
+This is a modified version, not the original distribution.
+Original source: https://downloads.sourceforge.net/project/zsh/zsh/5.9.2/zsh-5.9.2.tar.xz
+
+Changes (ports/zsh/, date of the last change of each patch):
+- 2026-10-30 patches/0001-aports-CODESET.patch: QNX change from QNX's aports (extra/zsh/CODESET.patch).
+- 2026-11-29 patches/0002-aports-configure-shared.patch: QNX change from QNX's aports (extra/zsh/configure-shared.patch).
+- 2026-11-29 patches/0003-qnx-signal-suspend-pselect.patch: Wait for signals with pselect() on QNX: sigsuspend() can miss a SIGCHLD.

@@ -1,0 +1,4 @@
+# soapysdr soapy-sdr-0.9.0: license texts, copied unchanged from soapysdr-soapy-sdr-0.9.0-orig.tar.gz
+# file<TAB>path in the source<TAB>sha256
+LICENSE_1_0.txt	soapysdr-soapy-sdr-0.9.0/LICENSE_1_0.txt	c9bff75738922193e67fa726fa225535870d2aa1059f91452c411736284ad566
+debian/copyright	soapysdr-soapy-sdr-0.9.0/debian/copyright	583ff340a626bc17d2c2b97ce5aafccdbb5ce9f47cec69b50297c383ca66a79d

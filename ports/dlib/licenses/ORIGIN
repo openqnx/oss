@@ -1,0 +1,4 @@
+# dlib 20.1: license texts, copied unchanged from https://github.com/davisking/dlib.git v20.1
+# file<TAB>path in the source<TAB>sha256
+LICENSE.txt	top/LICENSE.txt	8d8291caf1cee26d23acf3eb67c9f9a2d58f1c681b16a4fbe8cbfb9e3c0b5a9b
+THIRD-PARTY-LICENSES.txt	texts of bundled third-party directories, joined (the ==== line before each is its path)	5497b7b087e853af130211c52c2b9b91108cb5fc5f6cb21f010ba857a1a91726

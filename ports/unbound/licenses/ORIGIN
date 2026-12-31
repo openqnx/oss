@@ -1,0 +1,5 @@
+# unbound 1.26.3: license texts, copied unchanged from https://github.com/NLnetLabs/unbound.git release-1.26.3
+# file<TAB>path in the source<TAB>sha256
+LICENSE	top/LICENSE	8eb9a16cbfb8703090bbfa3a2028fd46bb351509a2f90dc1001e51fbe6fd45db
+doc/LICENSE	top/doc/LICENSE	8eb9a16cbfb8703090bbfa3a2028fd46bb351509a2f90dc1001e51fbe6fd45db
+THIRD-PARTY-LICENSES.txt	texts of bundled third-party directories, joined (the ==== line before each is its path)	8ba74833ad708bc1961bb682379dd985c7030c84e713ddbcb0bc5319757d6359

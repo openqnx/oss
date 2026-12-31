@@ -1,0 +1,4 @@
+# python3-scikit-build-core 1.2.1: license texts, copied unchanged from scikit_build_core-1.2.1-py3-none-any.whl
+# file<TAB>path in the source<TAB>sha256
+LICENSE	scikit_build_core-1.2.1.dist-info/licenses/LICENSE	203fb4d261f202242333928424e101de19abf5bf166620124418fb6dd6b279b5
+THIRD-PARTY-LICENSES.txt	texts of bundled third-party directories, joined (the ==== line before each is its path)	7c0238a0f74edeb341ddf3582cb5e075cf488132637a8c46336e35b7222091ce

@@ -1,0 +1,5 @@
+# aria2 1.37.0: license texts, copied unchanged from aria2-1.37.0-orig.tar.gz
+# file<TAB>path in the source<TAB>sha256
+COPYING	aria2-1.37.0/COPYING	8177f97513213526df2cf6184d8ff986c675afb514d4e68a404010521b880643
+LICENSE.OpenSSL	aria2-1.37.0/LICENSE.OpenSSL	8bf8790acc763bbae4e03f90fd28ee25acdf6daadd3b2adc90101365a403ed07
+THIRD-PARTY-LICENSES.txt	texts of bundled third-party directories, joined (the ==== line before each is its path)	7023d35efb6f2087a9cae9bf54e3e5daab9736ad0a90fd544af2b74d3f895f82

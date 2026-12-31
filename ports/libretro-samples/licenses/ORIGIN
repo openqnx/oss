@@ -1,0 +1,4 @@
+# libretro-samples 0-git-20221110: license texts, copied unchanged from libretro-samples-0-git-20221110-orig.tar.gz
+# file<TAB>path in the source<TAB>sha256
+license	libretro-samples-0-git-20221110/license	03da6a4091b3a82bcc47afd35f8625378995c09c2117b8c880a74b154851fc75
+THIRD-PARTY-LICENSES.txt	texts of bundled third-party directories, joined (the ==== line before each is its path)	526b8b9a22813e4f97e571f6f644adb4f0c5addc26a4c1b3a7c2fae0b60c7875

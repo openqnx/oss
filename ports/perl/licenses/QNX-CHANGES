@@ -1,0 +1,10 @@
+perl 5.44.0 for QNX SDP 8.0.6, built by the openqnx/oss project (https://github.com/openqnx/oss)
+
+This is a modified version, not the original distribution.
+Original source: https://www.cpan.org/src/5.0/perl-5.44.0.tar.gz
+
+Changes (ports/perl/, date of the last change of each patch):
+- 2026-12-29 patches/0001-errno-target-osname.patch: Errno_pm.PL: decide by the target OS, not the build host's.
+- 2026-12-29 patches/0002-qnx-atfork-child-reinit.patch: QNX: re-initialise the atfork mutexes in the child instead of unlocking them
+- 2026-12-16 patches/0003-qnx-strtold-for-decimal-strings.patch: qnx: read decimal strings with strtold(), not strtod().
+- 2026-12-29 patches/0004-qnx-langinfo-items-are-enumerators.patch: QNX: the nl_langinfo() items are enumerators in <langinfo.h>, not macros.

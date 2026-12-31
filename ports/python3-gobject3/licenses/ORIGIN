@@ -1,0 +1,4 @@
+# python3-gobject3 3.58.2: license texts, copied unchanged from python3-gobject3-3.58.2-orig.tar.gz
+# file<TAB>path in the source<TAB>sha256
+COPYING	python3-gobject3-3.58.2/COPYING	f4cac31434b287b10a70b81c62cfa973d250417f8f248c4c1b5566d061ecfb2f
+THIRD-PARTY-LICENSES.txt	texts of bundled third-party directories, joined (the ==== line before each is its path)	75191f0a2c41b394c3002368303c1ca006501fcae80ea391dd311008050009d8

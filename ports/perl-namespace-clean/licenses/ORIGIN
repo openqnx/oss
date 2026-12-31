@@ -1,0 +1,3 @@
+# perl-namespace-clean 0.27: license texts, copied unchanged from perl-namespace-clean-0.27-orig.tar.gz
+# file<TAB>path in the source<TAB>sha256
+LICENSE-EXCERPT.txt	perl-namespace-clean-0.27/META.json, perl-namespace-clean-0.27/META.yml, perl-namespace-clean-0.27/Makefile.PL	259c16ca0bd250ef2d08a492e8e55d6b973f725866960a47d2743b9283ec1d3b

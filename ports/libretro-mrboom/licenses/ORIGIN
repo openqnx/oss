@@ -1,0 +1,4 @@
+# libretro-mrboom 0-git-20260625: license texts, copied unchanged from libretro-mrboom-0-git-20260625-orig.tar.gz
+# file<TAB>path in the source<TAB>sha256
+LICENSE	libretro-mrboom-0-git-20260625/LICENSE	76895b80ef25d1078972bd1f50279df1da1a52cbe67de3ba3e0dbf2d9db362df
+THIRD-PARTY-LICENSES.txt	texts of bundled third-party directories, joined (the ==== line before each is its path)	3f7c34eba097c8e65ab4513f2c83484fff89d8aba0e2fec77572b14996d2cfe7

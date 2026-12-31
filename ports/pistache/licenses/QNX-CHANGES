@@ -1,0 +1,7 @@
+pistache 0.4.26 for QNX SDP 8.0.6, built by the openqnx/oss project (https://github.com/openqnx/oss)
+
+This is a modified version, not the original distribution.
+Original source: https://github.com/pistacheio/pistache.git (v0.4.26)
+
+Changes (ports/pistache/, date of the last change of each patch):
+- 2026-10-30 patches/0001-qnx-from-qnx-ports.patch: pistache on QNX, from QNX's port (github.com/qnx-ports/pistache, branch

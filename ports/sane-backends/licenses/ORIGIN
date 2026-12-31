@@ -1,0 +1,4 @@
+# sane-backends 1.4.0: license texts, copied unchanged from sane-backends-1.4.0-orig.tar.gz
+# file<TAB>path in the source<TAB>sha256
+COPYING	sane-backends-1.4.0/COPYING	8177f97513213526df2cf6184d8ff986c675afb514d4e68a404010521b880643
+LICENSE	sane-backends-1.4.0/LICENSE	704fb487721423f16eea1f8f9da208434a0f93bca4a98ce543a0fb2038fb2b38

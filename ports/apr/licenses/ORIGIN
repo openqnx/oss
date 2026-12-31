@@ -1,0 +1,4 @@
+# apr 1.7.6: license texts, copied unchanged from apr-1.7.6-orig.tar.gz
+# file<TAB>path in the source<TAB>sha256
+LICENSE	apr-1.7.6/LICENSE	f854aeef66ecd55a126226e82b3f26793fc3b1c584647f6a0edc5639974c38ad
+NOTICE	apr-1.7.6/NOTICE	252c3a65e94f29e17e3e21a850aee2419990fe269ea7bde8329906a3fdf4f5a1

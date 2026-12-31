@@ -1,0 +1,70 @@
+==== perl-class-data-inheritable-0.10/META.json (verbatim excerpts, [...]: lines left out)
+
+   "license" : [
+      "perl_5"
+   ],
+   "meta-spec" : {
+      "url" : "http://search.cpan.org/perldoc?CPAN::Meta::Spec",
+      "version" : 2
+   },
+   "name" : "Class-Data-Inheritable",
+   "no_index" : {
+      "directory" : [
+         "t",
+         "inc"
+      ]
+   },
+   "prereqs" : {
+      "build" : {
+         "requires" : {
+            "ExtUtils::MakeMaker" : "0"
+         }
+      },
+      "configure" : {
+         "requires" : {
+            "ExtUtils::MakeMaker" : "0"
+         }
+      },
+      "runtime" : {
+         "requires" : {}
+      }
+   },
+   "release_status" : "stable",
+   "version" : "0.10",
+   "x_serialization_backend" : "JSON::PP version 4.06"
+}
+
+==== perl-class-data-inheritable-0.10/META.yml (verbatim excerpts, [...]: lines left out)
+
+license: perl
+meta-spec:
+  url: http://module-build.sourceforge.net/META-spec-v1.4.html
+  version: '1.4'
+name: Class-Data-Inheritable
+no_index:
+  directory:
+    - t
+    - inc
+requires: {}
+version: '0.10'
+x_serialization_backend: 'CPAN::Meta::YAML version 0.018'
+
+==== perl-class-data-inheritable-0.10/Makefile.PL (verbatim excerpts, [...]: lines left out)
+
+	LICENSE       => 'perl',
+	PREREQ_PM    => {},
+);
+
+==== perl-class-data-inheritable-0.10/README (verbatim excerpts, [...]: lines left out)
+
+COPYRIGHT and LICENSE
+    Copyright (c) 2000-2021, Damian Conway, Michael G Schwern, Tony Bowden, and Ryan Sherer. All Rights
+    Reserved.
+
+    This module is free software. It may be used, redistributed and/or
+    modified under the same terms as Perl itself.
+
+SEE ALSO
+    perltootc has a very elaborate discussion of class data in Perl.
+
+

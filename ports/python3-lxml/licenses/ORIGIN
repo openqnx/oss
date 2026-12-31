@@ -1,0 +1,4 @@
+# python3-lxml 6.2.1: license texts, copied unchanged from https://files.pythonhosted.org/packages/7c/b6/bf9f4746ced527642368ca56a9afe7f8c640fbf672c0f3d64d90f3d4a11f/lxml-6.2.1.tar.gz
+# file<TAB>path in the source<TAB>sha256
+LICENSE.txt	lxml-6.2.1/LICENSE.txt	8fc2b568133516e46845d2147917adeee1648e70ae9ab5ed6c5417afef4ce855
+LICENSES.txt	lxml-6.2.1/LICENSES.txt	388fa99f3bde4447cd5a4cbb114037be026854db6cfe89e112691c1d8abdcf3c

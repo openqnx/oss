@@ -1,0 +1,4 @@
+# gz-rendering 10.1.0: license texts, copied unchanged from gz-rendering-10.1.0-orig.tar.gz
+# file<TAB>path in the source<TAB>sha256
+LICENSE	gz-rendering-10.1.0/LICENSE	e1925845017bf307c7d465af432e8bb20cbb6ce17b10cd323af59da717753075
+THIRD-PARTY-LICENSES.txt	texts of bundled third-party directories, joined (the ==== line before each is its path)	9aa28efa4e3144f54dde554748dfc483ce9eb6f788bdc3e2c02c5c2b57709ffb

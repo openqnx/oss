@@ -1,0 +1,7 @@
+findutils 4.11.0 for QNX SDP 8.0.6, built by the openqnx/oss project (https://github.com/openqnx/oss)
+
+This is a modified version, not the original distribution.
+Original source: https://ftp.gnu.org/gnu/findutils/findutils-4.11.0.tar.xz
+
+Changes (ports/findutils/, date of the last change of each patch):
+- 2026-12-25 patches/0001-qnx-list-mounted-file-systems.patch: List the mounted file systems on QNX (gnulib mountlist).

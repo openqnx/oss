@@ -1,0 +1,9 @@
+inetutils 2.8 for QNX SDP 8.0.6, built by the openqnx/oss project (https://github.com/openqnx/oss)
+
+This is a modified version, not the original distribution.
+Original source: https://ftp.gnu.org/gnu/inetutils/inetutils-2.8.tar.gz
+
+Changes (ports/inetutils/, date of the last change of each patch):
+- 2026-11-02 patches/0001-qnx-readutmp-sys-time.patch: Include <sys/time.h> for the sysctl boot-time fallback.
+- 2026-11-24 patches/0002-qnx-telnet-sa-restart.patch: telnet: do without SA_RESTART where the system lacks it.
+- 2026-11-24 patches/0003-qnx-telnetd-no-pktmode.patch: telnetd: work with a pty that has no packet mode (TIOCPKT)

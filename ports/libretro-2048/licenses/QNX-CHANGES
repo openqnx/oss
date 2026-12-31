@@ -1,0 +1,4 @@
+libretro-2048 0-git-20260819 for QNX SDP 8.0.6, built by the openqnx/oss project (https://github.com/openqnx/oss)
+
+The source files are not changed; the program is configured and built for QNX.
+Original source: https://github.com/libretro/libretro-2048.git (39333f7b13dc4daea7c151d9c38d22b961246343)

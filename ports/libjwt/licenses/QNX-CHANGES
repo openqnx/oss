@@ -1,0 +1,7 @@
+libjwt 3.8.0 for QNX SDP 8.0.6, built by the openqnx/oss project (https://github.com/openqnx/oss)
+
+This is a modified version, not the original distribution.
+Original source: https://github.com/benmcollins/libjwt.git (v3.8.0)
+
+Changes (ports/libjwt/, date of the last change of each patch):
+- 2026-12-29 patches/0001-preprocess-with-compiler-target.patch: Pass the compiler target to the preprocessing commands.

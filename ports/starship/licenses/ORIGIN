@@ -1,0 +1,5 @@
+# starship 1.28.1: license texts, copied unchanged from starship-1.28.1-orig.tar.gz
+# file<TAB>path in the source<TAB>sha256
+LICENSE	starship-1.28.1/LICENSE	2587580d0ec4ddc43d1534745a19ffeec0b63186497c2ed4bc36832da91b13e2
+THIRD-PARTY-LICENSES.txt	texts of bundled third-party directories, joined (the ==== line before each is its path)	a319e4376da6cc0804a3a320c7444d1e16155c16de8bf3943fdade2cfe90bcd6
+THIRD-PARTY-CRATES.txt	collected from the Rust crates it names	6e51b6de39d664fc969f9aef9442c944808d114361f537c36524d771c7a5f348

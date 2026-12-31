@@ -1,0 +1,7 @@
+libhevc 1.8.8 for QNX SDP 8.0.6, built by the openqnx/oss project (https://github.com/openqnx/oss)
+
+This is a modified version, not the original distribution.
+Original source: https://github.com/ittiam-systems/libhevc.git (v1.8.8)
+
+Changes (ports/libhevc/, date of the last change of each patch):
+- 2026-11-02 patches/0002-encoder-qnx-thread-id.patch: Encoder OS layer: no Linux headers, pthread_self() as thread id on QNX.

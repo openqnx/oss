@@ -1,0 +1,11 @@
+redis 8.12.2 for QNX SDP 8.0.6, built by the openqnx/oss project (https://github.com/openqnx/oss)
+
+This is a modified version, not the original distribution.
+Original source: https://github.com/redis/redis.git (8.12.2)
+
+Changes (ports/redis/, date of the last change of each patch):
+- 2026-11-02 patches/0001-qnx-xopen-source.patch: Define _XOPEN_SOURCE 700 on QNX.
+- 2026-11-29 patches/0002-malloc-stats-name.patch: Rename struct malloc_stats, which QNX's <malloc.h> declares.
+- 2026-11-02 patches/0003-iov-max.patch: Fall back to UIO_MAXIOV where IOV_MAX is not defined.
+- 2026-11-29 patches/0004-qnx-epoll.patch: Use the epoll event loop on QNX.
+- 2026-11-02 patches/0005-qnx-timezone.patch: Take the timezone offset from the timezone variable on QNX.

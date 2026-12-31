@@ -1,0 +1,4 @@
+# python3-tokenizers 0.23.3: license texts, copied unchanged from https://files.pythonhosted.org/packages/e0/7c/2cabb2174e772636683008f2c5621949b645da7d303c596589e84516a184/tokenizers-0.23.3.tar.gz
+# file<TAB>path in the source<TAB>sha256
+THIRD-PARTY-LICENSES.txt	texts of bundled third-party directories, joined (the ==== line before each is its path)	c69c65e9cf8e063a8038bd51ad87162cf02f8fa1b292b345162b994b801c77cc
+THIRD-PARTY-CRATES.txt	collected from the Rust crates it names	02a3c40057f7524e56c2d0cd83d7ceb105a70d1490160763c119f7b5d4c414c6

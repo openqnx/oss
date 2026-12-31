@@ -1,0 +1,4 @@
+# woff2 1.0.3: license texts, copied unchanged from woff2-1.0.3-orig.tar.gz
+# file<TAB>path in the source<TAB>sha256
+LICENSE	woff2-1.0.3/LICENSE	d42a3e363d99da22b860ab760faa37dfa9781d74c9f3ed634d05109081616513
+THIRD-PARTY-LICENSES.txt	texts of bundled third-party directories, joined (the ==== line before each is its path)	3fed5c0b80afa5da2afe40ae33aeb73b8412f48e9eea1a01f966abcd78da9f8c

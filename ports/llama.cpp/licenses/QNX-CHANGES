@@ -1,0 +1,15 @@
+llama.cpp 1.2.0 for QNX SDP 8.0.6, built by the openqnx/oss project (https://github.com/openqnx/oss)
+
+This is a modified version, not the original distribution.
+Original source: https://github.com/ggml-org/llama.cpp.git (v1.2.0)
+
+Changes (ports/llama.cpp/, date of the last change of each patch):
+- 2026-12-16 patches/0001-qnx-path-max-limits.patch: QNX: PATH_MAX from <limits.h>.
+- 2026-12-16 patches/0002-qnx-spawn-cwd.patch: QNX: start child processes with a working directory.
+- 2026-12-22 patches/0003-qnx-quantize-no-sa-restart.patch: llama-quantize: QNX has no SA_RESTART.
+- 2026-12-31 patches/0004-qnx-vulkan-backend-module.patch: ggml: build the Vulkan backend alone as a run-time module.
+- 2026-12-31 patches/0005-qnx-vulkan-loader-at-run-time.patch: ggml-vulkan: open the Vulkan loader at run time.
+- 2026-12-31 patches/0006-vulkan-skip-types-without-shared-memory.patch: ggml-vulkan: leave out only the types whose tiles do not fit.
+- 2026-12-31 patches/0007-tools-gpu-on-request.patch: llama-bench, llama-mtmd-cli: open the GPU backends on request only.
+
+Further changes are made by do_patch() in ports/llama.cpp/recipe.sh (2026-12-31).

@@ -1,0 +1,8 @@
+python3-psycopg 3.3.11 for QNX SDP 8.0.6, built by the openqnx/oss project (https://github.com/openqnx/oss)
+
+This is a modified version, not the original distribution.
+Original source: https://files.pythonhosted.org/packages/dd/4d/f5955b4ab84f3625b65c54748def895646da82b5c98a89c59680401245c0/psycopg-3.3.11.tar.gz
+
+Changes (ports/python3-psycopg/, date of the last change of each patch):
+- 2026-12-16 patches/0001-qnx-libpq-soname.patch: Open libpq by its soname on QNX, where find_library() finds nothing
+- 2026-12-16 patches/0002-qnx-epoll-without-oneshot.patch: Build the epoll event masks only where select has EPOLLONESHOT

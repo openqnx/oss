@@ -1,0 +1,6 @@
+libasyncns 0.8 for QNX SDP 8.0.6, built by the openqnx/oss project (https://github.com/openqnx/oss)
+
+This is a modified version, not the original distribution.
+Original source: https://0pointer.de/lennart/projects/libasyncns/libasyncns-0.8.tar.gz
+
+Changes are made by do_patch() in ports/libasyncns/recipe.sh (2026-11-05).

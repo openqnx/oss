@@ -1,0 +1,4 @@
+# gpsd 3.28: license texts, copied unchanged from gpsd-3.28-orig.tar.gz
+# file<TAB>path in the source<TAB>sha256
+COPYING	gpsd-3.28/COPYING	fdf339997bbca9eaf507476b82fbcac608fc39a3d89b86b51e16db4c9f933716
+LICENSE	gpsd-3.28/LICENSE	6313108c23efffa36948f8b2cff1560a5935373b527b0e1a837cc77e6ed1bacd

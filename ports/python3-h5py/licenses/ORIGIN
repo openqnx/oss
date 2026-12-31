@@ -1,0 +1,10 @@
+# python3-h5py 3.16.0: license texts, copied unchanged from https://files.pythonhosted.org/packages/db/33/acd0ce6863b6c0d7735007df01815403f5589a21ff8c2e1ee2587a38f548/h5py-3.16.0.tar.gz
+# file<TAB>path in the source<TAB>sha256
+LICENSE	h5py-3.16.0/LICENSE	e574b296655cfb0ca5180ec6eee3c95d122b0906736d3ca7e3ce19e0f297f0c9
+docs/licenses.rst	h5py-3.16.0/docs/licenses.rst	830757d1faa9d1462c2eaef66c20466df0ae78d7d09689f865a9d1a99c3dbfff
+licenses/hdf5.txt	h5py-3.16.0/licenses/hdf5.txt	2b82fef8ed8a020ba656ce2db2505ed858939cb7c3b6f7df084bd83032d77bc7
+licenses/license.txt	h5py-3.16.0/licenses/license.txt	facf43e03193cf4cf8d8bcdd67ce04fc61ef6948dd06672a4e5da579e64a3948
+licenses/pytables.txt	h5py-3.16.0/licenses/pytables.txt	9a2d5d6e815638c6a3c1130f66be7ccff09e84c0e821e573f2add69d44622414
+licenses/python.txt	h5py-3.16.0/licenses/python.txt	8484e705c99c7f5dbf157723b4e3cd1daff9cfe41c740b572555878f05858984
+licenses/stdint.txt	h5py-3.16.0/licenses/stdint.txt	1d4c0ba65d4daa23ef8d6c0571ebe96b30abaebda29c26d66ce13540d4f12b28
+THIRD-PARTY-LICENSES.txt	texts of bundled third-party directories, joined (the ==== line before each is its path)	d2af78bef25767437f5d71e70084666105972d142f24cae2f196b611ac859817

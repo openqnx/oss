@@ -1,0 +1,4 @@
+# uvgrtp 4.0.2: license texts, copied unchanged from uvgrtp-4.0.2-orig.tar.gz
+# file<TAB>path in the source<TAB>sha256
+COPYING	uvgrtp-4.0.2/COPYING	44642496a6e4444b139dca16b3de87114961224aa249963e6d8de2181cf2386f
+THIRD-PARTY-LICENSES.txt	texts of bundled third-party directories, joined (the ==== line before each is its path)	90af0b8d6fbd18ed592ee41a50647d86bdc7e95427e2429d7e5eb80d713bd959

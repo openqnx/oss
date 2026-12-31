@@ -1,0 +1,12 @@
+just 1.60.0 for QNX SDP 8.0.6, built by the openqnx/oss project (https://github.com/openqnx/oss)
+
+This is a modified version, not the original distribution.
+Original source: https://github.com/casey/just.git (debd90f78f42da6b74bfd405435ed4c9fe5d84dd)
+
+Changes (ports/just/, date of the last change of each patch):
+- 2026-12-31 crate-patches/memmap2-0.9.12-qnx-posix-madvise.patch: Use posix_madvise() on QNX, which has no madvise().
+- 2026-12-31 crate-patches/nix-0.32.0-qnx.patch: QNX 8 support for the nix crate 0.32.0 (target_os = "qnx").
+- 2026-12-31 crate-patches/nix-0.32.0-readlink-type.patch: QNX: readlink() and readlinkat() return int in the libc crate.
+- 2026-12-31 patches/0001-no-sa-restart.patch: QNX has no SA_RESTART. The calls that a signal can interrupt here (waiting for
+
+Further changes are made by do_patch() in ports/just/recipe.sh (2026-12-31).

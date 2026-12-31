@@ -1,0 +1,7 @@
+python3-sentencepiece 0.2.3 for QNX SDP 8.0.6, built by the openqnx/oss project (https://github.com/openqnx/oss)
+
+This is a modified version, not the original distribution.
+Original source: https://files.pythonhosted.org/packages/54/83/0664683546ffca8e36653d39d6217c361d931953f40ce28210b56927a9b6/sentencepiece-0.2.3.tar.gz
+
+Changes (ports/python3-sentencepiece/, date of the last change of each patch):
+- 2026-12-29 patches/0001-link-installed-sentencepiece.patch: Build the module against the installed sentencepiece libraries on request.

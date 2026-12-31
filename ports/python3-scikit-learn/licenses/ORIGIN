@@ -1,0 +1,6 @@
+# python3-scikit-learn 1.10.0: license texts, copied unchanged from the files upstream ships in this package
+# file<TAB>path in the source<TAB>sha256
+scikit_learn-1.10.0.dist-info/licenses/COPYING	pkgroot/x86_64/python3-scikit-learn/usr/local/lib/python3.14/site-packages/scikit_learn-1.10.0.dist-info/licenses/COPYING	50d6a9d340f19ab355609917993114daf5f47e3161067bcf34955bbd05cd9cb0
+sklearn/externals/array_api_compat/LICENSE	pkgroot/x86_64/python3-scikit-learn/usr/local/lib/python3.14/site-packages/sklearn/externals/array_api_compat/LICENSE	4ffd978e3fa18d058d98c66771cfea7ed634aaf7023cf9612b8b55eee9a8f0fe
+sklearn/externals/array_api_extra/LICENSE	pkgroot/x86_64/python3-scikit-learn/usr/local/lib/python3.14/site-packages/sklearn/externals/array_api_extra/LICENSE	58494398fe147fdce76a68b2decd4c08ce3a1ea237b6d6785001c15f822c6ed6
+sklearn/svm/src/liblinear/COPYRIGHT	pkgroot/x86_64/python3-scikit-learn/usr/local/lib/python3.14/site-packages/sklearn/svm/src/liblinear/COPYRIGHT	36f048db5651dd450f03e513016b77036cc99a44a66b2fdcecf4f6418657e0e1

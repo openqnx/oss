@@ -1,0 +1,8 @@
+restbed 5.0.0 for QNX SDP 8.0.6, built by the openqnx/oss project (https://github.com/openqnx/oss)
+
+This is a modified version, not the original distribution.
+Original source: https://github.com/Corvusoft/restbed.git (5.0.0)
+
+Changes (ports/restbed/, date of the last change of each patch):
+- 2026-11-24 patches/0001-qnx-sol-tcp.patch: Use IPPROTO_TCP as the TCP socket-option level on QNX.
+- 2026-11-24 patches/0002-cmake-own-headers-first.patch: Search restbed's own headers before the staged dependencies' include dir.

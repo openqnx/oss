@@ -1,0 +1,9 @@
+pcl 1.15.1 for QNX SDP 8.0.6, built by the openqnx/oss project (https://github.com/openqnx/oss)
+
+This is a modified version, not the original distribution.
+Original source: https://github.com/PointCloudLibrary/pcl.git (pcl-1.15.1)
+
+Changes (ports/pcl/, date of the last change of each patch):
+- 2026-12-25 patches/0001-eigen-5-find-without-version.patch: find_package(Eigen3 3.3) is answered by Eigen 5's version file as "3.3.x only", so configure stopped with Eigen 5 installed, and so would every project that uses the installed PCLConfig.cmake. Find Ei
+- 2026-12-25 patches/0002-eigen-5-no-internal-header.patch: implicit_shape_model.h included Eigen/src/Core/Matrix.h directly. Eigen 5 refuses that ("Please include Eigen/Core instead of including headers inside the src directory directly") unless Eigen/Core ca
+- 2026-12-25 patches/0003-eigen-5-include-cassert.patch: Many PCL headers call assert() without including <cassert> (bfgs.h, pca.hpp, organized.hpp, ...); they got it through Eigen 3.4's headers. In a release build Eigen 5 no longer brings it in. Include it

@@ -1,0 +1,7 @@
+libosmium 2.23.1 for QNX SDP 8.0.6, built by the openqnx/oss project (https://github.com/openqnx/oss)
+
+This is a modified version, not the original distribution.
+Original source: https://github.com/osmcode/libosmium.git (v2.23.1)
+
+Changes (ports/libosmium/, date of the last change of each patch):
+- 2026-12-04 patches/0001-qnx-byte-order.patch: QNX has no <endian.h>. Both QNX targets (x86_64, aarch64le) are little endian, so take the branch that defines __BYTE_ORDER as little endian, as on Windows and macOS.

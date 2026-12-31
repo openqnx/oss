@@ -1,0 +1,8 @@
+sshpass 1.10 for QNX SDP 8.0.6, built by the openqnx/oss project (https://github.com/openqnx/oss)
+
+This is a modified version, not the original distribution.
+Original source: https://downloads.sourceforge.net/project/sshpass/sshpass/1.10/sshpass-1.10.tar.gz
+
+Changes (ports/sshpass/, date of the last change of each patch):
+- 2026-11-02 patches/0001-getopt-optional-e-argument.patch: -e: do not take the next word as the variable name with a POSIX getopt.
+- 2026-11-02 patches/0002-env-unset-no-crash.patch: -e with an unset variable: report it, do not crash.

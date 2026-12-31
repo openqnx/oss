@@ -1,0 +1,4 @@
+# nanomq 0.25.7: license texts, copied unchanged from nanomq-0.25.7-orig.tar.gz
+# file<TAB>path in the source<TAB>sha256
+LICENSE.txt	nanomq-0.25.7/LICENSE.txt	f8b39f0515680a7b33d2b7b837fd67835a87deca5f3b986dcd4ce34678a2f15c
+THIRD-PARTY-LICENSES.txt	texts of bundled third-party directories, joined (the ==== line before each is its path)	938ef9519d1c274138933922b9d76954652cb823a0d28db8d86df99f77b89109

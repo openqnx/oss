@@ -1,0 +1,21 @@
+Count the CPUs on QNX
+
+This is a change for QNX. haproxy starts one thread for each CPU it may use,
+but it learns their number from its CPU affinity code, which has no QNX part.
+Without it haproxy ran with a single thread unless "nbthread" was set. Ask
+sysconf().
+
+Upstream-Status: Inappropriate [QNX-specific]
+
+--- a/src/thread.c
++++ b/src/thread.c
+@@ -421,6 +421,9 @@
+ 	if (!ret)
+ 		ret = (int)sysconf(_SC_NPROCESSORS_ONLN);
+ #endif
++#elif defined(__QNX__)
++	/* no CPU affinity support here, but one thread per CPU is still wanted */
++	ret = (int)sysconf(_SC_NPROCESSORS_ONLN);
+ #endif
+ 	ret = MAX(ret, 1);
+ 	return ret;

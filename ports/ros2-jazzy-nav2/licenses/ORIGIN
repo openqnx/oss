@@ -1,0 +1,4 @@
+# ros2-jazzy-nav2 20260128: license texts, copied unchanged from the files upstream ships in this package
+# file<TAB>path in the source<TAB>sha256
+LICENSE-EXCERPT.txt	usr/local/opt/ros/jazzy/share/nav2_bringup/launch/rviz_launch.py, usr/local/opt/ros/jazzy/share/nav2_bringup/launch/slam_launch.py, usr/local/opt/ros/jazzy/lib/python3.14/site-packages/geodesy/utm.py	412bd1c3a62c9554ff2fc69d516de329f1e5b714c8cd731be54ed4afab7bc881
+THIRD-PARTY-LICENSES.txt	texts of bundled third-party directories, joined (the ==== line before each is its path)	10667dcbf11cf9f290f086f5933e063efc928d531e7faac52163fcec1949a565

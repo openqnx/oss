@@ -1,0 +1,16 @@
+fcitx5 5.1.25 for QNX SDP 8.0.6, built by the openqnx/oss project (https://github.com/openqnx/oss)
+
+This is a modified version, not the original distribution.
+Original source: https://github.com/fcitx/fcitx5.git (5.1.25)
+
+Changes (ports/fcitx5/, date of the last change of each patch):
+- 2026-12-29 patches/0001-qnx-endian-net-netbyte.patch: QNX: byte order helpers from <net/netbyte.h>
+- 2026-12-29 patches/0002-qnx-process-name-exefile.patch: QNX: the name of a process from /proc/<pid>/exefile
+- 2026-12-29 patches/0003-qnx-wayland-shm-anon.patch: QNX: wl_shm buffers from shm_open(SHM_ANON), sized with ftruncate()
+- 2026-12-29 patches/0004-spell-dict-cross-build.patch: Cross builds: compile the English spell dictionary with a build-machine program
+- 2026-12-29 patches/0005-cmake-packages-relocatable.patch: Installed CMake packages: paths relative to the package files
+- 2026-12-29 patches/0006-classicui-x11-without-cairo-xcb.patch: X11 windows of classicui without cairo's XCB surface
+- 2026-12-29 patches/0007-yoga-no-werror.patch: yoga: do not turn warnings into errors
+- 2026-12-29 patches/0008-ibusfrontend-coroutine-gcc12.patch: ibusfrontend: no initializer list temporary inside a co_await expression
+
+Further changes are made by do_patch() in ports/fcitx5/recipe.sh (2026-12-29).

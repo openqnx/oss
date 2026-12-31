@@ -1,0 +1,919 @@
+==== admin/notes/copyright
+
+Copyright (C) 2007-2026 Free Software Foundation, Inc.
+See the end of the file for license conditions.
+
+
+NOTES ON COPYRIGHTS AND LICENSES
+
+Some terminology:
+
+A "copyright notice" consists of one or a few lines of this format:
+"Copyright (C) 2007-2026 Free Software Foundation, Inc."
+
+A "license notice" is a statement of permissions, and is usually much
+longer, eg the text "GNU Emacs is free software...".
+
+
+Summary for the impatient:
+
+1. Don't add code to Emacs written by someone other than yourself
+without thinking about the legal aspect.  Even if the changes are
+trivial, consider if they combine with previous changes by the same
+author to make a non-trivial total.  If so, make sure they have an
+assignment.  If adding a whole file adjust the copyright statements in
+the file.
+
+2. When installing code written by someone else, the commit
+should be in the name of the author of the code, not the person who
+installs it.  Also use commit's "--author" option.
+Do not install any of your own changes in the same commit.
+
+3. With images, add the legal info to a README file in the directory
+containing the image.
+
+4. If you add a lot of text to a previously trivial file that had no
+legal notices, consider if you should add a copyright statement.
+
+5. Please don't just add an FSF copyright without checking that is the
+right thing to do.
+
+
+Every non-trivial file distributed through the Emacs repository should be
+self-explanatory in terms of copyright and license.  This includes
+files that are not distributed in Emacs releases (for example, the
+admin/ directory), because the whole Emacs repository is publicly
+available.
+
+The definition of triviality is a little vague, but a rule of thumb is
+that any file with less than 15 lines of actual content is trivial.  If
+a file is auto-generated (eg ldefs-boot.el) from another one in the
+repository, then it does not really matter about adding a copyright
+statement to the generated file.
+
+Legal advice says that we could, if we wished, put a license notice
+even in trivial files, because copyright law in general looks at the
+overall work as a whole.  It is not _necessary_ to do so, and rms
+prefers that we do not.  This means one needs to take care that trivial
+files do not grow and become non-trivial without having a license
+added.  NB consequently, if you add a lot of text to a small file,
+consider whether your changes have made the file worthy of a copyright
+notice, and if so, please add one.
+
+It can be helpful to put a reminder comment at the start of a trivial
+file, eg: "add a license notice if this grows to > 10 lines of code".
+
+The years in the copyright notice should be updated every year (see
+file "years" in this directory).  The PDF versions of refcards etc
+should display copyright notices (an exception to the rule about
+"generated" files), but these can just display the latest year.  The
+full list of years should be kept in comments in the source file.  If
+these are distributed in the repository, check in a regenerated
+version when the tex files are updated.
+
+Copyright changes should be propagated to any associated repositories
+(eg Gnus, MH-E), but I think in every case this happens automatically
+(?).
+
+All README (and other such text files) that are non-trivial should
+contain copyright statements and GPL license notices, exactly as .el
+files do (see e.g. README in the top-level directory).  Before 2007,
+we used a simple, short statement permitting copying and modification
+provided legal notices were retained.  In Feb 2007 we switched to the
+standard GPL text, on legal advice.  Some older text files in etc/
+should, however, keep their current licenses (see below for list).
+
+For image files, the copyright and license details should be recorded
+in a README file in each directory with images. (Legal advice says
+that we need not add notices to each image file individually, if they
+allow for that.).  It is recommended to use the word "convert" to
+describe the automatic process of changing an image from one format to
+another (https://lists.gnu.org/r/emacs-devel/2007-02/msg00618.html).
+
+
+When installing a file with an "unusual" license (after checking first
+it is ok), put a copy of the copyright and license in the file (if
+possible.  It's ok if this makes the file incompatible with its
+original format, if it can still be used by Emacs), or in a README
+file in the relevant directory.
+
+The vast majority of files are copyright FSF and distributed under the
+GPL.  A few files (mainly related to language and charset support) are
+copyright AIST alone, or both AIST and FSF. (Contact Kenichi Handa
+with questions about legal issues in such files.) In all these cases,
+the copyright years in each file should be updated each year.
+
+There are some exceptions to the points in the previous paragraph, and
+these are listed below for reference, together with any files where
+the copyright needs to be updated in "unusual" ways.
+
+If you find any other such cases, please consult to check they are ok,
+and note them in this file.  This includes missing copyright notices,
+and "odd" copyright holders.  In most cases, individual authors should
+not appear in copyright statements.  Either the copyright has been
+assigned (check copyright.list) to the FSF (in which case the original
+author should be removed and the year(s) transferred to the FSF); or
+else it is possible the file should not be in Emacs at all (please
+report!).
+
+Note that it seems painfully clear that one cannot rely on commit logs,
+or even change log entries, for older changes.  People often installed
+changes from others, without recording the true authorship.
+
+[For reference, most of these points were established via email with
+rms, 2007/1, "Copyright years".
+
+In March 2011, information on some files no longer included was removed.
+Consult older versions of this document if interested.]
+
+
+lisp/version.el           # emacs-copyright
+lib-src/ebrowse.c         # version
+lib-src/etags.c           # print_version
+lib-src/rcs2log           # Copyright
+Cocoa/Emacs.base/Contents/Info.plist
+Cocoa/Emacs.base/Contents/Resources/English.lproj/InfoPlist.strings
+GNUstep/Emacs.base/Resources/Info-gnustep.plist
+   'set-copyright' in admin.el will do all the above.
+
+aclocal.m4
+configure
+m4/*.m4
+ - These files are copyright FSF, with unlimited permission to copy,
+   distribute and modify, so long as the copyright notice is preserved.
+   Exception: m4/pkg.m4 is copyright Scott James Remnant; it is
+   distributed under the same terms as for the rest of Emacs.
+
+lib/Makefile.in
+ - copyright FSF, with MIT-like license
+
+build-aux/install-sh
+ - this file is copyright MIT, which is OK.  Leave the copyright alone.
+
+etc/refcards/*.tex
+  also update the \def\year macro for the latest year.
+
+etc/future-bug
+ - doesn't need a humorless disclaimer, because Karl Fogel says we
+ can consider it part of Emacs, and he has a blanker disclaimer for
+ Emacs changes. (email to rgm "[Emacs-commit] emacs/etc future-bug",
+ 2007028)
+
+etc/letter.pbm,letter.xpm
+  - trivial, no notice needed.
+<https://lists.gnu.org/r/emacs-devel/2007-02/msg00324.html>
+
+etc/HELLO
+  standard notices.  Just a note that although the file itself is not
+  really copyrightable, in the wider context of it being part of
+  Emacs (and written by those with assignments), a standard notice is
+  fine.
+
+etc/MAILINGLISTS
+  rms: simple license is fine for this file
+
+leim/CXTERM-DIC/4Corner.tit, ARRAY30.tit, CCDOSPY.tit, ECDICT.tit,
+ETZY.tit, PY-b5.tit, Punct-b5.tit, Punct.tit, QJ-b5.tit, QJ.tit,
+SW.tit, TONEPY.tit, ZOZY.tit
+  - leave the copyrights alone.
+
+leim/MISC-DIC/CTLau-b5.html, CTLau.html, cangjie-table.b5, cangjie-table.cns,
+pinyin.map, ziranma.cin
+  - leave the copyright alone.
+Note that pinyin.map, ziranma.cin (and hence the generated
+leim/quail/PY.el, ZIRANMA.el) are under GPLv1 or later.
+
+leim/SKK-DIC/SKK-JISYO.L
+ja-dic/ja-dic.el
+  (the latter is auto-generated from the former).  Leave the copyright alone.
+
+lib-src/etags.c
+  Copyright information is duplicated in etc/ETAGS.README.  Update that
+  file too.
+
+  Until 2007 etags.c was described as being copyright FSF and Ken Arnold.
+  After some investigation in Feb 2007, then to the best of our
+  knowledge we believe that the original 1984 Emacs version was based
+  on the version in BSD4.2.  See for example this 1985 post from Ken Arnold:
+  <https://groups.google.com/group/mod.sources/browse_thread/thread/ffe5c55845a640a9>
+    I have received enough requests for the current source to ctags
+    to post it.  Here is the latest version (what will go out with
+    4.3, modulo any bugs fixed during the beta period).  It is the
+    4.2 ctags with recognition of yacc and lex tags added.
+
+  See also a 1984 version of ctags (no copyright) posted to net.sources:
+  <https://groups.google.com/group/net.sources/msg/a21b6c21be12a98d>
+  Version of etags.c in emacs-16.56 duplicates comment typos.
+
+  Accordingly, in Feb 2007 we added a 1984 copyright for the
+  University of California and a revised BSD license.  The terms of
+  this require that the full license details be available in binary
+  distributions - hence the file etc/ETAGS.README.  The fact that the
+  --version output just says "Copyright <year> FSF" is apparently OK
+  from a legal point of view.
+
+lisp/cedet/semantic/imenu.el
+  - See https://lists.gnu.org/r/emacs-devel/2010-03/msg00410.html
+   in which Eric Ludlam established that the remaining contributions
+   from authors other than himself were negligible.
+
+lisp/play/tetris.el
+  - no special rules about the copyright.  We note here that we believe
+  (2007/1) there is no problem with our use of the name "tetris" or
+  the concept.
+  rms: "My understanding is that game rules as such are not copyrightable."
+  <https://lists.gnu.org/r/emacs-devel/2007-01/msg00960.html>
+  rms: Legal advice is that we are ok and need not worry about this.
+
+
+lisp/net/tramp.el
+  - there are also copyrights in the body of the file.  Update these too.
+
+
+lwlib/
+rms (2007/02/17): "lwlib is not assigned to the FSF; we don't consider
+it part of Emacs. [...] Therefore non-FSF copyrights are ok in lwlib."
+
+NB don't change the GPL version used for lwlib .c and .h files (see
+below).
+
+FSF copyrights should only appear in files which have undergone
+non-trivial cumulative changes from the original versions in the Lucid
+Widget Library.  NB this means that if you make non-trivial changes to
+a file with no FSF copyright, you should add one.  Also, if changes are
+reverted to the extent that a file becomes basically the same as the
+original version, the FSF copyright should be removed.
+
+In my (rgm) opinion, as of Feb 2007, all the non-trivial files differ
+significantly from the original versions, with the exception of
+lwlib-Xm.h.  Most of the changes that were made to this file have
+subsequently been reverted.  Therefore I removed the FSF copyright from
+this file (which is arguably too trivial to merit a notice anyway).  I
+added FSF copyright to the following files which did not have them
+already: Makefile.in, lwlib-Xaw.c, lwlib-int.h (borderline),
+lwlib-utils.c (borderline), lwlib.c, lwlib.h.
+
+Copyright years before the advent of public CVS in 2001 were those
+when I judged (from the CVS logs) that non-trivial amounts of change
+had taken place.  I also adjusted the existing FSF years in xlwmenu.c,
+xlwmenu.h, and xlwmenuP.h on the same basis.
+
+Note that until Feb 2007, the following files in lwlib were lacking
+notices: lwlib-int.h, lwlib.h, lwlib-Xaw.h, lwlib-Xlw.h, lwlib-utils.h
+
+The following files did not list a Lucid copyright: xlwmenu.h,
+xlwmenuP.h.
+
+To the best of our knowledge, all the code files in lwlib were
+originally part of the Lucid Widget Library, even if they did not say
+so explicitly.  For example, they were all present in Lucid Emacs 19.1
+in 1992.  The exceptions are the two Xaw files, which did not appear
+till Lucid Emacs 19.9 in 1994.  The file lwlib-Xaw.h is too trivial to
+merit a copyright notice, but would presumably have the same one as
+lwlib-Xaw.c.  We have been unable to find a true standalone version of
+LWL, if there was such a thing, to check definitively.
+
+To clarify the situation, in Feb 2007 we added Lucid copyrights and
+GPL notices to those files lacking either that were non-trivial,
+namely: lwlib-int.h, lwlib.h, xlwmenu.h, xlwmenuP.h.  This represents
+our best understanding of the legal status of these files.  We also
+clarified the notices in Makefile.in, which was originally the
+Makefile auto-generated from Lucid's Imakefile.
+
+As of Feb 2007, the following files are considered too trivial for
+notices: lwlib-Xaw.h, lwlib-Xlw.h, lwlib-utils.h.
+
+The version of lwlib/ first installed in Emacs seems to be the same as
+that used in Lucid Emacs 19.8 (released 6-sep-93); except the two Xaw
+files, which did not appear till Athena support was added in Lucid
+Emacs 19.9.  In Lucid Emacs 19.1, all files were under GPLv1 or later,
+but by Lucid Emacs 19.8, lwlib.c and xlwmenu.c had been switched to v2
+or later.  These are the versions that were first installed in Emacs.
+So in GNU Emacs, these two files have been under v2 or later since
+1994.
+
+It seems that it was the intention of Lucid to use v1 or later
+(excepting the two files mentioned previously); so this is the license
+we have used when adding notices to code that did not have notices
+originally.  Although we have the legal right to switch to v2 or later,
+rms prefers that we do not do so.
+
+
+doc/*/doclicense.texi
+  - leave the copyright alone in this imported file.
+
+doc/*/*.texi - All manuals should be under GFDL (but see below), and
+should include a copy of it, so that they can be distributed
+separately.  efaq.texi has a different license, for some reason no-one
+can remember.
+https://lists.gnu.org/r/emacs-devel/2007-04/msg00583.html
+https://lists.gnu.org/r/emacs-devel/2007-04/msg00618.html
+
+doc/misc/mh-e.texi is dual-licensed (GPL and GFDL) per agreement with
+FSF (reconfirmed by rms Aug 25 2008).  Discussion with
+licensing@fsf.org starting on Thu, 07 Aug 2003 with subject:
+"[gnu.org #58812] Changing license of MH-E manual"
+
+
+msdos/sed*.inp - These files are copyright FSF and distributed under
+an MIT-like license.
+
+
+oldXMenu/
+  Keep the "copyright.h" method used by X11, rather than moving the
+  licenses into the files.  Note that the original X10.h did not use
+  copyright.h, but had an explicit notice, which we retain.
+
+If you make non-trivial changes to a file which does not have an FSF
+notice, add one and a GPL notice (as per Activate.c).  If changes to a
+file are reverted such that it becomes essentially the same as the
+original X11 version, remove the FSF notice and GPL.
+
+Only the files which differ significantly from the original X11
+versions should have FSF copyright and GPL notices.  At time of writing
+(Feb 2007), this is: Activate.c, Create.c, Internal.c.  I (rgm)
+established this by diff'ing the current files against those in X11R1,
+and when I found significant differences looking in the ChangeLog for
+the years they originated (the CVS logs are truncated before 1999).  I
+therefore removed the FSF notices (added in 200x) from the other
+files.  There are some borderline cases IMO: AddSel.c, InsSel.c,
+XMakeAssoc.c, XMenu.h.  For these I erred on the side of NOT adding FSF
+notices.
+
+With regards to whether the files we have changed should have GPL
+added or not, rms says (2007-02-25, "oldXmenu issues"):
+
+    It does not make much difference, because oldXmenu is obsolete
+    except for use in Emacs (and it is not normally used in Emacs any
+    more either).
+
+    So, to make things simple, please put our changes under the GPL.
+
+insque.c had no copyright notice until 2005.  The version of insque.c
+added to Emacs 1992-01-27 is essentially the same as insremque.c added
+to glic three days later by Roland McGrath, with an FSF copyright and
+GPL, but no ChangeLog entry.
+To the best of his recollection, McGrath (who has a copyright
+assignment) was the author of this file (email from roland at frob.com
+to rms, 2007-02-23, "Where did insque.c come from?").  The FSF
+copyright and GPL in this file are therefore correct as far as we
+understand it.
+
+Imakefile had no legal info in Feb 2007, but was obviously based on
+the X11 version (which also had no explicit legal info).  As it was
+unused, I removed it.  It would have the same MIT copyright as
+Makefile.in does now.
+
+
+src/gmalloc.c
+  - contains numerous copyrights from the GNU C library.  Leave them alone.
+
+nt/inc/dirent.h
+  - see comments below.  This file is OK to be released with Emacs
+  22, but we may want to revisit it afterwards.
+
+
+** Some notes on resolved issues, for historical information only
+
+etc/TERMS
+rms: "surely written either by me or by ESR.  (If you can figure out
+which year, I can probably tell you which.)  Either way, we have papers
+for it."  It was present in Emacs-16.56 (15-jul-85).  rms: "Then I
+conclude it was written by me."
+
+lisp/term/README
+  - had no copyright notice till Feb 2007.  ChangeLog.3 suggests it was
+  written by Eric S. Raymond.  When asked by rms on 14 Feb 2007 he said:
+
+    I don't remember writing it, but it reads like my prose and I believe
+    I wrote the feature(s) it's describing.  So I would have been the
+    likeliest person to write it.
+
+    Odds are that I did, but I'm not certain.
+
+  Accordingly, FSF copyright was added.
+
+src/unexhp9k800.c
+  https://lists.gnu.org/r/emacs-devel/2007-02/msg00138.html
+  - briefly removed due to legal uncertainly Jan-Mar 2007.  The
+  relevant assignment is under "hp9k800" in copyright.list.  File was
+  written by John V. Morris at HP, and disclaimed by the author and
+  HP.  So this file is public domain.
+
+
+lisp/progmodes/python.el
+Dave Love alerted us to a potential legal problem:
+https://lists.gnu.org/r/emacs-pretest-bug/2007-04/msg00459.html
+
+On consultation with a lawyer, we found there was no problem:
+https://lists.gnu.org/r/emacs-devel/2007-05/msg00466.html
+
+
+** Issues that are "fixed" for the release of Emacs 22, but we may
+   wish to revisit later in more detail
+
+
+admin/check-doc-strings
+  File says it's in the public domain, but that might not make it so.
+
+etc/e/eterm-color.ti
+nt/inc/dirent.h
+  On legal advice from Matt Norwood, the following comment was added
+  to these files in Feb/Mar 2007:
+
+    The code here is forced by the interface, and is not subject to
+    copyright, constituting the only possible expression of the
+    algorithm in this format.
+
+  With the addition of this notice, these files are OK for the
+  upcoming Emacs-22 release.  Post-release, we can revisit this issue
+  and possibly add a list of all authors who have changed these files.
+  (details in email from Matt Norwood to rms, 2007/02/03).
+
+src/s/aix3-2.h, hpux8.h, hpux9.h, irix5-0.h, netbsd.h, usg5-4-2.h
+  [note some of these have since been merged into other files]
+  - all these (not obviously trivial) files were missing copyrights
+  till Feb 2007, when FSF copyright was added.  Matt Norwood advised:
+
+    For now, I think the best policy is to assume that we do have
+    assignments from the authors (I recall many of these header files
+    as having been originally written by rms), and to attach an FSF
+    copyright with GPL notice.  We can amend this if and when we
+    complete the code audit.  Any additions to these files by
+    non-assigned authors are arguably "de minimis" contributions to
+    Emacs: small changes or suggestions to a work that are subsumed in
+    the main authors' copyright in the entire work.
+
+Here is my (rgm) take on the details of the above files:
+
+? irix5-0.h
+  I would say started non-trivial (1993, jimb, heavily based
+  on irix4-0.h).  A few borderline non-tiny changes since.
+
+usg5-4-2.h
+ started non-trivial, but was heavily based on usg5-4.h, which was and is
+ copyright FSF.  only tiny changes since installed.
+
+aix3-2.h, hpux8.h, hpux9.h, netbsd.h
+  started trivial, grown in tiny changes.
+
+netbsd.h:
+Roland McGrath said to rms (2007/02/17): "I don't really remember
+anything about it.  If I put it in without other comment, then probably
+I wrote it myself."
+
+
+Someone might want to tweak the copyright years (for dates before
+2001) that I used in all these files.
+
+Note: erring on the side of caution, I also added notices to some
+files I thought might be considered non-trivial (if one includes
+comment) in s/:
+  aix4-1.h hpux10.h irix6-5.h
+  sol2.h
+
+(everything with > 30 non-blank lines, which at least is _some_ kind of
+system)
+
+
+*** These are copyright issues that need not be fixed until after
+    Emacs 22 is released (though if they can be fixed before, that is
+    obviously good):
+
+
+Is it OK to just remove a file for legal reasons, or is something more
+drastic (excision from the entire repository history) needed? A
+removed file is still available from the repository, if suitable
+options are applied. (This issue obviously does not affect a release).
+  rms: will ask lawyer
+
+
+Make sure that all files with non-standard copyrights or licenses are
+noted in this file.
+
+
+REMOVED etc/gnu.xpm, nt/icons/emacs21.ico, nt/icons/sink.ico
+  - Restore if find legal info.  emacs21.ico is not due to Davenport.
+  Geoff Voelker checked but could not find a record of where it came
+  from.
+
+
+etc/images
+  Image files from GTK, Gnome are under GPLv2 (no "or later"?).  RMS will
+  contact image authors in regards to future switch to v3.
+
+
+etc/TUTORIAL* (translations)
+  switch to GPL (see english TUTORIAL)
+  rms: "We can leave the TUTORIAL translations alone until their
+  maintainers update them."
+  Can adapt short license text from end of GPL translations at:
+  https://www.gnu.org/licenses/translations.html
+  Only a few sentences around the license notice need changing from
+  previous version.
+Done: TUTORIAL.eo
+
+
+*** These are copyright issues still to be addressed:
+
+None known.
+
+
+** NOTES ON RELICENSING TO GPL3
+
+The EMACS_22_BASE branch was changed to GPLv3 (or later) 2007/07/25.
+
+Some notes:
+(see https://lists.gnu.org/r/emacs-devel/2007-07/msg01431.html)
+
+1. There are some files in the Emacs tree which are not part of Emacs (eg
+those included from Gnulib).  These are all copyright FSF and (at time
+of writing) GPL >= 2.  rms says may as well leave the licenses of these
+alone (may import them from Gnulib again).  These are:
+
+    Gnulib:
+    build-aux/config.guess
+    build-aux/config.sub
+    build-aux/move-if-change
+    doc/man/texinfo.tex
+    lib/*.[ch]
+    lib/gnulib.mk.in
+    src/gmalloc.c
+    src/termcap.c
+    src/tparam.c
+
+Note _not_ included in the above are src/regex.{c,h} (rms: "That
+forked version is only in Emacs, so definitely relicense that."), and
+oldXMenu/insque.c (rms: "We wrote that specifically for Emacs, so
+definitely relicense that.").
+
+2. The files that are copyright FSF and AIST, or AIST alone, should be
+and were updated, ditto the oldXMenu files with FSF copyright.
+
+3. lwlib/
+
+Files originally in Lucid Widget Library were left alone (excludes
+ChangeLog, etc), ie remain under GPL v1 or later, or v2 or later.
+(rms: "We may as well leave this alone, since we are never going to
+change it much.")
+
+4. There are some files where the FSF holds no copyright.  These were
+left alone:
+
+   leim/MISC-DIC/CTLau-b5.html  >= v2
+   leim/MISC-DIC/CTLau.html     >= v2
+     (above included in lisp/international/titdic-cnv.el)
+   leim/MISC-DIC/pinyin.map     >= v1
+   leim/MISC-DIC/ziranma.cin    >= v1
+   leim/SKK-DIC/SKK-JISYO.L     >= v2
+   leim/SKK-DIC/README          >= v2
+   leim/ja-dic/ja-dic.el        >= v2
+
+5. At time of writing, some non-Emacs icons included from Gnome remain
+under GPLv2 (no "or later").  See:
+
+   etc/images/gnus/README
+   etc/images/mail/README
+   etc/images/README
+   nt/icons/README
+
+
+This file is part of GNU Emacs.
+
+GNU Emacs is free software: you can redistribute it and/or modify
+it under the terms of the GNU General Public License as published by
+the Free Software Foundation, either version 3 of the License, or
+(at your option) any later version.
+
+GNU Emacs is distributed in the hope that it will be useful,
+but WITHOUT ANY WARRANTY; without even the implied warranty of
+MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+GNU General Public License for more details.
+
+You should have received a copy of the GNU General Public License
+along with GNU Emacs.  If not, see <https://www.gnu.org/licenses/>.
+
+
+==== admin/unidata/copyright.html
+
+<!doctype HTML PUBLIC "-//W3C//DTD HTML 4.0 Transitional//EN"><html>
+
+
+
+<head>
+
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+<meta http-equiv="Content-Language" content="en-us">
+<meta name="keywords" content="Unicode Standard, copyright">
+<title>Unicode Terms of Use</title>
+<link rel="stylesheet" type="text/css"
+
+href="https://www.unicode.org/webscripts/standard_styles.css">
+
+<style type="text/css">
+</style>
+
+
+</head>
+
+
+<body>
+
+  <table width="100%" cellpadding="0" cellspacing="0" border="0">
+    <tr>
+      <td colspan="2">
+      <table width="100%" border="0" cellpadding="0" cellspacing="0">
+        <tr>
+          <td class="icon" style="width:38px; height:35px"><a href="https://www.unicode.org/"><img border="0"
+      src="https://www.unicode.org/webscripts/logo60s2.gif" align="middle" alt="[Unicode]" width="34" height="33"></a></td>
+          <td class="icon" style="vertical-align:middle;"> &nbsp;<a class="bar"
+          href="https://www.unicode.org/copyright.html"><font size="3">Terms of Use</font></a></td>
+          <td class="bar"><a href="https://www.unicode.org/main.html" class="bar">Tech Site</a>
+          | <a href="https://www.unicode.org/sitemap/" class="bar">Site Map</a> |
+          <a href="https://www.unicode.org/search" class="bar">Search </a></td>
+        </tr>
+      </table>
+      </td>
+    </tr>
+    <tr>
+      <td colspan="2" class="gray">&nbsp;</td>
+    </tr>
+    <tr>
+
+      <!-- BEGIN CONTENTS -->
+
+      <td>
+
+<blockquote>
+
+<h1>Unicode® Consortium Copyright, Terms of Use, and Licenses</h1>
+
+<p>Welcome to the website of Unicode, Inc. (dba The Unicode Consortium) (“Unicode”). Except as otherwise noted herein, these terms and conditions (“Terms of Use”) govern your use of the Unicode website and Unicode Products. Your use of this website and/or Unicode Products constitutes your agreement to follow and be bound by these Terms of Use. Unicode provides you with access to and use of this website and Unicode Products subject to your compliance with these Terms of Use. If you do not agree to these Terms of Use, you should not access or use this website or Unicode Products. Unicode reserves the right to make changes to the website, to Unicode Products, and to these Terms of Use at any time in its sole discretion.</p>
+<ol>
+<li>
+<p><span style="text-decoration: underline">Unicode Copyright</span>: Copyright © 1991-Present Unicode, Inc.</p>
+</li>
+<li>
+<span style="text-decoration: underline">Definitions</span>
+<ol style="list-style-type: lower-alpha">
+	<li>
+	<p>“Unicode Products” includes the Unicode website and its content, Data Files, Software, the Unicode Standard, all other Unicode standards, specifications, technical reports, technical notes, annexes, code charts, data files, software, publications, webinars, videos, course materials, online and in-person events, and all other Unicode products and services made available via this website or any other channel of distribution, including but not limited to Github, Maven, YouTube, and other third-party sites where Unicode maintains and provides products, materials, and services.</p>
+	</li>
+	<li>
+	<p>“Unicode Data Files” or "Data Files" include all computer data files under the following directories:</p>
+	<ol style="list-style-type: lower-roman">
+		<li><a href="https://www.unicode.org/Public/">https://www.unicode.org/Public/</a>
+		</li>
+		<li style="list-style-type: lower-roman">
+		<a href="https://www.unicode.org/reports/">https://www.unicode.org/reports/</a>
+		</li>
+		<li style="list-style-type: lower-roman">
+		<a href="https://www.unicode.org/ivd/data/">https://www.unicode.org/ivd/data/</a>
+		</li>
+		<li style="list-style-type: lower-roman">
+		<a href="https://github.com/unicode-org/">https://github.com/unicode-org/</a>
+		</li>
+	</ol>
+		<p>but exclude any materials present in the above directories that are not computer data files, such as PDF code charts and Technical Reports.</p>
+	</li>
+	<li>
+	<p>“Unicode Software” or "Software" includes any source code or compiled code in any Unicode Product including but not limited to the code included in the following directories:</p>
+	<ol>
+		<li style="list-style-type: lower-roman">
+		<a href="https://www.unicode.org/Public/PROGRAMS/">https://www.unicode.org/Public/PROGRAMS/</a>
+		</li>
+		<li style="list-style-type: lower-roman">
+		<a href="https://www.unicode.org/Public/cldr/">https://www.unicode.org/Public/cldr/</a>
+		</li>
+		<li style="list-style-type: lower-roman">
+		<a href="https://github.com/unicode-org/">https://github.com/unicode-org/</a></li>
+	</ol>
+	</li>
+</ol>
+</li>
+<li>
+<p><span style="text-decoration: underline">Permissions, Licenses, and Restrictions on Use</span></p>
+<ol style="list-style-type: lower-alpha">
+	<li><p>You are authorized to freely access and use this website and its content and all Unicode Products subject to these Terms of Use and subject to any restriction, permission, or license specifically associated with any specific material or content. No license is granted to copy or "mirror" this website. Linking to this website is permitted.</p>
+	</li>
+	<li><p>Except where otherwise more broadly permitted or licensed:</p>
+	<ol>
+		<li><p>you may not make copies of or modifications to Unicode Products for public distribution, or incorporate Unicode Products in whole or in part into any product or publication, or otherwise publicly distribute them, without the express written permission of Unicode, and</p>
+		</li>
+		<li><p>you may not copy or extract fonts or font data from any Unicode Products, including but not limited to
+		<a href="https://unicode.org/charts/About.html">Unicode Code Charts</a>.</p></li>
+	</ol>
+</li>
+	<li><p>All Unicode Data Files and Unicode Software are subject to the terms and conditions of the free and open-source
+	<a href="https://www.unicode.org/license.txt">Unicode License v3</a>, unless otherwise indicated by specific restriction, permission, or license identified at the point of release or in such software, data file, or other documentation.</p>
+	</li>
+	<li><p>You may freely download and make copies of the
+	<a href="https://www.unicode.org/standard/standard.html">Unicode® Standard</a> Core Specification,
+	<a href="https://www.unicode.org/reports/">Unicode Technical Reports</a>,
+	<a href="https://www.unicode.org/notes/">Unicode Technical Notes</a>,
+	<a href="https://unicode.org/charts/About.html">Unicode Code Charts</a>, and other portions of this website and may annotate and translate such permitted downloads and copies, provided that such downloads, copies, annotations, and translations are solely for personal or internal business purposes and not for public distribution, and further provided that any permitted copies and modifications fully reproduce all copyright and other legal notices contained in the original. Notwithstanding the foregoing, specific versions of the
+	<a href="https://www.unicode.org/standard/standard.html">Unicode® Standard</a> Core Specification,
+	<a href="https://www.unicode.org/reports/">Unicode Technical Reports</a>,
+	<a href="https://www.unicode.org/notes/">Unicode Technical Notes</a>, and
+	<a href="https://unicode.org/charts/About.html">Unicode Code Charts</a>, as well as other Unicode publications, materials, and portions of this website may be subject to broader permissions and/or further reservations of rights and restrictions on use found in the title pages, cover sheets, front matter, and/or footnotes for each such version, report, chart, or other publication or material. Consult each version, report, chart, or other publication or material for any such permissions and further reservations of rights and restrictions on use.</p>
+	</li>
+</ol>
+</li>
+	<li><p><span style="text-decoration: underline">Restricted Rights Legend</span>. Any Unicode Data Files or Software that are licensed to the United States of America, its agencies and/or instrumentalities under these Terms of Use is commercial technical data or commercial computer software developed exclusively at private expense as defined in FAR 2.101, or DFARS 252.227-7014, as applicable. For Unicode Data Files, use, duplication, or disclosure by the Government is subject to restrictions as set forth in DFARS 202.227-7015 Technical Data, Commercial and Items and these Terms of Use. For Unicode Software, in accordance with FAR 12-212 or DFARS 227-7202, as applicable, use, duplication or disclosure by the Government is subject to the restrictions set forth in these Terms of Use.</p>
+	</li>
+	<li><p><span style="text-decoration: underline">Disclaimer of Warranties &amp; Limitation of Liability</span></p>
+	<ol>
+		<li style="list-style-type: lower-alpha"><p>This website and the Unicode Products are provided “AS-IS” without charge as a convenience to visitors and users. While Unicode attempts to provide accurate, error-free, and timely information, there may be technical or factual inaccuracies and typographical or other errors in this website and in the Unicode Products. Unicode reserves the right to make corrections and changes to the website and the Unicode Products at any time without notice.</p>
+		</li>
+		<li style="list-style-type: lower-alpha"><p>YOU ASSUME ALL RESPONSIBILITY AND RISK WITH RESPECT TO YOUR USE OF THIS WEBSITE AND THE UNICODE PRODUCTS, WHICH ARE PROVIDED "AS IS" WITHOUT WARRANTY OF ANY KIND EITHER EXPRESS, IMPLIED, OR STATUTORY, INCLUDING BUT NOT LIMITED TO ANY WARRANTIES OF ACCURACY, COMPLETENESS, TITLE, MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE, OR NON-INFRINGEMENT OF THIRD PARTY RIGHTS. UNICODE AND ITS LICENSORS AND CONTRIBUTORS ASSUME NO RESPONSIBILITY FOR ERRORS OR OMISSIONS IN THIS WEBSITE AND/OR THE UNICODE PRODUCTS. IF YOU ARE DISSATISFIED WITH THIS WEBSITE OR THE UNICODE PRODUCTS, YOUR SOLE REMEDY IS TO DISCONTINUE USE OF THE WEBSITE AND THE UNICODE PRODUCTS.</p>
+		</li>
+		<li style="list-style-type: lower-alpha"><p>IN NO EVENT SHALL UNICODE, ITS MEMBERS, OR ITS LICENSORS OR CONTRIBUTORS BE LIABLE FOR ANY CLAIM OR DAMAGES WHATSOEVER OF ANY KIND, WHETHER DIRECT, INDIRECT, SPECIAL, INCIDENTAL, CONSEQUENTIAL, EXEMPLARY, OR PUNITIVE DAMAGES, WHETHER OR NOT UNICODE WAS ADVISED OF THE POSSIBILITY OF SUCH DAMAGE, INCLUDING BUT NOT LIMITED TO DAMAGE RESULTING FROM LOSS OF USE, DATA, OR PROFITS, WHETHER IN AN ACTION OF CONTRACT, NEGLIGENCE, OR OTHER TORTIOUS ACTION, ARISING OUT OF OR IN CONNECTION WITH THE USE, INABILITY TO USE, PERFORMANCE, FUNCTIONALITY, MODIFICATION, OR DISTRIBUTION OF THIS WEBSITE, THE UNICODE PRODUCTS, OR ANY DERIVATIVES THEREOF.</p>
+		</li>
+		<li style="list-style-type: lower-alpha"><p>Unicode makes no warranties or representations of any kind regarding any non-Unicode sites to which you may be directed or hyperlinked from this website. Hyperlinks are included solely for your convenience and Unicode makes no warranties or representations with regard to the accuracy, availability, suitability, or safety of information, products, or services provided on such non-Unicode sites.</p>
+		</li>
+	</ol>
+</li>
+	<li><p><span style="text-decoration: underline">Intellectual Property Contributions to Unicode</span>. All contributions or submissions to Unicode are governed by
+	<a href="https://www.unicode.org/policies/licensing_policy.html">The Unicode Consortium Intellectual Property, Licensing &amp; Technical Contribution Policies</a>. If you wish to make any contribution or submission to Unicode, refer to the foregoing Policies for further information on how to do so. In the absence of a signed contributor license or other agreement with Unicode that expressly governs a particular contribution or submission, the act of making a contribution or submission of any kind to Unicode by any communication channel constitutes a binding legal agreement by the contributor or submitter that they:</p>
+	<ol>
+		<li style="list-style-type: lower-alpha"><p>represent and agree that the contributed matter is not proprietary or confidential to the contributor or any third party, and</p>
+		</li>
+		<li style="list-style-type: lower-alpha"><p>grant to Unicode and to recipients of products distributed by Unicode a perpetual, irrevocable, unrestricted, worldwide, nonexclusive, no-charge, royalty-free license, without obligation for accounting, to reproduce, prepare derivative works of, publicly display, publicly perform, distribute, make, use, sell, offer to sell, or import that matter for any purpose, with the unrestricted right to sublicense those rights.</p>
+		</li>
+	</ol>
+	</li>
+	<li><p><span style="text-decoration: underline">Compliance with Unicode Policies</span>. These Terms of Use hereby incorporate by reference the following Unicode Policies. Your use of this website and/or Unicode Products and/or your participation in Unicode activities constitutes your agreement to these Policies which may be modified at any time in Unicode’s sole discretion:</p>
+	<ol>
+		<li style="list-style-type: lower-alpha">
+		<a href="https://www.unicode.org/policies/code_of_conduct.html">The Unicode Consortium Code of Conduct</a>
+		</li>
+		<li style="list-style-type: lower-alpha">
+		<a href="https://www.unicode.org/policies/antitrust_policy.html">The Unicode Consortium Antitrust Policy &amp; Guidelines</a>
+		</li>
+		<li style="list-style-type: lower-alpha">
+		<a href="https://www.unicode.org/policies/licensing_policy.html">The Unicode Consortium Intellectual Property, Licensing &amp; Technical Contribution Policies</a>
+		</li>
+		<li style="list-style-type: lower-alpha">
+		<a href="https://www.unicode.org/policies/logo_policy.html">The Unicode Consortium Name and Trademark Usage Policy</a>
+		</li>
+		<li style="list-style-type: lower-alpha">
+		<a href="https://www.unicode.org/policies/confidential_data_policy.html">The Unicode Consortium Policy on Handling of Confidential Business Data</a>
+		</li>
+		<li style="list-style-type: lower-alpha">
+		<a href="https://www.unicode.org/policies/privacy_policy.html">The Unicode Consortium General Privacy Policy</a>
+		</li>
+		<li style="list-style-type: lower-alpha">
+		<a href="https://www.unicode.org/consortium/tc-procedures.html">The Unicode Technical Group Procedures</a>
+		</li>
+	</ol>
+	</li>
+	<li><p><span style="font-family: Arial; text-decoration: underline">Trademarks &amp; Logos</span>. The Unicode Word Mark and the Unicode Logo are trademarks of Unicode, Inc. “The Unicode Consortium'' and “Unicode, Inc.” are trade names of Unicode, Inc. You hereby acknowledge and agree to respect Unicode’s exclusive worldwide rights in the Unicode Word Mark, the Unicode Logo, and the Unicode trade names.
+	<a href="https://www.unicode.org/policies/logo_policy.html">The Unicode Consortium Name and Trademark Usage Policy</a> is incorporated herein by reference and you agree to abide by its provisions, which may be changed from time to time in Unicode’s sole discretion.</p>
+	</li>
+	<li><p><span style="font-family: Arial; text-decoration: underline">Jurisdiction and Venue</span>. This website is operated from, and the Unicode Products are made available from, locations in the United States of America. Unicode makes no representation that this website or Unicode Products are appropriate for use in other locations. If you access this website or the Unicode Products from other locations, you are responsible for compliance with local laws. These Terms of Use, all use of this website and Unicode Products, and any claims and damages resulting from use of this website or Unicode Products, are governed by the applicable laws of the United States of America and the State of California without regard to any principles which would apply the laws of different jurisdictions. You agree that any disputes regarding this website and the Unicode Products shall be resolved solely in the appropriate state and federal courts located in the counties of San Francisco, San Mateo, or Santa Clara, California. You agree that these courts have personal jurisdiction over you and agree to waive any right to transfer the dispute to any other forum.</p>
+	</li>
+	<li><p><span style="font-family: Arial; text-decoration: underline">Severability</span>.  If any provision of these Terms of Use is declared invalid or unenforceable, the remaining provisions of these Terms of Use shall remain in effect.</p>
+	</li>
+</ol>
+
+
+</blockquote>
+
+
+            <hr width="50%">
+            <div align="center">
+              <center>
+              <table cellspacing="0" cellpadding="0" border="0">
+                <tr>
+                  <td><a href="https://www.unicode.org/copyright.html">
+                  <img src="https://www.unicode.org/img/hb_notice.gif"
+                  border="0" alt="Access to Copyright and terms of use"
+                  width="216" height="50"></a></td>
+                </tr>
+              </table>
+              </center>
+            </div>
+
+      </td>
+
+    </tr>
+
+  </table>
+</body>
+</html>
+
+
+==== etc/copyright-assign.txt
+
+Please email the following information to assign@gnu.org, and we
+will send you the assignment form for your past and future changes.
+
+Please use your full legal name (in ASCII characters) as the subject
+line of the message.
+----------------------------------------------------------------------
+REQUEST: SEND FORM FOR PAST AND FUTURE CHANGES
+
+[What is the name of the program or package you're contributing to?]
+Emacs
+
+[Did you copy any files or text written by someone else in these changes?
+Even if that material is free software, we need to know about it.]
+
+
+[Do you have an employer who might have a basis to claim to own
+your changes?  Do you attend a school which might make such a claim?]
+
+
+[For the copyright registration, what country are you a citizen of?]
+
+
+[What year were you born?]
+
+
+[Please write your email address here.]
+
+
+[Please write your postal address here.]
+
+
+
+
+
+[Which files have you changed so far, and which new files have you written
+so far?]
+
+
+==== lisp/emacs-lisp/copyright.elc
+
+;ELC   
+;;; Compiled
+;;; in Emacs version 31.1
+;;; with all optimizations.
+
+
+#@117 Don't try to update copyright beyond this position unless interactive.
+A value of nil means to search whole buffer.#@108 Non-nil means to search backwards from the end of the buffer for copyright.
+This is useful for ChangeLogs.#@89 What your copyright notice looks like.
+The second \( \) construct must match the years.#@257 Regexp matching the names which correspond to the user.
+Only copyright lines where the name matches this regexp will be updated.
+This allows you to avoid adding years to a copyright notice belonging to
+someone else or to a group for which you do not work.#@91 Match additional copyright notice years.
+The second \( \) construct must match the years.#@275 Non-nil if individual consecutive years should be replaced with a range.
+For example: 2005, 2006, 2007, 2008 might be replaced with 2005-2008.
+If you use ranges, you should add an explanatory note in a README file.
+The function `copyright-fix-years' respects this variable.#@114 If non-nil, ask user before changing copyright.
+When this is `function', only ask when called non-interactively.#@60 String representing the current version of the GPL or nil.
+(byte-code "\300\301\302\303\304\305%\210\306\307\310\311\312DD\313\314\315%\210\306\316\310\311\317DD\320\314\321\322\323&\210\306\324\310\311\325DD\326\314\327%\210\306\330\310\311\331DD\332\314\327%\210\306\333\310\311\334DD\335\314\327%\210\306\336\310\311\317DD\337\314\321\322\340&\210\306\341\310\311\342DD\343\314\344%\207" [custom-declare-group copyright nil "Update the copyright notice in current buffer." :group tools custom-declare-variable copyright-limit funcall function #[0 #1="\300\207" [2000] 1] (#$ . 84) :type (choice (integer :tag "Limit") (const :tag "No limit")) copyright-at-end-flag #[0 #1# [nil] 1] (#$ . 206) boolean :version "23.1" copyright-regexp #[0 #1# ["\\(©\\|@copyright{}\\|[Cc]opyright\\s *:?\\s *\\(?:(C)\\)?\\|[Cc]opyright\\s *:?\\s *©\\)\\s *[^0-9\n]*\\s *\\([1-9]\\([-0-9, ';/*%#\n	–]\\|\\s<\\|\\s>\\)*[0-9]+\\)"] 1] (#$ . 318) regexp copyright-names-regexp #[0 #1# [""] 1] (#$ . 412) copyright-years-regexp #[0 #1# ["\\(\\s *\\)\\([1-9]\\([-0-9, ';/*%#\n	–]\\|\\s<\\|\\s>\\)*[0-9]+\\)"] 1] (#$ . 673) copyright-year-ranges (#$ . 769) "24.1" copyright-query #[0 #1# [function] 1] (#$ . 1049) (choice (const :tag "Do not ask") (const :tag "Ask unless interactive" function) (other :tag "Ask" t))] 8)
+(defconst copyright-current-gpl-version "3" (#$ . 1167))#@75 The function `copyright-update' sets this to nil after updating a buffer.
+(defvar copyright-update t (#$ . 2536))#@39 String representing the current year.
+(defvar copyright-current-year (format-time-string "%Y") (#$ . 2655))
+(defalias 'copyright-limit #[0 "\205 	\203\f `Z\207`\\\207" [copyright-limit copyright-at-end-flag] 2])#@112 Re-search forward or backward depending on `copyright-at-end-flag'.
+
+(fn REGEXP &optional BOUND NOERROR COUNT)
+(byte-code "\300\301\302\303#\304\301\305\306#\207" [function-put copyright-limit speed -1 put byte-optimizer byte-compile-inline-expand] 5)
+(defalias 'copyright-re-search #[1025 "\203 \301$\207\302$\207" [copyright-at-end-flag re-search-backward re-search-forward] 9 (#$ . 2877)])#@74 Return `point-min' or `point-max', depending on `copyright-at-end-flag'.
+(defalias 'copyright-start-point #[0 "\203 d\207e\207" [copyright-at-end-flag] 1 (#$ . 3285)])#@65 Return non-nil if point is too far from the edge of the buffer.
+(defalias 'copyright-offset-too-large-p #[0 "\205 	\203 `dZW\207`e\\V\207" [copyright-limit copyright-at-end-flag] 3 (#$ . 3460)])#@218 Return non-nil if a copyright header suitable for updating is found.
+The header must match `copyright-regexp' and `copyright-names-regexp', if set.
+This function sets the match data that `copyright-update-year' uses.
+(defalias 'copyright-find-copyright #[0 "~\210\304 b\210\3051A \306\307	\310\260\311\n\205$ \203! `\nZ\202$ `\n\\\312#\205= \2034 \313\225b\210\2028 \313\224b\210\311\314\312#\2620\207\315\316\"\314\207" [copyright-regexp copyright-names-regexp copyright-limit copyright-at-end-flag copyright-start-point (debug error) "\\(" "\\)\\([ 	]*\n\\)?.*\\(?:" "\\)" copyright-re-search t 0 nil message "Can't update copyright: %s"] 6 (#$ . 3666)])#@175 Possibly adjust the search performed by `copyright-find-copyright'.
+If the years continue onto multiple lines that are marked as comments,
+skips to the end of all the years.
+(defalias 'copyright-find-end #[0 "\212g\302=\2056 \303u\210\304\305w\210l\2056 \2056 \306 \307\310\"\216\303y\210\311!\205) \312\225b)\262\2056 	\311\313\"\262)\205K \303y\210\314!\210\314\315\316	\"!\210\202  \207" [comment-start-skip copyright-years-regexp 44 1 " 	" nil match-data make-closure #[0 "\301\300\302\"\207" [V0 set-match-data t] 3] looking-at 0 t re-search-forward format "\\(%s\\)"] 4 (#$ . 4337)])#@24 
+
+(fn REPLACE NOQUERY)
+(defalias 'copyright-update-year #[514 "\301\225b\210\302 \210\303\304!\305\225\306Z\305\225{\307\310O\230?\205\252 \211\204B \311 \312\313\"\216\212\314p!\210\315\2037 \316\317Q\202; \320\321Q!*\262\205\252 \203N \322\323\211\310\305%\207\212\324\310x)\325!\325`\\`{!Z\326\246\301=\203\201 `\\Sf\327>\204z `\\\307\\f\327>\203\201 \330!\210\202\243 \212\331\332\333 \323#\203\221 \334\301!\202\222 \335)c\210`\\\336\\f\337=\203\243 \337c\210\310Oc\262\207" [copyright-current-year 1 copyright-find-end format-time-string "%Y" 3 2 -2 nil current-window-configuration make-closure #[0 "\301\300!\207" [V0 set-window-configuration] 2] switch-to-buffer y-or-n-p "Replace copyright year(s) by " "? " "Add " " to copyright? " replace-match t "0-9" string-to-number 100 (45 8211) delete-char re-search-backward "[0-9]\\( *, *\\)[0-9]" line-beginning-position match-string ", " -3 39] 8 (#$ . 4939)])#@402 Update copyright notice to indicate the current year.
+With prefix ARG, replace the years in the notice rather than adding
+the current year after them.  If necessary, and
+`copyright-current-gpl-version' is set, any copying permissions
+following the copyright are updated as well.
+If non-nil, INTERACTIVEP tells the function to behave as when it's called
+interactively.
+
+(fn &optional ARG INTERACTIVEP)
+(defalias 'copyright-update #[512 "\204 \211\205\207 	?\206 	\305=\205 \211\212\214\306 \203} \307\"\210\310 b\210\n\203} \311\312\205; \f\2038 `Z\202; `\\\313#\203} \314\315\316!!\314\n!W\203} \211\204u \317 \320\321\"\216\316\225b\210\322 \320\323\"\216\324p!\210\325\326\327\330\316!\n#!*\266\202\203} \331\n\313\211\332\316%\210)\333\300!\210\332)\210\332\207" [copyright-update copyright-query copyright-current-gpl-version copyright-limit copyright-at-end-flag function copyright-find-copyright copyright-update-year copyright-start-point copyright-re-search "the Free Software Foundation[,;\n].*either version \\([0-9]+\\)\\(?: of the License\\)?, or[ \n].*any later version" t string-to-number match-string 1 match-data make-closure #[0 "\301\300\302\"\207" [V0 set-match-data t] 3] current-window-configuration #[0 "\301\300!\207" [V0 set-window-configuration] 2] switch-to-buffer y-or-n-p format "Replace GPL version %s with version %s? " match-string-no-properties replace-match nil make-local-variable] 10 (#$ . 5879) "*P\nd"])#@208 Convert 2 digit years to 4 digit years.
+Uses heuristic: year >= 50 means 19xx, < 50 means 20xx.
+If `copyright-year-ranges' (which see) is non-nil, also
+independently replaces consecutive years with a range.
+(defalias 'copyright-fix-years #[0 "\301 \203\302\224\303 \304\224\305\211\211\211\211\211\211\211\306\225b\210\307 \210\310\302\225T!\262\nb\210\311\312	\313#\203\320 	`\305\223\210\304\224b\210\314\315\304!!\262`Sf\211\262\203X z\316U\204X \317>\204X \320c\210\321W\203z \322Y\203h \323\202i \324c\210\211\322Y\203v \325\202w \326\\\262	b\210\203\306 \317>\203\221 \305\262\305\262\202\306 \203\241 TU\203\241 \210`\202\306 \203\300 \203\300 V\203\300 \211b\210|\210\327\330\"c\210	b\210\262`\262\262	\262\202% \203\203\364 \203\364 \203\364 V\203\364 \211b\210|\210\327\330\"c\210b\210\331\305x\210\214`}\210\332ed\")\210\305\211\223\210	\305\211\223\207\333\334!\207" [copyright-year-ranges copyright-find-copyright 3 make-marker 0 nil 1 copyright-find-end copy-marker re-search-forward "[0-9]+" t string-to-number match-string 32 (45 8211) " " 100 50 "19" "20" 1900 2000 format "-%d" " 	" fill-region message "No copyright message"] 15 (#$ . 7338) nil])#@582 Insert a copyright by $ORGANIZATION notice at cursor.
+
+This is a skeleton command (see `skeleton-insert').
+Normally the skeleton text is inserted at point, with nothing "inside".
+If there is a highlighted region, the skeleton text is wrapped
+around the region text.
+
+A prefix argument ARG says to wrap the skeleton around the next ARG words.
+A prefix argument of -1 says to wrap around region, even if not highlighted.
+A prefix argument of zero says to wrap around zero words---that is, nothing.
+This is a way of overriding the use of a highlighted region.
+
+(fn &optional STR ARG)
+(defalias 'copyright #[512 "\304 \305\211\305C\306\307#\216\310!\210\311\312#\313\240,\210\207" [most-positive-fixnum undo-strong-limit undo-limit undo-outer-limit prepare-change-group nil make-closure #[0 "\300\242\203	 \302\301!\207\303\301!\207" [V0 V1 accept-change-group cancel-change-group] 2] activate-change-group skeleton-proxy-new ("Company: " comment-start "Copyright (C) " `(format-time-string "%Y") " by " (or (getenv "ORGANIZATION") str) '(if (copyright-offset-too-large-p) (message "Copyright extends beyond `copyright-limit' and won't be updated automatically.")) comment-end n) t] 11 (#$ . 8566) "*P\nP"])#@158 Update copyright notice for all files in DIRECTORY matching MATCH.
+If FIX is non-nil, run `copyright-fix-years' instead.
+
+(fn DIRECTORY MATCH &optional FIX)
+(put 'copyright 'no-self-insert t)
+(defalias 'copyright-update-directory #[770 "\303\304\305$\211\205< \211@\306!\2047 \307\310\"\210\311\305\312!*\210\304\203, \313 \210\202/ \314 \210)\315 \210\316p!\210\210A\202 \207" [enable-local-eval enable-local-variables inhibit-read-only directory-files t nil file-directory-p message "Updating file `%s'" :safe find-file copyright-fix-years copyright-update save-buffer kill-buffer] 8 (#$ . 9792) "DDirectory: \nMFilenames matching (regexp): "])
+(provide 'copyright)
+
+

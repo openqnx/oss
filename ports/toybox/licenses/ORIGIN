@@ -1,0 +1,4 @@
+# toybox 0.8.15: license texts, copied unchanged from toybox-0.8.15-orig.tar.gz
+# file<TAB>path in the source<TAB>sha256
+LICENSE	toybox-0.8.15/LICENSE	948039f91e7e23916019047a035c69214447323c5fc272aefc0fd21e505bf41d
+THIRD-PARTY-LICENSES.txt	texts of bundled third-party directories, joined (the ==== line before each is its path)	5e6830b6c2600ea66c3cec8b76dc6b8df2437a82aabb07dafe1a1508052adb91

@@ -1,0 +1,7 @@
+xfdesktop 4.20.3 for QNX SDP 8.0.6, built by the openqnx/oss project (https://github.com/openqnx/oss)
+
+This is a modified version, not the original distribution.
+Original source: https://archive.xfce.org/src/xfce/xfdesktop/4.20/xfdesktop-4.20.3.tar.bz2
+
+Changes (ports/xfdesktop/, date of the last change of each patch):
+- 2026-11-28 patches/0001-find-libyaml-without-pkg-config.patch: build: find libyaml without its pkg-config file

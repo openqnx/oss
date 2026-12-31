@@ -1,0 +1,4 @@
+libretro-retro8 0-git-20260912 for QNX SDP 8.0.6, built by the openqnx/oss project (https://github.com/openqnx/oss)
+
+The source files are not changed; the program is configured and built for QNX.
+Original source: https://github.com/Jakz/retro8.git (ecee6594c5b953966ee0515f3edac4032c7ed40f)

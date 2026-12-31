@@ -1,0 +1,3 @@
+# perl-html-tagset 3.24: license texts, copied unchanged from perl-html-tagset-3.24-orig.tar.gz
+# file<TAB>path in the source<TAB>sha256
+LICENSE-EXCERPT.txt	perl-html-tagset-3.24/META.json, perl-html-tagset-3.24/META.yml, perl-html-tagset-3.24/Makefile.PL, perl-html-tagset-3.24/README.md	27c9d1e241aa05c77618ea0c30c43f046c9255be6d74dbbfc41ea90ef62d0437

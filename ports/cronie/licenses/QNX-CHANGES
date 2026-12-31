@@ -1,0 +1,7 @@
+cronie 1.8.0 for QNX SDP 8.0.6, built by the openqnx/oss project (https://github.com/openqnx/oss)
+
+This is a modified version, not the original distribution.
+Original source: https://github.com/cronie-crond/cronie/releases/download/cronie-1.8.0/cronie-1.8.0.tar.gz
+
+Changes (ports/cronie/, date of the last change of each patch):
+- 2026-12-29 patches/0001-anacron-open-cwd-o-directory.patch: anacron: open the current directory with O_DIRECTORY.

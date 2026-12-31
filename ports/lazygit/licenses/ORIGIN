@@ -1,0 +1,5 @@
+# lazygit 0.69.0: license texts, copied unchanged from lazygit-0.69.0-orig.tar.gz
+# file<TAB>path in the source<TAB>sha256
+LICENSE	lazygit-0.69.0/LICENSE	52d2fee59711a3373bea27d637831b5ab234443d3cf1d68ec076a37d0ed3c333
+THIRD-PARTY-LICENSES.txt	texts of bundled third-party directories, joined (the ==== line before each is its path)	3645e4e410c0a111802e662e4c3a5f172da5271ac505723504015425368661e2
+THIRD-PARTY-MODULES.txt	collected from the Go modules it names	0085783853d01d5c0958d186defd9fad0ee978bdeacc50a9e4175e38e7c8282c

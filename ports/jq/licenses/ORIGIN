@@ -1,0 +1,4 @@
+# jq 1.8.2: license texts, copied unchanged from jq-1.8.2-orig.tar.gz
+# file<TAB>path in the source<TAB>sha256
+COPYING	jq-1.8.2/COPYING	ad2b4a266b2268939c1446979759706077421cf906a203aa188c6f396e8cfd74
+THIRD-PARTY-LICENSES.txt	texts of bundled third-party directories, joined (the ==== line before each is its path)	fbfa9784dc2b6bc561daa70f2c8d98ff08c10d877795bfc2d9ec7c8c78e7e76c

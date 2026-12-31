@@ -1,0 +1,8 @@
+go-cross 1.27.5 for QNX SDP 8.0.6, built by the openqnx/oss project (https://github.com/openqnx/oss)
+
+This is a modified version, not the original distribution.
+Original source: https://go.dev/dl/go1.27.5.src.tar.gz
+
+Changes (ports/go-cross/, date of the last change of each patch):
+- 2026-12-31 patches/0001-qnx-port-amd64-arm64.patch: Add the qnx/amd64 and qnx/arm64 ports (QNX OS 8.0).
+- 2026-12-31 patches/0002-qnx-x509-roots-usr-local-ssl.patch: crypto/x509: also look for CA certificates under /usr/local/ssl on QNX.

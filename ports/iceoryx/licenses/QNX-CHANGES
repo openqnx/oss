@@ -1,0 +1,7 @@
+iceoryx 2.95.8 for QNX SDP 8.0.6, built by the openqnx/oss project (https://github.com/openqnx/oss)
+
+This is a modified version, not the original distribution.
+Original source: https://github.com/eclipse-iceoryx/iceoryx.git (v2.95.8)
+
+Changes (ports/iceoryx/, date of the last change of each patch):
+- 2026-11-24 patches/0001-qnx-acl-in-libc.patch: iceoryx: ACLs from libc on QNX, not libacl.

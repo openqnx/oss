@@ -1,0 +1,11 @@
+restic 0.20.0 for QNX SDP 8.0.6, built by the openqnx/oss project (https://github.com/openqnx/oss)
+
+This is a modified version, not the original distribution.
+Original source: https://github.com/restic/restic.git (9c88ff768f10c192dc6a87619a65a16374080e33)
+
+Changes (ports/restic/, date of the last change of each patch):
+- 2026-12-31 go-patches/0001-sftp-attrs-uid.patch: QNX: uid_t and gid_t are signed 32-bit integers.
+- 2026-12-31 go-patches/0002-sftp-ls-uid.patch: QNX: uid_t and gid_t are signed 32-bit integers.
+- 2026-12-31 go-patches/0003-stat-types.patch: QNX: uid_t and gid_t are signed and blkcnt_t is unsigned.
+
+Further changes are made by do_patch() in ports/restic/recipe.sh (2026-12-31).

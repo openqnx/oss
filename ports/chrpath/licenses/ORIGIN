@@ -1,0 +1,4 @@
+# chrpath 0.18: license texts, copied unchanged from chrpath-0.18-orig.tar.gz
+# file<TAB>path in the source<TAB>sha256
+COPYING	chrpath-0.18/COPYING	231f7edcc7352d7734a96eef0b8030f77982678c516876fcb81e25b32d68564c
+THIRD-PARTY-LICENSES.txt	texts of bundled third-party directories, joined (the ==== line before each is its path)	dc6986748412f8651eaa93e2e76cce10f50c2277fd6829f7a8a3f4b96bed7a30

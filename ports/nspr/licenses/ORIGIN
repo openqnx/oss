@@ -1,0 +1,4 @@
+# nspr 4.39: license texts, copied unchanged from nspr-4.39-orig.tar.gz
+# file<TAB>path in the source<TAB>sha256
+LICENSE	nspr-4.39/nspr/LICENSE	fab3dd6bdab226f1c08630b1dd917e11fcb4ec5e1e020e2c16f83a0a13863e85
+THIRD-PARTY-LICENSES.txt	texts of bundled third-party directories, joined (the ==== line before each is its path)	a924d40b02a5984c90ffd1dcf53cd935db165b59c6cfc1574764fa56651a6a89

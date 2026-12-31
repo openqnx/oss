@@ -1,0 +1,7 @@
+libgit2 2.0.0 for QNX SDP 8.0.6, built by the openqnx/oss project (https://github.com/openqnx/oss)
+
+This is a modified version, not the original distribution.
+Original source: https://github.com/libgit2/libgit2.git (v2.0.0)
+
+Changes (ports/libgit2/, date of the last change of each patch):
+- 2026-12-25 patches/0001-qnx-build-as-c99.patch: Build as C99 on QNX.

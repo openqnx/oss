@@ -1,0 +1,9 @@
+# avro-cpp 1.12.2: license texts, copied unchanged from avro-cpp-1.12.2-orig.tar.gz
+# file<TAB>path in the source<TAB>sha256
+LICENSE	avro-cpp-1.12.2/lang/c++/LICENSE	3f08f7898cae14d4a33a8325168cb48da795e45eabf5c6125c0e2f3ab06e6dcc
+LICENSE.txt	avro-cpp-1.12.2/LICENSE.txt	5e223a61e0107f44782f855c54ff8df9f53d8182dced28ba511ab92ce41919f8
+NOTICE	avro-cpp-1.12.2/lang/c++/NOTICE	984731deb198a9bb13b74feb165cb84c24b868602164de40df47451a17085afa
+NOTICE.txt	avro-cpp-1.12.2/NOTICE.txt	1a78544696de6cf9f06e7afaf0aa8d54c799ee8b6d9a5f796408e449a8d66373
+doc/LICENSE	avro-cpp-1.12.2/doc/LICENSE	2f81a3db85c4819712cab670100e3a65fb55867717183404dd7e7a91a1f7982c
+doc/NOTICE	avro-cpp-1.12.2/doc/NOTICE	30d7438b603e2c66be0e83830cd2ba8ff201efef9ee9d50179493e5ce1f5b283
+THIRD-PARTY-LICENSES.txt	texts of bundled third-party directories, joined (the ==== line before each is its path)	94c097dc18ede9f1a44df47d0a5f097949f822f5b8efce1b8749c76d7a2a5fe4

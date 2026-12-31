@@ -1,0 +1,4 @@
+# openvpn 2.7.10: license texts, copied unchanged from openvpn-2.7.10-orig.tar.gz
+# file<TAB>path in the source<TAB>sha256
+COPYING	openvpn-2.7.10/COPYING	2bb17fe225c16734912c86003329ff44981ddae5f3a55bb2fa55b6938a12241b
+COPYRIGHT.GPL	openvpn-2.7.10/COPYRIGHT.GPL	edaef632cbb643e4e7a221717a6c441a4c1a7c918e6e4d56debc3d8739b233f6

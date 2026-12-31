@@ -1,0 +1,4 @@
+# python3-boto3 1.45.10: license texts, copied unchanged from https://files.pythonhosted.org/packages/f0/d4/041bf29700c6efc6e5a87976cd897a12e9115401c14a8212085d58c4dc57/boto3-1.45.10-py3-none-any.whl
+# file<TAB>path in the source<TAB>sha256
+LICENSE	boto3-1.45.10.dist-info/LICENSE	0d542e0c8804e39aa7f37eb00da5a762149dc682d7829451287e11b938e94594
+NOTICE	boto3-1.45.10.dist-info/NOTICE	04fb1e61484a7810f1ba09bb42bc01ca58c9af33927d7c5a21556e4c4d1c7fa4

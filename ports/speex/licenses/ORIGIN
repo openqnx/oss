@@ -1,0 +1,4 @@
+# speex 1.2.1: license texts, copied unchanged from speex-1.2.1-orig.tar.gz
+# file<TAB>path in the source<TAB>sha256
+COPYING	speex-1.2.1/COPYING	2654a4264b2bfe298dedc508748d140111840c315cc8eb646a3a68c13fa75b01
+THIRD-PARTY-LICENSES.txt	texts of bundled third-party directories, joined (the ==== line before each is its path)	f9c9d724e1463294d5d193c4843529383a08479bfdb132203b29355450c89a00

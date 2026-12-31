@@ -1,0 +1,5 @@
+# python3-aiohttp 3.14.5: license texts, copied unchanged from https://files.pythonhosted.org/packages/6c/4c/bdccd81e9ee225b69c60e7766c9a5b05364f118f4d383713b89a682d772d/aiohttp-3.14.5.tar.gz
+# file<TAB>path in the source<TAB>sha256
+LICENSE.txt	aiohttp-3.14.5/LICENSE.txt	2e4be5fc6c4c72a466fcb665d726e049a6891981fe536c4f04b6366749461d23
+docs/third_party.rst	aiohttp-3.14.5/docs/third_party.rst	a458d1452a9c1b1683b0b6abc965be4ff86e38b3f1911a6d34fcc7e901218fc1
+THIRD-PARTY-LICENSES.txt	texts of bundled third-party directories, joined (the ==== line before each is its path)	073abf1eba316375f2dc3a026a24afd2a0d43522539cb34347ef9ddaed3f6053

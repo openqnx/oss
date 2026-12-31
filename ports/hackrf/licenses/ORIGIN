@@ -1,0 +1,4 @@
+# hackrf 2026.01.3: license texts, copied unchanged from hackrf-2026.01.3-orig.tar.gz
+# file<TAB>path in the source<TAB>sha256
+COPYING	hackrf-2026.01.3/COPYING	49b60a6288f90f49074228cc1fae0fb16871ba36b756013abdf7c2fc92f01fad
+THIRD-PARTY-LICENSES.txt	texts of bundled third-party directories, joined (the ==== line before each is its path)	5c209dcfd3be90ac427e35eed3757293699ee0a53122eb8b1b5d7846653a35e5

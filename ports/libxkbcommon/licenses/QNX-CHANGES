@@ -1,0 +1,8 @@
+libxkbcommon 1.8.1 for QNX SDP 8.0.6, built by the openqnx/oss project (https://github.com/openqnx/oss)
+
+This is a modified version, not the original distribution.
+Original source: https://github.com/xkbcommon/libxkbcommon.git (xkbcommon-1.8.1)
+
+Changes (ports/libxkbcommon/, date of the last change of each patch):
+- 2026-10-30 patches/0001-libxml-checks-use-dependency.patch: Check libxml features against the libxml2 being built with
+- 2026-12-08 patches/0002-registry-dtd-without-nul.patch: The registry's built-in DTD is passed to libxml2 with sizeof(), which counts the

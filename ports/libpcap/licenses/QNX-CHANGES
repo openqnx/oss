@@ -1,0 +1,7 @@
+libpcap 1.11.1 for QNX SDP 8.0.6, built by the openqnx/oss project (https://github.com/openqnx/oss)
+
+This is a modified version, not the original distribution.
+Original source: https://www.tcpdump.org/release/libpcap-1.11.1.tar.gz
+
+Changes (ports/libpcap/, date of the last change of each patch):
+- 2026-11-29 patches/0001-qnx-shared-library.patch: Build libpcap.so on QNX: configure only knows how to build a shared library on the systems it lists, so QNX got the static archive alone. QNX uses GCC and GNU ld conventions (-shared, -fpic, -Wl,-sona

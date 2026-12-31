@@ -1,0 +1,9 @@
+libdvdread 7.1.1 for QNX SDP 8.0.6, built by the openqnx/oss project (https://github.com/openqnx/oss)
+
+This is a modified version, not the original distribution.
+Original source: https://code.videolan.org/videolan/libdvdread.git (7.1.1)
+
+Changes (ports/libdvdread/, date of the last change of each patch):
+- 2026-12-29 patches/0001-qnx-readdir.patch: Read directories with readdir() on QNX
+
+Further changes are made by do_patch() in ports/libdvdread/recipe.sh (2026-12-29).

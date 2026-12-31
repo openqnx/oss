@@ -1,0 +1,9 @@
+fontenc 1.1.8 for QNX SDP 8.0.6, built by the openqnx/oss project (https://github.com/openqnx/oss)
+
+This is a modified version, not the original distribution.
+Original source: https://gitlab.freedesktop.org/xorg/lib/libfontenc.git (libfontenc-1.1.8)
+
+Changes (ports/fontenc/, date of the last change of each patch):
+- 2026-11-01 patches/0001-fix-FontMapReverseFree.patch: Fix FontMapReverseFree(): free the reverse map, not the record as a map.
+
+Further changes are made by do_patch() in ports/fontenc/recipe.sh (2026-11-01).

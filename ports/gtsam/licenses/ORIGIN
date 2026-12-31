@@ -1,0 +1,5 @@
+# gtsam 4.3.0: license texts, copied unchanged from gtsam-4.3.0-orig.tar.gz
+# file<TAB>path in the source<TAB>sha256
+LICENSE	gtsam-4.3.0/LICENSE	166a2480cceb95a561987cf51896cf28c735dc5af882a6f35dd12d7b548a4bb6
+LICENSE.BSD	gtsam-4.3.0/LICENSE.BSD	ec9746ecc24d4b36c4c8412ced73a9c7351238396d1fd17b70b3ba1e6a2e5bd0
+THIRD-PARTY-LICENSES.txt	texts of bundled third-party directories, joined (the ==== line before each is its path)	22f7a42b172750bf110350bcffbeb56d8b98d3b23959f748198062bda4c3595a

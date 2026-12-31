@@ -1,0 +1,4 @@
+# mavlink: license text of the MAVLink generator, whose exception puts the generated headers of c_library_v2 under the MIT license;
+# copied unchanged from https://github.com/mavlink/mavlink (master, 2027-01-01): c_library_v2 itself has no license file
+# file<TAB>path in the source<TAB>sha256
+COPYING	COPYING	81133ba4d3343a0e627dd0d9582134f956bc9dc82322d369c561249cc2910224

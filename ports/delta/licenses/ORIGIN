@@ -1,0 +1,5 @@
+# delta 0.26.3: license texts, copied unchanged from delta-0.26.3-orig.tar.gz
+# file<TAB>path in the source<TAB>sha256
+LICENSE	delta-0.26.3/LICENSE	3c7f629a291a54889b6be5db2fc470462f27005c315d81edc1630f1d34046fd4
+THIRD-PARTY-LICENSES.txt	texts of bundled third-party directories, joined (the ==== line before each is its path)	79e33eb743caf8238adba271665c2fd9bea5ff26a19c452a6f4123a6d532c25e
+THIRD-PARTY-CRATES.txt	collected from the Rust crates it names	0939395513212b576a67229678c9411cb3f87364c491872e545a61a12faadc3f

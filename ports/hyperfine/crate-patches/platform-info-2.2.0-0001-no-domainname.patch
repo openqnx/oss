@@ -1,0 +1,26 @@
+QNX: struct utsname has no domainname, as on the BSDs.
+
+--- a/src/platform/unix.rs
++++ b/src/platform/unix.rs
+@@ -135,7 +135,9 @@
+             target_os = "freebsd",
+             target_os = "openbsd",
+             target_os = "netbsd",
+-            target_os = "haiku"
++            target_os = "haiku",
++            target_os = "nto",
++            target_os = "qnx"
+         )))]
+         {
+             debug_struct = debug_struct.field("domainname", &oss_from_cstr(&self.0.domainname));
+@@ -173,7 +175,9 @@
+             target_os = "freebsd",
+             target_os = "openbsd",
+             target_os = "netbsd",
+-            target_os = "haiku"
++            target_os = "haiku",
++            target_os = "nto",
++            target_os = "qnx"
+         )))]
+         {
+             equal = equal && (self.0.domainname == other.0.domainname);

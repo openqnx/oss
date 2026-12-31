@@ -1,0 +1,5 @@
+# libtool 2.6.2: license texts, copied unchanged from libtool-2.6.2-orig.tar.gz
+# file<TAB>path in the source<TAB>sha256
+COPYING	libtool-2.6.2/COPYING	edaef632cbb643e4e7a221717a6c441a4c1a7c918e6e4d56debc3d8739b233f6
+COPYING.LIB	libtool-2.6.2/libltdl/COPYING.LIB	20e50fe7aae3e56378ebf0417d9de904f55a0e61e4df315333e632a4d3555d95
+doc/fdl.texi	libtool-2.6.2/doc/fdl.texi	297ad42928811894f3abc955526431b1e7856e6766eecb7de2a5a0aa2915e5cf

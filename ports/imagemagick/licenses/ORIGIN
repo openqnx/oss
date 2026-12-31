@@ -1,0 +1,6 @@
+# imagemagick 7.1.2-39: license texts, copied unchanged from imagemagick-7.1.2-39-orig.tar.gz
+# file<TAB>path in the source<TAB>sha256
+LICENSE	imagemagick-7.1.2-39/LICENSE	131447ad0099069beaa32acf1700716eea294a5bdf936d8211d7026b1849e5d4
+LICENSE.md	imagemagick-7.1.2-39/LICENSE.md	e06d48cd8a0df49ee4b9c7a01aff4b376c09ea7805d7f2e691646178d3373a7e
+NOTICE	imagemagick-7.1.2-39/NOTICE	a58570cb757bd9223bed229f74cd85c3117c622d23553766427b4e816e65e1e1
+THIRD-PARTY-LICENSES.txt	texts of bundled third-party directories, joined (the ==== line before each is its path)	78bdddc8015d106af63a256f9bf21267e60ca79c3e077838003a251fc9273616

@@ -1,0 +1,7 @@
+ada 4.1.1 for QNX SDP 8.0.6, built by the openqnx/oss project (https://github.com/openqnx/oss)
+
+This is a modified version, not the original distribution.
+Original source: https://github.com/ada-url/ada.git (v4.1.1)
+
+Changes (ports/ada/, date of the last change of each patch):
+- 2026-11-22 patches/0001-aports-use-any-simdjson-version.patch: QNX change from QNX's aports (extra/ada/use-any-simdjson-version.patch).

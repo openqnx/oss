@@ -1,0 +1,5 @@
+# librsvg 2.60.3: license texts, copied unchanged from librsvg-2.60.3-orig.tar.gz
+# file<TAB>path in the source<TAB>sha256
+COPYING.LIB	librsvg-2.60.3/COPYING.LIB	dc626520dcd53a22f727af3ee42c770e56c97a64fe3adb063799d8ab032fe551
+THIRD-PARTY-LICENSES.txt	texts of bundled third-party directories, joined (the ==== line before each is its path)	6b14eba381892e02734431e5dbead0754be943c767746ba95221067ec53ba31b
+THIRD-PARTY-CRATES.txt	collected from the Rust crates it names	b52afb691761f8c681c1401ec3bc250ac6c21ef410562edc14a2dbcba2527e0c

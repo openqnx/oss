@@ -1,0 +1,4 @@
+# silkit 5.0.9: license texts, copied unchanged from https://github.com/vectorgrp/sil-kit.git v5.0.9
+# file<TAB>path in the source<TAB>sha256
+LICENSE	top/LICENSE	4e00cd0619d1bec878398c63f179d5b7bd8fccfe6ff623c49170a4cea0eaa401
+THIRD-PARTY-LICENSES.txt	texts of bundled third-party directories, joined (the ==== line before each is its path)	c3e5a0a85fc09c359441e136ea4e092110a203eb4092f4f102451f417ff909e2

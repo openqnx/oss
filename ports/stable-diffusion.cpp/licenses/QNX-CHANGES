@@ -1,0 +1,14 @@
+stable-diffusion.cpp 0_git20261227 for QNX SDP 8.0.6, built by the openqnx/oss project (https://github.com/openqnx/oss)
+
+This is a modified version, not the original distribution.
+Original source: https://github.com/leejet/stable-diffusion.cpp.git (400a53052b71177602590abfb33f8a39829d7d0a)
+
+Changes (ports/stable-diffusion.cpp/, date of the last change of each patch):
+- 2026-12-31 patches/0001-qnx-from-qnx-ports.patch: stable-diffusion.cpp on QNX, from QNX's port (github.com/qnx-ports/
+- 2026-12-31 patches/0002-qnx-vulkan-backend-module.patch: ggml: build the Vulkan backend alone as a run-time module.
+- 2026-12-31 patches/0003-qnx-vulkan-loader-at-run-time.patch: ggml-vulkan: open the Vulkan loader at run time.
+- 2026-12-31 patches/0004-qnx-vulkan-on-request.patch: The Vulkan backend as a module: open it on request, no libvulkan link.
+- 2026-12-31 patches/0005-vulkan-skip-types-without-shared-memory.patch: ggml-vulkan: leave out only the types whose tiles do not fit.
+- 2026-12-31 patches/0006-sd-cli-upscaler-failure.patch: sd-cli: a failed upscaler is an error.
+
+Further changes are made by do_patch() in ports/stable-diffusion.cpp/recipe.sh (2026-12-31).

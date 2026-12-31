@@ -1,0 +1,4 @@
+# nano 8.7.1: license texts, copied unchanged from nano-8.7.1-orig.tar.gz
+# file<TAB>path in the source<TAB>sha256
+COPYING	nano-8.7.1/COPYING	fc82ca8b6fdb18d4e3e85cfd8ab58d1bcd3f1b29abe782895abd91d64763f8e7
+COPYING.DOC	nano-8.7.1/COPYING.DOC	f45cc81b400a048b56c9edbd4c3317f7a8958463dfd55aa96f268ecfd6baa12c

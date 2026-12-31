@@ -1,0 +1,10 @@
+fakeroot 2.1.4 for QNX SDP 8.0.6, built by the openqnx/oss project (https://github.com/openqnx/oss)
+
+This is a modified version, not the original distribution.
+Original source: https://snapshot.debian.org/archive/debian/20260710T022047Z/pool/main/f/fakeroot/fakeroot_2.1.4.orig.tar.xz
+
+Changes (ports/fakeroot/, date of the last change of each patch):
+- 2026-12-16 patches/0001-aports-fix-chown.patch: QNX change from QNX's aports (core/fakeroot/fix-chown.patch).
+- 2026-12-16 patches/0002-aports-fix-qnx.patch: QNX change from QNX's aports (core/fakeroot/fix-qnx.patch).
+- 2026-12-08 patches/0003-qnx-byte-order-macros.patch: Give message.h an endian header and the glibc byte-order names on QNX.
+- 2026-12-16 patches/0004-qnx-stat-wrappers-found-only.patch: fakeroot 2.x: leave out the stat wrappers whose function configure did not find.

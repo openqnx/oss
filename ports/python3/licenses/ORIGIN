@@ -1,0 +1,6 @@
+# python3 3.14.0: license texts, copied unchanged from python3-3.14.0-orig.tar.gz
+# file<TAB>path in the source<TAB>sha256
+Doc/copyright.rst	python3-3.14.0/Doc/copyright.rst	f2c1d094466270ed41fc4dd2904d91b34d58cbb5033403b2de5cc153aba8e608
+Doc/license.rst	python3-3.14.0/Doc/license.rst	c695d550b135e53e38807e76496d1db17d22c40e461d1f3f354c86188d3305dd
+LICENSE	python3-3.14.0/LICENSE	b0e25a78cffb43f4d92de8b61ccfa1f1f98ecbc22330b54b5251e7b6ba010231
+THIRD-PARTY-LICENSES.txt	texts of bundled third-party directories, joined (the ==== line before each is its path)	305dd88b4017b2b5a664a0692eab1a41e59154b88b0de6eb98a853438dae5835

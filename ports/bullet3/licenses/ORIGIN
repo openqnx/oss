@@ -1,0 +1,4 @@
+# bullet3 3.25: license texts, copied unchanged from bullet3-3.25-orig.tar.gz
+# file<TAB>path in the source<TAB>sha256
+LICENSE.txt	bullet3-3.25/LICENSE.txt	885cd516a8420acb7c3e0b1a7119913b686495001ae564e3229740460e8cff59
+THIRD-PARTY-LICENSES.txt	texts of bundled third-party directories, joined (the ==== line before each is its path)	561b8b495f950c6a8754f2264b3da04f923c5f540aec09d51d2adb2255059b9c

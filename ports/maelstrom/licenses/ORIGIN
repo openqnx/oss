@@ -1,0 +1,5 @@
+# maelstrom 3.0.7-git-20251116: license texts, copied unchanged from maelstrom-3.0.7-git-20251116-orig.tar.gz
+# file<TAB>path in the source<TAB>sha256
+COPYING.GPL	maelstrom-3.0.7-git-20251116/COPYING.GPL	963b8b5b6b822179b47463786faf9cc5ce6e1b655028e3f4ff2727dd99d590fc
+COPYING.GPL.txt	maelstrom-3.0.7-git-20251116/COPYING.GPL.txt	63b9846dc6f86e66c2f65305e62241d02f5042774012b56d82431dc86e7ccbf0
+COPYING.txt	maelstrom-3.0.7-git-20251116/COPYING.txt	6a1839e9a3cc6a38e1e713dded89d24760c24b4fc5f8bdb8660751cb52216fe9

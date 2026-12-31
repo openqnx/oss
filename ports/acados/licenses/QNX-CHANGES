@@ -1,0 +1,8 @@
+acados 0.6.2 for QNX SDP 8.0.6, built by the openqnx/oss project (https://github.com/openqnx/oss)
+
+This is a modified version, not the original distribution.
+Original source: https://github.com/acados/acados.git (v0.6.2)
+
+Changes (ports/acados/, date of the last change of each patch):
+- 2026-12-06 patches/0001-blasfeo-target-header.patch: The ARMv8 LU kernel included blasfeo_target.h as ../../include/blasfeo_target.h, relative to the source tree, but CMake generates that header in the build tree (build/include, which is on the include 
+- 2026-12-06 patches/0002-blasfeo-qnx-os.patch: BLASFEO's assembly kernels have one calling-convention and section variant per OS (OS_LINUX, OS_MAC, OS_WINDOWS) and fail with 'wrong OS' (x86_64) or are left empty (aarch64, undefined kernel_* symbol

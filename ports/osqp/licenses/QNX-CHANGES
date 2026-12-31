@@ -1,0 +1,9 @@
+osqp 1.0.0 for QNX SDP 8.0.6, built by the openqnx/oss project (https://github.com/openqnx/oss)
+
+This is a modified version, not the original distribution.
+Original source: https://github.com/osqp/osqp.git (v1.0.0)
+
+Changes (ports/osqp/, date of the last change of each patch):
+- 2026-12-25 patches/0001-qnx-interrupt-unix.patch: Build the Ctrl-C handler (interrupt_unix.c) on QNX.
+
+Further changes are made by do_patch() in ports/osqp/recipe.sh (2026-12-25).

@@ -1,0 +1,13 @@
+mediapipe 1.5.0 for QNX SDP 8.0.6, built by the openqnx/oss project (https://github.com/openqnx/oss)
+
+This is a modified version, not the original distribution.
+Original source: https://github.com/google-ai-edge/mediapipe/archive/refs/tags/v1.5.0.tar.gz
+
+Changes (ports/mediapipe/, date of the last change of each patch):
+- 2026-12-31 patches/0001-qnx-build-dependencies.patch: The third-party code of the build: QNX support, and every download pinned.
+- 2026-12-31 patches/0002-qnx-threads-and-states.patch: QNX: thread names, no <sys/syscall.h>, and a macro called STATE_RUNNING.
+- 2026-12-31 patches/0003-c-api-library-link-options.patch: The C API's shared library on QNX: a soname, and only the C API exported.
+- 2026-12-31 patches/0004-opencv-without-optflow.patch: OpenCV without the optflow module.
+- 2026-12-31 patches/0005-qnx-camera-example.patch: QNX's hand tracking example: camera frames from the Sensor Framework.
+- 2026-12-31 patches/0006-image-segmenter-default-locale.patch: MpImageSegmenterCreate() crashed when display_names_locale was not set.
+- 2026-12-31 patches/0007-gcc12-compile-time-string.patch: g++ 12 needs a copy constructor in a class used as a template argument.

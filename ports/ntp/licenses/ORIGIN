@@ -1,0 +1,4 @@
+# ntp 4.2.8p18: license texts, copied unchanged from ntp-4.2.8p18-orig.tar.gz
+# file<TAB>path in the source<TAB>sha256
+COPYRIGHT	ntp-4.2.8p18/COPYRIGHT	45b6e5a0a5f0ac4afdd9e23caa2241779e4da463e4dba32a41b4dbd61577b2a3
+THIRD-PARTY-LICENSES.txt	texts of bundled third-party directories, joined (the ==== line before each is its path)	23d8e759779314b710a891de13cc2e0a941fdeaf7d781b5535ca9350d5076eb8

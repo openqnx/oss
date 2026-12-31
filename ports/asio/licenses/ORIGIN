@@ -1,0 +1,4 @@
+# asio 1-40-0: license texts, copied unchanged from https://github.com/chriskohlhoff/asio.git asio-1-40-0
+# file<TAB>path in the source<TAB>sha256
+COPYING	top/COPYING	6e9610a0e09a77debbe42f223dd9f6aef6a404e45b9da07583bda6ce4201227c
+LICENSE_1_0.txt	top/LICENSE_1_0.txt	c9bff75738922193e67fa726fa225535870d2aa1059f91452c411736284ad566

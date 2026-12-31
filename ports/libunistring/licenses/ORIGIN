@@ -1,0 +1,7 @@
+# libunistring 1.5: license texts, copied unchanged from libunistring-1.5-orig.tar.gz
+# file<TAB>path in the source<TAB>sha256
+COPYING	libunistring-1.5/COPYING	3972dc9744f6499f0f9b2dbf76696f2ae7ad8af9b23dde66d6af86c9dfb36986
+COPYING.LIB	libunistring-1.5/COPYING.LIB	a853c2ffec17057872340eee242ae4d96cbf2b520ae27d903e1b2fef1a5f9d1c
+doc/fdl.texi	libunistring-1.5/doc/fdl.texi	297ad42928811894f3abc955526431b1e7856e6766eecb7de2a5a0aa2915e5cf
+doc/gpl.texi	libunistring-1.5/doc/gpl.texi	e3189873c8fc0b9bff643a9a3fc7863c971d925f493384d16cde633068c502df
+doc/lgpl.texi	libunistring-1.5/doc/lgpl.texi	44b57bf6b59d819709fa824b5aa4673ebe176e368f23eb52e263b7bc16f4b506

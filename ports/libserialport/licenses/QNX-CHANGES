@@ -1,0 +1,9 @@
+libserialport 0.1.2 for QNX SDP 8.0.6, built by the openqnx/oss project (https://github.com/openqnx/oss)
+
+This is a modified version, not the original distribution.
+Original source: https://github.com/sigrokproject/libserialport.git (libserialport-0.1.2)
+
+Changes (ports/libserialport/, date of the last change of each patch):
+- 2026-12-29 patches/0001-qnx-termios.patch: Use QNX's termios: speeds as numbers, IHFLOW/OHFLOW, PARSTK, locks that may be missing.
+- 2026-12-29 patches/0002-qnx-port-enumeration.patch: List the serial ports of QNX (/dev/ser<N>, /dev/serusb<N>).
+- 2026-12-29 patches/0003-clear-rtscts-flow-control.patch: Turn RTS/CTS flow control off again where there is no termiox

@@ -1,0 +1,5 @@
+# openblas 0.3.34: license texts, copied unchanged from openblas-0.3.34-orig.tar.gz
+# file<TAB>path in the source<TAB>sha256
+GotoBLAS_00License.txt	openblas-0.3.34/GotoBLAS_00License.txt	38d9eb2e3d49d73fa12b18729a112fa949f7887c3ff12be23a02c0c97d9fb5b8
+LICENSE	openblas-0.3.34/LICENSE	190b5a9c8d9723fe958ad33916bd7346d96fab3c5ea90832bb02d854f620fcff
+THIRD-PARTY-LICENSES.txt	texts of bundled third-party directories, joined (the ==== line before each is its path)	67c22615ae832ee222c799a0081e9041af71b2b0b638311d7f7b8fcc3dda6e9e

@@ -1,0 +1,38 @@
+build: quote the system name in if()
+
+if(${CMAKE_SYSTEM_NAME} STREQUAL "QNX") expands to if(QNX STREQUAL "QNX"), and
+an unquoted word in if() is replaced by the variable of that name when there is
+one. QNX is set in cross builds (toolchain file), so the test compared its value
+with "QNX", no library was added and configure stopped.
+
+Upstream-Status: Pending
+
+--- a/src/CMakeLists.txt
++++ b/src/CMakeLists.txt
+@@ -31,7 +31,7 @@ set(LIB_NAME "open1722" )
+ 
+ file(GLOB LIB_SOURCES *.c)
+ 
+-if (${CMAKE_SYSTEM_NAME} STREQUAL "Linux" OR ${CMAKE_SYSTEM_NAME} STREQUAL "QNX")
++if ("${CMAKE_SYSTEM_NAME}" STREQUAL "Linux" OR "${CMAKE_SYSTEM_NAME}" STREQUAL "QNX")
+     add_library(${LIB_NAME} SHARED ${LIB_SOURCES})
+ elseif(DEFINED ENV{ZEPHYR_BASE})
+     add_library(${LIB_NAME} STATIC ${LIB_SOURCES})
+@@ -48,7 +48,7 @@ target_include_directories(${LIB_NAME} PRIVATE
+     $<INSTALL_INTERFACE:include>)
+ set_target_properties(${LIB_NAME} PROPERTIES VERSION ${PROJECT_VERSION})
+ 
+-if (${CMAKE_SYSTEM_NAME} STREQUAL "Linux" OR ${CMAKE_SYSTEM_NAME} STREQUAL "QNX")
++if ("${CMAKE_SYSTEM_NAME}" STREQUAL "Linux" OR "${CMAKE_SYSTEM_NAME}" STREQUAL "QNX")
+     add_library(${LIB_NAME}custom SHARED ${LIB_SOURCES})
+ elseif(DEFINED ENV{ZEPHYR_BASE})
+     add_library(${LIB_NAME}custom STATIC ${LIB_SOURCES})
+@@ -66,7 +66,7 @@ target_include_directories(${LIB_NAME}custom PRIVATE
+     $<INSTALL_INTERFACE:include>)
+ set_target_properties(${LIB_NAME}custom PROPERTIES VERSION ${PROJECT_VERSION})
+ 
+-if (${CMAKE_SYSTEM_NAME} STREQUAL "Linux" OR ${CMAKE_SYSTEM_NAME} STREQUAL "QNX")
++if ("${CMAKE_SYSTEM_NAME}" STREQUAL "Linux" OR "${CMAKE_SYSTEM_NAME}" STREQUAL "QNX")
+     install(TARGETS ${LIB_NAME}
+         LIBRARY DESTINATION ${CMAKE_INSTALL_LIBDIR}
+         PUBLIC_HEADER DESTINATION ${CMAKE_INSTALL_INCLUDEDIR})

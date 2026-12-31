@@ -1,0 +1,4 @@
+# gtk-vnc 1.6.1: license texts, copied unchanged from https://gitlab.gnome.org/GNOME/gtk-vnc.git 1.6.1
+# file<TAB>path in the source<TAB>sha256
+COPYING.LIB	top/COPYING.LIB	9e9021073d01b882eb2218c04622e33542046a9ab38353858e019e5f71ee11c8
+THIRD-PARTY-LICENSES.txt	texts of bundled third-party directories, joined (the ==== line before each is its path)	4bcf5078cab6a38be59f6a2e8b900b7e20d6d4e299660fd8b93c555fc7233994

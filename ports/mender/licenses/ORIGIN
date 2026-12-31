@@ -1,0 +1,4 @@
+# mender 5.2.1: license texts, copied unchanged from mender-5.2.1-orig.tar.gz
+# file<TAB>path in the source<TAB>sha256
+LICENSE	mender-5.2.1/LICENSE	d7e8fd4ad05371007d60285c309ba7a7ce3e61029b843f949fbb9ec79dc9eb47
+THIRD-PARTY-LICENSES.txt	texts of bundled third-party directories, joined (the ==== line before each is its path)	c4b98df39a0d6d8b34c71cc1009288aa008ebfff2c1eba4d847c82fba2194aac

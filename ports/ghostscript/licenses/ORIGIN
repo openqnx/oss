@@ -1,0 +1,5 @@
+# ghostscript 10.08.1: license texts, copied unchanged from ghostscript-10.08.1-orig.tar.gz
+# file<TAB>path in the source<TAB>sha256
+LICENSE	ghostscript-10.08.1/LICENSE	8ce064f423b7c24a011b6ebf9431b8bf9861a5255e47c84bfb23fc526d030a8b
+doc/COPYING	ghostscript-10.08.1/doc/COPYING	57c8ff33c9c0cfc3ef00e650a1cc910d7ee479a8bc509f6c9209a7c2a11399d6
+THIRD-PARTY-LICENSES.txt	texts of bundled third-party directories, joined (the ==== line before each is its path)	a04826d06b001ddbc6675bd188a63b9a5e13d451ad2d4eca7fe008723bae24e8

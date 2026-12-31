@@ -1,0 +1,7 @@
+orocos-kdl 1.5.4 for QNX SDP 8.0.6, built by the openqnx/oss project (https://github.com/openqnx/oss)
+
+This is a modified version, not the original distribution.
+Original source: https://github.com/orocos/orocos_kinematics_dynamics.git (1.5.4)
+
+Changes (ports/orocos-kdl/, date of the last change of each patch):
+- 2026-12-25 patches/0001-eigen-5-include-dir-from-target.patch: Eigen 5's package file defines only the Eigen3::Eigen target, not EIGEN3_FOUND / EIGEN3_INCLUDE_DIR. The build then fell back to the bundled FindEigen3.cmake, which reads the version from a header tha

@@ -1,0 +1,15 @@
+The package system updates lazygit: the default asks nothing of the network at
+startup. "update: {days: 1}" in the configuration file turns the regular check
+for a new release on; the check from the status panel stays.
+
+--- a/pkg/config/user_config.go
++++ b/pkg/config/user_config.go
+@@ -1023,7 +1023,7 @@
+ 		},
+ 		Update: UpdateConfig{
+ 			Method: "prompt",
+-			Days:   1,
++			Days:   0,
+ 		},
+ 		ConfirmOnQuit:                false,
+ 		QuitOnTopLevelReturn:         false,

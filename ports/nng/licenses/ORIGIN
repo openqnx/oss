@@ -1,0 +1,4 @@
+# nng 2.1.0: license texts, copied unchanged from nng-2.1.0-orig.tar.gz
+# file<TAB>path in the source<TAB>sha256
+LICENSE.txt	nng-2.1.0/LICENSE.txt	40138c116893285687962cf132b1a9cb545a502d0626f19a9103e34221cd58fd
+docs/LICENSE.adoc	nng-2.1.0/docs/LICENSE.adoc	d548829a30489aa973f8eca4d58d18debfb72eaee42f65c2ee20ed721dcb2c1a

@@ -1,0 +1,8 @@
+libcanberra 0.30 for QNX SDP 8.0.6, built by the openqnx/oss project (https://github.com/openqnx/oss)
+
+This is a modified version, not the original distribution.
+Original source: https://0pointer.de/lennart/projects/libcanberra/libcanberra-0.30.tar.xz
+
+Changes (ports/libcanberra/, date of the last change of each patch):
+- 2026-12-22 patches/0001-gstreamer-1.0-decodebin.patch: GStreamer driver: use GStreamer 1.0's decodebin and its pad-added signal
+- 2026-12-22 patches/0002-gtk-wayland-no-x11.patch: GTK: call the X11 property helpers only on X11 displays (Wayland)

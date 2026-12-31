@@ -1,0 +1,4 @@
+# lighttpd 1.4.85: license texts, copied unchanged from lighttpd-1.4.85-orig.tar.gz
+# file<TAB>path in the source<TAB>sha256
+COPYING	lighttpd-1.4.85/COPYING	5c98cad2fbaf5c5e2562bcbab401a7c557c1bb1bac9914ecc63730925052fb13
+THIRD-PARTY-LICENSES.txt	texts of bundled third-party directories, joined (the ==== line before each is its path)	6a5929bd842834f80204d2c274f304a9980f586032d0db68796581688c7f5ac6

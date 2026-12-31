@@ -1,0 +1,4 @@
+# sdl3 3.4.22: license texts, copied unchanged from sdl3-3.4.22-orig.tar.gz
+# file<TAB>path in the source<TAB>sha256
+LICENSE.txt	sdl3-3.4.22/LICENSE.txt	1c040b8271b37e5076359f8fd54240e371114112924d2df81ef87c7d6a1dfdfd
+THIRD-PARTY-LICENSES.txt	texts of bundled third-party directories, joined (the ==== line before each is its path)	268ddc0dd988844d944b5e22f26782c5282ddc921720739bfcc9bd771f274fd6

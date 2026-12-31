@@ -1,0 +1,4 @@
+# up-cpp 1.0.1: license texts, copied unchanged from up-cpp-1.0.1-orig.tar.gz
+# file<TAB>path in the source<TAB>sha256
+LICENSE	up-cpp-1.0.1/LICENSE	c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4
+NOTICE.adoc	up-cpp-1.0.1/NOTICE.adoc	4db0885d9216f242e8e14e6111db2e6e0a5dd26dfabc2ab157c4198a9a9062b6

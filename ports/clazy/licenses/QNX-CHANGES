@@ -1,0 +1,8 @@
+clazy 1.17.1 for QNX SDP 8.0.6, built by the openqnx/oss project (https://github.com/openqnx/oss)
+
+This is a modified version, not the original distribution.
+Original source: https://invent.kde.org/sdk/clazy.git (v1.17.1)
+
+Changes (ports/clazy/, date of the last change of each patch):
+- 2026-12-06 patches/0001-wrapper-no-readlink.patch: Resolve the wrapper's lib and share directories with cd and pwd -P, not the build machine's readlink -f.
+- 2026-12-07 patches/0002-wrapper-bin-sh.patch: Start the clazy wrapper with #!/bin/sh: QNX has no /usr/bin/env, so the installed wrapper could not be run.

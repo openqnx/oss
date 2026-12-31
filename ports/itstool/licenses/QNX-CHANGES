@@ -1,0 +1,9 @@
+itstool 2.0.7 for QNX SDP 8.0.6, built by the openqnx/oss project (https://github.com/openqnx/oss)
+
+This is a modified version, not the original distribution.
+Original source: https://files.itstool.org/itstool/itstool-2.0.7.tar.bz2
+
+Changes (ports/itstool/, date of the last change of each patch):
+- 2026-10-30 patches/0001-skip-libxml2-module-check-when-cross.patch: Skip the libxml2 Python module check when cross compiling.
+
+Further changes are made by do_patch() in ports/itstool/recipe.sh (2026-11-01).

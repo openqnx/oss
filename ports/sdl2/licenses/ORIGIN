@@ -1,0 +1,4 @@
+# sdl2 2.32.10: license texts, copied unchanged from sdl2-2.32.10-orig.tar.gz
+# file<TAB>path in the source<TAB>sha256
+LICENSE.txt	sdl2-2.32.10/LICENSE.txt	97f35b302b361680ec1e891e95d2d52097bb95abff361434916d99dc1305f127
+THIRD-PARTY-LICENSES.txt	texts of bundled third-party directories, joined (the ==== line before each is its path)	b9549e4baebeb72b5a594b4a54526b7eeaf54ffbe320ec795aa381df10d16b72

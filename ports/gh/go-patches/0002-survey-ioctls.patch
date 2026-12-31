@@ -1,0 +1,29 @@
+QNX has no system call numbers: the two terminal mode calls of
+runereader_posix.go, for the systems that have TIOCGETA/TIOCSETA.
+
+--- a/vendor/github.com/AlecAivazis/survey/v2/terminal/runereader_bsd.go
++++ b/vendor/github.com/AlecAivazis/survey/v2/terminal/runereader_bsd.go
+@@ -8,7 +8,20 @@
+ 
+ package terminal
+ 
+-import "syscall"
++import (
++	"syscall"
+ 
+-const ioctlReadTermios = syscall.TIOCGETA
+-const ioctlWriteTermios = syscall.TIOCSETA
++	"golang.org/x/sys/unix"
++)
++
++func ioctlReadTermios(fd int, t *syscall.Termios) error {
++	v, err := unix.IoctlGetTermios(fd, unix.TIOCGETA)
++	if err == nil {
++		*t = *v
++	}
++	return err
++}
++
++func ioctlWriteTermios(fd int, t *syscall.Termios) error {
++	return unix.IoctlSetTermios(fd, unix.TIOCSETA, t)
++}

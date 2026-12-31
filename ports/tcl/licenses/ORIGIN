@@ -1,0 +1,5 @@
+# tcl 8.6.17: license texts, copied unchanged from tcl-8.6.17-orig.tar.gz
+# file<TAB>path in the source<TAB>sha256
+doc/license.terms	tcl-8.6.17/doc/license.terms	c0a69a2bfd757361ec7e6143973b103c90409316b49e9c88db26ad6388e79f16
+license.terms	tcl-8.6.17/license.terms	c0a69a2bfd757361ec7e6143973b103c90409316b49e9c88db26ad6388e79f16
+THIRD-PARTY-LICENSES.txt	texts of bundled third-party directories, joined (the ==== line before each is its path)	65ea6a7bacd81e9418716f5ba539ca3e2288ee7b6cb8ab084bc9b554b07569da

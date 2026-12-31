@@ -1,0 +1,8 @@
+libevent 2.1.12 for QNX SDP 8.0.6, built by the openqnx/oss project (https://github.com/openqnx/oss)
+
+This is a modified version, not the original distribution.
+Original source: https://github.com/libevent/libevent.git (release-2.1.12-stable)
+
+Changes (ports/libevent/, date of the last change of each patch):
+- 2026-10-30 patches/0001-qnx-sa-restart-and-epollet.patch: libevent: QNX's epoll has no EPOLLET.
+- 2026-12-16 patches/0002-qnx-epoll-changelist-early-close.patch: QNX: the changelist epoll backend promised EV_FEATURE_EARLY_CLOSE; event_rpcgen.py runs with python3.

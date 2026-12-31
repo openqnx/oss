@@ -1,0 +1,4 @@
+# python3-pyjwt 2.15.1: license texts, copied unchanged from the files upstream ships in this package
+# file<TAB>path in the source<TAB>sha256
+pyjwt-2.15.1.dist-info/licenses/AUTHORS.rst	pkgroot/x86_64/python3-pyjwt/usr/local/lib/python3.14/site-packages/pyjwt-2.15.1.dist-info/licenses/AUTHORS.rst	925ce43461029eedbf558ec0b7cf7fc4b045def5120ebb97937c70814071cf07
+pyjwt-2.15.1.dist-info/licenses/LICENSE	pkgroot/x86_64/python3-pyjwt/usr/local/lib/python3.14/site-packages/pyjwt-2.15.1.dist-info/licenses/LICENSE	797a7a20231d4c433e9f1911db1731d06b5828b98f499819a034f7c0f56f5ce5

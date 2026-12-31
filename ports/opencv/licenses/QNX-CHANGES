@@ -1,0 +1,7 @@
+opencv 4.14.0 for QNX SDP 8.0.6, built by the openqnx/oss project (https://github.com/openqnx/oss)
+
+This is a modified version, not the original distribution.
+Original source: https://github.com/opencv/opencv.git (4.14.0)
+
+Changes (ports/opencv/, date of the last change of each patch):
+- 2026-12-22 patches/0001-dnn-bundled-flatbuffers-first.patch: opencv dnn: find the bundled flatbuffers headers first.

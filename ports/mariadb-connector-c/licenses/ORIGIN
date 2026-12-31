@@ -1,0 +1,4 @@
+# mariadb-connector-c 3.4.12: license texts, copied unchanged from mariadb-connector-c-3.4.12-orig.tar.gz
+# file<TAB>path in the source<TAB>sha256
+COPYING.LIB	mariadb-connector-c-3.4.12/COPYING.LIB	dc626520dcd53a22f727af3ee42c770e56c97a64fe3adb063799d8ab032fe551
+THIRD-PARTY-LICENSES.txt	texts of bundled third-party directories, joined (the ==== line before each is its path)	64c425e017e2c7b7a70b0935639b71ce29ebf31cd0f01c1c3acdf5d2241185e7

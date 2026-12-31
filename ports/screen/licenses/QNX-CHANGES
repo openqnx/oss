@@ -1,0 +1,11 @@
+screen 5.0.4 for QNX SDP 8.0.6, built by the openqnx/oss project (https://github.com/openqnx/oss)
+
+This is a modified version, not the original distribution.
+Original source: https://ftp.gnu.org/gnu/screen/screen-5.0.4.tar.gz
+
+Changes (ports/screen/, date of the last change of each patch):
+- 2026-12-25 patches/0001-qnx-openpty.patch: Declare openpty() on QNX.
+- 2026-12-25 patches/0002-termcap-strchr.patch: Use strchr() instead of the legacy index() in termcap.c.
+- 2026-12-25 patches/0003-qnx-no-explicit-bzero.patch: Clear the password structure without explicit_bzero() on QNX.
+- 2026-12-25 patches/0004-qnx-no-tioccons.patch: Report "console on" as unsupported where TIOCCONS does not exist.
+- 2026-12-25 patches/0005-qnx-no-pty-packet-mode.patch: Do not use pseudo terminal packet mode on QNX.

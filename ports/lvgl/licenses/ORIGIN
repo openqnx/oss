@@ -1,0 +1,5 @@
+# lvgl 9.6.1: license texts, copied unchanged from lvgl-9.6.1-orig.tar.gz
+# file<TAB>path in the source<TAB>sha256
+COPYRIGHTS.md	lvgl-9.6.1/COPYRIGHTS.md	8f561950f28b44408829e3edd89ada7b6a2dcf790590c4fa4070f5748dabb39b
+LICENCE.txt	lvgl-9.6.1/LICENCE.txt	27a80bd36832ab42d35ad60c08b2b230a807a9bc0d58e94ec1531543dc49cbe8
+THIRD-PARTY-LICENSES.txt	texts of bundled third-party directories, joined (the ==== line before each is its path)	18a1c1f5ada6eca092fa541b7f4dd72418ccb3a3c6a30ec79fcea95f34e155d3

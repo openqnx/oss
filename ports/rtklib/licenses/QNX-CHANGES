@@ -1,0 +1,7 @@
+rtklib 2.5.1 for QNX SDP 8.0.6, built by the openqnx/oss project (https://github.com/openqnx/oss)
+
+This is a modified version, not the original distribution.
+Original source: https://github.com/rtklibexplorer/RTKLIB.git (v2.5.1)
+
+Changes (ports/rtklib/, date of the last change of each patch):
+- 2026-12-04 patches/0001-qnx-higher-bit-rates-tests-optional.patch: QNX: bit rates above 115200; unit tests only with BUILD_TESTING

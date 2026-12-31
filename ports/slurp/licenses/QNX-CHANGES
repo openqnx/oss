@@ -1,0 +1,8 @@
+slurp 1.5.0 for QNX SDP 8.0.6, built by the openqnx/oss project (https://github.com/openqnx/oss)
+
+This is a modified version, not the original distribution.
+Original source: https://github.com/emersion/slurp.git (v1.5.0)
+
+Changes (ports/slurp/, date of the last change of each patch):
+- 2026-12-01 patches/0001-qnx-min-max-macros.patch: Undefine the min()/max() macros of the QNX headers before main.c defines its own.
+- 2026-12-01 patches/0002-qnx-no-open-memstream.patch: Collect the result in a temporary file on QNX (no open_memstream()).

@@ -1,0 +1,4 @@
+libretro-fake08 0-git-20260613 for QNX SDP 8.0.6, built by the openqnx/oss project (https://github.com/openqnx/oss)
+
+The source files are not changed; the program is configured and built for QNX.
+Original source: https://github.com/jtothebell/fake-08.git (814991a2571ad3970e386cef48f3b148aa1c27b9)

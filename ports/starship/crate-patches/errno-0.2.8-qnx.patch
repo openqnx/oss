@@ -1,0 +1,14 @@
+QNX: errno is *__get_errno_ptr().
+
+--- a/src/unix.rs
++++ b/src/unix.rs
+@@ -68,6 +68,9 @@
+     #[cfg_attr(any(target_os = "solaris",
+                    target_os = "illumos"),
+                link_name = "___errno")]
++    #[cfg_attr(any(target_os = "nto",
++                   target_os = "qnx"),
++               link_name = "__get_errno_ptr")]
+     #[cfg_attr(target_os = "linux",
+                link_name = "__errno_location")]
+     fn errno_location() -> *mut c_int;

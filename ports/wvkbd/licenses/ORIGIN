@@ -1,0 +1,5 @@
+# wvkbd 0.21.1: license texts, copied unchanged from wvkbd-0.21.1-orig.tar.gz
+# file<TAB>path in the source<TAB>sha256
+COPYING	wvkbd-0.21.1/COPYING	d76b274150e7d67fccb87383bd1f2043f3e47020b616351dc027d9c7cd909a37
+COPYING_WESTON	wvkbd-0.21.1/COPYING_WESTON	d4a8dc24555cbd8aa564147b537b792a103d2a3ecb6a80b2bf6494a0e6e19e34
+LICENSE	wvkbd-0.21.1/LICENSE	3972dc9744f6499f0f9b2dbf76696f2ae7ad8af9b23dde66d6af86c9dfb36986

@@ -1,0 +1,4 @@
+python3-sip 6.17.5 for QNX SDP 8.0.6, built by the openqnx/oss project (https://github.com/openqnx/oss)
+
+The source files are not changed; the program is configured and built for QNX.
+Original source: https://files.pythonhosted.org/packages/23/f8/27a92d2673c8f62905eb3d4a9e113934047a03d8b244702a0ef5169d194e/sip-6.17.5-py3-none-any.whl

@@ -1,0 +1,8 @@
+qdirstat 2.0.1 for QNX SDP 8.0.6, built by the openqnx/oss project (https://github.com/openqnx/oss)
+
+This is a modified version, not the original distribution.
+Original source: https://github.com/shundhammer/qdirstat.git (2.0.1)
+
+Changes (ports/qdirstat/, date of the last change of each patch):
+- 2026-11-29 patches/0001-qnx-from-qnx-ports.patch: QNX changes from qnx-ports: directory entry names, mount points, sizes
+- 2026-12-31 patches/0002-qnx-clipboard-mount-cachewriter.patch: Qt without a clipboard, mount(1) lookup, cache writer without URI::Escape

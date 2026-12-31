@@ -1,0 +1,13 @@
+gh 2.108.0 for QNX SDP 8.0.6, built by the openqnx/oss project (https://github.com/openqnx/oss)
+
+This is a modified version, not the original distribution.
+Original source: https://github.com/cli/cli.git (2f28d66fec4786d7e0fe6e549407932b73435b81)
+
+Changes (ports/gh/, date of the last change of each patch):
+- 2026-12-31 go-patches/0001-survey-terminal-mode.patch: QNX has no system call numbers: read and set the terminal mode with the ioctl
+- 2026-12-31 go-patches/0002-survey-ioctls.patch: QNX has no system call numbers: the two terminal mode calls of
+- 2026-12-31 go-patches/0003-telemetry-off.patch: Usage data goes to GitHub only when the user turns it on
+- 2026-12-31 go-patches/0004-termios-no-pendin.patch: QNX has no PENDIN terminal mode.
+- 2026-12-31 go-patches/0005-survey-linux-host.patch: The same two functions for Linux: the build runs a Linux gh and gen-docs to
+
+Further changes are made by do_patch() in ports/gh/recipe.sh (2026-12-31).

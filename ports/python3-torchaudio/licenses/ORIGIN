@@ -1,0 +1,4 @@
+# python3-torchaudio 2.11.1: license texts, copied unchanged from python3-torchaudio-2.11.1-orig.tar.gz
+# file<TAB>path in the source<TAB>sha256
+LICENSE	python3-torchaudio-2.11.1/LICENSE	93a58861a858cc108e6b6b833e08e76e8b2a66339e4a8007c8a5a8c1ff9c40d6
+THIRD-PARTY-LICENSES.txt	texts of bundled third-party directories, joined (the ==== line before each is its path)	098af51651348c0187990c0072e3f679f53b48d3deed35b8dced768ada871e28

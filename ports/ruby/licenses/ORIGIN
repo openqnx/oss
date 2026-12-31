@@ -1,0 +1,7 @@
+# ruby 3.4.13: license texts, copied unchanged from ruby-3.4.13-orig.tar.gz
+# file<TAB>path in the source<TAB>sha256
+COPYING	ruby-3.4.13/COPYING	967586d538a28955ec2541910cf63c5ac345fcdea94bfb1f1705a1f6eb36bcbb
+COPYING.ja	ruby-3.4.13/COPYING.ja	2d11cd1cda7050384568fa08b1d4b1bc0be81e229204e62198bde61490030222
+GPL	ruby-3.4.13/GPL	8177f97513213526df2cf6184d8ff986c675afb514d4e68a404010521b880643
+LEGAL	ruby-3.4.13/LEGAL	a2021e52d5d6adf7e3f45aab9d2b860ce03cdf6153776853e11d5668193eecfd
+THIRD-PARTY-LICENSES.txt	texts of bundled third-party directories, joined (the ==== line before each is its path)	9a37f2233fd5947b4d4298d80e9f11e85d45646c4df1eaedee6ac9c2ab6c851d

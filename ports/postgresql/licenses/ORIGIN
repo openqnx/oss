@@ -1,0 +1,4 @@
+# postgresql 19.0: license texts, copied unchanged from postgresql-19.0-orig.tar.gz
+# file<TAB>path in the source<TAB>sha256
+COPYRIGHT	postgresql-19.0/COPYRIGHT	3d6af92ff8a4c2cdf69afb1cf44edea727922f5cd0cf8b5f72b11cdecac8fdfd
+THIRD-PARTY-LICENSES.txt	texts of bundled third-party directories, joined (the ==== line before each is its path)	6fd6a3578ca16b28393627d3c562f6c9a1c2bcfb66b27d83be52c230e53c66b7

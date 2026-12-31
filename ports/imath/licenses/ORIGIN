@@ -1,0 +1,4 @@
+# imath 3.2.3: license texts, copied unchanged from imath-3.2.3-orig.tar.gz
+# file<TAB>path in the source<TAB>sha256
+LICENSE.md	imath-3.2.3/LICENSE.md	c20236d3b39fd20eba8e3d1fb3b892a5483df2e7d8d61bf43f165d3fac22f601
+THIRD-PARTY-LICENSES.txt	texts of bundled third-party directories, joined (the ==== line before each is its path)	a01524753509b26b4ef9a7812f1c9a9eafa93a2170f155955d4feb69bca84417

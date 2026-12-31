@@ -1,0 +1,4 @@
+# python3-safetensors 0.8.0: license texts, copied unchanged from https://files.pythonhosted.org/packages/45/06/f955dbbb1859e3bd23c8ac6141af5106e7ad5fedec4a3a6e3d60f94b7001/safetensors-0.8.0.tar.gz
+# file<TAB>path in the source<TAB>sha256
+LICENSE	safetensors-0.8.0/LICENSE	c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4
+THIRD-PARTY-CRATES.txt	collected from the Rust crates it names	a31e0a653def6409e22eee1e53812a5139a93a8708f6e44d3a6ba3115560115a

@@ -1,0 +1,9 @@
+# webkitgtk 2.54.6: license texts, copied unchanged from https://webkitgtk.org/releases/webkitgtk-2.54.6.tar.xz
+# file<TAB>path in the source<TAB>sha256
+Source/JavaScriptCore/COPYING.LIB	top/Source/JavaScriptCore/COPYING.LIB	5094ecb9c9dcd0eadc34f3c11511d9b5535063032bc150164ecd1a5d5a445547
+Source/WTF/LICENSE-LLVM.txt	top/Source/WTF/LICENSE-LLVM.txt	f72b120d1385408e9e380acc020756eb6ba1b461d66c328ea67327ba08d7dcfd
+Source/WTF/LICENSE-dragonbox.txt	top/Source/WTF/LICENSE-dragonbox.txt	9bb1036ef8dcb42c59e2a23c9e465f43e75003e06898faf0edd18de662f3ecb8
+Source/WTF/LICENSE-libc++.txt	top/Source/WTF/LICENSE-libc++.txt	c1938c0e9e90639d1e8f5a7f6bebaab83a3642e0ee44295a4c69934686d0bda8
+Source/WebCore/LICENSE-APPLE	top/Source/WebCore/LICENSE-APPLE	0b5d3a7cc325942567373b0ecd757d07c132e0ebd7c97bfc63f7e1a76094edb4
+Source/WebCore/LICENSE-LGPL-2	top/Source/WebCore/LICENSE-LGPL-2	7555fa34bc131a75ca56d65c40cc1ea8f9515d23e353d4c15d58573a042f7805
+THIRD-PARTY-LICENSES.txt	texts of bundled third-party directories, joined (the ==== line before each is its path)	dd04b4659aab45f47b9b718db609529873b14c424ec8a031928295e4d36914b0

@@ -1,0 +1,9 @@
+xarchiver 0.5.4.27 for QNX SDP 8.0.6, built by the openqnx/oss project (https://github.com/openqnx/oss)
+
+This is a modified version, not the original distribution.
+Original source: https://github.com/ib/xarchiver.git (0.5.4.27)
+
+Changes (ports/xarchiver/, date of the last change of each patch):
+- 2026-11-28 patches/0001-qnx-netbyte-endian.patch: xarchiver: byte-order macros from <net/netbyte.h> on QNX
+- 2026-11-28 patches/0002-info-without-archive-argument.patch: xarchiver: --info without an archive argument crashed.
+- 2026-11-28 patches/0003-qnx-pipe-eof-is-not-an-error.patch: xarchiver: the end of a child's output is not an error on QNX.

@@ -1,0 +1,7 @@
+libhangul 0.2.0 for QNX SDP 8.0.6, built by the openqnx/oss project (https://github.com/openqnx/oss)
+
+This is a modified version, not the original distribution.
+Original source: https://github.com/libhangul/libhangul.git (libhangul-0.2.0)
+
+Changes (ports/libhangul/, date of the last change of each patch):
+- 2026-12-29 patches/0001-hanja-table-load-few-file-calls.patch: libhangul: load the Hanja table with few file system calls.

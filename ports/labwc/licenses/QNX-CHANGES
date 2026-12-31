@@ -1,0 +1,8 @@
+labwc 0.20.4 for QNX SDP 8.0.6, built by the openqnx/oss project (https://github.com/openqnx/oss)
+
+This is a modified version, not the original distribution.
+Original source: https://github.com/labwc/labwc.git (0.20.4)
+
+Changes (ports/labwc/, date of the last change of each patch):
+- 2026-12-31 patches/0001-qnx-from-qnx-ports.patch: labwc on QNX, from QNX's port (github.com/qnx-ports/labwc, tag qnx-0.20.2-r0,
+- 2026-10-30 patches/0002-no-theme-no-theme-dirs.patch: Do not build theme paths when no theme is configured

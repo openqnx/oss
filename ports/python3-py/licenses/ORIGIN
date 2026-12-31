@@ -1,0 +1,4 @@
+# python3-py 1.11.0: license texts, copied unchanged from py-1.11.0-py2.py3-none-any.whl
+# file<TAB>path in the source<TAB>sha256
+LICENSE	py-1.11.0.dist-info/LICENSE	2af680c39ef493fb82830356d1d3df1acb5a06033cba2dec7a19e21caa77a866
+THIRD-PARTY-LICENSES.txt	texts of bundled third-party directories, joined (the ==== line before each is its path)	c049b0d1b6b6f34272f40fda2f3a221a262c272a823491b37a2efe340fc73f05

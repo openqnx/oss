@@ -1,0 +1,7 @@
+python3-capstone 5.0.9 for QNX SDP 8.0.6, built by the openqnx/oss project (https://github.com/openqnx/oss)
+
+This is a modified version, not the original distribution.
+Original source: https://files.pythonhosted.org/packages/39/01/6516910f546fbb996068207b9dd0229b14bc8dae223114d5e0e27d3cad11/capstone-5.0.9.tar.gz
+
+Changes (ports/python3-capstone/, date of the last change of each patch):
+- 2026-12-16 patches/0001-load-system-libcapstone.patch: Find a system libcapstone through the dynamic linker.

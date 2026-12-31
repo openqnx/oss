@@ -1,0 +1,8 @@
+sdl2 2.32.10 for QNX SDP 8.0.6, built by the openqnx/oss project (https://github.com/openqnx/oss)
+
+This is a modified version, not the original distribution.
+Original source: https://github.com/libsdl-org/SDL.git (release-2.32.10)
+
+Changes (ports/sdl2/, date of the last change of each patch):
+- 2026-10-30 patches/0001-qnx8-use-alsa-not-qsa.patch: SDL2: use the ALSA backend on QNX 8.0.
+- 2026-11-03 patches/0002-qnx-screen-video-driver.patch: SDL2: make the QNX Screen video driver usable on QNX 8.0

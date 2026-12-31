@@ -1,0 +1,5 @@
+# pdfio 1.6.7: license texts, copied unchanged from https://github.com/michaelrsweet/pdfio/releases/download/v1.6.7/pdfio-1.6.7.tar.gz
+# file<TAB>path in the source<TAB>sha256
+LICENSE	pdfio-1.6.7/LICENSE	cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30
+NOTICE	pdfio-1.6.7/NOTICE	7f08e9e1433efb261a0828e73ef59cb5950e8d5ff7d325ca5f7d81cc1d610ba4
+THIRD-PARTY-LICENSES.txt	texts of bundled third-party directories, joined (the ==== line before each is its path)	2bfc122828ae96ccec0d985a89344f33c790cfd67e659d7599259be8c2c8280b

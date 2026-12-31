@@ -1,0 +1,7 @@
+sdl3-image 3.4.10 for QNX SDP 8.0.6, built by the openqnx/oss project (https://github.com/openqnx/oss)
+
+This is a modified version, not the original distribution.
+Original source: https://github.com/libsdl-org/SDL_image.git (release-3.4.10)
+
+Changes (ports/sdl3-image/, date of the last change of each patch):
+- 2026-12-22 patches/0001-webp-lossless-argb.patch: Lossless WebP saving: import the surface as ARGB, not YUV

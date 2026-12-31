@@ -1,0 +1,10 @@
+python3-watchfiles 1.3.0 for QNX SDP 8.0.6, built by the openqnx/oss project (https://github.com/openqnx/oss)
+
+This is a modified version, not the original distribution.
+Original source: https://files.pythonhosted.org/packages/b3/68/e6aa0b77d217b31f8f486ec0cdfe5e00e6e38dc0be657e7d85819b9faf0a/watchfiles-1.3.0.tar.gz
+
+Changes (ports/python3-watchfiles/, date of the last change of each patch):
+- 2026-12-24 crate-patches/target-lexicon-0.13.6-qnx.patch: Teach target-lexicon the QNX 8 target triples of the Rust toolchain used here.
+- 2026-12-16 patches/0001-qnx-force-polling.patch: Force polling on QNX.
+
+Further changes are made by do_patch() in ports/python3-watchfiles/recipe.sh (2026-12-24).

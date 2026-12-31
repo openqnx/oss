@@ -1,0 +1,5 @@
+# python3-uvloop 0.24.0: license texts, copied unchanged from https://files.pythonhosted.org/packages/4f/07/10cae3b876535a0b9d7fedbafb15a25b3c076aad6908cf06810c9447c453/uvloop-0.24.0.tar.gz
+# file<TAB>path in the source<TAB>sha256
+LICENSE-APACHE	uvloop-0.24.0/LICENSE-APACHE	377025287798f9dcd819e1f826fa5fc5e2f382528691ab0528c5cf8c8c282c27
+LICENSE-MIT	uvloop-0.24.0/LICENSE-MIT	6dd4c399f26de043d77a2ad7e31db4cb5bf08ea8368b0a42d6e158635cc8ab62
+THIRD-PARTY-LICENSES.txt	texts of bundled third-party directories, joined (the ==== line before each is its path)	7ebaed3baf8a721b3482daf1f3761ed1ef2d212fefcb3ae5314773a9e1c1de1f

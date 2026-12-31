@@ -1,0 +1,4 @@
+# xcb-imdkit 1.0.11: license texts, copied unchanged from xcb-imdkit-1.0.11-orig.tar.gz
+# file<TAB>path in the source<TAB>sha256
+LICENSES/LGPL-2.1-only.txt	xcb-imdkit-1.0.11/LICENSES/LGPL-2.1-only.txt	211f1b738d1b864bab2648bee9b55becd39fd2d6aa49c1196e7d87b41db4bc07
+THIRD-PARTY-LICENSES.txt	texts of bundled third-party directories, joined (the ==== line before each is its path)	2748c5c17fd1afefc586bd370bf037ce59633ffdfd3509cbd7ff8d7259502634

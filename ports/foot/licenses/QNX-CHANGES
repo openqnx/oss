@@ -1,0 +1,12 @@
+foot 1.29.0 for QNX SDP 8.0.6, built by the openqnx/oss project (https://github.com/openqnx/oss)
+
+This is a modified version, not the original distribution.
+Original source: https://codeberg.org/dnkl/foot.git (1.29.0)
+
+Changes (ports/foot/, date of the last change of each patch):
+- 2026-11-05 patches/0001-qnx-no-epoll-pwait.patch: fdm: epoll_wait() with the signal mask set around it on QNX (no epoll_pwait)
+- 2026-11-05 patches/0002-qnx-stdlib-min-max.patch: util.h: #undef QNX's <stdlib.h> min()/max()
+- 2026-12-25 patches/0003-qnx-no-timerfd-gettime.patch: selection: no timerfd_gettime() on QNX; restart the auto-scroll timer
+- 2026-11-23 patches/0004-qnx-libregex.patch: meson: link libregex when there is one (QNX)
+- 2026-11-05 patches/0005-qnx-tiocsctty-already-ctty.patch: slave: a refused TIOCSCTTY is fine when the pty already is the controlling terminal (QNX)
+- 2026-12-25 patches/0006-rename-spawn.patch: Rename foot's spawn() to foot_spawn(): it overrode QNX libc's spawn()

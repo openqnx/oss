@@ -1,0 +1,7 @@
+lxde-icon-theme 0.5.2 for QNX SDP 8.0.6, built by the openqnx/oss project (https://github.com/openqnx/oss)
+
+This is a modified version, not the original distribution.
+Original source: https://github.com/lxde/lxde-icon-theme/archive/refs/tags/0.5.2.tar.gz
+
+Changes (ports/lxde-icon-theme/, date of the last change of each patch):
+- 2026-10-30 patches/0001-aports-qnx-fix.patch: QNX change from QNX's aports (extra/lxde-icon-theme/qnx-fix.patch).

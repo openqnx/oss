@@ -1,0 +1,7 @@
+openrc 0.64.4 for QNX SDP 8.0.6, built by the openqnx/oss project (https://github.com/openqnx/oss)
+
+This is a modified version, not the original distribution.
+Original source: https://github.com/OpenRC/openrc.git (0.64.4)
+
+Changes (ports/openrc/, date of the last change of each patch):
+- 2026-12-05 patches/0001-qnx-port.patch: QNX's own port of OpenRC (qnx-ports/openrc, tag qnx-0.63.1_p3, the package oss.qnx.com ships) carried onto 0.64.4: 'qnx' as an operating system in the build (no Linux or BSD init scripts; fstabinfo, m

@@ -1,0 +1,4 @@
+# python3-httptools 0.9.0: license texts, copied unchanged from https://files.pythonhosted.org/packages/3a/ec/deed52912ab7ca6c0b12859330c571c60c61d7267b341b28951fcbf13694/httptools-0.9.0.tar.gz
+# file<TAB>path in the source<TAB>sha256
+LICENSE	httptools-0.9.0/LICENSE	f4573e7cb7676745fb5b8d36fa548aa93e391cfb6872ddacd65130c45ea6a92d
+THIRD-PARTY-LICENSES.txt	texts of bundled third-party directories, joined (the ==== line before each is its path)	53daf330bbdb27a22d49d68559ea8495e0e32fac37caa1df35cca934aa79e76f

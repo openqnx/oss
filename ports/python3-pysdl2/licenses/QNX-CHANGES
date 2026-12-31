@@ -1,0 +1,7 @@
+python3-pysdl2 0.9.17 for QNX SDP 8.0.6, built by the openqnx/oss project (https://github.com/openqnx/oss)
+
+This is a modified version, not the original distribution.
+Original source: https://files.pythonhosted.org/packages/d7/ff/8704d84ad4d25f0a7bf7912504f64575e432e8d57dfba2fe35f5b2db7e04/pysdl2-0.9.17.tar.gz
+
+Changes (ports/python3-pysdl2/, date of the last change of each patch):
+- 2026-12-16 patches/0001-qnx-load-sdl2-by-soname.patch: Find the SDL2 libraries through the runtime loader on QNX.

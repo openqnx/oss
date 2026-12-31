@@ -1,0 +1,5 @@
+# emulationstation 2.11-git-20241212: license texts, copied unchanged from emulationstation-2.11-git-20241212-orig.tar.gz
+# file<TAB>path in the source<TAB>sha256
+LICENSE.md	emulationstation-2.11-git-20241212/LICENSE.md	cf64d57831c30e1a7b496b441532ee102153d86ee7a258e2e6ec6a41f8188285
+opensans_license.txt	emulationstation-2.11-git-20241212/opensans_license.txt	e85c09d276422d82e1ef0cbe1f46b6827568e4a01ccbbe7db909156a70747ed9
+THIRD-PARTY-LICENSES.txt	texts of bundled third-party directories, joined (the ==== line before each is its path)	21925faad6b6dcb88af1b7645c6dc38db5c724d61b3000949984b70203149936

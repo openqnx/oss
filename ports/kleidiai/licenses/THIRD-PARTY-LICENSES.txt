@@ -1,0 +1,12 @@
+==== third_party/benchmark-v1.8.4.zip.license
+
+# SPDX-FileCopyrightText: NOASSERTION
+# SPDX-License-Identifier: Apache-2.0
+
+
+==== third_party/googletest-v1.14.0.zip.license
+
+# SPDX-FileCopyrightText: NOASSERTION
+# SPDX-License-Identifier: BSD-3-Clause
+
+

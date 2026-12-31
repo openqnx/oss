@@ -1,0 +1,7 @@
+gloo 0_git20261104 for QNX SDP 8.0.6, built by the openqnx/oss project (https://github.com/openqnx/oss)
+
+This is a modified version, not the original distribution.
+Original source: https://github.com/facebookincubator/gloo.git (8d8f8645ed5ef28aeca751bf17119efab5de2244)
+
+Changes (ports/gloo/, date of the last change of each patch):
+- 2026-11-10 patches/0001-qnx-tcp-transport.patch: Build the TCP transport on QNX (epoll in libepoll, EPOLLONESHOT emulated)

@@ -1,0 +1,15 @@
+QNX: uid_t and gid_t are signed 32-bit integers.
+
+--- a/vendor/github.com/spf13/afero/mem/file_unix.go
++++ b/vendor/github.com/spf13/afero/mem/file_unix.go
+@@ -21,8 +21,8 @@
+ 
+ func sysFromFileInfo(s *FileInfo) interface{} {
+ 	sys := &syscall.Stat_t{
+-		Uid:  uint32(s.uid),
+-		Gid:  uint32(s.gid),
++		Uid:  int32(s.uid),
++		Gid:  int32(s.gid),
+ 		Size: 42,
+ 	}
+ 	if !s.dir {

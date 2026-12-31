@@ -1,0 +1,5 @@
+# cups-browsed 2.1.1: license texts, copied unchanged from https://github.com/OpenPrinting/cups-browsed/releases/download/2.1.1/cups-browsed-2.1.1.tar.xz
+# file<TAB>path in the source<TAB>sha256
+COPYING	cups-browsed-2.1.1/COPYING	03ccee7127e4d060b4292c92dccbc8d9afb357032fba6105349910f1298f0b50
+LICENSE	cups-browsed-2.1.1/LICENSE	cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30
+NOTICE	cups-browsed-2.1.1/NOTICE	88cc7e80cd02c9ace9c9296c1f5328151589db7abb504d638aba85c2f85e37b2

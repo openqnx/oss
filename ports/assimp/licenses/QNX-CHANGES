@@ -1,0 +1,7 @@
+assimp 6.0.6 for QNX SDP 8.0.6, built by the openqnx/oss project (https://github.com/openqnx/oss)
+
+This is a modified version, not the original distribution.
+Original source: https://github.com/assimp/assimp.git (v6.0.6)
+
+Changes (ports/assimp/, date of the last change of each patch):
+- 2026-11-05 patches/0001-qnx-minizip-no-lfs64.patch: Use fopen/ftello/fseeko on QNX: there is no LFS64 API

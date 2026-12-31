@@ -1,0 +1,7 @@
+c-blosc 1.21.7 for QNX SDP 8.0.6, built by the openqnx/oss project (https://github.com/openqnx/oss)
+
+This is a modified version, not the original distribution.
+Original source: https://github.com/Blosc/c-blosc.git (v1.21.7)
+
+Changes (ports/c-blosc/, date of the last change of each patch):
+- 2026-12-05 patches/0001-qnx-from-qnx-ports.patch: tests: recognize QNX in aligned-alloc feature-test guard

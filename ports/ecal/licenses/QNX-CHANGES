@@ -1,0 +1,16 @@
+ecal 6.1.2 for QNX SDP 8.0.6, built by the openqnx/oss project (https://github.com/openqnx/oss)
+
+This is a modified version, not the original distribution.
+Original source: https://github.com/eclipse-ecal/ecal.git (v6.1.2)
+
+Changes (ports/ecal/, date of the last change of each patch):
+- 2026-12-29 patches/0001-qnx-process-name-and-arguments.patch: ecal core: process name and arguments on QNX
+- 2026-12-29 patches/0002-recycle-make-shared-overload.patch: recycle: do not take the address of std::make_shared
+- 2026-12-29 patches/0003-protobuf-string-view-descriptor-names.patch: protobuf serialization: descriptor names are string_view since protobuf 30
+- 2026-12-29 patches/0004-ecalhdf5-qnx-no-dirent-d-type.patch: ecalhdf5: find directories with stat() on QNX
+- 2026-12-29 patches/0005-qnx-no-machine-monitoring-agent.patch: Do not build the machine monitoring agent (ecal_mma) on QNX
+- 2026-12-29 patches/0006-qnx-local-mode-multicast-on-loopback.patch: Local communication mode on QNX: multicast on the loopback interface
+- 2026-12-29 patches/0007-qnx-lock-file-for-shared-memory-init.patch: Why: eCAL's named mutexes and events live in shared memory objects and are
+- 2026-12-29 patches/0008-qnx-load-time-sync-modules.patch: Why: the time synchronisation modules (libecaltime-localtime.so and the
+- 2026-12-29 patches/0009-qnx-service-dual-stack-socket.patch: service: let the server's IPv6 socket accept IPv4 connections on QNX.
+- 2026-12-31 patches/0010-qnx-udp-receive-buffer-limit.patch: udp: take the largest receive buffer QNX allows

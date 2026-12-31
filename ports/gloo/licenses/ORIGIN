@@ -1,0 +1,4 @@
+# gloo 0_git20261104: license texts, copied unchanged from gloo-0_git20261104-orig.tar.gz
+# file<TAB>path in the source<TAB>sha256
+LICENSE	gloo-0_git20261104/LICENSE	2afbc572cf7f60888159bc2ca48ba58f8adec06682ae5de820d61449d1eeea81
+THIRD-PARTY-LICENSES.txt	texts of bundled third-party directories, joined (the ==== line before each is its path)	e40ee2d436452519e151bb508882981e6aaa9d19af5be97d7ca31373f7fe412a

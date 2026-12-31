@@ -1,0 +1,29 @@
+g++ 12 needs a copy constructor in a class used as a template argument.
+
+api3::Node<"Name"> takes its name as a CompileTimeString, whose copy
+constructor is deleted. g++ before version 13 copies the object to make it
+the template argument and stops with "use of deleted function". The language
+does not need the copy (clang and later g++ make none), so the constructor is
+there for those versions only.
+
+Not specific to QNX.
+
+Upstream-Status: Pending
+
+diff --git a/mediapipe/framework/deps/compile_time_string.h b/mediapipe/framework/deps/compile_time_string.h
+index 468588a..88e4887 100644
+--- a/mediapipe/framework/deps/compile_time_string.h
++++ b/mediapipe/framework/deps/compile_time_string.h
+@@ -49,7 +49,12 @@ class CompileTimeString final {
+       : internal_stored_str_(kEmptyStoredStr), internal_view_(v) {}
+ 
+   // Does not support copy or assign.
++#if defined(__GNUC__) && !defined(__clang__) && __GNUC__ < 13
++  // g++ before version 13 copies a template argument of class type.
++  constexpr CompileTimeString(const CompileTimeString&) = default;
++#else
+   CompileTimeString(const CompileTimeString&) = delete;
++#endif
+   CompileTimeString& operator=(const CompileTimeString&) = delete;
+ 
+   constexpr size_t size() const {

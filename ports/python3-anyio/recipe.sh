@@ -3,9 +3,9 @@
 # not required.
 # Pure Python: the published wheel is platform independent, so it is
 # installed as released (see scripts/lib/pywheel.sh).
-VERSION=4.16.0
-TARBALL=https://files.pythonhosted.org/packages/a9/16/7757fb84c819accc7d7e9af5291b261e4abb8627ee040f99e7d35ef2457a/anyio-4.16.0-py3-none-any.whl
-SHA256=c66ae634e0b8228396b801741beb3294326d4b6102f7bba4041c0dfb58c29026
+VERSION=4.17.0
+TARBALL=https://files.pythonhosted.org/packages/7f/91/e3093099b1b5fc519da2d0a3c08068408f0e9693481ae7bce5ccfd444280/anyio-4.17.0-py3-none-any.whl
+SHA256=211f4001d0faeb9c51acbb0555f063aa074a1b19f93ae577af258c1a4b6db765
 DEPS="python3 python3-idna python3-typing-extensions"
 # Python modules are imported, not linked: what they need is named here.
 RUNTIME_DEPS="python3 python3-idna python3-typing-extensions"

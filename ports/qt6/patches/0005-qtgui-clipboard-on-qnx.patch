@@ -1,0 +1,63 @@
+QtGui: enable the clipboard feature on QNX
+
+Qt's configuration turns its "clipboard" feature off for every QNX build
+(src/gui/configure.cmake: CONDITION NOT INTEGRITY AND NOT QNX AND NOT
+rtems). The feature is public and not only about the qnx platform plugin:
+without it QtGui has no QClipboard and no QGuiApplication::clipboard(),
+QLineEdit, QTextEdit and QPlainTextEdit lose cut(), copy() and paste(), Qt
+Quick's TextInput and TextEdit lose theirs, and Qt Wayland's client is built
+without its data-device clipboard -- so Qt programs cannot copy and paste on
+a Wayland compositor either, and programs that use QClipboard need a patch
+to compile at all ("incomplete type 'QClipboard'").
+
+The reason for the condition is the qnx platform plugin: its clipboard
+(qqnxclipboard.cpp) is written for BlackBerry 10's libclipboard
+(<clipboard/clipboard.h>) and is only built with PPS; SDP 8 has neither.
+With the feature on and PPS off, QQnxIntegration::clipboard() returned the
+null pointer it was initialised with, which QClipboard dereferences.
+
+Drop QNX from the condition, and without PPS let the qnx plugin return
+QPlatformIntegration's default clipboard, as the offscreen, minimal and vnc
+plugins do: it keeps the data within the process, so copy and paste works
+inside one program on Screen. Between programs it works where the platform
+plugin has a clipboard of its own (Qt Wayland). With PPS the plugin is
+built as before.
+
+Upstream-Status: QNX-specific
+
+--- a/qtbase/src/gui/configure.cmake
++++ b/qtbase/src/gui/configure.cmake
+@@ -1082,7 +1082,7 @@
+     SECTION "Kernel"
+     LABEL "QClipboard"
+     PURPOSE "Provides cut and paste operations."
+-    CONDITION NOT INTEGRITY AND NOT QNX AND NOT rtems
++    CONDITION NOT INTEGRITY AND NOT rtems
+ )
+ qt_feature_definition("clipboard" "QT_NO_CLIPBOARD" NEGATE VALUE "1")
+ qt_feature("wheelevent" PUBLIC
+--- a/qtbase/src/plugins/platforms/qnx/qqnxintegration.cpp
++++ b/qtbase/src/plugins/platforms/qnx/qqnxintegration.cpp
+@@ -227,7 +227,7 @@
+     delete m_drag;
+ #endif
+ 
+-#if !defined(QT_NO_CLIPBOARD)
++#if !defined(QT_NO_CLIPBOARD) && QT_CONFIG(qqnx_pps)
+     // Delete the clipboard
+     delete m_clipboard;
+ #endif
+@@ -450,8 +450,12 @@
+ #if QT_CONFIG(qqnx_pps)
+     if (!m_clipboard)
+         m_clipboard = new QQnxClipboard;
+-#endif
+     return m_clipboard;
++#else
++    // No PPS, so no clipboard service to share with other programs: QtGui's
++    // own clipboard, which keeps the data within this process.
++    return QPlatformIntegration::clipboard();
++#endif
+ }
+ #endif
+ 

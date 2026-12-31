@@ -1,0 +1,2339 @@
+Add a QNX backend on the USB client library (libusbdi).
+
+libusb has no backend for QNX: configure falls back to the "null" backend,
+libusb_get_device_list() always returns an empty list and no program built on
+libusb can see a USB device. This adds os/qnx_usb.c, which talks to the QNX
+USB stack (io-usb-otg) through its client library.
+
+The backend uses the client library only as its public header <sys/usbdi.h>
+declares it and as these QNX documents describe it:
+[1] "USB Driver Development Kit", chapters "Overview" and "USB Library
+    Reference" (the usbd_*() pages)
+[2] "Developing a USB driver for QNX" (QNX Everywhere documentation)
+[3] "Utilities Reference", io-usb-otg and usb
+Whatever these do not describe is not used; the features that would need it
+are left out and listed at the end.
+
+What it does:
+- libusbdi.so is loaded with dlopen(), and only when the USB manager
+  (/dev/usb/io-usb-otg, the default name in [3], or the path in
+  LIBUSB_QNX_USB_MANAGER) exists. libusb-1.0.so is not linked against the
+  client library, so a program that uses libusb also starts on a system
+  image without a USB stack: there the device list is empty and
+  libusb_init() still succeeds.
+- One connection for the process, shared by all libusb contexts, made with
+  insertion/removal functions and a wildcard device filter ([1]
+  usbd_connect(), [2]: a connection needs these functions to do I/O).
+  usbd_connect() failing with ESRCH is "no USB stack": an empty list.
+- Device list: the loop of [1] usbd_attach(), bus numbers 0-9 and device
+  numbers 1-63, a wildcard instance with "path" and "devno" set. Number 0 is
+  left out: 0 is the default address of the USB specification, which no
+  device keeps once it is enumerated. On a PC with SDP 8.0 usbd_attach()
+  succeeds there for every host controller, but what it gives has vendor and
+  product 0, answers GET_CONFIGURATION with a stall and is not printed by the
+  "usb" utility. The device
+  descriptor comes from usbd_device_descriptor(); bus number and device
+  address are those two numbers. Whether other tools print the same numbers
+  has not been compared.
+- Configuration descriptors are read with usbd_descriptor() the first time
+  they are asked for, then kept. The active configuration is asked from the
+  device (GET_CONFIGURATION).
+- Control transfers are done synchronously inside libusb_submit_transfer():
+  [1] documents usbd_setup_vendor() requests as synchronous only. The
+  transfer's timeout is passed to usbd_io().
+- Bulk and interrupt transfers are asynchronous (usbd_io() with a completion
+  function). libusb keeps their timeouts and takes a transfer back with
+  usbd_abort_pipe(); [1] documents that call as aborting all requests on the
+  pipe, so cancelling one of several transfers queued on one endpoint ends
+  them all. How each request ended is taken from the return value of
+  usbd_urb_status(). Cancelling does not wait: a request that has not ended
+  right after the abort is looked at by a thread that lives only that long.
+- Transfer data is copied to and from usbd_alloc() memory ([1]: the
+  usbd_setup_*() functions need buffers from usbd_alloc()).
+- libusb_set_configuration(), libusb_set_interface_alt_setting() and
+  libusb_clear_halt() map to usbd_select_config(), usbd_select_interface()
+  and usbd_reset_pipe(). Endpoint pipes are opened the way [1]
+  usbd_open_pipe() and usbd_parse_descriptors() give: with the endpoint
+  descriptor that usbd_parse_descriptors() returns below the interface node
+  of usbd_interface_descriptor(). Claiming an interface only records the
+  claim: [1] documents exclusive access per attached device, and
+  <sys/usbdi.h> has no call to claim one interface.
+- A removal reported to the removal function marks the device as gone and
+  detaches it ([1] "Overview"): open handles get LIBUSB_ERROR_NO_DEVICE, and
+  a device that later appears under the same numbers is a new libusb device.
+
+Limits that follow from the documents:
+- A device that another driver has attached (a mass storage or HID driver,
+  say) answers EBUSY to usbd_attach() and is not in the list.
+- Making the list attaches every device that no handle has open for a
+  moment, to read its device descriptor.
+- Only buses 0-9 are looked at.
+- Two devices with the same vendor, product and release number that swap
+  their numbers between two lists are told apart only by the removal
+  function.
+- All handles of one device, in every libusb context of the process, share
+  one attachment and its pipes. Closing a handle that has transfers in
+  flight, libusb_set_configuration() and
+  libusb_set_interface_alt_setting() therefore also end the transfers that
+  other handles have on the same endpoints.
+- Closing the last handle of a device detaches it; a control transfer that
+  another thread still has in flight on it is aborted for that.
+- libusb_exit() of the last context detaches every device before it
+  disconnects. A transfer that the application still has in flight then ends
+  with LIBUSB_TRANSFER_NO_DEVICE, without the data it may have received.
+- A request that is still active one second after its pipe was aborted for
+  closing is given up: its transfer ends with an error and its memory is
+  not returned to the client library.
+
+Not available, reported as LIBUSB_ERROR_NOT_SUPPORTED: isochronous transfers,
+bulk streams, LIBUSB_TRANSFER_ADD_ZERO_PACKET, libusb_reset_device(), hotplug
+callbacks, kernel driver detach/attach. Not filled in, because the documents
+do not describe the call that would give them: the speed of a device
+(libusb_get_device_speed() returns LIBUSB_SPEED_UNKNOWN), port numbers and
+the parent device (libusb_get_port_number() returns 0).
+
+Upstream-Status: QNX-specific
+
+--- a/configure.ac
++++ b/configure.ac
+@@ -118,6 +118,11 @@
+ 	backend=openbsd
+ 	platform=posix
+ 	;;
++*-nto-qnx* | *-qnx*)
++	AC_MSG_RESULT([QNX])
++	backend=qnx
++	platform=posix
++	;;
+ *-solaris*)
+ 	AC_MSG_RESULT([SunOS])
+ 	backend=sunos
+@@ -224,6 +229,11 @@
+ 		AC_CHECK_HEADER([sys/socket.h], [], [AC_MSG_ERROR([Linux socket header not found])])
+ 	fi
+ 	;;
++qnx)
++	dnl only the header is needed to build: the USB client library itself
++	dnl (libusbdi) is loaded at run time, when there is a USB stack to talk to
++	AC_CHECK_HEADER([sys/usbdi.h], [], [AC_MSG_ERROR([the header of the QNX USB client library, sys/usbdi.h, was not found])])
++	;;
+ sunos)
+ 	LIBS="${LIBS} -ldevinfo"
+ 	;;
+@@ -391,6 +401,7 @@
+ AM_CONDITIONAL([OS_NETBSD], [test "x$backend" = xnetbsd])
+ AM_CONDITIONAL([OS_NULL], [test "x$backend" = xnull])
+ AM_CONDITIONAL([OS_OPENBSD], [test "x$backend" = xopenbsd])
++AM_CONDITIONAL([OS_QNX], [test "x$backend" = xqnx])
+ AM_CONDITIONAL([OS_SUNOS], [test "x$backend" = xsunos])
+ AM_CONDITIONAL([OS_WINDOWS], [test "x$backend" = xwindows])
+ AM_CONDITIONAL([OS_EMSCRIPTEN], [test "x$backend" = xemscripten])
+--- a/libusb/Makefile.am
++++ b/libusb/Makefile.am
+@@ -24,6 +24,7 @@
+ OS_NETBSD_SRC = os/netbsd_usb.c
+ OS_NULL_SRC = os/null_usb.c
+ OS_OPENBSD_SRC = os/openbsd_usb.c
++OS_QNX_SRC = os/qnx_usb.c
+ OS_SUNOS_SRC = os/sunos_usb.h os/sunos_usb.c
+ OS_WINDOWS_SRC = libusb-1.0.def libusb-1.0.rc \
+ 		 os/windows_common.h os/windows_common.c \
+@@ -74,6 +75,10 @@
+ OS_SRC = $(OS_OPENBSD_SRC)
+ endif
+ 
++if OS_QNX
++OS_SRC = $(OS_QNX_SRC)
++endif
++
+ if OS_SUNOS
+ OS_SRC = $(OS_SUNOS_SRC)
+ endif
+--- a/libusb/os/qnx_usb.c
++++ b/libusb/os/qnx_usb.c
+@@ -0,0 +1,2185 @@
++/*
++ * QNX backend for libusb, on top of the USB client library (libusbdi)
++ *
++ * This library is free software; you can redistribute it and/or
++ * modify it under the terms of the GNU Lesser General Public
++ * License as published by the Free Software Foundation; either
++ * version 2.1 of the License, or (at your option) any later version.
++ *
++ * This library is distributed in the hope that it will be useful,
++ * but WITHOUT ANY WARRANTY; without even the implied warranty of
++ * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the GNU
++ * Lesser General Public License for more details.
++ *
++ * You should have received a copy of the GNU Lesser General Public
++ * License along with this library; if not, write to the Free Software
++ * Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA 02110-1301 USA
++ */
++
++/*
++ * The backend uses the USB client library only as its public header
++ * <sys/usbdi.h> declares it and as these QNX documents describe it:
++ *
++ * [1] "USB Driver Development Kit", chapters "Overview" and "USB Library
++ *     Reference" (the usbd_*() pages)
++ * [2] "Developing a USB driver for QNX" (QNX Everywhere documentation)
++ * [3] "Utilities Reference", io-usb-otg and usb
++ *
++ * How it is used:
++ *
++ * - The library is loaded with dlopen() the first time a device list is
++ *   asked for, and only when the USB manager is there. A system without a
++ *   USB manager (or without the client library) has an empty device list;
++ *   programs that merely link libusb keep starting on it.
++ * - One connection for the process, shared by all libusb contexts; every
++ *   example in [1] and [2] makes one. It is made with insertion and removal
++ *   functions and a device filter of wildcards: [1] usbd_connect() and [2]
++ *   say that a connection needs these functions to do I/O.
++ * - Devices are found with the loop of [1] usbd_attach(): bus numbers 0-9,
++ *   device numbers 1-63, a wildcard instance with only "path" and "devno"
++ *   set (0 is no device: see QNX_FIRST_DEVICE). A device that another
++ *   driver has attached answers EBUSY there and is not listed.
++ * - A removal is handled as [1] "Overview" says: the device is detached in
++ *   the removal function, or, when one of our calls is using the device at
++ *   that moment, as soon as that call has returned.
++ * - Control requests are made with usbd_setup_vendor() and usbd_io()
++ *   without a completion function: [1] documents them as synchronous only.
++ *   They are done inside submit_transfer(), with the transfer's timeout.
++ * - Bulk and interrupt transfers use usbd_io() with a completion function.
++ *   Timeouts are libusb's own; a timed out or cancelled transfer is taken
++ *   back with usbd_abort_pipe(), which [1] documents as aborting all
++ *   requests on the pipe. What ended is then read with usbd_urb_status().
++ * - An endpoint pipe is opened as [1] usbd_open_pipe() and
++ *   usbd_parse_descriptors() describe it: with the endpoint descriptor that
++ *   usbd_parse_descriptors() returns below the interface node.
++ * - Transfer data is copied to and from usbd_alloc() memory: [1] documents
++ *   that the usbd_setup_*() functions need buffers from usbd_alloc().
++ *
++ * Not available (LIBUSB_ERROR_NOT_SUPPORTED): isochronous transfers, bulk
++ * streams, zero-length-packet termination, device reset, hotplug callbacks,
++ * kernel driver detach/attach. The speed of a device is not reported
++ * (LIBUSB_SPEED_UNKNOWN), nor are port numbers and the parent device.
++ */
++
++#include <config.h>
++
++#include <dlfcn.h>
++#include <errno.h>
++#include <pthread.h>
++#include <signal.h>
++#include <stdint.h>
++#include <stdlib.h>
++#include <string.h>
++#include <unistd.h>
++
++#include <sys/time.h>
++#include <sys/usbdi.h>
++
++#include "libusbi.h"
++
++#define QNX_USB_MANAGER		"/dev/usb/io-usb-otg"	/* default name: [3] io-usb-otg */
++#define QNX_USB_MANAGER_ENV	"LIBUSB_QNX_USB_MANAGER"
++#define QNX_USBDI_LIBRARY	"libusbdi.so"
++
++/*
++ * The range of the loop in [1] usbd_attach(), without device number 0: that
++ * is the default address of the USB specification, no device keeps it after
++ * enumeration. usbd_attach() can succeed there all the same (seen for each
++ * host controller of a PC), with something that has vendor and product 0 and
++ * stalls GET_CONFIGURATION.
++ */
++#define QNX_FIRST_DEVICE	1
++#define QNX_MAX_BUSES		10
++#define QNX_MAX_DEVICES		64
++
++/* how long to wait for a request, a pipe or a device to stop being busy */
++#define QNX_BUSY_RETRIES	20
++#define QNX_BUSY_DELAY_US	50000
++
++#define QNX_CONFIG_UNKNOWN	(-1)
++#define QNX_MAX_CONFIG_LENGTH	65535U	/* the largest wTotalLength */
++
++/* The entry points of the client library that the backend uses. */
++#define QNX_USBDI_FUNCS(X) \
++	X(connect) X(disconnect) X(attach) X(detach) \
++	X(device_descriptor) X(parse_descriptors) X(interface_descriptor) \
++	X(descriptor) X(select_config) X(select_interface) \
++	X(open_pipe) X(close_pipe) X(reset_pipe) X(abort_pipe) \
++	X(alloc_urb) X(free_urb) X(alloc) X(free) \
++	X(setup_vendor) X(setup_bulk) X(setup_interrupt) \
++	X(io) X(urb_status)
++
++static struct {
++#define X(name) __typeof__(&usbd_##name) name;
++	QNX_USBDI_FUNCS(X)
++#undef X
++} ud;
++
++struct context_priv {
++	struct list_head list;		/* qnx_contexts */
++	struct libusb_context *ctx;
++	int connected;			/* counted in qnx_conn_users */
++};
++
++/*
++ * One USB device as the process sees it. The libusb devices of the contexts
++ * (one each) point to it, and so do the handles through their devices.
++ */
++struct qnx_node {
++	struct list_head list;		/* qnx_nodes */
++	unsigned long serial;		/* our own number: the libusb session ID */
++	uint8_t busno;
++	uint8_t devno;
++	int gone;			/* removed, or replaced by another device */
++	int users;			/* libusb devices and calls that hold the node */
++	struct libusb_device_descriptor desc;
++
++	/*
++	 * Who may call the client library for this device right now:
++	 * - "pins": calls that use the attached device. It stays attached, and
++	 *   its control pipe open, while there is one.
++	 * - "cfg": the one call (with a pin) that opens or closes endpoint
++	 *   pipes, or reads or changes the configuration and the alternate
++	 *   settings.
++	 * - "excl": the one call that attaches or detaches the device. It
++	 *   waits until there is no pin; "waiters" keeps new pins away
++	 *   meanwhile.
++	 */
++	int pins;
++	int cfg;
++	int excl;
++	int waiters;
++	int ctrl_busy;			/* control requests waiting in usbd_io() */
++	int aborting;			/* usbd_abort_pipe() calls on endpoint pipes */
++
++	struct usbd_device *udev;	/* attached while not NULL */
++	int refs;			/* open handles, and descriptor reads in progress */
++	struct usbd_pipe *ctrl;
++	struct usbd_pipe *pipes[USB_MAXENDPOINTS];
++	int active_config;		/* bConfigurationValue once it is known */
++	uint8_t altsetting[USB_MAXINTERFACES];
++	uint8_t **config;		/* configuration descriptors, read on first use */
++};
++
++struct device_priv {
++	struct qnx_node *node;
++};
++
++struct qnx_io;
++
++struct transfer_priv {
++	struct qnx_io *io;		/* bulk/interrupt transfer in flight (qnx_lock) */
++	int sync_done;			/* control transfer: result is below */
++	enum libusb_transfer_status result;
++	uint32_t length;
++};
++
++/* One bulk or interrupt transfer handed to usbd_io(). */
++struct qnx_io {
++	struct list_head list;		/* qnx_ios */
++	struct qnx_io *next_garbage;
++	unsigned long id;		/* what the completion function is given */
++	struct qnx_node *node;
++	struct libusb_device_handle *handle;
++	struct usbi_transfer *itransfer;	/* NULL once nobody waits for it */
++	struct usbd_urb *urb;
++	void *buf;			/* usbd_alloc() memory */
++	unsigned int pipe_index;
++	int done;
++	int aborted;			/* its pipe was aborted: the poller looks at it */
++	int polls;
++	int stuck;			/* still busy when given up: never freed */
++	enum libusb_transfer_status result;
++	uint32_t length;
++};
++
++/*
++ * qnx_lock guards everything below, the nodes and the transfers. It is not
++ * held across calls into the client library (usbd_urb_status() excepted), so
++ * the insertion/removal and completion functions never wait for such a call.
++ * qnx_attach_lock is held across them: it makes the device list, the first
++ * attach of a device and the connection itself one at a time. It is taken
++ * before qnx_lock and never by the functions the client library calls.
++ */
++static usbi_mutex_static_t qnx_lock = USBI_MUTEX_INITIALIZER;
++static usbi_mutex_static_t qnx_attach_lock = USBI_MUTEX_INITIALIZER;
++static usbi_cond_t qnx_cond = USBI_COND_INITIALIZER;	/* pins, cfg, excl changed */
++static struct list_head qnx_contexts = { &qnx_contexts, &qnx_contexts };
++static struct list_head qnx_nodes = { &qnx_nodes, &qnx_nodes };
++static struct list_head qnx_ios = { &qnx_ios, &qnx_ios };
++static struct qnx_io *qnx_garbage;	/* finished, nobody waits: free later */
++static struct usbd_connection *qnx_conn;
++static int qnx_conn_users;		/* contexts that use the connection */
++static unsigned long qnx_node_serial;
++static unsigned long qnx_io_serial;
++static int qnx_usbdi_state;		/* 0 not tried, 1 loaded, -1 not available */
++
++/* the thread that looks after aborted requests, see qnx_poller_main() */
++static pthread_t qnx_poller;
++static int qnx_poller_started;		/* to be joined */
++static int qnx_poller_running;
++static int qnx_poller_stop;
++
++/* the filter of the connection: every device ([2]: wildcard or a value) */
++static usbd_device_ident_t qnx_ident = {
++	USBD_CONNECT_WILDCARD,
++	USBD_CONNECT_WILDCARD,
++	USBD_CONNECT_WILDCARD,
++	USBD_CONNECT_WILDCARD,
++	USBD_CONNECT_WILDCARD,
++};
++
++static int qnx_error(int err)
++{
++	switch (err) {
++	case EOK:
++		return LIBUSB_SUCCESS;
++	case EIO:
++		return LIBUSB_ERROR_IO;
++	case EACCES:
++	case EPERM:
++		return LIBUSB_ERROR_ACCESS;
++	case ENODEV:
++		return LIBUSB_ERROR_NO_DEVICE;
++	case ENOENT:
++		return LIBUSB_ERROR_NOT_FOUND;
++	case EBUSY:
++		return LIBUSB_ERROR_BUSY;
++	case ETIMEDOUT:
++		return LIBUSB_ERROR_TIMEOUT;
++	case EMSGSIZE:
++		return LIBUSB_ERROR_OVERFLOW;
++	case ENOMEM:
++		return LIBUSB_ERROR_NO_MEM;
++	case EINVAL:
++		return LIBUSB_ERROR_INVALID_PARAM;
++	case EINTR:
++		return LIBUSB_ERROR_INTERRUPTED;
++	case ENOTSUP:
++	case ENOSYS:
++		return LIBUSB_ERROR_NOT_SUPPORTED;
++	default:
++		return LIBUSB_ERROR_OTHER;
++	}
++}
++
++/*
++ * How a request ended, from the return value of usbd_urb_status() as
++ * [1] usbd_urb_status() lists it; the status flags only tell the I/O errors
++ * apart.
++ */
++static enum libusb_transfer_status qnx_urb_result(int ret, uint32_t status)
++{
++	switch (ret) {
++	case EOK:
++		return LIBUSB_TRANSFER_COMPLETED;
++	case ETIMEDOUT:
++		return LIBUSB_TRANSFER_TIMED_OUT;
++	case EINTR:
++		return LIBUSB_TRANSFER_CANCELLED;
++	case ENODEV:
++		return LIBUSB_TRANSFER_NO_DEVICE;
++	case EIO:
++		switch (status & USBD_USB_STATUS_MASK) {
++		case USBD_STATUS_STALL:
++			return LIBUSB_TRANSFER_STALL;
++		case USBD_STATUS_DATA_OVERRUN:
++			return LIBUSB_TRANSFER_OVERFLOW;
++		default:
++			return LIBUSB_TRANSFER_ERROR;
++		}
++	default:
++		/* EBUSY (still active) included */
++		return LIBUSB_TRANSFER_ERROR;
++	}
++}
++
++/* Load the client library. Returns 0 when its entry points are usable. */
++static int qnx_load_usbdi(void)
++{
++	void *dll;
++	int state;
++
++	usbi_mutex_static_lock(&qnx_lock);
++	if (qnx_usbdi_state == 0) {
++		qnx_usbdi_state = -1;
++		dll = dlopen(QNX_USBDI_LIBRARY, RTLD_NOW);
++		if (dll != NULL) {
++			int missing = 0;
++#define X(name) \
++			ud.name = (__typeof__(ud.name))dlsym(dll, "usbd_" #name); \
++			if (ud.name == NULL) \
++				missing = 1;
++			QNX_USBDI_FUNCS(X)
++#undef X
++			if (missing)
++				dlclose(dll);
++			else
++				qnx_usbdi_state = 1;
++		}
++	}
++	state = qnx_usbdi_state;
++	usbi_mutex_static_unlock(&qnx_lock);
++
++	return state == 1 ? 0 : -1;
++}
++
++static void qnx_io_free(struct qnx_io *io)
++{
++	/*
++	 * a request that never stopped being busy keeps its memory; so does
++	 * nothing after qnx_release_ios(), which has taken it away
++	 */
++	if (!io->stuck) {
++		if (io->urb != NULL)
++			ud.free_urb(io->urb);
++		if (io->buf != NULL)
++			ud.free(io->buf);
++	}
++	free(io);
++}
++
++/* Free the transfers that ended when nobody waited for them any more. */
++static void qnx_reap(void)
++{
++	struct qnx_io *io, *next;
++
++	usbi_mutex_static_lock(&qnx_lock);
++	io = qnx_garbage;
++	qnx_garbage = NULL;
++	usbi_mutex_static_unlock(&qnx_lock);
++
++	for (; io != NULL; io = next) {
++		next = io->next_garbage;
++		qnx_io_free(io);
++	}
++}
++
++/* A transfer ended. qnx_lock held. */
++static void qnx_io_finish(struct qnx_io *io, enum libusb_transfer_status result,
++	uint32_t length)
++{
++	io->result = result;
++	io->length = length;
++	io->done = 1;
++	if (io->itransfer != NULL) {
++		usbi_signal_transfer_completion(io->itransfer);
++	} else {
++		list_del(&io->list);
++		io->next_garbage = qnx_garbage;
++		qnx_garbage = io;
++	}
++}
++
++/*
++ * Called by the client library when a bulk or interrupt request has ended.
++ * The request is looked up by its number: it may have been finished and
++ * freed already after usbd_abort_pipe().
++ */
++static void qnx_io_done(struct usbd_urb *urb, struct usbd_pipe *pipe, void *arg)
++{
++	unsigned long id = (unsigned long)(uintptr_t)arg;
++	struct qnx_io *io;
++	_Uint32t status = 0, length = 0;
++	int ret;
++
++	UNUSED(urb);
++	UNUSED(pipe);
++
++	usbi_mutex_static_lock(&qnx_lock);
++	list_for_each_entry(io, &qnx_ios, list, struct qnx_io) {
++		if (io->id != id)
++			continue;
++		if (!io->done) {
++			ret = ud.urb_status(io->urb, &status, &length);
++			if (ret == EBUSY)
++				io->stuck = 1;
++			qnx_io_finish(io, qnx_urb_result(ret, status), length);
++		}
++		break;
++	}
++	usbi_mutex_static_unlock(&qnx_lock);
++}
++
++/*
++ * After usbd_abort_pipe(): one look at the requests of the node on that pipe
++ * that have not ended, by the return value of usbd_urb_status() ([1]: EBUSY
++ * while the request is still active). Returns how many are still active.
++ * With "give_up" those are given up; otherwise they are left to the poller.
++ * qnx_lock held.
++ */
++static int qnx_settle_pass(struct qnx_node *node, unsigned int pipe_index,
++	int give_up)
++{
++	struct qnx_io *io, *tmp;
++	_Uint32t status, length;
++	int ret, busy = 0;
++
++	list_for_each_entry_safe(io, tmp, &qnx_ios, list, struct qnx_io) {
++		if (io->node != node || io->pipe_index != pipe_index || io->done)
++			continue;
++		status = 0;
++		length = 0;
++		ret = ud.urb_status(io->urb, &status, &length);
++		if (ret != EBUSY) {
++			qnx_io_finish(io, qnx_urb_result(ret, status), length);
++		} else if (give_up) {
++			io->stuck = 1;
++			qnx_io_finish(io, LIBUSB_TRANSFER_ERROR, 0);
++		} else {
++			io->aborted = 1;
++			io->polls = 0;
++			busy++;
++		}
++	}
++	return busy;
++}
++
++/*
++ * The poller: a thread that exists only while aborted requests have not
++ * ended. A cancelled transfer must not make its caller wait (libusb holds a
++ * lock of its own there), and [1] does not say that the completion function
++ * is called for an aborted request, so this thread asks usbd_urb_status()
++ * for a while. A request that stays active is left alone again: it ends
++ * when the device answers, or when its pipe is closed.
++ */
++static void *qnx_poller_main(void *arg)
++{
++	struct qnx_io *io, *tmp;
++	_Uint32t status, length;
++	int ret, busy;
++
++	UNUSED(arg);
++
++	for (;;) {
++		usleep(QNX_BUSY_DELAY_US);
++
++		busy = 0;
++		usbi_mutex_static_lock(&qnx_lock);
++		if (!qnx_poller_stop) {
++			list_for_each_entry_safe(io, tmp, &qnx_ios, list, struct qnx_io) {
++				if (io->done || !io->aborted)
++					continue;
++				status = 0;
++				length = 0;
++				ret = ud.urb_status(io->urb, &status, &length);
++				if (ret != EBUSY)
++					qnx_io_finish(io, qnx_urb_result(ret, status), length);
++				else if (++io->polls >= QNX_BUSY_RETRIES)
++					io->aborted = 0;
++				else
++					busy = 1;
++			}
++		}
++		if (!busy)
++			qnx_poller_running = 0;
++		usbi_mutex_static_unlock(&qnx_lock);
++		if (!busy)
++			break;
++	}
++	return NULL;
++}
++
++/* Aborted requests are still active: have the poller look at them. qnx_lock held. */
++static void qnx_poller_start(void)
++{
++	sigset_t all, old;
++
++	if (qnx_poller_running)
++		return;
++	if (qnx_poller_started) {
++		/* it has ended (it takes no lock after it said so) */
++		pthread_join(qnx_poller, NULL);
++		qnx_poller_started = 0;
++	}
++
++	/* the thread is not one of the application's: no signals for it */
++	sigfillset(&all);
++	pthread_sigmask(SIG_BLOCK, &all, &old);
++	if (pthread_create(&qnx_poller, NULL, qnx_poller_main, NULL) == 0) {
++		qnx_poller_started = 1;
++		qnx_poller_running = 1;
++	}
++	pthread_sigmask(SIG_SETMASK, &old, NULL);
++}
++
++/* Stop the poller before the connection goes. qnx_lock not held. */
++static void qnx_poller_end(void)
++{
++	pthread_t thread;
++	int started;
++
++	usbi_mutex_static_lock(&qnx_lock);
++	qnx_poller_stop = 1;
++	started = qnx_poller_started;
++	thread = qnx_poller;
++	qnx_poller_started = 0;
++	usbi_mutex_static_unlock(&qnx_lock);
++
++	if (started)
++		pthread_join(thread, NULL);
++
++	usbi_mutex_static_lock(&qnx_lock);
++	qnx_poller_stop = 0;
++	usbi_mutex_static_unlock(&qnx_lock);
++}
++
++/*
++ * Abort the requests on one endpoint pipe ([1] usbd_abort_pipe(): all of
++ * them). The caller uses the node (pin). Returns an errno value, ENOENT when
++ * the pipe is not open; what has not ended at once is left to the poller.
++ */
++static int qnx_abort_endpoint(struct qnx_node *node, unsigned int idx)
++{
++	struct usbd_pipe *pipe;
++	int err;
++
++	usbi_mutex_static_lock(&qnx_lock);
++	pipe = node->pipes[idx];
++	if (pipe != NULL)
++		node->aborting++;	/* keeps the pipe from being closed */
++	usbi_mutex_static_unlock(&qnx_lock);
++	if (pipe == NULL)
++		return ENOENT;
++
++	err = ud.abort_pipe(pipe);
++
++	usbi_mutex_static_lock(&qnx_lock);
++	node->aborting--;
++	usbi_cond_broadcast(&qnx_cond);
++	if (err == EOK && qnx_settle_pass(node, idx, 0) > 0)
++		qnx_poller_start();
++	usbi_mutex_static_unlock(&qnx_lock);
++
++	return err;
++}
++
++/*
++ * Abort and close one endpoint pipe: the pipe is closed, so here the end of
++ * its requests is waited for, and what is still active after that is given
++ * up. The caller is the one that may change the pipes of the node (cfg, or
++ * excl) and does not hold qnx_lock.
++ */
++static void qnx_close_endpoint_pipe(struct qnx_node *node, unsigned int idx)
++{
++	struct usbd_pipe *pipe;
++	int busy, i;
++
++	usbi_mutex_static_lock(&qnx_lock);
++	pipe = node->pipes[idx];
++	node->pipes[idx] = NULL;
++	while (pipe != NULL && node->aborting > 0)
++		usbi_cond_wait(&qnx_cond, &qnx_lock);
++	usbi_mutex_static_unlock(&qnx_lock);
++	if (pipe == NULL)
++		return;
++
++	ud.abort_pipe(pipe);
++	for (i = 0; ; i++) {
++		usbi_mutex_static_lock(&qnx_lock);
++		busy = qnx_settle_pass(node, idx, i >= QNX_BUSY_RETRIES);
++		usbi_mutex_static_unlock(&qnx_lock);
++		if (busy == 0 || i >= QNX_BUSY_RETRIES)
++			break;
++		usleep(QNX_BUSY_DELAY_US);
++	}
++	for (i = 0; i < QNX_BUSY_RETRIES && ud.close_pipe(pipe) == EBUSY; i++)
++		usleep(QNX_BUSY_DELAY_US);
++}
++
++/*
++ * The pipes are opened after the configuration and the alternate setting
++ * are selected ([1] "Overview"): close them before either changes.
++ */
++static void qnx_close_endpoint_pipes(struct qnx_node *node)
++{
++	unsigned int i;
++
++	for (i = 0; i < USB_MAXENDPOINTS; i++)
++		qnx_close_endpoint_pipe(node, i);
++}
++
++/*
++ * Detach the device: end its transfers, close its pipes. The caller has
++ * the node to itself (excl, so nobody has a pin) and does not hold qnx_lock.
++ */
++static void qnx_teardown(struct qnx_node *node)
++{
++	int i;
++
++	qnx_close_endpoint_pipes(node);
++	if (node->ctrl != NULL) {
++		ud.abort_pipe(node->ctrl);
++		for (i = 0; i < QNX_BUSY_RETRIES && ud.close_pipe(node->ctrl) == EBUSY; i++)
++			usleep(QNX_BUSY_DELAY_US);
++	}
++	for (i = 0; i < QNX_BUSY_RETRIES && ud.detach(node->udev) == EBUSY; i++)
++		usleep(QNX_BUSY_DELAY_US);
++
++	usbi_mutex_static_lock(&qnx_lock);
++	node->udev = NULL;
++	node->ctrl = NULL;
++	node->active_config = QNX_CONFIG_UNKNOWN;
++	memset(node->altsetting, 0, sizeof(node->altsetting));
++	usbi_mutex_static_unlock(&qnx_lock);
++}
++
++/*
++ * Have the node to oneself, to attach or detach the device. qnx_lock held;
++ * may wait, and drops the lock meanwhile. The calls that use the device have
++ * to leave first. A control request may be waiting for its device inside
++ * usbd_io(), without a time limit when its transfer has none: it is ended
++ * with usbd_abort_pipe() on the control pipe ([1]: aborts all requests on
++ * the pipe), again and again until it is gone, as the call may come before
++ * the request is on the pipe.
++ */
++static void qnx_excl_get(struct qnx_node *node)
++{
++	struct timeval tv = { 0, QNX_BUSY_DELAY_US };
++	struct usbd_pipe *ctrl;
++
++	node->waiters++;
++	while (node->excl || node->pins > 0) {
++		if (!node->excl && node->ctrl_busy > 0 && node->ctrl != NULL) {
++			ctrl = node->ctrl;
++			node->pins++;	/* the pipe stays open */
++			usbi_mutex_static_unlock(&qnx_lock);
++			ud.abort_pipe(ctrl);
++			usbi_mutex_static_lock(&qnx_lock);
++			node->pins--;
++			usbi_cond_broadcast(&qnx_cond);
++			if (!node->excl && node->pins == 0)
++				break;
++			usbi_cond_timedwait(&qnx_cond, &qnx_lock, &tv);
++		} else {
++			usbi_cond_wait(&qnx_cond, &qnx_lock);
++		}
++	}
++	node->waiters--;
++	node->excl = 1;
++}
++
++/*
++ * qnx_lock held (dropped while detaching). A device that was removed while
++ * the caller used it is detached now.
++ */
++static void qnx_excl_put(struct qnx_node *node)
++{
++	if (node->gone && node->udev != NULL) {
++		usbi_mutex_static_unlock(&qnx_lock);
++		qnx_teardown(node);
++		usbi_mutex_static_lock(&qnx_lock);
++	}
++	node->excl = 0;
++	usbi_cond_broadcast(&qnx_cond);
++}
++
++/* qnx_lock held; may wait */
++static void qnx_pin(struct qnx_node *node)
++{
++	while (node->excl || node->waiters > 0)
++		usbi_cond_wait(&qnx_cond, &qnx_lock);
++	node->pins++;
++}
++
++/* qnx_lock held (dropped while detaching); see qnx_excl_put() */
++static void qnx_unpin(struct qnx_node *node)
++{
++	if (--node->pins == 0 && !node->excl && node->gone && node->udev != NULL) {
++		node->excl = 1;
++		usbi_mutex_static_unlock(&qnx_lock);
++		qnx_teardown(node);
++		usbi_mutex_static_lock(&qnx_lock);
++		node->excl = 0;
++	}
++	usbi_cond_broadcast(&qnx_cond);
++}
++
++/*
++ * Start using the attached device. With "cfg" the caller is also the only
++ * one that opens and closes endpoint pipes and that reads or changes the
++ * configuration; it does not wait for control requests of other threads.
++ */
++static int qnx_use(struct qnx_node *node, int cfg)
++{
++	int r = LIBUSB_SUCCESS;
++
++	usbi_mutex_static_lock(&qnx_lock);
++	qnx_pin(node);
++	if (cfg) {
++		while (node->cfg)
++			usbi_cond_wait(&qnx_cond, &qnx_lock);
++		node->cfg = 1;
++	}
++	if (node->gone || node->udev == NULL) {
++		r = LIBUSB_ERROR_NO_DEVICE;
++		if (cfg)
++			node->cfg = 0;
++		qnx_unpin(node);
++	}
++	usbi_mutex_static_unlock(&qnx_lock);
++
++	return r;
++}
++
++static void qnx_unuse(struct qnx_node *node, int cfg)
++{
++	usbi_mutex_static_lock(&qnx_lock);
++	if (cfg)
++		node->cfg = 0;
++	qnx_unpin(node);
++	usbi_mutex_static_unlock(&qnx_lock);
++}
++
++static void qnx_node_put(struct qnx_node *node)
++{
++	uint8_t idx;
++
++	usbi_mutex_static_lock(&qnx_lock);
++	if (--node->users > 0) {
++		node = NULL;
++	} else {
++		list_del(&node->list);
++	}
++	usbi_mutex_static_unlock(&qnx_lock);
++
++	if (node == NULL)
++		return;
++	if (node->config != NULL) {
++		for (idx = 0; idx < node->desc.bNumConfigurations; idx++)
++			free(node->config[idx]);
++		free(node->config);
++	}
++	free(node);
++}
++
++/* The device at these numbers that has not been removed. qnx_lock held. */
++static struct qnx_node *qnx_find_node(uint8_t busno, uint8_t devno)
++{
++	struct qnx_node *node;
++
++	list_for_each_entry(node, &qnx_nodes, list, struct qnx_node)
++		if (node->busno == busno && node->devno == devno && !node->gone)
++			return node;
++	return NULL;
++}
++
++/*
++ * The device is not there any more: mark it and take its libusb devices
++ * off the lists of the contexts, so that a device that later gets the same
++ * numbers is a new one. A handle that is still open keeps the old libusb
++ * device alive and gets LIBUSB_ERROR_NO_DEVICE. qnx_lock held.
++ */
++static void qnx_node_gone(struct qnx_node *node)
++{
++	struct context_priv *cpriv;
++	struct libusb_context *ctx;
++	struct libusb_device *dev, *found;
++
++	node->gone = 1;
++	list_for_each_entry(cpriv, &qnx_contexts, list, struct context_priv) {
++		ctx = cpriv->ctx;
++		found = NULL;
++		usbi_mutex_lock(&ctx->usb_devs_lock);
++		for_each_device(ctx, dev) {
++			if (dev->session_data == node->serial) {
++				found = dev;
++				break;
++			}
++		}
++		if (found != NULL) {
++			list_del(&found->list);
++			usbi_atomic_store(&found->attached, 0);
++		}
++		usbi_mutex_unlock(&ctx->usb_devs_lock);
++	}
++}
++
++/*
++ * Called by the client library. The backend looks for devices itself when
++ * a list is asked for, so an insertion needs no action.
++ */
++static void qnx_insertion(struct usbd_connection *conn,
++	usbd_device_instance_t *instance)
++{
++	UNUSED(conn);
++	UNUSED(instance);
++}
++
++/*
++ * Called by the client library: a device went away. It is found by the bus
++ * and device number of the instance. [1] "Overview": detach from the device
++ * in the removal function. When a call of ours is using the device, that
++ * call detaches it on its way out instead (qnx_excl_put(), qnx_unpin()).
++ */
++static void qnx_removal(struct usbd_connection *conn,
++	usbd_device_instance_t *instance)
++{
++	struct qnx_node *node;
++
++	UNUSED(conn);
++
++	usbi_mutex_static_lock(&qnx_lock);
++	node = qnx_find_node(instance->path, instance->devno);
++	if (node == NULL) {
++		usbi_mutex_static_unlock(&qnx_lock);
++		return;
++	}
++	node->users++;
++	qnx_node_gone(node);
++	if (node->udev != NULL && !node->excl) {
++		node->pins++;
++		usbi_mutex_static_unlock(&qnx_lock);
++		/* end a control request that may be waiting for the device */
++		ud.abort_pipe(node->ctrl);
++		usbi_mutex_static_lock(&qnx_lock);
++		qnx_unpin(node);
++	}
++	usbi_mutex_static_unlock(&qnx_lock);
++	qnx_node_put(node);
++}
++
++static usbd_funcs_t qnx_funcs = {
++	_USBDI_NFUNCS,
++	qnx_insertion,
++	qnx_removal,
++	NULL,
++};
++
++/*
++ * Connect to the USB manager, once for the process. Returns 0 when the
++ * context is connected, 1 when there is no USB manager to talk to, or a
++ * libusb error. qnx_attach_lock held.
++ */
++static int qnx_connect(struct libusb_context *ctx)
++{
++	struct context_priv *cpriv = usbi_get_context_priv(ctx);
++	struct usbd_connection *conn = NULL;
++	usbd_connect_parm_t parm;
++	const char *path;
++	int err;
++
++	if (cpriv->connected)
++		return 0;
++
++	if (qnx_conn == NULL) {
++		path = getenv(QNX_USB_MANAGER_ENV);
++		if (path == NULL || *path == '\0')
++			path = QNX_USB_MANAGER;
++
++		if (access(path, F_OK) != 0) {
++			usbi_dbg(ctx, "no USB manager at %s", path);
++			return 1;
++		}
++		if (qnx_load_usbdi() != 0) {
++			usbi_warn(ctx, "could not load %s", QNX_USBDI_LIBRARY);
++			return 1;
++		}
++
++		memset(&parm, 0, sizeof(parm));
++		parm.path = path;
++		parm.vusb = USB_VERSION;
++		parm.vusbd = USBD_VERSION;
++		parm.ident = &qnx_ident;
++		parm.funcs = &qnx_funcs;
++		parm.connect_wait = 0;	/* seconds; the manager is there */
++
++		err = ud.connect(&parm, &conn);
++		if (err != EOK) {
++			usbi_err(ctx, "usbd_connect(%s) failed: %s", path, strerror(err));
++			/* [1] usbd_connect(): ESRCH, the USB server is not running */
++			return err == ESRCH ? 1 : qnx_error(err);
++		}
++	}
++
++	usbi_mutex_static_lock(&qnx_lock);
++	if (conn != NULL)
++		qnx_conn = conn;
++	qnx_conn_users++;
++	cpriv->connected = 1;
++	usbi_mutex_static_unlock(&qnx_lock);
++
++	return 0;
++}
++
++/*
++ * The connection is about to go: give the memory of every transfer back to
++ * the client library. A transfer that the application still holds keeps
++ * only its result (and loses the data it received). All devices are
++ * detached, so no request is active; one that is, is given up.
++ */
++static void qnx_release_ios(void)
++{
++	struct qnx_io *io, *tmp;
++	struct usbd_urb *urb;
++	void *buf;
++	int found;
++
++	for (;;) {
++		urb = NULL;
++		buf = NULL;
++		found = 0;
++		usbi_mutex_static_lock(&qnx_lock);
++		list_for_each_entry_safe(io, tmp, &qnx_ios, list, struct qnx_io) {
++			if (!io->done) {
++				io->stuck = 1;
++				qnx_io_finish(io, LIBUSB_TRANSFER_NO_DEVICE, 0);
++				continue;
++			}
++			if (io->stuck || (io->urb == NULL && io->buf == NULL))
++				continue;
++			urb = io->urb;
++			buf = io->buf;
++			io->urb = NULL;
++			io->buf = NULL;
++			found = 1;
++			break;
++		}
++		usbi_mutex_static_unlock(&qnx_lock);
++		if (!found)
++			break;
++
++		if (urb != NULL)
++			ud.free_urb(urb);
++		if (buf != NULL)
++			ud.free(buf);
++	}
++}
++
++static int qnx_init(struct libusb_context *ctx)
++{
++	struct context_priv *cpriv = usbi_get_context_priv(ctx);
++
++	cpriv->ctx = ctx;
++	cpriv->connected = 0;
++
++	usbi_mutex_static_lock(&qnx_lock);
++	list_add(&cpriv->list, &qnx_contexts);
++	usbi_mutex_static_unlock(&qnx_lock);
++
++	return LIBUSB_SUCCESS;
++}
++
++static void qnx_exit(struct libusb_context *ctx)
++{
++	struct context_priv *cpriv = usbi_get_context_priv(ctx);
++	struct usbd_connection *conn = NULL;
++	struct qnx_node *node, *found;
++
++	usbi_mutex_static_lock(&qnx_attach_lock);
++
++	usbi_mutex_static_lock(&qnx_lock);
++	list_del(&cpriv->list);
++	if (cpriv->connected) {
++		cpriv->connected = 0;
++		if (--qnx_conn_users == 0)
++			conn = qnx_conn;
++	}
++	usbi_mutex_static_unlock(&qnx_lock);
++
++	if (conn != NULL) {
++		/*
++		 * The last context: detach what is still attached (handles that
++		 * were never closed), which ends every transfer, and give the
++		 * memory of all transfers back before the connection goes, also
++		 * of those the application has not been told about yet. Nothing
++		 * of the client library is called after usbd_disconnect().
++		 */
++		for (;;) {
++			found = NULL;
++			usbi_mutex_static_lock(&qnx_lock);
++			list_for_each_entry(node, &qnx_nodes, list, struct qnx_node) {
++				if (node->udev != NULL) {
++					found = node;
++					break;
++				}
++			}
++			if (found != NULL) {
++				found->users++;
++				qnx_excl_get(found);
++			}
++			usbi_mutex_static_unlock(&qnx_lock);
++			if (found == NULL)
++				break;
++
++			if (found->udev != NULL)
++				qnx_teardown(found);
++			usbi_mutex_static_lock(&qnx_lock);
++			qnx_excl_put(found);
++			usbi_mutex_static_unlock(&qnx_lock);
++			qnx_node_put(found);
++		}
++		qnx_poller_end();
++		qnx_release_ios();
++		qnx_reap();
++
++		usbi_mutex_static_lock(&qnx_lock);
++		qnx_conn = NULL;
++		/* what the application still holds belongs to the old connection */
++		list_for_each_entry(node, &qnx_nodes, list, struct qnx_node)
++			node->gone = 1;
++		usbi_mutex_static_unlock(&qnx_lock);
++
++		ud.disconnect(conn);
++	}
++
++	usbi_mutex_static_unlock(&qnx_attach_lock);
++}
++
++static void qnx_wildcard_instance(usbd_device_instance_t *instance,
++	uint8_t busno, uint8_t devno)
++{
++	/* as in [1] usbd_attach(): all USBD_CONNECT_WILDCARD, then the numbers */
++	memset(instance, 0xff, sizeof(*instance));
++	instance->path = busno;
++	instance->devno = devno;
++}
++
++static void qnx_copy_device_descriptor(struct libusb_device_descriptor *desc,
++	const usbd_device_descriptor_t *ddesc)
++{
++	desc->bLength = LIBUSB_DT_DEVICE_SIZE;
++	desc->bDescriptorType = LIBUSB_DT_DEVICE;
++	desc->bcdUSB = ddesc->bcdUSB;
++	desc->bDeviceClass = ddesc->bDeviceClass;
++	desc->bDeviceSubClass = ddesc->bDeviceSubClass;
++	desc->bDeviceProtocol = ddesc->bDeviceProtocol;
++	desc->bMaxPacketSize0 = ddesc->bMaxPacketSize0;
++	desc->idVendor = ddesc->idVendor;
++	desc->idProduct = ddesc->idProduct;
++	desc->bcdDevice = ddesc->bcdDevice;
++	desc->iManufacturer = ddesc->iManufacturer;
++	desc->iProduct = ddesc->iProduct;
++	desc->iSerialNumber = ddesc->iSerialNumber;
++	desc->bNumConfigurations = ddesc->bNumConfigurations;
++}
++
++/* Is this the device the node was made for? */
++static int qnx_same_device(const struct qnx_node *node,
++	const usbd_device_descriptor_t *ddesc)
++{
++	return node->desc.idVendor == ddesc->idVendor &&
++		node->desc.idProduct == ddesc->idProduct &&
++		node->desc.bcdDevice == ddesc->bcdDevice;
++}
++
++/*
++ * Attach the device and open the pipe to its control endpoint. The caller
++ * has the node to itself (excl) and holds qnx_attach_lock.
++ */
++static int qnx_node_attach(struct qnx_node *node, struct usbd_connection *conn)
++{
++	usbd_device_instance_t instance;
++	usbd_device_descriptor_t *ddesc;
++	usbd_descriptors_t *desc;
++	struct usbd_desc_node *dnode;
++	struct usbd_device *udev;
++	struct usbd_pipe *ctrl;
++	int err;
++
++	qnx_wildcard_instance(&instance, node->busno, node->devno);
++	err = ud.attach(conn, &instance, 0, &udev);
++	if (err != EOK)
++		return qnx_error(err);
++
++	/* another device may have taken the numbers since the list was made */
++	ddesc = ud.device_descriptor(udev, &dnode);
++	if (ddesc == NULL || !qnx_same_device(node, ddesc)) {
++		ud.detach(udev);
++		if (ddesc == NULL)
++			return LIBUSB_ERROR_IO;
++		usbi_mutex_static_lock(&qnx_lock);
++		qnx_node_gone(node);
++		usbi_mutex_static_unlock(&qnx_lock);
++		return LIBUSB_ERROR_NO_DEVICE;
++	}
++
++	/*
++	 * [1] usbd_open_pipe() takes a device or endpoint descriptor that
++	 * usbd_parse_descriptors() returned; [2]: endpoint 0, the control
++	 * endpoint, has the device entry of the descriptor tree.
++	 */
++	desc = ud.parse_descriptors(udev, NULL, USB_DESC_DEVICE, 0, &dnode);
++	if (desc == NULL) {
++		ud.detach(udev);
++		return LIBUSB_ERROR_IO;
++	}
++	err = ud.open_pipe(udev, desc, &ctrl);
++	if (err != EOK) {
++		ud.detach(udev);
++		return qnx_error(err);
++	}
++
++	usbi_mutex_static_lock(&qnx_lock);
++	node->udev = udev;
++	node->ctrl = ctrl;
++	node->active_config = QNX_CONFIG_UNKNOWN;
++	memset(node->altsetting, 0, sizeof(node->altsetting));
++	usbi_mutex_static_unlock(&qnx_lock);
++
++	return LIBUSB_SUCCESS;
++}
++
++/* Attach the device for a handle or a descriptor read. */
++static int qnx_node_ref(struct qnx_node *node)
++{
++	struct usbd_connection *conn;
++	int r = LIBUSB_SUCCESS;
++
++	/* attached already: nothing to wait for */
++	usbi_mutex_static_lock(&qnx_lock);
++	if (!node->gone && !node->excl && node->udev != NULL && qnx_conn != NULL) {
++		node->refs++;
++		usbi_mutex_static_unlock(&qnx_lock);
++		return LIBUSB_SUCCESS;
++	}
++	usbi_mutex_static_unlock(&qnx_lock);
++
++	usbi_mutex_static_lock(&qnx_attach_lock);
++	usbi_mutex_static_lock(&qnx_lock);
++	qnx_excl_get(node);
++	conn = qnx_conn;
++	if (node->gone || conn == NULL) {
++		r = LIBUSB_ERROR_NO_DEVICE;
++	} else if (node->udev == NULL) {
++		usbi_mutex_static_unlock(&qnx_lock);
++		r = qnx_node_attach(node, conn);
++		usbi_mutex_static_lock(&qnx_lock);
++	}
++	if (r == LIBUSB_SUCCESS)
++		node->refs++;
++	qnx_excl_put(node);
++	usbi_mutex_static_unlock(&qnx_lock);
++	usbi_mutex_static_unlock(&qnx_attach_lock);
++
++	return r;
++}
++
++/*
++ * A handle is closed, or a descriptor read is over. The last one detaches
++ * the device; a control request that is still waiting for the device is
++ * ended for that (qnx_excl_get()).
++ */
++static void qnx_node_unref(struct qnx_node *node)
++{
++	usbi_mutex_static_lock(&qnx_lock);
++	if (node->refs > 1) {
++		node->refs--;
++		usbi_mutex_static_unlock(&qnx_lock);
++		return;
++	}
++	qnx_excl_get(node);
++	if (node->refs > 0 && --node->refs == 0 && node->udev != NULL) {
++		usbi_mutex_static_unlock(&qnx_lock);
++		qnx_teardown(node);
++		usbi_mutex_static_lock(&qnx_lock);
++	}
++	qnx_excl_put(node);
++	usbi_mutex_static_unlock(&qnx_lock);
++}
++
++/*
++ * One control request, waiting for its end. The caller uses the attached
++ * node (pin). Returns a libusb error when the request could not be
++ * made; otherwise how it ended is in *result.
++ */
++static int qnx_control(struct qnx_node *node, uint8_t request_type,
++	uint8_t request, uint16_t value, uint16_t index, unsigned char *data,
++	uint16_t length, uint32_t timeout, enum libusb_transfer_status *result,
++	uint32_t *transferred)
++{
++	struct usbd_urb *urb;
++	void *buf;
++	_Uint32t flags, st = 0, len = 0;
++	int err, ret, i;
++
++	*result = LIBUSB_TRANSFER_ERROR;
++	*transferred = 0;
++
++	urb = ud.alloc_urb(NULL);
++	if (urb == NULL)
++		return LIBUSB_ERROR_NO_MEM;
++
++	/* [1] usbd_setup_vendor(): the buffer must come from usbd_alloc() */
++	buf = ud.alloc(length > 0 ? length : 1);
++	if (buf == NULL) {
++		ud.free_urb(urb);
++		return LIBUSB_ERROR_NO_MEM;
++	}
++	if (length == 0) {
++		flags = URB_DIR_NONE;
++	} else if (request_type & LIBUSB_ENDPOINT_IN) {
++		flags = URB_DIR_IN | URB_SHORT_XFER_OK;
++	} else {
++		flags = URB_DIR_OUT;
++		memcpy(buf, data, length);
++	}
++
++	err = ud.setup_vendor(urb, flags, request, request_type, value, index,
++		buf, length);
++	if (err != EOK) {
++		ud.free_urb(urb);
++		ud.free(buf);
++		return qnx_error(err);
++	}
++
++	/* no completion function: [1] usbd_io(), synchronous */
++	usbi_mutex_static_lock(&qnx_lock);
++	node->ctrl_busy++;
++	usbi_mutex_static_unlock(&qnx_lock);
++	err = ud.io(urb, node->ctrl, NULL, NULL, timeout);
++	usbi_mutex_static_lock(&qnx_lock);
++	node->ctrl_busy--;
++	usbi_mutex_static_unlock(&qnx_lock);
++	ret = ud.urb_status(urb, &st, &len);
++
++	if (err == EOK && ret == EBUSY) {
++		/* not ended after all: take the request back before it is freed */
++		ud.abort_pipe(node->ctrl);
++		for (i = 0; i < QNX_BUSY_RETRIES; i++) {
++			ret = ud.urb_status(urb, &st, &len);
++			if (ret != EBUSY)
++				break;
++			usleep(QNX_BUSY_DELAY_US);
++		}
++		if (ret == EBUSY)
++			return LIBUSB_ERROR_IO;	/* the request keeps its memory */
++	} else if (err != EOK && ret != ETIMEDOUT && ret != EINTR &&
++		   ret != ENODEV && ret != EIO) {
++		/* usbd_io() did not take the request */
++		ud.free_urb(urb);
++		ud.free(buf);
++		return qnx_error(err);
++	}
++
++	if (len > length)
++		len = length;
++	if (len > 0 && (request_type & LIBUSB_ENDPOINT_IN))
++		memcpy(data, buf, len);
++	*result = qnx_urb_result(ret, st);
++	*transferred = len;
++
++	ud.free_urb(urb);
++	ud.free(buf);
++	return LIBUSB_SUCCESS;
++}
++
++static size_t qnx_config_length(const uint8_t *config)
++{
++	return (size_t)config[2] | ((size_t)config[3] << 8);
++}
++
++/*
++ * Read configuration descriptor number idx into a buffer of len bytes.
++ * Returns LIBUSB_ERROR_OVERFLOW when the descriptor is longer than that.
++ */
++static int qnx_read_config(struct qnx_node *node, uint8_t idx, size_t len,
++	uint8_t **config)
++{
++	uint8_t *raw, *copy;
++	size_t total;
++	int err;
++
++	raw = ud.alloc(len);
++	if (raw == NULL)
++		return LIBUSB_ERROR_NO_MEM;
++	memset(raw, 0, len);
++
++	err = ud.descriptor(node->udev, USBD_DESC_GET, USB_DESC_CONFIGURATION,
++		USB_RECIPIENT_DEVICE | USB_TYPE_STANDARD, idx, 0, raw, len);
++	if (err != EOK) {
++		ud.free(raw);
++		return qnx_error(err);	/* EMSGSIZE: LIBUSB_ERROR_OVERFLOW */
++	}
++
++	total = qnx_config_length(raw);
++	if (raw[1] != LIBUSB_DT_CONFIG || total < LIBUSB_DT_CONFIG_SIZE) {
++		ud.free(raw);
++		return LIBUSB_ERROR_IO;
++	}
++	if (total > len) {
++		ud.free(raw);
++		return LIBUSB_ERROR_OVERFLOW;
++	}
++
++	copy = malloc(total);
++	if (copy != NULL)
++		memcpy(copy, raw, total);
++	ud.free(raw);
++	if (copy == NULL)
++		return LIBUSB_ERROR_NO_MEM;
++
++	*config = copy;
++	return LIBUSB_SUCCESS;
++}
++
++/*
++ * Read configuration descriptor number idx once and keep it. The caller
++ * uses the attached node with "cfg".
++ */
++static int qnx_cache_config(struct qnx_node *node, uint8_t idx)
++{
++	usbd_descriptors_t *desc;
++	struct usbd_desc_node *dnode;
++	size_t len = QNX_MAX_CONFIG_LENGTH;
++	uint8_t *config = NULL;
++	int r;
++
++	if (idx >= node->desc.bNumConfigurations)
++		return LIBUSB_ERROR_NOT_FOUND;
++	if (node->config[idx] != NULL)
++		return LIBUSB_SUCCESS;
++
++	/*
++	 * [1] usbd_descriptor() fails with EMSGSIZE when the buffer is too
++	 * small, so the length is taken from the parsed configuration
++	 * descriptor first. Whatever that gives, the length the device itself
++	 * reports decides: a buffer that turns out too small is replaced by
++	 * one of the largest size a configuration descriptor can have.
++	 */
++	desc = ud.parse_descriptors(node->udev, NULL, USB_DESC_CONFIGURATION, idx,
++		&dnode);
++	if (desc != NULL && desc->configuration.wTotalLength >= LIBUSB_DT_CONFIG_SIZE)
++		len = desc->configuration.wTotalLength;
++
++	r = qnx_read_config(node, idx, len, &config);
++	if (r == LIBUSB_ERROR_OVERFLOW && len < QNX_MAX_CONFIG_LENGTH)
++		r = qnx_read_config(node, idx, QNX_MAX_CONFIG_LENGTH, &config);
++	if (r == LIBUSB_SUCCESS) {
++		/* kept until the node is freed; read under qnx_lock elsewhere */
++		usbi_mutex_static_lock(&qnx_lock);
++		node->config[idx] = config;
++		usbi_mutex_static_unlock(&qnx_lock);
++	}
++	return r;
++}
++
++/*
++ * The value of the selected configuration, 0 when the device is not
++ * configured, or a libusb error. The caller uses the attached node with
++ * "cfg".
++ */
++static int qnx_active_config(struct qnx_node *node)
++{
++	enum libusb_transfer_status result;
++	uint32_t transferred;
++	unsigned char value = 0;
++	int r;
++
++	if (node->active_config != QNX_CONFIG_UNKNOWN)
++		return node->active_config;
++
++	/* ask the device: the standard request GET_CONFIGURATION */
++	r = qnx_control(node, LIBUSB_ENDPOINT_IN, LIBUSB_REQUEST_GET_CONFIGURATION,
++		0, 0, &value, 1, 1000, &result, &transferred);
++	if (r != LIBUSB_SUCCESS)
++		return r;
++	if (result != LIBUSB_TRANSFER_COMPLETED || transferred != 1)
++		return LIBUSB_ERROR_IO;
++
++	if (value != 0)
++		node->active_config = value;
++	return value;
++}
++
++/* Find the active configuration descriptor. Same conditions. */
++static int qnx_active_config_descriptor(struct qnx_node *node,
++	const uint8_t **config)
++{
++	uint8_t idx;
++	int value, r;
++
++	value = qnx_active_config(node);
++	if (value < 0)
++		return value;
++	if (value == 0)
++		return LIBUSB_ERROR_NOT_FOUND;
++
++	for (idx = 0; idx < node->desc.bNumConfigurations; idx++) {
++		r = qnx_cache_config(node, idx);
++		if (r != LIBUSB_SUCCESS)
++			return r;
++		if (node->config[idx][5] == value) {
++			*config = node->config[idx];
++			return LIBUSB_SUCCESS;
++		}
++	}
++	return LIBUSB_ERROR_NOT_FOUND;
++}
++
++static unsigned int qnx_pipe_index(uint8_t endpoint)
++{
++	return (endpoint & LIBUSB_ENDPOINT_ADDRESS_MASK) |
++		(IS_EPIN(endpoint) ? 0x10U : 0U);
++}
++
++/*
++ * The pipe to an endpoint of the selected configuration, in the alternate
++ * setting that is in use on its interface. The caller uses the attached node
++ * with "cfg".
++ */
++static int qnx_get_pipe(struct qnx_node *node, uint8_t endpoint,
++	struct usbd_pipe **pipe)
++{
++	unsigned int idx = qnx_pipe_index(endpoint);
++	usbd_descriptors_t *desc = NULL;
++	struct usbd_desc_node *inode, *enode;
++	struct usbd_pipe *opened;
++	const uint8_t *config, *p, *end;
++	uint8_t iface = 0, alt = 0;
++	int in_use = 0, found = 0;
++	int err, r, eix;
++
++	if (node->pipes[idx] != NULL) {
++		*pipe = node->pipes[idx];
++		return LIBUSB_SUCCESS;
++	}
++
++	r = qnx_active_config_descriptor(node, &config);
++	if (r != LIBUSB_SUCCESS)
++		return r;
++
++	/* which interface and alternate setting the endpoint belongs to */
++	end = config + qnx_config_length(config);
++	for (p = config; p + 2 <= end && p[0] >= 2 && p + p[0] <= end; p += p[0]) {
++		if (p[1] == LIBUSB_DT_INTERFACE && p[0] >= LIBUSB_DT_INTERFACE_SIZE) {
++			iface = p[2];
++			alt = p[3];
++			in_use = (alt == (iface < USB_MAXINTERFACES ?
++				node->altsetting[iface] : 0));
++		} else if (p[1] == LIBUSB_DT_ENDPOINT && in_use &&
++			   p[0] >= LIBUSB_DT_ENDPOINT_SIZE && p[2] == endpoint) {
++			found = 1;
++			break;
++		}
++	}
++	if (!found)
++		return LIBUSB_ERROR_NOT_FOUND;
++
++	/*
++	 * [1] usbd_open_pipe() takes an endpoint descriptor that
++	 * usbd_parse_descriptors() returned, and [1] usbd_parse_descriptors()
++	 * shows how to get it: walk the endpoints below the interface node,
++	 * which usbd_interface_descriptor() gives for a configuration value,
++	 * an interface number and an alternate setting.
++	 */
++	if (ud.interface_descriptor(node->udev, config[5], iface, alt, &inode) == NULL)
++		return LIBUSB_ERROR_NOT_FOUND;
++	for (eix = 0; eix < USB_MAXENDPOINTS; eix++) {
++		desc = ud.parse_descriptors(node->udev, inode, USB_DESC_ENDPOINT, eix,
++			&enode);
++		if (desc == NULL || desc->endpoint.bEndpointAddress == endpoint)
++			break;
++	}
++	if (desc == NULL || eix >= USB_MAXENDPOINTS)
++		return LIBUSB_ERROR_NOT_FOUND;
++
++	err = ud.open_pipe(node->udev, desc, &opened);
++	if (err != EOK)
++		return qnx_error(err);
++
++	usbi_mutex_static_lock(&qnx_lock);
++	node->pipes[idx] = opened;
++	usbi_mutex_static_unlock(&qnx_lock);
++
++	*pipe = node->pipes[idx];
++	return LIBUSB_SUCCESS;
++}
++
++/*
++ * A new device at these numbers: attached already, with its descriptor.
++ * Returns the node with one use counted for the caller, or NULL.
++ */
++static struct qnx_node *qnx_new_node(uint8_t busno, uint8_t devno,
++	const usbd_device_descriptor_t *ddesc)
++{
++	struct qnx_node *node;
++
++	node = calloc(1, sizeof(*node));
++	if (node == NULL)
++		return NULL;
++
++	qnx_copy_device_descriptor(&node->desc, ddesc);
++	node->config = calloc(ddesc->bNumConfigurations ? ddesc->bNumConfigurations : 1,
++		sizeof(*node->config));
++	if (node->config == NULL) {
++		free(node);
++		return NULL;
++	}
++	/* [1] usbd_attach(): "path" is the bus number, "devno" the device number */
++	node->busno = busno;
++	node->devno = devno;
++	node->active_config = QNX_CONFIG_UNKNOWN;
++	node->users = 1;
++
++	usbi_mutex_static_lock(&qnx_lock);
++	node->serial = ++qnx_node_serial;
++	list_add(&node->list, &qnx_nodes);
++	usbi_mutex_static_unlock(&qnx_lock);
++
++	return node;
++}
++
++/*
++ * See what is at one bus and device number. Returns the node with one use
++ * counted for the caller, NULL when there is nothing to list there.
++ * qnx_attach_lock held.
++ */
++static struct qnx_node *qnx_probe(struct libusb_context *ctx, uint8_t busno,
++	uint8_t devno)
++{
++	usbd_device_instance_t instance;
++	usbd_device_descriptor_t *ddesc;
++	struct usbd_desc_node *dnode;
++	struct usbd_device *udev;
++	struct qnx_node *node;
++	int attached, err;
++
++	usbi_mutex_static_lock(&qnx_lock);
++	node = qnx_find_node(busno, devno);
++	attached = (node != NULL && node->udev != NULL);
++	if (node != NULL)
++		node->users++;
++	usbi_mutex_static_unlock(&qnx_lock);
++
++	/* a device that a handle has attached is there: no second attach */
++	if (attached)
++		return node;
++
++	qnx_wildcard_instance(&instance, busno, devno);
++	err = ud.attach(qnx_conn, &instance, 0, &udev);
++	if (err != EOK) {
++		/* [1] usbd_attach(): ENODEV, nothing at that number */
++		if (node != NULL) {
++			if (err == ENODEV) {
++				usbi_mutex_static_lock(&qnx_lock);
++				qnx_node_gone(node);
++				usbi_mutex_static_unlock(&qnx_lock);
++			}
++			qnx_node_put(node);
++		}
++		if (err != ENODEV)
++			usbi_dbg(ctx, "device %u on bus %u left out: %s",
++				devno, busno, strerror(err));
++		return NULL;
++	}
++
++	ddesc = ud.device_descriptor(udev, &dnode);
++	if (ddesc == NULL) {
++		usbi_warn(ctx, "device %u on bus %u left out: no device descriptor",
++			devno, busno);
++		ud.detach(udev);
++		if (node != NULL)
++			qnx_node_put(node);
++		return NULL;
++	}
++
++	/* the numbers were given to another device in between */
++	if (node != NULL && !qnx_same_device(node, ddesc)) {
++		usbi_mutex_static_lock(&qnx_lock);
++		qnx_node_gone(node);
++		usbi_mutex_static_unlock(&qnx_lock);
++		qnx_node_put(node);
++		node = NULL;
++	}
++	if (node == NULL)
++		node = qnx_new_node(busno, devno, ddesc);
++
++	ud.detach(udev);
++	return node;
++}
++
++static int qnx_get_device_list(struct libusb_context *ctx,
++	struct discovered_devs **discdevs)
++{
++	struct discovered_devs *devs;
++	struct libusb_device *dev;
++	struct device_priv *dpriv;
++	struct qnx_node *node;
++	unsigned int busno, devno;
++	int r;
++
++	qnx_reap();
++
++	usbi_mutex_static_lock(&qnx_attach_lock);
++
++	r = qnx_connect(ctx);
++	if (r != 0) {
++		/* no USB manager: no devices */
++		usbi_mutex_static_unlock(&qnx_attach_lock);
++		return r > 0 ? LIBUSB_SUCCESS : r;
++	}
++
++	r = LIBUSB_SUCCESS;
++	for (busno = 0; busno < QNX_MAX_BUSES && r == LIBUSB_SUCCESS; busno++) {
++		for (devno = QNX_FIRST_DEVICE; devno < QNX_MAX_DEVICES; devno++) {
++			node = qnx_probe(ctx, (uint8_t)busno, (uint8_t)devno);
++			if (node == NULL)
++				continue;
++
++			dev = usbi_get_device_by_session_id(ctx, node->serial);
++			if (dev == NULL) {
++				dev = usbi_alloc_device(ctx, node->serial);
++				if (dev == NULL) {
++					qnx_node_put(node);
++					r = LIBUSB_ERROR_NO_MEM;
++					break;
++				}
++				dpriv = usbi_get_device_priv(dev);
++				dev->device_descriptor = node->desc;
++				dev->bus_number = node->busno;
++				dev->device_address = node->devno;
++				dev->speed = LIBUSB_SPEED_UNKNOWN;
++
++				usbi_mutex_static_lock(&qnx_lock);
++				dpriv->node = node;
++				node->users++;
++				usbi_mutex_static_unlock(&qnx_lock);
++
++				if (usbi_sanitize_device(dev) != LIBUSB_SUCCESS) {
++					usbi_warn(ctx, "device %u on bus %u left out: bad descriptor",
++						devno, busno);
++					libusb_unref_device(dev);
++					qnx_node_put(node);
++					continue;
++				}
++
++				/* not when it was removed while it was looked at */
++				usbi_mutex_static_lock(&qnx_lock);
++				if (!node->gone) {
++					usbi_connect_device(dev);
++					usbi_mutex_static_unlock(&qnx_lock);
++				} else {
++					usbi_mutex_static_unlock(&qnx_lock);
++					libusb_unref_device(dev);
++					qnx_node_put(node);
++					continue;
++				}
++			}
++			qnx_node_put(node);
++
++			devs = discovered_devs_append(*discdevs, dev);
++			libusb_unref_device(dev);
++			if (devs == NULL) {
++				r = LIBUSB_ERROR_NO_MEM;
++				break;
++			}
++			*discdevs = devs;
++		}
++	}
++
++	usbi_mutex_static_unlock(&qnx_attach_lock);
++	return r;
++}
++
++static int qnx_open(struct libusb_device_handle *handle)
++{
++	struct device_priv *dpriv = usbi_get_device_priv(handle->dev);
++
++	qnx_reap();
++	return qnx_node_ref(dpriv->node);
++}
++
++static void qnx_close(struct libusb_device_handle *handle)
++{
++	struct device_priv *dpriv = usbi_get_device_priv(handle->dev);
++	struct qnx_node *node = dpriv->node;
++	struct transfer_priv *tpriv;
++	struct qnx_io *io, *tmp;
++	uint32_t pending = 0;
++	unsigned int i;
++
++	/*
++	 * take back the transfers of the handle that are still in flight;
++	 * what does not end at once ends later, with nobody waiting for it
++	 */
++	usbi_mutex_static_lock(&qnx_lock);
++	qnx_pin(node);
++	list_for_each_entry(io, &qnx_ios, list, struct qnx_io)
++		if (io->handle == handle && !io->done)
++			pending |= 1U << io->pipe_index;
++	usbi_mutex_static_unlock(&qnx_lock);
++
++	for (i = 0; i < USB_MAXENDPOINTS; i++)
++		if (pending & (1U << i))
++			qnx_abort_endpoint(node, i);
++
++	/* nobody waits any more for what the handle submitted */
++	usbi_mutex_static_lock(&qnx_lock);
++	list_for_each_entry_safe(io, tmp, &qnx_ios, list, struct qnx_io) {
++		if (io->handle != handle)
++			continue;
++		if (io->itransfer != NULL) {
++			tpriv = usbi_get_transfer_priv(io->itransfer);
++			tpriv->io = NULL;
++			io->itransfer = NULL;
++		}
++		io->handle = NULL;
++		if (io->done) {
++			list_del(&io->list);
++			io->next_garbage = qnx_garbage;
++			qnx_garbage = io;
++		}
++	}
++	qnx_unpin(node);
++	usbi_mutex_static_unlock(&qnx_lock);
++
++	qnx_node_unref(node);
++	qnx_reap();
++}
++
++static int qnx_get_config_descriptor(struct libusb_device *dev, uint8_t idx,
++	void *buf, size_t len)
++{
++	struct device_priv *dpriv = usbi_get_device_priv(dev);
++	struct qnx_node *node = dpriv->node;
++	int r;
++
++	if (idx >= node->desc.bNumConfigurations)
++		return LIBUSB_ERROR_NOT_FOUND;
++
++	/* read before: the device is not asked again */
++	r = LIBUSB_ERROR_NOT_FOUND;
++	usbi_mutex_static_lock(&qnx_lock);
++	if (node->config[idx] != NULL) {
++		len = MIN(len, qnx_config_length(node->config[idx]));
++		memcpy(buf, node->config[idx], len);
++		r = (int)len;
++	}
++	usbi_mutex_static_unlock(&qnx_lock);
++	if (r >= 0)
++		return r;
++
++	r = qnx_node_ref(node);
++	if (r != LIBUSB_SUCCESS)
++		return r;
++	r = qnx_use(node, 1);
++	if (r == LIBUSB_SUCCESS) {
++		r = qnx_cache_config(node, idx);
++		if (r == LIBUSB_SUCCESS) {
++			len = MIN(len, qnx_config_length(node->config[idx]));
++			memcpy(buf, node->config[idx], len);
++			r = (int)len;
++		}
++		qnx_unuse(node, 1);
++	}
++	qnx_node_unref(node);
++
++	return r;
++}
++
++static int qnx_get_active_config_descriptor(struct libusb_device *dev,
++	void *buf, size_t len)
++{
++	struct device_priv *dpriv = usbi_get_device_priv(dev);
++	struct qnx_node *node = dpriv->node;
++	const uint8_t *config;
++	int r;
++
++	r = qnx_node_ref(node);
++	if (r != LIBUSB_SUCCESS)
++		return r;
++	r = qnx_use(node, 1);
++	if (r == LIBUSB_SUCCESS) {
++		r = qnx_active_config_descriptor(node, &config);
++		if (r == LIBUSB_SUCCESS) {
++			len = MIN(len, qnx_config_length(config));
++			memcpy(buf, config, len);
++			r = (int)len;
++		}
++		qnx_unuse(node, 1);
++	}
++	qnx_node_unref(node);
++
++	return r;
++}
++
++static int qnx_set_configuration(struct libusb_device_handle *handle, int config)
++{
++	struct device_priv *dpriv = usbi_get_device_priv(handle->dev);
++	struct qnx_node *node = dpriv->node;
++	int err, r;
++
++	/* [1] usbd_select_config() takes a configuration value, not "none" */
++	if (config < 1 || config > UINT8_MAX)
++		return LIBUSB_ERROR_NOT_SUPPORTED;
++
++	r = qnx_use(node, 1);
++	if (r != LIBUSB_SUCCESS)
++		return r;
++	qnx_close_endpoint_pipes(node);
++	err = ud.select_config(node->udev, (_Uint8t)config);
++	if (err == EOK) {
++		node->active_config = config;
++		memset(node->altsetting, 0, sizeof(node->altsetting));
++	}
++	qnx_unuse(node, 1);
++
++	return qnx_error(err);
++}
++
++/*
++ * [1] usbd_attach() gives exclusive access to the whole attached device and
++ * <sys/usbdi.h> has no call to claim one interface: libusb keeps the list
++ * of claimed interfaces, nothing more is done.
++ */
++static int qnx_claim_interface(struct libusb_device_handle *handle, uint8_t iface)
++{
++	UNUSED(handle);
++	UNUSED(iface);
++	return LIBUSB_SUCCESS;
++}
++
++static int qnx_release_interface(struct libusb_device_handle *handle, uint8_t iface)
++{
++	UNUSED(handle);
++	UNUSED(iface);
++	return LIBUSB_SUCCESS;
++}
++
++static int qnx_set_interface_altsetting(struct libusb_device_handle *handle,
++	uint8_t iface, uint8_t altsetting)
++{
++	struct device_priv *dpriv = usbi_get_device_priv(handle->dev);
++	struct qnx_node *node = dpriv->node;
++	int err, r;
++
++	r = qnx_use(node, 1);
++	if (r != LIBUSB_SUCCESS)
++		return r;
++	qnx_close_endpoint_pipes(node);
++	err = ud.select_interface(node->udev, iface, altsetting);
++	if (err == EOK && iface < USB_MAXINTERFACES)
++		node->altsetting[iface] = altsetting;
++	qnx_unuse(node, 1);
++
++	return qnx_error(err);
++}
++
++/* [1] usbd_reset_pipe(): clears a stall condition on the endpoint */
++static int qnx_clear_halt(struct libusb_device_handle *handle,
++	unsigned char endpoint)
++{
++	struct device_priv *dpriv = usbi_get_device_priv(handle->dev);
++	struct qnx_node *node = dpriv->node;
++	struct usbd_pipe *pipe;
++	int r;
++
++	r = qnx_use(node, 1);
++	if (r != LIBUSB_SUCCESS)
++		return r;
++	r = qnx_get_pipe(node, endpoint, &pipe);
++	if (r == LIBUSB_SUCCESS)
++		r = qnx_error(ud.reset_pipe(pipe));
++	qnx_unuse(node, 1);
++
++	return r;
++}
++
++static void qnx_destroy_device(struct libusb_device *dev)
++{
++	struct device_priv *dpriv = usbi_get_device_priv(dev);
++
++	if (dpriv->node != NULL) {
++		qnx_node_put(dpriv->node);
++		dpriv->node = NULL;
++	}
++}
++
++static int qnx_submit_control(struct usbi_transfer *itransfer)
++{
++	struct libusb_transfer *transfer = USBI_TRANSFER_TO_LIBUSB_TRANSFER(itransfer);
++	struct device_priv *dpriv = usbi_get_device_priv(transfer->dev_handle->dev);
++	struct transfer_priv *tpriv = usbi_get_transfer_priv(itransfer);
++	struct libusb_control_setup *setup;
++	enum libusb_transfer_status result;
++	uint32_t transferred;
++	uint16_t length;
++	int r;
++
++	if (transfer->length < (int)LIBUSB_CONTROL_SETUP_SIZE)
++		return LIBUSB_ERROR_INVALID_PARAM;
++
++	setup = (struct libusb_control_setup *)transfer->buffer;
++	length = libusb_le16_to_cpu(setup->wLength);
++	if ((int)length > transfer->length - (int)LIBUSB_CONTROL_SETUP_SIZE)
++		return LIBUSB_ERROR_INVALID_PARAM;
++
++	r = qnx_use(dpriv->node, 0);
++	if (r != LIBUSB_SUCCESS)
++		return r;
++	/* [1] usbd_io(): the timeout is in milliseconds */
++	r = qnx_control(dpriv->node, setup->bmRequestType, setup->bRequest,
++		libusb_le16_to_cpu(setup->wValue), libusb_le16_to_cpu(setup->wIndex),
++		transfer->buffer + LIBUSB_CONTROL_SETUP_SIZE, length,
++		transfer->timeout ? transfer->timeout : USBD_TIME_INFINITY,
++		&result, &transferred);
++	qnx_unuse(dpriv->node, 0);
++	if (r != LIBUSB_SUCCESS)
++		return r;
++
++	tpriv->io = NULL;
++	tpriv->result = result;
++	tpriv->length = transferred;
++	tpriv->sync_done = 1;
++	usbi_signal_transfer_completion(itransfer);
++
++	return LIBUSB_SUCCESS;
++}
++
++static int qnx_submit_bulk(struct usbi_transfer *itransfer)
++{
++	struct libusb_transfer *transfer = USBI_TRANSFER_TO_LIBUSB_TRANSFER(itransfer);
++	struct device_priv *dpriv = usbi_get_device_priv(transfer->dev_handle->dev);
++	struct qnx_node *node = dpriv->node;
++	struct transfer_priv *tpriv = usbi_get_transfer_priv(itransfer);
++	struct usbd_pipe *pipe;
++	struct qnx_io *io;
++	_Uint32t flags;
++	int err, r, ended;
++
++	if (transfer->length < 0)
++		return LIBUSB_ERROR_INVALID_PARAM;
++
++	r = qnx_use(node, 1);
++	if (r != LIBUSB_SUCCESS)
++		return r;
++
++	r = qnx_get_pipe(node, transfer->endpoint, &pipe);
++	if (r != LIBUSB_SUCCESS)
++		goto out;
++
++	r = LIBUSB_ERROR_NO_MEM;
++	io = calloc(1, sizeof(*io));
++	if (io == NULL)
++		goto out;
++	io->node = node;
++	io->handle = transfer->dev_handle;
++	io->pipe_index = qnx_pipe_index(transfer->endpoint);
++	io->urb = ud.alloc_urb(NULL);
++	/* [1] usbd_setup_bulk(): the buffer must come from usbd_alloc() */
++	if (io->urb != NULL)
++		io->buf = ud.alloc(transfer->length > 0 ? (size_t)transfer->length : 1);
++	if (io->urb == NULL || io->buf == NULL) {
++		qnx_io_free(io);
++		goto out;
++	}
++
++	if (IS_XFERIN(transfer)) {
++		flags = URB_DIR_IN | URB_SHORT_XFER_OK;
++	} else {
++		flags = URB_DIR_OUT;
++		if (transfer->length > 0)
++			memcpy(io->buf, transfer->buffer, (size_t)transfer->length);
++	}
++
++	if (transfer->type == LIBUSB_TRANSFER_TYPE_BULK)
++		err = ud.setup_bulk(io->urb, flags, io->buf, (_Uint32t)transfer->length);
++	else
++		err = ud.setup_interrupt(io->urb, flags, io->buf, (_Uint32t)transfer->length);
++	if (err != EOK) {
++		qnx_io_free(io);
++		r = qnx_error(err);
++		goto out;
++	}
++
++	usbi_mutex_static_lock(&qnx_lock);
++	io->id = ++qnx_io_serial;
++	io->itransfer = itransfer;
++	tpriv->io = io;
++	tpriv->sync_done = 0;
++	list_add_tail(&io->list, &qnx_ios);
++	usbi_mutex_static_unlock(&qnx_lock);
++
++	/* libusb keeps the time: a transfer that takes too long is cancelled */
++	err = ud.io(io->urb, pipe, qnx_io_done, (void *)(uintptr_t)io->id,
++		USBD_TIME_INFINITY);
++	r = LIBUSB_SUCCESS;
++	if (err != EOK) {
++		usbi_mutex_static_lock(&qnx_lock);
++		ended = io->done;
++		if (!ended) {
++			list_del(&io->list);
++			tpriv->io = NULL;
++		}
++		usbi_mutex_static_unlock(&qnx_lock);
++		if (!ended) {
++			qnx_io_free(io);
++			r = qnx_error(err);
++		}
++	}
++
++out:
++	qnx_unuse(node, 1);
++	return r;
++}
++
++static int qnx_submit_transfer(struct usbi_transfer *itransfer)
++{
++	struct libusb_transfer *transfer = USBI_TRANSFER_TO_LIBUSB_TRANSFER(itransfer);
++
++	qnx_reap();
++
++	switch (transfer->type) {
++	case LIBUSB_TRANSFER_TYPE_CONTROL:
++		return qnx_submit_control(itransfer);
++	case LIBUSB_TRANSFER_TYPE_BULK:
++	case LIBUSB_TRANSFER_TYPE_INTERRUPT:
++		if (IS_XFEROUT(transfer) &&
++		    (transfer->flags & LIBUSB_TRANSFER_ADD_ZERO_PACKET))
++			return LIBUSB_ERROR_NOT_SUPPORTED;
++		return qnx_submit_bulk(itransfer);
++	default:
++		/* isochronous transfers and bulk streams */
++		return LIBUSB_ERROR_NOT_SUPPORTED;
++	}
++}
++
++static int qnx_cancel_transfer(struct usbi_transfer *itransfer)
++{
++	struct device_priv *dpriv = usbi_get_device_priv(itransfer->dev);
++	struct qnx_node *node = dpriv->node;
++	struct transfer_priv *tpriv = usbi_get_transfer_priv(itransfer);
++	unsigned int idx = USB_MAXENDPOINTS;
++	int err, r;
++
++	usbi_mutex_static_lock(&qnx_lock);
++	if (tpriv->io != NULL && !tpriv->io->done)
++		idx = tpriv->io->pipe_index;
++	usbi_mutex_static_unlock(&qnx_lock);
++
++	/* a control transfer, or one that has ended already */
++	if (idx >= USB_MAXENDPOINTS)
++		return LIBUSB_ERROR_NOT_FOUND;
++
++	/*
++	 * libusb holds a lock of the transfer here: nothing is waited for.
++	 * A device that is being detached has its transfers ended by that.
++	 */
++	usbi_mutex_static_lock(&qnx_lock);
++	if (node->gone || node->udev == NULL) {
++		r = LIBUSB_ERROR_NO_DEVICE;
++	} else if (node->excl || node->waiters > 0) {
++		r = 1;
++	} else {
++		node->pins++;
++		r = LIBUSB_SUCCESS;
++	}
++	usbi_mutex_static_unlock(&qnx_lock);
++	if (r != LIBUSB_SUCCESS)
++		return r > 0 ? LIBUSB_SUCCESS : r;
++
++	/*
++	 * [1] usbd_abort_pipe() aborts all requests on the pipe, this transfer
++	 * included; usbd_urb_status() then tells which of them have ended.
++	 */
++	err = qnx_abort_endpoint(node, idx);
++	qnx_unuse(node, 0);
++
++	return qnx_error(err);
++}
++
++static void qnx_clear_transfer_priv(struct usbi_transfer *itransfer)
++{
++	struct transfer_priv *tpriv = usbi_get_transfer_priv(itransfer);
++	struct qnx_io *io;
++
++	usbi_mutex_static_lock(&qnx_lock);
++	io = tpriv->io;
++	tpriv->io = NULL;
++	if (io != NULL) {
++		io->itransfer = NULL;
++		if (io->done) {
++			list_del(&io->list);
++			io->next_garbage = qnx_garbage;
++			qnx_garbage = io;
++		}
++	}
++	usbi_mutex_static_unlock(&qnx_lock);
++}
++
++static int qnx_handle_transfer_completion(struct usbi_transfer *itransfer)
++{
++	struct libusb_transfer *transfer = USBI_TRANSFER_TO_LIBUSB_TRANSFER(itransfer);
++	struct device_priv *dpriv = usbi_get_device_priv(itransfer->dev);
++	struct transfer_priv *tpriv = usbi_get_transfer_priv(itransfer);
++	enum libusb_transfer_status status;
++	struct qnx_io *io = NULL;
++	uint32_t length;
++	int gone;
++
++	usbi_mutex_static_lock(&qnx_lock);
++	gone = dpriv->node->gone;
++	if (!tpriv->sync_done) {
++		io = tpriv->io;
++		tpriv->io = NULL;
++		if (io != NULL)
++			list_del(&io->list);
++	}
++	usbi_mutex_static_unlock(&qnx_lock);
++
++	if (tpriv->sync_done) {
++		/* control: the data is in the transfer's buffer already */
++		tpriv->sync_done = 0;
++		status = tpriv->result;
++		itransfer->transferred = (int)tpriv->length;
++	} else {
++		/* the handle was closed in between: nothing is reported */
++		if (io == NULL)
++			return LIBUSB_SUCCESS;
++
++		length = io->length;
++		if (length > (uint32_t)transfer->length)
++			length = (uint32_t)transfer->length;
++		status = io->result;
++		if (IS_XFERIN(transfer) && length > 0) {
++			if (io->buf != NULL) {
++				memcpy(transfer->buffer, io->buf, length);
++			} else {
++				/* the data went with the connection (qnx_release_ios()) */
++				length = 0;
++				status = LIBUSB_TRANSFER_NO_DEVICE;
++			}
++		}
++		itransfer->transferred = (int)length;
++		qnx_io_free(io);
++	}
++
++	/* whatever ended a transfer of a removed device, the device is gone */
++	if (gone && status != LIBUSB_TRANSFER_COMPLETED)
++		status = LIBUSB_TRANSFER_NO_DEVICE;
++
++	if (status == LIBUSB_TRANSFER_CANCELLED)
++		return usbi_handle_transfer_cancellation(itransfer);
++	return usbi_handle_transfer_completion(itransfer, status);
++}
++
++const struct usbi_os_backend usbi_backend = {
++	.name = "QNX backend (USB client library)",
++	.caps = 0,
++	.init = qnx_init,
++	.exit = qnx_exit,
++	.get_device_list = qnx_get_device_list,
++	.open = qnx_open,
++	.close = qnx_close,
++
++	.get_active_config_descriptor = qnx_get_active_config_descriptor,
++	.get_config_descriptor = qnx_get_config_descriptor,
++
++	.set_configuration = qnx_set_configuration,
++	.claim_interface = qnx_claim_interface,
++	.release_interface = qnx_release_interface,
++	.set_interface_altsetting = qnx_set_interface_altsetting,
++	.clear_halt = qnx_clear_halt,
++
++	.destroy_device = qnx_destroy_device,
++
++	.submit_transfer = qnx_submit_transfer,
++	.cancel_transfer = qnx_cancel_transfer,
++	.clear_transfer_priv = qnx_clear_transfer_priv,
++	.handle_transfer_completion = qnx_handle_transfer_completion,
++
++	.context_priv_size = sizeof(struct context_priv),
++	.device_priv_size = sizeof(struct device_priv),
++	.transfer_priv_size = sizeof(struct transfer_priv),
++};

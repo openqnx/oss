@@ -1,0 +1,48 @@
+sd-cli: a failed upscaler is an error.
+
+When the upscaler could not be created (no such model, a backend that does
+not start), sd-cli logged that, went on, saved the input image as the
+result, reported success and ended with status 0. In upscale mode it now
+ends with status 1 and writes nothing. After generating an image it still
+saves that image, says that it is not upscaled, and ends with status 1.
+
+Upstream-Status: Pending
+
+--- a/examples/cli/main.cpp
++++ b/examples/cli/main.cpp
+@@ -859,6 +859,7 @@ int main(int argc, const char* argv[]) {
+         }
+     }
+ 
++    bool upscaler_failed = false;
+     if (ctx_params.esrgan_path.size() > 0 && gen_params.upscale_repeats > 0) {
+         results.release_video_result();
+         UpscalerCtxPtr upscaler_ctx(create_sd_upscaler(ctx_params.esrgan_path.c_str(),
+@@ -871,9 +872,14 @@ int main(int argc, const char* argv[]) {
+                                                        cli_params.dry_run));
+ 
+         if (upscaler_ctx == nullptr) {
+-            LOG_ERROR("sd_upscaler_create failed");
+-            if (cli_params.dry_run)
++            LOG_ERROR("sd_upscaler_create failed: %s", sd_get_last_error());
++            // Upscaling was all there was to do: no output. A generated image is
++            // still saved below, at its own size, but the command has failed.
++            if (cli_params.dry_run || cli_params.mode == UPSCALE) {
++                log_callback.flush();
+                 return 1;
++            }
++            upscaler_failed = true;
+         } else {
+             for (int i = 0; i < num_results; i++) {
+                 if (results[i].data == nullptr) {
+@@ -920,5 +926,10 @@ int main(int argc, const char* argv[]) {
+ 
+     free_sd_audio(generated_audio);
+ 
++    if (upscaler_failed) {
++        LOG_ERROR("the result was saved without upscaling");
++        return 1;
++    }
++
+     return 0;
+ }

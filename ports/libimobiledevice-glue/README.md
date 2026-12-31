@@ -1,10 +1,10 @@
-# libimobiledevice-glue 1.3.3
+# libimobiledevice-glue 1.4.0
 
 **🔴 Dependent** — Needs other components **to build and at run time**. `oss-get` installs the run-time ones with it.
 
 | | |
 |---|---|
-| Upstream | https://github.com/libimobiledevice/libimobiledevice-glue.git (tag `1.3.3`) |
+| Upstream | https://github.com/libimobiledevice/libimobiledevice-glue.git (tag `1.4.0`) |
 | Build system | GNU Autotools |
 | QNX patches | 0 |
 | Build dependencies | [`libplist`](../libplist/) |
@@ -74,7 +74,7 @@ source ./env.sh aarch64le              # or x86_64; once per shell
 ### 2. Get the upstream source
 
 ```bash
-git clone --depth 1 -b 1.3.3 --recurse-submodules --shallow-submodules \
+git clone --depth 1 -b 1.4.0 --recurse-submodules --shallow-submodules \
     https://github.com/libimobiledevice/libimobiledevice-glue.git src/libimobiledevice-glue
 ```
 
@@ -113,7 +113,7 @@ Or all of steps 2–4 at once: `./scripts/qnxbuild -a $QNX_ARCH libimobiledevice
 
 ```
 /usr/local/lib/libimobiledevice-glue-1.0.so
-/usr/local/lib/libimobiledevice-glue-1.0.so.3
+/usr/local/lib/libimobiledevice-glue-1.0.so.4
 ```
 
 The complete list is `stage/<arch>/.manifest/libimobiledevice-glue` after a build.
@@ -196,15 +196,17 @@ Results recorded in [`tests/results/`](../../tests/results/) (`scripts/record-re
 | aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | libimobiledevice-glue 1.3.3-r0 | ✅ PASS | 2026-12-07 | [log](../../tests/logs/8.0.6/aarch64le/libimobiledevice-glue-1.3.3-r0.log) |
 | aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | libimobiledevice-glue 1.3.3-r1 | ✅ PASS | 2026-12-12 | [log](../../tests/logs/8.0.6/aarch64le/libimobiledevice-glue-1.3.3-r1.log) |
 | aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | libimobiledevice-glue 1.3.3-r2 | ✅ PASS | 2026-12-25 | [log](../../tests/logs/8.0.6/aarch64le/libimobiledevice-glue-1.3.3-r2.log) |
+| aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | libimobiledevice-glue 1.4.0-r0 | ✅ PASS | 2026-12-30 | [log](../../tests/logs/8.0.6/aarch64le/libimobiledevice-glue-1.4.0-r0.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | libimobiledevice-glue 1.3.3-r0 | ✅ PASS | 2026-12-07 | [log](../../tests/logs/8.0.6/x86_64/libimobiledevice-glue-1.3.3-r0.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | libimobiledevice-glue 1.3.3-r1 | ✅ PASS | 2026-12-12 | [log](../../tests/logs/8.0.6/x86_64/libimobiledevice-glue-1.3.3-r1.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | libimobiledevice-glue 1.3.3-r2 | ✅ PASS | 2026-12-25 | [log](../../tests/logs/8.0.6/x86_64/libimobiledevice-glue-1.3.3-r2.log) |
+| x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | libimobiledevice-glue 1.4.0-r0 | ✅ PASS | 2026-12-30 | [log](../../tests/logs/8.0.6/x86_64/libimobiledevice-glue-1.4.0-r0.log) |
 
 The targets are stock QNX SDP 8.0 QEMU images; [docs/qemu-test-vms.md](../../docs/qemu-test-vms.md) shows how to build the same ones and run the same commands yourself.
 
 ## Versions
 
-This recipe builds **1.3.3**. Every version stays available: packages in `dists/8.0/<arch>/` (`apk add libimobiledevice-glue=<version>`), sources in `ported/libimobiledevice-glue/<version>/`, results per version in `tests/results/`. Newer upstream releases: `scripts/check-updates libimobiledevice-glue`; port one with `scripts/port-update libimobiledevice-glue`.
+This recipe builds **1.4.0**. Kept from earlier: `1.3.3` ([recipe and patches](versions/1.3.3/)). Every version stays available: packages in `dists/8.0/<arch>/` (`apk add libimobiledevice-glue=<version>`), sources in `ported/libimobiledevice-glue/<version>/`, results per version in `tests/results/`. Newer upstream releases: `scripts/check-updates libimobiledevice-glue`; port one with `scripts/port-update libimobiledevice-glue`.
 
 <details><summary>recipe.sh</summary>
 
@@ -212,7 +214,7 @@ This recipe builds **1.3.3**. Every version stays available: packages in `dists/
 # libimobiledevice-glue: shared helpers of the libimobiledevice libraries (sockets, threads, string and plist utilities, OPACK/TLV encoders). Ported by request; see ports/libimobiledevice-glue/README.md.
 # Shared library only (--disable-static), as the other libimobiledevice
 # components link it.
-VERSION=1.3.3; GIT=https://github.com/libimobiledevice/libimobiledevice-glue.git; REF=1.3.3
+VERSION=1.4.0; GIT=https://github.com/libimobiledevice/libimobiledevice-glue.git; REF=1.4.0
 DEPS="libplist"            # property lists: the glue library reads and writes them
 BUILDSYS=autotools
 CONF_ARGS_EXTRA=( --disable-static )

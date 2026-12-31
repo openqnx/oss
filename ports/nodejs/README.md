@@ -305,7 +305,7 @@ do_configure() {
 do_build() { local HL="$BUILD_DIR/host/node-$VERSION-libs" t T ch
   t=$(qnx_rust_triple); T=$(echo "$t" | tr 'a-z-' 'A-Z_'); ch=${CARGO_HOME:-$HOME/.cargo}
   _node_make() { qnx_rust_env env "CARGO_TARGET_${T}_RUSTFLAGS=--remap-path-prefix=$ch=/cargo --remap-path-prefix=$WS=/oss" \
-    LDFLAGS_host="-L$HL/lib -Wl,-rpath,$HL/lib -Wl,--disable-new-dtags" make -C "$S/out" BUILDTYPE=Release -j"$(nproc)" "$@"; }
+    LDFLAGS="$NODE_TARGET_LDFLAGS" LDFLAGS_host="-L$HL/lib -Wl,-rpath,$HL/lib -Wl,--disable-new-dtags" make -C "$S/out" BUILDTYPE=Release -j"$(nproc)" "$@"; }
   _node_make $NODE_HOST_TOOLS && _node_make -k; }
 ```
 
@@ -332,7 +332,7 @@ Why the configuration looks like this (from [`recipe.sh`](recipe.sh)):
 - Node's host tools (node_js2c and friends) are linked with the same shared libraries as node itself -- for the build host, where most of them are not installed ("cannot find -lada", -lcares, -lnghttp2, -lsimdjson, -lsimdutf, -lsqlite3, -luv) -- or not in the version the staged headers are (ICU 76: "undefined reference to icu_76::UnicodeSet..."). Build those for the host from the same sources and versions as their own components (their recipes say which), into one prefix, and give it to the host link (LDFLAGS_host; rpath, so they run).
 - The prefix is reused only while every library in it is the version its component is at now (.done lists them): the host tools are compiled against the staged headers, so after a component moves to a new version -- ICU's symbols carry its major version -- libraries left from the old one no longer link ("undefined reference to icu_NN::..."). simdutf as C++20: only then does it have the atomic base64 functions, which V8, compiled as C++20, calls on the build host ("undefined reference to simdutf::atomic_base64_to_binary_safe" linking mksnapshot).
 - The target compilers are the SDP's GCC driver (<triple>-gcc/g++) rather than qcc/q++: gyp's Make generator writes dependency files with -MMD -MF, which qcc misreads ("Can't specify ... -o and have multiple files"). It links the same runtime (libc++) as q++ -V..._cxx. Staged headers come in with -idirafter, after the include paths of the sources Node bundles: with -I, the abseil component's headers and the copy in deps/v8/third_party (the same lts_ namespace) were both included -- "redefinition of ... absl::lts_20240722::container_internal::TrailingZeros". gyp's Make generator, not --ninja: in a cross build the inspector headers target exists for the host and the target toolset, both writing the same stamp, which ninja rejects ("multiple rules generate .../js_protocol.stamp"). LDFLAGS_host is read when make runs (out/Makefile: LDFLAGS.host ?= ...). DT_RPATH (--disable-new-dtags), not DT_RUNPATH: only the former also covers the libraries those libraries load (libicuuc -> libicudata.so.76). V8's code generators are built first: their "run_" actions exist for the host and the target toolset with the same outputs, Make keeps the target copy, and under -j it ran before the host binary was linked (Error 127, "gen-regexp-special-case: No such file").
-- cargo (the node_crates action) comes from ports/rust's toolchain. The panic messages of the crates name their source files: the cargo home and this workspace are mapped to fixed names so that node does not carry the build machine's paths. -k: make goes on after a failed file (and still fails at the end), so one run of this long build lists every file that does not compile.
+- cargo (the node_crates action) comes from ports/rust's toolchain. The panic messages of the crates name their source files: the cargo home and this workspace are mapped to fixed names so that node does not carry the build machine's paths. -k: make goes on after a failed file (and still fails at the end), so one run of this long build lists every file that does not compile. -z stack-size: V8 lets JavaScript use 984 KB of stack (--stack-size) before it throws "Maximum call stack size exceeded", but QNX gives the main thread of a program 512 KB unless its stack note says otherwise (hazard 119). Deep recursion, or one call with 65535 arguments (512 KB at once), ended in SIGSEGV instead of throwing or working. Node itself makes such calls: fetch() of a data: URL of 64 KB or more (undici's isomorphicDecode), which is how Gemini CLI loads its WebAssembly modules. 8 MiB, Linux's default; -z noexecstack because the stack-size header would otherwise come out executable. out/Makefile takes LDFLAGS from the environment for the target's links when make runs; the host tools use LDFLAGS_host.
 
 Or all of steps 2–4 at once: `./scripts/qnxbuild -a $QNX_ARCH nodejs`.
 
@@ -420,6 +420,7 @@ Results recorded in [`tests/results/`](../../tests/results/) (`scripts/record-re
 | aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | nodejs 24.14.1-r6 | ✅ PASS | 2026-12-25 | [log](../../tests/logs/8.0.6/aarch64le/nodejs-24.14.1-r6.log) |
 | aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | nodejs 26.15.1-r1 | ❌ FAIL | 2026-12-29 | [log](../../tests/logs/8.0.6/aarch64le/nodejs-26.15.1-r1.log) |
 | aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | nodejs 26.15.1-r2 | ✅ PASS | 2026-12-29 | [log](../../tests/logs/8.0.6/aarch64le/nodejs-26.15.1-r2.log) |
+| aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | nodejs 26.15.1-r3 | ✅ PASS | 2026-12-30 | [log](../../tests/logs/8.0.6/aarch64le/nodejs-26.15.1-r3.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image | apk:local-dists | nodejs 24.14.1-r0 | ✅ PASS | 2026-10-31 | [log](../../tests/logs/x86_64/nodejs-24.14.1-r0.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image | apk:local-dists | nodejs 24.14.1-r0 | ✅ PASS | 2026-11-01 | [log](../../tests/logs/x86_64/nodejs-24.14.1-r0.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image | apk:local-dists | nodejs 24.14.1-r1 | ✅ PASS | 2026-11-03 | [log](../../tests/logs/x86_64/nodejs-24.14.1-r1.log) |
@@ -431,6 +432,7 @@ Results recorded in [`tests/results/`](../../tests/results/) (`scripts/record-re
 | x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | nodejs 24.14.1-r5 | ✅ PASS | 2026-12-24 | [log](../../tests/logs/8.0.6/x86_64/nodejs-24.14.1-r5.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | nodejs 24.14.1-r6 | ✅ PASS | 2026-12-25 | [log](../../tests/logs/8.0.6/x86_64/nodejs-24.14.1-r6.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | nodejs 26.15.1-r1 | ✅ PASS | 2026-12-29 | [log](../../tests/logs/8.0.6/x86_64/nodejs-26.15.1-r1.log) |
+| x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | nodejs 26.15.1-r2 | ✅ PASS | 2026-12-30 | [log](../../tests/logs/8.0.6/x86_64/nodejs-26.15.1-r2.log) |
 
 The targets are stock QNX SDP 8.0 QEMU images; [docs/qemu-test-vms.md](../../docs/qemu-test-vms.md) shows how to build the same ones and run the same commands yourself.
 
@@ -574,10 +576,21 @@ NODE_HOST_TOOLS="gen-regexp-special-case torque bytecode_builtins_list_generator
 # machine's paths.
 # -k: make goes on after a failed file (and still fails at the end), so one run
 # of this long build lists every file that does not compile.
+# -z stack-size: V8 lets JavaScript use 984 KB of stack (--stack-size) before it
+# throws "Maximum call stack size exceeded", but QNX gives the main thread of a
+# program 512 KB unless its stack note says otherwise (hazard 119). Deep
+# recursion, or one call with 65535 arguments (512 KB at once), ended in SIGSEGV
+# instead of throwing or working. Node itself makes such calls: fetch() of a
+# data: URL of 64 KB or more (undici's isomorphicDecode), which is how Gemini
+# CLI loads its WebAssembly modules. 8 MiB, Linux's default; -z noexecstack
+# because the stack-size header would otherwise come out executable.
+# out/Makefile takes LDFLAGS from the environment for the target's links when
+# make runs; the host tools use LDFLAGS_host.
+NODE_TARGET_LDFLAGS="-Wl,-z,stack-size=8388608 -Wl,-z,noexecstack"
 do_build() { local HL="$BUILD_DIR/host/node-$VERSION-libs" t T ch
   t=$(qnx_rust_triple); T=$(echo "$t" | tr 'a-z-' 'A-Z_'); ch=${CARGO_HOME:-$HOME/.cargo}
   _node_make() { qnx_rust_env env "CARGO_TARGET_${T}_RUSTFLAGS=--remap-path-prefix=$ch=/cargo --remap-path-prefix=$WS=/oss" \
-    LDFLAGS_host="-L$HL/lib -Wl,-rpath,$HL/lib -Wl,--disable-new-dtags" make -C "$S/out" BUILDTYPE=Release -j"$(nproc)" "$@"; }
+    LDFLAGS="$NODE_TARGET_LDFLAGS" LDFLAGS_host="-L$HL/lib -Wl,-rpath,$HL/lib -Wl,--disable-new-dtags" make -C "$S/out" BUILDTYPE=Release -j"$(nproc)" "$@"; }
   _node_make $NODE_HOST_TOOLS && _node_make -k; }
 do_install() { install -d "$STAGE$PREFIX/bin" && install -m755 "$S/out/Release/node" "$STAGE$PREFIX/bin/" && \
   cd "$S" && python3 tools/install.py install --dest-dir "$STAGE" --prefix "$PREFIX" --headers-only || return 1

@@ -11,9 +11,9 @@
 # yet: its crates need QNX changes this port does not have (platform-info:
 # QNX's utsname has no domainname; fs4: no allocate() for QNX; libc held
 # at 0.2.186 conflicts with cargo-zigbuild's ^0.2.189).
-VERSION=1.17.1
-TARBALL=https://files.pythonhosted.org/packages/89/17/39cd6bba018da98310eae72f30312d867c72b2aabe73a11fc6fccb1e6a9a/maturin-1.17.1.tar.gz
-SHA256=329324a2607b5d17a45c10642e8df224e0ba1821f55d3aa4f5cc4cd596a64c51
+VERSION=1.17.3
+TARBALL=https://files.pythonhosted.org/packages/98/53/4427f05786a3c7bc83b7bad8ee4ddad0895cd10eb048908673b61318cd24/maturin-1.17.3.tar.gz
+SHA256=0c3eb43b2bdabbb9b2038730b7c0a6ceb1f476c396a9321aa96efa5e41067669
 DEPS="rust"
 BUILDSYS=custom
 source "$WS/scripts/lib/pyrust.sh"

@@ -1,0 +1,86 @@
+One shared library with every vision task of the C API.
+
+Upstream's BUILD files make the C API's shared objects for its own language
+bindings: one per task, and //mediapipe/tasks/c/vision:libvision.so with four
+of the eleven vision tasks. Nothing installs them. The QNX package installs
+one library for C and C++ programs, libmediapipe_vision.so, with all eleven
+tasks (face detector, face landmarker, face stylizer, gesture recognizer,
+hand landmarker, image classifier, image embedder, image segmenter,
+interactive segmenter, object detector, pose landmarker): "libvision.so" in
+the system's library directory would be a name any project could claim.
+
+The library exports the C API only (a linker version script). Upstream's
+targets pass -fvisibility=hidden as a link option, where it does nothing, so
+their shared objects export everything linked into them: 13800 symbols here,
+among them pthreadpool_create, the TfLite* functions, protobuf and Abseil --
+the same names the pthreadpool, xnnpack, tensorflow-lite, protobuf and abseil
+packages export from other versions of that code. A program linked to one of
+those and to this library would have had the two copies call into each other.
+
+Upstream-Status: Inappropriate [packaging]
+
+diff -U 3 -N -r a/mediapipe/tasks/c/vision/BUILD b/mediapipe/tasks/c/vision/BUILD
+--- a/mediapipe/tasks/c/vision/BUILD
++++ b/mediapipe/tasks/c/vision/BUILD
+@@ -56,3 +56,39 @@
+     ],
+     deps = VISION_LIBRARIES,
+ )
++
++# The QNX package's library: every vision task of the C API in one shared
++# object, under a name that says whose it is (libvision.so above has four of
++# the tasks and a name any project could pick). Only the C API is exported
++# (libmediapipe_vision.lds): the library carries its own TensorFlow Lite,
++# XNNPACK, pthreadpool, protobuf and Abseil, and their symbols must not meet
++# those of the system's libraries in a program that uses both.
++# bazel build -c opt --define MEDIAPIPE_DISABLE_GPU=1 \
++# //mediapipe/tasks/c/vision:libmediapipe_vision.so
++cc_binary(
++    name = "libmediapipe_vision.so",
++    additional_linker_inputs = [":libmediapipe_vision.lds"],
++    linkopts = [
++        "-Wl,-soname=libmediapipe_vision.so",
++        "-Wl,--version-script=$(location :libmediapipe_vision.lds)",
++    ],
++    linkshared = True,
++    tags = [
++        "manual",
++        "nobuilder",
++        "notap",
++    ],
++    deps = [
++        "//mediapipe/tasks/c/vision/face_detector:face_detector_lib",
++        "//mediapipe/tasks/c/vision/face_landmarker:face_landmarker_lib",
++        "//mediapipe/tasks/c/vision/face_stylizer:face_stylizer_lib",
++        "//mediapipe/tasks/c/vision/gesture_recognizer:gesture_recognizer_lib",
++        "//mediapipe/tasks/c/vision/hand_landmarker:hand_landmarker_lib",
++        "//mediapipe/tasks/c/vision/image_classifier:image_classifier_lib",
++        "//mediapipe/tasks/c/vision/image_embedder:image_embedder_lib",
++        "//mediapipe/tasks/c/vision/image_segmenter:image_segmenter_lib",
++        "//mediapipe/tasks/c/vision/interactive_segmenter:interactive_segmenter_lib",
++        "//mediapipe/tasks/c/vision/object_detector:object_detector_lib",
++        "//mediapipe/tasks/c/vision/pose_landmarker:pose_landmarker_lib",
++    ],
++)
+diff -U 3 -N -r a/mediapipe/tasks/c/vision/libmediapipe_vision.lds b/mediapipe/tasks/c/vision/libmediapipe_vision.lds
+--- a/mediapipe/tasks/c/vision/libmediapipe_vision.lds
++++ b/mediapipe/tasks/c/vision/libmediapipe_vision.lds
+@@ -0,0 +1,18 @@
++/* The exported symbols of libmediapipe_vision.so: the functions of the vision
++   tasks' C API (MP_EXPORT in mediapipe/tasks/c/vision), by the task's prefix. */
++{
++  global:
++    face_detector_*;
++    face_landmarker_*;
++    face_stylizer_*;
++    gesture_recognizer_*;
++    hand_landmarker_*;
++    image_classifier_*;
++    image_embedder_*;
++    image_segmenter_*;
++    interactive_segmenter_*;
++    object_detector_*;
++    pose_landmarker_*;
++  local:
++    *;
++};

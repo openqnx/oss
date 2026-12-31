@@ -1,0 +1,1 @@
+Go 1.27.5 cross toolchain for QNX OS 8.0 (GOOS=qnx; amd64 and arm64), running on Linux x86_64 (build-machine tool)

@@ -1,6 +1,6 @@
 # ncnn: Tencent's neural-network inference framework, tuned for CPUs (x86 SSE/AVX,
 # Arm NEON), as a shared library and benchncnn. Threads through its own pool:
-# QNX's GCC has no OpenMP runtime. No Vulkan (not in the SDP).
+# QNX's GCC has no OpenMP runtime. No Vulkan: this version is built for the CPU only.
 VERSION=20260526; GIT=https://github.com/Tencent/ncnn.git; REF=20260526
 DEPS=""
 BUILDSYS=cmake

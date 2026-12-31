@@ -1,0 +1,43 @@
+vkcube: QNX as a platform (QNX Screen window system)
+
+cube/CMakeLists.txt stops with "Unsupported Platform!" for every system
+that is not Windows, Android, Apple, Linux or a BSD, although cube.c and
+cube.cpp carry a QNX Screen window and event loop (--wsi qnx). Add QNX:
+define VK_USE_PLATFORM_SCREEN_QNX, link libscreen and libm, and build
+vkcube from the same sources as on Linux. vkcubepp already takes the
+generic branch. VK_KHR_display (--wsi display) stays on as upstream's
+default; the desktop entry and icon are not installed (upstream installs
+them on Linux and the BSDs only).
+
+Upstream-Status: Pending
+
+--- a/cube/CMakeLists.txt
++++ b/cube/CMakeLists.txt
+@@ -232,6 +232,11 @@ elseif(CMAKE_SYSTEM_NAME MATCHES "Linux|BSD|GNU")
+         list(APPEND ENABLED_CUBE_PLATFORMS VK_USE_PLATFORM_DIRECTFB_EXT)
+     endif()
+     link_libraries(${API_LOWERCASE} m)
++elseif(CMAKE_SYSTEM_NAME STREQUAL "QNX")
++    # QNX Screen is the window system: surfaces come from VK_QNX_screen_surface.
++    # The Vulkan loader is opened at run time (cube_functions.h), not linked.
++    list(APPEND ENABLED_CUBE_PLATFORMS VK_USE_PLATFORM_SCREEN_QNX)
++    link_libraries(screen m)
+ else()
+     message(FATAL_ERROR "Unsupported Platform!")
+ endif()
+@@ -315,6 +320,15 @@ elseif(CMAKE_SYSTEM_NAME MATCHES "Linux|BSD|GNU")
+     if (NEED_RT)
+         target_link_libraries(vkcube  rt)
+     endif()
++elseif(CMAKE_SYSTEM_NAME STREQUAL "QNX")
++    add_executable(vkcube)
++    target_sources(vkcube PRIVATE
++        cube.c
++        ${PROJECT_SOURCE_DIR}/cube/cube.vert
++        ${PROJECT_SOURCE_DIR}/cube/cube.frag
++        cube.vert.inc
++        cube.frag.inc
++    )
+ elseif(WIN32)
+     add_executable(vkcube WIN32)
+     target_sources(vkcube PRIVATE

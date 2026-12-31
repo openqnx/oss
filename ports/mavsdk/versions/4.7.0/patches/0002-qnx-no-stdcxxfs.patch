@@ -1,0 +1,21 @@
+Do not link libstdc++fs on QNX.
+
+The check that decides whether std::filesystem needs the separate
+libstdc++fs archive only knows "GNU >= 9". CMake identifies QNX's
+compiler driver as "QCC", so the check falls through and puts -lstdc++fs
+on the link line. QNX SDP 8.0 has no such library (std::filesystem is
+part of its C++ runtime), so that link cannot succeed.
+
+Upstream-Status: QNX-specific
+
+--- a/cpp/src/mavsdk/CMakeLists.txt
++++ b/cpp/src/mavsdk/CMakeLists.txt
+@@ -24,7 +24,7 @@
+     fmt::fmt
+ )
+ 
+-if (NOT APPLE AND NOT ANDROID AND NOT MSVC
++if (NOT APPLE AND NOT ANDROID AND NOT MSVC AND NOT CMAKE_SYSTEM_NAME STREQUAL "QNX"
+     AND NOT (CMAKE_CXX_COMPILER_ID STREQUAL "GNU" AND CMAKE_CXX_COMPILER_VERSION VERSION_GREATER_EQUAL 9))
+     target_link_libraries(mavsdk
+         PRIVATE

@@ -1,0 +1,277 @@
+QNX: killall reads the process manager, not Linux's /proc files
+
+killall takes the name, owner and start time of each process from
+/proc/PID/stat and status, the executable from the link /proc/PID/exe, and
+opens them relative to a descriptor of the directory /proc/PID. QNX has
+none of these files: every process was skipped and killall ended with
+"/proc lacks process entries". On QNX the descriptor kept for a process is
+its /proc/PID/ctl instead; DCMD_PROC_INFO on it gives the owner and the
+start time (a time of day in ns, so the age is the clock minus it, no
+/proc/uptime), /proc/PID/exefile holds the path of the executable, whose
+last component is the name, and /proc/PID/cmdline is opened by its path.
+A name on QNX is whole: the rule for names cut at 15 characters is switched
+off, since it would let a longer NAME match a process whose name is exactly
+its first 15 characters. A NAME with a slash is compared with the
+executable as before (same file, or else the same path).
+
+-n and -Z end with a message: QNX has neither namespaces nor security
+contexts, and without the files they read -Z would select every process.
+
+Upstream-Status: Pending
+---
+diff --git a/src/killall.c b/src/killall.c
+index 81dcc4b..2a83ec0 100644
+--- a/src/killall.c
++++ b/src/killall.c
+@@ -38,7 +38,14 @@
+ #include <errno.h>
+ #include <sys/types.h>
+ #include <sys/stat.h>
++#ifdef __QNX__
++#include <devctl.h>
++#include <limits.h>
++#include <time.h>
++#include <sys/procfs.h>
++#else
+ #include <sys/syscall.h>
++#endif
+ #include <fcntl.h>
+ #include <getopt.h>
+ #include <pwd.h>
+@@ -60,6 +67,17 @@
+ #include "signals.h"
+ 
+ #define PROC_BASE "/proc"
++#ifdef __QNX__
++/* What is opened for each process, and what shows that /proc has processes */
++#define PROC_PID_FMT PROC_BASE "/%d/ctl"
++#define PROC_PID_FLAGS O_RDONLY
++/* The name is that of the executable, whole: nothing is cut at 15 characters */
++#undef OLD_COMM_LEN
++#define OLD_COMM_LEN COMM_LEN
++#else
++#define PROC_PID_FMT PROC_BASE "/%d"
++#define PROC_PID_FLAGS (O_RDONLY|O_DIRECTORY)
++#endif
+ #define MAX_NAMES (int)(sizeof(unsigned long)*8)
+ 
+ #define TSECOND "s"
+@@ -132,6 +150,49 @@ ask (char *name, pid_t pid, const int signal)
+     /* Never should get here */
+ }
+ 
++#ifdef __QNX__
++/*
++ * QNX: PIDFD is the process's /proc/PID/ctl. The process manager answers
++ * DCMD_PROC_INFO on it; the files with the name of the executable and the
++ * arguments are opened by their path.
++ */
++static int
++qnx_proc_info(const int pidfd, procfs_info *info)
++{
++    memset(info, 0, sizeof *info);
++    return devctl(pidfd, DCMD_PROC_INFO, info, sizeof *info, NULL) == EOK ? 0 : -1;
++}
++
++static int
++qnx_open_proc_file(const int pidfd, const char *name)
++{
++    procfs_info info;
++    char path[64];
++
++    if (qnx_proc_info(pidfd, &info) < 0)
++        return -1;
++    snprintf(path, sizeof path, PROC_BASE "/%d/%s", (int) info.pid, name);
++    return open(path, O_RDONLY);
++}
++
++/* The path of the executable, from /proc/PID/exefile */
++static int
++qnx_exe_path(const int pidfd, char *buf, const size_t size)
++{
++    ssize_t n;
++    int fd;
++
++    if ( (fd = qnx_open_proc_file(pidfd, "exefile")) < 0)
++        return -1;
++    n = read(fd, buf, size - 1);
++    close(fd);
++    if (n <= 0)
++        return -1;
++    buf[n] = '\0';
++    buf[strcspn(buf, "\n")] = '\0';
++    return buf[0] ? 0 : -1;
++}
++#else /* !__QNX__ */
+ static double
+ uptime()
+ {
+@@ -160,6 +221,7 @@ static double process_age(const unsigned long long jf)
+         return 0L;
+     return age;
+ }
++#endif /* !__QNX__ */
+ 
+ /* returns requested time interval in seconds, 
+    negative indicates error has occurred
+@@ -234,6 +296,13 @@ static int get_ns(pid_t pid, int id) {
+ static int
+ match_process_uid(const int pidfd, uid_t uid)
+ {
++#ifdef __QNX__
++    procfs_info info;
++
++    if (qnx_proc_info(pidfd, &info) < 0)
++        return 0;
++    return uid == info.uid;
++#else
+     char buf[128];
+     uid_t puid;
+     FILE *f;
+@@ -263,6 +332,7 @@ match_process_uid(const int pidfd, uid_t uid)
+         exit(1);
+     }
+     return re;
++#endif /* !__QNX__ */
+ }
+ 
+ /* Match on the given scontext to the process context
+@@ -403,6 +473,36 @@ static int
+ load_process_name_and_age(char *comm, double *process_age_sec,
+                           const int pidfd, int load_age)
+ {
++#ifdef __QNX__
++    procfs_info info;
++    char path[PATH_MAX];
++    const char *base;
++    unsigned lencomm;
++
++    *process_age_sec = 0;
++    if (qnx_proc_info(pidfd, &info) < 0 ||
++        qnx_exe_path(pidfd, path, sizeof path) < 0)
++        return -1;
++    base = strrchr(path, '/');
++    base = base ? base + 1 : path;
++    lencomm = strlen(base);
++    if (lencomm > COMM_LEN -1)
++        lencomm = COMM_LEN -1;
++    memcpy(comm, base, lencomm);
++    comm[lencomm] = '\0';
++    if (load_age)
++    {
++        /* start_time is the time of day the process began, in ns */
++        struct timespec now;
++        double age;
++
++        if (clock_gettime(CLOCK_REALTIME, &now) < 0)
++            return -1;
++        age = now.tv_sec + now.tv_nsec / 1e9 - info.start_time / 1e9;
++        *process_age_sec = age < 0 ? 0 : age;
++    }
++    return lencomm;
++#else
+     int fd;
+     FILE *file;
+     char buf[1024];
+@@ -446,6 +546,7 @@ load_process_name_and_age(char *comm, double *process_age_sec,
+         *process_age_sec = process_age(proc_stt_jf);
+     }
+     return lencomm;
++#endif /* !__QNX__ */
+ }
+ 
+ static int
+@@ -457,8 +558,13 @@ load_proc_cmdline(const int pidfd, const pid_t pid, const char *comm, const int
+     int cmd_size = 128;
+     int okay;
+ 
++#ifdef __QNX__
++    if ( (fp = qnx_open_proc_file(pidfd, "cmdline")) < 0)
++        return -1;
++#else
+     if ( (fp = openat(pidfd, "cmdline", O_RDONLY, 0)) < 0)
+         return -1;
++#endif
+ 
+     if (!(file = fdopen (fp, "r")))
+     {
+@@ -670,8 +776,8 @@ kill_all(int signal, int name_count, char **namelist, struct passwd *pwent,
+         /* Open PID directory */
+         if (pidfd > 0)
+             close(pidfd);
+-        snprintf (pidpath, sizeof pidpath, PROC_BASE "/%d", pid_table[i]);
+-        if ( (pidfd = open(pidpath, O_RDONLY|O_DIRECTORY)) < 0)
++        snprintf (pidpath, sizeof pidpath, PROC_PID_FMT, pid_table[i]);
++        if ( (pidfd = open(pidpath, PROC_PID_FLAGS)) < 0)
+             continue;
+         /* match by UID */
+         if (pwent && match_process_uid(pidfd, pwent->pw_uid)==0)
+@@ -720,6 +826,18 @@ kill_all(int signal, int name_count, char **namelist, struct passwd *pwent,
+ 
+                 } else {
+                     int ok = 1; 
++#ifdef __QNX__
++                    /* the same file, or else the same path */
++                    char exe[PATH_MAX];
++
++                    if (qnx_exe_path(pidfd, exe, sizeof exe) < 0)
++                        ok = 0;
++                    else if ((stat(exe, &st) < 0 ||
++                              name_info[j].st.st_dev != st.st_dev ||
++                              name_info[j].st.st_ino != st.st_ino) &&
++                             strcmp(namelist[j], exe) != 0)
++                        ok = 0;
++#else
+                     if (fstatat(pidfd, "exe", &st, 0) < 0)
+                         ok = 0;
+                     else if (name_info[j].st.st_dev != st.st_dev ||
+@@ -737,6 +855,7 @@ kill_all(int signal, int name_count, char **namelist, struct passwd *pwent,
+                             ok = 0;
+                         free(linkbuf);
+                     }
++#endif /* !__QNX__ */
+                     if (!ok)
+                         continue;
+                 }
+@@ -882,8 +1001,19 @@ have_proc_self_stat (void)
+     struct stat isproc;
+     pid_t pid = getpid();
+ 
++#ifdef __QNX__
++    int fd;
++
++    (void) isproc;
++    snprintf(filename, sizeof(filename), PROC_PID_FMT, (int) pid);
++    if ( (fd = open(filename, PROC_PID_FLAGS)) < 0)
++        return 0;
++    close(fd);
++    return 1;
++#else
+     snprintf(filename, sizeof(filename), PROC_BASE"/%d/stat", (int) pid);
+     return stat(filename, &isproc) == 0;
++#endif
+ }
+ 
+ int
+@@ -1008,6 +1138,10 @@ main (int argc, char **argv)
+                 }
+                 break;
+             case 'n': {
++#ifdef __QNX__
++                fprintf(stderr, _("killall: -n is not available on QNX (no namespaces)\n"));
++                exit (1);
++#endif
+                 long num;
+                 char *end = NULL;
+                 errno = 0;
+@@ -1018,6 +1152,10 @@ main (int argc, char **argv)
+             }
+                 break;
+             case 'Z': 
++#ifdef __QNX__
++                fprintf(stderr, _("killall: -Z is not available on QNX (no security contexts)\n"));
++                exit (1);
++#endif
+                 scontext=optarg;
+                 if (regcomp(&scontext_reg, scontext, REG_EXTENDED|REG_NOSUB) != 0) {
+                     fprintf(stderr, _("Bad regular expression: %s\n"), scontext);

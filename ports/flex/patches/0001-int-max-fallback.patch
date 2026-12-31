@@ -1,0 +1,22 @@
+Fix flexint.h's INT_MAX fallback
+
+When flex is cross compiled, the stage1flex that runs on the build machine
+is configured by config_for_build.h, which does not define HAVE_LIMITS_H, so
+flexdef.h leaves <limits.h> out and flexint.h supplies INT_MAX itself:
+((int)(~0U)>>1) shifts after the cast and is -1. Since 2.7.27 myctoi() takes
+any number above INT_MAX as too large, and the build stops at flex's own
+scanner: "scan.l:742: the repeat count 1 is too large". Shift before the cast.
+
+Upstream-Status: Pending
+
+--- a/src/flexint.h
++++ b/src/flexint.h
+@@ -45,7 +45,7 @@
+ #endif
+ 
+ #ifndef INT_MAX
+-#define INT_MAX                ((int)(~0U)>>1)
++#define INT_MAX                ((int)(~0U>>1))
+ #endif
+ #ifndef SIZE_MAX
+ #define SIZE_MAX               (~(size_t)0)

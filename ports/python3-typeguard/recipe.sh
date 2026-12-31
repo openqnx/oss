@@ -1,9 +1,9 @@
 # typeguard: run-time type checking.
 # Pure Python: the published wheel is platform independent, so it is
 # installed as released (see scripts/lib/pywheel.sh).
-VERSION=4.7.0
-TARBALL=https://files.pythonhosted.org/packages/d3/1e/c766744774d5cdf7733f183b52941ca80e201e9f523900aceb00d832bdb1/typeguard-4.7.0-py3-none-any.whl
-SHA256=18464521f97ed12123218be0feaa0ede5ec4e55c09ee30ebe3ada7b2266d5674
+VERSION=4.8.0
+TARBALL=https://files.pythonhosted.org/packages/7e/d0/f174c610cd2b4135a126c4060dbbf690cac5030217c89f37e7aeb97d7c1c/typeguard-4.8.0-py3-none-any.whl
+SHA256=a3303c48f35c0b53724ecff4135462c44f752500149b98b10a6ae20bfe0369a1
 DEPS="python3 python3-typing-extensions"
 # Python modules are imported, not linked: what they need is named here.
 RUNTIME_DEPS="python3 python3-typing-extensions"

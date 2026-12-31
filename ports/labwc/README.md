@@ -1,4 +1,4 @@
-# labwc 0.20.3
+# labwc 0.20.4
 
 > Stacking Wayland compositor (window manager) based on wlroots
 
@@ -6,7 +6,7 @@
 
 | | |
 |---|---|
-| Upstream | https://github.com/labwc/labwc.git (tag `0.20.3`) |
+| Upstream | https://github.com/labwc/labwc.git (tag `0.20.4`) |
 | Build system | Meson |
 | QNX patches | 2 |
 | Build dependencies | [`wlroots`](../wlroots/) [`wayland`](../wayland/) [`wayland-protocols`](../wayland-protocols/) [`libxkbcommon`](../libxkbcommon/) [`glib`](../glib/) [`cairo`](../cairo/) [`pango`](../pango/) [`libxml2`](../libxml2/) [`libsfdo`](../libsfdo/) [`libpng`](../libpng/) |
@@ -81,7 +81,7 @@ source ./env.sh aarch64le              # or x86_64; once per shell
 ### 2. Get the upstream source
 
 ```bash
-git clone --depth 1 -b 0.20.3 --recurse-submodules --shallow-submodules \
+git clone --depth 1 -b 0.20.4 --recurse-submodules --shallow-submodules \
     https://github.com/labwc/labwc.git src/labwc
 ```
 
@@ -101,7 +101,7 @@ patch -p1 -d src/labwc < ports/labwc/patches/0002-no-theme-no-theme-dirs.patch
 > wlroots has no libinput backend), and on the QNX Screen backend labwc creates
 > the qnx-redir global QNX's compositors provide.
 >
-> Rebased onto labwc 0.20.3 (openqnx/oss): 0.20.3 added src/config/accel.c
+> Rebased onto labwc 0.20.4 (openqnx/oss): 0.20.3 added src/config/accel.c
 > (custom pointer acceleration curves), which includes config/libinput.h
 > (<libinput.h>) and calls libinput_*; it is now built only with libinput,
 > together with libinput.c, and so is its unit test (t/meson.build). Its
@@ -114,7 +114,7 @@ patch -p1 -d src/labwc < ports/labwc/patches/0002-no-theme-no-theme-dirs.patch
 >
 > initial draft port
 
-Touches: `include/labwc.h`, `src/config/meson.build`, `src/config/rcxml.c`, `src/seat.c`, `src/server.c`, `t/meson.build` · Upstream status: Inappropriate [QNX's port, kept as QNX published it; adapted to 0.20.3]
+Touches: `include/labwc.h`, `src/config/meson.build`, `src/config/rcxml.c`, `src/seat.c`, `src/server.c`, `t/meson.build` · Upstream status: Inappropriate [QNX's port, kept as QNX published it; adapted to 0.20.4]
 
 **[`0002-no-theme-no-theme-dirs.patch`](patches/0002-no-theme-no-theme-dirs.patch)** — Do not build theme paths when no theme is configured
 
@@ -240,6 +240,7 @@ Results recorded in [`tests/results/`](../../tests/results/) (`scripts/record-re
 | aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | oss-desktop 1.1-r2 | ✅ PASS | 2026-12-03 | [log](../../tests/logs/8.0.6/aarch64le/oss-desktop-1.1-r2.log) |
 | aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | oss-desktop 2.0-r0 | ✅ PASS | 2026-12-03 | [log](../../tests/logs/8.0.6/aarch64le/oss-desktop-2.0-r0.log) |
 | aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | labwc 0.20.3-r2 | ✅ PASS | 2026-12-08 | [log](../../tests/logs/8.0.6/aarch64le/labwc-0.20.3-r2.log) |
+| aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | labwc 0.20.4-r0 | ✅ PASS | 2026-12-30 | [log](../../tests/logs/8.0.6/aarch64le/labwc-0.20.4-r0.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image | apk:local-dists | labwc 0.20.2-r1 | ✅ PASS | 2026-11-01 | [log](../../tests/logs/x86_64/labwc-0.20.2-r1.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image | apk:local-dists | oss-desktop 1.0-r0 | ✅ PASS | 2026-11-01 | [log](../../tests/logs/x86_64/oss-desktop-1.0-r0.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image | apk:local-dists | swaybg 1.2.2-r1 | ✅ PASS | 2026-11-01 | [log](../../tests/logs/x86_64/swaybg-1.2.2-r1.log) |
@@ -253,12 +254,13 @@ Results recorded in [`tests/results/`](../../tests/results/) (`scripts/record-re
 | x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | oss-desktop 1.1-r2 | ✅ PASS | 2026-12-03 | [log](../../tests/logs/8.0.6/x86_64/oss-desktop-1.1-r2.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | oss-desktop 2.0-r0 | ✅ PASS | 2026-12-03 | [log](../../tests/logs/8.0.6/x86_64/oss-desktop-2.0-r0.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | labwc 0.20.3-r2 | ✅ PASS | 2026-12-08 | [log](../../tests/logs/8.0.6/x86_64/labwc-0.20.3-r2.log) |
+| x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | labwc 0.20.4-r0 | ✅ PASS | 2026-12-30 | [log](../../tests/logs/8.0.6/x86_64/labwc-0.20.4-r0.log) |
 
 The targets are stock QNX SDP 8.0 QEMU images; [docs/qemu-test-vms.md](../../docs/qemu-test-vms.md) shows how to build the same ones and run the same commands yourself.
 
 ## Versions
 
-This recipe builds **0.20.3**. Kept from earlier: `0.20.2` ([recipe and patches](versions/0.20.2/)). Every version stays available: packages in `dists/8.0/<arch>/` (`apk add labwc=<version>`), sources in `ported/labwc/<version>/`, results per version in `tests/results/`. Newer upstream releases: `scripts/check-updates labwc`; port one with `scripts/port-update labwc`.
+This recipe builds **0.20.4**. Kept from earlier: `0.20.2` ([recipe and patches](versions/0.20.2/)), `0.20.3` ([recipe and patches](versions/0.20.3/)). Every version stays available: packages in `dists/8.0/<arch>/` (`apk add labwc=<version>`), sources in `ported/labwc/<version>/`, results per version in `tests/results/`. Newer upstream releases: `scripts/check-updates labwc`; port one with `scripts/port-update labwc`.
 
 <details><summary>recipe.sh</summary>
 
@@ -266,7 +268,7 @@ This recipe builds **0.20.3**. Kept from earlier: `0.20.2` ([recipe and patches]
 # labwc: a stacking Wayland compositor (window manager) on wlroots -- the one
 # QNX's Developer Desktop runs, with QNX's changes (patches/0001, from
 # github.com/qnx-ports/labwc). Xfce's panel and applications run on it.
-VERSION=0.20.3; GIT=https://github.com/labwc/labwc.git; REF=0.20.3
+VERSION=0.20.4; GIT=https://github.com/labwc/labwc.git; REF=0.20.4
 DEPS="wlroots wayland wayland-protocols libxkbcommon glib cairo pango libxml2 libsfdo libpng"
 BUILDSYS=meson
 # labwc will not start without a font (titles, menus) nor without keymaps.

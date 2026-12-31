@@ -1,0 +1,60 @@
+QNX: the smbus module on the QNX I2C drivers
+
+The module opens /dev/i2c-N and uses the i2c-dev ioctls of Linux with the
+definitions of <linux/i2c.h> and <linux/i2c-dev.h>. On QNX the I2C drivers
+register /dev/i2cN and are driven with devctl() commands; libi2c (i2c-tools)
+carries the i2c-dev requests out with them through i2c_qnx_ioctl(), declared
+in <i2c/qnx-i2c-dev.h> together with the names of the interface. On QNX the
+module includes that header, calls i2c_qnx_ioctl() where it calls ioctl(),
+opens /dev/i2cN for bus N, and has the library forget the address of the
+file descriptor before it is closed (the next open may get the same
+number). The SMBus class and its methods are unchanged.
+
+Upstream-Status: QNX-specific
+
+--- a/py-smbus/smbusmodule.c
++++ b/py-smbus/smbusmodule.c
+@@ -18,9 +18,22 @@
+ #include <stdlib.h>
+ #include <stdio.h>
+ #include <fcntl.h>
++#ifdef __QNX__
++/*
++ * QNX has no i2c-dev: the I2C drivers are resource managers (/dev/i2cN)
++ * and libi2c carries the i2c-dev requests out with their devctl() commands.
++ */
++#include <i2c/smbus.h>
++#include <i2c/qnx-i2c-dev.h>
++#undef ioctl
++#define ioctl i2c_qnx_ioctl
++#define SMBUS_DEV_FORMAT "/dev/i2c%d"
++#else
+ #include <linux/i2c.h>
+ #include <linux/i2c-dev.h>
+ #include <i2c/smbus.h>
++#define SMBUS_DEV_FORMAT "/dev/i2c-%d"
++#endif
+ 
+ /*
+ ** These are required to build this module against Linux older than 2.6.23.
+@@ -71,6 +84,11 @@
+ static PyObject *
+ SMBus_close(SMBus *self)
+ {
++#ifdef __QNX__
++	/* the address libi2c remembers for the descriptor */
++	if (self->fd != -1)
++		i2c_qnx_forget(self->fd);
++#endif
+ 	if ((self->fd != -1) && (close(self->fd) == -1)) {
+ 		PyErr_SetFromErrno(PyExc_IOError);
+ 		return NULL;
+@@ -114,7 +132,7 @@
+ 	if (!PyArg_ParseTupleAndKeywords(args, kwds, "i:open", kwlist, &bus))
+ 		return NULL;
+ 
+-	if (snprintf(path, MAXPATH, "/dev/i2c-%d", bus) >= MAXPATH) {
++	if (snprintf(path, MAXPATH, SMBUS_DEV_FORMAT, bus) >= MAXPATH) {
+ 		PyErr_SetString(PyExc_OverflowError,
+ 			"Bus number is invalid.");
+ 		return NULL;

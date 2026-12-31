@@ -9,8 +9,8 @@
 | Upstream | https://download.qt.io/archive/qt/6.8/6.8.1/single/qt-everywhere-src-6.8.1.tar.xz |
 | SHA-256 | `45e3a9f6d33c92ffe65a1fde1a8eba5b228112df675f7f9026eaa332b2e2edff` |
 | Build system | custom (see recipe) |
-| QNX patches | 4 |
-| Build dependencies | [`zlib`](../zlib/) [`libpng`](../libpng/) [`libjpeg-turbo`](../libjpeg-turbo/) [`freetype`](../freetype/) [`harfbuzz`](../harfbuzz/) [`pcre2`](../pcre2/) [`openssl`](../openssl/) [`icu`](../icu/) [`double-conversion`](../double-conversion/) [`ffmpeg`](../ffmpeg/) [`fontconfig`](../fontconfig/) [`gstreamer`](../gstreamer/) [`gst-plugins-base`](../gst-plugins-base/) [`gst-plugins-bad`](../gst-plugins-bad/) [`libtiff`](../libtiff/) [`libwebp`](../libwebp/) [`zstd`](../zstd/) [`wayland`](../wayland/) [`libxkbcommon`](../libxkbcommon/) |
+| QNX patches | 5 |
+| Build dependencies | [`zlib`](../zlib/) [`libpng`](../libpng/) [`libjpeg-turbo`](../libjpeg-turbo/) [`freetype`](../freetype/) [`harfbuzz`](../harfbuzz/) [`pcre2`](../pcre2/) [`openssl`](../openssl/) [`icu`](../icu/) [`double-conversion`](../double-conversion/) [`ffmpeg`](../ffmpeg/) [`fontconfig`](../fontconfig/) [`gstreamer`](../gstreamer/) [`gst-plugins-base`](../gst-plugins-base/) [`gst-plugins-bad`](../gst-plugins-bad/) [`libtiff`](../libtiff/) [`libwebp`](../libwebp/) [`zstd`](../zstd/) [`wayland`](../wayland/) [`libxkbcommon`](../libxkbcommon/) [`postgresql`](../postgresql/) [`mariadb-connector-c`](../mariadb-connector-c/) [`krb5`](../krb5/) |
 | Run-time dependencies | [`brotli`](../brotli/) [`double-conversion`](../double-conversion/) [`ffmpeg`](../ffmpeg/) [`fontconfig`](../fontconfig/) [`freetype`](../freetype/) [`glib`](../glib/) [`gst-plugins-bad`](../gst-plugins-bad/) [`gst-plugins-base`](../gst-plugins-base/) [`gstreamer`](../gstreamer/) [`harfbuzz`](../harfbuzz/) [`icu`](../icu/) [`krb5`](../krb5/) [`libjpeg-turbo`](../libjpeg-turbo/) [`libpng`](../libpng/) [`libtiff`](../libtiff/) [`libwebp`](../libwebp/) [`libxkbcommon`](../libxkbcommon/) [`mariadb-connector-c`](../mariadb-connector-c/) [`openssl`](../openssl/) [`pcre2`](../pcre2/) [`postgresql`](../postgresql/) [`zlib`](../zlib/) [`zstd`](../zstd/) |
 | Targets | QNX SDP 8.0 — `aarch64le`, `x86_64` |
 | On-target test | [`test_qt6_languageserver`](../../tests/src/) |
@@ -68,15 +68,15 @@ source ./env.sh aarch64le              # or x86_64; once per shell
 
 `env.sh` sets up the cross compiler (`qcc`/`q++`), the staging tree `stage/<arch>/usr/local` (= `/usr/local` on the target), pkg-config, and the CMake/Meson toolchain files.
 
-**Build the dependencies first** (80 component(s)), or let `qnxbuild` do it:
+**Build the dependencies first** (94 component(s)), or let `qnxbuild` do it:
 
 ```bash
-./scripts/qnxbuild zlib libpng libjpeg-turbo freetype harfbuzz pcre2 openssl icu double-conversion ffmpeg fontconfig gstreamer gst-plugins-base gst-plugins-bad libtiff libwebp zstd wayland libxkbcommon
+./scripts/qnxbuild zlib libpng libjpeg-turbo freetype harfbuzz pcre2 openssl icu double-conversion ffmpeg fontconfig gstreamer gst-plugins-base gst-plugins-bad libtiff libwebp zstd wayland libxkbcommon postgresql mariadb-connector-c krb5
 ```
 
-<details><summary>Full build chain (80)</summary>
+<details><summary>Full build chain (94)</summary>
 
-[`aom`](../aom/) [`brotli`](../brotli/) [`bzip2`](../bzip2/) [`cairo`](../cairo/) [`dav1d`](../dav1d/) [`double-conversion`](../double-conversion/) [`expat`](../expat/) [`fdk-aac`](../fdk-aac/) [`ffmpeg`](../ffmpeg/) [`flac`](../flac/) [`fluidsynth`](../fluidsynth/) [`fontconfig`](../fontconfig/) [`freetype`](../freetype/) [`fribidi`](../fribidi/) [`gdbm`](../gdbm/) [`gettext`](../gettext/) [`giflib`](../giflib/) [`glib`](../glib/) [`graphite2`](../graphite2/) [`gst-plugins-bad`](../gst-plugins-bad/) [`gst-plugins-base`](../gst-plugins-base/) [`gstreamer`](../gstreamer/) [`harfbuzz`](../harfbuzz/) [`icu`](../icu/) [`lame`](../lame/) [`libdrm-headers`](../libdrm-headers/) [`libdvdnav`](../libdvdnav/) [`libdvdread`](../libdvdread/) [`libffi`](../libffi/) [`libiconv`](../libiconv/) [`libjpeg-turbo`](../libjpeg-turbo/) [`libnice`](../libnice/) [`libogg`](../libogg/) [`libopenmpt`](../libopenmpt/) [`libpng`](../libpng/) [`libsndfile`](../libsndfile/) [`libsrtp`](../libsrtp/) [`libtheora`](../libtheora/) [`libtiff`](../libtiff/) [`libunistring`](../libunistring/) [`libvorbis`](../libvorbis/) [`libvpx`](../libvpx/) [`libwebp`](../libwebp/) [`libx11`](../libx11/) [`libxau`](../libxau/) [`libxcb`](../libxcb/) [`libxdmcp`](../libxdmcp/) [`libxext`](../libxext/) [`libxft`](../libxft/) [`libxkbcommon`](../libxkbcommon/) [`libxml2`](../libxml2/) [`libxrender`](../libxrender/) [`lzo`](../lzo/) [`mpg123`](../mpg123/) [`ncurses`](../ncurses/) [`openh264`](../openh264/) [`openssl`](../openssl/) [`opus`](../opus/) [`orc`](../orc/) [`pango`](../pango/) [`pcre2`](../pcre2/) [`pixman`](../pixman/) [`portaudio`](../portaudio/) [`pthread-stubs`](../pthread-stubs/) [`python3`](../python3/) [`readline`](../readline/) [`sqlite`](../sqlite/) [`srt`](../srt/) [`svt-av1`](../svt-av1/) [`usrsctp`](../usrsctp/) [`wayland`](../wayland/) [`wayland-protocols`](../wayland-protocols/) [`x264`](../x264/) [`x265`](../x265/) [`xcb-proto`](../xcb-proto/) [`xorgproto`](../xorgproto/) [`xtrans`](../xtrans/) [`xz`](../xz/) [`zlib`](../zlib/) [`zstd`](../zstd/)
+[`aom`](../aom/) [`brotli`](../brotli/) [`bzip2`](../bzip2/) [`c-ares`](../c-ares/) [`cairo`](../cairo/) [`curl`](../curl/) [`dav1d`](../dav1d/) [`double-conversion`](../double-conversion/) [`e2fsprogs`](../e2fsprogs/) [`expat`](../expat/) [`fdk-aac`](../fdk-aac/) [`ffmpeg`](../ffmpeg/) [`file`](../file/) [`flac`](../flac/) [`fluidsynth`](../fluidsynth/) [`fontconfig`](../fontconfig/) [`freetype`](../freetype/) [`fribidi`](../fribidi/) [`gdbm`](../gdbm/) [`gettext`](../gettext/) [`giflib`](../giflib/) [`glib`](../glib/) [`graphite2`](../graphite2/) [`gst-plugins-bad`](../gst-plugins-bad/) [`gst-plugins-base`](../gst-plugins-base/) [`gstreamer`](../gstreamer/) [`harfbuzz`](../harfbuzz/) [`icu`](../icu/) [`krb5`](../krb5/) [`lame`](../lame/) [`libarchive`](../libarchive/) [`libdrm-headers`](../libdrm-headers/) [`libdvdnav`](../libdvdnav/) [`libdvdread`](../libdvdread/) [`libffi`](../libffi/) [`libiconv`](../libiconv/) [`libjpeg-turbo`](../libjpeg-turbo/) [`libnice`](../libnice/) [`libogg`](../libogg/) [`libopenmpt`](../libopenmpt/) [`libpng`](../libpng/) [`libsndfile`](../libsndfile/) [`libsrtp`](../libsrtp/) [`libtheora`](../libtheora/) [`libtiff`](../libtiff/) [`libunistring`](../libunistring/) [`libuuid`](../libuuid/) [`libvorbis`](../libvorbis/) [`libvpx`](../libvpx/) [`libwebp`](../libwebp/) [`libx11`](../libx11/) [`libxau`](../libxau/) [`libxcb`](../libxcb/) [`libxdmcp`](../libxdmcp/) [`libxext`](../libxext/) [`libxft`](../libxft/) [`libxkbcommon`](../libxkbcommon/) [`libxml2`](../libxml2/) [`libxrender`](../libxrender/) [`libxslt`](../libxslt/) [`lz4`](../lz4/) [`lzo`](../lzo/) [`mariadb-connector-c`](../mariadb-connector-c/) [`mpg123`](../mpg123/) [`ncurses`](../ncurses/) [`nghttp2`](../nghttp2/) [`nghttp3`](../nghttp3/) [`ngtcp2`](../ngtcp2/) [`openh264`](../openh264/) [`openssl`](../openssl/) [`opus`](../opus/) [`orc`](../orc/) [`pango`](../pango/) [`pcre2`](../pcre2/) [`pixman`](../pixman/) [`portaudio`](../portaudio/) [`postgresql`](../postgresql/) [`pthread-stubs`](../pthread-stubs/) [`python3`](../python3/) [`readline`](../readline/) [`sqlite`](../sqlite/) [`srt`](../srt/) [`svt-av1`](../svt-av1/) [`usrsctp`](../usrsctp/) [`wayland`](../wayland/) [`wayland-protocols`](../wayland-protocols/) [`x264`](../x264/) [`x265`](../x265/) [`xcb-proto`](../xcb-proto/) [`xorgproto`](../xorgproto/) [`xtrans`](../xtrans/) [`xz`](../xz/) [`zlib`](../zlib/) [`zstd`](../zstd/)
 </details>
 
 ### 2. Get the upstream source
@@ -91,13 +91,14 @@ tar xf dist/$(basename $URL) -C src/qt6 --strip-components=1
 
 ### 3. Apply the QNX patches
 
-4 patch(es), each a separate file in [`patches/`](patches/), applied in order:
+5 patch(es), each a separate file in [`patches/`](patches/), applied in order:
 
 ```bash
 patch -p1 -d src/qt6 < ports/qt6/patches/0001-qtmultimedia-alsa-backend-on-qnx-8.patch
 patch -p1 -d src/qt6 < ports/qt6/patches/0002-qtgui-wayland-xkbcommon-on-qnx.patch
 patch -p1 -d src/qt6 < ports/qt6/patches/0003-qtbase-tls-openssl-4.patch
 patch -p1 -d src/qt6 < ports/qt6/patches/0004-qtbase-qprocess-pipe-size.patch
+patch -p1 -d src/qt6 < ports/qt6/patches/0005-qtgui-clipboard-on-qnx.patch
 ```
 
 **[`0001-qtmultimedia-alsa-backend-on-qnx-8.patch`](patches/0001-qtmultimedia-alsa-backend-on-qnx-8.patch)** — qtmultimedia: use the ALSA backend on QNX SDP 8
@@ -154,6 +155,33 @@ Touches: `qtbase/src/plugins/tls/openssl/qsslsocket_openssl_symbols.cpp`, `qtbas
 
 Touches: `qtbase/src/corelib/io/qprocess_unix.cpp`
 
+**[`0005-qtgui-clipboard-on-qnx.patch`](patches/0005-qtgui-clipboard-on-qnx.patch)** — QtGui: enable the clipboard feature on QNX
+
+> Qt's configuration turns its "clipboard" feature off for every QNX build
+> (src/gui/configure.cmake: CONDITION NOT INTEGRITY AND NOT QNX AND NOT
+> rtems). The feature is public and not only about the qnx platform plugin:
+> without it QtGui has no QClipboard and no QGuiApplication::clipboard(),
+> QLineEdit, QTextEdit and QPlainTextEdit lose cut(), copy() and paste(), Qt
+> Quick's TextInput and TextEdit lose theirs, and Qt Wayland's client is built
+> without its data-device clipboard -- so Qt programs cannot copy and paste on
+> a Wayland compositor either, and programs that use QClipboard need a patch
+> to compile at all ("incomplete type 'QClipboard'").
+>
+> The reason for the condition is the qnx platform plugin: its clipboard
+> (qqnxclipboard.cpp) is written for BlackBerry 10's libclipboard
+> (<clipboard/clipboard.h>) and is only built with PPS; SDP 8 has neither.
+> With the feature on and PPS off, QQnxIntegration::clipboard() returned the
+> null pointer it was initialised with, which QClipboard dereferences.
+>
+> Drop QNX from the condition, and without PPS let the qnx plugin return
+> QPlatformIntegration's default clipboard, as the offscreen, minimal and vnc
+> plugins do: it keeps the data within the process, so copy and paste works
+> inside one program on Screen. Between programs it works where the platform
+> plugin has a clipboard of its own (Qt Wayland). With PPS the plugin is
+> built as before.
+
+Touches: `qtbase/src/gui/configure.cmake`, `qtbase/src/plugins/platforms/qnx/qqnxintegration.cpp` · Upstream status: QNX-specific
+
 ### 4. Configure, build and install into the staging tree
 
 This component uses its own build steps (`do_configure`, `do_build`, `do_install`), run with `S` = the source tree, `B` = the build directory:
@@ -180,7 +208,7 @@ do_configure() {
   ( cd "$B" && "$S/configure" -prefix "$PREFIX" -qt-host-path "$QT_HOST" \
       -submodules "$QT_SUBMODULES" -release -nomake examples -nomake tests \
       -opengl es2 -qpa qnx -system-zlib -system-libpng -system-libjpeg -system-freetype -system-harfbuzz \
-      -system-pcre -openssl-linked -icu -no-feature-qdoc -no-feature-clang -no-feature-backtrace -no-eglfs -no-kms -feature-alsa -no-feature-mmrenderer -no-sbom \
+      -system-pcre -openssl-linked -icu -no-feature-qdoc -no-feature-clang -no-feature-backtrace -no-eglfs -no-kms -feature-alsa -no-feature-mmrenderer -no-sbom -feature-clipboard \
       -feature-wayland -xkbcommon -no-xcb -no-feature-gtk3 -no-feature-accessibility-atspi-bridge -no-libinput -no-mtdev -no-tslib -no-evdev \
       -no-feature-system-libb2 -no-feature-system-textmarkdownreader -no-feature-cups \
       -- -G Ninja -DCMAKE_TOOLCHAIN_FILE="$B/qt-toolchain.cmake" -DQT_QMAKE_TARGET_MKSPEC="$(_qt_mkspec)" \
@@ -200,7 +228,7 @@ Why the configuration looks like this (from [`recipe.sh`](recipe.sh)):
 
 - Qt 6.8.1, the release qnx-ports builds. Qt supports QNX as a target itself (QPA plugin "qnx" on Screen + EGL/GLES2 from the SDP); the source patches move Qt Multimedia's audio onto SDP 8's ALSA API and let QtGui find Wayland and xkbcommon on QNX (patches/). Modules: the commonly used set rather than all 40 (QtWebEngine, for one, does not support QNX). configure adds what these need: Qt Quick 3D, Quick Timeline (qtmultimedia's spatial audio) and Qt Language Server (qttools' qmlls) are in this package too. The other add-on modules are ports of their own, built against this one: ports/qt6-<module> (scripts/lib/qt6-module.sh). A Qt cross build needs a host Qt of the same version for its tools (moc, rcc, uic, qsb, ...); it is built from the same source into hosttools/qt6-$VERSION, once for both architectures.
 - Qt's QNX mkspecs: qnx-aarch64le-qcc and qnx-x86-64-qcc (dashes, not the x86_64 of the architecture name: "Unknown platform qnx-x86_64-qcc").
-- EGLFS and KMS are off: they are Linux's DRM/KMS display integration; on QNX Qt draws through its qnx platform plugin (Screen). backtrace is off: QNX has no glibc backtrace() ("'::backtrace' has not been declared" in qlogging.cpp). wayland and libxkbcommon: QtGui's wayland feature (the QWaylandApplication native interface), without which Qt Wayland's client (ports/qt6-wayland, Qt programs on labwc) does not build ("Qt Gui has been built without 'wayland' feature"), and xkbcommon, which the wayland client maps keyboard input with. Wayland itself is only headers here: QtGui does not link it. What else configure would now find in staging stays off, as it was before (Qt's xcb plugin, the GTK 3 theme, the AT-SPI bridge, the Linux input drivers, CUPS printing; Qt's own copies of libb2 and md4c -- staging's md4c is newer than Qt 6.8 expects: "static assertion failed" in qtextmarkdownimporter.cpp): -no-xcb -no-feature-gtk3 -no-feature-accessibility-atspi-bridge -no-libinput -no-mtdev -no-tslib -no-evdev -no-feature-system-libb2 -no-feature-system-textmarkdownreader -no-feature-cups. QT_HOST_PATH_CMAKE_DIR spelled like -qt-host-path: a rebuild over the staged Qt otherwise takes the host CMake directory that staged Qt recorded, from a workspace reached through another path, and CMake's re-rooting then misses the host tools ("Failed to find the host tool Qt6::qsb"; docs/porting-hazards.md). qdoc (and the libclang it needs) is off for the target as it is for the host build: the target configure otherwise looks for the host's qdoc ("Failed to find the host tool Qt6::qdoc"). -no-feature-mmrenderer: SDP 8.0.6 ships mm-renderer, and Qt then builds its QNX media plugin, which includes the io-audio classes of QtMultimedia that -feature-alsa replaces ("private/qqnxaudiodevice_p.h: No such file"). SDP 8.0 had no mm-renderer, so the plugin was never built there either.
+- EGLFS and KMS are off: they are Linux's DRM/KMS display integration; on QNX Qt draws through its qnx platform plugin (Screen). backtrace is off: QNX has no glibc backtrace() ("'::backtrace' has not been declared" in qlogging.cpp). wayland and libxkbcommon: QtGui's wayland feature (the QWaylandApplication native interface), without which Qt Wayland's client (ports/qt6-wayland, Qt programs on labwc) does not build ("Qt Gui has been built without 'wayland' feature"), and xkbcommon, which the wayland client maps keyboard input with. Wayland itself is only headers here: QtGui does not link it. What else configure would now find in staging stays off, as it was before (Qt's xcb plugin, the GTK 3 theme, the AT-SPI bridge, the Linux input drivers, CUPS printing; Qt's own copies of libb2 and md4c -- staging's md4c is newer than Qt 6.8 expects: "static assertion failed" in qtextmarkdownimporter.cpp): -no-xcb -no-feature-gtk3 -no-feature-accessibility-atspi-bridge -no-libinput -no-mtdev -no-tslib -no-evdev -no-feature-system-libb2 -no-feature-system-textmarkdownreader -no-feature-cups. QT_HOST_PATH_CMAKE_DIR spelled like -qt-host-path: a rebuild over the staged Qt otherwise takes the host CMake directory that staged Qt recorded, from a workspace reached through another path, and CMake's re-rooting then misses the host tools ("Failed to find the host tool Qt6::qsb"; docs/porting-hazards.md). qdoc (and the libclang it needs) is off for the target as it is for the host build: the target configure otherwise looks for the host's qdoc ("Failed to find the host tool Qt6::qdoc"). -no-feature-mmrenderer: SDP 8.0.6 ships mm-renderer, and Qt then builds its QNX media plugin, which includes the io-audio classes of QtMultimedia that -feature-alsa replaces ("private/qqnxaudiodevice_p.h: No such file"). SDP 8.0 had no mm-renderer, so the plugin was never built there either. postgresql, mariadb-connector-c and krb5 are dependencies because configure takes them when they are staged: the QPSQL and QMYSQL drivers of Qt SQL (plugins/sqldrivers, libpq and libmariadb) and QtNetwork's GSSAPI authentication (libgssapi_krb5). Declared, the build no longer depends on whether they happened to be built first. -feature-clipboard: Qt turns QClipboard off for QNX because its qnx plugin has a clipboard only for BlackBerry 10's libclipboard. The patch lifts that (the qnx plugin then keeps the clipboard within the process; Qt Wayland's client has a real one); the option makes configure stop if the feature could not be enabled, instead of quietly building without it.
 - STAGE is the component's pkgroot while installing, so install there. SBOM generation is off (-no-sbom): at install time it checksums files at the configured prefix, ignoring --prefix ("Cannot find 'lib/libQt6Core.so.6.8.1' to compute its checksum"), and with DESTDIR it then could not find the other modules' SBOM documents ("Could not find external SBOM document").
 
 Or all of steps 2–4 at once: `./scripts/qnxbuild -a $QNX_ARCH qt6`.
@@ -303,12 +331,14 @@ Results recorded in [`tests/results/`](../../tests/results/) (`scripts/record-re
 | aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | qt6 6.8.1-r2 | ✅ PASS | 2026-12-24 | [log](../../tests/logs/8.0.6/aarch64le/qt6-6.8.1-r2.log) |
 | aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | qt6 6.8.1-r3 | ✅ PASS | 2026-12-24 | [log](../../tests/logs/8.0.6/aarch64le/qt6-6.8.1-r3.log) |
 | aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | qt6 6.8.1-r4 | ✅ PASS | 2026-12-29 | [log](../../tests/logs/8.0.6/aarch64le/qt6-6.8.1-r4.log) |
+| aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | qt6 6.8.1-r5 | ✅ PASS | 2026-12-30 | [log](../../tests/logs/8.0.6/aarch64le/qt6-6.8.1-r5.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image | apk:local-dists | qt6 6.8.1-r2 | ✅ PASS | 2026-11-05 | [log](../../tests/logs/x86_64/qt6-6.8.1-r2.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | qt6 6.8.1-r0 | ✅ PASS | 2026-11-24 | [log](../../tests/logs/8.0.6/x86_64/qt6-6.8.1-r0.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | qt6 6.8.1-r1 | ✅ PASS | 2026-12-08 | [log](../../tests/logs/8.0.6/x86_64/qt6-6.8.1-r1.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | qt6 6.8.1-r2 | ✅ PASS | 2026-12-23 | [log](../../tests/logs/8.0.6/x86_64/qt6-6.8.1-r2.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | qt6 6.8.1-r3 | ✅ PASS | 2026-12-24 | [log](../../tests/logs/8.0.6/x86_64/qt6-6.8.1-r3.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | qt6 6.8.1-r4 | ✅ PASS | 2026-12-29 | [log](../../tests/logs/8.0.6/x86_64/qt6-6.8.1-r4.log) |
+| x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | qt6 6.8.1-r5 | ✅ PASS | 2026-12-30 | [log](../../tests/logs/8.0.6/x86_64/qt6-6.8.1-r5.log) |
 
 The targets are stock QNX SDP 8.0 QEMU images; [docs/qemu-test-vms.md](../../docs/qemu-test-vms.md) shows how to build the same ones and run the same commands yourself.
 
@@ -322,7 +352,7 @@ This recipe builds **6.8.1**. Every version stays available: packages in `dists/
 VERSION=6.8.1
 TARBALL=https://download.qt.io/archive/qt/6.8/6.8.1/single/qt-everywhere-src-6.8.1.tar.xz
 SHA256=45e3a9f6d33c92ffe65a1fde1a8eba5b228112df675f7f9026eaa332b2e2edff
-DEPS="zlib libpng libjpeg-turbo freetype harfbuzz pcre2 openssl icu double-conversion ffmpeg fontconfig gstreamer gst-plugins-base gst-plugins-bad libtiff libwebp zstd wayland libxkbcommon"
+DEPS="zlib libpng libjpeg-turbo freetype harfbuzz pcre2 openssl icu double-conversion ffmpeg fontconfig gstreamer gst-plugins-base gst-plugins-bad libtiff libwebp zstd wayland libxkbcommon postgresql mariadb-connector-c krb5"
 BUILDSYS=custom
 # Qt 6.8.1, the release qnx-ports builds. Qt supports QNX as a target itself
 # (QPA plugin "qnx" on Screen + EGL/GLES2 from the SDP); the source patches
@@ -371,6 +401,16 @@ _qt_mkspec() { case "$QNX_ARCH" in aarch64le) echo qnx-aarch64le-qcc ;; x86_64) 
 # QNX media plugin, which includes the io-audio classes of QtMultimedia that
 # -feature-alsa replaces ("private/qqnxaudiodevice_p.h: No such file").
 # SDP 8.0 had no mm-renderer, so the plugin was never built there either.
+# postgresql, mariadb-connector-c and krb5 are dependencies because configure
+# takes them when they are staged: the QPSQL and QMYSQL drivers of Qt SQL
+# (plugins/sqldrivers, libpq and libmariadb) and QtNetwork's GSSAPI
+# authentication (libgssapi_krb5). Declared, the build no longer depends on
+# whether they happened to be built first.
+# -feature-clipboard: Qt turns QClipboard off for QNX because its qnx plugin
+# has a clipboard only for BlackBerry 10's libclipboard. The patch lifts that
+# (the qnx plugin then keeps the clipboard within the process; Qt Wayland's
+# client has a real one); the option makes configure stop if the feature
+# could not be enabled, instead of quietly building without it.
 do_configure() {
   if [ ! -x "$QT_HOST/bin/qmake" ]; then
     local hb="$BUILD_DIR/host/qt6-$VERSION"; mkdir -p "$hb"
@@ -388,7 +428,7 @@ do_configure() {
   ( cd "$B" && "$S/configure" -prefix "$PREFIX" -qt-host-path "$QT_HOST" \
       -submodules "$QT_SUBMODULES" -release -nomake examples -nomake tests \
       -opengl es2 -qpa qnx -system-zlib -system-libpng -system-libjpeg -system-freetype -system-harfbuzz \
-      -system-pcre -openssl-linked -icu -no-feature-qdoc -no-feature-clang -no-feature-backtrace -no-eglfs -no-kms -feature-alsa -no-feature-mmrenderer -no-sbom \
+      -system-pcre -openssl-linked -icu -no-feature-qdoc -no-feature-clang -no-feature-backtrace -no-eglfs -no-kms -feature-alsa -no-feature-mmrenderer -no-sbom -feature-clipboard \
       -feature-wayland -xkbcommon -no-xcb -no-feature-gtk3 -no-feature-accessibility-atspi-bridge -no-libinput -no-mtdev -no-tslib -no-evdev \
       -no-feature-system-libb2 -no-feature-system-textmarkdownreader -no-feature-cups \
       -- -G Ninja -DCMAKE_TOOLCHAIN_FILE="$B/qt-toolchain.cmake" -DQT_QMAKE_TARGET_MKSPEC="$(_qt_mkspec)" \

@@ -1,4 +1,4 @@
-# python3-regex 2026.12.30
+# python3-regex 2026.12.32
 
 > Alternative regular expression module for Python (fuzzy matching, Unicode properties)
 
@@ -6,8 +6,8 @@
 
 | | |
 |---|---|
-| Upstream | https://files.pythonhosted.org/packages/d4/32/6003765a6c8e8200eb498262521ffef1b43e6bcf73ec62d4550298f6289f/regex-2026.12.30.tar.gz |
-| SHA-256 | `540657d7eb936d72d65213d4aaa92911dcb9d0ec400d650a3617eb6acd2def7f` |
+| Upstream | https://files.pythonhosted.org/packages/8a/28/dc7ff121ba8bd1735a0f812d084a2dc39fcb58c4b1b5ddb485b7c5b52a8a/regex-2026.12.32.tar.gz |
+| SHA-256 | `cfbc5e9c225da35b048d3db929e2ab554489b734e481310fe60df1b56b91ab86` |
 | Build system | custom (see recipe) |
 | QNX patches | 0 |
 | Build dependencies | [`python3`](../python3/) |
@@ -79,10 +79,10 @@ source ./env.sh aarch64le              # or x86_64; once per shell
 ### 2. Get the upstream source
 
 ```bash
-URL=https://files.pythonhosted.org/packages/d4/32/6003765a6c8e8200eb498262521ffef1b43e6bcf73ec62d4550298f6289f/regex-2026.12.30.tar.gz
+URL=https://files.pythonhosted.org/packages/8a/28/dc7ff121ba8bd1735a0f812d084a2dc39fcb58c4b1b5ddb485b7c5b52a8a/regex-2026.12.32.tar.gz
 mkdir -p dist src/python3-regex
 curl -fL -o dist/$(basename $URL) $URL
-echo "540657d7eb936d72d65213d4aaa92911dcb9d0ec400d650a3617eb6acd2def7f  dist/$(basename $URL)" | sha256sum -c -
+echo "cfbc5e9c225da35b048d3db929e2ab554489b734e481310fe60df1b56b91ab86  dist/$(basename $URL)" | sha256sum -c -
 tar xf dist/$(basename $URL) -C src/python3-regex --strip-components=1
 ```
 
@@ -216,17 +216,19 @@ Results recorded in [`tests/results/`](../../tests/results/) (`scripts/record-re
 | aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | python3-regex 2026.12.19-r0 | ✅ PASS | 2026-12-24 | [log](../../tests/logs/8.0.6/aarch64le/python3-regex-2026.12.19-r0.log) |
 | aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | python3-regex 2026.12.23-r0 | ✅ PASS | 2026-12-25 | [log](../../tests/logs/8.0.6/aarch64le/python3-regex-2026.12.23-r0.log) |
 | aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | python3-regex 2026.12.30-r0 | ✅ PASS | 2026-12-29 | [log](../../tests/logs/8.0.6/aarch64le/python3-regex-2026.12.30-r0.log) |
+| aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | python3-regex 2026.12.32-r0 | ✅ PASS | 2026-12-31 | [log](../../tests/logs/8.0.6/aarch64le/python3-regex-2026.12.32-r0.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | python3-regex 2026.12.8-r0 | ✅ PASS | 2026-12-10 | [log](../../tests/logs/8.0.6/x86_64/python3-regex-2026.12.8-r0.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | python3-regex 2026.12.10-r0 | ✅ PASS | 2026-12-21 | [log](../../tests/logs/8.0.6/x86_64/python3-regex-2026.12.10-r0.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | python3-regex 2026.12.19-r0 | ✅ PASS | 2026-12-24 | [log](../../tests/logs/8.0.6/x86_64/python3-regex-2026.12.19-r0.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | python3-regex 2026.12.23-r0 | ✅ PASS | 2026-12-25 | [log](../../tests/logs/8.0.6/x86_64/python3-regex-2026.12.23-r0.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | python3-regex 2026.12.30-r0 | ✅ PASS | 2026-12-29 | [log](../../tests/logs/8.0.6/x86_64/python3-regex-2026.12.30-r0.log) |
+| x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | python3-regex 2026.12.32-r0 | ✅ PASS | 2026-12-31 | [log](../../tests/logs/8.0.6/x86_64/python3-regex-2026.12.32-r0.log) |
 
 The targets are stock QNX SDP 8.0 QEMU images; [docs/qemu-test-vms.md](../../docs/qemu-test-vms.md) shows how to build the same ones and run the same commands yourself.
 
 ## Versions
 
-This recipe builds **2026.12.30**. Kept from earlier: `2026.12.10` ([recipe and patches](versions/2026.12.10/)), `2026.12.19` ([recipe and patches](versions/2026.12.19/)), `2026.12.23` ([recipe and patches](versions/2026.12.23/)), `2026.12.8` ([recipe and patches](versions/2026.12.8/)). Every version stays available: packages in `dists/8.0/<arch>/` (`apk add python3-regex=<version>`), sources in `ported/python3-regex/<version>/`, results per version in `tests/results/`. Newer upstream releases: `scripts/check-updates python3-regex`; port one with `scripts/port-update python3-regex`.
+This recipe builds **2026.12.32**. Kept from earlier: `2026.12.10` ([recipe and patches](versions/2026.12.10/)), `2026.12.19` ([recipe and patches](versions/2026.12.19/)), `2026.12.23` ([recipe and patches](versions/2026.12.23/)), `2026.12.30` ([recipe and patches](versions/2026.12.30/)), `2026.12.8` ([recipe and patches](versions/2026.12.8/)). Every version stays available: packages in `dists/8.0/<arch>/` (`apk add python3-regex=<version>`), sources in `ported/python3-regex/<version>/`, results per version in `tests/results/`. Newer upstream releases: `scripts/check-updates python3-regex`; port one with `scripts/port-update python3-regex`.
 
 <details><summary>recipe.sh</summary>
 
@@ -236,9 +238,9 @@ This recipe builds **2026.12.30**. Kept from earlier: `2026.12.10` ([recipe and 
 # overlapped matches, nested sets, variable-length lookbehind. Its matcher
 # regex._regex is a setuptools C extension (two C files, no dependencies),
 # cross compiled like netifaces (scripts/lib/pywheel.sh).
-VERSION=2026.12.30
-TARBALL=https://files.pythonhosted.org/packages/d4/32/6003765a6c8e8200eb498262521ffef1b43e6bcf73ec62d4550298f6289f/regex-2026.12.30.tar.gz
-SHA256=540657d7eb936d72d65213d4aaa92911dcb9d0ec400d650a3617eb6acd2def7f
+VERSION=2026.12.32
+TARBALL=https://files.pythonhosted.org/packages/8a/28/dc7ff121ba8bd1735a0f812d084a2dc39fcb58c4b1b5ddb485b7c5b52a8a/regex-2026.12.32.tar.gz
+SHA256=cfbc5e9c225da35b048d3db929e2ab554489b734e481310fe60df1b56b91ab86
 DEPS="python3"
 RUNTIME_DEPS="python3"
 BUILDSYS=custom

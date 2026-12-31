@@ -1,0 +1,55 @@
+Find a MAVLink C library that was installed without CMake files.
+
+With SUPERBUILD=OFF, find_package(MAVLink) only accepts the
+MAVLinkConfig.cmake that the mavlink repository's own CMake build
+installs. The mavlink component here is the generated c_library_v2
+header tree in <prefix>/include/mavlink, without CMake files. This find
+module tries the config file first and otherwise locates the headers and
+defines the same MAVLink::mavlink target, in the manner of the Findasio
+module next to it. The XML definitions are then given with
+-DMAVLINK_XML_PATH (see the recipe).
+
+Upstream-Status: Inappropriate [packaging of the mavlink component]
+
+--- /dev/null
++++ b/cpp/cmake/Modules/common/FindMAVLink.cmake
+@@ -0,0 +1,39 @@
++# FindMAVLink.cmake
++#
++# Locates the MAVLink C library (header-only, generated) and provides the
++# MAVLink::mavlink INTERFACE target, whose include directory holds
++# mavlink/mavlink_types.h and mavlink/<dialect>/mavlink.h.
++#
++# Search order:
++#   1. MAVLinkConfig.cmake, as installed by the mavlink repository's own
++#      CMake build (the MAVSDK superbuild)
++#   2. Installed headers without CMake files (a copy of the generated
++#      c_library_v2 headers in <prefix>/include/mavlink)
++#
++# The XML message definitions are not part of such a header-only install:
++# pass their directory with -DMAVLINK_XML_PATH=<dir>.
++
++# 1 -- Try the config-file package installed by the superbuild
++find_package(MAVLink CONFIG QUIET)
++
++if(TARGET MAVLink::mavlink)
++    set(MAVLink_FOUND TRUE)
++    return()
++endif()
++
++# 2 -- Fall back to locating the headers directly
++find_path(MAVLINK_HEADERS_DIR
++    NAMES mavlink/mavlink_types.h
++)
++
++include(FindPackageHandleStandardArgs)
++find_package_handle_standard_args(MAVLink DEFAULT_MSG MAVLINK_HEADERS_DIR)
++
++mark_as_advanced(MAVLINK_HEADERS_DIR)
++
++if(MAVLink_FOUND AND NOT TARGET MAVLink::mavlink)
++    add_library(MAVLink::mavlink INTERFACE IMPORTED)
++    set_target_properties(MAVLink::mavlink PROPERTIES
++        INTERFACE_INCLUDE_DIRECTORIES "${MAVLINK_HEADERS_DIR}"
++    )
++endif()

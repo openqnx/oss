@@ -1,0 +1,41 @@
+Restore the default floating-point environment from a writable copy
+
+3.5.3 calls fesetenv(FE_DFL_ENV) on every parse. On QNX x86_64 FE_DFL_ENV is
+an object in libm's read-only data and fesetenv() is an inline fldenv from it.
+The processor allows that; QEMU's emulation (TCG, seen with 10.1.2) checks the
+operand for writing and raises a page fault, so every program that parses a
+document died with SIGSEGV in an emulated VM. On a real processor it
+works. A local copy works everywhere.
+
+Upstream-Status: Inappropriate [works around a QEMU defect]
+
+--- a/include/toml++/impl/forward_declarations.hpp
++++ b/include/toml++/impl/forward_declarations.hpp
+@@ -1379,7 +1379,12 @@
+ 		default_fenv() noexcept
+ 		{
+ 			std::fegetenv(&saved);
++#ifdef __QNX__
++			std::fenv_t dfl = *FE_DFL_ENV; // not from read-only memory: QEMU (TCG) faults there
++			std::fesetenv(&dfl);
++#else
+ 			std::fesetenv(FE_DFL_ENV);
++#endif
+ 		}
+ 
+ 		~default_fenv() noexcept
+--- a/toml.hpp
++++ b/toml.hpp
+@@ -2789,7 +2789,12 @@
+ 		default_fenv() noexcept
+ 		{
+ 			std::fegetenv(&saved);
++#ifdef __QNX__
++			std::fenv_t dfl = *FE_DFL_ENV; // not from read-only memory: QEMU (TCG) faults there
++			std::fesetenv(&dfl);
++#else
+ 			std::fesetenv(FE_DFL_ENV);
++#endif
+ 		}
+ 
+ 		~default_fenv() noexcept

@@ -1,6 +1,6 @@
-VERSION=3.5.2
-TARBALL=https://download.samba.org/pub/rsync/src/rsync-3.5.2.tar.gz
-SHA256=a10d591825251e070f74c98df3daad195def4ed81b4a2de16169026aea33f6c8
+VERSION=3.5.3
+TARBALL=https://download.samba.org/pub/rsync/src/rsync-3.5.3.tar.gz
+SHA256=5e7bf581746e89bceb8f07ee0737e8e507ce8502a939354a24da1411c4dc8446
 DEPS="zstd lz4 xxhash openssl"
 BUILDSYS=autotools
 CONF_ARGS_EXTRA=( --disable-md2man --disable-debug --with-included-popt --with-included-zlib )

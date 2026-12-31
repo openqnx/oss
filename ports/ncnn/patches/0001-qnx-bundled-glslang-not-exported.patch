@@ -1,0 +1,28 @@
+Shared libncnn: do not export the bundled glslang.
+
+With NCNN_VULKAN the pinned glslang is linked into libncnn.so as static
+libraries. -fvisibility=hidden is given to two of its targets only, so the
+rest (the parser, the SPIR-V generator: about 1600 symbols) is exported
+from libncnn.so. In a process that also loads the glslang component's
+libglslang.so -- another glslang version with the same symbol names -- the
+run-time linker would bind one copy's calls to the other.
+
+On QNX the link of the shared library excludes the symbols of all static
+archives from its dynamic symbol table (--exclude-libs,ALL); ncnn's own
+objects are not in an archive and keep their exports.
+
+Upstream-Status: QNX-specific
+
+--- a/src/CMakeLists.txt
++++ b/src/CMakeLists.txt
+@@ -353,6 +353,10 @@
+     # link in-house glslang
+     target_include_directories(ncnn PRIVATE $<BUILD_INTERFACE:${CMAKE_CURRENT_SOURCE_DIR}/../>)
+     target_link_libraries(ncnn PRIVATE glslang SPIRV)
++    if(NCNN_SHARED_LIB AND NOT NCNN_SYSTEM_GLSLANG AND CMAKE_SYSTEM_NAME STREQUAL "QNX")
++        # keep the symbols of the static glslang out of libncnn's dynamic symbol table
++        target_link_options(ncnn PRIVATE "LINKER:--exclude-libs,ALL")
++    endif()
+ endif()
+ 
+ if(NCNN_PLATFORM_API AND ANDROID)

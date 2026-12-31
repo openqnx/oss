@@ -1,0 +1,115 @@
+Build where there is no Linux sysfs or usbfs.
+
+- sysfs.c includes <linux/limits.h> for PATH_MAX; <limits.h> has it everywhere.
+- usbreset uses the Linux usbfs ioctls, and usb-devices and lsusb.py only read
+  the Linux sysfs: they are built and installed on Linux only.
+- iconv() is not in the C library on QNX: the build asks for the iconv
+  dependency, which finds it in the C library or in libiconv.
+- QNX has no SA_RESTART (the kernel does not restart calls). usbhid-dump used
+  it for its pause/resume signals only; its event loop already handles an
+  interrupted wait.
+- usbhid-dump stopped when libusb_detach_kernel_driver() answered "not
+  supported". Where libusb cannot unbind a driver there is none to unbind
+  through it, so this is treated like "no driver bound".
+
+Upstream-Status: QNX-specific
+
+--- a/meson.build
++++ b/meson.build
+@@ -89,7 +89,14 @@
+ #####################
+ # man page generation
+ #####################
+-install_man(['man/lsusb.8', 'man/lsusb.py.1', 'man/usb-devices.1', 'man/usbhid-dump.8'])
++install_man(['man/lsusb.8', 'man/usbhid-dump.8'])
++
++# usb-devices, lsusb.py and usbreset read the Linux sysfs or use the Linux
++# usbfs ioctls: they are of no use on another system.
++linux_only = host_machine.system() == 'linux'
++if linux_only
++  install_man(['man/lsusb.py.1', 'man/usb-devices.1'])
++endif
+ 
+ 
+ ##########################
+@@ -119,8 +126,10 @@
+ ]
+ 
+ libusb = dependency('libusb-1.0', version: '>= 1.0.22')
++# iconv() is in the C library or in a libiconv of its own
++iconv = dependency('iconv')
+ 
+-executable('lsusb', lsusb_sources, dependencies: [libusb, libudev], install: true)
++executable('lsusb', lsusb_sources, dependencies: [libusb, libudev, iconv], install: true)
+ 
+ ################################
+ # usbhid-dump build instructions
+@@ -149,7 +158,9 @@
+ 
+ # By default, usbreset does not get installed as it could cause problems, it's
+ # in the repo for those that wish to try it out.
+-executable('usbreset', usbreset_sources, install: false)
++if linux_only
++  executable('usbreset', usbreset_sources, install: false)
++endif
+ 
+ 
+ ################################
+@@ -159,7 +170,9 @@
+   'usb-devices'
+ ]
+ # Hack as this is not something to compile, but rather we can just copy it.
+-install_data(usb_devices_sources, install_dir: get_option('bindir'), install_mode: 'rwxr-xr-x')
++if linux_only
++  install_data(usb_devices_sources, install_dir: get_option('bindir'), install_mode: 'rwxr-xr-x')
++endif
+ 
+ 
+ #############################
+@@ -167,4 +180,6 @@
+ #############################
+ # Also a hack, like was done for usb-devices, as this is "just" a script and
+ # doesn't need to be compiled.
+-install_data(files('lsusb.py'), install_dir: get_option('bindir'), install_mode: 'rwxr-xr-x')
++if linux_only
++  install_data(files('lsusb.py'), install_dir: get_option('bindir'), install_mode: 'rwxr-xr-x')
++endif
+--- a/sysfs.c
++++ b/sysfs.c
+@@ -12,7 +12,7 @@
+ #include <fcntl.h>
+ #include <unistd.h>
+ #include <stdio.h>
+-#include <linux/limits.h>
++#include <limits.h>
+ 
+ #include <libusb.h>
+ 
+--- a/usbhid-dump/iface.c
++++ b/usbhid-dump/iface.c
+@@ -83,7 +83,9 @@
+     err = libusb_detach_kernel_driver(iface->dev->handle, iface->number);
+     if (err == LIBUSB_SUCCESS)
+         iface->detached = true;
+-    else if (err != LIBUSB_ERROR_NOT_FOUND)
++    /* no driver bound, or a system where libusb cannot unbind one */
++    else if (err != LIBUSB_ERROR_NOT_FOUND &&
++             err != LIBUSB_ERROR_NOT_SUPPORTED)
+         return err;
+ 
+     return LIBUSB_SUCCESS;
+--- a/usbhid-dump/usbhid-dump.c
++++ b/usbhid-dump/usbhid-dump.c
+@@ -1024,7 +1024,12 @@
+ 
+     /* Setup SIGUSR1/SIGUSR2 to pause/resume the stream output */
+     sigemptyset(&sa.sa_mask);
++#ifdef SA_RESTART
+     sa.sa_flags = SA_RESTART;
++#else
++    /* no restart of interrupted calls: the event loop handles EINTR itself */
++    sa.sa_flags = 0;
++#endif
+     sa.sa_handler = stream_pause_sighandler;
+     sigaction(SIGUSR1, &sa, NULL);
+     sa.sa_handler = stream_resume_sighandler;

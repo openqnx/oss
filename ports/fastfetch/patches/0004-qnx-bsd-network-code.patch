@@ -22,16 +22,16 @@ Upstream-Status: QNX-specific
  #endif
 --- a/src/detection/localip/localip_linux.c
 +++ b/src/detection/localip/localip_linux.c
-@@ -26,7 +26,7 @@
+@@ -20,7 +20,7 @@
      #include <netinet6/in6_var.h>
  #endif
  
 -#if defined(__FreeBSD__) || defined(__OpenBSD__) || defined(__APPLE__) || defined(__NetBSD__) || defined(__HAIKU__)
 +#if defined(__FreeBSD__) || defined(__QNX__) || defined(__OpenBSD__) || defined(__APPLE__) || defined(__NetBSD__) || defined(__HAIKU__)
-     #include <net/if_media.h>
-     #include <net/if_dl.h>
- #elif !defined(__GNU__)
-@@ -81,7 +81,7 @@ static const FFLocalIpNIFlag niFlagOptions[] = {
+     #if __has_include(<net/if_media.h>) // Not shipped in the iOS / tvOS SDKs
+         #include <net/if_media.h>
+     #endif
+@@ -80,7 +80,7 @@ static const FFLocalIpNIFlag niFlagOptions[] = {
      FF_LOCALIP_NIFLAG(DORMANT),
      FF_LOCALIP_NIFLAG(ECHO),
  #endif
@@ -40,7 +40,7 @@ Upstream-Status: QNX-specific
      FF_LOCALIP_NIFLAG(OACTIVE),
      FF_LOCALIP_NIFLAG(SIMPLEX),
      FF_LOCALIP_NIFLAG(LINK0),
-@@ -365,7 +365,7 @@ const char* ffDetectLocalIps(const FFLocalIpOptions* options, FFlist* results) {
+@@ -364,7 +364,7 @@ const char* ffDetectLocalIps(const FFLocalIpOptions* options, FFlist* results) {
                      FF_DEBUG("Added IPv6 entry for interface %s", ifa->ifa_name);
                  }
                  break;
@@ -49,7 +49,7 @@ Upstream-Status: QNX-specific
              case AF_LINK:
                  adapter->mac = ifa;
                  FF_DEBUG("Updated MAC entry for interface %s", ifa->ifa_name);
-@@ -519,7 +519,7 @@ const char* ffDetectLocalIps(const FFLocalIpOptions* options, FFlist* results) {
+@@ -518,7 +518,7 @@ const char* ffDetectLocalIps(const FFLocalIpOptions* options, FFlist* results) {
  #if !defined(__sun) && !defined(__GNU__)
          if (options->showType & FF_LOCALIP_TYPE_MAC_BIT) {
              if (adapter->mac->ifa_addr) {
@@ -58,12 +58,12 @@ Upstream-Status: QNX-specific
                  uint8_t* ptr = (uint8_t*) LLADDR((struct sockaddr_dl*) adapter->mac->ifa_addr);
      #else
                  uint8_t* ptr = ((struct sockaddr_ll*) adapter->mac->ifa_addr)->sll_addr;
-@@ -578,7 +578,7 @@ const char* ffDetectLocalIps(const FFLocalIpOptions* options, FFlist* results) {
+@@ -582,7 +582,7 @@ const char* ffDetectLocalIps(const FFLocalIpOptions* options, FFlist* results) {
                          // ethtool_cmd_speed is not available on Android
                          FF_DEBUG("Failed to get speed for interface %s via ethtool", iface->name.chars);
                      }
--#elif __FreeBSD__ || __APPLE__ || __OpenBSD__ || __NetBSD__
-+#elif __FreeBSD__ || __QNX__ || __APPLE__ || __OpenBSD__ || __NetBSD__
+-#elif (__FreeBSD__ || __APPLE__ || __OpenBSD__ || __NetBSD__) && defined(IFM_ETHER)
++#elif (__FreeBSD__ || __QNX__ || __APPLE__ || __OpenBSD__ || __NetBSD__) && defined(IFM_ETHER)
                      struct ifmediareq ifmr = {};
                      ffStrCopy(ifmr.ifm_name, iface->name.chars, IFNAMSIZ);
                      if (ioctl(sockfd, SIOCGIFMEDIA, &ifmr) == 0 && (IFM_TYPE(ifmr.ifm_active) & IFM_ETHER)) {

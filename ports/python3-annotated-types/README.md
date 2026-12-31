@@ -1,4 +1,4 @@
-# python3-annotated-types 0.8.0
+# python3-annotated-types 0.9.0
 
 > Reusable constraint types for typing.Annotated (Gt, Le, Len, MultipleOf, Predicate ...)
 
@@ -6,8 +6,8 @@
 
 | | |
 |---|---|
-| Upstream | https://files.pythonhosted.org/packages/99/91/8acff4f5e50511b911bbccb72b8628a49c68ce14148cd9f6431094859a90/annotated_types-0.8.0-py3-none-any.whl |
-| SHA-256 | `f072f4d804ea359e4eaf198b1af7a8b0943881a87f31bb764f8bf219bb9419e0` |
+| Upstream | https://files.pythonhosted.org/packages/55/0d/2169574afa94e34f477ceba1e739ae508ddc920b8a54c9e8fa6427054fda/annotated_types-0.9.0-py3-none-any.whl |
+| SHA-256 | `aaec44242fa1ca64010f6ee8b9f5c19108ad9d0ffed1bdf51a6676c639261ed0` |
 | Build system | custom (see recipe) |
 | QNX patches | 0 |
 | Build dependencies | [`python3`](../python3/) |
@@ -79,10 +79,10 @@ source ./env.sh aarch64le              # or x86_64; once per shell
 ### 2. Get the upstream source
 
 ```bash
-URL=https://files.pythonhosted.org/packages/99/91/8acff4f5e50511b911bbccb72b8628a49c68ce14148cd9f6431094859a90/annotated_types-0.8.0-py3-none-any.whl
+URL=https://files.pythonhosted.org/packages/55/0d/2169574afa94e34f477ceba1e739ae508ddc920b8a54c9e8fa6427054fda/annotated_types-0.9.0-py3-none-any.whl
 mkdir -p dist src/python3-annotated-types
 curl -fL -o dist/$(basename $URL) $URL
-echo "f072f4d804ea359e4eaf198b1af7a8b0943881a87f31bb764f8bf219bb9419e0  dist/$(basename $URL)" | sha256sum -c -
+echo "aaec44242fa1ca64010f6ee8b9f5c19108ad9d0ffed1bdf51a6676c639261ed0  dist/$(basename $URL)" | sha256sum -c -
 tar xf dist/$(basename $URL) -C src/python3-annotated-types --strip-components=1
 ```
 
@@ -196,13 +196,15 @@ Results recorded in [`tests/results/`](../../tests/results/) (`scripts/record-re
 | Arch | Target | Installed from | Version | Result | Date | Log |
 |---|---|---|---|---|---|---|
 | aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | python3-annotated-types 0.8.0-r0 | ✅ PASS | 2026-12-12 | [log](../../tests/logs/8.0.6/aarch64le/python3-annotated-types-0.8.0-r0.log) |
+| aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | python3-annotated-types 0.9.0-r0 | ✅ PASS | 2026-12-31 | [log](../../tests/logs/8.0.6/aarch64le/python3-annotated-types-0.9.0-r0.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | python3-annotated-types 0.8.0-r0 | ✅ PASS | 2026-12-12 | [log](../../tests/logs/8.0.6/x86_64/python3-annotated-types-0.8.0-r0.log) |
+| x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | python3-annotated-types 0.9.0-r0 | ✅ PASS | 2026-12-31 | [log](../../tests/logs/8.0.6/x86_64/python3-annotated-types-0.9.0-r0.log) |
 
 The targets are stock QNX SDP 8.0 QEMU images; [docs/qemu-test-vms.md](../../docs/qemu-test-vms.md) shows how to build the same ones and run the same commands yourself.
 
 ## Versions
 
-This recipe builds **0.8.0**. Every version stays available: packages in `dists/8.0/<arch>/` (`apk add python3-annotated-types=<version>`), sources in `ported/python3-annotated-types/<version>/`, results per version in `tests/results/`. Newer upstream releases: `scripts/check-updates python3-annotated-types`; port one with `scripts/port-update python3-annotated-types`.
+This recipe builds **0.9.0**. Kept from earlier: `0.8.0` ([recipe and patches](versions/0.8.0/)). Every version stays available: packages in `dists/8.0/<arch>/` (`apk add python3-annotated-types=<version>`), sources in `ported/python3-annotated-types/<version>/`, results per version in `tests/results/`. Newer upstream releases: `scripts/check-updates python3-annotated-types`; port one with `scripts/port-update python3-annotated-types`.
 
 <details><summary>recipe.sh</summary>
 
@@ -213,9 +215,9 @@ This recipe builds **0.8.0**. Every version stays available: packages in `dists/
 # libraries read.
 # Pure Python: the published wheel is platform independent, so it is
 # installed as released (see scripts/lib/pywheel.sh).
-VERSION=0.8.0
-TARBALL=https://files.pythonhosted.org/packages/99/91/8acff4f5e50511b911bbccb72b8628a49c68ce14148cd9f6431094859a90/annotated_types-0.8.0-py3-none-any.whl
-SHA256=f072f4d804ea359e4eaf198b1af7a8b0943881a87f31bb764f8bf219bb9419e0
+VERSION=0.9.0
+TARBALL=https://files.pythonhosted.org/packages/55/0d/2169574afa94e34f477ceba1e739ae508ddc920b8a54c9e8fa6427054fda/annotated_types-0.9.0-py3-none-any.whl
+SHA256=aaec44242fa1ca64010f6ee8b9f5c19108ad9d0ffed1bdf51a6676c639261ed0
 DEPS="python3"
 # Python modules are imported, not linked: what they need is named here.
 RUNTIME_DEPS="python3"

@@ -1,4 +1,4 @@
-# python3-diffusers 0.43.0
+# python3-diffusers 0.44.0
 
 > Hugging Face Diffusers: diffusion models, noise schedulers and pipelines for PyTorch
 
@@ -6,8 +6,8 @@
 
 | | |
 |---|---|
-| Upstream | https://files.pythonhosted.org/packages/6f/11/c07b85f2de44a3b554531e8f6d227082faf4cbd2715b0d35fbe64ae202be/diffusers-0.43.0-py3-none-any.whl |
-| SHA-256 | `8afb8ff1b09d693854de0412d8bdc94fc9e6e6e4efefb2386c616f64a4dc9ac6` |
+| Upstream | https://files.pythonhosted.org/packages/e5/b2/ed1d7fd27ce6d7538a106d30ba84528173db97a608f1a7bc04de7a63e3a4/diffusers-0.44.0-py3-none-any.whl |
+| SHA-256 | `7e3237c05c099b384ea444dcebe9a0b338c4c1a56c4b14c55221a36190543b1d` |
 | Build system | custom (see recipe) |
 | QNX patches | 0 |
 | Build dependencies | [`python3`](../python3/) [`python3-filelock`](../python3-filelock/) [`python3-huggingface-hub`](../python3-huggingface-hub/) [`numpy`](../numpy/) [`python3-regex`](../python3-regex/) [`python3-requests`](../python3-requests/) [`python3-safetensors`](../python3-safetensors/) [`python3-pillow`](../python3-pillow/) |
@@ -79,10 +79,10 @@ source ./env.sh aarch64le              # or x86_64; once per shell
 ### 2. Get the upstream source
 
 ```bash
-URL=https://files.pythonhosted.org/packages/6f/11/c07b85f2de44a3b554531e8f6d227082faf4cbd2715b0d35fbe64ae202be/diffusers-0.43.0-py3-none-any.whl
+URL=https://files.pythonhosted.org/packages/e5/b2/ed1d7fd27ce6d7538a106d30ba84528173db97a608f1a7bc04de7a63e3a4/diffusers-0.44.0-py3-none-any.whl
 mkdir -p dist src/python3-diffusers
 curl -fL -o dist/$(basename $URL) $URL
-echo "8afb8ff1b09d693854de0412d8bdc94fc9e6e6e4efefb2386c616f64a4dc9ac6  dist/$(basename $URL)" | sha256sum -c -
+echo "7e3237c05c099b384ea444dcebe9a0b338c4c1a56c4b14c55221a36190543b1d  dist/$(basename $URL)" | sha256sum -c -
 tar xf dist/$(basename $URL) -C src/python3-diffusers --strip-components=1
 ```
 
@@ -108,7 +108,7 @@ do_install() { qnx_py_install_pure && qnx_py_scripts "$SRCROOT"/*.whl; }
 
 Why the configuration looks like this (from [`recipe.sh`](recipe.sh)):
 
-- Diffusers: Hugging Face's library of diffusion models for images, video and audio -- model building blocks (UNet2DModel, UNet2DConditionModel, autoencoders, transformers), noise schedulers (DDPM, DDIM, Euler, DPMSolver, ...), and pipelines that put them together (DiffusionPipeline, Stable Diffusion with python3-transformers for its text encoder). On this system the models run on PyTorch (python3-torch, CPU only). torch is not in its Requires-Dist (it is the "torch" extra): without it diffusers imports, but its models, schedulers and pipelines are dummy objects that ask for torch; the models need python3-torch installed. importlib_metadata, which its metadata lists as a requirement, is not installed: diffusers imports it only on Python before 3.8 and uses the standard library's importlib.metadata on this one (3.14). Its console script "diffusers-cli" (env, fp16_safetensors, custom_blocks) is written as a launcher in bin/ (qnx_py_scripts). Pure Python: the published wheel is platform independent, so it is installed as released (see scripts/lib/pywheel.sh).
+- Diffusers: Hugging Face's library of diffusion models for images, video and audio -- model building blocks (UNet2DModel, UNet2DConditionModel, autoencoders, transformers), noise schedulers (DDPM, DDIM, Euler, DPMSolver, ...), and pipelines that put them together (DiffusionPipeline, Stable Diffusion with python3-transformers for its text encoder). On this system the models run on PyTorch (python3-torch, CPU only). torch is not in its Requires-Dist (it is the "torch" extra): without it diffusers imports, but its models, schedulers and pipelines are dummy objects that ask for torch; the models need python3-torch installed. importlib_metadata, which its metadata lists as a requirement, is not installed: diffusers imports it only on Python before 3.8 and uses the standard library's importlib.metadata on this one (3.14). Its console scripts, "diffusers" (env, fp16_safetensors, custom_blocks) and "diffusers-cli" (the old name, deprecated in 0.44), are written as launchers in bin/ (qnx_py_scripts). "diffusers serve" also needs python3-fastapi and python3-uvicorn, which are optional and not dependencies here. Pure Python: the published wheel is platform independent, so it is installed as released (see scripts/lib/pywheel.sh).
 - Requires-Dist: filelock, huggingface-hub, numpy, regex, requests, safetensors, Pillow (and importlib_metadata, see above).
 - Python modules are imported, not linked: what they need is named here.
 
@@ -116,9 +116,10 @@ Or all of steps 2–4 at once: `./scripts/qnxbuild -a $QNX_ARCH python3-diffuser
 
 ### 5. What it installs
 
-1162 files under `/usr/local`, 1 programs.
+1198 files under `/usr/local`, 2 programs.
 
 ```
+/usr/local/bin/diffusers
 /usr/local/bin/diffusers-cli
 ```
 
@@ -181,8 +182,8 @@ PASS python3-diffusers
 3. **On the target**: [`test_python3_diffusers`](../../tests/src/) -- a program linked against python3-diffusers the way an application would be -- run on QNX 8.0, each check printing `ok`/`FAIL`:
 
    - diffusers-cli env
-   - diffusers.__version__ is 0.43.0 (…)
-   - the installed distribution \"diffusers\" is 0.43.0
+   - diffusers.__version__ is 0.44.0 (…)
+   - the installed distribution \"diffusers\" is 0.44.0
    - diffusers finds torch
    - DDPM linear betas from 1e-4 to 0.02
    - alphas_cumprod is the running product of 1 - beta
@@ -205,14 +206,16 @@ Results recorded in [`tests/results/`](../../tests/results/) (`scripts/record-re
 |---|---|---|---|---|---|---|
 | aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | python3-diffusers 0.43.0-r0 | ✅ PASS | 2026-12-19 | [log](../../tests/logs/8.0.6/aarch64le/python3-diffusers-0.43.0-r0.log) |
 | aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | python3-diffusers 0.43.0-r0 | ✅ PASS | 2026-12-29 | [log](../../tests/logs/8.0.6/aarch64le/python3-diffusers-0.43.0-r0.log) |
+| aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | python3-diffusers 0.44.0-r0 | ✅ PASS | 2026-12-31 | [log](../../tests/logs/8.0.6/aarch64le/python3-diffusers-0.44.0-r0.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | python3-diffusers 0.43.0-r0 | ✅ PASS | 2026-12-19 | [log](../../tests/logs/8.0.6/x86_64/python3-diffusers-0.43.0-r0.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | python3-diffusers 0.43.0-r0 | ✅ PASS | 2026-12-29 | [log](../../tests/logs/8.0.6/x86_64/python3-diffusers-0.43.0-r0.log) |
+| x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | python3-diffusers 0.44.0-r0 | ✅ PASS | 2026-12-31 | [log](../../tests/logs/8.0.6/x86_64/python3-diffusers-0.44.0-r0.log) |
 
 The targets are stock QNX SDP 8.0 QEMU images; [docs/qemu-test-vms.md](../../docs/qemu-test-vms.md) shows how to build the same ones and run the same commands yourself.
 
 ## Versions
 
-This recipe builds **0.43.0**. Every version stays available: packages in `dists/8.0/<arch>/` (`apk add python3-diffusers=<version>`), sources in `ported/python3-diffusers/<version>/`, results per version in `tests/results/`. Newer upstream releases: `scripts/check-updates python3-diffusers`; port one with `scripts/port-update python3-diffusers`.
+This recipe builds **0.44.0**. Kept from earlier: `0.43.0` ([recipe and patches](versions/0.43.0/)). Every version stays available: packages in `dists/8.0/<arch>/` (`apk add python3-diffusers=<version>`), sources in `ported/python3-diffusers/<version>/`, results per version in `tests/results/`. Newer upstream releases: `scripts/check-updates python3-diffusers`; port one with `scripts/port-update python3-diffusers`.
 
 <details><summary>recipe.sh</summary>
 
@@ -229,13 +232,15 @@ This recipe builds **0.43.0**. Every version stays available: packages in `dists
 # importlib_metadata, which its metadata lists as a requirement, is not
 # installed: diffusers imports it only on Python before 3.8 and uses the
 # standard library's importlib.metadata on this one (3.14).
-# Its console script "diffusers-cli" (env, fp16_safetensors, custom_blocks)
-# is written as a launcher in bin/ (qnx_py_scripts).
+# Its console scripts, "diffusers" (env, fp16_safetensors, custom_blocks) and
+# "diffusers-cli" (the old name, deprecated in 0.44), are written as launchers
+# in bin/ (qnx_py_scripts). "diffusers serve" also needs python3-fastapi and
+# python3-uvicorn, which are optional and not dependencies here.
 # Pure Python: the published wheel is platform independent, so it is
 # installed as released (see scripts/lib/pywheel.sh).
-VERSION=0.43.0
-TARBALL=https://files.pythonhosted.org/packages/6f/11/c07b85f2de44a3b554531e8f6d227082faf4cbd2715b0d35fbe64ae202be/diffusers-0.43.0-py3-none-any.whl
-SHA256=8afb8ff1b09d693854de0412d8bdc94fc9e6e6e4efefb2386c616f64a4dc9ac6
+VERSION=0.44.0
+TARBALL=https://files.pythonhosted.org/packages/e5/b2/ed1d7fd27ce6d7538a106d30ba84528173db97a608f1a7bc04de7a63e3a4/diffusers-0.44.0-py3-none-any.whl
+SHA256=7e3237c05c099b384ea444dcebe9a0b338c4c1a56c4b14c55221a36190543b1d
 # Requires-Dist: filelock, huggingface-hub, numpy, regex, requests,
 # safetensors, Pillow (and importlib_metadata, see above).
 DEPS="python3 python3-filelock python3-huggingface-hub numpy python3-regex python3-requests python3-safetensors python3-pillow"

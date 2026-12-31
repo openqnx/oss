@@ -1,0 +1,54 @@
+glog: QNX options for QNX only, so that the build machine's tools compile.
+
+QNX's glog (the commit the workspace takes) builds every platform with its
+QNX compiler options: its Bazel file has one branch left. Built on QNX that
+is right, because the programs the build runs are QNX programs too. In a
+cross build those programs (the graph and resource encoders, linked to glog)
+are compiled for Linux, and without Linux's options (HAVE_SYS_SYSCALL_H)
+src/utilities.cc stops with "Must define __NR_gettid for non-x86 platforms".
+The QNX options are now selected by @platforms//os:qnx and every other
+system gets upstream's Linux/macOS options back. Applied to both glog
+repositories of the workspace (with and without gflags).
+
+Upstream-Status: Inappropriate [QNX cross build]
+
+diff -U 3 -N -r a/WORKSPACE b/WORKSPACE
+--- a/WORKSPACE
++++ b/WORKSPACE
+@@ -131,6 +131,12 @@
+ # 2020-08-21
+ http_archive(
+     name = "com_github_glog_glog",
++    patch_args = [
++        "-p1",
++    ],
++    patches = [
++        "@//third_party:com_github_glog_glog_qnx_cross.diff",
++    ],
+     sha256 = "6f4727dcf44bc587928da630d0ac2588b11b334c035e31f726af88ea304f6aea",
+     strip_prefix = "glog-f4189856420b56a52b64c2d871f3b1993e77ec7d",
+     urls = [
+@@ -146,6 +152,7 @@
+     ],
+     patches = [
+         "@//third_party:com_github_glog_glog.diff",
++        "@//third_party:com_github_glog_glog_qnx_cross.diff",
+     ],
+     sha256 = "6f4727dcf44bc587928da630d0ac2588b11b334c035e31f726af88ea304f6aea",
+     strip_prefix = "glog-f4189856420b56a52b64c2d871f3b1993e77ec7d",
+diff -U 3 -N -r a/third_party/com_github_glog_glog_qnx_cross.diff b/third_party/com_github_glog_glog_qnx_cross.diff
+--- a/third_party/com_github_glog_glog_qnx_cross.diff
++++ b/third_party/com_github_glog_glog_qnx_cross.diff
+@@ -0,0 +1,12 @@
++--- a/bazel/glog.bzl
+++++ b/bazel/glog.bzl
++@@ -189,7 +189,8 @@
++         }),
++         copts =
++             select({
++-                "//conditions:default": common_copts + qnx_copts,
+++                "@platforms//os:qnx": common_copts + qnx_copts,
+++                "//conditions:default": common_copts + linux_or_darwin_copts,
++             }) +
++             select({
++                 ":clang-cl": clang_cl_only_copts,

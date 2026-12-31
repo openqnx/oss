@@ -1,0 +1,23 @@
+Say why the list of devices could not be made.
+
+When libusb_get_device_list() fails lsusb exits with status 1 and prints
+nothing, exactly as when no device matches. On QNX one possible reason is
+that the user may not open the USB manager; the libusb error is now printed.
+
+Upstream-Status: QNX-specific
+
+--- a/lsusb.c
++++ b/lsusb.c
+@@ -3977,8 +3977,11 @@
+ 	status = 1; /* 1 device not found, 0 device found */
+ 
+ 	num_devs = libusb_get_device_list(ctx, &list);
+-	if (num_devs < 0)
++	if (num_devs < 0) {
++		fprintf(stderr, "lsusb: cannot get the list of devices: %s\n",
++			libusb_strerror((int)num_devs));
+ 		goto error;
++	}
+ 
+ 	sort_device_list(list, num_devs);
+ 	for (i = 0; i < num_devs; ++i) {

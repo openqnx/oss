@@ -1,0 +1,58 @@
+Host architecture: fall back to what alr was compiled for
+
+Why: the host architecture is the answer of "uname -m", taken as one of the
+names alr knows (x86_64, aarch64, ...). On QNX "uname -m" names the board
+(x86pc, for example), not the processor, so the architecture was unknown:
+case(host-arch) expressions of manifests chose nothing and crate
+configurations got Alire_Host_Arch = "architecture_unknown". When uname gives
+no known name, the processor part of the compiler's target name is used
+(Standard'Target_Name): alr is a native program, it runs on the architecture
+it was built for.
+Upstream-Status: Pending
+
+--- a/src/alire/alire-platforms-common.adb
++++ b/src/alire/alire-platforms-common.adb
+@@ -10,6 +10,27 @@
+    Arch_Detected : Boolean       := False;
+    Arch_Value    : Architectures := Architecture_Unknown;
+ 
++   ------------------
++   -- Compiled_For --
++   ------------------
++
++   function Compiled_For return Architectures is
++      --  The architecture this program was compiled for, from the name of
++      --  the compiler's target (e.g., x86_64-pc-nto-qnx8.0.0)
++
++      function Is_Known_Arch is
++        new AAA.Enum_Tools.Is_Valid (Extended_Architectures);
++
++      CPU : constant String :=
++              AAA.Strings.Head (Standard'Target_Name, '-');
++   begin
++      if Is_Known_Arch (CPU) then
++         return Arch_Mapping (Extended_Architectures'Value (CPU));
++      else
++         return Architecture_Unknown;
++      end if;
++   end Compiled_For;
++
+    ---------------------------
+    -- Machine_Hardware_Name --
+    ---------------------------
+@@ -68,6 +89,15 @@
+             end if;
+          end if;
+ 
++         --  Not every uname names the processor with -m (QNX names the
++         --  board, e.g., x86pc). A native alr runs on what it was built for.
++
++         if Arch_Value = Architecture_Unknown then
++            Arch_Value := Compiled_For;
++            Trace.Debug ("architecture from the compiler target: "
++                         & Arch_Value'Image);
++         end if;
++
+          return Arch_Value;
+       end Detect;
+    end Machine_Hardware_Name;

@@ -2,8 +2,8 @@ llama.cpp on QNX, from QNX's port (github.com/qnx-ports/llama.cpp, branch
 qnx-8.0, commit 84e5a4e2): the Vulkan backend's shader-compile counter is
 released by a guard, so a pipeline creation that throws (the virtio-gpu
 Venus driver on QNX QEMU set-ups returns VK_ERROR_INITIALIZATION_FAILED)
-no longer leaves ggml_vk_load_shaders waiting for ever. Not built here:
-the SDP has no Vulkan. The rest of QNX's branch is upstream b9006.
+no longer leaves ggml_vk_load_shaders waiting for ever. Not built here
+(CPU only). The rest of QNX's branch is upstream b9006.
 
 Upstream-Status: Inappropriate [QNX's port, kept as QNX published it]
 

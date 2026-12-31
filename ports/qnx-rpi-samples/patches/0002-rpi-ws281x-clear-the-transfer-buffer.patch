@@ -1,0 +1,41 @@
+rpi_ws281x: clear the whole SPI transfer buffer
+
+The buffer sent to the strip is 44 idle bytes, the bytes of the LEDs and 8
+more bytes. It comes from malloc(), and only its first words were set to 0
+(one word per LED, a count left from the PWM version of the library);
+render writes the LED bytes only. The rest, most of the idle bytes before
+and the bytes after the LEDs, went out with whatever the memory held, which
+the strip can take for the start of a frame or for more LEDs.
+
+Clear the whole buffer when it is allocated.
+
+Upstream-Status: Pending
+
+diff -ru a/common/rpi_ws281x/rpi_ws281x.c b/common/rpi_ws281x/rpi_ws281x.c
+--- a/common/rpi_ws281x/rpi_ws281x.c	2026-12-11 05:54:20.000000000 +0900
++++ b/common/rpi_ws281x/rpi_ws281x.c	2026-12-30 11:32:54.737827173 +0900
+@@ -46,6 +46,7 @@
+ #include <stdbool.h>
+ #include <stdio.h>
+ #include <stdlib.h>
++#include <string.h>
+ #include <sys/neutrino.h>
+ 
+ #include "public/rpi_ws281x.h"
+@@ -164,15 +165,7 @@
+         return WS2811_ERROR_OUT_OF_MEMORY;
+     }
+ 
+-    uint32_t *pxl_raw = (uint32_t *)device->pxl_raw;
+-    int maxcount = device->max_count;
+-    int wordcount = LED_COUNT(maxcount) / sizeof(uint32_t);
+-    int i;
+-
+-    for (i = 0; i < wordcount; i++)
+-    {
+-        pxl_raw[i] = 0x0;
+-    }
++    memset(device->pxl_raw, 0, SPI_BYTE_COUNT(device->max_count));
+ 
+     return WS2811_SUCCESS;
+ }

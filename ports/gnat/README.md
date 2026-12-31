@@ -189,7 +189,7 @@ do_install() {
 Why the configuration looks like this (from [`recipe.sh`](recipe.sh)):
 
 - gnat: GNAT, the GCC Ada compiler, 14.3.0, running on QNX itself: gcc (C and Ada), gnatmake, gnatbind, gnatlink, gnatls, gnatprep, gnatchop, ... and the static Ada run-time. The compiler is the one of ports/gnat-cross (same source, same patches), built to run on the target. It lives in its own directory, so that its "gcc" never hides another compiler: export PATH=/usr/local/gnat/bin:$PATH        # then: gnatmake hello.adb, or gprbuild Assembler and linker are the binutils component's. As with the ported clang, QNX's own headers, C start files and link libraries are not in the package (they are under the SDP license): scripts/target-sysroot copies them from your SDP to /usr/local/qnx-sysroot. License: GPL-3.0-or-later; the run-time (libgnat, libgnarl, libgcc) has the GCC Runtime Library Exception 3.1, so programs compiled with it keep their own license.
-- as and ld are run, not linked
+- as and ld are run, not linked. A program links with the Ada run-time: the static one (the default) and libgcc.a are in this component's -dev package, as every *.a; the shared one (gnatbind -shared) is the gnat-runtime component's, which adalib/libgnat.so points to. Without them gnatmake and gprbuild stop at "cannot find -lgnat".
 - Three compilers: GNAT 14 of this machine for the generators (gen_il, xsnamest); the GNAT cross compiler for the Ada and C parts; the SDP's C++ compiler for the C++ parts (the GNAT cross toolchain has none).
 - !/bin/bash
 - the flags of configure, once more for the Ada tools
@@ -263,6 +263,8 @@ PASS gnat
    - gnatchop: three units
    - gcc compiles C
    - …: known answers
+   - the static one does not need libgnat-14.so
+   - the shared one needs libgnat-14.so
    - a type error is refused at line 4
 
 Results recorded in [`tests/results/`](../../tests/results/) (`scripts/record-results`, `scripts/verify-on-target`):
@@ -271,8 +273,10 @@ Results recorded in [`tests/results/`](../../tests/results/) (`scripts/record-re
 |---|---|---|---|---|---|---|
 | aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | gnat 14.3.0-r0 | ❌ FAIL | 2026-12-29 | [log](../../tests/logs/8.0.6/aarch64le/gnat-14.3.0-r0.log) |
 | aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | gnat 14.3.0-r1 | ✅ PASS | 2026-12-29 | [log](../../tests/logs/8.0.6/aarch64le/gnat-14.3.0-r1.log) |
+| aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | gnat 14.3.0-r2 | ✅ PASS | 2026-12-30 | [log](../../tests/logs/8.0.6/aarch64le/gnat-14.3.0-r2.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | gnat 14.3.0-r0 | ❌ FAIL | 2026-12-29 | [log](../../tests/logs/8.0.6/x86_64/gnat-14.3.0-r0.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | gnat 14.3.0-r1 | ✅ PASS | 2026-12-29 | [log](../../tests/logs/8.0.6/x86_64/gnat-14.3.0-r1.log) |
+| x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | gnat 14.3.0-r2 | ✅ PASS | 2026-12-30 | [log](../../tests/logs/8.0.6/x86_64/gnat-14.3.0-r2.log) |
 
 The targets are stock QNX SDP 8.0 QEMU images; [docs/qemu-test-vms.md](../../docs/qemu-test-vms.md) shows how to build the same ones and run the same commands yourself.
 
@@ -300,8 +304,11 @@ TARBALL=https://ftp.gnu.org/gnu/gcc/gcc-14.3.0/gcc-14.3.0.tar.xz
 SHA256=e0dc77297625631ac8e50fa92fffefe899a4eb702592da5c32ef04e2293aca3a
 BUILDSYS=custom
 DEPS="gnat-runtime gprbuild gmp mpfr mpc libiconv zlib zstd"
-# as and ld are run, not linked
-RUNTIME_DEPS="binutils"
+# as and ld are run, not linked. A program links with the Ada run-time: the static one
+# (the default) and libgcc.a are in this component's -dev package, as every *.a; the
+# shared one (gnatbind -shared) is the gnat-runtime component's, which adalib/libgnat.so
+# points to. Without them gnatmake and gprbuild stop at "cannot find -lgnat".
+RUNTIME_DEPS="binutils gnat-runtime gnat-dev"
 . "$WS/ports/gprbuild/files/ada-env.sh"
 _GP="$PREFIX/gnat"
 

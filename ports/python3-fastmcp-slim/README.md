@@ -1,4 +1,4 @@
-# python3-fastmcp-slim 4.2.11
+# python3-fastmcp-slim 4.2.12
 
 > FastMCP framework code: MCP servers and clients from Python functions
 
@@ -6,8 +6,8 @@
 
 | | |
 |---|---|
-| Upstream | https://files.pythonhosted.org/packages/24/9a/136f034a821ce1382911ebae93a5a5f27407a36da4b5760db5824afdacc7/fastmcp_slim-4.2.11-py3-none-any.whl |
-| SHA-256 | `a7ca6d08c609a645ffb8931c37b4a5c7efbabdc8a965871f9ae3885c658e3649` |
+| Upstream | https://files.pythonhosted.org/packages/76/29/c6c46aa7c2241211f149c7abbabecb96193ed0905e2c0ab8f9b8a0598a20/fastmcp_slim-4.2.12-py3-none-any.whl |
+| SHA-256 | `9f76ccaa55ca779a5cd0e8f332f64965e5a57a5199810515248fd148779da006` |
 | Build system | custom (see recipe) |
 | QNX patches | 0 |
 | Build dependencies | [`python3`](../python3/) [`python3-exceptiongroup`](../python3-exceptiongroup/) [`python3-mcp-types`](../python3-mcp-types/) [`python3-platformdirs`](../python3-platformdirs/) [`python3-pydantic`](../python3-pydantic/) [`python3-pydantic-settings`](../python3-pydantic-settings/) [`python3-email-validator`](../python3-email-validator/) [`python3-python-dotenv`](../python3-python-dotenv/) [`python3-rich`](../python3-rich/) [`python3-typing-extensions`](../python3-typing-extensions/) |
@@ -79,10 +79,10 @@ source ./env.sh aarch64le              # or x86_64; once per shell
 ### 2. Get the upstream source
 
 ```bash
-URL=https://files.pythonhosted.org/packages/24/9a/136f034a821ce1382911ebae93a5a5f27407a36da4b5760db5824afdacc7/fastmcp_slim-4.2.11-py3-none-any.whl
+URL=https://files.pythonhosted.org/packages/76/29/c6c46aa7c2241211f149c7abbabecb96193ed0905e2c0ab8f9b8a0598a20/fastmcp_slim-4.2.12-py3-none-any.whl
 mkdir -p dist src/python3-fastmcp-slim
 curl -fL -o dist/$(basename $URL) $URL
-echo "a7ca6d08c609a645ffb8931c37b4a5c7efbabdc8a965871f9ae3885c658e3649  dist/$(basename $URL)" | sha256sum -c -
+echo "9f76ccaa55ca779a5cd0e8f332f64965e5a57a5199810515248fd148779da006  dist/$(basename $URL)" | sha256sum -c -
 tar xf dist/$(basename $URL) -C src/python3-fastmcp-slim --strip-components=1
 ```
 
@@ -201,15 +201,17 @@ Results recorded in [`tests/results/`](../../tests/results/) (`scripts/record-re
 | aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | python3-fastmcp-slim 4.2.8-r0 | ✅ PASS | 2026-12-12 | [log](../../tests/logs/8.0.6/aarch64le/python3-fastmcp-slim-4.2.8-r0.log) |
 | aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | python3-fastmcp-slim 4.2.10-r0 | ✅ PASS | 2026-12-21 | [log](../../tests/logs/8.0.6/aarch64le/python3-fastmcp-slim-4.2.10-r0.log) |
 | aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | python3-fastmcp-slim 4.2.11-r0 | ✅ PASS | 2026-12-29 | [log](../../tests/logs/8.0.6/aarch64le/python3-fastmcp-slim-4.2.11-r0.log) |
+| aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | python3-fastmcp-slim 4.2.12-r0 | ✅ PASS | 2026-12-31 | [log](../../tests/logs/8.0.6/aarch64le/python3-fastmcp-slim-4.2.12-r0.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | python3-fastmcp-slim 4.2.8-r0 | ✅ PASS | 2026-12-12 | [log](../../tests/logs/8.0.6/x86_64/python3-fastmcp-slim-4.2.8-r0.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | python3-fastmcp-slim 4.2.10-r0 | ✅ PASS | 2026-12-21 | [log](../../tests/logs/8.0.6/x86_64/python3-fastmcp-slim-4.2.10-r0.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | python3-fastmcp-slim 4.2.11-r0 | ✅ PASS | 2026-12-29 | [log](../../tests/logs/8.0.6/x86_64/python3-fastmcp-slim-4.2.11-r0.log) |
+| x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | python3-fastmcp-slim 4.2.12-r0 | ✅ PASS | 2026-12-31 | [log](../../tests/logs/8.0.6/x86_64/python3-fastmcp-slim-4.2.12-r0.log) |
 
 The targets are stock QNX SDP 8.0 QEMU images; [docs/qemu-test-vms.md](../../docs/qemu-test-vms.md) shows how to build the same ones and run the same commands yourself.
 
 ## Versions
 
-This recipe builds **4.2.11**. Kept from earlier: `4.2.10` ([recipe and patches](versions/4.2.10/)), `4.2.8` ([recipe and patches](versions/4.2.8/)). Every version stays available: packages in `dists/8.0/<arch>/` (`apk add python3-fastmcp-slim=<version>`), sources in `ported/python3-fastmcp-slim/<version>/`, results per version in `tests/results/`. Newer upstream releases: `scripts/check-updates python3-fastmcp-slim`; port one with `scripts/port-update python3-fastmcp-slim`.
+This recipe builds **4.2.12**. Kept from earlier: `4.2.10` ([recipe and patches](versions/4.2.10/)), `4.2.11` ([recipe and patches](versions/4.2.11/)), `4.2.8` ([recipe and patches](versions/4.2.8/)). Every version stays available: packages in `dists/8.0/<arch>/` (`apk add python3-fastmcp-slim=<version>`), sources in `ported/python3-fastmcp-slim/<version>/`, results per version in `tests/results/`. Newer upstream releases: `scripts/check-updates python3-fastmcp-slim`; port one with `scripts/port-update python3-fastmcp-slim`.
 
 <details><summary>recipe.sh</summary>
 
@@ -225,9 +227,9 @@ This recipe builds **4.2.11**. Kept from earlier: `4.2.10` ([recipe and patches]
 # (qnx_py_scripts); it needs the fastmcp port's dependencies.
 # Pure Python: the published wheel is platform independent, so it is
 # installed as released (see scripts/lib/pywheel.sh).
-VERSION=4.2.11
-TARBALL=https://files.pythonhosted.org/packages/24/9a/136f034a821ce1382911ebae93a5a5f27407a36da4b5760db5824afdacc7/fastmcp_slim-4.2.11-py3-none-any.whl
-SHA256=a7ca6d08c609a645ffb8931c37b4a5c7efbabdc8a965871f9ae3885c658e3649
+VERSION=4.2.12
+TARBALL=https://files.pythonhosted.org/packages/76/29/c6c46aa7c2241211f149c7abbabecb96193ed0905e2c0ab8f9b8a0598a20/fastmcp_slim-4.2.12-py3-none-any.whl
+SHA256=9f76ccaa55ca779a5cd0e8f332f64965e5a57a5199810515248fd148779da006
 DEPS="python3 python3-exceptiongroup python3-mcp-types python3-platformdirs python3-pydantic python3-pydantic-settings python3-email-validator python3-python-dotenv python3-rich python3-typing-extensions"
 # Python modules are imported, not linked: what they need is named here.
 RUNTIME_DEPS="python3 python3-exceptiongroup python3-mcp-types python3-platformdirs python3-pydantic python3-pydantic-settings python3-email-validator python3-python-dotenv python3-rich python3-typing-extensions"

@@ -8,7 +8,7 @@
 |---|---|
 | Upstream | https://github.com/alibaba/MNN.git (tag `3.6.2`) |
 | Build system | CMake |
-| QNX patches | 0 |
+| QNX patches | 2 |
 | Build dependencies | none |
 | Run-time dependencies | none (QNX SDP only) |
 | Targets | QNX SDP 8.0 — `aarch64le`, `x86_64` |
@@ -78,7 +78,34 @@ git clone --depth 1 -b 3.6.2 --recurse-submodules --shallow-submodules \
 
 ### 3. Apply the QNX patches
 
-None — the upstream source builds for QNX unmodified; everything QNX-specific is in the configuration below and in the shared toolchain files.
+2 patch(es), each a separate file in [`patches/`](patches/), applied in order:
+
+```bash
+patch -p1 -d src/mnn < ports/mnn/patches/0001-qnx-vulkan-install-and-loader-name.patch
+patch -p1 -d src/mnn < ports/mnn/patches/0002-vulkan-check-storage-image-feature.patch
+```
+
+**[`0001-qnx-vulkan-install-and-loader-name.patch`](patches/0001-qnx-vulkan-install-and-loader-name.patch)** — Vulkan backend: install it, and open the loader by its soname on QNX.
+
+> With MNN_SEP_BUILD the Vulkan backend is a shared library of its own,
+> libMNN_Vulkan.so, but only libMNN and libMNN_Express have install rules.
+>
+> The backend opens the Vulkan loader at run time and looks for libvulkan.so
+> only. That is the name for the linker: a QNX image need not have it next to
+> libvulkan.so.1. The soname is tried first.
+
+Touches: `source/backend/vulkan/CMakeLists.txt`, `source/backend/vulkan/runtime/vulkan_wrapper.cpp` · Upstream status: QNX-specific
+
+**[`0002-vulkan-check-storage-image-feature.patch`](patches/0002-vulkan-check-storage-image-feature.patch)** — Vulkan: check for shaderStorageImageWriteWithoutFormat.
+
+> The device was created with this optional feature requested without asking
+> whether the GPU has it. Where it is missing (Broadcom V3D) vkCreateDevice
+> fails with VK_ERROR_FEATURE_NOT_PRESENT and no hint of the cause. Most of the
+> image shaders are compiled to need it, so it cannot simply be left out: say
+> so, and leave the device uncreated -- the session then runs on the CPU, as
+> without a Vulkan driver.
+
+Touches: `source/backend/vulkan/component/VulkanDevice.cpp` · Upstream status: Pending
 
 ### 4. Configure, build and install into the staging tree
 
@@ -92,7 +119,8 @@ cmake -S src/mnn -B build/$QNX_ARCH/mnn -G Ninja \
       -DMNN_SEP_BUILD=ON \
       -DMNN_USE_THREAD_POOL=ON \
       -DMNN_OPENMP=OFF \
-      -DMNN_VULKAN=OFF \
+      -DMNN_VULKAN=ON \
+      -DMNN_USE_SYSTEM_LIB=OFF \
       -DMNN_OPENCL=OFF \
       -DMNN_OPENGL=OFF \
       -DMNN_BUILD_CONVERTER=OFF \
@@ -106,18 +134,19 @@ DESTDIR=$STAGE cmake --install build/$QNX_ARCH/mnn
 
 Why the configuration looks like this (from [`recipe.sh`](recipe.sh)):
 
-- MNN: Alibaba's lightweight deep-learning inference engine (CPU), as the shared libraries libMNN and libMNN_Express (the express API that builds and runs graphs in code, and the Module API). QNX's changes (github.com/qnx-ports/MNN, "add compatibility support for QNX Neutrino") are upstream since 3.1.2.
-- Threads through MNN's own pool: QNX's GCC has no OpenMP runtime. No GPU backends (no Vulkan or OpenCL in the SDP), no model converter (it would need its own protobuf), no tools (MNN does not install them). -fPIC: the library is linked from CMake object libraries, which on x86_64 are not PIC by themselves.
+- MNN: Alibaba's lightweight deep-learning inference engine, as the shared libraries libMNN (CPU) and libMNN_Express (the express API that builds and runs graphs in code, and the Module API), and the Vulkan backend libMNN_Vulkan. QNX's changes (github.com/qnx-ports/MNN, "add compatibility support for QNX Neutrino") are upstream since 3.1.2.
+- Threads through MNN's own pool: QNX's GCC has no OpenMP runtime. No OpenCL or OpenGL backend, no model converter (it would need its own protobuf), no tools (MNN does not install them). -fPIC: the library is linked from CMake object libraries, which on x86_64 are not PIC by themselves. Vulkan: a library of its own (MNN_SEP_BUILD), which libMNN neither links nor opens. A program that wants the GPU links libMNN_Vulkan or opens it with dlopen() -- loading it registers the backend -- and asks for MNN_FORWARD_VULKAN (or MNN_FORWARD_AUTO); every other program computes on the CPU as before. libMNN_Vulkan does not link the Vulkan loader (MNN_USE_SYSTEM_LIB=OFF, upstream's default): it opens libvulkan.so.1 when a session asks for the backend, and without a loader or a device MNN falls back to the CPU. The image shaders need a GPU that writes storage images without a format (shaderStorageImageWriteWithoutFormat); without that, as on Broadcom's V3D, MNN says so and computes on the CPU (patch 0002). Its shaders are in the source tree as SPIR-V, and it has its own copy of the Vulkan headers: nothing more is needed to build it. On a board the SDP's Vulkan loader needs QNX Screen running: without it the SDP's libraries end the process that opens a Vulkan device.
 
 Or all of steps 2–4 at once: `./scripts/qnxbuild -a $QNX_ARCH mnn`.
 
 ### 5. What it installs
 
-22 files under `/usr/local`: 2 shared-library entries, 20 headers.
+23 files under `/usr/local`: 3 shared-library entries, 20 headers.
 
 ```
 /usr/local/lib/libMNN.so
 /usr/local/lib/libMNN_Express.so
+/usr/local/lib/libMNN_Vulkan.so
 ```
 
 The complete list is `stage/<arch>/.manifest/mnn` after a build.
@@ -187,6 +216,11 @@ PASS mnn
    - model loaded by the Interpreter
    - session ran (2 threads)
    - Interpreter session output matches the reference
+   - Vulkan asked for, its library not loaded: the CPU computes, same result
+   - libMNN_Vulkan.so loads, with or without a Vulkan loader
+   - Vulkan: the session output matches the reference
+   - without a Vulkan device: the session falls back to the CPU, same result
+   - a CPU session stays on the CPU
 
 Results recorded in [`tests/results/`](../../tests/results/) (`scripts/record-results`, `scripts/verify-on-target`):
 
@@ -195,9 +229,13 @@ Results recorded in [`tests/results/`](../../tests/results/) (`scripts/record-re
 | aarch64le | QEMU aarch64le, vanilla mkqnximage image | apk:local-dists | mnn 3.6.2-r0 | ✅ PASS | 2026-11-01 | [log](../../tests/logs/aarch64le/mnn-3.6.2-r0.log) |
 | aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | mnn 3.6.2-r0 | ✅ PASS | 2026-11-24 | [log](../../tests/logs/8.0.6/aarch64le/mnn-3.6.2-r0.log) |
 | aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | mnn 3.6.2-r1 | ✅ PASS | 2026-11-27 | [log](../../tests/logs/8.0.6/aarch64le/mnn-3.6.2-r1.log) |
+| aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | mnn 3.6.2-r2 | ✅ PASS | 2026-12-30 | [log](../../tests/logs/8.0.6/aarch64le/mnn-3.6.2-r2.log) |
+| aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | mnn 3.6.2-r3 | ✅ PASS | 2026-12-30 | [log](../../tests/logs/8.0.6/aarch64le/mnn-3.6.2-r3.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image | apk:local-dists | mnn 3.6.2-r0 | ✅ PASS | 2026-11-01 | [log](../../tests/logs/x86_64/mnn-3.6.2-r0.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | mnn 3.6.2-r0 | ✅ PASS | 2026-11-24 | [log](../../tests/logs/8.0.6/x86_64/mnn-3.6.2-r0.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | mnn 3.6.2-r1 | ✅ PASS | 2026-11-27 | [log](../../tests/logs/8.0.6/x86_64/mnn-3.6.2-r1.log) |
+| x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | mnn 3.6.2-r2 | ✅ PASS | 2026-12-30 | [log](../../tests/logs/8.0.6/x86_64/mnn-3.6.2-r2.log) |
+| x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | mnn 3.6.2-r3 | ✅ PASS | 2026-12-30 | [log](../../tests/logs/8.0.6/x86_64/mnn-3.6.2-r3.log) |
 
 The targets are stock QNX SDP 8.0 QEMU images; [docs/qemu-test-vms.md](../../docs/qemu-test-vms.md) shows how to build the same ones and run the same commands yourself.
 
@@ -208,21 +246,35 @@ This recipe builds **3.6.2**. Every version stays available: packages in `dists/
 <details><summary>recipe.sh</summary>
 
 ```bash
-# MNN: Alibaba's lightweight deep-learning inference engine (CPU), as the
-# shared libraries libMNN and libMNN_Express (the express API that builds and
-# runs graphs in code, and the Module API). QNX's changes
+# MNN: Alibaba's lightweight deep-learning inference engine, as the shared
+# libraries libMNN (CPU) and libMNN_Express (the express API that builds and
+# runs graphs in code, and the Module API), and the Vulkan backend
+# libMNN_Vulkan. QNX's changes
 # (github.com/qnx-ports/MNN, "add compatibility support for QNX Neutrino") are
 # upstream since 3.1.2.
 VERSION=3.6.2; GIT=https://github.com/alibaba/MNN.git; REF=3.6.2
 DEPS=""
 BUILDSYS=cmake
-# Threads through MNN's own pool: QNX's GCC has no OpenMP runtime. No GPU
-# backends (no Vulkan or OpenCL in the SDP), no model converter (it would
+# Threads through MNN's own pool: QNX's GCC has no OpenMP runtime. No OpenCL
+# or OpenGL backend, no model converter (it would
 # need its own protobuf), no tools (MNN does not install them). -fPIC: the
 # library is linked from CMake object libraries, which on x86_64 are not PIC
 # by themselves.
+# Vulkan: a library of its own (MNN_SEP_BUILD), which libMNN neither links nor
+# opens. A program that wants the GPU links libMNN_Vulkan or opens it with
+# dlopen() -- loading it registers the backend -- and asks for
+# MNN_FORWARD_VULKAN (or MNN_FORWARD_AUTO); every other program computes on
+# the CPU as before. libMNN_Vulkan does not link the Vulkan loader
+# (MNN_USE_SYSTEM_LIB=OFF, upstream's default): it opens libvulkan.so.1 when a
+# session asks for the backend, and without a loader or a device MNN falls
+# back to the CPU. The image shaders need a GPU that writes storage images
+# without a format (shaderStorageImageWriteWithoutFormat); without that, as on
+# Broadcom's V3D, MNN says so and computes on the CPU (patch 0002). Its shaders are in the source tree as SPIR-V, and it has
+# its own copy of the Vulkan headers: nothing more is needed to build it.
+# On a board the SDP's Vulkan loader needs QNX Screen running: without it the
+# SDP's libraries end the process that opens a Vulkan device.
 CMAKE_ARGS_EXTRA=( -DMNN_BUILD_SHARED_LIBS=ON -DCMAKE_POSITION_INDEPENDENT_CODE=ON -DMNN_SEP_BUILD=ON -DMNN_USE_THREAD_POOL=ON -DMNN_OPENMP=OFF
-                   -DMNN_VULKAN=OFF -DMNN_OPENCL=OFF -DMNN_OPENGL=OFF -DMNN_BUILD_CONVERTER=OFF
+                   -DMNN_VULKAN=ON -DMNN_USE_SYSTEM_LIB=OFF -DMNN_OPENCL=OFF -DMNN_OPENGL=OFF -DMNN_BUILD_CONVERTER=OFF
                    -DMNN_BUILD_TOOLS=OFF -DMNN_BUILD_DEMO=OFF -DMNN_BUILD_TEST=OFF -DMNN_BUILD_BENCHMARK=OFF )
 ```
 </details>

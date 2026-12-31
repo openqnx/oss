@@ -1,27 +1,27 @@
 The calling thread's stack bounds on QNX
 
-th_stack_floor() exists for Linux, macOS and Windows only; elsewhere the
-callers are to fall back to a level count. js/minify.c calls it without that
-check, so on QNX the module was built with an undefined symbol and "import
-turbohtml" failed ("unknown symbol: th_stack_floor"). QNX keeps the low
+th_stack_floor() exists for Linux, macOS, Windows, the BSDs and illumos only;
+elsewhere the callers fall back to a level count, which does not know how much
+stack the thread has (a QNX thread has 256 KiB by default). QNX keeps the low
 address and the size of each thread's stack in its thread-local storage
 (<sys/storage.h>), so the function is provided for QNX as well, and every
-recursive walk uses the real bound (a QNX thread has 256 KiB by default).
+recursive walk uses the real bound.
 
 Upstream-Status: Pending
 
 --- a/src/turbohtml/_c/core/stack.h
 +++ b/src/turbohtml/_c/core/stack.h
-@@ -35,7 +35,7 @@
- #define TH_FRAME_ADDRESS() ((uintptr_t)__builtin_frame_address(0))
+@@ -39,7 +39,8 @@
+ #define TH_STACK_BSD 1
  #endif
  
--#if defined(__linux__) || defined(__APPLE__) || defined(_WIN32)
-+#if defined(__linux__) || defined(__APPLE__) || defined(_WIN32) || defined(__QNX__)
- /* The platforms whose threads report their stack bounds; elsewhere callers fall back to a level count. */
- #define TH_STACK_FLOOR 1
- 
-@@ -51,6 +51,9 @@
+-#if (defined(__linux__) || defined(__APPLE__) || defined(_WIN32) || defined(__sun) || defined(TH_STACK_BSD)) &&        \
++#if (defined(__linux__) || defined(__APPLE__) || defined(_WIN32) || defined(__sun) || defined(TH_STACK_BSD) ||        \
++     defined(__QNX__)) &&                                                                                              \
+     !defined(TH_NO_STACK_BOUNDS)
+ /* The platforms whose threads report their stack bounds; elsewhere callers fall back to a level count.
+    TH_NO_STACK_BOUNDS builds that fallback on a platform that has bounds, so CI compiles it. */
+@@ -57,6 +58,9 @@
  #define TH_STACK_THREAD_LOCAL __declspec(thread)
  #else
  #include <pthread.h>
@@ -30,14 +30,14 @@ Upstream-Status: Pending
 +#endif
  #define TH_STACK_THREAD_LOCAL _Thread_local
  #endif
- #if defined(__linux__) && !defined(__GLIBC__) && !defined(__ANDROID__)
-@@ -83,6 +86,9 @@
+ #if defined(__sun)
+@@ -100,6 +104,9 @@
      pthread_t self = pthread_self();
      size_t size = pthread_get_stacksize_np(self);
      uintptr_t lowest = (uintptr_t)pthread_get_stackaddr_np(self) - size; /* the address is the stack's high end */
 +#elif defined(__QNX__)
 +    uintptr_t lowest = (uintptr_t)__tls()->__stackaddr + __tls()->__guardsize; /* the stack's low end */
 +    size_t size = __tls()->__stacksize;
- #else
-     pthread_attr_t attr;
-     if (pthread_getattr_np(pthread_self(), &attr) != 0) { /* GCOVR_EXCL_BR_LINE: fails only without /proc or memory */
+ #elif defined(__sun) || defined(__OpenBSD__)
+     stack_t segment;
+ #if defined(__sun)

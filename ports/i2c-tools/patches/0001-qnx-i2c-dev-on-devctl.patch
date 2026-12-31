@@ -1,0 +1,854 @@
+QNX: carry the i2c-dev requests out with the I2C devctl() commands
+
+The library and the tools are written against the i2c-dev character devices
+of Linux: ioctl(I2C_SLAVE), ioctl(I2C_FUNCS), ioctl(I2C_SMBUS) and
+ioctl(I2C_RDWR) on /dev/i2c-N, with the definitions of <linux/i2c.h> and
+<linux/i2c-dev.h>. QNX has neither the headers nor the requests. A QNX I2C
+driver is a resource manager (/dev/i2cN) that takes the devctl() commands of
+the public header <hw/i2c.h>; each command names the slave address and
+carries the data behind a small header.
+
+lib/qnx-i2c-dev.c adds i2c_qnx_ioctl(), which takes the i2c-dev requests and
+carries them out with DCMD_I2C_SEND, DCMD_I2C_RECV and DCMD_I2C_SENDRECV
+(write, repeated start, read), so the SMBus functions of the library and the
+tools stay as they are:
+
+ - I2C_SLAVE, I2C_SLAVE_FORCE and I2C_TENBIT are remembered per file
+   descriptor, because the driver keeps no address;
+ - I2C_FUNCS asks the driver (DCMD_I2C_DRIVER_INFO) and reports I2C, the
+   SMBus byte, byte data, word data, process call, block write and I2C block
+   transfers, and 10 bit addresses when the driver has them;
+ - I2C_RDWR sends the messages in their order; a write followed by a read
+   from the same address is one DCMD_I2C_SENDRECV.
+
+Left out of the functionality mask and refused with ENOTSUP, because the
+QNX commands cannot express them: the quick command and any other transfer
+of no bytes (the drivers report it done without a start condition on the
+bus, so it would always "succeed"), the SMBus block read and the block
+process call (the slave gives the length inside the transfer) and packet
+error checking.
+
+include/i2c/qnx-i2c-dev.h (installed on QNX) has the names of the i2c-dev
+interface and the declaration; <i2c/smbus.h> includes it there in place of
+the Linux headers. include/linux/*.h are used for the build only, so that
+the sources of the tools include what they include on Linux; they map
+ioctl() to i2c_qnx_ioctl(). The build takes the new file, the header and two
+more exported symbols with QNX=1; without it nothing changes.
+
+Upstream-Status: QNX-specific
+
+--- a/include/Module.mk
++++ b/include/Module.mk
+@@ -10,6 +10,10 @@
+ INCLUDE_DIR	:= include
+ 
+ INCLUDE_TARGETS	:= i2c/smbus.h
++# QNX: the i2c-dev interface for programs that use the library
++ifeq ($(QNX),1)
++INCLUDE_TARGETS	+= i2c/qnx-i2c-dev.h
++endif
+ 
+ #
+ # Commands
+--- a/include/i2c/qnx-i2c-dev.h
++++ b/include/i2c/qnx-i2c-dev.h
+@@ -0,0 +1,191 @@
++/*
++    qnx-i2c-dev.h - the i2c-dev interface of the I2C tools on QNX
++
++    This library is free software; you can redistribute it and/or modify
++    it under the terms of the GNU Lesser General Public License as published
++    by the Free Software Foundation; either version 2.1 of the License, or
++    (at your option) any later version.
++
++    This library is distributed in the hope that it will be useful,
++    but WITHOUT ANY WARRANTY; without even the implied warranty of
++    MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
++    GNU Lesser General Public License for more details.
++*/
++
++/*
++ * The tools and the library are written against the i2c-dev character
++ * devices of Linux: ioctl(I2C_SLAVE), ioctl(I2C_FUNCS), ioctl(I2C_SMBUS)
++ * and ioctl(I2C_RDWR) on /dev/i2c-N. QNX has no such requests. Its I2C
++ * drivers are resource managers (/dev/i2cN) that take the devctl()
++ * commands of <hw/i2c.h>, each of which names the slave address and
++ * carries the data.
++ *
++ * This header gives the names the code uses (the request numbers, message
++ * flags, functionality bits and structures of the i2c-dev interface) and
++ * i2c_qnx_ioctl(), which carries the requests out with DCMD_I2C_SEND,
++ * DCMD_I2C_RECV and DCMD_I2C_SENDRECV. A program that uses libi2c on QNX
++ * opens /dev/i2cN and calls i2c_qnx_ioctl(fd, I2C_SLAVE, address) where it
++ * would call ioctl() on Linux; the i2c_smbus_*() functions are unchanged.
++ *
++ * The names and the values of the definitions below (request numbers,
++ * I2C_M_*, I2C_FUNC_*, I2C_SMBUS_* and the layout of the structures) are
++ * those of the i2c-dev user space interface of Linux, <linux/i2c.h> and
++ * <linux/i2c-dev.h> (Linux uapi), so that code written for that interface
++ * compiles unchanged. The comments are written for this file.
++ */
++
++#ifndef LIB_I2C_QNX_I2C_DEV_H
++#define LIB_I2C_QNX_I2C_DEV_H
++
++#include <stdint.h>
++
++#ifdef __cplusplus
++extern "C" {
++#endif
++
++typedef uint8_t __u8;
++typedef uint16_t __u16;
++typedef uint32_t __u32;
++typedef int32_t __s32;
++
++/* One message of an I2C_RDWR request */
++struct i2c_msg {
++	__u16 addr;	/* slave address */
++	__u16 flags;
++#define I2C_M_RD		0x0001	/* read from the slave */
++#define I2C_M_TEN		0x0010	/* addr is a 10 bit address */
++#define I2C_M_DMA_SAFE		0x0200
++#define I2C_M_RECV_LEN		0x0400
++#define I2C_M_NO_RD_ACK		0x0800
++#define I2C_M_IGNORE_NAK	0x1000
++#define I2C_M_REV_DIR_ADDR	0x2000
++#define I2C_M_NOSTART		0x4000
++#define I2C_M_STOP		0x8000
++	__u16 len;	/* number of bytes */
++	__u8 *buf;
++};
++
++/* What a bus can do (I2C_FUNCS) */
++#define I2C_FUNC_I2C			0x00000001
++#define I2C_FUNC_10BIT_ADDR		0x00000002
++#define I2C_FUNC_PROTOCOL_MANGLING	0x00000004
++#define I2C_FUNC_SMBUS_PEC		0x00000008
++#define I2C_FUNC_NOSTART		0x00000010
++#define I2C_FUNC_SLAVE			0x00000020
++#define I2C_FUNC_SMBUS_BLOCK_PROC_CALL	0x00008000
++#define I2C_FUNC_SMBUS_QUICK		0x00010000
++#define I2C_FUNC_SMBUS_READ_BYTE	0x00020000
++#define I2C_FUNC_SMBUS_WRITE_BYTE	0x00040000
++#define I2C_FUNC_SMBUS_READ_BYTE_DATA	0x00080000
++#define I2C_FUNC_SMBUS_WRITE_BYTE_DATA	0x00100000
++#define I2C_FUNC_SMBUS_READ_WORD_DATA	0x00200000
++#define I2C_FUNC_SMBUS_WRITE_WORD_DATA	0x00400000
++#define I2C_FUNC_SMBUS_PROC_CALL	0x00800000
++#define I2C_FUNC_SMBUS_READ_BLOCK_DATA	0x01000000
++#define I2C_FUNC_SMBUS_WRITE_BLOCK_DATA	0x02000000
++#define I2C_FUNC_SMBUS_READ_I2C_BLOCK	0x04000000
++#define I2C_FUNC_SMBUS_WRITE_I2C_BLOCK	0x08000000
++#define I2C_FUNC_SMBUS_HOST_NOTIFY	0x10000000
++
++#define I2C_FUNC_SMBUS_BYTE		(I2C_FUNC_SMBUS_READ_BYTE | \
++					 I2C_FUNC_SMBUS_WRITE_BYTE)
++#define I2C_FUNC_SMBUS_BYTE_DATA	(I2C_FUNC_SMBUS_READ_BYTE_DATA | \
++					 I2C_FUNC_SMBUS_WRITE_BYTE_DATA)
++#define I2C_FUNC_SMBUS_WORD_DATA	(I2C_FUNC_SMBUS_READ_WORD_DATA | \
++					 I2C_FUNC_SMBUS_WRITE_WORD_DATA)
++#define I2C_FUNC_SMBUS_BLOCK_DATA	(I2C_FUNC_SMBUS_READ_BLOCK_DATA | \
++					 I2C_FUNC_SMBUS_WRITE_BLOCK_DATA)
++#define I2C_FUNC_SMBUS_I2C_BLOCK	(I2C_FUNC_SMBUS_READ_I2C_BLOCK | \
++					 I2C_FUNC_SMBUS_WRITE_I2C_BLOCK)
++
++/* The data of an SMBus transfer */
++#define I2C_SMBUS_BLOCK_MAX	32
++union i2c_smbus_data {
++	__u8 byte;
++	__u16 word;
++	/* block[0] is the length, one more byte for a checksum */
++	__u8 block[I2C_SMBUS_BLOCK_MAX + 2];
++};
++
++#define I2C_SMBUS_READ	1
++#define I2C_SMBUS_WRITE	0
++
++/* SMBus transfer types */
++#define I2C_SMBUS_QUICK			0
++#define I2C_SMBUS_BYTE			1
++#define I2C_SMBUS_BYTE_DATA		2
++#define I2C_SMBUS_WORD_DATA		3
++#define I2C_SMBUS_PROC_CALL		4
++#define I2C_SMBUS_BLOCK_DATA		5
++#define I2C_SMBUS_I2C_BLOCK_BROKEN	6
++#define I2C_SMBUS_BLOCK_PROC_CALL	7
++#define I2C_SMBUS_I2C_BLOCK_DATA	8
++
++/* The requests */
++#define I2C_RETRIES	0x0701
++#define I2C_TIMEOUT	0x0702
++#define I2C_SLAVE	0x0703	/* the slave address of the transfers */
++#define I2C_TENBIT	0x0704	/* 0: 7 bit addresses, other: 10 bit */
++#define I2C_FUNCS	0x0705	/* unsigned long *: I2C_FUNC_* bits */
++#define I2C_SLAVE_FORCE	0x0706
++#define I2C_RDWR	0x0707	/* struct i2c_rdwr_ioctl_data * */
++#define I2C_PEC		0x0708
++#define I2C_SMBUS	0x0720	/* struct i2c_smbus_ioctl_data * */
++
++struct i2c_smbus_ioctl_data {
++	__u8 read_write;
++	__u8 command;
++	__u32 size;
++	union i2c_smbus_data *data;
++};
++
++struct i2c_rdwr_ioctl_data {
++	struct i2c_msg *msgs;
++	__u32 nmsgs;
++};
++
++#define I2C_RDWR_IOCTL_MAX_MSGS	42
++#define I2C_RDRW_IOCTL_MAX_MSGS	I2C_RDWR_IOCTL_MAX_MSGS
++
++/*
++ * The requests above on a QNX I2C device (/dev/i2cN). Returns what ioctl()
++ * returns on Linux: 0, or the number of messages for I2C_RDWR, or -1 with
++ * errno set.
++ *
++ *   I2C_SLAVE, I2C_SLAVE_FORCE, I2C_TENBIT
++ *		remembered for the file descriptor: a QNX driver keeps no
++ *		address, every command names it
++ *   I2C_FUNCS	I2C, the SMBus byte, byte data, word data, process call,
++ *		block write and I2C block transfers, and 10 bit addresses
++ *		when the driver reports them (DCMD_I2C_DRIVER_INFO; the
++ *		request fails on a file that is not an I2C driver)
++ *   I2C_SMBUS	read byte: DCMD_I2C_RECV; reads with a command byte and the
++ *		process call: DCMD_I2C_SENDRECV (repeated start); writes:
++ *		DCMD_I2C_SEND
++ *   I2C_RDWR	the messages one after the other; a write followed by a
++ *		read from the same address is one DCMD_I2C_SENDRECV
++ *
++ * Not available (not in the I2C_FUNCS mask, ENOTSUP): the quick command (a
++ * transfer of no data bytes; QNX drivers may complete it without putting
++ * the address on the bus), the SMBus block read and block process call (the
++ * slave gives the length inside the transfer), packet error checking
++ * (I2C_PEC), I2C_RETRIES, I2C_TIMEOUT, the message flags other than
++ * I2C_M_RD and I2C_M_TEN, and I2C_RDWR messages of no bytes. A message of
++ * more than 4096 bytes fails with EMSGSIZE. A driver may end every command
++ * with a stop condition: only the write-then-read pair is sure to be one
++ * transfer on the bus.
++ */
++extern int i2c_qnx_ioctl(int file, unsigned long request, ...);
++
++/*
++ * Forget what was remembered for a file descriptor. Call it before close()
++ * in a program that goes on to open other files: the next file may get the
++ * same number.
++ */
++extern void i2c_qnx_forget(int file);
++
++#ifdef __cplusplus
++}
++#endif
++
++#endif /* LIB_I2C_QNX_I2C_DEV_H */
+--- a/include/i2c/smbus.h
++++ b/include/i2c/smbus.h
+@@ -16,8 +16,13 @@
+ 
+ #define I2C_API_VERSION		0x100
+ 
++#ifdef __QNX__
++/* no <linux/i2c.h> there: the same definitions, and i2c_qnx_ioctl() */
++#include <i2c/qnx-i2c-dev.h>
++#else
+ #include <linux/types.h>
+ #include <linux/i2c.h>
++#endif
+ 
+ extern __s32 i2c_smbus_access(int file, char read_write, __u8 command,
+ 			      int size, union i2c_smbus_data *data);
+--- a/include/linux/i2c-dev.h
++++ b/include/linux/i2c-dev.h
+@@ -0,0 +1,14 @@
++/*
++ * Build only, not installed: stands in for <linux/i2c-dev.h>, which QNX does
++ * not have, so that the sources include what they include on Linux. The
++ * definitions are in <i2c/qnx-i2c-dev.h>.
++ */
++#ifdef __QNX__
++#include <i2c/qnx-i2c-dev.h>
++/* the i2c-dev requests are devctl() commands on QNX: lib/qnx-i2c-dev.c */
++#include <sys/ioctl.h>
++#undef ioctl
++#define ioctl i2c_qnx_ioctl
++#else
++#include_next <linux/i2c-dev.h>
++#endif
+--- a/include/linux/i2c.h
++++ b/include/linux/i2c.h
+@@ -0,0 +1,10 @@
++/*
++ * Build only, not installed: stands in for <linux/i2c.h>, which QNX does
++ * not have, so that the sources include what they include on Linux. The
++ * definitions are in <i2c/qnx-i2c-dev.h>.
++ */
++#ifdef __QNX__
++#include <i2c/qnx-i2c-dev.h>
++#else
++#include_next <linux/i2c.h>
++#endif
+--- a/include/linux/types.h
++++ b/include/linux/types.h
+@@ -0,0 +1,10 @@
++/*
++ * Build only, not installed: stands in for <linux/types.h>, which QNX does
++ * not have, so that the sources include what they include on Linux. The
++ * definitions are in <i2c/qnx-i2c-dev.h>.
++ */
++#ifdef __QNX__
++#include <i2c/qnx-i2c-dev.h>
++#else
++#include_next <linux/types.h>
++#endif
+--- a/lib/Module.mk
++++ b/lib/Module.mk
+@@ -27,6 +27,16 @@
+ LIB_SHLIBNAME	:= $(LIB_SHBASENAME).$(LIB_VER)
+ LIB_STLIBNAME	:= libi2c.a
+ 
++# QNX: the i2c-dev requests are carried out by qnx-i2c-dev.c
++LIB_OBJECTS	:= smbus.o
++LIB_MAP		:= libi2c.map
++LIB_HEADERS	:= $(INCLUDE_DIR)/i2c/smbus.h
++ifeq ($(QNX),1)
++LIB_OBJECTS	+= qnx-i2c-dev.o
++LIB_MAP		:= libi2c-qnx.map
++LIB_HEADERS	+= $(INCLUDE_DIR)/i2c/qnx-i2c-dev.h
++endif
++
+ LIB_TARGETS	:=
+ ifeq ($(BUILD_DYNAMIC_LIB),1)
+ LIB_LINKS	:= $(LIB_SHSONAME) $(LIB_SHBASENAME)
+@@ -47,8 +57,8 @@
+ # Libraries
+ #
+ 
+-$(LIB_DIR)/$(LIB_SHLIBNAME): $(LIB_DIR)/smbus.o
+-	$(CC) -shared $(LDFLAGS) -Wl,--version-script=$(LIB_DIR)/libi2c.map -Wl,-soname,$(LIB_SHSONAME) -o $@ $^ -lc
++$(LIB_DIR)/$(LIB_SHLIBNAME): $(addprefix $(LIB_DIR)/,$(LIB_OBJECTS))
++	$(CC) -shared $(LDFLAGS) -Wl,--version-script=$(LIB_DIR)/$(LIB_MAP) -Wl,-soname,$(LIB_SHSONAME) -o $@ $^ -lc
+ 
+ $(LIB_DIR)/$(LIB_SHSONAME): $(LIB_DIR)/$(LIB_SHLIBNAME)
+ 	$(RM) $@
+@@ -58,7 +68,7 @@
+ 	$(RM) $@
+ 	$(LN) $(LIB_SHLIBNAME) $@
+ 
+-$(LIB_DIR)/$(LIB_STLIBNAME): $(LIB_DIR)/smbus.ao
++$(LIB_DIR)/$(LIB_STLIBNAME): $(addprefix $(LIB_DIR)/,$(LIB_OBJECTS:.o=.ao))
+ 	$(RM) $@
+ 	$(AR) rcvs $@ $^
+ 
+@@ -68,10 +78,10 @@
+ # once again for the static library.
+ #
+ 
+-$(LIB_DIR)/smbus.o: $(LIB_DIR)/smbus.c $(INCLUDE_DIR)/i2c/smbus.h
++$(LIB_DIR)/%.o: $(LIB_DIR)/%.c $(LIB_HEADERS)
+ 	$(CC) $(SOCFLAGS) $(LIB_CFLAGS) -c $< -o $@
+ 
+-$(LIB_DIR)/smbus.ao: $(LIB_DIR)/smbus.c $(INCLUDE_DIR)/i2c/smbus.h
++$(LIB_DIR)/%.ao: $(LIB_DIR)/%.c $(LIB_HEADERS)
+ 	$(CC) $(CFLAGS) $(LIB_CFLAGS) -c $< -o $@
+ 
+ #
+--- a/lib/libi2c-qnx.map
++++ b/lib/libi2c-qnx.map
+@@ -0,0 +1,20 @@
++{
++global:
++  i2c_smbus_access;
++  i2c_smbus_write_quick;
++  i2c_smbus_read_byte;
++  i2c_smbus_write_byte;
++  i2c_smbus_read_byte_data;
++  i2c_smbus_write_byte_data;
++  i2c_smbus_read_word_data;
++  i2c_smbus_write_word_data;
++  i2c_smbus_process_call;
++  i2c_smbus_read_block_data;
++  i2c_smbus_write_block_data;
++  i2c_smbus_read_i2c_block_data;
++  i2c_smbus_write_i2c_block_data;
++  i2c_smbus_block_process_call;
++  i2c_qnx_ioctl;
++  i2c_qnx_forget;
++local: *;
++ };
+--- a/lib/qnx-i2c-dev.c
++++ b/lib/qnx-i2c-dev.c
+@@ -0,0 +1,471 @@
++/*
++    qnx-i2c-dev.c - the i2c-dev requests on the I2C devctl() commands of QNX
++
++    This library is free software; you can redistribute it and/or modify
++    it under the terms of the GNU Lesser General Public License as published
++    by the Free Software Foundation; either version 2.1 of the License, or
++    (at your option) any later version.
++
++    This library is distributed in the hope that it will be useful,
++    but WITHOUT ANY WARRANTY; without even the implied warranty of
++    MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
++    GNU Lesser General Public License for more details.
++*/
++
++/*
++ * A QNX I2C driver is a resource manager (/dev/i2cN). It takes the devctl()
++ * commands of <hw/i2c.h>: a header that names the slave address and the
++ * number of bytes, followed by the bytes. DCMD_I2C_SEND writes,
++ * DCMD_I2C_RECV reads and DCMD_I2C_SENDRECV writes, then reads after a
++ * repeated start. See <i2c/qnx-i2c-dev.h> for what is carried out and what
++ * is not.
++ */
++
++#include <errno.h>
++#include <pthread.h>
++#include <stdarg.h>
++#include <stdint.h>
++#include <stdlib.h>
++#include <string.h>
++#include <devctl.h>
++#include <hw/i2c.h>
++#include <i2c/qnx-i2c-dev.h>
++
++/*
++ * The slave address chosen with I2C_SLAVE and the address size chosen with
++ * I2C_TENBIT, per file descriptor: the driver keeps neither.
++ */
++struct qnx_i2c_file {
++	struct qnx_i2c_file *next;
++	int file;
++	int address;	/* -1: not set */
++	int tenbit;
++};
++
++static struct qnx_i2c_file *qnx_i2c_files;
++static pthread_mutex_t qnx_i2c_lock = PTHREAD_MUTEX_INITIALIZER;
++
++/* Call with the lock held */
++static struct qnx_i2c_file *qnx_i2c_find(int file, int create)
++{
++	struct qnx_i2c_file *f;
++
++	for (f = qnx_i2c_files; f; f = f->next)
++		if (f->file == file)
++			return f;
++	if (!create)
++		return NULL;
++	f = malloc(sizeof(*f));
++	if (!f)
++		return NULL;
++	f->file = file;
++	f->address = -1;
++	f->tenbit = 0;
++	f->next = qnx_i2c_files;
++	qnx_i2c_files = f;
++	return f;
++}
++
++void i2c_qnx_forget(int file)
++{
++	struct qnx_i2c_file **p, *f;
++
++	pthread_mutex_lock(&qnx_i2c_lock);
++	for (p = &qnx_i2c_files; (f = *p) != NULL; p = &f->next) {
++		if (f->file == file) {
++			*p = f->next;
++			free(f);
++			break;
++		}
++	}
++	pthread_mutex_unlock(&qnx_i2c_lock);
++}
++
++/*
++ * The end of a command. devctl() returns the error number; ioctl() returns
++ * -1 and sets errno. The buffer of the command is released first and errno
++ * set after that: the callers read it, and free() must not be what they
++ * see.
++ */
++static int qnx_i2c_done(void *buf, int err)
++{
++	free(buf);
++	if (err != EOK) {
++		errno = err;
++		return -1;
++	}
++	return 0;
++}
++
++static uint32_t qnx_i2c_fmt(int tenbit)
++{
++	return tenbit ? I2C_ADDRFMT_10BIT : I2C_ADDRFMT_7BIT;
++}
++
++/*
++ * A transfer of no bytes: the drivers report it done without a start
++ * condition on the bus, so the answer would say nothing about the slave.
++ */
++static int qnx_i2c_check_len(size_t len)
++{
++	if (len == 0) {
++		errno = ENOTSUP;
++		return -1;
++	}
++	if (len > MAX_I2C_DATA_LEN) {
++		errno = EMSGSIZE;
++		return -1;
++	}
++	return 0;
++}
++
++/* Write len bytes to the slave */
++static int qnx_i2c_send(int file, int address, int tenbit,
++			const uint8_t *data, size_t len, int stop)
++{
++	i2c_send_t *hdr;
++	int err;
++
++	if (qnx_i2c_check_len(len) < 0)
++		return -1;
++	hdr = malloc(sizeof(*hdr) + len);
++	if (!hdr) {
++		errno = ENOMEM;
++		return -1;
++	}
++	hdr->slave.addr = (uint32_t)address;
++	hdr->slave.fmt = qnx_i2c_fmt(tenbit);
++	hdr->len = (uint32_t)len;
++	hdr->stop = stop ? 1 : 0;
++	memcpy(hdr + 1, data, len);
++	err = devctl(file, DCMD_I2C_SEND, hdr, sizeof(*hdr) + len, NULL);
++	return qnx_i2c_done(hdr, err);
++}
++
++/* Read len bytes from the slave */
++static int qnx_i2c_recv(int file, int address, int tenbit,
++			uint8_t *data, size_t len, int stop)
++{
++	i2c_recv_t *hdr;
++	int err;
++
++	if (qnx_i2c_check_len(len) < 0)
++		return -1;
++	hdr = malloc(sizeof(*hdr) + len);
++	if (!hdr) {
++		errno = ENOMEM;
++		return -1;
++	}
++	hdr->slave.addr = (uint32_t)address;
++	hdr->slave.fmt = qnx_i2c_fmt(tenbit);
++	hdr->len = (uint32_t)len;
++	hdr->stop = stop ? 1 : 0;
++	memset(hdr + 1, 0, len);
++	err = devctl(file, DCMD_I2C_RECV, hdr, sizeof(*hdr) + len, NULL);
++	if (err == EOK)
++		memcpy(data, hdr + 1, len);
++	return qnx_i2c_done(hdr, err);
++}
++
++/* Write slen bytes, then, after a repeated start, read rlen bytes */
++static int qnx_i2c_sendrecv(int file, int address, int tenbit,
++			    const uint8_t *sdata, size_t slen,
++			    uint8_t *rdata, size_t rlen, int stop)
++{
++	i2c_sendrecv_t *hdr;
++	size_t len = slen > rlen ? slen : rlen;
++	int err;
++
++	if (qnx_i2c_check_len(slen) < 0 || qnx_i2c_check_len(rlen) < 0)
++		return -1;
++	/*
++	 * One data area after the header: the bytes to send on the way in,
++	 * the bytes received on the way out.
++	 */
++	hdr = malloc(sizeof(*hdr) + len);
++	if (!hdr) {
++		errno = ENOMEM;
++		return -1;
++	}
++	hdr->slave.addr = (uint32_t)address;
++	hdr->slave.fmt = qnx_i2c_fmt(tenbit);
++	hdr->send_len = (uint32_t)slen;
++	hdr->recv_len = (uint32_t)rlen;
++	hdr->stop = stop ? 1 : 0;
++	memset(hdr + 1, 0, len);
++	memcpy(hdr + 1, sdata, slen);
++	err = devctl(file, DCMD_I2C_SENDRECV, hdr, sizeof(*hdr) + len, NULL);
++	if (err == EOK)
++		memcpy(rdata, hdr + 1, rlen);
++	return qnx_i2c_done(hdr, err);
++}
++
++/*
++ * I2C_FUNCS. DCMD_I2C_DRIVER_INFO also tells whether the file is an I2C
++ * driver at all: on any other file the request fails here, before a
++ * transfer is tried.
++ */
++static int qnx_i2c_funcs(int file, unsigned long *funcs)
++{
++	i2c_driver_info_t info;
++	int err;
++
++	memset(&info, 0, sizeof(info));
++	err = devctl(file, DCMD_I2C_DRIVER_INFO, &info, sizeof(info), NULL);
++	if (err != EOK) {
++		errno = err;
++		return -1;
++	}
++	*funcs = I2C_FUNC_I2C | I2C_FUNC_SMBUS_BYTE | I2C_FUNC_SMBUS_BYTE_DATA |
++		 I2C_FUNC_SMBUS_WORD_DATA | I2C_FUNC_SMBUS_PROC_CALL |
++		 I2C_FUNC_SMBUS_WRITE_BLOCK_DATA | I2C_FUNC_SMBUS_I2C_BLOCK;
++	if (info.addr_mode & I2C_ADDRFMT_10BIT)
++		*funcs |= I2C_FUNC_10BIT_ADDR;
++	return 0;
++}
++
++/* I2C_SMBUS: one SMBus transfer with the address of I2C_SLAVE */
++static int qnx_i2c_smbus(int file, int address, int tenbit,
++			 struct i2c_smbus_ioctl_data *args)
++{
++	union i2c_smbus_data *data = args->data;
++	int read = args->read_write == I2C_SMBUS_READ;
++	__u32 size = args->size;
++	uint8_t out[I2C_SMBUS_BLOCK_MAX + 2];
++	uint8_t in[I2C_SMBUS_BLOCK_MAX];
++	unsigned int len;
++
++	if (address < 0) {
++		errno = EINVAL;	/* no I2C_SLAVE yet */
++		return -1;
++	}
++	if (!data && !(size == I2C_SMBUS_QUICK ||
++		       (size == I2C_SMBUS_BYTE && !read))) {
++		errno = EINVAL;
++		return -1;
++	}
++
++	out[0] = args->command;
++	switch (size) {
++	case I2C_SMBUS_BYTE:
++		if (read)
++			return qnx_i2c_recv(file, address, tenbit,
++					    &data->byte, 1, 1);
++		return qnx_i2c_send(file, address, tenbit, out, 1, 1);
++
++	case I2C_SMBUS_BYTE_DATA:
++		if (read)
++			return qnx_i2c_sendrecv(file, address, tenbit, out, 1,
++						&data->byte, 1, 1);
++		out[1] = data->byte;
++		return qnx_i2c_send(file, address, tenbit, out, 2, 1);
++
++	case I2C_SMBUS_WORD_DATA:
++		/* low byte first */
++		if (read) {
++			if (qnx_i2c_sendrecv(file, address, tenbit, out, 1,
++					     in, 2, 1) < 0)
++				return -1;
++			data->word = (__u16)(in[0] | (in[1] << 8));
++			return 0;
++		}
++		out[1] = data->word & 0xff;
++		out[2] = data->word >> 8;
++		return qnx_i2c_send(file, address, tenbit, out, 3, 1);
++
++	case I2C_SMBUS_PROC_CALL:
++		out[1] = data->word & 0xff;
++		out[2] = data->word >> 8;
++		if (qnx_i2c_sendrecv(file, address, tenbit, out, 3,
++				     in, 2, 1) < 0)
++			return -1;
++		data->word = (__u16)(in[0] | (in[1] << 8));
++		return 0;
++
++	case I2C_SMBUS_BLOCK_DATA:
++		if (read)
++			break;	/* the slave gives the length */
++		len = data->block[0];
++		if (len < 1 || len > I2C_SMBUS_BLOCK_MAX) {
++			errno = EINVAL;
++			return -1;
++		}
++		/* command, length, data */
++		memcpy(out + 1, data->block, len + 1);
++		return qnx_i2c_send(file, address, tenbit, out, len + 2, 1);
++
++	case I2C_SMBUS_I2C_BLOCK_BROKEN:
++		/* the older form of the request: a read is of 32 bytes */
++		if (read)
++			data->block[0] = I2C_SMBUS_BLOCK_MAX;
++		/* fall through */
++	case I2C_SMBUS_I2C_BLOCK_DATA:
++		len = data->block[0];
++		if (len < 1 || len > I2C_SMBUS_BLOCK_MAX) {
++			errno = EINVAL;
++			return -1;
++		}
++		if (read)
++			return qnx_i2c_sendrecv(file, address, tenbit, out, 1,
++						data->block + 1, len, 1);
++		/* command, data */
++		memcpy(out + 1, data->block + 1, len);
++		return qnx_i2c_send(file, address, tenbit, out, len + 1, 1);
++
++	default:
++		break;
++	}
++	/* quick, block read, block process call */
++	errno = ENOTSUP;
++	return -1;
++}
++
++/*
++ * I2C_RDWR: the messages in their order, a stop asked for after the last
++ * only. A write followed by a read from the same address is one
++ * DCMD_I2C_SENDRECV, which is how a driver gets to put a repeated start
++ * between the two.
++ */
++static int qnx_i2c_rdwr(int file, struct i2c_rdwr_ioctl_data *rdwr)
++{
++	struct i2c_msg *m, *n;
++	__u32 i;
++
++	if (!rdwr || !rdwr->msgs || rdwr->nmsgs == 0 ||
++	    rdwr->nmsgs > I2C_RDWR_IOCTL_MAX_MSGS) {
++		errno = EINVAL;
++		return -1;
++	}
++	/* nothing goes on the bus unless every message can */
++	for (i = 0; i < rdwr->nmsgs; i++) {
++		m = &rdwr->msgs[i];
++		if (m->flags & ~(I2C_M_RD | I2C_M_TEN)) {
++			errno = ENOTSUP;
++			return -1;
++		}
++		if (!m->buf || m->addr > ((m->flags & I2C_M_TEN) ? 0x3ff : 0x7f)) {
++			errno = EINVAL;
++			return -1;
++		}
++		if (qnx_i2c_check_len(m->len) < 0)
++			return -1;
++	}
++
++	for (i = 0; i < rdwr->nmsgs; i++) {
++		int ten, last, res;
++
++		m = &rdwr->msgs[i];
++		n = i + 1 < rdwr->nmsgs ? m + 1 : NULL;
++		ten = !!(m->flags & I2C_M_TEN);
++		last = i + 1 == rdwr->nmsgs;
++		if (m->flags & I2C_M_RD) {
++			res = qnx_i2c_recv(file, m->addr, ten, m->buf, m->len,
++					   last);
++		} else if (n && (n->flags & I2C_M_RD) && n->addr == m->addr &&
++			   !(n->flags & I2C_M_TEN) == !ten) {
++			res = qnx_i2c_sendrecv(file, m->addr, ten,
++					       m->buf, m->len, n->buf, n->len,
++					       i + 2 == rdwr->nmsgs);
++			i++;
++		} else {
++			res = qnx_i2c_send(file, m->addr, ten, m->buf, m->len,
++					   last);
++		}
++		if (res < 0)
++			return -1;
++	}
++	return (int)rdwr->nmsgs;
++}
++
++int i2c_qnx_ioctl(int file, unsigned long request, ...)
++{
++	struct qnx_i2c_file *f;
++	va_list ap;
++	unsigned long arg = 0;
++	void *ptr = NULL;
++	int address, tenbit;
++
++	if (file < 0) {
++		errno = EBADF;
++		return -1;
++	}
++
++	va_start(ap, request);
++	switch (request) {
++	case I2C_FUNCS:
++	case I2C_SMBUS:
++	case I2C_RDWR:
++		ptr = va_arg(ap, void *);
++		break;
++	default:
++		/*
++		 * The callers pass an int, as they do to ioctl() on Linux:
++		 * only the low 32 bits are the value.
++		 */
++		arg = (unsigned int)va_arg(ap, unsigned long);
++		break;
++	}
++	va_end(ap);
++
++	switch (request) {
++	case I2C_SLAVE:
++	case I2C_SLAVE_FORCE:
++	case I2C_TENBIT:
++		pthread_mutex_lock(&qnx_i2c_lock);
++		f = qnx_i2c_find(file, 1);
++		if (!f) {
++			pthread_mutex_unlock(&qnx_i2c_lock);
++			errno = ENOMEM;
++			return -1;
++		}
++		if (request == I2C_TENBIT) {
++			f->tenbit = arg != 0;
++		} else if (arg > 0x3ff || (!f->tenbit && arg > 0x7f)) {
++			pthread_mutex_unlock(&qnx_i2c_lock);
++			errno = EINVAL;
++			return -1;
++		} else {
++			f->address = (int)arg;
++		}
++		pthread_mutex_unlock(&qnx_i2c_lock);
++		return 0;
++
++	case I2C_FUNCS:
++		if (!ptr) {
++			errno = EINVAL;
++			return -1;
++		}
++		return qnx_i2c_funcs(file, ptr);
++
++	case I2C_SMBUS:
++		if (!ptr) {
++			errno = EINVAL;
++			return -1;
++		}
++		pthread_mutex_lock(&qnx_i2c_lock);
++		f = qnx_i2c_find(file, 0);
++		address = f ? f->address : -1;
++		tenbit = f ? f->tenbit : 0;
++		pthread_mutex_unlock(&qnx_i2c_lock);
++		return qnx_i2c_smbus(file, address, tenbit, ptr);
++
++	case I2C_RDWR:
++		return qnx_i2c_rdwr(file, ptr);
++
++	case I2C_PEC:
++		if (arg) {
++			errno = ENOTSUP;	/* no packet error checking */
++			return -1;
++		}
++		return 0;
++
++	case I2C_RETRIES:
++	case I2C_TIMEOUT:
++		errno = ENOTSUP;
++		return -1;
++
++	default:
++		errno = ENOTTY;
++		return -1;
++	}
++}

@@ -9,10 +9,26 @@ CONF_ARGS_EXTRA=( --disable-nls --with-system-readline --without-python --withou
 # With Automake's silent rules, a bfd rule passes its "@echo" prefix to
 # depcomp as the command ("@echo: command not found"); build verbosely.
 do_build() { make -C "$B" -j"$(nproc)" V=1; }
+# Patch 0001 is the aports patch without its two headers that are under a QNX
+# commercial licence instead of the GPL (gdb/nto-share/dsmsgs.h and
+# qnx_linkmap_note.h) and without the code built on them; the patch's own
+# header lists every difference. Not in this build because of that:
+#   - the "qnx" remote target (remote-nto.c): debugging a program on another
+#     QNX machine through pdebug ("target qnx <device>", upload, download);
+#   - the shared library list of a core file read from its QNT_LINK_MAP note.
+#   - the program name of a core file, which the same note reader set. The
+#     aports code takes a core file without that name for one of another
+#     program and closes the executable; patch 0003 makes it keep the
+#     executable given on the command line ("gdb <program> <core>").
+# Kept: running and attaching to programs on the machine itself (nto-procfs),
+# threads, registers, shared libraries of a live process. Core files open
+# with the program named by the user; their libraries are found only as far
+# as GDB's generic SVR4 lookup in the dumped memory gets.
 # The QNX (nto) target code in the aports patch is guarded by __QNXTARGET__,
 # which aports' APKBUILD defines on the command line.
 CFLAGS_APPEND="-D__QNXTARGET__"
-# Install gdb and gdbserver only. The top-level install also installs the
+# Install gdb only (maybe-install-gdbserver does nothing here: gdbserver is
+# not built for QNX). The top-level install also installs the
 # libbfd, libopcodes and libctf that gdb builds for itself -- static archives
 # and headers that are the binutils component's, which then had two owners.
 do_install() { make -C "$B" DESTDIR="$STAGE" install-gdb maybe-install-gdbserver; }

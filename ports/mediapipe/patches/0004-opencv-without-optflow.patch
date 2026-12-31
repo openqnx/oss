@@ -1,0 +1,26 @@
+OpenCV without the optflow module.
+
+With OpenCV 4 on a desktop system, opencv_video_inc.h includes
+<opencv2/optflow.hpp> to give cv::createOptFlow_DualTVL1() back its OpenCV 3
+name. optflow is a module of opencv_contrib, which the opencv package is
+built without, so every file that reads video frames (the examples' main
+programs among them) stopped at the missing header. The one user of that
+function is the TVL1 optical flow calculator, which none of the installed
+programs or the C API library contains. The header is now included only where
+it exists.
+
+Upstream-Status: Pending
+
+diff -U 3 -N -r a/mediapipe/framework/port/opencv_video_inc.h b/mediapipe/framework/port/opencv_video_inc.h
+--- a/mediapipe/framework/port/opencv_video_inc.h
++++ b/mediapipe/framework/port/opencv_video_inc.h
+@@ -84,7 +84,8 @@
+ #include <opencv2/video.hpp>
+ #include <opencv2/videoio.hpp>
+ 
+-#if CV_VERSION_MAJOR == 4 && !defined(MEDIAPIPE_MOBILE)
++#if CV_VERSION_MAJOR == 4 && !defined(MEDIAPIPE_MOBILE) && \
++    __has_include(<opencv2/optflow.hpp>)
+ #include <opencv2/optflow.hpp>
+ 
+ namespace cv {

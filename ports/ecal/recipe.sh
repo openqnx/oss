@@ -20,7 +20,7 @@
 # and fineftp-server are linked statically).
 # On the target the machine's own name has to resolve (a line "127.0.0.1 <hostname>"
 # in /etc/hosts, or DNS): service clients look their server up by host name.
-VERSION=6.1.1; GIT=https://github.com/eclipse-ecal/ecal.git; REF=v6.1.1
+VERSION=6.1.2; GIT=https://github.com/eclipse-ecal/ecal.git; REF=v6.1.2
 # zlib, libaec: the recording programs link the libraries of HDF5's filters
 # (deflate, SZIP) directly.
 DEPS="protobuf abseil asio spdlog fmt tinyxml2 yaml-cpp hdf5 zlib libaec curl"

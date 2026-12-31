@@ -11,7 +11,7 @@ Upstream-Status: QNX-specific
 
 --- a/src/common/impl/FFPlatform_unix.c
 +++ b/src/common/impl/FFPlatform_unix.c
-@@ -142,6 +142,13 @@ static void getExePath(FFPlatform* platform) {
+@@ -187,6 +187,13 @@ static void getExePath(FFPlatform* platform) {
              break;
          }
      }
@@ -27,7 +27,7 @@ Upstream-Status: QNX-specific
          ffStrbufEnsureFree(&platform->exePath, PATH_MAX);
 --- a/src/common/impl/processing_linux.c
 +++ b/src/common/impl/processing_linux.c
-@@ -35,6 +35,9 @@
+@@ -60,6 +60,9 @@ int proc_pidpath(int pid, void* buffer, uint32_t buffersize);
  #elif defined(__HAIKU__)
      #include <OS.h>
      #include <image.h>
@@ -37,7 +37,7 @@ Upstream-Status: QNX-specific
  #endif
  
  #ifndef environ
-@@ -455,6 +458,19 @@ void ffProcessGetInfoLinux(pid_t pid, FFstrbuf* processName, FFstrbuf* exe, cons
+@@ -509,6 +512,19 @@ void ffProcessGetInfoLinux(pid_t pid, FFstrbuf* processName, FFstrbuf* exe, cons
          break;
      }
  
@@ -57,7 +57,7 @@ Upstream-Status: QNX-specific
  #endif
  
      if (exe->length == 0) {
-@@ -662,6 +678,42 @@ const char* ffProcessGetBasicInfoLinux(pid_t pid, FFstrbuf* name, pid_t* ppid, i
+@@ -726,6 +742,42 @@ const char* ffProcessGetBasicInfoLinux(pid_t pid, FFstrbuf* name, pid_t* ppid, i
  
      FF_UNUSED(tty);
  
@@ -99,4 +99,4 @@ Upstream-Status: QNX-specific
 +
  #else
  
-     return "Unsupported platform";
+     FF_DEBUG("Unsupported platform");

@@ -181,9 +181,9 @@ PASS ncdu
 3. **On the target**: [`test_ncdu`](../../tests/src/) -- a program linked against ncdu the way an application would be -- run on QNX 8.0, each check printing `ok`/`FAIL`:
 
    - --version: …
-   - --help lists -o, -f and --exclude ($(echo
+   - --help lists -o, -f and --exclude ($(($(echo
    - its libraries load, libncursesw among them (ldd)
-   - scan exported with -0 -o (… bytes)
+   - scan exported with -0 -o (…)) bytes)
    - header: format 1.2, progname ncdu, progver 1.22, a timestamp
    - the root item is the tree's absolute path
    - the export is closed (]])
@@ -205,8 +205,10 @@ Results recorded in [`tests/results/`](../../tests/results/) (`scripts/record-re
 |---|---|---|---|---|---|---|
 | aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | ncdu 1.22-r0 | ✅ PASS | 2026-12-10 | [log](../../tests/logs/8.0.6/aarch64le/ncdu-1.22-r0.log) |
 | aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | ncdu 1.22-r1 | ✅ PASS | 2026-12-12 | [log](../../tests/logs/8.0.6/aarch64le/ncdu-1.22-r1.log) |
+| aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | ncdu 1.22-r2 | ✅ PASS | 2026-12-31 | [log](../../tests/logs/8.0.6/aarch64le/ncdu-1.22-r2.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | ncdu 1.22-r0 | ✅ PASS | 2026-12-10 | [log](../../tests/logs/8.0.6/x86_64/ncdu-1.22-r0.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | ncdu 1.22-r1 | ✅ PASS | 2026-12-12 | [log](../../tests/logs/8.0.6/x86_64/ncdu-1.22-r1.log) |
+| x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | ncdu 1.22-r2 | ✅ PASS | 2026-12-31 | [log](../../tests/logs/8.0.6/x86_64/ncdu-1.22-r2.log) |
 
 The targets are stock QNX SDP 8.0 QEMU images; [docs/qemu-test-vms.md](../../docs/qemu-test-vms.md) shows how to build the same ones and run the same commands yourself.
 

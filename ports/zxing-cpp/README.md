@@ -1,4 +1,4 @@
-# zxing-cpp 3.2.2
+# zxing-cpp 3.2.3
 
 > Barcode and QR code reading and writing library (C++20, C API)
 
@@ -6,7 +6,7 @@
 
 | | |
 |---|---|
-| Upstream | https://github.com/zxing-cpp/zxing-cpp.git (tag `v3.2.2`) |
+| Upstream | https://github.com/zxing-cpp/zxing-cpp.git (tag `v3.2.3`) |
 | Build system | CMake |
 | QNX patches | 1 |
 | Build dependencies | none |
@@ -72,7 +72,7 @@ No other component has to be built first.
 ### 2. Get the upstream source
 
 ```bash
-git clone --depth 1 -b v3.2.2 --recurse-submodules --shallow-submodules \
+git clone --depth 1 -b v3.2.3 --recurse-submodules --shallow-submodules \
     https://github.com/zxing-cpp/zxing-cpp.git src/zxing-cpp
 ```
 
@@ -132,7 +132,7 @@ Or all of steps 2–4 at once: `./scripts/qnxbuild -a $QNX_ARCH zxing-cpp`.
 
 ```
 /usr/local/lib/libZXing.so
-/usr/local/lib/libZXing.so.3.2.2
+/usr/local/lib/libZXing.so.3.2.3
 /usr/local/lib/libZXing.so.4
 ```
 
@@ -194,7 +194,7 @@ PASS zxing-cpp
 2. **Staging audits** (`scripts/check-all`) over what it installs: every undefined symbol resolvable, no library taken from the SDP where this tree builds one, development links present, no duplicate files, no host binaries or build paths, no private copies of libc, every DT_NEEDED a plain soname.
 3. **On the target**: [`test_zxing_cpp`](../../tests/src/) -- a program linked against zxing-cpp the way an application would be -- run on QNX 8.0, each check printing `ok`/`FAIL`:
 
-   - C API: ZXing_Version() 3.2.2
+   - C API: ZXing_Version() 3.2.3
    - QR Code created (EC level H)
    - inverted (light on dark): read with tryInvert, isInverted
    - an image with no code: nothing found
@@ -206,13 +206,15 @@ Results recorded in [`tests/results/`](../../tests/results/) (`scripts/record-re
 | Arch | Target | Installed from | Version | Result | Date | Log |
 |---|---|---|---|---|---|---|
 | aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | zxing-cpp 3.2.2-r0 | ✅ PASS | 2026-12-22 | [log](../../tests/logs/8.0.6/aarch64le/zxing-cpp-3.2.2-r0.log) |
+| aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | zxing-cpp 3.2.3-r0 | ✅ PASS | 2026-12-31 | [log](../../tests/logs/8.0.6/aarch64le/zxing-cpp-3.2.3-r0.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | zxing-cpp 3.2.2-r0 | ✅ PASS | 2026-12-22 | [log](../../tests/logs/8.0.6/x86_64/zxing-cpp-3.2.2-r0.log) |
+| x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | zxing-cpp 3.2.3-r0 | ✅ PASS | 2026-12-31 | [log](../../tests/logs/8.0.6/x86_64/zxing-cpp-3.2.3-r0.log) |
 
 The targets are stock QNX SDP 8.0 QEMU images; [docs/qemu-test-vms.md](../../docs/qemu-test-vms.md) shows how to build the same ones and run the same commands yourself.
 
 ## Versions
 
-This recipe builds **3.2.2**. Every version stays available: packages in `dists/8.0/<arch>/` (`apk add zxing-cpp=<version>`), sources in `ported/zxing-cpp/<version>/`, results per version in `tests/results/`. Newer upstream releases: `scripts/check-updates zxing-cpp`; port one with `scripts/port-update zxing-cpp`.
+This recipe builds **3.2.3**. Kept from earlier: `3.2.2` ([recipe and patches](versions/3.2.2/)). Every version stays available: packages in `dists/8.0/<arch>/` (`apk add zxing-cpp=<version>`), sources in `ported/zxing-cpp/<version>/`, results per version in `tests/results/`. Newer upstream releases: `scripts/check-updates zxing-cpp`; port one with `scripts/port-update zxing-cpp`.
 
 <details><summary>recipe.sh</summary>
 
@@ -222,7 +224,7 @@ This recipe builds **3.2.2**. Every version stays available: packages in `dists/
 # DataBar, DX film edge -- from camera frames or images (any pixel format
 # through ImageView), and creation of codes (Image, SVG, text). C++20 library
 # and its C API (ZXing/ZXingC.h).
-VERSION=3.2.2; GIT=https://github.com/zxing-cpp/zxing-cpp.git; REF=v3.2.2
+VERSION=3.2.3; GIT=https://github.com/zxing-cpp/zxing-cpp.git; REF=v3.2.3
 DEPS=""
 BUILDSYS=cmake
 # - writers: ON = the new zint-based writer (all formats), built from the

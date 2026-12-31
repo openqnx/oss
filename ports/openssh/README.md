@@ -1,4 +1,4 @@
-# openssh 10.6p2
+# openssh 10.7p2
 
 > OpenSSH client and server for secure remote login and file transfer
 
@@ -6,8 +6,8 @@
 
 | | |
 |---|---|
-| Upstream | https://cdn.openbsd.org/pub/OpenBSD/OpenSSH/portable/openssh-10.6p2.tar.gz |
-| SHA-256 | `9ae44872090cf2f06b3cf9ff147e7f16f309671340763ed2f99248398ae29d5b` |
+| Upstream | https://cdn.openbsd.org/pub/OpenBSD/OpenSSH/portable/openssh-10.7p2.tar.gz |
+| SHA-256 | `16f91007ae0b9730bafaa2d5f2ecf085e03e815d2c4283c325b4bfbb20d12460` |
 | Build system | GNU Autotools |
 | QNX patches | 2 |
 | Build dependencies | [`openssl`](../openssl/) [`zlib`](../zlib/) [`libxcrypt`](../libxcrypt/) |
@@ -77,10 +77,10 @@ source ./env.sh aarch64le              # or x86_64; once per shell
 ### 2. Get the upstream source
 
 ```bash
-URL=https://cdn.openbsd.org/pub/OpenBSD/OpenSSH/portable/openssh-10.6p2.tar.gz
+URL=https://cdn.openbsd.org/pub/OpenBSD/OpenSSH/portable/openssh-10.7p2.tar.gz
 mkdir -p dist src/openssh
 curl -fL -o dist/$(basename $URL) $URL
-echo "9ae44872090cf2f06b3cf9ff147e7f16f309671340763ed2f99248398ae29d5b  dist/$(basename $URL)" | sha256sum -c -
+echo "16f91007ae0b9730bafaa2d5f2ecf085e03e815d2c4283c325b4bfbb20d12460  dist/$(basename $URL)" | sha256sum -c -
 tar xf dist/$(basename $URL) -C src/openssh --strip-components=1
 ```
 
@@ -236,6 +236,7 @@ Results recorded in [`tests/results/`](../../tests/results/) (`scripts/record-re
 | aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | openssh 10.6_p2-r1 | ✅ PASS | 2026-11-27 | [log](../../tests/logs/8.0.6/aarch64le/openssh-10.6_p2-r1.log) |
 | aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | openssh 10.6_p2-r2 | ✅ PASS | 2026-12-12 | [log](../../tests/logs/8.0.6/aarch64le/openssh-10.6_p2-r2.log) |
 | aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | openssh 10.6_p2-r3 | ✅ PASS | 2026-12-24 | [log](../../tests/logs/8.0.6/aarch64le/openssh-10.6_p2-r3.log) |
+| aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | openssh 10.7_p2-r0 | ✅ PASS | 2026-12-31 | [log](../../tests/logs/8.0.6/aarch64le/openssh-10.7_p2-r0.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image | apk:local-dists | openssh 10.2_p1-r0 | ✅ PASS | 2026-10-31 | [log](../../tests/logs/x86_64/openssh-10.2_p1-r0.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image | apk:local-dists | openssh 10.2_p1-r0 | ✅ PASS | 2026-11-01 | [log](../../tests/logs/x86_64/openssh-10.2_p1-r0.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | openssh 10.2_p1-r0 | ✅ PASS | 2026-11-22 | [log](../../tests/logs/8.0.6/x86_64/openssh-10.2_p1-r0.log) |
@@ -243,21 +244,22 @@ Results recorded in [`tests/results/`](../../tests/results/) (`scripts/record-re
 | x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | openssh 10.6_p2-r1 | ✅ PASS | 2026-11-27 | [log](../../tests/logs/8.0.6/x86_64/openssh-10.6_p2-r1.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | openssh 10.6_p2-r2 | ✅ PASS | 2026-12-12 | [log](../../tests/logs/8.0.6/x86_64/openssh-10.6_p2-r2.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | openssh 10.6_p2-r3 | ✅ PASS | 2026-12-23 | [log](../../tests/logs/8.0.6/x86_64/openssh-10.6_p2-r3.log) |
+| x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | openssh 10.7_p2-r0 | ✅ PASS | 2026-12-30 | [log](../../tests/logs/8.0.6/x86_64/openssh-10.7_p2-r0.log) |
 
 The targets are stock QNX SDP 8.0 QEMU images; [docs/qemu-test-vms.md](../../docs/qemu-test-vms.md) shows how to build the same ones and run the same commands yourself.
 
 ## Versions
 
-This recipe builds **10.6p2**. Kept from earlier: `10.2p1` ([recipe and patches](versions/10.2p1/)). Every version stays available: packages in `dists/8.0/<arch>/` (`apk add openssh=<version>`), sources in `ported/openssh/<version>/`, results per version in `tests/results/`. Newer upstream releases: `scripts/check-updates openssh`; port one with `scripts/port-update openssh`.
+This recipe builds **10.7p2**. Kept from earlier: `10.2p1` ([recipe and patches](versions/10.2p1/)), `10.6p2` ([recipe and patches](versions/10.6p2/)). Every version stays available: packages in `dists/8.0/<arch>/` (`apk add openssh=<version>`), sources in `ported/openssh/<version>/`, results per version in `tests/results/`. Newer upstream releases: `scripts/check-updates openssh`; port one with `scripts/port-update openssh`.
 
 <details><summary>recipe.sh</summary>
 
 ```bash
 # OpenSSH client and server. Version as in the QNX Everywhere 8.0.4r1 image.
 # (The QNX SDP ships its own OpenSSH; this one installs under /usr/local.)
-VERSION=10.6p2
-TARBALL=https://cdn.openbsd.org/pub/OpenBSD/OpenSSH/portable/openssh-10.6p2.tar.gz
-SHA256=9ae44872090cf2f06b3cf9ff147e7f16f309671340763ed2f99248398ae29d5b
+VERSION=10.7p2
+TARBALL=https://cdn.openbsd.org/pub/OpenBSD/OpenSSH/portable/openssh-10.7p2.tar.gz
+SHA256=16f91007ae0b9730bafaa2d5f2ecf085e03e815d2c4283c325b4bfbb20d12460
 # Also linked at run time (found by scripts/gen-dependency-index): libxcrypt
 DEPS="openssl zlib libxcrypt"
 BUILDSYS=autotools

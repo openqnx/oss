@@ -8,7 +8,7 @@
 |---|---|
 | Upstream | https://github.com/libusb/libusb.git (tag `v1.0.30`) |
 | Build system | GNU Autotools |
-| QNX patches | 0 |
+| QNX patches | 1 |
 | Build dependencies | none |
 | Run-time dependencies | none (QNX SDP only) |
 | Targets | QNX SDP 8.0 — `aarch64le`, `x86_64` |
@@ -78,7 +78,107 @@ git clone --depth 1 -b v1.0.30 --recurse-submodules --shallow-submodules \
 
 ### 3. Apply the QNX patches
 
-None — the upstream source builds for QNX unmodified; everything QNX-specific is in the configuration below and in the shared toolchain files.
+1 patch(es), each a separate file in [`patches/`](patches/), applied in order:
+
+```bash
+patch -p1 -d src/libusb < ports/libusb/patches/0001-qnx-usbdi-backend.patch
+```
+
+**[`0001-qnx-usbdi-backend.patch`](patches/0001-qnx-usbdi-backend.patch)** — Add a QNX backend on the USB client library (libusbdi).
+
+> libusb has no backend for QNX: configure falls back to the "null" backend,
+> libusb_get_device_list() always returns an empty list and no program built on
+> libusb can see a USB device. This adds os/qnx_usb.c, which talks to the QNX
+> USB stack (io-usb-otg) through its client library.
+>
+> The backend uses the client library only as its public header <sys/usbdi.h>
+> declares it and as these QNX documents describe it:
+> [1] "USB Driver Development Kit", chapters "Overview" and "USB Library
+>     Reference" (the usbd_*() pages)
+> [2] "Developing a USB driver for QNX" (QNX Everywhere documentation)
+> [3] "Utilities Reference", io-usb-otg and usb
+> Whatever these do not describe is not used; the features that would need it
+> are left out and listed at the end.
+>
+> What it does:
+> - libusbdi.so is loaded with dlopen(), and only when the USB manager
+>   (/dev/usb/io-usb-otg, the default name in [3], or the path in
+>   LIBUSB_QNX_USB_MANAGER) exists. libusb-1.0.so is not linked against the
+>   client library, so a program that uses libusb also starts on a system
+>   image without a USB stack: there the device list is empty and
+>   libusb_init() still succeeds.
+> - One connection for the process, shared by all libusb contexts, made with
+>   insertion/removal functions and a wildcard device filter ([1]
+>   usbd_connect(), [2]: a connection needs these functions to do I/O).
+>   usbd_connect() failing with ESRCH is "no USB stack": an empty list.
+> - Device list: the loop of [1] usbd_attach(), bus numbers 0-9 and device
+>   numbers 1-63, a wildcard instance with "path" and "devno" set. Number 0 is
+>   left out: 0 is the default address of the USB specification, which no
+>   device keeps once it is enumerated. On a PC with SDP 8.0 usbd_attach()
+>   succeeds there for every host controller, but what it gives has vendor and
+>   product 0, answers GET_CONFIGURATION with a stall and is not printed by the
+>   "usb" utility. The device
+>   descriptor comes from usbd_device_descriptor(); bus number and device
+>   address are those two numbers. Whether other tools print the same numbers
+>   has not been compared.
+> - Configuration descriptors are read with usbd_descriptor() the first time
+>   they are asked for, then kept. The active configuration is asked from the
+>   device (GET_CONFIGURATION).
+> - Control transfers are done synchronously inside libusb_submit_transfer():
+>   [1] documents usbd_setup_vendor() requests as synchronous only. The
+>   transfer's timeout is passed to usbd_io().
+> - Bulk and interrupt transfers are asynchronous (usbd_io() with a completion
+>   function). libusb keeps their timeouts and takes a transfer back with
+>   usbd_abort_pipe(); [1] documents that call as aborting all requests on the
+>   pipe, so cancelling one of several transfers queued on one endpoint ends
+>   them all. How each request ended is taken from the return value of
+>   usbd_urb_status(). Cancelling does not wait: a request that has not ended
+>   right after the abort is looked at by a thread that lives only that long.
+> - Transfer data is copied to and from usbd_alloc() memory ([1]: the
+>   usbd_setup_*() functions need buffers from usbd_alloc()).
+> - libusb_set_configuration(), libusb_set_interface_alt_setting() and
+>   libusb_clear_halt() map to usbd_select_config(), usbd_select_interface()
+>   and usbd_reset_pipe(). Endpoint pipes are opened the way [1]
+>   usbd_open_pipe() and usbd_parse_descriptors() give: with the endpoint
+>   descriptor that usbd_parse_descriptors() returns below the interface node
+>   of usbd_interface_descriptor(). Claiming an interface only records the
+>   claim: [1] documents exclusive access per attached device, and
+>   <sys/usbdi.h> has no call to claim one interface.
+> - A removal reported to the removal function marks the device as gone and
+>   detaches it ([1] "Overview"): open handles get LIBUSB_ERROR_NO_DEVICE, and
+>   a device that later appears under the same numbers is a new libusb device.
+>
+> Limits that follow from the documents:
+> - A device that another driver has attached (a mass storage or HID driver,
+>   say) answers EBUSY to usbd_attach() and is not in the list.
+> - Making the list attaches every device that no handle has open for a
+>   moment, to read its device descriptor.
+> - Only buses 0-9 are looked at.
+> - Two devices with the same vendor, product and release number that swap
+>   their numbers between two lists are told apart only by the removal
+>   function.
+> - All handles of one device, in every libusb context of the process, share
+>   one attachment and its pipes. Closing a handle that has transfers in
+>   flight, libusb_set_configuration() and
+>   libusb_set_interface_alt_setting() therefore also end the transfers that
+>   other handles have on the same endpoints.
+> - Closing the last handle of a device detaches it; a control transfer that
+>   another thread still has in flight on it is aborted for that.
+> - libusb_exit() of the last context detaches every device before it
+>   disconnects. A transfer that the application still has in flight then ends
+>   with LIBUSB_TRANSFER_NO_DEVICE, without the data it may have received.
+> - A request that is still active one second after its pipe was aborted for
+>   closing is given up: its transfer ends with an error and its memory is
+>   not returned to the client library.
+>
+> Not available, reported as LIBUSB_ERROR_NOT_SUPPORTED: isochronous transfers,
+> bulk streams, LIBUSB_TRANSFER_ADD_ZERO_PACKET, libusb_reset_device(), hotplug
+> callbacks, kernel driver detach/attach. Not filled in, because the documents
+> do not describe the call that would give them: the speed of a device
+> (libusb_get_device_speed() returns LIBUSB_SPEED_UNKNOWN), port numbers and
+> the parent device (libusb_get_port_number() returns 0).
+
+Touches: `configure.ac`, `libusb/Makefile.am`, `libusb/os/qnx_usb.c` · Upstream status: QNX-specific
 
 ### 4. Configure, build and install into the staging tree
 
@@ -102,6 +202,11 @@ make -j$(nproc)
 make DESTDIR=$STAGE install
 cd -
 ```
+
+Why the configuration looks like this (from [`recipe.sh`](recipe.sh)):
+
+- libusb: the C library programs use to find USB devices and talk to them from user space (device list, descriptors, control, bulk and interrupt transfers).
+- Upstream has no QNX backend: configure picks its "null" one, with which the device list is always empty. Patch 0001 adds a backend on the QNX USB client library (libusbdi, the io-usb-otg stack). It uses that library only as the public header <sys/usbdi.h> declares it and as the QNX documents describe it ("USB Driver Development Kit", "Developing a USB driver for QNX", "Utilities Reference"). The client library (libusbdi.so) is loaded at run time and only when the USB manager is there: libusb-1.0.so is not linked against it and keeps loading on systems without a USB stack. Left out because those documents do not describe what they would need (LIBUSB_ERROR_NOT_SUPPORTED): isochronous transfers, bulk streams, zero-length-packet termination, device reset, hotplug callbacks, kernel driver detach/attach. The speed of a device, its port numbers and its parent are not reported. A device that another driver has attached is not listed, and neither are the root hubs (device number 0).
 
 Or all of steps 2–4 at once: `./scripts/qnxbuild -a $QNX_ARCH libusb`.
 
@@ -172,10 +277,22 @@ PASS libusb
 2. **Staging audits** (`scripts/check-all`) over what it installs: every undefined symbol resolvable, no library taken from the SDP where this tree builds one, development links present, no duplicate files, no host binaries or build paths, no private copies of libc, every DT_NEEDED a plain soname.
 3. **On the target**: [`test_libusb`](../../tests/src/) -- a program linked against libusb the way an application would be -- run on QNX 8.0, each check printing `ok`/`FAIL`:
 
-   - libusb_init
-   - libusb_get_device_list
+   - version 1.0.30
    - libusb_error_name
    - capability query
+   - no hotplug capability claimed
+   - libusb_init
+   - no USB manager: the list is empty
+   - ACCESS only for a user other than root
+   - libusb_get_device_list
+   - every device: descriptors, numbers, control transfers
+   - second list has the same devices
+   - second context
+   - second context: same number of devices
+   - context after libusb_exit
+   - same number of devices again
+   - context without a USB manager
+   - empty list without a USB manager
 
 Results recorded in [`tests/results/`](../../tests/results/) (`scripts/record-results`, `scripts/verify-on-target`):
 
@@ -187,12 +304,16 @@ Results recorded in [`tests/results/`](../../tests/results/) (`scripts/record-re
 | aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | libusb 1.0.30-r0 | ✅ PASS | 2026-11-24 | [log](../../tests/logs/8.0.6/aarch64le/libusb-1.0.30-r0.log) |
 | aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | libusb 1.0.30-r1 | ✅ PASS | 2026-11-27 | [log](../../tests/logs/8.0.6/aarch64le/libusb-1.0.30-r1.log) |
 | aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | libusb 1.0.30-r2 | ✅ PASS | 2026-12-12 | [log](../../tests/logs/8.0.6/aarch64le/libusb-1.0.30-r2.log) |
+| aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | libusb 1.0.30-r3 | ✅ PASS | 2026-12-30 | [log](../../tests/logs/8.0.6/aarch64le/libusb-1.0.30-r3.log) |
+| aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | libusb 1.0.30-r4 | ✅ PASS | 2026-12-30 | [log](../../tests/logs/8.0.6/aarch64le/libusb-1.0.30-r4.log) |
 | x86_64 | QEMU x86_64 (mkqnximage image + SDP runtime libraries) | bundle | – | ✅ PASS | 2026-10-30 | – |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image | apk:local-dists | libusb 1.0.27-r0 | ✅ PASS | 2026-11-01 | [log](../../tests/logs/x86_64/libusb-1.0.27-r0.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | libusb 1.0.27-r0 | ✅ PASS | 2026-11-21 | [log](../../tests/logs/8.0.6/x86_64/libusb-1.0.27-r0.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | libusb 1.0.30-r0 | ✅ PASS | 2026-11-24 | [log](../../tests/logs/8.0.6/x86_64/libusb-1.0.30-r0.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | libusb 1.0.30-r1 | ✅ PASS | 2026-11-27 | [log](../../tests/logs/8.0.6/x86_64/libusb-1.0.30-r1.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | libusb 1.0.30-r2 | ✅ PASS | 2026-12-12 | [log](../../tests/logs/8.0.6/x86_64/libusb-1.0.30-r2.log) |
+| x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | libusb 1.0.30-r3 | ✅ PASS | 2026-12-30 | [log](../../tests/logs/8.0.6/x86_64/libusb-1.0.30-r3.log) |
+| x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | libusb 1.0.30-r4 | ✅ PASS | 2026-12-30 | [log](../../tests/logs/8.0.6/x86_64/libusb-1.0.30-r4.log) |
 
 The targets are stock QNX SDP 8.0 QEMU images; [docs/qemu-test-vms.md](../../docs/qemu-test-vms.md) shows how to build the same ones and run the same commands yourself.
 
@@ -203,8 +324,25 @@ This recipe builds **1.0.30**. Kept from earlier: `1.0.27` ([recipe and patches]
 <details><summary>recipe.sh</summary>
 
 ```bash
+# libusb: the C library programs use to find USB devices and talk to them
+# from user space (device list, descriptors, control, bulk and interrupt
+# transfers).
 VERSION=1.0.30; GIT=https://github.com/libusb/libusb.git; REF=v1.0.30
 BUILDSYS=autotools
+# Upstream has no QNX backend: configure picks its "null" one, with which the
+# device list is always empty. Patch 0001 adds a backend on the QNX USB client
+# library (libusbdi, the io-usb-otg stack). It uses that library only as the
+# public header <sys/usbdi.h> declares it and as the QNX documents describe it
+# ("USB Driver Development Kit", "Developing a USB driver for QNX",
+# "Utilities Reference"). The client library (libusbdi.so) is loaded at run
+# time and only when the USB manager is there: libusb-1.0.so is not linked
+# against it and keeps loading on systems without a USB stack.
+# Left out because those documents do not describe what they would need
+# (LIBUSB_ERROR_NOT_SUPPORTED): isochronous transfers, bulk streams,
+# zero-length-packet termination, device reset, hotplug callbacks, kernel
+# driver detach/attach. The speed of a device, its port numbers and its parent
+# are not reported. A device that another driver has attached is not listed,
+# and neither are the root hubs (device number 0).
 CONF_ARGS_EXTRA=( --enable-shared --disable-static --disable-udev --disable-tests
                   --disable-examples )
 ```

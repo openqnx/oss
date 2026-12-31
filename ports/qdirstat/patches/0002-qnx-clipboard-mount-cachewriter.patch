@@ -1,11 +1,12 @@
-No clipboard on QNX Qt, mount(1) lookup, cache writer without URI::Escape
+Qt without a clipboard, mount(1) lookup, cache writer without URI::Escape
 
 Three changes for QNX on top of qnx-ports' (0001):
 
- - MainWindow: the ported Qt 6 is built without the clipboard feature on
-   QNX (QT_FEATURE_clipboard -1 in qtgui-config.h), so QClipboard is an
-   incomplete type and "Copy path to clipboard" did not compile. Without a
-   clipboard, show the path in the status bar instead.
+ - MainWindow: Qt's own configuration leaves the clipboard feature off on
+   QNX (QT_FEATURE_clipboard -1 in qtgui-config.h); QClipboard is then an
+   incomplete type and "Copy path to clipboard" does not compile. Use the
+   clipboard where Qt has one (ports/qt6 enables the feature) and show the
+   path in the status bar instead where it has not.
  - MountPoints: qnx-ports runs /usr/bin/mount, which QNX images do not
    necessarily have (it is in /bin or /proc/boot); look in the usual
    places, and fall back to QStorageInfo when no mount command is found

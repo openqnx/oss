@@ -314,6 +314,7 @@ Results recorded in [`tests/results/`](../../tests/results/) (`scripts/record-re
 | aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | ros2 0_git-r5 | ✅ PASS | 2026-12-08 | [log](../../tests/logs/8.0.6/aarch64le/ros2-0_git-r5.log) |
 | aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | ros2 0_git-r6 | ✅ PASS | 2026-12-17 | [log](../../tests/logs/8.0.6/aarch64le/ros2-0_git-r6.log) |
 | aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | ros2 0_git-r7 | ✅ PASS | 2026-12-25 | [log](../../tests/logs/8.0.6/aarch64le/ros2-0_git-r7.log) |
+| aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | ros2 0_git-r8 | ✅ PASS | 2026-12-31 | [log](../../tests/logs/8.0.6/aarch64le/ros2-0_git-r8.log) |
 | x86_64 | QEMU x86_64 (mkqnximage image + SDP runtime libraries) | bundle | – | ✅ PASS | 2026-10-30 | – |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image | apk:github | – | ✅ PASS | 2026-10-30 | – |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image | apk:local-dists | ros2 0_git-r1 | ✅ PASS | 2026-10-30 | – |
@@ -329,6 +330,7 @@ Results recorded in [`tests/results/`](../../tests/results/) (`scripts/record-re
 | x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | ros2 0_git-r5 | ✅ PASS | 2026-12-08 | [log](../../tests/logs/8.0.6/x86_64/ros2-0_git-r5.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | ros2 0_git-r6 | ✅ PASS | 2026-12-17 | [log](../../tests/logs/8.0.6/x86_64/ros2-0_git-r6.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | ros2 0_git-r7 | ✅ PASS | 2026-12-25 | [log](../../tests/logs/8.0.6/x86_64/ros2-0_git-r7.log) |
+| x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | ros2 0_git-r8 | ✅ PASS | 2026-12-31 | [log](../../tests/logs/8.0.6/x86_64/ros2-0_git-r8.log) |
 
 The targets are stock QNX SDP 8.0 QEMU images; [docs/qemu-test-vms.md](../../docs/qemu-test-vms.md) shows how to build the same ones and run the same commands yourself.
 

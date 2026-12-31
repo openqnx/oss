@@ -1,4 +1,4 @@
-# python3-json5 0.17.3
+# python3-json5 0.18.0
 
 > A Python implementation of the JSON5 data format
 
@@ -6,8 +6,8 @@
 
 | | |
 |---|---|
-| Upstream | https://files.pythonhosted.org/packages/ae/39/e689b616c4279a821d5842a8a85c1874540f8d58e35028df93f2182120c2/json5-0.17.3-py3-none-any.whl |
-| SHA-256 | `2c8b22a893c35cd6a3c5ccbf1dd1c7d02c25dc1b5897fea658f9bf08c2e05f9a` |
+| Upstream | https://files.pythonhosted.org/packages/84/7f/dd4154c3570276a08edbc60843c35d18fd97b2befbc8ae2cac51563b90da/json5-0.18.0-py3-none-any.whl |
+| SHA-256 | `7f79a2e2a37c4745dda5441f3b5fdee4eab6b127535a77878948921717c594ce` |
 | Build system | custom (see recipe) |
 | QNX patches | 0 |
 | Build dependencies | [`python3`](../python3/) |
@@ -79,10 +79,10 @@ source ./env.sh aarch64le              # or x86_64; once per shell
 ### 2. Get the upstream source
 
 ```bash
-URL=https://files.pythonhosted.org/packages/ae/39/e689b616c4279a821d5842a8a85c1874540f8d58e35028df93f2182120c2/json5-0.17.3-py3-none-any.whl
+URL=https://files.pythonhosted.org/packages/84/7f/dd4154c3570276a08edbc60843c35d18fd97b2befbc8ae2cac51563b90da/json5-0.18.0-py3-none-any.whl
 mkdir -p dist src/python3-json5
 curl -fL -o dist/$(basename $URL) $URL
-echo "2c8b22a893c35cd6a3c5ccbf1dd1c7d02c25dc1b5897fea658f9bf08c2e05f9a  dist/$(basename $URL)" | sha256sum -c -
+echo "7f79a2e2a37c4745dda5441f3b5fdee4eab6b127535a77878948921717c594ce  dist/$(basename $URL)" | sha256sum -c -
 tar xf dist/$(basename $URL) -C src/python3-json5 --strip-components=1
 ```
 
@@ -189,13 +189,15 @@ Results recorded in [`tests/results/`](../../tests/results/) (`scripts/record-re
 | Arch | Target | Installed from | Version | Result | Date | Log |
 |---|---|---|---|---|---|---|
 | aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | python3-json5 0.17.3-r0 | ✅ PASS | 2026-12-13 | [log](../../tests/logs/8.0.6/aarch64le/python3-json5-0.17.3-r0.log) |
+| aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | python3-json5 0.18.0-r0 | ✅ PASS | 2026-12-31 | [log](../../tests/logs/8.0.6/aarch64le/python3-json5-0.18.0-r0.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | python3-json5 0.17.3-r0 | ✅ PASS | 2026-12-13 | [log](../../tests/logs/8.0.6/x86_64/python3-json5-0.17.3-r0.log) |
+| x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | python3-json5 0.18.0-r0 | ✅ PASS | 2026-12-31 | [log](../../tests/logs/8.0.6/x86_64/python3-json5-0.18.0-r0.log) |
 
 The targets are stock QNX SDP 8.0 QEMU images; [docs/qemu-test-vms.md](../../docs/qemu-test-vms.md) shows how to build the same ones and run the same commands yourself.
 
 ## Versions
 
-This recipe builds **0.17.3**. Every version stays available: packages in `dists/8.0/<arch>/` (`apk add python3-json5=<version>`), sources in `ported/python3-json5/<version>/`, results per version in `tests/results/`. Newer upstream releases: `scripts/check-updates python3-json5`; port one with `scripts/port-update python3-json5`.
+This recipe builds **0.18.0**. Kept from earlier: `0.17.3` ([recipe and patches](versions/0.17.3/)). Every version stays available: packages in `dists/8.0/<arch>/` (`apk add python3-json5=<version>`), sources in `ported/python3-json5/<version>/`, results per version in `tests/results/`. Newer upstream releases: `scripts/check-updates python3-json5`; port one with `scripts/port-update python3-json5`.
 
 <details><summary>recipe.sh</summary>
 
@@ -205,9 +207,9 @@ This recipe builds **0.17.3**. Every version stays available: packages in `dists
 # Its console script is written as a launcher in bin/ (qnx_py_scripts).
 # Pure Python: the published wheel is platform independent, so it is
 # installed as released (see scripts/lib/pywheel.sh).
-VERSION=0.17.3
-TARBALL=https://files.pythonhosted.org/packages/ae/39/e689b616c4279a821d5842a8a85c1874540f8d58e35028df93f2182120c2/json5-0.17.3-py3-none-any.whl
-SHA256=2c8b22a893c35cd6a3c5ccbf1dd1c7d02c25dc1b5897fea658f9bf08c2e05f9a
+VERSION=0.18.0
+TARBALL=https://files.pythonhosted.org/packages/84/7f/dd4154c3570276a08edbc60843c35d18fd97b2befbc8ae2cac51563b90da/json5-0.18.0-py3-none-any.whl
+SHA256=7f79a2e2a37c4745dda5441f3b5fdee4eab6b127535a77878948921717c594ce
 DEPS="python3"
 # Python modules are imported, not linked: what they need is named here.
 RUNTIME_DEPS="python3"

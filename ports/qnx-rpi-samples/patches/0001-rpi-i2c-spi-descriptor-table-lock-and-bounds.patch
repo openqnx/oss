@@ -1,0 +1,142 @@
+rpi_i2c, rpi_spi: release the descriptor lock on every path, check the index
+
+Both libraries keep the open device descriptors in a table that a mutex
+protects. When the device cannot be opened (no such bus, no driver, no
+permission) the function returned with the mutex still locked, so the next
+call from another thread waited for ever; the same when close() failed. The
+mutex itself was never initialised. The bus (and SPI device) number indexed
+the table unchecked: bus 10 or higher read and wrote behind it, and a large
+number overflowed the 15 byte device name of the I2C library.
+
+Initialise the mutex statically, unlock it before every return, and answer
+a number outside the table like a bus that is not there (ENODEV, the
+"not connected" result). errno of the failed open() is kept for the
+caller's perror(). rpi_spi.c used the pthread functions without their
+header.
+
+Upstream-Status: Pending
+
+diff -ru a/common/rpi_i2c/rpi_i2c.c b/common/rpi_i2c/rpi_i2c.c
+--- a/common/rpi_i2c/rpi_i2c.c	2026-12-11 05:54:20.000000000 +0900
++++ b/common/rpi_i2c/rpi_i2c.c	2026-12-30 11:26:48.530090564 +0900
+@@ -33,7 +33,7 @@
+ static int smbus_fd[MAX_I2C_BUSES] = { -1, -1, -1, -1, -1, -1, -1, -1, -1, -1 };
+ 
+ // Mutex protecting the smbus device file descriptors
+-static pthread_mutex_t smbus_fd_mutex;
++static pthread_mutex_t smbus_fd_mutex = PTHREAD_MUTEX_INITIALIZER;
+ 
+ /* Open the i2C bus device */
+ static
+@@ -41,6 +41,12 @@
+ {
+     char smbus_device_name[15] = { 0 };
+ 
++    if (bus_number >= MAX_I2C_BUSES)
++    {
++        errno = ENODEV;
++        return I2C_ERROR_NOT_CONNECTED;
++    }
++
+     pthread_mutex_lock(&smbus_fd_mutex);
+ 
+     sprintf(smbus_device_name, I2C_FILENAME_FORMAT, bus_number);
+@@ -50,7 +56,12 @@
+         smbus_fd[bus_number] = open(smbus_device_name, O_RDWR);
+         if (smbus_fd[bus_number] < 0)
+         {
++            int open_errno = errno;
++
+             perror("open");
++            smbus_fd[bus_number] = -1;
++            pthread_mutex_unlock(&smbus_fd_mutex);
++            errno = open_errno;
+             return I2C_ERROR_NOT_CONNECTED;
+         }
+     }
+@@ -64,6 +75,11 @@
+ static
+ int close_smbus_fd(unsigned bus_number)
+ {
++    if (bus_number >= MAX_I2C_BUSES)
++    {
++        return I2C_SUCCESS;
++    }
++
+     pthread_mutex_lock(&smbus_fd_mutex);
+ 
+     if (smbus_fd[bus_number] != -1)
+@@ -72,6 +88,7 @@
+         if (err != EOK)
+         {
+             perror("close");
++            pthread_mutex_unlock(&smbus_fd_mutex);
+             return I2C_ERROR_NOT_CONNECTED;
+         }
+         smbus_fd[bus_number] = -1;
+diff -ru a/common/rpi_spi/rpi_spi.c b/common/rpi_spi/rpi_spi.c
+--- a/common/rpi_spi/rpi_spi.c	2026-12-11 05:54:20.000000000 +0900
++++ b/common/rpi_spi/rpi_spi.c	2026-12-30 11:26:48.530298684 +0900
+@@ -19,6 +19,7 @@
+ #include <fcntl.h>
+ #include <unistd.h>
+ #include <errno.h>
++#include <pthread.h>
+ #include "public/rpi_spi.h"
+ 
+ #define SPI_DEVICE_FILENAME_FORMAT "/dev/io-spi/spi%d/dev%d"
+@@ -36,7 +37,7 @@
+     {-1, -1, -1, -1, -1, -1, -1, -1, -1, -1}};
+ 
+ // Mutex protecting the SPI device file descriptors
+-static pthread_mutex_t spi_fd_mutex;
++static pthread_mutex_t spi_fd_mutex = PTHREAD_MUTEX_INITIALIZER;
+ 
+ /* Open the SPI device */
+ static int
+@@ -44,6 +45,12 @@
+ {
+     char spi_device_name[SPI_DEVICE_FILENAME_LENGTH] = {0};
+ 
++    if (bus_number >= MAX_SPI_BUSES || device_number >= MAX_SPI_BUS_DEVICES)
++    {
++        errno = ENODEV;
++        return SPI_ERROR_NOT_CONNECTED;
++    }
++
+     snprintf(spi_device_name, sizeof(spi_device_name), SPI_DEVICE_FILENAME_FORMAT, bus_number, device_number);
+ 
+     pthread_mutex_lock(&spi_fd_mutex);
+@@ -53,7 +60,12 @@
+         spi_device_fd[bus_number][device_number] = open(spi_device_name, O_RDWR);
+         if (spi_device_fd[bus_number][device_number] < 0)
+         {
++            int open_errno = errno;
++
+             perror("open");
++            spi_device_fd[bus_number][device_number] = -1;
++            pthread_mutex_unlock(&spi_fd_mutex);
++            errno = open_errno;
+             return SPI_ERROR_NOT_CONNECTED;
+         }
+     }
+@@ -67,6 +79,11 @@
+ static int
+ close_spi_device_fd(unsigned bus_number, unsigned device_number)
+ {
++    if (bus_number >= MAX_SPI_BUSES || device_number >= MAX_SPI_BUS_DEVICES)
++    {
++        return SPI_SUCCESS;
++    }
++
+     pthread_mutex_lock(&spi_fd_mutex);
+ 
+     if (spi_device_fd[bus_number][device_number] != -1)
+@@ -75,6 +92,7 @@
+         if (err != EOK)
+         {
+             perror("close");
++            pthread_mutex_unlock(&spi_fd_mutex);
+             return SPI_ERROR_NOT_CONNECTED;
+         }
+         spi_device_fd[bus_number][device_number] = -1;

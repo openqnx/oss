@@ -1,0 +1,47 @@
+toml_slicer: objects passed as "in out" are variables
+
+Why: Remove_Array and Remove_Line_From_Array declare the file replacer and
+the loaded text file as constants and then pass them to subprograms whose
+parameter is "in out" (AAA.Filesystem.Replace, AAA.Text_IO.Lines). GNAT 14
+refuses that ("actual for "This" must be a variable"), so alr could not be
+built with the compiler of the gnat component. They are declared as
+variables, as every other user of these two types does.
+Upstream-Status: Pending
+
+--- a/deps/toml_slicer/src/toml_slicer.adb
++++ b/deps/toml_slicer/src/toml_slicer.adb
+@@ -100,14 +100,14 @@
+          end loop;
+       end Remove;
+ 
+-      Replacer  : constant AAA.Filesystem.Replacer :=
++      Replacer  : AAA.Filesystem.Replacer :=
+                     AAA.Filesystem.New_Replacement
+                       (File_Name,
+                        Backup     => Backup,
+                        Backup_Dir => Backup_Dir);
+    begin
+       declare
+-         File      : constant AAA.Text_IO.File :=
++         File      : AAA.Text_IO.File :=
+                        AAA.Text_IO.Load (Replacer.Editable_Name,
+                                          Backup => False);
+          --  Replacer takes care of backup
+@@ -290,7 +290,7 @@
+ 
+       end Remove;
+ 
+-      Replacer : constant AAA.Filesystem.Replacer :=
++      Replacer : AAA.Filesystem.Replacer :=
+                    AAA.Filesystem.New_Replacement
+                      (File_Name,
+                       Backup     => Backup,
+@@ -298,7 +298,7 @@
+    begin
+ 
+       declare
+-         File : constant AAA.Text_IO.File :=
++         File : AAA.Text_IO.File :=
+                   AAA.Text_IO.Load (Replacer.Editable_Name,
+                                     Backup => False);
+                                     --  Replacer takes care of backup

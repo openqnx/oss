@@ -1,0 +1,1 @@
+QNX's Raspberry Pi hardware component samples for I2C and SPI parts (LCD 1602, BH1750, SHT3x, BNO055, ICM-20948, PCF8591, PCA9685, MAX7219, MCP3008, WS281x strips) and their C libraries librpi_i2c, librpi_spi, librpi_ws281x, libpca9685

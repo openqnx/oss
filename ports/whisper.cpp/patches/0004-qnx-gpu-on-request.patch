@@ -1,0 +1,272 @@
+examples: use a GPU only when it is asked for.
+
+Every command calls ggml_backend_load_all() at start and has use_gpu = true:
+with the Vulkan backend present as a module, the commands would open the
+Vulkan loader on every run and move to the first GPU found, without being
+told to. On a QNX board that is a change of what the installed commands do,
+and a display driver that is not running would affect a CPU-only run.
+
+whisper-cli, whisper-server, whisper-bench and parakeet-cli load the module
+only with the new option -ug/--use-gpu (the name whisper-vad-speech-segments
+already has) or when a device is named (-dev N, WHISPER_ARG_DEVICE,
+PARAKEET_ARG_DEVICE). whisper-vad-speech-segments loads it with its -ug, the
+two quantize commands, which compute nothing on a GPU, never. use_gpu keeps
+its default, so a run without these options is the same as in a build
+without Vulkan; -ng still wins. The CPU backend is linked and needs no
+loading.
+
+Upstream-Status: Inappropriate [a choice of this port: upstream uses a GPU by default]
+
+--- a/examples/bench/bench.cpp
++++ b/examples/bench/bench.cpp
+@@ -14,6 +14,7 @@
+     std::string model = "models/ggml-base.en.bin";
+ 
+     bool use_gpu    = true;
++    bool gpu_requested = false; // -ug or -dev given: load the GPU backend module
+     bool flash_attn = true;
+ };
+ 
+@@ -31,6 +32,7 @@
+         else if (arg == "-m"     || arg == "--model")         { params.model      = argv[++i]; }
+         else if (arg == "-w"     || arg == "--what")          { params.what       = atoi(argv[++i]); }
+         else if (arg == "-ng"    || arg == "--no-gpu")        { params.use_gpu    = false; }
++        else if (arg == "-ug"    || arg == "--use-gpu")       { params.use_gpu    = params.gpu_requested = true; }
+         else if (arg == "-fa"    || arg == "--flash-attn")    { params.flash_attn = true; }
+         else if (arg == "-nfa"   || arg == "--no-flash-attn") { params.flash_attn = false; }
+         else {
+@@ -56,6 +58,7 @@
+     fprintf(stderr, "                             %-7s  1 - memcpy\n",                                  "");
+     fprintf(stderr, "                             %-7s  2 - ggml_mul_mat\n",                            "");
+     fprintf(stderr, "  -ng,      --no-gpu        [%-7s] disable GPU\n",                                 params.use_gpu ? "false" : "true");
++    fprintf(stderr, "  -ug,      --use-gpu       [%-7s] use a GPU if there is one (Vulkan)\n",          params.gpu_requested ? "true" : "false");
+     fprintf(stderr, "  -fa,      --flash-attn    [%-7s] enable flash attention\n",                      params.flash_attn ? "true" : "false");
+     fprintf(stderr, "  -nfa,     --no-flash-attn [%-7s] disable flash attention\n",                     params.flash_attn ? "false" : "true");
+     fprintf(stderr, "\n");
+@@ -171,14 +174,16 @@
+ }
+ 
+ int main(int argc, char ** argv) {
+-    ggml_backend_load_all();
+-
+     whisper_params params;
+ 
+     if (whisper_params_parse(argc, argv, params) == false) {
+         return 1;
+     }
+ 
++    if (params.gpu_requested && params.use_gpu) {
++        ggml_backend_load_all();
++    }
++
+     int ret = -1;
+ 
+     switch (params.what) {
+--- a/examples/cli/cli.cpp
++++ b/examples/cli/cli.cpp
+@@ -79,6 +79,7 @@
+     bool use_gpu         = true;
+     bool flash_attn      = true;
+     int32_t gpu_device   = 0;
++    bool gpu_requested = false; // -ug or -dev given: load the GPU backend module
+     bool suppress_nst    = false;
+     bool carry_initial_prompt = false;
+ 
+@@ -133,6 +134,7 @@
+ static bool whisper_params_parse(int argc, char ** argv, whisper_params & params) {
+     if (const char * env_device = std::getenv("WHISPER_ARG_DEVICE")) {
+         params.gpu_device = std::stoi(env_device);
++        params.gpu_requested = true;
+     }
+ 
+     for (int i = 1; i < argc; i++) {
+@@ -205,7 +207,8 @@
+         else if (arg == "-dtw"  || arg == "--dtw")                  { params.dtw             = ARGV_NEXT; }
+         else if (arg == "-ls"   || arg == "--log-score")            { params.log_score       = true; }
+         else if (arg == "-ng"   || arg == "--no-gpu")               { params.use_gpu         = false; }
+-        else if (arg == "-dev"  || arg == "--device")               { params.gpu_device      = std::stoi(ARGV_NEXT); }
++        else if (arg == "-dev"  || arg == "--device")               { params.gpu_device      = std::stoi(ARGV_NEXT); params.gpu_requested = true; }
++        else if (arg == "-ug"   || arg == "--use-gpu")              { params.use_gpu         = params.gpu_requested = true; }
+         else if (arg == "-fa"   || arg == "--flash-attn")           { params.flash_attn      = true; }
+         else if (arg == "-nfa"  || arg == "--no-flash-attn")        { params.flash_attn      = false; }
+         else if (arg == "-sns"  || arg == "--suppress-nst")         { params.suppress_nst    = true; }
+@@ -288,7 +291,8 @@
+     fprintf(stderr, "  -dtw MODEL --dtw MODEL            [%-7s] compute token-level timestamps\n",                 params.dtw.c_str());
+     fprintf(stderr, "  -ls,       --log-score            [%-7s] log best decoder scores of tokens\n",              params.log_score?"true":"false");
+     fprintf(stderr, "  -ng,       --no-gpu               [%-7s] disable GPU\n",                                    params.use_gpu ? "false" : "true");
+-    fprintf(stderr, "  -dev N,    --device N             [%-7d] GPU device ID (default: 0)\n",                     params.gpu_device);
++    fprintf(stderr, "  -ug,       --use-gpu              [%-7s] use a GPU if there is one (Vulkan)\n",             params.gpu_requested ? "true" : "false");
++    fprintf(stderr, "  -dev N,    --device N             [%-7d] GPU device ID (default: 0), implies -ug\n",        params.gpu_device);
+     fprintf(stderr, "  -fa,       --flash-attn           [%-7s] enable flash attention\n",                         params.flash_attn ? "true" : "false");
+     fprintf(stderr, "  -nfa,      --no-flash-attn        [%-7s] disable flash attention\n",                        params.flash_attn ? "false" : "true");
+     fprintf(stderr, "  -sns,      --suppress-nst         [%-7s] suppress non-speech tokens\n",                     params.suppress_nst ? "true" : "false");
+@@ -1062,7 +1066,9 @@
+         whisper_log_set(cb_log_disable, NULL);
+     }
+ 
+-    ggml_backend_load_all();
++    if (params.gpu_requested && params.use_gpu) {
++        ggml_backend_load_all();
++    }
+ 
+     // whisper init
+     struct whisper_context_params cparams = whisper_context_default_params();
+--- a/examples/parakeet-cli/parakeet-cli.cpp
++++ b/examples/parakeet-cli/parakeet-cli.cpp
+@@ -14,6 +14,7 @@
+ 
+     bool use_gpu       = true;
+     int32_t gpu_device = 0;
++    bool gpu_requested = false; // -ug or -dev given: load the GPU backend module
+ 
+     bool print_segments = false;
+     bool output_txt     = false;
+@@ -34,6 +35,7 @@
+ static bool parakeet_params_parse(int argc, char ** argv, parakeet_params & params) {
+     if (const char * env_device = std::getenv("PARAKEET_ARG_DEVICE")) {
+         params.gpu_device = std::stoi(env_device);
++        params.gpu_requested = true;
+     }
+ 
+     for (int i = 1; i < argc; i++) {
+@@ -58,7 +60,8 @@
+         else if (arg == "-m"    || arg == "--model")           { params.model             = ARGV_NEXT; }
+         else if (arg == "-f"    || arg == "--file")            { params.fname_inp.emplace_back(ARGV_NEXT); }
+         else if (arg == "-ng"   || arg == "--no-gpu")          { params.use_gpu           = false; }
+-        else if (arg == "-dev"  || arg == "--device")          { params.gpu_device        = std::stoi(ARGV_NEXT); }
++        else if (arg == "-dev"  || arg == "--device")          { params.gpu_device        = std::stoi(ARGV_NEXT); params.gpu_requested = true; }
++        else if (arg == "-ug"   || arg == "--use-gpu")         { params.use_gpu           = params.gpu_requested = true; }
+         else if (arg == "-ps"   || arg == "--print-segments")  { params.print_segments    = true; }
+         else if (arg == "-otxt" || arg == "--output-txt")      { params.output_txt        = true; }
+         else if (arg == "-of"   || arg == "--output-file")     { params.output_file       = ARGV_NEXT; }
+@@ -84,7 +87,8 @@
+     fprintf(stderr, "  -m,     --model FILE        [%-7s] model path\n",                                  params.model.c_str());
+     fprintf(stderr, "  -f,     --file FILE         [%-7s] input audio file\n",                            "");
+     fprintf(stderr, "  -ng,    --no-gpu            [%-7s] disable GPU\n",                                 params.use_gpu ? "false" : "true");
+-    fprintf(stderr, "  -dev N, --device N          [%-7d] GPU device to use\n",                           params.gpu_device);
++    fprintf(stderr, "  -ug,    --use-gpu           [%-7s] use a GPU if there is one (Vulkan)\n",          params.gpu_requested ? "true" : "false");
++    fprintf(stderr, "  -dev N, --device N          [%-7d] GPU device to use, implies -ug\n",              params.gpu_device);
+     fprintf(stderr, "  -ps,    --print-segments    [%-7s] print segment information\n",                   params.print_segments ? "true" : "false");
+     fprintf(stderr, "  -otxt,  --output-txt        [%-7s] output result in a text file\n",                params.output_txt ? "true" : "false");
+     fprintf(stderr, "  -of,    --output-file FILE  [%-7s] output file path (without file extension)\n",   "");
+@@ -107,14 +111,16 @@
+ static void cb_log_disable(enum ggml_log_level , const char * , void * ) { }
+ 
+ int main(int argc, char ** argv) {
+-    ggml_backend_load_all();
+-
+     parakeet_params params;
+ 
+     if (parakeet_params_parse(argc, argv, params) == false) {
+         return 1;
+     }
+ 
++    if (params.gpu_requested && params.use_gpu) {
++        ggml_backend_load_all();
++    }
++
+     if (params.no_prints) {
+         parakeet_log_set(cb_log_disable, NULL);
+     }
+--- a/examples/parakeet-quantize/parakeet-quantize.cpp
++++ b/examples/parakeet-quantize/parakeet-quantize.cpp
+@@ -191,8 +191,6 @@
+ }
+ 
+ int main(int argc, char ** argv) {
+-    ggml_backend_load_all();
+-
+     if (argc != 4) {
+         fprintf(stderr, "usage: %s model-f32.bin model-quant.bin type\n", argv[0]);
+         ggml_print_ftypes(stderr);
+--- a/examples/quantize/quantize.cpp
++++ b/examples/quantize/quantize.cpp
+@@ -177,8 +177,6 @@
+ }
+ 
+ int main(int argc, char ** argv) {
+-    ggml_backend_load_all();
+-
+     if (argc != 4) {
+         fprintf(stderr, "usage: %s model-f32.bin model-quant.bin type\n", argv[0]);
+         ggml_print_ftypes(stderr);
+--- a/examples/server/server.cpp
++++ b/examples/server/server.cpp
+@@ -105,6 +105,7 @@
+     bool use_gpu                   = true;
+     bool flash_attn                = true;
+     int32_t gpu_device             = 0;
++    bool gpu_requested = false; // -ug or -dev given: load the GPU backend module
+     bool suppress_nst              = false;
+     bool no_context                = true;
+     bool no_language_probabilities = false;
+@@ -178,7 +179,8 @@
+     fprintf(stderr, "  -sns,      --suppress-nst              [%-7s] suppress non-speech tokens\n",                              params.suppress_nst ? "true" : "false");
+     fprintf(stderr, "  -nth N,    --no-speech-thold N         [%-7.2f] no speech threshold\n",                                   params.no_speech_thold);
+     fprintf(stderr, "  -ng,       --no-gpu                    [%-7s] do not use gpu\n",                                          params.use_gpu ? "false" : "true");
+-    fprintf(stderr, "  -dev N,    --device N                  [%-7d] GPU device ID (default: 0)\n",                              params.gpu_device);
++    fprintf(stderr, "  -ug,       --use-gpu                   [%-7s] use a GPU if there is one (Vulkan)\n",                      params.gpu_requested ? "true" : "false");
++    fprintf(stderr, "  -dev N,    --device N                  [%-7d] GPU device ID (default: 0), implies -ug\n",                 params.gpu_device);
+     fprintf(stderr, "  -fa,       --flash-attn                [%-7s] enable flash attention\n",                                  params.flash_attn ? "true" : "false");
+     fprintf(stderr, "  -nfa,      --no-flash-attn             [%-7s] disable flash attention\n",                                 params.flash_attn ? "false" : "true");
+     fprintf(stderr, "  -nlp,      --no-language-probabilities [%-7s] exclude language probabilities from verbose_json output\n", params.no_language_probabilities ? "true" : "false");
+@@ -198,6 +200,7 @@
+ bool whisper_params_parse(int argc, char ** argv, whisper_params & params, server_params & sparams) {
+     if (const char * env_device = std::getenv("WHISPER_ARG_DEVICE")) {
+         params.gpu_device = std::stoi(env_device);
++        params.gpu_requested = true;
+     }
+ 
+     for (int i = 1; i < argc; i++) {
+@@ -240,7 +243,8 @@
+         else if (arg == "-oved"  || arg == "--ov-e-device")               { params.openvino_encode_device    = argv[++i]; }
+         else if (arg == "-dtw"   || arg == "--dtw")                       { params.dtw                       = argv[++i]; }
+         else if (arg == "-ng"    || arg == "--no-gpu")                    { params.use_gpu                   = false; }
+-        else if (arg == "-dev"   || arg == "--device")                    { params.gpu_device                = std::stoi(argv[++i]); }
++        else if (arg == "-dev"   || arg == "--device")                    { params.gpu_device                = std::stoi(argv[++i]); params.gpu_requested = true; }
++        else if (arg == "-ug"    || arg == "--use-gpu")                   { params.use_gpu                   = params.gpu_requested = true; }
+         else if (arg == "-fa"    || arg == "--flash-attn")                { params.flash_attn                = true; }
+         else if (arg == "-nfa"   || arg == "--no-flash-attn")             { params.flash_attn                = false; }
+         else if (arg == "-sns"   || arg == "--suppress-nst")              { params.suppress_nst              = true; }
+@@ -644,8 +648,6 @@
+ }  // namespace
+ 
+ int main(int argc, char ** argv) {
+-    ggml_backend_load_all();
+-
+     whisper_params params;
+     server_params sparams;
+ 
+@@ -656,6 +658,10 @@
+         return 1;
+     }
+ 
++    if (params.gpu_requested && params.use_gpu) {
++        ggml_backend_load_all();
++    }
++
+     if (params.language != "auto" && whisper_lang_id(params.language.c_str()) == -1) {
+         fprintf(stderr, "error: unknown language '%s'\n", params.language.c_str());
+         whisper_print_usage(argc, argv, params, sparams);
+--- a/examples/vad-speech-segments/speech.cpp
++++ b/examples/vad-speech-segments/speech.cpp
+@@ -84,8 +84,6 @@
+ static void cb_log_disable(enum ggml_log_level , const char * , void * ) { }
+ 
+ int main(int argc, char ** argv) {
+-    ggml_backend_load_all();
+-
+     cli_params cli_params;
+ 
+     if (!vad_params_parse(argc, argv, cli_params)) {
+@@ -93,6 +91,10 @@
+         return 1;
+     }
+ 
++    if (cli_params.use_gpu) {
++        ggml_backend_load_all();
++    }
++
+     if (cli_params.no_prints) {
+         whisper_log_set(cb_log_disable, NULL);
+     }

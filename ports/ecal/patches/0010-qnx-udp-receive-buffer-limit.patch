@@ -1,0 +1,29 @@
+udp: take the largest receive buffer QNX allows
+
+eCAL asks for a 5 MiB receive buffer. Linux reduces such a request to its
+limit; QNX refuses it (ENOBUFS above kern.ipc.maxsockbuf, 2 MiB by default),
+and the socket stayed at its 42 KB default. A sample of 1 MiB arrives as a
+burst of datagrams, so on a slow or busy target part of it was dropped and
+the sample lost. Halve the request until it is accepted (1.25 MiB with the
+defaults).
+
+Upstream-Status: Pending
+
+--- a/ecal/core/src/io/udp/ecal_udp_sample_receiver_asio.cpp
++++ b/ecal/core/src/io/udp/ecal_udp_sample_receiver_asio.cpp
+@@ -160,6 +160,15 @@
+         const asio::socket_base::receive_buffer_size recbufsize(rcvbuf);
+         asio::error_code ec;
+         m_socket->set_option(recbufsize, ec); // NOLINT(*-unused-return-value)
++#ifdef __QNX__
++        // above kern.ipc.maxsockbuf the request is refused, not reduced to the limit
++        while (ec == asio::error::no_buffer_space && rcvbuf > 128 * 1024)
++        {
++          rcvbuf /= 2;
++          ec.clear();
++          m_socket->set_option(asio::socket_base::receive_buffer_size(rcvbuf), ec); // NOLINT(*-unused-return-value)
++        }
++#endif
+         if (ec)
+         {
+           std::cerr << "CSampleReceiverAsio: Unable to set receive buffer size: " << ec.message() << '\n';

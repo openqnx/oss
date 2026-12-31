@@ -1,4 +1,4 @@
-# python3-typer 0.30.1
+# python3-typer 0.32.0
 
 > Command-line programs from Python type hints
 
@@ -6,8 +6,8 @@
 
 | | |
 |---|---|
-| Upstream | https://files.pythonhosted.org/packages/8f/1a/2e6a4175e32b1761f722d58d0cabcf3120ba4b6f36d83600d93c67a299d8/typer-0.30.1-py3-none-any.whl |
-| SHA-256 | `598887a1a4367d0d2ff3d94006e35a60acd410a6911c63d1df4250e70391b0bd` |
+| Upstream | https://files.pythonhosted.org/packages/1d/88/8ed2c43b269f78ad0bc7537d2ec65492f71fafae2b1569a040895e5a626a/typer-0.32.0-py3-none-any.whl |
+| SHA-256 | `25b1bb0fc2be6150c178fbb2a81af132e661b0778869a565160aa6224c132105` |
 | Build system | custom (see recipe) |
 | QNX patches | 0 |
 | Build dependencies | [`python3`](../python3/) [`python3-pydantic`](../python3-pydantic/) [`python3-shellingham`](../python3-shellingham/) [`python3-rich`](../python3-rich/) [`python3-annotated-doc`](../python3-annotated-doc/) |
@@ -79,10 +79,10 @@ source ./env.sh aarch64le              # or x86_64; once per shell
 ### 2. Get the upstream source
 
 ```bash
-URL=https://files.pythonhosted.org/packages/8f/1a/2e6a4175e32b1761f722d58d0cabcf3120ba4b6f36d83600d93c67a299d8/typer-0.30.1-py3-none-any.whl
+URL=https://files.pythonhosted.org/packages/1d/88/8ed2c43b269f78ad0bc7537d2ec65492f71fafae2b1569a040895e5a626a/typer-0.32.0-py3-none-any.whl
 mkdir -p dist src/python3-typer
 curl -fL -o dist/$(basename $URL) $URL
-echo "598887a1a4367d0d2ff3d94006e35a60acd410a6911c63d1df4250e70391b0bd  dist/$(basename $URL)" | sha256sum -c -
+echo "25b1bb0fc2be6150c178fbb2a81af132e661b0778869a565160aa6224c132105  dist/$(basename $URL)" | sha256sum -c -
 tar xf dist/$(basename $URL) -C src/python3-typer --strip-components=1
 ```
 
@@ -180,7 +180,7 @@ PASS python3-typer
 2. **Staging audits** (`scripts/check-all`) over what it installs: every undefined symbol resolvable, no library taken from the SDP where this tree builds one, development links present, no duplicate files, no host binaries or build paths, no private copies of libc, every DT_NEEDED a plain soname.
 3. **On the target**: [`test_python3_typer`](../../tests/src/) -- a program linked against python3-typer the way an application would be -- run on QNX 8.0, each check printing `ok`/`FAIL`:
 
-   - the installed distribution \"typer\" is 0.30.1
+   - the installed distribution \"typer\" is 0.32.0
    - the installed distribution \"shellingham\" is 1.5.4
    - hello qnx --count 2
    - a boolean flag (--shout)
@@ -203,17 +203,19 @@ Results recorded in [`tests/results/`](../../tests/results/) (`scripts/record-re
 | aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | python3-typer 0.29.5-r0 | ✅ PASS | 2026-12-21 | [log](../../tests/logs/8.0.6/aarch64le/python3-typer-0.29.5-r0.log) |
 | aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | python3-shellingham 1.5.4-r1 | ✅ PASS | 2026-12-22 | [log](../../tests/logs/8.0.6/aarch64le/python3-shellingham-1.5.4-r1.log) |
 | aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | python3-typer 0.30.1-r0 | ✅ PASS | 2026-12-29 | [log](../../tests/logs/8.0.6/aarch64le/python3-typer-0.30.1-r0.log) |
+| aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | python3-typer 0.32.0-r0 | ✅ PASS | 2026-12-31 | [log](../../tests/logs/8.0.6/aarch64le/python3-typer-0.32.0-r0.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | python3-shellingham 1.5.4-r0 | ❌ FAIL | 2026-12-19 | [log](../../tests/logs/8.0.6/x86_64/python3-shellingham-1.5.4-r0.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | python3-typer 0.29.5-r0 | ✅ PASS | 2026-12-19 | [log](../../tests/logs/8.0.6/x86_64/python3-typer-0.29.5-r0.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | python3-shellingham 1.5.4-r1 | ✅ PASS | 2026-12-21 | [log](../../tests/logs/8.0.6/x86_64/python3-shellingham-1.5.4-r1.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | python3-typer 0.29.5-r0 | ✅ PASS | 2026-12-21 | [log](../../tests/logs/8.0.6/x86_64/python3-typer-0.29.5-r0.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | python3-typer 0.30.1-r0 | ✅ PASS | 2026-12-29 | [log](../../tests/logs/8.0.6/x86_64/python3-typer-0.30.1-r0.log) |
+| x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | python3-typer 0.32.0-r0 | ✅ PASS | 2026-12-31 | [log](../../tests/logs/8.0.6/x86_64/python3-typer-0.32.0-r0.log) |
 
 The targets are stock QNX SDP 8.0 QEMU images; [docs/qemu-test-vms.md](../../docs/qemu-test-vms.md) shows how to build the same ones and run the same commands yourself.
 
 ## Versions
 
-This recipe builds **0.30.1**. Kept from earlier: `0.29.5` ([recipe and patches](versions/0.29.5/)). Every version stays available: packages in `dists/8.0/<arch>/` (`apk add python3-typer=<version>`), sources in `ported/python3-typer/<version>/`, results per version in `tests/results/`. Newer upstream releases: `scripts/check-updates python3-typer`; port one with `scripts/port-update python3-typer`.
+This recipe builds **0.32.0**. Kept from earlier: `0.29.5` ([recipe and patches](versions/0.29.5/)), `0.30.1` ([recipe and patches](versions/0.30.1/)). Every version stays available: packages in `dists/8.0/<arch>/` (`apk add python3-typer=<version>`), sources in `ported/python3-typer/<version>/`, results per version in `tests/results/`. Newer upstream releases: `scripts/check-updates python3-typer`; port one with `scripts/port-update python3-typer`.
 
 <details><summary>recipe.sh</summary>
 
@@ -226,9 +228,9 @@ This recipe builds **0.30.1**. Kept from earlier: `0.29.5` ([recipe and patches]
 # written as a launcher in bin/ (qnx_py_scripts).
 # Pure Python: the published wheel is platform independent, so it is
 # installed as released (see scripts/lib/pywheel.sh).
-VERSION=0.30.1
-TARBALL=https://files.pythonhosted.org/packages/8f/1a/2e6a4175e32b1761f722d58d0cabcf3120ba4b6f36d83600d93c67a299d8/typer-0.30.1-py3-none-any.whl
-SHA256=598887a1a4367d0d2ff3d94006e35a60acd410a6911c63d1df4250e70391b0bd
+VERSION=0.32.0
+TARBALL=https://files.pythonhosted.org/packages/1d/88/8ed2c43b269f78ad0bc7537d2ec65492f71fafae2b1569a040895e5a626a/typer-0.32.0-py3-none-any.whl
+SHA256=25b1bb0fc2be6150c178fbb2a81af132e661b0778869a565160aa6224c132105
 # Requires-Dist: pydantic, shellingham, rich, annotated-doc (colorama only on Windows).
 DEPS="python3 python3-pydantic python3-shellingham python3-rich python3-annotated-doc"
 # Python modules are imported, not linked: what they need is named here.

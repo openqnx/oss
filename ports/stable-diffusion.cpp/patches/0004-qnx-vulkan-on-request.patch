@@ -1,0 +1,159 @@
+The Vulkan backend as a module: open it on request, no libvulkan link.
+
+libstable-diffusion decides once whether backend modules have to be loaded,
+by whether the CPU backend is registered. Here it always is (only Vulkan is
+a module, patch 0002), so "--backend vulkan0" and --list-devices would never
+see a GPU. With SD_VULKAN_MODULE (set when GGML_VULKAN_MODULE is) the modules
+are opened when a backend other than the default or "cpu" is named, or when
+the devices are listed.
+
+The default backend stays the CPU, also after the module was opened:
+"--backend vae=vulkan0" puts the VAE on the GPU and nothing else. Upstream
+takes the first GPU as the default.
+
+The library's own Vulkan operators reach the device through functions the
+backend hands out, and need libvulkan in one place only, a query of AMD
+compute units. With GGML_VULKAN_DLOPEN_LOADER that query opens
+libvulkan.so.1 itself and the library is not linked with it, so it still
+loads on a system without a Vulkan loader.
+
+Upstream-Status: QNX-specific
+
+--- a/CMakeLists.txt
++++ b/CMakeLists.txt
+@@ -498,6 +498,10 @@
+         endif()
+     endforeach()
+ endif()
++if (SD_VULKAN AND GGML_VULKAN_MODULE)
++    # the backend is a module, opened when a GPU is asked for by name
++    target_compile_definitions(${SD_LIB} PRIVATE SD_VULKAN_MODULE)
++endif()
+ if (SD_VULKAN AND NOT SD_USE_UPSTREAM_GGML)
+     add_subdirectory(src/core/vulkan)
+     set_property(SOURCE src/core/ggml_extensions.cpp APPEND PROPERTY COMPILE_DEFINITIONS SD_USE_VULKAN)
+--- a/src/core/ggml_extend_backend.cpp
++++ b/src/core/ggml_extend_backend.cpp
+@@ -348,6 +348,13 @@
+     });
+ }
+ 
++#ifdef SD_VULKAN_MODULE
++void sd_backend_load_modules() {
++    static std::once_flag once;
++    std::call_once(once, []() { ggml_backend_load_all(); });
++}
++#endif
++
+ bool sd_backend_is(ggml_backend_t backend, const std::string& name) {
+     if (!backend) {
+         return false;
+@@ -500,6 +507,11 @@
+ 
+ static std::string get_default_backend_name() {
+     ggml_backend_load_all_once();
++#ifdef SD_VULKAN_MODULE
++    // The GPU is used when it is asked for by name; it does not become the
++    // default because another module of the same run asked for it.
++    return resolve_first_device_by_type(GGML_BACKEND_DEVICE_TYPE_CPU);
++#endif
+     // should pick the same backend preference as ggml_backend_init_best
+     std::string name = resolve_first_device_by_type(GGML_BACKEND_DEVICE_TYPE_GPU);
+     if (!name.empty()) {
+@@ -520,6 +532,11 @@
+     if (is_default_backend_token(lower)) {
+         return get_default_backend_name();
+     }
++#ifdef SD_VULKAN_MODULE
++    if (lower != "cpu") {
++        sd_backend_load_modules();
++    }
++#endif
+     if (lower == "gpu") {
+         std::string result = resolve_first_device_by_type(GGML_BACKEND_DEVICE_TYPE_GPU);
+         if (!result.empty()) {
+--- a/src/core/ggml_extend_backend.h
++++ b/src/core/ggml_extend_backend.h
+@@ -135,6 +135,11 @@
+ ggml_backend_buffer_t sd_backend_try_alloc_buffer_from_cache(ggml_backend_buffer_type_t buft, size_t bytes);
+ 
+ std::string sd_backend_resolve_name(const std::string& name);
++#ifdef SD_VULKAN_MODULE
++// Opens the backend modules (Vulkan), once. Called when a backend other than
++// the default or the CPU is named, or the devices are listed.
++void sd_backend_load_modules();
++#endif
+ bool sd_parse_backend_assignment(const std::string& spec, SDBackendAssignment* assignment, std::string* error);
+ bool sd_parse_flash_attention_assignment(const std::string& spec, SDBackendAssignment* assignment, std::string* error);
+ bool sd_parse_conv_direct_assignment(const std::string& spec, SDBackendAssignment* assignment, std::string* error);
+--- a/src/core/util.cpp
++++ b/src/core/util.cpp
+@@ -1113,6 +1113,9 @@
+         // dynamic-backend builds discover their backend modules at runtime
+         ggml_backend_load_all();
+     }
++#ifdef SD_VULKAN_MODULE
++    sd_backend_load_modules();
++#endif
+ 
+     std::ostringstream oss;
+     for (size_t i = 0; i < ggml_backend_dev_count(); i++) {
+--- a/src/core/vulkan/CMakeLists.txt
++++ b/src/core/vulkan/CMakeLists.txt
+@@ -184,4 +184,10 @@
+ target_sources(${SD_LIB} PRIVATE "${CMAKE_CURRENT_SOURCE_DIR}/rope.cpp" "${CMAKE_CURRENT_SOURCE_DIR}/int8.cpp" "${CMAKE_CURRENT_SOURCE_DIR}/modulate.cpp" "${CMAKE_CURRENT_SOURCE_DIR}/rms_affine.cpp")
+ target_sources(${SD_LIB} PRIVATE "${CMAKE_CURRENT_SOURCE_DIR}/vae.cpp" "${CMAKE_CURRENT_SOURCE_DIR}/attention.cpp" "${CMAKE_CURRENT_SOURCE_DIR}/bf16.cpp")
+ target_include_directories(${SD_LIB} PRIVATE "${SD_VULKAN_GENERATED}")
+-target_link_libraries(${SD_LIB} PRIVATE Vulkan::Vulkan)
++if(GGML_VULKAN_DLOPEN_LOADER)
++    # headers only: bf16.cpp opens libvulkan itself
++    set_property(SOURCE bf16.cpp TARGET_DIRECTORY ${SD_LIB} APPEND PROPERTY COMPILE_DEFINITIONS SD_VULKAN_DLOPEN_LOADER)
++    target_link_libraries(${SD_LIB} PRIVATE Vulkan::Headers ${CMAKE_DL_LIBS})
++else()
++    target_link_libraries(${SD_LIB} PRIVATE Vulkan::Vulkan)
++endif()
+--- a/src/core/vulkan/bf16.cpp
++++ b/src/core/vulkan/bf16.cpp
+@@ -16,6 +16,9 @@
+ #include "shaders/rms_limits.h"
+ 
+ #include <vulkan/vulkan_core.h>
++#ifdef SD_VULKAN_DLOPEN_LOADER
++#include <dlfcn.h>
++#endif
+ 
+ #include <cstdint>
+ #include <cstdio>
+@@ -102,6 +105,19 @@
+             return nullptr;
+         static auto counts = [] {
+             std::map<std::string, uint32_t> result;
++#ifdef SD_VULKAN_DLOPEN_LOADER
++            // The Vulkan loader is not linked. The backend module opened it
++            // before there was a device to ask about.
++            void* loader = dlopen("libvulkan.so.1", RTLD_NOW | RTLD_LOCAL);
++            if (!loader)
++                return result;
++            const auto vkCreateInstance               = (PFN_vkCreateInstance)dlsym(loader, "vkCreateInstance");
++            const auto vkDestroyInstance              = (PFN_vkDestroyInstance)dlsym(loader, "vkDestroyInstance");
++            const auto vkEnumeratePhysicalDevices     = (PFN_vkEnumeratePhysicalDevices)dlsym(loader, "vkEnumeratePhysicalDevices");
++            const auto vkGetPhysicalDeviceProperties2 = (PFN_vkGetPhysicalDeviceProperties2)dlsym(loader, "vkGetPhysicalDeviceProperties2");
++            if (!vkCreateInstance || !vkDestroyInstance || !vkEnumeratePhysicalDevices || !vkGetPhysicalDeviceProperties2)
++                return result;
++#endif
+             VkApplicationInfo app{};
+             app.sType      = VK_STRUCTURE_TYPE_APPLICATION_INFO;
+             app.apiVersion = VK_API_VERSION_1_1;
+--- a/src/weights/memory_budget.cpp
++++ b/src/weights/memory_budget.cpp
+@@ -158,6 +158,10 @@
+ 
+     std::string select_default_backend(const sd::MaxVramAssignment& budgets, const AvailableVRAM& available_vram) {
+         const auto fallback = sd_backend_resolve_name("");
++#ifdef SD_VULKAN_MODULE
++        // a GPU is used only when it is named
++        return fallback;
++#endif
+         const auto devices  = physical_budgets(budgets, available_vram);
+         const auto selected = select_main_device(devices);
+         return selected == SIZE_MAX ? fallback : devices[selected].name;

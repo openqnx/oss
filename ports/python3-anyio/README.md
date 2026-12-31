@@ -1,4 +1,4 @@
-# python3-anyio 4.16.0
+# python3-anyio 4.17.0
 
 > Structured concurrency and networking on top of asyncio (task groups, cancel scopes, streams)
 
@@ -6,8 +6,8 @@
 
 | | |
 |---|---|
-| Upstream | https://files.pythonhosted.org/packages/a9/16/7757fb84c819accc7d7e9af5291b261e4abb8627ee040f99e7d35ef2457a/anyio-4.16.0-py3-none-any.whl |
-| SHA-256 | `c66ae634e0b8228396b801741beb3294326d4b6102f7bba4041c0dfb58c29026` |
+| Upstream | https://files.pythonhosted.org/packages/7f/91/e3093099b1b5fc519da2d0a3c08068408f0e9693481ae7bce5ccfd444280/anyio-4.17.0-py3-none-any.whl |
+| SHA-256 | `211f4001d0faeb9c51acbb0555f063aa074a1b19f93ae577af258c1a4b6db765` |
 | Build system | custom (see recipe) |
 | QNX patches | 0 |
 | Build dependencies | [`python3`](../python3/) [`python3-idna`](../python3-idna/) [`python3-typing-extensions`](../python3-typing-extensions/) |
@@ -79,10 +79,10 @@ source ./env.sh aarch64le              # or x86_64; once per shell
 ### 2. Get the upstream source
 
 ```bash
-URL=https://files.pythonhosted.org/packages/a9/16/7757fb84c819accc7d7e9af5291b261e4abb8627ee040f99e7d35ef2457a/anyio-4.16.0-py3-none-any.whl
+URL=https://files.pythonhosted.org/packages/7f/91/e3093099b1b5fc519da2d0a3c08068408f0e9693481ae7bce5ccfd444280/anyio-4.17.0-py3-none-any.whl
 mkdir -p dist src/python3-anyio
 curl -fL -o dist/$(basename $URL) $URL
-echo "c66ae634e0b8228396b801741beb3294326d4b6102f7bba4041c0dfb58c29026  dist/$(basename $URL)" | sha256sum -c -
+echo "211f4001d0faeb9c51acbb0555f063aa074a1b19f93ae577af258c1a4b6db765  dist/$(basename $URL)" | sha256sum -c -
 tar xf dist/$(basename $URL) -C src/python3-anyio --strip-components=1
 ```
 
@@ -199,13 +199,15 @@ Results recorded in [`tests/results/`](../../tests/results/) (`scripts/record-re
 | Arch | Target | Installed from | Version | Result | Date | Log |
 |---|---|---|---|---|---|---|
 | aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | python3-anyio 4.16.0-r0 | ✅ PASS | 2026-12-11 | [log](../../tests/logs/8.0.6/aarch64le/python3-anyio-4.16.0-r0.log) |
+| aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | python3-anyio 4.17.0-r0 | ✅ PASS | 2026-12-31 | [log](../../tests/logs/8.0.6/aarch64le/python3-anyio-4.17.0-r0.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | python3-anyio 4.16.0-r0 | ✅ PASS | 2026-12-10 | [log](../../tests/logs/8.0.6/x86_64/python3-anyio-4.16.0-r0.log) |
+| x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | python3-anyio 4.17.0-r0 | ✅ PASS | 2026-12-31 | [log](../../tests/logs/8.0.6/x86_64/python3-anyio-4.17.0-r0.log) |
 
 The targets are stock QNX SDP 8.0 QEMU images; [docs/qemu-test-vms.md](../../docs/qemu-test-vms.md) shows how to build the same ones and run the same commands yourself.
 
 ## Versions
 
-This recipe builds **4.16.0**. Every version stays available: packages in `dists/8.0/<arch>/` (`apk add python3-anyio=<version>`), sources in `ported/python3-anyio/<version>/`, results per version in `tests/results/`. Newer upstream releases: `scripts/check-updates python3-anyio`; port one with `scripts/port-update python3-anyio`.
+This recipe builds **4.17.0**. Kept from earlier: `4.16.0` ([recipe and patches](versions/4.16.0/)). Every version stays available: packages in `dists/8.0/<arch>/` (`apk add python3-anyio=<version>`), sources in `ported/python3-anyio/<version>/`, results per version in `tests/results/`. Newer upstream releases: `scripts/check-updates python3-anyio`; port one with `scripts/port-update python3-anyio`.
 
 <details><summary>recipe.sh</summary>
 
@@ -215,9 +217,9 @@ This recipe builds **4.16.0**. Every version stays available: packages in `dists
 # not required.
 # Pure Python: the published wheel is platform independent, so it is
 # installed as released (see scripts/lib/pywheel.sh).
-VERSION=4.16.0
-TARBALL=https://files.pythonhosted.org/packages/a9/16/7757fb84c819accc7d7e9af5291b261e4abb8627ee040f99e7d35ef2457a/anyio-4.16.0-py3-none-any.whl
-SHA256=c66ae634e0b8228396b801741beb3294326d4b6102f7bba4041c0dfb58c29026
+VERSION=4.17.0
+TARBALL=https://files.pythonhosted.org/packages/7f/91/e3093099b1b5fc519da2d0a3c08068408f0e9693481ae7bce5ccfd444280/anyio-4.17.0-py3-none-any.whl
+SHA256=211f4001d0faeb9c51acbb0555f063aa074a1b19f93ae577af258c1a4b6db765
 DEPS="python3 python3-idna python3-typing-extensions"
 # Python modules are imported, not linked: what they need is named here.
 RUNTIME_DEPS="python3 python3-idna python3-typing-extensions"

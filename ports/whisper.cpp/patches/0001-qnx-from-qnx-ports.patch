@@ -1,8 +1,8 @@
 whisper.cpp on QNX, from QNX's port (github.com/qnx-ports/whisper.cpp,
 branch qnx-8.0): ggml recognises QNX's aarch64le processor name (the CPU
 backend's Arm features are chosen from it), the server example links
-QNX's libsocket, and the Vulkan backend's QNX changes (not built here: the
-SDP has no Vulkan). QNX's hand-over notes and its test fix are left out.
+QNX's libsocket, and the Vulkan backend's QNX changes (no cooperative-matrix
+shaders; one shader at a time when they are compiled on QNX itself). QNX's hand-over notes and its test fix are left out.
 
 Upstream-Status: Inappropriate [QNX's port, kept as QNX published it]
 

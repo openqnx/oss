@@ -1,0 +1,1 @@
+LZ4 compression bindings for Python (frame and block formats, on the system lz4)

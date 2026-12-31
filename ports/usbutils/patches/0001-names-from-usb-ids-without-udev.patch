@@ -1,0 +1,351 @@
+Read the names from usb.ids where there is no udev.
+
+lsusb takes the names of vendors, products, classes, subclasses and protocols
+from the udev hardware database (libudev). QNX has no udev, and the build
+stops at the missing libudev dependency.
+
+libudev is now optional (-Dudev=). Without it names.c reads usb.ids, the file
+the hardware database is generated from, so the names are the same ones:
+<datadir>/hwdata/usb.ids by default (-Dusb_ids= names another file, and the
+environment variable USB_IDS overrides it at run time). When the file cannot
+be read lsusb says so once and lists the devices by their numbers.
+
+Upstream-Status: QNX-specific
+
+--- a/meson.build
++++ b/meson.build
+@@ -68,6 +68,19 @@
+ config = configuration_data()
+ config.set_quoted('PACKAGE_NAME', meson.project_name())
+ config.set_quoted('VERSION', meson.project_version())
++
++# The names of vendors and products come from the udev hardware database.
++# Where there is no udev they are read from usb.ids (hwdata).
++libudev = dependency('libudev', version: '>= 196', required: get_option('udev'))
++if libudev.found()
++  config.set('HAVE_LIBUDEV', 1)
++else
++  usb_ids = get_option('usb_ids')
++  if usb_ids == ''
++    usb_ids = get_option('prefix') / get_option('datadir') / 'hwdata' / 'usb.ids'
++  endif
++  config.set_quoted('USB_IDS_FILE', usb_ids)
++endif
+ config_h = configure_file(output: 'config.h', configuration: config)
+ 
+ add_project_arguments('-include', 'config.h', language : 'c')
+@@ -105,7 +118,6 @@
+   'ccan/list/list.h',
+ ]
+ 
+-libudev = dependency('libudev', version: '>= 196')
+ libusb = dependency('libusb-1.0', version: '>= 1.0.22')
+ 
+ executable('lsusb', lsusb_sources, dependencies: [libusb, libudev], install: true)
+--- a/meson_options.txt
++++ b/meson_options.txt
+@@ -0,0 +1,5 @@
++# SPDX-License-Identifier: GPL-2.0-only
++option('udev', type: 'feature', value: 'auto',
++       description: 'Read the names of vendors and products from the udev hardware database')
++option('usb_ids', type: 'string', value: '',
++       description: 'usb.ids file to read the names from when udev is not used (default: <datadir>/hwdata/usb.ids)')
+--- a/names.c
++++ b/names.c
+@@ -18,7 +18,9 @@
+ #include <stdbool.h>
+ 
+ #include <libusb.h>
++#ifdef HAVE_LIBUDEV
+ #include <libudev.h>
++#endif
+ 
+ #include "usb-spec.h"
+ #include "names.h"
+@@ -27,8 +29,10 @@
+ 
+ /* ---------------------------------------------------------------------- */
+ 
++#ifdef HAVE_LIBUDEV
+ static struct udev *udev = NULL;
+ static struct udev_hwdb *hwdb = NULL;
++#endif
+ 
+ /* ---------------------------------------------------------------------- */
+ 
+@@ -81,6 +85,8 @@
+ 	return names_genericstrtable(countrycodes, countrycode);
+ }
+ 
++#ifdef HAVE_LIBUDEV
++
+ static const char *hwdb_get(const char *modalias, const char *key)
+ {
+ 	struct udev_list_entry *entry;
+@@ -132,6 +138,231 @@
+ 	return hwdb_get(modalias, "ID_USB_PROTOCOL_FROM_DATABASE");
+ }
+ 
++#else /* !HAVE_LIBUDEV */
++
++/*
++ * Without udev there is no hardware database to ask: the names of vendors,
++ * products, classes, subclasses and protocols are read from usb.ids, the
++ * file the hardware database is made from.
++ *
++ *	vendor  vendor_name
++ *	<tab>device  device_name
++ *	C class  class_name
++ *	<tab>subclass  subclass_name
++ *	<tab><tab>protocol  protocol_name
++ */
++
++enum ids_kind {
++	IDS_VENDOR,
++	IDS_PRODUCT,
++	IDS_CLASS,
++	IDS_SUBCLASS,
++	IDS_PROTOCOL,
++	IDS_KINDS
++};
++
++struct ids_entry {
++	uint32_t key;
++	const char *name;
++};
++
++struct ids_table {
++	struct ids_entry *entries;
++	size_t count, size;
++};
++
++static char *ids_text = NULL;		/* the file; the names point into it */
++static struct ids_table ids_tables[IDS_KINDS];
++
++static int ids_add(enum ids_kind kind, uint32_t key, const char *name)
++{
++	struct ids_table *t = &ids_tables[kind];
++
++	if (t->count == t->size) {
++		size_t size = t->size ? t->size * 2 : 256;
++		struct ids_entry *entries = realloc(t->entries, size * sizeof(*entries));
++
++		if (!entries)
++			return -1;
++		t->entries = entries;
++		t->size = size;
++	}
++	t->entries[t->count].key = key;
++	t->entries[t->count].name = name;
++	t->count++;
++	return 0;
++}
++
++static const char *ids_find(enum ids_kind kind, uint32_t key)
++{
++	const struct ids_table *t = &ids_tables[kind];
++	size_t i;
++
++	for (i = 0; i < t->count; i++)
++		if (t->entries[i].key == key)
++			return t->entries[i].name;
++	return NULL;
++}
++
++/*
++ * Read "digits" hexadecimal digits followed by blanks. Returns the name
++ * after the blanks, or NULL when the line does not have this form.
++ */
++static char *ids_number(char *line, int digits, uint32_t *value)
++{
++	uint32_t v = 0;
++	int i;
++
++	for (i = 0; i < digits; i++) {
++		char c = line[i];
++
++		if (c >= '0' && c <= '9')
++			v = v * 16 + (uint32_t)(c - '0');
++		else if (c >= 'a' && c <= 'f')
++			v = v * 16 + (uint32_t)(c - 'a' + 10);
++		else if (c >= 'A' && c <= 'F')
++			v = v * 16 + (uint32_t)(c - 'A' + 10);
++		else
++			return NULL;
++	}
++	line += digits;
++	if (*line != ' ' && *line != '\t')
++		return NULL;
++	while (*line == ' ' || *line == '\t')
++		line++;
++	if (!*line)
++		return NULL;
++	*value = v;
++	return line;
++}
++
++static int ids_parse(char *text)
++{
++	enum { NONE, VENDOR, CLASS } section = NONE;
++	uint32_t vendor = 0, cls = 0, subclass = 0, id;
++	bool have_subclass = false;
++	char *line, *next, *name;
++	int r = 0;
++
++	for (line = text; line && *line && !r; line = next) {
++		size_t len = strcspn(line, "\r\n");
++
++		next = line[len] ? line + len + 1 : NULL;
++		line[len] = 0;
++
++		if (!line[0] || line[0] == '#')
++			continue;
++
++		if (line[0] != '\t') {
++			have_subclass = false;
++			if ((name = ids_number(line, 4, &id))) {
++				section = VENDOR;
++				vendor = id;
++				r = ids_add(IDS_VENDOR, vendor, name);
++			} else if (line[0] == 'C' && line[1] == ' ' &&
++				   (name = ids_number(line + 2, 2, &id))) {
++				section = CLASS;
++				cls = id;
++				r = ids_add(IDS_CLASS, cls, name);
++			} else {
++				/* the other lists (HID, languages, ...) are not used */
++				section = NONE;
++			}
++		} else if (line[1] != '\t') {
++			if (section == VENDOR && (name = ids_number(line + 1, 4, &id))) {
++				r = ids_add(IDS_PRODUCT, (vendor << 16) | id, name);
++			} else if (section == CLASS && (name = ids_number(line + 1, 2, &id))) {
++				subclass = id;
++				have_subclass = true;
++				r = ids_add(IDS_SUBCLASS, (cls << 8) | subclass, name);
++			}
++		} else if (section == CLASS && have_subclass &&
++			   (name = ids_number(line + 2, 2, &id))) {
++			r = ids_add(IDS_PROTOCOL, (cls << 16) | (subclass << 8) | id, name);
++		}
++	}
++	return r;
++}
++
++static void ids_free(void)
++{
++	int kind;
++
++	for (kind = 0; kind < IDS_KINDS; kind++) {
++		free(ids_tables[kind].entries);
++		memset(&ids_tables[kind], 0, sizeof(ids_tables[kind]));
++	}
++	free(ids_text);
++	ids_text = NULL;
++}
++
++static int ids_load(const char *path)
++{
++	struct stat st;
++	ssize_t n;
++	size_t got = 0;
++	int fd;
++
++	fd = open(path, O_RDONLY);
++	if (fd < 0)
++		return -1;
++	if (fstat(fd, &st) < 0 || st.st_size <= 0) {
++		close(fd);
++		errno = EINVAL;
++		return -1;
++	}
++	ids_text = malloc((size_t)st.st_size + 1);
++	if (!ids_text) {
++		close(fd);
++		return -1;
++	}
++	while (got < (size_t)st.st_size) {
++		n = read(fd, ids_text + got, (size_t)st.st_size - got);
++		if (n < 0 && errno == EINTR)
++			continue;
++		if (n <= 0)
++			break;
++		got += (size_t)n;
++	}
++	close(fd);
++	ids_text[got] = 0;
++
++	if (ids_parse(ids_text) < 0) {
++		ids_free();
++		errno = ENOMEM;
++		return -1;
++	}
++	return 0;
++}
++
++const char *names_vendor(uint16_t vendorid)
++{
++	return ids_find(IDS_VENDOR, vendorid);
++}
++
++const char *names_product(uint16_t vendorid, uint16_t productid)
++{
++	return ids_find(IDS_PRODUCT, ((uint32_t)vendorid << 16) | productid);
++}
++
++const char *names_class(uint8_t classid)
++{
++	return ids_find(IDS_CLASS, classid);
++}
++
++const char *names_subclass(uint8_t classid, uint8_t subclassid)
++{
++	return ids_find(IDS_SUBCLASS, ((uint32_t)classid << 8) | subclassid);
++}
++
++const char *names_protocol(uint8_t classid, uint8_t subclassid, uint8_t protocolid)
++{
++	return ids_find(IDS_PROTOCOL, ((uint32_t)classid << 16) |
++				      ((uint32_t)subclassid << 8) | protocolid);
++}
++
++#endif /* HAVE_LIBUDEV */
++
+ const char *names_audioterminal(uint16_t termt)
+ {
+ 	const struct audioterminal *at;
+@@ -236,6 +467,8 @@
+ 	}
+ }
+ 
++#ifdef HAVE_LIBUDEV
++
+ int names_init(void)
+ {
+ 	udev = udev_new();
+@@ -251,3 +484,25 @@
+ 	hwdb = udev_hwdb_unref(hwdb);
+ 	udev = udev_unref(udev);
+ }
++
++#else /* !HAVE_LIBUDEV */
++
++int names_init(void)
++{
++	const char *path = getenv("USB_IDS");
++
++	if (!path || !*path)
++		path = USB_IDS_FILE;
++
++	/* without the file the devices are listed by their numbers only */
++	if (ids_load(path) < 0)
++		fprintf(stderr, "%s: %s; names are not shown\n", path, strerror(errno));
++	return 0;
++}
++
++void names_exit(void)
++{
++	ids_free();
++}
++
++#endif /* HAVE_LIBUDEV */

@@ -15,8 +15,11 @@ TARBALL=https://ftp.gnu.org/gnu/gcc/gcc-14.3.0/gcc-14.3.0.tar.xz
 SHA256=e0dc77297625631ac8e50fa92fffefe899a4eb702592da5c32ef04e2293aca3a
 BUILDSYS=custom
 DEPS="gnat-runtime gprbuild gmp mpfr mpc libiconv zlib zstd"
-# as and ld are run, not linked
-RUNTIME_DEPS="binutils"
+# as and ld are run, not linked. A program links with the Ada run-time: the static one
+# (the default) and libgcc.a are in this component's -dev package, as every *.a; the
+# shared one (gnatbind -shared) is the gnat-runtime component's, which adalib/libgnat.so
+# points to. Without them gnatmake and gprbuild stop at "cannot find -lgnat".
+RUNTIME_DEPS="binutils gnat-runtime gnat-dev"
 . "$WS/ports/gprbuild/files/ada-env.sh"
 _GP="$PREFIX/gnat"
 

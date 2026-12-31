@@ -1,0 +1,108 @@
+Option to build libpiper without the Japanese (OpenJTalk) frontend.
+
+1.9.0 phonemizes Japanese voices with OpenJTalk: CMake fetches
+tsukumijima/open_jtalk with git during the build (ExternalProject) and
+compiles it with the build machine's compiler -- no toolchain file is
+passed on -- into a static library that libpiper links. In a cross build
+for QNX that library is for Linux and the link fails; the fetched source
+would also not be part of the component's published source.
+PIPER_WITH_JAPANESE=OFF leaves open_jtalk out and compiles
+src/japanese_phonemizer_none.cpp instead: its load() always fails, so
+piper_create() refuses a Japanese voice exactly as it does when the
+dictionary is missing (which a QNX target does not have either: ~107 MB,
+downloaded on demand by the Python package). Every other voice is
+unaffected. On by default, upstream's behaviour is unchanged.
+
+Upstream-Status: QNX-specific
+
+--- a/libpiper/CMakeLists.txt
++++ b/libpiper/CMakeLists.txt
+@@ -135,6 +135,16 @@
+ #   -DCMAKE_POLICY_VERSION_MINIMUM=3.5.
+ # - Its configure_file() writes mecab/src/config.h into the *source* tree, so
+ #   multi-ABI builds (e.g. Android) must build ABIs serially, not in parallel.
++# PIPER_WITH_JAPANESE=OFF leaves the Japanese frontend out: open_jtalk is
++# fetched with git at build time and built with the build machine's compiler
++# (no toolchain file is passed on), so a cross build cannot link it. Japanese
++# voices then fail to load, as they do without their dictionary
++# (src/japanese_phonemizer_none.cpp).
++option(PIPER_WITH_JAPANESE "Japanese voices: fetch and build the OpenJTalk frontend" ON)
++
++set(OPENJTALK_INCLUDE_DIRS "")
++set(OPENJTALK_STATIC_LIB "")
++if(PIPER_WITH_JAPANESE)
+ set(OPENJTALK_BUILD_DIR ${CMAKE_BINARY_DIR}/open_jtalk)
+ set(OPENJTALK_SRC_DIR ${OPENJTALK_BUILD_DIR}/src/openjtalk_external/src)
+ set(OPENJTALK_LIB_DIR
+@@ -196,6 +206,7 @@
+     ${OPENJTALK_SRC_DIR}/njd_set_unvoiced_vowel
+     ${OPENJTALK_SRC_DIR}/text2mecab
+ )
++endif()
+ 
+ # ---- onnxruntime ---
+ 
+@@ -369,12 +380,14 @@
+ add_library(piper SHARED
+     ${CMAKE_CURRENT_SOURCE_DIR}/src/piper.cpp
+     ${CMAKE_CURRENT_SOURCE_DIR}/src/chinese_phonemizer.cpp
+-    ${CMAKE_CURRENT_SOURCE_DIR}/src/japanese_phonemizer.cpp
++    $<IF:$<BOOL:${PIPER_WITH_JAPANESE}>,${CMAKE_CURRENT_SOURCE_DIR}/src/japanese_phonemizer.cpp,${CMAKE_CURRENT_SOURCE_DIR}/src/japanese_phonemizer_none.cpp>
+ )
++if(PIPER_WITH_JAPANESE)
++add_dependencies(piper openjtalk_external)
++endif()
+ enable_clang_tidy(piper)
+ 
+ if(PIPER_USE_SYSTEM_ESPEAK_NG)
+-add_dependencies(piper openjtalk_external)
+ target_include_directories(piper PUBLIC
+     ${OPENJTALK_INCLUDE_DIRS}
+     ${CMAKE_CURRENT_SOURCE_DIR}/include
+@@ -387,7 +400,7 @@
+ # The program then leaves the data directory to espeak-ng (src/main/main.cpp).
+ add_compile_definitions(PIPER_USE_SYSTEM_ESPEAK_NG)
+ else()
+-add_dependencies(piper espeak_ng_external openjtalk_external)
++add_dependencies(piper espeak_ng_external)
+ target_include_directories(piper PUBLIC
+     ${ESPEAKNG_INSTALL_DIR}/include
+     ${OPENJTALK_INCLUDE_DIRS}
+--- a/libpiper/src/japanese_phonemizer_none.cpp
++++ b/libpiper/src/japanese_phonemizer_none.cpp
+@@ -0,0 +1,35 @@
++// Japanese phonemizer without OpenJTalk (PIPER_WITH_JAPANESE=OFF).
++//
++// The library is built without the OpenJTalk frontend: no dictionary can be
++// loaded, so piper_create() refuses a Japanese voice exactly as it does when
++// the dictionary is missing. Every other voice is unaffected.
++
++#include "japanese_phonemizer.h"
++
++namespace piper {
++
++JapanesePhonemizer::JapanesePhonemizer() = default;
++
++JapanesePhonemizer::~JapanesePhonemizer() = default;
++
++bool JapanesePhonemizer::load(const std::string & /*openjtalk_dict_dir*/) {
++  loaded_ = false;
++  return false;
++}
++
++std::vector<std::string>
++JapanesePhonemizer::phonemize(const std::string & /*text*/) {
++  return {};
++}
++
++std::vector<std::string>
++JapanesePhonemizer::splitSentences(const std::string &text) {
++  return {text};
++}
++
++std::string
++JapanesePhonemizer::phonemizeSentence(const std::string & /*sentence*/) {
++  return {};
++}
++
++} // namespace piper

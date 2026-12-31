@@ -1,0 +1,29 @@
+Vulkan: check for shaderStorageImageWriteWithoutFormat.
+
+The device was created with this optional feature requested without asking
+whether the GPU has it. Where it is missing (Broadcom V3D) vkCreateDevice
+fails with VK_ERROR_FEATURE_NOT_PRESENT and no hint of the cause. Most of the
+image shaders are compiled to need it, so it cannot simply be left out: say
+so, and leave the device uncreated -- the session then runs on the CPU, as
+without a Vulkan driver.
+
+Upstream-Status: Pending
+
+--- a/source/backend/vulkan/component/VulkanDevice.cpp
++++ b/source/backend/vulkan/component/VulkanDevice.cpp
+@@ -104,6 +104,15 @@ VulkanDevice::VulkanDevice(std::shared_ptr<VulkanInstance> instance)
+     };
+ 
+     // Set device features.
++    VkPhysicalDeviceFeatures supportedFeatures{};
++    vkGetPhysicalDeviceFeatures(mPhysicalDevice, &supportedFeatures);
++    if (!supportedFeatures.shaderStorageImageWriteWithoutFormat) {
++        // Most of the image shaders write images declared without a format.
++        VkPhysicalDeviceProperties proty{};
++        vkGetPhysicalDeviceProperties(mPhysicalDevice, &proty);
++        MNN_ERROR("Vulkan device %s does not support shaderStorageImageWriteWithoutFormat, which MNN's Vulkan shaders need: not used\n", proty.deviceName);
++        return;
++    }
+     VkPhysicalDeviceFeatures deviceFeatures{};
+     deviceFeatures.shaderStorageImageWriteWithoutFormat = VK_TRUE;
+     

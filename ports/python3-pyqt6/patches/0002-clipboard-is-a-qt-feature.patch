@@ -6,7 +6,8 @@ paste() slots of QLineEdit, QTextEdit and QPlainTextEdit do not exist
 there, and the generated code does not compile ("incomplete type
 'QClipboard'"). Add a PyQt_Clipboard feature that the QtGui
 configuration test turns off when QT_NO_CLIPBOARD is defined, as is done
-for the session manager.
+for the session manager. ports/qt6 enables the feature, and the bindings
+then have the clipboard; a Qt built without it still gets working bindings.
 
 Upstream-Status: Pending
 

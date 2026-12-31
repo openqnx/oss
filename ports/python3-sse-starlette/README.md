@@ -1,4 +1,4 @@
-# python3-sse-starlette 5.0.0
+# python3-sse-starlette 5.0.1
 
 > Server-sent events (SSE) for Starlette and FastAPI
 
@@ -6,8 +6,8 @@
 
 | | |
 |---|---|
-| Upstream | https://files.pythonhosted.org/packages/19/85/a2172fa76f52ed61a6d81b7a9e4762f4d0de4fc1bbcb01d3950d0dacea99/sse_starlette-5.0.0-py3-none-any.whl |
-| SHA-256 | `b661fdea3bca44a2f5e3c0bfdcdab74437ae2562351e65dd14322acbe27608fd` |
+| Upstream | https://files.pythonhosted.org/packages/a4/e8/b412574d156627f6f5af0a42a2c4018a0559b6986f80157c6cca1e0299e7/sse_starlette-5.0.1-py3-none-any.whl |
+| SHA-256 | `1304e33a72c74c4f226f8dd14a4954906689d0e634c56d9a047f53b0096e3dd3` |
 | Build system | custom (see recipe) |
 | QNX patches | 0 |
 | Build dependencies | [`python3`](../python3/) [`python3-anyio`](../python3-anyio/) [`python3-starlette`](../python3-starlette/) |
@@ -79,10 +79,10 @@ source ./env.sh aarch64le              # or x86_64; once per shell
 ### 2. Get the upstream source
 
 ```bash
-URL=https://files.pythonhosted.org/packages/19/85/a2172fa76f52ed61a6d81b7a9e4762f4d0de4fc1bbcb01d3950d0dacea99/sse_starlette-5.0.0-py3-none-any.whl
+URL=https://files.pythonhosted.org/packages/a4/e8/b412574d156627f6f5af0a42a2c4018a0559b6986f80157c6cca1e0299e7/sse_starlette-5.0.1-py3-none-any.whl
 mkdir -p dist src/python3-sse-starlette
 curl -fL -o dist/$(basename $URL) $URL
-echo "b661fdea3bca44a2f5e3c0bfdcdab74437ae2562351e65dd14322acbe27608fd  dist/$(basename $URL)" | sha256sum -c -
+echo "1304e33a72c74c4f226f8dd14a4954906689d0e634c56d9a047f53b0096e3dd3  dist/$(basename $URL)" | sha256sum -c -
 tar xf dist/$(basename $URL) -C src/python3-sse-starlette --strip-components=1
 ```
 
@@ -184,7 +184,7 @@ PASS python3-sse-starlette
    - event
    - ping comments while the generator waits (…), then the event
    - data: 1
-   - sse-starlette 5.0.0 with close_handler_timeout=5.0
+   - sse-starlette 5.0.1 with close_handler_timeout=5.0
    - close handler ran to completion after http.disconnect (…)
    - the generator's finally ran (stream cancelled)
 
@@ -195,15 +195,17 @@ Results recorded in [`tests/results/`](../../tests/results/) (`scripts/record-re
 | aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | python3-sse-starlette 3.7.1-r0 | ✅ PASS | 2026-12-12 | [log](../../tests/logs/8.0.6/aarch64le/python3-sse-starlette-3.7.1-r0.log) |
 | aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | python3-sse-starlette 4.0.1-r0 | ✅ PASS | 2026-12-21 | [log](../../tests/logs/8.0.6/aarch64le/python3-sse-starlette-4.0.1-r0.log) |
 | aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | python3-sse-starlette 5.0.0-r0 | ✅ PASS | 2026-12-29 | [log](../../tests/logs/8.0.6/aarch64le/python3-sse-starlette-5.0.0-r0.log) |
+| aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | python3-sse-starlette 5.0.1-r0 | ✅ PASS | 2026-12-31 | [log](../../tests/logs/8.0.6/aarch64le/python3-sse-starlette-5.0.1-r0.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | python3-sse-starlette 3.7.1-r0 | ✅ PASS | 2026-12-12 | [log](../../tests/logs/8.0.6/x86_64/python3-sse-starlette-3.7.1-r0.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | python3-sse-starlette 4.0.1-r0 | ✅ PASS | 2026-12-21 | [log](../../tests/logs/8.0.6/x86_64/python3-sse-starlette-4.0.1-r0.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | python3-sse-starlette 5.0.0-r0 | ✅ PASS | 2026-12-29 | [log](../../tests/logs/8.0.6/x86_64/python3-sse-starlette-5.0.0-r0.log) |
+| x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | python3-sse-starlette 5.0.1-r0 | ✅ PASS | 2026-12-31 | [log](../../tests/logs/8.0.6/x86_64/python3-sse-starlette-5.0.1-r0.log) |
 
 The targets are stock QNX SDP 8.0 QEMU images; [docs/qemu-test-vms.md](../../docs/qemu-test-vms.md) shows how to build the same ones and run the same commands yourself.
 
 ## Versions
 
-This recipe builds **5.0.0**. Kept from earlier: `3.7.1` ([recipe and patches](versions/3.7.1/)), `4.0.1` ([recipe and patches](versions/4.0.1/)). Every version stays available: packages in `dists/8.0/<arch>/` (`apk add python3-sse-starlette=<version>`), sources in `ported/python3-sse-starlette/<version>/`, results per version in `tests/results/`. Newer upstream releases: `scripts/check-updates python3-sse-starlette`; port one with `scripts/port-update python3-sse-starlette`.
+This recipe builds **5.0.1**. Kept from earlier: `3.7.1` ([recipe and patches](versions/3.7.1/)), `4.0.1` ([recipe and patches](versions/4.0.1/)), `5.0.0` ([recipe and patches](versions/5.0.0/)). Every version stays available: packages in `dists/8.0/<arch>/` (`apk add python3-sse-starlette=<version>`), sources in `ported/python3-sse-starlette/<version>/`, results per version in `tests/results/`. Newer upstream releases: `scripts/check-updates python3-sse-starlette`; port one with `scripts/port-update python3-sse-starlette`.
 
 <details><summary>recipe.sh</summary>
 
@@ -213,9 +215,9 @@ This recipe builds **5.0.0**. Kept from earlier: `3.7.1` ([recipe and patches](v
 # disconnect detection and graceful shutdown. Used by the mcp SDK.
 # Pure Python: the published wheel is platform independent, so it is
 # installed as released (see scripts/lib/pywheel.sh).
-VERSION=5.0.0
-TARBALL=https://files.pythonhosted.org/packages/19/85/a2172fa76f52ed61a6d81b7a9e4762f4d0de4fc1bbcb01d3950d0dacea99/sse_starlette-5.0.0-py3-none-any.whl
-SHA256=b661fdea3bca44a2f5e3c0bfdcdab74437ae2562351e65dd14322acbe27608fd
+VERSION=5.0.1
+TARBALL=https://files.pythonhosted.org/packages/a4/e8/b412574d156627f6f5af0a42a2c4018a0559b6986f80157c6cca1e0299e7/sse_starlette-5.0.1-py3-none-any.whl
+SHA256=1304e33a72c74c4f226f8dd14a4954906689d0e634c56d9a047f53b0096e3dd3
 DEPS="python3 python3-anyio python3-starlette"
 # Python modules are imported, not linked: what they need is named here.
 RUNTIME_DEPS="python3 python3-anyio python3-starlette"

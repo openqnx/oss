@@ -131,10 +131,21 @@ NODE_HOST_TOOLS="gen-regexp-special-case torque bytecode_builtins_list_generator
 # machine's paths.
 # -k: make goes on after a failed file (and still fails at the end), so one run
 # of this long build lists every file that does not compile.
+# -z stack-size: V8 lets JavaScript use 984 KB of stack (--stack-size) before it
+# throws "Maximum call stack size exceeded", but QNX gives the main thread of a
+# program 512 KB unless its stack note says otherwise (hazard 119). Deep
+# recursion, or one call with 65535 arguments (512 KB at once), ended in SIGSEGV
+# instead of throwing or working. Node itself makes such calls: fetch() of a
+# data: URL of 64 KB or more (undici's isomorphicDecode), which is how Gemini
+# CLI loads its WebAssembly modules. 8 MiB, Linux's default; -z noexecstack
+# because the stack-size header would otherwise come out executable.
+# out/Makefile takes LDFLAGS from the environment for the target's links when
+# make runs; the host tools use LDFLAGS_host.
+NODE_TARGET_LDFLAGS="-Wl,-z,stack-size=8388608 -Wl,-z,noexecstack"
 do_build() { local HL="$BUILD_DIR/host/node-$VERSION-libs" t T ch
   t=$(qnx_rust_triple); T=$(echo "$t" | tr 'a-z-' 'A-Z_'); ch=${CARGO_HOME:-$HOME/.cargo}
   _node_make() { qnx_rust_env env "CARGO_TARGET_${T}_RUSTFLAGS=--remap-path-prefix=$ch=/cargo --remap-path-prefix=$WS=/oss" \
-    LDFLAGS_host="-L$HL/lib -Wl,-rpath,$HL/lib -Wl,--disable-new-dtags" make -C "$S/out" BUILDTYPE=Release -j"$(nproc)" "$@"; }
+    LDFLAGS="$NODE_TARGET_LDFLAGS" LDFLAGS_host="-L$HL/lib -Wl,-rpath,$HL/lib -Wl,--disable-new-dtags" make -C "$S/out" BUILDTYPE=Release -j"$(nproc)" "$@"; }
   _node_make $NODE_HOST_TOOLS && _node_make -k; }
 do_install() { install -d "$STAGE$PREFIX/bin" && install -m755 "$S/out/Release/node" "$STAGE$PREFIX/bin/" && \
   cd "$S" && python3 tools/install.py install --dest-dir "$STAGE" --prefix "$PREFIX" --headers-only || return 1

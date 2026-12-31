@@ -1,0 +1,1 @@
+i2cdetect, i2cget, i2cset, i2cdump, i2ctransfer and libi2c: I2C/SMBus devices from the command line

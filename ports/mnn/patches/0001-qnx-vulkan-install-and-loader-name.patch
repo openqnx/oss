@@ -1,0 +1,36 @@
+Vulkan backend: install it, and open the loader by its soname on QNX.
+
+With MNN_SEP_BUILD the Vulkan backend is a shared library of its own,
+libMNN_Vulkan.so, but only libMNN and libMNN_Express have install rules.
+
+The backend opens the Vulkan loader at run time and looks for libvulkan.so
+only. That is the name for the linker: a QNX image need not have it next to
+libvulkan.so.1. The soname is tried first.
+
+Upstream-Status: QNX-specific
+
+--- a/source/backend/vulkan/CMakeLists.txt
++++ b/source/backend/vulkan/CMakeLists.txt
+@@ -35,6 +35,10 @@
+     else()
+         target_link_libraries(MNN_Vulkan ${CMAKE_DL_LIBS})
+     endif()
++    install(TARGETS MNN_Vulkan
++        LIBRARY DESTINATION lib
++        ARCHIVE DESTINATION lib
++        )
+ ELSE()
+     add_library(
+         MNN_Vulkan
+--- a/source/backend/vulkan/runtime/vulkan_wrapper.cpp
++++ b/source/backend/vulkan/runtime/vulkan_wrapper.cpp
+@@ -35,6 +35,9 @@
+ #ifdef _WIN32
+     "vulkan-1.dll",
+ #endif
++#if defined(__QNX__)
++    "libvulkan.so.1",
++#endif
+     "libvulkan.so",
+ #if defined(__APPLE__) || defined(__MACOSX)
+     "/usr/local/lib/libvulkan.dylib",// For mac install vk driver

@@ -1,0 +1,1 @@
+QNX's PCIe driver for the Hailo-8 AI accelerator (/dev/hailo for HailoRT 4.14); recipe only, no package is published

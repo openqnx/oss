@@ -1,4 +1,4 @@
-# 7zip 26.06
+# 7zip 26.07
 
 > File archiver with a high compression ratio (7-Zip command line, 7zz)
 
@@ -6,8 +6,8 @@
 
 | | |
 |---|---|
-| Upstream | https://github.com/ip7z/7zip/releases/download/26.06/7z2606-src.tar.xz |
-| SHA-256 | `a4e374c8f864f51df48c2cfd0e1413ec3b2ea030deae852d6a655402ebb61ac4` |
+| Upstream | https://github.com/ip7z/7zip/releases/download/26.07/7z2607-src.tar.xz |
+| SHA-256 | `f1ed25ecc098873afa6de38ebc19c796920f43b28521cd93019a4141da9bebe7` |
 | Build system | custom (see recipe) |
 | QNX patches | 2 |
 | Build dependencies | none |
@@ -70,10 +70,10 @@ No other component has to be built first.
 ### 2. Get the upstream source
 
 ```bash
-URL=https://github.com/ip7z/7zip/releases/download/26.06/7z2606-src.tar.xz
+URL=https://github.com/ip7z/7zip/releases/download/26.07/7z2607-src.tar.xz
 mkdir -p dist src/7zip
 curl -fL -o dist/$(basename $URL) $URL
-echo "a4e374c8f864f51df48c2cfd0e1413ec3b2ea030deae852d6a655402ebb61ac4  dist/$(basename $URL)" | sha256sum -c -
+echo "f1ed25ecc098873afa6de38ebc19c796920f43b28521cd93019a4141da9bebe7  dist/$(basename $URL)" | sha256sum -c -
 tar xf dist/$(basename $URL) -C src/7zip --strip-components=1
 ```
 
@@ -143,7 +143,7 @@ do_install() { install -d "$STAGE$PREFIX/bin" && install -m755 "$B/CPP/7zip/Bund
 
 Why the configuration looks like this (from [`recipe.sh`](recipe.sh)):
 
-- 7-Zip 26.06: the 7zz command-line archiver (7z, xz, zip, tar, gzip, bzip2 ... create, list, test, extract; also reads many more formats), with qnx-ports' QNX support (patches/0001): no d_type in QNX's struct dirent (directory entries are typed through stat, as on AIX and Solaris), the RAM size from sysconf(_SC_PHYS_PAGES), no pthread affinity calls, and makefile changes so the cross build passes its own CFLAGS and is not stripped or built with -Werror (26.05 itself now skips d_type and getauxval() on QNX, so those hunks and the old patches/0002 are gone). patches/0003: the RAM size from the system page, since QNX does not implement _SC_PHYS_PAGES (0001 reported 0 bytes).
+- 7-Zip 26.07: the 7zz command-line archiver (7z, xz, zip, tar, gzip, bzip2 ... create, list, test, extract; also reads many more formats), with qnx-ports' QNX support (patches/0001): no d_type in QNX's struct dirent (directory entries are typed through stat, as on AIX and Solaris), the RAM size from sysconf(_SC_PHYS_PAGES), no pthread affinity calls, and makefile changes so the cross build passes its own CFLAGS and is not stripped or built with -Werror (26.05 itself now skips d_type and getauxval() on QNX, so those hunks and the old patches/0002 are gone). patches/0003: the RAM size from the system page, since QNX does not implement _SC_PHYS_PAGES (0001 reported 0 bytes).
 - The source archive has no top-level directory, so the default fetch (--strip-components=1) would drop one level: unpack it as is.
 - Bundles/Alone2 is 7zz, the standalone 7-Zip with every codec built in (no 7z.so plugin). cmpl_gcc.mak: the portable C/C++ code, no assembler (the x86 .asm files need asmc/uasm). The patched makefile appends to CFLAGS but sets CXXFLAGS itself, so the optimisation goes in MY_ARCH, which both use. "-z noexecstack" goes through -Wl: qcc does not forward a bare -z. LIB2 (-lpthread -ldl) is empty: both are part of QNX's libc.
 
@@ -215,7 +215,7 @@ PASS 7zip
 2. **Staging audits** (`scripts/check-all`) over what it installs: every undefined symbol resolvable, no library taken from the SDP where this tree builds one, development links present, no duplicate files, no host binaries or build paths, no private copies of libc, every DT_NEEDED a plain soname.
 3. **On the target**: [`test_7zip`](../../tests/src/) -- a program linked against 7zip the way an application would be -- run on QNX 8.0, each check printing `ok`/`FAIL`:
 
-   - 7zz version 26.06
+   - 7zz version 26.07
    - RAM size … MB, as pidin
    - CRC32(123456789) = CBF43926
    - SHA-256(123456789)
@@ -242,23 +242,25 @@ Results recorded in [`tests/results/`](../../tests/results/) (`scripts/record-re
 | aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | 7zip 26.05-r0 | ✅ PASS | 2026-11-21 | [log](../../tests/logs/8.0.6/aarch64le/7zip-26.05-r0.log) |
 | aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | 7zip 26.06-r0 | ✅ PASS | 2026-11-24 | [log](../../tests/logs/8.0.6/aarch64le/7zip-26.06-r0.log) |
 | aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | 7zip 26.06-r1 | ✅ PASS | 2026-12-24 | [log](../../tests/logs/8.0.6/aarch64le/7zip-26.06-r1.log) |
+| aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | 7zip 26.07-r0 | ✅ PASS | 2026-12-30 | [log](../../tests/logs/8.0.6/aarch64le/7zip-26.07-r0.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image | apk:local-dists | 7zip 25.01-r0 | ✅ PASS | 2026-11-01 | [log](../../tests/logs/x86_64/7zip-25.01-r0.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image | apk:local-dists | 7zip 26.05-r0 | ✅ PASS | 2026-11-02 | [log](../../tests/logs/x86_64/7zip-26.05-r0.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image | apk:local-dists | 7zip 26.05-r1 | ✅ PASS | 2026-11-03 | [log](../../tests/logs/x86_64/7zip-26.05-r1.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | 7zip 26.05-r0 | ✅ PASS | 2026-11-21 | [log](../../tests/logs/8.0.6/x86_64/7zip-26.05-r0.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | 7zip 26.06-r0 | ✅ PASS | 2026-11-24 | [log](../../tests/logs/8.0.6/x86_64/7zip-26.06-r0.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | 7zip 26.06-r1 | ✅ PASS | 2026-12-23 | [log](../../tests/logs/8.0.6/x86_64/7zip-26.06-r1.log) |
+| x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | 7zip 26.07-r0 | ✅ PASS | 2026-12-30 | [log](../../tests/logs/8.0.6/x86_64/7zip-26.07-r0.log) |
 
 The targets are stock QNX SDP 8.0 QEMU images; [docs/qemu-test-vms.md](../../docs/qemu-test-vms.md) shows how to build the same ones and run the same commands yourself.
 
 ## Versions
 
-This recipe builds **26.06**. Kept from earlier: `25.01` ([recipe and patches](versions/25.01/)), `26.05` ([recipe and patches](versions/26.05/)). Every version stays available: packages in `dists/8.0/<arch>/` (`apk add 7zip=<version>`), sources in `ported/7zip/<version>/`, results per version in `tests/results/`. Newer upstream releases: `scripts/check-updates 7zip`; port one with `scripts/port-update 7zip`.
+This recipe builds **26.07**. Kept from earlier: `25.01` ([recipe and patches](versions/25.01/)), `26.05` ([recipe and patches](versions/26.05/)), `26.06` ([recipe and patches](versions/26.06/)). Every version stays available: packages in `dists/8.0/<arch>/` (`apk add 7zip=<version>`), sources in `ported/7zip/<version>/`, results per version in `tests/results/`. Newer upstream releases: `scripts/check-updates 7zip`; port one with `scripts/port-update 7zip`.
 
 <details><summary>recipe.sh</summary>
 
 ```bash
-# 7-Zip 26.06: the 7zz command-line archiver (7z, xz, zip, tar, gzip,
+# 7-Zip 26.07: the 7zz command-line archiver (7z, xz, zip, tar, gzip,
 # bzip2 ... create, list, test, extract; also reads many more formats), with
 # qnx-ports' QNX support (patches/0001): no d_type in QNX's struct dirent
 # (directory entries are typed through stat, as on AIX and Solaris), the
@@ -268,9 +270,9 @@ This recipe builds **26.06**. Kept from earlier: `25.01` ([recipe and patches](v
 # getauxval() on QNX, so those hunks and the old patches/0002 are gone).
 # patches/0003: the RAM size from the system page, since QNX does not
 # implement _SC_PHYS_PAGES (0001 reported 0 bytes).
-VERSION=26.06
-TARBALL=https://github.com/ip7z/7zip/releases/download/26.06/7z2606-src.tar.xz
-SHA256=a4e374c8f864f51df48c2cfd0e1413ec3b2ea030deae852d6a655402ebb61ac4
+VERSION=26.07
+TARBALL=https://github.com/ip7z/7zip/releases/download/26.07/7z2607-src.tar.xz
+SHA256=f1ed25ecc098873afa6de38ebc19c796920f43b28521cd93019a4141da9bebe7
 BUILDSYS=custom
 # The source archive has no top-level directory, so the default fetch
 # (--strip-components=1) would drop one level: unpack it as is.

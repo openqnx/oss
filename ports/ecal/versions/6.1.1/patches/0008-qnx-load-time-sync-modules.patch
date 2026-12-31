@@ -1,0 +1,44 @@
+Why: the time synchronisation modules (libecaltime-localtime.so and the
+others) are found and loaded only in the Linux and macOS branches, so on QNX
+every start said "Could not load eCAL time sync module ecaltime-localtime"
+and eCAL ran without its configured clock. QNX has the same dlopen()/dlsym()
+and file names as Linux.
+
+--- a/ecal/core/src/time/ecal_timegate.cpp
++++ b/ecal/core/src/time/ecal_timegate.cpp
+@@ -44,7 +44,7 @@
+ 
+ #define ecal_time_plugin_dir             "ecaltime_plugins"
+ 
+-#if defined(__linux__) || defined(__APPLE__)
++#if defined(__linux__) || defined(__APPLE__) || defined(__QNX__)
+ #include <dlfcn.h>
+ #endif // defined(__linux__) || defined(__APPLE__)
+ 
+@@ -369,7 +369,7 @@
+       module_name += ".dll";
+ #endif // _WIN32
+ 
+-#ifdef __linux__
++#if defined(__linux__) || defined(__QNX__)
+       module_name = "lib" + module_name + ".so";
+ #endif // __linux__
+ 
+@@ -401,7 +401,7 @@
+         interface_.module_handle = LoadLibrary(module_path.c_str());
+       }
+ #endif // _WIN32
+-#if defined(__linux__) || defined(__APPLE__)
++#if defined(__linux__) || defined(__APPLE__) || defined(__QNX__)
+       // try to load plugin from paths that are specified in the time plugin environment variable
+       for (const auto& ecal_time_plugin_path : ecal_time_plugin_paths)
+       {
+@@ -436,7 +436,7 @@
+         interface_.etime_sleep_for_nanoseconds_ptr = (etime_sleep_for_nanoseconds) GetProcAddress(interface_.module_handle, etime_sleep_for_nanoseconds_name);
+         interface_.etime_get_status_ptr       = (etime_get_status)                 GetProcAddress(interface_.module_handle, etime_get_status_name);
+ #endif // _WIN32
+-#if defined(__linux__) || defined(__APPLE__)
++#if defined(__linux__) || defined(__APPLE__) || defined(__QNX__)
+         interface_.module_name               = module_name;
+         interface_.etime_initialize_ptr      = (etime_initialize)                  dlsym(interface_.module_handle, etime_initialize_name);
+         interface_.etime_finalize_ptr        = (etime_finalize)                    dlsym(interface_.module_handle, etime_finalize_name);

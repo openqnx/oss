@@ -1,0 +1,28 @@
+gnatcoll: getRSS.c knows QNX
+
+Why: the file stops with "#error ... unknown OS" unless __unix__, __unix or
+unix is defined, and the GNAT C compiler for QNX defines none of them (only
+__QNX__ and __QNXNTO__). QNX has getrusage, which is what the Unix branch
+uses for the peak size; the current size stays "unknown" (0) as on the BSDs.
+Upstream-Status: QNX-specific
+
+--- a/deps/gnatcoll-slim/src/getRSS.c
++++ b/deps/gnatcoll-slim/src/getRSS.c
+@@ -9,7 +9,7 @@
+ #include <windows.h>
+ #include <psapi.h>
+ 
+-#elif defined(__unix__) || defined(__unix) || defined(unix) || (defined(__APPLE__) && defined(__MACH__))
++#elif defined(__unix__) || defined(__unix) || defined(unix) || defined(__QNX__) || (defined(__APPLE__) && defined(__MACH__))
+ #include <unistd.h>
+ #include <sys/resource.h>
+ 
+@@ -64,7 +64,7 @@
+ 	close( fd );
+ 	return (size_t)(psinfo.pr_rssize * 1024L);
+ 
+-#elif defined(__unix__) || defined(__unix) || defined(unix) || (defined(__APPLE__) && defined(__MACH__))
++#elif defined(__unix__) || defined(__unix) || defined(unix) || defined(__QNX__) || (defined(__APPLE__) && defined(__MACH__))
+ 	/* BSD, Linux, and OSX -------------------------------------- */
+ 	struct rusage rusage;
+ 	getrusage( RUSAGE_SELF, &rusage );

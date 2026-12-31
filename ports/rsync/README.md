@@ -1,4 +1,4 @@
-# rsync 3.5.2
+# rsync 3.5.3
 
 > Fast local and remote file copying tool using delta transfer
 
@@ -6,8 +6,8 @@
 
 | | |
 |---|---|
-| Upstream | https://download.samba.org/pub/rsync/src/rsync-3.5.2.tar.gz |
-| SHA-256 | `a10d591825251e070f74c98df3daad195def4ed81b4a2de16169026aea33f6c8` |
+| Upstream | https://download.samba.org/pub/rsync/src/rsync-3.5.3.tar.gz |
+| SHA-256 | `5e7bf581746e89bceb8f07ee0737e8e507ce8502a939354a24da1411c4dc8446` |
 | Build system | GNU Autotools |
 | QNX patches | 0 |
 | Build dependencies | [`zstd`](../zstd/) [`lz4`](../lz4/) [`xxhash`](../xxhash/) [`openssl`](../openssl/) |
@@ -77,10 +77,10 @@ source ./env.sh aarch64le              # or x86_64; once per shell
 ### 2. Get the upstream source
 
 ```bash
-URL=https://download.samba.org/pub/rsync/src/rsync-3.5.2.tar.gz
+URL=https://download.samba.org/pub/rsync/src/rsync-3.5.3.tar.gz
 mkdir -p dist src/rsync
 curl -fL -o dist/$(basename $URL) $URL
-echo "a10d591825251e070f74c98df3daad195def4ed81b4a2de16169026aea33f6c8  dist/$(basename $URL)" | sha256sum -c -
+echo "5e7bf581746e89bceb8f07ee0737e8e507ce8502a939354a24da1411c4dc8446  dist/$(basename $URL)" | sha256sum -c -
 tar xf dist/$(basename $URL) -C src/rsync --strip-components=1
 ```
 
@@ -205,6 +205,7 @@ Results recorded in [`tests/results/`](../../tests/results/) (`scripts/record-re
 | aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | rsync 3.5.2-r1 | ✅ PASS | 2026-11-28 | [log](../../tests/logs/8.0.6/aarch64le/rsync-3.5.2-r1.log) |
 | aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | rsync 3.5.2-r2 | ✅ PASS | 2026-12-12 | [log](../../tests/logs/8.0.6/aarch64le/rsync-3.5.2-r2.log) |
 | aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | rsync 3.5.2-r3 | ✅ PASS | 2026-12-24 | [log](../../tests/logs/8.0.6/aarch64le/rsync-3.5.2-r3.log) |
+| aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | rsync 3.5.3-r0 | ✅ PASS | 2026-12-31 | [log](../../tests/logs/8.0.6/aarch64le/rsync-3.5.3-r0.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image | apk:local-dists | rsync 3.3.0-r0 | ✅ PASS | 2026-10-31 | [log](../../tests/logs/x86_64/rsync-3.3.0-r0.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image | apk:local-dists | rsync 3.3.0-r0 | ✅ PASS | 2026-11-01 | [log](../../tests/logs/x86_64/rsync-3.3.0-r0.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | rsync 3.3.0-r0 | ✅ PASS | 2026-11-21 | [log](../../tests/logs/8.0.6/x86_64/rsync-3.3.0-r0.log) |
@@ -212,19 +213,20 @@ Results recorded in [`tests/results/`](../../tests/results/) (`scripts/record-re
 | x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | rsync 3.5.2-r1 | ✅ PASS | 2026-11-27 | [log](../../tests/logs/8.0.6/x86_64/rsync-3.5.2-r1.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | rsync 3.5.2-r2 | ✅ PASS | 2026-12-12 | [log](../../tests/logs/8.0.6/x86_64/rsync-3.5.2-r2.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | rsync 3.5.2-r3 | ✅ PASS | 2026-12-23 | [log](../../tests/logs/8.0.6/x86_64/rsync-3.5.2-r3.log) |
+| x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | rsync 3.5.3-r0 | ✅ PASS | 2026-12-31 | [log](../../tests/logs/8.0.6/x86_64/rsync-3.5.3-r0.log) |
 
 The targets are stock QNX SDP 8.0 QEMU images; [docs/qemu-test-vms.md](../../docs/qemu-test-vms.md) shows how to build the same ones and run the same commands yourself.
 
 ## Versions
 
-This recipe builds **3.5.2**. Kept from earlier: `3.3.0` ([recipe and patches](versions/3.3.0/)). Every version stays available: packages in `dists/8.0/<arch>/` (`apk add rsync=<version>`), sources in `ported/rsync/<version>/`, results per version in `tests/results/`. Newer upstream releases: `scripts/check-updates rsync`; port one with `scripts/port-update rsync`.
+This recipe builds **3.5.3**. Kept from earlier: `3.3.0` ([recipe and patches](versions/3.3.0/)), `3.5.2` ([recipe and patches](versions/3.5.2/)). Every version stays available: packages in `dists/8.0/<arch>/` (`apk add rsync=<version>`), sources in `ported/rsync/<version>/`, results per version in `tests/results/`. Newer upstream releases: `scripts/check-updates rsync`; port one with `scripts/port-update rsync`.
 
 <details><summary>recipe.sh</summary>
 
 ```bash
-VERSION=3.5.2
-TARBALL=https://download.samba.org/pub/rsync/src/rsync-3.5.2.tar.gz
-SHA256=a10d591825251e070f74c98df3daad195def4ed81b4a2de16169026aea33f6c8
+VERSION=3.5.3
+TARBALL=https://download.samba.org/pub/rsync/src/rsync-3.5.3.tar.gz
+SHA256=5e7bf581746e89bceb8f07ee0737e8e507ce8502a939354a24da1411c4dc8446
 DEPS="zstd lz4 xxhash openssl"
 BUILDSYS=autotools
 CONF_ARGS_EXTRA=( --disable-md2man --disable-debug --with-included-popt --with-included-zlib )

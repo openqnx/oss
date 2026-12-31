@@ -1,0 +1,32 @@
+Build options for the SDP's gcc instead of clang.
+
+QNX's branch is built on QNX with clang, and its .bazelrc carries options
+for that compiler:
+ - --conlyopt=-std=c99 keeps clang from its default C23. gcc 12 defaults to
+   gnu17, which is what the C sources of TensorFlow Lite and its dependencies
+   are written for (strict c99 hides the GNU extensions some of them use).
+ - -Wno-c++11-narrowing and -Wno-invalid-specialization are clang's names;
+   gcc's option for the narrowing conversions is -Wno-narrowing.
+ - --subcommands prints every compiler command line: tens of thousands of
+   long lines in the build log.
+
+Upstream-Status: Inappropriate [QNX cross build with gcc]
+
+diff -U 3 -N -r a/.bazelrc b/.bazelrc
+--- a/.bazelrc
++++ b/.bazelrc
+@@ -106,13 +106,10 @@
+ build:darwin_arm64 --cpu=darwin_arm64
+ 
+ # Use our local toolchains
+-build --conlyopt="-std=c99"
+ build --copt="-DEIGEN_DONT_VECTORIZE=1"
+ build --copt="-DFARMHASH_LITTLE_ENDIAN=1"
+-build --copt="-Wno-c++11-narrowing"
+-build --copt="-Wno-invalid-specialization"
++build --copt="-Wno-narrowing"
+ build --linkopt="-lz"
+-build --subcommands
+ build --verbose_failures
+ 
+ build --noenable_bzlmod

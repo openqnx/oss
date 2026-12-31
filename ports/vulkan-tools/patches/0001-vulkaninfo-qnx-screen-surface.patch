@@ -1,0 +1,26 @@
+vulkaninfo: build the QNX Screen surface code on QNX
+
+vulkaninfo has the code for QNX Screen surfaces (VK_QNX_screen_surface:
+AppCreateScreenWindow, AppCreateScreenSurface in vulkaninfo.h), but the
+CMake build never defines VK_USE_PLATFORM_SCREEN_QNX, so on QNX the
+surface sections (formats, present modes, capabilities) would be left out.
+Define it for QNX and link libscreen, which that code calls. The Vulkan
+loader itself is still opened at run time, as on every other system.
+
+Upstream-Status: Pending
+
+--- a/vulkaninfo/CMakeLists.txt
++++ b/vulkaninfo/CMakeLists.txt
+@@ -97,6 +97,12 @@ if (CMAKE_SYSTEM_NAME MATCHES "Linux|BSD|GNU")
+     endif()
+ endif()
+ 
++if (CMAKE_SYSTEM_NAME STREQUAL "QNX")
++    # QNX Screen is the window system: surfaces come from VK_QNX_screen_surface.
++    target_compile_definitions(vulkaninfo PRIVATE VK_USE_PLATFORM_SCREEN_QNX)
++    target_link_libraries(vulkaninfo PRIVATE screen)
++endif()
++
+ if(APPLE)
+     # We do this so vulkaninfo is linked to an individual library and NOT a framework.
+     target_link_libraries(vulkaninfo PRIVATE "-framework AppKit -framework QuartzCore")

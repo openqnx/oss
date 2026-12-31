@@ -1,0 +1,1 @@
+killall: send a signal to all processes with a given name

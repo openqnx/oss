@@ -1,0 +1,179 @@
+SDL3: QNX Screen touch contacts as SDL finger events
+
+Why: the QNX Screen driver turned every touch contact into the left mouse
+button. A program got no SDL_EVENT_FINGER_* events and no touch device from
+SDL_GetTouchDevices(), so nothing written for a touch screen (two-finger
+gestures, a second finger while the first is down, "is this a touch
+target?") worked, and a second contact moved the one mouse pointer back
+and forth between the fingers. The touch path also shared the mouse's
+button state, so a touch while a mouse button was held released that
+button.
+
+Screen's multi-touch events are now passed on as SDL fingers: one finger
+per Screen contact id (SCREEN_PROPERTY_TOUCH_ID), the position in the
+window scaled to 0..1 as SDL expects from a touch screen. The touch device
+is added with the first contact, because only then is it known that the
+target has a touch screen. Programs that only read the mouse keep working:
+SDL itself makes mouse events from the first finger
+(SDL_HINT_TOUCH_MOUSE_EVENTS, on by default), as it does on every other
+touch platform. A release for a window that no longer exists cancels the
+finger, so that it does not stay down in SDL's bookkeeping, and releases
+the left button SDL pressed for that finger: SDL does not do that itself
+when the event has no window, and the button would read as held and
+swallow the press of the next touch.
+
+Upstream-Status: QNX-specific
+
+--- a/src/video/qnx/SDL_qnxvideo.c
++++ b/src/video/qnx/SDL_qnxvideo.c
+@@ -22,6 +22,7 @@
+ #include "../SDL_sysvideo.h"
+ #include "../../events/SDL_keyboard_c.h"
+ #include "../../events/SDL_mouse_c.h"
++#include "../../events/SDL_touch_c.h"
+ #include "../../events/SDL_windowevents_c.h"
+ #include "SDL_qnx.h"
+ #include <errno.h>
+@@ -150,6 +151,16 @@
+ static screen_event_t   event;
+ static int              pointer_buttons;    // last SCREEN_PROPERTY_BUTTONS
+ 
++/* Screen hands out the contacts of every touch screen in one event stream,
++ * so SDL sees one touch device. It is added with the first contact: only
++ * then is it known that the target has a touch screen. */
++#define QNX_TOUCH_ID    ((SDL_TouchID)1)
++
++/* The finger SDL follows with the mouse (it presses the left button for the
++ * first finger that goes down and releases it when that finger lifts); 0 if
++ * none. Kept here because SDL does not tell. */
++static SDL_FingerID     touch_mouse_finger;
++
+ /* The size of the first display, for the desktop mode; 0 if Screen does not
+  * say (then the mode falls back to 1280x800, what the QEMU images run). */
+ static void getDisplaySize(int *w, int *h)
+@@ -221,6 +232,7 @@
+         screen_destroy_event(event);
+         event = NULL;
+     }
++    touch_mouse_finger = 0;
+ }
+ 
+ // Screen has the one mode the display runs.
+@@ -446,7 +458,7 @@
+     // The buffer belongs to the window; createWindowFramebuffer() resizes it.
+ }
+ 
+-static void handlePointerEvent(SDL_VideoDevice *_this, screen_event_t ev, int touch_type)
++static void handlePointerEvent(SDL_VideoDevice *_this, screen_event_t ev)
+ {
+     screen_window_t sw = NULL;
+     SDL_Window      *window;
+@@ -466,14 +478,9 @@
+     }
+     screen_get_event_property_iv(ev, SCREEN_PROPERTY_SOURCE_POSITION, pos);
+ 
+-    if (touch_type) {
+-        // A touch is a left button held down while it moves.
+-        buttons = (touch_type == SCREEN_EVENT_MTOUCH_RELEASE) ? 0 : SCREEN_LEFT_MOUSE_BUTTON;
+-    } else {
+-        screen_get_event_property_iv(ev, SCREEN_PROPERTY_BUTTONS, &buttons);
+-        screen_get_event_property_iv(ev, SCREEN_PROPERTY_MOUSE_WHEEL, &wheel);
+-        screen_get_event_property_iv(ev, SCREEN_PROPERTY_MOUSE_HORIZONTAL_WHEEL, &hwheel);
+-    }
++    screen_get_event_property_iv(ev, SCREEN_PROPERTY_BUTTONS, &buttons);
++    screen_get_event_property_iv(ev, SCREEN_PROPERTY_MOUSE_WHEEL, &wheel);
++    screen_get_event_property_iv(ev, SCREEN_PROPERTY_MOUSE_HORIZONTAL_WHEEL, &hwheel);
+ 
+     if (SDL_GetMouseFocus() != window) {
+         SDL_SetMouseFocus(window);
+@@ -494,6 +501,74 @@
+     }
+ }
+ 
++/**
++ * Passes a touch contact on as an SDL finger: one finger per Screen contact
++ * id, its position in the window scaled to 0..1 as SDL wants it for a touch
++ * screen. SDL makes the mouse events of the first finger from these itself
++ * (SDL_HINT_TOUCH_MOUSE_EVENTS), so nothing is sent to the mouse here.
++ * @param   type    SCREEN_EVENT_MTOUCH_TOUCH, _MOVE or _RELEASE
++ */
++static void handleTouchEvent(SDL_VideoDevice *_this, screen_event_t ev, int type)
++{
++    screen_window_t sw = NULL;
++    SDL_Window      *window;
++    SDL_FingerID    finger;
++    int             pos[2] = { 0, 0 };
++    int             contact = 0;
++    float           x, y;
++
++    if (screen_get_event_property_iv(ev, SCREEN_PROPERTY_TOUCH_ID, &contact) < 0 || contact < 0) {
++        return;
++    }
++    finger = (SDL_FingerID)contact + 1;     // an SDL finger id is never 0
++
++    if (SDL_AddTouch(QNX_TOUCH_ID, SDL_TOUCH_DEVICE_DIRECT, "QNX Screen touch") < 0) {
++        return;
++    }
++
++    screen_get_event_property_pv(ev, SCREEN_PROPERTY_WINDOW, (void **)&sw);
++    window = findWindow(_this, sw);
++    if (!window || window->w < 1 || window->h < 1) {
++        /* The window went away under the finger: cancel the finger, or SDL
++         * keeps it down for good. Without a window SDL drops the finger but
++         * does not release the left button it pressed for it, so that is
++         * done here; otherwise the button reads as held and the press of
++         * the next touch is lost. */
++        if (type == SCREEN_EVENT_MTOUCH_RELEASE) {
++            SDL_SendTouch(0, QNX_TOUCH_ID, finger, NULL, SDL_EVENT_FINGER_CANCELED, 0.0f, 0.0f, 0.0f);
++            if (finger == touch_mouse_finger) {
++                touch_mouse_finger = 0;
++                SDL_SendMouseButton(0, NULL, SDL_TOUCH_MOUSEID, SDL_BUTTON_LEFT, false);
++            }
++        }
++        return;
++    }
++
++    screen_get_event_property_iv(ev, SCREEN_PROPERTY_SOURCE_POSITION, pos);
++    x = (float)pos[0] / (float)window->w;
++    y = (float)pos[1] / (float)window->h;
++
++    switch (type) {
++    case SCREEN_EVENT_MTOUCH_TOUCH:
++        if (finger == touch_mouse_finger) {
++            touch_mouse_finger = 0;     // down twice: SDL cancels the first one
++        } else if (!touch_mouse_finger) {
++            touch_mouse_finger = finger;
++        }
++        SDL_SendTouch(0, QNX_TOUCH_ID, finger, window, SDL_EVENT_FINGER_DOWN, x, y, 1.0f);
++        break;
++    case SCREEN_EVENT_MTOUCH_MOVE:
++        SDL_SendTouchMotion(0, QNX_TOUCH_ID, finger, window, x, y, 1.0f);
++        break;
++    default:
++        if (finger == touch_mouse_finger) {
++            touch_mouse_finger = 0;
++        }
++        SDL_SendTouch(0, QNX_TOUCH_ID, finger, window, SDL_EVENT_FINGER_UP, x, y, 0.0f);
++        break;
++    }
++}
++
+ static void handlePropertyEvent(SDL_VideoDevice *_this, screen_event_t ev)
+ {
+     int             name = 0, focus = 0;
+@@ -549,13 +624,13 @@
+             break;
+ 
+         case SCREEN_EVENT_POINTER:
+-            handlePointerEvent(_this, event, 0);
++            handlePointerEvent(_this, event);
+             break;
+ 
+         case SCREEN_EVENT_MTOUCH_TOUCH:
+         case SCREEN_EVENT_MTOUCH_MOVE:
+         case SCREEN_EVENT_MTOUCH_RELEASE:
+-            handlePointerEvent(_this, event, type);
++            handleTouchEvent(_this, event, type);
+             break;
+ 
+         case SCREEN_EVENT_PROPERTY:

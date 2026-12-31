@@ -1,0 +1,123 @@
+Read the device strings from the device when sysfs does not have them.
+
+lsusb takes the strings of a device from the Linux sysfs: the manufacturer,
+product and serial number lines of "lsusb -v", and the names in the list for
+a device that the name database does not know. Where there is no sysfs the
+three lines were always empty and an unknown device was listed with empty
+names.
+
+- "lsusb -v": a string that sysfs did not give is read from the opened
+  device, the way lsusb already reads the configuration and interface strings.
+- The list: on systems other than Linux, a vendor or product that usb.ids
+  does not have is read from the device's string descriptors; "[unknown]" is
+  printed when the device has none or cannot be opened. Devices that usb.ids
+  knows are not opened.
+
+Upstream-Status: QNX-specific
+
+--- a/lsusb.c
++++ b/lsusb.c
+@@ -264,8 +264,27 @@
+  * General config descriptor dump
+  */
+ 
++/*
++ * A string that sysfs did not have (a system without sysfs, say) is read
++ * from the device, when it is open.
++ */
++static void device_string(libusb_device_handle *udev, uint8_t id,
++			  char *buf, size_t size)
++{
++	char *str;
++
++	if (!udev || !id || buf[0])
++		return;
++	str = get_dev_string(udev, id);
++	if (str) {
++		snprintf(buf, size, "%s", str);
++		free(str);
++	}
++}
++
+ static void dump_device(
+ 	libusb_device *dev,
++	libusb_device_handle *udev,
+ 	struct libusb_device_descriptor *descriptor
+ )
+ {
+@@ -288,6 +307,9 @@
+ 		read_sysfs_prop(prod, sizeof(prod), sysfs_name, "product");
+ 		read_sysfs_prop(serial, sizeof(serial), sysfs_name, "serial");
+ 	}
++	device_string(udev, descriptor->iManufacturer, mfg, sizeof(mfg));
++	device_string(udev, descriptor->iProduct, prod, sizeof(prod));
++	device_string(udev, descriptor->iSerialNumber, serial, sizeof(serial));
+ 
+ 	switch (libusb_get_device_speed(dev)) {
+ 		case LIBUSB_SPEED_LOW:
+@@ -3855,7 +3877,7 @@
+ 	}
+ 
+ 	libusb_get_device_descriptor(dev, &desc);
+-	dump_device(dev, &desc);
++	dump_device(dev, udev, &desc);
+ 	if (desc.bNumConfigurations) {
+ 		struct libusb_config_descriptor *config;
+ 
+--- a/names.c
++++ b/names.c
+@@ -433,6 +433,29 @@
+ 	return snprintf(buf, size, "%s", cp);
+ }
+ 
++#ifndef __linux__
++/*
++ * Without sysfs: a name that the database does not have is read from the
++ * device's own string descriptor.
++ */
++static void read_device_string(libusb_device_handle *udev, uint8_t id,
++			       char *buf, int size)
++{
++	int n;
++
++	if (!id || size < 2)
++		return;
++	n = libusb_get_string_descriptor_ascii(udev, id, (unsigned char *)buf, size);
++	if (n < 0) {
++		buf[0] = '\0';
++		return;
++	}
++	for (int i = 0; buf[i]; i++)
++		if ((unsigned char)buf[i] < 0x20 || buf[i] == 0x7f)
++			buf[i] = '?';
++}
++#endif
++
+ /*
+  * Attempt to get friendly vendor and product names from the udev hwdb. If
+  * either or both are not present, instead populate those from the device's
+@@ -465,6 +488,24 @@
+ 		if (!have_product)
+ 			read_sysfs_prop(product, product_len, sysfs_name, "product");
+ 	}
++
++#ifndef __linux__
++	if (!*vendor || !*product) {
++		libusb_device_handle *udev;
++
++		if (libusb_open(dev, &udev) == 0) {
++			if (!*vendor)
++				read_device_string(udev, desc.iManufacturer, vendor, vendor_len);
++			if (!*product)
++				read_device_string(udev, desc.iProduct, product, product_len);
++			libusb_close(udev);
++		}
++	}
++	if (!*vendor)
++		snprintf(vendor, vendor_len, "[unknown]");
++	if (!*product)
++		snprintf(product, product_len, "[unknown]");
++#endif
+ }
+ 
+ #ifdef HAVE_LIBUDEV

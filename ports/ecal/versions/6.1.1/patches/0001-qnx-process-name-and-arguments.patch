@@ -1,0 +1,60 @@
+ecal core: process name and arguments on QNX
+
+eCAL::Process::GetProcessName() and GetProcessParameter() are left empty
+for QNX upstream ("TODO"), so every QNX process shows up without a name
+and command line in the monitoring and registration data (ecal_mon_cli,
+ecal_sys). QNX's process file system gives both: /proc/self/exefile holds
+the path of the executable and /proc/self/cmdline the arguments, each
+ended by a null byte.
+
+Upstream-Status: QNX-specific
+
+--- a/ecal/core/src/ecal_process.cpp
++++ b/ecal/core/src/ecal_process.cpp
+@@ -57,6 +57,7 @@
+ #endif /* ECAL_OS_WINDOWS */
+ 
+ #ifdef ECAL_OS_LINUX
++#include <fcntl.h>
+ #include <spawn.h>
+ #include <signal.h>
+ #include <unistd.h>
+@@ -716,7 +717,20 @@ namespace eCAL
+         length = strlen(buf);
+ #elif defined(ECAL_OS_QNX)
+         size_t length {0};
+-        // TODO: Find a suitable method on QNX to retrieve current process name
++        // QNX: /proc/self/exefile is a file that holds the path of the executable
++        {
++          const int exefile = open("/proc/self/exefile", O_RDONLY);
++          if (exefile >= 0)
++          {
++            const ssize_t bytes_read = read(exefile, buf, PATH_MAX - 1);
++            close(exefile);
++            if (bytes_read > 0)
++            {
++              buf[bytes_read] = '\0';
++              length = strlen(buf);
++            }
++          }
++        }
+ #elif defined(ECAL_OS_FREEBSD)
+         size_t length {0};
+         struct kinfo_proc *proc = kinfo_getproc(getpid());
+@@ -867,9 +881,14 @@ namespace eCAL
+         }
+ 
+ #elif defined(ECAL_OS_QNX)
+-        // TODO: Find a suitable method on QNX to get process arguments of the current executable
++        // QNX: /proc/self/cmdline holds the arguments, each ended by a null byte
+         std::vector<std::string> argument_vector;
+-        g_process_par = empty_string;
++        {
++          std::ifstream cmdline("/proc/self/cmdline", std::ios::binary);
++          std::string arg;
++          while (cmdline.good() && std::getline(cmdline, arg, '\0'))
++            argument_vector.push_back(arg);
++        }
+ #elif defined(ECAL_OS_FREEBSD)
+         // create mib structure for sysctl call
+         int mib[4];

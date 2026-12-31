@@ -2,15 +2,15 @@
 
 > Neural network inference framework for mobile and embedded devices
 
-**🟢 Standalone** — Builds with only the QNX SDP and runs on a stock QNX 8.0 target. Nothing else from this repository is needed, at build time or at run time.
+**🔴 Dependent** — Needs other components **to build and at run time**. `oss-get` installs the run-time ones with it.
 
 | | |
 |---|---|
 | Upstream | https://github.com/Tencent/ncnn.git (tag `20261020`) |
 | Build system | CMake |
-| QNX patches | 0 |
-| Build dependencies | none |
-| Run-time dependencies | none (QNX SDP only) |
+| QNX patches | 2 |
+| Build dependencies | [`openmp`](../openmp/) |
+| Run-time dependencies | [`openmp`](../openmp/) |
 | Targets | QNX SDP 8.0 — `aarch64le`, `x86_64` |
 | On-target test | [`test_ncnn`](../../tests/src/) |
 
@@ -67,7 +67,11 @@ source ./env.sh aarch64le              # or x86_64; once per shell
 
 `env.sh` sets up the cross compiler (`qcc`/`q++`), the staging tree `stage/<arch>/usr/local` (= `/usr/local` on the target), pkg-config, and the CMake/Meson toolchain files.
 
-No other component has to be built first.
+**Build the dependencies first** (1 component(s)), or let `qnxbuild` do it:
+
+```bash
+./scripts/qnxbuild openmp
+```
 
 ### 2. Get the upstream source
 
@@ -78,42 +82,78 @@ git clone --depth 1 -b 20261020 --recurse-submodules --shallow-submodules \
 
 ### 3. Apply the QNX patches
 
-None — the upstream source builds for QNX unmodified; everything QNX-specific is in the configuration below and in the shared toolchain files.
+2 patch(es), each a separate file in [`patches/`](patches/), applied in order:
+
+```bash
+patch -p1 -d src/ncnn < ports/ncnn/patches/0001-qnx-bundled-glslang-not-exported.patch
+patch -p1 -d src/ncnn < ports/ncnn/patches/0002-qnx-openmp-with-libomp.patch
+```
+
+**[`0001-qnx-bundled-glslang-not-exported.patch`](patches/0001-qnx-bundled-glslang-not-exported.patch)** — Shared libncnn: do not export the bundled glslang.
+
+> With NCNN_VULKAN the pinned glslang is linked into libncnn.so as static
+> libraries. -fvisibility=hidden is given to two of its targets only, so the
+> rest (the parser, the SPIR-V generator: about 1600 symbols) is exported
+> from libncnn.so. In a process that also loads the glslang component's
+> libglslang.so -- another glslang version with the same symbol names -- the
+> run-time linker would bind one copy's calls to the other.
+>
+> On QNX the link of the shared library excludes the symbols of all static
+> archives from its dynamic symbol table (--exclude-libs,ALL); ncnn's own
+> objects are not in an archive and keep their exports.
+
+Touches: `src/CMakeLists.txt` · Upstream status: QNX-specific
+
+**[`0002-qnx-openmp-with-libomp.patch`](patches/0002-qnx-openmp-with-libomp.patch)** — OpenMP on QNX with LLVM's libomp.
+
+> ncnn's threads are OpenMP's. The QNX SDP's GCC compiles -fopenmp but has no
+> libgomp, so CMake's FindOpenMP fails and the library is built for one thread:
+> Option::num_threads has no effect, and the number of CPUs is taken to be 1.
+> LLVM's libomp has the entry points GCC's code calls: compile with -fopenmp
+> and link it.
+>
+> It is linked privately. Upstream puts OpenMP::OpenMP_CXX into the public
+> link interface, and the installed CMake package then looks for OpenMP with
+> the user's compiler, which cannot find it here; a program that links the
+> shared libncnn needs neither the flag nor the library.
+>
+> _OPENMP_LLVM_RUNTIME is ncnn's own switch for a compiler other than Clang
+> used with libomp (thread affinity left alone, kmp_set_blocktime).
+
+Touches: `cmake/ncnnConfig.cmake.in`, `src/CMakeLists.txt` · Upstream status: QNX-specific
 
 ### 4. Configure, build and install into the staging tree
 
+This component uses its own build steps (`do_install`), run with `S` = the source tree, `B` = the build directory:
+
 ```bash
-cmake -S src/ncnn -B build/$QNX_ARCH/ncnn -G Ninja \
-      -DCMAKE_TOOLCHAIN_FILE=$PWD/toolchain/qnx-$QNX_ARCH.cmake \
-      -DCMAKE_BUILD_TYPE=Release -DCMAKE_INSTALL_PREFIX=/usr/local \
-      -DCMAKE_POLICY_VERSION_MINIMUM=3.5 -DBUILD_TESTING=OFF \
-      -DNCNN_SHARED_LIB=ON \
-      -DNCNN_VULKAN=OFF \
-      -DNCNN_OPENMP=OFF \
-      -DNCNN_BUILD_TOOLS=OFF \
-      -DNCNN_BUILD_EXAMPLES=OFF \
-      -DNCNN_BUILD_BENCHMARK=ON \
-      -DNCNN_BUILD_TESTS=OFF \
-      -DNCNN_PYTHON=OFF \
-      -DNCNN_SIMPLEOCV=ON
-cmake --build build/$QNX_ARCH/ncnn -j$(nproc)
-DESTDIR=$STAGE cmake --install build/$QNX_ARCH/ncnn
+S=src/ncnn; B=build/$QNX_ARCH/ncnn; mkdir -p $B
+```
+
+```bash
+do_install() {
+  DESTDIR="$STAGE" cmake --install "$B" || return 1
+  local l="$STAGE$PREFIX/share/licenses/ncnn"
+  install -Dm644 "$S/LICENSE.txt" "$l/LICENSE.txt" && install -m644 "$S/glslang/LICENSE.txt" "$l/LICENSE.glslang" || return 1
+}
 ```
 
 Why the configuration looks like this (from [`recipe.sh`](recipe.sh)):
 
-- ncnn: Tencent's neural-network inference framework, tuned for CPUs (x86 SSE/AVX, Arm NEON), as a shared library and benchncnn. Threads through its own pool: QNX's GCC has no OpenMP runtime. No Vulkan (not in the SDP).
+- ncnn: Tencent's neural-network inference framework, tuned for CPUs (x86 SSE/AVX, Arm NEON), with a Vulkan compute path for GPUs, as a shared library. Its threads are OpenMP's (Option::num_threads, by default one per CPU), here with LLVM's libomp, the openmp component: QNX's GCC has no OpenMP runtime of its own (patch 0002). Programs that link libncnn need neither -fopenmp nor libomp.
+- Vulkan: the SDP has the loader (libvulkan.so.1), the drivers come with a board's graphics packages; a virtual machine or a board without one has no loader, and libncnn still has to load there. ncnn's own answer is its default: NCNN_SIMPLEVK, a loader of its own with its own copy of the Vulkan declarations. libncnn does not link libvulkan (and the build does not look for it): it opens libvulkan.so, then libvulkan.so.1, when a program first asks for a GPU (ncnn::get_gpu_count(), Option::use_vulkan_compute, which is off unless a program sets it; benchncnn's fourth argument), and reports no GPU when there is none -- the network then runs on the CPU. On a board the SDP's Vulkan loader needs QNX Screen running: without it the SDP's libraries end the process that opens a Vulkan device. The layers' compute shaders are kept as GLSL text in the library and compiled when a pipeline is created, by the glslang that ncnn pins as a submodule (cloned with the source), built into libncnn with hidden symbols: not the glslang component, whose shared libraries every user of libncnn would then need. Patch 0001 keeps that copy's symbols out of libncnn's exports, so it cannot be mixed up with the component's libglslang.so in a process that loads both. NCNN_VERSION: upstream puts the date of the build there, and in the file name of the library, when it is not given.
+- The licences: ncnn's own and that of the glslang built into the library.
 
 Or all of steps 2–4 at once: `./scripts/qnxbuild -a $QNX_ARCH ncnn`.
 
 ### 5. What it installs
 
-37 files under `/usr/local`: 3 shared-library entries, 29 headers.
+39 files under `/usr/local`: 3 shared-library entries, 29 headers.
 
 ```
 /usr/local/lib/libncnn.so
 /usr/local/lib/libncnn.so.1
-/usr/local/lib/libncnn.so.1.0.20261201
+/usr/local/lib/libncnn.so.1.0.20261020
 ```
 
 The complete list is `stage/<arch>/.manifest/ncnn` after a build.
@@ -179,6 +219,15 @@ PASS ncnn
    - extract
    - 2x2 output
    - max pool of ReLU = [5 7; 13 12]
+   - CPU: convolution + ReLU = [7.5 14.5; 0 0]
+   - ncnn::get_cpu_count(): the system's number of CPUs
+   - num_threads 1: one thread does the work
+   - num_threads 4: four threads share the work
+   - the same result with 1 and 4 threads
+   - get_gpu_count(): the process goes on with or without a Vulkan loader
+   - without a Vulkan device: use_vulkan_compute falls back to the CPU, same values
+   - Vulkan: the network is loaded on the device and runs
+   - Vulkan: convolution + ReLU = [7.5 14.5; 0 0], as on the CPU
 
 Results recorded in [`tests/results/`](../../tests/results/) (`scripts/record-results`, `scripts/verify-on-target`):
 
@@ -188,10 +237,14 @@ Results recorded in [`tests/results/`](../../tests/results/) (`scripts/record-re
 | aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | ncnn 20260526-r0 | ✅ PASS | 2026-11-24 | [log](../../tests/logs/8.0.6/aarch64le/ncnn-20260526-r0.log) |
 | aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | ncnn 20260526-r1 | ✅ PASS | 2026-11-27 | [log](../../tests/logs/8.0.6/aarch64le/ncnn-20260526-r1.log) |
 | aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | ncnn 20261020-r0 | ✅ PASS | 2026-12-01 | [log](../../tests/logs/8.0.6/aarch64le/ncnn-20261020-r0.log) |
+| aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | ncnn 20261020-r1 | ✅ PASS | 2026-12-30 | [log](../../tests/logs/8.0.6/aarch64le/ncnn-20261020-r1.log) |
+| aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | ncnn 20261020-r2 | ✅ PASS | 2026-12-31 | [log](../../tests/logs/8.0.6/aarch64le/ncnn-20261020-r2.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image | apk:local-dists | ncnn 20260526-r0 | ✅ PASS | 2026-11-01 | [log](../../tests/logs/x86_64/ncnn-20260526-r0.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | ncnn 20260526-r0 | ✅ PASS | 2026-11-24 | [log](../../tests/logs/8.0.6/x86_64/ncnn-20260526-r0.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | ncnn 20260526-r1 | ✅ PASS | 2026-11-27 | [log](../../tests/logs/8.0.6/x86_64/ncnn-20260526-r1.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | ncnn 20261020-r0 | ✅ PASS | 2026-12-01 | [log](../../tests/logs/8.0.6/x86_64/ncnn-20261020-r0.log) |
+| x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | ncnn 20261020-r1 | ✅ PASS | 2026-12-30 | [log](../../tests/logs/8.0.6/x86_64/ncnn-20261020-r1.log) |
+| x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | ncnn 20261020-r2 | ✅ PASS | 2026-12-31 | [log](../../tests/logs/8.0.6/x86_64/ncnn-20261020-r2.log) |
 
 The targets are stock QNX SDP 8.0 QEMU images; [docs/qemu-test-vms.md](../../docs/qemu-test-vms.md) shows how to build the same ones and run the same commands yourself.
 
@@ -203,12 +256,41 @@ This recipe builds **20261020**. Kept from earlier: `20260526` ([recipe and patc
 
 ```bash
 # ncnn: Tencent's neural-network inference framework, tuned for CPUs (x86 SSE/AVX,
-# Arm NEON), as a shared library and benchncnn. Threads through its own pool:
-# QNX's GCC has no OpenMP runtime. No Vulkan (not in the SDP).
+# Arm NEON), with a Vulkan compute path for GPUs, as a shared library. Its
+# threads are OpenMP's (Option::num_threads, by default one per CPU), here with
+# LLVM's libomp, the openmp component: QNX's GCC has no OpenMP runtime of its
+# own (patch 0002). Programs that link libncnn need neither -fopenmp nor libomp.
 VERSION=20261020; GIT=https://github.com/Tencent/ncnn.git; REF=20261020
-DEPS=""
+DEPS="openmp"
 BUILDSYS=cmake
-CMAKE_ARGS_EXTRA=( -DNCNN_SHARED_LIB=ON -DNCNN_VULKAN=OFF -DNCNN_OPENMP=OFF -DNCNN_BUILD_TOOLS=OFF -DNCNN_BUILD_EXAMPLES=OFF -DNCNN_BUILD_BENCHMARK=ON -DNCNN_BUILD_TESTS=OFF -DNCNN_PYTHON=OFF -DNCNN_SIMPLEOCV=ON )
+# Vulkan: the SDP has the loader (libvulkan.so.1), the drivers come with a
+# board's graphics packages; a virtual machine or a board without one has no
+# loader, and libncnn still has to load there. ncnn's own answer is its
+# default: NCNN_SIMPLEVK, a loader of its own with its own copy of the Vulkan
+# declarations. libncnn does not link libvulkan (and the build does not look
+# for it): it opens libvulkan.so, then libvulkan.so.1, when a program first
+# asks for a GPU (ncnn::get_gpu_count(), Option::use_vulkan_compute, which is
+# off unless a program sets it; benchncnn's fourth argument), and reports no
+# GPU when there is none -- the network then runs on the CPU.
+# On a board the SDP's Vulkan loader needs QNX Screen running: without it the
+# SDP's libraries end the process that opens a Vulkan device.
+# The layers' compute shaders are kept as GLSL text in the library and
+# compiled when a pipeline is created, by the glslang that ncnn pins as a
+# submodule (cloned with the source), built into libncnn with hidden symbols:
+# not the glslang component, whose shared libraries every user of libncnn
+# would then need. Patch 0001 keeps that copy's symbols out of libncnn's
+# exports, so it cannot be mixed up with the component's libglslang.so in a
+# process that loads both.
+# NCNN_VERSION: upstream puts the date of the build there, and in the file name of
+# the library, when it is not given.
+CMAKE_ARGS_EXTRA=( -DNCNN_VERSION="$VERSION" -DNCNN_SHARED_LIB=ON -DNCNN_VULKAN=ON -DNCNN_SIMPLEVK=ON -DNCNN_SYSTEM_GLSLANG=OFF
+                   -DNCNN_OPENMP=ON -DNCNN_BUILD_TOOLS=OFF -DNCNN_BUILD_EXAMPLES=OFF -DNCNN_BUILD_BENCHMARK=ON -DNCNN_BUILD_TESTS=OFF -DNCNN_PYTHON=OFF -DNCNN_SIMPLEOCV=ON )
+# The licences: ncnn's own and that of the glslang built into the library.
+do_install() {
+  DESTDIR="$STAGE" cmake --install "$B" || return 1
+  local l="$STAGE$PREFIX/share/licenses/ncnn"
+  install -Dm644 "$S/LICENSE.txt" "$l/LICENSE.txt" && install -m644 "$S/glslang/LICENSE.txt" "$l/LICENSE.glslang" || return 1
+}
 ```
 </details>
 

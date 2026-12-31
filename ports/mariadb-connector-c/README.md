@@ -1,4 +1,4 @@
-# mariadb-connector-c 3.4.11
+# mariadb-connector-c 3.4.12
 
 > mariadb-connector-c: MariaDB and MySQL client library (libmariadb, the mysql_* C API) and its plugins
 
@@ -6,7 +6,7 @@
 
 | | |
 |---|---|
-| Upstream | https://github.com/mariadb-corporation/mariadb-connector-c.git (tag `v3.4.11`) |
+| Upstream | https://github.com/mariadb-corporation/mariadb-connector-c.git (tag `v3.4.12`) |
 | Build system | CMake |
 | QNX patches | 0 |
 | Build dependencies | [`openssl`](../openssl/) [`zlib`](../zlib/) [`zstd`](../zstd/) [`curl`](../curl/) [`krb5`](../krb5/) |
@@ -81,7 +81,7 @@ source ./env.sh aarch64le              # or x86_64; once per shell
 ### 2. Get the upstream source
 
 ```bash
-git clone --depth 1 -b v3.4.11 --recurse-submodules --shallow-submodules \
+git clone --depth 1 -b v3.4.12 --recurse-submodules --shallow-submodules \
     https://github.com/mariadb-corporation/mariadb-connector-c.git src/mariadb-connector-c
 ```
 
@@ -224,14 +224,16 @@ Results recorded in [`tests/results/`](../../tests/results/) (`scripts/record-re
 |---|---|---|---|---|---|---|
 | aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | mariadb-connector-c 3.4.11-r0 | ✅ PASS | 2026-12-29 | [log](../../tests/logs/8.0.6/aarch64le/mariadb-connector-c-3.4.11-r0.log) |
 | aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | mariadb-connector-c 3.4.11-r1 | ✅ PASS | 2026-12-29 | [log](../../tests/logs/8.0.6/aarch64le/mariadb-connector-c-3.4.11-r1.log) |
+| aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | mariadb-connector-c 3.4.12-r0 | ✅ PASS | 2026-12-31 | [log](../../tests/logs/8.0.6/aarch64le/mariadb-connector-c-3.4.12-r0.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | mariadb-connector-c 3.4.11-r0 | ✅ PASS | 2026-12-29 | [log](../../tests/logs/8.0.6/x86_64/mariadb-connector-c-3.4.11-r0.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | mariadb-connector-c 3.4.11-r1 | ✅ PASS | 2026-12-29 | [log](../../tests/logs/8.0.6/x86_64/mariadb-connector-c-3.4.11-r1.log) |
+| x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | mariadb-connector-c 3.4.12-r0 | ✅ PASS | 2026-12-30 | [log](../../tests/logs/8.0.6/x86_64/mariadb-connector-c-3.4.12-r0.log) |
 
 The targets are stock QNX SDP 8.0 QEMU images; [docs/qemu-test-vms.md](../../docs/qemu-test-vms.md) shows how to build the same ones and run the same commands yourself.
 
 ## Versions
 
-This recipe builds **3.4.11**. Every version stays available: packages in `dists/8.0/<arch>/` (`apk add mariadb-connector-c=<version>`), sources in `ported/mariadb-connector-c/<version>/`, results per version in `tests/results/`. Newer upstream releases: `scripts/check-updates mariadb-connector-c`; port one with `scripts/port-update mariadb-connector-c`.
+This recipe builds **3.4.12**. Kept from earlier: `3.4.11` ([recipe and patches](versions/3.4.11/)). Every version stays available: packages in `dists/8.0/<arch>/` (`apk add mariadb-connector-c=<version>`), sources in `ported/mariadb-connector-c/<version>/`, results per version in `tests/results/`. Newer upstream releases: `scripts/check-updates mariadb-connector-c`; port one with `scripts/port-update mariadb-connector-c`.
 
 <details><summary>recipe.sh</summary>
 
@@ -242,7 +244,7 @@ This recipe builds **3.4.11**. Every version stays available: packages in `dists
 # replication API), its authentication, compression and I/O plugins, and
 # mariadb_config. LGPL-2.1-or-later, with the scramble code of ma_password.c
 # under the PHP License 3.0 and the GSSAPI plugin under BSD-2-Clause.
-VERSION=3.4.11; GIT=https://github.com/mariadb-corporation/mariadb-connector-c.git; REF=v3.4.11
+VERSION=3.4.12; GIT=https://github.com/mariadb-corporation/mariadb-connector-c.git; REF=v3.4.12
 # openssl: TLS and the sha256/caching_sha2/ed25519/parsec password plugins.
 # zlib and zstd: protocol compression. curl: the remote_io plugin (LOAD DATA
 # LOCAL INFILE from a URL).

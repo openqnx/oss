@@ -1,4 +1,4 @@
-# python3-invoke 3.0.3
+# python3-invoke 3.0.4
 
 > Task runner and shell command execution library for Python (invoke, inv)
 
@@ -6,8 +6,8 @@
 
 | | |
 |---|---|
-| Upstream | https://files.pythonhosted.org/packages/5a/de/bbc12563bbf979618d17625a4e753ff7a078523e28d870d3626daa97261a/invoke-3.0.3-py3-none-any.whl |
-| SHA-256 | `f11327165e5cbb89b2ad1d88d3292b5113332c43b8553b494da435d6ec6f5053` |
+| Upstream | https://files.pythonhosted.org/packages/78/5a/7a30f72a1d9a85fc90c9881edb149463f0b19dcf7904e256e7feb2e532d5/invoke-3.0.4-py3-none-any.whl |
+| SHA-256 | `cc0ccc3e4a49f14532a0ae27a37ce0fbfdf0589e6e4124c525b154e7fbd4b6ce` |
 | Build system | custom (see recipe) |
 | QNX patches | 0 |
 | Build dependencies | [`python3`](../python3/) |
@@ -79,10 +79,10 @@ source ./env.sh aarch64le              # or x86_64; once per shell
 ### 2. Get the upstream source
 
 ```bash
-URL=https://files.pythonhosted.org/packages/5a/de/bbc12563bbf979618d17625a4e753ff7a078523e28d870d3626daa97261a/invoke-3.0.3-py3-none-any.whl
+URL=https://files.pythonhosted.org/packages/78/5a/7a30f72a1d9a85fc90c9881edb149463f0b19dcf7904e256e7feb2e532d5/invoke-3.0.4-py3-none-any.whl
 mkdir -p dist src/python3-invoke
 curl -fL -o dist/$(basename $URL) $URL
-echo "f11327165e5cbb89b2ad1d88d3292b5113332c43b8553b494da435d6ec6f5053  dist/$(basename $URL)" | sha256sum -c -
+echo "cc0ccc3e4a49f14532a0ae27a37ce0fbfdf0589e6e4124c525b154e7fbd4b6ce  dist/$(basename $URL)" | sha256sum -c -
 tar xf dist/$(basename $URL) -C src/python3-invoke --strip-components=1
 ```
 
@@ -213,13 +213,15 @@ Results recorded in [`tests/results/`](../../tests/results/) (`scripts/record-re
 | Arch | Target | Installed from | Version | Result | Date | Log |
 |---|---|---|---|---|---|---|
 | aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | python3-invoke 3.0.3-r0 | ✅ PASS | 2026-12-29 | [log](../../tests/logs/8.0.6/aarch64le/python3-invoke-3.0.3-r0.log) |
+| aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | python3-invoke 3.0.4-r0 | ✅ PASS | 2026-12-31 | [log](../../tests/logs/8.0.6/aarch64le/python3-invoke-3.0.4-r0.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | python3-invoke 3.0.3-r0 | ✅ PASS | 2026-12-29 | [log](../../tests/logs/8.0.6/x86_64/python3-invoke-3.0.3-r0.log) |
+| x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | python3-invoke 3.0.4-r0 | ✅ PASS | 2026-12-31 | [log](../../tests/logs/8.0.6/x86_64/python3-invoke-3.0.4-r0.log) |
 
 The targets are stock QNX SDP 8.0 QEMU images; [docs/qemu-test-vms.md](../../docs/qemu-test-vms.md) shows how to build the same ones and run the same commands yourself.
 
 ## Versions
 
-This recipe builds **3.0.3**. Every version stays available: packages in `dists/8.0/<arch>/` (`apk add python3-invoke=<version>`), sources in `ported/python3-invoke/<version>/`, results per version in `tests/results/`. Newer upstream releases: `scripts/check-updates python3-invoke`; port one with `scripts/port-update python3-invoke`.
+This recipe builds **3.0.4**. Kept from earlier: `3.0.3` ([recipe and patches](versions/3.0.3/)). Every version stays available: packages in `dists/8.0/<arch>/` (`apk add python3-invoke=<version>`), sources in `ported/python3-invoke/<version>/`, results per version in `tests/results/`. Newer upstream releases: `scripts/check-updates python3-invoke`; port one with `scripts/port-update python3-invoke`.
 
 <details><summary>recipe.sh</summary>
 
@@ -232,9 +234,9 @@ This recipe builds **3.0.3**. Every version stays available: packages in `dists/
 # config "Match exec") and Fabric use its runner.
 # Pure Python: the published wheel is platform independent, so it is
 # installed as released (see scripts/lib/pywheel.sh).
-VERSION=3.0.3
-TARBALL=https://files.pythonhosted.org/packages/5a/de/bbc12563bbf979618d17625a4e753ff7a078523e28d870d3626daa97261a/invoke-3.0.3-py3-none-any.whl
-SHA256=f11327165e5cbb89b2ad1d88d3292b5113332c43b8553b494da435d6ec6f5053
+VERSION=3.0.4
+TARBALL=https://files.pythonhosted.org/packages/78/5a/7a30f72a1d9a85fc90c9881edb149463f0b19dcf7904e256e7feb2e532d5/invoke-3.0.4-py3-none-any.whl
+SHA256=cc0ccc3e4a49f14532a0ae27a37ce0fbfdf0589e6e4124c525b154e7fbd4b6ce
 DEPS="python3"
 # Context.run() starts its commands with "bash" (run.shell's default, looked
 # up on PATH), so the bash port is a run-time dependency; /bin/sh is used

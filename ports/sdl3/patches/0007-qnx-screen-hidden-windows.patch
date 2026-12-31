@@ -1,0 +1,37 @@
+SDL3: keep hidden windows off the QNX Screen display
+
+Why: a window created with SDL_WINDOW_HIDDEN appeared on the display as
+soon as its first frame was posted. A Screen window is visible from the
+start (SCREEN_PROPERTY_VISIBLE defaults to on) and the driver only changed
+that in its show and hide functions, which SDL does not call for a window
+that is created hidden. Programs create hidden windows to render off the
+display, or to set a window up completely before it is shown.
+
+The Screen window is now created invisible. SDL calls the driver's show
+function right after creation for every window that was not asked to be
+hidden, also when it re-creates a window (to switch it to OpenGL ES for the
+renderer), so ordinary windows appear as before.
+
+Upstream-Status: QNX-specific
+
+--- a/src/video/qnx/SDL_qnxvideo.c
++++ b/src/video/qnx/SDL_qnxvideo.c
+@@ -287,6 +287,7 @@
+     int             format;
+     int             usage;
+     int             transparency = SCREEN_TRANSPARENCY_NONE;
++    const int       visible = 0;
+ 
+     impl = SDL_calloc(1, sizeof(*impl));
+     if (!impl) {
+@@ -315,6 +316,10 @@
+     screen_set_window_property_iv(impl->window, SCREEN_PROPERTY_POSITION, pos);
+     // An alpha channel in the buffer must not make the window see-through.
+     screen_set_window_property_iv(impl->window, SCREEN_PROPERTY_TRANSPARENCY, &transparency);
++    /* Not on the display yet: SDL creates every window hidden and calls
++     * showWindow() next unless the program asked for a hidden one, and a
++     * Screen window is visible from its first frame until told otherwise. */
++    screen_set_window_property_iv(impl->window, SCREEN_PROPERTY_VISIBLE, &visible);
+     setNativeTitle(impl, window->title);
+ 
+     // Create window buffer(s).

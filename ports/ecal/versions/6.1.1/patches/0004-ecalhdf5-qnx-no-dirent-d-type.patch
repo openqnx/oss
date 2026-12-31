@@ -1,0 +1,35 @@
+ecalhdf5: find directories with stat() on QNX
+
+The measurement directory reader walks a directory tree with readdir()
+and tells directories from files by dirent's d_type, a BSD/Linux member
+that QNX's struct dirent does not have ("'struct dirent' has no member
+named 'd_type'"). On QNX each entry is examined with stat() instead.
+
+Upstream-Status: QNX-specific
+
+diff --git a/contrib/ecalhdf5/src/eh5_meas_dir.cpp b/contrib/ecalhdf5/src/eh5_meas_dir.cpp
+index 9a1bd18..40bdf83 100644
+--- a/contrib/ecalhdf5/src/eh5_meas_dir.cpp
++++ b/contrib/ecalhdf5/src/eh5_meas_dir.cpp
+@@ -29,6 +29,7 @@
+ #include <windows.h>
+ #else
+ #include <dirent.h>
++#include <sys/stat.h>
+ #endif //_WIN32
+ 
+ #include <iostream>
+@@ -421,7 +422,13 @@ std::list<std::string> eCAL::eh5::HDF5MeasDir::GetHdfFiles(const std::string& pa
+       std::string d_name = de->d_name;
+       if (d_name != "." && d_name != "..")
+       {
++#if defined(__QNXNTO__)
++        // struct dirent has no d_type on QNX
++        struct stat de_stat;
++        if ((stat((path + "/" + d_name).c_str(), &de_stat) == 0) && S_ISDIR(de_stat.st_mode))
++#else
+         if (de->d_type == DT_DIR)
++#endif
+         {
+           paths.splice(paths.end(), GetHdfFiles(path + "/" + d_name));
+         }

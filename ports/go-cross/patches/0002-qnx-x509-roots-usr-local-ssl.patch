@@ -1,0 +1,31 @@
+crypto/x509: also look for CA certificates under /usr/local/ssl on QNX.
+
+QNX installs no CA certificates, and the port's root_qnx.go names only
+/etc/openssl, the directory of the OpenSSL that QNX ships. The
+ca-certificates component of this repository installs the Mozilla bundle as
+/usr/local/ssl/cert.pem (the default CA file of an OpenSSL built with the
+prefix /usr/local). Without this, every TLS client written in Go -- the go
+command itself when it downloads a module -- fails with "certificate signed
+by unknown authority" unless SSL_CERT_FILE is set. The file and directory
+are added after QNX's own; SSL_CERT_FILE and SSL_CERT_DIR still override
+both.
+
+Upstream-Status: QNX-specific
+
+--- a/src/crypto/x509/root_qnx.go
++++ b/src/crypto/x509/root_qnx.go
+@@ -7,10 +7,14 @@
+ // QNX ships OpenSSL with its directory at /etc/openssl; these are
+ // OpenSSL's default names under it. QNX installs no CA certificates, so
+ // they are typically provided with SSL_CERT_FILE or SSL_CERT_DIR.
++// A CA bundle installed as a package under /usr/local (the default
++// directory of an OpenSSL built with the prefix /usr/local) is found too.
+ var certFiles = []string{
+ 	"/etc/openssl/cert.pem",
++	"/usr/local/ssl/cert.pem",
+ }
+ 
+ var certDirectories = []string{
+ 	"/etc/openssl/certs",
++	"/usr/local/ssl/certs",
+ }

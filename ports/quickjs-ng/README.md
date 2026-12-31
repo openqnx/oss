@@ -108,6 +108,10 @@ cmake --build build/$QNX_ARCH/quickjs-ng -j$(nproc)
 DESTDIR=$STAGE cmake --install build/$QNX_ARCH/quickjs-ng
 ```
 
+Why the configuration looks like this (from [`recipe.sh`](recipe.sh)):
+
+- -z stack-size: the engine lets a script use 1 MB of stack before it throws "Maximum call stack size exceeded", but QNX gives the main thread of a program 512 KB unless its stack note says otherwise: deep recursion in a script run by qjs ended in SIGSEGV. 8 MiB, Linux's default; -z noexecstack because the stack-size header would otherwise come out executable. (A program of yours that links the library: do the same, or lower the limit with JS_SetMaxStackSize().)
+
 Or all of steps 2–4 at once: `./scripts/qnxbuild -a $QNX_ARCH quickjs-ng`.
 
 ### 5. What it installs
@@ -182,6 +186,7 @@ PASS quickjs-ng
 
    - arrow functions, map/reduce
    - JSON
+   - qjs: unlimited recursion throws RangeError
 
 Results recorded in [`tests/results/`](../../tests/results/) (`scripts/record-results`, `scripts/verify-on-target`):
 
@@ -193,12 +198,14 @@ Results recorded in [`tests/results/`](../../tests/results/) (`scripts/record-re
 | aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | quickjs-ng 0.18.0-r0 | ✅ PASS | 2026-11-25 | [log](../../tests/logs/8.0.6/aarch64le/quickjs-ng-0.18.0-r0.log) |
 | aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | quickjs-ng 0.18.0-r1 | ✅ PASS | 2026-11-28 | [log](../../tests/logs/8.0.6/aarch64le/quickjs-ng-0.18.0-r1.log) |
 | aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | quickjs-ng 0.19.0-r0 | ✅ PASS | 2026-12-25 | [log](../../tests/logs/8.0.6/aarch64le/quickjs-ng-0.19.0-r0.log) |
+| aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | quickjs-ng 0.19.0-r1 | ✅ PASS | 2026-12-30 | [log](../../tests/logs/8.0.6/aarch64le/quickjs-ng-0.19.0-r1.log) |
 | x86_64 | QEMU x86_64 (mkqnximage image + SDP runtime libraries) | bundle | – | ✅ PASS | 2026-10-30 | – |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image | apk:local-dists | quickjs-ng 0.8.0-r0 | ✅ PASS | 2026-11-01 | [log](../../tests/logs/x86_64/quickjs-ng-0.8.0-r0.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | quickjs-ng 0.8.0-r0 | ✅ PASS | 2026-11-21 | [log](../../tests/logs/8.0.6/x86_64/quickjs-ng-0.8.0-r0.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | quickjs-ng 0.18.0-r0 | ✅ PASS | 2026-11-24 | [log](../../tests/logs/8.0.6/x86_64/quickjs-ng-0.18.0-r0.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | quickjs-ng 0.18.0-r1 | ✅ PASS | 2026-11-27 | [log](../../tests/logs/8.0.6/x86_64/quickjs-ng-0.18.0-r1.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | quickjs-ng 0.19.0-r0 | ✅ PASS | 2026-12-25 | [log](../../tests/logs/8.0.6/x86_64/quickjs-ng-0.19.0-r0.log) |
+| x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | quickjs-ng 0.19.0-r1 | ✅ PASS | 2026-12-30 | [log](../../tests/logs/8.0.6/x86_64/quickjs-ng-0.19.0-r1.log) |
 
 The targets are stock QNX SDP 8.0 QEMU images; [docs/qemu-test-vms.md](../../docs/qemu-test-vms.md) shows how to build the same ones and run the same commands yourself.
 
@@ -211,6 +218,13 @@ This recipe builds **0.19.0**. Kept from earlier: `0.18.0` ([recipe and patches]
 ```bash
 VERSION=0.19.0; GIT=https://github.com/quickjs-ng/quickjs.git; REF=v0.19.0
 CMAKE_ARGS_EXTRA=( -DBUILD_SHARED_LIBS=ON -DQJS_BUILD_EXAMPLES=OFF )
+# -z stack-size: the engine lets a script use 1 MB of stack before it throws
+# "Maximum call stack size exceeded", but QNX gives the main thread of a program
+# 512 KB unless its stack note says otherwise: deep recursion in a script run by
+# qjs ended in SIGSEGV. 8 MiB, Linux's default; -z noexecstack because the
+# stack-size header would otherwise come out executable. (A program of yours that
+# links the library: do the same, or lower the limit with JS_SetMaxStackSize().)
+CMAKE_ARGS_EXTRA+=( "-DCMAKE_C_STANDARD_LIBRARIES=-lsocket -lm -leventfd -lepoll -lsignalfd -ltimerfd -lfsnotify -Wl,-z,stack-size=8388608 -Wl,-z,noexecstack" )
 ```
 </details>
 

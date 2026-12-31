@@ -1,0 +1,1 @@
+Temperature controlled cooling fan for QNX on the Raspberry Pi 5: a daemon that steps the fan speed with the SoC temperature and a command for status, manual speed and the temperature/speed table

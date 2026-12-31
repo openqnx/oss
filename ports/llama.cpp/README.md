@@ -8,7 +8,7 @@
 |---|---|
 | Upstream | https://github.com/ggml-org/llama.cpp.git (tag `v1.2.0`) |
 | Build system | CMake |
-| QNX patches | 3 |
+| QNX patches | 7 |
 | Build dependencies | none |
 | Run-time dependencies | [`openssl`](../openssl/) |
 | Targets | QNX SDP 8.0 — `aarch64le`, `x86_64` |
@@ -75,12 +75,16 @@ git clone --depth 1 -b v1.2.0 --recurse-submodules --shallow-submodules \
 
 ### 3. Apply the QNX patches
 
-3 patch(es), each a separate file in [`patches/`](patches/), applied in order:
+7 patch(es), each a separate file in [`patches/`](patches/), applied in order:
 
 ```bash
 patch -p1 -d src/llama.cpp < ports/llama.cpp/patches/0001-qnx-path-max-limits.patch
 patch -p1 -d src/llama.cpp < ports/llama.cpp/patches/0002-qnx-spawn-cwd.patch
 patch -p1 -d src/llama.cpp < ports/llama.cpp/patches/0003-qnx-quantize-no-sa-restart.patch
+patch -p1 -d src/llama.cpp < ports/llama.cpp/patches/0004-qnx-vulkan-backend-module.patch
+patch -p1 -d src/llama.cpp < ports/llama.cpp/patches/0005-qnx-vulkan-loader-at-run-time.patch
+patch -p1 -d src/llama.cpp < ports/llama.cpp/patches/0006-vulkan-skip-types-without-shared-memory.patch
+patch -p1 -d src/llama.cpp < ports/llama.cpp/patches/0007-tools-gpu-on-request.patch
 ```
 
 **[`0001-qnx-path-max-limits.patch`](patches/0001-qnx-path-max-limits.patch)** — QNX: PATH_MAX from <limits.h>.
@@ -116,6 +120,80 @@ Touches: `vendor/sheredom/subprocess.h`, `tools/server/server-tools.cpp` · Upst
 
 Touches: `tools/quantize/quantize.cpp` · Upstream status: QNX-specific
 
+**[`0004-qnx-vulkan-backend-module.patch`](patches/0004-qnx-vulkan-backend-module.patch)** — ggml: build the Vulkan backend alone as a run-time module.
+
+> A Vulkan backend linked into libggml makes every program of the port need
+> the Vulkan loader, and QNX images without a graphics driver (virtual
+> machines, boards without one) have none. Upstream's answer is
+> GGML_BACKEND_DL, which turns every backend into a module that
+> ggml_backend_load_all() opens -- the CPU backend too: libggml would no
+> longer link libggml-cpu, programs that use it without that call would find
+> no backend, and the tools that need the CPU backend's symbols
+> (llama-cvector-generator, llama-export-lora) are left out of such a build.
+>
+> GGML_VULKAN_MODULE keeps the build as it is (CPU backend linked and
+> registered at start) and makes only ggml-vulkan a module, with the same
+> entry point and install rule as under GGML_BACKEND_DL. It is installed in
+> GGML_BACKEND_DIR, where ggml_backend_load_all() already looks for
+> libggml-vulkan.so in any build, and it is not listed as a link target in the
+> installed CMake package.
+
+Touches: `ggml/CMakeLists.txt`, `ggml/src/CMakeLists.txt` · Upstream status: QNX-specific
+
+**[`0005-qnx-vulkan-loader-at-run-time.patch`](patches/0005-qnx-vulkan-loader-at-run-time.patch)** — ggml-vulkan: open the Vulkan loader at run time.
+
+> The backend module linked libvulkan.so.1. On a QNX system without the
+> loader, dlopen() of the module then fails, and for a library that carries
+> thread-local data the QNX 8.0.6 run-time linker ends the whole process
+> instead of returning an error: a program could not fall back to the
+> CPU. The backend already calls Vulkan through Vulkan-Hpp's dynamic
+> dispatcher and needs the loader for vkGetInstanceProcAddr only.
+>
+> With GGML_VULKAN_DLOPEN_LOADER the loader is not linked (headers only):
+> ggml_vk_instance_init() opens libvulkan.so.1 and takes vkGetInstanceProcAddr
+> from it; without a loader it throws, which ggml_backend_vk_reg() already
+> turns into "no backend". The four C entry points the sources call by name
+> (vkGetInstanceProcAddr, vkGetDeviceProcAddr, vkGetPhysicalDeviceFeatures2,
+> vkCmdCopyBuffer) go to that function and to the dispatcher.
+
+Touches: `ggml/CMakeLists.txt`, `ggml/src/ggml-vulkan/CMakeLists.txt`, `ggml/src/ggml-vulkan/ggml-vulkan-types.h`, `ggml/src/ggml-vulkan/ggml-vulkan.cpp` · Upstream status: QNX-specific
+
+**[`0006-vulkan-skip-types-without-shared-memory.patch`](patches/0006-vulkan-skip-types-without-shared-memory.patch)** — ggml-vulkan: leave out only the types whose tiles do not fit.
+
+> The matrix multiplication shaders keep their tiles, and for some quantized
+> types a lookup table, in shared memory. The device setup threw an exception
+> when any one type did not fit at the smallest tile size, and the whole
+> backend was lost. A device with 16 KiB of shared memory, the least that
+> Vulkan allows (Broadcom V3D has just that), fits every type but those
+> with the largest table: IQ2_S needs 8192 + 8448 = 16640 bytes.
+>
+> Such a type now gets no matrix multiplication pipelines, and supports_op
+> answers no for MUL_MAT with it, as it already does for MUL_MAT_ID: the
+> scheduler gives those operations to the CPU. F32 and F16 are still required.
+>
+> ggml_backend_dev_init() also lets no exception of the setup out of the C
+> interface any more: it logs the reason and returns NULL, which its callers
+> check for.
+
+Touches: `ggml/src/ggml-vulkan/ggml-vulkan.cpp` · Upstream status: Pending
+
+**[`0007-tools-gpu-on-request.patch`](patches/0007-tools-gpu-on-request.patch)** — llama-bench, llama-mtmd-cli: open the GPU backends on request only.
+
+> The Vulkan backend is a module here (patch 0004) that the tools open when a
+> device is named; without that they compute on the CPU. llama-bench and
+> llama-mtmd-cli opened every module at start and then used the first GPU by
+> themselves, and "-ot PATTERN=CPU" opened them in the other tools. On a
+> small GPU that is slower than the CPU, and a graphics driver that cannot
+> start may end the process.
+>
+> - llama-bench opens them for "-dev" (a device name, or "auto" for the first
+>   GPU as before); its --list-devices already did;
+> - llama-mtmd-cli leaves it to --device, --mmproj-device and --list-devices,
+>   as the other tools do;
+> - "-ot" opens them when the buffer type is not one of the CPU's.
+
+Touches: `common/arg.cpp`, `tools/llama-bench/llama-bench.cpp`, `tools/mtmd/mtmd-cli.cpp` · Upstream status: Inappropriate [the upstream tools use a GPU by default]
+
 ### 4. Configure, build and install into the staging tree
 
 This component uses its own build steps (`do_install`), run with `S` = the source tree, `B` = the build directory:
@@ -130,13 +208,31 @@ do_patch() {
   mkdir -p "$WS/dist"
   [ -f "$t" ] || curl -fsSL --retry 3 -o "$t" "$LLAMA_UI_URL" || { rm -f "$t"; return 1; }
   echo "$LLAMA_UI_SHA256  $t" | sha256sum -c --status || { echo "checksum mismatch: $t"; rm -f "$t"; return 1; }
-  mkdir -p "$d" && tar xzf "$t" -C "$d" && [ -f "$d/index.html" ]
+  mkdir -p "$d" && tar xzf "$t" -C "$d" && [ -f "$d/index.html" ] || return 1
+  # Shaderc and its three dependencies for the Vulkan backend (see above).
+  local name url sum f
+  while read -r name url sum; do
+    f="$WS/dist/llama.cpp-vk-$name-${url##*/}.tar.gz"
+    case $name in shaderc) d="$VK_SHADERC";; *) d="$VK_SHADERC/third_party/$name";; esac
+    [ -f "$f" ] || curl -fsSL --retry 3 -o "$f" "$url" || { rm -f "$f"; return 1; }
+    echo "$sum  $f" | sha256sum -c --status || { echo "checksum mismatch: $f"; rm -f "$f"; return 1; }
+    mkdir -p "$d" && tar xzf "$f" -C "$d" --strip-components=1 || return 1
+  done < <(python3 -c 'import json, sys; [print(k, v["url"], v["sha256"]) for k, v in json.load(open(sys.argv[1])).items()]' \
+             "$SRCROOT/ggml/src/ggml-vulkan/cmake/shaderc/sources.json")
+  [ -f "$VK_SHADERC/CMakeLists.txt" ] && [ -f "$VK_SHADERC/third_party/spirv-headers/CMakeLists.txt" ]
 }
 ```
 
 ```bash
 do_install() {
   DESTDIR="$STAGE" cmake --install "$B" || return 1
+  sed -i '/^set(GGML_VULKAN_SHADERC_SOURCE_DIR /d' "$STAGE$OPT/lib/cmake/ggml/ggml-config.cmake" || return 1
+  local n l="$STAGE$PREFIX/share/licenses/llama.cpp"
+  install -Dm644 "$S/LICENSE" "$l/LICENSE" && install -m644 "$VK_SHADERC/LICENSE" "$l/LICENSE.shaderc" || return 1
+  install -m644 "$VK_SHADERC/third_party/glslang/LICENSE.txt" "$l/LICENSE.glslang" || return 1
+  for n in spirv-tools spirv-headers; do
+    install -m644 "$VK_SHADERC/third_party/$n/LICENSE" "$l/LICENSE.$n" || return 1
+  done
   local p; mkdir -p "$STAGE$PREFIX/bin"
   for p in "$STAGE$OPT"/bin/llama "$STAGE$OPT"/bin/llama-*; do [ -e "$p" ] && ln -sf "../opt/llama.cpp/bin/${p##*/}" "$STAGE$PREFIX/bin/${p##*/}"; done; return 0
 }
@@ -144,16 +240,17 @@ do_install() {
 
 Why the configuration looks like this (from [`recipe.sh`](recipe.sh)):
 
-- llama.cpp: LLM inference in C/C++ on ggml -- the llama library, llama-cli, llama-server, llama-quantize and the other tools, CPU inference. Upstream now tags releases v<major>.<minor>.<patch> next to the build tags bNNNN: v1.2.0 is b13368 (the same commit). The version is the v-tag; the build number is still given (LLAMA_BUILD_NUMBER), as the tools report it and the web UI below is named by it. b9006 (the base of QNX's own port, github.com/qnx-ports/llama.cpp) is kept in versions/0_b9006; its Vulkan patch is gone with the code it changed (not built here anyway).
-- It carries its own ggml (libggml*.so, ggml.h), as stable-diffusion.cpp and whisper.cpp each do, in versions that are not interchangeable: each gets a prefix of its own, /usr/local/opt/llama.cpp, its commands linked into bin/. The run path is that prefix's lib/, absolute: QNX's loader does not expand $ORIGIN (docs/porting-hazards.md). No libcurl (models are given as files, not downloaded), no OpenMP (QNX's GCC has no OpenMP runtime: ggml's own thread pool), no Vulkan (not in the SDP).
+- llama.cpp: LLM inference in C/C++ on ggml -- the llama library, llama-cli, llama-server, llama-quantize and the other tools. CPU inference, and a Vulkan backend for systems that have a Vulkan driver. Upstream now tags releases v<major>.<minor>.<patch> next to the build tags bNNNN: v1.2.0 is b13368 (the same commit). The version is the v-tag; the build number is still given (LLAMA_BUILD_NUMBER), as the tools report it and the web UI below is named by it. b9006 (the base of QNX's own port, github.com/qnx-ports/llama.cpp) is kept in versions/0_b9006; its Vulkan patch is gone with the code it changed.
+- It carries its own ggml (libggml*.so, ggml.h), as stable-diffusion.cpp and whisper.cpp each do, in versions that are not interchangeable: each gets a prefix of its own, /usr/local/opt/llama.cpp, its commands linked into bin/. The run path is that prefix's lib/, absolute: QNX's loader does not expand $ORIGIN (docs/porting-hazards.md). No libcurl (models are given as files, not downloaded), no OpenMP (QNX's GCC has no OpenMP runtime: ggml's own thread pool).
+- Vulkan: the SDP has the loader (libvulkan.so.1) and its headers, the drivers come with a board's graphics packages -- a virtual machine or a board without one has no loader at all, and everything here still has to run there. So the backend is not linked into libggml: - it is a module of its own, $OPT/lib/ggml/libggml-vulkan.so, which ggml_backend_load_all() opens (patch 0004: GGML_VULKAN_MODULE). Upstream's switch for that, GGML_BACKEND_DL, makes the CPU backend a module too and leaves out the tools that link it; here the CPU backend stays linked and registered as before, and the libraries keep their names and sonames; - the module does not link the loader either: it opens libvulkan.so.1 when the backend starts and reports no device when there is none (patch 0005: GGML_VULKAN_DLOPEN_LOADER), so loading it never fails for want of Vulkan. The tools open the module when they are given a device (--device Vulkan0, --list-devices names them; patch 0007 for llama-bench and llama-mtmd-cli); a program using the library calls ggml_backend_load_all(). Without that everything computes on the CPU. A quantized type whose tiles do not fit the GPU's shared memory (IQ2_S on a GPU with 16 KiB) is left to the CPU (patch 0006). On a board the SDP's Vulkan loader needs QNX Screen running: without it the SDP's libraries end the process that opens a Vulkan device. The shaders are compiled on the target when a pipeline is first used, by a Shaderc that upstream builds into the module from pinned source archives (ggml/src/ggml-vulkan/cmake/shaderc/sources.json: Shaderc v2026.4 with its glslang, SPIRV-Tools and SPIRV-Headers) -- hidden symbols, nothing installed, independent of the shaderc and glslang components. The build would download them while configuring: do_patch fetches the same four archives, checks them against the SHA-256 in that file and lays them out as a Shaderc checkout (GGML_VULKAN_SHADERC_SOURCE_DIR). The nested Shaderc build is given the build machine's Python through CMAKE_TRY_COMPILE_PLATFORM_VARIABLES, the list of variables upstream forwards to it: its find modules would otherwise take the target's python3 from the SDP.
 - llama-server's web UI is no longer in the source tree: upstream builds it with npm or downloads it from a Hugging Face bucket while building, by build number, falling back to "latest". Neither is wanted in a build here (no network while building, the same files every time): the bucket's archive for b13368 is fetched with the source, checked against its SHA-256 and unpacked where the build takes prebuilt assets first (ui/apps/chat/dist, scripts/ui-assets.cmake), and both other ways are switched off above.
-- The commands go to the prefix's bin/ and are linked into bin/: the llama-* tools and "llama", one program with the main tools as subcommands (app/).
+- The commands go to the prefix's bin/ and are linked into bin/: the llama-* tools and "llama", one program with the main tools as subcommands (app/). The installed ggml CMake package lists every GGML_ cache variable, and with them the Shaderc source directory of this build: that line is taken out. The licences of what is built into the Vulkan module go with the package.
 
 Or all of steps 2–4 at once: `./scripts/qnxbuild -a $QNX_ARCH llama.cpp`.
 
 ### 5. What it installs
 
-88 files under `/usr/local`, 17 programs.
+94 files under `/usr/local`, 17 programs.
 
 ```
 /usr/local/bin/llama
@@ -234,6 +331,7 @@ PASS llama.cpp
 3. **On the target**: [`test_llama_cpp`](../../tests/src/) -- a program linked against llama.cpp the way an application would be -- run on QNX 8.0, each check printing `ok`/`FAIL`:
 
    - tiny GGUF model written with the gguf API
+   - at start: the CPU backend is registered, no Vulkan device
    - model loaded (llama architecture, 2 blocks)
    - hyperparameters read back (32 tokens, 32 wide, 2 layers)
    - \"abc\" tokenized as \"▁\" a b c (ids 3 4 5 6)
@@ -244,6 +342,14 @@ PASS llama.cpp
    - next-token logits: d = sqrt(32) = 5.657, every other token 0
    - greedy decoding: \"defghijklmnopqrstuvwxyz.\"
    - generation stops at end of text (</s>)
+   - CPU: matrix products with F32, F16, Q4_0 and Q8_0 weights
+   - ggml_backend_load_all(): the process goes on, the CPU backend is still there
+   - without a Vulkan device: the CPU gives the same logits and text after the load attempt
+   - Vulkan: model loaded with every layer on the device
+   - Vulkan: prompt decoded
+   - Vulkan: the logits are the CPU's (d = 5.657, the others 0) within 0.01
+   - Vulkan: greedy decoding gives \"defghijklmnopqrstuvwxyz.\" and stops
+   - Vulkan: matrix products with F32, F16, Q4_0 and Q8_0 weights
 
 Results recorded in [`tests/results/`](../../tests/results/) (`scripts/record-results`, `scripts/verify-on-target`):
 
@@ -255,12 +361,16 @@ Results recorded in [`tests/results/`](../../tests/results/) (`scripts/record-re
 | aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | llama.cpp 1.1.1-r0 | ✅ PASS | 2026-12-12 | [log](../../tests/logs/8.0.6/aarch64le/llama.cpp-1.1.1-r0.log) |
 | aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | llama.cpp 1.2.0-r0 | ✅ PASS | 2026-12-21 | [log](../../tests/logs/8.0.6/aarch64le/llama.cpp-1.2.0-r0.log) |
 | aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | llama.cpp 1.2.0-r1 | ✅ PASS | 2026-12-24 | [log](../../tests/logs/8.0.6/aarch64le/llama.cpp-1.2.0-r1.log) |
+| aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | llama.cpp 1.2.0-r2 | ✅ PASS | 2026-12-30 | [log](../../tests/logs/8.0.6/aarch64le/llama.cpp-1.2.0-r2.log) |
+| aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | llama.cpp 1.2.0-r3 | ✅ PASS | 2026-12-30 | [log](../../tests/logs/8.0.6/aarch64le/llama.cpp-1.2.0-r3.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image | apk:local-dists | llama.cpp 0_git-r0 | ✅ PASS | 2026-11-01 | [log](../../tests/logs/x86_64/llama.cpp-0_git-r0.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | llama.cpp 0_git-r0 | ✅ PASS | 2026-11-24 | [log](../../tests/logs/8.0.6/x86_64/llama.cpp-0_git-r0.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | llama.cpp 0_git-r1 | ✅ PASS | 2026-11-27 | [log](../../tests/logs/8.0.6/x86_64/llama.cpp-0_git-r1.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | llama.cpp 1.1.1-r0 | ✅ PASS | 2026-12-12 | [log](../../tests/logs/8.0.6/x86_64/llama.cpp-1.1.1-r0.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | llama.cpp 1.2.0-r0 | ✅ PASS | 2026-12-21 | [log](../../tests/logs/8.0.6/x86_64/llama.cpp-1.2.0-r0.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | llama.cpp 1.2.0-r1 | ✅ PASS | 2026-12-23 | [log](../../tests/logs/8.0.6/x86_64/llama.cpp-1.2.0-r1.log) |
+| x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | llama.cpp 1.2.0-r2 | ✅ PASS | 2026-12-30 | [log](../../tests/logs/8.0.6/x86_64/llama.cpp-1.2.0-r2.log) |
+| x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | llama.cpp 1.2.0-r3 | ✅ PASS | 2026-12-30 | [log](../../tests/logs/8.0.6/x86_64/llama.cpp-1.2.0-r3.log) |
 
 The targets are stock QNX SDP 8.0 QEMU images; [docs/qemu-test-vms.md](../../docs/qemu-test-vms.md) shows how to build the same ones and run the same commands yourself.
 
@@ -272,13 +382,14 @@ This recipe builds **1.2.0**. Kept from earlier: `0_b9006` ([recipe and patches]
 
 ```bash
 # llama.cpp: LLM inference in C/C++ on ggml -- the llama library, llama-cli,
-# llama-server, llama-quantize and the other tools, CPU inference.
+# llama-server, llama-quantize and the other tools. CPU inference, and a Vulkan
+# backend for systems that have a Vulkan driver.
 # Upstream now tags releases v<major>.<minor>.<patch> next to the
 # build tags bNNNN: v1.2.0 is b13368 (the same commit). The version is the
 # v-tag; the build number is still given (LLAMA_BUILD_NUMBER), as the tools
 # report it and the web UI below is named by it. b9006 (the base of QNX's own
 # port, github.com/qnx-ports/llama.cpp) is kept in versions/0_b9006; its
-# Vulkan patch is gone with the code it changed (not built here anyway).
+# Vulkan patch is gone with the code it changed.
 VERSION=1.2.0; GIT=https://github.com/ggml-org/llama.cpp.git; REF=v1.2.0
 DEPS=""
 BUILDSYS=cmake
@@ -288,11 +399,47 @@ BUILDSYS=cmake
 # The run path is that prefix's lib/, absolute: QNX's loader does not expand
 # $ORIGIN (docs/porting-hazards.md).
 # No libcurl (models are given as files, not downloaded), no OpenMP (QNX's GCC
-# has no OpenMP runtime: ggml's own thread pool), no Vulkan (not in the SDP).
+# has no OpenMP runtime: ggml's own thread pool).
 OPT="$PREFIX/opt/llama.cpp"
+# Vulkan: the SDP has the loader (libvulkan.so.1) and its headers, the drivers
+# come with a board's graphics packages -- a virtual machine or a board
+# without one has no loader at all, and everything here still has to run
+# there. So the backend is not linked into libggml:
+# - it is a module of its own, $OPT/lib/ggml/libggml-vulkan.so, which
+#   ggml_backend_load_all() opens (patch 0004: GGML_VULKAN_MODULE). Upstream's
+#   switch for that, GGML_BACKEND_DL, makes the CPU backend a module too and
+#   leaves out the tools that link it; here the CPU backend stays linked and
+#   registered as before, and the libraries keep their names and sonames;
+# - the module does not link the loader either: it opens libvulkan.so.1 when
+#   the backend starts and reports no device when there is none (patch 0005:
+#   GGML_VULKAN_DLOPEN_LOADER), so loading it never fails for want of Vulkan.
+# The tools open the module when they are given a device (--device Vulkan0,
+# --list-devices names them; patch 0007 for llama-bench and llama-mtmd-cli); a
+# program using the library calls ggml_backend_load_all(). Without that
+# everything computes on the CPU.
+# A quantized type whose tiles do not fit the GPU's shared memory (IQ2_S on a
+# GPU with 16 KiB) is left to the CPU (patch 0006).
+# On a board the SDP's Vulkan loader needs QNX Screen running: without it the
+# SDP's libraries end the process that opens a Vulkan device.
+# The shaders are compiled on the target when a pipeline is first used, by a
+# Shaderc that upstream builds into the module from pinned source archives
+# (ggml/src/ggml-vulkan/cmake/shaderc/sources.json: Shaderc v2026.4 with its
+# glslang, SPIRV-Tools and SPIRV-Headers) -- hidden symbols, nothing installed,
+# independent of the shaderc and glslang components. The build would download
+# them while configuring: do_patch fetches the same four archives, checks them
+# against the SHA-256 in that file and lays them out as a Shaderc checkout
+# (GGML_VULKAN_SHADERC_SOURCE_DIR). The nested Shaderc build is given the
+# build machine's Python through CMAKE_TRY_COMPILE_PLATFORM_VARIABLES, the
+# list of variables upstream forwards to it: its find modules would otherwise
+# take the target's python3 from the SDP.
+VK_SHADERC="$SRC_DIR/llama.cpp/vk-shaderc"
 CMAKE_ARGS_EXTRA=( -DCMAKE_INSTALL_PREFIX="$OPT" -DCMAKE_INSTALL_RPATH="$OPT/lib" -DCMAKE_BUILD_WITH_INSTALL_RPATH=ON -DBUILD_SHARED_LIBS=ON
                    -DLLAMA_BUILD_TESTS=OFF -DLLAMA_BUILD_EXAMPLES=OFF -DLLAMA_BUILD_TOOLS=ON -DLLAMA_BUILD_SERVER=ON
-                   -DGGML_NATIVE=OFF -DGGML_OPENMP=OFF -DGGML_VULKAN=OFF -DGGML_BACKEND_DL=OFF -DLLAMA_BUILD_NUMBER=13368
+                   -DGGML_NATIVE=OFF -DGGML_OPENMP=OFF -DGGML_BACKEND_DL=OFF -DLLAMA_BUILD_NUMBER=13368
+                   -DGGML_VULKAN=ON -DGGML_VULKAN_MODULE=ON -DGGML_VULKAN_DLOPEN_LOADER=ON -DGGML_BACKEND_DIR="$OPT/lib/ggml"
+                   -DGGML_VULKAN_SHADERC_SOURCE_DIR="$VK_SHADERC"
+                   "-DCMAKE_TRY_COMPILE_PLATFORM_VARIABLES=PYTHON_EXECUTABLE;Python_EXECUTABLE;Python3_EXECUTABLE"
+                   -DPYTHON_EXECUTABLE=/usr/bin/python3 -DPython_EXECUTABLE=/usr/bin/python3 -DPython3_EXECUTABLE=/usr/bin/python3
                    -DLLAMA_BUILD_UI=OFF -DLLAMA_USE_PREBUILT_UI=OFF )
 # llama-server's web UI is no longer in the source tree: upstream builds it
 # with npm or downloads it from a Hugging Face bucket while building, by build
@@ -308,12 +455,33 @@ do_patch() {
   mkdir -p "$WS/dist"
   [ -f "$t" ] || curl -fsSL --retry 3 -o "$t" "$LLAMA_UI_URL" || { rm -f "$t"; return 1; }
   echo "$LLAMA_UI_SHA256  $t" | sha256sum -c --status || { echo "checksum mismatch: $t"; rm -f "$t"; return 1; }
-  mkdir -p "$d" && tar xzf "$t" -C "$d" && [ -f "$d/index.html" ]
+  mkdir -p "$d" && tar xzf "$t" -C "$d" && [ -f "$d/index.html" ] || return 1
+  # Shaderc and its three dependencies for the Vulkan backend (see above).
+  local name url sum f
+  while read -r name url sum; do
+    f="$WS/dist/llama.cpp-vk-$name-${url##*/}.tar.gz"
+    case $name in shaderc) d="$VK_SHADERC";; *) d="$VK_SHADERC/third_party/$name";; esac
+    [ -f "$f" ] || curl -fsSL --retry 3 -o "$f" "$url" || { rm -f "$f"; return 1; }
+    echo "$sum  $f" | sha256sum -c --status || { echo "checksum mismatch: $f"; rm -f "$f"; return 1; }
+    mkdir -p "$d" && tar xzf "$f" -C "$d" --strip-components=1 || return 1
+  done < <(python3 -c 'import json, sys; [print(k, v["url"], v["sha256"]) for k, v in json.load(open(sys.argv[1])).items()]' \
+             "$SRCROOT/ggml/src/ggml-vulkan/cmake/shaderc/sources.json")
+  [ -f "$VK_SHADERC/CMakeLists.txt" ] && [ -f "$VK_SHADERC/third_party/spirv-headers/CMakeLists.txt" ]
 }
 # The commands go to the prefix's bin/ and are linked into bin/: the llama-*
 # tools and "llama", one program with the main tools as subcommands (app/).
+# The installed ggml CMake package lists every GGML_ cache variable, and with
+# them the Shaderc source directory of this build: that line is taken out.
+# The licences of what is built into the Vulkan module go with the package.
 do_install() {
   DESTDIR="$STAGE" cmake --install "$B" || return 1
+  sed -i '/^set(GGML_VULKAN_SHADERC_SOURCE_DIR /d' "$STAGE$OPT/lib/cmake/ggml/ggml-config.cmake" || return 1
+  local n l="$STAGE$PREFIX/share/licenses/llama.cpp"
+  install -Dm644 "$S/LICENSE" "$l/LICENSE" && install -m644 "$VK_SHADERC/LICENSE" "$l/LICENSE.shaderc" || return 1
+  install -m644 "$VK_SHADERC/third_party/glslang/LICENSE.txt" "$l/LICENSE.glslang" || return 1
+  for n in spirv-tools spirv-headers; do
+    install -m644 "$VK_SHADERC/third_party/$n/LICENSE" "$l/LICENSE.$n" || return 1
+  done
   local p; mkdir -p "$STAGE$PREFIX/bin"
   for p in "$STAGE$OPT"/bin/llama "$STAGE$OPT"/bin/llama-*; do [ -e "$p" ] && ln -sf "../opt/llama.cpp/bin/${p##*/}" "$STAGE$PREFIX/bin/${p##*/}"; done; return 0
 }

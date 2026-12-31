@@ -22,7 +22,7 @@ Upstream-Status: Inappropriate [QNX-specific]
 
 --- a/CMakeLists.txt
 +++ b/CMakeLists.txt
-@@ -326,6 +326,14 @@
+@@ -324,6 +324,14 @@
      $<BUILD_INTERFACE:${CMAKE_CURRENT_BINARY_DIR}>
  )
  target_include_directories(folly_deps INTERFACE $<INSTALL_INTERFACE:include>)
@@ -39,10 +39,10 @@ Upstream-Status: Inappropriate [QNX-specific]
  # Build granular libraries from subdirectory CMakeLists.txt files
 --- a/cmake/folly-deps.cmake
 +++ b/cmake/folly-deps.cmake
-@@ -622,7 +622,17 @@
+@@ -621,7 +621,17 @@
+   if (NOT ATOMIC_LIBRARY)
      set(ATOMIC_LIBRARY atomic)
    endif ()
-   list(APPEND CMAKE_REQUIRED_LIBRARIES ${ATOMIC_LIBRARY})
 -  list(APPEND FOLLY_LINK_LIBRARIES ${ATOMIC_LIBRARY})
 +  if (CMAKE_SYSTEM_NAME STREQUAL "QNX" AND IS_ABSOLUTE "${ATOMIC_LIBRARY}")
 +    # QNX has GNU libatomic as a static archive in the compiler's own library
@@ -55,6 +55,6 @@ Upstream-Status: Inappropriate [QNX-specific]
 +  else ()
 +    list(APPEND FOLLY_LINK_LIBRARIES ${ATOMIC_LIBRARY})
 +  endif ()
-   check_cxx_source_compiles(
-     "
-     #include <atomic>
+   # Only this check links it: the C compiler of the later checks may not find
+   # the C++ compiler's libatomic.
+   cmake_push_check_state()

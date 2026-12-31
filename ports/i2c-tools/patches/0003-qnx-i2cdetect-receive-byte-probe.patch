@@ -1,0 +1,37 @@
+QNX: i2cdetect probes with the receive byte command
+
+By default i2cdetect probes most addresses with the SMBus quick write
+command and only 0x30-0x37 and 0x50-0x5f with a receive byte. The QNX I2C
+drivers have no quick command (a transfer of no bytes is completed without
+anything on the bus), so the default mode would skip every other address and
+show an almost empty table. Where the bus has no quick command but has
+receive byte, the default mode on QNX now probes every address with receive
+byte, as the -r option does, and prints a note saying so. The warning of
+upstream about that command (it can upset write-only devices) applies, and
+the confirmation prompt names the command as before.
+
+Upstream-Status: QNX-specific
+
+--- a/tools/i2cdetect.c
++++ b/tools/i2cdetect.c
+@@ -351,6 +351,20 @@
+ 		close(file);
+ 		exit(1);
+ 	}
++#ifdef __QNX__
++	/*
++	 * The I2C drivers of QNX have no quick command (a transfer of no
++	 * bytes is not put on the bus), and without it the default mode
++	 * would look at 0x30-0x37 and 0x50-0x5f only. Probe every address
++	 * with the receive byte command instead, as -r does, and say so.
++	 */
++	if (mode == MODE_AUTO && !(funcs & I2C_FUNC_SMBUS_QUICK)
++	 && (funcs & I2C_FUNC_SMBUS_READ_BYTE)) {
++		fprintf(stderr, "Note: no SMBus Quick Write command on this "
++			"bus, using Receive Byte commands (as with -r)\n");
++		mode = MODE_READ;
++	}
++#endif
+ 	if (mode == MODE_AUTO) {
+ 		if (!(funcs & I2C_FUNC_SMBUS_QUICK))
+ 			fprintf(stderr, "Warning: Can't use SMBus Quick Write "

@@ -1,4 +1,4 @@
-# python3-fastapi 0.169.1
+# python3-fastapi 0.170.5
 
 > Web framework for building APIs with Python type hints (OpenAPI, validation)
 
@@ -6,8 +6,8 @@
 
 | | |
 |---|---|
-| Upstream | https://files.pythonhosted.org/packages/4d/44/56f322228e3be06180d3576bb4fed44d6c0568aab628181b5cf58c209a5e/fastapi-0.169.1-py3-none-any.whl |
-| SHA-256 | `36fc8b54417050d6f22dda732c604764e0a433130430019cca8b9ade5ebca995` |
+| Upstream | https://files.pythonhosted.org/packages/dd/16/275779cc40f1e2c61dd31ac1858ec1828a6c28bece30e70dac5eef4b84bb/fastapi-0.170.5-py3-none-any.whl |
+| SHA-256 | `4db712b65eb88f1017ae91b7ad5d8dc96f8edca97ba57464a721fb18694ca468` |
 | Build system | custom (see recipe) |
 | QNX patches | 0 |
 | Build dependencies | [`python3`](../python3/) [`python3-annotated-doc`](../python3-annotated-doc/) [`python3-anyio`](../python3-anyio/) [`python3-opentelemetry-api`](../python3-opentelemetry-api/) [`python3-pydantic`](../python3-pydantic/) [`python3-starlette`](../python3-starlette/) [`python3-typing-extensions`](../python3-typing-extensions/) [`python3-typing-inspection`](../python3-typing-inspection/) |
@@ -79,10 +79,10 @@ source ./env.sh aarch64le              # or x86_64; once per shell
 ### 2. Get the upstream source
 
 ```bash
-URL=https://files.pythonhosted.org/packages/4d/44/56f322228e3be06180d3576bb4fed44d6c0568aab628181b5cf58c209a5e/fastapi-0.169.1-py3-none-any.whl
+URL=https://files.pythonhosted.org/packages/dd/16/275779cc40f1e2c61dd31ac1858ec1828a6c28bece30e70dac5eef4b84bb/fastapi-0.170.5-py3-none-any.whl
 mkdir -p dist src/python3-fastapi
 curl -fL -o dist/$(basename $URL) $URL
-echo "36fc8b54417050d6f22dda732c604764e0a433130430019cca8b9ade5ebca995  dist/$(basename $URL)" | sha256sum -c -
+echo "4db712b65eb88f1017ae91b7ad5d8dc96f8edca97ba57464a721fb18694ca468  dist/$(basename $URL)" | sha256sum -c -
 tar xf dist/$(basename $URL) -C src/python3-fastapi --strip-components=1
 ```
 
@@ -199,15 +199,17 @@ Results recorded in [`tests/results/`](../../tests/results/) (`scripts/record-re
 | aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | python3-fastapi 0.167.0-r0 | ✅ PASS | 2026-12-12 | [log](../../tests/logs/8.0.6/aarch64le/python3-fastapi-0.167.0-r0.log) |
 | aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | python3-fastapi 0.168.4-r0 | ✅ PASS | 2026-12-24 | [log](../../tests/logs/8.0.6/aarch64le/python3-fastapi-0.168.4-r0.log) |
 | aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | python3-fastapi 0.169.1-r0 | ✅ PASS | 2026-12-29 | [log](../../tests/logs/8.0.6/aarch64le/python3-fastapi-0.169.1-r0.log) |
+| aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | python3-fastapi 0.170.5-r0 | ✅ PASS | 2026-12-31 | [log](../../tests/logs/8.0.6/aarch64le/python3-fastapi-0.170.5-r0.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | python3-fastapi 0.167.0-r0 | ✅ PASS | 2026-12-12 | [log](../../tests/logs/8.0.6/x86_64/python3-fastapi-0.167.0-r0.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | python3-fastapi 0.168.4-r0 | ✅ PASS | 2026-12-24 | [log](../../tests/logs/8.0.6/x86_64/python3-fastapi-0.168.4-r0.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | python3-fastapi 0.169.1-r0 | ✅ PASS | 2026-12-29 | [log](../../tests/logs/8.0.6/x86_64/python3-fastapi-0.169.1-r0.log) |
+| x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | python3-fastapi 0.170.5-r0 | ✅ PASS | 2026-12-31 | [log](../../tests/logs/8.0.6/x86_64/python3-fastapi-0.170.5-r0.log) |
 
 The targets are stock QNX SDP 8.0 QEMU images; [docs/qemu-test-vms.md](../../docs/qemu-test-vms.md) shows how to build the same ones and run the same commands yourself.
 
 ## Versions
 
-This recipe builds **0.169.1**. Kept from earlier: `0.167.0` ([recipe and patches](versions/0.167.0/)), `0.168.4` ([recipe and patches](versions/0.168.4/)). Every version stays available: packages in `dists/8.0/<arch>/` (`apk add python3-fastapi=<version>`), sources in `ported/python3-fastapi/<version>/`, results per version in `tests/results/`. Newer upstream releases: `scripts/check-updates python3-fastapi`; port one with `scripts/port-update python3-fastapi`.
+This recipe builds **0.170.5**. Kept from earlier: `0.167.0` ([recipe and patches](versions/0.167.0/)), `0.168.4` ([recipe and patches](versions/0.168.4/)), `0.169.1` ([recipe and patches](versions/0.169.1/)). Every version stays available: packages in `dists/8.0/<arch>/` (`apk add python3-fastapi=<version>`), sources in `ported/python3-fastapi/<version>/`, results per version in `tests/results/`. Newer upstream releases: `scripts/check-updates python3-fastapi`; port one with `scripts/port-update python3-fastapi`.
 
 <details><summary>recipe.sh</summary>
 
@@ -223,9 +225,9 @@ This recipe builds **0.169.1**. Kept from earlier: `0.167.0` ([recipe and patche
 # fastmcp-slim >= 4.2.11; it is optional and not a dependency here.
 # Pure Python: the published wheel is platform independent, so it is
 # installed as released (see scripts/lib/pywheel.sh).
-VERSION=0.169.1
-TARBALL=https://files.pythonhosted.org/packages/4d/44/56f322228e3be06180d3576bb4fed44d6c0568aab628181b5cf58c209a5e/fastapi-0.169.1-py3-none-any.whl
-SHA256=36fc8b54417050d6f22dda732c604764e0a433130430019cca8b9ade5ebca995
+VERSION=0.170.5
+TARBALL=https://files.pythonhosted.org/packages/dd/16/275779cc40f1e2c61dd31ac1858ec1828a6c28bece30e70dac5eef4b84bb/fastapi-0.170.5-py3-none-any.whl
+SHA256=4db712b65eb88f1017ae91b7ad5d8dc96f8edca97ba57464a721fb18694ca468
 DEPS="python3 python3-annotated-doc python3-anyio python3-opentelemetry-api python3-pydantic python3-starlette python3-typing-extensions python3-typing-inspection"
 # Python modules are imported, not linked: what they need is named here.
 RUNTIME_DEPS="python3 python3-annotated-doc python3-anyio python3-opentelemetry-api python3-pydantic python3-starlette python3-typing-extensions python3-typing-inspection"

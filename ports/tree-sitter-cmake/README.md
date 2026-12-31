@@ -1,4 +1,4 @@
-# tree-sitter-cmake 0.7.6
+# tree-sitter-cmake 0.7.7
 
 > CMake grammar for tree-sitter
 
@@ -6,7 +6,7 @@
 
 | | |
 |---|---|
-| Upstream | https://github.com/uyha/tree-sitter-cmake.git (tag `v0.7.6`) |
+| Upstream | https://github.com/uyha/tree-sitter-cmake.git (tag `v0.7.7`) |
 | Build system | custom (see recipe) |
 | QNX patches | 0 |
 | Build dependencies | none |
@@ -69,7 +69,7 @@ No other component has to be built first.
 ### 2. Get the upstream source
 
 ```bash
-git clone --depth 1 -b v0.7.6 --recurse-submodules --shallow-submodules \
+git clone --depth 1 -b v0.7.7 --recurse-submodules --shallow-submodules \
     https://github.com/uyha/tree-sitter-cmake.git src/tree-sitter-cmake
 ```
 
@@ -184,6 +184,7 @@ Results recorded in [`tests/results/`](../../tests/results/) (`scripts/record-re
 | aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | tree-sitter-cmake 0.7.6-r1 | ✅ PASS | 2026-11-28 | [log](../../tests/logs/8.0.6/aarch64le/tree-sitter-cmake-0.7.6-r1.log) |
 | aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | tree-sitter-make 1.1.1-r1 | ✅ PASS | 2026-11-28 | [log](../../tests/logs/8.0.6/aarch64le/tree-sitter-make-1.1.1-r1.log) |
 | aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | tree-sitter-python 0.25.0-r1 | ✅ PASS | 2026-11-28 | [log](../../tests/logs/8.0.6/aarch64le/tree-sitter-python-0.25.0-r1.log) |
+| aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | tree-sitter-cmake 0.7.7-r0 | ✅ PASS | 2026-12-31 | [log](../../tests/logs/8.0.6/aarch64le/tree-sitter-cmake-0.7.7-r0.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image | apk:local-dists | tree-sitter-bash 0.25.0-r0 | ✅ PASS | 2026-11-01 | [log](../../tests/logs/x86_64/tree-sitter-bash-0.25.0-r0.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image | apk:local-dists | tree-sitter-cmake 0.7.2-r0 | ✅ PASS | 2026-11-01 | [log](../../tests/logs/x86_64/tree-sitter-cmake-0.7.2-r0.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image | apk:local-dists | tree-sitter-make 1.1.1-r0 | ✅ PASS | 2026-11-01 | [log](../../tests/logs/x86_64/tree-sitter-make-1.1.1-r0.log) |
@@ -199,19 +200,20 @@ Results recorded in [`tests/results/`](../../tests/results/) (`scripts/record-re
 | x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | tree-sitter-cmake 0.7.6-r1 | ✅ PASS | 2026-11-27 | [log](../../tests/logs/8.0.6/x86_64/tree-sitter-cmake-0.7.6-r1.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | tree-sitter-make 1.1.1-r1 | ✅ PASS | 2026-11-27 | [log](../../tests/logs/8.0.6/x86_64/tree-sitter-make-1.1.1-r1.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | tree-sitter-python 0.25.0-r1 | ✅ PASS | 2026-11-27 | [log](../../tests/logs/8.0.6/x86_64/tree-sitter-python-0.25.0-r1.log) |
+| x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | tree-sitter-cmake 0.7.7-r0 | ✅ PASS | 2026-12-31 | [log](../../tests/logs/8.0.6/x86_64/tree-sitter-cmake-0.7.7-r0.log) |
 
 The targets are stock QNX SDP 8.0 QEMU images; [docs/qemu-test-vms.md](../../docs/qemu-test-vms.md) shows how to build the same ones and run the same commands yourself.
 
 ## Versions
 
-This recipe builds **0.7.6**. Kept from earlier: `0.7.2` ([recipe and patches](versions/0.7.2/)). Every version stays available: packages in `dists/8.0/<arch>/` (`apk add tree-sitter-cmake=<version>`), sources in `ported/tree-sitter-cmake/<version>/`, results per version in `tests/results/`. Newer upstream releases: `scripts/check-updates tree-sitter-cmake`; port one with `scripts/port-update tree-sitter-cmake`.
+This recipe builds **0.7.7**. Kept from earlier: `0.7.2` ([recipe and patches](versions/0.7.2/)), `0.7.6` ([recipe and patches](versions/0.7.6/)). Every version stays available: packages in `dists/8.0/<arch>/` (`apk add tree-sitter-cmake=<version>`), sources in `ported/tree-sitter-cmake/<version>/`, results per version in `tests/results/`. Newer upstream releases: `scripts/check-updates tree-sitter-cmake`; port one with `scripts/port-update tree-sitter-cmake`.
 
 <details><summary>recipe.sh</summary>
 
 ```bash
 # tree-sitter grammar: cmake. Installs lib/tree-sitter/cmake.so (the parser
 # Neovim and the tree-sitter library load). Version as in QNX's repository.
-VERSION=0.7.6; GIT=https://github.com/uyha/tree-sitter-cmake.git; REF=v0.7.6
+VERSION=0.7.7; GIT=https://github.com/uyha/tree-sitter-cmake.git; REF=v0.7.7
 BUILDSYS=custom
 do_build() {
   local d="$S/src" f objs=()

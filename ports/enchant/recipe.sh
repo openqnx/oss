@@ -1,10 +1,10 @@
-VERSION=2.8.22
+VERSION=2.8.23
 # The release tarball, not the git tag.  Enchant's git tree carries gnulib and
 # gl-mod/bootstrap as submodules and expects ./bootstrap to run gnulib-tool;
 # the tarball ships a generated configure and the gnulib sources it uses, so
 # no submodule clone (and no gnulib-tool here) is needed.  README hazard 74.
-TARBALL=https://github.com/AbiWord/enchant/releases/download/v2.8.22/enchant-2.8.22.tar.gz
-SHA256=f3e79415f72d9a164093fda774f38744549ce7ce8203e644e3034d858204b32d
+TARBALL=https://github.com/AbiWord/enchant/releases/download/v2.8.23/enchant-2.8.23.tar.gz
+SHA256=aa9a4947d0eba335424ac8ea8710c233dd72de0c4c8bceaec59de2a12389e7fc
 DEPS="glib aspell"
 BUILDSYS=autotools
 # --enable-relocatable: enchant dlopens its providers from a path it composes

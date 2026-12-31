@@ -1,4 +1,4 @@
-# thorvg 1.1.4
+# thorvg 1.2.0
 
 > Lightweight library for rendering vector graphics, SVG and Lottie
 
@@ -6,7 +6,7 @@
 
 | | |
 |---|---|
-| Upstream | https://github.com/thorvg/thorvg.git (tag `v1.1.4`) |
+| Upstream | https://github.com/thorvg/thorvg.git (tag `v1.2.0`) |
 | Build system | Meson |
 | QNX patches | 0 |
 | Build dependencies | [`libjpeg-turbo`](../libjpeg-turbo/) [`libpng`](../libpng/) [`zlib`](../zlib/) |
@@ -76,7 +76,7 @@ source ./env.sh aarch64le              # or x86_64; once per shell
 ### 2. Get the upstream source
 
 ```bash
-git clone --depth 1 -b v1.1.4 --recurse-submodules --shallow-submodules \
+git clone --depth 1 -b v1.2.0 --recurse-submodules --shallow-submodules \
     https://github.com/thorvg/thorvg.git src/thorvg
 ```
 
@@ -93,6 +93,7 @@ meson setup build/$QNX_ARCH/thorvg src/thorvg \
       --prefix=/usr/local --buildtype=release --default-library=both \
       --default-library=shared \
       -Dstatic=false \
+      -Db_ndebug=true \
       -Dloaders=svg,png,jpg,lottie \
       -Dsavers=gif \
       -Dtests=false \
@@ -106,7 +107,7 @@ DESTDIR=$STAGE ninja -C build/$QNX_ARCH/thorvg install
 
 Why the configuration looks like this (from [`recipe.sh`](recipe.sh)):
 
-- --default-library=both (the driver's default) makes ThorVG define TVG_STATIC, which turns TVG_API into nothing at all -- the shared library then exports no tvg_* symbol and every consumer fails to link. Build shared only. -Dextra=lottie_exp: 1.x turns OpenMP on by default (extra=openmp), and the QNX toolchain has no libgomp; the Lottie expressions stay on.
+- --default-library=both (the driver's default) makes ThorVG define TVG_STATIC, which turns TVG_API into nothing at all -- the shared library then exports no tvg_* symbol and every consumer fails to link. Build shared only. -Dextra=lottie_exp: 1.x turns OpenMP on by default (extra=openmp), and the QNX toolchain has no libgomp; the Lottie expressions stay on. b_ndebug=true: the default until 1.1.4; 1.2.0 leaves assert() on otherwise.
 
 Or all of steps 2–4 at once: `./scripts/qnxbuild -a $QNX_ARCH thorvg`.
 
@@ -117,7 +118,7 @@ Or all of steps 2–4 at once: `./scripts/qnxbuild -a $QNX_ARCH thorvg`.
 ```
 /usr/local/lib/libthorvg-1.so
 /usr/local/lib/libthorvg-1.so.1
-/usr/local/lib/libthorvg-1.so.1.1.4
+/usr/local/lib/libthorvg-1.so.1.2.0
 ```
 
 The complete list is `stage/<arch>/.manifest/thorvg` after a build.
@@ -200,23 +201,25 @@ Results recorded in [`tests/results/`](../../tests/results/) (`scripts/record-re
 | aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | thorvg 1.1.4-r0 | ✅ PASS | 2026-11-25 | [log](../../tests/logs/8.0.6/aarch64le/thorvg-1.1.4-r0.log) |
 | aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | thorvg 1.1.4-r1 | ✅ PASS | 2026-11-28 | [log](../../tests/logs/8.0.6/aarch64le/thorvg-1.1.4-r1.log) |
 | aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | thorvg 1.1.4-r2 | ✅ PASS | 2026-12-05 | [log](../../tests/logs/8.0.6/aarch64le/thorvg-1.1.4-r2.log) |
+| aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | thorvg 1.2.0-r0 | ✅ PASS | 2026-12-31 | [log](../../tests/logs/8.0.6/aarch64le/thorvg-1.2.0-r0.log) |
 | x86_64 | QEMU x86_64 (mkqnximage image + SDP runtime libraries) | bundle | – | ✅ PASS | 2026-10-30 | – |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image | apk:local-dists | thorvg 0.15.8-r0 | ✅ PASS | 2026-11-01 | [log](../../tests/logs/x86_64/thorvg-0.15.8-r0.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | thorvg 0.15.8-r0 | ✅ PASS | 2026-11-21 | [log](../../tests/logs/8.0.6/x86_64/thorvg-0.15.8-r0.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | thorvg 1.1.4-r0 | ✅ PASS | 2026-11-24 | [log](../../tests/logs/8.0.6/x86_64/thorvg-1.1.4-r0.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | thorvg 1.1.4-r1 | ✅ PASS | 2026-11-27 | [log](../../tests/logs/8.0.6/x86_64/thorvg-1.1.4-r1.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | thorvg 1.1.4-r2 | ✅ PASS | 2026-12-05 | [log](../../tests/logs/8.0.6/x86_64/thorvg-1.1.4-r2.log) |
+| x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | thorvg 1.2.0-r0 | ✅ PASS | 2026-12-31 | [log](../../tests/logs/8.0.6/x86_64/thorvg-1.2.0-r0.log) |
 
 The targets are stock QNX SDP 8.0 QEMU images; [docs/qemu-test-vms.md](../../docs/qemu-test-vms.md) shows how to build the same ones and run the same commands yourself.
 
 ## Versions
 
-This recipe builds **1.1.4**. Kept from earlier: `0.15.8` ([recipe and patches](versions/0.15.8/)). Every version stays available: packages in `dists/8.0/<arch>/` (`apk add thorvg=<version>`), sources in `ported/thorvg/<version>/`, results per version in `tests/results/`. Newer upstream releases: `scripts/check-updates thorvg`; port one with `scripts/port-update thorvg`.
+This recipe builds **1.2.0**. Kept from earlier: `0.15.8` ([recipe and patches](versions/0.15.8/)), `1.1.4` ([recipe and patches](versions/1.1.4/)). Every version stays available: packages in `dists/8.0/<arch>/` (`apk add thorvg=<version>`), sources in `ported/thorvg/<version>/`, results per version in `tests/results/`. Newer upstream releases: `scripts/check-updates thorvg`; port one with `scripts/port-update thorvg`.
 
 <details><summary>recipe.sh</summary>
 
 ```bash
-VERSION=1.1.4; GIT=https://github.com/thorvg/thorvg.git; REF=v1.1.4
+VERSION=1.2.0; GIT=https://github.com/thorvg/thorvg.git; REF=v1.2.0
 DEPS="libjpeg-turbo libpng zlib"
 BUILDSYS=meson
 # --default-library=both (the driver's default) makes ThorVG define TVG_STATIC,
@@ -224,8 +227,9 @@ BUILDSYS=meson
 # tvg_* symbol and every consumer fails to link. Build shared only.
 # -Dextra=lottie_exp: 1.x turns OpenMP on by default (extra=openmp), and the
 # QNX toolchain has no libgomp; the Lottie expressions stay on.
+# b_ndebug=true: the default until 1.1.4; 1.2.0 leaves assert() on otherwise.
 MESON_ARGS_EXTRA=( --default-library=shared
-                   -Dstatic=false
+                   -Dstatic=false -Db_ndebug=true
                    -Dloaders=svg,png,jpg,lottie -Dsavers=gif -Dtests=false
                    -Dbindings=capi -Dlog=false -Dthreads=false
                    -Dextra=lottie_exp )

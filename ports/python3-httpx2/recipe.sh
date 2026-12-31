@@ -6,9 +6,9 @@
 # (wsproto) and the brotli/zstd decoders are optional extras as well.
 # Pure Python: the published wheel is platform independent, so it is
 # installed as released (see scripts/lib/pywheel.sh).
-VERSION=2.18.2
-TARBALL=https://files.pythonhosted.org/packages/89/cf/47238c5b6763fb4467dd13e2b5a2c17b95bf96838280421a8f9818655c9b/httpx2-2.18.2-py3-none-any.whl
-SHA256=fd5a5442460e9ee9ca8c20cb8a804353a6405b53ede0deb63eecc530e357acc9
+VERSION=2.18.4
+TARBALL=https://files.pythonhosted.org/packages/10/41/186d361f3384ed64a0c7c915e0568ecfbe98e63d6494f62a912b4038f572/httpx2-2.18.4-py3-none-any.whl
+SHA256=4927c24567c854a0dc8b36fdfad0c112145d201b6471da55e033bb12a1a7f689
 DEPS="python3 python3-anyio python3-httpcore2 python3-idna python3-truststore"
 # Python modules are imported, not linked: what they need is named here.
 RUNTIME_DEPS="python3 python3-anyio python3-httpcore2 python3-idna python3-truststore"

@@ -1,4 +1,4 @@
-# fcft 3.4.0
+# fcft 3.4.1
 
 > Font loading and glyph rasterization library on FontConfig, FreeType and pixman
 
@@ -6,7 +6,7 @@
 
 | | |
 |---|---|
-| Upstream | https://codeberg.org/dnkl/fcft.git (tag `3.4.0`) |
+| Upstream | https://codeberg.org/dnkl/fcft.git (tag `3.4.1`) |
 | Build system | Meson |
 | QNX patches | 3 |
 | Build dependencies | [`tllist`](../tllist/) [`fontconfig`](../fontconfig/) [`freetype`](../freetype/) [`harfbuzz`](../harfbuzz/) [`utf8proc`](../utf8proc/) [`pixman`](../pixman/) |
@@ -81,7 +81,7 @@ source ./env.sh aarch64le              # or x86_64; once per shell
 ### 2. Get the upstream source
 
 ```bash
-git clone --depth 1 -b 3.4.0 --recurse-submodules --shallow-submodules \
+git clone --depth 1 -b 3.4.1 --recurse-submodules --shallow-submodules \
     https://codeberg.org/dnkl/fcft.git src/fcft
 ```
 
@@ -150,7 +150,7 @@ Or all of steps 2–4 at once: `./scripts/qnxbuild -a $QNX_ARCH fcft`.
 ```
 /usr/local/lib/libfcft.so
 /usr/local/lib/libfcft.so.4
-/usr/local/lib/libfcft.so.4.4.0
+/usr/local/lib/libfcft.so.4.4.1
 ```
 
 The complete list is `stage/<arch>/.manifest/fcft` after a build.
@@ -234,17 +234,19 @@ Results recorded in [`tests/results/`](../../tests/results/) (`scripts/record-re
 | aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | fcft 3.3.3-r0 | ✅ PASS | 2026-11-24 | [log](../../tests/logs/8.0.6/aarch64le/fcft-3.3.3-r0.log) |
 | aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | fcft 3.3.3-r1 | ✅ PASS | 2026-11-27 | [log](../../tests/logs/8.0.6/aarch64le/fcft-3.3.3-r1.log) |
 | aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | fcft 3.4.0-r0 | ✅ PASS | 2026-12-29 | [log](../../tests/logs/8.0.6/aarch64le/fcft-3.4.0-r0.log) |
+| aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | fcft 3.4.1-r0 | ✅ PASS | 2026-12-30 | [log](../../tests/logs/8.0.6/aarch64le/fcft-3.4.1-r0.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image | apk:local-dists | fcft 3.3.2-r0 | ✅ PASS | 2026-11-04 | [log](../../tests/logs/x86_64/fcft-3.3.2-r0.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | fcft 3.3.2-r0 | ✅ PASS | 2026-11-21 | [log](../../tests/logs/8.0.6/x86_64/fcft-3.3.2-r0.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | fcft 3.3.3-r0 | ✅ PASS | 2026-11-24 | [log](../../tests/logs/8.0.6/x86_64/fcft-3.3.3-r0.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | fcft 3.3.3-r1 | ✅ PASS | 2026-11-27 | [log](../../tests/logs/8.0.6/x86_64/fcft-3.3.3-r1.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | fcft 3.4.0-r0 | ✅ PASS | 2026-12-29 | [log](../../tests/logs/8.0.6/x86_64/fcft-3.4.0-r0.log) |
+| x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | fcft 3.4.1-r0 | ✅ PASS | 2026-12-30 | [log](../../tests/logs/8.0.6/x86_64/fcft-3.4.1-r0.log) |
 
 The targets are stock QNX SDP 8.0 QEMU images; [docs/qemu-test-vms.md](../../docs/qemu-test-vms.md) shows how to build the same ones and run the same commands yourself.
 
 ## Versions
 
-This recipe builds **3.4.0**. Kept from earlier: `3.3.2` ([recipe and patches](versions/3.3.2/)), `3.3.3` ([recipe and patches](versions/3.3.3/)). Every version stays available: packages in `dists/8.0/<arch>/` (`apk add fcft=<version>`), sources in `ported/fcft/<version>/`, results per version in `tests/results/`. Newer upstream releases: `scripts/check-updates fcft`; port one with `scripts/port-update fcft`.
+This recipe builds **3.4.1**. Kept from earlier: `3.3.2` ([recipe and patches](versions/3.3.2/)), `3.3.3` ([recipe and patches](versions/3.3.3/)), `3.4.0` ([recipe and patches](versions/3.4.0/)). Every version stays available: packages in `dists/8.0/<arch>/` (`apk add fcft=<version>`), sources in `ported/fcft/<version>/`, results per version in `tests/results/`. Newer upstream releases: `scripts/check-updates fcft`; port one with `scripts/port-update fcft`.
 
 <details><summary>recipe.sh</summary>
 
@@ -252,7 +254,7 @@ This recipe builds **3.4.0**. Kept from earlier: `3.3.2` ([recipe and patches](v
 # fcft: font loading and glyph rasterization on fontconfig, FreeType and
 # pixman, with HarfBuzz/utf8proc text shaping -- the font library of the foot
 # terminal.
-VERSION=3.4.0; GIT=https://codeberg.org/dnkl/fcft.git; REF=3.4.0
+VERSION=3.4.1; GIT=https://codeberg.org/dnkl/fcft.git; REF=3.4.1
 DEPS="tllist fontconfig freetype harfbuzz utf8proc pixman"
 BUILDSYS=meson
 # - grapheme and run shaping on (foot uses both; HarfBuzz and utf8proc are here);

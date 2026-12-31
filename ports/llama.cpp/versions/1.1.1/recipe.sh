@@ -15,7 +15,8 @@ BUILDSYS=cmake
 # The run path is that prefix's lib/, absolute: QNX's loader does not expand
 # $ORIGIN (docs/porting-hazards.md).
 # No libcurl (models are given as files, not downloaded), no OpenMP (QNX's GCC
-# has no OpenMP runtime: ggml's own thread pool), no Vulkan (not in the SDP).
+# has no OpenMP runtime: ggml's own thread pool), no Vulkan (this
+# version is built for the CPU only).
 OPT="$PREFIX/opt/llama.cpp"
 CMAKE_ARGS_EXTRA=( -DCMAKE_INSTALL_PREFIX="$OPT" -DCMAKE_INSTALL_RPATH="$OPT/lib" -DCMAKE_BUILD_WITH_INSTALL_RPATH=ON -DBUILD_SHARED_LIBS=ON
                    -DLLAMA_BUILD_TESTS=OFF -DLLAMA_BUILD_EXAMPLES=OFF -DLLAMA_BUILD_TOOLS=ON -DLLAMA_BUILD_SERVER=ON

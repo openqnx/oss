@@ -1,4 +1,4 @@
-# ecal 6.1.1
+# ecal 6.1.2
 
 > Publish/subscribe and client/server middleware with shared memory, UDP and TCP transport (eCAL core and command line tools)
 
@@ -6,9 +6,9 @@
 
 | | |
 |---|---|
-| Upstream | https://github.com/eclipse-ecal/ecal.git (tag `v6.1.1`) |
+| Upstream | https://github.com/eclipse-ecal/ecal.git (tag `v6.1.2`) |
 | Build system | custom (see recipe) |
-| QNX patches | 9 |
+| QNX patches | 10 |
 | Build dependencies | [`protobuf`](../protobuf/) [`abseil`](../abseil/) [`asio`](../asio/) [`spdlog`](../spdlog/) [`fmt`](../fmt/) [`tinyxml2`](../tinyxml2/) [`yaml-cpp`](../yaml-cpp/) [`hdf5`](../hdf5/) [`zlib`](../zlib/) [`libaec`](../libaec/) [`curl`](../curl/) |
 | Run-time dependencies | [`abseil`](../abseil/) [`curl`](../curl/) [`fmt`](../fmt/) [`hdf5`](../hdf5/) [`libaec`](../libaec/) [`protobuf`](../protobuf/) [`spdlog`](../spdlog/) [`tinyxml2`](../tinyxml2/) [`yaml-cpp`](../yaml-cpp/) [`zlib`](../zlib/) |
 | Targets | QNX SDP 8.0 — `aarch64le`, `x86_64` |
@@ -81,13 +81,13 @@ source ./env.sh aarch64le              # or x86_64; once per shell
 ### 2. Get the upstream source
 
 ```bash
-git clone --depth 1 -b v6.1.1 --recurse-submodules --shallow-submodules \
+git clone --depth 1 -b v6.1.2 --recurse-submodules --shallow-submodules \
     https://github.com/eclipse-ecal/ecal.git src/ecal
 ```
 
 ### 3. Apply the QNX patches
 
-9 patch(es), each a separate file in [`patches/`](patches/), applied in order:
+10 patch(es), each a separate file in [`patches/`](patches/), applied in order:
 
 ```bash
 patch -p1 -d src/ecal < ports/ecal/patches/0001-qnx-process-name-and-arguments.patch
@@ -99,6 +99,7 @@ patch -p1 -d src/ecal < ports/ecal/patches/0006-qnx-local-mode-multicast-on-loop
 patch -p1 -d src/ecal < ports/ecal/patches/0007-qnx-lock-file-for-shared-memory-init.patch
 patch -p1 -d src/ecal < ports/ecal/patches/0008-qnx-load-time-sync-modules.patch
 patch -p1 -d src/ecal < ports/ecal/patches/0009-qnx-service-dual-stack-socket.patch
+patch -p1 -d src/ecal < ports/ecal/patches/0010-qnx-udp-receive-buffer-limit.patch
 ```
 
 **[`0001-qnx-process-name-and-arguments.patch`](patches/0001-qnx-process-name-and-arguments.patch)** — ecal core: process name and arguments on QNX
@@ -210,6 +211,17 @@ Touches: `ecal/core/src/time/ecal_timegate.cpp`
 
 Touches: `ecal/service/ecal_service/src/server_impl.cpp` · Upstream status: Pending
 
+**[`0010-qnx-udp-receive-buffer-limit.patch`](patches/0010-qnx-udp-receive-buffer-limit.patch)** — udp: take the largest receive buffer QNX allows
+
+> eCAL asks for a 5 MiB receive buffer. Linux reduces such a request to its
+> limit; QNX refuses it (ENOBUFS above kern.ipc.maxsockbuf, 2 MiB by default),
+> and the socket stayed at its 42 KB default. A sample of 1 MiB arrives as a
+> burst of datagrams, so on a slow or busy target part of it was dropped and
+> the sample lost. Halve the request until it is accepted (1.25 MiB with the
+> defaults).
+
+Touches: `ecal/core/src/io/udp/ecal_udp_sample_receiver_asio.cpp` · Upstream status: Pending
+
 ### 4. Configure, build and install into the staging tree
 
 This component uses its own build steps (`do_configure`, `do_build`, `do_install`), run with `S` = the source tree, `B` = the build directory:
@@ -276,19 +288,19 @@ Or all of steps 2–4 at once: `./scripts/qnxbuild -a $QNX_ARCH ecal`.
 ```
 /usr/local/lib/libecal_app_pb.so
 /usr/local/lib/libecal_app_pb.so.6
-/usr/local/lib/libecal_app_pb.so.6.1.1
+/usr/local/lib/libecal_app_pb.so.6.1.2
 /usr/local/lib/libecal_core.so
 /usr/local/lib/libecal_core.so.6
-/usr/local/lib/libecal_core.so.6.1.1
+/usr/local/lib/libecal_core.so.6.1.2
 /usr/local/lib/libecal_core_c.so
 /usr/local/lib/libecal_core_c.so.6
-/usr/local/lib/libecal_core_c.so.6.1.1
+/usr/local/lib/libecal_core_c.so.6.1.2
 /usr/local/lib/libecal_core_pb.so
 /usr/local/lib/libecal_core_pb.so.6
-/usr/local/lib/libecal_core_pb.so.6.1.1
+/usr/local/lib/libecal_core_pb.so.6.1.2
 /usr/local/lib/libecal_ecaltime_pb.so
 /usr/local/lib/libecal_ecaltime_pb.so.6
-/usr/local/lib/libecal_ecaltime_pb.so.6.1.1
+/usr/local/lib/libecal_ecaltime_pb.so.6.1.2
 /usr/local/lib/libecaltime-localtime.so
 ...
 ```
@@ -351,7 +363,7 @@ PASS ecal
 2. **Staging audits** (`scripts/check-all`) over what it installs: every undefined symbol resolvable, no library taken from the SDP where this tree builds one, development links present, no duplicate files, no host binaries or build paths, no private copies of libc, every DT_NEEDED a plain soname.
 3. **On the target**: [`test_ecal`](../../tests/src/) -- a program linked against ecal the way an application would be -- run on QNX 8.0, each check printing `ok`/`FAIL`:
 
-   - version 6.1.1
+   - version 6.1.2
    - not initialised at the start
    - Initialize(): initialised and Ok()
    - the process knows its unit name, process id and host name
@@ -383,16 +395,20 @@ Results recorded in [`tests/results/`](../../tests/results/) (`scripts/record-re
 | aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | ecal 6.1.1-r1 | ❌ FAIL | 2026-12-29 | [log](../../tests/logs/8.0.6/aarch64le/ecal-6.1.1-r1.log) |
 | aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | ecal 6.1.1-r2 | ❌ FAIL | 2026-12-29 | [log](../../tests/logs/8.0.6/aarch64le/ecal-6.1.1-r2.log) |
 | aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | ecal 6.1.1-r3 | ✅ PASS | 2026-12-29 | [log](../../tests/logs/8.0.6/aarch64le/ecal-6.1.1-r3.log) |
+| aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | ecal 6.1.2-r0 | ✅ PASS | 2026-12-31 | [log](../../tests/logs/8.0.6/aarch64le/ecal-6.1.2-r0.log) |
+| aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | ecal 6.1.2-r1 | ✅ PASS | 2026-12-31 | [log](../../tests/logs/8.0.6/aarch64le/ecal-6.1.2-r1.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | ecal 6.1.1-r0 | ❌ FAIL | 2026-12-29 | [log](../../tests/logs/8.0.6/x86_64/ecal-6.1.1-r0.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | ecal 6.1.1-r1 | ❌ FAIL | 2026-12-29 | [log](../../tests/logs/8.0.6/x86_64/ecal-6.1.1-r1.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | ecal 6.1.1-r2 | ❌ FAIL | 2026-12-29 | [log](../../tests/logs/8.0.6/x86_64/ecal-6.1.1-r2.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | ecal 6.1.1-r3 | ✅ PASS | 2026-12-29 | [log](../../tests/logs/8.0.6/x86_64/ecal-6.1.1-r3.log) |
+| x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | ecal 6.1.2-r0 | ✅ PASS | 2026-12-31 | [log](../../tests/logs/8.0.6/x86_64/ecal-6.1.2-r0.log) |
+| x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | ecal 6.1.2-r1 | ✅ PASS | 2026-12-31 | [log](../../tests/logs/8.0.6/x86_64/ecal-6.1.2-r1.log) |
 
 The targets are stock QNX SDP 8.0 QEMU images; [docs/qemu-test-vms.md](../../docs/qemu-test-vms.md) shows how to build the same ones and run the same commands yourself.
 
 ## Versions
 
-This recipe builds **6.1.1**. Every version stays available: packages in `dists/8.0/<arch>/` (`apk add ecal=<version>`), sources in `ported/ecal/<version>/`, results per version in `tests/results/`. Newer upstream releases: `scripts/check-updates ecal`; port one with `scripts/port-update ecal`.
+This recipe builds **6.1.2**. Kept from earlier: `6.1.1` ([recipe and patches](versions/6.1.1/)). Every version stays available: packages in `dists/8.0/<arch>/` (`apk add ecal=<version>`), sources in `ported/ecal/<version>/`, results per version in `tests/results/`. Newer upstream releases: `scripts/check-updates ecal`; port one with `scripts/port-update ecal`.
 
 <details><summary>recipe.sh</summary>
 
@@ -419,7 +435,7 @@ This recipe builds **6.1.1**. Every version stays available: packages in `dists/
 # and fineftp-server are linked statically).
 # On the target the machine's own name has to resolve (a line "127.0.0.1 <hostname>"
 # in /etc/hosts, or DNS): service clients look their server up by host name.
-VERSION=6.1.1; GIT=https://github.com/eclipse-ecal/ecal.git; REF=v6.1.1
+VERSION=6.1.2; GIT=https://github.com/eclipse-ecal/ecal.git; REF=v6.1.2
 # zlib, libaec: the recording programs link the libraries of HDF5's filters
 # (deflate, SZIP) directly.
 DEPS="protobuf abseil asio spdlog fmt tinyxml2 yaml-cpp hdf5 zlib libaec curl"

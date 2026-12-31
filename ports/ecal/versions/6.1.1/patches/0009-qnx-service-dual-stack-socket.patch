@@ -1,0 +1,33 @@
+service: let the server's IPv6 socket accept IPv4 connections on QNX.
+
+The service server listens on one IPv6 socket and relies on it to take IPv4
+connections as well. On QNX IPV6_V6ONLY is on by default, so a client that
+resolved the host name to an IPv4 address got "Connection refused" and no
+service call ever worked. Switch the option off before bind().
+
+Upstream-Status: Pending
+
+--- a/ecal/service/ecal_service/src/server_impl.cpp
++++ b/ecal/service/ecal_service/src/server_impl.cpp
+@@ -159,6 +159,21 @@
+           }
+         }
+ 
++#ifdef __QNX__
++        // An IPv6 socket takes IPv4 connections too on Linux; on QNX IPV6_V6ONLY is on unless it is switched off.
++        if (endpoint.address().is_v6())
++        {
++          asio::error_code ec;
++          const std::lock_guard<std::mutex> acceptor_lock(acceptor_mutex_);
++          acceptor_.set_option(asio::ip::v6_only(false), ec); // NOLINT(bugprone-unused-return-value) -> We already get the value from the ec parameter
++          if (ec)
++          {
++            logger_(ecal_service::LogLevel::Error, "Service Server: Error clearing \"v6_only\" option: " + ec.message());
++            return false;
++          }
++        }
++#endif // __QNX__
++
+         {
+           asio::error_code ec;
+           ECAL_SERVICE_LOG_DEBUG_VERBOSE(logger_, "Service Server: Binding acceptor to endpoint...");

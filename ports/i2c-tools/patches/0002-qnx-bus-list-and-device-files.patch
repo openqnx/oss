@@ -1,0 +1,133 @@
+QNX: find the I2C busses in /dev and open /dev/i2cN
+
+The tools list the busses from /proc/bus/i2c or sysfs and open /dev/i2c-N
+or /dev/i2c/N. QNX has no /proc/bus or sysfs, and its I2C drivers register
+/dev/i2cN. On QNX the list ("i2cdetect -l", and the lookup of a bus by name)
+is made of the /dev/i2c<number> entries, and bus N is opened as /dev/i2cN.
+A driver has no description to give, so the name of a bus is its device
+file: "i2cdetect -y /dev/i2c1" is the same as "i2cdetect -y 1".
+
+Upstream-Status: QNX-specific
+
+--- a/tools/i2cbusses.c
++++ b/tools/i2cbusses.c
+@@ -84,6 +84,7 @@
+ 	return ret;
+ }
+ 
++#ifndef __QNX__	/* only the Linux bus list uses it */
+ /* Remove trailing spaces from a string
+    Return the new string length including the trailing NUL */
+ static int rtrim(char *s)
+@@ -94,6 +95,7 @@
+ 		s[i] = '\0';
+ 	return i + 2;
+ }
++#endif
+ 
+ void free_adapters(struct i2c_adap *adapters)
+ {
+@@ -132,6 +134,71 @@
+ 	return adap1->nr - adap2->nr;
+ }
+ 
++#ifdef __QNX__
++/*
++ * QNX has neither /proc/bus/i2c nor sysfs. An I2C driver is a resource
++ * manager that registers /dev/i2cN: the busses are the entries of /dev with
++ * such a name. The driver has no description to give, so the name of a bus
++ * is its device file, which is also accepted as the I2CBUS argument.
++ */
++struct i2c_adap *gather_i2c_busses(void)
++{
++	struct dirent *de;
++	DIR *dir;
++	int count = 0;
++	struct i2c_adap *adapters;
++
++	adapters = calloc(BUNCH, sizeof(struct i2c_adap));
++	if (!adapters)
++		return NULL;
++
++	dir = opendir("/dev");
++	if (!dir)
++		return adapters;
++
++	while ((de = readdir(dir)) != NULL) {
++		char name[32];
++		unsigned long nr;
++		char *end;
++		enum adt type;
++
++		if (strncmp(de->d_name, "i2c", 3) != 0 ||
++		    de->d_name[3] < '0' || de->d_name[3] > '9')
++			continue;
++		nr = strtoul(de->d_name + 3, &end, 10);
++		if (*end || nr > 0xFFFFF)
++			continue;
++
++		if ((count + 1) % BUNCH == 0) {
++			/* We need more space */
++			adapters = more_adapters(adapters, count + 1);
++			if (!adapters) {
++				closedir(dir);
++				return NULL;
++			}
++		}
++
++		type = i2c_get_funcs(nr);
++		snprintf(name, sizeof(name), "/dev/i2c%lu", nr);
++		adapters[count].nr = nr;
++		adapters[count].name = strdup(name);
++		if (adapters[count].name == NULL) {
++			closedir(dir);
++			free_adapters(adapters);
++			return NULL;
++		}
++		adapters[count].funcs = adap_types[type].funcs;
++		adapters[count].algo = adap_types[type].algo;
++		count++;
++	}
++	closedir(dir);
++
++	/* Sort by bus number for convenience */
++	qsort(adapters, count, sizeof(struct i2c_adap), sort_i2c_busses);
++
++	return adapters;
++}
++#else
+ struct i2c_adap *gather_i2c_busses(void)
+ {
+ 	char s[120];
+@@ -322,6 +389,7 @@
+ 
+ 	return adapters;
+ }
++#endif /* __QNX__ */
+ 
+ static int lookup_i2c_bus_by_name(const char *bus_name)
+ {
+@@ -414,6 +482,23 @@
+ {
+ 	int file, len;
+ 
++#ifdef __QNX__
++	/* The I2C drivers of QNX register /dev/i2cN */
++	len = snprintf(filename, size, "/dev/i2c%d", i2cbus);
++	if (len >= (int)size) {
++		fprintf(stderr, "%s: path truncated\n", filename);
++		return -EOVERFLOW;
++	}
++	file = open(filename, O_RDWR);
++	if (file < 0 && !quiet) {
++		fprintf(stderr, "Error: Could not open file "
++			"`%s': %s\n", filename, strerror(errno));
++		if (errno == EACCES || errno == EPERM)
++			fprintf(stderr, "Run as root?\n");
++	}
++	return file;
++#endif
++
+ 	len = snprintf(filename, size, "/dev/i2c/%d", i2cbus);
+ 	if (len >= (int)size) {
+ 		fprintf(stderr, "%s: path truncated\n", filename);

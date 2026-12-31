@@ -1,4 +1,4 @@
-# tomlplusplus 3.5.2
+# tomlplusplus 3.5.3
 
 > Header-only TOML configuration file parser and serializer for C++17
 
@@ -6,9 +6,9 @@
 
 | | |
 |---|---|
-| Upstream | https://github.com/marzer/tomlplusplus.git (tag `v3.5.2`) |
+| Upstream | https://github.com/marzer/tomlplusplus.git (tag `v3.5.3`) |
 | Build system | CMake |
-| QNX patches | 0 |
+| QNX patches | 1 |
 | Build dependencies | none |
 | Run-time dependencies | none (QNX SDP only) |
 | Targets | QNX SDP 8.0 — `aarch64le`, `x86_64` |
@@ -72,13 +72,28 @@ No other component has to be built first.
 ### 2. Get the upstream source
 
 ```bash
-git clone --depth 1 -b v3.5.2 --recurse-submodules --shallow-submodules \
+git clone --depth 1 -b v3.5.3 --recurse-submodules --shallow-submodules \
     https://github.com/marzer/tomlplusplus.git src/tomlplusplus
 ```
 
 ### 3. Apply the QNX patches
 
-None — the upstream source builds for QNX unmodified; everything QNX-specific is in the configuration below and in the shared toolchain files.
+1 patch(es), each a separate file in [`patches/`](patches/), applied in order:
+
+```bash
+patch -p1 -d src/tomlplusplus < ports/tomlplusplus/patches/0001-default-fenv-from-writable-copy.patch
+```
+
+**[`0001-default-fenv-from-writable-copy.patch`](patches/0001-default-fenv-from-writable-copy.patch)** — Restore the default floating-point environment from a writable copy
+
+> 3.5.3 calls fesetenv(FE_DFL_ENV) on every parse. On QNX x86_64 FE_DFL_ENV is
+> an object in libm's read-only data and fesetenv() is an inline fldenv from it.
+> The processor allows that; QEMU's emulation (TCG, seen with 10.1.2) checks the
+> operand for writing and raises a page fault, so every program that parses a
+> document died with SIGSEGV in an emulated VM. On a real processor it
+> works. A local copy works everywhere.
+
+Touches: `include/toml++/impl/forward_declarations.hpp`, `toml.hpp` · Upstream status: Inappropriate [works around a QEMU defect]
 
 ### 4. Configure, build and install into the staging tree
 
@@ -174,23 +189,25 @@ Results recorded in [`tests/results/`](../../tests/results/) (`scripts/record-re
 | aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | tomlplusplus 3.5.1-r0 | ✅ PASS | 2026-11-24 | [log](../../tests/logs/8.0.6/aarch64le/tomlplusplus-3.5.1-r0.log) |
 | aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | tomlplusplus 3.5.1-r1 | ✅ PASS | 2026-11-28 | [log](../../tests/logs/8.0.6/aarch64le/tomlplusplus-3.5.1-r1.log) |
 | aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | tomlplusplus 3.5.2-r0 | ✅ PASS | 2026-12-25 | [log](../../tests/logs/8.0.6/aarch64le/tomlplusplus-3.5.2-r0.log) |
+| aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | tomlplusplus 3.5.3-r0 | ✅ PASS | 2026-12-31 | [log](../../tests/logs/8.0.6/aarch64le/tomlplusplus-3.5.3-r0.log) |
 | x86_64 | QEMU x86_64 (mkqnximage image + SDP runtime libraries) | bundle | – | ✅ PASS | 2026-10-30 | – |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image | apk:local-dists | tomlplusplus 3.4.0-r0 | ✅ PASS | 2026-11-01 | [log](../../tests/logs/x86_64/tomlplusplus-3.4.0-r0.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | tomlplusplus 3.4.0-r0 | ✅ PASS | 2026-11-21 | [log](../../tests/logs/8.0.6/x86_64/tomlplusplus-3.4.0-r0.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | tomlplusplus 3.5.1-r0 | ✅ PASS | 2026-11-24 | [log](../../tests/logs/8.0.6/x86_64/tomlplusplus-3.5.1-r0.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | tomlplusplus 3.5.1-r1 | ✅ PASS | 2026-11-27 | [log](../../tests/logs/8.0.6/x86_64/tomlplusplus-3.5.1-r1.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | tomlplusplus 3.5.2-r0 | ✅ PASS | 2026-12-25 | [log](../../tests/logs/8.0.6/x86_64/tomlplusplus-3.5.2-r0.log) |
+| x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | tomlplusplus 3.5.3-r0 | ✅ PASS | 2026-12-31 | [log](../../tests/logs/8.0.6/x86_64/tomlplusplus-3.5.3-r0.log) |
 
 The targets are stock QNX SDP 8.0 QEMU images; [docs/qemu-test-vms.md](../../docs/qemu-test-vms.md) shows how to build the same ones and run the same commands yourself.
 
 ## Versions
 
-This recipe builds **3.5.2**. Kept from earlier: `3.4.0` ([recipe and patches](versions/3.4.0/)), `3.5.1` ([recipe and patches](versions/3.5.1/)). Every version stays available: packages in `dists/8.0/<arch>/` (`apk add tomlplusplus=<version>`), sources in `ported/tomlplusplus/<version>/`, results per version in `tests/results/`. Newer upstream releases: `scripts/check-updates tomlplusplus`; port one with `scripts/port-update tomlplusplus`.
+This recipe builds **3.5.3**. Kept from earlier: `3.4.0` ([recipe and patches](versions/3.4.0/)), `3.5.1` ([recipe and patches](versions/3.5.1/)), `3.5.2` ([recipe and patches](versions/3.5.2/)). Every version stays available: packages in `dists/8.0/<arch>/` (`apk add tomlplusplus=<version>`), sources in `ported/tomlplusplus/<version>/`, results per version in `tests/results/`. Newer upstream releases: `scripts/check-updates tomlplusplus`; port one with `scripts/port-update tomlplusplus`.
 
 <details><summary>recipe.sh</summary>
 
 ```bash
-VERSION=3.5.2; GIT=https://github.com/marzer/tomlplusplus.git; REF=v3.5.2
+VERSION=3.5.3; GIT=https://github.com/marzer/tomlplusplus.git; REF=v3.5.3
 # Header-only (the default; tomlplusplus_BUILD_LIB stays off). From a git
 # checkout 3.5 reruns tools/regenerate.py at configure time to rewrite the
 # shipped toml.hpp with whatever python3 cmake finds: install the headers as

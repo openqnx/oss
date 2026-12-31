@@ -8,7 +8,7 @@
 |---|---|
 | Upstream | https://github.com/libsdl-org/SDL.git (tag `release-3.4.22`) |
 | Build system | CMake |
-| QNX patches | 5 |
+| QNX patches | 8 |
 | Build dependencies | [`libx11`](../libx11/) [`libxext`](../libxext/) [`libxcursor`](../libxcursor/) [`libxi`](../libxi/) [`libxfixes`](../libxfixes/) [`libxrandr`](../libxrandr/) [`libxrender`](../libxrender/) [`libxscrnsaver`](../libxscrnsaver/) [`libxkbcommon`](../libxkbcommon/) [`libiconv`](../libiconv/) [`libxtst`](../libxtst/) |
 | Run-time dependencies | [`libiconv`](../libiconv/) [`libx11`](../libx11/) [`libxcursor`](../libxcursor/) [`libxext`](../libxext/) [`libxfixes`](../libxfixes/) [`libxi`](../libxi/) [`libxrandr`](../libxrandr/) [`libxrender`](../libxrender/) [`libxscrnsaver`](../libxscrnsaver/) [`libxtst`](../libxtst/) |
 | Targets | QNX SDP 8.0 — `aarch64le`, `x86_64` |
@@ -87,7 +87,7 @@ git clone --depth 1 -b release-3.4.22 --recurse-submodules --shallow-submodules 
 
 ### 3. Apply the QNX patches
 
-5 patch(es), each a separate file in [`patches/`](patches/), applied in order:
+8 patch(es), each a separate file in [`patches/`](patches/), applied in order:
 
 ```bash
 patch -p1 -d src/sdl3 < ports/sdl3/patches/0001-qnx8-use-alsa-not-qsa.patch
@@ -95,6 +95,9 @@ patch -p1 -d src/sdl3 < ports/sdl3/patches/0002-qnx-screen-video-driver.patch
 patch -p1 -d src/sdl3 < ports/sdl3/patches/0003-qnx-screen-before-x11.patch
 patch -p1 -d src/sdl3 < ports/sdl3/patches/0004-x11-no-egl-on-qnx.patch
 patch -p1 -d src/sdl3 < ports/sdl3/patches/0005-qnx-screen-load-at-run-time.patch
+patch -p1 -d src/sdl3 < ports/sdl3/patches/0006-qnx-screen-touch-events.patch
+patch -p1 -d src/sdl3 < ports/sdl3/patches/0007-qnx-screen-hidden-windows.patch
+patch -p1 -d src/sdl3 < ports/sdl3/patches/0008-qnx-screen-display-refresh-rate.patch
 ```
 
 **[`0001-qnx8-use-alsa-not-qsa.patch`](patches/0001-qnx8-use-alsa-not-qsa.patch)** — QNX 8.0 has alsa-lib, not QSA -- do not force the QSA audio backend.
@@ -221,6 +224,62 @@ Touches: `src/video/x11/SDL_x11video.c` · Upstream status: QNX-specific
 
 Touches: `cmake/sdlchecks.cmake`, `src/video/qnx/SDL_qnx.h`, `src/video/qnx/SDL_qnxgl.c`, `src/video/qnx/SDL_qnxvideo.c` · Upstream status: QNX-specific
 
+**[`0006-qnx-screen-touch-events.patch`](patches/0006-qnx-screen-touch-events.patch)** — SDL3: QNX Screen touch contacts as SDL finger events
+
+> Why: the QNX Screen driver turned every touch contact into the left mouse
+> button. A program got no SDL_EVENT_FINGER_* events and no touch device from
+> SDL_GetTouchDevices(), so nothing written for a touch screen (two-finger
+> gestures, a second finger while the first is down, "is this a touch
+> target?") worked, and a second contact moved the one mouse pointer back
+> and forth between the fingers. The touch path also shared the mouse's
+> button state, so a touch while a mouse button was held released that
+> button.
+>
+> Screen's multi-touch events are now passed on as SDL fingers: one finger
+> per Screen contact id (SCREEN_PROPERTY_TOUCH_ID), the position in the
+> window scaled to 0..1 as SDL expects from a touch screen. The touch device
+> is added with the first contact, because only then is it known that the
+> target has a touch screen. Programs that only read the mouse keep working:
+> SDL itself makes mouse events from the first finger
+> (SDL_HINT_TOUCH_MOUSE_EVENTS, on by default), as it does on every other
+> touch platform. A release for a window that no longer exists cancels the
+> finger, so that it does not stay down in SDL's bookkeeping, and releases
+> the left button SDL pressed for that finger: SDL does not do that itself
+> when the event has no window, and the button would read as held and
+> swallow the press of the next touch.
+
+Touches: `src/video/qnx/SDL_qnxvideo.c` · Upstream status: QNX-specific
+
+**[`0007-qnx-screen-hidden-windows.patch`](patches/0007-qnx-screen-hidden-windows.patch)** — SDL3: keep hidden windows off the QNX Screen display
+
+> Why: a window created with SDL_WINDOW_HIDDEN appeared on the display as
+> soon as its first frame was posted. A Screen window is visible from the
+> start (SCREEN_PROPERTY_VISIBLE defaults to on) and the driver only changed
+> that in its show and hide functions, which SDL does not call for a window
+> that is created hidden. Programs create hidden windows to render off the
+> display, or to set a window up completely before it is shown.
+>
+> The Screen window is now created invisible. SDL calls the driver's show
+> function right after creation for every window that was not asked to be
+> hidden, also when it re-creates a window (to switch it to OpenGL ES for the
+> renderer), so ordinary windows appear as before.
+
+Touches: `src/video/qnx/SDL_qnxvideo.c` · Upstream status: QNX-specific
+
+**[`0008-qnx-screen-display-refresh-rate.patch`](patches/0008-qnx-screen-display-refresh-rate.patch)** — SDL3: report the display's refresh rate under QNX Screen
+
+> Why: the driver reported 60 Hz for the display whatever it runs at. SDL
+> gives that number to programs (SDL_GetDesktopDisplayMode(),
+> SDL_GetCurrentDisplayMode()) and they pace their frames by it; on a 50 Hz
+> or a 75 Hz panel that is the wrong pace.
+>
+> The refresh rate is now read from the mode Screen reports for the display
+> (SCREEN_PROPERTY_MODE). 60 Hz remains the answer where Screen gives no
+> usable value. screen_get_display_property_pv() joins the functions the
+> driver looks up in libscreen.so.1 at run time.
+
+Touches: `src/video/qnx/SDL_qnx.h`, `src/video/qnx/SDL_qnxvideo.c` · Upstream status: QNX-specific
+
 ### 4. Configure, build and install into the staging tree
 
 ```bash
@@ -337,24 +396,24 @@ PASS sdl3
    - no Screen: libscreen was never opened
    - Screen: \"qnx,dummy\" brings up qnx (or dummy if Screen refuses)
    - Screen: libscreen opened at run time by the qnx driver
+   - Screen: the chain qnx,x11,dummy ends on one of the three
+   - no Screen: the chain moves on to x11 (or dummy if the X server refuses)
+   - no Screen, no DISPLAY: the chain qnx,x11,dummy ends on dummy
+   - no Screen, no DISPLAY, no hint: SDL_Init(VIDEO) returns an error, the process goes on
+   - no hint: qnx or x11 comes up, or an error is returned
    - the dummy driver still initialises afterwards
    - Screen: video driver is qnx
    - Screen: the display has a desktop mode
-   - Screen: software window created
-   - Screen: window shown event pumped
-   - Screen: window surface 96x64
-   - Screen: window surface posted
-   - Screen: SDL_SetWindowSize
-   - Screen: resize reallocates the buffer
-   - Screen: resized surface posted
-   - Screen: OpenGL ES window created
-   - Screen: GLES 2 context created
-   - Screen: core GLES functions resolved
-   - Screen: GLES clear colour read back
-   - Screen: SDL_GL_SwapWindow
-   - Screen: swap interval 1
-   - Screen: window + renderer
-   - ... and 26 more
+   - Screen: the desktop mode has a refresh rate
+   - Screen: no touch device is listed before a contact
+   - Screen: hidden window created
+   - Screen: the window is flagged hidden
+   - Screen: hidden window surface 48x32
+   - Screen: a frame is posted to the hidden window
+   - Screen: the hidden window shows on request
+   - Screen: shown window is not flagged hidden
+   - Screen: the window hides again
+   - ... and 41 more
 
 Results recorded in [`tests/results/`](../../tests/results/) (`scripts/record-results`, `scripts/verify-on-target`):
 
@@ -368,6 +427,7 @@ Results recorded in [`tests/results/`](../../tests/results/) (`scripts/record-re
 | aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | sdl3 3.4.22-r0 | ✅ PASS | 2026-12-08 | [log](../../tests/logs/8.0.6/aarch64le/sdl3-3.4.22-r0.log) |
 | aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | sdl3 3.4.22-r1 | ✅ PASS | 2026-12-21 | [log](../../tests/logs/8.0.6/aarch64le/sdl3-3.4.22-r1.log) |
 | aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | sdl3 3.4.22-r2 | ✅ PASS | 2026-12-24 | [log](../../tests/logs/8.0.6/aarch64le/sdl3-3.4.22-r2.log) |
+| aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | sdl3 3.4.22-r3 | ✅ PASS | 2026-12-30 | [log](../../tests/logs/8.0.6/aarch64le/sdl3-3.4.22-r3.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image | apk:local-dists | sdl3 3.4.18-r0 | ✅ PASS | 2026-10-31 | [log](../../tests/logs/x86_64/sdl3-3.4.18-r0.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image | apk:local-dists | sdl3 3.4.18-r0 | ✅ PASS | 2026-11-01 | [log](../../tests/logs/x86_64/sdl3-3.4.18-r0.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | sdl3 3.4.18-r0 | ✅ PASS | 2026-11-21 | [log](../../tests/logs/8.0.6/x86_64/sdl3-3.4.18-r0.log) |
@@ -376,6 +436,7 @@ Results recorded in [`tests/results/`](../../tests/results/) (`scripts/record-re
 | x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | sdl3 3.4.22-r0 | ✅ PASS | 2026-12-08 | [log](../../tests/logs/8.0.6/x86_64/sdl3-3.4.22-r0.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | sdl3 3.4.22-r1 | ✅ PASS | 2026-12-21 | [log](../../tests/logs/8.0.6/x86_64/sdl3-3.4.22-r1.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | sdl3 3.4.22-r2 | ✅ PASS | 2026-12-24 | [log](../../tests/logs/8.0.6/x86_64/sdl3-3.4.22-r2.log) |
+| x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | sdl3 3.4.22-r3 | ✅ PASS | 2026-12-30 | [log](../../tests/logs/8.0.6/x86_64/sdl3-3.4.22-r3.log) |
 
 The targets are stock QNX SDP 8.0 QEMU images; [docs/qemu-test-vms.md](../../docs/qemu-test-vms.md) shows how to build the same ones and run the same commands yourself.
 

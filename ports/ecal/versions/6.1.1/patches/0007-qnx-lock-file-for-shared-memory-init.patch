@@ -1,0 +1,32 @@
+Why: eCAL's named mutexes and events live in shared memory objects and are
+initialised under flock() on the object itself. QNX has no file locks on
+shared memory objects (flock() and fcntl(F_SETLKW) give ENOSYS), so no mutex
+and no event could be created, the shared memory transport failed
+("CSyncMemoryFile::Create FAILED") and publishing crashed. Take the lock on
+one file in /tmp, where QNX has flock(); it is held for the short
+initialisation only.
+
+--- a/ecal/core/src/io/shm/linux/posix_shm_region.cpp
++++ b/ecal/core/src/io/shm/linux/posix_shm_region.cpp
+@@ -98,7 +98,21 @@
+       return out;
+     }
+ 
++#ifdef __QNX__
++    // QNX has no file locks on shared memory objects (ENOSYS): lock one file
++    // in /tmp instead. Closing the descriptor releases the lock.
++    const int previous_umask = ::umask(000);
++    const detail::Fd lock_fd{ ::open("/tmp/.ecal_shm_init.lock", O_RDWR | O_CREAT | O_CLOEXEC | O_NOFOLLOW, 0666) };
++    ::umask(previous_umask);
++    if (!lock_fd)
++    {
++      ::perror("open /tmp/.ecal_shm_init.lock");
++      return out;
++    }
++    const detail::FlockExclusive flock{lock_fd};
++#else
+     const detail::FlockExclusive flock{fd};
++#endif
+     if (!flock)
+     {
+       ::perror("flock");

@@ -1,4 +1,4 @@
-# mavsdk 4.7.0
+# mavsdk 4.8.0
 
 > C++ library for MAVLink systems: drones, cameras, ground stations (MAVSDK)
 
@@ -6,9 +6,9 @@
 
 | | |
 |---|---|
-| Upstream | https://github.com/mavlink/MAVSDK.git (tag `v4.7.0`) |
+| Upstream | https://github.com/mavlink/MAVSDK.git (tag `v4.8.0`) |
 | Build system | CMake |
-| QNX patches | 4 |
+| QNX patches | 3 |
 | Build dependencies | [`asio`](../asio/) [`mavlink`](../mavlink/) [`tinyxml2`](../tinyxml2/) [`nlohmann_json`](../nlohmann_json/) [`fmt`](../fmt/) [`curl`](../curl/) [`xz`](../xz/) [`picosha2`](../picosha2/) [`libmavlike`](../libmavlike/) [`libevents`](../libevents/) |
 | Run-time dependencies | [`curl`](../curl/) [`fmt`](../fmt/) [`tinyxml2`](../tinyxml2/) [`xz`](../xz/) |
 | Targets | QNX SDP 8.0 — `aarch64le`, `x86_64` |
@@ -81,7 +81,7 @@ source ./env.sh aarch64le              # or x86_64; once per shell
 ### 2. Get the upstream source
 
 ```bash
-git clone --depth 1 -b v4.7.0 --recurse-submodules --shallow-submodules \
+git clone --depth 1 -b v4.8.0 --recurse-submodules --shallow-submodules \
     https://github.com/mavlink/MAVSDK.git src/mavsdk
 ```
 
@@ -89,13 +89,12 @@ The project lives in the `cpp/` subdirectory of the repository.
 
 ### 3. Apply the QNX patches
 
-4 patch(es), each a separate file in [`patches/`](patches/), applied in order:
+3 patch(es), each a separate file in [`patches/`](patches/), applied in order:
 
 ```bash
 patch -p1 -d src/mavsdk < ports/mavsdk/patches/0001-qnx-serial-termios.patch
 patch -p1 -d src/mavsdk < ports/mavsdk/patches/0002-qnx-no-stdcxxfs.patch
 patch -p1 -d src/mavsdk < ports/mavsdk/patches/0003-find-installed-mavlink-headers.patch
-patch -p1 -d src/mavsdk < ports/mavsdk/patches/0004-camera-server-newer-mavlink-fields.patch
 ```
 
 **[`0001-qnx-serial-termios.patch`](patches/0001-qnx-serial-termios.patch)** — Set up the serial port with what QNX's <termios.h> provides.
@@ -138,16 +137,6 @@ Touches: `cpp/src/mavsdk/CMakeLists.txt` · Upstream status: QNX-specific
 
 Touches: `cpp/cmake/Modules/common/FindMAVLink.cmake` · Upstream status: Inappropriate [packaging of the mavlink component]
 
-**[`0004-camera-server-newer-mavlink-fields.patch`](patches/0004-camera-server-newer-mavlink-fields.patch)** — camera_server: pass the fields newer MAVLink definitions added
-
-> The mavlink port carries a newer c_library_v2 than the one MAVSDK 4.4.0
-> pins. Three messages grew one extension field at the end
-> (CAMERA_FOV_STATUS.stream_id, VIDEO_STREAM_INFORMATION.vfov,
-> VIDEO_STREAM_STATUS.vfov), so the generated pack functions take one more
-> argument. Pass 0 ("unknown" / "not specific to a stream") for each.
-
-Touches: `cpp/src/mavsdk/plugins/camera_server/camera_server_impl.cpp` · Upstream status: Inappropriate (needed only with newer MAVLink headers)
-
 ### 4. Configure, build and install into the staging tree
 
 This component uses its own build steps (`do_configure`), run with `S` = the source tree, `B` = the build directory:
@@ -171,7 +160,7 @@ do_configure() {
 Why the configuration looks like this (from [`recipe.sh`](recipe.sh)):
 
 - mavsdk: MAVSDK, the C++ library for talking to MAVLink systems -- drones, cameras, gimbals, ground stations. An application creates a mavsdk::Mavsdk, adds a connection (udpin://, udpout://, tcpin://, tcpout://, serial://), and uses plugins (Telemetry, Action, Mission, Param, Camera, Ftp, ...) on the systems it discovers; the *Server plugins implement the vehicle side.
-- Everything upstream's SUPERBUILD would download and link statically comes from the components here instead. The versions it would have fetched: asio 1-30-2, tinyxml2 11.0.0, nlohmann_json 3.12.0, fmt 12.1.0, curl 8.16.0 (with OpenSSL 3.6.0), xz 5.4.5, mavlink at 87da370c, and libevents, picosha2 and libmavlike at the commits their recipes pin.
+- Everything upstream's SUPERBUILD would download and link statically comes from the components here instead. The versions it would have fetched: asio 1-30-2, tinyxml2 11.0.0, nlohmann_json 3.12.0, fmt 12.1.0, curl 8.16.0 (with OpenSSL 3.6.0), xz 5.4.5, mavlink at 7f40b8ce, and libevents, picosha2 and libmavlike at the commits their recipes pin.
 - The C++ library is in cpp/; the repository also holds the language bindings.
 - SUPERBUILD=OFF: no downloads, no bundled static OpenSSL/curl/lzma -- find_package() takes each dependency from the staging tree. BUILD_MAVSDK_SERVER=OFF: the gRPC server for the language bindings needs gRPC and protobuf generated code; this is the C++ library only. MAVSDK_VERSION: otherwise taken from `git describe`, which a source archive does not have. CCACHE=OFF: do not wrap the compiler when the build machine has ccache.
 - MAVSDK compiles the XML message definitions (minimal, standard, common, ardupilotmega) into the library, for libmavlike to parse at run time. They have to be the definitions the installed MAVLink headers were generated from; the mavlink component installs the headers only, so the XML is read from its source tree (message_definitions/ of the same commit).
@@ -180,12 +169,12 @@ Or all of steps 2–4 at once: `./scripts/qnxbuild -a $QNX_ARCH mavsdk`.
 
 ### 5. What it installs
 
-548 files under `/usr/local`: 3 shared-library entries, 540 headers.
+549 files under `/usr/local`: 3 shared-library entries, 541 headers.
 
 ```
 /usr/local/lib/libmavsdk.so
 /usr/local/lib/libmavsdk.so.4
-/usr/local/lib/libmavsdk.so.4.7.0
+/usr/local/lib/libmavsdk.so.4.8.0
 ```
 
 The complete list is `stage/<arch>/.manifest/mavsdk` after a build.
@@ -273,16 +262,18 @@ Results recorded in [`tests/results/`](../../tests/results/) (`scripts/record-re
 | aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | mavsdk 4.4.0-r1 | ✅ PASS | 2026-12-12 | [log](../../tests/logs/8.0.6/aarch64le/mavsdk-4.4.0-r1.log) |
 | aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | mavsdk 4.6.0-r0 | ✅ PASS | 2026-12-24 | [log](../../tests/logs/8.0.6/aarch64le/mavsdk-4.6.0-r0.log) |
 | aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | mavsdk 4.7.0-r0 | ✅ PASS | 2026-12-25 | [log](../../tests/logs/8.0.6/aarch64le/mavsdk-4.7.0-r0.log) |
+| aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | mavsdk 4.8.0-r0 | ✅ PASS | 2026-12-31 | [log](../../tests/logs/8.0.6/aarch64le/mavsdk-4.8.0-r0.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | mavsdk 4.4.0-r0 | ✅ PASS | 2026-12-10 | [log](../../tests/logs/8.0.6/x86_64/mavsdk-4.4.0-r0.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | mavsdk 4.4.0-r1 | ✅ PASS | 2026-12-12 | [log](../../tests/logs/8.0.6/x86_64/mavsdk-4.4.0-r1.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | mavsdk 4.6.0-r0 | ✅ PASS | 2026-12-24 | [log](../../tests/logs/8.0.6/x86_64/mavsdk-4.6.0-r0.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | mavsdk 4.7.0-r0 | ✅ PASS | 2026-12-25 | [log](../../tests/logs/8.0.6/x86_64/mavsdk-4.7.0-r0.log) |
+| x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | mavsdk 4.8.0-r0 | ✅ PASS | 2026-12-30 | [log](../../tests/logs/8.0.6/x86_64/mavsdk-4.8.0-r0.log) |
 
 The targets are stock QNX SDP 8.0 QEMU images; [docs/qemu-test-vms.md](../../docs/qemu-test-vms.md) shows how to build the same ones and run the same commands yourself.
 
 ## Versions
 
-This recipe builds **4.7.0**. Kept from earlier: `4.4.0` ([recipe and patches](versions/4.4.0/)), `4.6.0` ([recipe and patches](versions/4.6.0/)). Every version stays available: packages in `dists/8.0/<arch>/` (`apk add mavsdk=<version>`), sources in `ported/mavsdk/<version>/`, results per version in `tests/results/`. Newer upstream releases: `scripts/check-updates mavsdk`; port one with `scripts/port-update mavsdk`.
+This recipe builds **4.8.0**. Kept from earlier: `4.4.0` ([recipe and patches](versions/4.4.0/)), `4.6.0` ([recipe and patches](versions/4.6.0/)), `4.7.0` ([recipe and patches](versions/4.7.0/)). Every version stays available: packages in `dists/8.0/<arch>/` (`apk add mavsdk=<version>`), sources in `ported/mavsdk/<version>/`, results per version in `tests/results/`. Newer upstream releases: `scripts/check-updates mavsdk`; port one with `scripts/port-update mavsdk`.
 
 <details><summary>recipe.sh</summary>
 
@@ -292,11 +283,11 @@ This recipe builds **4.7.0**. Kept from earlier: `4.4.0` ([recipe and patches](v
 # adds a connection (udpin://, udpout://, tcpin://, tcpout://, serial://),
 # and uses plugins (Telemetry, Action, Mission, Param, Camera, Ftp, ...) on the
 # systems it discovers; the *Server plugins implement the vehicle side.
-VERSION=4.7.0; GIT=https://github.com/mavlink/MAVSDK.git; REF=v4.7.0
+VERSION=4.8.0; GIT=https://github.com/mavlink/MAVSDK.git; REF=v4.8.0
 # Everything upstream's SUPERBUILD would download and link statically comes
 # from the components here instead. The versions it would have fetched:
 # asio 1-30-2, tinyxml2 11.0.0, nlohmann_json 3.12.0, fmt 12.1.0, curl 8.16.0
-# (with OpenSSL 3.6.0), xz 5.4.5, mavlink at 87da370c, and libevents, picosha2
+# (with OpenSSL 3.6.0), xz 5.4.5, mavlink at 7f40b8ce, and libevents, picosha2
 # and libmavlike at the commits their recipes pin.
 DEPS="asio mavlink tinyxml2 nlohmann_json fmt curl xz picosha2 libmavlike libevents"
 BUILDSYS=cmake

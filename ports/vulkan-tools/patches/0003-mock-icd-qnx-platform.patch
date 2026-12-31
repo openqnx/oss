@@ -1,0 +1,20 @@
+mock ICD: build on QNX, with the QNX Screen extensions
+
+icd/CMakeLists.txt also ends in "Unsupported Platform!" on QNX. Build the
+mock driver there with VK_USE_PLATFORM_SCREEN_QNX, so that it offers
+VK_QNX_screen_surface and VK_QNX_external_memory_screen_buffer (the
+generated code has both behind that macro) like a QNX driver does.
+
+Upstream-Status: Pending
+
+--- a/icd/CMakeLists.txt
++++ b/icd/CMakeLists.txt
+@@ -50,6 +50,8 @@ elseif(CMAKE_SYSTEM_NAME MATCHES "Linux|BSD|GNU")
+     if(BUILD_WSI_WAYLAND_SUPPORT)
+         add_definitions(-DVK_USE_PLATFORM_WAYLAND_KHR -DVK_USE_PLATFORM_WAYLAND_KHX)
+     endif()
++elseif(CMAKE_SYSTEM_NAME STREQUAL "QNX")
++    add_definitions(-DVK_USE_PLATFORM_SCREEN_QNX)
+ else()
+     message(FATAL_ERROR "Unsupported Platform!")
+ endif()

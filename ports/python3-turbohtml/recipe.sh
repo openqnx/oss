@@ -7,9 +7,9 @@
 # meson-python (behind the python-sbom-backend build back end) with the cross file
 # of scripts/lib/pywheel.sh, as numpy is; the SSE2 scan loops on x86_64,
 # NEON on aarch64le.
-VERSION=1.18.2
-TARBALL=https://files.pythonhosted.org/packages/69/6a/fd13d9bf80b2243d343746974ede5116db6348bddd81522e2e9fcfbc7fc5/turbohtml-1.18.2.tar.gz
-SHA256=2f529bcc3236d7036783d87eddb1ad7fba3e66d62f063fd46cc67a60ac3d3d89
+VERSION=1.19.0
+TARBALL=https://files.pythonhosted.org/packages/e8/19/9295c8f67f0d205c0b67a9853e78c8f4d9e09790405e3759151c00517226/turbohtml-1.19.0.tar.gz
+SHA256=66eeb554479abd0c824ee2b7fea134c10f421ea4534927cd07c366198df021c6
 DEPS="python3"
 RUNTIME_DEPS="python3"
 BUILDSYS=custom

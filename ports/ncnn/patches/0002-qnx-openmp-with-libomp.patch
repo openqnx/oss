@@ -1,0 +1,47 @@
+OpenMP on QNX with LLVM's libomp.
+
+ncnn's threads are OpenMP's. The QNX SDP's GCC compiles -fopenmp but has no
+libgomp, so CMake's FindOpenMP fails and the library is built for one thread:
+Option::num_threads has no effect, and the number of CPUs is taken to be 1.
+LLVM's libomp has the entry points GCC's code calls: compile with -fopenmp
+and link it.
+
+It is linked privately. Upstream puts OpenMP::OpenMP_CXX into the public
+link interface, and the installed CMake package then looks for OpenMP with
+the user's compiler, which cannot find it here; a program that links the
+shared libncnn needs neither the flag nor the library.
+
+_OPENMP_LLVM_RUNTIME is ncnn's own switch for a compiler other than Clang
+used with libomp (thread affinity left alone, kmp_set_blocktime).
+
+Upstream-Status: QNX-specific
+
+--- a/cmake/ncnnConfig.cmake.in
++++ b/cmake/ncnnConfig.cmake.in
+@@ -6,7 +6,7 @@ set(NCNN_SHARED_LIB @NCNN_SHARED_LIB@)
+ set(NCNN_SYSTEM_GLSLANG @NCNN_SYSTEM_GLSLANG@)
+ set(NCNN_SIMPLEVK @NCNN_SIMPLEVK@)
+ 
+-if(NCNN_OPENMP)
++if(NCNN_OPENMP AND NOT CMAKE_SYSTEM_NAME STREQUAL "QNX")
+     find_package(OpenMP)
+ endif()
+ 
+--- a/src/CMakeLists.txt
++++ b/src/CMakeLists.txt
+@@ -242,7 +242,14 @@ if(CMAKE_SYSTEM_NAME STREQUAL "Emscripten" AND (NCNN_THREADS OR NCNN_OPENMP))
+     target_link_libraries(ncnn PUBLIC -pthread)
+ endif()
+ 
+-if(NCNN_OPENMP)
++if(NCNN_OPENMP AND CMAKE_SYSTEM_NAME STREQUAL "QNX")
++    # qcc compiles -fopenmp but has no libgomp; LLVM's libomp has its entry points.
++    # Private: a program that links the shared libncnn needs neither.
++    find_library(NCNN_LIBOMP omp REQUIRED)
++    target_compile_definitions(ncnn PRIVATE _OPENMP_LLVM_RUNTIME)
++    target_compile_options(ncnn PRIVATE -fopenmp)
++    target_link_libraries(ncnn PRIVATE ${NCNN_LIBOMP})
++elseif(NCNN_OPENMP)
+     if(NOT NCNN_SIMPLEOMP)
+         find_package(OpenMP)
+         if(NOT TARGET OpenMP::OpenMP_CXX AND (OpenMP_CXX_FOUND OR OPENMP_FOUND))

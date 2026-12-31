@@ -1,4 +1,4 @@
-# libpaper 2.3.0
+# libpaper 2.3.1
 
 > Paper size library and the paper command
 
@@ -6,8 +6,8 @@
 
 | | |
 |---|---|
-| Upstream | https://github.com/rrthomas/libpaper/releases/download/v2.3.0/libpaper-2.3.0.tar.gz |
-| SHA-256 | `882b1c7636052fc9a318caa20292b35616b588824b70e7053018262b29b1409a` |
+| Upstream | https://github.com/rrthomas/libpaper/releases/download/v2.3.1/libpaper-2.3.1.tar.gz |
+| SHA-256 | `4620df57f6c9f1c95f80da63c556cb01ffbb57a77ee123f744cf97cd65f5aa84` |
 | Build system | GNU Autotools |
 | QNX patches | 0 |
 | Build dependencies | none |
@@ -73,10 +73,10 @@ No other component has to be built first.
 ### 2. Get the upstream source
 
 ```bash
-URL=https://github.com/rrthomas/libpaper/releases/download/v2.3.0/libpaper-2.3.0.tar.gz
+URL=https://github.com/rrthomas/libpaper/releases/download/v2.3.1/libpaper-2.3.1.tar.gz
 mkdir -p dist src/libpaper
 curl -fL -o dist/$(basename $URL) $URL
-echo "882b1c7636052fc9a318caa20292b35616b588824b70e7053018262b29b1409a  dist/$(basename $URL)" | sha256sum -c -
+echo "4620df57f6c9f1c95f80da63c556cb01ffbb57a77ee123f744cf97cd65f5aa84  dist/$(basename $URL)" | sha256sum -c -
 tar xf dist/$(basename $URL) -C src/libpaper --strip-components=1
 ```
 
@@ -111,11 +111,12 @@ Or all of steps 2–4 at once: `./scripts/qnxbuild -a $QNX_ARCH libpaper`.
 
 ### 5. What it installs
 
-8 files under `/usr/local`: 2 shared-library entries, 1 programs, 1 headers.
+9 files under `/usr/local`: 3 shared-library entries, 1 programs, 1 headers.
 
 ```
 /usr/local/lib/libpaper.so
-/usr/local/lib/libpaper.so.5
+/usr/local/lib/libpaper.so.2
+/usr/local/lib/libpaper.so.2.3.1
 /usr/local/bin/paper
 ```
 
@@ -195,25 +196,27 @@ Results recorded in [`tests/results/`](../../tests/results/) (`scripts/record-re
 | aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | libpaper 2.3.0-r0 | ✅ PASS | 2026-11-24 | [log](../../tests/logs/8.0.6/aarch64le/libpaper-2.3.0-r0.log) |
 | aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | libpaper 2.3.0-r1 | ✅ PASS | 2026-11-27 | [log](../../tests/logs/8.0.6/aarch64le/libpaper-2.3.0-r1.log) |
 | aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | libpaper 2.3.0-r2 | ✅ PASS | 2026-12-12 | [log](../../tests/logs/8.0.6/aarch64le/libpaper-2.3.0-r2.log) |
+| aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | libpaper 2.3.1-r0 | ✅ PASS | 2026-12-30 | [log](../../tests/logs/8.0.6/aarch64le/libpaper-2.3.1-r0.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image | apk:local-dists | libpaper 2.3.0-r0 | ✅ PASS | 2026-11-04 | [log](../../tests/logs/x86_64/libpaper-2.3.0-r0.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | libpaper 2.3.0-r0 | ✅ PASS | 2026-11-24 | [log](../../tests/logs/8.0.6/x86_64/libpaper-2.3.0-r0.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | libpaper 2.3.0-r1 | ✅ PASS | 2026-11-27 | [log](../../tests/logs/8.0.6/x86_64/libpaper-2.3.0-r1.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | libpaper 2.3.0-r2 | ✅ PASS | 2026-12-12 | [log](../../tests/logs/8.0.6/x86_64/libpaper-2.3.0-r2.log) |
+| x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | libpaper 2.3.1-r0 | ✅ PASS | 2026-12-30 | [log](../../tests/logs/8.0.6/x86_64/libpaper-2.3.1-r0.log) |
 
 The targets are stock QNX SDP 8.0 QEMU images; [docs/qemu-test-vms.md](../../docs/qemu-test-vms.md) shows how to build the same ones and run the same commands yourself.
 
 ## Versions
 
-This recipe builds **2.3.0**. Every version stays available: packages in `dists/8.0/<arch>/` (`apk add libpaper=<version>`), sources in `ported/libpaper/<version>/`, results per version in `tests/results/`. Newer upstream releases: `scripts/check-updates libpaper`; port one with `scripts/port-update libpaper`.
+This recipe builds **2.3.1**. Kept from earlier: `2.3.0` ([recipe and patches](versions/2.3.0/)). Every version stays available: packages in `dists/8.0/<arch>/` (`apk add libpaper=<version>`), sources in `ported/libpaper/<version>/`, results per version in `tests/results/`. Newer upstream releases: `scripts/check-updates libpaper`; port one with `scripts/port-update libpaper`.
 
 <details><summary>recipe.sh</summary>
 
 ```bash
 # libpaper: paper sizes by name and the system/user default paper (paper(1),
 # paperspecs), as used by ghostscript, cups-filters and other print tools.
-VERSION=2.3.0
-TARBALL=https://github.com/rrthomas/libpaper/releases/download/v2.3.0/libpaper-2.3.0.tar.gz
-SHA256=882b1c7636052fc9a318caa20292b35616b588824b70e7053018262b29b1409a
+VERSION=2.3.1
+TARBALL=https://github.com/rrthomas/libpaper/releases/download/v2.3.1/libpaper-2.3.1.tar.gz
+SHA256=4620df57f6c9f1c95f80da63c556cb01ffbb57a77ee123f744cf97cd65f5aa84
 BUILDSYS=autotools
 # sysconfdir is $PREFIX/etc (the package tree's own, see hazard 124): the
 # system-wide paperspecs and default paper size live there.

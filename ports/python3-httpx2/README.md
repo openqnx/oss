@@ -1,4 +1,4 @@
-# python3-httpx2 2.18.2
+# python3-httpx2 2.18.4
 
 > HTTP client for Python with sync and async APIs (successor of httpx)
 
@@ -6,8 +6,8 @@
 
 | | |
 |---|---|
-| Upstream | https://files.pythonhosted.org/packages/89/cf/47238c5b6763fb4467dd13e2b5a2c17b95bf96838280421a8f9818655c9b/httpx2-2.18.2-py3-none-any.whl |
-| SHA-256 | `fd5a5442460e9ee9ca8c20cb8a804353a6405b53ede0deb63eecc530e357acc9` |
+| Upstream | https://files.pythonhosted.org/packages/10/41/186d361f3384ed64a0c7c915e0568ecfbe98e63d6494f62a912b4038f572/httpx2-2.18.4-py3-none-any.whl |
+| SHA-256 | `4927c24567c854a0dc8b36fdfad0c112145d201b6471da55e033bb12a1a7f689` |
 | Build system | custom (see recipe) |
 | QNX patches | 0 |
 | Build dependencies | [`python3`](../python3/) [`python3-anyio`](../python3-anyio/) [`python3-httpcore2`](../python3-httpcore2/) [`python3-idna`](../python3-idna/) [`python3-truststore`](../python3-truststore/) |
@@ -79,10 +79,10 @@ source ./env.sh aarch64le              # or x86_64; once per shell
 ### 2. Get the upstream source
 
 ```bash
-URL=https://files.pythonhosted.org/packages/89/cf/47238c5b6763fb4467dd13e2b5a2c17b95bf96838280421a8f9818655c9b/httpx2-2.18.2-py3-none-any.whl
+URL=https://files.pythonhosted.org/packages/10/41/186d361f3384ed64a0c7c915e0568ecfbe98e63d6494f62a912b4038f572/httpx2-2.18.4-py3-none-any.whl
 mkdir -p dist src/python3-httpx2
 curl -fL -o dist/$(basename $URL) $URL
-echo "fd5a5442460e9ee9ca8c20cb8a804353a6405b53ede0deb63eecc530e357acc9  dist/$(basename $URL)" | sha256sum -c -
+echo "4927c24567c854a0dc8b36fdfad0c112145d201b6471da55e033bb12a1a7f689  dist/$(basename $URL)" | sha256sum -c -
 tar xf dist/$(basename $URL) -C src/python3-httpx2 --strip-components=1
 ```
 
@@ -208,14 +208,16 @@ Results recorded in [`tests/results/`](../../tests/results/) (`scripts/record-re
 |---|---|---|---|---|---|---|
 | aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | python3-httpx2 2.18.1-r0 | ✅ PASS | 2026-12-16 | [log](../../tests/logs/8.0.6/aarch64le/python3-httpx2-2.18.1-r0.log) |
 | aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | python3-httpx2 2.18.2-r0 | ✅ PASS | 2026-12-25 | [log](../../tests/logs/8.0.6/aarch64le/python3-httpx2-2.18.2-r0.log) |
+| aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | python3-httpx2 2.18.4-r0 | ✅ PASS | 2026-12-31 | [log](../../tests/logs/8.0.6/aarch64le/python3-httpx2-2.18.4-r0.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | python3-httpx2 2.18.1-r0 | ✅ PASS | 2026-12-16 | [log](../../tests/logs/8.0.6/x86_64/python3-httpx2-2.18.1-r0.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | python3-httpx2 2.18.2-r0 | ✅ PASS | 2026-12-25 | [log](../../tests/logs/8.0.6/x86_64/python3-httpx2-2.18.2-r0.log) |
+| x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | python3-httpx2 2.18.4-r0 | ✅ PASS | 2026-12-31 | [log](../../tests/logs/8.0.6/x86_64/python3-httpx2-2.18.4-r0.log) |
 
 The targets are stock QNX SDP 8.0 QEMU images; [docs/qemu-test-vms.md](../../docs/qemu-test-vms.md) shows how to build the same ones and run the same commands yourself.
 
 ## Versions
 
-This recipe builds **2.18.2**. Kept from earlier: `2.18.1` ([recipe and patches](versions/2.18.1/)). Every version stays available: packages in `dists/8.0/<arch>/` (`apk add python3-httpx2=<version>`), sources in `ported/python3-httpx2/<version>/`, results per version in `tests/results/`. Newer upstream releases: `scripts/check-updates python3-httpx2`; port one with `scripts/port-update python3-httpx2`.
+This recipe builds **2.18.4**. Kept from earlier: `2.18.1` ([recipe and patches](versions/2.18.1/)), `2.18.2` ([recipe and patches](versions/2.18.2/)). Every version stays available: packages in `dists/8.0/<arch>/` (`apk add python3-httpx2=<version>`), sources in `ported/python3-httpx2/<version>/`, results per version in `tests/results/`. Newer upstream releases: `scripts/check-updates python3-httpx2`; port one with `scripts/port-update python3-httpx2`.
 
 <details><summary>recipe.sh</summary>
 
@@ -228,9 +230,9 @@ This recipe builds **2.18.2**. Kept from earlier: `2.18.1` ([recipe and patches]
 # (wsproto) and the brotli/zstd decoders are optional extras as well.
 # Pure Python: the published wheel is platform independent, so it is
 # installed as released (see scripts/lib/pywheel.sh).
-VERSION=2.18.2
-TARBALL=https://files.pythonhosted.org/packages/89/cf/47238c5b6763fb4467dd13e2b5a2c17b95bf96838280421a8f9818655c9b/httpx2-2.18.2-py3-none-any.whl
-SHA256=fd5a5442460e9ee9ca8c20cb8a804353a6405b53ede0deb63eecc530e357acc9
+VERSION=2.18.4
+TARBALL=https://files.pythonhosted.org/packages/10/41/186d361f3384ed64a0c7c915e0568ecfbe98e63d6494f62a912b4038f572/httpx2-2.18.4-py3-none-any.whl
+SHA256=4927c24567c854a0dc8b36fdfad0c112145d201b6471da55e033bb12a1a7f689
 DEPS="python3 python3-anyio python3-httpcore2 python3-idna python3-truststore"
 # Python modules are imported, not linked: what they need is named here.
 RUNTIME_DEPS="python3 python3-anyio python3-httpcore2 python3-idna python3-truststore"

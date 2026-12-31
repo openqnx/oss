@@ -1,4 +1,4 @@
-# fastfetch 2.66.1
+# fastfetch 2.73.1
 
 > Like neofetch, but much faster because written in C
 
@@ -6,9 +6,9 @@
 
 | | |
 |---|---|
-| Upstream | https://github.com/fastfetch-cli/fastfetch.git (tag `2.66.1`) |
+| Upstream | https://github.com/fastfetch-cli/fastfetch.git (tag `2.73.1`) |
 | Build system | CMake |
-| QNX patches | 6 |
+| QNX patches | 7 |
 | Build dependencies | none |
 | Run-time dependencies | none (QNX SDP only) |
 | Targets | QNX SDP 8.0 — `aarch64le`, `x86_64` |
@@ -72,13 +72,13 @@ No other component has to be built first.
 ### 2. Get the upstream source
 
 ```bash
-git clone --depth 1 -b 2.66.1 --recurse-submodules --shallow-submodules \
+git clone --depth 1 -b 2.73.1 --recurse-submodules --shallow-submodules \
     https://github.com/fastfetch-cli/fastfetch.git src/fastfetch
 ```
 
 ### 3. Apply the QNX patches
 
-6 patch(es), each a separate file in [`patches/`](patches/), applied in order:
+7 patch(es), each a separate file in [`patches/`](patches/), applied in order:
 
 ```bash
 patch -p1 -d src/fastfetch < ports/fastfetch/patches/0001-qnx-platform.patch
@@ -86,7 +86,8 @@ patch -p1 -d src/fastfetch < ports/fastfetch/patches/0002-qnx-process-info.patch
 patch -p1 -d src/fastfetch < ports/fastfetch/patches/0003-qnx-no-dirent-d-type.patch
 patch -p1 -d src/fastfetch < ports/fastfetch/patches/0004-qnx-bsd-network-code.patch
 patch -p1 -d src/fastfetch < ports/fastfetch/patches/0005-qnx-colors-min-max.patch
-patch -p1 -d src/fastfetch < ports/fastfetch/patches/0006-nosupport-signatures.patch
+patch -p1 -d src/fastfetch < ports/fastfetch/patches/0006-nosupport-stubs.patch
+patch -p1 -d src/fastfetch < ports/fastfetch/patches/0007-gcc12-enums-alignas.patch
 ```
 
 **[`0001-qnx-platform.patch`](patches/0001-qnx-platform.patch)** — Add QNX as a platform: build list and QNX detection code
@@ -101,7 +102,8 @@ patch -p1 -d src/fastfetch < ports/fastfetch/patches/0006-nosupport-signatures.p
 >   (sysconf(_SC_PHYS_PAGES) is not implemented on QNX), free memory as the
 >   size procnto reports for /proc;
 > - uptime_qnx.c: the boot time from the system page (qtime->boot_time);
-> - processes_qnx.c: the numeric entries of /proc;
+> - processes_qnx.c: the numeric entries of /proc, and the thread count of each
+>   from devctl(DCMD_PROC_INFO); procnto (pid 1) only with countKprocs;
 > - host_qnx.c: the board name (uname -m) and the architecture;
 > - disk_qnx.c: QNX has no mount table, so "/" and every top-level
 >   directory on a file system of its own (st_dev), with statvfs() and the
@@ -110,7 +112,7 @@ patch -p1 -d src/fastfetch < ports/fastfetch/patches/0006-nosupport-signatures.p
 > and the generic Unix parts (terminal, shell, locale, DNS, network
 > interfaces through the PF_ROUTE socket) shared with the other ports;
 > _QNX_SOURCE, and libm/libsocket for the link. Everything else is the
-> existing *_nosupport.c.
+> existing *_nosupport.c (0006 adds the ones upstream no longer has).
 
 Touches: `CMakeLists.txt`, `src/detection/cpu/cpu_qnx.c`, `src/detection/disk/disk_qnx.c`, `src/detection/displayserver/displayserver_qnx.c`, `src/detection/host/host_qnx.c`, `src/detection/memory/memory_qnx.c` … · Upstream status: QNX-specific
 
@@ -149,14 +151,37 @@ Touches: `src/common/impl/netif_bsd.c`, `src/detection/localip/localip_linux.c` 
 
 Touches: `src/modules/colors/colors.c` · Upstream status: QNX-specific
 
-**[`0006-nosupport-signatures.patch`](patches/0006-nosupport-signatures.patch)** — sound, swap: update the *_nosupport.c stubs to the current prototypes
+**[`0006-nosupport-stubs.patch`](patches/0006-nosupport-stubs.patch)** — Stubs for modules QNX has no detection code for
 
-> ffDetectSound() takes the module options and ffDetectSwap() a list since
-> earlier releases, but the stubs for platforms without support still had
-> the old signatures and did not compile (no platform in the tree used them
-> until now).
+> Upstream deleted the *_nosupport.c files of cpuusage, gpu, initsystem,
+> packages, swap and users: every platform in its tree has an implementation
+> of its own. QNX uses them, so they are back, with the current prototypes.
 
-Touches: `src/detection/sound/sound_nosupport.c`, `src/detection/swap/swap_nosupport.c` · Upstream status: Pending
+Touches: `src/detection/cpuusage/cpuusage_nosupport.c`, `src/detection/gpu/gpu_nosupport.c`, `src/detection/initsystem/initsystem_nosupport.c`, `src/detection/packages/packages_nosupport.c`, `src/detection/swap/swap_nosupport.c`, `src/detection/users/users_nosupport.c` · Upstream status: QNX-specific
+
+**[`0007-gcc12-enums-alignas.patch`](patches/0007-gcc12-enums-alignas.patch)** — Build with GCC 12: no C23 enums with a fixed type, no alignas keyword
+
+> fastfetch is C23 since 2.67.0. The compiler of QNX SDP 8.0 is GCC 12.2,
+> which knows most of C23 as -std=gnu2x, but neither "enum name : type" nor
+> alignas as a keyword (both GCC 13; alignas is a macro of <stdalign.h>
+> before). Upstream already works around a missing nullptr and auto. This
+> does the same for the two others: <stdalign.h> where alignas is used, and
+> enums without a type; the configure check asks for the rest only.
+> Upstream's check for auto passes with GCC 12 by mistake: "auto v = 12.34"
+> is an implicit int there, with no more than a warning. It now asks for a
+> type an int cannot stand in for, and the __auto_type workaround applies.
+>
+> For the sources built on QNX, the 8 and 16 bit enums become packed enums,
+> as fastfetch declared them up to 2.66: GCC gives a packed enum the smallest
+> type that holds its values, which is the type upstream names (the
+> static_asserts on the sizes stay in place). The 32 and 64 bit ones become
+> plain enums: unsigned int, and the 64 bit type GCC chooses when a value
+> needs it. Sources of other platforms only (Android, Windows, macOS) are
+> left alone.
+>
+> Not needed once the compiler is GCC 13 or newer.
+
+Touches: `CMakeLists.txt`, `src/common/argType.h`, `src/common/ffdata.h`, `src/common/impl/commandoption.c`, `src/common/impl/genconfig.c`, `src/common/impl/jsonconfig.c` … · Upstream status: Inappropriate (upstream requires C23)
 
 ### 4. Configure, build and install into the staging tree
 
@@ -179,7 +204,7 @@ DESTDIR=$STAGE cmake --install build/$QNX_ARCH/fastfetch
 
 Why the configuration looks like this (from [`recipe.sh`](recipe.sh)):
 
-- fastfetch: system information at a glance (OS, kernel, CPU, memory, disks, uptime, shell, terminal, network addresses ...), as text or JSON. 2.66.1, the last release in C11: from 2.67.0 fastfetch requires C23 (nullptr, enums with a fixed type, auto) and GCC 13, and QNX SDP 8.0's compiler is GCC 12.2. qnx-ports' fastfetch branch (qnx-2.68.1) carries no QNX changes; QNX support is patches/0001-0005 here: a QNX platform with its own detection code (system page, /proc, statvfs; 0001-0002), no d_type (0003), the FreeBSD network code QNX's io-sock shares (0004), QNX's min/max macros (0005), and two stub files fixed upstream-style (0006).
+- fastfetch: system information at a glance (OS, kernel, CPU, memory, disks, uptime, shell, terminal, network addresses ...), as text or JSON. fastfetch is C23 since 2.67.0 and QNX SDP 8.0's compiler is GCC 12.2, which lacks two C23 features it uses, enums with a fixed underlying type and the alignas keyword: patch 0007 (upstream's build works around the missing nullptr and auto by itself). qnx-ports' fastfetch branch (qnx-2.68.1) carries no QNX changes; QNX support is patches/0001-0006 here: a QNX platform with its own detection code (system page, /proc, statvfs; 0001-0002), no d_type (0003), the FreeBSD network code QNX's io-sock shares (0004), QNX's min/max macros (0005), and stubs for the modules without QNX detection code (0006).
 - Built-in yyjson; no Lua format scripting, libzfs or zlib (image logos). Everything optional fastfetch would dlopen on Linux (X11, Wayland, Vulkan, OpenCL, D-Bus ...) is off for QNX by the build's own platform switches. LTO off: not tried with the QNX toolchain.
 
 Or all of steps 2–4 at once: `./scripts/qnxbuild -a $QNX_ARCH fastfetch`.
@@ -250,7 +275,7 @@ PASS fastfetch
 2. **Staging audits** (`scripts/check-all`) over what it installs: every undefined symbol resolvable, no library taken from the SDP where this tree builds one, development links present, no duplicate files, no host binaries or build paths, no private copies of libc, every DT_NEEDED a plain soname.
 3. **On the target**: [`test_fastfetch`](../../tests/src/) -- a program linked against fastfetch the way an application would be -- run on QNX 8.0, each check printing `ok`/`FAIL`:
 
-   - fastfetch --version: 2.66.1
+   - fastfetch --version: 2.73.1
    - JSON output written
    - OS: QNX …
    - OS build: …
@@ -261,6 +286,7 @@ PASS fastfetch
    - Memory: used is between 0 and the total
    - Uptime: …) s since boot
    - Processes: … (/proc has …)
+   - Processes: … threads
    - Disk /: … KB total, as df -k
    - Disk: mount point /
    - Local IP: lo0 127.0.0.1/8
@@ -274,30 +300,33 @@ Results recorded in [`tests/results/`](../../tests/results/) (`scripts/record-re
 | aarch64le | QEMU aarch64le, vanilla mkqnximage image | apk:local-dists | fastfetch 2.66.1-r0 | ✅ PASS | 2026-11-01 | [log](../../tests/logs/aarch64le/fastfetch-2.66.1-r0.log) |
 | aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | fastfetch 2.66.1-r0 | ✅ PASS | 2026-11-24 | [log](../../tests/logs/8.0.6/aarch64le/fastfetch-2.66.1-r0.log) |
 | aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | fastfetch 2.66.1-r1 | ✅ PASS | 2026-11-27 | [log](../../tests/logs/8.0.6/aarch64le/fastfetch-2.66.1-r1.log) |
+| aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | fastfetch 2.73.1-r0 | ✅ PASS | 2026-12-31 | [log](../../tests/logs/8.0.6/aarch64le/fastfetch-2.73.1-r0.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image | apk:local-dists | fastfetch 2.66.1-r0 | ✅ PASS | 2026-11-01 | [log](../../tests/logs/x86_64/fastfetch-2.66.1-r0.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | fastfetch 2.66.1-r0 | ✅ PASS | 2026-11-24 | [log](../../tests/logs/8.0.6/x86_64/fastfetch-2.66.1-r0.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | fastfetch 2.66.1-r1 | ✅ PASS | 2026-11-27 | [log](../../tests/logs/8.0.6/x86_64/fastfetch-2.66.1-r1.log) |
+| x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | fastfetch 2.73.1-r0 | ✅ PASS | 2026-12-31 | [log](../../tests/logs/8.0.6/x86_64/fastfetch-2.73.1-r0.log) |
 
 The targets are stock QNX SDP 8.0 QEMU images; [docs/qemu-test-vms.md](../../docs/qemu-test-vms.md) shows how to build the same ones and run the same commands yourself.
 
 ## Versions
 
-This recipe builds **2.66.1**. Every version stays available: packages in `dists/8.0/<arch>/` (`apk add fastfetch=<version>`), sources in `ported/fastfetch/<version>/`, results per version in `tests/results/`. Newer upstream releases: `scripts/check-updates fastfetch`; port one with `scripts/port-update fastfetch`.
+This recipe builds **2.73.1**. Kept from earlier: `2.66.1` ([recipe and patches](versions/2.66.1/)). Every version stays available: packages in `dists/8.0/<arch>/` (`apk add fastfetch=<version>`), sources in `ported/fastfetch/<version>/`, results per version in `tests/results/`. Newer upstream releases: `scripts/check-updates fastfetch`; port one with `scripts/port-update fastfetch`.
 
 <details><summary>recipe.sh</summary>
 
 ```bash
 # fastfetch: system information at a glance (OS, kernel, CPU, memory,
 # disks, uptime, shell, terminal, network addresses ...), as text or JSON.
-# 2.66.1, the last release in C11: from 2.67.0 fastfetch requires C23
-# (nullptr, enums with a fixed type, auto) and GCC 13, and QNX SDP 8.0's
-# compiler is GCC 12.2. qnx-ports' fastfetch branch (qnx-2.68.1) carries no
-# QNX changes; QNX support is patches/0001-0005 here: a QNX platform with
-# its own detection code (system page, /proc, statvfs; 0001-0002), no
-# d_type (0003), the FreeBSD network code QNX's io-sock shares (0004),
-# QNX's min/max macros (0005), and two stub files fixed upstream-style
-# (0006).
-VERSION=2.66.1; GIT=https://github.com/fastfetch-cli/fastfetch.git; REF=2.66.1
+# fastfetch is C23 since 2.67.0 and QNX SDP 8.0's compiler is GCC 12.2, which
+# lacks two C23 features it uses, enums with a fixed underlying type and the
+# alignas keyword: patch 0007 (upstream's build works around the missing
+# nullptr and auto by itself). qnx-ports' fastfetch branch (qnx-2.68.1)
+# carries no QNX changes; QNX support is patches/0001-0006 here: a QNX
+# platform with its own detection code (system page, /proc, statvfs;
+# 0001-0002), no d_type (0003), the FreeBSD network code QNX's io-sock
+# shares (0004), QNX's min/max macros (0005), and stubs for the modules
+# without QNX detection code (0006).
+VERSION=2.73.1; GIT=https://github.com/fastfetch-cli/fastfetch.git; REF=2.73.1
 # Built-in yyjson; no Lua format scripting, libzfs or zlib (image logos).
 # Everything optional fastfetch would dlopen on Linux (X11, Wayland,
 # Vulkan, OpenCL, D-Bus ...) is off for QNX by the build's own platform

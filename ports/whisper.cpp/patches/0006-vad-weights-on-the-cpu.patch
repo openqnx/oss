@@ -1,0 +1,47 @@
+whisper: voice activity detection keeps its weights on the CPU.
+
+whisper_vad_init_context() computes the VAD graph on the CPU only (upstream
+switched the GPU off there: slower). The loader still put the weights into
+the GPU's buffers with use_gpu. That starts the GPU for nothing, its
+exceptions end the program (nothing catches them here), and the CPU backend
+cannot compute with tensors in device memory.
+
+The weights now go to the CPU's buffers, and whisper-vad-speech-segments
+says that --use-gpu has no effect instead of opening the GPU backends.
+
+Upstream-Status: Pending
+
+--- a/examples/vad-speech-segments/speech.cpp
++++ b/examples/vad-speech-segments/speech.cpp
+@@ -32,7 +32,7 @@ static void vad_print_usage(int /*argc*/, char ** argv, const cli_params & param
+     fprintf(stderr, "  -h,        --help                          [default] show this help message and exit\n");
+     fprintf(stderr, "  -f FNAME,  --file FNAME                    [%-7s] input audio file path\n",                            "");
+     fprintf(stderr, "  -t N,      --threads N                     [%-7d] number of threads to use during computation\n",      params.n_threads);
+-    fprintf(stderr, "  -ug,       --use-gpu                       [%-7s] use GPU\n",                                          params.use_gpu ? "true" : "false");
++    fprintf(stderr, "  -ug,       --use-gpu                       [%-7s] no effect: always computed on the CPU\n",                                          params.use_gpu ? "true" : "false");
+     fprintf(stderr, "  -vm FNAME, --vad-model FNAME               [%-7s] VAD model path\n",                                   params.vad_model.c_str());
+     fprintf(stderr, "  -vt N,     --vad-threshold N               [%-7.2f] VAD threshold for speech recognition\n",           params.vad_threshold);
+     fprintf(stderr, "  -vspd N,   --vad-min-speech-duration-ms  N [%-7d] VAD min speech duration (0.0-1.0)\n",                params.vad_min_speech_duration_ms);
+@@ -92,7 +92,7 @@ int main(int argc, char ** argv) {
+     }
+ 
+     if (cli_params.use_gpu) {
+-        ggml_backend_load_all();
++        fprintf(stderr, "note: whisper.cpp computes voice activity detection on the CPU; --use-gpu has no effect\n");
+     }
+ 
+     if (cli_params.no_prints) {
+--- a/src/whisper.cpp
++++ b/src/whisper.cpp
+@@ -5032,8 +5032,10 @@ struct whisper_vad_context * whisper_vad_init_with_params(
+         return it->second;
+     };
+ 
++    // The VAD graph is computed on the CPU whatever params.use_gpu says (see
++    // whisper_vad_init_context), so the weights have to be in its memory too.
+     whisper_context_params wparams = whisper_context_default_params();
+-    wparams.use_gpu = params.use_gpu;
++    wparams.use_gpu = false;
+     wparams.gpu_device = params.gpu_device;
+     buft_list_t buft_list = make_buft_list(wparams);
+ 

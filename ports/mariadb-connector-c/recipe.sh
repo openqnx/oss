@@ -4,7 +4,7 @@
 # replication API), its authentication, compression and I/O plugins, and
 # mariadb_config. LGPL-2.1-or-later, with the scramble code of ma_password.c
 # under the PHP License 3.0 and the GSSAPI plugin under BSD-2-Clause.
-VERSION=3.4.11; GIT=https://github.com/mariadb-corporation/mariadb-connector-c.git; REF=v3.4.11
+VERSION=3.4.12; GIT=https://github.com/mariadb-corporation/mariadb-connector-c.git; REF=v3.4.12
 # openssl: TLS and the sha256/caching_sha2/ed25519/parsec password plugins.
 # zlib and zstd: protocol compression. curl: the remote_io plugin (LOAD DATA
 # LOCAL INFILE from a URL).

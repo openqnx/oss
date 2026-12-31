@@ -1,0 +1,17 @@
+QNX change from QNX's aports (core/openssh/00-qnx-configure.patch).
+
+Taken from qnx-ports/aports core/openssh -- the APKBUILD the QNX Everywhere 8.0.4r1
+image's package is built from.
+
+Upstream-Status: QNX-specific
+--- a/configure.ac
++++ b/configure.ac
+@@ -1416,6 +1416,8 @@
+ 	AC_DEFINE([DISABLE_LASTLOG])
+ 	AC_DEFINE([SSHD_ACQUIRES_CTTY])
+ 	AC_DEFINE([BROKEN_SHADOW_EXPIRE], [1], [QNX shadow support is broken])
++	AC_DEFINE([NO_UID_RESTORATION_TEST], [1],
++		[Define to disable UID restoration test])
+ 	enable_etc_default_login=no	# has incompatible /etc/default/login
+ 	case "$host" in
+ 	*-*-nto-qnx6*)

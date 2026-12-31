@@ -3,9 +3,9 @@
 # overlapped matches, nested sets, variable-length lookbehind. Its matcher
 # regex._regex is a setuptools C extension (two C files, no dependencies),
 # cross compiled like netifaces (scripts/lib/pywheel.sh).
-VERSION=2026.12.30
-TARBALL=https://files.pythonhosted.org/packages/d4/32/6003765a6c8e8200eb498262521ffef1b43e6bcf73ec62d4550298f6289f/regex-2026.12.30.tar.gz
-SHA256=540657d7eb936d72d65213d4aaa92911dcb9d0ec400d650a3617eb6acd2def7f
+VERSION=2026.12.32
+TARBALL=https://files.pythonhosted.org/packages/8a/28/dc7ff121ba8bd1735a0f812d084a2dc39fcb58c4b1b5ddb485b7c5b52a8a/regex-2026.12.32.tar.gz
+SHA256=cfbc5e9c225da35b048d3db929e2ab554489b734e481310fe60df1b56b91ab86
 DEPS="python3"
 RUNTIME_DEPS="python3"
 BUILDSYS=custom

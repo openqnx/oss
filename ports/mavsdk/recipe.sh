@@ -3,11 +3,11 @@
 # adds a connection (udpin://, udpout://, tcpin://, tcpout://, serial://),
 # and uses plugins (Telemetry, Action, Mission, Param, Camera, Ftp, ...) on the
 # systems it discovers; the *Server plugins implement the vehicle side.
-VERSION=4.7.0; GIT=https://github.com/mavlink/MAVSDK.git; REF=v4.7.0
+VERSION=4.8.0; GIT=https://github.com/mavlink/MAVSDK.git; REF=v4.8.0
 # Everything upstream's SUPERBUILD would download and link statically comes
 # from the components here instead. The versions it would have fetched:
 # asio 1-30-2, tinyxml2 11.0.0, nlohmann_json 3.12.0, fmt 12.1.0, curl 8.16.0
-# (with OpenSSL 3.6.0), xz 5.4.5, mavlink at 87da370c, and libevents, picosha2
+# (with OpenSSL 3.6.0), xz 5.4.5, mavlink at 7f40b8ce, and libevents, picosha2
 # and libmavlike at the commits their recipes pin.
 DEPS="asio mavlink tinyxml2 nlohmann_json fmt curl xz picosha2 libmavlike libevents"
 BUILDSYS=cmake

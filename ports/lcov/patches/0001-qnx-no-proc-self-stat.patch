@@ -1,0 +1,27 @@
+QNX: go on when the process size cannot be read from /proc
+
+Every worker that genhtml, geninfo and lcov fork for --parallel asks
+current_process_size() for the size of the parent. Without the optional
+Memory::Process module that is read from /proc/self/stat, a Linux file QNX
+does not have, and a failed open is reported as a "package" error, which is
+fatal by default ("ERROR: (package) unable to open: No such file or
+directory").
+Return 0 without the error instead. The size only feeds the memory throttle
+(--memory, memory_percentage), and init_parallel_params() already turns
+that off, with a message, when the size reads as 0.
+
+Upstream-Status: Pending
+
+--- a/lib/lcovutil.pm
++++ b/lib/lcovutil.pm
+@@ -1101,8 +1101,8 @@
+         my @data = split(' ', $str);
+         return $data[23 - 1];                 # man proc - vmsize is at index 22
+     } else {
+-        lcovutil::ignorable_error($lcovutil::ERROR_PACKAGE,
+-                                  "unable to open: $!");
++        # no Linux-style /proc (QNX): the size is unknown.  The callers
++        #   take 0 as "cannot tell" and go on without a memory estimate.
+         return 0;
+     }
+ }

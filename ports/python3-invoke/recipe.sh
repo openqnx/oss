@@ -6,9 +6,9 @@
 # config "Match exec") and Fabric use its runner.
 # Pure Python: the published wheel is platform independent, so it is
 # installed as released (see scripts/lib/pywheel.sh).
-VERSION=3.0.3
-TARBALL=https://files.pythonhosted.org/packages/5a/de/bbc12563bbf979618d17625a4e753ff7a078523e28d870d3626daa97261a/invoke-3.0.3-py3-none-any.whl
-SHA256=f11327165e5cbb89b2ad1d88d3292b5113332c43b8553b494da435d6ec6f5053
+VERSION=3.0.4
+TARBALL=https://files.pythonhosted.org/packages/78/5a/7a30f72a1d9a85fc90c9881edb149463f0b19dcf7904e256e7feb2e532d5/invoke-3.0.4-py3-none-any.whl
+SHA256=cc0ccc3e4a49f14532a0ae27a37ce0fbfdf0589e6e4124c525b154e7fbd4b6ce
 DEPS="python3"
 # Context.run() starts its commands with "bash" (run.shell's default, looked
 # up on PATH), so the bash port is a run-time dependency; /bin/sh is used

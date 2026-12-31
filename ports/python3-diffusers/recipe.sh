@@ -10,13 +10,15 @@
 # importlib_metadata, which its metadata lists as a requirement, is not
 # installed: diffusers imports it only on Python before 3.8 and uses the
 # standard library's importlib.metadata on this one (3.14).
-# Its console script "diffusers-cli" (env, fp16_safetensors, custom_blocks)
-# is written as a launcher in bin/ (qnx_py_scripts).
+# Its console scripts, "diffusers" (env, fp16_safetensors, custom_blocks) and
+# "diffusers-cli" (the old name, deprecated in 0.44), are written as launchers
+# in bin/ (qnx_py_scripts). "diffusers serve" also needs python3-fastapi and
+# python3-uvicorn, which are optional and not dependencies here.
 # Pure Python: the published wheel is platform independent, so it is
 # installed as released (see scripts/lib/pywheel.sh).
-VERSION=0.43.0
-TARBALL=https://files.pythonhosted.org/packages/6f/11/c07b85f2de44a3b554531e8f6d227082faf4cbd2715b0d35fbe64ae202be/diffusers-0.43.0-py3-none-any.whl
-SHA256=8afb8ff1b09d693854de0412d8bdc94fc9e6e6e4efefb2386c616f64a4dc9ac6
+VERSION=0.44.0
+TARBALL=https://files.pythonhosted.org/packages/e5/b2/ed1d7fd27ce6d7538a106d30ba84528173db97a608f1a7bc04de7a63e3a4/diffusers-0.44.0-py3-none-any.whl
+SHA256=7e3237c05c099b384ea444dcebe9a0b338c4c1a56c4b14c55221a36190543b1d
 # Requires-Dist: filelock, huggingface-hub, numpy, regex, requests,
 # safetensors, Pillow (and importlib_metadata, see above).
 DEPS="python3 python3-filelock python3-huggingface-hub numpy python3-regex python3-requests python3-safetensors python3-pillow"

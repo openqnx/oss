@@ -1,0 +1,43 @@
+Keep the executable when the program name of a core file is not known.
+
+nto_inferior_created_listener (added by patch 0001) decides whether a core
+file matches the loaded executable by one test: is the program name of the
+core file set. In the aports patch that name was filled in by the reader of
+the QNT_LINK_MAP note (nto_solist_from_qnx_linkmap_note in solib-svr4.c), and
+by nothing else -- BFD's QNX core note code does not set it. This port leaves
+that reader out (see the header of patch 0001), so the name is never set and
+the test took every core file for a mismatch: "gdb <program> <core>" warned
+"core file may not match specified executable file." and closed the
+executable, also when the executable was the right one.
+
+With the name unknown there is nothing to compare, so no verdict is given:
+no warning, and the executable stays loaded. The branch for a known name is
+unchanged. What is lost is the warning for a core file that really belongs
+to another program: GDB's generic check (validate_files) compares the same
+program name and so cannot tell either. Giving the right executable is up
+to the user.
+
+Upstream-Status: QNX-specific
+
+--- a/gdb/nto-tdep.c
++++ b/gdb/nto-tdep.c
+@@ -1198,15 +1198,10 @@
+     }
+   else if (elf_tdata(core_bfd)->core->program == NULL)
+     {
+-      /* GDB did not autoload shared objects, so there is a mismatch. This warning
+-       * should show earlier, but we do not expose the filename in the core the same
+-       * way linux does.  Which is also the reason why 'program' is unset.  */
+-      warning (_("core file may not match specified executable file."));
+-      /* if there is a current file, discard the mismatched file to use info from
+-       * the corefile.  */
+-      current_program_space->exec_close();
+-      nto_trace (0) ("    forceloading info from core\n");
+-      solib_add (NULL, 0, auto_solib_add);
++      /* The program name of the core file is not known: nothing in this
++       * build reads it, so an unset 'program' says nothing about whether
++       * the executable matches.  Keep the executable the user gave.  */
++      nto_trace (0) ("    corefile program name is not known\n");
+     }
+   else
+     {

@@ -3,7 +3,7 @@
 # DataBar, DX film edge -- from camera frames or images (any pixel format
 # through ImageView), and creation of codes (Image, SVG, text). C++20 library
 # and its C API (ZXing/ZXingC.h).
-VERSION=3.2.2; GIT=https://github.com/zxing-cpp/zxing-cpp.git; REF=v3.2.2
+VERSION=3.2.3; GIT=https://github.com/zxing-cpp/zxing-cpp.git; REF=v3.2.3
 DEPS=""
 BUILDSYS=cmake
 # - writers: ON = the new zint-based writer (all formats), built from the

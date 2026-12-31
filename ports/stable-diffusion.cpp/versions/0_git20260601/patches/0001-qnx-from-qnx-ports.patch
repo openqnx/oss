@@ -1,7 +1,7 @@
 stable-diffusion.cpp on QNX, from QNX's port (github.com/qnx-ports/
 stable-diffusion.cpp, branch qnx-8.0): the server example links QNX's
 libsocket, and the shared library takes all of ggml-vulkan's objects when
-that backend is built (not here: the SDP has no Vulkan).
+that backend is built (not here: CPU only).
 
 Upstream-Status: Inappropriate [QNX's port, kept as QNX published it]
 

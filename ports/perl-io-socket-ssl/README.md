@@ -1,4 +1,4 @@
-# perl-io-socket-ssl 2.099
+# perl-io-socket-ssl 2.100
 
 > IO::Socket::SSL, TLS sockets for Perl on top of Net::SSLeay (OpenSSL)
 
@@ -6,8 +6,8 @@
 
 | | |
 |---|---|
-| Upstream | https://cpan.metacpan.org/authors/id/S/SU/SULLR/IO-Socket-SSL-2.099.tar.gz |
-| SHA-256 | `a0be800ff4852b1567ee5500e772417ad7a360abff80c01b5b875c15d44be832` |
+| Upstream | https://cpan.metacpan.org/authors/id/S/SU/SULLR/IO-Socket-SSL-2.100.tar.gz |
+| SHA-256 | `7393c161e1b0195b4a7512527f901f78796a057e5e62abefa9c551ba8eeb9273` |
 | Build system | custom (see recipe) |
 | QNX patches | 0 |
 | Build dependencies | [`perl`](../perl/) |
@@ -79,10 +79,10 @@ source ./env.sh aarch64le              # or x86_64; once per shell
 ### 2. Get the upstream source
 
 ```bash
-URL=https://cpan.metacpan.org/authors/id/S/SU/SULLR/IO-Socket-SSL-2.099.tar.gz
+URL=https://cpan.metacpan.org/authors/id/S/SU/SULLR/IO-Socket-SSL-2.100.tar.gz
 mkdir -p dist src/perl-io-socket-ssl
 curl -fL -o dist/$(basename $URL) $URL
-echo "a0be800ff4852b1567ee5500e772417ad7a360abff80c01b5b875c15d44be832  dist/$(basename $URL)" | sha256sum -c -
+echo "7393c161e1b0195b4a7512527f901f78796a057e5e62abefa9c551ba8eeb9273  dist/$(basename $URL)" | sha256sum -c -
 tar xf dist/$(basename $URL) -C src/perl-io-socket-ssl --strip-components=1
 ```
 
@@ -197,6 +197,7 @@ Results recorded in [`tests/results/`](../../tests/results/) (`scripts/record-re
 | aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | perl-io-socket-ssl 2.099-r2 | ✅ PASS | 2026-12-29 | [log](../../tests/logs/8.0.6/aarch64le/perl-io-socket-ssl-2.099-r2.log) |
 | aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | perl-net-http 6.24-r2 | ✅ PASS | 2026-12-29 | [log](../../tests/logs/8.0.6/aarch64le/perl-net-http-6.24-r2.log) |
 | aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | perl-net-ssleay 2.00-r2 | ✅ PASS | 2026-12-29 | [log](../../tests/logs/8.0.6/aarch64le/perl-net-ssleay-2.00-r2.log) |
+| aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | perl-io-socket-ssl 2.100-r0 | ✅ PASS | 2026-12-31 | [log](../../tests/logs/8.0.6/aarch64le/perl-io-socket-ssl-2.100-r0.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image | apk:local-dists | perl-io-socket-ssl 2.099-r0 | ✅ PASS | 2026-11-05 | [log](../../tests/logs/x86_64/perl-io-socket-ssl-2.099-r0.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image | apk:local-dists | perl-net-http 6.24-r0 | ✅ PASS | 2026-11-05 | [log](../../tests/logs/x86_64/perl-net-http-6.24-r0.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image | apk:local-dists | perl-net-ssleay 1.96-r0 | ✅ PASS | 2026-11-05 | [log](../../tests/logs/x86_64/perl-net-ssleay-1.96-r0.log) |
@@ -212,12 +213,13 @@ Results recorded in [`tests/results/`](../../tests/results/) (`scripts/record-re
 | x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | perl-io-socket-ssl 2.099-r2 | ✅ PASS | 2026-12-29 | [log](../../tests/logs/8.0.6/x86_64/perl-io-socket-ssl-2.099-r2.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | perl-net-http 6.24-r2 | ✅ PASS | 2026-12-29 | [log](../../tests/logs/8.0.6/x86_64/perl-net-http-6.24-r2.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | perl-net-ssleay 2.00-r2 | ✅ PASS | 2026-12-29 | [log](../../tests/logs/8.0.6/x86_64/perl-net-ssleay-2.00-r2.log) |
+| x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | perl-io-socket-ssl 2.100-r0 | ✅ PASS | 2026-12-30 | [log](../../tests/logs/8.0.6/x86_64/perl-io-socket-ssl-2.100-r0.log) |
 
 The targets are stock QNX SDP 8.0 QEMU images; [docs/qemu-test-vms.md](../../docs/qemu-test-vms.md) shows how to build the same ones and run the same commands yourself.
 
 ## Versions
 
-This recipe builds **2.099**. Every version stays available: packages in `dists/8.0/<arch>/` (`apk add perl-io-socket-ssl=<version>`), sources in `ported/perl-io-socket-ssl/<version>/`, results per version in `tests/results/`. Newer upstream releases: `scripts/check-updates perl-io-socket-ssl`; port one with `scripts/port-update perl-io-socket-ssl`.
+This recipe builds **2.100**. Kept from earlier: `2.099` ([recipe and patches](versions/2.099/)). Every version stays available: packages in `dists/8.0/<arch>/` (`apk add perl-io-socket-ssl=<version>`), sources in `ported/perl-io-socket-ssl/<version>/`, results per version in `tests/results/`. Newer upstream releases: `scripts/check-updates perl-io-socket-ssl`; port one with `scripts/port-update perl-io-socket-ssl`.
 
 <details><summary>recipe.sh</summary>
 
@@ -225,9 +227,9 @@ This recipe builds **2.099**. Every version stays available: packages in `dists/
 # perl-io-socket-ssl: IO::Socket::SSL, TLS sockets for Perl on top of Net::SSLeay (OpenSSL).
 # Pure Perl: lib/ as released into the target perl's site library
 # (scripts/lib/perl-module.sh).
-VERSION=2.099
-TARBALL=https://cpan.metacpan.org/authors/id/S/SU/SULLR/IO-Socket-SSL-2.099.tar.gz
-SHA256=a0be800ff4852b1567ee5500e772417ad7a360abff80c01b5b875c15d44be832
+VERSION=2.100
+TARBALL=https://cpan.metacpan.org/authors/id/S/SU/SULLR/IO-Socket-SSL-2.100.tar.gz
+SHA256=7393c161e1b0195b4a7512527f901f78796a057e5e62abefa9c551ba8eeb9273
 DEPS="perl"
 RUNTIME_DEPS="perl perl-net-ssleay perl-mozilla-ca"
 BUILDSYS=custom

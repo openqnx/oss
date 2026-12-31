@@ -1,7 +1,7 @@
 VERSION=6.8.1
 TARBALL=https://download.qt.io/archive/qt/6.8/6.8.1/single/qt-everywhere-src-6.8.1.tar.xz
 SHA256=45e3a9f6d33c92ffe65a1fde1a8eba5b228112df675f7f9026eaa332b2e2edff
-DEPS="zlib libpng libjpeg-turbo freetype harfbuzz pcre2 openssl icu double-conversion ffmpeg fontconfig gstreamer gst-plugins-base gst-plugins-bad libtiff libwebp zstd wayland libxkbcommon"
+DEPS="zlib libpng libjpeg-turbo freetype harfbuzz pcre2 openssl icu double-conversion ffmpeg fontconfig gstreamer gst-plugins-base gst-plugins-bad libtiff libwebp zstd wayland libxkbcommon postgresql mariadb-connector-c krb5"
 BUILDSYS=custom
 # Qt 6.8.1, the release qnx-ports builds. Qt supports QNX as a target itself
 # (QPA plugin "qnx" on Screen + EGL/GLES2 from the SDP); the source patches
@@ -50,6 +50,16 @@ _qt_mkspec() { case "$QNX_ARCH" in aarch64le) echo qnx-aarch64le-qcc ;; x86_64) 
 # QNX media plugin, which includes the io-audio classes of QtMultimedia that
 # -feature-alsa replaces ("private/qqnxaudiodevice_p.h: No such file").
 # SDP 8.0 had no mm-renderer, so the plugin was never built there either.
+# postgresql, mariadb-connector-c and krb5 are dependencies because configure
+# takes them when they are staged: the QPSQL and QMYSQL drivers of Qt SQL
+# (plugins/sqldrivers, libpq and libmariadb) and QtNetwork's GSSAPI
+# authentication (libgssapi_krb5). Declared, the build no longer depends on
+# whether they happened to be built first.
+# -feature-clipboard: Qt turns QClipboard off for QNX because its qnx plugin
+# has a clipboard only for BlackBerry 10's libclipboard. The patch lifts that
+# (the qnx plugin then keeps the clipboard within the process; Qt Wayland's
+# client has a real one); the option makes configure stop if the feature
+# could not be enabled, instead of quietly building without it.
 do_configure() {
   if [ ! -x "$QT_HOST/bin/qmake" ]; then
     local hb="$BUILD_DIR/host/qt6-$VERSION"; mkdir -p "$hb"
@@ -67,7 +77,7 @@ do_configure() {
   ( cd "$B" && "$S/configure" -prefix "$PREFIX" -qt-host-path "$QT_HOST" \
       -submodules "$QT_SUBMODULES" -release -nomake examples -nomake tests \
       -opengl es2 -qpa qnx -system-zlib -system-libpng -system-libjpeg -system-freetype -system-harfbuzz \
-      -system-pcre -openssl-linked -icu -no-feature-qdoc -no-feature-clang -no-feature-backtrace -no-eglfs -no-kms -feature-alsa -no-feature-mmrenderer -no-sbom \
+      -system-pcre -openssl-linked -icu -no-feature-qdoc -no-feature-clang -no-feature-backtrace -no-eglfs -no-kms -feature-alsa -no-feature-mmrenderer -no-sbom -feature-clipboard \
       -feature-wayland -xkbcommon -no-xcb -no-feature-gtk3 -no-feature-accessibility-atspi-bridge -no-libinput -no-mtdev -no-tslib -no-evdev \
       -no-feature-system-libb2 -no-feature-system-textmarkdownreader -no-feature-cups \
       -- -G Ninja -DCMAKE_TOOLCHAIN_FILE="$B/qt-toolchain.cmake" -DQT_QMAKE_TARGET_MKSPEC="$(_qt_mkspec)" \

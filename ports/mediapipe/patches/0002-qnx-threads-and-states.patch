@@ -1,0 +1,53 @@
+QNX: thread names, no <sys/syscall.h>, and a macro called STATE_RUNNING.
+
+QNX has no <sys/syscall.h>; the file uses it on Linux only (gettid). The
+worker threads get their name with pthread_setname_np(), which on QNX takes
+the thread as on Linux. <sys/states.h>, which QNX's thread headers bring in,
+defines STATE_RUNNING as a macro: Scheduler has an enumerator of that name.
+
+Upstream-Status: Pending (from qnx-ports, branch qnx-v0.10.26)
+
+diff --git a/mediapipe/framework/deps/threadpool_pthread_impl.cc b/mediapipe/framework/deps/threadpool_pthread_impl.cc
+index 29fe561..0cae9e5 100644
+--- a/mediapipe/framework/deps/threadpool_pthread_impl.cc
++++ b/mediapipe/framework/deps/threadpool_pthread_impl.cc
+@@ -15,7 +15,9 @@
+ #include <errno.h>
+ #include <pthread.h>
+ #include <string.h>
++#ifdef __linux__
+ #include <sys/syscall.h>
++#endif
+ #include <unistd.h>
+ 
+ #include <algorithm>
+@@ -117,6 +119,12 @@ void* ThreadPool::WorkerThread::ThreadBody(void* arg) {
+     ABSL_LOG(ERROR) << "Error : " << strerror(error) << std::endl
+                     << "Failed to set name for thread: " << name;
+   }
++#elif defined(__QNX__)
++  int error = pthread_setname_np(pthread_self(), name.c_str());
++  if (error != 0) {
++    ABSL_LOG(ERROR) << "Error : " << strerror(error) << std::endl
++                    << "Failed to set name for thread: " << name;
++  }
+ #endif  // __APPLE__
+ #endif  // __linux__
+   thread->pool_->RunWorker();
+diff --git a/mediapipe/framework/scheduler.h b/mediapipe/framework/scheduler.h
+index c003b51..f53d7ee 100644
+--- a/mediapipe/framework/scheduler.h
++++ b/mediapipe/framework/scheduler.h
+@@ -33,6 +33,12 @@
+ #include "mediapipe/framework/scheduler_queue.h"
+ #include "mediapipe/framework/scheduler_shared.h"
+ 
++// QNX's <sys/states.h> defines thread states as macros, one with the name of
++// an enumerator of Scheduler::State.
++#ifdef STATE_RUNNING
++#undef STATE_RUNNING
++#endif
++
+ namespace mediapipe {
+ 
+ class CalculatorGraph;

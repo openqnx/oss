@@ -1,0 +1,4 @@
+# libvncserver 0.9.15: license texts, copied unchanged from libvncserver-0.9.15-orig.tar.gz
+# file<TAB>path in the source<TAB>sha256
+COPYING	libvncserver-0.9.15/COPYING	4d23c8c814e5baf007d854f01d8502e77dc56a41144934e003fb32c4e052d20f
+THIRD-PARTY-LICENSES.txt	texts of bundled third-party directories, joined (the ==== line before each is its path)	0254913c1ed3ab01f07581760eed0f949b4c66b2768d26b3ef659d595b560c05

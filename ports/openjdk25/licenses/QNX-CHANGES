@@ -1,0 +1,11 @@
+openjdk25 25.0.2+10 for QNX SDP 8.0.6, built by the openqnx/oss project (https://github.com/openqnx/oss)
+
+This is a modified version, not the original distribution.
+Original source: https://github.com/openjdk/jdk25u/archive/refs/tags/jdk-25.0.2+10.tar.gz
+
+Changes (ports/openjdk25/, date of the last change of each patch):
+- 2026-12-06 patches/0001-qnx-initial-support.patch: QNX's own port of OpenJDK 25 (qnx-ports/jdk25u, tag qnx-jdk-25.0.2+10_p1, the openjdk25 package oss.qnx.com ships), its first commit on upstream jdk-25.0.2+10: QNX as a target operating system for the
+- 2026-12-06 patches/0002-qnx-commit-memory-mprotect.patch: QNX's own port of OpenJDK 25 (qnx-ports/jdk25u, tag qnx-jdk-25.0.2+10_p1), its second commit ("temp fix for weird bazel crash"): os::pd_commit_memory on QNX commits a reserved range by mprotect() alon
+- 2026-12-06 patches/0003-headless-jawt.patch: Build libjawt with HEADLESS on QNX too, as on Linux, in a headless JDK.
+- 2026-12-16 patches/0004-qnx-pipe-available.patch: qnx: available() on a pipe, and the output of an exited child process.
+- 2026-12-16 patches/0005-qnx-aarch64-cpu-features-from-syspage.patch: QNX aarch64: take the CPU features from the system page, not as granted.

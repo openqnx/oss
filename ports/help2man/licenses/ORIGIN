@@ -1,0 +1,4 @@
+# help2man 1.49.3: license texts, copied unchanged from help2man-1.49.3-orig.tar.gz
+# file<TAB>path in the source<TAB>sha256
+COPYING	help2man-1.49.3/COPYING	3972dc9744f6499f0f9b2dbf76696f2ae7ad8af9b23dde66d6af86c9dfb36986
+debian/copyright	help2man-1.49.3/debian/copyright	af6eff85f1cbf3ff7898b24b7cd5ae9f37b5c7ea4a471c88e2dcd6acd7a6ac4c

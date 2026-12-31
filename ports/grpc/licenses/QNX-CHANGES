@@ -1,0 +1,8 @@
+grpc 1.86.1 for QNX SDP 8.0.6, built by the openqnx/oss project (https://github.com/openqnx/oss)
+
+This is a modified version, not the original distribution.
+Original source: https://github.com/grpc/grpc.git (v1.86.1)
+
+Changes (ports/grpc/, date of the last change of each patch):
+- 2026-11-23 patches/0002-qnx-platform-socket-support.patch: gRPC: QNX platform definition for the POSIX socket code.
+- 2026-12-24 patches/0003-tsi-openssl-4-const-subject-name.patch: tsi: keep X509_get_subject_name()'s result const (OpenSSL 4)

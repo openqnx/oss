@@ -1,0 +1,5 @@
+# python3-rich-rst 2.2.0: license texts, copied unchanged from the files upstream ships in this package
+# file<TAB>path in the source<TAB>sha256
+rich_rst-2.2.0.dist-info/licenses/LICENSE	pkgroot/x86_64/python3-rich-rst/usr/local/lib/python3.14/site-packages/rich_rst-2.2.0.dist-info/licenses/LICENSE	afd4029d4a3f931ff188b56413dc125a8de083130164a4b6019731dff935523a
+rich_rst-2.2.0.dist-info/licenses/rich_rst/_vendor/LICENSES.txt	pkgroot/x86_64/python3-rich-rst/usr/local/lib/python3.14/site-packages/rich_rst-2.2.0.dist-info/licenses/rich_rst/_vendor/LICENSES.txt	47ddf53cbbccf3f9b175ff9212ed0e9a7e5a813996516f8816eaa14e748cee00
+rich_rst/_vendor/LICENSES.txt	pkgroot/x86_64/python3-rich-rst/usr/local/lib/python3.14/site-packages/rich_rst/_vendor/LICENSES.txt	47ddf53cbbccf3f9b175ff9212ed0e9a7e5a813996516f8816eaa14e748cee00

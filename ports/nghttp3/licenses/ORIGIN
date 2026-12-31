@@ -1,0 +1,4 @@
+# nghttp3 1.20.0: license texts, copied unchanged from nghttp3-1.20.0-orig.tar.gz
+# file<TAB>path in the source<TAB>sha256
+COPYING	nghttp3-1.20.0/COPYING	58cc3fc8c6d6cb2485ab35eb5918e849b5bf1e56522974e106d7a39a88d61dcd
+THIRD-PARTY-LICENSES.txt	texts of bundled third-party directories, joined (the ==== line before each is its path)	141fdc502d408e8c00350a3c1deccfaf2225cf272b6c0ecb72f97acdff0cadf1

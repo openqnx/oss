@@ -1,0 +1,9 @@
+# bacnet-stack 1.8.0: license texts, copied unchanged from bacnet-stack-1.8.0-orig.tar.gz
+# file<TAB>path in the source<TAB>sha256
+license/Apache-2.0	bacnet-stack-1.8.0/license/Apache-2.0	081031e20f8b6bed430c6b75e8e7b249be2d78a79578c2fd01b5897303164675
+license/BSD-3-CLAUSE	bacnet-stack-1.8.0/license/BSD-3-CLAUSE	7a83b1aeb460458db9a4bd521d7f237c45b1650f6e60ea5ffc71e49472454de3
+license/GCC-exception-2.0	bacnet-stack-1.8.0/license/GCC-exception-2.0	0dca50b78073055447d02e8f6ae4fa94c1d0e6d7fbb4c874c9db5eb960c8b3d4
+license/GPL-2.0	bacnet-stack-1.8.0/license/GPL-2.0	29345f4614f77201f257eff805edfa9a41a581c7e23742f5b3f89cf681eab937
+license/MIT	bacnet-stack-1.8.0/license/MIT	323c587d0ccf10e376f8bf9a7f31fb4ca6078105194b42e0b1e0ee2bc9bde71f
+license/readme.txt	bacnet-stack-1.8.0/license/readme.txt	26748a82ca59f520c863bbc4bed457164107a3b7d1bfdc3f1bba8f7be027db65
+THIRD-PARTY-LICENSES.txt	texts of bundled third-party directories, joined (the ==== line before each is its path)	e416f95d84226870a747b5fe2ef1b3675f38246cd6545a5e492f9606a4071b70

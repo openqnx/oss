@@ -1,0 +1,4 @@
+# spdlog 1.17.0: license texts, copied unchanged from spdlog-1.17.0-orig.tar.gz
+# file<TAB>path in the source<TAB>sha256
+LICENSE	spdlog-1.17.0/LICENSE	d678c20826e1392578508e1c78649a1e3c31bda05ef4388d967dbd654461b140
+THIRD-PARTY-LICENSES.txt	texts of bundled third-party directories, joined (the ==== line before each is its path)	5d1e2dd22167439f05052c07a256ad6cd01042880897e31d55ef1276a0784a20

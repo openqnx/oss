@@ -1,0 +1,7 @@
+apr-util 1.6.6 for QNX SDP 8.0.6, built by the openqnx/oss project (https://github.com/openqnx/oss)
+
+This is a modified version, not the original distribution.
+Original source: https://archive.apache.org/dist/apr/apr-util-1.6.6.tar.bz2
+
+Changes (ports/apr-util/, date of the last change of each patch):
+- 2026-12-24 patches/0001-crypto-openssl-4-no-engine.patch: crypto/openssl: no ENGINE API with OpenSSL 4

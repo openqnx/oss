@@ -1,0 +1,8 @@
+appstream 1.2.4 for QNX SDP 8.0.6, built by the openqnx/oss project (https://github.com/openqnx/oss)
+
+This is a modified version, not the original distribution.
+Original source: https://www.freedesktop.org/software/appstream/releases/AppStream-1.2.4.tar.xz
+
+Changes (ports/appstream/, date of the last change of each patch):
+- 2026-12-25 patches/0001-cross-skip-cli-metainfo.patch: Do not generate appstreamcli's metainfo in a cross build.
+- 2026-12-25 patches/0003-qnx-physical-memory.patch: Determine the physical memory size on QNX with sysconf().

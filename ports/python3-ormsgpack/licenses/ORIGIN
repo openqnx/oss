@@ -1,0 +1,5 @@
+# python3-ormsgpack 1.13.1: license texts, copied unchanged from the files upstream ships in this package
+# file<TAB>path in the source<TAB>sha256
+ormsgpack-1.13.1.dist-info/licenses/LICENSE-APACHE	pkgroot/x86_64/python3-ormsgpack/usr/local/lib/python3.14/site-packages/ormsgpack-1.13.1.dist-info/licenses/LICENSE-APACHE	a60eea817514531668d7e00765731449fe14d059d3249e0bc93b36de45f759f2
+ormsgpack-1.13.1.dist-info/licenses/LICENSE-MIT	pkgroot/x86_64/python3-ormsgpack/usr/local/lib/python3.14/site-packages/ormsgpack-1.13.1.dist-info/licenses/LICENSE-MIT	23f18e03dc49df91622fe2a76176497404e46ced8a715d9d2b67a7446571cca3
+THIRD-PARTY-CRATES.txt	collected from the Rust crates it names	dde9b8a2ff4a333ea0b2ab39da762fa2cf96023a7894440baee98d44eaf26d14

@@ -1,0 +1,712 @@
+QNX 8 support for the nix crate 0.32.0 (target_os = "qnx").
+
+nix has no error numbers, signal list or passwd fields for QNX, so it does
+not compile for it. This is the QNX change of github.com/qnx-ports/nix
+(branch qnx-0.31.4, MIT license like nix), with two edits: the text for error
+numbers without a description of their own, and paths limited to src/ and
+build.rs. QNX has no SA_ONSTACK and SA_RESTART in the libc crate, and no
+SIGINFO.
+
+Upstream-Status: Pending (in the qnx-ports fork)
+
+diff --git a/build.rs b/build.rs
+index eb27943..b53f90b 100644
+--- a/build.rs
++++ b/build.rs
+@@ -8,6 +8,7 @@ fn main() {
+         freebsd: { target_os = "freebsd" },
+         illumos: { target_os = "illumos" },
+         linux: { target_os = "linux" },
++        qnx: { target_os = "qnx" },
+         macos: { target_os = "macos" },
+         netbsd: { target_os = "netbsd" },
+         openbsd: { target_os = "openbsd" },
+diff --git a/src/dir.rs b/src/dir.rs
+index 80bf1b5..12bce6f 100644
+--- a/src/dir.rs
++++ b/src/dir.rs
+@@ -299,6 +299,7 @@ impl Entry {
+                          target_os = "haiku",
+                          target_os = "hurd",
+                          target_os = "cygwin",
++                         target_os = "qnx",
+                          solarish,
+                          linux_android,
+                          apple_targets))] {
+@@ -308,7 +309,8 @@ impl Entry {
+             }
+         }
+         cfg_if! {
+-            if #[cfg(not(any(solarish, target_os = "aix", target_os = "haiku")))] {
++            // QNX: struct dirent has no d_type
++            if #[cfg(not(any(solarish, target_os = "aix", target_os = "haiku", target_os = "qnx")))] {
+                 let type_ = match de.d_type {
+                     libc::DT_FIFO => Some(Type::Fifo),
+                     libc::DT_CHR => Some(Type::CharacterDevice),
+@@ -321,7 +323,7 @@ impl Entry {
+                 };
+             } else {
+                 // illumos, Solaris, and Haiku systems do not have the d_type member at all:
+-                #[cfg(any(solarish, target_os = "aix", target_os = "haiku"))]
++                #[cfg(any(solarish, target_os = "aix", target_os = "haiku", target_os = "qnx"))]
+                 let type_ = None;
+             }
+         }
+diff --git a/src/errno.rs b/src/errno.rs
+index e34b111..a6eb8f4 100644
+--- a/src/errno.rs
++++ b/src/errno.rs
+@@ -49,6 +49,10 @@ cfg_if! {
+         unsafe fn errno_location() -> *mut c_int {
+             unsafe { libc::_Errno() }
+         }
++    } else if #[cfg(any(target_os = "nto", target_os = "qnx"))] {
++        unsafe fn errno_location() -> *mut c_int {
++            unsafe { libc::__get_errno_ptr() }
++        }
+     }
+ }
+ 
+@@ -101,7 +105,7 @@ impl Errno {
+ 
+     pub const fn from_raw(err: i32) -> Errno {
+         #[allow(deprecated)]
+-        from_i32(err)
++        Self::from_i32(err)
+     }
+ 
+     pub fn desc(self) -> &'static str {
+@@ -916,7 +920,8 @@ fn desc(errno: Errno) -> &'static str {
+             solarish,
+             target_os = "haiku",
+             target_os = "hurd",
+-            target_os = "cygwin"
++            target_os = "cygwin",
++            target_os = "qnx"
+         ))]
+         ENOTSUP => "Operation not supported",
+ 
+@@ -1084,6 +1089,10 @@ fn desc(errno: Errno) -> &'static str {
+ 
+         #[cfg(target_os = "hurd")]
+         EGRATUITOUS => "Gratuitous error",
++
++        // error numbers only QNX has
++        #[cfg(any(target_os = "nto", target_os = "qnx"))]
++        _ => "Unknown error",
+     }
+ }
+ 
+@@ -3861,3 +3870,289 @@ mod consts {
+         }
+     }
+ }
++
++#[cfg(any(target_os = "nto", target_os = "qnx"))]
++mod consts {
++    #[derive(Clone, Copy, Debug, Eq, PartialEq)]
++    #[repr(i32)]
++    #[non_exhaustive]
++    pub enum Errno {
++        UnknownErrno = 0,
++        EPERM = libc::EPERM,
++        ENOENT = libc::ENOENT,
++        ESRCH = libc::ESRCH,
++        EINTR = libc::EINTR,
++        EIO = libc::EIO,
++        ENXIO = libc::ENXIO,
++        E2BIG = libc::E2BIG,
++        ENOEXEC = libc::ENOEXEC,
++        ENOTSUP = libc::ENOTSUP,
++        EBADF = libc::EBADF,
++        ECHILD = libc::ECHILD,
++        EAGAIN = libc::EAGAIN,
++        ENOMEM = libc::ENOMEM,
++        EACCES = libc::EACCES,
++        EFAULT = libc::EFAULT,
++        ENOTBLK = libc::ENOTBLK,
++        EBUSY = libc::EBUSY,
++        EEXIST = libc::EEXIST,
++        EXDEV = libc::EXDEV,
++        ENODEV = libc::ENODEV,
++        ENOTDIR = libc::ENOTDIR,
++        EISDIR = libc::EISDIR,
++        EINVAL = libc::EINVAL,
++        ENFILE = libc::ENFILE,
++        EMFILE = libc::EMFILE,
++        ENOTTY = libc::ENOTTY,
++        ETXTBSY = libc::ETXTBSY,
++        EFBIG = libc::EFBIG,
++        ENOSPC = libc::ENOSPC,
++        ESPIPE = libc::ESPIPE,
++        EROFS = libc::EROFS,
++        EMLINK = libc::EMLINK,
++        EPIPE = libc::EPIPE,
++        EDOM = libc::EDOM,
++        ERANGE = libc::ERANGE,
++        ENOMSG = libc::ENOMSG,
++        EIDRM = libc::EIDRM,
++        ECHRNG = libc::ECHRNG,
++        EL2NSYNC = libc::EL2NSYNC,
++        EL3HLT = libc::EL3HLT,
++        EL3RST = libc::EL3RST,
++        ELNRNG = libc::ELNRNG,
++        EUNATCH = libc::EUNATCH,
++        ENOCSI = libc::ENOCSI,
++        EL2HLT = libc::EL2HLT,
++        EDEADLK = libc::EDEADLK,
++        ENOLCK = libc::ENOLCK,
++        ECANCELED = libc::ECANCELED,
++        EDQUOT = libc::EDQUOT,
++        EBADE = libc::EBADE,
++        EBADR = libc::EBADR,
++        EXFULL = libc::EXFULL,
++        ENOANO = libc::ENOANO,
++        EBADRQC = libc::EBADRQC,
++        EBADSLT = libc::EBADSLT,
++        EDEADLOCK = libc::EDEADLOCK,
++        EBFONT = libc::EBFONT,
++        EOWNERDEAD = libc::EOWNERDEAD,
++        ENOSTR = libc::ENOSTR,
++        ENODATA = libc::ENODATA,
++        ETIME = libc::ETIME,
++        ENOSR = libc::ENOSR,
++        ENONET = libc::ENONET,
++        ENOPKG = libc::ENOPKG,
++        EREMOTE = libc::EREMOTE,
++        ENOLINK = libc::ENOLINK,
++        EADV = libc::EADV,
++        ESRMNT = libc::ESRMNT,
++        ECOMM = libc::ECOMM,
++        EPROTO = libc::EPROTO,
++        EMULTIHOP = libc::EMULTIHOP,
++        EBADMSG = libc::EBADMSG,
++        ENAMETOOLONG = libc::ENAMETOOLONG,
++        EOVERFLOW = libc::EOVERFLOW,
++        ENOTUNIQ = libc::ENOTUNIQ,
++        EBADFD = libc::EBADFD,
++        EREMCHG = libc::EREMCHG,
++        ELIBACC = libc::ELIBACC,
++        ELIBBAD = libc::ELIBBAD,
++        ELIBSCN = libc::ELIBSCN,
++        ELIBMAX = libc::ELIBMAX,
++        ELIBEXEC = libc::ELIBEXEC,
++        EILSEQ = libc::EILSEQ,
++        ENOSYS = libc::ENOSYS,
++        ELOOP = libc::ELOOP,
++        ERESTART = libc::ERESTART,
++        ESTRPIPE = libc::ESTRPIPE,
++        ENOTEMPTY = libc::ENOTEMPTY,
++        EUSERS = libc::EUSERS,
++        ENOTRECOVERABLE = libc::ENOTRECOVERABLE,
++        EOPNOTSUPP = libc::EOPNOTSUPP,
++        EFPOS = libc::EFPOS,
++        ESTALE = libc::ESTALE,
++        EINPROGRESS = libc::EINPROGRESS,
++        EALREADY = libc::EALREADY,
++        ENOTSOCK = libc::ENOTSOCK,
++        EDESTADDRREQ = libc::EDESTADDRREQ,
++        EMSGSIZE = libc::EMSGSIZE,
++        EPROTOTYPE = libc::EPROTOTYPE,
++        ENOPROTOOPT = libc::ENOPROTOOPT,
++        EPROTONOSUPPORT = libc::EPROTONOSUPPORT,
++        ESOCKTNOSUPPORT = libc::ESOCKTNOSUPPORT,
++        EPFNOSUPPORT = libc::EPFNOSUPPORT,
++        EAFNOSUPPORT = libc::EAFNOSUPPORT,
++        EADDRINUSE = libc::EADDRINUSE,
++        EADDRNOTAVAIL = libc::EADDRNOTAVAIL,
++        ENETDOWN = libc::ENETDOWN,
++        ENETUNREACH = libc::ENETUNREACH,
++        ENETRESET = libc::ENETRESET,
++        ECONNABORTED = libc::ECONNABORTED,
++        ECONNRESET = libc::ECONNRESET,
++        ENOBUFS = libc::ENOBUFS,
++        EISCONN = libc::EISCONN,
++        ENOTCONN = libc::ENOTCONN,
++        ESHUTDOWN = libc::ESHUTDOWN,
++        ETOOMANYREFS = libc::ETOOMANYREFS,
++        ETIMEDOUT = libc::ETIMEDOUT,
++        ECONNREFUSED = libc::ECONNREFUSED,
++        EHOSTDOWN = libc::EHOSTDOWN,
++        EHOSTUNREACH = libc::EHOSTUNREACH,
++        EBADRPC = libc::EBADRPC,
++        ERPCMISMATCH = libc::ERPCMISMATCH,
++        EPROGUNAVAIL = libc::EPROGUNAVAIL,
++        EPROGMISMATCH = libc::EPROGMISMATCH,
++        EPROCUNAVAIL = libc::EPROCUNAVAIL,
++        ENOREMOTE = libc::ENOREMOTE,
++        ENONDP = libc::ENONDP,
++        EBADFSYS = libc::EBADFSYS,
++        EMORE = libc::EMORE,
++        ECTRLTERM = libc::ECTRLTERM,
++        ENOLIC = libc::ENOLIC,
++        ESRVRFAULT = libc::ESRVRFAULT,
++        EENDIAN = libc::EENDIAN,
++        ESECTYPEINVAL = libc::ESECTYPEINVAL,
++    }
++
++    pub const fn from_i32(e: i32) -> Errno {
++        use self::Errno::*;
++
++        match e {
++            libc::ENOTSUP => ENOTSUP,
++            libc::EPERM => EPERM,
++            libc::ENOENT => ENOENT,
++            libc::ESRCH => ESRCH,
++            libc::EINTR => EINTR,
++            libc::EIO => EIO,
++            libc::ENXIO => ENXIO,
++            libc::E2BIG => E2BIG,
++            libc::ENOEXEC => ENOEXEC,
++            libc::EBADF => EBADF,
++            libc::ECHILD => ECHILD,
++            libc::EAGAIN => EAGAIN,
++            libc::ENOMEM => ENOMEM,
++            libc::EACCES => EACCES,
++            libc::EFAULT => EFAULT,
++            libc::ENOTBLK => ENOTBLK,
++            libc::EBUSY => EBUSY,
++            libc::EEXIST => EEXIST,
++            libc::EXDEV => EXDEV,
++            libc::ENODEV => ENODEV,
++            libc::ENOTDIR => ENOTDIR,
++            libc::EISDIR => EISDIR,
++            libc::EINVAL => EINVAL,
++            libc::ENFILE => ENFILE,
++            libc::EMFILE => EMFILE,
++            libc::ENOTTY => ENOTTY,
++            libc::ETXTBSY => ETXTBSY,
++            libc::EFBIG => EFBIG,
++            libc::ENOSPC => ENOSPC,
++            libc::ESPIPE => ESPIPE,
++            libc::EROFS => EROFS,
++            libc::EMLINK => EMLINK,
++            libc::EPIPE => EPIPE,
++            libc::EDOM => EDOM,
++            libc::ERANGE => ERANGE,
++            libc::ENOMSG => ENOMSG,
++            libc::EIDRM => EIDRM,
++            libc::ECHRNG => ECHRNG,
++            libc::EL2NSYNC => EL2NSYNC,
++            libc::EL3HLT => EL3HLT,
++            libc::EL3RST => EL3RST,
++            libc::ELNRNG => ELNRNG,
++            libc::EUNATCH => EUNATCH,
++            libc::ENOCSI => ENOCSI,
++            libc::EL2HLT => EL2HLT,
++            libc::EDEADLK => EDEADLK,
++            libc::ENOLCK => ENOLCK,
++            libc::ECANCELED => ECANCELED,
++            libc::EDQUOT => EDQUOT,
++            libc::EBADE => EBADE,
++            libc::EBADR => EBADR,
++            libc::EXFULL => EXFULL,
++            libc::ENOANO => ENOANO,
++            libc::EBADRQC => EBADRQC,
++            libc::EBADSLT => EBADSLT,
++            libc::EDEADLOCK => EDEADLOCK,
++            libc::EBFONT => EBFONT,
++            libc::EOWNERDEAD => EOWNERDEAD,
++            libc::ENOSTR => ENOSTR,
++            libc::ENODATA => ENODATA,
++            libc::ETIME => ETIME,
++            libc::ENOSR => ENOSR,
++            libc::ENONET => ENONET,
++            libc::ENOPKG => ENOPKG,
++            libc::EREMOTE => EREMOTE,
++            libc::ENOLINK => ENOLINK,
++            libc::EADV => EADV,
++            libc::ESRMNT => ESRMNT,
++            libc::ECOMM => ECOMM,
++            libc::EPROTO => EPROTO,
++            libc::EMULTIHOP => EMULTIHOP,
++            libc::EBADMSG => EBADMSG,
++            libc::ENAMETOOLONG => ENAMETOOLONG,
++            libc::EOVERFLOW => EOVERFLOW,
++            libc::ENOTUNIQ => ENOTUNIQ,
++            libc::EBADFD => EBADFD,
++            libc::EREMCHG => EREMCHG,
++            libc::ELIBACC => ELIBACC,
++            libc::ELIBBAD => ELIBBAD,
++            libc::ELIBSCN => ELIBSCN,
++            libc::ELIBMAX => ELIBMAX,
++            libc::ELIBEXEC => ELIBEXEC,
++            libc::EILSEQ => EILSEQ,
++            libc::ENOSYS => ENOSYS,
++            libc::ELOOP => ELOOP,
++            libc::ERESTART => ERESTART,
++            libc::ESTRPIPE => ESTRPIPE,
++            libc::ENOTEMPTY => ENOTEMPTY,
++            libc::EUSERS => EUSERS,
++            libc::ENOTRECOVERABLE => ENOTRECOVERABLE,
++            libc::EOPNOTSUPP => EOPNOTSUPP,
++            libc::EFPOS => EFPOS,
++            libc::ESTALE => ESTALE,
++            libc::EINPROGRESS => EINPROGRESS,
++            libc::EALREADY => EALREADY,
++            libc::ENOTSOCK => ENOTSOCK,
++            libc::EDESTADDRREQ => EDESTADDRREQ,
++            libc::EMSGSIZE => EMSGSIZE,
++            libc::EPROTOTYPE => EPROTOTYPE,
++            libc::ENOPROTOOPT => ENOPROTOOPT,
++            libc::EPROTONOSUPPORT => EPROTONOSUPPORT,
++            libc::ESOCKTNOSUPPORT => ESOCKTNOSUPPORT,
++            libc::EPFNOSUPPORT => EPFNOSUPPORT,
++            libc::EAFNOSUPPORT => EAFNOSUPPORT,
++            libc::EADDRINUSE => EADDRINUSE,
++            libc::EADDRNOTAVAIL => EADDRNOTAVAIL,
++            libc::ENETDOWN => ENETDOWN,
++            libc::ENETUNREACH => ENETUNREACH,
++            libc::ENETRESET => ENETRESET,
++            libc::ECONNABORTED => ECONNABORTED,
++            libc::ECONNRESET => ECONNRESET,
++            libc::ENOBUFS => ENOBUFS,
++            libc::EISCONN => EISCONN,
++            libc::ENOTCONN => ENOTCONN,
++            libc::ESHUTDOWN => ESHUTDOWN,
++            libc::ETOOMANYREFS => ETOOMANYREFS,
++            libc::ETIMEDOUT => ETIMEDOUT,
++            libc::ECONNREFUSED => ECONNREFUSED,
++            libc::EHOSTDOWN => EHOSTDOWN,
++            libc::EHOSTUNREACH => EHOSTUNREACH,
++            libc::EBADRPC => EBADRPC,
++            libc::ERPCMISMATCH => ERPCMISMATCH,
++            libc::EPROGUNAVAIL => EPROGUNAVAIL,
++            libc::EPROGMISMATCH => EPROGMISMATCH,
++            libc::EPROCUNAVAIL => EPROCUNAVAIL,
++            libc::ENOREMOTE => ENOREMOTE,
++            libc::ENONDP => ENONDP,
++            libc::EBADFSYS => EBADFSYS,
++            libc::EMORE => EMORE,
++            libc::ECTRLTERM => ECTRLTERM,
++            libc::ENOLIC => ENOLIC,
++            libc::ESRVRFAULT => ESRVRFAULT,
++            libc::EENDIAN => EENDIAN,
++            libc::ESECTYPEINVAL => ESECTYPEINVAL,
++            _ => UnknownErrno,
++        }
++    }
++}
+diff --git a/src/features.rs b/src/features.rs
+index b472f80..ea14093 100644
+--- a/src/features.rs
++++ b/src/features.rs
+@@ -104,6 +104,7 @@ mod os {
+         target_os = "illumos",      // Since ???
+         target_os = "redox",        // Since 1-july-2020
+         target_os = "cygwin",
++        target_os = "qnx",
+ ))]
+ mod os {
+     /// Check if the OS supports atomic close-on-exec for sockets
+diff --git a/src/sys/ioctl/linux.rs b/src/sys/ioctl/linux.rs
+index 067996d..b9ff54d 100644
+--- a/src/sys/ioctl/linux.rs
++++ b/src/sys/ioctl/linux.rs
+@@ -5,8 +5,9 @@ use cfg_if::cfg_if;
+     target_os = "android",
+     target_os = "fuchsia",
+     target_os = "cygwin",
++    target_os = "qnx",
+     target_env = "musl",
+-    target_env = "ohos"
++    target_env = "ohos",
+ ))]
+ #[doc(hidden)]
+ pub type ioctl_num_type = ::libc::c_int;
+@@ -14,6 +15,7 @@ pub type ioctl_num_type = ::libc::c_int;
+     target_os = "android",
+     target_os = "fuchsia",
+     target_os = "cygwin",
++    target_os = "qnx",
+     target_env = "musl",
+     target_env = "ohos"
+ )))]
+diff --git a/src/sys/ioctl/mod.rs b/src/sys/ioctl/mod.rs
+index f8bf616..bbb162e 100644
+--- a/src/sys/ioctl/mod.rs
++++ b/src/sys/ioctl/mod.rs
+@@ -231,7 +231,8 @@ use cfg_if::cfg_if;
+     linux_android,
+     target_os = "fuchsia",
+     target_os = "redox",
+-    target_os = "cygwin"
++    target_os = "cygwin",
++    target_os = "qnx",
+ ))]
+ #[macro_use]
+ mod linux;
+@@ -240,7 +241,8 @@ mod linux;
+     linux_android,
+     target_os = "fuchsia",
+     target_os = "redox",
+-    target_os = "cygwin"
++    target_os = "cygwin",
++    target_os = "qnx"
+ ))]
+ pub use self::linux::*;
+ 
+diff --git a/src/sys/mod.rs b/src/sys/mod.rs
+index bfdf4d0..29254a4 100644
+--- a/src/sys/mod.rs
++++ b/src/sys/mod.rs
+@@ -41,6 +41,7 @@ feature! {
+     target_os = "fuchsia",
+     target_os = "redox",
+     target_os = "cygwin",
++    target_os = "qnx"
+ ))]
+ #[cfg(feature = "ioctl")]
+ #[cfg_attr(docsrs, doc(cfg(feature = "ioctl")))]
+diff --git a/src/sys/resource.rs b/src/sys/resource.rs
+index 4868eac..adc6120 100644
+--- a/src/sys/resource.rs
++++ b/src/sys/resource.rs
+@@ -19,6 +19,7 @@ cfg_if! {
+         bsd,
+         target_os = "android",
+         target_os = "aix",
++        target_os = "qnx",
+         target_os = "illumos",
+         all(target_os = "linux", not(target_env = "gnu")),
+         target_os = "cygwin"
+@@ -51,6 +52,7 @@ libc_enum! {
+             bsd,
+             target_os = "android",
+             target_os = "aix",
++            target_os = "qnx",
+             target_os = "illumos",
+             all(target_os = "linux", not(any(target_env = "gnu", target_env = "uclibc"))),
+             target_os = "cygwin"
+diff --git a/src/sys/signal.rs b/src/sys/signal.rs
+index d85b072..ac9b5ce 100644
+--- a/src/sys/signal.rs
++++ b/src/sys/signal.rs
+@@ -111,7 +111,8 @@ libc_enum! {
+         #[cfg(not(any(linux_android, target_os = "emscripten",
+                       target_os = "fuchsia", target_os = "redox",
+                       target_os = "haiku", target_os = "aix",
+-                      target_os = "solaris", target_os = "cygwin")))]
++                      target_os = "solaris", target_os = "cygwin",
++                      target_os = "nto", target_os = "qnx")))]
+         /// Information request
+         SIGINFO,
+     }
+@@ -191,7 +192,9 @@ impl FromStr for Signal {
+                 target_os = "aix",
+                 target_os = "haiku",
+                 target_os = "solaris",
+-                target_os = "cygwin"
++                target_os = "cygwin",
++                target_os = "nto",
++                target_os = "qnx",
+             )))]
+             "SIGINFO" => Signal::SIGINFO,
+             _ => return Err(Errno::EINVAL),
+@@ -277,7 +280,9 @@ impl Signal {
+                 target_os = "aix",
+                 target_os = "haiku",
+                 target_os = "solaris",
+-                target_os = "cygwin"
++                target_os = "cygwin",
++                target_os = "nto",
++                target_os = "qnx"
+             )))]
+             Signal::SIGINFO => "SIGINFO",
+         }
+@@ -361,7 +366,7 @@ const SIGNALS: [Signal; 30] = [
+     SIGURG, SIGPOLL, SIGIO, SIGSTOP, SIGTSTP, SIGCONT, SIGTTIN, SIGTTOU,
+     SIGVTALRM, SIGPROF, SIGXCPU, SIGXFSZ, SIGTRAP,
+ ];
+-#[cfg(any(target_os = "solaris", target_os = "cygwin"))]
++#[cfg(any(target_os = "solaris", target_os = "cygwin", target_os = "nto", target_os = "qnx"))]
+ #[cfg(feature = "signal")]
+ const SIGNALS: [Signal; 30] = [
+     SIGHUP, SIGINT, SIGQUIT, SIGILL, SIGTRAP, SIGABRT, SIGBUS, SIGFPE, SIGKILL,
+@@ -377,7 +382,9 @@ const SIGNALS: [Signal; 30] = [
+     target_os = "redox",
+     target_os = "haiku",
+     target_os = "solaris",
+-    target_os = "cygwin"
++    target_os = "cygwin",
++    target_os = "nto",
++    target_os = "qnx",
+ )))]
+ #[cfg(feature = "signal")]
+ const SIGNALS: [Signal; 31] = [
+@@ -452,12 +459,14 @@ libc_bitflags! {
+         SA_NODEFER;
+         /// The system will deliver the signal to the process on a signal stack,
+         /// specified by each thread with sigaltstack(2).
++        #[cfg(not(any(target_os = "nto", target_os = "qnx")))]
+         SA_ONSTACK;
+         /// The handler is reset back to the default at the moment the signal is
+         /// delivered.
+         SA_RESETHAND;
+         /// Requests that certain system calls restart if interrupted by this
+         /// signal.  See the man page for complete details.
++        #[cfg(not(any(target_os = "nto", target_os = "qnx")))]
+         SA_RESTART;
+         /// This flag is controlled internally by Nix.
+         SA_SIGINFO;
+@@ -993,7 +1002,9 @@ pub unsafe fn signal(signal: Signal, handler: SigHandler) -> Result<SigHandler>
+         SigHandler::SigDfl => unsafe { libc::signal(signal, libc::SIG_DFL) },
+         SigHandler::SigIgn => unsafe { libc::signal(signal, libc::SIG_IGN) },
+         SigHandler::Handler(handler) => unsafe { libc::signal(signal, handler as libc::sighandler_t) },
+-        #[cfg(not(target_os = "redox"))]
++        #[cfg(any(target_os = "nto", target_os = "qnx"))]
++        SigHandler::SigAction(_) => return Err(Errno::EINVAL),
++        #[cfg(not(any(target_os = "redox", target_os = "nto", target_os = "qnx")))]
+         SigHandler::SigAction(_) => return Err(Errno::ENOTSUP),
+     };
+     Errno::result(res).map(|oldhandler| {
+diff --git a/src/sys/termios.rs b/src/sys/termios.rs
+index 555dfcd..e11da8e 100644
+--- a/src/sys/termios.rs
++++ b/src/sys/termios.rs
+@@ -299,7 +299,7 @@ libc_enum! {
+         B115200,
+         #[cfg(solarish)]
+         B153600,
+-        #[cfg(not(target_os = "aix"))]
++        #[cfg(not(any(target_os = "aix", target_os = "qnx")))]
+         B230400,
+         #[cfg(solarish)]
+         B307200,
+@@ -642,7 +642,7 @@ libc_bitflags! {
+         PARODD;
+         HUPCL;
+         CLOCAL;
+-        #[cfg(not(any(target_os = "redox", target_os = "aix")))]
++        #[cfg(not(any(target_os = "redox", target_os = "aix", target_os = "qnx")))]
+         CRTSCTS;
+         #[cfg(linux_android)]
+         CBAUD;
+@@ -686,7 +686,7 @@ libc_bitflags! {
+         ECHOK;
+         ECHO;
+         ECHONL;
+-        #[cfg(not(any(target_os = "redox", target_os = "cygwin")))]
++        #[cfg(not(any(target_os = "redox", target_os = "cygwin", target_os = "qnx")))]
+         ECHOPRT;
+         #[cfg(not(target_os = "redox"))]
+         ECHOCTL;
+@@ -695,20 +695,21 @@ libc_bitflags! {
+         #[cfg(bsd)]
+         ALTWERASE;
+         IEXTEN;
+-        #[cfg(not(any(target_os = "redox", target_os = "haiku", target_os = "aix", target_os = "cygwin")))]
++        #[cfg(not(any(target_os = "redox", target_os = "haiku", target_os = "aix", target_os = "cygwin", target_os = "qnx")))]
+         EXTPROC;
+         TOSTOP;
+-        #[cfg(not(target_os = "redox"))]
++        #[cfg(not(any(target_os = "redox", target_os = "qnx")))]
+         FLUSHO;
+         #[cfg(bsd)]
+         NOKERNINFO;
+-        #[cfg(not(any(target_os = "redox", target_os = "cygwin")))]
++        #[cfg(not(any(target_os = "redox", target_os = "cygwin", target_os = "qnx")))]
+         PENDIN;
+         NOFLSH;
+         #[cfg(any(linux_android,
+                   target_os = "aix",
+                   target_os = "haiku",
+-                  target_os = "nto"))]
++                  target_os = "nto",
++                  target_os = "qnx"))]
+         XCASE;
+     }
+ }
+diff --git a/src/unistd.rs b/src/unistd.rs
+index 11150bc..d934a35 100644
+--- a/src/unistd.rs
++++ b/src/unistd.rs
+@@ -1961,7 +1961,8 @@ pub fn setgroups(groups: &[Gid]) -> Result<()> {
+         if #[cfg(any(bsd,
+                      solarish,
+                      target_os = "aix",
+-                     target_os = "cygwin"))] {
++                     target_os = "cygwin",
++                     target_os = "qnx",))] {
+             type setgroups_ngroups_t = c_int;
+         } else {
+             type setgroups_ngroups_t = size_t;
+@@ -3516,6 +3517,7 @@ pub struct User {
+         target_os = "hurd",
+         target_os = "emscripten",
+         target_os = "cygwin",
++        target_os = "qnx",
+     )))]
+     pub class: CString,
+     /// Last password change
+@@ -3528,6 +3530,7 @@ pub struct User {
+         target_os = "hurd",
+         target_os = "emscripten",
+         target_os = "cygwin",
++        target_os = "qnx",
+     )))]
+     pub change: libc::time_t,
+     /// Expiration time of account
+@@ -3540,6 +3543,7 @@ pub struct User {
+         target_os = "hurd",
+         target_os = "emscripten",
+         target_os = "cygwin",
++        target_os = "qnx",
+     )))]
+     pub expire: libc::time_t,
+ }
+@@ -3595,6 +3599,7 @@ impl From<&libc::passwd> for User {
+                     target_os = "hurd",
+                     target_os = "emscripten",
+                     target_os = "cygwin",
++                    target_os = "qnx",
+                 )))]
+                 class: CString::new(CStr::from_ptr(pw.pw_class).to_bytes())
+                     .unwrap(),
+@@ -3607,6 +3612,7 @@ impl From<&libc::passwd> for User {
+                     target_os = "hurd",
+                     target_os = "emscripten",
+                     target_os = "cygwin",
++                    target_os = "qnx",
+                 )))]
+                 change: pw.pw_change,
+                 #[cfg(not(any(
+@@ -3618,6 +3624,7 @@ impl From<&libc::passwd> for User {
+                     target_os = "hurd",
+                     target_os = "emscripten",
+                     target_os = "cygwin",
++                    target_os = "qnx",
+                 )))]
+                 expire: pw.pw_expire,
+             }
+@@ -3661,6 +3668,7 @@ impl From<User> for libc::passwd {
+                 target_os = "hurd",
+                 target_os = "emscripten",
+                 target_os = "cygwin",
++                target_os = "qnx",
+             )))]
+             pw_class: u.class.into_raw(),
+             #[cfg(not(any(
+@@ -3672,6 +3680,7 @@ impl From<User> for libc::passwd {
+                 target_os = "hurd",
+                 target_os = "emscripten",
+                 target_os = "cygwin",
++                target_os = "qnx",
+             )))]
+             pw_change: u.change,
+             #[cfg(not(any(
+@@ -3683,11 +3692,12 @@ impl From<User> for libc::passwd {
+                 target_os = "hurd",
+                 target_os = "emscripten",
+                 target_os = "cygwin",
++                target_os = "qnx",
+             )))]
+             pw_expire: u.expire,
+-            #[cfg(solarish)]
++            #[cfg(any(solarish, target_os = "qnx"))]
+             pw_age: CString::new("").unwrap().into_raw(),
+-            #[cfg(any(solarish, target_os = "cygwin"))]
++            #[cfg(any(solarish, target_os = "cygwin", target_os = "qnx"))]
+             pw_comment: CString::new("").unwrap().into_raw(),
+             #[cfg(freebsdlike)]
+             pw_fields: 0,

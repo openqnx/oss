@@ -1,0 +1,19 @@
+nodejs 26.15.1 for QNX SDP 8.0.6, built by the openqnx/oss project (https://github.com/openqnx/oss)
+
+This is a modified version, not the original distribution.
+Original source: https://github.com/nodejs/node.git (v26.15.1)
+
+Changes (ports/nodejs/, date of the last change of each patch):
+- 2026-12-29 patches/0001-qnx-from-qnx-ports.patch: initial qnx support
+- 2026-12-29 patches/0002-aports-remove-unused-openssl-config.patch: QNX build fix from QNX's aports (extra/nodejs/remove-unused-openssl-config.patch).
+- 2026-12-29 patches/0003-aports-v8-no-static-zlib.patch: QNX build fix from QNX's aports (extra/nodejs/v8-no-static-zlib.patch).
+- 2026-12-29 patches/0004-v8config-target-os-fallback-value.patch: V8: give the derived V8_TARGET_OS_* macros the value 1.
+- 2026-12-29 patches/0005-v8-wasm-objects-include-v8config-first.patch: V8: include v8config.h before testing V8_TARGET_OS_LINUX in wasm-objects.cc.
+- 2026-12-29 patches/0006-v8-gyp-host-trap-handler-for-qnx.patch: V8 gyp: trap-handler sources for the host half of a QNX build.
+- 2026-12-29 patches/0007-gyp-ar-response-file.patch: gyp: archive through a response file (argument list too long)
+- 2026-12-29 patches/0008-v8-atomic-ref-for-libcxx-18.patch: v8: std::atomic_ref for C++ libraries without it
+- 2026-12-29 patches/0009-v8-static-assert-in-discarded-branch.patch: v8: static_asserts in discarded branches, for GCC 12
+- 2026-12-29 patches/0010-v8-maglev-constexpr-isfinite.patch: v8: maglev IsSafeInteger with constexpr builtins
+- 2026-12-29 patches/0011-v8-base64-shared-buffer-without-atomic-simdutf.patch: v8: Uint8Array base64 on shared buffers without simdutf's atomic functions
+- 2026-12-29 patches/0012-v8-hex-simd-optional-neon.patch: v8: hex decoding on arm64 without std::optional of a NEON type
+- 2026-12-29 patches/0013-v8-embedded-builtins-4k-alignment.patch: Why: on aarch64 every start of node ended in SIGSEGV inside QNX's dynamic

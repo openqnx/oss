@@ -1,0 +1,4 @@
+# coal 3.0.4: license texts, copied unchanged from https://github.com/coal-library/coal.git v3.0.4
+# file<TAB>path in the source<TAB>sha256
+LICENSE	top/LICENSE	3d9defa37eddab9a3dd929839414ef9736ed8045e9cde817e6468fa620f114e8
+THIRD-PARTY-LICENSES.txt	texts of bundled third-party directories, joined (the ==== line before each is its path)	5d1f59a94a030946076c49de6fbf966471e828fa351f7ed16eac00faf904a838

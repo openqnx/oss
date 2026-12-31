@@ -1,0 +1,4 @@
+# geoip 1.6.12: license texts, copied unchanged from geoip-1.6.12-orig.tar.gz
+# file<TAB>path in the source<TAB>sha256
+COPYING	geoip-1.6.12/COPYING	36b6d3fa47916943fd5fec313c584784946047ec1337a78b440e5992cb595f89
+LICENSE	geoip-1.6.12/LICENSE	d0c01186cb63bcbfded70b18b8271864cfcab29618d4bf35918380d49ce1af3d

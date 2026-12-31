@@ -1,0 +1,10 @@
+python3-maturin 1.17.3 for QNX SDP 8.0.6, built by the openqnx/oss project (https://github.com/openqnx/oss)
+
+This is a modified version, not the original distribution.
+Original source: https://files.pythonhosted.org/packages/98/53/4427f05786a3c7bc83b7bad8ee4ddad0895cd10eb048908673b61318cd24/maturin-1.17.3.tar.gz
+
+Changes (ports/python3-maturin/, date of the last change of each patch):
+- 2026-12-24 crate-patches/target-lexicon-0.13.6-qnx.patch: Teach target-lexicon the QNX 8 target triples of the Rust toolchain used here.
+- 2026-12-24 patches/0001-qnx-target.patch: Build wheels for QNX 8 (target_os "qnx").
+
+Further changes are made by do_patch() in ports/python3-maturin/recipe.sh (2026-12-31).

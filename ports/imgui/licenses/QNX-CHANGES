@@ -1,0 +1,6 @@
+imgui 1.93.1 for QNX SDP 8.0.6, built by the openqnx/oss project (https://github.com/openqnx/oss)
+
+This is a modified version, not the original distribution.
+Original source: https://github.com/ocornut/imgui.git (v1.93.1)
+
+Changes are made by do_patch() in ports/imgui/recipe.sh (2026-12-31).

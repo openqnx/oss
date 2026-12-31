@@ -1,0 +1,4 @@
+# libvorbis 1.3.7: license texts, copied unchanged from libvorbis-1.3.7-orig.tar.gz
+# file<TAB>path in the source<TAB>sha256
+COPYING	libvorbis-1.3.7/COPYING	ec1815db59fcd302846df949d7424876cb2e2dc5ed1606c5fb0b36787b1cf43a
+debian/copyright	libvorbis-1.3.7/debian/copyright	1f6c6b6397d86d20968d7856d6945591b89e4cb64e5fc1ec8b992811f6a65ed8

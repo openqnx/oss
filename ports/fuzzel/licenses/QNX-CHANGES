@@ -1,0 +1,9 @@
+fuzzel 1.15.1 for QNX SDP 8.0.6, built by the openqnx/oss project (https://github.com/openqnx/oss)
+
+This is a modified version, not the original distribution.
+Original source: https://codeberg.org/dnkl/fuzzel.git (1.15.1)
+
+Changes (ports/fuzzel/, date of the last change of each patch):
+- 2026-12-10 patches/0001-qnx-stdlib-min-max.patch: #undef QNX's <stdlib.h> min()/max() before fuzzel's own
+- 2026-12-10 patches/0002-man-pages-need-scdoc.patch: doc: build the manual pages only when scdoc is on the build machine
+- 2026-12-25 patches/0003-qnx-applications-dir-o-directory.patch: xdg: open the applications directories with O_DIRECTORY

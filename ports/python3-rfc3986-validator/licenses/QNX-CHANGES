@@ -1,0 +1,4 @@
+python3-rfc3986-validator 0.1.1 for QNX SDP 8.0.6, built by the openqnx/oss project (https://github.com/openqnx/oss)
+
+The source files are not changed; the program is configured and built for QNX.
+Original source: https://files.pythonhosted.org/packages/9e/51/17023c0f8f1869d8806b979a2bffa3f861f26a3f1a66b094288323fba52f/rfc3986_validator-0.1.1-py2.py3-none-any.whl

@@ -1,0 +1,4 @@
+# libsecret 0.21.8.2: license texts, copied unchanged from libsecret-0.21.8.2-orig.tar.gz
+# file<TAB>path in the source<TAB>sha256
+COPYING	libsecret-0.21.8.2/COPYING	a1a33180d02960ab1c5de36cf20b1a2f0fe9888d83826ad263da5db52f1b183b
+COPYING.TESTS	libsecret-0.21.8.2/COPYING.TESTS	7332b58f6bfc9ef4c15ecd5f9e41e36f5682af71bc17719420e5c02055d77309

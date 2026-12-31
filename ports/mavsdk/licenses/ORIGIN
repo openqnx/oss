@@ -1,0 +1,4 @@
+# mavsdk 4.8.0: license texts, copied unchanged from https://github.com/mavlink/MAVSDK.git v4.8.0
+# file<TAB>path in the source<TAB>sha256
+LICENSE.md	top/LICENSE.md	c9bce02ab9a67875de2b649b9fd09b1a0e6ee11835450428a78465b396ceec68
+THIRD-PARTY-LICENSES.txt	texts of bundled third-party directories, joined (the ==== line before each is its path)	898d3c6c2ee259e3c743b0c4a741b5c6a8a55bf8da167d98600e28fefce33e47

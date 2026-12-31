@@ -1,0 +1,9 @@
+psutil 7.2.2 for QNX SDP 8.0.6, built by the openqnx/oss project (https://github.com/openqnx/oss)
+
+This is a modified version, not the original distribution.
+Original source: https://github.com/giampaolo/psutil.git (release-7.2.2)
+
+Changes (ports/psutil/, date of the last change of each patch):
+- 2026-11-02 patches/0001-qnx-platform-from-qnx-ports.patch: QNX platform module for psutil, from qnx-ports
+- 2026-11-02 patches/0002-qnx-fixes.patch: Fix the QNX module: cross build, Process(), cpu_times
+- 2026-12-29 patches/0003-qnx-sensors-disks-no-false-zeros.patch: QNX: temperatures, partitions, disk I/O, file descriptors; no made-up zeros

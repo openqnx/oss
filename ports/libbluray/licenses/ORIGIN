@@ -1,0 +1,4 @@
+# libbluray 1.5.2: license texts, copied unchanged from libbluray-1.5.2-orig.tar.gz
+# file<TAB>path in the source<TAB>sha256
+COPYING	libbluray-1.5.2/COPYING	b3aa400aca6d2ba1f0bd03bd98d03d1fe7489a3bbb26969d72016360af8a5c9d
+THIRD-PARTY-LICENSES.txt	texts of bundled third-party directories, joined (the ==== line before each is its path)	0abe331024046d7ac62bf56e097d6b604de864e842492f026a3ecf622f9deecd

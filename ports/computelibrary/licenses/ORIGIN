@@ -1,0 +1,7 @@
+# computelibrary 53.3.3: license texts, copied unchanged from computelibrary-53.3.2-orig.tar.gz
+# file<TAB>path in the source<TAB>sha256
+CMakePresets.json.license	computelibrary-53.3.2/CMakePresets.json.license	c87429bf10f8b71f9c8176003c1c9699c66aefc688f88dc355dda221aba89354
+LICENSES/Apache-2.0.txt	computelibrary-53.3.2/LICENSES/Apache-2.0.txt	074e6e32c86a4c0ef8b3ed25b721ca23aca83df277cd88106ef7177c354615ff
+LICENSES/BSD-3-Clause.txt	computelibrary-53.3.2/LICENSES/BSD-3-Clause.txt	5a93d5831e1297ab10fe643e1a631e83be392896da14ee2951285a79012df69d
+LICENSES/MIT.txt	computelibrary-53.3.2/LICENSES/MIT.txt	b05785f9f18e6716bab63424b11454513b9943a222595b70411009202fc592b5
+THIRD-PARTY-LICENSES.txt	texts of bundled third-party directories, joined (the ==== line before each is its path)	7073c399ed8f5a269955f7beae665339ffdc46f28ff070718f894cc11e0cccec

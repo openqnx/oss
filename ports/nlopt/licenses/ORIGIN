@@ -1,0 +1,5 @@
+# nlopt 2.11.0: license texts, copied unchanged from nlopt-2.11.0-orig.tar.gz
+# file<TAB>path in the source<TAB>sha256
+COPYING	nlopt-2.11.0/COPYING	44039a06cc56e0e29e5c8563502ba143bd12bcd9163c00ffa2e1f15a7462cd07
+COPYRIGHT	nlopt-2.11.0/COPYRIGHT	613d6203d16d81a7e0cef29fb83189e667f896ba8239f8cebfd120104c1484c6
+THIRD-PARTY-LICENSES.txt	texts of bundled third-party directories, joined (the ==== line before each is its path)	b67b69bb7a49a1915310e3a2741ed89791725fa881dd09debd1fbef16108eb68

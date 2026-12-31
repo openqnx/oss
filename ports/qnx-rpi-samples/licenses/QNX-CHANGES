@@ -1,0 +1,8 @@
+qnx-rpi-samples 0-git-20261210 for QNX SDP 8.0.6, built by the openqnx/oss project (https://github.com/openqnx/oss)
+
+This is a modified version, not the original distribution.
+
+Changes (ports/qnx-rpi-samples/, date of the last change of each patch):
+- 2026-12-31 patches/0001-rpi-i2c-spi-descriptor-table-lock-and-bounds.patch: rpi_i2c, rpi_spi: release the descriptor lock on every path, check the index
+- 2026-12-31 patches/0002-rpi-ws281x-clear-the-transfer-buffer.patch: rpi_ws281x: clear the whole SPI transfer buffer
+- 2026-12-31 patches/0003-rpi-ws281x-return-code-texts-and-failed-init.patch: rpi_ws281x: texts of the return codes, and the state after a failed init

@@ -1,0 +1,10 @@
+cartographer 2.0.0 for QNX SDP 8.0.6, built by the openqnx/oss project (https://github.com/openqnx/oss)
+
+This is a modified version, not the original distribution.
+Original source: https://github.com/cartographer-project/cartographer.git (2.0.0)
+
+Changes (ports/cartographer/, date of the last change of each patch):
+- 2026-11-02 patches/0001-cmake-optional-tests-protobuf-config.patch: Build without the unit tests; find protobuf through its CMake package.
+- 2026-11-02 patches/0002-absl-thread-annotations.patch: Use abseil's ABSL_-prefixed thread-safety annotations.
+- 2026-11-02 patches/0003-ceres-2.2-manifolds.patch: Use Ceres 2.2's Manifold API instead of LocalParameterization.
+- 2026-12-25 patches/0004-eigen-5-include-dir-from-target.patch: Eigen 5's package file defines only the Eigen3::Eigen target, not EIGEN3_FOUND / EIGEN3_INCLUDE_DIR, so FindEigen3.cmake went on to guess the directory from a fixed list. Take the include directory fr

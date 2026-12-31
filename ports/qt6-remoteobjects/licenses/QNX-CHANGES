@@ -1,0 +1,9 @@
+qt6-remoteobjects 6.8.1 for QNX SDP 8.0.6, built by the openqnx/oss project (https://github.com/openqnx/oss)
+
+This is a modified version, not the original distribution.
+Original source: https://download.qt.io/archive/qt/6.8/6.8.1/submodules/qtremoteobjects-everywhere-src-6.8.1.tar.xz
+
+Changes (ports/qt6-remoteobjects/, date of the last change of each patch):
+- 2026-11-10 patches/0001-qnx-setiov-const.patch: Build the QNX transport with SDP 8's SETIOV_CONST for const buffers
+- 2026-11-10 patches/0002-qnx-own-receive-buffer.patch: QNX transport: keep received data out of QIODevice's own read buffer
+- 2026-11-10 patches/0003-qnx-message-length.patch: QNX transport: read the length the replica sent (srcmsglen), not what MsgReceive copied

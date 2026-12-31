@@ -1,0 +1,5 @@
+# ada-web-server 26.0.0: license texts, copied unchanged from ada-web-server-26.0.0-orig.tar.gz
+# file<TAB>path in the source<TAB>sha256
+COPYING.RUNTIME	ada-web-server-26.0.0/COPYING.RUNTIME	28e85c5aa4af9b4f1dfe6b4817aa3eefb3eaaee7fd735045016f29ccf50276a1
+COPYING3	ada-web-server-26.0.0/COPYING3	8ceb4b9ee5adedde47b31e975c1d90c73ad27b6b165a1dcd80c7c545eb65b903
+THIRD-PARTY-LICENSES.txt	texts of bundled third-party directories, joined (the ==== line before each is its path)	91afe2376b2e5e71cf5f37cee11f2c07d297124f9439f5283503d3733188afaf

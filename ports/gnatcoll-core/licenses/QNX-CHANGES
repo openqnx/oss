@@ -1,0 +1,9 @@
+gnatcoll-core 26.0.0 for QNX SDP 8.0.6, built by the openqnx/oss project (https://github.com/openqnx/oss)
+
+This is a modified version, not the original distribution.
+Original source: https://github.com/AdaCore/gnatcoll-core.git (v26.0.0)
+
+Changes (ports/gnatcoll-core/, date of the last change of each patch):
+- 2026-12-29 patches/0001-qnx8-os-interface.patch: QNX SDP 8.0: values and calls that differ from Linux
+
+Further changes are made by do_patch() in ports/gnatcoll-core/recipe.sh (2026-12-29).

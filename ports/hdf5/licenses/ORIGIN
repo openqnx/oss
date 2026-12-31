@@ -1,0 +1,5 @@
+# hdf5 2.3.1: license texts, copied unchanged from https://github.com/HDFGroup/hdf5.git 2.3.1
+# file<TAB>path in the source<TAB>sha256
+COPYING	top/COPYING	587b532c4c27b64ecff3192d6189e149231934a00c753a401d4559231af7f7a7
+COPYING_LBNL_HDF5	top/COPYING_LBNL_HDF5	b92bc72a342e6dbfa552439adc80945a42168f6bc4a3d81c3618c3bff780db72
+THIRD-PARTY-LICENSES.txt	texts of bundled third-party directories, joined (the ==== line before each is its path)	54a6e8d80c82920581b6f9e4595df7504b08501ffbc917f036ee37657e3f1e96

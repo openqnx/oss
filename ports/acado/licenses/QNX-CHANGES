@@ -1,0 +1,9 @@
+acado 1.2.2_beta for QNX SDP 8.0.6, built by the openqnx/oss project (https://github.com/openqnx/oss)
+
+This is a modified version, not the original distribution.
+Original source: https://github.com/acado/acado.git (v1.2.2beta)
+
+Changes (ports/acado/, date of the last change of each patch):
+- 2026-11-10 patches/0001-no-march-native-cross.patch: Do not add -march=native when cross-compiling
+- 2026-11-10 patches/0002-templates-installed-only.patch: Code generation: only the installed templates when cross-compiling
+- 2026-11-10 patches/0003-templates-in-share.patch: Code generation: install the templates as data (share/acado/templates)

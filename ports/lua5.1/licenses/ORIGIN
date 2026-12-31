@@ -1,0 +1,4 @@
+# lua5.1 5.1.5: license texts, copied unchanged from lua5.1-5.1.5-orig.tar.gz
+# file<TAB>path in the source<TAB>sha256
+COPYRIGHT	lua5.1-5.1.5/COPYRIGHT	ee5e3e82af1e1b543c4f216e399d7c8cfee797711913f349e385101c4ae60a79
+LICENSE-EXCERPT.txt	lua5.1-5.1.5/src/lua.h 365-385 (lines)	e23496d5f31426beff4da7588b82cd122c7f7f1e507904cc2115010cf45030c2

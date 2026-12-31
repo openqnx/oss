@@ -1,0 +1,4 @@
+# perl-mozilla-ca 20261204: license texts, copied unchanged from Mozilla-CA-20261204.tar.gz
+# file<TAB>path in the source<TAB>sha256
+LICENSE-EXCERPT.txt	Mozilla-CA-20261204/META.json, Mozilla-CA-20261204/META.yml, Mozilla-CA-20261204/Makefile.PL, Mozilla-CA-20261204/README	155f50c5f26d90c30fa64e38b2a9ac59b8409efa2545c4eecea110a99a6647d0
+MPL-2.0.txt	SPDX license list 3.27.0 (the source names this license without its text)	66a3107d5ad6a058aab753eaac2047ccb2ed0e39465dd0fe5844da3e300d5172

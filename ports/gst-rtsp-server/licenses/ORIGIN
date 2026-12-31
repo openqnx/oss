@@ -1,0 +1,4 @@
+# gst-rtsp-server 1.28.10: license texts, copied unchanged from gstreamer-1.28.10-orig.tar.gz
+# file<TAB>path in the source<TAB>sha256
+COPYING	gstreamer-1.28.10/subprojects/gst-rtsp-server/COPYING	ad2eec519ebd4b5df86ea84dff24ae3bfa2edea846a703b58902dd221ae375db
+COPYING.LIB	gstreamer-1.28.10/subprojects/gst-rtsp-server/COPYING.LIB	ad2eec519ebd4b5df86ea84dff24ae3bfa2edea846a703b58902dd221ae375db

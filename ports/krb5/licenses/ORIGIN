@@ -1,0 +1,6 @@
+# krb5 1.22.5: license texts, copied unchanged from https://kerberos.org/dist/krb5/1.22/krb5-1.22.5.tar.gz
+# file<TAB>path in the source<TAB>sha256
+NOTICE	krb5-1.22.5/NOTICE	a11085f3471c71bead67a61038d45cb60b306434ccaaaeef2f59ffb4b474077e
+doc/copyright.rst	krb5-1.22.5/doc/copyright.rst	5f0bdbe8d98be3b73752e48b0f1deb57e0573926c6d7d55a44de2b4ac2c181c8
+doc/notice.rst	krb5-1.22.5/doc/notice.rst	8174f89fd792b92bb75d3d9c1bdddbb1689f8f6b8709c21dc1d08952e24d49e6
+THIRD-PARTY-LICENSES.txt	texts of bundled third-party directories, joined (the ==== line before each is its path)	393aed9ab3eb70cc1081ba212d16f2007c42c55a606d5b5d364a5a26c9acc872

@@ -1,0 +1,7 @@
+cups-browsed 2.1.1 for QNX SDP 8.0.6, built by the openqnx/oss project (https://github.com/openqnx/oss)
+
+This is a modified version, not the original distribution.
+Original source: https://github.com/OpenPrinting/cups-browsed/releases/download/2.1.1/cups-browsed-2.1.1.tar.xz
+
+Changes (ports/cups-browsed/, date of the last change of each patch):
+- 2026-12-25 patches/0001-gdbus-codegen-srcdir.patch: Generate cups-notifier from the source directory's XML file.

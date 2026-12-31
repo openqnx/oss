@@ -1,0 +1,48 @@
+==== pydocstyle-6.3.0.dist-info/METADATA (verbatim excerpts, [...]: lines left out)
+
+License: MIT
+Author: Amir Rachum
+Author-email: amir@rachum.com
+Requires-Python: >=3.6
+Classifier: Development Status :: 5 - Production/Stable
+Classifier: Environment :: Console
+Classifier: Intended Audience :: Developers
+Classifier: License :: OSI Approved :: MIT License
+Classifier: Operating System :: OS Independent
+Classifier: Programming Language :: Python :: 3
+Classifier: Programming Language :: Python :: 3.6
+Classifier: Programming Language :: Python :: 3.7
+Classifier: Programming Language :: Python :: 3.8
+Classifier: Programming Language :: Python :: 3.9
+Classifier: Programming Language :: Python :: 3.10
+Classifier: Programming Language :: Python :: 3.11
+Provides-Extra: toml
+Requires-Dist: importlib-metadata (>=2.0.0,<5.0.0) ; python_version < "3.8"
+Requires-Dist: snowballstemmer (>=2.2.0)
+Requires-Dist: tomli (>=1.2.3) ; (python_version < "3.11") and (extra == "toml")
+Project-URL: Documentation, https://www.pydocstyle.org/en/stable/
+Project-URL: Repository, https://github.com/PyCQA/pydocstyle
+Project-URL: Release Notes, https://www.pydocstyle.org/en/stable/release_notes.html
+Description-Content-Type: text/x-rst
+
+pydocstyle - docstring style checker
+====================================
+
+
+.. image:: https://github.com/PyCQA/pydocstyle/workflows/Run%20tests/badge.svg
+    :target: https://github.com/PyCQA/pydocstyle/actions?query=workflow%3A%22Run+tests%22+branch%3Amaster
+
+.. image:: https://readthedocs.org/projects/pydocstyle/badge/?version=latest
+    :target: https://readthedocs.org/projects/pydocstyle/?badge=latest
+    :alt: Documentation Status
+
+.. image:: https://img.shields.io/pypi/pyversions/pydocstyle.svg
+    :target: https://pypi.org/project/pydocstyle
+
+.. image:: https://pepy.tech/badge/pydocstyle
+    :target: https://pepy.tech/project/pydocstyle
+
+.. image:: https://img.shields.io/badge/code%20style-black-000000.svg
+    :target: https://github.com/psf/black
+
+

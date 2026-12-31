@@ -1,0 +1,7 @@
+sqlite-vec 0.1.9 for QNX SDP 8.0.6, built by the openqnx/oss project (https://github.com/openqnx/oss)
+
+This is a modified version, not the original distribution.
+Original source: https://github.com/asg017/sqlite-vec.git (v0.1.9)
+
+Changes (ports/sqlite-vec/, date of the last change of each patch):
+- 2026-12-16 patches/0001-qnx-no-u-int-typedefs.patch: Do not redefine uint8_t/uint16_t/uint64_t from u_int*_t on QNX.

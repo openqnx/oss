@@ -1,0 +1,31 @@
+The C API's shared library on QNX: a soname, and only the C API exported.
+
+mediapipe_tasks_c_shared_library() names the linker options per system. A
+system it does not know gets none: no soname, and every symbol linked in is
+exported -- TensorFlow Lite, XNNPACK, pthreadpool, protobuf and Abseil, under
+the names the packages of those libraries export too, so that a program using
+both would have had the two copies call into each other. QNX gets the
+options of Linux, without --icf, which GNU ld does not have.
+
+Upstream-Status: Pending
+
+diff --git a/mediapipe/tasks/c/mediapipe_tasks_c_shared_library.bzl b/mediapipe/tasks/c/mediapipe_tasks_c_shared_library.bzl
+index ed1e321..a70cc7e 100644
+--- a/mediapipe/tasks/c/mediapipe_tasks_c_shared_library.bzl
++++ b/mediapipe/tasks/c/mediapipe_tasks_c_shared_library.bzl
+@@ -213,6 +213,15 @@ def mediapipe_tasks_c_shared_library(
+                 "-Wl,--version-script=$(execpath %s)" % effective_version_script,
+                 "-Wl,-Bsymbolic",
+             ] + _ELF_SIZE_LINKOPTS,
++            # GNU ld: no --icf.
++            "@platforms//os:qnx": [
++                "-Wl,-soname=lib%s.so" % name,
++                "-Wl,--version-script=$(execpath %s)" % effective_version_script,
++                "-Wl,-Bsymbolic",
++                "-Wl,--gc-sections",
++                "-Wl,--strip-all",
++                "-Wl,--as-needed",
++            ],
+             "@platforms//os:osx": [
+                 "-Wl,-install_name,@rpath/lib%s.dylib" % name,
+                 "-Wl,-exported_symbols_list,$(execpath :%s)" % exported_symbols,

@@ -1,0 +1,7 @@
+python3-jax 0.4.30 for QNX SDP 8.0.6, built by the openqnx/oss project (https://github.com/openqnx/oss)
+
+This is a modified version, not the original distribution.
+Original source: https://github.com/jax-ml/jax/archive/refs/tags/jax-v0.4.30.tar.gz
+
+Changes (ports/python3-jax/, date of the last change of each patch):
+- 2026-12-16 patches/0001-qnx-support.patch: QNX's own port of JAX 0.4.30 (qnx-ports/aports, extra/jax, its qnx.patch on the upstream jax-v0.4.30 archive; the python3-jax and python3-jaxlib packages oss.qnx.com ships): XLA taken from QNX's fork 

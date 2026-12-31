@@ -1,0 +1,4 @@
+# graphene 1.10.8: license texts, copied unchanged from graphene-1.10.8-orig.tar.gz
+# file<TAB>path in the source<TAB>sha256
+LICENSE.txt	graphene-1.10.8/LICENSE.txt	cfd9fd7b2be592d2c0910d32dc1d8910c08dc0670b1d9ce417a82fa9eb788df9
+THIRD-PARTY-LICENSES.txt	texts of bundled third-party directories, joined (the ==== line before each is its path)	fa2402b9da5abb094e2c708dea5d04a63ddf833d72465e3b9d2ebac6c0761f7a

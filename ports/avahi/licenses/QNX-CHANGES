@@ -1,0 +1,10 @@
+avahi 0.9-rc5 for QNX SDP 8.0.6, built by the openqnx/oss project (https://github.com/openqnx/oss)
+
+This is a modified version, not the original distribution.
+Original source: https://github.com/avahi/avahi.git (v0.9-rc5)
+
+Changes (ports/avahi/, date of the last change of each patch):
+- 2026-12-05 patches/0001-qnx-from-qnx-ports.patch: qnx suppport
+- 2026-11-02 patches/0002-nostdinc-builddir-config-h.patch: avahi-common: find config.h in an out-of-tree build with nostdinc
+- 2026-11-02 patches/0003-no-drop-root-runtime-dir.patch: avahi-daemon: --no-drop-root does not need an avahi user for its runtime directory
+- 2026-11-02 patches/0004-sigint-watch-pollin-bits.patch: avahi-utils: accept any POLLIN bit in the signal pipe watch

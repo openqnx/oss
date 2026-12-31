@@ -1,0 +1,4 @@
+# net-snmp 5.9.5.2: license texts, copied unchanged from net-snmp-5.9.5.2-orig.tar.gz
+# file<TAB>path in the source<TAB>sha256
+COPYING	net-snmp-5.9.5.2/COPYING	ed869ea395a1f125819a56676385ab0557a21507764bf56f2943302011381e59
+THIRD-PARTY-LICENSES.txt	texts of bundled third-party directories, joined (the ==== line before each is its path)	d02a0dc32e8a3563b24a5b2dee7da675398a1f0b1533a080d3451028908b3560

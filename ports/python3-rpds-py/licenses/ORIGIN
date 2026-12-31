@@ -1,0 +1,4 @@
+# python3-rpds-py 2026.12.2: license texts, copied unchanged from https://files.pythonhosted.org/packages/df/04/a77c9b884034402146cfca306ee4d350f2d42551f21a4b8a31a51755f740/rpds_py-2026.12.2.tar.gz
+# file<TAB>path in the source<TAB>sha256
+LICENSE	rpds_py-2026.12.2/LICENSE	314e4e91be3baa93c0fb4bccc9e4e97cd643eb839b065af921782c2175fe9909
+THIRD-PARTY-CRATES.txt	collected from the Rust crates it names	b90d19d045639fb6768204f493d715e4a819034b1c8d1ee4d490e4e47ec64b63

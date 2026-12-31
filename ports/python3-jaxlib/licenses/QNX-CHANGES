@@ -1,0 +1,10 @@
+python3-jaxlib 0.4.30 for QNX SDP 8.0.6, built by the openqnx/oss project (https://github.com/openqnx/oss)
+
+This is a modified version, not the original distribution.
+Original source: https://github.com/jax-ml/jax/archive/refs/tags/jax-v0.4.30.tar.gz
+
+Changes (ports/python3-jaxlib/, date of the last change of each patch):
+- 2026-12-16 files/xla-gcc.patch
+- 2026-12-16 patches/0001-qnx-support.patch: QNX's own port of JAX 0.4.30 (qnx-ports/aports, extra/jax, its qnx.patch on the upstream jax-v0.4.30 archive; the python3-jax and python3-jaxlib packages oss.qnx.com ships): XLA taken from QNX's fork 
+- 2026-12-16 patches/0002-wheel-platform-tag-of-the-target.patch: The wheel's platform tag can be that of another system than the one the wheel
+- 2026-12-16 patches/0003-xla-patch-file-for-gcc.patch: XLA is patched for the SDP's GCC when Bazel unpacks it.

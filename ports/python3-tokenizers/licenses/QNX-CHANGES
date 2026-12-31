@@ -1,0 +1,9 @@
+python3-tokenizers 0.23.3 for QNX SDP 8.0.6, built by the openqnx/oss project (https://github.com/openqnx/oss)
+
+This is a modified version, not the original distribution.
+Original source: https://files.pythonhosted.org/packages/e0/7c/2cabb2174e772636683008f2c5621949b645da7d303c596589e84516a184/tokenizers-0.23.3.tar.gz
+
+Changes (ports/python3-tokenizers/, date of the last change of each patch):
+- 2026-12-24 crate-patches/target-lexicon-0.13.6-qnx.patch: Teach target-lexicon the QNX 8 target triples of the Rust toolchain used here.
+
+Further changes are made by do_patch() in ports/python3-tokenizers/recipe.sh (2026-12-24).

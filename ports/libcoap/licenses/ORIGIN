@@ -1,0 +1,5 @@
+# libcoap 4.3.5a: license texts, copied unchanged from libcoap-4.3.5a-orig.tar.gz
+# file<TAB>path in the source<TAB>sha256
+COPYING	libcoap-4.3.5a/COPYING	09dd86a017bad210527085008cbf706609c58210897b69845af14099577e7eb7
+LICENSE	libcoap-4.3.5a/LICENSE	1ba383ac337111d18334b2e230d02831b60913d137c3b653585d8e8675824111
+THIRD-PARTY-LICENSES.txt	texts of bundled third-party directories, joined (the ==== line before each is its path)	78c9ccf766c6317a481a62801a4170300458f36d99ae975c4072c11cf2644c97

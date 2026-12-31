@@ -1,0 +1,7 @@
+mender 5.2.1 for QNX SDP 8.0.6, built by the openqnx/oss project (https://github.com/openqnx/oss)
+
+This is a modified version, not the original distribution.
+Original source: https://github.com/mendersoftware/mender.git (5.2.1)
+
+Changes (ports/mender/, date of the last change of each patch):
+- 2026-12-06 patches/0001-qnx-prefix-paths.patch: QNX: the default configuration directory and the data directory (update modules, identity and inventory scripts) under the install prefix -- <prefix>/etc/mender and <prefix>/share/mender -- instead of

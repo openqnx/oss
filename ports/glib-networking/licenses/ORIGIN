@@ -1,0 +1,4 @@
+# glib-networking 2.90.1: license texts, copied unchanged from glib-networking-2.90.1-orig.tar.gz
+# file<TAB>path in the source<TAB>sha256
+COPYING	glib-networking-2.90.1/COPYING	dc626520dcd53a22f727af3ee42c770e56c97a64fe3adb063799d8ab032fe551
+LICENSE_EXCEPTION	glib-networking-2.90.1/LICENSE_EXCEPTION	85685a53e87aa7d3a70016856b646ad1b09c8e636295241f9f7c2d55cd7f05ce

@@ -1,0 +1,10 @@
+ntttcp-for-linux 1.4.0-git-20230613 for QNX SDP 8.0.6, built by the openqnx/oss project (https://github.com/openqnx/oss)
+
+This is a modified version, not the original distribution.
+Original source: https://github.com/microsoft/ntttcp-for-linux.git (b483afe00b9b095e8bf56c01308d81aeae0cb53c)
+
+Changes (ports/ntttcp-for-linux/, date of the last change of each patch):
+- 2026-12-05 patches/0001-qnx-from-qnx-ports.patch: ntttcp: QNX build support for till CI-b483afe
+- 2026-11-02 patches/0002-qnx-runmask.patch: Set CPU affinity on QNX with a proper ThreadCtl() run mask.
+- 2026-11-02 patches/0003-receiver-wait-timeout.patch: Let the TCP receiver threads notice the end of a test.
+- 2026-11-02 patches/0004-qnx-no-linux-proc.patch: Do not report Linux-only /proc files as errors on QNX.

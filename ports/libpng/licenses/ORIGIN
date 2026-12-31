@@ -1,0 +1,6 @@
+# libpng 1.6.59: license texts, copied unchanged from libpng-1.6.59-orig.tar.gz
+# file<TAB>path in the source<TAB>sha256
+LICENSE	libpng-1.6.59/LICENSE	bdb0a645ea18c60507d0368379b1ac5474b92255fcc2d115e07486a7672ba526
+LICENSES/MIT-0.txt	libpng-1.6.59/LICENSES/MIT-0.txt	8876cdca96eb380d16d5ea32bf4529d85e87dedc7765ae2861a9bec7f34acbed
+LICENSES/MIT.txt	libpng-1.6.59/LICENSES/MIT.txt	508a77d2e7b51d98adeed32648ad124b7b30241a8e70b2e72c99f92d8e5874d1
+THIRD-PARTY-LICENSES.txt	texts of bundled third-party directories, joined (the ==== line before each is its path)	1e33657183c8a060f58e6295592a6ca82cbb2033b20f96ca21dcb8150dbf8b77

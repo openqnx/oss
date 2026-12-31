@@ -1,0 +1,12 @@
+epiphany 43.1 for QNX SDP 8.0.6, built by the openqnx/oss project (https://github.com/openqnx/oss)
+
+This is a modified version, not the original distribution.
+Original source: https://download.gnome.org/sources/epiphany/43/epiphany-43.1.tar.xz
+
+Changes (ports/epiphany/, date of the last change of each patch):
+- 2026-12-05 patches/0001-aports-001-fix-missing-function-getrandom.patch: QNX change from QNX's aports (extra/epiphany/001-fix-missing-function-getrandom.patch).
+- 2026-10-30 patches/0002-aports-002-fix-navigation-button-timeout-crash.patch: QNX change from QNX's aports (extra/epiphany/002-fix-navigation-button-timeout-crash.patch).
+- 2026-10-30 patches/0003-aports-003-use-posix-spawn-for-fork-safety.patch: QNX change from QNX's aports (extra/epiphany/003-use-posix-spawn-for-fork-safety.patch).
+- 2026-10-30 patches/0004-help-only-with-itstool.patch: Build the help pages only when itstool is available.
+- 2026-10-30 patches/0005-qnx-locale-objects.patch: Emulate newlocale()/uselocale() on QNX with setlocale().
+- 2026-12-25 patches/0006-nettle-4-hkdf.patch: sync: build against Nettle 4 (hkdf_extract takes no digest size).

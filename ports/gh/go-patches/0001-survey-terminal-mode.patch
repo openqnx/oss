@@ -1,0 +1,40 @@
+QNX has no system call numbers: read and set the terminal mode with the ioctl
+calls of golang.org/x/sys/unix, which go through libc.
+
+--- a/vendor/github.com/AlecAivazis/survey/v2/terminal/runereader_posix.go
++++ b/vendor/github.com/AlecAivazis/survey/v2/terminal/runereader_posix.go
+@@ -14,7 +14,6 @@
+ 	"bytes"
+ 	"fmt"
+ 	"syscall"
+-	"unsafe"
+ )
+ 
+ const (
+@@ -45,7 +44,7 @@
+ 
+ // For reading runes we just want to disable echo.
+ func (rr *RuneReader) SetTermMode() error {
+-	if _, _, err := syscall.Syscall6(syscall.SYS_IOCTL, uintptr(rr.stdio.In.Fd()), ioctlReadTermios, uintptr(unsafe.Pointer(&rr.state.term)), 0, 0, 0); err != 0 {
++	if err := ioctlReadTermios(int(rr.stdio.In.Fd()), &rr.state.term); err != nil {
+ 		return err
+ 	}
+ 
+@@ -57,7 +56,7 @@
+ 	newState.Cc[syscall.VMIN] = 1
+ 	newState.Cc[syscall.VTIME] = 0
+ 
+-	if _, _, err := syscall.Syscall6(syscall.SYS_IOCTL, uintptr(rr.stdio.In.Fd()), ioctlWriteTermios, uintptr(unsafe.Pointer(&newState)), 0, 0, 0); err != 0 {
++	if err := ioctlWriteTermios(int(rr.stdio.In.Fd()), &newState); err != nil {
+ 		return err
+ 	}
+ 
+@@ -65,7 +64,7 @@
+ }
+ 
+ func (rr *RuneReader) RestoreTermMode() error {
+-	if _, _, err := syscall.Syscall6(syscall.SYS_IOCTL, uintptr(rr.stdio.In.Fd()), ioctlWriteTermios, uintptr(unsafe.Pointer(&rr.state.term)), 0, 0, 0); err != 0 {
++	if err := ioctlWriteTermios(int(rr.stdio.In.Fd()), &rr.state.term); err != nil {
+ 		return err
+ 	}
+ 	return nil

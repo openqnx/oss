@@ -1,0 +1,5 @@
+# bash 5.3.9: license texts, copied unchanged from bash-5.3.9-orig.tar.gz
+# file<TAB>path in the source<TAB>sha256
+COPYING	bash-5.3.9/COPYING	8ceb4b9ee5adedde47b31e975c1d90c73ad27b6b165a1dcd80c7c545eb65b903
+doc/fdl.texi	bash-5.3.9/doc/fdl.texi	a7e43ea88ee8fc4722d38482fd1a14c12bfbe2f0512d61980c810627b19cdce5
+doc/fdl.txt	bash-5.3.9/doc/fdl.txt	4748f03ed2dbcc14cde6ebc30799899c403e356a7465dc30fcf2b80c45fc0059

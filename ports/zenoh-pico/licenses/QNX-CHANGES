@@ -1,0 +1,8 @@
+zenoh-pico 1.10.2 for QNX SDP 8.0.6, built by the openqnx/oss project (https://github.com/openqnx/oss)
+
+This is a modified version, not the original distribution.
+Original source: https://github.com/eclipse-zenoh/zenoh-pico.git (1.10.2)
+
+Changes (ports/zenoh-pico/, date of the last change of each patch):
+- 2026-12-05 patches/0001-port-QNX7.1-8.0.patch: port QNX7.1/8.0
+- 2026-11-24 patches/0003-qnx-urandom.patch: QNX: take random numbers from /dev/urandom, not unseeded random()

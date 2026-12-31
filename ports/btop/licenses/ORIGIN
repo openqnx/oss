@@ -1,0 +1,4 @@
+# btop 1.4.8: license texts, copied unchanged from btop-1.4.8-orig.tar.gz
+# file<TAB>path in the source<TAB>sha256
+LICENSE	btop-1.4.8/LICENSE	cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30
+THIRD-PARTY-LICENSES.txt	texts of bundled third-party directories, joined (the ==== line before each is its path)	47e1a6af647a49d103f0319fe5fb82d8b0dbede06119d6e002d8a9e3b424c172

@@ -1,0 +1,4 @@
+python3-langchain-core 1.9.8 for QNX SDP 8.0.6, built by the openqnx/oss project (https://github.com/openqnx/oss)
+
+The source files are not changed; the program is configured and built for QNX.
+Original source: https://files.pythonhosted.org/packages/be/69/8db7e923dbb296cff5d16ff27c52fc524aff977a7b4a7ec0ee427be2253c/langchain_core-1.9.8-py3-none-any.whl

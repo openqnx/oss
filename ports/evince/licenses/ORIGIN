@@ -1,0 +1,4 @@
+# evince 48.7: license texts, copied unchanged from https://download.gnome.org/sources/evince/48/evince-48.7.tar.xz
+# file<TAB>path in the source<TAB>sha256
+COPYING	evince-48.7/COPYING	7d6a76d2527374107026592bf4892edbed5cf46165d298721e4468e8d4382ad0
+THIRD-PARTY-LICENSES.txt	texts of bundled third-party directories, joined (the ==== line before each is its path)	165adac006952864c1d500733b1edbc11633357f9b14cbf65baff2d5ef7f25b4

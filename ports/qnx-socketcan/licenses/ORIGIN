@@ -1,0 +1,4 @@
+# qnx-socketcan 1.0: license texts, copied unchanged from qnx-socketcan-1.0-orig.tar.gz
+# file<TAB>path in the source<TAB>sha256
+BSD-3-Clause	qnx-socketcan-1.0/BSD-3-Clause	c3dc748f5e725cf5ed89784fe78e4ff1b05d309bf1e7ade4c572e8fde1b8406c
+GPL-2.0-only.txt	qnx-socketcan-1.0/GPL-2.0-only.txt	995a31f60a9ddb4c609214cc7d17ca94cc3cbc7f37e1e64dba81e7f8ea9d4f91

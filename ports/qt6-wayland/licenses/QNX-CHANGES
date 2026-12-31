@@ -1,0 +1,7 @@
+qt6-wayland 6.8.1 for QNX SDP 8.0.6, built by the openqnx/oss project (https://github.com/openqnx/oss)
+
+This is a modified version, not the original distribution.
+Original source: https://download.qt.io/archive/qt/6.8/6.8.1/submodules/qtwayland-everywhere-src-6.8.1.tar.xz
+
+Changes (ports/qt6-wayland/, date of the last change of each patch):
+- 2026-11-10 patches/0001-qnx-egl-platform-wayland-test.patch: Decide Wayland EGL on QNX with qtwayland's own EGL test, not a qtbase feature 6.8 lacks

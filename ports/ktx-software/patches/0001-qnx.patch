@@ -1,0 +1,112 @@
+QNX support
+
+- CMake calls the QNX compiler driver "QCC"; the build stops for a compiler it
+  does not know. The compiler is GCC, so take the options for GNU, among them
+  -ffp-contract=off, which upstream needs for the same encoder output on every
+  processor.
+- dlopen() is in libc: link CMAKE_DL_LIBS (empty on QNX), not "dl".
+- lib/gl_funcs.c, lib/vk_funcs.c: QNX is a "UNIX" (dlsym).
+- lib/writer2.c: use the file's own strnstr(); QNX's libc has none.
+- the installed Zstandard: its headers are found before upstream's zstd_errors.h
+  and do not fit the bundled 1.5.5; the bundled copy would also have exported
+  its functions from libktx next to those of libzstd.so.
+- the bundled fmt before an installed one of another version.
+The changes in lib/ are from the qnx-ports fork (github.com/qnx-ports/KTX-Software,
+branch qnx-v4.3.2, commit cc40bc7 by Ethan Leir).
+
+Upstream-Status: Pending
+
+--- a/CMakeLists.txt
++++ b/CMakeLists.txt
+@@ -205,6 +205,14 @@ project(KTX-Software
+     DESCRIPTION "Libraries and tools to create and read KTX image texture files."
+ )
+ 
++# CMake calls the QNX compiler driver "QCC"; the compiler is GCC and takes the
++# options this file chooses for GNU (among them -ffp-contract=off).
++if(CMAKE_CXX_COMPILER_ID STREQUAL "QCC")
++    set(CMAKE_C_COMPILER_ID GNU)
++    set(CMAKE_CXX_COMPILER_ID GNU)
++    set(CMAKE_CXX_COMPILER_FRONTEND_VARIANT GNU)
++endif()
++
+ include(GNUInstallDirs) # Must be after project.
+ include(CTest)          #           "
+ 
+@@ -518,6 +526,11 @@ if(APPLE OR LINUX OR WIN32)
+     endif()
+ endif()
+ 
++# The installed Zstandard instead of the copy in external/basisu/zstd.
++if(CMAKE_SYSTEM_NAME STREQUAL "QNX")
++    list(REMOVE_ITEM KTX_MAIN_SRC external/basisu/zstd/zstd.c)
++endif()
++
+ set(KTX_BASISU_INCLUDE_DIRS
+     $<BUILD_INTERFACE:${CMAKE_CURRENT_SOURCE_DIR}/external/basisu/transcoder>
+ )
+@@ -608,7 +621,7 @@ macro(common_libktx_settings target enable_write library_type)
+         ${KTX_BASISU_INCLUDE_DIRS}
+         external
+ 
+-        $<BUILD_INTERFACE:${CMAKE_CURRENT_SOURCE_DIR}/external/basisu/zstd>
++        $<$<NOT:$<PLATFORM_ID:QNX>>:$<BUILD_INTERFACE:${CMAKE_CURRENT_SOURCE_DIR}/external/basisu/zstd>>
+         $<INSTALL_INTERFACE:external/basisu/zstd>
+ 
+         $<BUILD_INTERFACE:${CMAKE_CURRENT_SOURCE_DIR}/utils>
+@@ -748,7 +761,8 @@ macro(common_libktx_settings target enable_write library_type)
+         target_link_libraries(
+             ${target}
+             PRIVATE
+-            dl
++            ${CMAKE_DL_LIBS}
++            $<$<PLATFORM_ID:QNX>:zstd>
+             Threads::Threads
+         )
+     endif()
+@@ -1315,7 +1329,12 @@ if((KTX_FEATURE_TOOLS OR KTX_FEATURE_TESTS) AND NOT TARGET fmt::fmt)
+     # Always build fmt static
+     set(BUILD_SHARED_LIBS OFF)
+     set(FMT_INSTALL OFF)
++    if(CMAKE_SYSTEM_NAME STREQUAL "QNX")
++        # -I: an installed fmt is found before -isystem directories
++        set(FMT_SYSTEM_HEADERS OFF)
++    else()
+     set(FMT_SYSTEM_HEADERS ON)
++    endif()
+     add_subdirectory(external/fmt)
+     set(BUILD_SHARED_LIBS ${BUILD_SHARED_LIBS_RESET})
+ endif()
+--- a/lib/gl_funcs.c
++++ b/lib/gl_funcs.c
+@@ -23,7 +23,7 @@
+ #undef WINDOWS
+ #define WINDOWS 1
+ #endif
+-#if defined(__FreeBSD__) || defined(__NetBSD__) || defined(__OpenBSD__) || defined(__bsdi__) || defined(__DragonFly__)
++#if defined(__FreeBSD__) || defined(__NetBSD__) || defined(__OpenBSD__) || defined(__bsdi__) || defined(__DragonFly__) || defined(__QNX__)
+ #undef UNIX
+ #define UNIX 1
+ #endif
+--- a/lib/vk_funcs.c
++++ b/lib/vk_funcs.c
+@@ -23,7 +23,7 @@
+ #undef WINDOWS
+ #define WINDOWS 1
+ #endif
+-#if defined(__FreeBSD__) || defined(__NetBSD__) || defined(__OpenBSD__) || defined(__bsdi__) || defined(__DragonFly__)
++#if defined(__FreeBSD__) || defined(__NetBSD__) || defined(__OpenBSD__) || defined(__bsdi__) || defined(__DragonFly__) || defined(__QNX__)
+ #undef UNIX
+ #define UNIX 1
+ #endif
+--- a/lib/writer2.c
++++ b/lib/writer2.c
+@@ -54,7 +54,7 @@
+  * @{
+  */
+ 
+-#if defined(_WIN32) || defined(linux) || defined(__linux) || defined(__linux__) || defined(__EMSCRIPTEN__)
++#if defined(_WIN32) || defined(linux) || defined(__linux) || defined(__linux__) || defined(__EMSCRIPTEN__) || defined(__QNX__)
+ /** @internal
+  * @~English
+  * @brief strnstr for Windows, Linux and Emscripten.

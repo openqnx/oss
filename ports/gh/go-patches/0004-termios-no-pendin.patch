@@ -1,0 +1,10 @@
+QNX has no PENDIN terminal mode.
+
+--- a/vendor/github.com/charmbracelet/x/termios/termios.go
++++ b/vendor/github.com/charmbracelet/x/termios/termios.go
+@@ -245,5 +245,4 @@
+ 	IEXTEN:  syscall.IEXTEN,
+ 	ECHOCTL: syscall.ECHOCTL,
+ 	ECHOKE:  syscall.ECHOKE,
+-	PENDIN:  syscall.PENDIN,
+ }

@@ -1,0 +1,7 @@
+cairo 1.18.6 for QNX SDP 8.0.6, built by the openqnx/oss project (https://github.com/openqnx/oss)
+
+This is a modified version, not the original distribution.
+Original source: https://gitlab.freedesktop.org/cairo/cairo.git (1.18.6)
+
+Changes (ports/cairo/, date of the last change of each patch):
+- 2026-10-30 patches/0001-xlib-no-mitshm-without-sysv-shm.patch: cairo-xlib: build without MIT-SHM where the platform has no SysV shm.

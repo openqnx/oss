@@ -1,0 +1,7 @@
+# gdb 14.2: license texts, copied unchanged from gdb-14.2-orig.tar.gz
+# file<TAB>path in the source<TAB>sha256
+COPYING	gdb-14.2/COPYING	231f7edcc7352d7734a96eef0b8030f77982678c516876fcb81e25b32d68564c
+COPYING.LIB	gdb-14.2/COPYING.LIB	56bdea73b6145ef6ac5259b3da390b981d840c24cb03b8e1cbc678de7ecfa18d
+COPYING3	gdb-14.2/COPYING3	8ceb4b9ee5adedde47b31e975c1d90c73ad27b6b165a1dcd80c7c545eb65b903
+COPYING3.LIB	gdb-14.2/COPYING3.LIB	a853c2ffec17057872340eee242ae4d96cbf2b520ae27d903e1b2fef1a5f9d1c
+THIRD-PARTY-LICENSES.txt	texts of bundled third-party directories, joined (the ==== line before each is its path)	26fa7bdf7af77c3e59221ef3c5d80ad3c0ee0b67fd9734d480854dd4830e835a

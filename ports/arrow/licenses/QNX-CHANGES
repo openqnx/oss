@@ -1,0 +1,11 @@
+arrow 27.0.0 for QNX SDP 8.0.6, built by the openqnx/oss project (https://github.com/openqnx/oss)
+
+This is a modified version, not the original distribution.
+Original source: https://archive.apache.org/dist/arrow/arrow-27.0.0/apache-arrow-27.0.0.tar.gz
+
+Changes (ports/arrow/, date of the last change of each patch):
+- 2026-12-29 patches/0001-qnx-compiler-driver-is-gnu.patch: QNX: accept the QNX compiler driver as a GNU compiler
+- 2026-12-29 patches/0002-qnx-total-memory.patch: QNX: report the installed memory
+- 2026-12-29 patches/0003-qnx-zoneinfo-directory.patch: Find the time zone database of the tzdata port on QNX
+
+Further changes are made by do_patch() in ports/arrow/recipe.sh (2026-12-29).

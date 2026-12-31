@@ -1,0 +1,4 @@
+# wireshark 5.0.1: license texts, copied unchanged from wireshark-5.0.1-orig.tar.gz
+# file<TAB>path in the source<TAB>sha256
+COPYING	wireshark-5.0.1/COPYING	edaef632cbb643e4e7a221717a6c441a4c1a7c918e6e4d56debc3d8739b233f6
+THIRD-PARTY-LICENSES.txt	texts of bundled third-party directories, joined (the ==== line before each is its path)	ed648b32df60914eba212ffbd47b5d9b139a9aa898d4a6042e9ae553673bf1a0

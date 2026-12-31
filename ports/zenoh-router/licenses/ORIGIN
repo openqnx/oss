@@ -1,0 +1,5 @@
+# zenoh-router 1.10.2: license texts, copied unchanged from zenoh-router-1.10.2-orig.tar.gz
+# file<TAB>path in the source<TAB>sha256
+LICENSE	zenoh-router-1.10.2/LICENSE	01a44774f7b1a453595c7c6d7f7308284ba6a1059dc49e14dad6647e1d44a338
+NOTICE.md	zenoh-router-1.10.2/NOTICE.md	02e4bf9ebd5cd19d726e8158659b60caf2c0e5077a2d330d41e506f50570f3b1
+THIRD-PARTY-CRATES.txt	collected from the Rust crates it names	89c3037a7bf4b83886d09cbb39a31095b7967ddbfc31332027998c0a4336dd62

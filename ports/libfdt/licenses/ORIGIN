@@ -1,0 +1,5 @@
+# libfdt 1.8.1: license texts, copied unchanged from libfdt-1.8.1-orig.tar.gz
+# file<TAB>path in the source<TAB>sha256
+BSD-2-Clause	libfdt-1.8.1/BSD-2-Clause	6313108c23efffa36948f8b2cff1560a5935373b527b0e1a837cc77e6ed1bacd
+GPL	libfdt-1.8.1/GPL	8177f97513213526df2cf6184d8ff986c675afb514d4e68a404010521b880643
+README.license	libfdt-1.8.1/README.license	8a516adc332c25503be9de4a511f9fce45370761a67046811b1c5a5268f2327a

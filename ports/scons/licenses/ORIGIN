@@ -1,0 +1,5 @@
+# scons 4.11.1: license texts, copied unchanged from scons-4.11.1-py3-none-any.whl
+# file<TAB>path in the source<TAB>sha256
+LICENSE	scons-4.11.1.dist-info/licenses/LICENSE	2f6ac9a1fc98394d18b80dba9bedb9d5626006d44db3fecf7cf3e21cff7e8b1c
+SCons/Tool/docbook/docbook-xsl-1.76.1/COPYING	scons-4.11.1.dist-info/licenses/SCons/Tool/docbook/docbook-xsl-1.76.1/COPYING	fb2072a648da193dd85c59c89123d882e727e54db96446f52d727815a36f1e7d
+THIRD-PARTY-LICENSES.txt	texts of bundled third-party directories, joined (the ==== line before each is its path)	1ab7bdfffa988773b0dca76b8cc00032d4cf2a2a3360e78dbed62fd4ba4d2147

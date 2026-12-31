@@ -1,0 +1,31 @@
+Build with Nettle 4.
+
+Its digest functions no longer take the length: they always write the whole
+digest, which is the length aria2 asked for.
+
+Upstream-Status: suitable for upstream
+
+diff --git a/src/LibnettleMessageDigestImpl.cc b/src/LibnettleMessageDigestImpl.cc
+index c6c2d7c..ff76a54 100644
+--- a/src/LibnettleMessageDigestImpl.cc
++++ b/src/LibnettleMessageDigestImpl.cc
+@@ -35,6 +35,7 @@
+ 
+ #include "MessageDigestImpl.h"
+ 
++#include <nettle/version.h>
+ #include <nettle/nettle-meta.h>
+ 
+ #include "Adler32MessageDigestImpl.h"
+@@ -69,7 +70,11 @@ public:
+   }
+   virtual void digest(unsigned char* md) CXX11_OVERRIDE
+   {
++#if NETTLE_VERSION_MAJOR >= 4
++    hash->digest(ctx_.get(), md);
++#else  // NETTLE_VERSION_MAJOR < 4
+     hash->digest(ctx_.get(), getDigestLength(), md);
++#endif // NETTLE_VERSION_MAJOR < 4
+   }
+ 
+ private:

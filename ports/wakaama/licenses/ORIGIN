@@ -1,0 +1,6 @@
+# wakaama 20260526: license texts, copied unchanged from wakaama-20260526-orig.tar.gz
+# file<TAB>path in the source<TAB>sha256
+LICENSE.BSD-3-Clause	wakaama-20260526/LICENSE.BSD-3-Clause	c82618f4f87121f5601ae0cfed623e68e580506ec159f2eec4fc6877b191d2ea
+LICENSE.EPL-2	wakaama-20260526/LICENSE.EPL-2	2d460a969aff423fce2dfda6ff3a1e93a8e61cf08c6022f6e3f56edb3f870c87
+NOTICE.md	wakaama-20260526/NOTICE.md	fcc52612f8d5db6c6ae200a2b4a9fa4f4a34121362757f0507fd2366610fcb08
+THIRD-PARTY-LICENSES.txt	texts of bundled third-party directories, joined (the ==== line before each is its path)	aafa2a4deb542f77b125e169ffb7203f184e42ff923f1840b0d2b1f3f147e395

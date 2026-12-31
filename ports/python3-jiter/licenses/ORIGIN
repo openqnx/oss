@@ -1,0 +1,4 @@
+# python3-jiter 0.21.0: license texts, copied unchanged from jiter-0.21.0.tar.gz
+# file<TAB>path in the source<TAB>sha256
+LICENSE	jiter-0.21.0/LICENSE	7c7134b9f7b978c03fca875517cf398db91f19bbb8109b6685e742aa3f57468e
+THIRD-PARTY-CRATES.txt	collected from the Rust crates it names	2c15f56a63127d15deda98e6ef6a7fdd83be28fb266476151b96dd33a2ee3d8a

@@ -1,0 +1,9 @@
+gdb 14.2 for QNX SDP 8.0.6, built by the openqnx/oss project (https://github.com/openqnx/oss)
+
+This is a modified version, not the original distribution.
+Original source: https://ftp.gnu.org/gnu/gdb/gdb-14.2.tar.xz
+
+Changes (ports/gdb/, date of the last change of each patch):
+- 2026-12-31 patches/0001-aports-0001-qnx-gdb-changes.patch: QNX change from QNX's aports (extra/gdb/0001-qnx-gdb-changes.patch), reduced.
+- 2026-12-05 patches/0002-aports-0002-qnx-fix-registers.patch: QNX change from QNX's aports (extra/gdb/0002-qnx-fix-registers.patch).
+- 2026-12-31 patches/0003-keep-executable-when-core-program-name-unknown.patch: Keep the executable when the program name of a core file is not known.

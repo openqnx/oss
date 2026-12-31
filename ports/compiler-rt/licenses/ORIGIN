@@ -1,0 +1,4 @@
+# compiler-rt 22.1.8: license texts, copied unchanged from llvm-22.1.8-orig.tar.gz
+# file<TAB>path in the source<TAB>sha256
+LICENSE.TXT	llvm-22.1.8/compiler-rt/LICENSE.TXT	1a8f1058753f1ba890de984e48f0242a3a5c29a6a8f2ed9fd813f36985387e8d
+THIRD-PARTY-LICENSES.txt	texts of bundled third-party directories, joined (the ==== line before each is its path)	b291584298ff00582abfcc87e346861cf8e9d7521b9bf07556d4894d2848d098

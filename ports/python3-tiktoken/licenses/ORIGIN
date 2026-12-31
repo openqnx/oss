@@ -1,0 +1,4 @@
+# python3-tiktoken 0.14.0: license texts, copied unchanged from https://files.pythonhosted.org/packages/66/62/167a842aa0429d45f5e797354fd4343a96f6043d67d0513c675c7b8d36e6/tiktoken-0.14.0.tar.gz
+# file<TAB>path in the source<TAB>sha256
+LICENSE	tiktoken-0.14.0/LICENSE	418cb499b436128d653d79941333a5437b7be2ea9213dcc2f04d15d5d2c51d86
+THIRD-PARTY-CRATES.txt	collected from the Rust crates it names	d0eae310856b35f82bab30292a4c8396a7712047f8dc81e3090ee51188b8254b

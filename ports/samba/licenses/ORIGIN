@@ -1,0 +1,4 @@
+# samba 4.25.4: license texts, copied unchanged from samba-4.25.4-orig.tar.gz
+# file<TAB>path in the source<TAB>sha256
+COPYING	samba-4.25.4/COPYING	8ceb4b9ee5adedde47b31e975c1d90c73ad27b6b165a1dcd80c7c545eb65b903
+THIRD-PARTY-LICENSES.txt	texts of bundled third-party directories, joined (the ==== line before each is its path)	572dde06377954f741efc1bbfbfb3d5347acd9e63e86b8a618f222ac0a0e80ed

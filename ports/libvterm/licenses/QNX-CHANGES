@@ -1,0 +1,7 @@
+libvterm 0.3.3 for QNX SDP 8.0.6, built by the openqnx/oss project (https://github.com/openqnx/oss)
+
+This is a modified version, not the original distribution.
+Original source: https://www.leonerd.org.uk/code/libvterm/libvterm-0.3.3.tar.gz
+
+Changes (ports/libvterm/, date of the last change of each patch):
+- 2026-11-05 patches/0001-vterm-dump-xopen-source.patch: Give vterm-dump's _XOPEN_SOURCE a version QNX accepts.

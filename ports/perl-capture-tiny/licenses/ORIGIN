@@ -1,0 +1,3 @@
+# perl-capture-tiny 0.50: license texts, copied unchanged from the files upstream ships in this package
+# file<TAB>path in the source<TAB>sha256
+LICENSE-EXCERPT.txt	usr/local/lib/perl5/site_perl/5.44.0/Capture/Tiny.pm	995b69de4cd332e3650439e37140ea05fd3fc44824e45a3b9dd73f9e84848b4c

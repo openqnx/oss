@@ -1,0 +1,4 @@
+# cyrus-sasl 2.1.28: license texts, copied unchanged from cyrus-sasl-2.1.28-orig.tar.gz
+# file<TAB>path in the source<TAB>sha256
+COPYING	cyrus-sasl-2.1.28/COPYING	9d6e5d1632140a6c135b251260953650d17d87cd1124f87aaf72192aa4580d4b
+THIRD-PARTY-LICENSES.txt	texts of bundled third-party directories, joined (the ==== line before each is its path)	823ca72168c86dccba0a66b065c4ecc056165b58df549d676206f35751e16080

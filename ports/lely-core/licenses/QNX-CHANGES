@@ -1,0 +1,7 @@
+lely-core 3.2.0 for QNX SDP 8.0.6, built by the openqnx/oss project (https://github.com/openqnx/oss)
+
+This is a modified version, not the original distribution.
+Original source: https://gitlab.com/lely_industries/lely-core.git (v3.2.0)
+
+Changes (ports/lely-core/, date of the last change of each patch):
+- 2026-12-16 patches/0001-qnx-compat-probes.patch: lely-core: take QNX's own time, strings and unistd declarations.

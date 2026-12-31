@@ -1,0 +1,4 @@
+pthreadpool 0-git-20260909 for QNX SDP 8.0.6, built by the openqnx/oss project (https://github.com/openqnx/oss)
+
+The source files are not changed; the program is configured and built for QNX.
+Original source: https://github.com/google/pthreadpool.git (15a6644ba1c45f1acc16ac1e883efc3e56c6bed2)

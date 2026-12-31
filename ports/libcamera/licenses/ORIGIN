@@ -1,0 +1,15 @@
+# libcamera 0.8.0+rpt20261104: license texts, copied unchanged from https://github.com/raspberrypi/libcamera.git v0.8.0+rpt20261104
+# file<TAB>path in the source<TAB>sha256
+COPYING.rst	top/COPYING.rst	e1d29c75dddc10752e2f6c2d8e089cb4d5711e7925827268c492290d7b3877b4
+LICENSES/Apache-2.0.txt	top/LICENSES/Apache-2.0.txt	cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30
+LICENSES/BSD-2-Clause.txt	top/LICENSES/BSD-2-Clause.txt	fd38b2c053c0cce46d9c5ef3545a6e34d157a240ba99c9b8dca5d37a8147da6c
+LICENSES/BSD-3-Clause.txt	top/LICENSES/BSD-3-Clause.txt	e11af671c491efac2f94c1d752bea92f4308ca2450c7d11e582e4b48c40e4de1
+LICENSES/CC-BY-4.0.txt	top/LICENSES/CC-BY-4.0.txt	d557539df68e771cc1eedcc91d13f70fca930e508d11eedcafa4b15db49e3744
+LICENSES/CC-BY-SA-4.0.txt	top/LICENSES/CC-BY-SA-4.0.txt	ec3732087acf8c52429a020d6bba362ff578705bdb53365a21744485ec15b0e6
+LICENSES/CC0-1.0.txt	top/LICENSES/CC0-1.0.txt	6a573fb2f9082662978cf21fb153096df0a1981deaea7dbc10a11046fe005d9f
+LICENSES/GPL-2.0-only.txt	top/LICENSES/GPL-2.0-only.txt	8177f97513213526df2cf6184d8ff986c675afb514d4e68a404010521b880643
+LICENSES/GPL-2.0-or-later.txt	top/LICENSES/GPL-2.0-or-later.txt	606aa26338f69ce178f1cbc648b7574aec4b5bbaeb20f4df36ff49010cb8fbbd
+LICENSES/LGPL-2.1-or-later.txt	top/LICENSES/LGPL-2.1-or-later.txt	1ccf09bf2f598308df4bed9cd8e9657dc5cd0973d2800318f2e241486e2edf3f
+LICENSES/Linux-syscall-note.txt	top/LICENSES/Linux-syscall-note.txt	3f9e477523febab58de8b716ccfbcf02e6ef1c8e7728953905e8558637abe2a9
+LICENSES/MIT.txt	top/LICENSES/MIT.txt	8f25018489d6fe0dec34a352314c38dc146247b7de65735790f4398a92afa84b
+THIRD-PARTY-LICENSES.txt	texts of bundled third-party directories, joined (the ==== line before each is its path)	2bae5ede0abba4cef344a6f89de3e01d452a2e89a0d931c5b64942b938f39b38

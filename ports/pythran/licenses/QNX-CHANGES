@@ -1,0 +1,7 @@
+pythran 0.19.0 for QNX SDP 8.0.6, built by the openqnx/oss project (https://github.com/openqnx/oss)
+
+This is a modified version, not the original distribution.
+Original source: https://files.pythonhosted.org/packages/bb/a3/03098a8a5d2c9f801c227cf941d85976934f5f47307ef3d819734370acdc/pythran-0.19.0.tar.gz
+
+Changes (ports/pythran/, date of the last change of each patch):
+- 2026-11-10 patches/0001-qnx-omp-soname.patch: Look up OpenMP by soname on QNX instead of spawning ldconfig and ld

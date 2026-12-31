@@ -1,0 +1,10 @@
+openssh 10.7p2 for QNX SDP 8.0.6, built by the openqnx/oss project (https://github.com/openqnx/oss)
+
+This is a modified version, not the original distribution.
+Original source: https://cdn.openbsd.org/pub/OpenBSD/OpenSSH/portable/openssh-10.7p2.tar.gz
+
+Changes (ports/openssh/, date of the last change of each patch):
+- 2026-11-22 patches/0001-aports-00-qnx-configure.patch: QNX change from QNX's aports (core/openssh/00-qnx-configure.patch).
+- 2026-11-22 patches/0002-aports-fix-qnx-build.patch: QNX change from QNX's aports (core/openssh/fix-qnx-build.patch).
+
+Further changes are made by do_patch() in ports/openssh/recipe.sh (2026-12-31).

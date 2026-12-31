@@ -1,0 +1,24 @@
+Open /dev/bpf on QNX
+
+This is a change for QNX. tcpreplay looks for a free device among /dev/bpf0,
+/dev/bpf1 and so on. QNX's io-sock has the single device /dev/bpf, which gives
+every open() an instance of its own.
+
+Upstream-Status: Inappropriate [QNX-specific]
+
+--- a/src/common/sendpacket.c
++++ b/src/common/sendpacket.c
+@@ -1734,7 +1734,12 @@
+     dbg(1, "sendpacket_open_bpf: using BPF");
+     /* open socket */
+     mysocket = -1;
+-    for (dev = 0; dev < 512; dev++) {
++#ifdef __QNX__
++    /* one device that every open() makes a new instance of */
++    snprintf(bpf_dev, sizeof(bpf_dev), "/dev/bpf");
++    mysocket = open(bpf_dev, O_RDWR, 0);
++#endif
++    for (dev = 0; mysocket < 0 && dev < 512; dev++) {
+         memset(bpf_dev, '\0', sizeof(bpf_dev));
+         snprintf(bpf_dev, sizeof(bpf_dev), "/dev/bpf%d", dev);
+         dbgx(3, "sendpacket_open_bpf: attempting to open %s", bpf_dev);

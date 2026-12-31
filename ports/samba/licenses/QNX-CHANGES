@@ -1,0 +1,13 @@
+samba 4.25.4 for QNX SDP 8.0.6, built by the openqnx/oss project (https://github.com/openqnx/oss)
+
+This is a modified version, not the original distribution.
+Original source: https://download.samba.org/pub/samba/stable/samba-4.25.4.tar.gz
+
+Changes (ports/samba/, date of the last change of each patch):
+- 2026-11-05 patches/0001-native-heimdal-tools.patch: Use native asn1_compile/compile_et in cross builds.
+- 2026-11-05 patches/0002-heimdal-auxv-t.patch: Probe for auxv_t (QNX's <sys/auxv.h> has one).
+- 2026-11-05 patches/0003-util-time-sys-time-h.patch: Include <sys/time.h> for struct timeval.
+- 2026-11-05 patches/0004-qnx-atfork-child-mutexes.patch: Re-initialise atfork-locked mutexes in the child on QNX.
+- 2026-11-05 patches/0005-qnx-printf-null.patch: Print NULL %s arguments as (null) on QNX.
+- 2026-11-05 patches/0006-qnx-dirfd-o-directory.patch: Reopen directory handles with O_DIRECTORY on QNX.
+- 2026-11-05 patches/0007-qnx-fstatvfs-dirfd.patch: Retry fstatvfs() on a plain descriptor when QNX refuses an O_DIRECTORY one.

@@ -20,4 +20,9 @@ CFLAGS_APPEND="-DSA_RESTART=0 -DO_SEARCH=O_DIRECTORY"
 # with an implementation that walks ".." with openat(), which QNX refuses
 # (ENOTDIR): every relative name failed with "Not a directory". QNX's own
 # getcwd() is fine, getcwd(NULL, 0) included (hazard 102).
-CONF_ENV=( ac_cv_func_faccessat=no gl_cv_func_getcwd_null=yes gl_cv_func_getcwd_path_max=yes )
+# In QNX the "C" locale is UTF-8 too (MB_CUR_MAX 6). configure guesses, when
+# cross-compiling, that mbrtowc() needs the replacement that takes each byte of
+# the C locale as a character; with it a regular expression with a character
+# outside ASCII matched nothing.
+CONF_ENV=( gl_cv_func_mbrtowc_C_locale_sans_EILSEQ=yes gl_cv_func_mbrtoc32_C_locale_sans_EILSEQ=yes
+  ac_cv_func_faccessat=no gl_cv_func_getcwd_null=yes gl_cv_func_getcwd_path_max=yes )

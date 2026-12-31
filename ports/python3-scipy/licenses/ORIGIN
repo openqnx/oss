@@ -1,0 +1,5 @@
+# python3-scipy 1.18.1: license texts, copied unchanged from scipy-1.18.1.tar.gz
+# file<TAB>path in the source<TAB>sha256
+LICENSE.txt	scipy-1.18.1/LICENSE.txt	221e59f5e910fd7f94e44f0dac77436a11338c285c6346232e4a850a50da0e94
+LICENSES_bundled.txt	scipy-1.18.1/LICENSES_bundled.txt	45b1a2cf4eb57277812fcbca2b6af7d84e98c942a5e4dcc360610f49de16c63f
+THIRD-PARTY-LICENSES.txt	texts of bundled third-party directories, joined (the ==== line before each is its path)	e998f4d54f582d82967125f47f89391b4365a2d8e7eb348f89c29bbeefe6b9d9

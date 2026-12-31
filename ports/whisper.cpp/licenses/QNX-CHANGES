@@ -1,0 +1,14 @@
+whisper.cpp 1.9.6 for QNX SDP 8.0.6, built by the openqnx/oss project (https://github.com/openqnx/oss)
+
+This is a modified version, not the original distribution.
+Original source: https://github.com/ggml-org/whisper.cpp.git (96ec4d9823e9d0211944172da35f9f29134af990)
+
+Changes (ports/whisper.cpp/, date of the last change of each patch):
+- 2026-12-31 patches/0001-qnx-from-qnx-ports.patch: whisper.cpp on QNX, from QNX's port (github.com/qnx-ports/whisper.cpp,
+- 2026-12-31 patches/0002-qnx-vulkan-backend-module.patch: ggml: build the Vulkan backend alone as a run-time module.
+- 2026-12-31 patches/0003-qnx-vulkan-loader-at-run-time.patch: ggml-vulkan: open the Vulkan loader at run time.
+- 2026-12-31 patches/0004-qnx-gpu-on-request.patch: examples: use a GPU only when it is asked for.
+- 2026-12-31 patches/0005-vulkan-skip-types-without-shared-memory.patch: ggml-vulkan: leave out only the types whose tiles do not fit.
+- 2026-12-31 patches/0006-vad-weights-on-the-cpu.patch: whisper: voice activity detection keeps its weights on the CPU.
+
+Further changes are made by do_patch() in ports/whisper.cpp/recipe.sh (2026-12-31).

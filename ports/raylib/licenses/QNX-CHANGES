@@ -1,0 +1,9 @@
+raylib 6.2 for QNX SDP 8.0.6, built by the openqnx/oss project (https://github.com/openqnx/oss)
+
+This is a modified version, not the original distribution.
+Original source: https://github.com/raysan5/raylib.git (6.2)
+
+Changes (ports/raylib/, date of the last change of each patch):
+- 2026-11-02 patches/0001-miniaudio-qnx-alsa.patch: miniaudio: use the ALSA backend on QNX (libasound.so.5), not PulseAudio
+- 2026-11-02 patches/0002-rlsw-read-screen-pixels.patch: rlReadScreenPixels: the software renderer's pixels are top-down BGRA
+- 2026-12-29 patches/0003-rlsw-self-include-by-name.patch: rlsw: include itself by name, not through __FILE__

@@ -1,0 +1,4 @@
+# dialog 1.3-20260721: license texts, copied unchanged from dialog-1.3-20260721-orig.tar.gz
+# file<TAB>path in the source<TAB>sha256
+COPYING	dialog-1.3-20260721/COPYING	6095e9ffa777dd22839f7801aa845b31c9ed07f3d6bf8a26dc5d2dec8ccc0ef3
+THIRD-PARTY-LICENSES.txt	texts of bundled third-party directories, joined (the ==== line before each is its path)	a093ce5c1df4d4c664b17822d4e79c99dfac345e7fff6e372402072540d5494d

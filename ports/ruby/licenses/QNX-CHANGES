@@ -1,0 +1,11 @@
+ruby 3.4.13 for QNX SDP 8.0.6, built by the openqnx/oss project (https://github.com/openqnx/oss)
+
+This is a modified version, not the original distribution.
+Original source: https://cache.ruby-lang.org/pub/ruby/3.4/ruby-3.4.13.tar.gz
+
+Changes (ports/ruby/, date of the last change of each patch):
+- 2026-11-05 patches/0001-qnx-setmode.patch: QNX 8 has O_BINARY/O_TEXT but no setmode(): make it a no-op.
+- 2026-11-05 patches/0002-howmany.patch: Define howmany() where <sys/param.h> lacks it (QNX).
+- 2026-11-05 patches/0003-socket-bintime.patch: Declare struct bintime for SCM_BINTIME on QNX.
+- 2026-11-05 patches/0004-libruby-soname.patch: Give libruby a soname on QNX, as on Linux.
+- 2026-11-05 patches/0005-qnx-thread-stack.patch: Find a thread's stack on QNX through __tls(), so threads can start.

@@ -1,0 +1,7 @@
+xfce4-taskmanager 1.6.1 for QNX SDP 8.0.6, built by the openqnx/oss project (https://github.com/openqnx/oss)
+
+This is a modified version, not the original distribution.
+Original source: https://archive.xfce.org/src/apps/xfce4-taskmanager/1.6/xfce4-taskmanager-1.6.1.tar.xz
+
+Changes (ports/xfce4-taskmanager/, date of the last change of each patch):
+- 2026-11-28 patches/0001-qnx-backend.patch: xfce4-taskmanager: a QNX backend (src/task-manager-qnx.c).

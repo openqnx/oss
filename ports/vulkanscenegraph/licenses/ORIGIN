@@ -1,0 +1,4 @@
+# vulkanscenegraph 1.1.18: license texts, copied unchanged from vulkanscenegraph-1.1.18-orig.tar.gz
+# file<TAB>path in the source<TAB>sha256
+LICENSE.Vulkan-Headers.md	vulkanscenegraph-1.1.18/LICENSE.Vulkan-Headers.md	b6e7e5158a59b2027b1cf1842f1a1c2081625299580669b8246ab24e6feebe42
+LICENSE.md	vulkanscenegraph-1.1.18/LICENSE.md	c85a1319986eb8d791c00972e55162b42ec4251ed489c13a1955d5b81fb29061

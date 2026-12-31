@@ -1,0 +1,7 @@
+glances 5.0.1 for QNX SDP 8.0.6, built by the openqnx/oss project (https://github.com/openqnx/oss)
+
+This is a modified version, not the original distribution.
+Original source: https://files.pythonhosted.org/packages/c1/3d/47745385bf76221864d394d871eaf381a53d6f7c8f08f670a28896890af3/glances-5.0.1.tar.gz
+
+Changes (ports/glances/, date of the last change of each patch):
+- 2026-12-29 patches/0001-qnx-measured-values-only.patch: QNX: show only what is measured

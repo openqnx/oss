@@ -1,0 +1,9 @@
+maelstrom 3.0.7-git-20251116 for QNX SDP 8.0.6, built by the openqnx/oss project (https://github.com/openqnx/oss)
+
+This is a modified version, not the original distribution.
+Original source: https://github.com/libsdl-org/Maelstrom.git (063c388fb6e4b7365d005cd25f56844ef94aca51)
+
+Changes (ports/maelstrom/, date of the last change of each patch):
+- 2026-12-16 patches/0001-netd-include-sys-select-h.patch: Include <sys/select.h> in the network game server.
+
+Further changes are made by do_patch() in ports/maelstrom/recipe.sh (2026-12-16).

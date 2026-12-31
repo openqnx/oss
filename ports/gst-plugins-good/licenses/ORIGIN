@@ -1,0 +1,4 @@
+# gst-plugins-good 1.28.10: license texts, copied unchanged from gstreamer-1.28.10-orig.tar.gz
+# file<TAB>path in the source<TAB>sha256
+COPYING	gstreamer-1.28.10/subprojects/gst-plugins-good/COPYING	6095e9ffa777dd22839f7801aa845b31c9ed07f3d6bf8a26dc5d2dec8ccc0ef3
+THIRD-PARTY-LICENSES.txt	texts of bundled third-party directories, joined (the ==== line before each is its path)	3bef6711c1b15f4315085cd009d57d5671b8a43b2e86556a5b1aa0c129df8e41

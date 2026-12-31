@@ -1,0 +1,4 @@
+# dartsim 6.20.6: license texts, copied unchanged from dartsim-6.20.4-orig.tar.gz
+# file<TAB>path in the source<TAB>sha256
+LICENSE	dartsim-6.20.4/LICENSE	2dcc27b4082d57ba690e656f82a14295838d0460a0d6c45e093c02a90a7e9e99
+THIRD-PARTY-LICENSES.txt	texts of bundled third-party directories, joined (the ==== line before each is its path)	d5804fcd22c5c783666fa650369107d9400b2ea4a9bb245363ce2cee7e7df6b1

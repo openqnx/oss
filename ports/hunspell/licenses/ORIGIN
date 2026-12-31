@@ -1,0 +1,7 @@
+# hunspell 1.7.6: license texts, copied unchanged from hunspell-1.7.6-orig.tar.gz
+# file<TAB>path in the source<TAB>sha256
+COPYING	hunspell-1.7.6/COPYING	640d90f6ee401241ff62834d0d1b33f83049e99b8bfdfa04ed1b0a1635dde3e7
+COPYING.LESSER	hunspell-1.7.6/COPYING.LESSER	7c6699c75f87b52bdc542db26d6b1b92892577cda46e20eceb79e2790a1c291b
+COPYING.MPL	hunspell-1.7.6/COPYING.MPL	53692a2ed6c6a2c6ec9b32dd0b820dfae91e0a1fcdf625ca9ed0bdf8705fcc4f
+license.hunspell	hunspell-1.7.6/license.hunspell	3f7ddd07c296edbfe0a47c7bcc82038ad347a2c4f672345b24f95c624db68513
+license.myspell	hunspell-1.7.6/license.myspell	dcda061adeed22b26f276c01ec374f930789ae0d684e5aa8f8be309dd680ff20

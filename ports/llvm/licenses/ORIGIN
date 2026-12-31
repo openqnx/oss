@@ -1,0 +1,4 @@
+# llvm 22.1.8: license texts, copied unchanged from llvm-22.1.8-orig.tar.gz
+# file<TAB>path in the source<TAB>sha256
+LICENSE.TXT	llvm-22.1.8/LICENSE.TXT	8d85c1057d742e597985c7d4e6320b015a9139385cff4cbae06ffc0ebe89afee
+THIRD-PARTY-LICENSES.txt	texts of bundled third-party directories, joined (the ==== line before each is its path)	ca6fc48c57d4fcba77ef082da6e3aa1453810f3257ebb34e1a03350f6a8789d3

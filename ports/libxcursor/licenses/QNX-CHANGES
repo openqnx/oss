@@ -1,0 +1,6 @@
+libxcursor 1.2.3 for QNX SDP 8.0.6, built by the openqnx/oss project (https://github.com/openqnx/oss)
+
+This is a modified version, not the original distribution.
+Original source: https://gitlab.freedesktop.org/xorg/lib/libxcursor.git (libXcursor-1.2.3)
+
+Changes are made by do_patch() in ports/libxcursor/recipe.sh (2026-11-22).

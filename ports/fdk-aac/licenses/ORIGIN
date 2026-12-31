@@ -1,0 +1,4 @@
+# fdk-aac 3.0.0: license texts, copied unchanged from fdk-aac-3.0.0-orig.tar.gz
+# file<TAB>path in the source<TAB>sha256
+NOTICE	fdk-aac-3.0.0/NOTICE	95ec80da40b4af12ad4c4f3158c9cfb80f2479f3246e4260cb600827cc8c7836
+THIRD-PARTY-LICENSES.txt	texts of bundled third-party directories, joined (the ==== line before each is its path)	d6f639c8b490ad38898a68dd28606f6e8fc550c94ae2a96ef851128194d99516

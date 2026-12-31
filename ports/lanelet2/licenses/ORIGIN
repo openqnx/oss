@@ -1,0 +1,4 @@
+# lanelet2 1.2.3: license texts, copied unchanged from the files upstream ships in this package
+# file<TAB>path in the source<TAB>sha256
+LICENSE-EXCERPT.txt	usr/local/opt/ros/jazzy/share/mrt_cmake_modules/scripts/generate_cmake_dependency_file.py	b8bbbd5c0fe76e334cd47924c63afa106728ab12ce0f04c26fa439099d7f7167
+THIRD-PARTY-LICENSES.txt	texts of bundled third-party directories, joined (the ==== line before each is its path)	2d09b3cf426abf19cd825a8e8d32857248e6c3c8eb494e39ccc288dd4034e5b0

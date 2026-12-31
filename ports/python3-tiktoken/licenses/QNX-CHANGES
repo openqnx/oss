@@ -1,0 +1,9 @@
+python3-tiktoken 0.14.0 for QNX SDP 8.0.6, built by the openqnx/oss project (https://github.com/openqnx/oss)
+
+This is a modified version, not the original distribution.
+Original source: https://files.pythonhosted.org/packages/66/62/167a842aa0429d45f5e797354fd4343a96f6043d67d0513c675c7b8d36e6/tiktoken-0.14.0.tar.gz
+
+Changes (ports/python3-tiktoken/, date of the last change of each patch):
+- 2026-12-24 crate-patches/target-lexicon-0.13.6-qnx.patch: Teach target-lexicon the QNX 8 target triples of the Rust toolchain used here.
+
+Further changes are made by do_patch() in ports/python3-tiktoken/recipe.sh (2026-12-24).

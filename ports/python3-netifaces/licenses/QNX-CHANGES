@@ -1,0 +1,7 @@
+python3-netifaces 0.11.0 for QNX SDP 8.0.6, built by the openqnx/oss project (https://github.com/openqnx/oss)
+
+This is a modified version, not the original distribution.
+Original source: https://files.pythonhosted.org/packages/a6/91/86a6eac449ddfae239e93ffc1918cf33fd9bab35c04d1e963b311e347a73/netifaces-0.11.0.tar.gz
+
+Changes (ports/python3-netifaces/, date of the last change of each patch):
+- 2026-11-02 patches/0001-qnx-libsocket.patch: Link libsocket on QNX, in the module and in setup.py's probes.

@@ -1,0 +1,8 @@
+python3-scapy 2.8.0 for QNX SDP 8.0.6, built by the openqnx/oss project (https://github.com/openqnx/oss)
+
+This is a modified version, not the original distribution.
+Original source: https://files.pythonhosted.org/packages/80/06/f7e09b3240196326fb343d6bd931cafedd26ae1dfdbd7cd0183cae3029d3/scapy-2.8.0.tar.gz
+
+Changes (ports/python3-scapy/, date of the last change of each patch):
+- 2026-11-12 patches/0001-qnx-bpf.patch: QNX support: io-sock is the FreeBSD network stack, so QNX takes scapy's FreeBSD/BPF path (PF_ROUTE, /dev/bpf). Differences handled here: /dev/bpf is a cloning device (no /dev/bpfN); QNX's _IO() has no
+- 2026-11-12 patches/0002-qnx-locale.patch: QNX's setlocale() names the default locale "C;ctype:POSIX"; locale.getlocale() raises ValueError on it and every pcap_open_live() (sniffing with a filter) failed while decoding libpcap's empty error t

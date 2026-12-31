@@ -1,0 +1,7 @@
+libgme 0.6.6 for QNX SDP 8.0.6, built by the openqnx/oss project (https://github.com/openqnx/oss)
+
+This is a modified version, not the original distribution.
+Original source: https://github.com/libgme/game-music-emu.git (0.6.6)
+
+Changes (ports/libgme/, date of the last change of each patch):
+- 2026-12-01 patches/0001-qcc-is-gcc.patch: Treat qcc (compiler ID QCC) as GCC: export the API, keep -fwrapv

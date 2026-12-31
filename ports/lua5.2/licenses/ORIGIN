@@ -1,0 +1,3 @@
+# lua5.2 5.2.4: license texts, copied unchanged from lua5.2-5.2.4-orig.tar.gz
+# file<TAB>path in the source<TAB>sha256
+LICENSE-EXCERPT.txt	lua5.2-5.2.4/src/lua.h 421-441 (lines)	cf7a189e49246f2ae9cdfe55fef88ff831a96d68bc71339f4715c4aa6d6e70b2

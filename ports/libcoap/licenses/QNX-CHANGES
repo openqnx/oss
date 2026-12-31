@@ -1,0 +1,8 @@
+libcoap 4.3.5a for QNX SDP 8.0.6, built by the openqnx/oss project (https://github.com/openqnx/oss)
+
+This is a modified version, not the original distribution.
+Original source: https://github.com/obgm/libcoap.git (v4.3.5a)
+
+Changes (ports/libcoap/, date of the last change of each patch):
+- 2026-10-30 patches/0001-qnx-epollrdhup.patch: Define EPOLLRDHUP as 0 where the epoll shim lacks it.
+- 2026-12-24 patches/0002-openssl-4-engine-stubs.patch: openssl: use OpenSSL 4's engine stubs

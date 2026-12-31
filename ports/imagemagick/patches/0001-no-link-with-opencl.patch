@@ -1,0 +1,31 @@
+Do not link with libOpenCL
+
+This is a change for QNX, where OpenCL is to be used only when a user asks
+for it (MAGICK_OCL_DEVICE). MagickCore loads libOpenCL.so by itself at that
+moment and calls nothing in it directly; linked in, the library would be
+loaded into every program that uses ImageMagick.
+
+Upstream-Status: Inappropriate [packaging choice]
+
+--- a/m4/ax_have_opencl.m4
++++ b/m4/ax_have_opencl.m4
+@@ -126,7 +126,7 @@
+           AC_MSG_RESULT(yes)
+           CL_ENABLED=true
+           CL_VERSION=1
+-          CL_LIBS="-L/usr/lib64/nvidia -L/usr/lib/nvidia -lOpenCL"
++          CL_LIBS=""
+         ],[
+           no_cl=yes
+           AC_MSG_RESULT(no)
+--- a/configure
++++ b/configure
+@@ -12115,7 +12115,7 @@
+ printf "%s\n" "yes" >&6; }
+           CL_ENABLED=true
+           CL_VERSION=1
+-          CL_LIBS="-L/usr/lib64/nvidia -L/usr/lib/nvidia -lOpenCL"
++          CL_LIBS=""
+ 
+ else case e in #(
+   e)

@@ -1,0 +1,7 @@
+gz-gui 10.2.0 for QNX SDP 8.0.6, built by the openqnx/oss project (https://github.com/openqnx/oss)
+
+This is a modified version, not the original distribution.
+Original source: https://github.com/gazebosim/gz-gui.git (gz-gui10_10.2.0)
+
+Changes (ports/gz-gui/, date of the last change of each patch):
+- 2026-12-16 patches/0001-gles-fallback-texture.patch: Use GL_UNSIGNED_BYTE for the fallback texture where OpenGL ES lacks GL_UNSIGNED_INT_8_8_8_8_REV.

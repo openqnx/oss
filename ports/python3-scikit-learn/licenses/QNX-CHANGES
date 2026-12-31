@@ -1,0 +1,8 @@
+python3-scikit-learn 1.10.0 for QNX SDP 8.0.6, built by the openqnx/oss project (https://github.com/openqnx/oss)
+
+This is a modified version, not the original distribution.
+Original source: https://files.pythonhosted.org/packages/6a/da/b51443e5b14fa8958d7b48adf27efd7f81b6086a30531ba38b04d03d36ef/scikit_learn-1.10.0.tar.gz
+
+Changes (ports/python3-scikit-learn/, date of the last change of each patch):
+- 2026-12-16 patches/0001-qnx-openmp-libomp.patch: Use LLVM's libomp for OpenMP on QNX.
+- 2026-12-16 patches/0002-qnx-aarch64-gcc12-vectorizer-ice.patch: GCC 12.2 aarch64 ICE in the vectorizer on _kd_tree/_ball_tree: build them without -ftree-vectorize on QNX aarch64.

@@ -1,0 +1,8 @@
+srt 1.5.7 for QNX SDP 8.0.6, built by the openqnx/oss project (https://github.com/openqnx/oss)
+
+This is a modified version, not the original distribution.
+Original source: https://github.com/Haivision/srt.git (v1.5.7)
+
+Changes (ports/srt/, date of the last change of each patch):
+- 2026-12-29 patches/0001-qnx-build.patch: Build on QNX: system detection, byte order header, no <features.h>.
+- 2026-12-29 patches/0002-qnx-udp-socket-buffers.patch: UDP socket options on QNX as on the BSD systems

@@ -1,0 +1,51 @@
+==== neon-0.37.1/AUTHORS (verbatim excerpts, [...]: lines left out)
+
+neon is Copyright (C) 1999-2007 Joe Orton <joe@manyfish.co.uk>
+Portions are:
+Copyright (C) 1999-2000 Tommi Komulainen <Tommi.Komulainen@iki.fi>
+Copyright (C) 1999-2000 Peter Boos <pedib@colorfullife.com>
+Copyright (C) 1991, 1995, 1996, 1997 Free Software Foundation, Inc.
+Copyright (C) 2004 Aleix Conchillo Flaque <aleix@member.fsf.org>
+Copyright (C) 2004 Jiang Lei <tristone@deluxe.ocn.ne.jp>
+Copyright (C) 2004-2005 Vladimir Berezniker @ http://public.xdi.org/=vmpn
+
+==== neon-0.37.1/README.md (verbatim excerpts, [...]: lines left out)
+
+
+The neon library source code is licensed under the GNU Library GPL;
+see src/COPYING.LIB for full details.  The manual and test suite are
+licensed under the terms of the GNU GPL; see test/COPYING for terms.
+The autoconf macros in the "macros" directory are under a less
+restrictive license, see each file for details.
+
+~~~
+neon is Copyright (C) 1999-2025 Joe Orton
+Portions are:
+Copyright (C) Aleix Conchillo Flaque
+Copyright (C) Arfrever Frehtes Taifersar Arahesis
+Copyright (C) Arun Garg
+Copyright (C) Daniel Stenberg
+Copyright (C) Free Software Foundation, Inc.
+Copyright (C) Henrik Holst
+Copyright (C) Jiang Lei
+Copyright (C) Kai Sommerfeld
+Copyright (C) Karl Ove Hufthammer.
+Copyright (C) Michael Sobolev
+Copyright (C) Nobuyuki Tsuchimura
+Copyright (C) Sylvain Glaize
+Copyright (C) Temuri Doghonadze
+Copyright (C) Thomas Schultz
+Copyright (C) Vladimir Berezniker
+Copyright (C) Yves Martin
+~~~
+
+==== neon-0.37.1/configure.ac (verbatim excerpts, [...]: lines left out)
+
+
+AC_COPYRIGHT([Copyright 2000-2022 Joe Orton and others
+This configure script may be copied, distributed and modified under the 
+terms of the GNU Library General Public license; see src/COPYING.LIB for
+more details.])
+
+AC_CONFIG_MACRO_DIR([macros])
+

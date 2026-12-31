@@ -1,0 +1,4 @@
+# python3-virtualenv 21.19.0: license texts, copied unchanged from virtualenv-21.19.0-py3-none-any.whl
+# file<TAB>path in the source<TAB>sha256
+LICENSE	virtualenv-21.19.0.dist-info/licenses/LICENSE	38ef740a641ff08df082680e98ab30d09badccee9e5fb686bce21212f3a663f0
+THIRD-PARTY-NOTICES.md	virtualenv-21.19.0.dist-info/licenses/THIRD-PARTY-NOTICES.md	f46a73bfede09b35fe795c6937d37b27bc9729ffd7a86856c6526440424742f5

@@ -1,0 +1,11 @@
+dhcpcd 10.5.3 for QNX SDP 8.0.6, built by the openqnx/oss project (https://github.com/openqnx/oss)
+
+This is a modified version, not the original distribution.
+Original source: https://github.com/NetworkConfiguration/dhcpcd/releases/download/v10.5.3/dhcpcd-10.5.3.tar.xz
+
+Changes (ports/dhcpcd/, date of the last change of each patch):
+- 2026-12-01 patches/0001-qnx-is-bsd.patch: configure: define BSD on QNX, whose network stack is FreeBSD's.
+- 2026-12-01 patches/0002-getpeereid-libsocket.patch: configure: link the getpeereid probe with -lsocket where needed.
+- 2026-11-02 patches/0003-qnx-eloop-ppoll.patch: eloop: use ppoll(2) on QNX, which has no kqueue.
+- 2026-11-02 patches/0004-arc4random-h-size-t.patch: compat/arc4random.h: include <stddef.h> for size_t.
+- 2026-11-02 patches/0005-logfile-setvbuf.patch: logerr: line-buffer the log file with setvbuf(), not setlinebuf().

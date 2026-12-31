@@ -1,0 +1,4 @@
+# gdal 3.13.4: license texts, copied unchanged from gdal-3.13.4-orig.tar.gz
+# file<TAB>path in the source<TAB>sha256
+LICENSE.TXT	gdal-3.13.4/LICENSE.TXT	1dae3468e81d00da56e2936f74d33b8b3ad09d726437f19ce209a5dabea41f77
+THIRD-PARTY-LICENSES.txt	texts of bundled third-party directories, joined (the ==== line before each is its path)	68da987ebd6f237cb39df933a652c5599c507856ec8f4897aa11024753ddf2ad

@@ -1,0 +1,7 @@
+silkit 5.0.9 for QNX SDP 8.0.6, built by the openqnx/oss project (https://github.com/openqnx/oss)
+
+This is a modified version, not the original distribution.
+Original source: https://github.com/vectorgrp/sil-kit.git (v5.0.9)
+
+Changes (ports/silkit/, date of the last change of each patch):
+- 2026-12-25 patches/0001-qnx-current-path-getcwd.patch: Do not use std::filesystem::current_path() on QNX.

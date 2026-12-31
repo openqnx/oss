@@ -1,0 +1,9 @@
+btop 1.4.8 for QNX SDP 8.0.6, built by the openqnx/oss project (https://github.com/openqnx/oss)
+
+This is a modified version, not the original distribution.
+Original source: https://github.com/aristocratos/btop.git (v1.4.8)
+
+Changes (ports/btop/, date of the last change of each patch):
+- 2026-11-02 patches/0001-qnx-from-qnx-ports.patch: btop on QNX, from QNX's port (github.com/qnx-ports/btop, branch qnx-1.4.6):
+- 2026-10-30 patches/0002-xdg-dirs-not-constexpr.patch: Do not declare the XDG state directory lookup constexpr
+- 2026-11-02 patches/0003-qnx-collector-1.4.8-api.patch: Follow btop 1.4.8's Logger and collapse-all interfaces in the QNX collector

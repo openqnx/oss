@@ -1,0 +1,4 @@
+# lz4 1.12.0: license texts, copied unchanged from https://github.com/lz4/lz4.git v1.12.0
+# file<TAB>path in the source<TAB>sha256
+LICENSE	top/LICENSE	4bc9c403f6b679cc076dee210e0e21c27b4e8f6d3fb43d85364c76657bfaaac5
+THIRD-PARTY-LICENSES.txt	texts of bundled third-party directories, joined (the ==== line before each is its path)	c286fa666f7fa39185efbccc08cbc751a6481d1c6c8f45a6a78d6a08349efbdd

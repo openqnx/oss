@@ -1,0 +1,5 @@
+# nghttp2 1.72.0: license texts, copied unchanged from https://github.com/nghttp2/nghttp2.git v1.72.0
+# file<TAB>path in the source<TAB>sha256
+COPYING	top/COPYING	6b94f3abc1aabd0c72a7c7d92a77f79dda7c8a0cb3df839a97890b4116a2de2a
+LICENSE	top/LICENSE	f0518afc0a555337bac2f0fb37d33cdee6111983da69aaa504a1876beeddfde0
+THIRD-PARTY-LICENSES.txt	texts of bundled third-party directories, joined (the ==== line before each is its path)	482f1d07ec4036b814c96591b50bceb71f0d95ccd208b41fdd945a063c655b6f

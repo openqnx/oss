@@ -1,0 +1,39 @@
+Load a tree also where the working directory cannot be told.
+
+The XML parser asks for the working directory whenever a tree is loaded, also
+from a string. On QNX std::filesystem::current_path() throws when the program
+runs in "/" and nothing but the boot image is mounted there (pathconf() gives
+EINVAL), so no tree could be loaded by a program started at boot. The path is
+only the base of relative <include> paths: use "." if there is none.
+
+Upstream-Status: suitable for upstream
+
+diff --git a/src/xml_parsing.cpp b/src/xml_parsing.cpp
+--- a/src/xml_parsing.cpp
++++ b/src/xml_parsing.cpp
+@@ -291,14 +291,23 @@
+ 
+   int suffix_count = 0;
+ 
++  // The working directory; "." where it cannot be told. It is only the base
++  // of relative <include> paths, no reason to refuse a tree without them.
++  static std::filesystem::path workingDirectory()
++  {
++    std::error_code ec;
++    auto path = std::filesystem::current_path(ec);
++    return ec ? std::filesystem::path(".") : path;
++  }
++
+   explicit PImpl(const BehaviorTreeFactory& fact)
+-    : factory(&fact), current_path(std::filesystem::current_path())
++    : factory(&fact), current_path(workingDirectory())
+   {}
+ 
+   void clear()
+   {
+     suffix_count = 0;
+-    current_path = std::filesystem::current_path();
++    current_path = workingDirectory();
+     opened_documents.clear();
+     tree_roots.clear();
+     tree_sources.clear();

@@ -1,0 +1,10 @@
+boost 1.89.0 for QNX SDP 8.0.6, built by the openqnx/oss project (https://github.com/openqnx/oss)
+
+This is a modified version, not the original distribution.
+Original source: https://archives.boost.io/release/1.89.0/source/boost_1_89_0.tar.gz
+
+Changes (ports/boost/, date of the last change of each patch):
+- 2026-12-08 patches/0001-qnxnto-no-librt.patch: b2: do not link -lrt for target-os=qnxnto.
+- 2026-12-08 patches/0002-asio-qnx-no-sa-restart.patch: asio: define SA_RESTART as 0 on QNX.
+- 2026-12-08 patches/0003-asio-experimental-string-view-has-include.patch: asio: check for <experimental/string_view> before using it with GCC.
+- 2026-12-08 patches/0004-process-qnx-procfs.patch: Boost.Process: process enumeration on QNX.

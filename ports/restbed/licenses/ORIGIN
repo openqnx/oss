@@ -1,0 +1,6 @@
+# restbed 5.0.0: license texts, copied unchanged from restbed-5.0.0-orig.tar.gz
+# file<TAB>path in the source<TAB>sha256
+LICENSE	restbed-5.0.0/LICENSE	db15a12979ab81485d4f022cd20b2d057e9e03864a96b03d2ef94bfbf36b8f53
+copyright.txt	restbed-5.0.0/copyright.txt	dd260b6f822a4169aa81c6a3254a2d13e66150c9e8ecc81c4dffdc03781d7624
+legal/LICENSE.AGPL	restbed-5.0.0/legal/LICENSE.AGPL	85276abb93d6782a9bd09bd1c792cf309c0ed4a6dee363a0f9f3b961c4be0128
+legal/LICENSE.CPL	restbed-5.0.0/legal/LICENSE.CPL	493e6e831239e938606a97823cf04aefb0a128f0808d52fd8467d523c9489bdb

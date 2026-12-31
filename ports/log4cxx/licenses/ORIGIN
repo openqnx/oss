@@ -1,0 +1,5 @@
+# log4cxx 1.8.0: license texts, copied unchanged from log4cxx-1.8.0-orig.tar.gz
+# file<TAB>path in the source<TAB>sha256
+LICENSE	log4cxx-1.8.0/LICENSE	cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30
+NOTICE	log4cxx-1.8.0/NOTICE	4e01f2b430ef1f1f4672a787d7f291483291e18c03586574d46fd6771865a124
+THIRD-PARTY-LICENSES.txt	texts of bundled third-party directories, joined (the ==== line before each is its path)	26d687b05a7e9ec1e1ed87d3f8d9b37ce0788256808aa88839917941fe7d0362

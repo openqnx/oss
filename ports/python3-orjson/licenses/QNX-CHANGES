@@ -1,0 +1,10 @@
+python3-orjson 3.13.0 for QNX SDP 8.0.6, built by the openqnx/oss project (https://github.com/openqnx/oss)
+
+This is a modified version, not the original distribution.
+Original source: https://files.pythonhosted.org/packages/f2/72/380b97dc45bd162d23afe5194721ef678d9eac7cfaa549fe2873f7f0a518/orjson-3.13.0.tar.gz
+
+Changes (ports/python3-orjson/, date of the last change of each patch):
+- 2026-12-29 crate-patches/target-lexicon-0.13.5-qnx.patch: Teach target-lexicon the QNX 8 target triples of the Rust toolchain used here.
+- 2026-12-29 patches/0001-avx512-by-target-arch.patch: orjson: choose the AVX-512 string code by the target, not the build machine
+
+Further changes are made by do_patch() in ports/python3-orjson/recipe.sh (2026-12-29).

@@ -1,0 +1,9 @@
+socat 1.8.1.3 for QNX SDP 8.0.6, built by the openqnx/oss project (https://github.com/openqnx/oss)
+
+This is a modified version, not the original distribution.
+Original source: http://www.dest-unreach.org/socat/download/socat-1.8.1.3.tar.gz
+
+Changes (ports/socat/, date of the last change of each patch):
+- 2026-11-02 patches/0001-termios-flusho-optional.patch: Only offer the flusho termios option where FLUSHO exists.
+- 2026-11-02 patches/0002-install-scripts-from-srcdir.patch: Install the helper scripts from the source directory.
+- 2026-12-24 patches/0003-openssl-4-asn1-string-accessors.patch: xio-openssl: read the IP address SAN through ASN1_STRING accessors

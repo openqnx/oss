@@ -1,0 +1,4 @@
+# lcm 1.5.3: license texts, copied unchanged from lcm-1.5.3-orig.tar.gz
+# file<TAB>path in the source<TAB>sha256
+COPYING	lcm-1.5.3/COPYING	0f8b5892b6c38a565c7e3d0da1a43de5facf30ef58c54c01beba94a45707731a
+THIRD-PARTY-LICENSES.txt	texts of bundled third-party directories, joined (the ==== line before each is its path)	385e2520e099bbfd8dcca7749d78e713df20a23f18c6064bf1637c1ef136380b

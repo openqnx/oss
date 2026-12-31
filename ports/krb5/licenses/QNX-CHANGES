@@ -1,0 +1,9 @@
+krb5 1.22.5 for QNX SDP 8.0.6, built by the openqnx/oss project (https://github.com/openqnx/oss)
+
+This is a modified version, not the original distribution.
+Original source: https://kerberos.org/dist/krb5/1.22/krb5-1.22.5.tar.gz
+
+Changes (ports/krb5/, date of the last change of each patch):
+- 2026-12-29 patches/0001-qnx-shared-libraries.patch: Build shared libraries on QNX.
+- 2026-12-29 patches/0002-aes-no-endian-h-on-qnx.patch: builtin AES: do not include <endian.h> on QNX
+- 2026-12-29 patches/0003-rpc-errno-h.patch: rpc: include <errno.h>, not <sys/errno.h>

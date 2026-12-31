@@ -1,0 +1,7 @@
+python3-shellingham 1.5.4 for QNX SDP 8.0.6, built by the openqnx/oss project (https://github.com/openqnx/oss)
+
+This is a modified version, not the original distribution.
+Original source: https://files.pythonhosted.org/packages/58/15/8b3609fd3830ef7b27b655beb4b4e9c62313a4e8da8c676e142cc210d58e/shellingham-1.5.4.tar.gz
+
+Changes (ports/python3-shellingham/, date of the last change of each patch):
+- 2026-12-22 patches/0001-qnx-catch-reader-errors-on-first-entry.patch: QNX: no ps, no Linux /proc -- detect_shell() raises ShellDetectionFailure

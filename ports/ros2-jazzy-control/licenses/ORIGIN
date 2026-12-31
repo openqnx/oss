@@ -1,0 +1,4 @@
+# ros2-jazzy-control 20260128: license texts, copied unchanged from the files upstream ships in this package
+# file<TAB>path in the source<TAB>sha256
+LICENSE-EXCERPT.txt	usr/local/opt/ros/jazzy/lib/diagnostic_updater/example.py, usr/local/opt/ros/jazzy/lib/diagnostic_aggregator/example_pub.py, usr/local/opt/ros/jazzy/lib/python3.14/site-packages/xacro/cli.py	99797162c65708e51b9a6e7be43d7b0fa5f50bb1ec3a3e9898f36086356a3332
+THIRD-PARTY-LICENSES.txt	texts of bundled third-party directories, joined (the ==== line before each is its path)	353d34377d94340d3b469d9240da33f8afba3aa087fa72d60e58167270d53b5f

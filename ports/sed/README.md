@@ -94,6 +94,8 @@ CPPFLAGS="-D_QNX_SOURCE -I$STAGE/usr/local/include -I$QNX_TARGET/usr/include" \
 CFLAGS="$CPPFLAGS" CXXFLAGS="$CPPFLAGS" \
 LDFLAGS="-L$STAGE/usr/local/lib -Wl,-rpath-link,$STAGE/usr/local/lib \
          -lsocket -lm -leventfd -lepoll -lsignalfd -ltimerfd -lfsnotify" \
+gl_cv_func_mbrtowc_C_locale_sans_EILSEQ=yes \
+gl_cv_func_mbrtoc32_C_locale_sans_EILSEQ=yes \
 gl_cv_func_getcwd_null=yes \
 gl_cv_func_getcwd_path_max=yes \
 $OLDPWD/src/sed/configure --host=$QNX_TRIPLE --prefix=/usr/local \
@@ -108,7 +110,7 @@ cd -
 Why the configuration looks like this (from [`recipe.sh`](recipe.sh)):
 
 - GNU sed. The SDP has its own sed; this one installs in /usr/local/bin and offers the GNU extensions scripts written on Linux expect (-i, -E, -z, \+ \? \|, the e/F/W/z commands).
-- A cross build cannot run gnulib's getcwd() probes and then replaces getcwd() with an implementation that walks ".." with openat(), which QNX refuses (ENOTDIR): every relative name failed with "Not a directory". QNX's own getcwd() is fine, getcwd(NULL, 0) included (hazard 102).
+- A cross build cannot run gnulib's getcwd() probes and then replaces getcwd() with an implementation that walks ".." with openat(), which QNX refuses (ENOTDIR): every relative name failed with "Not a directory". QNX's own getcwd() is fine, getcwd(NULL, 0) included (hazard 102). In QNX the "C" locale is UTF-8 too (MB_CUR_MAX 6). configure guesses, when cross-compiling, that mbrtowc() needs the replacement that takes each byte of the C locale as a character; with it a regular expression with a character outside ASCII matched nothing.
 
 Or all of steps 2–4 at once: `./scripts/qnxbuild -a $QNX_ARCH sed`.
 
@@ -184,8 +186,10 @@ Results recorded in [`tests/results/`](../../tests/results/) (`scripts/record-re
 |---|---|---|---|---|---|---|
 | aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | sed 4.10-r0 | ✅ PASS | 2026-12-02 | [log](../../tests/logs/8.0.6/aarch64le/sed-4.10-r0.log) |
 | aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | sed 4.10-r1 | ✅ PASS | 2026-12-12 | [log](../../tests/logs/8.0.6/aarch64le/sed-4.10-r1.log) |
+| aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | sed 4.10-r2 | ✅ PASS | 2027-01-01 | [log](../../tests/logs/8.0.6/aarch64le/sed-4.10-r2.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | sed 4.10-r0 | ✅ PASS | 2026-12-02 | [log](../../tests/logs/8.0.6/x86_64/sed-4.10-r0.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | sed 4.10-r1 | ✅ PASS | 2026-12-12 | [log](../../tests/logs/8.0.6/x86_64/sed-4.10-r1.log) |
+| x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | sed 4.10-r2 | ✅ PASS | 2026-12-31 | [log](../../tests/logs/8.0.6/x86_64/sed-4.10-r2.log) |
 
 The targets are stock QNX SDP 8.0 QEMU images; [docs/qemu-test-vms.md](../../docs/qemu-test-vms.md) shows how to build the same ones and run the same commands yourself.
 
@@ -209,7 +213,12 @@ CONF_ARGS_EXTRA=( --disable-nls --without-selinux --disable-acl )
 # with an implementation that walks ".." with openat(), which QNX refuses
 # (ENOTDIR): every relative name failed with "Not a directory". QNX's own
 # getcwd() is fine, getcwd(NULL, 0) included (hazard 102).
-CONF_ENV=( gl_cv_func_getcwd_null=yes gl_cv_func_getcwd_path_max=yes )
+# In QNX the "C" locale is UTF-8 too (MB_CUR_MAX 6). configure guesses, when
+# cross-compiling, that mbrtowc() needs the replacement that takes each byte of
+# the C locale as a character; with it a regular expression with a character
+# outside ASCII matched nothing.
+CONF_ENV=( gl_cv_func_mbrtowc_C_locale_sans_EILSEQ=yes gl_cv_func_mbrtoc32_C_locale_sans_EILSEQ=yes
+  gl_cv_func_getcwd_null=yes gl_cv_func_getcwd_path_max=yes )
 ```
 </details>
 

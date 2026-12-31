@@ -1,0 +1,6 @@
+enca 1.22 for QNX SDP 8.0.6, built by the openqnx/oss project (https://github.com/openqnx/oss)
+
+This is a modified version, not the original distribution.
+Original source: https://github.com/nijel/enca.git (1.22)
+
+Changes are made by do_patch() in ports/enca/recipe.sh (2026-11-22).

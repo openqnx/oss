@@ -1,0 +1,4 @@
+# python3-setuptools 84.2.1: license texts, copied unchanged from setuptools-84.2.1-py3-none-any.whl
+# file<TAB>path in the source<TAB>sha256
+LICENSE	setuptools-84.2.1.dist-info/licenses/LICENSE	86da0f01aeae46348a3c3d465195dc1ceccde79f79e87769a64b8da04b2a4741
+THIRD-PARTY-LICENSES.txt	texts of bundled third-party directories, joined (the ==== line before each is its path)	7be9876ddba0e27f6497aae8429243dd007db3a39045a06863be4452eae72e8a

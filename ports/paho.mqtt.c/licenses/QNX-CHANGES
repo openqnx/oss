@@ -1,0 +1,7 @@
+paho.mqtt.c 1.3.17 for QNX SDP 8.0.6, built by the openqnx/oss project (https://github.com/openqnx/oss)
+
+This is a modified version, not the original distribution.
+Original source: https://github.com/eclipse-paho/paho.mqtt.c.git (v1.3.17)
+
+Changes (ports/paho.mqtt.c/, date of the last change of each patch):
+- 2026-12-22 patches/0002-qnx-endian-netbyte.patch: Paho MQTT C: byte-order helpers from <net/netbyte.h> on QNX.

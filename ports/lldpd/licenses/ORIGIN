@@ -1,0 +1,5 @@
+# lldpd 1.0.23: license texts, copied unchanged from lldpd-1.0.23-orig.tar.gz
+# file<TAB>path in the source<TAB>sha256
+LICENSE	lldpd-1.0.23/LICENSE	0e96a5aea65f16e2239231ce4ab90497f8bc3bb8fe6abe9299aade4726ff7c8d
+debian/copyright	lldpd-1.0.23/debian/copyright	71f115245a7f3ba7e4dfbdadd9055e2462c842a1062119a79ab1f6f07c058b27
+THIRD-PARTY-LICENSES.txt	texts of bundled third-party directories, joined (the ==== line before each is its path)	1893d474f87f2c59cdf68c0e6e8b9591a6a7033e70bb8746fbd4fbc87852cc2f

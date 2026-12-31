@@ -1,0 +1,7 @@
+gz-common 7.4.0 for QNX SDP 8.0.6, built by the openqnx/oss project (https://github.com/openqnx/oss)
+
+This is a modified version, not the original distribution.
+Original source: https://github.com/gazebosim/gz-common.git (gz-common7_7.4.0)
+
+Changes (ports/gz-common/, date of the last change of each patch):
+- 2026-12-16 patches/0001-qnx-remotery-platform.patch: Remotery: build on QNX as a POSIX platform.

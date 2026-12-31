@@ -1,0 +1,4 @@
+# file 5.48: license texts, copied unchanged from file-5.48-orig.tar.gz
+# file<TAB>path in the source<TAB>sha256
+COPYING	file-5.48/COPYING	0bfa856a9930bddadbef95d1be1cf4e163c0be618e76ea3275caaf255283e274
+THIRD-PARTY-LICENSES.txt	texts of bundled third-party directories, joined (the ==== line before each is its path)	c2891d2797d22421f3bd7076cd123d35684e70a86cfc295bc35b07ca1c40cbb1

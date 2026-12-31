@@ -1,0 +1,7 @@
+qt6-quickeffectmaker 6.8.1 for QNX SDP 8.0.6, built by the openqnx/oss project (https://github.com/openqnx/oss)
+
+This is a modified version, not the original distribution.
+Original source: https://download.qt.io/archive/qt/6.8/6.8.1/submodules/qtquickeffectmaker-everywhere-src-6.8.1.tar.xz
+
+Changes (ports/qt6-quickeffectmaker/, date of the last change of each patch):
+- 2026-11-10 patches/0001-build-on-qnx.patch: Build Qt Quick Effect Maker for QNX, cross-compiled

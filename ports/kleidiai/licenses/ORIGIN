@@ -1,0 +1,5 @@
+# kleidiai 1.35.0: license texts, copied unchanged from kleidiai-1.9.0-orig.tar.gz
+# file<TAB>path in the source<TAB>sha256
+LICENSES/Apache-2.0.txt	kleidiai-1.9.0/LICENSES/Apache-2.0.txt	074e6e32c86a4c0ef8b3ed25b721ca23aca83df277cd88106ef7177c354615ff
+LICENSES/BSD-3-Clause.txt	kleidiai-1.9.0/LICENSES/BSD-3-Clause.txt	5a93d5831e1297ab10fe643e1a631e83be392896da14ee2951285a79012df69d
+THIRD-PARTY-LICENSES.txt	texts of bundled third-party directories, joined (the ==== line before each is its path)	a0eda3c6ed03d8826226dc4b052e112c384a6e03ed724e832da3843bd46d181f

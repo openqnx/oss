@@ -1,0 +1,4 @@
+# libretro-2048 0-git-20260819: license texts, copied unchanged from https://github.com/libretro/libretro-2048.git 39333f7b13dc4daea7c151d9c38d22b961246343
+# file<TAB>path in the source<TAB>sha256
+COPYING	top/COPYING	6a90b88421a0d9b090e121daa11b3c6d55eed5eeb3281a2fcc454d6a28b5547c
+THIRD-PARTY-LICENSES.txt	texts of bundled third-party directories, joined (the ==== line before each is its path)	76fb650acc526b1e703f69c0f06e077a31b371e68c3eb40483b0fa4c8924bdc9

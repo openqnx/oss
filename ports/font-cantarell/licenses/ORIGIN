@@ -1,0 +1,4 @@
+# font-cantarell 0.303.1: license texts, copied unchanged from cantarell-fonts-0.303.1.tar.xz
+# file<TAB>path in the source<TAB>sha256
+COPYING	cantarell-fonts-0.303.1/COPYING	60a338a665cb02a815a3727518eb8f176980d2979b717f2143cc2f011bbeafea
+THIRD-PARTY-LICENSES.txt	texts of bundled third-party directories, joined (the ==== line before each is its path)	f82f4638ac0dedd557f8b7cb74007c1626296d23facfb9704241a872757f8044

@@ -1,0 +1,21 @@
+jimtcl: hardware flow control on QNX
+
+This is a change for QNX, whose <termios.h> has no CRTSCTS but one flag for
+input (IHFLOW) and one for output (OHFLOW).
+
+Upstream-Status: Pending
+
+--- a/jimtcl/jim-tty.c
++++ b/jimtcl/jim-tty.c
+@@ -10,6 +10,11 @@
+ #include <jim-tty.h>
+ #include <termios.h>
+ 
++#if defined(__QNX__) && !defined(CRTSCTS)
++/* QNX has a flag for each direction */
++#define CRTSCTS (IHFLOW | OHFLOW)
++#endif
++
+ static const struct {
+     unsigned baud;
+     speed_t speed;

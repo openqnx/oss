@@ -1,0 +1,6 @@
+# paho.mqtt.cpp 1.7.0: license texts, copied unchanged from paho.mqtt.cpp-1.7.0-orig.tar.gz
+# file<TAB>path in the source<TAB>sha256
+LICENSE	paho.mqtt.cpp-1.7.0/LICENSE	97583b3e6f8f8d8a0411c964a6b8f598db23900c53d7b69da29e0ad47d49fa2e
+NOTICE	paho.mqtt.cpp-1.7.0/NOTICE	f313b873b82133beced1a6dec187f6c9da153eb668f3c00516f16e99a29ccd3d
+notice.html	paho.mqtt.cpp-1.7.0/notice.html	f4d2fc554e444f208db384b08d7083055548b1a07b0cc8dc8f481f3f5d2f767e
+THIRD-PARTY-LICENSES.txt	texts of bundled third-party directories, joined (the ==== line before each is its path)	b71d3071c3e8c86f780abf800bf0a41ee3d445976436902957f1c1a46b436c22

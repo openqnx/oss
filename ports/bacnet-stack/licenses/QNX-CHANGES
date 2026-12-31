@@ -1,0 +1,8 @@
+bacnet-stack 1.8.0 for QNX SDP 8.0.6, built by the openqnx/oss project (https://github.com/openqnx/oss)
+
+This is a modified version, not the original distribution.
+Original source: https://github.com/bacnet-stack/bacnet-stack.git (bacnet-stack-1.8.0)
+
+Changes (ports/bacnet-stack/, date of the last change of each patch):
+- 2026-12-06 patches/0001-qnx-port-directory.patch: QNX was not one of the platforms CMakeLists.txt knows, so no port directory was chosen and every application failed on a missing bacport.h. QNX has BSD sockets and getifaddrs() and a POSIX clock_getti
+- 2026-12-16 patches/0002-qnx-bsd-port-headers.patch: The BSD port's headers are macOS/FreeBSD-shaped: bacport.h includes libdispatch (used only by the MS/TP port, which QNX does not build) and the kernel-side <net/route.h>, <net/if_var.h> and <netinet/i

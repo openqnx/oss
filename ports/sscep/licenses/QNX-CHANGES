@@ -1,0 +1,7 @@
+sscep 0.10.0 for QNX SDP 8.0.6, built by the openqnx/oss project (https://github.com/openqnx/oss)
+
+This is a modified version, not the original distribution.
+Original source: https://github.com/certnanny/sscep.git (v0.10.0)
+
+Changes (ports/sscep/, date of the last change of each patch):
+- 2026-12-24 patches/0001-openssl-4-asn1-string-accessors.patch: fileutils: read the key usage bits through ASN1_STRING accessors

@@ -1,0 +1,4 @@
+# python3-ipython 9.19.1: license texts, copied unchanged from https://files.pythonhosted.org/packages/06/1f/e56e6060d8607af0ef806d026914dd8e9ba77c8abd633eef94ce6d9eb529/ipython-9.19.1-py3-none-any.whl
+# file<TAB>path in the source<TAB>sha256
+COPYING.rst	ipython-9.19.1.dist-info/licenses/COPYING.rst	8387aac32433e5b121c355aa9e6ce2b9a399da7edd59ab94b19d4f5326b1ced0
+LICENSE	ipython-9.19.1.dist-info/licenses/LICENSE	e0e390748ed440ab893ca1f135a88a920aaf5409dbb90a5b427c75c5e51268fb

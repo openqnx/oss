@@ -1,0 +1,6 @@
+libgpg-error 1.62 for QNX SDP 8.0.6, built by the openqnx/oss project (https://github.com/openqnx/oss)
+
+This is a modified version, not the original distribution.
+Original source: https://gnupg.org/ftp/gcrypt/libgpg-error/libgpg-error-1.62.tar.bz2
+
+Changes are made by do_patch() in ports/libgpg-error/recipe.sh (2026-12-16).

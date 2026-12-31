@@ -1,0 +1,4 @@
+mariadb-connector-c 3.4.12 for QNX SDP 8.0.6, built by the openqnx/oss project (https://github.com/openqnx/oss)
+
+The source files are not changed; the program is configured and built for QNX.
+Original source: https://github.com/mariadb-corporation/mariadb-connector-c.git (v3.4.12)

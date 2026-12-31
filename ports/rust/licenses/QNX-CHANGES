@@ -1,0 +1,7 @@
+rust 1.100.1 for QNX SDP 8.0.6, built by the openqnx/oss project (https://github.com/openqnx/oss)
+
+This is a modified version, not the original distribution.
+Original source: https://static.rust-lang.org/dist/rustc-1.100.1-src.tar.xz
+
+Changes (ports/rust/, date of the last change of each patch):
+- 2026-12-24 patches/0001-qnx8-file-lock-flock.patch: Let File::lock() and its relatives use flock() on QNX 8.

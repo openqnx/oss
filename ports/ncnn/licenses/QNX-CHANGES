@@ -1,0 +1,8 @@
+ncnn 20261020 for QNX SDP 8.0.6, built by the openqnx/oss project (https://github.com/openqnx/oss)
+
+This is a modified version, not the original distribution.
+Original source: https://github.com/Tencent/ncnn.git (20261020)
+
+Changes (ports/ncnn/, date of the last change of each patch):
+- 2026-12-31 patches/0001-qnx-bundled-glslang-not-exported.patch: Shared libncnn: do not export the bundled glslang.
+- 2026-12-31 patches/0002-qnx-openmp-with-libomp.patch: OpenMP on QNX with LLVM's libomp.

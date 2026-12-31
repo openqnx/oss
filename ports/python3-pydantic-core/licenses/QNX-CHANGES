@@ -1,0 +1,9 @@
+python3-pydantic-core 2.50.5 for QNX SDP 8.0.6, built by the openqnx/oss project (https://github.com/openqnx/oss)
+
+This is a modified version, not the original distribution.
+Original source: https://files.pythonhosted.org/packages/fb/63/0ceb815a7762576027ce388544c573d440574f95afb1302a2496b96db548/pydantic_core-2.50.5.tar.gz
+
+Changes (ports/python3-pydantic-core/, date of the last change of each patch):
+- 2026-12-24 crate-patches/target-lexicon-0.13.6-qnx.patch: Teach target-lexicon the QNX 8 target triples of the Rust toolchain used here.
+
+Further changes are made by do_patch() in ports/python3-pydantic-core/recipe.sh (2026-12-24).

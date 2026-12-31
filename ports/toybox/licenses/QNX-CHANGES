@@ -1,0 +1,12 @@
+toybox 0.8.15 for QNX SDP 8.0.6, built by the openqnx/oss project (https://github.com/openqnx/oss)
+
+This is a modified version, not the original distribution.
+Original source: https://landley.net/toybox/downloads/toybox-0.8.15.tar.gz
+
+Changes (ports/toybox/, date of the last change of each patch):
+- 2026-11-02 patches/0001-qnx-portability.patch: Add QNX to the portability layer.
+- 2026-11-02 patches/0002-qnx-dirtree-no-d-type.patch: dirtree: use lstat information where dirent has no d_type.
+- 2026-11-02 patches/0003-qnx-no-uselocale.patch: Do not merge a UTF-8 locale on QNX.
+- 2026-11-02 patches/0004-qnx-stat-no-f-type.patch: stat -f: no numeric filesystem type on QNX.
+- 2026-11-02 patches/0005-qnx-o-directory.patch: Open directories with O_DIRECTORY; no O_PATH/O_NOATIME on QNX.
+- 2026-11-02 patches/0006-qnx-open-directories.patch: Reopen directories with O_DIRECTORY on QNX, for every open()/openat().

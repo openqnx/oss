@@ -1,0 +1,7 @@
+tcpreplay 4.6.4 for QNX SDP 8.0.6, built by the openqnx/oss project (https://github.com/openqnx/oss)
+
+This is a modified version, not the original distribution.
+Original source: https://github.com/appneta/tcpreplay/releases/download/v4.6.4/tcpreplay-4.6.4.tar.gz
+
+Changes (ports/tcpreplay/, date of the last change of each patch):
+- 2026-12-31 patches/0001-open-dev-bpf.patch: Open /dev/bpf on QNX

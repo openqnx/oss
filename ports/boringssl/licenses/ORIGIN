@@ -1,0 +1,4 @@
+# boringssl 0.20261208.0: license texts, copied unchanged from boringssl-0.20261208.0-orig.tar.gz
+# file<TAB>path in the source<TAB>sha256
+LICENSE	boringssl-0.20261208.0/LICENSE	827c8d8fc207c2392794eef9e00fe246f9f61fdcc132556c275be3dd8c3cd97f
+THIRD-PARTY-LICENSES.txt	texts of bundled third-party directories, joined (the ==== line before each is its path)	979d941e20fbc204bfae69ca91ecab62fb64e0a0f1936aa78529ba48e2234f1e

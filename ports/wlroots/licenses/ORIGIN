@@ -1,0 +1,4 @@
+# wlroots 0.20.3: license texts, copied unchanged from wlroots-0.20.3-orig.tar.gz
+# file<TAB>path in the source<TAB>sha256
+LICENSE	wlroots-0.20.3/LICENSE	35d427c043dcafe8893b9e7247348f599847c81d9a067703587c80707f3d58df
+THIRD-PARTY-LICENSES.txt	texts of bundled third-party directories, joined (the ==== line before each is its path)	132d2e4f7638624c63767bc4508d037c8be99d5cbb376699cfbf029d3d7141ad

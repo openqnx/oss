@@ -1,0 +1,11 @@
+lmbench 3.0-git-20261120 for QNX SDP 8.0.6, built by the openqnx/oss project (https://github.com/openqnx/oss)
+
+This is a modified version, not the original distribution.
+Original source: https://github.com/intel/lmbench.git (106eafd753226d10bfe5b542392bce44c06f3adb)
+
+Changes (ports/lmbench/, date of the last change of each patch):
+- 2026-10-30 patches/0001-no-rpc-build.patch: Build without Sun RPC (NO_RPC / NO_PORTMAPPER).
+- 2026-10-30 patches/0002-udp-done-no-portmapper.patch: Do not unregister from the portmapper in udp_done() with NO_PORTMAPPER.
+- 2026-10-30 patches/0003-no-sysv-semaphore-benchmark.patch: Do not build lat_sem.
+- 2026-10-30 patches/0004-pthread-libs-variable.patch: Make lat_mem_pingpong's -lpthread -lrt overridable.
+- 2026-10-30 patches/0005-bw-mem64d-delay-name.patch: Rename bw_mem64d's static delay() to nop_delay().

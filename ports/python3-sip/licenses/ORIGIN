@@ -1,0 +1,4 @@
+# python3-sip 6.17.5: license texts, copied unchanged from https://files.pythonhosted.org/packages/23/f8/27a92d2673c8f62905eb3d4a9e113934047a03d8b244702a0ef5169d194e/sip-6.17.5-py3-none-any.whl
+# file<TAB>path in the source<TAB>sha256
+LICENSE	sip-6.17.5.dist-info/licenses/LICENSE	84fc1e53af2832382178e0bbc46c256f10b02cb89508b19e3ff8a3c002f8ecea
+THIRD-PARTY-LICENSES.txt	texts of bundled third-party directories, joined (the ==== line before each is its path)	7a54198c16fe522e10608c6611cd0c1723e772fdedf58de101e7802c34047cd4

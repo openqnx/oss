@@ -1,0 +1,11 @@
+# libsixel 1.10.5: license texts, copied unchanged from https://github.com/libsixel/libsixel.git v1.10.5
+# file<TAB>path in the source<TAB>sha256
+LICENSE	top/LICENSE	647797d086ea4184da0b3dfa2949125949e73a2391f9a2e2bced69ab0dab9362
+licenses/LICENSE.images	top/licenses/LICENSE.images	efdf634b089e9b4200cc31d0f491d179fedc9e9795a34f0414ac1088139ecb8d
+licenses/LICENSE.mesa	top/licenses/LICENSE.mesa	e420be0c89e55462371040e2150c662041fde96f8689ff78f1b2a8a90786db5a
+licenses/LICENSE.pngsuite	top/licenses/LICENSE.pngsuite	6bc27728bf5c78643ec2dfae80f8ed0716ceb1ab9e51a1140131063ceaf6a4e7
+licenses/LICENSE.pnmcolormap	top/licenses/LICENSE.pnmcolormap	6a384889a29be1f449155e38aae113b2e049d56992dea8f31bea644a526d17e9
+licenses/LICENSE.sdump	top/licenses/LICENSE.sdump	1d6ad1693709ae74c5331eb7eca310bd98be62a26a5f8a9b9b17c7b48da89f55
+licenses/LICENSE.sixel	top/licenses/LICENSE.sixel	0ca026a0d26e71c6c3c2fae5593eff1d259f3111e88a208644955dec33127432
+licenses/LICENSE.stb	top/licenses/LICENSE.stb	5a3dd8ec218a701fbd51fc4ac9cccab54a126babc315c9b60526a52c0effdcd0
+THIRD-PARTY-LICENSES.txt	texts of bundled third-party directories, joined (the ==== line before each is its path)	bca43b851f2410ed119a3e91ba0fbe61c2877a04f85c87ea0ae9231c5d89da06

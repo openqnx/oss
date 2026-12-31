@@ -1,0 +1,8 @@
+capicxx-someip-runtime 3.2.4 for QNX SDP 8.0.6, built by the openqnx/oss project (https://github.com/openqnx/oss)
+
+This is a modified version, not the original distribution.
+Original source: https://github.com/COVESA/capicxx-someip-runtime.git (3.2.4)
+
+Changes (ports/capicxx-someip-runtime/, date of the last change of each patch):
+- 2026-10-30 patches/0001-qnx-bsd-endian-macros.patch: CommonAPI SOME/IP: byte-order macros on QNX.
+- 2026-10-30 patches/0002-qnx-signed-uid-narrowing.patch: CommonAPI SOME/IP: write "no uid/gid" as (uid_t)-1.

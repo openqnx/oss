@@ -1,0 +1,7 @@
+xtl 0.8.2 for QNX SDP 8.0.6, built by the openqnx/oss project (https://github.com/openqnx/oss)
+
+This is a modified version, not the original distribution.
+Original source: https://github.com/xtensor-stack/xtl.git (0.8.2)
+
+Changes (ports/xtl/, date of the last change of each patch):
+- 2026-11-02 patches/0001-qnx-executable-path.patch: executable_path(): read /proc/self/exefile on QNX

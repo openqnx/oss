@@ -1,0 +1,6 @@
+# curl 8.24.0: license texts, copied unchanged from curl-8.24.0-orig.tar.gz
+# file<TAB>path in the source<TAB>sha256
+COPYING	curl-8.24.0/COPYING	82f2f4427d6545ee5aaac4f0b80428da6cc8ba41c2cf5da3a03680ec327b9681
+LICENSES/BSD-4-Clause-UC.txt	curl-8.24.0/LICENSES/BSD-4-Clause-UC.txt	bdcd9062c95ba02ae702788ec9453e8521f361fa73217ae0c49c54e361bbe712
+LICENSES/ISC.txt	curl-8.24.0/LICENSES/ISC.txt	2a9993525c6c65ac944dfea5fbf24a093d61cfaf69039cab1ff471c6aed821cb
+LICENSES/curl.txt	curl-8.24.0/LICENSES/curl.txt	8c93cc9b95bc7d8e37c87fe3645a21d88871e791ef2fec43317f30b649078525

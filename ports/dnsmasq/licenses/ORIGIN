@@ -1,0 +1,4 @@
+# dnsmasq 2.93test4: license texts, copied unchanged from dnsmasq-2.93test4-orig.tar.gz
+# file<TAB>path in the source<TAB>sha256
+COPYING	dnsmasq-2.93test4/COPYING	8177f97513213526df2cf6184d8ff986c675afb514d4e68a404010521b880643
+COPYING-v3	dnsmasq-2.93test4/COPYING-v3	8ceb4b9ee5adedde47b31e975c1d90c73ad27b6b165a1dcd80c7c545eb65b903

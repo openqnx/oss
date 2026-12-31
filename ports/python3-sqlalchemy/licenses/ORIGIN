@@ -1,0 +1,4 @@
+# python3-sqlalchemy 2.1.10: license texts, copied unchanged from https://files.pythonhosted.org/packages/a2/bb/5779a9a9a8557567a51728bcc402c14adbc5fff9d5fdfef4e47224a1d214/sqlalchemy-2.1.10.tar.gz
+# file<TAB>path in the source<TAB>sha256
+LICENSE	sqlalchemy-2.1.10/LICENSE	e862bb5b904fb5513c3e14288d7a25a12eb0ecc7847a0a965d310e9a955e7cb9
+doc/copyright.html	sqlalchemy-2.1.10/doc/copyright.html	deb151e7c761b0b4d50ae638ff77e76d2c08d1d09e4c441c3b95990ea2392934

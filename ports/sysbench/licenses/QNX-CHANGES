@@ -1,0 +1,10 @@
+sysbench 1.0.20-git-20250309 for QNX SDP 8.0.6, built by the openqnx/oss project (https://github.com/openqnx/oss)
+
+This is a modified version, not the original distribution.
+Original source: https://github.com/akopytov/sysbench.git (3ceba0b1e115f8c50d1d045a4574d8ed643bd497)
+
+Changes (ports/sysbench/, date of the last change of each patch):
+- 2026-12-05 patches/0001-qnx-from-qnx-ports.patch: Adding QNX support to sysbench
+- 2026-10-30 patches/0002-qnx-config-sh-destdir.patch: Install the QNX test config.sh under INSTALL_TO_DIR (honour DESTDIR).
+
+Further changes are made by do_patch() in ports/sysbench/recipe.sh (2026-11-01).

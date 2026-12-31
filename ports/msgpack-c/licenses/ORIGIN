@@ -1,0 +1,5 @@
+# msgpack-c 6.1.0: license texts, copied unchanged from msgpack-c-6.1.0-orig.tar.gz
+# file<TAB>path in the source<TAB>sha256
+COPYING	msgpack-c-6.1.0/COPYING	664550b43996452a5a2c7471bb0ff77185a58c69ccafa60f983dc4c162e1ee22
+LICENSE_1_0.txt	msgpack-c-6.1.0/LICENSE_1_0.txt	c9bff75738922193e67fa726fa225535870d2aa1059f91452c411736284ad566
+NOTICE	msgpack-c-6.1.0/NOTICE	10514de451bfef1eee4885ce1da8d0e3fdfe36f58357d9199ed0201cdae0334e

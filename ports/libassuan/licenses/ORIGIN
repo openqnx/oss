@@ -1,0 +1,6 @@
+# libassuan 3.0.2: license texts, copied unchanged from libassuan-3.0.2-orig.tar.gz
+# file<TAB>path in the source<TAB>sha256
+COPYING	libassuan-3.0.2/COPYING	fc82ca8b6fdb18d4e3e85cfd8ab58d1bcd3f1b29abe782895abd91d64763f8e7
+COPYING.LIB	libassuan-3.0.2/COPYING.LIB	a9bdde5616ecdd1e980b44f360600ee8783b1f99b8cc83a2beb163a0a390e861
+doc/gpl.texi	libassuan-3.0.2/doc/gpl.texi	68c7dc14539c223ae5ddb9db13ab66b892815dc883112d2aa92ef90aeda1c991
+doc/lgpl.texi	libassuan-3.0.2/doc/lgpl.texi	a43ecd7f34e21cf7b25150ecbbb00511ca77515211b1b8e5e21e8b48dd2ba7f7

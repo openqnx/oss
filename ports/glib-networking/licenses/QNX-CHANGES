@@ -1,0 +1,4 @@
+glib-networking 2.90.1 for QNX SDP 8.0.6, built by the openqnx/oss project (https://github.com/openqnx/oss)
+
+The source files are not changed; the program is configured and built for QNX.
+Original source: https://gitlab.gnome.org/GNOME/glib-networking.git (2.90.1)

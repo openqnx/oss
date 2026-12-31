@@ -1,0 +1,8 @@
+pygame 2.6.1_git20251005 for QNX SDP 8.0.6, built by the openqnx/oss project (https://github.com/openqnx/oss)
+
+This is a modified version, not the original distribution.
+Original source: https://github.com/pygame/pygame.git (85fda3f719d437cf27106afae8c890e6b88ba5f5)
+
+Changes (ports/pygame/, date of the last change of each patch):
+- 2026-11-02 patches/0001-qnx-config-from-qnx-ports.patch: QNX build configuration for pygame, from qnx-ports
+- 2026-11-02 patches/0002-qnx-cross-build.patch: QNX configuration: sys.platform 'qnx' and cross builds

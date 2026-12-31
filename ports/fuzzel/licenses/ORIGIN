@@ -1,0 +1,4 @@
+# fuzzel 1.15.1: license texts, copied unchanged from https://codeberg.org/dnkl/fuzzel.git 1.15.1
+# file<TAB>path in the source<TAB>sha256
+LICENSE	top/LICENSE	d534a23a31500a0ac958d9634b84f532bd73ff1aca1bb8f7debbcbebc16ff39a
+THIRD-PARTY-LICENSES.txt	texts of bundled third-party directories, joined (the ==== line before each is its path)	6d9e7e56b0c85d0ab3d216ddbc74ed31b5a57546c7d2331914f18a5dc55d23a3

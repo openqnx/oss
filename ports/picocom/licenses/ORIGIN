@@ -1,0 +1,4 @@
+# picocom 3.1: license texts, copied unchanged from picocom-3.1-orig.tar.gz
+# file<TAB>path in the source<TAB>sha256
+LICENSE.txt	picocom-3.1/LICENSE.txt	9273c6b2c55be95f0f0df292d87e8900e5bfdf5b510a6ea09e80306cf45c10f6
+THIRD-PARTY-LICENSES.txt	texts of bundled third-party directories, joined (the ==== line before each is its path)	4882456c4c9e20438ad274bdeaaa602f9d43a917466e5b6eeff99bb16729d22a

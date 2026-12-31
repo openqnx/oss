@@ -1,0 +1,4 @@
+# python3-xxhash 4.1.0: license texts, copied unchanged from https://files.pythonhosted.org/packages/c9/b5/3d11d3830ace56d67ea83136c24385c3b07da5a9bc62b73b0b94ac096da3/xxhash-4.1.0.tar.gz
+# file<TAB>path in the source<TAB>sha256
+LICENSE	xxhash-4.1.0/LICENSE	b76e99529f3e47372029e11914a8f4b95d6313463ed5a1a5c9afe96c3e015114
+THIRD-PARTY-LICENSES.txt	texts of bundled third-party directories, joined (the ==== line before each is its path)	f1358ab87911f89d0c323c9d66cfdc5b4e8156e1727a59087792e4b8b11e7424

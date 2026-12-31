@@ -1,0 +1,12 @@
+javascriptcore 2.54.6 for QNX SDP 8.0.6, built by the openqnx/oss project (https://github.com/openqnx/oss)
+
+This is a modified version, not the original distribution.
+Original source: https://webkitgtk.org/releases/webkitgtk-2.54.6.tar.xz
+
+Changes (ports/javascriptcore/, date of the last change of each patch):
+- 2026-11-24 patches/0003-jsconly-qnx-memorypressure.patch: JSCOnly: select the Unix memory-pressure handler on QNX.
+- 2026-11-24 patches/0010-qnx-madvise-posix-madvise.patch: bmalloc, WTF: madvise() through posix_madvise() on QNX.
+- 2026-11-24 patches/0011-qnx-wtf-memory-status.patch: WTF: memoryStatus() on QNX.
+- 2026-11-24 patches/0012-jsc-float16-isnan-libcxx.patch: JSC: call std::isnan() on a double for Float16 typed arrays.
+- 2026-11-24 patches/0013-wtf-qnx-timerfd-extern-c.patch: WTF: include QNX's <sys/timerfd.h> as a C header.
+- 2026-11-24 patches/0015-wtf-switchon-visitonevariant-clang-only.patch: WTF: use the switch-based switchOn() for libc++ only with Clang.

@@ -1,0 +1,21 @@
+pytorch 2.16.0 for QNX SDP 8.0.6, built by the openqnx/oss project (https://github.com/openqnx/oss)
+
+This is a modified version, not the original distribution.
+Original source: https://github.com/pytorch/pytorch.git (v2.16.0)
+
+Changes (ports/pytorch/, date of the last change of each patch):
+- 2026-10-30 deps/XNNPACK/XNNPACK.patch: QNX change from qnx-ports/build-files, copied unchanged:
+- 2026-12-16 deps/benchmark/benchmark.patch: QNX change from qnx-ports/build-files, copied unchanged:
+- 2026-12-16 deps/cpuinfo/cpuinfo.patch: cpuinfo: QNX layer of qnx-ports/build-files, carried to the cpuinfo PyTorch
+- 2026-12-16 deps/fbgemm/fbgemm.patch: QNX change from qnx-ports/build-files, copied unchanged:
+- 2026-12-16 deps/googletest/googletest.patch: googletest: QNX changes of qnx-ports/build-files, carried to the googletest
+- 2026-12-16 deps/kleidiai/0001-gcc12-vectorizer-ice.patch: Work around an internal compiler error of GCC 12 in one file.
+- 2026-12-16 deps/pocketfft/0001-copy-loops-for-vector-types.patch: Copy with loops where the elements may be SIMD vector types.
+- 2026-10-30 deps/protobuf/protobuf.patch: QNX change from qnx-ports/build-files, copied unchanged:
+- 2026-12-16 deps/sleef/0001-qnx-qcc-is-gcc.patch: sleef: give QNX's qcc the GCC compiler flags
+- 2026-12-29 patches/0001-qnx-from-qnx-ports.patch: PyTorch: QNX changes of qnx-ports/pytorch (branch qnx_v2.3.1), carried to 2.16
+- 2026-12-29 patches/0002-kineto-qnx-thread-id.patch: kineto: thread id on QNX
+- 2026-12-29 patches/0003-typeindex-libcxx-inline-namespace.patch: TypeIndex: find the string_view alias of libc++ in __PRETTY_FUNCTION__
+- 2026-12-29 patches/0004-upsample-neon-weights-array.patch: UpSample (NEON): keep the weight vectors in an array, not a std::vector
+
+Further changes are made by do_patch() in ports/pytorch/recipe.sh (2026-12-29).

@@ -1,0 +1,5 @@
+# freetype 2-15-0: license texts, copied unchanged from freetype-2-15-0-orig.tar.gz
+# file<TAB>path in the source<TAB>sha256
+LICENSE.TXT	freetype-2-15-0/LICENSE.TXT	bd36c8b474855fa294c2ec5c184544478ef3720aad37d65a6296a4f264fd2d3b
+docs/GPLv2.TXT	freetype-2-15-0/docs/GPLv2.TXT	c4120c6752c910c299e3bd9cb3a46ff262c268303ca2069b61f92f10a5656c18
+THIRD-PARTY-LICENSES.txt	texts of bundled third-party directories, joined (the ==== line before each is its path)	f61d9bf48715b185018f095fab2bab38228300be112f262fbfbf852c4eb13268

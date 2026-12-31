@@ -1,0 +1,5 @@
+# osqp 1.0.0: license texts, copied unchanged from https://github.com/osqp/osqp.git v1.0.0
+# file<TAB>path in the source<TAB>sha256
+LICENSE	top/LICENSE	ae5e69b1fea4c316b80e4bc2cb49ac82c0e9b34785415e128e00c975bd10f687
+NOTICE	top/NOTICE	3fdcb6e49c21d6aee32e1b09c7a9f7890511cdef83abe141915036f1f49f8dd6
+THIRD-PARTY-LICENSES.txt	texts of bundled third-party directories, joined (the ==== line before each is its path)	2ec7d45926f6f54657ab058b94f4b5426214b5d8638c6b31105b76674011b05d

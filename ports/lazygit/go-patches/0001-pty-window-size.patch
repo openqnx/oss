@@ -1,0 +1,31 @@
+QNX: the TIOC*WINSZ numbers of package syscall are negative; use the ones of
+pty_qnx.go (ioctl_inner.go has them for the other systems).
+
+--- a/vendor/github.com/creack/pty/winsize_unix.go
++++ b/vendor/github.com/creack/pty/winsize_unix.go
+@@ -5,7 +5,6 @@
+ 
+ import (
+ 	"os"
+-	"syscall"
+ 	"unsafe"
+ )
+ 
+@@ -20,7 +19,7 @@
+ // Setsize resizes t to s.
+ func Setsize(t *os.File, ws *Winsize) error {
+ 	//nolint:gosec // Expected unsafe pointer for Syscall call.
+-	return ioctl(t, syscall.TIOCSWINSZ, uintptr(unsafe.Pointer(ws)))
++	return ioctl(t, TIOCSWINSZ, uintptr(unsafe.Pointer(ws)))
+ }
+ 
+ // GetsizeFull returns the full terminal size description.
+@@ -28,7 +27,7 @@
+ 	var ws Winsize
+ 
+ 	//nolint:gosec // Expected unsafe pointer for Syscall call.
+-	if err := ioctl(t, syscall.TIOCGWINSZ, uintptr(unsafe.Pointer(&ws))); err != nil {
++	if err := ioctl(t, TIOCGWINSZ, uintptr(unsafe.Pointer(&ws))); err != nil {
+ 		return nil, err
+ 	}
+ 	return &ws, nil

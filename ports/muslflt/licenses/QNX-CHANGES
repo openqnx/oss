@@ -1,0 +1,7 @@
+muslflt 1.0-git-20240802 for QNX SDP 8.0.6, built by the openqnx/oss project (https://github.com/openqnx/oss)
+
+This is a modified version, not the original distribution.
+Original source: https://github.com/qnx-ports/muslflt.git (37ac677512d09b83e26533807d2fb330d4fcabd6)
+
+Changes (ports/muslflt/, date of the last change of each patch):
+- 2026-11-01 patches/0001-aarch64-qnx-rounding-mode-values.patch

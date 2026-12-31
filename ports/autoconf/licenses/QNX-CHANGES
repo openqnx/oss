@@ -1,0 +1,7 @@
+autoconf 2.73 for QNX SDP 8.0.6, built by the openqnx/oss project (https://github.com/openqnx/oss)
+
+This is a modified version, not the original distribution.
+Original source: https://ftp.gnu.org/gnu/autoconf/autoconf-2.73.tar.xz
+
+Changes (ports/autoconf/, date of the last change of each patch):
+- 2026-11-24 patches/0001-ac-exit-trap-keep-exit-status.patch: autoconf: ac_exit_trap lost the exit status (every failed configure exited 0).

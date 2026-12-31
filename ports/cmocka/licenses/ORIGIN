@@ -1,0 +1,4 @@
+# cmocka 2.0.5: license texts, copied unchanged from cmocka-2.0.5-orig.tar.gz
+# file<TAB>path in the source<TAB>sha256
+LICENSE	cmocka-2.0.5/LICENSE	cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30
+THIRD-PARTY-LICENSES.txt	texts of bundled third-party directories, joined (the ==== line before each is its path)	d6c0efc1637089380305e5f09acd400d45fa9ba075de3d4de91619c2f38cebb0

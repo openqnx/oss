@@ -1,0 +1,42 @@
+Wait again when poll() returns before a connection is made.
+
+s_connect() waits with poll() for a non-blocking connect(). On QNX poll() now
+and then returns for a socket that is still connecting, with neither an error
+nor POLLOUT set. stunnel took that for an internal error and dropped the
+connection ("s_poll_wait: internal error", "No more addresses to connect"),
+although it was made a moment later. Poll again, for at most ten seconds.
+
+Upstream-Status: QNX-specific
+
+diff --git a/src/network.c b/src/network.c
+--- a/src/network.c
++++ b/src/network.c
+@@ -667,6 +667,7 @@
+ 
+ int s_connect(CLI *c, SOCKADDR_UNION *addr, socklen_t addrlen, int timeout) {
+     int error;
++    int spurious=0;
+     char *dst;
+ 
+     dst=s_ntop(addr, addrlen);
+@@ -687,6 +688,7 @@
+ 
+     s_log(LOG_DEBUG, "s_connect: s_poll_wait %s: waiting %d seconds",
+         dst, timeout);
++wait_again:
+     s_poll_init(c->fds, 0);
+     s_poll_add(c->fds, c->fd, 1, 1);
+     s_poll_dump(c->fds, LOG_DEBUG);
+@@ -715,6 +717,12 @@
+             str_free(dst);
+             return 0; /* success */
+         }
++        if(spurious++<1000) {
++            /* QNX: poll() can report an event before the connection is made,
++             * without an error and without POLLOUT; wait for the result */
++            s_poll_sleep(0, 10);
++            goto wait_again;
++        }
+         s_log(LOG_ERR, "s_connect: s_poll_wait %s: internal error",
+             dst);
+         str_free(dst);

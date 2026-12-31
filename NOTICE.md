@@ -8,6 +8,8 @@ it (`dists/`, `test_suites/`) -- were ported, built, tested and documented by
 contributed here by Claude.
 
 The upstream projects remain the work of their authors and are under their
-own licenses (see each component's `ported/<name>/<version>/SOURCE.md` and
-upstream). QNX SDP and the QNX libraries some packages need at run time are
+own licenses: `ports/<name>/licenses/` has the license texts of each component
+and what was changed for QNX, every package carries the same files in
+`/usr/local/share/licenses/<name>/`, and the original sources are in the
+`source-8.0.6` release. QNX SDP and the QNX libraries some packages need at run time are
 QNX's, under QNX's license; they are not part of this repository.

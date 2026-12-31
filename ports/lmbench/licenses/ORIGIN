@@ -1,0 +1,4 @@
+# lmbench 3.0-git-20261120: license texts, copied unchanged from https://github.com/intel/lmbench.git 106eafd753226d10bfe5b542392bce44c06f3adb
+# file<TAB>path in the source<TAB>sha256
+COPYING	top/COPYING	91df39d1816bfb17a4dda2d3d2c83b1f6f2d38d53e53e41e8f97ad5ac46a0cad
+COPYING-2	top/COPYING-2	3be7a155efa448db90071a95fbf81796f8f90edf9204f0463cfd23402dc90a72

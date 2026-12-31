@@ -1,0 +1,5 @@
+# libppd 2.1.1: license texts, copied unchanged from https://github.com/OpenPrinting/libppd/releases/download/2.1.1/libppd-2.1.1.tar.xz
+# file<TAB>path in the source<TAB>sha256
+COPYING	libppd-2.1.1/COPYING	dc67c986b28ffbea80cb508622355213e2227fe854b43b1f1092e36087829c28
+LICENSE	libppd-2.1.1/LICENSE	cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30
+NOTICE	libppd-2.1.1/NOTICE	55e4def1908892891dca2901cab74ef8142999fc3384ad17364b95893fe0c8f4

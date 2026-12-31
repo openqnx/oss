@@ -1,0 +1,4 @@
+# numpy 2.5.5: license texts, copied unchanged from numpy-2.5.5-orig.tar.gz
+# file<TAB>path in the source<TAB>sha256
+LICENSE.txt	numpy-2.5.5/LICENSE.txt	1be1df33863f97a7bc1c4d67980bd6c69c9a6fef0a5ee76e6ad6cb91e56e8491
+THIRD-PARTY-LICENSES.txt	texts of bundled third-party directories, joined (the ==== line before each is its path)	81931c81c2ec878df52744d6429f9217a6018d35a6ebec4b4e766623460fdc67

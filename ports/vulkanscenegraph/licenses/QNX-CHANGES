@@ -1,0 +1,7 @@
+vulkanscenegraph 1.1.18 for QNX SDP 8.0.6, built by the openqnx/oss project (https://github.com/openqnx/oss)
+
+This is a modified version, not the original distribution.
+Original source: https://github.com/vsg-dev/VulkanSceneGraph.git (v1.1.18)
+
+Changes (ports/vulkanscenegraph/, date of the last change of each patch):
+- 2026-12-31 patches/0001-qnx-screen-windows.patch: QNX support: windows on QNX Screen

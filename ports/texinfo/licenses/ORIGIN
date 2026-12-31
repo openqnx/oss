@@ -1,0 +1,5 @@
+# texinfo 7.3: license texts, copied unchanged from texinfo-7.3-orig.tar.gz
+# file<TAB>path in the source<TAB>sha256
+COPYING	texinfo-7.3/COPYING	3972dc9744f6499f0f9b2dbf76696f2ae7ad8af9b23dde66d6af86c9dfb36986
+doc/fdl.texi	texinfo-7.3/doc/fdl.texi	297ad42928811894f3abc955526431b1e7856e6766eecb7de2a5a0aa2915e5cf
+THIRD-PARTY-LICENSES.txt	texts of bundled third-party directories, joined (the ==== line before each is its path)	ef4389b618504f04ee7a51c6f04db508dba4e770b483b24150fd78bc89c6728c

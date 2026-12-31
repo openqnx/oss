@@ -1,0 +1,4 @@
+# nss 3.131.1: license texts, copied unchanged from nss-3.131.1-orig.tar.gz
+# file<TAB>path in the source<TAB>sha256
+COPYING	nss-3.131.1/nss/COPYING	a20c1a32d1f8102432360b42e932869f7c11c7cdbacf9cac554c422132af47f4
+THIRD-PARTY-LICENSES.txt	texts of bundled third-party directories, joined (the ==== line before each is its path)	7e3d245f9cdadce4dfada1e1934968b8b9deced79606504c6d7c6b295ebd42be

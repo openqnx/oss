@@ -1,0 +1,8 @@
+up-transport-zenoh-cpp 1.0.0-git-20250319 for QNX SDP 8.0.6, built by the openqnx/oss project (https://github.com/openqnx/oss)
+
+This is a modified version, not the original distribution.
+Original source: https://github.com/eclipse-uprotocol/up-transport-zenoh-cpp.git (04678fc6035e9c88bb088b95960924a8f1987fd8)
+
+Changes (ports/up-transport-zenoh-cpp/, date of the last change of each patch):
+- 2026-11-02 patches/0001-cmake-package.patch: CMake: zenoh-cpp's package, install a CMake package, tests optional
+- 2026-12-25 patches/0002-protobuf-nodiscard-results.patch: Check the results of SerializeToArray() and ParseFromArray().

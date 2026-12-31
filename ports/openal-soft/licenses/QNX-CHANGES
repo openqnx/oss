@@ -1,0 +1,8 @@
+openal-soft 1.25.2 for QNX SDP 8.0.6, built by the openqnx/oss project (https://github.com/openqnx/oss)
+
+This is a modified version, not the original distribution.
+Original source: https://github.com/kcat/openal-soft.git (1.25.2)
+
+Changes (ports/openal-soft/, date of the last change of each patch):
+- 2026-11-29 patches/0001-qnx-current-path-nothrow.patch: QNX: do not abort when the working directory cannot be queried.
+- 2026-11-29 patches/0002-qnx-libcxx-is-object-vector-types.patch: Make std::is_object true for GCC vector types on QNX.

@@ -1,0 +1,4 @@
+# aws-c-io 1.1.5: license texts, copied unchanged from https://github.com/awslabs/aws-c-io.git v1.1.5
+# file<TAB>path in the source<TAB>sha256
+LICENSE	top/LICENSE	cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30
+NOTICE	top/NOTICE	f0604df9ed45fb474874f8b363700aa2e493705799ffd6e1362b899aa70653e4

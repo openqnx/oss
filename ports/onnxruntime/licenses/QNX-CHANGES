@@ -1,0 +1,11 @@
+onnxruntime 1.32.0 for QNX SDP 8.0.6, built by the openqnx/oss project (https://github.com/openqnx/oss)
+
+This is a modified version, not the original distribution.
+Original source: https://github.com/microsoft/onnxruntime.git (v1.32.0)
+
+Changes (ports/onnxruntime/, date of the last change of each patch):
+- 2026-12-16 patches/0001-qnx-platform-fixes.patch: ONNX Runtime: QNX platform fixes.
+- 2026-11-13 patches/0002-mlas-gemm-kernels-no-divide.patch: MLAS x86_64 GEMM kernels: element counts without "/" (wrong results on QNX).
+- 2026-12-16 patches/0003-qnx-posix-madvise.patch: QNX: posix_madvise() in the shared MoE layout code
+- 2026-12-16 patches/0004-qnx-canonical-path-of-opened-file.patch: QNX: canonical path of an opened file (external data files could not be loaded)
+- 2026-12-16 patches/0005-qnx-early-cpu-warning-no-cerr.patch: QNX: the early CPU warning crashed programs that load libc++ first (arm64)

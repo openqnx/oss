@@ -1,0 +1,8 @@
+mnn 3.6.2 for QNX SDP 8.0.6, built by the openqnx/oss project (https://github.com/openqnx/oss)
+
+This is a modified version, not the original distribution.
+Original source: https://github.com/alibaba/MNN.git (3.6.2)
+
+Changes (ports/mnn/, date of the last change of each patch):
+- 2026-12-31 patches/0001-qnx-vulkan-install-and-loader-name.patch: Vulkan backend: install it, and open the loader by its soname on QNX.
+- 2026-12-31 patches/0002-vulkan-check-storage-image-feature.patch: Vulkan: check for shaderStorageImageWriteWithoutFormat.

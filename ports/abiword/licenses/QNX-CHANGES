@@ -1,0 +1,10 @@
+abiword 3.0.8 for QNX SDP 8.0.6, built by the openqnx/oss project (https://github.com/openqnx/oss)
+
+This is a modified version, not the original distribution.
+Original source: https://gitlab.gnome.org/World/AbiWord/-/archive/release-3.0.8/AbiWord-release-3.0.8.tar.gz
+
+Changes (ports/abiword/, date of the last change of each patch):
+- 2026-11-28 patches/0001-qnx-autogen-without-autoconf-archive.patch: abiword: configure.ac without autoconf-archive and the old libgcrypt.m4.
+- 2026-11-28 patches/0002-enchant-2.patch: abiword: enchant-2 (Debian's enchant2.patch, unchanged below).
+
+Further changes are made by do_patch() in ports/abiword/recipe.sh (2026-11-28).

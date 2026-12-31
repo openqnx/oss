@@ -1,0 +1,3 @@
+# perl-devel-stacktrace 2.05: license texts, copied unchanged from the files upstream ships in this package
+# file<TAB>path in the source<TAB>sha256
+LICENSE-EXCERPT.txt	usr/local/lib/perl5/site_perl/5.44.0/Devel/StackTrace.pm, usr/local/lib/perl5/site_perl/5.44.0/Devel/StackTrace/Frame.pm	241906cdc5e24864f0fec84cb48dcafb1c945e9ec78f27549c23f24141a6fb8f

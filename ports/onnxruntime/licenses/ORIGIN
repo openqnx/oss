@@ -1,0 +1,5 @@
+# onnxruntime 1.32.0: license texts, copied unchanged from onnxruntime-1.32.0-orig.tar.gz
+# file<TAB>path in the source<TAB>sha256
+LICENSE	onnxruntime-1.32.0/LICENSE	2f07c72751aed99790b8a4869cf2311df85a860b22ded05fa22803587a48922c
+ThirdPartyNotices.txt	onnxruntime-1.32.0/ThirdPartyNotices.txt	d8696258afcf9df7827a5e01d6b6d55ee9b461b4e82020f5f48242deb9cc2270
+THIRD-PARTY-LICENSES.txt	texts of bundled third-party directories, joined (the ==== line before each is its path)	4988156f279481e8bde43b705b56f91136f36776644bdd74043bab9a9cd935a5

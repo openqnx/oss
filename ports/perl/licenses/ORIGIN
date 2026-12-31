@@ -1,0 +1,4 @@
+# perl 5.44.0: license texts, copied unchanged from perl-5.44.0-orig.tar.gz
+# file<TAB>path in the source<TAB>sha256
+Copying	perl-5.44.0/Copying	8979e6dd61852041643c5c5c40ea63b2bd1b438a67d114e62cbaef808c514315
+THIRD-PARTY-LICENSES.txt	texts of bundled third-party directories, joined (the ==== line before each is its path)	2f01418198634f6fe63db770d724bfef2943ecaeee75be80e4ce272f1de6ade6

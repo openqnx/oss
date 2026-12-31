@@ -1,0 +1,4 @@
+# python3-prometheus-client 0.27.0: license texts, copied unchanged from prometheus_client-0.27.0-py3-none-any.whl
+# file<TAB>path in the source<TAB>sha256
+LICENSE	prometheus_client-0.27.0.dist-info/licenses/LICENSE	c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4
+NOTICE	prometheus_client-0.27.0.dist-info/licenses/NOTICE	4efa1874aeaa60f365f5797e617f1ff933e15e508eaf751e9848ed4413d7a7ae

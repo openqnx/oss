@@ -1,0 +1,4 @@
+# zlib 1.4: license texts, copied unchanged from zlib-1.4-orig.tar.gz
+# file<TAB>path in the source<TAB>sha256
+LICENSE	zlib-1.4/LICENSE	e32ff4e00d9d94930537635291da39e7e612703334bf6fde8c7f1686fe8a45a2
+THIRD-PARTY-LICENSES.txt	texts of bundled third-party directories, joined (the ==== line before each is its path)	7888e2a47aa9e632535e8b78be6eaa6cb78f69314f14a319b0c81a96b682debf

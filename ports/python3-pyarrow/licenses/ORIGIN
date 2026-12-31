@@ -1,0 +1,4 @@
+# python3-pyarrow 27.0.0: license texts, copied unchanged from the files upstream ships in this package
+# file<TAB>path in the source<TAB>sha256
+pyarrow-27.0.0.dist-info/licenses/LICENSE.txt	pkgroot/x86_64/python3-pyarrow/usr/local/lib/python3.14/site-packages/pyarrow-27.0.0.dist-info/licenses/LICENSE.txt	7bc88de3add36684750736ae08977e02e2b67725d7fbdeeb4611e822cfdfc7c1
+pyarrow-27.0.0.dist-info/licenses/NOTICE.txt	pkgroot/x86_64/python3-pyarrow/usr/local/lib/python3.14/site-packages/pyarrow-27.0.0.dist-info/licenses/NOTICE.txt	afd895d61a00101f6d5a41cf518c83865d815e8109e956f512a0ce4ea9738c06

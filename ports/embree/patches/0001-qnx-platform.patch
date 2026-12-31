@@ -1,0 +1,157 @@
+sys: QNX platform code (threads, processor count, executable name)
+
+Embree's system layer knows Linux, FreeBSD, macOS, Windows and WebAssembly; on
+QNX no setAffinity() and no getExecutableFileName() existed, and the processor
+count was read with pthread_getaffinity_np(), which QNX does not have.
+
+- setAffinity() sets the calling thread's runmask with ThreadCtl(). A thread can
+  only set its own, so a new thread does it when it starts, as on macOS.
+- the number of threads is the number of online processors (sysconf).
+- the executable's name comes from _cmdname().
+- the QNX compiler driver (CMake compiler ID "QCC") is GCC: use gnu.cmake.
+- no -std=c++11: strict ISO mode hides POSIX declarations in the QNX headers.
+  The toolchain's -std=gnu++17 stays.
+
+Upstream-Status: Not yet submitted
+
+--- a/CMakeLists.txt
++++ b/CMakeLists.txt
+@@ -321,6 +321,7 @@ ELSE (WIN32)
+     
+     STRING(TOLOWER "${CMAKE_CXX_COMPILER_ID}" _LOWER_CXX_COMPILER_ID)
+     STRING(REPLACE "appleclang" "clang" _LOWER_CXX_COMPILER_ID ${_LOWER_CXX_COMPILER_ID})
++    STRING(REPLACE "qcc" "gnu" _LOWER_CXX_COMPILER_ID ${_LOWER_CXX_COMPILER_ID}) # QNX: qcc/q++ drive GCC
+     STRING(REPLACE "intelllvm" "dpcpp" _LOWER_CXX_COMPILER_ID ${_LOWER_CXX_COMPILER_ID})
+     IF(${_LOWER_CXX_COMPILER_ID} MATCHES "clang" AND ${CXX_COMPILER_NAME} MATCHES "icpx")
+       STRING(REPLACE "clang" "dpcpp" _LOWER_CXX_COMPILER_ID ${_LOWER_CXX_COMPILER_ID})
+--- a/common/cmake/gnu.cmake
++++ b/common/cmake/gnu.cmake
+@@ -60,7 +60,9 @@ IF (NOT WIN32)
+   SET(CMAKE_C_FLAGS   "${CMAKE_C_FLAGS}   -fPIC")                     # generate position independent code suitable for shared libraries
+ ENDIF ()
+ 
++IF (NOT CMAKE_SYSTEM_NAME STREQUAL "QNX") # strict ISO mode hides POSIX declarations in the QNX headers; the toolchain's -std=gnu++17 stays
+ SET(CMAKE_CXX_FLAGS "${CMAKE_CXX_FLAGS} -std=c++11")                  # enables C++11 features
++ENDIF()
+ SET(CMAKE_CXX_FLAGS "${CMAKE_CXX_FLAGS} -fvisibility=hidden")         # makes all symbols hidden by default
+ SET(CMAKE_CXX_FLAGS "${CMAKE_CXX_FLAGS} -fvisibility-inlines-hidden") # makes all inline symbols hidden by default
+ SET(CMAKE_CXX_FLAGS "${CMAKE_CXX_FLAGS} -fno-strict-aliasing")        # disables strict aliasing rules
+--- a/common/sys/platform.h
++++ b/common/sys/platform.h
+@@ -110,6 +110,13 @@
+ #  endif
+ #endif
+ 
++/* detect QNX platform */
++#if defined(__QNX__)
++#  if !defined(__UNIX__)
++#     define __UNIX__
++#  endif
++#endif
++
+ /* try to detect other Unix systems */
+ #if defined(__unix__) || defined (unix) || defined(__unix) || defined(_unix)
+ #  if !defined(__UNIX__)
+--- a/common/sys/sysinfo.cpp
++++ b/common/sys/sysinfo.cpp
+@@ -690,6 +690,36 @@ namespace embree
+ 
+ #endif
+ 
++////////////////////////////////////////////////////////////////////////////////
++/// QNX Platform
++////////////////////////////////////////////////////////////////////////////////
++
++#if defined(__QNX__)
++
++#include <process.h>
++#include <limits.h>
++
++namespace embree
++{
++  std::string getExecutableFileName()
++  {
++    char buf[PATH_MAX];
++    if (_cmdname(buf) == nullptr)
++      return std::string();
++    return std::string(buf);
++  }
++
++  size_t getVirtualMemoryBytes() {
++    return 0;
++  }
++   
++  size_t getResidentMemoryBytes() {
++    return 0;
++  }
++}
++
++#endif
++
+ ////////////////////////////////////////////////////////////////////////////////
+ /// Mac OS X Platform
+ ////////////////////////////////////////////////////////////////////////////////
+@@ -742,7 +772,7 @@ namespace embree
+     static int nThreads = -1;
+     if (nThreads != -1) return nThreads;
+ 
+-#if defined(__MACOSX__) || defined(__ANDROID__)
++#if defined(__MACOSX__) || defined(__ANDROID__) || defined(__QNX__)
+     nThreads = sysconf(_SC_NPROCESSORS_ONLN); // does not work in Linux LXC container
+     assert(nThreads);
+ #elif defined(__EMSCRIPTEN__)
+--- a/common/sys/thread.cpp
++++ b/common/sys/thread.cpp
+@@ -295,6 +295,40 @@ namespace embree
+ }
+ #endif
+ 
++////////////////////////////////////////////////////////////////////////////////
++/// QNX Platform
++////////////////////////////////////////////////////////////////////////////////
++
++#if defined(__QNX__)
++
++#include <errno.h>
++#include <string.h>
++#include <sys/neutrino.h>
++#include <sys/syspage.h>
++#include <vector>
++
++namespace embree
++{
++  /*! set affinity of the calling thread */
++  void setAffinity(ssize_t affinity)
++  {
++    /* one bit per processor, in as many words as this system's processors need */
++    std::vector<unsigned> mask(RMSK_SIZE(_syspage_ptr->num_cpu), 0u);
++    if (affinity < 0 || size_t(affinity) >= size_t(_syspage_ptr->num_cpu)) return;
++    RMSK_SET(affinity, mask.data());
++
++    /* struct _thread_runmask: size, runmask[size], inherit_mask[size].
++       Threads this thread creates later may run on every processor. */
++    std::vector<unsigned> data(1+2*mask.size(), 0u);
++    data[0] = unsigned(mask.size());
++    for (size_t i=0; i<mask.size(); i++) data[1+i] = mask[i];
++    for (size_t i=0; i<size_t(_syspage_ptr->num_cpu); i++) RMSK_SET(i, data.data()+1+mask.size());
++    if (ThreadCtl(_NTO_TCTL_RUNMASK_GET_AND_SET_INHERIT, data.data()) == -1)
++      WARNING("ThreadCtl failed to set the runmask: " + std::string(strerror(errno))); // on purpose only a warning
++  }
++}
++#endif
++
+ ////////////////////////////////////////////////////////////////////////////////
+ /// WebAssembly Platform
+ ////////////////////////////////////////////////////////////////////////////////
+@@ -367,8 +401,9 @@ namespace embree
+   {
+     _mm_setcsr(_mm_getcsr() | /*FTZ:*/ (1<<15) | /*DAZ:*/ (1<<6));
+     
+-    /*! Mac OS X does not support setting affinity at thread creation time */
+-#if defined(__MACOSX__)
++    /*! Mac OS X does not support setting affinity at thread creation time,
++        on QNX a thread sets its own */
++#if defined(__MACOSX__) || defined(__QNX__)
+     if (parg->affinity >= 0)
+ 	setAffinity(parg->affinity);
+ #endif

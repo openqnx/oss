@@ -1,0 +1,7 @@
+wayland 1.26.0 for QNX SDP 8.0.6, built by the openqnx/oss project (https://github.com/openqnx/oss)
+
+This is a modified version, not the original distribution.
+Original source: https://gitlab.freedesktop.org/wayland/wayland.git (1.26.0)
+
+Changes (ports/wayland/, date of the last change of each patch):
+- 2026-11-22 patches/0001-qnx-peercred-and-memstream.patch: Wayland: peer credentials and open_memstream on QNX.

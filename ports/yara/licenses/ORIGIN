@@ -1,0 +1,3 @@
+# yara 4.6.0: license texts, copied unchanged from https://github.com/VirusTotal/yara.git v4.6.0
+# file<TAB>path in the source<TAB>sha256
+COPYING	top/COPYING	efdabc1c1f655528b8c3a59b03668d446746d87273fab76f8af800b6e8891bd2

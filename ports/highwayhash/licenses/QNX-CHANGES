@@ -1,0 +1,8 @@
+highwayhash 0_git20240418 for QNX SDP 8.0.6, built by the openqnx/oss project (https://github.com/openqnx/oss)
+
+This is a modified version, not the original distribution.
+Original source: https://github.com/google/highwayhash.git (f8381f3331d9c56a9792f9b4a35f61c41108c39e)
+
+Changes (ports/highwayhash/, date of the last change of each patch):
+- 2026-11-02 patches/0001-cmake-install.patch: CMake: a usable shared library (dispatch, soname, install); tests optional.
+- 2026-11-02 patches/0002-no-strict-aliasing.patch: Build with -fno-strict-aliasing: the portable code type-puns, and GCC -O3 miscomputes it.

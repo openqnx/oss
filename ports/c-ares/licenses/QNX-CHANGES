@@ -1,0 +1,7 @@
+c-ares 1.34.9 for QNX SDP 8.0.6, built by the openqnx/oss project (https://github.com/openqnx/oss)
+
+This is a modified version, not the original distribution.
+Original source: https://github.com/c-ares/c-ares.git (v1.34.9)
+
+Changes (ports/c-ares/, date of the last change of each patch):
+- 2026-10-30 patches/0001-qnx-no-epollrdhup.patch: c-ares: build the epoll backend without EPOLLRDHUP.

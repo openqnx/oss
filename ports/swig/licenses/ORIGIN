@@ -1,0 +1,7 @@
+# swig 4.5.1: license texts, copied unchanged from swig-4.5.1-orig.tar.gz
+# file<TAB>path in the source<TAB>sha256
+COPYRIGHT	swig-4.5.1/COPYRIGHT	0ecb0b7b8363a337f1dc42d4b735983c08b1b65a462e778419d8b4fa5e541961
+LICENSE	swig-4.5.1/LICENSE	f53abaeed775018d519a1b9615f0ca17894772bd9ca21c2a156bf340ac41c13e
+LICENSE-GPL	swig-4.5.1/LICENSE-GPL	8ceb4b9ee5adedde47b31e975c1d90c73ad27b6b165a1dcd80c7c545eb65b903
+LICENSE-UNIVERSITIES	swig-4.5.1/LICENSE-UNIVERSITIES	7f50d942373a871211c5efee03f3db2f9efd1cff1002b0ef8e3748baa611a5c2
+THIRD-PARTY-LICENSES.txt	texts of bundled third-party directories, joined (the ==== line before each is its path)	c99bbd8f0690717345997aa5998a163a5c91772f99833c7d590b3e4885fb2760

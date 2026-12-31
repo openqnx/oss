@@ -1,0 +1,4 @@
+# whisper.cpp 1.9.6: license texts, copied unchanged from https://github.com/ggml-org/whisper.cpp.git 96ec4d9823e9d0211944172da35f9f29134af990
+# file<TAB>path in the source<TAB>sha256
+LICENSE	top/LICENSE	94f29bbed6a22c35b992c5c6ebf0e7c92f13b836b90f36f461c9cf2f0f1d010d
+THIRD-PARTY-LICENSES.txt	texts of bundled third-party directories, joined (the ==== line before each is its path)	8cd17b01a702924a4b4f6d5f0f37b226105e88329a39ae10c22825760f5cd80a

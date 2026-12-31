@@ -1,0 +1,4 @@
+# libyuv stable: license texts, copied unchanged from libyuv-stable-orig.tar.gz
+# file<TAB>path in the source<TAB>sha256
+LICENSE	libyuv-stable/LICENSE	2b2cc1180c7e6988328ad2033b04b80117419db9c4c584918bbb3cfec7e9364f
+PATENTS	libyuv-stable/PATENTS	4da84211f947c6f9f7dd8fbce513e1522e01833407ae732b8c9a2bbb75fed495

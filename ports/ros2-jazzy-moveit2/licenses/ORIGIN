@@ -1,0 +1,4 @@
+# ros2-jazzy-moveit2 20260128: license texts, copied unchanged from the files upstream ships in this package
+# file<TAB>path in the source<TAB>sha256
+LICENSE-EXCERPT.txt	usr/local/opt/ros/jazzy/lib/cmake/ros_industrial_cmake_boilerplate/create_debian_changelog.py	1c77faa27dafbbf991edd8419d178eca0664fafe5d3080a0c50aba18dec2af6d
+THIRD-PARTY-LICENSES.txt	texts of bundled third-party directories, joined (the ==== line before each is its path)	9b25e2ed48a97b91008a87446b00a65ee4b152e6ac93f7931fad7c61e0a61c51

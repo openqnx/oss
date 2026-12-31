@@ -1,0 +1,7 @@
+python3-ml-dtypes 0.7.0 for QNX SDP 8.0.6, built by the openqnx/oss project (https://github.com/openqnx/oss)
+
+This is a modified version, not the original distribution.
+Original source: https://files.pythonhosted.org/packages/bc/2d/4ce5532f433dfae6dc96ed4abd7a0e18106a63666bce8eb878d9ffdc0610/ml_dtypes-0.7.0.tar.gz
+
+Changes (ports/python3-ml-dtypes/, date of the last change of each patch):
+- 2026-11-22 patches/0001-qnx-libcxx-isnan-eigen-half.patch: std::isnan/isinf/isfinite overloads for Eigen::half and bfloat16 on QNX libc++

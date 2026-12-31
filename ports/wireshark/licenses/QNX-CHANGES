@@ -1,0 +1,10 @@
+wireshark 5.0.1 for QNX SDP 8.0.6, built by the openqnx/oss project (https://github.com/openqnx/oss)
+
+This is a modified version, not the original distribution.
+Original source: https://www.wireshark.org/download/src/all-versions/wireshark-5.0.1.tar.xz
+
+Changes (ports/wireshark/, date of the last change of each patch):
+- 2026-12-29 patches/0001-lemon-template-for-cross-builds.patch: Let a cross build name its own lemon and parser template.
+- 2026-12-29 patches/0002-config-header-have-sys-select-h.patch: Put HAVE_SYS_SELECT_H in the configuration header
+- 2026-12-29 patches/0003-busmaster-msg-t-on-qnx.patch: busmaster: the name msg_t is taken on QNX
+- 2026-12-29 patches/0004-sa-restart-on-qnx.patch: tshark, dumpcap: SA_RESTART on QNX

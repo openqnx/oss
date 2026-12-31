@@ -1,0 +1,5 @@
+# unibilium 2.1.4: license texts, copied unchanged from unibilium-2.1.4-orig.tar.gz
+# file<TAB>path in the source<TAB>sha256
+GPLv3	unibilium-2.1.4/GPLv3	8ceb4b9ee5adedde47b31e975c1d90c73ad27b6b165a1dcd80c7c545eb65b903
+LGPLv3	unibilium-2.1.4/LGPLv3	a853c2ffec17057872340eee242ae4d96cbf2b520ae27d903e1b2fef1a5f9d1c
+LICENSE	unibilium-2.1.4/LICENSE	e6db578a208783788f05c03d0631d3e4367893707c069c4379d4d3e7e4357dd9

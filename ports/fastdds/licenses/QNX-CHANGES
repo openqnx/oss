@@ -1,0 +1,10 @@
+fastdds 2.14.8 for QNX SDP 8.0.6, built by the openqnx/oss project (https://github.com/openqnx/oss)
+
+This is a modified version, not the original distribution.
+Original source: https://github.com/eProsima/Fast-DDS.git (v2.14.8)
+
+Changes (ports/fastdds/, date of the last change of each patch):
+- 2026-12-22 patches/0001-qnx-threadctl-affinity.patch: Fast DDS: thread affinity on QNX.
+- 2026-10-30 patches/0002-qnx-no-inotify-filewatch.patch: Fast DDS: no inotify file watch on QNX.
+- 2026-12-22 patches/0003-asio-qnx-no-sa-restart.patch: Fast DDS: the bundled Asio without SA_RESTART on QNX.
+- 2026-12-24 patches/0004-security-openssl-4-const-x509-name.patch: security: keep X509 subject names as const for OpenSSL 4

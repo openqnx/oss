@@ -1,0 +1,4 @@
+# gcr 3.41.2: license texts, copied unchanged from gcr-3.41.2-orig.tar.gz
+# file<TAB>path in the source<TAB>sha256
+COPYING	gcr-3.41.2/COPYING	94b03f1a60a7fd5007149530626a895a6ef5a8b9342abfd56860c5f3956f5d23
+docs/COPYING	gcr-3.41.2/docs/COPYING	c0142ddc7c67186f98990f8e7558747bdfbfcc76fc865335177bbc8d785ee860

@@ -1,0 +1,8 @@
+ninja 1.13.2 for QNX SDP 8.0.6, built by the openqnx/oss project (https://github.com/openqnx/oss)
+
+This is a modified version, not the original distribution.
+Original source: https://github.com/ninja-build/ninja.git (v1.13.2)
+
+Changes (ports/ninja/, date of the last change of each patch):
+- 2026-10-30 patches/0001-aports-not-use-linux-specific.patch: QNX change from QNX's aports (core/ninja/not-use-linux-specific.patch).
+- 2026-11-01 patches/0002-qnx-main-stack-size.patch: Give ninja an 8 MiB main stack: DepsLog::Load needs 512 KiB of it

@@ -1,0 +1,5 @@
+# protobuf 37.1: license texts, copied unchanged from https://github.com/protocolbuffers/protobuf.git v37.1
+# file<TAB>path in the source<TAB>sha256
+LICENSE	top/LICENSE	6e5e117324afd944dcf67f36cf329843bc1a92229a8cd9bb573d7a83130fea7d
+docs/third_party.md	top/docs/third_party.md	6b8bdaed98140243d1634d9955588cc8031e355c0d8376c2652e40e74f13bed8
+THIRD-PARTY-LICENSES.txt	texts of bundled third-party directories, joined (the ==== line before each is its path)	40ca9af89e5e660859c908f544e459559ad3801c496c12f1758010bf9e44dfd3

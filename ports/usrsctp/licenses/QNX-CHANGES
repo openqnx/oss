@@ -1,0 +1,7 @@
+usrsctp 0.9.5.0 for QNX SDP 8.0.6, built by the openqnx/oss project (https://github.com/openqnx/oss)
+
+This is a modified version, not the original distribution.
+Original source: https://github.com/sctplab/usrsctp.git (0.9.5.0)
+
+Changes (ports/usrsctp/, date of the last change of each patch):
+- 2026-12-29 patches/0001-qnx-system-support.patch: Build on QNX: system entry, BSD socket layout, random numbers, helpers.

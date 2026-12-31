@@ -1,0 +1,6 @@
+# libcaca 0.99.beta20: license texts, copied unchanged from libcaca-0.99.beta20-orig.tar.gz
+# file<TAB>path in the source<TAB>sha256
+COPYING	libcaca-0.99.beta20/COPYING	d20ad7990610153b563c52681da860b8302afcf0778f75237f8815c07d05141f
+COPYING.GPL	libcaca-0.99.beta20/COPYING.GPL	c38aee9e3c8c4d5d594ff548a1be05453023016d6286931f6512db215ec1fd42
+COPYING.ISC	libcaca-0.99.beta20/COPYING.ISC	7de62d31df6e3d2dacc9e8a6fcdcfc189035493c28a99f717f73a367dc6e1934
+COPYING.LGPL	libcaca-0.99.beta20/COPYING.LGPL	d80c9d084ebfb50ea1ed91bfbc2410d6ce542097a32c43b00781b83adcb8c77f

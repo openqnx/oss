@@ -1,0 +1,10 @@
+espeak-ng 1.52.0 for QNX SDP 8.0.6, built by the openqnx/oss project (https://github.com/openqnx/oss)
+
+This is a modified version, not the original distribution.
+Original source: https://github.com/espeak-ng/espeak-ng.git (1.52.0)
+
+Changes (ports/espeak-ng/, date of the last change of each patch):
+- 2026-11-13 patches/0001-qnx-endian.patch: Byte order conversions on QNX from <gulliver.h>.
+- 2026-11-13 patches/0002-host-data-compiler.patch: Let a native espeak-ng compile the data in a cross build.
+- 2026-11-13 patches/0003-qnx-relocatable-data.patch: Find the data next to the library when the configured directory is missing.
+- 2026-11-13 patches/0004-backport-phonemes-with-terminator.patch: Backport espeak_TextToPhonemesWithTerminator().

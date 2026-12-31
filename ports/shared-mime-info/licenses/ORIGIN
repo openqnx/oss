@@ -1,0 +1,4 @@
+# shared-mime-info 2.4: license texts, copied unchanged from shared-mime-info-2.4-orig.tar.gz
+# file<TAB>path in the source<TAB>sha256
+COPYING	shared-mime-info-2.4/COPYING	8177f97513213526df2cf6184d8ff986c675afb514d4e68a404010521b880643
+THIRD-PARTY-LICENSES.txt	texts of bundled third-party directories, joined (the ==== line before each is its path)	9caca40dfd6c1e1696a5abc5695ffaf0f903306f5008de4642d81aaef088db51

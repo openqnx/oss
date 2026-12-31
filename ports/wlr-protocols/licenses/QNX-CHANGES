@@ -1,0 +1,4 @@
+wlr-protocols 0-git-20250702 for QNX SDP 8.0.6, built by the openqnx/oss project (https://github.com/openqnx/oss)
+
+The source files are not changed; the program is configured and built for QNX.
+Original source: https://gitlab.freedesktop.org/wlroots/wlr-protocols.git (a5028afbe4a1cf0daf020c4104c1565a09d6e58a)

@@ -1,0 +1,5 @@
+# fftw 3.3.10: license texts, copied unchanged from fftw-3.3.10-orig.tar.gz
+# file<TAB>path in the source<TAB>sha256
+COPYING	fftw-3.3.10/COPYING	231f7edcc7352d7734a96eef0b8030f77982678c516876fcb81e25b32d68564c
+COPYRIGHT	fftw-3.3.10/COPYRIGHT	8a74b35d541d93fdf58a22a3d3baa48ae3edbf6d715edfeb6457c21968ae43ac
+doc/license.texi	fftw-3.3.10/doc/license.texi	68f733830a3b4dbf66815ca54b5637015517848c5f32f38f1ea2057782161a77

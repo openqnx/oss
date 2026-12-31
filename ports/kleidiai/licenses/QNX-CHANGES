@@ -1,0 +1,7 @@
+kleidiai 1.35.0 for QNX SDP 8.0.6, built by the openqnx/oss project (https://github.com/openqnx/oss)
+
+This is a modified version, not the original distribution.
+Original source: https://github.com/ARM-software/kleidiai.git (v1.35.0)
+
+Changes (ports/kleidiai/, date of the last change of each patch):
+- 2026-12-25 patches/0001-gcc12-ice-no-tree-vectorize.patch: Build kai_lhs_quant_pack_qai8dxp_bf16_neon.c without auto-vectorisation on GCC 12.

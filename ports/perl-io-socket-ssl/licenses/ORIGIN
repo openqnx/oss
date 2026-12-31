@@ -1,0 +1,3 @@
+# perl-io-socket-ssl 2.100: license texts, copied unchanged from https://cpan.metacpan.org/authors/id/S/SU/SULLR/IO-Socket-SSL-2.100.tar.gz
+# file<TAB>path in the source<TAB>sha256
+LICENSE-EXCERPT.txt	IO-Socket-SSL-2.100/META.json, IO-Socket-SSL-2.100/META.yml, IO-Socket-SSL-2.100/Makefile.PL	34e0f35aef0d6c442c75ab83001dfb87338420292f72e16f476efe202e327622

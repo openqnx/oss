@@ -1,0 +1,7 @@
+mimalloc 3.7.3 for QNX SDP 8.0.6, built by the openqnx/oss project (https://github.com/openqnx/oss)
+
+This is a modified version, not the original distribution.
+Original source: https://github.com/microsoft/mimalloc.git (v3.7.3)
+
+Changes (ports/mimalloc/, date of the last change of each patch):
+- 2026-12-01 patches/0001-qnx-from-qnx-ports.patch: mimalloc on QNX, from QNX's port (github.com/qnx-ports/mimalloc, branch

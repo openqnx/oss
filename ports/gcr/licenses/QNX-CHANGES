@@ -1,0 +1,7 @@
+gcr 3.41.2 for QNX SDP 8.0.6, built by the openqnx/oss project (https://github.com/openqnx/oss)
+
+This is a modified version, not the original distribution.
+Original source: https://gitlab.gnome.org/GNOME/gcr.git (3.41.2)
+
+Changes (ports/gcr/, date of the last change of each patch):
+- 2026-10-30 patches/0001-qnx-xopen-source-value.patch: gcr: give _XOPEN_SOURCE a value.

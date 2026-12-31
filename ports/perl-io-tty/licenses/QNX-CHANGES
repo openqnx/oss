@@ -1,0 +1,7 @@
+perl-io-tty 1.31 for QNX SDP 8.0.6, built by the openqnx/oss project (https://github.com/openqnx/oss)
+
+This is a modified version, not the original distribution.
+Original source: https://cpan.metacpan.org/authors/id/T/TO/TODDR/IO-Tty-1.31.tar.gz
+
+Changes (ports/perl-io-tty/, date of the last change of each patch):
+- 2026-11-02 patches/0001-probe-sys-ioctl-h.patch: Makefile.PL: look for the terminal ioctls in <sys/ioctl.h> too

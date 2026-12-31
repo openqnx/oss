@@ -1,0 +1,4 @@
+# leveldb 1.23: license texts, copied unchanged from leveldb-1.23-orig.tar.gz
+# file<TAB>path in the source<TAB>sha256
+LICENSE	leveldb-1.23/LICENSE	ccc19f1da0798ed666609b65a5b44dd8b3abe6fc08b9c0592eb76e82e174db19
+THIRD-PARTY-LICENSES.txt	texts of bundled third-party directories, joined (the ==== line before each is its path)	6ef842c4c91055394fb930f7d5460d02fea1c46176441c95f2d513cb56031f46

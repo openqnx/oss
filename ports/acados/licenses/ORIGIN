@@ -1,0 +1,4 @@
+# acados 0.6.2: license texts, copied unchanged from acados-0.6.2-orig.tar.gz
+# file<TAB>path in the source<TAB>sha256
+LICENSE	acados-0.6.2/LICENSE	43c978e77d8d3721cbd701539724b3460e68f9d0dddfad76902237dc706f7fcc
+THIRD-PARTY-LICENSES.txt	texts of bundled third-party directories, joined (the ==== line before each is its path)	e55066457cfe8e2e57e5cc78322610a9824801197ea57b7ee077832fb1eecc8d

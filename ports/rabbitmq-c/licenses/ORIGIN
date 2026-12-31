@@ -1,0 +1,4 @@
+# rabbitmq-c 0.18.2: license texts, copied unchanged from https://github.com/alanxz/rabbitmq-c.git v0.18.2
+# file<TAB>path in the source<TAB>sha256
+LICENSE	top/LICENSE	3111fdaa26e86dd844d7c6cbb2723d0ed31702a840978ef116c86963c2429b0f
+THIRD-PARTY-LICENSES.txt	texts of bundled third-party directories, joined (the ==== line before each is its path)	28b732087398956010f48c7fd68e530de134c2bc9690c20d17ddb72560aab3e4

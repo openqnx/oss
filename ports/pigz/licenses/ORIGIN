@@ -1,0 +1,4 @@
+# pigz 2.8: license texts, copied unchanged from pigz-2.8-orig.tar.gz
+# file<TAB>path in the source<TAB>sha256
+THIRD-PARTY-LICENSES.txt	texts of bundled third-party directories, joined (the ==== line before each is its path)	aee9068610288e4671b96ad901e56c9ac98077801162fd4f7871ad4124cf35df
+LICENSE-EXCERPT.txt	pigz-2.8/pigz.c 1-27 (lines)	9ae83e7add9ad60d62f3a4deb4186f00c8ea1d4b5e9a7003b0d35207a3148519

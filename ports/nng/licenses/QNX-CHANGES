@@ -1,0 +1,8 @@
+nng 2.1.0 for QNX SDP 8.0.6, built by the openqnx/oss project (https://github.com/openqnx/oss)
+
+This is a modified version, not the original distribution.
+Original source: https://github.com/nanomsg/nng.git (v2.1.0)
+
+Changes (ports/nng/, date of the last change of each patch):
+- 2026-12-16 patches/0001-posix-udp-errno-h.patch: Do not include <sys/errno.h>.
+- 2026-12-17 patches/0002-qnx-poll-thread-stop-flag.patch: Stop the poll() poller thread with a flag, not only on POLLHUP.

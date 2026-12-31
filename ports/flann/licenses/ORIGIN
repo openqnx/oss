@@ -1,0 +1,4 @@
+# flann 1.9.2: license texts, copied unchanged from flann-1.9.2-orig.tar.gz
+# file<TAB>path in the source<TAB>sha256
+COPYING	flann-1.9.2/COPYING	3993f339cc56506c62aa1eb2fb76f240ee93b738d857832899c1e207b1dc069a
+THIRD-PARTY-LICENSES.txt	texts of bundled third-party directories, joined (the ==== line before each is its path)	1899c9914c57c92d57adeb7f4947b8c6c3d32c06b6788c01bbaa95358e7e5192

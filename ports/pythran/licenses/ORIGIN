@@ -1,0 +1,5 @@
+# pythran 0.19.0: license texts, copied unchanged from pythran-0.19.0.tar.gz
+# file<TAB>path in the source<TAB>sha256
+LICENSE	pythran-0.19.0/LICENSE	0be9f14c66a9a3cb66d5263a6495437862ce0c9cdf60d4a6c36d1e51b1244c6e
+LICENSEn	pythran-0.19.0/LICENSEn	0be9f14c66a9a3cb66d5263a6495437862ce0c9cdf60d4a6c36d1e51b1244c6e
+docs/LICENSE.rst	pythran-0.19.0/docs/LICENSE.rst	e1c0ed0a99e4462016d79d835f1f479b78c4d4a07fe66598e97f449503ffd178

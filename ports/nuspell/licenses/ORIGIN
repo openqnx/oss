@@ -1,0 +1,5 @@
+# nuspell 5.1.9: license texts, copied unchanged from nuspell-5.1.9-orig.tar.gz
+# file<TAB>path in the source<TAB>sha256
+COPYING	nuspell-5.1.9/COPYING	8ceb4b9ee5adedde47b31e975c1d90c73ad27b6b165a1dcd80c7c545eb65b903
+COPYING.LESSER	nuspell-5.1.9/COPYING.LESSER	da7eabb7bafdf7d3ae5e9f223aa5bdc1eece45ac569dc21b3b037520b4464768
+docs/Third-party_licenses	nuspell-5.1.9/docs/Third-party_licenses	b1411d3e3b51634bbd9c381cfce6f04de954d4e350f7d6a39e6d4320ed0c1d60

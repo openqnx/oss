@@ -1,0 +1,7 @@
+aws-c-io 1.1.5 for QNX SDP 8.0.6, built by the openqnx/oss project (https://github.com/openqnx/oss)
+
+This is a modified version, not the original distribution.
+Original source: https://github.com/awslabs/aws-c-io.git (v1.1.5)
+
+Changes (ports/aws-c-io/, date of the last change of each patch):
+- 2026-12-18 patches/0001-qnx-from-qnx-ports.patch: Add QNX Support

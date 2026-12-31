@@ -1,0 +1,33 @@
+Read MP3 files with the decoder of LAME.
+
+Without libmad SoX reads MP3 through libsndfile whenever that is there.
+libsndfile is built without MPEG support here, so every MP3 file was refused
+("File contains data in an unimplemented format"). Prefer the decoder of LAME,
+which SoX has as well; it cannot seek, SoX then reads up to the position.
+
+Upstream-Status: not submitted (depends on how libsndfile is built)
+
+diff --git a/src/mp3.c b/src/mp3.c
+--- a/src/mp3.c
++++ b/src/mp3.c
+@@ -97,17 +97,17 @@
+     "MPEG-1 Layer 3 lossy audio compression", names, 0,
+ #if HAVE_MAD
+     startread_mad, read_mad, stopread_mad,
+-#elif HAVE_SNDFILE
+-    startread_sndfile, read_samples_sndfile, stop_sndfile,
+ #elif HAVE_LAME
+     startread_hip, read_hip, stopread_hip,
++#elif HAVE_SNDFILE
++    startread_sndfile, read_samples_sndfile, stop_sndfile,
+ #else
+     NULL, NULL, NULL,
+ #endif
+     startwrite_lame, write_lame, stopwrite_lame,
+ #if HAVE_MAD
+     seek_mad,
+-#elif HAVE_SNDFILE
++#elif !HAVE_LAME && HAVE_SNDFILE
+     seek_sndfile,
+ #else
+     NULL,

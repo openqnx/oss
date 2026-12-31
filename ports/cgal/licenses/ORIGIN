@@ -1,0 +1,16 @@
+# cgal 6.2.1: license texts, copied unchanged from cgal-6.2.1-orig.tar.gz
+# file<TAB>path in the source<TAB>sha256
+LICENSE.md	cgal-6.2.1/LICENSE.md	9bbaaf367bf9009d7784b624fb6b2325ab64b1f43035d389142c59ba7df25f23
+LICENSES/BSL-1.0.txt	cgal-6.2.1/LICENSES/BSL-1.0.txt	c9bff75738922193e67fa726fa225535870d2aa1059f91452c411736284ad566
+LICENSES/CC0-1.0.txt	cgal-6.2.1/LICENSES/CC0-1.0.txt	a2010f343487d3f7618affe54f789f5487602331c0a8d03f49e9a7c547cf0499
+LICENSES/GPL-2.0-only.txt	cgal-6.2.1/LICENSES/GPL-2.0-only.txt	d8048c1d9aadab99684b181f766d3a086fb02bed49dff03bcb75cbeba3436272
+LICENSES/GPL-2.0-or-later.txt	cgal-6.2.1/LICENSES/GPL-2.0-or-later.txt	d8048c1d9aadab99684b181f766d3a086fb02bed49dff03bcb75cbeba3436272
+LICENSES/GPL-3.0-only.txt	cgal-6.2.1/LICENSES/GPL-3.0-only.txt	8ceb4b9ee5adedde47b31e975c1d90c73ad27b6b165a1dcd80c7c545eb65b903
+LICENSES/GPL-3.0-or-later.txt	cgal-6.2.1/LICENSES/GPL-3.0-or-later.txt	8ceb4b9ee5adedde47b31e975c1d90c73ad27b6b165a1dcd80c7c545eb65b903
+LICENSES/LGPL-2.1-only.txt	cgal-6.2.1/LICENSES/LGPL-2.1-only.txt	e9e22cf38efa584222a830a754ce0fe282e2cf7ca81a401059e2273565eb82c4
+LICENSES/LGPL-3.0-or-later.txt	cgal-6.2.1/LICENSES/LGPL-3.0-or-later.txt	da7eabb7bafdf7d3ae5e9f223aa5bdc1eece45ac569dc21b3b037520b4464768
+LICENSES/LicenseRef-Commercial.txt	cgal-6.2.1/LICENSES/LicenseRef-Commercial.txt	efe84ac0bdfb270ca3abf0f5e0e547542da82baf9fec7fa85e2685352def0ef4
+LICENSES/LicenseRef-RFL.txt	cgal-6.2.1/LICENSES/LicenseRef-RFL.txt	3ceccb3129cdd12f0ccc1a176f44ee3ccaeb6e3daf284f8235f65959f22c088f
+LICENSES/MIT.txt	cgal-6.2.1/LICENSES/MIT.txt	89807acf2309bd285f033404ee78581602f3cd9b819a16ac2f0e5f60ff4a473e
+copyright	cgal-6.2.1/copyright	dc2349f327ca1053e5ba06d14e2fca2d4d2ab63152077927ffc40ec1e0fae447
+THIRD-PARTY-LICENSES.txt	texts of bundled third-party directories, joined (the ==== line before each is its path)	b5c593c1c9bb7f37a836fd4a095ef579a19dd01fdf45187beca8f5e38e622145

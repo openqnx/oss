@@ -1,0 +1,4 @@
+# ldns 1.9.2: license texts, copied unchanged from https://nlnetlabs.nl/downloads/ldns/ldns-1.9.2.tar.gz
+# file<TAB>path in the source<TAB>sha256
+LICENSE	ldns-1.9.2/LICENSE	9e0b1505c358d1a7c79555ee8bd1acbe2985dbc74dd81f3697cebf2161e922e6
+THIRD-PARTY-LICENSES.txt	texts of bundled third-party directories, joined (the ==== line before each is its path)	77cdadb62cc68b5dc42718af32cfae86e7bce2bbecd70226e09fa1cf93000ab6

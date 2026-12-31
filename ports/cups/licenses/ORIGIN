@@ -1,0 +1,5 @@
+# cups 2.4.21: license texts, copied unchanged from https://github.com/OpenPrinting/cups.git v2.4.21
+# file<TAB>path in the source<TAB>sha256
+LICENSE	top/LICENSE	cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30
+NOTICE	top/NOTICE	977206f041b9a6f47ac00531e1242c0fab7063da71178f8d868b167b70866b6d
+THIRD-PARTY-LICENSES.txt	texts of bundled third-party directories, joined (the ==== line before each is its path)	55bd74862384f193523b623139b96a508c1f960fa2e86a7016c5f93e47d4b8b1

@@ -1,0 +1,5 @@
+# cronie 1.8.0: license texts, copied unchanged from cronie-1.8.0-orig.tar.gz
+# file<TAB>path in the source<TAB>sha256
+COPYING	cronie-1.8.0/COPYING	45898c8f5cbcdb95f215f48a99f2fbc311060c047541d1f954304d5d5cec8e20
+COPYING.anacron	cronie-1.8.0/COPYING.anacron	8177f97513213526df2cf6184d8ff986c675afb514d4e68a404010521b880643
+COPYING.obstack	cronie-1.8.0/COPYING.obstack	a9bdde5616ecdd1e980b44f360600ee8783b1f99b8cc83a2beb163a0a390e861

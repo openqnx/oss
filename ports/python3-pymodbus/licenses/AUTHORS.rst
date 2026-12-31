@@ -1,0 +1,185 @@
+Authors
+=======
+All these versions would not be possible without volunteers!
+
+This is a complete list for the third major version.
+
+A big "thank you" to everybody who helped out.
+
+Pymodbus version 3 family
+-------------------------
+Thanks to
+
+
+- aaru-astranis
+- Abhinav
+- ahcm-dev
+- AKJ7
+- Akshay Ram
+- Alex
+- Alex Ruddick
+- Alexander Lanin
+- Alexandre CUER
+- alexis-care
+- ali assar
+- Alois Hockenschlohe
+- andrew-harness
+- André Srinivasan
+- Andy Walker
+- Anirudh Sahu
+- ann
+- Anubhav Lal
+- Arjan
+- Arjan Wooning
+- Asim Al-harbi
+- Austin Brown
+- banana-sun
+- Beau Herger
+- Bingdom
+- Blaise Thompson
+- brambo123
+- Breina
+- brherger
+- CapraTheBest
+- Carlo Perassi
+- carlok
+- cgernert
+- Chandler Riehm
+- Chris Hung
+- ChrisJr404
+- Chrispine Tinega
+- Christian Krause
+- Christian Pfisterer
+- Claude Code
+- Claude Fable 5.2
+- Claude Opus 5.5
+- corollaries
+- daanwtb
+- Dan Tihelka
+- Daniel Rauber
+- DanShinde
+- Dave Harsh
+- dependabot[bot]
+- dhoomakethu
+- dlmofett
+- dlmoffett
+- doelki
+- DominicDataP
+- Dominique Martinet
+- Dries
+- duc996
+- Dylan Pulver
+- efdx
+- embedded-bed
+- Erlend E. Aasland
+- Esco441-91
+- fafan999
+- Farzad Panahi
+- fchastagnol
+- Federico
+- FedericoMusa
+- Fernanda Alice
+- Fredo70
+- Gao Fang
+- Ghostkeeper
+- Hangyu Fan
+- Hayden Roche
+- huhujiajia1
+- Ifrah Neria
+- igorbga
+- Iktek
+- Ilkka Ollakka
+- Ivan
+- Jaafer Rahmani
+- Jakob Ruhe
+- Jakob Schlyter
+- James Braza
+- James Cameron
+- James Hilliard
+- jan iversen
+- Jerome Velociter
+- jianx luo
+- Jivhesh
+- Joe Burmeister
+- John Miko
+- Jonathan Reichelt Gjertsen
+- JorisW
+- julian
+- Julian Lunz
+- Justin Standring
+- Karim Malik
+- KBS
+- kelvin
+- Kenny Johansson
+- Kevin W Matthews
+- Kürşat Aktaş
+- laund
+- Laurin Schmidt
+- Logan Gunthorpe
+- Lucas
+- Luke Hoggatt
+- m815
+- MAKOMO
+- marco8154
+- Mark Deneen
+- Marko Luther
+- Martyy
+- Mateusz Frasunkiewicz
+- Matthias Straka
+- Matthias Urlichs
+- maxime
+- Maxime LEURENT
+- Meer Khurram
+- Michel F
+- Mickaël Schoentgen
+- Mortal
+- MrAlaskan
+- Muhammad Ishar
+- Máté Szabó
+- Panda
+- Pavel Kostromitinov
+- Petr Kubánek
+- peufeu2
+- Philip Couling
+- Philip Jones
+- Philip Jägenstedt
+- phsete
+- Qi Li
+- restlessronin
+- Robin Trabert
+- rubenmendes-eaton
+- Sam Bull
+- samie a.
+- Sankalp Thakur
+- Sebastian Machuca
+- Sebastian Petersen
+- Sefa Keleş
+- Sergio C.C.
+- Steffen Beyer
+- sumguytho
+- Sun
+- Sunand
+- sunlinjie
+- Szewcson
+- tarfouss3
+- Thijs W
+- Thijs W.
+- ToBeUnkn0wn
+- Totally a booplicate
+- Trần Hoài Phú
+- ul-gh
+- Ulrich Lukas
+- Varun Bhandari
+- Vincent Gao
+- wanjinhao1
+- WouterTuinstra
+- wriswith
+- Yanis
+- yaroslavdudyk
+- Yash Jani
+- Yohrog
+- Yuvrajup
+- yyokusa
+- zaid bin saeed
+- Zé Pedro
+- Ömer Bektaş

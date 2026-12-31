@@ -1,0 +1,11 @@
+python3-meteorjson 3.13.0 for QNX SDP 8.0.6, built by the openqnx/oss project (https://github.com/openqnx/oss)
+
+This is a modified version, not the original distribution.
+Original source: https://files.pythonhosted.org/packages/6b/5f/a1672c32245cba237bbd77c2fafbb07ca50fd5330c1268c694259ddbc947/meteorjson-3.13.0.tar.gz
+
+Changes (ports/python3-meteorjson/, date of the last change of each patch):
+- 2026-12-24 crate-patches/target-lexicon-0.13.6-qnx.patch: Teach target-lexicon the QNX 8 target triples of the Rust toolchain used here.
+- 2026-12-22 patches/0001-qnx-rust-1.90.patch: Build with Rust 1.90.
+- 2026-12-25 patches/0002-build-script-target-arch.patch: Choose the CPU-specific code by the target, not by the build machine.
+
+Further changes are made by do_patch() in ports/python3-meteorjson/recipe.sh (2026-12-25).

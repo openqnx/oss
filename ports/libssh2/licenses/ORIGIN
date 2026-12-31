@@ -1,0 +1,9 @@
+# libssh2 1.11.1: license texts, copied unchanged from libssh2-1.11.1-orig.tar.gz
+# file<TAB>path in the source<TAB>sha256
+COPYING	libssh2-1.11.1/COPYING	f7f9633cf9ff2f1333f3d7ce46973a8716a4d2a2815ad56f30d437d5fea7bafe
+LICENSES/BSD-2-Clause.txt	libssh2-1.11.1/LICENSES/BSD-2-Clause.txt	3aedabc2618dd11c18747e1ccc680b2841b4aa414de661ae9dc1d4602c0b93f0
+LICENSES/BSD-3-Clause.txt	libssh2-1.11.1/LICENSES/BSD-3-Clause.txt	3cf06aba3588c41c514f6946bb2d757b413ff6491647d474800f55edca75dcb4
+LICENSES/FSFULLR.txt	libssh2-1.11.1/LICENSES/FSFULLR.txt	ffff0ec9c19fc90efbad30c66b7e335ab1f824a7ef806d943b45d28b67c75f9a
+LICENSES/MIT.txt	libssh2-1.11.1/LICENSES/MIT.txt	002c2696d92b5c8cf956c11072baa58eaf9f6ade995c031ea635c6a1ee342ad1
+LICENSES/SAX-PD-2.0.txt	libssh2-1.11.1/LICENSES/SAX-PD-2.0.txt	49f2fc047b5f5cc66be8a70dd65825a37386f9bb8d08d6ed939351a3a7750b90
+LICENSES/curl.txt	libssh2-1.11.1/LICENSES/curl.txt	d3483fbbf511197d9b8402e48bf4bb5dc8c082abef0ae957334a2c3e8f32e976

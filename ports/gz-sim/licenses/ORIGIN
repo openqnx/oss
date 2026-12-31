@@ -1,0 +1,4 @@
+# gz-sim 10.7.0: license texts, copied unchanged from gz-sim-10.7.0-orig.tar.gz
+# file<TAB>path in the source<TAB>sha256
+LICENSE	gz-sim-10.7.0/LICENSE	a6cba85bc92e0cff7a450b1d873c0eaa2e9fc96bf472df0247a26bec77bf3ff9
+THIRD-PARTY-LICENSES.txt	texts of bundled third-party directories, joined (the ==== line before each is its path)	a9aa370131cd940f5a827ee6b43cbb3a3534e2c3e2662b4c7de39faefc385278

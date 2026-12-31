@@ -1,0 +1,5 @@
+# tokei 15.0.0: license texts, copied unchanged from tokei-15.0.0-orig.tar.gz
+# file<TAB>path in the source<TAB>sha256
+LICENCE-APACHE	tokei-15.0.0/LICENCE-APACHE	ebd8153ef4d2d160d0bdc76a1821ac2a0eb1f57e8c056f3674032f8140c41745
+LICENCE-MIT	tokei-15.0.0/LICENCE-MIT	ee1201a73de9b44ad1ef02a2f9f82705b1350b878e2bab3c3fb6282daf038a73
+THIRD-PARTY-CRATES.txt	collected from the Rust crates it names	d5a88a5787979badc75f8fe7c46fa755039528de2d2f1412aca7440e16bc8cab

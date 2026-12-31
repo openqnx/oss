@@ -1,0 +1,8 @@
+dialog 1.3-20260721 for QNX SDP 8.0.6, built by the openqnx/oss project (https://github.com/openqnx/oss)
+
+This is a modified version, not the original distribution.
+Original source: https://invisible-island.net/archives/dialog/dialog-1.3-20260721.tgz
+
+Changes (ports/dialog/, date of the last change of each patch):
+- 2026-12-22 patches/0001-qnx-shared-library-soname.patch: Give the QNX shared library (libdialog) an soname.
+- 2026-12-22 patches/0002-qnx-utf8-labels.patch: Lay out UTF-8 labels by display width on QNX.

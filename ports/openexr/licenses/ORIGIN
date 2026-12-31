@@ -1,0 +1,5 @@
+# openexr 3.5.5: license texts, copied unchanged from openexr-3.5.5-orig.tar.gz
+# file<TAB>path in the source<TAB>sha256
+LICENSE.md	openexr-3.5.5/LICENSE.md	84853c91d4c2e0310741d4773469d98bb93e61029608e0ba0882a3fffdf330bd
+PATENTS	openexr-3.5.5/PATENTS	7f5dee333a82cab38b3567b85ec52a74487a5b2a8f4097eb8b4071c892c47b12
+THIRD-PARTY-LICENSES.txt	texts of bundled third-party directories, joined (the ==== line before each is its path)	2a54f69f566308dab01753ea32c13cbc18b0dd964786578e4a7304f9f0c9699b

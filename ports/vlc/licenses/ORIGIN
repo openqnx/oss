@@ -1,0 +1,5 @@
+# vlc 3.0.24: license texts, copied unchanged from vlc-3.0.24-orig.tar.gz
+# file<TAB>path in the source<TAB>sha256
+COPYING	vlc-3.0.24/COPYING	8177f97513213526df2cf6184d8ff986c675afb514d4e68a404010521b880643
+COPYING.LIB	vlc-3.0.24/COPYING.LIB	dc626520dcd53a22f727af3ee42c770e56c97a64fe3adb063799d8ab032fe551
+THIRD-PARTY-LICENSES.txt	texts of bundled third-party directories, joined (the ==== line before each is its path)	7254f9628d801ca135a35551d24e568e6109f2b8b49ffcca59b1380ff0fc116d

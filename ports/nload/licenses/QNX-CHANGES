@@ -1,0 +1,10 @@
+nload 0.7.4 for QNX SDP 8.0.6, built by the openqnx/oss project (https://github.com/openqnx/oss)
+
+This is a modified version, not the original distribution.
+Original source: https://github.com/rolandriegel/nload.git (v0.7.4)
+
+Changes (ports/nload/, date of the last change of each patch):
+- 2026-12-29 patches/0001-qnx-bsd-reader.patch: Read the interfaces with the BSD sysctl reader on QNX
+- 2026-12-29 patches/0002-three-letter-device-names.patch: Accept interface names of three letters
+
+Further changes are made by do_patch() in ports/nload/recipe.sh (2026-12-29).

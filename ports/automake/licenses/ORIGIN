@@ -1,0 +1,4 @@
+# automake 1.20: license texts, copied unchanged from automake-1.20-orig.tar.gz
+# file<TAB>path in the source<TAB>sha256
+COPYING	automake-1.20/COPYING	3972dc9744f6499f0f9b2dbf76696f2ae7ad8af9b23dde66d6af86c9dfb36986
+doc/fdl.texi	automake-1.20/doc/fdl.texi	f4f258db034b552071c2d735ee03c1f2876e642dd8ae84621bc04f91c7cb43b3

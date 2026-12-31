@@ -1,0 +1,5 @@
+# poppler 26.12.0: license texts, copied unchanged from poppler-26.12.0-orig.tar.gz
+# file<TAB>path in the source<TAB>sha256
+COPYING	poppler-26.12.0/COPYING	ab15fd526bd8dd18a9e77ebc139656bf4d33e97fc7238cd11bf60e2b9b8666c6
+COPYING3	poppler-26.12.0/COPYING3	8ceb4b9ee5adedde47b31e975c1d90c73ad27b6b165a1dcd80c7c545eb65b903
+THIRD-PARTY-LICENSES.txt	texts of bundled third-party directories, joined (the ==== line before each is its path)	9d8c69ae543116c0cc53febdece4eb98fdbe88adb6a7db8f833f9b22a5b13da1

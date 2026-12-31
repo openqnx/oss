@@ -1,0 +1,7 @@
+python3-smbus 4.4 for QNX SDP 8.0.6, built by the openqnx/oss project (https://github.com/openqnx/oss)
+
+This is a modified version, not the original distribution.
+Original source: https://mirrors.edge.kernel.org/pub/software/utils/i2c-tools/i2c-tools-4.4.tar.xz
+
+Changes (ports/python3-smbus/, date of the last change of each patch):
+- 2026-12-31 patches/0001-qnx-libi2c-backend.patch: QNX: the smbus module on the QNX I2C drivers

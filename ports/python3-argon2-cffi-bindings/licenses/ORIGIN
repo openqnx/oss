@@ -1,0 +1,4 @@
+# python3-argon2-cffi-bindings 26.2.0: license texts, copied unchanged from argon2_cffi_bindings-26.2.0.tar.gz
+# file<TAB>path in the source<TAB>sha256
+LICENSE	argon2_cffi_bindings-26.2.0/LICENSE	88707653d5414f2242d597302a769565107ac139817b8ca321b3928cc1346c50
+THIRD-PARTY-LICENSES.txt	texts of bundled third-party directories, joined (the ==== line before each is its path)	23f6149e5f7e794e0319582f8316b92b0e714e05b5db90ef4a14d82547d7ea09

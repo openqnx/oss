@@ -1,0 +1,4 @@
+# libccd 2.1: license texts, copied unchanged from libccd-2.1-orig.tar.gz
+# file<TAB>path in the source<TAB>sha256
+BSD-LICENSE	libccd-2.1/BSD-LICENSE	b175a981bfccf7e1e6c2f6fbda3fde0827aaa51808a983b10c8c7e6183c44a11
+THIRD-PARTY-LICENSES.txt	texts of bundled third-party directories, joined (the ==== line before each is its path)	fd9b8704efd64263302c391253d78f15b3dcaf4c68fc019cfb2f12ffadc72f1d

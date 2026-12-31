@@ -1,0 +1,4 @@
+# stable-diffusion.cpp 0_git20261227: license texts, copied unchanged from https://github.com/leejet/stable-diffusion.cpp.git 400a53052b71177602590abfb33f8a39829d7d0a
+# file<TAB>path in the source<TAB>sha256
+LICENSE	top/LICENSE	b53fa08f515cb5a6fff7b9fd8fcd0961a4b80df29d74372d25e1f9171aa042ee
+THIRD-PARTY-LICENSES.txt	texts of bundled third-party directories, joined (the ==== line before each is its path)	3b2c94f7923de1d5a3ed2d5df5cda925084594859b172fbcf754a548ac524ab4

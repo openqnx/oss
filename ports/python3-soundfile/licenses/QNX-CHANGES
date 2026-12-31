@@ -1,0 +1,7 @@
+python3-soundfile 0.14.0 for QNX SDP 8.0.6, built by the openqnx/oss project (https://github.com/openqnx/oss)
+
+This is a modified version, not the original distribution.
+Original source: https://files.pythonhosted.org/packages/d2/db/949331952a6fb1c5b12e9de80fd08747966c2039d1a61db4764fbd3981c2/soundfile-0.14.0.tar.gz
+
+Changes (ports/python3-soundfile/, date of the last change of each patch):
+- 2026-12-16 patches/0001-qnx-libsndfile-soname.patch: Open libsndfile by its soname on QNX, where find_library() finds nothing

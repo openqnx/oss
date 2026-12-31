@@ -1,0 +1,4 @@
+# python3-pydantic-core 2.50.5: license texts, copied unchanged from https://files.pythonhosted.org/packages/fb/63/0ceb815a7762576027ce388544c573d440574f95afb1302a2496b96db548/pydantic_core-2.50.5.tar.gz
+# file<TAB>path in the source<TAB>sha256
+LICENSE	pydantic_core-2.50.5/LICENSE	2afdd30d54b4d62b6f488a6bcc1546e84ec5061f13f4209c03d012348783795a
+THIRD-PARTY-CRATES.txt	collected from the Rust crates it names	36a46571c77eebacb285b154f03089b290103334968d125d13b4081c8920d7bd

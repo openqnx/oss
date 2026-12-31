@@ -1,0 +1,7 @@
+faiss 1.16.1 for QNX SDP 8.0.6, built by the openqnx/oss project (https://github.com/openqnx/oss)
+
+This is a modified version, not the original distribution.
+Original source: https://github.com/facebookresearch/faiss.git (v1.16.1)
+
+Changes (ports/faiss/, date of the last change of each patch):
+- 2026-12-16 patches/0001-versioned-soname.patch: Give libfaiss.so a versioned soname.

@@ -1,0 +1,9 @@
+gettext 1.0 for QNX SDP 8.0.6, built by the openqnx/oss project (https://github.com/openqnx/oss)
+
+This is a modified version, not the original distribution.
+Original source: https://ftp.gnu.org/gnu/gettext/gettext-1.0.tar.gz
+
+Changes (ports/gettext/, date of the last change of each patch):
+- 2026-11-01 patches/0001-qnx-getcwd-use-system.patch: QNX: use the system getcwd in gnulib's getcwd replacement.
+- 2026-12-25 patches/0002-qnx-spit-as-script.patch: gettext-tools: allow the libcurl and libjson-c checks to be turned off.
+- 2026-12-25 patches/0003-qnx-locale-t-cxx.patch: gnulib locale.h: leave locale_t to the C++ library in C++ code on QNX.

@@ -1,0 +1,13 @@
+# ntpsec 1.2.6: license texts, copied unchanged from ntpsec-1.2.6-orig.tar.gz
+# file<TAB>path in the source<TAB>sha256
+LICENSES/Apache-2.0.txt	ntpsec-1.2.6/LICENSES/Apache-2.0.txt	074e6e32c86a4c0ef8b3ed25b721ca23aca83df277cd88106ef7177c354615ff
+LICENSES/BSD-2-Clause.txt	ntpsec-1.2.6/LICENSES/BSD-2-Clause.txt	899261d6eb6c922cf8f051225411f27b738ba0014be18c2eaf6afbf30d421bb1
+LICENSES/BSD-3-Clause.txt	ntpsec-1.2.6/LICENSES/BSD-3-Clause.txt	5fe38d8724c53ff4e69f0a3492a368b4a6719700ac16f706efeb01a45c62f2b5
+LICENSES/BSD-4-Clause.txt	ntpsec-1.2.6/LICENSES/BSD-4-Clause.txt	c80d927f03db7212ba43a869a383e249c19b40859ff0d9e2e2f968e4fdcf005f
+LICENSES/Beerware.txt	ntpsec-1.2.6/LICENSES/Beerware.txt	991d8a58e0b4be84a174a9bd333a8ca33807a0c1ce6d23a2e25a21f7ece482d0
+LICENSES/CC-BY-4.0.txt	ntpsec-1.2.6/LICENSES/CC-BY-4.0.txt	9ba9550ad48438d0836ddab3da480b3b69ffa0aac7b7878b5a0039e7ab429411
+LICENSES/ISC.txt	ntpsec-1.2.6/LICENSES/ISC.txt	f2ec607f67bb0dd3053b49835b02110d5cd0f8eb6da3aac4dc0b142a6b299be9
+LICENSES/MIT.txt	ntpsec-1.2.6/LICENSES/MIT.txt	074415b57c6ba1780483d89e55f40dec3ded96c28aaf47d63c486683ba553e7c
+LICENSES/NTP.txt	ntpsec-1.2.6/LICENSES/NTP.txt	62fec6cd79721af81b7c12f1a679535235fdd22800ab17653042f024187ff274
+docs/copyright.adoc	ntpsec-1.2.6/docs/copyright.adoc	d3b21470adadd9abd9c6d675378f8c371ac5a4ea6dbec91859e02fadca3c0856
+THIRD-PARTY-LICENSES.txt	texts of bundled third-party directories, joined (the ==== line before each is its path)	5c03189d613d47ca13fcf64e2f3ee0048c0991ebc8c627b41869deeaede30d9f

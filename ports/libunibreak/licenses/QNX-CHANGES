@@ -1,0 +1,6 @@
+libunibreak 8.0.1 for QNX SDP 8.0.6, built by the openqnx/oss project (https://github.com/openqnx/oss)
+
+This is a modified version, not the original distribution.
+Original source: https://github.com/adah1972/libunibreak.git (libunibreak_8_0_1)
+
+Changes are made by do_patch() in ports/libunibreak/recipe.sh (2026-11-23).

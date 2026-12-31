@@ -1,0 +1,7 @@
+python3-fs 2.4.16 for QNX SDP 8.0.6, built by the openqnx/oss project (https://github.com/openqnx/oss)
+
+This is a modified version, not the original distribution.
+Original source: https://files.pythonhosted.org/packages/5d/a9/af5bfd5a92592c16cdae5c04f68187a309be8a146b528eac3c6e30edbad2/fs-2.4.16.tar.gz
+
+Changes (ports/python3-fs/, date of the last change of each patch):
+- 2026-12-22 patches/0001-no-pkg-resources.patch: fs: namespace packages and opener entry points without pkg_resources

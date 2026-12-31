@@ -1,0 +1,5 @@
+# sqlite_orm 1.10: license texts, copied unchanged from https://github.com/fnc12/sqlite_orm.git v1.10
+# file<TAB>path in the source<TAB>sha256
+COMM-LICENSE	top/COMM-LICENSE	341e2092fe50136113ae4a4848b5ddeb40ac419d83a424400695a451a6f11b1a
+LICENSE	top/LICENSE	8486a10c4393cee1c25392769ddd3b2d6c242d6ec7928e1414efff7dfb2f07ef
+THIRD-PARTY-LICENSES.txt	texts of bundled third-party directories, joined (the ==== line before each is its path)	2a9c0a8352c106b704b1fc7da0d522ede08ae3b4db9143c112bfcc390d70772f

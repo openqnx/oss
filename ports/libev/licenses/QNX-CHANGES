@@ -1,0 +1,4 @@
+libev 4.33 for QNX SDP 8.0.6, built by the openqnx/oss project (https://github.com/openqnx/oss)
+
+The source files are not changed; the program is configured and built for QNX.
+Original source: http://dist.schmorp.de/libev/libev-4.33.tar.gz

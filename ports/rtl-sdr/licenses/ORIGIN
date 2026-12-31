@@ -1,0 +1,4 @@
+# rtl-sdr 2.0.3: license texts, copied unchanged from rtl-sdr-2.0.3-orig.tar.gz
+# file<TAB>path in the source<TAB>sha256
+COPYING	rtl-sdr-2.0.3/COPYING	ab15fd526bd8dd18a9e77ebc139656bf4d33e97fc7238cd11bf60e2b9b8666c6
+debian/copyright	rtl-sdr-2.0.3/debian/copyright	335010ef46ae7efbc67bda34eb38ce7a6a77dfb429ee287e6a16f6588059b5e7

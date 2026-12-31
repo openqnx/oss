@@ -1,0 +1,7 @@
+libxfce4util 4.20.1 for QNX SDP 8.0.6, built by the openqnx/oss project (https://github.com/openqnx/oss)
+
+This is a modified version, not the original distribution.
+Original source: https://archive.xfce.org/src/xfce/libxfce4util/4.20/libxfce4util-4.20.1.tar.bz2
+
+Changes (ports/libxfce4util/, date of the last change of each patch):
+- 2026-10-30 patches/0001-qnx-sa-restart.patch: Define SA_RESTART as 0 on QNX, where <signal.h> leaves it commented out.

@@ -1,0 +1,4 @@
+# openmp 22.1.8: license texts, copied unchanged from llvm-22.1.8-orig.tar.gz
+# file<TAB>path in the source<TAB>sha256
+LICENSE.TXT	llvm-22.1.8/openmp/LICENSE.TXT	fdad1758a9e1f9d5a81e18879b3406772115edc92c24bfa36b70c654f325e8e4
+THIRD-PARTY-LICENSES.txt	texts of bundled third-party directories, joined (the ==== line before each is its path)	46060b70ce4d81fa5f9b5a3d52ad0ca6bd5092ce07a106d427681407cb5b301d

@@ -1,0 +1,24 @@
+QNX 8 has cfmakeraw() in libc (QNX 7 has not); crossterm sets the raw mode with
+it.
+
+--- a/src/backend/libc/termios/syscalls.rs
++++ b/src/backend/libc/termios/syscalls.rs
+@@ -490,7 +490,7 @@
+     }
+ }
+ 
+-#[cfg(not(any(target_os = "espidf", target_os = "nto", target_os = "wasi")))]
++#[cfg(not(any(target_os = "espidf", target_os = "wasi")))]
+ #[inline]
+ pub(crate) fn cfmakeraw(termios: &mut Termios) {
+     unsafe {
+--- a/src/termios/types.rs
++++ b/src/termios/types.rs
+@@ -79,7 +79,6 @@
+     ///
+     /// In raw mode, input is available a byte at a time, echoing is disabled,
+     /// and special terminal input and output codes are disabled.
+-    #[cfg(not(target_os = "nto"))]
+     #[doc(alias = "cfmakeraw")]
+     #[inline]
+     pub fn make_raw(&mut self) {

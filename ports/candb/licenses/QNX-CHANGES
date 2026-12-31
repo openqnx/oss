@@ -1,0 +1,11 @@
+candb 0.1-git-20210625 for QNX SDP 8.0.6, built by the openqnx/oss project (https://github.com/openqnx/oss)
+
+This is a modified version, not the original distribution.
+Original source: https://github.com/GENIVI/CANdb.git (150c42a8cdfc0748915f09d2cd0c5a68591263a7)
+
+Changes (ports/candb/, date of the last change of each patch):
+- 2026-12-05 patches/0001-qnx-from-qnx-ports.patch: add support for QNX 7.1/8.0
+- 2026-10-30 patches/0002-bundled-gtest-only-for-tests.patch: Build the bundled googletest only when tests are enabled.
+- 2026-11-05 patches/0003-system-tl-expected.patch: Use an installed tl-expected when there is one.
+- 2026-11-05 patches/0004-install-library-headers-tool.patch: Install libCANdb, its API headers and dbclint.
+- 2026-11-05 patches/0005-self-contained-library.patch: Make libCANdb self-contained: a default logger, header-only spdlog/fmt.

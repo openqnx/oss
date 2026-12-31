@@ -1,0 +1,4 @@
+# fluent-bit 5.2.2: license texts, copied unchanged from fluent-bit-5.2.2-orig.tar.gz
+# file<TAB>path in the source<TAB>sha256
+LICENSE	fluent-bit-5.2.2/LICENSE	0d542e0c8804e39aa7f37eb00da5a762149dc682d7829451287e11b938e94594
+THIRD-PARTY-LICENSES.txt	texts of bundled third-party directories, joined (the ==== line before each is its path)	890b80c1d66165b44866ce9a8a9d9ac83ab05a568f6c74b776987fcb1acd4efc

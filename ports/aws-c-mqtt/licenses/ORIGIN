@@ -1,0 +1,4 @@
+# aws-c-mqtt 1.1.5: license texts, copied unchanged from aws-c-mqtt-1.1.5-orig.tar.gz
+# file<TAB>path in the source<TAB>sha256
+LICENSE	aws-c-mqtt-1.1.5/LICENSE	cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30
+NOTICE	aws-c-mqtt-1.1.5/NOTICE	09211ec471e551c78cd57aba8344847091f297a6ae389288beb5d55076ab2c76

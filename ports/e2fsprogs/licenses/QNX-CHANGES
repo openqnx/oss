@@ -1,0 +1,9 @@
+e2fsprogs 1.47.4 for QNX SDP 8.0.6, built by the openqnx/oss project (https://github.com/openqnx/oss)
+
+This is a modified version, not the original distribution.
+Original source: https://mirrors.edge.kernel.org/pub/linux/kernel/people/tytso/e2fsprogs/v1.47.4/e2fsprogs-1.47.4.tar.xz
+
+Changes (ports/e2fsprogs/, date of the last change of each patch):
+- 2026-11-02 patches/0001-makedev-three-arguments.patch: Use the two-argument makedev() these callers mean on QNX.
+- 2026-11-02 patches/0002-bmap64-include-sys-time.patch: bmap64.h: include <sys/time.h> for struct timeval.
+- 2026-11-02 patches/0003-no-sbrk.patch: Leave out the sbrk()-based memory bookkeeping on QNX.

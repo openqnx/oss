@@ -1,0 +1,73 @@
+==== perl-http-negotiate-6.01/META.yml (verbatim excerpts, [...]: lines left out)
+
+license:            perl
+distribution_type:  module
+configure_requires:
+    ExtUtils::MakeMaker:  0
+build_requires:
+    ExtUtils::MakeMaker:  0
+requires:
+    HTTP::Headers:  6
+    perl:           5.008001
+resources:
+    MailingList:  mailto:libwww@perl.org
+    repository:   http://github.com/gisle/http-negotiate
+no_index:
+    directory:
+        - t
+        - inc
+generated_by:       ExtUtils::MakeMaker version 6.57_05
+meta-spec:
+    url:      http://module-build.sourceforge.net/META-spec-v1.4.html
+    version:  1.4
+
+==== perl-http-negotiate-6.01/Makefile.PL (verbatim excerpts, [...]: lines left out)
+
+    LICENSE => "perl",
+    MIN_PERL_VERSION => 5.008001,
+    PREREQ_PM => {
+        'HTTP::Headers' => 6,
+    },
+    META_MERGE => {
+	resources => {
+            repository => 'http://github.com/gisle/http-negotiate',
+	    MailingList => 'mailto:libwww@perl.org',
+        }
+    },
+);
+
+
+BEGIN {
+    # compatibility with older versions of MakeMaker
+    my $developer = -f ".gitignore";
+    my %mm_req = (
+        LICENCE => 6.31,
+        META_MERGE => 6.45,
+        META_ADD => 6.45,
+        MIN_PERL_VERSION => 6.48,
+    );
+    undef(*WriteMakefile);
+    *WriteMakefile = sub {
+        my %arg = @_;
+        for (keys %mm_req) {
+            unless (eval { ExtUtils::MakeMaker->VERSION($mm_req{$_}) }) {
+                warn "$_ $@" if $developer;
+                delete $arg{$_};
+            }
+        }
+        ExtUtils::MakeMaker::WriteMakefile(%arg);
+    };
+}
+
+==== perl-http-negotiate-6.01/README (verbatim excerpts, [...]: lines left out)
+
+COPYRIGHT
+    Copyright 1996,2001 Gisle Aas.
+
+    This library is free software; you can redistribute it and/or modify it
+    under the same terms as Perl itself.
+
+AUTHOR
+    Gisle Aas <gisle@aas.no>
+
+

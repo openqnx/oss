@@ -1,0 +1,7 @@
+zxing-cpp 3.2.3 for QNX SDP 8.0.6, built by the openqnx/oss project (https://github.com/openqnx/oss)
+
+This is a modified version, not the original distribution.
+Original source: https://github.com/zxing-cpp/zxing-cpp.git (v3.2.3)
+
+Changes (ports/zxing-cpp/, date of the last change of each patch):
+- 2026-12-22 patches/0001-gcc12-rmqr-coroutine.patch: Move the rMQR grid sampling out of the coroutine (GCC 12 bug).

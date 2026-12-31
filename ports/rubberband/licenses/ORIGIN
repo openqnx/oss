@@ -1,0 +1,4 @@
+# rubberband 4.0.0: license texts, copied unchanged from rubberband-4.0.0-orig.tar.gz
+# file<TAB>path in the source<TAB>sha256
+COPYING	rubberband-4.0.0/COPYING	cedd4c1885d75991bf1077cc6e33359103cf04fbc996f20d30ab043d5fc5fcc5
+THIRD-PARTY-LICENSES.txt	texts of bundled third-party directories, joined (the ==== line before each is its path)	51de7dd9fb1c23bdd73e9627dee05523141c8da76d486ed3d4b74a5c07d30954

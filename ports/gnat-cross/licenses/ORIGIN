@@ -1,0 +1,8 @@
+# gnat-cross 14.3.0: license texts, copied unchanged from gnat-cross-14.3.0-orig.tar.gz
+# file<TAB>path in the source<TAB>sha256
+COPYING	gnat-cross-14.3.0/COPYING	231f7edcc7352d7734a96eef0b8030f77982678c516876fcb81e25b32d68564c
+COPYING.LIB	gnat-cross-14.3.0/COPYING.LIB	a9bdde5616ecdd1e980b44f360600ee8783b1f99b8cc83a2beb163a0a390e861
+COPYING.RUNTIME	gnat-cross-14.3.0/COPYING.RUNTIME	9d6b43ce4d8de0c878bf16b54d8e7a10d9bd42b75178153e3af6a815bdc90f74
+COPYING3	gnat-cross-14.3.0/COPYING3	8ceb4b9ee5adedde47b31e975c1d90c73ad27b6b165a1dcd80c7c545eb65b903
+COPYING3.LIB	gnat-cross-14.3.0/COPYING3.LIB	a853c2ffec17057872340eee242ae4d96cbf2b520ae27d903e1b2fef1a5f9d1c
+THIRD-PARTY-LICENSES.txt	texts of bundled third-party directories, joined (the ==== line before each is its path)	0370530665673edea59dcc73f7dafe68bfbc8b61c2533d462f7cf502af8982c2

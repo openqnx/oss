@@ -1,0 +1,7 @@
+uvgrtp 4.0.2 for QNX SDP 8.0.6, built by the openqnx/oss project (https://github.com/openqnx/oss)
+
+This is a modified version, not the original distribution.
+Original source: https://github.com/ultravideo/uvgRTP.git (v4.0.2)
+
+Changes (ports/uvgrtp/, date of the last change of each patch):
+- 2026-11-02 patches/0001-socket-buffer-size-fallback.patch: Fall back to a smaller default UDP buffer when the stack refuses 4 MiB.

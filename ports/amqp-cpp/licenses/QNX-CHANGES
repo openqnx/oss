@@ -1,0 +1,7 @@
+amqp-cpp 4.3.27 for QNX SDP 8.0.6, built by the openqnx/oss project (https://github.com/openqnx/oss)
+
+This is a modified version, not the original distribution.
+Original source: https://github.com/CopernicaMarketingSoftware/AMQP-CPP.git (v4.3.27)
+
+Changes (ports/amqp-cpp/, date of the last change of each patch):
+- 2026-10-30 patches/0001-addressinfo-include-netinet-in.patch: Include <netinet/in.h> for sockaddr_in/sockaddr_in6.

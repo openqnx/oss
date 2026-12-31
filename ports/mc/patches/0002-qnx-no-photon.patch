@@ -1,0 +1,127 @@
+No Photon on QNX.
+
+The code marked __QNXNTO__ in the keyboard module is for Photon, the
+windowing system of QNX 6 (<Ph.h>), which is gone since QNX 7. Give it a
+symbol of its own, which nothing defines.
+
+In ext.c, setvbuf() with a size of 0 on the output of file(1) was a
+workaround for an old C library, and a failure would lose the file type.
+
+Upstream-Status: suitable for upstream
+
+diff --git a/lib/tty/key.c b/lib/tty/key.c
+index e2d68ad..29505c2 100644
+--- a/lib/tty/key.c
++++ b/lib/tty/key.c
+@@ -81,11 +81,11 @@
+ #endif
+ #endif /* __CYGWIN__ */
+ 
+-#ifdef __QNXNTO__
++#ifdef HAVE_PHOTON
+ #include <dlfcn.h>
+ #include <Ph.h>
+ #include <sys/dcmd_chr.h>
+-#endif /* __QNXNTO__ */
++#endif /* HAVE_PHOTON */
+ 
+ /*** global variables ****************************************************************************/
+ 
+@@ -269,7 +269,7 @@ typedef enum KeySortType
+     KEY_SORTBYCODE
+ } KeySortType;
+ 
+-#ifdef __QNXNTO__
++#ifdef HAVE_PHOTON
+ typedef int (*ph_dv_f) (void *, void *);
+ typedef int (*ph_ov_f) (void *);
+ typedef int (*ph_pqc_f) (unsigned short, PhCursorInfo_t *);
+@@ -538,7 +538,7 @@ static int *seq_append = NULL;
+ 
+ static int *pending_keys = NULL;
+ 
+-#ifdef __QNXNTO__
++#ifdef HAVE_PHOTON
+ ph_dv_f ph_attach;
+ ph_ov_f ph_input_group;
+ ph_pqc_f ph_query_cursor;
+@@ -896,10 +896,10 @@ static int
+ get_modifier (void)
+ {
+     int result = 0;
+-#ifdef __QNXNTO__
++#ifdef HAVE_PHOTON
+     static int in_photon = 0;
+     static int ph_ig = 0;
+-#endif /* __QNXNTO__ */
++#endif /* HAVE_PHOTON */
+ 
+ #ifdef HAVE_TEXTMODE_X11_SUPPORT
+     if (x11_window != 0)
+@@ -920,7 +920,7 @@ get_modifier (void)
+     }
+ #endif /* HAVE_TEXTMODE_X11_SUPPORT */
+ 
+-#ifdef __QNXNTO__
++#ifdef HAVE_PHOTON
+     if (in_photon == 0)
+     {
+         /* First time here, let's load Photon library and attach to Photon */
+@@ -978,7 +978,7 @@ get_modifier (void)
+         if ((cursor_info.key_mods & 0x01) != 0)
+             result |= KEY_M_SHIFT;
+     }
+-#endif /* __QNXNTO__ */
++#endif /* HAVE_PHOTON */
+ 
+ #if defined __linux__ || (defined __CYGWIN__ && defined TIOCLINUX)
+     {
+@@ -1028,10 +1028,10 @@ correct_key_code (int code)
+ {
+     unsigned int c = code & ~KEY_M_MASK;        /* code without modifier */
+     unsigned int mod = code & KEY_M_MASK;       /* modifier */
+-#ifdef __QNXNTO__
++#ifdef HAVE_PHOTON
+     unsigned int qmod;          /* bunch of the QNX console
+                                    modifiers needs unchanged */
+-#endif /* __QNXNTO__ */
++#endif /* HAVE_PHOTON */
+ 
+     /*
+      * Add key modifiers directly from X11 or OS.
+@@ -1074,7 +1074,7 @@ correct_key_code (int code)
+     else if (c < 32 && c != ESC_CHAR && c != '\t' && c != '\n')
+         mod |= KEY_M_CTRL;
+ 
+-#ifdef __QNXNTO__
++#ifdef HAVE_PHOTON
+     qmod = get_modifier ();
+ 
+     if (c == 127 && mod == 0)
+@@ -1097,7 +1097,7 @@ correct_key_code (int code)
+         mod = KEY_M_SHIFT;
+         c = KEY_DC;
+     }
+-#endif /* __QNXNTO__ */
++#endif /* HAVE_PHOTON */
+ 
+     /* Unrecognized 0177 is delete (preserve Ctrl) */
+     if (c == 0177)
+diff --git a/src/filemanager/ext.c b/src/filemanager/ext.c
+index e676cb9..26bea91 100644
+--- a/src/filemanager/ext.c
++++ b/src/filemanager/ext.c
+@@ -565,13 +565,6 @@ get_popen_information (const char *cmd_file, const char *args, char *buf, int bu
+ 
+     if (f != NULL)
+     {
+-#ifdef __QNXNTO__
+-        if (setvbuf (f, NULL, _IOFBF, 0) != 0)
+-        {
+-            (void) pclose (f);
+-            return -1;
+-        }
+-#endif
+         read_bytes = (fgets (buf, buflen, f) != NULL);
+         if (!read_bytes)
+             buf[0] = '\0';      /* Paranoid termination */

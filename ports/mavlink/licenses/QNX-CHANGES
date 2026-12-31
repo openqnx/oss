@@ -1,0 +1,4 @@
+mavlink 0_git20261227 for QNX SDP 8.0.6, built by the openqnx/oss project (https://github.com/openqnx/oss)
+
+The source files are not changed; the program is configured and built for QNX.
+Original source: https://github.com/mavlink/c_library_v2.git (17d42c31e8ca30a9e6dd85a8393953878f414bf3)

@@ -1,0 +1,4 @@
+# appstream 1.2.4: license texts, copied unchanged from AppStream-1.2.4.tar.xz
+# file<TAB>path in the source<TAB>sha256
+COPYING	AppStream-1.2.4/COPYING	20e50fe7aae3e56378ebf0417d9de904f55a0e61e4df315333e632a4d3555d95
+THIRD-PARTY-LICENSES.txt	texts of bundled third-party directories, joined (the ==== line before each is its path)	5f944fecba0cde31a4fa06fd1c6c2f6d3d14035e5a81441b71dbd98c31f0ef4f

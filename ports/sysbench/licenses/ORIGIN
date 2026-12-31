@@ -1,0 +1,5 @@
+# sysbench 1.0.20-git-20250309: license texts, copied unchanged from sysbench-1.0.20-git-20250309-orig.tar.gz
+# file<TAB>path in the source<TAB>sha256
+COPYING	sysbench-1.0.20-git-20250309/COPYING	8177f97513213526df2cf6184d8ff986c675afb514d4e68a404010521b880643
+debian/copyright	sysbench-1.0.20-git-20250309/debian/copyright	9d9fb91b0339480de566eeec0c0f71e74fd2bc223206091d0a002d4e95b6e063
+THIRD-PARTY-LICENSES.txt	texts of bundled third-party directories, joined (the ==== line before each is its path)	d813bff30ee06da35728f2e35e12008d6df80d504d9e133560dae4ea38ba5381

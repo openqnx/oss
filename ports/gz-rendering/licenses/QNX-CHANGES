@@ -1,0 +1,8 @@
+gz-rendering 10.1.0 for QNX SDP 8.0.6, built by the openqnx/oss project (https://github.com/openqnx/oss)
+
+This is a modified version, not the original distribution.
+Original source: https://github.com/gazebosim/gz-rendering.git (gz-rendering10_10.1.0)
+
+Changes (ports/gz-rendering/, date of the last change of each patch):
+- 2026-12-16 patches/0001-qnx-opengl-egl-gles.patch: On QNX, look for EGL and GLES2 (no desktop libGL) and only for the OGRE engines.
+- 2026-12-16 patches/0002-ogre2-resource-path-sysroot.patch: Compile the target's OGRE plugin directory into ogre2, not the cross sysroot's.

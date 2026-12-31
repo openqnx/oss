@@ -1,0 +1,6 @@
+# freeimage 3.18.0: license texts, copied unchanged from freeimage-3.18.0-orig.tar.gz
+# file<TAB>path in the source<TAB>sha256
+license-fi.txt	freeimage-3.18.0/license-fi.txt	0bb9a3123297c73ae6e19c70459fb0e58f313f67ca63176fd43f8e77668b8243
+license-gplv2.txt	freeimage-3.18.0/license-gplv2.txt	d51615a1a47f1ddbb027920d60d3fc30a00e1284c795a47857883e641349fadf
+license-gplv3.txt	freeimage-3.18.0/license-gplv3.txt	084be110e3e8757d8e6945cda1fbc7e5073bbe688dc19b92c0d8440155d8e282
+THIRD-PARTY-LICENSES.txt	texts of bundled third-party directories, joined (the ==== line before each is its path)	7c1a241eb2a39cb4af11896823f0fda09df79e46f2d29a4867f41a0a11bf3152

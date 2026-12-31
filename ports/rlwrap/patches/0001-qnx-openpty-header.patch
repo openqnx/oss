@@ -1,0 +1,22 @@
+ptytty: include the header that declares openpty() on QNX.
+
+configure finds openpty() in QNX's libc, but it is declared in <unix.h>, not
+in <pty.h>, <util.h> or <libutil.h>. Without a declaration the compiler
+assumes one from the call (NULL passed as an int, for one).
+
+Upstream-Status: suitable for upstream
+
+diff --git a/src/ptytty.c b/src/ptytty.c
+index 37abae3..317d37a 100644
+--- a/src/ptytty.c
++++ b/src/ptytty.c
+@@ -88,6 +88,9 @@ ptytty_openpty(int *amaster, int *aslave, const void  **ptytty_ptr)
+ #if defined(PTYS_ARE_PTMX) && !defined(__CYGWIN32__)
+ # include <sys/stropts.h>       /* for I_PUSH */
+ #endif
++#ifdef __QNX__
++# include <unix.h>              /* for openpty() */
++#endif
+ 
+ 
+ 

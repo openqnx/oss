@@ -1,0 +1,7 @@
+libarchive 3.8.12 for QNX SDP 8.0.6, built by the openqnx/oss project (https://github.com/openqnx/oss)
+
+This is a modified version, not the original distribution.
+Original source: https://github.com/libarchive/libarchive.git (v3.8.12)
+
+Changes (ports/libarchive/, date of the last change of each patch):
+- 2026-12-16 patches/0001-qnx-read-disk-directory-fds.patch: libarchive: open directories with O_DIRECTORY for the disk reader on QNX.

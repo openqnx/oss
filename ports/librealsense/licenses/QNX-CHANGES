@@ -1,0 +1,9 @@
+librealsense 2.59.2 for QNX SDP 8.0.6, built by the openqnx/oss project (https://github.com/openqnx/oss)
+
+This is a modified version, not the original distribution.
+Original source: https://github.com/realsenseai/librealsense.git (v2.59.2)
+
+Changes (ports/librealsense/, date of the last change of each patch):
+- 2026-12-31 patches/0001-qnx.patch: QNX support
+
+Further changes are made by do_patch() in ports/librealsense/recipe.sh (2026-12-31).

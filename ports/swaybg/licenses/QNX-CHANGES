@@ -1,0 +1,7 @@
+swaybg 1.2.2 for QNX SDP 8.0.6, built by the openqnx/oss project (https://github.com/openqnx/oss)
+
+This is a modified version, not the original distribution.
+Original source: https://github.com/swaywm/swaybg.git (v1.2.2)
+
+Changes (ports/swaybg/, date of the last change of each patch):
+- 2026-10-30 patches/0001-null-output-identifier.patch: Do not print a NULL output identifier

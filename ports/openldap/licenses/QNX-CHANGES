@@ -1,0 +1,9 @@
+openldap 2.7.2 for QNX SDP 8.0.6, built by the openqnx/oss project (https://github.com/openqnx/oss)
+
+This is a modified version, not the original distribution.
+Original source: https://www.openldap.org/software/download/OpenLDAP/openldap-release/openldap-2.7.2.tgz
+
+Changes (ports/openldap/, date of the last change of each patch):
+- 2026-12-25 patches/0001-qnx-file-size-is-map-size.patch: Set the data file to the map size on QNX: mmap() does not map past the end of a file.
+- 2026-12-25 patches/0002-qnx-write-through-a-writable-mapping.patch: Write the data file through a writable mapping on QNX: write() does not show in an existing mapping.
+- 2026-12-25 patches/0003-qnx-destroy-stale-lock-mutexes.patch: Destroy the lock file's mutexes before initialising them on QNX.

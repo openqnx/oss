@@ -1,0 +1,8 @@
+icu 79.1 for QNX SDP 8.0.6, built by the openqnx/oss project (https://github.com/openqnx/oss)
+
+This is a modified version, not the original distribution.
+Original source: https://github.com/unicode-org/icu/releases/download/release-79.1/icu4c-79.1-sources.tgz
+
+Changes (ports/icu/, date of the last change of each patch):
+- 2026-10-30 patches/0001-qnx-pic-compile-flags.patch: ICU: compile shared-library objects for QNX with -fPIC.
+- 2026-10-30 patches/0002-qnx-default-library-names.patch: Use ICU's standard library names on QNX.

@@ -1,0 +1,11 @@
+metis 5.2.1 for QNX SDP 8.0.6, built by the openqnx/oss project (https://github.com/openqnx/oss)
+
+This is a modified version, not the original distribution.
+Original source: https://github.com/KarypisLab/METIS.git (v5.2.1)
+
+Changes (ports/metis/, date of the last change of each patch):
+- 2026-12-05 patches/0001-qnx-from-qnx-ports.patch: Port METIS minus tests.
+- 2026-11-01 patches/0002-qnx-libmetis-needs-gklib.patch: Link libmetis against GKlib.
+- 2026-11-01 patches/0003-qnx-small-filename-buffers.patch: Do not put a 1.28 MB file-name buffer on the stack.
+
+Further changes are made by do_patch() in ports/metis/recipe.sh (2026-10-30).

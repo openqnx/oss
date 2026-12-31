@@ -1,0 +1,8 @@
+nginx 1.31.11 for QNX SDP 8.0.6, built by the openqnx/oss project (https://github.com/openqnx/oss)
+
+This is a modified version, not the original distribution.
+Original source: https://nginx.org/download/nginx-1.31.11.tar.gz
+
+Changes (ports/nginx/, date of the last change of each patch):
+- 2026-11-02 patches/0001-crossbuild-without-running-tests.patch: configure: support --crossbuild without running test programs
+- 2026-11-02 patches/0002-st-blocks-unsigned.patch: Compute file sizes from st_blocks as off_t (unsigned blkcnt_t on QNX)

@@ -1,0 +1,8 @@
+g2o 20241228_git for QNX SDP 8.0.6, built by the openqnx/oss project (https://github.com/openqnx/oss)
+
+This is a modified version, not the original distribution.
+Original source: https://github.com/RainerKuemmerle/g2o.git (20241228_git)
+
+Changes (ports/g2o/, date of the last change of each patch):
+- 2026-12-06 patches/0001-no-source-dir-in-config.patch: G2O_SRC_DIR (the source directory, used only by the unit tests) was written into the installed g2o/config.h, which put a build-machine path into the package. Leave it undefined.
+- 2026-12-25 patches/0002-eigen-5-find-without-version.patch: find_package(Eigen3 3.3) is answered by Eigen 5's version file as "3.3.x only", and the bundled FindEigen3.cmake reads the version from a header that no longer holds it. Use Eigen's own package file, 

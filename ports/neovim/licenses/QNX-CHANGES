@@ -1,0 +1,10 @@
+neovim 0.13.0 for QNX SDP 8.0.6, built by the openqnx/oss project (https://github.com/openqnx/oss)
+
+This is a modified version, not the original distribution.
+Original source: https://github.com/neovim/neovim.git (v0.13.0)
+
+Changes (ports/neovim/, date of the last change of each patch):
+- 2026-10-30 patches/0001-aports-qnx-endian.patch: QNX build fix from QNX's aports (extra/neovim/qnx-endian.patch).
+- 2026-10-30 patches/0002-aports-qnx-forkpty.patch: QNX build fix from QNX's aports (extra/neovim/qnx-forkpty.patch).
+- 2026-10-30 patches/0003-aports-qnx-remove-util.patch: QNX build fix from QNX's aports (extra/neovim/qnx-remove-util.patch).
+- 2026-10-30 patches/0004-aports-qnx-define.patch: QNX build fix from QNX's aports (extra/neovim/qnx-define.patch).

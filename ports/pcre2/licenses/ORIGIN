@@ -1,0 +1,4 @@
+# pcre2 10.50: license texts, copied unchanged from pcre2-10.50-orig.tar.gz
+# file<TAB>path in the source<TAB>sha256
+LICENCE.md	pcre2-10.50/LICENCE.md	197d8a73ffee0d6b09adba2f9c677b5f5aede24edf89258a68e48248d010d811
+THIRD-PARTY-LICENSES.txt	texts of bundled third-party directories, joined (the ==== line before each is its path)	255493abc4e7e22a7b7ce1693867e04d5dd03e9e9b39fe0508c4f8cec841e023

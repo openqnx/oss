@@ -1,0 +1,7 @@
+python3-frozenlist 1.8.0 for QNX SDP 8.0.6, built by the openqnx/oss project (https://github.com/openqnx/oss)
+
+This is a modified version, not the original distribution.
+Original source: https://files.pythonhosted.org/packages/2d/f5/c831fac6cc817d26fd54c7eaccd04ef7e0288806943f7cc5bbf69f3ac1f0/frozenlist-1.8.0.tar.gz
+
+Changes (ports/python3-frozenlist/, date of the last change of each patch):
+- 2026-12-29 patches/0001-pep517-backend-build-inplace-setting.patch: Let the build backend compile the extension in place when asked

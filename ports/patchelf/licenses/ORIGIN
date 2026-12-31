@@ -1,0 +1,3 @@
+# patchelf 0.19.3: license texts, copied unchanged from patchelf-0.19.3-orig.tar.gz
+# file<TAB>path in the source<TAB>sha256
+COPYING	patchelf-0.19.3/COPYING	e79e9c8a0c85d735ff98185918ec94ed7d175efc377012787aebcf3b80f0d90b

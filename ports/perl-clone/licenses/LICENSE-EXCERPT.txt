@@ -1,0 +1,95 @@
+==== perl-clone-0.53/META.json (verbatim excerpts, [...]: lines left out)
+
+   "license" : [
+      "perl_5"
+   ],
+   "meta-spec" : {
+      "url" : "http://search.cpan.org/perldoc?CPAN::Meta::Spec",
+      "version" : 2
+   },
+   "name" : "Clone",
+   "no_index" : {
+      "directory" : [
+         "t",
+         "inc"
+      ]
+   },
+   "prereqs" : {
+      "build" : {
+         "requires" : {
+            "ExtUtils::MakeMaker" : "0"
+         }
+      },
+      "configure" : {
+         "requires" : {
+            "ExtUtils::MakeMaker" : "0"
+         }
+      },
+      "test" : {
+         "requires" : {
+            "B::COW" : "0.004",
+            "Test::More" : "0.88"
+         }
+      }
+   },
+   "release_status" : "stable",
+   "resources" : {
+      "bugtracker" : {
+         "web" : "https://github.com/cpan-authors/Clone/issues"
+      },
+      "license" : [
+         "https://dev.perl.org/licenses/"
+      ],
+      "repository" : {
+         "url" : "https://github.com/cpan-authors/Clone"
+      }
+   },
+   "version" : "0.53",
+   "x_serialization_backend" : "JSON::PP version 4.16"
+}
+
+==== perl-clone-0.53/META.yml (verbatim excerpts, [...]: lines left out)
+
+license: perl
+meta-spec:
+  url: http://module-build.sourceforge.net/META-spec-v1.4.html
+  version: '1.4'
+name: Clone
+no_index:
+  directory:
+    - t
+    - inc
+resources:
+  bugtracker: https://github.com/cpan-authors/Clone/issues
+  license: https://dev.perl.org/licenses/
+  repository: https://github.com/cpan-authors/Clone
+version: '0.53'
+x_serialization_backend: 'CPAN::Meta::YAML version 0.018'
+
+==== perl-clone-0.53/Makefile.PL (verbatim excerpts, [...]: lines left out)
+
+    'LICENSE'       => 'perl_5',
+    'PL_FILES'      => {},
+    'TEST_REQUIRES' => {
+      'Test::More' => '0.88',
+      'B::COW'     => '0.004',
+    },
+    'LIBS'          => [''],     # e.g., '-lm'
+    'DEFINE'        => '',       # e.g., '-DHAVE_SOMETHING'
+    'INC'           => '',       # e.g., '-I/usr/include/other'
+
+==== perl-clone-0.53/README.md (verbatim excerpts, [...]: lines left out)
+
+COPYRIGHT
+---------
+
+Copyright 2001-2026 Ray Finch. All Rights Reserved.
+
+This module is free software; you can redistribute it and/or
+modify it under the same terms as Perl itself.
+
+## Author
+
+Ray Finch `<rdf@cpan.org>`
+
+

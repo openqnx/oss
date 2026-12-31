@@ -1,0 +1,5 @@
+# webrtc-screencast 1.1: license texts, copied unchanged from the original source
+# file<TAB>path in the source<TAB>sha256
+LICENSE	top/LICENSE	ab00a482b6a3902e40211b43c5d0441962ea99b6cc7c25c0f243fa270b78d482
+PATENTS	top/PATENTS	01462e2068d1a04c2274f3389773014c14ed9bc3446b28303543bd3e3c064145
+license_template.txt	top/license_template.txt	1f7a086c17fa2bdbe27d3eb6424a64b9bea9d7db89a4e220fef52ca24addb9e9

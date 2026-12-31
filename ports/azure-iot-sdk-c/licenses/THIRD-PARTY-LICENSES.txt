@@ -1,0 +1,366 @@
+==== build_all/packaging/linux/debian/copyright
+
+Format: http://www.debian.org/doc/packaging-manuals/copyright-format/1.0/
+Upstream-Name: azure-iot-sdk-c
+Source: https://github.com/Azure/azure-iot-sdk-c.git
+
+Files: *
+Copyright: 2015 AzureIoT User <aziotsdklinux@outlook.com>
+License: MIT
+
+Files: debian/*
+Copyright: 2015 AzureIoT User <aziotsdklinux@outlook.com>
+License: MIT
+
+License: MIT
+ Permission is hereby granted, free of charge, to any person obtaining a
+ copy of this software and associated documentation files (the "Software"),
+ to deal in the Software without restriction, including without limitation
+ the rights to use, copy, modify, merge, publish, distribute, sublicense,
+ and/or sell copies of the Software, and to permit persons to whom the
+ Software is furnished to do so, subject to the following conditions:
+ .
+ The above copyright notice and this permission notice shall be included
+ in all copies or substantial portions of the Software.
+ .
+ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS
+ OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF
+ MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT.
+ IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY
+ CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT, 
+ TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE 
+ SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
+
+
+==== c-utility/build_all/packaging/linux/debian/copyright
+==== deps/uhttp/deps/c-utility/build_all/packaging/linux/debian/copyright
+==== provisioning_client/deps/utpm/deps/c-utility/build_all/packaging/linux/debian/copyright
+==== uamqp/deps/azure-c-shared-utility/build_all/packaging/linux/debian/copyright
+==== umqtt/deps/c-utility/build_all/packaging/linux/debian/copyright
+
+Format: http://www.debian.org/doc/packaging-manuals/copyright-format/1.0/
+Upstream-Name: azure-c-shared-util
+Source: https://github.com/Azure/azure-c-shared-utility
+
+Files: *
+Copyright: 2015 AzureIoT User <aziotsdklinux@outlook.com>
+License: MIT
+
+Files: debian/*
+Copyright: 2015 AzureIoT User <aziotsdklinux@outlook.com>
+License: MIT
+
+License: MIT
+ Permission is hereby granted, free of charge, to any person obtaining a
+ copy of this software and associated documentation files (the "Software"),
+ to deal in the Software without restriction, including without limitation
+ the rights to use, copy, modify, merge, publish, distribute, sublicense,
+ and/or sell copies of the Software, and to permit persons to whom the
+ Software is furnished to do so, subject to the following conditions:
+ .
+ The above copyright notice and this permission notice shall be included
+ in all copies or substantial portions of the Software.
+ .
+ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS
+ OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF
+ MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT.
+ IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY
+ CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT, 
+ TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE 
+ SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
+
+
+==== c-utility/deps/azure-messaging-ai-context/LICENSE
+==== c-utility/deps/c-build-tools/LICENSE
+==== c-utility/deps/c-logging/deps/azure-messaging-ai-context/LICENSE
+==== c-utility/deps/c-logging/deps/c-build-tools/LICENSE
+==== c-utility/deps/c-logging/deps/macro-utils-c/deps/azure-messaging-ai-context/LICENSE
+==== c-utility/deps/c-logging/deps/macro-utils-c/deps/c-build-tools/LICENSE
+==== c-utility/deps/c-testrunnerswitcher/deps/azure-messaging-ai-context/LICENSE
+==== c-utility/deps/c-testrunnerswitcher/deps/c-build-tools/LICENSE
+==== c-utility/deps/c-testrunnerswitcher/deps/c-logging/deps/azure-messaging-ai-context/LICENSE
+==== c-utility/deps/c-testrunnerswitcher/deps/c-logging/deps/c-build-tools/LICENSE
+==== c-utility/deps/c-testrunnerswitcher/deps/c-logging/deps/macro-utils-c/deps/azure-messaging-ai-context/LICENSE
+==== c-utility/deps/c-testrunnerswitcher/deps/c-logging/deps/macro-utils-c/deps/c-build-tools/LICENSE
+==== c-utility/deps/c-testrunnerswitcher/deps/ctest/deps/azure-messaging-ai-context/LICENSE
+==== c-utility/deps/c-testrunnerswitcher/deps/ctest/deps/c-build-tools/LICENSE
+==== c-utility/deps/c-testrunnerswitcher/deps/ctest/deps/c-logging/deps/azure-messaging-ai-context/LICENSE
+==== c-utility/deps/c-testrunnerswitcher/deps/ctest/deps/c-logging/deps/c-build-tools/LICENSE
+==== c-utility/deps/c-testrunnerswitcher/deps/ctest/deps/c-logging/deps/macro-utils-c/deps/azure-messaging-ai-context/LICENSE
+==== c-utility/deps/c-testrunnerswitcher/deps/ctest/deps/c-logging/deps/macro-utils-c/deps/c-build-tools/LICENSE
+==== c-utility/deps/c-testrunnerswitcher/deps/ctest/deps/macro-utils-c/deps/azure-messaging-ai-context/LICENSE
+==== c-utility/deps/c-testrunnerswitcher/deps/ctest/deps/macro-utils-c/deps/c-build-tools/LICENSE
+==== c-utility/deps/c-testrunnerswitcher/deps/macro-utils-c/deps/azure-messaging-ai-context/LICENSE
+==== c-utility/deps/c-testrunnerswitcher/deps/macro-utils-c/deps/c-build-tools/LICENSE
+==== c-utility/deps/ctest/deps/azure-messaging-ai-context/LICENSE
+==== c-utility/deps/ctest/deps/c-build-tools/LICENSE
+==== c-utility/deps/ctest/deps/c-logging/deps/azure-messaging-ai-context/LICENSE
+==== c-utility/deps/ctest/deps/c-logging/deps/c-build-tools/LICENSE
+==== c-utility/deps/ctest/deps/c-logging/deps/macro-utils-c/deps/azure-messaging-ai-context/LICENSE
+==== c-utility/deps/ctest/deps/c-logging/deps/macro-utils-c/deps/c-build-tools/LICENSE
+==== c-utility/deps/ctest/deps/macro-utils-c/deps/azure-messaging-ai-context/LICENSE
+==== c-utility/deps/ctest/deps/macro-utils-c/deps/c-build-tools/LICENSE
+==== (+611)
+
+    MIT License
+
+    Copyright (c) Microsoft Corporation. All rights reserved.
+
+    Permission is hereby granted, free of charge, to any person obtaining a copy
+    of this software and associated documentation files (the "Software"), to deal
+    in the Software without restriction, including without limitation the rights
+    to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+    copies of the Software, and to permit persons to whom the Software is
+    furnished to do so, subject to the following conditions:
+
+    The above copyright notice and this permission notice shall be included in all
+    copies or substantial portions of the Software.
+
+    THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+    IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+    FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+    AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+    LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+    OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+    SOFTWARE
+
+
+==== c-utility/deps/c-logging/LICENSE
+==== c-utility/deps/c-testrunnerswitcher/deps/c-logging/LICENSE
+==== c-utility/deps/c-testrunnerswitcher/deps/ctest/deps/c-logging/LICENSE
+==== c-utility/deps/ctest/deps/c-logging/LICENSE
+==== c-utility/deps/umock-c/deps/c-logging/LICENSE
+==== c-utility/deps/umock-c/deps/c-testrunnerswitcher/deps/c-logging/LICENSE
+==== c-utility/deps/umock-c/deps/c-testrunnerswitcher/deps/ctest/deps/c-logging/LICENSE
+==== c-utility/deps/umock-c/deps/ctest/deps/c-logging/LICENSE
+==== deps/c-logging/LICENSE
+==== deps/c-testrunnerswitcher/deps/c-logging/LICENSE
+==== deps/c-testrunnerswitcher/deps/ctest/deps/c-logging/LICENSE
+==== deps/ctest/deps/c-logging/LICENSE
+==== deps/uhttp/deps/c-logging/LICENSE
+==== deps/uhttp/deps/c-testrunnerswitcher/deps/c-logging/LICENSE
+==== deps/uhttp/deps/c-testrunnerswitcher/deps/ctest/deps/c-logging/LICENSE
+==== deps/uhttp/deps/c-utility/deps/c-logging/LICENSE
+==== deps/uhttp/deps/c-utility/deps/c-testrunnerswitcher/deps/c-logging/LICENSE
+==== deps/uhttp/deps/c-utility/deps/c-testrunnerswitcher/deps/ctest/deps/c-logging/LICENSE
+==== deps/uhttp/deps/c-utility/deps/ctest/deps/c-logging/LICENSE
+==== deps/uhttp/deps/c-utility/deps/umock-c/deps/c-logging/LICENSE
+==== deps/uhttp/deps/c-utility/deps/umock-c/deps/c-testrunnerswitcher/deps/c-logging/LICENSE
+==== deps/uhttp/deps/c-utility/deps/umock-c/deps/c-testrunnerswitcher/deps/ctest/deps/c-logging/LICENSE
+==== deps/uhttp/deps/c-utility/deps/umock-c/deps/ctest/deps/c-logging/LICENSE
+==== deps/uhttp/deps/ctest/deps/c-logging/LICENSE
+==== deps/uhttp/deps/umock-c/deps/c-logging/LICENSE
+==== deps/uhttp/deps/umock-c/deps/c-testrunnerswitcher/deps/c-logging/LICENSE
+==== deps/uhttp/deps/umock-c/deps/c-testrunnerswitcher/deps/ctest/deps/c-logging/LICENSE
+==== deps/uhttp/deps/umock-c/deps/ctest/deps/c-logging/LICENSE
+==== deps/umock-c/deps/c-logging/LICENSE
+==== deps/umock-c/deps/c-testrunnerswitcher/deps/c-logging/LICENSE
+==== (+50)
+
+    MIT License
+
+    Copyright (c) Microsoft Corporation.
+
+    Permission is hereby granted, free of charge, to any person obtaining a copy
+    of this software and associated documentation files (the "Software"), to deal
+    in the Software without restriction, including without limitation the rights
+    to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+    copies of the Software, and to permit persons to whom the Software is
+    furnished to do so, subject to the following conditions:
+
+    The above copyright notice and this permission notice shall be included in all
+    copies or substantial portions of the Software.
+
+    THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+    IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+    FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+    AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+    LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+    OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+    SOFTWARE
+
+
+==== c-utility/deps/umock-c/LICENSE
+==== deps/uhttp/deps/c-utility/deps/umock-c/LICENSE
+==== deps/uhttp/deps/umock-c/LICENSE
+==== deps/umock-c/LICENSE
+==== provisioning_client/deps/utpm/deps/c-utility/deps/umock-c/LICENSE
+==== provisioning_client/deps/utpm/deps/umock-c/LICENSE
+==== uamqp/deps/azure-c-shared-utility/deps/umock-c/LICENSE
+==== uamqp/deps/umock-c/LICENSE
+==== umqtt/deps/c-utility/deps/umock-c/LICENSE
+==== umqtt/deps/umock-c/LICENSE
+
+MIT License
+
+Copyright (c) Microsoft Corporation. All rights reserved.
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE
+
+
+==== deps/parson/LICENSE
+
+MIT License
+
+Copyright (c) 2012 - 2026 Krzysztof Gabis
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in
+all copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN
+THE SOFTWARE.
+
+
+==== provisioning_client/deps/utpm/LICENSE
+
+    MIT License
+
+    Copyright (c) Microsoft Corporation. All rights reserved.
+
+    Permission is hereby granted, free of charge, to any person obtaining a copy
+    of this software and associated documentation files (the "Software"), to deal
+    in the Software without restriction, including without limitation the rights
+    to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+    copies of the Software, and to permit persons to whom the Software is
+    furnished to do so, subject to the following conditions:
+
+    The above copyright notice and this permission notice shall be included in all
+    copies or substantial portions of the Software.
+
+    THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+    IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+    FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+    AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+    LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+    OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+    SOFTWARE
+
+
+==== uamqp/build_all/packaging/linux/debian/copyright
+
+Format: https://www.debian.org/doc/packaging-manuals/copyright-format/1.0/
+Upstream-Name: azure-uamqp-c
+Source: <url://example.com>
+
+Files: *
+Copyright: 2016 AzureIoT User <aziotsdklinux@outlook.com>
+License: MIT
+
+Files: debian/*
+Copyright: 2016 Azure User <aziotsdklinux@outlook.com>
+License: MIT
+
+License: MIT
+ Permission is hereby granted, free of charge, to any person obtaining a
+ copy of this software and associated documentation files (the "Software"),
+ to deal in the Software without restriction, including without limitation
+ the rights to use, copy, modify, merge, publish, distribute, sublicense,
+ and/or sell copies of the Software, and to permit persons to whom the
+ Software is furnished to do so, subject to the following conditions:
+ .
+ The above copyright notice and this permission notice shall be included
+ in all copies or substantial portions of the Software.
+ .
+ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS
+ OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF
+ MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT.
+ IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY
+ CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT, 
+ TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE 
+ SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
+
+
+==== umqtt/LICENSE
+
+Microsoft Azure Mqtt Client 
+Copyright (c) Microsoft Corporation
+All rights reserved. 
+
+MIT License
+
+Permission is hereby granted, free of charge, to any person obtaining a copy 
+of this software and associated documentation files (the ""Software""), to deal 
+in the Software without restriction, including without limitation the rights 
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell 
+copies of the Software, and to permit persons to whom the Software is 
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in 
+all copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED *AS IS*, WITHOUT WARRANTY OF ANY KIND, EXPRESS OR 
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY, 
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE 
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER 
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, 
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN 
+THE SOFTWARE.
+
+==== umqtt/build_all/packaging/linux/debian/copyright
+
+Format: https://www.debian.org/doc/packaging-manuals/copyright-format/1.0/
+Upstream-Name: azure-umqtt-c
+Source: <url://example.com>
+
+Files: *
+Copyright: <years> <put author's name and email here>
+           <years> <likewise for another author>
+License: MIT
+
+Files: debian/*
+Copyright: 2016 Azure User <aziotsdklinux@outlook.com>
+License: MIT
+
+License: MIT
+ Permission is hereby granted, free of charge, to any person obtaining a
+ copy of this software and associated documentation files (the "Software"),
+ to deal in the Software without restriction, including without limitation
+ the rights to use, copy, modify, merge, publish, distribute, sublicense,
+ and/or sell copies of the Software, and to permit persons to whom the
+ Software is furnished to do so, subject to the following conditions:
+ .
+ The above copyright notice and this permission notice shall be included
+ in all copies or substantial portions of the Software.
+ .
+ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS
+ OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF
+ MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT.
+ IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY
+ CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT, 
+ TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE 
+ SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
+
+# Please also look if there are files or directories which have a
+# different copyright/license attached and list them here.
+# Please avoid picking licenses with terms that are more restrictive than the
+# packaged work, as it may make Debian's contributions unacceptable upstream.
+
+

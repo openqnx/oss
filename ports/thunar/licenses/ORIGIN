@@ -1,0 +1,4 @@
+# thunar 4.20.11: license texts, copied unchanged from thunar-4.20.11-orig.tar.gz
+# file<TAB>path in the source<TAB>sha256
+COPYING	thunar-4.20.11/COPYING	8177f97513213526df2cf6184d8ff986c675afb514d4e68a404010521b880643
+COPYING.LIB	thunar-4.20.11/COPYING.LIB	c12422b73b26686e48afb876dca33c939b31ed921b8045ed707fb364eff197a9

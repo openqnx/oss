@@ -1,0 +1,7 @@
+uxplay 1.73.7 for QNX SDP 8.0.6, built by the openqnx/oss project (https://github.com/openqnx/oss)
+
+This is a modified version, not the original distribution.
+Original source: https://github.com/FDH2/UxPlay.git (v1.73.7)
+
+Changes (ports/uxplay/, date of the last change of each patch):
+- 2026-12-06 patches/0001-qnx-byte-order.patch: QNX has no <endian.h>; the 64-bit byte swaps come from <gulliver.h> (ENDIAN_BE64), part of libc's headers.

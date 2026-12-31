@@ -1,0 +1,4 @@
+# rapidjson 1.1.0-24b5e7a: license texts, copied unchanged from https://github.com/Tencent/rapidjson.git
+# file<TAB>path in the source<TAB>sha256
+license.txt	top/license.txt	a140e5d46fe734a1c78f1a3c3ef207871dd75648be71fdda8e309b23ab8b1f32
+THIRD-PARTY-LICENSES.txt	texts of bundled third-party directories, joined (the ==== line before each is its path)	93b12465e7e001c073a0cb359ea4f0e38990926ae1e53885eaf86138bcfdbbdf

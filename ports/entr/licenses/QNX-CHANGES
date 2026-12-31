@@ -1,0 +1,7 @@
+entr 5.9 for QNX SDP 8.0.6, built by the openqnx/oss project (https://github.com/openqnx/oss)
+
+This is a modified version, not the original distribution.
+Original source: https://github.com/eradman/entr.git (5.9)
+
+Changes (ports/entr/, date of the last change of each patch):
+- 2026-12-31 patches/0001-qnx-inotify.patch: inotify: work with QNX's implementation of it.

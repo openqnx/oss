@@ -1,0 +1,5 @@
+# capstone 5.0.9: license texts, copied unchanged from capstone-5.0.9-orig.tar.gz
+# file<TAB>path in the source<TAB>sha256
+LICENSE.TXT	capstone-5.0.9/LICENSE.TXT	65e9ed46a59976eda8f5bd1ea79a680dea38dd299c760bc9a8d87a764ef5029b
+LICENSE_LLVM.TXT	capstone-5.0.9/LICENSE_LLVM.TXT	dfdca2d7fdbabfd937f9dc41b7f61647b0e6cb1f9ee767ecb4520f979ebe91da
+THIRD-PARTY-LICENSES.txt	texts of bundled third-party directories, joined (the ==== line before each is its path)	dcecc58ad0331edcea71b1049d1111654e31ca7739bd34ccbe7191ce3fe093c3

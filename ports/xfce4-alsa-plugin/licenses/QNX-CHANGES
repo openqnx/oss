@@ -1,0 +1,8 @@
+xfce4-alsa-plugin 0.4.0 for QNX SDP 8.0.6, built by the openqnx/oss project (https://github.com/openqnx/oss)
+
+This is a modified version, not the original distribution.
+Original source: https://github.com/equeim/xfce4-alsa-plugin/archive/refs/tags/0.4.0.tar.gz
+
+Changes (ports/xfce4-alsa-plugin/, date of the last change of each patch):
+- 2026-11-28 patches/0001-meson-qnx-libasound-without-alsa-pc.patch: meson: QNX's libasound has no alsa.pc
+- 2026-11-28 patches/0002-tooltip-no-sound-card.patch: volumebutton: say "No sound card found" when there is none

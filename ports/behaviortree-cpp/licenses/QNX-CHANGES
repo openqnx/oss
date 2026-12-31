@@ -1,0 +1,8 @@
+behaviortree-cpp 4.11.2 for QNX SDP 8.0.6, built by the openqnx/oss project (https://github.com/openqnx/oss)
+
+This is a modified version, not the original distribution.
+Original source: https://github.com/BehaviorTree/BehaviorTree.CPP.git (4.11.2)
+
+Changes (ports/behaviortree-cpp/, date of the last change of each patch):
+- 2026-12-31 patches/0001-warnings-are-not-errors.patch: build: warnings are not errors
+- 2026-12-31 patches/0002-qnx-working-directory.patch: Load a tree also where the working directory cannot be told.

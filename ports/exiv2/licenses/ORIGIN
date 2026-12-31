@@ -1,0 +1,5 @@
+# exiv2 0.28.9: license texts, copied unchanged from exiv2-0.28.9-orig.tar.gz
+# file<TAB>path in the source<TAB>sha256
+COPYING	exiv2-0.28.9/COPYING	a7ba75cb966aca374711e2af49e5f3aea6a4443a803440f5d93e73a5a1222f66
+LICENSE.txt	exiv2-0.28.9/LICENSE.txt	e064f4e17128000240eea484e6204ae37643de3c22f8427eb20102d2ac3fcafe
+doc/COPYING-XMPSDK	exiv2-0.28.9/doc/COPYING-XMPSDK	e85172c383c48af915f85d30da66037f5e35b62000019a295989b8a1a561eaa5

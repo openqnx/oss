@@ -1,0 +1,7 @@
+jansson 2.15.1 for QNX SDP 8.0.6, built by the openqnx/oss project (https://github.com/openqnx/oss)
+
+This is a modified version, not the original distribution.
+Original source: https://github.com/akheron/jansson.git (v2.15.1)
+
+Changes (ports/jansson/, date of the last change of each patch):
+- 2026-12-16 patches/0001-use-dtoa-strtod.patch: Read JSON reals with the correctly rounded strtod of the bundled dtoa.c.

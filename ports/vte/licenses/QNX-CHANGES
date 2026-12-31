@@ -1,0 +1,11 @@
+vte 0.78.7 for QNX SDP 8.0.6, built by the openqnx/oss project (https://github.com/openqnx/oss)
+
+This is a modified version, not the original distribution.
+Original source: https://download.gnome.org/sources/vte/0.78/vte-0.78.7.tar.xz
+
+Changes (ports/vte/, date of the last change of each patch):
+- 2026-10-30 patches/0001-qnx-no-floating-point-from-chars.patch: QNX 8.0's libc++ has no floating-point std::from_chars.
+- 2026-10-30 patches/0002-qnx-define-w-exitcode.patch: Define W_EXITCODE where the platform does not.
+- 2026-10-30 patches/0003-qnx-tiocpkt-defined-but-not-implemented.patch: QNX defines TIOCPKT but devc-pty does not implement it.
+- 2026-11-01 patches/0004-qnx-fdwalk-open-max.patch: QNX: take the fd limit from sysconf(_SC_OPEN_MAX) so fdwalk() works and children spawn
+- 2026-11-01 patches/0005-qnx-tiocsctty-already-ctty.patch: QNX: a refused TIOCSCTTY is fine when the pty is already the controlling terminal

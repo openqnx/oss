@@ -1,0 +1,46 @@
+ros2 jazzy for QNX SDP 8.0.6, built by the openqnx/oss project (https://github.com/openqnx/oss)
+
+This is a modified version, not the original distribution.
+
+Changes (ports/ros2/, date of the last change of each patch):
+- 2026-10-30 qnx-ports/modules/netifaces_vendor/netifaces.patch: QNX change from qnx-ports/build-files, copied unchanged:
+- 2026-10-30 qnx-ports/modules/numpy_vendor/numpy.patch: QNX change from qnx-ports/build-files, copied unchanged:
+- 2026-10-30 qnx-ports/modules/opencv_vendor/opencv.patch: QNX change from qnx-ports/build-files, copied unchanged:
+- 2026-10-30 repo-patches/ament_cmake.patch: QNX change from qnx-ports/build-files, copied unchanged:
+- 2026-10-30 repo-patches/common_interfaces.patch: QNX change from qnx-ports/build-files, copied unchanged:
+- 2026-10-30 repo-patches/cyclonedds.patch: QNX change from qnx-ports/build-files, copied unchanged:
+- 2026-10-30 repo-patches/demos.patch: QNX change from qnx-ports/build-files, copied unchanged:
+- 2026-10-30 repo-patches/fastcdr.patch: QNX change from qnx-ports/build-files, copied unchanged:
+- 2026-10-30 repo-patches/fastrtps.patch: QNX change from qnx-ports/build-files, copied unchanged:
+- 2026-11-10 repo-patches/geometry2-qnx-tf2-py-module.patch: tf2_py: build the _tf2_py extension module on QNX
+- 2026-10-30 repo-patches/geometry2.patch: QNX change from qnx-ports/build-files, copied unchanged:
+- 2026-10-30 repo-patches/google_benchmark_vendor.patch: QNX change from qnx-ports/build-files, copied unchanged:
+- 2026-10-30 repo-patches/image_common.patch: QNX change from qnx-ports/build-files, copied unchanged:
+- 2026-10-30 repo-patches/libstatistics_collector.patch: QNX change from qnx-ports/build-files, copied unchanged:
+- 2026-10-30 repo-patches/orocos_kdl_vendor.patch: QNX change from qnx-ports/build-files, copied unchanged:
+- 2026-10-30 repo-patches/osrf_testing_tools_cpp.patch: QNX change from qnx-ports/build-files, copied unchanged:
+- 2026-10-30 repo-patches/point_cloud_transport.patch: QNX change from qnx-ports/build-files, copied unchanged:
+- 2026-10-30 repo-patches/rcl_interfaces.patch: QNX change from qnx-ports/build-files, copied unchanged:
+- 2026-10-30 repo-patches/rcl_logging.patch: QNX change from qnx-ports/build-files, copied unchanged:
+- 2026-10-30 repo-patches/rclpy-qnx-sigaction.patch: rclpy: take the sigaction() path on QNX
+- 2026-10-30 repo-patches/rclpy.patch: QNX change from qnx-ports/build-files, copied unchanged:
+- 2026-10-30 repo-patches/rcpputils.patch: QNX change from qnx-ports/build-files, copied unchanged:
+- 2026-10-30 repo-patches/rcutils-qnx-memchr-length.patch: rcutils_strndup: bound memchr's length by PTRDIFF_MAX.
+- 2026-10-30 repo-patches/rcutils.patch: QNX change from qnx-ports/build-files, copied unchanged:
+- 2026-10-30 repo-patches/rmw.patch: QNX change from qnx-ports/build-files, copied unchanged:
+- 2026-10-30 repo-patches/rmw_dds_common.patch: QNX change from qnx-ports/build-files, copied unchanged:
+- 2026-10-30 repo-patches/ros2_tracing.patch: QNX change from qnx-ports/build-files, copied unchanged:
+- 2026-10-30 repo-patches/ros2cli.patch: QNX change from qnx-ports/build-files, copied unchanged:
+- 2026-10-30 repo-patches/rosbag2-qnx-system-zstd.patch: zstd_vendor: use the system zstd when it is found.
+- 2026-10-30 repo-patches/rosbag2.patch: QNX change from qnx-ports/build-files, copied unchanged:
+- 2026-10-30 repo-patches/rosidl.patch: QNX change from qnx-ports/build-files, copied unchanged:
+- 2026-10-30 repo-patches/rosidl_python.patch: QNX change from qnx-ports/build-files, copied unchanged:
+- 2026-10-30 repo-patches/rosidl_typesupport.patch: QNX change from qnx-ports/build-files, copied unchanged:
+- 2026-10-30 repo-patches/rosidl_typesupport_fastrtps.patch: QNX change from qnx-ports/build-files, copied unchanged:
+- 2026-10-30 repo-patches/spdlog_vendor.patch: QNX change from qnx-ports/build-files, copied unchanged:
+- 2026-10-30 repo-patches/tinyxml2_vendor.patch: QNX change from qnx-ports/build-files, copied unchanged:
+- 2026-10-30 repo-patches/unique_identifier_msgs.patch: QNX change from qnx-ports/build-files, copied unchanged:
+- 2026-10-30 repo-patches/vision_opencv.patch: QNX change from qnx-ports/build-files, copied unchanged:
+- 2026-10-30 repo-patches/yaml_cpp_vendor-qnx-system-yaml-cpp.patch: yaml_cpp_vendor: keep a found system yaml-cpp_DIR.
+
+Further changes are made by do_patch() in ports/ros2/recipe.sh (2026-11-10).

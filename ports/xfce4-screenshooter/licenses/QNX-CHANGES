@@ -1,0 +1,8 @@
+xfce4-screenshooter 1.11.4 for QNX SDP 8.0.6, built by the openqnx/oss project (https://github.com/openqnx/oss)
+
+This is a modified version, not the original distribution.
+Original source: https://archive.xfce.org/src/apps/xfce4-screenshooter/1.11/xfce4-screenshooter-1.11.4.tar.xz
+
+Changes (ports/xfce4-screenshooter/, date of the last change of each patch):
+- 2026-11-28 patches/0001-qnx-delay-name-clash.patch: xfce4-screenshooter: rename the global "delay" in src/main.c.
+- 2026-11-28 patches/0002-man-page-only-when-the-program-runs-here.patch: meson: no help2man man page when the program cannot run here

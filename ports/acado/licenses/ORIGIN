@@ -1,0 +1,4 @@
+# acado 1.2.2_beta: license texts, copied unchanged from acado-1.2.2_beta-orig.tar.gz
+# file<TAB>path in the source<TAB>sha256
+LICENSE.txt	acado-1.2.2_beta/LICENSE.txt	9bf4462b22a4821f7b92d3ddf0bf8c0f780e4dfc0acfdf7dc6487904590bb427
+THIRD-PARTY-LICENSES.txt	texts of bundled third-party directories, joined (the ==== line before each is its path)	b756acc10a8798c9b44530c0db29631bda8aa90408f7a07e7ca8e6561b130f59

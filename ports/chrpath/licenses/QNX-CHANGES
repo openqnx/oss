@@ -1,0 +1,9 @@
+chrpath 0.18 for QNX SDP 8.0.6, built by the openqnx/oss project (https://github.com/openqnx/oss)
+
+This is a modified version, not the original distribution.
+Original source: https://codeberg.org/pere/chrpath/archive/release-0.18.tar.gz
+
+Changes (ports/chrpath/, date of the last change of each patch):
+- 2026-11-05 patches/0001-qnx-sys-elf-h.patch: Include <sys/elf.h> on QNX, which has no <elf.h>.
+- 2026-11-05 patches/0002-qnx-bswap.patch: Byte-swap with GCC builtins on QNX, which has no <byteswap.h>.
+- 2026-11-05 patches/0003-qnx-dt-runpath-enum.patch: Let chrpath see QNX's DT_RUNPATH, an enum constant, not a macro.

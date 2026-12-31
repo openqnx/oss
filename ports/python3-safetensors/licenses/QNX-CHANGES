@@ -1,0 +1,10 @@
+python3-safetensors 0.8.0 for QNX SDP 8.0.6, built by the openqnx/oss project (https://github.com/openqnx/oss)
+
+This is a modified version, not the original distribution.
+Original source: https://files.pythonhosted.org/packages/45/06/f955dbbb1859e3bd23c8ac6141af5106e7ad5fedec4a3a6e3d60f94b7001/safetensors-0.8.0.tar.gz
+
+Changes (ports/python3-safetensors/, date of the last change of each patch):
+- 2026-12-16 crate-patches/memmap2-0.9.11-qnx-posix-madvise.patch: Use posix_madvise() on QNX, which has no madvise().
+- 2026-12-24 crate-patches/target-lexicon-0.13.6-qnx.patch: Teach target-lexicon the QNX 8 target triples of the Rust toolchain used here.
+
+Further changes are made by do_patch() in ports/python3-safetensors/recipe.sh (2026-12-24).

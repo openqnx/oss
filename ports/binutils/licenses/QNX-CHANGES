@@ -1,0 +1,16 @@
+binutils 2.47 for QNX SDP 8.0.6, built by the openqnx/oss project (https://github.com/openqnx/oss)
+
+This is a modified version, not the original distribution.
+Original source: https://ftp.gnu.org/gnu/binutils/binutils-2.47.tar.xz
+
+Changes (ports/binutils/, date of the last change of each patch):
+- 2026-12-05 patches/0001-aports-0001.patch: QNX change from QNX's aports (core/binutils/0001.patch).
+- 2026-12-05 patches/0002-aports-0002.patch: QNX change from QNX's aports (core/binutils/0002.patch).
+- 2026-12-05 patches/0003-aports-0003.patch: QNX change from QNX's aports (core/binutils/0003.patch).
+- 2026-12-05 patches/0004-aports-0004.patch: QNX change from QNX's aports (core/binutils/0004.patch).
+- 2026-12-05 patches/0005-aports-0005.patch: QNX change from QNX's aports (core/binutils/0005.patch).
+- 2026-12-05 patches/0006-aports-0006.patch: QNX change from QNX's aports (core/binutils/0006.patch).
+- 2026-12-05 patches/0007-aports-0007.patch: QNX change from QNX's aports (core/binutils/0007.patch).
+- 2026-12-05 patches/0008-aports-0008.patch: QNX change from QNX's aports (core/binutils/0008.patch).
+- 2026-12-05 patches/0009-aports-0009.patch: QNX change from QNX's aports (core/binutils/0009.patch).
+- 2026-12-05 patches/0010-aports-0010.patch: QNX change from QNX's aports (core/binutils/0010.patch).

@@ -1,0 +1,9 @@
+mlpack 4.9.0 for QNX SDP 8.0.6, built by the openqnx/oss project (https://github.com/openqnx/oss)
+
+This is a modified version, not the original distribution.
+Original source: https://github.com/mlpack/mlpack.git (4.9.0)
+
+Changes (ports/mlpack/, date of the last change of each patch):
+- 2026-11-05 patches/0001-cross-build-not-embedded.patch: Make mlpack's embedded cross-compile mode an option.
+- 2026-11-05 patches/0002-find-own-headers-cross.patch: Find mlpack's own source headers in a cross build.
+- 2026-11-05 patches/0003-pkgconfig-no-source-dir.patch: Keep the source tree out of mlpack.pc's Cflags.

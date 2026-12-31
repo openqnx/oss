@@ -1,0 +1,7 @@
+dnsmasq 2.93test4 for QNX SDP 8.0.6, built by the openqnx/oss project (https://github.com/openqnx/oss)
+
+This is a modified version, not the original distribution.
+Original source: https://thekelleys.org.uk/git/dnsmasq.git (v2.93test4)
+
+Changes (ports/dnsmasq/, date of the last change of each patch):
+- 2026-12-05 patches/0001-qnx-from-qnx-ports.patch: Port dnsmasq for QNX 8.0

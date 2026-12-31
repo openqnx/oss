@@ -1,0 +1,5 @@
+# python3-paho-mqtt 2.2.0: license texts, copied unchanged from the files upstream ships in this package
+# file<TAB>path in the source<TAB>sha256
+paho_mqtt-2.2.0.dist-info/licenses/LICENSE.txt	pkgroot/x86_64/python3-paho-mqtt/usr/local/lib/python3.14/site-packages/paho_mqtt-2.2.0.dist-info/licenses/LICENSE.txt	66408b049249c3bdb0ba1ed285f5422ce67e371d40151bebd4d806af454ffe7c
+paho_mqtt-2.2.0.dist-info/licenses/edl-v10	pkgroot/x86_64/python3-paho-mqtt/usr/local/lib/python3.14/site-packages/paho_mqtt-2.2.0.dist-info/licenses/edl-v10	e8cf7d54ea46c19aba793983889b7f7425e1ebfcaaccec764a7db091646e203c
+paho_mqtt-2.2.0.dist-info/licenses/epl-v20	pkgroot/x86_64/python3-paho-mqtt/usr/local/lib/python3.14/site-packages/paho_mqtt-2.2.0.dist-info/licenses/epl-v20	8c349f80764d0648e645f41ef23772a70c995a0924b5235f735f4a3d09df127c

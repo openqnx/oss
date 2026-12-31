@@ -1,0 +1,4 @@
+# python3-sentence-transformers 6.3.0: license texts, copied unchanged from https://files.pythonhosted.org/packages/81/33/efddeeec49af6ddae162e2824c77f8b1136c2ad43ec8d8fec53fb70c93ef/sentence_transformers-6.3.0-py3-none-any.whl
+# file<TAB>path in the source<TAB>sha256
+LICENSE	sentence_transformers-6.3.0.dist-info/licenses/LICENSE	624b030fd62b8b989dd502d5bb6322cbc0dbb524ab9c9708f32efe33d7275735
+NOTICE.txt	sentence_transformers-6.3.0.dist-info/licenses/NOTICE.txt	95f2f1af3516527c6d19d2ba6e0bec05140a6a360fcebb56dc48debae3253867

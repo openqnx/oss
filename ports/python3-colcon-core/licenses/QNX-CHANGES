@@ -1,0 +1,4 @@
+python3-colcon-core 0.21.4 for QNX SDP 8.0.6, built by the openqnx/oss project (https://github.com/openqnx/oss)
+
+The source files are not changed; the program is configured and built for QNX.
+Original source: https://files.pythonhosted.org/packages/3a/9c/e99b127fb5bdef74623033e078cea2f42fef7d4436a4e16d7c3a58acdaab/colcon_core-0.21.4-py3-none-any.whl

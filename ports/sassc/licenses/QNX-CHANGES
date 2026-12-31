@@ -1,0 +1,7 @@
+sassc 3.6.2 for QNX SDP 8.0.6, built by the openqnx/oss project (https://github.com/openqnx/oss)
+
+This is a modified version, not the original distribution.
+Original source: https://github.com/sass/sassc/archive/3.6.2.tar.gz
+
+Changes (ports/sassc/, date of the last change of each patch):
+- 2026-11-05 patches/0001-no-sysexits-h.patch: Define the four EX_* exit codes where <sysexits.h> is missing.

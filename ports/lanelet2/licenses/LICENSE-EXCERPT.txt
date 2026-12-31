@@ -1,0 +1,48 @@
+==== usr/local/opt/ros/jazzy/share/mrt_cmake_modules/scripts/generate_cmake_dependency_file.py (verbatim excerpts, [...]: lines left out)
+
+@license: GPLv3
+@version: 1.0.0
+'''
+from __future__ import print_function
+
+import os
+import sys
+import subprocess
+from rospkg.os_detect import OsDetect
+import yaml
+from catkin_pkg.packages import find_packages
+from string import Template
+try:
+    import xml.etree.cElementTree as ET
+except ImportError:
+    import xml.etree.ElementTree as ET
+try:
+    from yaml import CLoader as Loader
+except ImportError:
+    from yaml import Loader
+eval_expr = eval
+
+
+def eprint(*args, **kwargs):
+    print(*args, file=sys.stderr, **kwargs)
+
+
+class PackageType:
+    """Package type. This can be either a catkin package or an other one."""
+    catkin, other = range(2)
+
+
+class Dependency:
+    """Stores a dependency."""
+    packageType = PackageType()
+    name = ""
+    build_depend = False
+    build_export_depend = False
+    test_depend = False
+
+    def isCatkin(self):
+        return self.packageType == PackageType.catkin
+
+    def __repr__(self):
+        return "Dependency(name:%s type:%s buld_depend:%s build_export_depend:%s test_depend:%s)" % (
+

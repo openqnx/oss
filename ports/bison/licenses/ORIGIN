@@ -1,0 +1,5 @@
+# bison 3.8.2: license texts, copied unchanged from bison-3.8.2-orig.tar.gz
+# file<TAB>path in the source<TAB>sha256
+COPYING	bison-3.8.2/COPYING	3972dc9744f6499f0f9b2dbf76696f2ae7ad8af9b23dde66d6af86c9dfb36986
+doc/fdl.texi	bison-3.8.2/doc/fdl.texi	297ad42928811894f3abc955526431b1e7856e6766eecb7de2a5a0aa2915e5cf
+doc/gpl-3.0.texi	bison-3.8.2/doc/gpl-3.0.texi	e3189873c8fc0b9bff643a9a3fc7863c971d925f493384d16cde633068c502df

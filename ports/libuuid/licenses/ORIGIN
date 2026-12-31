@@ -1,0 +1,4 @@
+# libuuid 2.42.4: license texts, copied unchanged from libuuid-2.42.4-orig.tar.gz
+# file<TAB>path in the source<TAB>sha256
+COPYING	libuuid-2.42.4/COPYING	8177f97513213526df2cf6184d8ff986c675afb514d4e68a404010521b880643
+THIRD-PARTY-LICENSES.txt	texts of bundled third-party directories, joined (the ==== line before each is its path)	5d8483352d9a1f157dd5d3bd05a5c256a0490df295178dadc64bd71de329d835

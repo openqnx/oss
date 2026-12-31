@@ -1,0 +1,7 @@
+dump1090 0-git-20261221 for QNX SDP 8.0.6, built by the openqnx/oss project (https://github.com/openqnx/oss)
+
+This is a modified version, not the original distribution.
+Original source: https://github.com/antirez/dump1090.git (f263dee8e600100097b500e7d42f7108bf933718)
+
+Changes (ports/dump1090/, date of the last change of each patch):
+- 2026-12-29 patches/0001-qnx-from-qnx-ports.patch: interactive row count fixed for qnx

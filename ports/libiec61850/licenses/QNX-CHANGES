@@ -1,0 +1,7 @@
+libiec61850 1.6.3 for QNX SDP 8.0.6, built by the openqnx/oss project (https://github.com/openqnx/oss)
+
+This is a modified version, not the original distribution.
+Original source: https://github.com/mz-automation/libiec61850.git (v1.6.3)
+
+Changes (ports/libiec61850/, date of the last change of each patch):
+- 2026-12-29 patches/0001-qnx-hal.patch: Build the platform layer for QNX.

@@ -1,0 +1,7 @@
+stunnel 5.83 for QNX SDP 8.0.6, built by the openqnx/oss project (https://github.com/openqnx/oss)
+
+This is a modified version, not the original distribution.
+Original source: https://www.stunnel.org/downloads/stunnel-5.83.tar.gz
+
+Changes (ports/stunnel/, date of the last change of each patch):
+- 2026-12-31 patches/0001-connect-poll-again.patch: Wait again when poll() returns before a connection is made.

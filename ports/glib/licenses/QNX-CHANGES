@@ -1,0 +1,12 @@
+glib 2.90.3 for QNX SDP 8.0.6, built by the openqnx/oss project (https://github.com/openqnx/oss)
+
+This is a modified version, not the original distribution.
+Original source: https://gitlab.gnome.org/GNOME/glib.git (2.90.3)
+
+Changes (ports/glib/, date of the last change of each patch):
+- 2026-11-24 patches/0001-qnx-fstab-mount-points.patch: GIO: the fstab mount-point code on QNX without the sysctl user-mount check.
+- 2026-11-01 patches/0002-qnx-credentials-cmsgcred.patch: QNX: GCredentials via SCM_CREDS/struct cmsgcred, as on FreeBSD (GDBus EXTERNAL)
+- 2026-11-24 patches/0003-qnx-inotify-spurious-wakeup-unmount.patch: QNX: inotify backend: tolerate spurious POLLIN on fork/dup close; drop IN_UNMOUNT from the watch mask
+- 2026-11-24 patches/0004-qnx-fd-query-path.patch: glib: implement g_unix_fd_query_path() on QNX with iofdinfo().
+- 2026-11-24 patches/0005-qnx-query-exists-no-faccessat-flags.patch: glib: use the generic g_file_query_exists() path on QNX.
+- 2026-11-28 patches/0006-qnx-no-eventfd-wakeup.patch: glib: do not use eventfd() for GWakeup on QNX.

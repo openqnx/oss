@@ -1,0 +1,4 @@
+# datefudge 1.27: license texts, copied unchanged from datefudge-1.27-orig.tar.gz
+# file<TAB>path in the source<TAB>sha256
+COPYING	datefudge-1.27/COPYING	32b1062f7da84967e7019d01ab805935caa7ab7321a7ced0e30ebe75e5df1670
+debian/copyright	datefudge-1.27/debian/copyright	3bac4a9c027806895dbc9814dd609d6fc3fa09424dc9f67f5c1c5a5194a77d6d

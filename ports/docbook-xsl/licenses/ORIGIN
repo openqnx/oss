@@ -1,0 +1,4 @@
+# docbook-xsl 1.79.2: license texts, copied unchanged from docbook-xsl-1.79.2.tar.bz2
+# file<TAB>path in the source<TAB>sha256
+COPYING	docbook-xsl-1.79.2/COPYING	0505354efe9c3b3d01c49a03bfe5e19358174f112f683c63f36fa2f723368764
+THIRD-PARTY-LICENSES.txt	texts of bundled third-party directories, joined (the ==== line before each is its path)	15cfa2a7e8fee136817800b01ce13cc5c0ff761f4e89dd8cea9de3378e0fc75f

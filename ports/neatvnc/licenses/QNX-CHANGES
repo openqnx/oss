@@ -1,0 +1,9 @@
+neatvnc 1.0.4 for QNX SDP 8.0.6, built by the openqnx/oss project (https://github.com/openqnx/oss)
+
+This is a modified version, not the original distribution.
+Original source: https://github.com/any1/neatvnc.git (v1.0.4)
+
+Changes (ports/neatvnc/, date of the last change of each patch):
+- 2026-12-02 patches/0001-qnx-random-dev-urandom.patch: crypto: read /dev/urandom on QNX
+- 2026-12-02 patches/0002-qnx-min-max-iov-max.patch: QNX: MIN(), MAX() and IOV_MAX
+- 2026-12-25 patches/0003-nettle-4.patch: crypto: build and work with Nettle 4.

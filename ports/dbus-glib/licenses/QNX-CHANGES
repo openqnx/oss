@@ -1,0 +1,4 @@
+dbus-glib 0.116 for QNX SDP 8.0.6, built by the openqnx/oss project (https://github.com/openqnx/oss)
+
+The source files are not changed; the program is configured and built for QNX.
+Original source: https://dbus.freedesktop.org/releases/dbus-glib/dbus-glib-0.116.tar.gz

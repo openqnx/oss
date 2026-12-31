@@ -1,0 +1,4 @@
+# python3-sentencepiece 0.2.3: license texts, copied unchanged from sentencepiece-0.2.3.tar.gz
+# file<TAB>path in the source<TAB>sha256
+LICENSE-EXCERPT.txt	sentencepiece-0.2.3/setup.py	48e6d12d8bf7b4c74a022afca465cf351bd35db0a3c4d90f85054d56e647ec87
+THIRD-PARTY-LICENSES.txt	texts of bundled third-party directories, joined (the ==== line before each is its path)	2d98f6111cc7f64e218f2af21a287fa3fd30ff13eb0ff5a46073646bab5b4ed9

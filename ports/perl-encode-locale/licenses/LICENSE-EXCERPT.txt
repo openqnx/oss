@@ -1,0 +1,122 @@
+==== perl-encode-locale-1.05/META.json (verbatim excerpts, [...]: lines left out)
+
+   "license" : [
+      "perl_5"
+   ],
+   "meta-spec" : {
+      "url" : "http://search.cpan.org/perldoc?CPAN::Meta::Spec",
+      "version" : "2"
+   },
+   "name" : "Encode-Locale",
+   "no_index" : {
+      "directory" : [
+         "t",
+         "inc"
+      ]
+   },
+   "prereqs" : {
+      "build" : {
+         "requires" : {
+            "ExtUtils::MakeMaker" : "0",
+            "Test::More" : "0"
+         }
+      },
+      "configure" : {
+         "requires" : {
+            "ExtUtils::MakeMaker" : "0"
+         }
+      },
+      "runtime" : {
+         "recommends" : {
+            "I18N::Langinfo" : "0"
+         },
+         "requires" : {
+            "Encode" : "2",
+            "Encode::Alias" : "0",
+            "perl" : "5.008"
+         }
+      }
+   },
+   "release_status" : "stable",
+   "resources" : {
+      "repository" : {
+         "url" : "http://github.com/gisle/encode-locale"
+      }
+   },
+   "version" : "1.05"
+}
+
+==== perl-encode-locale-1.05/META.yml (verbatim excerpts, [...]: lines left out)
+
+license: perl
+meta-spec:
+  url: http://module-build.sourceforge.net/META-spec-v1.4.html
+  version: '1.4'
+name: Encode-Locale
+no_index:
+  directory:
+    - t
+    - inc
+recommends:
+  I18N::Langinfo: '0'
+requires:
+  Encode: '2'
+  Encode::Alias: '0'
+  perl: '5.008'
+resources:
+  repository: http://github.com/gisle/encode-locale
+version: '1.05'
+
+==== perl-encode-locale-1.05/Makefile.PL (verbatim excerpts, [...]: lines left out)
+
+    LICENSE => "perl",
+    MIN_PERL_VERSION => 5.008,
+    PREREQ_PM    => {
+	'Encode' => 2,
+	'Encode::Alias' => 0,
+    },
+    META_MERGE => {
+        resources => {
+            repository => 'http://github.com/gisle/encode-locale',
+        },
+        recommends => {
+            'I18N::Langinfo' => 0,
+            ($^O eq 'MSWin32'
+                ? ('Win32::Console' => 0)
+                : ()),
+        },
+    },
+    TEST_REQUIRES => {
+        'Test::More' => 0,
+    },
+);
+
+BEGIN {
+    # compatibility with older versions of MakeMaker
+    my $developer = -d ".git";
+    my %mm_req = (
+        LICENCE => 6.31,
+        META_MERGE => 6.45,
+        META_ADD => 6.45,
+        MIN_PERL_VERSION => 6.48,
+        BUILD_REQUIRES => 6.56,
+        TEST_REQUIRES => 6.64,
+    );
+    undef(*WriteMakefile);
+    *WriteMakefile = sub {
+        my %arg = @_;
+        unless (eval { ExtUtils::MakeMaker->VERSION($mm_req{TEST_REQUIRES}) }) {
+            warn "Downgrading TEST_REQUIRES" if $developer;
+            $arg{BUILD_REQUIRES} = {
+                %{ $arg{BUILD_REQUIRES} },
+                %{ delete $arg{TEST_REQUIRES} },
+            };
+        }
+        for (keys %mm_req) {
+            unless (eval { ExtUtils::MakeMaker->VERSION($mm_req{$_}) }) {
+
+==== perl-encode-locale-1.05/README (verbatim excerpts, [...]: lines left out)
+
+This library is free software; you can redistribute it and/or
+modify it under the same terms as Perl itself.
+

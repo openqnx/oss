@@ -1,0 +1,4 @@
+# itstool 2.0.7: license texts, copied unchanged from itstool-2.0.7-orig.tar.gz
+# file<TAB>path in the source<TAB>sha256
+COPYING	itstool-2.0.7/COPYING	f907bf6e8a3f4911af6904597c9dcb6b415ab2facf8d403fa3c5afa1f533ab90
+COPYING.GPL3	itstool-2.0.7/COPYING.GPL3	8ceb4b9ee5adedde47b31e975c1d90c73ad27b6b165a1dcd80c7c545eb65b903

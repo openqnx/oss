@@ -1,0 +1,4 @@
+# ruy 0-git-20240321: license texts, copied unchanged from ruy-0-git-20240321-orig.tar.gz
+# file<TAB>path in the source<TAB>sha256
+LICENSE	ruy-0-git-20240321/LICENSE	cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30
+THIRD-PARTY-LICENSES.txt	texts of bundled third-party directories, joined (the ==== line before each is its path)	f1a227b5e761096ffd7e9c4e66785a9e27a992aa4f77997975daad1218f49bf9

@@ -1,0 +1,7 @@
+fio 3.43 for QNX SDP 8.0.6, built by the openqnx/oss project (https://github.com/openqnx/oss)
+
+This is a modified version, not the original distribution.
+Original source: https://github.com/axboe/fio.git (fio-3.43)
+
+Changes (ports/fio/, date of the last change of each patch):
+- 2026-11-22 patches/0001-qcc-dependency-files.patch: Generate dependency files with -E -Wp,-MM: qcc links on a bare -MM.

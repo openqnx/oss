@@ -1,0 +1,4 @@
+libretro-samples 0-git-20221110 for QNX SDP 8.0.6, built by the openqnx/oss project (https://github.com/openqnx/oss)
+
+The source files are not changed; the program is configured and built for QNX.
+Original source: https://github.com/libretro/libretro-samples.git (bce193bc1b8c9a3da43b2ead0158a69e28b37ed8)

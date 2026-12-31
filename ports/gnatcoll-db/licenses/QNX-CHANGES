@@ -1,0 +1,6 @@
+gnatcoll-db 26.0.0 for QNX SDP 8.0.6, built by the openqnx/oss project (https://github.com/openqnx/oss)
+
+This is a modified version, not the original distribution.
+Original source: https://github.com/AdaCore/gnatcoll-db.git (v26.0.0)
+
+Changes are made by do_patch() in ports/gnatcoll-db/recipe.sh (2026-12-29).

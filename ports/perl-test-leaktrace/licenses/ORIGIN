@@ -1,0 +1,3 @@
+# perl-test-leaktrace 0.17: license texts, copied unchanged from perl-test-leaktrace-0.17-orig.tar.gz
+# file<TAB>path in the source<TAB>sha256
+LICENSE-EXCERPT.txt	perl-test-leaktrace-0.17/META.json, perl-test-leaktrace-0.17/META.yml, perl-test-leaktrace-0.17/Makefile.PL	0b46187274de1aee9cc7a50dc18caee2f3c255e96bf699c98f3091cda61af42d

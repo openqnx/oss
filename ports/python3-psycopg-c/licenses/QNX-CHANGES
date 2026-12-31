@@ -1,0 +1,7 @@
+python3-psycopg-c 3.3.11 for QNX SDP 8.0.6, built by the openqnx/oss project (https://github.com/openqnx/oss)
+
+This is a modified version, not the original distribution.
+Original source: https://files.pythonhosted.org/packages/e9/50/de1b12fde6a4998f1e381f5f769126ca2e44d6089c62b6021d9b7bd8a8b8/psycopg_c-3.3.11.tar.gz
+
+Changes (ports/python3-psycopg-c/, date of the last change of each patch):
+- 2026-12-16 patches/0001-qnx-endian.patch: Take htobe16() and the other byte order functions from <net/netbyte.h> on QNX

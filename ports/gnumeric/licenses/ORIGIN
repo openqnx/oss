@@ -1,0 +1,5 @@
+# gnumeric 1.12.63: license texts, copied unchanged from https://download.gnome.org/sources/gnumeric/1.12/gnumeric-1.12.63.tar.xz
+# file<TAB>path in the source<TAB>sha256
+COPYING	top/COPYING	173179711854ca1f04037c0e5aaa9a218d9c0d6999953b67d40f948f3dba3dd8
+COPYING-gpl2	top/COPYING-gpl2	54e1afa760fa3649fa47c7838ac937771e74af695d4cf7d907bc61c107c83dc9
+COPYING-gpl3	top/COPYING-gpl3	8ceb4b9ee5adedde47b31e975c1d90c73ad27b6b165a1dcd80c7c545eb65b903

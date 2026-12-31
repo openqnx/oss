@@ -1,0 +1,11 @@
+sane-airscan 0.99.38 for QNX SDP 8.0.6, built by the openqnx/oss project (https://github.com/openqnx/oss)
+
+This is a modified version, not the original distribution.
+Original source: https://github.com/alexpevzner/sane-airscan.git (0.99.38)
+
+Changes (ports/sane-airscan/, date of the last change of each patch):
+- 2026-12-29 patches/0001-qnx-platform-features.patch: Describe QNX's platform features.
+- 2026-12-29 patches/0002-qnx-program-name.patch: Get the program name on QNX.
+- 2026-12-29 patches/0003-config-dir-follows-sysconfdir.patch: Read the configuration from the directory it is installed to.
+- 2026-12-29 patches/0004-qnx-sockaddr-dl-header.patch: Include <net/if_dl.h> on QNX for struct sockaddr_dl.
+- 2026-12-29 patches/0005-qnx-memrchr.patch: Provide memrchr() on QNX.

@@ -1,0 +1,4 @@
+# libopenmpt 0.8.11: license texts, copied unchanged from https://lib.openmpt.org/files/libopenmpt/src/libopenmpt-0.8.11+release.autotools.tar.gz
+# file<TAB>path in the source<TAB>sha256
+LICENSE	libopenmpt-0.8.11+release.autotools/LICENSE	2c999e99533c10a347916a72e075bacf10fcedeff793bd90d41d812b46161da2
+THIRD-PARTY-LICENSES.txt	texts of bundled third-party directories, joined (the ==== line before each is its path)	881d809002320aadcce94833347000105678a7a33510d3230cc56094ade4f04a

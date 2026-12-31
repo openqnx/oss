@@ -1,0 +1,6 @@
+# python3-pymodbus 3.17.0: license texts, copied unchanged from https://files.pythonhosted.org/packages/b6/aa/3bae44d65dfec9dd547ff31da6ae5f86867b717c6b0ebb49a5c71562bb67/pymodbus-3.17.0-py3-none-any.whl
+# file<TAB>path in the source<TAB>sha256
+AUTHORS.rst	pymodbus-3.17.0.dist-info/licenses/AUTHORS.rst	66c7e4e84574706c7cb409c7628546ac282edb8f1ae454d0ec044cb18b8c1877
+AUTHORS_V1.rst	pymodbus-3.17.0.dist-info/licenses/AUTHORS_V1.rst	fedc5b568e7718951f866050a352753e59d396331684d0fad5793ffc82e887c3
+AUTHORS_V2.rst	pymodbus-3.17.0.dist-info/licenses/AUTHORS_V2.rst	086d671c23f360cee6c8c1299ad89011fdcaf86807da189640e972af34c9b394
+LICENSE	pymodbus-3.17.0.dist-info/licenses/LICENSE	572a4d6fa7541553f70cc6d494fbcbee7eb7d3f2fbd16080d39b20cccda26f0b

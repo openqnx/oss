@@ -1,0 +1,7 @@
+geany 2.1 for QNX SDP 8.0.6, built by the openqnx/oss project (https://github.com/openqnx/oss)
+
+This is a modified version, not the original distribution.
+Original source: https://download.geany.org/geany-2.1.tar.bz2
+
+Changes (ports/geany/, date of the last change of each patch):
+- 2026-10-30 patches/0001-aports-set_default_terminal.patch: QNX change from QNX's aports (extra/geany/set_default_terminal.patch).

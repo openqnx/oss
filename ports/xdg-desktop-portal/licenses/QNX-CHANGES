@@ -1,0 +1,11 @@
+xdg-desktop-portal 1.22.2 for QNX SDP 8.0.6, built by the openqnx/oss project (https://github.com/openqnx/oss)
+
+This is a modified version, not the original distribution.
+Original source: https://github.com/flatpak/xdg-desktop-portal.git (1.22.2)
+
+Changes (ports/xdg-desktop-portal/, date of the last change of each patch):
+- 2026-12-29 patches/0001-qnx-build-without-fuse-pipewire-libglnx.patch: Build on QNX without FUSE, PipeWire and libglnx.
+- 2026-12-29 patches/0002-qnx-callers-without-proc-and-pidfd.patch: Identify callers on QNX without /proc, pidfds and pid namespaces.
+- 2026-12-29 patches/0003-qnx-sealed-fd-private-copy.patch: Sealed file descriptors on QNX: a private copy instead of a sealed memfd.
+- 2026-12-29 patches/0004-qnx-permission-db-statfs.patch: permission-db: no statfs() magic-number test on QNX.
+- 2026-12-29 patches/0005-pc-interfaces-dir-in-sysroot.patch: xdg-desktop-portal.pc: interfaces_dir is a build-time location.

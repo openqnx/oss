@@ -1,0 +1,4 @@
+# behaviortree-cpp 4.11.2: license texts, copied unchanged from behaviortree-cpp-4.11.2-orig.tar.gz
+# file<TAB>path in the source<TAB>sha256
+LICENSE	behaviortree-cpp-4.11.2/LICENSE	73619551b110524235fd4272e7236a6b6e2e162770b1d79cb929022d165e8706
+THIRD-PARTY-LICENSES.txt	texts of bundled third-party directories, joined (the ==== line before each is its path)	066953035e6c66e573320b2a22034d7a35b11afe296c3bb2501c76af79c9c74d

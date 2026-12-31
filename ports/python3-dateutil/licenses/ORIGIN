@@ -1,0 +1,4 @@
+# python3-dateutil 4.0.0: license texts, copied unchanged from the files upstream ships in this package
+# file<TAB>path in the source<TAB>sha256
+python_dateutil-4.0.0.dist-info/licenses/AUTHORS.md	pkgroot/x86_64/python3-dateutil/usr/local/lib/python3.14/site-packages/python_dateutil-4.0.0.dist-info/licenses/AUTHORS.md	56004c45a95e9ee5582ea60f9a7ee42179c8594c7b9c245bbfb4a3445b4af640
+python_dateutil-4.0.0.dist-info/licenses/LICENSE	pkgroot/x86_64/python3-dateutil/usr/local/lib/python3.14/site-packages/python_dateutil-4.0.0.dist-info/licenses/LICENSE	ba00f51a0d92823b5a1cde27d8b5b9d2321e67ed8da9bc163eff96d5e17e577e

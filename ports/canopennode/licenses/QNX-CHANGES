@@ -1,0 +1,7 @@
+canopennode 4.0 for QNX SDP 8.0.6, built by the openqnx/oss project (https://github.com/openqnx/oss)
+
+This is a modified version, not the original distribution.
+Original source: https://github.com/CANopenNode/CANopenLinux.git (v4.0)
+
+Changes (ports/canopennode/, date of the last change of each patch):
+- 2026-11-12 patches/0001-qnx.patch: QNX has no linux/net_tstamp.h, asm/socket.h, endian.h, linux/reboot.h, bits/getopt_core.h, EPOLLONESHOT or HOST_NAME_MAX, and its getopt() does not permute: take the receive time from SO_TIMESTAMP (qn

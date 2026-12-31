@@ -1,0 +1,5 @@
+# radare2 6.2.6: license texts, copied unchanged from radare2-6.2.6-orig.tar.gz
+# file<TAB>path in the source<TAB>sha256
+COPYING.md	radare2-6.2.6/COPYING.md	c4154ac363318953bc18c8faf4b41dad3457ee51475d63e708db7b41570ffa79
+doc/licenses.md	radare2-6.2.6/doc/licenses.md	56010a666e305e2bc66e49d953b49ebd589e8c6377dcdbe87853f67f892967ad
+THIRD-PARTY-LICENSES.txt	texts of bundled third-party directories, joined (the ==== line before each is its path)	2620de743f79b2f0242d1b2d1840e41121d9e38f1a7f7baceeef662c43d42787

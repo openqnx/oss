@@ -1,0 +1,7 @@
+# nlohmann_json 3.12.0: license texts, copied unchanged from nlohmann_json-3.12.0-orig.tar.gz
+# file<TAB>path in the source<TAB>sha256
+LICENSE.MIT	nlohmann_json-3.12.0/LICENSE.MIT	46a65cffd1ea955132d95a8dd921640714a8d6b537d2e4e482d31145ae95b603
+LICENSES/Apache-2.0.txt	nlohmann_json-3.12.0/LICENSES/Apache-2.0.txt	074e6e32c86a4c0ef8b3ed25b721ca23aca83df277cd88106ef7177c354615ff
+LICENSES/BSD-3-Clause.txt	nlohmann_json-3.12.0/LICENSES/BSD-3-Clause.txt	5a93d5831e1297ab10fe643e1a631e83be392896da14ee2951285a79012df69d
+LICENSES/GPL-3.0-only.txt	nlohmann_json-3.12.0/LICENSES/GPL-3.0-only.txt	b6a8bf63ae2c95b0aa256ee774680d7bd18f21f457da75466f7610b3b16acc4e
+LICENSES/MIT.txt	nlohmann_json-3.12.0/LICENSES/MIT.txt	b85dcd3e453d05982552c52b5fc9e0bdd6d23c6f8e844b984a88af32570b0cc0

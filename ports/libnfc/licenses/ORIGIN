@@ -1,0 +1,4 @@
+# libnfc 1.8.0: license texts, copied unchanged from libnfc-1.8.0-orig.tar.gz
+# file<TAB>path in the source<TAB>sha256
+COPYING	libnfc-1.8.0/COPYING	9ccf26cfe845e0eb8bb58053e47366e7ab6b697ae010f7650978d4b71b7d1fc1
+THIRD-PARTY-LICENSES.txt	texts of bundled third-party directories, joined (the ==== line before each is its path)	9d8c69ae543116c0cc53febdece4eb98fdbe88adb6a7db8f833f9b22a5b13da1

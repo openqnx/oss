@@ -1,0 +1,9 @@
+htop 3.5.3 for QNX SDP 8.0.6, built by the openqnx/oss project (https://github.com/openqnx/oss)
+
+This is a modified version, not the original distribution.
+Original source: https://github.com/htop-dev/htop.git (3.5.3)
+
+Changes (ports/htop/, date of the last change of each patch):
+- 2026-11-24 patches/0001-qnx-from-qnx-ports.patch: htop on QNX, from QNX's port (github.com/qnx-ports/htop, branch qnx-3.5.0):
+
+Further changes are made by do_patch() in ports/htop/recipe.sh (2026-11-24).

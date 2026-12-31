@@ -1,0 +1,5 @@
+# paho.mqtt.c 1.3.17: license texts, copied unchanged from paho.mqtt.c-1.3.17-orig.tar.gz
+# file<TAB>path in the source<TAB>sha256
+LICENSE	paho.mqtt.c-1.3.17/LICENSE	bc0f3f447097eb82a29ad6c2f4929572bb548b6bd4c9e38fde1bf131a771b7a0
+NOTICE	paho.mqtt.c-1.3.17/NOTICE	f313b873b82133beced1a6dec187f6c9da153eb668f3c00516f16e99a29ccd3d
+notice.html	paho.mqtt.c-1.3.17/notice.html	47ff44b94c3c533f5afafc6a57f08f40d61944562f86f290a337c489a53e7d84

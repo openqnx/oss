@@ -1,0 +1,7 @@
+openh264 2.7.0 for QNX SDP 8.0.6, built by the openqnx/oss project (https://github.com/openqnx/oss)
+
+This is a modified version, not the original distribution.
+Original source: https://github.com/cisco/openh264.git (v2.7.0)
+
+Changes (ports/openh264/, date of the last change of each patch):
+- 2026-11-23 patches/0001-qnx-elf-system.patch: openh264: treat QNX like Linux in meson.build.

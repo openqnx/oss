@@ -1,0 +1,4 @@
+# octomap 2.0.1: license texts, copied unchanged from https://github.com/OctoMap/octomap.git v2.0.1
+# file<TAB>path in the source<TAB>sha256
+LICENSE.txt	top/octomap/LICENSE.txt	8a9ce1eadc1dd0fc4ee57a6016cb40eddc7003d2da824c58d55463f2b9ceb4ca
+THIRD-PARTY-LICENSES.txt	texts of bundled third-party directories, joined (the ==== line before each is its path)	3b307f86e085dd27e27943a738fad43da5fbee3e8f31267c14ca41ac69df1e94

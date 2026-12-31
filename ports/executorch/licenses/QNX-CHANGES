@@ -1,0 +1,13 @@
+executorch 1.7.0 for QNX SDP 8.0.6, built by the openqnx/oss project (https://github.com/openqnx/oss)
+
+This is a modified version, not the original distribution.
+Original source: https://github.com/pytorch/executorch.git (v1.7.0)
+
+Changes (ports/executorch/, date of the last change of each patch):
+- 2026-12-25 deps/XNNPACK/0001-qnx-system-name.patch: XNNPACK: accept QNX as a target system
+- 2026-12-25 deps/cpuinfo/0001-qnx-layer.patch: cpuinfo: QNX layer for the cpuinfo commit ExecuTorch pins
+- 2026-12-25 deps/cpuinfo/0002-qnx-x86-avx2-fma3-from-cpuid.patch: cpuinfo: on QNX x86_64, take AVX2 and FMA3 from CPUID
+- 2026-12-25 deps/eigen/0001-qnx-sse-pscatter-packet4f.patch: SSE pscatter<float>: wrap the shuffled vectors in Packet4f (does not compile on QNX).
+- 2026-12-25 patches/0001-isnan-override-half-bfloat16.patch: portable kernels: isnan_override() for Half and BFloat16 without a std::isnan overload.
+
+Further changes are made by do_patch() in ports/executorch/recipe.sh (2026-12-25).

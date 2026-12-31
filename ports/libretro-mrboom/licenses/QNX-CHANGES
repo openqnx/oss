@@ -1,0 +1,7 @@
+libretro-mrboom 0-git-20260625 for QNX SDP 8.0.6, built by the openqnx/oss project (https://github.com/openqnx/oss)
+
+This is a modified version, not the original distribution.
+Original source: https://github.com/libretro/mrboom-libretro.git (40ac32020b540c4bb418c7d798a990932a65da04)
+
+Changes (ports/libretro-mrboom/, date of the last change of each patch):
+- 2026-10-30 patches/0001-qnx-from-qnx-ports-build-files.patch: Build the core for QNX.

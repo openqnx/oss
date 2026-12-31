@@ -1,0 +1,8 @@
+gpsd 3.28 for QNX SDP 8.0.6, built by the openqnx/oss project (https://github.com/openqnx/oss)
+
+This is a modified version, not the original distribution.
+Original source: https://gitlab.com/gpsd/gpsd.git (release-3.28)
+
+Changes (ports/gpsd/, date of the last change of each patch):
+- 2026-12-06 patches/0001-qnx-no-sysv-shm.patch: QNX has no System V shared memory (no <sys/ipc.h>, <sys/shm.h>, shmget()), which gpsd uses only for the NTP SHM refclock segments it shares with ntpd/chrony; libgps (ntpshmread.c) and gpsd include it 
+- 2026-12-06 patches/0002-qnx-serial-speeds.patch: QNX's <termios.h> has no B230400 (its speed_t is the baud rate itself and it names nothing above B115200) and no CRTSCTS (RTS/CTS flow control is IHFLOW | OHFLOW). The speed table now uses B230400 onl

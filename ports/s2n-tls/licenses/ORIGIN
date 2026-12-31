@@ -1,0 +1,4 @@
+# s2n-tls 1.7.17: license texts, copied unchanged from https://github.com/aws/s2n-tls.git v1.7.17
+# file<TAB>path in the source<TAB>sha256
+LICENSE	top/LICENSE	cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30
+NOTICE	top/NOTICE	b009d59fea9a0d7fed87b24f6b174a6ac41e1cf94ce77a8160e29997a4c7883c

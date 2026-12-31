@@ -1,0 +1,5 @@
+# elvis 2.2.1-git-20240226: license texts, copied unchanged from elvis-2.2.1-git-20240226-orig.tar.gz
+# file<TAB>path in the source<TAB>sha256
+COPYING	elvis-2.2.1-git-20240226/COPYING	baeadf80fc71edb09c7dec4bee53a6ec8127bd01041441c67e3878b14b086f8e
+debian/copyright	elvis-2.2.1-git-20240226/debian/copyright	c05bdad5750a7317cb4b5e9c5193c1d3d49119aa33812979397a3eff41beb796
+doc/license.html	elvis-2.2.1-git-20240226/doc/license.html	34923ebf48604f7e889450987e61872af11e97505d636858cc8ca5fe92be658b

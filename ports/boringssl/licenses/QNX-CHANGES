@@ -1,0 +1,10 @@
+boringssl 0.20261208.0 for QNX SDP 8.0.6, built by the openqnx/oss project (https://github.com/openqnx/oss)
+
+This is a modified version, not the original distribution.
+Original source: https://github.com/google/boringssl.git (0.20261208.0)
+
+Changes (ports/boringssl/, date of the last change of each patch):
+- 2026-11-22 patches/0001-qnx-aarch64-cpuid-from-qnx-ports.patch: Add QNX aarch64 CPU capability setup (OPENSSL_cpuid_setup)
+- 2026-11-22 patches/0002-qnx-aarch64-syspage-cpu-features.patch: Read the Armv8 crypto extensions from the QNX system page
+- 2026-11-22 patches/0003-qnx-entropy-dev-urandom.patch: Draw entropy from /dev/urandom on QNX (no getentropy)
+- 2026-11-22 patches/0004-optional-versioned-soname.patch: Optional versioned soname for libcrypto and libssl (BORINGSSL_SOVERSION)

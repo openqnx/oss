@@ -1,0 +1,7 @@
+bdwgc 8.2.12 for QNX SDP 8.0.6, built by the openqnx/oss project (https://github.com/openqnx/oss)
+
+This is a modified version, not the original distribution.
+Original source: https://github.com/ivmai/bdwgc/releases/download/v8.2.12/gc-8.2.12.tar.gz
+
+Changes (ports/bdwgc/, date of the last change of each patch):
+- 2026-12-31 patches/0001-qnx-x86_64-aarch64.patch: Support QNX on x86_64 and aarch64

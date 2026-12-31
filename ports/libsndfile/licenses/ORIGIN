@@ -1,0 +1,4 @@
+# libsndfile 1.2.2: license texts, copied unchanged from libsndfile-1.2.2-orig.tar.gz
+# file<TAB>path in the source<TAB>sha256
+COPYING	libsndfile-1.2.2/COPYING	ad01ea5cd2755f6048383c8d54c88459cd6fcb17757c5c8892f8c5ea060f6140
+THIRD-PARTY-LICENSES.txt	texts of bundled third-party directories, joined (the ==== line before each is its path)	ef10b2542bf34f0f6737b85ff87f54c556e01cfa8070e905b7e698c0d4634909

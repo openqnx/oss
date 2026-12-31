@@ -1,0 +1,9 @@
+iperf3 3.22.2 for QNX SDP 8.0.6, built by the openqnx/oss project (https://github.com/openqnx/oss)
+
+This is a modified version, not the original distribution.
+Original source: https://github.com/esnet/iperf.git (3.22.2)
+
+Changes (ports/iperf3/, date of the last change of each patch):
+- 2026-10-30 patches/0001-qnx-endian-header.patch: iperf3: byte-order helpers on QNX.
+
+Further changes are made by do_patch() in ports/iperf3/recipe.sh (2026-12-25).

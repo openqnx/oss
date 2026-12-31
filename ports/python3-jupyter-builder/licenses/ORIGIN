@@ -1,0 +1,5 @@
+# python3-jupyter-builder 1.4.0: license texts, copied unchanged from jupyter_builder-1.4.0-py3-none-any.whl
+# file<TAB>path in the source<TAB>sha256
+LICENSE	jupyter_builder-1.4.0.dist-info/licenses/LICENSE	4f818af0bd9cc4599a5d47b8f15692505dd3ea99e7d78816b47d6b5ddcf95642
+THIRD_PARTY_LICENSES/semver.LICENSE.txt	jupyter_builder-1.4.0.dist-info/licenses/THIRD_PARTY_LICENSES/semver.LICENSE.txt	c0002af04dcd327112b57f023314603fe7f7a938856f5d85f5380e34692d80ff
+THIRD_PARTY_LICENSES/yarn.js.LICENSE.txt	jupyter_builder-1.4.0.dist-info/licenses/THIRD_PARTY_LICENSES/yarn.js.LICENSE.txt	252285cb0e50682c11744fd9ea4e53d8e946d6a827acdbf9a36e8187e2f39174

@@ -1,0 +1,4 @@
+picosha2 1.0.1-git-20250712 for QNX SDP 8.0.6, built by the openqnx/oss project (https://github.com/openqnx/oss)
+
+The source files are not changed; the program is configured and built for QNX.
+Original source: https://github.com/julianoes/PicoSHA2.git (1bf940d8a03bb752604fbb366d47b97b50b9e6ce)

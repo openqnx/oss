@@ -1,0 +1,4 @@
+# silkit-adapters-tap 1.2.1: license texts, copied unchanged from silkit-adapters-tap-1.2.1-orig.tar.gz
+# file<TAB>path in the source<TAB>sha256
+LICENSE	silkit-adapters-tap-1.2.1/LICENSE	3a7a2d78f836d575efab1fd296064875b94931cd160facbfdd9ac40ab1116ffc
+THIRD-PARTY-LICENSES.txt	texts of bundled third-party directories, joined (the ==== line before each is its path)	df1a895d95773714d9511d9683a085114808b95f4d8a75bc6a0b46afe546eba8

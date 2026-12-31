@@ -1,0 +1,4 @@
+# python3-flit-core 4.2.0: license texts, copied unchanged from flit_core-4.2.0-py3-none-any.whl
+# file<TAB>path in the source<TAB>sha256
+LICENSE	flit_core-4.2.0.dist-info/licenses/LICENSE	35b4f1dec512e617077fd6980dbb43ef8c2887adc5d0185edb4c04da175dd816
+flit_core/vendor/tomli-1.2.3.dist-info/LICENSE	flit_core-4.2.0.dist-info/licenses/flit_core/vendor/tomli-1.2.3.dist-info/LICENSE	b80816b0d530b8accb4c2211783790984a6e3b61922c2b5ee92f3372ab2742fe

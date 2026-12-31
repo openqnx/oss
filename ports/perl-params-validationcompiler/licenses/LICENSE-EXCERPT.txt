@@ -1,0 +1,36 @@
+==== usr/local/lib/perl5/site_perl/5.44.0/Params/ValidationCompiler.pm (verbatim excerpts, [...]: lines left out)
+
+
+This software is Copyright (c) 2016 - 2023 by Dave Rolsky.
+
+This is free software, licensed under:
+
+  The Artistic License 2.0 (GPL Compatible)
+
+The full text of the license can be found in the
+F<LICENSE> file included with this distribution.
+
+==== usr/local/lib/perl5/site_perl/5.44.0/Params/ValidationCompiler/Compiler.pm (verbatim excerpts, [...]: lines left out)
+
+
+This software is Copyright (c) 2016 - 2023 by Dave Rolsky.
+
+This is free software, licensed under:
+
+  The Artistic License 2.0 (GPL Compatible)
+
+The full text of the license can be found in the
+F<LICENSE> file included with this distribution.
+
+==== usr/local/lib/perl5/site_perl/5.44.0/Params/ValidationCompiler/Exceptions.pm (verbatim excerpts, [...]: lines left out)
+
+
+This software is Copyright (c) 2016 - 2023 by Dave Rolsky.
+
+This is free software, licensed under:
+
+  The Artistic License 2.0 (GPL Compatible)
+
+The full text of the license can be found in the
+F<LICENSE> file included with this distribution.
+

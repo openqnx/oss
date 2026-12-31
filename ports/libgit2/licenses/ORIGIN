@@ -1,0 +1,4 @@
+# libgit2 2.0.0: license texts, copied unchanged from https://github.com/libgit2/libgit2.git v2.0.0
+# file<TAB>path in the source<TAB>sha256
+COPYING	top/COPYING	e3712465634e97cfd850822a4eb5ac7d2f8a10f753189366d5a2060046f28288
+THIRD-PARTY-LICENSES.txt	texts of bundled third-party directories, joined (the ==== line before each is its path)	abef9bbb11afc1ffb8f3924a7ba844ea2c8178416cf5a04051ff9584cc83d822

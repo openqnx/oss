@@ -1,0 +1,7 @@
+lief 1.0.0 for QNX SDP 8.0.6, built by the openqnx/oss project (https://github.com/openqnx/oss)
+
+This is a modified version, not the original distribution.
+Original source: https://github.com/lief-project/LIEF.git (1.0.0)
+
+Changes (ports/lief/, date of the last change of each patch):
+- 2026-12-16 patches/0001-qnx-major-minor-macros.patch: Do not let QNX's major()/minor() macros expand in version_t.

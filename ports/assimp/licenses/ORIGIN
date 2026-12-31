@@ -1,0 +1,4 @@
+# assimp 6.0.6: license texts, copied unchanged from assimp-6.0.6-orig.tar.gz
+# file<TAB>path in the source<TAB>sha256
+LICENSE	assimp-6.0.6/LICENSE	21195d410708b82757d3e34c3a40c427f6e59339da862e9480d4fcdc79b7a1bd
+THIRD-PARTY-LICENSES.txt	texts of bundled third-party directories, joined (the ==== line before each is its path)	c517f561c3c0d7e4c7deb781d11503cc440d0e1dc074ce52cd0203d9b6fc6cd5

@@ -1,0 +1,4 @@
+# unzip 6.0: license texts, copied unchanged from unzip-6.0-orig.tar.gz
+# file<TAB>path in the source<TAB>sha256
+COPYING.OLD	unzip-6.0/COPYING.OLD	10060bfdeb28d13c84597a2d270740b35cc1d06240a668df0f3b58dd3f466bb9
+LICENSE	unzip-6.0/LICENSE	7469b81d5d29ac4fd670f7c86ba0cb9fa34f137a2d4d5198437d92ddf918984b

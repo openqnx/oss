@@ -1,0 +1,6 @@
+# ripgrep 16.0.0: license texts, copied unchanged from https://github.com/BurntSushi/ripgrep.git 16.0.0
+# file<TAB>path in the source<TAB>sha256
+COPYING	top/COPYING	01c266bced4a434da0051174d6bee16a4c82cf634e2679b6155d40d75012390f
+LICENSE-MIT	top/LICENSE-MIT	0f96a83840e146e43c0ec96a22ec1f392e0680e6c1226e6f3ba87e0740af850f
+UNLICENSE	top/UNLICENSE	7e12e5df4bae12cb21581ba157ced20e1986a0508dd10d0e8a4ab9a4cf94e85c
+THIRD-PARTY-CRATES.txt	collected from the Rust crates it names	1cf2868db506a0d1a9463573bbefbc7d24c1e3ea2c21027ed12e4d78d4ec725f

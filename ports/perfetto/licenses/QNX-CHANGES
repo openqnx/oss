@@ -1,0 +1,16 @@
+perfetto 60.0 for QNX SDP 8.0.6, built by the openqnx/oss project (https://github.com/openqnx/oss)
+
+This is a modified version, not the original distribution.
+Original source: https://github.com/google/perfetto.git (v60.0)
+
+Changes (ports/perfetto/, date of the last change of each patch):
+- 2026-12-24 deps/sdk-0001-qnx-sdk-major-minor-macros.patch: Undefine QNX's major()/minor() macros in the one-file SDK header
+- 2026-12-24 patches/0001-traced-qnx-probes.patch: traced_qnx_probes: QNX kernel events as a perfetto data source (from qnx-ports)
+- 2026-12-24 patches/0002-c-api-pb-decoder-stdbool.patch: Make the C API header pb_decoder.h compile as C: include <stdbool.h>
+- 2026-12-24 patches/0003-gn-build-libperfetto-c.patch: Build libperfetto_c.so, the C SDK library, on QNX
+- 2026-12-24 patches/0004-qnx-v4l2-major-minor-macros.patch: Undefine QNX's major()/minor() macros in the v4l2 tracker
+- 2026-12-24 patches/0005-qnx-symbolizer-nftw.patch: Walk symbol directories with nftw on QNX, which has no fts
+- 2026-12-24 patches/0006-gn-system-zstd-libname.patch: gn: link the system zstd as -lzstd, not -llibzstd
+- 2026-12-24 patches/0007-gn-qnx-subprocess.patch: gn: build base::Subprocess on QNX
+
+Further changes are made by do_patch() in ports/perfetto/recipe.sh (2026-12-24).

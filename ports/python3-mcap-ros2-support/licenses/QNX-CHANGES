@@ -1,0 +1,4 @@
+python3-mcap-ros2-support 0.7.0 for QNX SDP 8.0.6, built by the openqnx/oss project (https://github.com/openqnx/oss)
+
+The source files are not changed; the program is configured and built for QNX.
+Original source: https://files.pythonhosted.org/packages/a0/b1/4dd1887c49bef703f47d56a3c8622e54098b123665c463c69722f8d619c4/mcap_ros2_support-0.7.0-py3-none-any.whl

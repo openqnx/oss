@@ -1,0 +1,88 @@
+Make the bbolt database work on QNX, whose mappings differ from Linux in two ways.
+
+- A file cannot be mapped beyond its end (ENXIO). bbolt maps at least 32 KiB
+  and always a power of two, so a new database could not be opened. Extend the
+  file first, as bbolt does on Windows; a database opened read-only is mapped
+  as far as it goes.
+- write() to a file does not show in a mapping of it that has been read, not
+  even after fsync(). bbolt writes pages with write() and reads them through
+  the mapping: the second transaction worked on old pages ("panic: page 3
+  already freed"), which would damage the database. Invalidate the pages
+  written with msync(MS_INVALIDATE).
+
+Upstream-Status: QNX-specific
+
+--- a/vendor/go.etcd.io/bbolt/bolt_unix.go
++++ b/vendor/go.etcd.io/bbolt/bolt_unix.go
+@@ -4,6 +4,8 @@
+ 
+ import (
+ 	"fmt"
++	"os"
++	"runtime"
+ 	"syscall"
+ 	"time"
+ 	"unsafe"
+@@ -53,6 +55,21 @@
+ 
+ // mmap memory maps a DB's data file.
+ func mmap(db *DB, sz int) error {
++	// QNX refuses to map beyond the end of a file (ENXIO).
++	if runtime.GOOS == "qnx" {
++		fi, err := db.file.Stat()
++		if err != nil {
++			return err
++		}
++		if fi.Size() < int64(sz) {
++			if db.readOnly {
++				sz = int(fi.Size())
++			} else if err := db.file.Truncate(int64(sz)); err != nil {
++				return err
++			}
++		}
++	}
++
+ 	// Map the data file to memory.
+ 	b, err := unix.Mmap(int(db.file.Fd()), 0, sz, syscall.PROT_READ, syscall.MAP_SHARED|db.MmapFlags)
+ 	if err != nil {
+@@ -73,6 +90,28 @@
+ 	return nil
+ }
+ 
++// writeAtAndShow writes to the data file and makes the data visible in the
++// mapping of it: on QNX a mapping that has been read keeps its pages, whatever
++// is written to the file, until they are invalidated.
++func (db *DB) writeAtAndShow(b []byte, off int64) (int, error) {
++	n, err := db.file.WriteAt(b, off)
++	if err != nil {
++		return n, err
++	}
++	page := int64(os.Getpagesize())
++	first := off / page * page
++	last := (off + int64(n) + page - 1) / page * page
++	if last > int64(len(db.dataref)) {
++		last = int64(len(db.dataref))
++	}
++	if first < last {
++		if err := unix.Msync(db.dataref[first:last], unix.MS_INVALIDATE); err != nil {
++			return n, fmt.Errorf("msync: %w", err)
++		}
++	}
++	return n, nil
++}
++
+ // munmap unmaps a DB's data file from memory.
+ func munmap(db *DB) error {
+ 	// Ignore the unmap if we have no mapped data.
+--- a/vendor/go.etcd.io/bbolt/db.go
++++ b/vendor/go.etcd.io/bbolt/db.go
+@@ -258,6 +258,9 @@
+ 
+ 	// Default values for test hooks
+ 	db.ops.writeAt = db.file.WriteAt
++	if runtime.GOOS == "qnx" {
++		db.ops.writeAt = db.writeAtAndShow
++	}
+ 
+ 	if db.pageSize = options.PageSize; db.pageSize == 0 {
+ 		// Set the default page size to the OS page size.

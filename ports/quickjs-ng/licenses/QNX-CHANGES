@@ -1,0 +1,7 @@
+quickjs-ng 0.19.0 for QNX SDP 8.0.6, built by the openqnx/oss project (https://github.com/openqnx/oss)
+
+This is a modified version, not the original distribution.
+Original source: https://github.com/quickjs-ng/quickjs.git (v0.19.0)
+
+Changes (ports/quickjs-ng/, date of the last change of each patch):
+- 2026-11-23 patches/0001-qnx-sighandler-t-and-test262.patch: Build on QNX: sighandler_t and the test262 runner.

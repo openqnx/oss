@@ -1,0 +1,5 @@
+# check 0.15.2: license texts, copied unchanged from check-0.15.2-orig.tar.gz
+# file<TAB>path in the source<TAB>sha256
+COPYING.LESSER	check-0.15.2/COPYING.LESSER	a9bdde5616ecdd1e980b44f360600ee8783b1f99b8cc83a2beb163a0a390e861
+doc/fdl.texi	check-0.15.2/doc/fdl.texi	dab8cf5f2e06fd0561d6fe2ff796a357defd0234c606577c1989b1d1f64d4540
+THIRD-PARTY-LICENSES.txt	texts of bundled third-party directories, joined (the ==== line before each is its path)	5dce455aa3122d42e53ae7adf2dfb213716d33f33819ff3346617c274f699739

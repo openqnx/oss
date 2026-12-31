@@ -1,0 +1,5 @@
+# libpaper 2.3.1: license texts, copied unchanged from https://github.com/rrthomas/libpaper/releases/download/v2.3.1/libpaper-2.3.1.tar.gz
+# file<TAB>path in the source<TAB>sha256
+COPYING	top/COPYING	dc626520dcd53a22f727af3ee42c770e56c97a64fe3adb063799d8ab032fe551
+COPYING-GPL-3	top/COPYING-GPL-3	8ceb4b9ee5adedde47b31e975c1d90c73ad27b6b165a1dcd80c7c545eb65b903
+COPYING-MIT	top/COPYING-MIT	3a4b8d42d132f4a5de7ab917c3b0b7548b4dfe0b701bc5e7e59331b13b9a4085

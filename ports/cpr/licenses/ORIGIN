@@ -1,0 +1,4 @@
+# cpr 1.15.1: license texts, copied unchanged from cpr-1.15.1-orig.tar.gz
+# file<TAB>path in the source<TAB>sha256
+LICENSE	cpr-1.15.1/LICENSE	df77cacba01d8f241a2e7af01b9a636c0037cf810d80bbcfdbcc405c99a2d563
+THIRD-PARTY-LICENSES.txt	texts of bundled third-party directories, joined (the ==== line before each is its path)	13968fb419209546ce4287ad4e3d1dc7a1d4ed4d813582eb90d5844ceda7e1cb

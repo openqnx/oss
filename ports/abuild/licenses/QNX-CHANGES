@@ -1,0 +1,8 @@
+abuild 3.17.0 for QNX SDP 8.0.6, built by the openqnx/oss project (https://github.com/openqnx/oss)
+
+This is a modified version, not the original distribution.
+Original source: https://github.com/alpinelinux/abuild.git (3.17.0)
+
+Changes (ports/abuild/, date of the last change of each patch):
+- 2026-12-05 patches/0001-qnx-from-qnx-ports.patch: qnx: remove features not used by QNX
+- 2026-11-01 patches/0002-qnx-no-nproc.patch: QNX has no nproc: take the CPU count from getconf

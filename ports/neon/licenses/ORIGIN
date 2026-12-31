@@ -1,0 +1,4 @@
+# neon 0.37.1: license texts, copied unchanged from neon-0.37.1-orig.tar.gz
+# file<TAB>path in the source<TAB>sha256
+LICENSE-EXCERPT.txt	neon-0.37.1/AUTHORS, neon-0.37.1/README.md, neon-0.37.1/configure.ac	187926f8f7e72944c9ad96e4d2959e8ffde9e09c399cdf8c6a25d7105bc14f60
+THIRD-PARTY-LICENSES.txt	texts of bundled third-party directories, joined (the ==== line before each is its path)	e4fe54c273718ac7f362659c972f577fa0a16126a8d1634e96a4125d1f80e718

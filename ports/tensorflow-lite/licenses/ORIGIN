@@ -1,0 +1,4 @@
+# tensorflow-lite 2.22.1: license texts, copied unchanged from https://github.com/tensorflow/tensorflow.git v2.22.1
+# file<TAB>path in the source<TAB>sha256
+LICENSE	top/LICENSE	71c6915d04265772a0339bed47276942c678b45cc01534210ebe6984fd1aec65
+THIRD-PARTY-LICENSES.txt	texts of bundled third-party directories, joined (the ==== line before each is its path)	47272cdc77b70ec53e6c0c9e42dc59e6c76f0fda0c2612264c274f5ba677c933

@@ -1,0 +1,8 @@
+# dbus-glib 0.116: license texts, copied unchanged from dbus-glib-0.116-orig.tar.gz
+# file<TAB>path in the source<TAB>sha256
+COPYING	dbus-glib-0.116/COPYING	095e2affe38031d0ca80db5dbf06881306e5f5125f6ba422297396bdfe02b3d5
+LICENSES/AFL-2.1.txt	dbus-glib-0.116/LICENSES/AFL-2.1.txt	93bb4f7417aa775bab9026cc3d0af28aeb64451fc5a8ec651876785edd8eaf9b
+LICENSES/GPL-2.0-or-later.txt	dbus-glib-0.116/LICENSES/GPL-2.0-or-later.txt	aaf135472f81c5b4a0dca9367e5bb5e9750032b5bebe5442b36e4c0a47430df3
+LICENSES/LGPL-2.1-or-later.txt	dbus-glib-0.116/LICENSES/LGPL-2.1-or-later.txt	fa6f36630bb1e0c571d34b2bbdf188d08495c9dbf58f28cac112f303fc1f58fb
+LICENSES/MIT.txt	dbus-glib-0.116/LICENSES/MIT.txt	b85dcd3e453d05982552c52b5fc9e0bdd6d23c6f8e844b984a88af32570b0cc0
+THIRD-PARTY-LICENSES.txt	texts of bundled third-party directories, joined (the ==== line before each is its path)	490da3d36b0937c4f38f50b1286204ab2e27abe5148e77de78bd88ccf27b4286

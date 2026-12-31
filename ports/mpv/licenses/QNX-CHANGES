@@ -1,0 +1,13 @@
+mpv 0.42.0 for QNX SDP 8.0.6, built by the openqnx/oss project (https://github.com/openqnx/oss)
+
+This is a modified version, not the original distribution.
+Original source: https://github.com/mpv-player/mpv.git (v0.42.0)
+
+Changes (ports/mpv/, date of the last change of each patch):
+- 2026-12-10 patches/0001-qnx-no-sa-restart.patch: osdep, input: define SA_RESTART where the system has none (QNX)
+- 2026-12-10 patches/0002-qnx-libregex.patch: meson: link libregex on QNX
+- 2026-12-10 patches/0003-qnx-wlshm-shm-anon.patch: wayland: wl_shm buffers from shm_open(SHM_ANON) where there is no memfd_create()
+- 2026-12-10 patches/0004-qnx-alsa-iec958-rates.patch: ao_alsa: define the IEC958 sample rate codes QNX's header lacks
+- 2026-12-10 patches/0005-qnx-locale-check-decimal-point.patch: player: check the decimal point, not the locale's name, on QNX
+
+Further changes are made by do_patch() in ports/mpv/recipe.sh (2026-12-29).

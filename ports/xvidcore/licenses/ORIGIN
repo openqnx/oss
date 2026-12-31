@@ -1,0 +1,4 @@
+# xvidcore 1.3.7: license texts, copied unchanged from xvidcore-1.3.7-orig.tar.gz
+# file<TAB>path in the source<TAB>sha256
+LICENSE	xvidcore-1.3.7/LICENSE	2ab06d2335f9781f1a485c78a557e6c61b6c24e118caad4d4210c46426bbce95
+THIRD-PARTY-LICENSES.txt	texts of bundled third-party directories, joined (the ==== line before each is its path)	fe6e17182e42d8bbdc3f9def6692f1ac45469b671b272268651e2a69a9077951

@@ -1,0 +1,14 @@
+sdl3 3.4.22 for QNX SDP 8.0.6, built by the openqnx/oss project (https://github.com/openqnx/oss)
+
+This is a modified version, not the original distribution.
+Original source: https://github.com/libsdl-org/SDL.git (release-3.4.22)
+
+Changes (ports/sdl3/, date of the last change of each patch):
+- 2026-12-01 patches/0001-qnx8-use-alsa-not-qsa.patch: QNX 8.0 has alsa-lib, not QSA -- do not force the QSA audio backend.
+- 2026-12-22 patches/0002-qnx-screen-video-driver.patch: SDL3: make the QNX Screen video driver build and work on QNX 8.0
+- 2026-12-22 patches/0003-qnx-screen-before-x11.patch: SDL3: try the QNX Screen video driver before X11
+- 2026-12-22 patches/0004-x11-no-egl-on-qnx.patch: SDL3: no EGL for the X11 driver on QNX
+- 2026-12-25 patches/0005-qnx-screen-load-at-run-time.patch: SDL3: open QNX Screen and EGL at run time instead of linking them
+- 2026-12-31 patches/0006-qnx-screen-touch-events.patch: SDL3: QNX Screen touch contacts as SDL finger events
+- 2026-12-31 patches/0007-qnx-screen-hidden-windows.patch: SDL3: keep hidden windows off the QNX Screen display
+- 2026-12-31 patches/0008-qnx-screen-display-refresh-rate.patch: SDL3: report the display's refresh rate under QNX Screen

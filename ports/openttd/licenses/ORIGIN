@@ -1,0 +1,4 @@
+# openttd 16.0: license texts, copied unchanged from https://github.com/OpenTTD/OpenTTD.git c86acf0b05839aa7b973bef5f8591a60caa8a13a
+# file<TAB>path in the source<TAB>sha256
+COPYING.md	top/COPYING.md	6b43dc91d79223cbd633cd1d1a51ce3e357ed68b716918f68ddd3ce48626fcb4
+THIRD-PARTY-LICENSES.txt	texts of bundled third-party directories, joined (the ==== line before each is its path)	8437fc103ac159444bb05f9f4e7d9fed8f19d262cbe4cdf0f6f61569c2c60882

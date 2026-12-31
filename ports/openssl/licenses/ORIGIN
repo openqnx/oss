@@ -1,0 +1,4 @@
+# openssl 4.1.1: license texts, copied unchanged from https://github.com/openssl/openssl.git openssl-4.1.1
+# file<TAB>path in the source<TAB>sha256
+LICENSE.txt	top/LICENSE.txt	7d5450cb2d142651b8afa315b5f238efc805dad827d91ba367d8516bc9d49e7a
+THIRD-PARTY-LICENSES.txt	texts of bundled third-party directories, joined (the ==== line before each is its path)	80db69b182d59fb1abee70c466b8614ac8a71c11c84537e612325e1a832f6bf1

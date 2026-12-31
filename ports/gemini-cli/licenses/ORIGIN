@@ -1,0 +1,4 @@
+# gemini-cli 0.74.1: license texts, copied unchanged from gemini-cli-0.74.1-orig.tar.gz
+# file<TAB>path in the source<TAB>sha256
+LICENSE	gemini-cli-0.74.1/LICENSE	58d1e17ffe5109a7ae296caafcadfdbe6a7d176f0bc4ab01e12a689b0499d8bd
+THIRD-PARTY-LICENSES.txt	texts of bundled third-party directories, joined (the ==== line before each is its path)	f97646efb9fb5ff0afb8a27c77e25bb40f154e7640cc12c47d5c33295a3039d9

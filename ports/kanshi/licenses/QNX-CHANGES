@@ -1,0 +1,7 @@
+kanshi 1.9.0 for QNX SDP 8.0.6, built by the openqnx/oss project (https://github.com/openqnx/oss)
+
+This is a modified version, not the original distribution.
+Original source: https://gitlab.freedesktop.org/emersion/kanshi.git (v1.9.0)
+
+Changes (ports/kanshi/, date of the last change of each patch):
+- 2026-12-01 patches/0001-qnx-no-open-memstream.patch: Build the exec command string without open_memstream() on QNX.

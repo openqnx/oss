@@ -1,0 +1,8 @@
+chrony 4.9 for QNX SDP 8.0.6, built by the openqnx/oss project (https://github.com/openqnx/oss)
+
+This is a modified version, not the original distribution.
+Original source: https://github.com/mlichvar/chrony.git (091489b1c3d47f7aa0b0ac36f1e1eb74f4b3a4a7)
+
+Changes (ports/chrony/, date of the last change of each patch):
+- 2026-12-05 patches/0001-qnx-from-qnx-ports.patch: Add qnx support
+- 2026-11-22 patches/0002-qnx-qcc-compatible-cflags.patch: Use compiler flags qcc accepts in the QNX configure case.

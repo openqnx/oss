@@ -1,0 +1,6 @@
+# openal-soft 1.25.2: license texts, copied unchanged from openal-soft-1.25.2-orig.tar.gz
+# file<TAB>path in the source<TAB>sha256
+BSD-3Clause	openal-soft-1.25.2/BSD-3Clause	b5a08cf98996dd83aa906a72c163600f6cb17a65ce546a553815a1267abd43ff
+COPYING	openal-soft-1.25.2/COPYING	d808ce217e5b611854da622b57ec29fe545584c48bc5352fae72a4b6e5074a15
+LICENSE-pffft	openal-soft-1.25.2/LICENSE-pffft	64056328b3e7bc104e24ef96accc1a7abead156f0c02d1b87c97e3f3a28030de
+THIRD-PARTY-LICENSES.txt	texts of bundled third-party directories, joined (the ==== line before each is its path)	b2dffc261739bcb4f16581b1c6eccf4e36ad2b9ca1ca1fcf9e9cbc377503525f

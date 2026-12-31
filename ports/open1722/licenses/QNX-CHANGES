@@ -1,0 +1,7 @@
+open1722 0.9.8 for QNX SDP 8.0.6, built by the openqnx/oss project (https://github.com/openqnx/oss)
+
+This is a modified version, not the original distribution.
+Original source: https://github.com/COVESA/Open1722.git (v0.9.8)
+
+Changes (ports/open1722/, date of the last change of each patch):
+- 2026-12-31 patches/0001-quote-system-name.patch: build: quote the system name in if()

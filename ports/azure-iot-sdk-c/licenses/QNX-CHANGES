@@ -1,0 +1,12 @@
+azure-iot-sdk-c LTS_10_2026 for QNX SDP 8.0.6, built by the openqnx/oss project (https://github.com/openqnx/oss)
+
+This is a modified version, not the original distribution.
+Original source: https://github.com/Azure/azure-iot-sdk-c.git (LTS_10_2026)
+
+Changes (ports/azure-iot-sdk-c/, date of the last change of each patch):
+- 2026-12-05 patches/0001-qnx-from-qnx-ports.patch: Add QNX support
+- 2026-12-22 patches/0002-c-utility-qnx-from-qnx-ports-build-files.patch: QNX support in the c-utility submodule (azure-c-shared-utility).
+- 2026-12-22 patches/0003-c-logging-qnx-get-thread-stack.patch: QNX: use the Linux/macOS branch of c-logging v2 get_thread_stack.
+- 2026-12-22 patches/0004-qcc-gcc-warning-flags.patch: QNX: treat qcc as GCC for the SDK-wide warning suppressions.
+- 2026-12-22 patches/0005-iothub-client-double-free.patch: iothub_client_core_ll.c: do not free IoTHubName twice when malloc fails.
+- 2026-12-24 patches/0006-csr-gen-openssl-4-const-subject.patch: c-utility csr_gen_openssl: set the CSR subject without writing through a const name

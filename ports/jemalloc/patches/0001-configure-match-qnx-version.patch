@@ -1,0 +1,32 @@
+Recognise QNX by its host name with the version (nto-qnx8.0.0)
+
+This is a change for QNX. configure has a case for QNX, but its pattern ends
+at "nto-qnx" and a QNX host triplet carries the version, so the case for
+unknown systems was taken. That one turns on compiler thread-local storage
+with the initial-exec model; a library with it cannot be loaded with dlopen().
+The QNX case uses pthread keys.
+
+Upstream-Status: Pending
+
+--- a/configure.ac
++++ b/configure.ac
+@@ -934,7 +934,7 @@
+ 	fi
+ 	zero_realloc_default_free="1"
+ 	;;
+-  *-*-nto-qnx)
++  *-*-nto-qnx*)
+ 	abi="elf"
+   force_tls="0"
+   AC_DEFINE([JEMALLOC_HAS_ALLOCA_H], [ ], [ ])
+--- a/configure
++++ b/configure
+@@ -9806,7 +9806,7 @@
+ 	fi
+ 	zero_realloc_default_free="1"
+ 	;;
+-  *-*-nto-qnx)
++  *-*-nto-qnx*)
+ 	abi="elf"
+   force_tls="0"
+ 

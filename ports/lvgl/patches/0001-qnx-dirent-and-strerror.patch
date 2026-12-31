@@ -1,0 +1,47 @@
+QNX: directory entries without d_type, <string.h> in the Screen driver
+
+- fs/lv_fs_posix.c: QNX's struct dirent has no d_type; ask fstatat() whether an
+  entry is a directory (their names get a leading "/").
+- drivers/qnx/lv_qnx.c: strerror() was used without its declaration, so its
+  pointer went through an int and the first error message would have crashed.
+
+Upstream-Status: Pending
+
+--- a/src/drivers/qnx/lv_qnx.c
++++ b/src/drivers/qnx/lv_qnx.c
+@@ -11,7 +11,9 @@
+ #include LV_STDBOOL_INCLUDE
+ #include "../../core/lv_global.h"
+ #include "../../display/lv_display_private.h"
++#include <errno.h>
+ #include <stdlib.h>
++#include <string.h>
+ #include <time.h>
+ #include <screen/screen.h>
+ #include <sys/keycodes.h>
+--- a/src/fs/lv_fs_posix.c
++++ b/src/fs/lv_fs_posix.c
+@@ -19,6 +19,9 @@
+ #include <stdio.h>
+ #include <sys/types.h>
+ #include <dirent.h>
++#ifdef __QNX__
++    #include <sys/stat.h>
++#endif
+ #include <unistd.h>
+ #include <errno.h>
+ 
+@@ -313,7 +316,13 @@ static lv_fs_res_t fs_dir_read(lv_fs_drv_t * drv, void * dir_p, char * fn, uint3
+     do {
+         entry = readdir(dir_p);
+         if(entry) {
++#ifdef __QNX__
++            /*struct dirent has no d_type*/
++            struct stat st;
++            if(fstatat(dirfd(dir_p), entry->d_name, &st, 0) == 0 && S_ISDIR(st.st_mode)) lv_snprintf(fn, fn_len, "/%s", entry->d_name);
++#else
+             if(entry->d_type == DT_DIR) lv_snprintf(fn, fn_len, "/%s", entry->d_name);
++#endif
+             else lv_strlcpy(fn, entry->d_name, fn_len);
+         }
+         else {

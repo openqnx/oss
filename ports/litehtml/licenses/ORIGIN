@@ -1,0 +1,4 @@
+# litehtml 0.10: license texts, copied unchanged from litehtml-0.10-orig.tar.gz
+# file<TAB>path in the source<TAB>sha256
+LICENSE	litehtml-0.10/LICENSE	71bd488e77ee821bf38d89e2b8a9c5ebe687553fcae9cefa00a96499792a3e23
+THIRD-PARTY-LICENSES.txt	texts of bundled third-party directories, joined (the ==== line before each is its path)	57b314150c6471e2e2b5ccf6d72d87cefc173c52c0995b9b64015beb4396f7fb

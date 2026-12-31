@@ -1,0 +1,9 @@
+masscan 1.3.2 for QNX SDP 8.0.6, built by the openqnx/oss project (https://github.com/openqnx/oss)
+
+This is a modified version, not the original distribution.
+Original source: https://github.com/robertdavidgraham/masscan.git (1.3.2)
+
+Changes (ports/masscan/, date of the last change of each patch):
+- 2026-12-22 patches/0001-qnx-bsd-route-and-interface.patch: Use the BSD routing-socket code for the default interface and gateway on QNX.
+- 2026-12-22 patches/0002-include-arpa-inet.patch: Include <arpa/inet.h> for htons().
+- 2026-12-22 patches/0003-libpcap-soname.patch: Also dlopen libpcap by its soname, libpcap.so.1.

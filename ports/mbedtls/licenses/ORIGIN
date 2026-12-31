@@ -1,0 +1,4 @@
+# mbedtls 4.3.0: license texts, copied unchanged from mbedtls-4.3.0-orig.tar.gz
+# file<TAB>path in the source<TAB>sha256
+LICENSE	mbedtls-4.3.0/LICENSE	9b405ef4c89342f5eae1dd828882f931747f71001cfba7d114801039b52ad09b
+THIRD-PARTY-LICENSES.txt	texts of bundled third-party directories, joined (the ==== line before each is its path)	81e20aec059e93dd208ce22ce0a291a982bcb0af3b235b11cffe8d08b6c629c1

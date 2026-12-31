@@ -1,0 +1,7 @@
+qnx-posix-publish-subscribe 1.1.0 for QNX SDP 8.0.6, built by the openqnx/oss project (https://github.com/openqnx/oss)
+
+This is a modified version, not the original distribution.
+Original source: https://github.com/qnx/qnx-posix-publish-subscribe.git (v1.1.0)
+
+Changes (ports/qnx-posix-publish-subscribe/, date of the last change of each patch):
+- 2026-12-16 patches/0001-json-libdir-option.patch: Add a json_libdir option: link QNX's libjson by its path.

@@ -1,0 +1,7 @@
+lua5.1 5.1.5 for QNX SDP 8.0.6, built by the openqnx/oss project (https://github.com/openqnx/oss)
+
+This is a modified version, not the original distribution.
+Original source: https://www.lua.org/ftp/lua-5.1.5.tar.gz
+
+Changes (ports/lua5.1/, date of the last change of each patch):
+- 2026-10-30 patches/0001-aports-lua-5.1-module_paths.patch: QNX change from QNX's aports (extra/lua5.1/lua-5.1-module_paths.patch).

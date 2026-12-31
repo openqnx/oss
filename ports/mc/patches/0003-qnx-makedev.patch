@@ -1,0 +1,24 @@
+makedev() of QNX takes three arguments.
+
+The first is the number of the network node, 0 for this machine. The replaced
+macro packs major and minor number the way <sys/types.h> takes them apart.
+
+Upstream-Status: suitable for upstream
+
+diff --git a/lib/unixcompat.h b/lib/unixcompat.h
+index c5d3aac..a2df6f1 100644
+--- a/lib/unixcompat.h
++++ b/lib/unixcompat.h
+@@ -50,6 +50,12 @@
+ #define minor(devnum) (((devnum) & 0xff))
+ #endif
+ 
++#ifdef __QNXNTO__
++/* the system's makedev() takes the number of the network node first */
++#undef makedev
++#define makedev(maj,min) ((dev_t) (((maj) << 10) | (min)))
++#endif
++
+ #ifndef makedev
+ #warning makedev() is undefined. Device numbers will not be shown correctly.
+ #define makedev(major,minor) ((((major) & 0xff) << 8) | ((minor) & 0xff))

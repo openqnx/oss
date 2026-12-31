@@ -1,0 +1,4 @@
+# make 4.4.1: license texts, copied unchanged from make-4.4.1-orig.tar.gz
+# file<TAB>path in the source<TAB>sha256
+COPYING	make-4.4.1/COPYING	e79e9c8a0c85d735ff98185918ec94ed7d175efc377012787aebcf3b80f0d90b
+doc/fdl.texi	make-4.4.1/doc/fdl.texi	297ad42928811894f3abc955526431b1e7856e6766eecb7de2a5a0aa2915e5cf

@@ -1,0 +1,7 @@
+ceres-solver 2.2.0 for QNX SDP 8.0.6, built by the openqnx/oss project (https://github.com/openqnx/oss)
+
+This is a modified version, not the original distribution.
+Original source: https://github.com/ceres-solver/ceres-solver.git (2.2.0)
+
+Changes (ports/ceres-solver/, date of the last change of each patch):
+- 2026-12-25 patches/0001-eigen-5-version-range.patch: find_package(Eigen3 3.3) is answered by Eigen 5's version file as "3.3.x only", so configure stopped with Eigen 5 installed. Ask for the range 3.3...5 instead.

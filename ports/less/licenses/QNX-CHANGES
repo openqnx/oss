@@ -1,0 +1,7 @@
+less 691 for QNX SDP 8.0.6, built by the openqnx/oss project (https://github.com/openqnx/oss)
+
+This is a modified version, not the original distribution.
+Original source: https://www.greenwoodsoftware.com/less/less-691.tar.gz
+
+Changes (ports/less/, date of the last change of each patch):
+- 2026-12-04 patches/0001-setupterm-unknown-term.patch: less 691 calls setupterm() with a NULL error pointer, so with an unknown TERM (a script run over ssh without a terminal) ncurses prints "I need something more specific" and exits, even when the output

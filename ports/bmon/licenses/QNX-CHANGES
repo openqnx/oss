@@ -1,0 +1,10 @@
+bmon 5.0 for QNX SDP 8.0.6, built by the openqnx/oss project (https://github.com/openqnx/oss)
+
+This is a modified version, not the original distribution.
+Original source: https://github.com/tgraf/bmon.git (v5.0)
+
+Changes (ports/bmon/, date of the last change of each patch):
+- 2026-12-29 patches/0001-qnx-sysctl-input.patch: Use the sysctl input module on QNX
+- 2026-12-29 patches/0002-no-thousands-flag.patch: Print numbers without the thousands flag (')
+
+Further changes are made by do_patch() in ports/bmon/recipe.sh (2026-12-29).

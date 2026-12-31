@@ -1,0 +1,48 @@
+==== flake8_class_newline-1.6.0.dist-info/METADATA (verbatim excerpts, [...]: lines left out)
+
+License: MIT
+Keywords: flake8 lint class new line
+Platform: UNKNOWN
+Classifier: Development Status :: 3 - Alpha
+Classifier: Environment :: Console
+Classifier: Intended Audience :: Developers
+Classifier: Operating System :: OS Independent
+Classifier: License :: OSI Approved :: MIT License
+Classifier: Programming Language :: Python
+Classifier: Programming Language :: Python :: 2
+Classifier: Programming Language :: Python :: 2.7
+Classifier: Programming Language :: Python :: 3
+Classifier: Programming Language :: Python :: 3.4
+Classifier: Topic :: Software Development :: Libraries :: Python Modules
+Classifier: Topic :: Software Development :: Quality Assurance
+Requires-Dist: flake8
+
+Flake8 Extension to lint for a method newline after a Class definition
+===========================================
+
+.. image:: https://travis-ci.org/AlexvEck/flake8-class-newline.svg?branch=master
+    :target: https://travis-ci.org/AlexvEck/flake8-class-newline
+   :alt: Build Status
+
+Usage
+-----
+
+If you are using flake8, you can install this package through pip.
+
+.. code:: shell
+
+    pip install flake8-class-newline
+
+This plugin is then automatically triggered when you run;
+
+.. code:: shell
+
+    flake8
+
+It produces only 1 error type; "CNL100 Class definition does not have a new line."
+
+NOTE; Documentation blocks (or docblocks) should be on the newline, they are therefore ignored by this plugin. See https://www.python.org/dev/peps/pep-0008/#documentation-strings
+
+
+Example
+

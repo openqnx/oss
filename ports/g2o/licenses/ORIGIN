@@ -1,0 +1,6 @@
+# g2o 20241228_git: license texts, copied unchanged from g2o-20241228_git-orig.tar.gz
+# file<TAB>path in the source<TAB>sha256
+doc/license-bsd.txt	g2o-20241228_git/doc/license-bsd.txt	290fa290899f56b8e4125ab21d925496ba9f786b4cd47be8e35e336cd5b5e501
+doc/license-gpl.txt	g2o-20241228_git/doc/license-gpl.txt	8ceb4b9ee5adedde47b31e975c1d90c73ad27b6b165a1dcd80c7c545eb65b903
+doc/license-lgpl.txt	g2o-20241228_git/doc/license-lgpl.txt	9ccf26cfe845e0eb8bb58053e47366e7ab6b697ae010f7650978d4b71b7d1fc1
+THIRD-PARTY-LICENSES.txt	texts of bundled third-party directories, joined (the ==== line before each is its path)	e1a0c1a6bac702b4f71ae0ea07a6b5fc3b23f5d4f785d814651a12223f9d274b

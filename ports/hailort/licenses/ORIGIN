@@ -1,0 +1,5 @@
+# hailort 4.14.0: license texts, copied unchanged from hailort-4.14.0-orig.tar.gz
+# file<TAB>path in the source<TAB>sha256
+hailort/LICENSE	hailort-4.14.0/hailort/LICENSE	12eacf70414ddb69cadda24bab98db39fc7e3f011e46017851ad0c5a405d411d
+hailort/LICENSE-3RD-PARTY.md	hailort-4.14.0/hailort/LICENSE-3RD-PARTY.md	109a5d8ea4e2428efb45967e005d593500baa29f86969532af4bf7762056e4fc
+THIRD-PARTY-LICENSES.txt	texts of bundled third-party directories, joined (the ==== line before each is its path)	edff678fc7e888142d4be2056bf8029a7fb3870b70857dc1b0d5ebd19f4e9edc

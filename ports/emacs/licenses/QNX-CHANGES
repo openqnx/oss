@@ -1,0 +1,10 @@
+emacs 31.1 for QNX SDP 8.0.6, built by the openqnx/oss project (https://github.com/openqnx/oss)
+
+This is a modified version, not the original distribution.
+Original source: https://ftp.gnu.org/gnu/emacs/emacs-31.1.tar.xz
+
+Changes (ports/emacs/, date of the last change of each patch):
+- 2026-10-30 patches/0001-aports-fix-qnx-configure.patch: QNX build fix from QNX's aports (extra/emacs/fix-qnx-configure.patch).
+- 2026-10-30 patches/0002-aports-fix-qnx.patch: QNX build fix from QNX's aports (extra/emacs/fix-qnx.patch).
+- 2026-10-30 patches/0003-aports-fix-qnx-pty-shell.patch: QNX build fix from QNX's aports (extra/emacs/fix-qnx-pty-shell.patch).
+- 2026-10-30 patches/0004-boot-time-sys-time-h.patch: Include <sys/time.h> for the sysctl boot-time fallback.

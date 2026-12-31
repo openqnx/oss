@@ -1,0 +1,5 @@
+# libssh 0.11.5: license texts, copied unchanged from libssh-0.11.5-orig.tar.gz
+# file<TAB>path in the source<TAB>sha256
+BSD	libssh-0.11.5/BSD	0f87c329551cd784a501fc72c7a936c5dbeb527d20e0f87e4d30015edea3cf5d
+COPYING	libssh-0.11.5/COPYING	1656186e951db1c010a8485481fa94587f7e53a26d24976bef97945ad0c4df5a
+THIRD-PARTY-LICENSES.txt	texts of bundled third-party directories, joined (the ==== line before each is its path)	d6c0efc1637089380305e5f09acd400d45fa9ba075de3d4de91619c2f38cebb0

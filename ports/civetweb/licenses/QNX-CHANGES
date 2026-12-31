@@ -1,0 +1,8 @@
+civetweb 1.16 for QNX SDP 8.0.6, built by the openqnx/oss project (https://github.com/openqnx/oss)
+
+This is a modified version, not the original distribution.
+Original source: https://github.com/civetweb/civetweb.git (v1.16)
+
+Changes (ports/civetweb/, date of the last change of each patch):
+- 2026-10-30 patches/0001-qnx-target-architecture.patch: Take the target architecture from the toolchain on QNX.
+- 2026-12-24 patches/0002-openssl-4-const-x509-name.patch: ssl_get_client_cert_info: keep the subject and issuer names const

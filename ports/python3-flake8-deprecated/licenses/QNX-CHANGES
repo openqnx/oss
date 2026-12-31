@@ -1,0 +1,4 @@
+python3-flake8-deprecated 2.4.0 for QNX SDP 8.0.6, built by the openqnx/oss project (https://github.com/openqnx/oss)
+
+The source files are not changed; the program is configured and built for QNX.
+Original source: https://files.pythonhosted.org/packages/20/7d/683eace5cb115b7cc91a49a30d23a857cdd5165b63f6f0eb2ebd8196b970/flake8_deprecated-2.4.0-py3-none-any.whl

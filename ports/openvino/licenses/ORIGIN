@@ -1,0 +1,4 @@
+# openvino 2026.5.1: license texts, copied unchanged from openvino-2026.5.1-orig.tar.gz
+# file<TAB>path in the source<TAB>sha256
+LICENSE	openvino-2026.5.1/LICENSE	c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4
+THIRD-PARTY-LICENSES.txt	texts of bundled third-party directories, joined (the ==== line before each is its path)	442f9a7171aed73d52be212764c66cd9274fec91fe29e79f65d475c6378ad4f7

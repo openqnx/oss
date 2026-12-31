@@ -1,0 +1,4 @@
+# weston 13.0.3: license texts, copied unchanged from weston-13.0.3-orig.tar.gz
+# file<TAB>path in the source<TAB>sha256
+COPYING	weston-13.0.3/COPYING	fdb65868f65d0fbdb05c2d3b779e10ce9969fa0c4b9262ba4f260e87086ab860
+THIRD-PARTY-LICENSES.txt	texts of bundled third-party directories, joined (the ==== line before each is its path)	9aff1a0d6baf5137a83877a39acae2796c1299e0259ebe4e45a60cb57a2b2b37

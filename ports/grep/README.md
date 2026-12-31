@@ -112,6 +112,7 @@ Why the configuration looks like this (from [`recipe.sh`](recipe.sh)):
 
 - GNU grep. Version as in the QNX Everywhere 8.0.4r1 image.
 - Also linked at run time (found by scripts/gen-dependency-index): libiconv
+- In QNX the "C" locale is UTF-8 too (MB_CUR_MAX 6). configure guesses, when cross-compiling, that mbrtowc() needs the replacement that takes each byte of the C locale as a character; with it a regular expression with a character outside ASCII matched nothing.
 - egrep and fgrep are #!/bin/bash wrappers (configure's SHELL); a QNX target has no /bin/bash, and they shadow the base system's egrep/fgrep in PATH. They are POSIX sh scripts: run them with /bin/sh (hazard 105).
 
 Or all of steps 2–4 at once: `./scripts/qnxbuild -a $QNX_ARCH grep`.
@@ -194,12 +195,14 @@ Results recorded in [`tests/results/`](../../tests/results/) (`scripts/record-re
 | aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | grep 3.12-r0 | ✅ PASS | 2026-11-24 | [log](../../tests/logs/8.0.6/aarch64le/grep-3.12-r0.log) |
 | aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | grep 3.12-r1 | ✅ PASS | 2026-11-27 | [log](../../tests/logs/8.0.6/aarch64le/grep-3.12-r1.log) |
 | aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | grep 3.12-r2 | ✅ PASS | 2026-12-12 | [log](../../tests/logs/8.0.6/aarch64le/grep-3.12-r2.log) |
+| aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | grep 3.12-r3 | ✅ PASS | 2027-01-01 | [log](../../tests/logs/8.0.6/aarch64le/grep-3.12-r3.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image | apk:local-dists | grep 3.11-r0 | ✅ PASS | 2026-10-31 | [log](../../tests/logs/x86_64/grep-3.11-r0.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image | apk:local-dists | grep 3.11-r1 | ✅ PASS | 2026-11-01 | [log](../../tests/logs/x86_64/grep-3.11-r1.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | grep 3.11-r0 | ✅ PASS | 2026-11-21 | [log](../../tests/logs/8.0.6/x86_64/grep-3.11-r0.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | grep 3.12-r0 | ✅ PASS | 2026-11-24 | [log](../../tests/logs/8.0.6/x86_64/grep-3.12-r0.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | grep 3.12-r1 | ✅ PASS | 2026-11-27 | [log](../../tests/logs/8.0.6/x86_64/grep-3.12-r1.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | grep 3.12-r2 | ✅ PASS | 2026-12-12 | [log](../../tests/logs/8.0.6/x86_64/grep-3.12-r2.log) |
+| x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | grep 3.12-r3 | ✅ PASS | 2026-12-31 | [log](../../tests/logs/8.0.6/x86_64/grep-3.12-r3.log) |
 
 The targets are stock QNX SDP 8.0 QEMU images; [docs/qemu-test-vms.md](../../docs/qemu-test-vms.md) shows how to build the same ones and run the same commands yourself.
 
@@ -218,6 +221,11 @@ SHA256=2649b27c0e90e632eadcd757be06c6e9a4f48d941de51e7c0f83ff76408a07b9
 DEPS="pcre2 libiconv"
 BUILDSYS=autotools
 CONF_ARGS_EXTRA=( --disable-nls )
+# In QNX the "C" locale is UTF-8 too (MB_CUR_MAX 6). configure guesses, when
+# cross-compiling, that mbrtowc() needs the replacement that takes each byte of
+# the C locale as a character; with it a regular expression with a character
+# outside ASCII matched nothing.
+CONF_ENV=( gl_cv_func_mbrtowc_C_locale_sans_EILSEQ=yes gl_cv_func_mbrtoc32_C_locale_sans_EILSEQ=yes )
 
 # egrep and fgrep are #!/bin/bash wrappers (configure's SHELL); a QNX target
 # has no /bin/bash, and they shadow the base system's egrep/fgrep in PATH.

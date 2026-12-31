@@ -1,0 +1,11 @@
+nspr 4.39 for QNX SDP 8.0.6, built by the openqnx/oss project (https://github.com/openqnx/oss)
+
+This is a modified version, not the original distribution.
+Original source: https://ftp.mozilla.org/pub/nspr/releases/v4.39/src/nspr-4.39.tar.gz
+
+Changes (ports/nspr/, date of the last change of each patch):
+- 2026-12-05 patches/0001-qnx-from-qnx-ports.patch: qnx support; add x86_64 support for qnx
+- 2026-11-02 patches/0002-nto-socklen-t.patch: Define HAVE_SOCKLEN_T for QNX (NTO).
+- 2026-11-02 patches/0003-nto-ptio-poll-h.patch: Include <poll.h> in ptio.c on QNX (NTO).
+
+Further changes are made by do_patch() in ports/nspr/recipe.sh (2026-11-02).

@@ -1,0 +1,7 @@
+# python3-orjson 3.13.0: license texts, copied unchanged from python3-orjson-3.13.0-orig.tar.gz
+# file<TAB>path in the source<TAB>sha256
+LICENSE-APACHE	python3-orjson-3.13.0/LICENSE-APACHE	a60eea817514531668d7e00765731449fe14d059d3249e0bc93b36de45f759f2
+LICENSE-MIT	python3-orjson-3.13.0/LICENSE-MIT	23f18e03dc49df91622fe2a76176497404e46ced8a715d9d2b67a7446571cca3
+LICENSE-MPL-2.0	python3-orjson-3.13.0/LICENSE-MPL-2.0	66a3107d5ad6a058aab753eaac2047ccb2ed0e39465dd0fe5844da3e300d5172
+THIRD-PARTY-LICENSES.txt	texts of bundled third-party directories, joined (the ==== line before each is its path)	02b4a72e69b16065b382f44cc9bc3bbaaecd9e76f8cf3368ad7485f3b2920e4f
+THIRD-PARTY-CRATES.txt	collected from the Rust crates it names	beebe647fd4eaa92422a8b8e7982d8b245171b9a22ff33bff025edb820edf02f

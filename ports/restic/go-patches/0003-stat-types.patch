@@ -1,0 +1,19 @@
+QNX: uid_t and gid_t are signed and blkcnt_t is unsigned.
+
+--- a/internal/fs/stat_unix.go
++++ b/internal/fs/stat_unix.go
+@@ -19,11 +19,11 @@
+ 		DeviceID:  uint64(s.Dev),
+ 		Inode:     s.Ino,
+ 		Links:     uint64(s.Nlink),
+-		UID:       s.Uid,
+-		GID:       s.Gid,
++		UID:       uint32(s.Uid),
++		GID:       uint32(s.Gid),
+ 		Device:    uint64(s.Rdev),
+ 		BlockSize: int64(s.Blksize),
+-		Blocks:    s.Blocks,
++		Blocks:    int64(s.Blocks),
+ 		Size:      s.Size,
+ 
+ 		AccessTime: time.Unix(s.Atim.Unix()),

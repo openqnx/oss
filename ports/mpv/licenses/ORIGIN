@@ -1,0 +1,5 @@
+# mpv 0.42.0: license texts, copied unchanged from mpv-0.42.0-orig.tar.gz
+# file<TAB>path in the source<TAB>sha256
+Copyright	mpv-0.42.0/Copyright	bfe9ee4cceabcb8ecbfadf208d04156f73d801e6a57369a5606bb8341e204a23
+LICENSE.GPL	mpv-0.42.0/LICENSE.GPL	edaef632cbb643e4e7a221717a6c441a4c1a7c918e6e4d56debc3d8739b233f6
+LICENSE.LGPL	mpv-0.42.0/LICENSE.LGPL	72b672113d642cbb8ef5dcc76938db801983c56e50b1400ab930f1a64d6dc8d9

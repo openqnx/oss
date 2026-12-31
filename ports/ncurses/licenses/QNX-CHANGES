@@ -1,0 +1,9 @@
+ncurses 6.6 for QNX SDP 8.0.6, built by the openqnx/oss project (https://github.com/openqnx/oss)
+
+This is a modified version, not the original distribution.
+Original source: https://ftp.gnu.org/gnu/ncurses/ncurses-6.6.tar.gz
+
+Changes (ports/ncurses/, date of the last change of each patch):
+- 2026-11-22 patches/0001-qnx-shared-library-soname.patch: Give QNX shared libraries an soname.
+- 2026-12-03 patches/0002-qnx-c++-binding-includes-string-h.patch: Include <stdlib.h> and <string.h> in the C++ binding on QNX too.
+- 2026-12-22 patches/0003-qnx-wide-char-width.patch: Use ncurses' own Unicode width table on QNX, whose libc has none.

@@ -1,0 +1,3 @@
+# perl-clone 0.53: license texts, copied unchanged from perl-clone-0.53-orig.tar.gz
+# file<TAB>path in the source<TAB>sha256
+LICENSE-EXCERPT.txt	perl-clone-0.53/META.json, perl-clone-0.53/META.yml, perl-clone-0.53/Makefile.PL, perl-clone-0.53/README.md	da8a394b8635da92a3ac07a450e838e9252471b7530422f72ce6b3f944821fcd

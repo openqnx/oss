@@ -1,0 +1,7 @@
+picocom 3.1 for QNX SDP 8.0.6, built by the openqnx/oss project (https://github.com/openqnx/oss)
+
+This is a modified version, not the original distribution.
+Original source: https://github.com/npat-efault/picocom.git (3.1)
+
+Changes (ports/picocom/, date of the last change of each patch):
+- 2026-10-30 patches/0001-qnx-select-and-hw-flow-control.patch: Build on QNX: select() headers, ioctl, RTS/CTS flow control.

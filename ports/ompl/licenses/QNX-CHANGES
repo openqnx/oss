@@ -1,0 +1,7 @@
+ompl 2.0.3 for QNX SDP 8.0.6, built by the openqnx/oss project (https://github.com/openqnx/oss)
+
+This is a modified version, not the original distribution.
+Original source: https://github.com/ompl/ompl.git (2.0.3)
+
+Changes (ports/ompl/, date of the last change of each patch):
+- 2026-12-25 patches/0001-eigen-5-include-dir-from-target.patch: Eigen 5's package file defines only the Eigen3::Eigen target, so EIGEN3_INCLUDE_DIRS was empty and the installed omplConfig.cmake no longer listed Eigen's include directory in OMPL_INCLUDE_DIRS. Take 

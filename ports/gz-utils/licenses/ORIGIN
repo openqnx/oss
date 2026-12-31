@@ -1,0 +1,4 @@
+# gz-utils 4.0.0: license texts, copied unchanged from gz-utils-4.0.0-orig.tar.gz
+# file<TAB>path in the source<TAB>sha256
+LICENSE	gz-utils-4.0.0/LICENSE	2d281bf99b0b8272bc64d6f58eced2b7b3e37a8a03cab8fe774cb3d963fd153b
+THIRD-PARTY-LICENSES.txt	texts of bundled third-party directories, joined (the ==== line before each is its path)	f117fe20d8918222553014922b0479682f298539b7b6a5ffa44e630544be121d

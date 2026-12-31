@@ -1,0 +1,7 @@
+rubberband 4.0.0 for QNX SDP 8.0.6, built by the openqnx/oss project (https://github.com/openqnx/oss)
+
+This is a modified version, not the original distribution.
+Original source: https://github.com/breakfastquay/rubberband.git (v4.0.0)
+
+Changes (ports/rubberband/, date of the last change of each patch):
+- 2026-12-29 patches/0001-qnx-processor-count.patch: Count the processors with sysconf() on QNX.

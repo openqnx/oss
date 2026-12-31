@@ -1,0 +1,8 @@
+python3-qnx-apis 0.0.1 for QNX SDP 8.0.6, built by the openqnx/oss project (https://github.com/openqnx/oss)
+
+This is a modified version, not the original distribution.
+Original source: https://github.com/qnx/python3-qnx-apis.git (dfc95c4e5d6ec1e6e2ff8c168a3b0906778b7b79)
+
+Changes (ports/python3-qnx-apis/, date of the last change of each patch):
+- 2026-12-16 patches/0001-setup-include-dirs-from-environment.patch: setup.py: take the OpenCV and numpy include directories from the environment.
+- 2026-12-16 patches/0002-qnx_apis-check-QNX-libraries-before-the-extension.patch: qnx_apis: check the QNX libraries before loading the extension.

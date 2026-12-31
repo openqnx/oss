@@ -1,0 +1,66 @@
+webrtc m132-afaf497 for QNX SDP 8.0.6, built by the openqnx/oss project (https://github.com/openqnx/oss)
+
+This is a modified version, not the original distribution.
+Original source: https://webrtc.googlesource.com/src.git (afaf497805cbb502da89991c2dcd783201efdd08)
+
+Changes (ports/webrtc/, date of the last change of each patch):
+- 2026-12-05 qnx-patches/0000-qnx-deps-from-qnx-ports.patch: [QNX Base] Update DEPS to support QNX OS
+- 2026-12-05 qnx-patches/build/0001-changes-for-QNX.patch: changes for QNX
+- 2026-12-05 qnx-patches/build/0002-declare-rtc_qnx_use_io_snd.patch: declare rtc_qnx_use_io_snd
+- 2026-12-05 qnx-patches/build/0003-declare-rtc_qnx_use_io_sock.patch: declare rtc_qnx_use_io_sock
+- 2026-12-05 qnx-patches/build/0004-declare-qnx_sdp_root.patch: declare qnx_sdp_root
+- 2026-12-05 qnx-patches/build/0005-declare-qnx_sdp_version.patch: declare qnx_sdp_version
+- 2026-12-05 qnx-patches/build/0006-conditionally-add-libraries-and-include-paths.patch: conditionally add libraries and include paths
+- 2026-12-05 qnx-patches/third_party/0001-changes-in-third_party-for-QNX.patch: changes in third_party for QNX
+- 2026-12-05 qnx-patches/third_party/0002-libvpx-override-with-m112.patch: libvpx override with m112
+- 2026-12-05 qnx-patches/third_party/0003-libaom-override-with-m112.patch: libaom override with m112
+- 2026-12-05 qnx-patches/third_party/0004-disale-ARCH_DIRECTIVE-DOTPROD-and-SVE2-of-dav1d-for-.patch: disale ARCH_DIRECTIVE, DOTPROD and SVE2 of dav1d for SDP7.1
+- 2026-12-05 qnx-patches/third_party_boringssl_src/0001-Support-QNX-platform.patch: Support QNX platform
+- 2026-12-05 qnx-patches/third_party_boringssl_src/0002-fix-OPENSSL_cpuid_setup-for-sdp7.1.patch: fix OPENSSL_cpuid_setup for sdp7.1
+- 2026-12-05 qnx-patches/third_party_boringssl_src/0003-fix-template-deduction.patch: fix template deduction
+- 2026-12-05 qnx-patches/third_party_dav1d_libdav1d/0001-Support-QNX-platform.patch: Support QNX platform
+- 2026-12-05 qnx-patches/third_party_googletest_src/0001-Support-QNX-platform.patch: Support QNX platform
+- 2026-12-05 qnx-patches/third_party_libaom_source_libaom/0001-Support-QNX-platform.patch: Support QNX platform
+- 2026-12-05 qnx-patches/third_party_libjpeg_turbo/0001-Support-QNX-platform.patch: Support QNX platform
+- 2026-12-05 qnx-patches/third_party_libyuv/0001-Support-QNX-platform.patch: Support QNX platform
+- 2026-12-05 qnx-patches/third_party_libyuv/0002-disable-dotprod-i8mm-and-sve-for-QNX-SDP-versions-be.patch: disable dotprod, i8mm and sve for QNX SDP versions below 800
+- 2026-12-05 qnx-patches/third_party_perfetto/0001-changes-in-perfetto-for-QNX.patch: changes in perfetto for QNX
+- 2026-12-05 qnx-patches/webrtc/0001-Add-qnx_build-to-.gitignore.patch: Add '/qnx_build' to .gitignore.
+- 2026-12-05 qnx-patches/webrtc/0002-exclude-tests-for-QNX.patch: exclude tests for QNX
+- 2026-12-05 qnx-patches/webrtc/0003-implement-QNX-peerconnection_client.patch: implement QNX peerconnection_client
+- 2026-12-05 qnx-patches/webrtc/0004-define-WEBRTC_POSIX-WEBRTC_QNX.patch: define WEBRTC_POSIX WEBRTC_QNX
+- 2026-12-05 qnx-patches/webrtc/0005-support-late-binding-symbol-table-for-QNX.patch: support late binding symbol table for QNX
+- 2026-12-05 qnx-patches/webrtc/0006-implement-video-capture-for-QNX.patch: implement video capture for QNX
+- 2026-12-05 qnx-patches/webrtc/0007-implement-audio-palyout-capture-for-QNX.patch: implement audio palyout/capture for QNX
+- 2026-12-05 qnx-patches/webrtc/0008-changes-for-QNX-in-rtc_base.patch: changes for QNX in rtc_base
+- 2026-12-05 qnx-patches/webrtc/0009-exclusive-fix-for-SDP7.1-define-ARES_AI_ADDRCONFIG.patch: exclusive fix for SDP7.1: define ARES_AI_ADDRCONFIG
+- 2026-12-05 qnx-patches/webrtc/0010-exclusive-fix-for-SDP7.1-filter-out-undefined-TCP-fl.patch: exclusive fix for SDP7.1: filter out undefined TCP flags
+- 2026-12-05 qnx-patches/webrtc/0011-implement-DetectNumberOfCores-for-QNX.patch: implement DetectNumberOfCores() for QNX
+- 2026-12-05 qnx-patches/webrtc/0012-changes-for-QNX-in-logging.patch: changes for QNX in logging
+- 2026-12-05 qnx-patches/webrtc/0013-changes-for-QNX-in-p2p-base.patch: changes for QNX in p2p/base
+- 2026-12-05 qnx-patches/webrtc/0014-set-name-for-platform-base-threads.patch: set name for platform/base threads
+- 2026-12-05 qnx-patches/webrtc/0015-QNX-io-snd-based-implementation-for-audio-device.patch: QNX io-snd based implementation for audio device
+- 2026-12-05 qnx-patches/webrtc/0016-decrease-thread-priority.patch: decrease thread priority
+- 2026-12-05 qnx-patches/webrtc/0017-make-is-snd-and-io-audio-share-the-same-LateBindingS.patch: make is-snd and io-audio share the same
+- 2026-12-05 qnx-patches/webrtc/0018-parse-pcm-parameters-from-json-file.patch: parse pcm parameters from json file
+- 2026-12-05 qnx-patches/webrtc/0019-initialize-io-audo-pmc-parameters-obtained-from-json.patch: initialize io-audo pmc parameters obtained from json file
+- 2026-12-05 qnx-patches/webrtc/0020-Fix-audio-play-record-deadlock.patch: Fix audio play/record deadlock
+- 2026-12-05 qnx-patches/webrtc/0021-make-io-snd-and-io-audio-share-the-same-pcm-preferen.patch: make io-snd and io-audio share the same pcm preferences
+- 2026-12-05 qnx-patches/webrtc2/0001-QNX-LOCAL-PATCH-libaom-hack-be-compatible-with-downg.patch: libaom hack: be compatible with downgraded libaom
+- 2026-12-05 qnx-patches/webrtc2/0002-QNX-LOCAL-PATCH-exclusive-fix-for-SDP7.1-remove-cons.patch: exclusive fix for SDP7.1: remove constexpr
+- 2026-12-05 qnx-patches/webrtc2/0003-QNX-LOCAL-PATCH-exclusive-fix-for-SDP7.1-explicit-ca.patch: exclusive fix for SDP7.1: explicit call to a
+- 2026-12-05 qnx-patches/webrtc2/0004-QNX-LOCAL-PATCH-include-tests-for-QNX.patch: include tests for QNX
+- 2026-12-05 qnx-patches/webrtc2/0005-QNX-LOCAL-PATCH-implement-ProjectRootPath-for-QNX.patch: implement ProjectRootPath() for QNX
+- 2026-12-05 qnx-patches/webrtc2/0006-QNX-LOCAL-PATCH-include-ifaddrs.h-for-QNX.patch: include ifaddrs.h for QNX
+- 2026-12-05 qnx-patches/webrtc2/0007-QNX-LOCAL-PATCH-rename-InputVolumeType-to-avoid-avoi.patch: rename InputVolumeType to avoid avoid ambiguity
+- 2026-12-05 qnx-patches/webrtc2/0008-QNX-LOCAL-PATCH-rename-SvcTestParameters-to-avoid-na.patch: rename SvcTestParameters to avoid name collision
+- 2026-12-05 qnx-patches/webrtc2/0009-QNX-LOCAL-PATCH-workaround-for-atom-load.patch: workaround for atom load()
+- 2026-12-05 qnx-patches/webrtc2/0010-QNX-LOCAL-PATCH-fix-specialization-in-non-namespace-.patch: =?UTF-8?q?[QNX=20LOCAL=20PATCH]=20fix=20specialization=20in=20non?=
+- 2026-12-05 qnx-patches/webrtc2/0011-QNX-LOCAL-PATCH-fix-Encode-for-SDP7-template-deducti.patch: fix Encode for SDP7: template deduction issue
+- 2026-12-05 qnx-patches/webrtc2/0012-QNX-LOCAL-PATCH-exclusive-Fix-for-SDP7.1-avoid-ambig.patch: exclusive Fix for SDP7.1: avoid ambiguous class
+- 2026-12-05 qnx-patches/webrtc2/0013-QNX-LOCAL-PATCH-extend-the-default-timeout-period-fo.patch: extend the default timeout period for QNX.
+- 2026-12-05 qnx-patches/webrtc2/0014-QNX-LOCAL-PATCH-fix-suspicious-expression.patch: fix suspicious expression
+- 2026-12-05 qnx-patches/webrtc2/0015-QNX-LOCAL-PATCH-disable-sequence-check-for-webrtc_li.patch: disable sequence check for webrtc_lib_link_test
+- 2026-12-05 qnx-patches/webrtc2/0016-QNX-LOCAL-PATCH-peerconnection_unittests-disable-MTU.patch: peerconnection_unittests: disable MTU test
+- 2026-12-05 qnx-patches/webrtc2/0017-QNX-LOCAL-PATCH-avoid-checking-null-video-frame.patch: avoid checking null video frame
+- 2026-12-05 qnx-patches/webrtc2/0018-QNX-LOCAL-PATCH-make-webrtc_perf_tests-run-with-debu.patch: make webrtc_perf_tests run with debug build

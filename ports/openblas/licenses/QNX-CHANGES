@@ -1,0 +1,9 @@
+openblas 0.3.34 for QNX SDP 8.0.6, built by the openqnx/oss project (https://github.com/openqnx/oss)
+
+This is a modified version, not the original distribution.
+Original source: https://github.com/OpenMathLib/OpenBLAS.git (v0.3.34)
+
+Changes (ports/openblas/, date of the last change of each patch):
+- 2026-12-05 patches/0001-qnx-from-qnx-ports.patch: Synchronize libm linkage
+- 2026-10-30 patches/0002-blas-server-qnx-headers.patch: Include the POSIX headers blas_server.c needs on QNX too.
+- 2026-11-23 patches/0003-qnx-cap-threads-at-cpu-count.patch: Limit the default thread count to the CPUs present on QNX, as on Linux.

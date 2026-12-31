@@ -1,0 +1,4 @@
+# gawk 5.4.2: license texts, copied unchanged from gawk-5.4.2-orig.tar.gz
+# file<TAB>path in the source<TAB>sha256
+COPYING	gawk-5.4.2/COPYING	8ceb4b9ee5adedde47b31e975c1d90c73ad27b6b165a1dcd80c7c545eb65b903
+THIRD-PARTY-LICENSES.txt	texts of bundled third-party directories, joined (the ==== line before each is its path)	66ac2714ec93974c318041e260bf3a9cdfb20e2eb1924e904a626d38768d4394

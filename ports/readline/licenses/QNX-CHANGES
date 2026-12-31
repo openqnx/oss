@@ -1,0 +1,9 @@
+readline 8.3.001 for QNX SDP 8.0.6, built by the openqnx/oss project (https://github.com/openqnx/oss)
+
+This is a modified version, not the original distribution.
+Original source: https://ftp.gnu.org/gnu/readline/readline-8.3.tar.gz
+
+Changes (ports/readline/, date of the last change of each patch):
+- 2026-12-04 patches/0000-gnu-official-patches.patch: GNU's official patch readline83-001 (https://ftp.gnu.org/gnu/readline/readline-8.3-patches/).
+- 2026-10-30 patches/0001-qnx-shlib-install-symlinks.patch: Install the shared-library symlinks on QNX.
+- 2026-10-30 patches/0002-qnx-shobj-conf.patch: Build QNX shared libraries with an soname.

@@ -1,0 +1,25 @@
+==== kde-modules/kde-git-commit-hooks/combined.schema.json.in.license
+
+# Version in sysadmin/ci-utilities should be single source of truth
+SPDX-FileCopyrightText: 2023 Alexander Lohnau <alexander.lohnau@gmx.de>
+SPDX-License-Identifier: BSD-2-Clause
+
+
+==== modules/ECMGeneratePythonBindings.toml.in.license
+
+SPDX-FileCopyrightText: 2024 Manuel Alcaraz Zambrano <manuelalcarazzam@gmail.com>
+SPDX-License-Identifier: CC0-1.0
+
+==== modules/ECMQmlModule.cpp.in.license
+==== modules/ECMQmlModule.h.in.license
+
+SPDX-FileCopyrightText: 2021 Arjen Hiemstra <ahiemstra@heimr.nl>
+SPDX-License-Identifier: CC0-1.0
+
+
+==== toolchain/deployment-file-qt6.json.in.license
+
+# SPDX-FileCopyrightText: 2023 Volker Krause <vkrause@kde.org>
+# SPDX-License-Identifier: BSD-2-Clause
+
+

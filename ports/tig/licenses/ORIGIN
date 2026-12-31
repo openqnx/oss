@@ -1,0 +1,4 @@
+# tig 2.6.1: license texts, copied unchanged from tig-2.6.1-orig.tar.gz
+# file<TAB>path in the source<TAB>sha256
+COPYING	tig-2.6.1/COPYING	8177f97513213526df2cf6184d8ff986c675afb514d4e68a404010521b880643
+THIRD-PARTY-LICENSES.txt	texts of bundled third-party directories, joined (the ==== line before each is its path)	42d7eda7cc1bd0d5b8c97472c929ee12d393fb0ff1f976b2d62140c942609e50

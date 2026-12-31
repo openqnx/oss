@@ -1,0 +1,30 @@
+Print the release with --version.
+
+shfmt takes its version from the module information that "go install
+mvdan.cc/sh/v3/cmd/shfmt@v3.15.0" records. Built from a source tree, as here,
+that is "(devel)". The recipe sets releaseVersion with the linker.
+
+Upstream-Status: not submitted (packaging)
+
+--- a/cmd/shfmt/main.go
++++ b/cmd/shfmt/main.go
+@@ -120,6 +120,9 @@
+ 	copyBuf = make([]byte, 32*1024)
+ )
+ 
++// releaseVersion is set by the linker (-X) when shfmt is built from a source tree.
++var releaseVersion string
++
+ func main() {
+ 	flag.Usage = func() {
+ 		fmt.Fprint(os.Stderr, `usage: shfmt [flags] [path ...]
+@@ -179,6 +182,9 @@
+ 			}
+ 			version = mod.Version
+ 		}
++		if releaseVersion != "" {
++			version = releaseVersion
++		}
+ 		fmt.Println(version)
+ 		return
+ 	}

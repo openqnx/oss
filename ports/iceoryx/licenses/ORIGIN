@@ -1,0 +1,5 @@
+# iceoryx 2.95.8: license texts, copied unchanged from iceoryx-2.95.8-orig.tar.gz
+# file<TAB>path in the source<TAB>sha256
+LICENSE	iceoryx-2.95.8/LICENSE	f5a84d1978c68c41144a5eea89f46ae39cb3929408ff1ecbd7eb664cb9cc71e5
+NOTICE.md	iceoryx-2.95.8/NOTICE.md	91323a84aae9938c60b774887501c5dcb2f01a842ff5af169e369abd348b1718
+THIRD-PARTY-LICENSES.txt	texts of bundled third-party directories, joined (the ==== line before each is its path)	657c08da51ed36199bea2ba8e5ac9615b43bc832876b0f2c71e168ab3662b90d

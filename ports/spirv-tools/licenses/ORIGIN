@@ -1,0 +1,4 @@
+# spirv-tools 1.4.370.0: license texts, copied unchanged from spirv-tools-1.4.370.0-orig.tar.gz
+# file<TAB>path in the source<TAB>sha256
+LICENSE	spirv-tools-1.4.370.0/LICENSE	7d52847928f607914a1218a7afd40d8d0fe1570dcf094205c276c8aa52d5a816
+THIRD-PARTY-LICENSES.txt	texts of bundled third-party directories, joined (the ==== line before each is its path)	f8f213e744b96c55bae8fecb2bbe3ef5c9dac8b09f90710ae44fee27f6367816

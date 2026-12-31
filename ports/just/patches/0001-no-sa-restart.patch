@@ -1,0 +1,17 @@
+QNX has no SA_RESTART. The calls that a signal can interrupt here (waiting for
+a child, reading the signal pipe) go through the standard library, which
+repeats them on EINTR.
+
+--- a/src/signals.rs
++++ b/src/signals.rs
+@@ -103,7 +103,10 @@
+ 
+     let sa = SigAction::new(
+       SigHandler::Handler(handler),
++      #[cfg(not(any(target_os = "nto", target_os = "qnx")))]
+       SaFlags::SA_RESTART,
++      #[cfg(any(target_os = "nto", target_os = "qnx"))]
++      SaFlags::empty(),
+       SigSet::empty(),
+     );
+ 

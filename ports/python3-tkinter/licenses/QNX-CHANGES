@@ -1,0 +1,7 @@
+python3-tkinter 3.14.0 for QNX SDP 8.0.6, built by the openqnx/oss project (https://github.com/openqnx/oss)
+
+This is a modified version, not the original distribution.
+Original source: https://www.python.org/ftp/python/3.14.0/Python-3.14.0.tar.xz
+
+Changes (ports/python3-tkinter/, date of the last change of each patch):
+- 2026-12-29 patches/0001-tkinter-include-sys-select-h.patch: _tkinter: include <sys/select.h> and <sys/time.h> for select().

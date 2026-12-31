@@ -1,0 +1,6 @@
+# godot 4.4.1: license texts, copied unchanged from godot-4.4.1-orig.tar.gz
+# file<TAB>path in the source<TAB>sha256
+COPYRIGHT.txt	godot-4.4.1/COPYRIGHT.txt	54345b2362747231e34b138b191914b852d44f15443acff17f04a76d86a5c584
+LICENSE.txt	godot-4.4.1/LICENSE.txt	b0435e3b3e4e55238f05f4b306f30524a1b2e20147810d436eaa554fa6855c80
+LOGO_LICENSE.txt	godot-4.4.1/LOGO_LICENSE.txt	ecbabe930d468f0552a079cdb2cbd1eefe66f03d0aedbb13293bd1b1ec15b67c
+THIRD-PARTY-LICENSES.txt	texts of bundled third-party directories, joined (the ==== line before each is its path)	c96a098b112b9bdf98cc999a4aa456dc0ce95b0f6908e62dcb78f584a034544f

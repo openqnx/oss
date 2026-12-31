@@ -1,0 +1,4 @@
+# isotp-c 1.9.6: license texts, copied unchanged from isotp-c-1.9.6-orig.tar.gz
+# file<TAB>path in the source<TAB>sha256
+LICENSE	isotp-c-1.9.6/LICENSE	790620f252948be4d8e32821f2aa569ec1170c7d7c10ca58e95d98e5847c00e7
+THIRD-PARTY-LICENSES.txt	texts of bundled third-party directories, joined (the ==== line before each is its path)	b198c7884f47f16774f7916761667a0140bb97f6ef62d1186a81b3c24c0a2d27

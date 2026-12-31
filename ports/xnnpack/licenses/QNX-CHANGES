@@ -1,0 +1,7 @@
+xnnpack 0-git-20260909 for QNX SDP 8.0.6, built by the openqnx/oss project (https://github.com/openqnx/oss)
+
+This is a modified version, not the original distribution.
+Original source: https://github.com/google/XNNPACK.git (d89ef6669a14db203b3b7935b1b3862cb63fb6df)
+
+Changes (ports/xnnpack/, date of the last change of each patch):
+- 2026-12-29 patches/0001-qnx-system-name.patch: XNNPACK: accept QNX as a target system

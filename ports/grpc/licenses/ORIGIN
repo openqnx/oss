@@ -1,0 +1,5 @@
+# grpc 1.86.1: license texts, copied unchanged from https://github.com/grpc/grpc.git v1.86.1
+# file<TAB>path in the source<TAB>sha256
+LICENSE	top/LICENSE	590198e3f305f2c347fde64d637c65492bbef554db6c8364e149cd375e3797ee
+NOTICE.txt	top/NOTICE.txt	693ff28ec216d5112ac1bbfe64ef539005867d1c7bd427b57d579683293b947f
+THIRD-PARTY-LICENSES.txt	texts of bundled third-party directories, joined (the ==== line before each is its path)	e677049fa03237dafaacfa7c7dd336d8c057f5fab2c71f6c76ba731d37f03c8d

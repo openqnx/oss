@@ -1,0 +1,4 @@
+# tar 1.35: license texts, copied unchanged from tar-1.35-orig.tar.gz
+# file<TAB>path in the source<TAB>sha256
+COPYING	tar-1.35/COPYING	3972dc9744f6499f0f9b2dbf76696f2ae7ad8af9b23dde66d6af86c9dfb36986
+doc/fdl.texi	tar-1.35/doc/fdl.texi	cd0078ae687846f6d55152580c00056f9be23a7f65caa67cc726e89269648b58

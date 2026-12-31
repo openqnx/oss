@@ -1,0 +1,4 @@
+# rhash 1.4.7: license texts, copied unchanged from rhash-1.4.7-orig.tar.gz
+# file<TAB>path in the source<TAB>sha256
+COPYING	rhash-1.4.7/COPYING	953e55838353335148c90b5a38a4894292680b1d4c37228ffddddbf18ce54bf5
+THIRD-PARTY-LICENSES.txt	texts of bundled third-party directories, joined (the ==== line before each is its path)	93e57b87cf9b8c140de2e32259048e634c01aef14bfeb64ea045b321db9f4129

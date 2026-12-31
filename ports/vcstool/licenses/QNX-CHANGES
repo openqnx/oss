@@ -1,0 +1,7 @@
+vcstool 0.3.0 for QNX SDP 8.0.6, built by the openqnx/oss project (https://github.com/openqnx/oss)
+
+This is a modified version, not the original distribution.
+Original source: https://files.pythonhosted.org/packages/84/54/ae7f480b60aaaeb5e68b486136f1a557c352eebdd10603e7b5e9a903542f/vcstool-0.3.0.tar.gz
+
+Changes (ports/vcstool/, date of the last change of each patch):
+- 2026-12-22 patches/0001-importlib-metadata-entry-points.patch: vcstool: console script lookup with importlib.metadata, not pkg_resources

@@ -1,0 +1,161 @@
+Build on QNX.
+
+- QNX has no SA_RESTART: a handler never restarts the interrupted call. The
+  screen timer is installed without the flag.
+- There is no <endian.h> and no <sys/endian.h>. bswap32() is in
+  <net/netbyte.h>; the number parser inside rapidyaml needs only the
+  compiler's own __BYTE_ORDER__.
+- /proc/self/exe does not exist; _cmdname() gives the path of the program.
+- va_list needs <stdarg.h>; elsewhere <stdio.h> happens to bring it.
+- There is no wcswidth() (sum of the wcwidth() of the characters) and no
+  futimes(); futimens() does the same.
+- struct timeval needs <sys/time.h>.
+
+Upstream-Status: suitable for upstream
+
+diff --git a/src/base/fs_util.cc b/src/base/fs_util.cc
+index b1049c0..385032f 100644
+--- a/src/base/fs_util.cc
++++ b/src/base/fs_util.cc
+@@ -63,6 +63,10 @@
+ #    include <libproc.h>
+ #endif
+ 
++#ifdef __QNX__
++#    include <process.h>
++#endif
++
+ namespace lnav::filesystem {
+ static bool
+ have_cygdrive()
+@@ -100,6 +104,14 @@ self_path()
+         return std::filesystem::path(pathbuf);
+     }
+     return std::nullopt;
++#elif defined(__QNX__)
++    char pathbuf[PATH_MAX];
++
++    if (_cmdname(pathbuf) == nullptr) {
++        log_error("unable to determine self path: %s", strerror(errno));
++        return std::nullopt;
++    }
++    return std::filesystem::path(pathbuf);
+ #elif defined(HAVE_SYS_SYSCTL_H) && defined(KERN_PROC_PATHNAME)
+     char path[1024];
+     int mib[4];
+diff --git a/src/base/lnav_log.hh b/src/base/lnav_log.hh
+index 0cfbf99..48dbe2d 100644
+--- a/src/base/lnav_log.hh
++++ b/src/base/lnav_log.hh
+@@ -37,6 +37,7 @@
+ #include <optional>
+ #include <string>
+ 
++#include <stdarg.h>
+ #include <stdio.h>
+ #include <string.h>
+ #include <sys/types.h>
+diff --git a/src/input_dispatcher.hh b/src/input_dispatcher.hh
+index 86c64f3..72f8e75 100644
+--- a/src/input_dispatcher.hh
++++ b/src/input_dispatcher.hh
+@@ -35,6 +35,7 @@
+ #include <functional>
+ 
+ #include <notcurses/notcurses.h>
++#include <sys/time.h>
+ #include <sys/types.h>
+ 
+ class input_dispatcher {
+diff --git a/src/piper.looper.cc b/src/piper.looper.cc
+index a241a13..f5cbbd7 100644
+--- a/src/piper.looper.cc
++++ b/src/piper.looper.cc
+@@ -27,6 +27,8 @@
+  * SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
+  */
+ 
++#include <sys/stat.h>
++
+ #include <chrono>
+ #include <filesystem>
+ #include <future>
+@@ -463,7 +465,7 @@ looper::loop()
+ 
+                 if ((now - last_write) >= FORCE_MTIME_UPDATE_DURATION) {
+                     last_write = now;
+-                    log_perror(futimes(outfd_pair.second.os_fd.get(), nullptr));
++                    log_perror(futimens(outfd_pair.second.os_fd.get(), nullptr));
+                 }
+             }
+             if (file_count == 0) {
+diff --git a/src/statusview_curses.cc b/src/statusview_curses.cc
+index 45eb558..71cb6af 100644
+--- a/src/statusview_curses.cc
++++ b/src/statusview_curses.cc
+@@ -29,6 +29,7 @@
+  * @file statusview_curses.cc
+  */
+ 
++#include <stdarg.h>
+ #include <algorithm>
+ #include <vector>
+ 
+diff --git a/src/third-party/notcurses/include/notcurses/ncport.h b/src/third-party/notcurses/include/notcurses/ncport.h
+index f6ea486..ff211c8 100644
+--- a/src/third-party/notcurses/include/notcurses/ncport.h
++++ b/src/third-party/notcurses/include/notcurses/ncport.h
+@@ -31,6 +31,24 @@ extern "C" {
+ #define wcwidth(w) 1 // FIXME lol, no
+ #define wcswidth(w, s) (int)(wcslen(w)) // FIXME lol, no
+ #define htole(x) (x) // FIXME are all windows installs LE? ugh
++#elif defined(__QNX__)                            // QNX
++#include <net/netbyte.h>
++#define htole(x) (bswap32(htonl(x)))
++#include <wchar.h>
++// there is wcwidth(), but no wcswidth()
++static inline int
++qnx_wcswidth(const wchar_t* s, size_t n){
++  int w = 0;
++  for( ; n > 0 && *s ; ++s, --n){
++    int c = wcwidth(*s);
++    if(c < 0){
++      return -1;
++    }
++    w += c;
++  }
++  return w;
++}
++#define wcswidth(s, n) qnx_wcswidth(s, n)
+ #else                                             // BSDs
+ #include <sys/endian.h>
+ #define htole(x) (bswap32(htonl(x)))
+diff --git a/src/third-party/rapidyaml/ryml_all.hpp b/src/third-party/rapidyaml/ryml_all.hpp
+index 5e0b4f0..0191451 100644
+--- a/src/third-party/rapidyaml/ryml_all.hpp
++++ b/src/third-party/rapidyaml/ryml_all.hpp
+@@ -7554,7 +7554,7 @@ from_chars_result from_chars_advanced(const char *first, const char *last,
+ #include <machine/endian.h>
+ #elif defined(sun) || defined(__sun)
+ #include <sys/byteorder.h>
+-#else
++#elif !defined(__QNX__)
+ #include <endian.h>
+ #endif
+ #
+diff --git a/src/view_curses.cc b/src/view_curses.cc
+index 3363ef7..70c07ec 100644
+--- a/src/view_curses.cc
++++ b/src/view_curses.cc
+@@ -71,7 +71,11 @@ ui_periodic_timer::ui_periodic_timer()
+     }
+ 
+     sa.sa_handler = ui_periodic_timer::sigalrm;
++#ifdef SA_RESTART
+     sa.sa_flags = SA_RESTART;
++#else
++    sa.sa_flags = 0;
++#endif
+     sigemptyset(&sa.sa_mask);
+     sigaction(SIGALRM, &sa, nullptr);
+     if (setitimer(ITIMER_REAL, &INTERVAL, nullptr) == -1) {

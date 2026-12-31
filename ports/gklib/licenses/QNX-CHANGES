@@ -1,0 +1,8 @@
+gklib 5.1.1-git-20230326 for QNX SDP 8.0.6, built by the openqnx/oss project (https://github.com/openqnx/oss)
+
+This is a modified version, not the original distribution.
+Original source: https://github.com/KarypisLab/GKlib.git (8bd6bad750b2b0d90800c632cf18e8ee93ad72d7)
+
+Changes (ports/gklib/, date of the last change of each patch):
+- 2026-10-30 patches/0001-qnx-from-qnx-ports-build-files.patch: Build GKlib for QNX: no tests by default, no -march=native, QNX string functions.
+- 2026-11-01 patches/0002-qnx-link-libregex.patch: Link libGKlib against libregex on QNX.

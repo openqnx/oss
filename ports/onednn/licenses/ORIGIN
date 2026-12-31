@@ -1,0 +1,6 @@
+# onednn 3.15: license texts, copied unchanged from https://github.com/uxlfoundation/oneDNN.git v3.15
+# file<TAB>path in the source<TAB>sha256
+LICENSE	top/LICENSE	e9fc874fc09801b9acf3411ba72394098473704d832d713404b6c4861a086318
+THIRD-PARTY-PROGRAMS	top/THIRD-PARTY-PROGRAMS	2387e4bd60d03deaaa739630759ec4fea0427a2c6771698bb99b490b9e1792c9
+doc/legal_information.md	top/doc/legal_information.md	96120ccf5f92549549f85dacad0791e652eb39ba0bf0f202159594a63d0ce230
+THIRD-PARTY-LICENSES.txt	texts of bundled third-party directories, joined (the ==== line before each is its path)	cd6814ab6b5427cbd61d9a6a58d29e50b14a25e48daacd6cb5d41d0a7ad57ff3

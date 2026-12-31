@@ -119,6 +119,8 @@ CPPFLAGS="-D_QNX_SOURCE -I$STAGE/usr/local/include -I$QNX_TARGET/usr/include" \
 CFLAGS="$CPPFLAGS" CXXFLAGS="$CPPFLAGS" \
 LDFLAGS="-L$STAGE/usr/local/lib -Wl,-rpath-link,$STAGE/usr/local/lib \
          -lsocket -lm -leventfd -lepoll -lsignalfd -ltimerfd -lfsnotify" \
+gl_cv_func_mbrtowc_C_locale_sans_EILSEQ=yes \
+gl_cv_func_mbrtoc32_C_locale_sans_EILSEQ=yes \
 ac_cv_func_faccessat=no \
 gl_cv_func_getcwd_null=yes \
 gl_cv_func_getcwd_path_max=yes \
@@ -134,7 +136,7 @@ Why the configuration looks like this (from [`recipe.sh`](recipe.sh)):
 
 - GNU findutils. The SDP has its own find and xargs; these install in /usr/local/bin (-printf, -regex, -newerXY, -execdir, xargs -P).
 - 0001: QNX has no mount table; list the mounted file systems from /proc/mount (find -fstype, -mount, -xdev). QNX does not implement SA_RESTART and does not define it. xargs asks for it only on the SIGUSR1/SIGUSR2 handlers that change -P at run time; 0 leaves those handlers without it. gnulib has no O_SEARCH on QNX and falls back to O_RDONLY, so it opens directories without O_DIRECTORY, and QNX then refuses fchdir()/openat() on such a descriptor with ENOTDIR ("Not a directory"; the same as in tar).
-- QNX's faccessat() fails with flags (AT_EACCESS): use gnulib's own. A cross build cannot run gnulib's getcwd() probes and then replaces getcwd() with an implementation that walks ".." with openat(), which QNX refuses (ENOTDIR): every relative name failed with "Not a directory". QNX's own getcwd() is fine, getcwd(NULL, 0) included (hazard 102).
+- QNX's faccessat() fails with flags (AT_EACCESS): use gnulib's own. A cross build cannot run gnulib's getcwd() probes and then replaces getcwd() with an implementation that walks ".." with openat(), which QNX refuses (ENOTDIR): every relative name failed with "Not a directory". QNX's own getcwd() is fine, getcwd(NULL, 0) included (hazard 102). In QNX the "C" locale is UTF-8 too (MB_CUR_MAX 6). configure guesses, when cross-compiling, that mbrtowc() needs the replacement that takes each byte of the C locale as a character; with it a regular expression with a character outside ASCII matched nothing.
 
 Or all of steps 2–4 at once: `./scripts/qnxbuild -a $QNX_ARCH findutils`.
 
@@ -216,9 +218,11 @@ Results recorded in [`tests/results/`](../../tests/results/) (`scripts/record-re
 | aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | findutils 4.11.0-r1 | ✅ PASS | 2026-12-02 | [log](../../tests/logs/8.0.6/aarch64le/findutils-4.11.0-r1.log) |
 | aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | findutils 4.11.0-r2 | ✅ PASS | 2026-12-12 | [log](../../tests/logs/8.0.6/aarch64le/findutils-4.11.0-r2.log) |
 | aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | findutils 4.11.0-r3 | ✅ PASS | 2026-12-25 | [log](../../tests/logs/8.0.6/aarch64le/findutils-4.11.0-r3.log) |
+| aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | findutils 4.11.0-r4 | ✅ PASS | 2027-01-01 | [log](../../tests/logs/8.0.6/aarch64le/findutils-4.11.0-r4.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | findutils 4.11.0-r1 | ✅ PASS | 2026-12-02 | [log](../../tests/logs/8.0.6/x86_64/findutils-4.11.0-r1.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | findutils 4.11.0-r2 | ✅ PASS | 2026-12-12 | [log](../../tests/logs/8.0.6/x86_64/findutils-4.11.0-r2.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | findutils 4.11.0-r3 | ✅ PASS | 2026-12-25 | [log](../../tests/logs/8.0.6/x86_64/findutils-4.11.0-r3.log) |
+| x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | findutils 4.11.0-r4 | ✅ PASS | 2026-12-31 | [log](../../tests/logs/8.0.6/x86_64/findutils-4.11.0-r4.log) |
 
 The targets are stock QNX SDP 8.0 QEMU images; [docs/qemu-test-vms.md](../../docs/qemu-test-vms.md) shows how to build the same ones and run the same commands yourself.
 
@@ -251,7 +255,12 @@ CFLAGS_APPEND="-DSA_RESTART=0 -DO_SEARCH=O_DIRECTORY"
 # with an implementation that walks ".." with openat(), which QNX refuses
 # (ENOTDIR): every relative name failed with "Not a directory". QNX's own
 # getcwd() is fine, getcwd(NULL, 0) included (hazard 102).
-CONF_ENV=( ac_cv_func_faccessat=no gl_cv_func_getcwd_null=yes gl_cv_func_getcwd_path_max=yes )
+# In QNX the "C" locale is UTF-8 too (MB_CUR_MAX 6). configure guesses, when
+# cross-compiling, that mbrtowc() needs the replacement that takes each byte of
+# the C locale as a character; with it a regular expression with a character
+# outside ASCII matched nothing.
+CONF_ENV=( gl_cv_func_mbrtowc_C_locale_sans_EILSEQ=yes gl_cv_func_mbrtoc32_C_locale_sans_EILSEQ=yes
+  ac_cv_func_faccessat=no gl_cv_func_getcwd_null=yes gl_cv_func_getcwd_path_max=yes )
 ```
 </details>
 

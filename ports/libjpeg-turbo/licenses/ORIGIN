@@ -1,0 +1,4 @@
+# libjpeg-turbo 3.2.2: license texts, copied unchanged from libjpeg-turbo-3.2.2-orig.tar.gz
+# file<TAB>path in the source<TAB>sha256
+LICENSE.md	libjpeg-turbo-3.2.2/LICENSE.md	ba6bceebcba0fdd35488477c2cca8c4632ce82c74dbfbc87d886ce6fc4433579
+THIRD-PARTY-LICENSES.txt	texts of bundled third-party directories, joined (the ==== line before each is its path)	0d6a3fb3dd9a78fe5bd7b3ffa7b41cc8b2310172697c5eb024b09cd1c8ff8d15

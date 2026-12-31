@@ -1,0 +1,6 @@
+# libmicrohttpd 1.0.11: license texts, copied unchanged from libmicrohttpd-1.0.11-orig.tar.gz
+# file<TAB>path in the source<TAB>sha256
+COPYING	libmicrohttpd-1.0.11/COPYING	7399547209438c93f9b90297954698773d4846cea44cde5ca982c84c45952a3b
+doc/fdl-1.3.texi	libmicrohttpd-1.0.11/doc/fdl-1.3.texi	a7e43ea88ee8fc4722d38482fd1a14c12bfbe2f0512d61980c810627b19cdce5
+doc/gpl-2.0.texi	libmicrohttpd-1.0.11/doc/gpl-2.0.texi	4fcd2e11e4acca58fa4a7abee6e6d6c2ee94906a980e68d291cf7083e5c0bf09
+doc/lgpl.texi	libmicrohttpd-1.0.11/doc/lgpl.texi	c178a9619bbb12b2faf2e12e1195809e885f809c8341158ca92d3a475cc2247b

@@ -1,0 +1,7 @@
+# python3-opencv 4.14.0: license texts, copied unchanged from opencv-4.14.0-orig.tar.gz
+# file<TAB>path in the source<TAB>sha256
+COPYRIGHT	opencv-4.14.0/COPYRIGHT	854538f426422b0f989a5e5b7641e5943753d10ef29ea54901dcd36039e43f58
+LICENSE	opencv-4.14.0/LICENSE	cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30
+doc/LICENSE_BSD.txt	opencv-4.14.0/doc/LICENSE_BSD.txt	a5a7cf90fe5ac9763baad852cf69cf9d9b89bff934a679fdc5c8fcecaeba9a25
+doc/LICENSE_CHANGE_NOTICE.txt	opencv-4.14.0/doc/LICENSE_CHANGE_NOTICE.txt	b2255f81ae7162e36550daefe432c72a8506cfc1b954897dbc553ed5160ad4b8
+THIRD-PARTY-LICENSES.txt	texts of bundled third-party directories, joined (the ==== line before each is its path)	fe2a937c64b67331b244e2a0b10aedc5d2c6b370024399554babb2751337e5d5

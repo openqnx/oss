@@ -1,0 +1,26 @@
+QNX: uid_t and gid_t are signed 32-bit integers; std::fs::Metadata has them
+as u32 everywhere.
+
+--- a/src/modules/utils/directory_nix.rs
++++ b/src/modules/utils/directory_nix.rs
+@@ -25,9 +25,9 @@
+         return Ok(true);
+     }
+ 
+-    if meta.uid() == euid.as_raw() {
++    if meta.uid() == euid.as_raw() as u32 {
+         Ok(perms & u32::from(Mode::S_IWUSR.bits()) != 0)
+-    } else if (meta.gid() == Gid::effective().as_raw())
++    } else if (meta.gid() == Gid::effective().as_raw() as u32)
+         || (get_supplementary_groups().contains(&meta.gid()))
+     {
+         Ok(perms & u32::from(Mode::S_IWGRP.bits()) != 0)
+@@ -41,7 +41,7 @@
+     nix::unistd::getgroups()
+         .unwrap_or_default()
+         .into_iter()
+-        .map(nix::unistd::Gid::as_raw)
++        .map(|gid| gid.as_raw() as u32)
+         .collect()
+ }
+ 

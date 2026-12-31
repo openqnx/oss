@@ -1,0 +1,9 @@
+sane-backends 1.4.0 for QNX SDP 8.0.6, built by the openqnx/oss project (https://github.com/openqnx/oss)
+
+This is a modified version, not the original distribution.
+Original source: https://gitlab.com/-/project/429008/uploads/843c156420e211859e974f78f64c3ea3/sane-backends-1.4.0.tar.gz
+
+Changes (ports/sane-backends/, date of the last change of each patch):
+- 2026-12-29 patches/0001-qnx-min-max-macros.patch: Undefine QNX's min() and max() macros before functions of those names.
+- 2026-12-29 patches/0002-qnx-umax-pp-xopen-source.patch: umax_pp tool: do not define an empty _XOPEN_SOURCE on QNX.
+- 2026-12-29 patches/0003-net-without-avahi.patch: net: do not lock the Avahi thread when there is none

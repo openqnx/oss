@@ -1,0 +1,9 @@
+python3-torch 2.16.0 for QNX SDP 8.0.6, built by the openqnx/oss project (https://github.com/openqnx/oss)
+
+This is a modified version, not the original distribution.
+Original source: https://github.com/pytorch/pytorch.git (v2.16.0)
+
+Changes (ports/python3-torch/, date of the last change of each patch):
+- 2026-12-29 patches/0001-dataloader-sa-restart.patch: DataLoader: SA_RESTART on QNX
+- 2026-12-29 patches/0002-byte-order-qnx-swap-value.patch: byte_order.h: byte swaps that return a value on QNX
+- 2026-12-29 patches/0003-libtorchless-use-rpc-with-distributed.patch: torch_python: USE_RPC only with USE_DISTRIBUTED when libtorch is prebuilt

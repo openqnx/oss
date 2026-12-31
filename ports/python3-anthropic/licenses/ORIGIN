@@ -1,0 +1,5 @@
+# python3-anthropic 2.25.0: license texts, copied unchanged from https://files.pythonhosted.org/packages/e6/8a/7ac63290666f8aaa5899d4dee6e89cf8d75076160d3c593a8af5c31b89f7/anthropic-2.25.0-py3-none-any.whl
+# file<TAB>path in the source<TAB>sha256
+LICENSE	anthropic-2.25.0.dist-info/licenses/LICENSE	7fc343be7ec189b803c1872267cbaf0381b12ffdb22d972b8ea7b21b262ba563
+LICENSE-MIT	anthropic-2.25.0.dist-info/licenses/LICENSE-MIT	9c2718ac0c8a3f790fdbd68a05126a3b83371c3c4ffc17de2cc453efdd46bcf5
+THIRD-PARTY-LICENSES.txt	texts of bundled third-party directories, joined (the ==== line before each is its path)	c67656c21bd5fb81ce62627b11da516d1fb7d9db2a7fbf58e487d0d796d74572

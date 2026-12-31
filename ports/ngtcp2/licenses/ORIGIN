@@ -1,0 +1,4 @@
+# ngtcp2 1.27.1: license texts, copied unchanged from https://github.com/ngtcp2/ngtcp2.git v1.27.1
+# file<TAB>path in the source<TAB>sha256
+COPYING	top/COPYING	542dd526d2ea23565f0571cc68df6f05ed11248a90ff0f32de19d8ba589db513
+THIRD-PARTY-LICENSES.txt	texts of bundled third-party directories, joined (the ==== line before each is its path)	a7a2d625ec0963fd88627c309f7f43008945cc4b03fcb2352d898bd09f3fc52f

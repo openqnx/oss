@@ -1,0 +1,9 @@
+patchelf 0.19.3 for QNX SDP 8.0.6, built by the openqnx/oss project (https://github.com/openqnx/oss)
+
+This is a modified version, not the original distribution.
+Original source: https://github.com/NixOS/patchelf.git (0.19.3)
+
+Changes (ports/patchelf/, date of the last change of each patch):
+- 2026-12-16 patches/0001-qnx-et-exec-header-load-executable.patch: Keep the first PT_LOAD of a non-PIE executable executable on QNX.
+- 2026-12-16 patches/0002-qnx-interp-in-first-load.patch: Keep the interpreter path in the first PT_LOAD on QNX.
+- 2026-12-16 patches/0003-qnx-resolution-cache-load-writable.patch: Make the resolution cache's PT_LOAD writable on QNX.

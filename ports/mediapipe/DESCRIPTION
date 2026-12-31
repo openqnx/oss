@@ -1,1 +1,1 @@
-MediaPipe perception pipelines with TensorFlow Lite inference on the CPU: the vision tasks' C API and QNX's hand tracking examples, with the QNX port from qnx-ports
+MediaPipe perception pipelines with LiteRT inference on the CPU: the vision tasks' C API and QNX's hand tracking example

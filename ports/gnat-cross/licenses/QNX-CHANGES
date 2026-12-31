@@ -1,0 +1,16 @@
+gnat-cross 14.3.0 for QNX SDP 8.0.6, built by the openqnx/oss project (https://github.com/openqnx/oss)
+
+This is a modified version, not the original distribution.
+Original source: https://ftp.gnu.org/gnu/gcc/gcc-14.3.0/gcc-14.3.0.tar.xz
+
+Changes (ports/gnat-cross/, date of the last change of each patch):
+- 2026-12-22 patches/0001-gcc-aarch64-nto-target.patch: Why: upstream GCC has no compiler target for aarch64 QNX Neutrino (config.gcc
+- 2026-12-22 patches/0002-libgcc-aarch64-nto.patch: Why: libgcc needs a config.host entry for the new target (crtbegin/crtend
+- 2026-12-22 patches/0003-ada-makefile-rtl-versioned-triple.patch: Why: the Ada run-time selection matches target_os against %qnx, which fits
+- 2026-12-22 patches/0004-ada-qnx8-64bit-struct-layouts.patch: Why: three records in System.OS_Interface for QNX do not match the 64-bit
+- 2026-12-22 patches/0005-ada-qnx8-alternate-signal-stack.patch: Why: a stack overflow in an Ada program on QNX 8 killed the process (exit
+- 2026-12-22 patches/0006-gcc-x86_64-nto-target.patch: Why: GCC has no x86-64 QNX Neutrino compiler target either (config.gcc's
+- 2026-12-22 patches/0007-libgcc-x86_64-nto.patch: Why: libgcc needs a config.host entry for x86_64-*-nto-qnx*: crtbegin/crtend
+- 2026-12-22 patches/0008-ada-x86_64-qnx-runtime.patch: Why: the Ada run-time has QNX support for ARM and AArch64 only. x86-64 QNX
+- 2026-12-29 patches/0009-stddef-use-qnx-header.patch: Why: <sys/platform.h> of QNX defines __SIZE_T and similar macros, which GCC's own
+- 2026-12-29 patches/0010-ada-qnx-unix-runtime-code.patch: Why: three C files of the Ada run-time choose their POSIX code with

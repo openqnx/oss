@@ -1,0 +1,4 @@
+# sdl3-net 3.2.0: license texts, copied unchanged from sdl3-net-3.2.0-orig.tar.gz
+# file<TAB>path in the source<TAB>sha256
+LICENSE.txt	sdl3-net-3.2.0/LICENSE.txt	1c040b8271b37e5076359f8fd54240e371114112924d2df81ef87c7d6a1dfdfd
+THIRD-PARTY-LICENSES.txt	texts of bundled third-party directories, joined (the ==== line before each is its path)	6a1739e4ebb8c51089facaba434c75c3a33f8d9d91b7ca85e24c8ccf3a8273d8

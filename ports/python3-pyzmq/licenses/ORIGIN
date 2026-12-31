@@ -1,0 +1,5 @@
+# python3-pyzmq 27.3.0: license texts, copied unchanged from pyzmq-27.3.0.tar.gz
+# file<TAB>path in the source<TAB>sha256
+LICENSE.md	pyzmq-27.3.0/LICENSE.md	c0cf5f5c03f8d6772f7a271df1cb671054578bd3d79527c72fc1f28f8cc72a7a
+licenses/LICENSE.tornado.txt	pyzmq-27.3.0/licenses/LICENSE.tornado.txt	cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30
+THIRD-PARTY-LICENSES.txt	texts of bundled third-party directories, joined (the ==== line before each is its path)	7932c76e6c871b03844b2d7808afa96d627e0ed97bce3174fc692cdb4909ec04

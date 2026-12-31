@@ -1,0 +1,7 @@
+wakaama 20260526 for QNX SDP 8.0.6, built by the openqnx/oss project (https://github.com/openqnx/oss)
+
+This is a modified version, not the original distribution.
+Original source: https://github.com/eclipse-wakaama/wakaama.git (snapshots/2026-05-26)
+
+Changes (ports/wakaama/, date of the last change of each patch):
+- 2026-12-04 patches/0001-qnx-tinydtls-random-from-dev-urandom.patch: tinydtls on QNX: random bytes from /dev/urandom

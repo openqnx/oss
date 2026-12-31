@@ -1,0 +1,5 @@
+# mlpack 4.9.0: license texts, copied unchanged from https://github.com/mlpack/mlpack.git 4.9.0
+# file<TAB>path in the source<TAB>sha256
+COPYRIGHT.txt	top/COPYRIGHT.txt	7edac432dd61dd58146391c71c8e52420bd3b8842cdee91f10b1e9529eadb05e
+LICENSE.txt	top/LICENSE.txt	434ceba584391c374b503a46325906ee34ddb5700c7e63152d7c7cdaa05bcb30
+THIRD-PARTY-LICENSES.txt	texts of bundled third-party directories, joined (the ==== line before each is its path)	6ee955471339df8f4d428131429c2ea8ff61b62a6f10110f58dfc04ce2310184

@@ -1,0 +1,73 @@
+Do not pass a null pointer to a "%s" conversion in the log.
+
+The log prints values that can be missing: environment variables that are not
+set, the format name of a file that is no archive. glibc prints "(null)" for a
+null pointer; the QNX C library reads the address, and the program ended with a
+signal before it showed anything. On QNX the log macros replace a null string
+by that text.
+
+Upstream-Status: suitable for upstream
+
+diff --git a/src/base/lnav_log.hh b/src/base/lnav_log.hh
+--- a/src/base/lnav_log.hh
++++ b/src/base/lnav_log.hh
+@@ -168,10 +168,58 @@
+ extern std::optional<const struct termios*> lnav_log_orig_termios;
+ extern enum lnav_log_level_t lnav_log_level;
+ 
++namespace lnav::log_details {
++// glibc and macOS print "(null)" for a null pointer given to "%s"; elsewhere
++// it ends the program.  Give those the text.
++template<typename T>
++inline T
++printable(T value)
++{
++    return value;
++}
++
++inline const char*
++printable(const char* value)
++{
++    return value != nullptr ? value : "(null)";
++}
++
++inline const char*
++printable(char* value)
++{
++    return value != nullptr ? value : "(null)";
++}
++
++inline const unsigned char*
++printable(const unsigned char* value)
++{
++    return value != nullptr
++        ? value
++        : reinterpret_cast<const unsigned char*>("(null)");
++}
++
++template<typename... Args>
++inline void
++log_msg_printable(lnav_log_level_t level,
++                  const char* src_file,
++                  int line_number,
++                  const char* fmt,
++                  Args... args)
++{
++    ::log_msg(level, src_file, line_number, fmt, printable(args)...);
++}
++}  // namespace lnav::log_details
++
++#ifdef __QNX__
++#    define log_msg_checked lnav::log_details::log_msg_printable
++#else
++#    define log_msg_checked log_msg
++#endif
++
+ #define log_msg_wrapper(level, fmt...) \
+     do { \
+         if (lnav_log_level <= level) { \
+-            log_msg(level, __FILE__, __LINE__, fmt); \
++            log_msg_checked(level, __FILE__, __LINE__, fmt); \
+         } \
+     } while (false)
+ 

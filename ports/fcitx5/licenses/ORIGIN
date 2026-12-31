@@ -1,0 +1,5 @@
+# fcitx5 5.1.25: license texts, copied unchanged from fcitx5-5.1.25-orig.tar.gz
+# file<TAB>path in the source<TAB>sha256
+LICENSES/LGPL-2.1-or-later.txt	fcitx5-5.1.25/LICENSES/LGPL-2.1-or-later.txt	1ccf09bf2f598308df4bed9cd8e9657dc5cd0973d2800318f2e241486e2edf3f
+LICENSES/Unicode-DFS-2016.txt	fcitx5-5.1.25/LICENSES/Unicode-DFS-2016.txt	a307313c2500d85dec8b3dd7e86b17e5dc08b6bda00daebe4d68f7d36beda42d
+THIRD-PARTY-LICENSES.txt	texts of bundled third-party directories, joined (the ==== line before each is its path)	d07626309923bd6946cdae6bdb0aee5870e51abd879460aa3c995a3b7247b074

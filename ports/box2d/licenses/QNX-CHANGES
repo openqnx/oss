@@ -1,0 +1,7 @@
+box2d 3.2.0 for QNX SDP 8.0.6, built by the openqnx/oss project (https://github.com/openqnx/oss)
+
+This is a modified version, not the original distribution.
+Original source: https://github.com/erincatto/box2d.git (v3.2.0)
+
+Changes (ports/box2d/, date of the last change of each patch):
+- 2026-12-31 patches/0001-qnx-posix-timer-and-threads.patch: timer: use the POSIX implementation on QNX

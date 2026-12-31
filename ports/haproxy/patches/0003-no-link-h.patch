@@ -1,0 +1,20 @@
+tools: no <link.h> on QNX
+
+This is a change for QNX, which has no <link.h>. What tools.c uses there,
+dladdr() and dlsym(), comes from <dlfcn.h>.
+
+Upstream-Status: Pending
+
+--- a/src/tools.c
++++ b/src/tools.c
+@@ -13,8 +13,10 @@
+ #if (defined(__ELF__) && !defined(__linux__)) || defined(USE_DL)
+ #define _GNU_SOURCE
+ #include <dlfcn.h>
++#if !defined(__QNX__)
+ #include <link.h>
+ #endif
++#endif
+ 
+ #if defined(__FreeBSD__)
+ #include <sys/param.h>

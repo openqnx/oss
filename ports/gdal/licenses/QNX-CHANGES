@@ -1,0 +1,9 @@
+gdal 3.13.4 for QNX SDP 8.0.6, built by the openqnx/oss project (https://github.com/openqnx/oss)
+
+This is a modified version, not the original distribution.
+Original source: https://github.com/OSGeo/gdal/releases/download/v3.13.4/gdal-3.13.4.tar.xz
+
+Changes (ports/gdal/, date of the last change of each patch):
+- 2026-12-16 patches/0001-qnx-no-dirent-d-type.patch: Do not read dirent.d_type on QNX: stat the entry, as on Solaris and Haiku.
+- 2026-12-16 patches/0002-json-c-include-path.patch: gdal: include json-c as <json-c/json.h>.
+- 2026-12-16 patches/0003-qnx-sys-link-h.patch: gdal: QNX declares dl_iterate_phdr() in <sys/link.h>.

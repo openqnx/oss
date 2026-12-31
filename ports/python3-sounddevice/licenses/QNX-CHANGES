@@ -1,0 +1,7 @@
+python3-sounddevice 0.5.6 for QNX SDP 8.0.6, built by the openqnx/oss project (https://github.com/openqnx/oss)
+
+This is a modified version, not the original distribution.
+Original source: https://files.pythonhosted.org/packages/ec/db/0c890e2d9aab9ba284021efc02e1d3aebfecab1b611762d7434602209bcf/sounddevice-0.5.6.tar.gz
+
+Changes (ports/python3-sounddevice/, date of the last change of each patch):
+- 2026-11-10 patches/0001-qnx-portaudio-soname.patch: Open PortAudio by its soname on QNX, where find_library() finds nothing

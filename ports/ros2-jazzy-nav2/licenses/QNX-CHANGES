@@ -1,0 +1,11 @@
+ros2-jazzy-nav2 20260128 for QNX SDP 8.0.6, built by the openqnx/oss project (https://github.com/openqnx/oss)
+
+This is a modified version, not the original distribution.
+
+Changes (ports/ros2-jazzy-nav2/, date of the last change of each patch):
+- 2026-12-25 repo-patches/nav2_costmap_2d-eigen-5-version-range.patch: nav2_costmap_2d: accept Eigen 5
+- ? repo-patches/navigation2-xtensor-0.28-ceres.patch: navigation2: build with this tree's xtensor 0.28 and Ceres
+- 2026-11-10 repo-patches/opennav_docking-qnx-libcxx-warnings.patch: opennav_docking: no -Werror for libc++'s null-dereference warnings on QNX
+- 2026-11-10 repo-patches/robot_localization-qnx-geographiclib.patch: robot_localization: find GeographicLib without its config on QNX
+
+Further changes are made by do_patch() in ports/ros2-jazzy-nav2/recipe.sh (2026-12-25).

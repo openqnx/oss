@@ -1,0 +1,4 @@
+# ed 1.22.6: license texts, copied unchanged from ed-1.22.6-orig.tar.gz
+# file<TAB>path in the source<TAB>sha256
+COPYING	ed-1.22.6/COPYING	022e9c2e9cc1aac3622313df6f971fbb39c1d1b0cb45324c16b8a1fe231c5ea6
+doc/fdl.texi	ed-1.22.6/doc/fdl.texi	a7e43ea88ee8fc4722d38482fd1a14c12bfbe2f0512d61980c810627b19cdce5

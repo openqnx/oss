@@ -1,0 +1,4 @@
+# busybox 1.38.0: license texts, copied unchanged from busybox-1.38.0-orig.tar.gz
+# file<TAB>path in the source<TAB>sha256
+LICENSE	busybox-1.38.0/LICENSE	bbfc9843646d483c334664f651c208b9839626891d8f17604db2146962f43548
+THIRD-PARTY-LICENSES.txt	texts of bundled third-party directories, joined (the ==== line before each is its path)	fb69a05006337669d61d9c96c83cd8ae0c0161276cc0f6ed0750a94105178728

@@ -1,0 +1,14 @@
+python3 3.14.0 for QNX SDP 8.0.6, built by the openqnx/oss project (https://github.com/openqnx/oss)
+
+This is a modified version, not the original distribution.
+Original source: https://www.python.org/ftp/python/3.14.0/Python-3.14.0.tar.xz
+
+Changes (ports/python3/, date of the last change of each patch):
+- 2026-10-30 patches/0001-qnx-support.patch: CPython: build for QNX.
+- 2026-11-01 patches/0002-qnx-dirfd-o-directory.patch: QNX: open directory fds for scandir/*at with O_DIRECTORY (shutil.rmtree, os.fwalk)
+- 2026-12-16 patches/0003-qnx-epoll-selector-close-empty.patch: QNX: EpollSelector.close() unregisters its file descriptors first.
+- 2026-12-16 patches/0004-qnx-asyncio-no-siginterrupt.patch: QNX: asyncio add_signal_handler() works without signal.siginterrupt().
+- 2026-12-16 patches/0005-qnx-asyncio-iov-max.patch: QNX: asyncio sendmsg() with sysconf(SC_IOV_MAX) = -1.
+- 2026-12-16 patches/0006-qnx-composite-locale-name.patch: QNX: locale.setlocale()/getlocale() answer with the category's own name, not QNX's composite state.
+- 2026-12-16 patches/0007-qnx-asyncio-pipe-write-end.patch: QNX: asyncio, the write end of a pipe watched for reading.
+- 2026-12-24 patches/0008-ssl-openssl-4.patch: _ssl: build against OpenSSL 4

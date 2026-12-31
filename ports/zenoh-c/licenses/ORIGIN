@@ -1,0 +1,5 @@
+# zenoh-c 1.10.2: license texts, copied unchanged from zenoh-c-1.10.2-orig.tar.gz
+# file<TAB>path in the source<TAB>sha256
+LICENSE	zenoh-c-1.10.2/LICENSE	01a44774f7b1a453595c7c6d7f7308284ba6a1059dc49e14dad6647e1d44a338
+NOTICE.md	zenoh-c-1.10.2/NOTICE.md	ce71024d9e85cd28e31b023859531c447c7ef16063a2ea2979d412c6680858ed
+THIRD-PARTY-CRATES.txt	collected from the Rust crates it names	f767da274353e230efe9d799c47acdb5e54dbbe3c5441bdec638284c615dd43f

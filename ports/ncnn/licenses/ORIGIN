@@ -1,0 +1,4 @@
+# ncnn 20261020: license texts, copied unchanged from ncnn-20261020-orig.tar.gz
+# file<TAB>path in the source<TAB>sha256
+LICENSE.txt	ncnn-20261020/LICENSE.txt	7c974bac98848df46be1af5bdaa3c3c9c01f6082a90f55caeb7f60c6208aa255
+THIRD-PARTY-LICENSES.txt	texts of bundled third-party directories, joined (the ==== line before each is its path)	5be425ac8bb88bf77640c98408eb9aafbd4fc2b08760ff3a2e805d9f2f4cbc3d

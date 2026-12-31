@@ -1,0 +1,20 @@
+# ktx-software 4.4.2: license texts, copied unchanged from ktx-software-4.4.2-orig.tar.gz
+# file<TAB>path in the source<TAB>sha256
+LICENSE.md	ktx-software-4.4.2/LICENSE.md	0f92b4ce771585dfebc963ede074a30b4431b9e327911db44097d83ccf372128
+LICENSES/Apache-2.0.txt	ktx-software-4.4.2/LICENSES/Apache-2.0.txt	44b0a56e80b41a1b0a6bd1292515e806539fd97b30be54c2719e6c763190ab57
+LICENSES/BSD-1-Clause.txt	ktx-software-4.4.2/LICENSES/BSD-1-Clause.txt	9f213b0e6f1b624e6b16c379486a77368a911f8cec17d9ebe4b859487adc79a4
+LICENSES/BSD-2-Clause.txt	ktx-software-4.4.2/LICENSES/BSD-2-Clause.txt	b992a2e547b7ec8f02dc5d67fe3887d441f5749d31865ce2d6d835e52f0c4292
+LICENSES/BSD-3-Clause.txt	ktx-software-4.4.2/LICENSES/BSD-3-Clause.txt	f2acfc9738e37a0a49bc376ebac221a847867b367ee9a49fa198b4389dcd9cc9
+LICENSES/BSL-1.0.txt	ktx-software-4.4.2/LICENSES/BSL-1.0.txt	c9bff75738922193e67fa726fa225535870d2aa1059f91452c411736284ad566
+LICENSES/CC-BY-3.0.txt	ktx-software-4.4.2/LICENSES/CC-BY-3.0.txt	2ce14c211adf07f0caa772c22c7e89d49bd4c117463bfba30c22ccfa2fc88491
+LICENSES/CC-BY-4.0.txt	ktx-software-4.4.2/LICENSES/CC-BY-4.0.txt	767b617e6eaed886c24153a5edb2e48367cf761aac6757ea46ca99d0b931722a
+LICENSES/CC0-1.0.txt	ktx-software-4.4.2/LICENSES/CC0-1.0.txt	40b7eb1e9ca7bd79c4cc334a3cac6258d936c5b4461484dfed40293b9d5b61c2
+LICENSES/LicenseRef-Cesium-Trademark-Terms.txt	ktx-software-4.4.2/LICENSES/LicenseRef-Cesium-Trademark-Terms.txt	21d6bec6d5c9a4a52429f4c59489abbe9093703d4abfd5ea5ffd2e9cf5934448
+LICENSES/LicenseRef-ETCSLA.txt	ktx-software-4.4.2/LICENSES/LicenseRef-ETCSLA.txt	8981db93abcb592e59b519efca75a3573af98a6390e93aa45cc0c4c8edb1c819
+LICENSES/LicenseRef-HI-Trademark.txt	ktx-software-4.4.2/LICENSES/LicenseRef-HI-Trademark.txt	4f937797a70963a7d03dc55960770dccb04726816cd2e440e5135448f20be03a
+LICENSES/LicenseRef-Kodak.txt	ktx-software-4.4.2/LICENSES/LicenseRef-Kodak.txt	1dd8d9721d8f047dc1e4c6fe261a5bd70df7262289c44b1cdd962c1d9b54f984
+LICENSES/LicenseRef-PNGSuite.txt	ktx-software-4.4.2/LICENSES/LicenseRef-PNGSuite.txt	612c7319dd68c7b9f9522fcee166191745ee8244b0e1801b6fd658f788839f86
+LICENSES/LicenseRef-fmt.txt	ktx-software-4.4.2/LICENSES/LicenseRef-fmt.txt	07580f2a3b35709ce703d523f447b242f6dfec7582a8c0df102c7fa2849375f8
+LICENSES/MIT.txt	ktx-software-4.4.2/LICENSES/MIT.txt	8f25018489d6fe0dec34a352314c38dc146247b7de65735790f4398a92afa84b
+LICENSES/Zlib.txt	ktx-software-4.4.2/LICENSES/Zlib.txt	2259b985e96b3fec86eae5afc92e05691d9540073b3fb91cc06c120c507be9a0
+THIRD-PARTY-LICENSES.txt	texts of bundled third-party directories, joined (the ==== line before each is its path)	1c7b5bed7925a7015319c691287a24288f516fbb6fb90cdbcd1edf866ba3ff0b

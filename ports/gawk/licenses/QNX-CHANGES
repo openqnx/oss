@@ -1,0 +1,7 @@
+gawk 5.4.2 for QNX SDP 8.0.6, built by the openqnx/oss project (https://github.com/openqnx/oss)
+
+This is a modified version, not the original distribution.
+Original source: https://ftp.gnu.org/gnu/gawk/gawk-5.4.2.tar.xz
+
+Changes (ports/gawk/, date of the last change of each patch):
+- 2026-11-22 patches/0001-aports-fix-qnx.patch: QNX change from QNX's aports (core/gawk/fix-qnx.patch).

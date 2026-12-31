@@ -1,0 +1,4 @@
+# libsamplerate 0.2.2: license texts, copied unchanged from libsamplerate-0.2.2-orig.tar.gz
+# file<TAB>path in the source<TAB>sha256
+COPYING	libsamplerate-0.2.2/COPYING	2c1f76ce2effdddb425018405d5690c0b1ab4e6976e35296b0a6db65c5e1a55d
+docs/license.md	libsamplerate-0.2.2/docs/license.md	9722032e4b5684f0ecd399480183a9029623636add1e9515621defaf8dbcf3ed

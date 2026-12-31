@@ -1,0 +1,7 @@
+kineto 0-git-20250214 for QNX SDP 8.0.6, built by the openqnx/oss project (https://github.com/openqnx/oss)
+
+This is a modified version, not the original distribution.
+Original source: https://github.com/pytorch/kineto.git (a054a4be0db117c579a21747debf19c863631f26)
+
+Changes (ports/kineto/, date of the last change of each patch):
+- 2026-12-05 patches/0001-qnx-from-qnx-ports.patch: Support QNX.

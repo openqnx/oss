@@ -1,0 +1,9 @@
+tmux 3.8a for QNX SDP 8.0.6, built by the openqnx/oss project (https://github.com/openqnx/oss)
+
+This is a modified version, not the original distribution.
+Original source: https://github.com/tmux/tmux/releases/download/3.8a/tmux-3.8a.tar.gz
+
+Changes (ports/tmux/, date of the last change of each patch):
+- 2026-11-22 patches/0001-qnx-sa-restart-iov-max.patch: Provide SA_RESTART and IOV_MAX on QNX.
+- 2026-11-22 patches/0002-qnx-daemon-keeps-fds.patch: QNX daemon(1, 0) closes all descriptors: keep the client socketpair
+- 2026-11-22 patches/0003-qnx-event-no-epoll.patch: QNX: run tmux's event loop on poll(), not libevent's epoll emulation

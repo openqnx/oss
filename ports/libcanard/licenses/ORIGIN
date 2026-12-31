@@ -1,0 +1,4 @@
+# libcanard 5.0.0: license texts, copied unchanged from libcanard-5.0.0-orig.tar.gz
+# file<TAB>path in the source<TAB>sha256
+LICENSE	libcanard-5.0.0/LICENSE	934d5e95989bc74ebdc8f58b1d3be8f5c53eab5cf625145a59fb2fad1d5bb29f
+THIRD-PARTY-LICENSES.txt	texts of bundled third-party directories, joined (the ==== line before each is its path)	daa86e4b4c8136f78512492ef8cbb11bbdafe120f20f6591022278d29ecc4d60

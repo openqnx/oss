@@ -1,0 +1,4 @@
+# zserio 2.20.1: license texts, copied unchanged from zserio-2.20.1-orig.tar.gz
+# file<TAB>path in the source<TAB>sha256
+LICENSE	zserio-2.20.1/LICENSE	d91fb189ae307416d1131b76a9c7e28c657f0a03641340c76ac994fc8119bc46
+THIRD-PARTY-LICENSES.txt	texts of bundled third-party directories, joined (the ==== line before each is its path)	86509c1bba7898a7b5beedbb24a34e2b92966ba417a9404d23bf877262f31da3

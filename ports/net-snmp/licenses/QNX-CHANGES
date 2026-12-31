@@ -1,0 +1,7 @@
+net-snmp 5.9.5.2 for QNX SDP 8.0.6, built by the openqnx/oss project (https://github.com/openqnx/oss)
+
+This is a modified version, not the original distribution.
+Original source: https://downloads.sourceforge.net/project/net-snmp/net-snmp/5.9.5.2/net-snmp-5.9.5.2.tar.gz
+
+Changes (ports/net-snmp/, date of the last change of each patch):
+- 2026-12-31 patches/0001-qnx-uptime.patch: Take the time since the system's start from CLOCK_MONOTONIC on QNX

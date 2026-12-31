@@ -1,0 +1,6 @@
+# python3-cryptography 51.0.1: license texts, copied unchanged from https://files.pythonhosted.org/packages/e5/a7/3c9b78fd33e9c264b88fb9233dba784eb3516c892386b404f93e4cb5c68b/cryptography-51.0.1.tar.gz
+# file<TAB>path in the source<TAB>sha256
+LICENSE	cryptography-51.0.1/LICENSE	3e0c7c091a948b82533ba98fd7cbb40432d6f1a9acbf85f5922d2f99a93ae6bb
+LICENSE.APACHE	cryptography-51.0.1/LICENSE.APACHE	aac73b3148f6d1d7111dbca32099f68d26c644c6813ae1e4f05f6579aa2663fe
+LICENSE.BSD	cryptography-51.0.1/LICENSE.BSD	602c4c7482de6479dd2e9793cda275e5e63d773dacd1eca689232ab7008fb4fb
+THIRD-PARTY-CRATES.txt	collected from the Rust crates it names	9f8dac3740a7509db5332e869675e50cdacc39d980dea9de3d5ecc3a671bb845

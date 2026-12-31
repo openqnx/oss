@@ -1,0 +1,10 @@
+libcupsfilters 2.2.1 for QNX SDP 8.0.6, built by the openqnx/oss project (https://github.com/openqnx/oss)
+
+This is a modified version, not the original distribution.
+Original source: https://github.com/OpenPrinting/libcupsfilters/releases/download/2.2.1/libcupsfilters-2.2.1.tar.xz
+
+Changes (ports/libcupsfilters/, date of the last change of each patch):
+- 2026-12-25 patches/0001-no-generated-test-text-in-all.patch: Do not generate the texttopdf test input as part of "make all".
+- 2026-12-25 patches/0002-bannertopdf-no-open-memstream-typo.patch: bannertopdf: fix the two log calls of the branch without open_memstream().
+- 2026-12-25 patches/0003-pdftoraster-doc-logfunc-uninitialized.patch: pdftoraster: set the log function of the document structure.
+- 2026-12-25 patches/0004-raster-null-content-type-in-log.patch: raster: do not pass a NULL content type to a "%s" of the log function.

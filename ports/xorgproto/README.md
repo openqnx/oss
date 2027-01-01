@@ -1,4 +1,4 @@
-# xorgproto 2026.1
+# xorgproto 2026.2
 
 > X Window System core and extension protocol headers
 
@@ -6,7 +6,7 @@
 
 | | |
 |---|---|
-| Upstream | https://gitlab.freedesktop.org/xorg/proto/xorgproto.git (tag `xorgproto-2026.1`) |
+| Upstream | https://gitlab.freedesktop.org/xorg/proto/xorgproto.git (tag `xorgproto-2026.2`) |
 | Build system | Meson |
 | QNX patches | 0 |
 | Build dependencies | none |
@@ -69,7 +69,7 @@ No other component has to be built first.
 ### 2. Get the upstream source
 
 ```bash
-git clone --depth 1 -b xorgproto-2026.1 --recurse-submodules --shallow-submodules \
+git clone --depth 1 -b xorgproto-2026.2 --recurse-submodules --shallow-submodules \
     https://gitlab.freedesktop.org/xorg/proto/xorgproto.git src/xorgproto
 ```
 
@@ -188,22 +188,24 @@ Results recorded in [`tests/results/`](../../tests/results/) (`scripts/record-re
 | aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | xorgproto 2024.1-r0 | ✅ PASS | 2026-11-21 | [log](../../tests/logs/8.0.6/aarch64le/xorgproto-2024.1-r0.log) |
 | aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | xorgproto 2024.1-r1 | ✅ PASS | 2026-11-28 | [log](../../tests/logs/8.0.6/aarch64le/xorgproto-2024.1-r1.log) |
 | aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | xorgproto 2026.1-r0 | ✅ PASS | 2026-12-12 | [log](../../tests/logs/8.0.6/aarch64le/xorgproto-2026.1-r0.log) |
+| aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | xorgproto 2026.2-r0 | ✅ PASS | 2027-01-01 | [log](../../tests/logs/8.0.6/aarch64le/xorgproto-2026.2-r0.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image | apk:local-dists | xorgproto 2024.1-r0 | ✅ PASS | 2026-10-31 | [log](../../tests/logs/x86_64/xorgproto-2024.1-r0.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image | apk:local-dists | xorgproto 2024.1-r0 | ✅ PASS | 2026-11-01 | [log](../../tests/logs/x86_64/xorgproto-2024.1-r0.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | xorgproto 2024.1-r0 | ✅ PASS | 2026-11-21 | [log](../../tests/logs/8.0.6/x86_64/xorgproto-2024.1-r0.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | xorgproto 2024.1-r1 | ✅ PASS | 2026-11-27 | [log](../../tests/logs/8.0.6/x86_64/xorgproto-2024.1-r1.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | xorgproto 2026.1-r0 | ✅ PASS | 2026-12-12 | [log](../../tests/logs/8.0.6/x86_64/xorgproto-2026.1-r0.log) |
+| x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | xorgproto 2026.2-r0 | ✅ PASS | 2027-01-01 | [log](../../tests/logs/8.0.6/x86_64/xorgproto-2026.2-r0.log) |
 
 The targets are stock QNX SDP 8.0 QEMU images; [docs/qemu-test-vms.md](../../docs/qemu-test-vms.md) shows how to build the same ones and run the same commands yourself.
 
 ## Versions
 
-This recipe builds **2026.1**. Kept from earlier: `2024.1` ([recipe and patches](versions/2024.1/)). Every version stays available: packages in `dists/8.0/<arch>/` (`apk add xorgproto=<version>`), sources in `ported/xorgproto/<version>/`, results per version in `tests/results/`. Newer upstream releases: `scripts/check-updates xorgproto`; port one with `scripts/port-update xorgproto`.
+This recipe builds **2026.2**. Kept from earlier: `2024.1` ([recipe and patches](versions/2024.1/)), `2026.1` ([recipe and patches](versions/2026.1/)). Every version stays available: packages in `dists/8.0/<arch>/` (`apk add xorgproto=<version>`), sources in `ported/xorgproto/<version>/`, results per version in `tests/results/`. Newer upstream releases: `scripts/check-updates xorgproto`; port one with `scripts/port-update xorgproto`.
 
 <details><summary>recipe.sh</summary>
 
 ```bash
-VERSION=2026.1; GIT=https://gitlab.freedesktop.org/xorg/proto/xorgproto.git; REF=xorgproto-2026.1
+VERSION=2026.2; GIT=https://gitlab.freedesktop.org/xorg/proto/xorgproto.git; REF=xorgproto-2026.2
 # Headers only (2024.1 kept in versions/). 2026.1 adds _X_FALLTHROUGH
 # (Xfuncproto.h) and keysyms, includes <poll.h> instead of <sys/poll.h> in
 # Xpoll.h (QNX has both), and widens one pad field in xf86vmproto.h to

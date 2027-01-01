@@ -1,5 +1,9 @@
-# fastfetch 2.73.1: license texts, copied unchanged from https://github.com/fastfetch-cli/fastfetch.git 2.73.1
+# fastfetch 2.74.0: license texts, copied unchanged from https://github.com/fastfetch-cli/fastfetch.git 2.74.0
 # file<TAB>path in the source<TAB>sha256
 LICENSE	top/LICENSE	f30fab2451411172d78522346e91eae63ef1ea11c3487bc9acd0a68acd8c9571
 debian/copyright	top/debian/copyright	29fdc900a7fd94dd04c8550c03196c4e01f260c91c4c65202c698ee64a708c74
 THIRD-PARTY-LICENSES.txt	texts of bundled third-party directories, joined (the ==== line before each is its path)	a7a7458c3fd052a79b240633c2a001ae42d13c29d69305bf7a0f256ba94c03e4
+src/3rdparty/pawnio/COPYING.LGPL-2.1	top/src/3rdparty/pawnio/COPYING.LGPL-2.1	dc626520dcd53a22f727af3ee42c770e56c97a64fe3adb063799d8ab032fe551
+src/3rdparty/sixel/LICENSE	top/src/3rdparty/sixel/LICENSE	f719f01f57fec5dea2103ce3b2443b0d457bac44dcb8989f08885116bae12d18
+src/3rdparty/sixel/LICENSE.sixel	top/src/3rdparty/sixel/LICENSE.sixel	0ca026a0d26e71c6c3c2fae5593eff1d259f3111e88a208644955dec33127432
+src/3rdparty/sixel/LICENSE.pnmcolormap	top/src/3rdparty/sixel/LICENSE.pnmcolormap	6a384889a29be1f449155e38aae113b2e049d56992dea8f31bea644a526d17e9

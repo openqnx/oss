@@ -1,4 +1,4 @@
-# flex 2.7.27
+# flex 2.7.29
 
 > Fast lexical analyser generator (flex) and its libfl
 
@@ -6,8 +6,8 @@
 
 | | |
 |---|---|
-| Upstream | https://github.com/westes/flex/releases/download/v2.7.27/flex-2.7.27.tar.gz |
-| SHA-256 | `f879034ee6878327c88efd6f61a715437113d5a6e072644a652f5461e13a97b3` |
+| Upstream | https://github.com/westes/flex/releases/download/v2.7.29/flex-2.7.29.tar.gz |
+| SHA-256 | `5918cd4acfdf467bb0e22ea5ccec55e863461f451ee3c8209990ac81aa52eb5a` |
 | Build system | GNU Autotools |
 | QNX patches | 1 |
 | Build dependencies | none |
@@ -73,10 +73,10 @@ No other component has to be built first.
 ### 2. Get the upstream source
 
 ```bash
-URL=https://github.com/westes/flex/releases/download/v2.7.27/flex-2.7.27.tar.gz
+URL=https://github.com/westes/flex/releases/download/v2.7.29/flex-2.7.29.tar.gz
 mkdir -p dist src/flex
 curl -fL -o dist/$(basename $URL) $URL
-echo "f879034ee6878327c88efd6f61a715437113d5a6e072644a652f5461e13a97b3  dist/$(basename $URL)" | sha256sum -c -
+echo "5918cd4acfdf467bb0e22ea5ccec55e863461f451ee3c8209990ac81aa52eb5a  dist/$(basename $URL)" | sha256sum -c -
 tar xf dist/$(basename $URL) -C src/flex --strip-components=1
 ```
 
@@ -85,19 +85,20 @@ tar xf dist/$(basename $URL) -C src/flex --strip-components=1
 1 patch(es), each a separate file in [`patches/`](patches/), applied in order:
 
 ```bash
-patch -p1 -d src/flex < ports/flex/patches/0001-int-max-fallback.patch
+patch -p1 -d src/flex < ports/flex/patches/0001-limits-h-always.patch
 ```
 
-**[`0001-int-max-fallback.patch`](patches/0001-int-max-fallback.patch)** — Fix flexint.h's INT_MAX fallback
+**[`0001-limits-h-always.patch`](patches/0001-limits-h-always.patch)** — Include <limits.h> in every build
 
 > When flex is cross compiled, the stage1flex that runs on the build machine
 > is configured by config_for_build.h, which does not define HAVE_LIMITS_H, so
-> flexdef.h leaves <limits.h> out and flexint.h supplies INT_MAX itself:
-> ((int)(~0U)>>1) shifts after the cast and is -1. Since 2.7.27 myctoi() takes
-> any number above INT_MAX as too large, and the build stops at flex's own
-> scanner: "scan.l:742: the repeat count 1 is too large". Shift before the cast.
+> flexdef.h left <limits.h> out. 2.7.29 uses UCHAR_MAX in misc.c, which then is
+> undeclared and stops the build; INT_MAX came from flexint.h's fallback
+> ((int)(~0U)>>1), which is -1, so that flex's own scanner was refused ("the
+> repeat count 1 is too large"). <limits.h> is a C89 header: include it always,
+> as flexdef.h does with the other headers it requires.
 
-Touches: `src/flexint.h` · Upstream status: Pending
+Touches: `src/flexdef.h` · Upstream status: Pending
 
 ### 4. Configure, build and install into the staging tree
 
@@ -215,6 +216,7 @@ Results recorded in [`tests/results/`](../../tests/results/) (`scripts/record-re
 | aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | flex 2.7.22-r0 | ✅ PASS | 2026-12-17 | [log](../../tests/logs/8.0.6/aarch64le/flex-2.7.22-r0.log) |
 | aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | flex 2.7.26-r0 | ✅ PASS | 2026-12-24 | [log](../../tests/logs/8.0.6/aarch64le/flex-2.7.26-r0.log) |
 | aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | flex 2.7.27-r0 | ✅ PASS | 2026-12-30 | [log](../../tests/logs/8.0.6/aarch64le/flex-2.7.27-r0.log) |
+| aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | flex 2.7.29-r0 | ✅ PASS | 2027-01-01 | [log](../../tests/logs/8.0.6/aarch64le/flex-2.7.29-r0.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image | apk:local-dists | flex 2.6.4-r0 | ✅ PASS | 2026-11-04 | [log](../../tests/logs/x86_64/flex-2.6.4-r0.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | flex 2.6.4-r0 | ✅ PASS | 2026-11-21 | [log](../../tests/logs/8.0.6/x86_64/flex-2.6.4-r0.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | flex 2.7.3-r0 | ✅ PASS | 2026-11-24 | [log](../../tests/logs/8.0.6/x86_64/flex-2.7.3-r0.log) |
@@ -225,21 +227,22 @@ Results recorded in [`tests/results/`](../../tests/results/) (`scripts/record-re
 | x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | flex 2.7.22-r0 | ✅ PASS | 2026-12-17 | [log](../../tests/logs/8.0.6/x86_64/flex-2.7.22-r0.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | flex 2.7.26-r0 | ✅ PASS | 2026-12-24 | [log](../../tests/logs/8.0.6/x86_64/flex-2.7.26-r0.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | flex 2.7.27-r0 | ✅ PASS | 2026-12-30 | [log](../../tests/logs/8.0.6/x86_64/flex-2.7.27-r0.log) |
+| x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | flex 2.7.29-r0 | ✅ PASS | 2027-01-01 | [log](../../tests/logs/8.0.6/x86_64/flex-2.7.29-r0.log) |
 
 The targets are stock QNX SDP 8.0 QEMU images; [docs/qemu-test-vms.md](../../docs/qemu-test-vms.md) shows how to build the same ones and run the same commands yourself.
 
 ## Versions
 
-This recipe builds **2.7.27**. Kept from earlier: `2.6.4` ([recipe and patches](versions/2.6.4/)), `2.7.11` ([recipe and patches](versions/2.7.11/)), `2.7.13` ([recipe and patches](versions/2.7.13/)), `2.7.22` ([recipe and patches](versions/2.7.22/)), `2.7.26` ([recipe and patches](versions/2.7.26/)), `2.7.3` ([recipe and patches](versions/2.7.3/)). Every version stays available: packages in `dists/8.0/<arch>/` (`apk add flex=<version>`), sources in `ported/flex/<version>/`, results per version in `tests/results/`. Newer upstream releases: `scripts/check-updates flex`; port one with `scripts/port-update flex`.
+This recipe builds **2.7.29**. Kept from earlier: `2.6.4` ([recipe and patches](versions/2.6.4/)), `2.7.11` ([recipe and patches](versions/2.7.11/)), `2.7.13` ([recipe and patches](versions/2.7.13/)), `2.7.22` ([recipe and patches](versions/2.7.22/)), `2.7.26` ([recipe and patches](versions/2.7.26/)), `2.7.27` ([recipe and patches](versions/2.7.27/)), `2.7.3` ([recipe and patches](versions/2.7.3/)). Every version stays available: packages in `dists/8.0/<arch>/` (`apk add flex=<version>`), sources in `ported/flex/<version>/`, results per version in `tests/results/`. Newer upstream releases: `scripts/check-updates flex`; port one with `scripts/port-update flex`.
 
 <details><summary>recipe.sh</summary>
 
 ```bash
 # flex, the fast lexical analyser generator (scanners from .l files), and
 # libfl (its yywrap/main helpers). Version as in QNX's own package list.
-VERSION=2.7.27
-TARBALL=https://github.com/westes/flex/releases/download/v2.7.27/flex-2.7.27.tar.gz
-SHA256=f879034ee6878327c88efd6f61a715437113d5a6e072644a652f5461e13a97b3
+VERSION=2.7.29
+TARBALL=https://github.com/westes/flex/releases/download/v2.7.29/flex-2.7.29.tar.gz
+SHA256=5918cd4acfdf467bb0e22ea5ccec55e863461f451ee3c8209990ac81aa52eb5a
 BUILDSYS=autotools
 # flex calls m4 at run time to expand its skeleton: the m4 port's
 # /usr/local/bin/m4 (QNX itself ships none), not the build machine's path.

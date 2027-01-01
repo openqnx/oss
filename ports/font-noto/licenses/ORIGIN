@@ -1,3 +1,4 @@
 # font-noto 2026.12.01: license texts, copied unchanged from https://github.com/notofonts/notofonts.github.io/archive/refs/tags/noto-monthly-release-2026.12.01.tar.gz
 # file<TAB>path in the source<TAB>sha256
 OFL.txt	dist/NotoSans-v2.015.zip OFL.txt	cee9892f9f0cc8fe882c9e9537ee6a89621d86ee7ceaf70b02e2b2b1c25c061a
+fonts/LICENSE	top/fonts/LICENSE	f2095b08bed08b23a6fe26112fcd679a2bee3f002eef077eb05d215ed1051bd8

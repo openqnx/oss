@@ -6,9 +6,9 @@
 # written as a launcher in bin/ (qnx_py_scripts).
 # Pure Python: the published wheel is platform independent, so it is
 # installed as released (see scripts/lib/pywheel.sh).
-VERSION=0.32.0
-TARBALL=https://files.pythonhosted.org/packages/1d/88/8ed2c43b269f78ad0bc7537d2ec65492f71fafae2b1569a040895e5a626a/typer-0.32.0-py3-none-any.whl
-SHA256=25b1bb0fc2be6150c178fbb2a81af132e661b0778869a565160aa6224c132105
+VERSION=0.35.0
+TARBALL=https://files.pythonhosted.org/packages/44/b5/7049c6c34a47875a6d5860ed395a4750f1ca8bbacb9b95b9eb1cc184e236/typer-0.35.0-py3-none-any.whl
+SHA256=4c7dfb45d9c21c77873d92bbe2f43d0f13d32a5ecfe4c4ba9fa54c287ecd640e
 # Requires-Dist: pydantic, shellingham, rich, annotated-doc (colorama only on Windows).
 DEPS="python3 python3-pydantic python3-shellingham python3-rich python3-annotated-doc"
 # Python modules are imported, not linked: what they need is named here.

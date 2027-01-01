@@ -1,3 +1,3 @@
-VERSION=5.6.0; GIT=https://github.com/simdjson/simdjson.git; REF=v5.6.0
+VERSION=5.6.1; GIT=https://github.com/simdjson/simdjson.git; REF=v5.6.1
 CMAKE_ARGS_EXTRA=( -DBUILD_SHARED_LIBS=ON -DSIMDJSON_DEVELOPER_MODE=OFF
                    -DCMAKE_POSITION_INDEPENDENT_CODE=ON )

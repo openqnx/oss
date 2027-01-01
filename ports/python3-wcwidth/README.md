@@ -1,4 +1,4 @@
-# python3-wcwidth 0.9.6
+# python3-wcwidth 0.9.7
 
 > Terminal column width of Unicode characters (wcwidth/wcswidth in Python)
 
@@ -6,8 +6,8 @@
 
 | | |
 |---|---|
-| Upstream | https://files.pythonhosted.org/packages/d0/fa/11b9b721d6e4026b4552b5f344e1c115b08684bfb42824d790c060434799/wcwidth-0.9.6-py3-none-any.whl |
-| SHA-256 | `a1e564ff7fc57c735e8d798048c2be7ccad6f6e8caa5e2e44979ec56b98aa85c` |
+| Upstream | https://files.pythonhosted.org/packages/33/e5/74c041fe5fb7f3fa4bce933cafd4a952d7c13f8d64d373d3257579ac6baf/wcwidth-0.9.7-py3-none-any.whl |
+| SHA-256 | `356889beb7130574ee3c3aa84a863cd9b2de1a7d166c40a9c106165ff9b661b4` |
 | Build system | custom (see recipe) |
 | QNX patches | 0 |
 | Build dependencies | [`python3`](../python3/) |
@@ -79,10 +79,10 @@ source ./env.sh aarch64le              # or x86_64; once per shell
 ### 2. Get the upstream source
 
 ```bash
-URL=https://files.pythonhosted.org/packages/d0/fa/11b9b721d6e4026b4552b5f344e1c115b08684bfb42824d790c060434799/wcwidth-0.9.6-py3-none-any.whl
+URL=https://files.pythonhosted.org/packages/33/e5/74c041fe5fb7f3fa4bce933cafd4a952d7c13f8d64d373d3257579ac6baf/wcwidth-0.9.7-py3-none-any.whl
 mkdir -p dist src/python3-wcwidth
 curl -fL -o dist/$(basename $URL) $URL
-echo "a1e564ff7fc57c735e8d798048c2be7ccad6f6e8caa5e2e44979ec56b98aa85c  dist/$(basename $URL)" | sha256sum -c -
+echo "356889beb7130574ee3c3aa84a863cd9b2de1a7d166c40a9c106165ff9b661b4  dist/$(basename $URL)" | sha256sum -c -
 tar xf dist/$(basename $URL) -C src/python3-wcwidth --strip-components=1
 ```
 
@@ -115,7 +115,7 @@ Or all of steps 2–4 at once: `./scripts/qnxbuild -a $QNX_ARCH python3-wcwidth`
 
 ### 5. What it installs
 
-59 files under `/usr/local`.
+60 files under `/usr/local`.
 
 The complete list is `stage/<arch>/.manifest/python3-wcwidth` after a build.
 
@@ -194,13 +194,15 @@ Results recorded in [`tests/results/`](../../tests/results/) (`scripts/record-re
 | Arch | Target | Installed from | Version | Result | Date | Log |
 |---|---|---|---|---|---|---|
 | aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | python3-wcwidth 0.9.6-r0 | ✅ PASS | 2026-12-12 | [log](../../tests/logs/8.0.6/aarch64le/python3-wcwidth-0.9.6-r0.log) |
+| aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | python3-wcwidth 0.9.7-r0 | ✅ PASS | 2027-01-01 | [log](../../tests/logs/8.0.6/aarch64le/python3-wcwidth-0.9.7-r0.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | python3-wcwidth 0.9.6-r0 | ✅ PASS | 2026-12-13 | [log](../../tests/logs/8.0.6/x86_64/python3-wcwidth-0.9.6-r0.log) |
+| x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | python3-wcwidth 0.9.7-r0 | ✅ PASS | 2027-01-01 | [log](../../tests/logs/8.0.6/x86_64/python3-wcwidth-0.9.7-r0.log) |
 
 The targets are stock QNX SDP 8.0 QEMU images; [docs/qemu-test-vms.md](../../docs/qemu-test-vms.md) shows how to build the same ones and run the same commands yourself.
 
 ## Versions
 
-This recipe builds **0.9.6**. Every version stays available: packages in `dists/8.0/<arch>/` (`apk add python3-wcwidth=<version>`), sources in `ported/python3-wcwidth/<version>/`, results per version in `tests/results/`. Newer upstream releases: `scripts/check-updates python3-wcwidth`; port one with `scripts/port-update python3-wcwidth`.
+This recipe builds **0.9.7**. Kept from earlier: `0.9.6` ([recipe and patches](versions/0.9.6/)). Every version stays available: packages in `dists/8.0/<arch>/` (`apk add python3-wcwidth=<version>`), sources in `ported/python3-wcwidth/<version>/`, results per version in `tests/results/`. Newer upstream releases: `scripts/check-updates python3-wcwidth`; port one with `scripts/port-update python3-wcwidth`.
 
 <details><summary>recipe.sh</summary>
 
@@ -211,9 +213,9 @@ This recipe builds **0.9.6**. Every version stays available: packages in `dists/
 # wcwidth() on QNX knows no non-ASCII widths. Needed by prompt_toolkit.
 # Pure Python: the published wheel is platform independent, so it is
 # installed as released (see scripts/lib/pywheel.sh).
-VERSION=0.9.6
-TARBALL=https://files.pythonhosted.org/packages/d0/fa/11b9b721d6e4026b4552b5f344e1c115b08684bfb42824d790c060434799/wcwidth-0.9.6-py3-none-any.whl
-SHA256=a1e564ff7fc57c735e8d798048c2be7ccad6f6e8caa5e2e44979ec56b98aa85c
+VERSION=0.9.7
+TARBALL=https://files.pythonhosted.org/packages/33/e5/74c041fe5fb7f3fa4bce933cafd4a952d7c13f8d64d373d3257579ac6baf/wcwidth-0.9.7-py3-none-any.whl
+SHA256=356889beb7130574ee3c3aa84a863cd9b2de1a7d166c40a9c106165ff9b661b4
 DEPS="python3"
 # Python modules are imported, not linked: what they need is named here.
 RUNTIME_DEPS="python3"

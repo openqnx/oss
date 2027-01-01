@@ -11,7 +11,7 @@ Upstream-Status: Pending
 
 --- a/source/backend/vulkan/component/VulkanDevice.cpp
 +++ b/source/backend/vulkan/component/VulkanDevice.cpp
-@@ -104,6 +104,15 @@ VulkanDevice::VulkanDevice(std::shared_ptr<VulkanInstance> instance)
+@@ -271,6 +271,15 @@ VulkanDevice::VulkanDevice(std::shared_ptr<VulkanInstance> instance)
      };
  
      // Set device features.

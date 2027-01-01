@@ -1,0 +1,606 @@
+Build with GCC 12: no C23 enums with a fixed type
+
+fastfetch is C23 since 2.67.0. The compiler of QNX SDP 8.0 is GCC 12.2,
+which knows most of C23 as -std=gnu2x, but not "enum name : type" (GCC
+13). Upstream already works around a missing nullptr, auto and alignas.
+This does the same for enums: they are declared without a type, and the
+configure check asks for the rest only. Upstream's check for auto passes
+with GCC 12 by mistake: "auto v = 12.34" is an implicit int there, with no
+more than a warning. It now asks for a type an int cannot stand in for,
+and the __auto_type workaround applies.
+
+For the sources built on QNX, the 8 and 16 bit enums become packed enums,
+as fastfetch declared them up to 2.66: GCC gives a packed enum the smallest
+type that holds its values, which is the type upstream names (the
+static_asserts on the sizes stay in place; FFLocalIpIpv4Type, whose values
+fit in one byte, gets a value that needs two). The 32 and 64 bit ones
+become plain enums: unsigned int, and the 64 bit type GCC chooses when a
+value needs it. Sources of other platforms only (Android, Windows, macOS)
+are left alone.
+
+Not needed once the compiler is GCC 13 or newer.
+
+Upstream-Status: Inappropriate (upstream requires C23)
+
+--- a/CMakeLists.txt
++++ b/CMakeLists.txt
+@@ -1914,7 +1914,7 @@ else()
+ endif()
+ 
+ # Test C23 compiler support
+-check_c_source_compiles("enum my_enum: long{MY_ENUM_ZERO}; void test(void*p){} int main(int,const char**){[[gnu::cleanup(test)]] void* x=(void*)0; return (int)MY_ENUM_ZERO;}" COMPILER_SUPPORTS_C23)
++check_c_source_compiles("enum my_enum {MY_ENUM_ZERO}; void test(void*p){} int main(int,const char**){[[gnu::cleanup(test)]] void* x=(void*)0; return (int)MY_ENUM_ZERO;}" COMPILER_SUPPORTS_C23)
+ if(NOT COMPILER_SUPPORTS_C23)
+     message(FATAL_ERROR "Compiler does not support C23. Please use a newer compiler.")
+ endif()
+@@ -1928,7 +1928,8 @@ endif()
+ 
+ # A hack for AppleClang 17, which supports most C23 features we use except for the `auto` keyword.
+ # See https://github.com/Homebrew/homebrew-core/pull/297403
+-check_c_source_compiles("int main(void){auto v = 12.34; return (int)v;}" COMPILER_SUPPORTS_AUTO)
++# Not "auto v = 12.34": GCC 12 takes that as an int, with a warning only.
++check_c_source_compiles("int main(void){auto v = \"\"; return v[0];}" COMPILER_SUPPORTS_AUTO)
+ if(NOT COMPILER_SUPPORTS_AUTO)
+     message(WARNING "Compiler does not support C23 'auto' keyword. A workaround will be applied.")
+     target_compile_definitions(libfastfetch PUBLIC $<$<COMPILE_LANGUAGE:C>:auto=__auto_type>)
+--- a/src/common/argType.h
++++ b/src/common/argType.h
+@@ -10,7 +10,7 @@ typedef struct FFArgBuffer {
+     uint32_t length;
+ } FFArgBuffer;
+ 
+-typedef enum FFArgType: uint8_t {
++typedef enum [[gnu::packed]] FFArgType {
+     FF_ARG_TYPE_NULL = 0,
+     FF_ARG_TYPE_UINT,
+     FF_ARG_TYPE_UINT64,
+--- a/src/common/ffdata.h
++++ b/src/common/ffdata.h
+@@ -2,7 +2,7 @@
+ 
+ #include "common/FFstrbuf.h"
+ 
+-typedef enum FFDataResultDocType: uint8_t {
++typedef enum [[gnu::packed]] FFDataResultDocType {
+     FF_RESULT_DOC_TYPE_DEFAULT = 0,
+     FF_RESULT_DOC_TYPE_JSON,
+     FF_RESULT_DOC_TYPE_CONFIG,
+--- a/src/common/impl/genconfig.c
++++ b/src/common/impl/genconfig.c
+@@ -43,7 +43,7 @@
+ // console window-size events.
+ #define FF_GEN_CONFIG_POLL_TIMEOUT 1000
+ 
+-typedef enum : uint8_t {
++typedef enum [[gnu::packed]] {
+     FF_GEN_CONFIG_ITEM_STATUS_UNSELECTED = false,
+     FF_GEN_CONFIG_ITEM_STATUS_SELECTED = true,
+     FF_GEN_CONFIG_ITEM_STATUS_SPECIAL = 2,
+@@ -75,7 +75,7 @@ typedef struct FFGenConfigUI {
+     FFGenConfigLayout layout;
+ } FFGenConfigUI;
+ 
+-typedef enum : uint8_t {
++typedef enum [[gnu::packed]] {
+     FF_GEN_KEY_UP,
+     FF_GEN_KEY_DOWN,
+     FF_GEN_KEY_LEFT,
+--- a/src/common/io.h
++++ b/src/common/io.h
+@@ -177,7 +177,7 @@ static inline ssize_t ffReadFDData(FFNativeFD fd, size_t dataSize, void* data) {
+     return ffAppendFileBufferRelative(dfd, fileName, buffer);
+ }
+ 
+-typedef enum FFPathType: uint8_t {
++typedef enum [[gnu::packed]] FFPathType {
+     FF_PATHTYPE_FILE = 1 << 0,
+     FF_PATHTYPE_DIRECTORY = 1 << 1,
+     FF_PATHTYPE_ANY = FF_PATHTYPE_FILE | FF_PATHTYPE_DIRECTORY,
+--- a/src/common/netif.h
++++ b/src/common/netif.h
+@@ -7,7 +7,7 @@
+     #include <netinet/in.h>
+ #endif
+ 
+-typedef enum FFNetifDefaultRouteResultStatus: uint8_t {
++typedef enum [[gnu::packed]] FFNetifDefaultRouteResultStatus {
+     FF_NETIF_UNINITIALIZED,
+     FF_NETIF_INVALID,
+     FF_NETIF_OK
+--- a/src/common/option.h
++++ b/src/common/option.h
+@@ -63,7 +63,7 @@ typedef struct FFModuleBaseInfo {
+     const uint16_t defaultOrder;
+ } FFModuleBaseInfo;
+ 
+-typedef enum FFModuleKeyType: uint8_t {
++typedef enum [[gnu::packed]] FFModuleKeyType {
+     FF_MODULE_KEY_TYPE_NONE = 0,
+     FF_MODULE_KEY_TYPE_STRING = 1 << 0,
+     FF_MODULE_KEY_TYPE_ICON = 1 << 1,
+--- a/src/common/percent.h
++++ b/src/common/percent.h
+@@ -4,7 +4,7 @@
+ #include "common/parsing.h"
+ #include "common/option.h"
+ 
+-typedef enum FFPercentageTypeFlags: uint8_t {
++typedef enum [[gnu::packed]] FFPercentageTypeFlags {
+     FF_PERCENTAGE_TYPE_NONE = 0,
+     FF_PERCENTAGE_TYPE_NUM_BIT = 1 << 0,
+     FF_PERCENTAGE_TYPE_BAR_BIT = 1 << 1,
+--- a/src/common/printing.h
++++ b/src/common/printing.h
+@@ -3,7 +3,7 @@
+ #include "fastfetch.h"
+ #include "common/format.h"
+ 
+-typedef enum FFPrintType: uint8_t {
++typedef enum [[gnu::packed]] FFPrintType {
+     FF_PRINT_TYPE_DEFAULT = 0,
+     FF_PRINT_TYPE_NO_CUSTOM_KEY = 1 << 0, // key has been formatted outside
+     FF_PRINT_TYPE_NO_CUSTOM_KEY_COLOR = 1 << 1,
+--- a/src/common/processing.h
++++ b/src/common/processing.h
+@@ -22,7 +22,7 @@ typedef struct FFProcessHandle {
+ // the captured text nor fill the pipe and block the child. This is a bitfield rather than a value
+ // because `BOTH` is a combination: each backend sets up the child's two stdio slots independently,
+ // testing one bit each.
+-typedef enum FFProcessOutputType: uint8_t {
++typedef enum [[gnu::packed]] FFProcessOutputType {
+     FF_PROCESS_OUTPUT_STDOUT_BIT = 1 << 0,
+     FF_PROCESS_OUTPUT_STDERR_BIT = 1 << 1,
+     FF_PROCESS_OUTPUT_BOTH = FF_PROCESS_OUTPUT_STDOUT_BIT | FF_PROCESS_OUTPUT_STDERR_BIT,
+--- a/src/common/settings.h
++++ b/src/common/settings.h
+@@ -2,7 +2,7 @@
+ 
+ #include "fastfetch.h"
+ 
+-typedef enum FFvarianttype: uint8_t {
++typedef enum [[gnu::packed]] FFvarianttype {
+     FF_VARIANT_TYPE_STRING,
+     FF_VARIANT_TYPE_BOOL,
+     FF_VARIANT_TYPE_INT,
+--- a/src/common/smbios.h
++++ b/src/common/smbios.h
+@@ -13,7 +13,7 @@
+ // https://github.com/KunYi/DumpSMBIOS
+ // https://www.dmtf.org/sites/default/files/standards/documents/DSP0134_3.9.0.pdf
+ 
+-typedef enum FFSmbiosType : uint8_t {
++typedef enum [[gnu::packed]] FFSmbiosType {
+     FF_SMBIOS_TYPE_BIOS = 0,
+     FF_SMBIOS_TYPE_SYSTEM_INFO = 1,
+     FF_SMBIOS_TYPE_BASEBOARD_INFO = 2,
+--- a/src/common/zlib.h
++++ b/src/common/zlib.h
+@@ -7,7 +7,7 @@
+ // Which set of entry points a caller needs. Resolving is per group rather than all at once so that a
+ // symbol nobody uses cannot make a caller fail: libz is not one library across the platforms
+ // fastfetch builds on, and the gz family in particular is not guaranteed to be present.
+-typedef enum FFZlibGroup : uint8_t {
++typedef enum [[gnu::packed]] FFZlibGroup {
+     FF_ZLIB_COMPRESS = 1 << 0,    // compressBound, compress2
+     FF_ZLIB_INFLATE = 1 << 1,     // inflateInit2_, inflate, inflateEnd
+     FF_ZLIB_GZFILE = 1 << 2,      // gzopen, gzread, gzclose
+--- a/src/detection/codec/codec.h
++++ b/src/detection/codec/codec.h
+@@ -3,7 +3,7 @@
+ #include "fastfetch.h"
+ #include "modules/codec/option.h"
+ 
+-typedef enum FFCodecType: uint32_t {
++typedef enum FFCodecType {
+     FF_CODEC_TYPE_NONE = 0,
+     FF_CODEC_TYPE_UNKNOWN = UINT32_C(1) << 0,
+     FF_CODEC_TYPE_H261 = UINT32_C(1) << 1,
+--- a/src/detection/cpucache/cpucache.h
++++ b/src/detection/cpucache/cpucache.h
+@@ -3,7 +3,7 @@
+ #include "fastfetch.h"
+ #include "modules/cpucache/option.h"
+ 
+-typedef enum FFCPUCacheType: uint8_t {
++typedef enum [[gnu::packed]] FFCPUCacheType {
+     FF_CPU_CACHE_TYPE_UNIFIED = 0,
+     FF_CPU_CACHE_TYPE_INSTRUCTION = 1,
+     FF_CPU_CACHE_TYPE_DATA = 2,
+--- a/src/detection/displayserver/displayserver.h
++++ b/src/detection/displayserver/displayserver.h
+@@ -52,20 +52,20 @@
+ #define FF_WM_PROTOCOL_SURFACEFLINGER "SurfaceFlinger"
+ #define FF_WM_PROTOCOL_OHOS "OHOS"
+ 
+-typedef enum FFDisplayType: uint8_t {
++typedef enum [[gnu::packed]] FFDisplayType {
+     FF_DISPLAY_TYPE_UNKNOWN,
+     FF_DISPLAY_TYPE_BUILTIN,
+     FF_DISPLAY_TYPE_EXTERNAL,
+ } FFDisplayType;
+ 
+-typedef enum FFDisplayHdrStatus: uint8_t {
++typedef enum [[gnu::packed]] FFDisplayHdrStatus {
+     FF_DISPLAY_HDR_STATUS_UNKNOWN,
+     FF_DISPLAY_HDR_STATUS_UNSUPPORTED,
+     FF_DISPLAY_HDR_STATUS_SUPPORTED,
+     FF_DISPLAY_HDR_STATUS_ENABLED,
+ } FFDisplayHdrStatus;
+ 
+-typedef enum FFDisplayVrrStatus: uint8_t {
++typedef enum [[gnu::packed]] FFDisplayVrrStatus {
+     FF_DISPLAY_DRR_STATUS_UNKNOWN,
+     FF_DISPLAY_DRR_STATUS_DISABLED,
+     FF_DISPLAY_DRR_STATUS_ENABLED,
+--- a/src/detection/displayserver/linux/wayland/wayland.h
++++ b/src/detection/displayserver/linux/wayland/wayland.h
+@@ -13,7 +13,7 @@ static inline uint32_t min(uint32_t a, uint32_t b) {
+     return a < b ? a : b;
+ }
+ 
+-typedef enum WaylandProtocolType: uint8_t {
++typedef enum [[gnu::packed]] WaylandProtocolType {
+     FF_WAYLAND_PROTOCOL_TYPE_NONE,
+     FF_WAYLAND_PROTOCOL_TYPE_GLOBAL,
+     FF_WAYLAND_PROTOCOL_TYPE_KDE_DEPRECATED,
+--- a/src/detection/gpu/gpu_driver_specific.h
++++ b/src/detection/gpu/gpu_driver_specific.h
+@@ -2,7 +2,7 @@
+ 
+ #include "gpu.h"
+ 
+-typedef enum FFGpuDriverConditionType: uint8_t {
++typedef enum [[gnu::packed]] FFGpuDriverConditionType {
+     FF_GPU_DRIVER_CONDITION_TYPE_BUS_ID = 1 << 0,
+     FF_GPU_DRIVER_CONDITION_TYPE_DEVICE_ID = 1 << 1,
+     FF_GPU_DRIVER_CONDITION_TYPE_LUID = 1 << 2,
+--- a/src/detection/gtk_qt/qt.c
++++ b/src/detection/gtk_qt/qt.c
+@@ -18,7 +18,7 @@ static inline bool allValuesSet(const FFQtResult* result) {
+         result->wallpaper.length > 0;
+ }
+ 
+-typedef enum PlasmaCategory: uint8_t {
++typedef enum [[gnu::packed]] PlasmaCategory {
+     PLASMA_CATEGORY_GENERAL,
+     PLASMA_CATEGORY_KDE,
+     PLASMA_CATEGORY_ICONS,
+--- a/src/detection/physicaldisk/physicaldisk.h
++++ b/src/detection/physicaldisk/physicaldisk.h
+@@ -5,7 +5,7 @@
+ #define FF_PHYSICALDISK_PERCENT_UNSET UINT8_MAX
+ 
+ // Bits 0-5 match NVMe Critical Warning
+-typedef enum FFPhysicalDiskWarning: uint8_t {
++typedef enum [[gnu::packed]] FFPhysicalDiskWarning {
+     FF_PHYSICALDISK_WARNING_NONE = 0,
+     FF_PHYSICALDISK_WARNING_SPARE = 1 << 0,
+     FF_PHYSICALDISK_WARNING_TEMPERATURE = 1 << 1,
+--- a/src/detection/sound/sound_linux.c
++++ b/src/detection/sound/sound_linux.c
+@@ -41,7 +41,7 @@
+ // own sources -- pulsecore/native-common.h, pulsecore/tagstruct.{c,h} and
+ // pulsecore/protocol-native.c -- and the place each of them was read from is named where it is used.
+ 
+-typedef enum FFSoundPulseCommand : uint32_t {
++typedef enum FFSoundPulseCommand {
+     FF_SOUND_PA_COMMAND_ERROR = 0,
+     FF_SOUND_PA_COMMAND_REPLY = 2,
+     FF_SOUND_PA_COMMAND_AUTH = 8,
+@@ -50,7 +50,7 @@ typedef enum FFSoundPulseCommand : uint32_t {
+     FF_SOUND_PA_COMMAND_GET_SINK_INFO_LIST = 22,
+ } FFSoundPulseCommand;
+ 
+-typedef enum FFSoundPulseTag : uint8_t {
++typedef enum [[gnu::packed]] FFSoundPulseTag {
+     FF_SOUND_PA_TAG_STRING = 't',
+     FF_SOUND_PA_TAG_STRING_NULL = 'N',
+     FF_SOUND_PA_TAG_U32 = 'L',
+--- a/src/logo/image/image.h
++++ b/src/logo/image/image.h
+@@ -4,7 +4,7 @@
+ 
+ #if defined(FF_HAVE_IMAGEMAGICK7) || defined(FF_HAVE_IMAGEMAGICK6) || defined(_WIN32) || defined(__APPLE__) || defined(__ANDROID__) || defined(FF_HAVE_SIXEL)
+ 
+-typedef enum FFLogoImageResult: uint8_t {
++typedef enum [[gnu::packed]] FFLogoImageResult {
+     FF_LOGO_IMAGE_RESULT_SUCCESS,    // Logo printed
+     FF_LOGO_IMAGE_RESULT_INIT_ERROR, // Failed to load library, try again with next IM version
+     FF_LOGO_IMAGE_RESULT_RUN_ERROR   // Failed to load / convert image, cancel whole sixel code
+--- a/src/logo/logo.h
++++ b/src/logo/logo.h
+@@ -2,13 +2,13 @@
+ 
+ #include "fastfetch.h"
+ 
+-typedef enum FFLogoLineType: uint8_t {
++typedef enum [[gnu::packed]] FFLogoLineType {
+     FF_LOGO_LINE_TYPE_NORMAL = 0,
+     FF_LOGO_LINE_TYPE_SMALL_BIT = 1 << 0, // The names of small logo must end with `_small` or `-small`
+     FF_LOGO_LINE_TYPE_ALTER_BIT = 1 << 1,
+ } FFLogoLineType;
+ 
+-typedef enum FFLogoSize: uint8_t {
++typedef enum [[gnu::packed]] FFLogoSize {
+     FF_LOGO_SIZE_UNKNOWN,
+     FF_LOGO_SIZE_NORMAL,
+     FF_LOGO_SIZE_SMALL,
+--- a/src/modules/bluetooth/option.h
++++ b/src/modules/bluetooth/option.h
+@@ -7,7 +7,7 @@
+ // one stack can only report the bit it knows about, so this is a bitfield rather than a value. It
+ // carries both meanings the module needs: which stacks a result was seen on, and which stacks
+ // `options->showType` asks the detection to walk at all.
+-typedef enum FFBluetoothDeviceType: uint8_t {
++typedef enum [[gnu::packed]] FFBluetoothDeviceType {
+     FF_BLUETOOTH_DEVICE_TYPE_NONE = 0,
+     FF_BLUETOOTH_DEVICE_TYPE_CLASSIC_BIT = 1 << 0, // BR/EDR, the BTHENUM enumerator
+     FF_BLUETOOTH_DEVICE_TYPE_LE_BIT = 1 << 1,      // Low Energy, the BTHLE enumerator
+--- a/src/modules/codec/option.h
++++ b/src/modules/codec/option.h
+@@ -2,14 +2,14 @@
+ 
+ #include "common/option.h"
+ 
+-typedef enum FFCodecShowType: uint8_t {
++typedef enum [[gnu::packed]] FFCodecShowType {
+     FF_CODEC_SHOW_TYPE_NONE = 0,
+     FF_CODEC_SHOW_TYPE_ENCODER = 1 << 0,
+     FF_CODEC_SHOW_TYPE_DECODER = 1 << 1,
+     FF_CODEC_SHOW_TYPE_BOTH = FF_CODEC_SHOW_TYPE_ENCODER | FF_CODEC_SHOW_TYPE_DECODER,
+ } FFCodecShowType;
+ 
+-typedef enum FFCodecApi: uint8_t {
++typedef enum [[gnu::packed]] FFCodecApi {
+     FF_CODEC_API_AUTO = 0,
+     FF_CODEC_API_VA_API,
+     FF_CODEC_API_VDPAU,
+--- a/src/modules/colors/option.h
++++ b/src/modules/colors/option.h
+@@ -2,7 +2,7 @@
+ 
+ #include "common/option.h"
+ 
+-typedef enum FFColorsSymbol: uint8_t {
++typedef enum [[gnu::packed]] FFColorsSymbol {
+     FF_COLORS_SYMBOL_BLOCK,
+     FF_COLORS_SYMBOL_BACKGROUND,
+     FF_COLORS_SYMBOL_CIRCLE,
+@@ -17,7 +17,7 @@ typedef struct FFBlockConfig {
+     uint8_t range[2];
+ } FFBlockConfig;
+ 
+-typedef enum FFColorsBrightness: uint8_t {
++typedef enum [[gnu::packed]] FFColorsBrightness {
+     FF_COLORS_BRIGHTNESS_DEFAULT,
+     FF_COLORS_BRIGHTNESS_NORMAL,
+     FF_COLORS_BRIGHTNESS_LIGHT,
+--- a/src/modules/disk/option.h
++++ b/src/modules/disk/option.h
+@@ -3,7 +3,7 @@
+ #include "common/option.h"
+ #include "common/percent.h"
+ 
+-typedef enum FFDiskVolumeType: uint8_t {
++typedef enum [[gnu::packed]] FFDiskVolumeType {
+     FF_DISK_VOLUME_TYPE_NONE = 0,
+     FF_DISK_VOLUME_TYPE_REGULAR_BIT = 1 << 0,
+     FF_DISK_VOLUME_TYPE_HIDDEN_BIT = 1 << 1,
+@@ -13,7 +13,7 @@ typedef enum FFDiskVolumeType: uint8_t {
+     FF_DISK_VOLUME_TYPE_READONLY_BIT = 1 << 5,
+ } FFDiskVolumeType;
+ 
+-typedef enum FFDiskCalcType: uint8_t {
++typedef enum [[gnu::packed]] FFDiskCalcType {
+     FF_DISK_CALC_TYPE_FREE,
+     FF_DISK_CALC_TYPE_AVAILABLE,
+ } FFDiskCalcType;
+--- a/src/modules/display/option.h
++++ b/src/modules/display/option.h
+@@ -2,14 +2,14 @@
+ 
+ #include "common/option.h"
+ 
+-typedef enum FFDisplayCompactType: uint8_t {
++typedef enum [[gnu::packed]] FFDisplayCompactType {
+     FF_DISPLAY_COMPACT_TYPE_NONE = 0,
+     FF_DISPLAY_COMPACT_TYPE_ORIGINAL_BIT = 1 << 0,
+     FF_DISPLAY_COMPACT_TYPE_SCALED_BIT = 1 << 1,
+     FF_DISPLAY_COMPACT_TYPE_REFRESH_RATE_BIT = 1 << 2,
+ } FFDisplayCompactType;
+ 
+-typedef enum FFDisplayOrder: uint8_t {
++typedef enum [[gnu::packed]] FFDisplayOrder {
+     FF_DISPLAY_ORDER_NONE,
+     FF_DISPLAY_ORDER_ASC,
+     FF_DISPLAY_ORDER_DESC,
+--- a/src/modules/dns/option.h
++++ b/src/modules/dns/option.h
+@@ -2,7 +2,7 @@
+ 
+ #include "common/option.h"
+ 
+-typedef enum FFDNSShowType: uint8_t {
++typedef enum [[gnu::packed]] FFDNSShowType {
+     FF_DNS_TYPE_IPV4_BIT = 1,
+     FF_DNS_TYPE_IPV6_BIT = 2,
+     FF_DNS_TYPE_BOTH = FF_DNS_TYPE_IPV4_BIT | FF_DNS_TYPE_IPV6_BIT,
+--- a/src/modules/gpu/option.h
++++ b/src/modules/gpu/option.h
+@@ -3,14 +3,14 @@
+ #include "common/option.h"
+ #include "common/percent.h"
+ 
+-typedef enum FFGPUType: uint8_t {
++typedef enum [[gnu::packed]] FFGPUType {
+     FF_GPU_TYPE_NONE,    // Indicates no specific GPU type. Useful as a hide filter only.
+     FF_GPU_TYPE_UNKNOWN, // Indicates an unknown or unrecognized GPU type.
+     FF_GPU_TYPE_INTEGRATED,
+     FF_GPU_TYPE_DISCRETE,
+ } FFGPUType;
+ 
+-typedef enum FFGPUDetectionMethod: uint8_t {
++typedef enum [[gnu::packed]] FFGPUDetectionMethod {
+     FF_GPU_DETECTION_METHOD_AUTO,
+     FF_GPU_DETECTION_METHOD_PCI,
+     FF_GPU_DETECTION_METHOD_VULKAN,
+--- a/src/modules/localip/option.h
++++ b/src/modules/localip/option.h
+@@ -2,7 +2,7 @@
+ 
+ #include "common/option.h"
+ 
+-typedef enum FFLocalIpType: uint16_t {
++typedef enum [[gnu::packed]] FFLocalIpType {
+     FF_LOCALIP_TYPE_NONE = 0,
+     FF_LOCALIP_TYPE_LOOP_BIT = 1 << 0,
+     FF_LOCALIP_TYPE_IPV4_BIT = 1 << 1,
+@@ -19,7 +19,7 @@ typedef enum FFLocalIpType: uint16_t {
+ } FFLocalIpType;
+ static_assert(sizeof(FFLocalIpType) == sizeof(uint16_t), "");
+ 
+-typedef enum FFLocalIpIpv4Type: uint16_t {
++typedef enum [[gnu::packed]] FFLocalIpIpv4Type {
+     // Address scope; exactly one bit is set for any address, TYPE_MASK is their union
+     FF_LOCALIP_IPV4_TYPE_NONE = 0,
+     FF_LOCALIP_IPV4_TYPE_GLOBAL_BIT = 1 << 0, // Globally routable unicast
+@@ -27,10 +27,11 @@ typedef enum FFLocalIpIpv4Type: uint16_t {
+     FF_LOCALIP_IPV4_TYPE_LLA_BIT = 1 << 2, // RFC 3927: 169.254/16
+     FF_LOCALIP_IPV4_TYPE_UNKNOWN_BIT = 1 << 3, // Loopback, CGNAT, multicast, reserved, etc.
+     FF_LOCALIP_IPV4_TYPE_TYPE_MASK = 0x000F,
++    FF_LOCALIP_IPV4_TYPE_FORCE_UINT16 = 0xFFFF, // not a type: a packed enum takes one byte without it
+ } FFLocalIpIpv4Type;
+ static_assert(sizeof(FFLocalIpIpv4Type) == sizeof(uint16_t), "");
+ 
+-typedef enum FFLocalIpIpv6Type: uint16_t {
++typedef enum [[gnu::packed]] FFLocalIpIpv6Type {
+     // Address scope; exactly one bit is set for any address, TYPE_MASK is their union
+     FF_LOCALIP_IPV6_TYPE_NONE = 0,
+     FF_LOCALIP_IPV6_TYPE_GUA_BIT = 1 << 0,
+--- a/src/modules/opengl/option.h
++++ b/src/modules/opengl/option.h
+@@ -2,7 +2,7 @@
+ 
+ #include "common/option.h"
+ 
+-typedef enum FFOpenGLLibrary: uint8_t {
++typedef enum [[gnu::packed]] FFOpenGLLibrary {
+     FF_OPENGL_LIBRARY_AUTO,
+     FF_OPENGL_LIBRARY_EGL,
+     FF_OPENGL_LIBRARY_GLX,
+--- a/src/modules/packages/option.h
++++ b/src/modules/packages/option.h
+@@ -2,7 +2,7 @@
+ 
+ #include "common/option.h"
+ 
+-typedef enum FFPackagesFlags: uint64_t {
++typedef enum FFPackagesFlags {
+     FF_PACKAGES_FLAG_NONE = 0,
+     FF_PACKAGES_FLAG_APK_BIT = UINT64_C(1) << 0U,
+     FF_PACKAGES_FLAG_BREW_BIT = UINT64_C(1) << 1U,
+--- a/src/modules/physicaldisk/option.h
++++ b/src/modules/physicaldisk/option.h
+@@ -3,7 +3,7 @@
+ #include "common/option.h"
+ #include "common/percent.h"
+ 
+-typedef enum FFPhysicalDiskType: uint8_t {
++typedef enum [[gnu::packed]] FFPhysicalDiskType {
+     FF_PHYSICALDISK_TYPE_NONE = 0,
+ 
+     // If none is set, it's unknown
+--- a/src/modules/sound/option.h
++++ b/src/modules/sound/option.h
+@@ -3,7 +3,7 @@
+ #include "common/option.h"
+ #include "common/percent.h"
+ 
+-typedef enum FFSoundType: uint8_t {
++typedef enum [[gnu::packed]] FFSoundType {
+     FF_SOUND_TYPE_NONE = 0,
+     FF_SOUND_TYPE_MAIN = 1 << 0,
+     FF_SOUND_TYPE_ACTIVE = 1 << 1,
+--- a/src/modules/top/option.h
++++ b/src/modules/top/option.h
+@@ -3,7 +3,7 @@
+ #include "common/option.h"
+ #include "common/percent.h"
+ 
+-typedef enum FFTopTypes: uint8_t {
++typedef enum [[gnu::packed]] FFTopTypes {
+     FF_TOP_TYPE_CPU = 1 << 0,
+     FF_TOP_TYPE_MEMORY = 1 << 1,
+     FF_TOP_TYPE_DISK_READ = 1 << 2,
+--- a/src/options/display.h
++++ b/src/options/display.h
+@@ -5,26 +5,26 @@
+ #include "common/FFstrbuf.h"
+ #include "common/FFlist.h"
+ 
+-typedef enum FFSizeBinaryPrefixType: uint8_t {
++typedef enum [[gnu::packed]] FFSizeBinaryPrefixType {
+     FF_SIZE_BINARY_PREFIX_TYPE_IEC,   // 1024 Bytes = 1 KiB, 1024 KiB = 1 MiB, ... (standard)
+     FF_SIZE_BINARY_PREFIX_TYPE_SI,    // 1000 Bytes = 1 kB, 1000 kB = 1 MB, ...
+     FF_SIZE_BINARY_PREFIX_TYPE_JEDEC, // 1024 Bytes = 1 KB, 1024 KB = 1 MB, ...
+ } FFSizeBinaryPrefixType;
+ 
+-typedef enum FFTemperatureUnit: uint8_t {
++typedef enum [[gnu::packed]] FFTemperatureUnit {
+     FF_TEMPERATURE_UNIT_DEFAULT,
+     FF_TEMPERATURE_UNIT_CELSIUS,
+     FF_TEMPERATURE_UNIT_FAHRENHEIT,
+     FF_TEMPERATURE_UNIT_KELVIN,
+ } FFTemperatureUnit;
+ 
+-typedef enum FFSpaceBeforeUnitType: uint8_t {
++typedef enum [[gnu::packed]] FFSpaceBeforeUnitType {
+     FF_SPACE_BEFORE_UNIT_DEFAULT,
+     FF_SPACE_BEFORE_UNIT_ALWAYS,
+     FF_SPACE_BEFORE_UNIT_NEVER,
+ } FFSpaceBeforeUnitType;
+ 
+-typedef enum FFFractionTrailingZerosType: uint8_t {
++typedef enum [[gnu::packed]] FFFractionTrailingZerosType {
+     FF_FRACTION_TRAILING_ZEROS_TYPE_DEFAULT,
+     FF_FRACTION_TRAILING_ZEROS_TYPE_ALWAYS,
+     FF_FRACTION_TRAILING_ZEROS_TYPE_NEVER,
+--- a/src/options/general.h
++++ b/src/options/general.h
+@@ -2,7 +2,7 @@
+ 
+ #include "common/ffdata.h"
+ 
+-typedef enum FFDsForceDrmType: uint8_t {
++typedef enum [[gnu::packed]] FFDsForceDrmType {
+     FF_DS_FORCE_DRM_TYPE_FALSE = 0,  // Disable
+     FF_DS_FORCE_DRM_TYPE_TRUE = 1,   // Try `libdrm`, then `sysfs` if libdrm failed
+     FF_DS_FORCE_DRM_TYPE_SYSFS_ONLY, // Use `/sys/class/drm` only
+--- a/src/options/logo.h
++++ b/src/options/logo.h
+@@ -5,7 +5,7 @@
+ #define FASTFETCH_LOGO_MAX_NAMES 9
+ #define FASTFETCH_LOGO_MAX_COLORS 9 // two digits would make parsing much more complicated (index 1 - 9)
+ 
+-typedef enum FFLogoType: uint8_t {
++typedef enum [[gnu::packed]] FFLogoType {
+     FF_LOGO_TYPE_AUTO,               // if something is given, first try builtin, then file. Otherwise detect logo
+     FF_LOGO_TYPE_BUILTIN,            // builtin ascii art
+     FF_LOGO_TYPE_SMALL,              // builtin ascii art, small version
+@@ -33,14 +33,14 @@ typedef struct FFOptionsLogoSpin {
+     float angle;         // rotation of the first frame in degrees; drawn as is without `--watch`
+ } FFOptionsLogoSpin;
+ 
+-typedef enum FFLogoPosition: uint8_t {
++typedef enum [[gnu::packed]] FFLogoPosition {
+     FF_LOGO_POSITION_LEFT,
+     FF_LOGO_POSITION_TOP,
+     FF_LOGO_POSITION_RIGHT,
+     FF_LOGO_POSITION_AUTO,
+ } FFLogoPosition;
+ 
+-typedef enum FFLogoCacheStrategy: uint8_t {
++typedef enum [[gnu::packed]] FFLogoCacheStrategy {
+     FF_LOGO_CACHE_ON,    // reuse a cached rendering when it is valid, and write it back on a cache miss
+     FF_LOGO_CACHE_OFF,   // ignore the image logo cache completely: neither read nor write it
+     FF_LOGO_CACHE_REGEN, // ignore any existing cached rendering and regenerate it

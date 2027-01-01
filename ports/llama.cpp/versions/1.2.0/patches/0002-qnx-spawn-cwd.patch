@@ -1,0 +1,80 @@
+QNX: start child processes with a working directory.
+
+llama-server's tools and MCP servers run commands in a given directory
+(server-tools.cpp run_job, subprocess.h subprocess_create_ex). Both use
+posix_spawn_file_actions_addchdir(_np), which QNX does not have: it fails
+to compile. QNX's spawn takes the directory as a descriptor on the spawn
+attributes instead (posix_spawnattr_setcwd_np with POSIX_SPAWN_SETCWD in
+the extended flags), and run_job, which builds its own attributes, uses
+that. subprocess.h passes no attributes: it takes its fork()+exec() path
+on QNX, the one it has for AIX and OpenBSD (the child chdir()s, then
+execvpe(), which QNX's libc has without declaring it; subprocess.h
+declares it itself).
+
+Upstream-Status: QNX-specific
+
+--- a/vendor/sheredom/subprocess.h
++++ b/vendor/sheredom/subprocess.h
+@@ -298,7 +298,7 @@
+    spelling: the child chdir()s before exec, and a close-on-exec pipe carries
+    exec's errno back. Define this yourself to force either implementation. */
+ #if !defined(SUBPROCESS_SPAWN_VIA_FORK)
+-#if defined(_AIX) || defined(__OpenBSD__) ||                                  \
++#if defined(_AIX) || defined(__OpenBSD__) || defined(__QNX__) ||              \
+     (defined(__NetBSD__) && (__NetBSD_Version__ < 1000000000))
+ #define SUBPROCESS_SPAWN_VIA_FORK 1
+ #else
+--- a/tools/server/server-tools.cpp
++++ b/tools/server/server-tools.cpp
+@@ -555,7 +555,18 @@
+     } else {
+         posix_spawn_file_actions_addopen(&actions, 2, "/dev/null", O_WRONLY, 0);
+     }
++#if defined(__QNX__)
++    // QNX has no chdir file action: the spawn attribute takes the directory
++    // as a file descriptor instead (posix_spawnattr_setcwd_np, below)
++    int err = 0;
++    int cwd_fd = -1;
++    if (!cwd.empty()) {
++        cwd_fd = open(cwd.c_str(), O_RDONLY | O_DIRECTORY | O_CLOEXEC);
++        err = cwd_fd < 0 ? errno : 0;
++    }
++#else
+     int err = cwd.empty() ? 0 : subprocess_addchdir(&actions, cwd.c_str());
++#endif
+ 
+     // a group of its own, with the signals the server ignores back to their default, so a pipeline dies of SIGPIPE as usual
+     posix_spawnattr_t attr;
+@@ -568,6 +579,20 @@
+     posix_spawnattr_setsigdefault(&attr, &defaults);
+     posix_spawnattr_setpgroup(&attr, 0);
+     posix_spawnattr_setflags(&attr, POSIX_SPAWN_SETPGROUP | POSIX_SPAWN_SETSIGMASK | POSIX_SPAWN_SETSIGDEF);
++#if defined(__QNX__)
++    // after setflags, which takes only the low 16 bits and would clear
++    // POSIX_SPAWN_SETCWD again
++    if (cwd_fd >= 0 && err == 0) {
++        uint32_t xflags = 0;
++        err = posix_spawnattr_getxflags(&attr, &xflags);
++        if (err == 0) {
++            err = posix_spawnattr_setxflags(&attr, xflags | POSIX_SPAWN_SETCWD);
++        }
++        if (err == 0) {
++            err = posix_spawnattr_setcwd_np(&attr, cwd_fd);
++        }
++    }
++#endif
+ 
+     std::vector<char *> argv;
+     for (const auto & a : args) {
+@@ -581,6 +606,11 @@
+     }
+     posix_spawn_file_actions_destroy(&actions);
+     posix_spawnattr_destroy(&attr);
++#if defined(__QNX__)
++    if (cwd_fd >= 0) {
++        close(cwd_fd);
++    }
++#endif
+     close(in[0]);
+     close(out_pipe[1]);
+     if (err != 0) {

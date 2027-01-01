@@ -4,9 +4,9 @@
 # Its console script is written as a launcher in bin/ (qnx_py_scripts).
 # Pure Python: the published wheel is platform independent, so it is
 # installed as released (see scripts/lib/pywheel.sh).
-VERSION=2.2.0
-TARBALL=https://files.pythonhosted.org/packages/b2/de/7a9e77bd4c5f6eb11d90eb75807c1e1f0ea54997b05ae86d6fc5fa080c04/send2trash-2.2.0-py3-none-any.whl
-SHA256=7f540296d59744fbf2f88b0d6f3a484af78c94d3c20e0875a4d5eed61aef037c
+VERSION=2.3.0
+TARBALL=https://files.pythonhosted.org/packages/7b/ff/e3911c1b6f1c338c1dd05bbb3f07352348f1ab827fac0212545c5c706794/send2trash-2.3.0-py3-none-any.whl
+SHA256=e1048b679d2b6994e2fa5fcb731d619a5215613a20503d2506889e3502ff4504
 DEPS="python3"
 # Python modules are imported, not linked: what they need is named here.
 RUNTIME_DEPS="python3"

@@ -1,0 +1,4 @@
+# java-cacerts 1.1: license texts of the certificate data (ca-certificates 20261020), copied unchanged from ca-certificates-20261020-orig.tar.gz
+# file<TAB>path in the source<TAB>sha256
+LICENSE-EXCERPT.txt	cacert-2026-10-20.pem 1-22 (lines)	f2614bf3019d9f072666b140b1425ada984792b5d1633c6cc54bb447d64f87a5
+MPL-2.0.txt	SPDX license list 3.27.0 (the source names this license without its text)	66a3107d5ad6a058aab753eaac2047ccb2ed0e39465dd0fe5844da3e300d5172

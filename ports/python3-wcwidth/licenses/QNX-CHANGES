@@ -1,4 +1,4 @@
-python3-wcwidth 0.9.6 for QNX SDP 8.0.6, built by the openqnx/oss project (https://github.com/openqnx/oss)
+python3-wcwidth 0.9.7 for QNX SDP 8.0.6, built by the openqnx/oss project (https://github.com/openqnx/oss)
 
 The source files are not changed; the program is configured and built for QNX.
-Original source: https://files.pythonhosted.org/packages/d0/fa/11b9b721d6e4026b4552b5f344e1c115b08684bfb42824d790c060434799/wcwidth-0.9.6-py3-none-any.whl
+Original source: https://files.pythonhosted.org/packages/33/e5/74c041fe5fb7f3fa4bce933cafd4a952d7c13f8d64d373d3257579ac6baf/wcwidth-0.9.7-py3-none-any.whl

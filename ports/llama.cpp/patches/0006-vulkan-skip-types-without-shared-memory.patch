@@ -19,7 +19,7 @@ Upstream-Status: Pending
 
 --- a/ggml/src/ggml-vulkan/ggml-vulkan.cpp
 +++ b/ggml/src/ggml-vulkan/ggml-vulkan.cpp
-@@ -2457,8 +2457,15 @@ void ggml_vk_load_shaders(vk_device& device, vk_pipeline requested) {
+@@ -2773,8 +2773,15 @@ void ggml_vk_load_shaders(vk_device& device, vk_pipeline requested) {
              // Check mmq warptiles as the largest configuration
              // Throw an error if not enough for any matrix multiplication is available
              if (!ggml_vk_matmul_shmem_support(device, s_warptile_mmq, false, t)) {
@@ -37,7 +37,7 @@ Upstream-Status: Pending
              } else if (!ggml_vk_matmul_shmem_support(device, m_warptile_mmq, false, t)) {
                  device->mul_mat_m[i] = false;
                  device->mul_mat_l[i] = false;
-@@ -18404,7 +18411,13 @@ static void ggml_backend_vk_device_get_props(ggml_backend_dev_t dev, struct ggml
+@@ -20393,7 +20400,13 @@ static void ggml_backend_vk_device_get_props(ggml_backend_dev_t dev, struct ggml
  static ggml_backend_t ggml_backend_vk_device_init(ggml_backend_dev_t dev, const char * params) {
      UNUSED(params);
      ggml_backend_vk_device_context * ctx = (ggml_backend_vk_device_context *)dev->context;
@@ -52,7 +52,7 @@ Upstream-Status: Pending
  }
  
  static bool ggml_backend_vk_device_supports_op(ggml_backend_dev_t dev, const ggml_tensor * op) {
-@@ -18518,6 +18531,9 @@ static bool ggml_backend_vk_device_supports_op(ggml_backend_dev_t dev, const ggm
+@@ -20507,6 +20520,9 @@ static bool ggml_backend_vk_device_supports_op(ggml_backend_dev_t dev, const ggm
                          // If there's not enough shared memory for row_ids and the result tile, fallback to CPU
                          return false;
                      }

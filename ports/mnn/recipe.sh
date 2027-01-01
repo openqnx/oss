@@ -4,7 +4,7 @@
 # libMNN_Vulkan. QNX's changes
 # (github.com/qnx-ports/MNN, "add compatibility support for QNX Neutrino") are
 # upstream since 3.1.2.
-VERSION=3.6.2; GIT=https://github.com/alibaba/MNN.git; REF=3.6.2
+VERSION=3.6.3; GIT=https://github.com/alibaba/MNN.git; REF=3.6.3
 DEPS=""
 BUILDSYS=cmake
 # Threads through MNN's own pool: QNX's GCC has no OpenMP runtime. No OpenCL

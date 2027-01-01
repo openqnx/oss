@@ -39,14 +39,10 @@ the SDP headers are included instead.
 
 Upstream-Status: Pending
 
---- a/os_qnxnto.cpp
-+++ b/os_qnxnto.cpp
-@@ -1,542 +1,761 @@
- /*
-  * os_qnxnto.cpp
-  *
-- * Home page of code is: http://www.smartmontools.org
-+ * Home page of code is: https://www.smartmontools.org
+--- a/lib/os_qnxnto.cpp
++++ b/lib/os_qnxnto.cpp
+@@ -4,537 +4,758 @@
+  * Home page of code is: https://www.smartmontools.org
   *
   * Copyright (C) 2007 Joerg Hering
 + * QNX 8 rewrite: openqnx-oss contributors
@@ -73,14 +69,14 @@ Upstream-Status: Pending
  
 -// These are needed to define prototypes and structures for the
 -// functions defined below
- #include "atacmds.h"
- #include "scsicmds.h"
-+#include "nvmecmds.h"
- #include "utility.h"
+ #include <smartmon/atacmds.h>
+ #include <smartmon/scsicmds.h>
++#include <smartmon/nvmecmds.h>
+ #include <smartmon/utility.h>
 -
 -// This is to include whatever structures and prototypes you define in
 -// os_generic.h
-+#include "dev_interface.h"
++#include <smartmon/dev_interface.h>
  #include "os_qnxnto.h"
 +
 +#include <ctype.h>
@@ -96,6 +92,7 @@ Upstream-Status: Pending
 +#include <sys/utsname.h>
 +
 +#include <algorithm>
++#include <memory>
 +#include <string>
 +#include <vector>
 +
@@ -103,12 +100,12 @@ Upstream-Status: Pending
 +#include <sys/dcmd_cam.h>     // DCMD_CAM_PASS_THRU, DCMD_CAM_DEVINFO, struct cam_pass_thru
 +#include <hw/dcmd_sim_nvme.h> // DCMD_SIM_NVME_PASS_THRU, struct nvme_pass_thru
 +
-+const char * os_qnxnto_cpp_cvsid = "$Id: os_qnxnto.cpp 5714 2025-04-30 07:43:44Z chrfranke $"
-+  OS_QNXNTO_H_CVSID;
++namespace smartmon {
++SMARTMON_BEGIN_VERSION_NAMESPACE
 +
 +/////////////////////////////////////////////////////////////////////////////
 +
-+namespace os_qnxnto { // No need to publish anything, name provided for Doxygen
++namespace { // No need to publish anything
 +
 +static const char qnx_dev_prefix[] = "/dev/";
 +static const char qnx_dev_disk[] = "hd";   // default prefix of every devb-* driver
@@ -141,22 +138,72 @@ Upstream-Status: Pending
 +private:
 +  int m_fd; ///< filedesc, -1 if not open.
 +};
-+
+ 
+-// from utility.h:
+-#define CONTROLLER_UNKNOWN  0x00
+-#define CONTROLLER_ATA      0x01
+-
+-using namespace smartmon;
+-
+-// This is here to prevent compiler warnings for unused arguments of
+-// functions.
+-#define ARGUSED(x) ((void)(x))
+-
+-//----------------------------------------------------------------------------------------------
+-// private Functions
+-static int ata_sense_data(void *sdata,int *error,int *key,int *asc,int *ascq);
+-static int ata_interpret_sense(struct cam_pass_thru *cpt,void *sense,int *status,int rcount);
+-static int ata_pass_thru(int fd,struct cam_pass_thru *pcpt);
+-
+-// print examples for smartctl.  You should modify this function so
+-// that the device paths are sensible for your OS, and to eliminate
+-// unsupported commands (eg, 3ware controllers).
+-void print_smartctl_examples(){
+-  printf("=================================================== SMARTCTL EXAMPLES =====\n\n"
+-         "  smartctl -a /dev/hd0                       (Prints all SMART information)\n\n"
+-         "  smartctl --smart=on --offlineauto=on --saveauto=on /dev/hd0\n"
+-         "                                              (Enables SMART on first disk)\n\n"
+-         "  smartctl -t long /dev/hd0              (Executes extended disk self-test)\n\n"
+-         "  smartctl --attributes --log=selftest --quietmode=errorsonly /dev/hd0\n"
+-         "                                      (Prints Self-Test & Attribute errors)\n"
+-         "  smartctl -a --device=3ware,2 /dev/sda\n"
+-         "          (Prints all SMART info for 3rd ATA disk on 3ware RAID controller)\n"
+-         );
+-  return;
 +qnx_smart_device::~qnx_smart_device()
 +{
 +  if (m_fd >= 0)
 +    ::close(m_fd);
-+}
-+
+ }
+ 
+-// tries to guess device type given the name (a path).  See utility.h
+-// for return values.
+-static const char *net_dev_prefix = "/dev/";
+-static const char *net_dev_ata_disk = "hd";
 +bool qnx_smart_device::is_open() const
 +{
 +  return (m_fd >= 0);
 +}
-+
+ 
+-int guess_device_type (const char* dev_name)
 +/// Open a disk of a devb-* driver.  Returns the filedesc, or -1 with the
 +/// error number in 'err'.
 +static int qnx_open_disk(const char * name, int & err)
-+{
+ {
+-int len,dev_prefix_len;
+-  dev_prefix_len=strlen(net_dev_prefix);
+-  if(!dev_name||!(len=strlen(dev_name)))
+-    return(CONTROLLER_UNKNOWN);
+-  if (!strncmp(net_dev_prefix,dev_name,dev_prefix_len))
+-   {
+-    if(len<=dev_prefix_len)
+-      return(CONTROLLER_UNKNOWN);
+-    else
+-      dev_name += dev_prefix_len;
+-   }
+-  if(!strncmp(net_dev_ata_disk,dev_name,strlen(net_dev_ata_disk)))
+-    return(CONTROLLER_ATA);
+-  return(CONTROLLER_UNKNOWN);
 +  int fd = ::open(name, O_RDWR | O_NONBLOCK);
 +  if (fd < 0 && errno == EROFS)
 +    fd = ::open(name, O_RDONLY | O_NONBLOCK);
@@ -179,8 +226,18 @@ Upstream-Status: Pending
 +    return -1;
 +  }
 +  return fd;
-+}
-+
+ }
+ 
+-// makes a list of ATA or SCSI devices for the DEVICESCAN directive of
+-// smartd.  Returns number N of devices, or -1 if out of
+-// memory. Allocates N+1 arrays: one of N pointers (devlist); the
+-// other N arrays each contain null-terminated character strings.  In
+-// the case N==0, no arrays are allocated because the array of 0
+-// pointers has zero length, equivalent to calling malloc(0).
+-int make_device_names (char*** devlist, const char* name) {
+-  ARGUSED(devlist);
+-  ARGUSED(name);
+-  return 0;
 +bool qnx_smart_device::open()
 +{
 +  int err = 0;
@@ -202,8 +259,15 @@ Upstream-Status: Pending
 +  if (::close(fd) < 0)
 +    return set_err(errno);
 +  return true;
-+}
-+
+ }
+ 
+-// Like open().  Return non-negative integer handle, only used by the
+-// functions below.  type=="ATA" or "SCSI".  If you need to store
+-// extra information about your devices, create a private internal
+-// array within this file (see os_freebsd.cpp for an example).  If you
+-// can not open the device (permission denied, does not exist, etc)
+-// set errno as open() does and return <0.
+-int deviceopen(const char *pathname, char *type)
 +/////////////////////////////////////////////////////////////////////////////
 +/// NVMe support
 +
@@ -211,7 +275,11 @@ Upstream-Status: Pending
 +/// Returns the error number of the devctl (EOK if the driver took the
 +/// command); the completion of the command is then in 'rsp'.
 +static int qnx_nvme_admin_cmd(int fd, const nvme_cmd_in & in, struct nvme_cmd_rsp & rsp)
-+{
+ {
+-  if(!strcmp(type, "ATA"))
+-    return(open(pathname,O_RDWR|O_NONBLOCK));
+-  else
+-    return(-1);
 +  struct nvme_pass_thru pt;
 +  memset(&pt, 0, sizeof(pt));
 +
@@ -259,230 +327,24 @@ Upstream-Status: Pending
 +  int rc = devctlv(fd, DCMD_SIM_NVME_PASS_THRU, parts, parts, iov, iov, (int *)0);
 +  rsp = pt.rsp;
 +  return rc;
-+}
-+
+ }
+ 
+-// Like close().  Acts only on integer handles returned by
+-// deviceopen() above.
+-int deviceclose(int fd)
 +/// Return true if the driver of this open disk answers an NVMe
 +/// Identify Controller command.
 +static bool qnx_is_nvme(int fd)
-+{
-+  raw_buffer buf(4096);
+ {
+-  return(close(fd));
++  std::vector<uint8_t> buf(4096);
 +  nvme_cmd_in in;
-+  in.set_data_in(smartmontools::nvme_admin_identify, buf.data(), 4096);
++  in.set_data_in(nvme_admin_identify, buf.data(), (unsigned)buf.size());
 +  in.cdw10 = 0x01; // CNS: Identify Controller
 +  struct nvme_cmd_rsp rsp;
 +  memset(&rsp, 0, sizeof(rsp));
 +  return (qnx_nvme_admin_cmd(fd, in, rsp) == EOK && rsp.sc == 0);
-+}
-+
-+class qnx_nvme_device
-+: public /*implements*/ nvme_device,
-+  public /*extends*/ qnx_smart_device
-+{
-+public:
-+  qnx_nvme_device(smart_interface * intf, const char * dev_name,
-+    const char * req_type, unsigned nsid);
-+
-+  virtual bool open() override;
-+
-+  virtual bool nvme_pass_through(const nvme_cmd_in & in, nvme_cmd_out & out) override;
-+};
-+
-+qnx_nvme_device::qnx_nvme_device(smart_interface * intf, const char * dev_name,
-+  const char * req_type, unsigned nsid)
-+: smart_device(intf, dev_name, "nvme", req_type),
-+  nvme_device(nsid),
-+  qnx_smart_device()
-+{
-+}
-+
-+bool qnx_nvme_device::open()
-+{
-+  if (!qnx_smart_device::open())
-+    return false;
-+
-+  if (!get_nsid()) {
-+    // The headers do not say which namespace a disk name stands for.
-+    // Address the controller unless '-d nvme,NSID' names a namespace.
-+    set_nsid(nvme_broadcast_nsid);
-+  }
-+  return true;
-+}
-+
-+bool qnx_nvme_device::nvme_pass_through(const nvme_cmd_in & in, nvme_cmd_out & out)
-+{
-+  if (in.direction() == nvme_cmd_in::data_io)
-+    return set_err(ENOSYS, "NVMe commands with data in both directions are not supported");
-+
-+  struct nvme_cmd_rsp rsp;
-+  memset(&rsp, 0, sizeof(rsp));
-+  int rc = qnx_nvme_admin_cmd(get_fd(), in, rsp);
-+  if (rc != EOK)
-+    return set_err(rc, "DCMD_SIM_NVME_PASS_THRU: %s", strerror(rc));
-+
-+  if (rsp.sc == NVME_RSP_INVAL)
-+    return set_err(EIO, "DCMD_SIM_NVME_PASS_THRU: no completion status");
-+
-+  if (rsp.sc)
-+    return set_nvme_err(out, rsp.sc);
-+
-+  out.result = rsp.cs; // Command specific result (DW0)
-+  return true;
-+}
-+
-+/////////////////////////////////////////////////////////////////////////////
-+/// SCSI support (also the transport of ATA commands, see get_ata_device())
-+
-+class qnx_scsi_device
-+: public /*implements*/ scsi_device,
-+  public /*extends*/ qnx_smart_device
-+{
-+public:
-+  qnx_scsi_device(smart_interface * intf, const char * dev_name,
-+    const char * req_type, bool scanning = false);
-+
-+  virtual bool open() override;
-+
-+  virtual smart_device * autodetect_open() override;
-+
-+  virtual bool scsi_pass_through(scsi_cmnd_io * iop) override;
-+
-+private:
-+  bool m_scanning; ///< true if created within scan_smart_devices
-+  uint32_t m_path_id;   ///< CAM address of the disk, from DCMD_CAM_DEVINFO
-+  uint32_t m_target_id;
-+  uint64_t m_lun_id;
-+};
-+
-+qnx_scsi_device::qnx_scsi_device(smart_interface * intf, const char * dev_name,
-+  const char * req_type, bool scanning /* = false */)
-+: smart_device(intf, dev_name, "scsi", req_type),
-+  qnx_smart_device(),
-+  m_scanning(scanning),
-+  m_path_id(0), m_target_id(0), m_lun_id(0)
-+{
-+}
-+
-+bool qnx_scsi_device::open()
-+{
-+  if (!qnx_smart_device::open())
-+    return false;
- 
--// Needed by '-V' option (CVS versioning) of smartd/smartctl.  You
--// should have one *_H_CVSID macro appearing below for each file
--// appearing with #include "*.h" above.  Please list these (below) in
--// alphabetic/dictionary order.
--const char *os_XXXX_c_cvsid="$Id: os_qnxnto.cpp 4842 2018-12-02 16:07:26Z chrfranke $" \
--ATACMDS_H_CVSID CONFIG_H_CVSID OS_QNXNTO_H_CVSID SCSICMDS_H_CVSID UTILITY_H_CVSID;
--
--
--// This is here to prevent compiler warnings for unused arguments of
--// functions.
--#define ARGUSED(x) ((void)(x))
--
--//----------------------------------------------------------------------------------------------
--// private Functions
--static int ata_sense_data(void *sdata,int *error,int *key,int *asc,int *ascq);
--static int ata_interpret_sense(struct cam_pass_thru *cpt,void *sense,int *status,int rcount);
--static int ata_pass_thru(int fd,struct cam_pass_thru *pcpt);
--
--// print examples for smartctl.  You should modify this function so
--// that the device paths are sensible for your OS, and to eliminate
--// unsupported commands (eg, 3ware controllers).
--void print_smartctl_examples(){
--  printf("=================================================== SMARTCTL EXAMPLES =====\n\n"
--         "  smartctl -a /dev/hd0                       (Prints all SMART information)\n\n"
--         "  smartctl --smart=on --offlineauto=on --saveauto=on /dev/hd0\n"
--         "                                              (Enables SMART on first disk)\n\n"
--         "  smartctl -t long /dev/hd0              (Executes extended disk self-test)\n\n"
--         "  smartctl --attributes --log=selftest --quietmode=errorsonly /dev/hd0\n"
--         "                                      (Prints Self-Test & Attribute errors)\n"
--         "  smartctl -a --device=3ware,2 /dev/sda\n"
--         "          (Prints all SMART info for 3rd ATA disk on 3ware RAID controller)\n"
--         );
--  return;
--}
--
--// tries to guess device type given the name (a path).  See utility.h
--// for return values.
--static const char *net_dev_prefix = "/dev/";
--static const char *net_dev_ata_disk = "hd";
--
--int guess_device_type (const char* dev_name)
--{
--int len,dev_prefix_len;
--  dev_prefix_len=strlen(net_dev_prefix);
--  if(!dev_name||!(len=strlen(dev_name)))
--    return(CONTROLLER_UNKNOWN);
--  if (!strncmp(net_dev_prefix,dev_name,dev_prefix_len))
--   {
--    if(len<=dev_prefix_len)
--      return(CONTROLLER_UNKNOWN);
-+  // Path, target and LUN of this disk for the pass-through requests
-+  struct cam_devinfo info;
-+  memset(&info, 0, sizeof(info));
-+  if (devctl(get_fd(), DCMD_CAM_DEVINFO, &info, sizeof(info), (int *)0) == EOK) {
-+    m_path_id = info.path_id;
-+    m_target_id = info.target_id;
-+    m_lun_id = info.lun_id;
-+  }
-+  return true;
-+}
-+
-+bool qnx_scsi_device::scsi_pass_through(scsi_cmnd_io * iop)
-+{
-+  if (scsi_debugmode) {
-+    const unsigned char * ucp = iop->cmnd;
-+    const char * np = scsi_get_opcode_name(ucp);
-+    pout(" [%s: ", np ? np : "<unknown opcode>");
-+    for (unsigned k = 0; k < iop->cmnd_len; ++k)
-+      pout("%02x ", ucp[k]);
-+    if ((scsi_debugmode > 1) &&
-+        (DXFER_TO_DEVICE == iop->dxfer_dir) && (iop->dxferp)) {
-+      int trunc = (iop->dxfer_len > 256) ? 1 : 0;
-+      pout("]\n  Outgoing data, len=%d%s:\n", (int)iop->dxfer_len,
-+        (trunc ? " [only first 256 bytes shown]" : ""));
-+      dStrHex(iop->dxferp, (trunc ? 256 : (int)iop->dxfer_len), 1);
-+    }
-     else
--      dev_name += dev_prefix_len;
--   }
--  if(!strncmp(net_dev_ata_disk,dev_name,strlen(net_dev_ata_disk)))
--    return(CONTROLLER_ATA);
--  return(CONTROLLER_UNKNOWN);
--}
--
--// makes a list of ATA or SCSI devices for the DEVICESCAN directive of
--// smartd.  Returns number N of devices, or -1 if out of
--// memory. Allocates N+1 arrays: one of N pointers (devlist); the
--// other N arrays each contain null-terminated character strings.  In
--// the case N==0, no arrays are allocated because the array of 0
--// pointers has zero length, equivalent to calling malloc(0).
--int make_device_names (char*** devlist, const char* name) {
--  ARGUSED(devlist);
--  ARGUSED(name);
--  return 0;
--}
--
--// Like open().  Return non-negative integer handle, only used by the
--// functions below.  type=="ATA" or "SCSI".  If you need to store
--// extra information about your devices, create a private internal
--// array within this file (see os_freebsd.cpp for an example).  If you
--// can not open the device (permission denied, does not exist, etc)
--// set errno as open() does and return <0.
--int deviceopen(const char *pathname, char *type)
--{
--  if(!strcmp(type, "ATA"))
--    return(open(pathname,O_RDWR|O_NONBLOCK));
--  else
--    return(-1);
--}
--
--// Like close().  Acts only on integer handles returned by
--// deviceopen() above.
--int deviceclose(int fd)
--{
--  return(close(fd));
--}
+ }
 -//----------------------------------------------------------------------------------------------
 -// Interface to ATA devices.  See os_linux.cpp for the canonical example.
 -// DETAILED DESCRIPTION OF ARGUMENTS
@@ -500,7 +362,11 @@ Upstream-Status: Pending
 -//   0 if the command succeeded and disk SMART status is "OK"
 -//   1 if the command succeeded and disk SMART status is "FAILING"
 -int ata_command_interface(int fd,smart_command_set command,int select,char *data)
--{
++
++class qnx_nvme_device
++: public /*implements*/ nvme_device,
++  public /*extends*/ qnx_smart_device
+ {
 -struct cam_pass_thru cpt;
 -ATA_SENSE            sense;
 -CDB                  *cdb;
@@ -674,7 +540,123 @@ Upstream-Status: Pending
 -         cdb->ata_pass_thru.flags       = ATA_FLG_CK_COND;
 -         cdb->ata_pass_thru.command     = ATA_CHECK_POWER_MODE;
 -         break;
-+      pout("]\n");
++public:
++  qnx_nvme_device(smart_interface * intf, const char * dev_name,
++    const char * req_type, unsigned nsid);
++
++  virtual bool open() override;
++
++  virtual bool nvme_pass_through(const nvme_cmd_in & in, nvme_cmd_out & out) override;
++};
++
++qnx_nvme_device::qnx_nvme_device(smart_interface * intf, const char * dev_name,
++  const char * req_type, unsigned nsid)
++: smart_device(intf, dev_name, "nvme", req_type),
++  nvme_device(nsid),
++  qnx_smart_device()
++{
++}
++
++bool qnx_nvme_device::open()
++{
++  if (!qnx_smart_device::open())
++    return false;
++
++  if (!get_nsid()) {
++    // The headers do not say which namespace a disk name stands for.
++    // Address the controller unless '-d nvme,NSID' names a namespace.
++    set_nsid(nvme_broadcast_nsid);
++  }
++  return true;
++}
++
++bool qnx_nvme_device::nvme_pass_through(const nvme_cmd_in & in, nvme_cmd_out & out)
++{
++  if (in.direction() == nvme_cmd_in::data_io)
++    return set_err(ENOSYS, "NVMe commands with data in both directions are not supported");
++
++  struct nvme_cmd_rsp rsp;
++  memset(&rsp, 0, sizeof(rsp));
++  int rc = qnx_nvme_admin_cmd(get_fd(), in, rsp);
++  if (rc != EOK)
++    return set_err(rc, "DCMD_SIM_NVME_PASS_THRU: %s", strerror(rc));
++
++  if (rsp.sc == NVME_RSP_INVAL)
++    return set_err(EIO, "DCMD_SIM_NVME_PASS_THRU: no completion status");
++
++  if (rsp.sc)
++    return set_nvme_err(out, rsp.sc);
++
++  out.result = rsp.cs; // Command specific result (DW0)
++  return true;
++}
++
++/////////////////////////////////////////////////////////////////////////////
++/// SCSI support (also the transport of ATA commands, see get_ata_device())
++
++class qnx_scsi_device
++: public /*implements*/ scsi_device,
++  public /*extends*/ qnx_smart_device
++{
++public:
++  qnx_scsi_device(smart_interface * intf, const char * dev_name,
++    const char * req_type, bool scanning = false);
++
++  virtual bool open() override;
++
++  virtual smart_device * autodetect_open() override;
++
++  virtual bool scsi_pass_through(scsi_cmnd_io * iop) override;
++
++private:
++  bool m_scanning; ///< true if created within scan_smart_devices
++  uint32_t m_path_id;   ///< CAM address of the disk, from DCMD_CAM_DEVINFO
++  uint32_t m_target_id;
++  uint64_t m_lun_id;
++};
++
++qnx_scsi_device::qnx_scsi_device(smart_interface * intf, const char * dev_name,
++  const char * req_type, bool scanning /* = false */)
++: smart_device(intf, dev_name, "scsi", req_type),
++  qnx_smart_device(),
++  m_scanning(scanning),
++  m_path_id(0), m_target_id(0), m_lun_id(0)
++{
++}
++
++bool qnx_scsi_device::open()
++{
++  if (!qnx_smart_device::open())
++    return false;
++
++  // Path, target and LUN of this disk for the pass-through requests
++  struct cam_devinfo info;
++  memset(&info, 0, sizeof(info));
++  if (devctl(get_fd(), DCMD_CAM_DEVINFO, &info, sizeof(info), (int *)0) == EOK) {
++    m_path_id = info.path_id;
++    m_target_id = info.target_id;
++    m_lun_id = info.lun_id;
++  }
++  return true;
++}
++
++bool qnx_scsi_device::scsi_pass_through(scsi_cmnd_io * iop)
++{
++  if (scsi_debugmode) {
++    const unsigned char * ucp = iop->cmnd;
++    const char * np = scsi_get_opcode_name(ucp);
++    lib_printf(" [%s: ", np ? np : "<unknown opcode>");
++    for (unsigned k = 0; k < iop->cmnd_len; ++k)
++      lib_printf("%02x ", ucp[k]);
++    if ((scsi_debugmode > 1) &&
++        (DXFER_TO_DEVICE == iop->dxfer_dir) && (iop->dxferp)) {
++      int trunc = (iop->dxfer_len > 256) ? 1 : 0;
++      lib_printf("]\n  Outgoing data, len=%d%s:\n", (int)iop->dxfer_len,
++        (trunc ? " [only first 256 bytes shown]" : ""));
++      dStrHex(iop->dxferp, (trunc ? 256 : (int)iop->dxfer_len), 1);
++    }
++    else
++      lib_printf("]\n");
 +  }
 +
 +  struct cam_pass_thru cpt;
@@ -746,7 +728,7 @@ Upstream-Status: Pending
 +  int rc = devctlv(get_fd(), DCMD_CAM_PASS_THRU, parts, parts, iov, iov, (int *)0);
 +  if (rc != EOK) {
 +    if (scsi_debugmode)
-+      pout("  DCMD_CAM_PASS_THRU failed: %s\n", strerror(rc));
++      lib_printf("  DCMD_CAM_PASS_THRU failed: %s\n", strerror(rc));
 +    return set_err(rc, "DCMD_CAM_PASS_THRU: %s", strerror(rc));
 +  }
 +
@@ -771,15 +753,15 @@ Upstream-Status: Pending
 +    iop->scsi_status = SCSI_STATUS_CHECK_CONDITION;
 +
 +  if (scsi_debugmode) {
-+    pout("  CAM status=0x%02x, SCSI status=0x%02x, resid=%d\n",
++    lib_printf("  CAM status=0x%02x, SCSI status=0x%02x, resid=%d\n",
 +         cpt.cam_status, cpt.cam_scsi_status, (int)resid);
 +    if (iop->resp_sense_len) {
-+      pout("  Sense data, len=%d:\n", (int)iop->resp_sense_len);
++      lib_printf("  Sense data, len=%d:\n", (int)iop->resp_sense_len);
 +      dStrHex(iop->sensep, (int)iop->resp_sense_len, 1);
 +    }
 +    if (scsi_debugmode > 1 && DXFER_FROM_DEVICE == iop->dxfer_dir && with_data) {
 +      int trunc = (iop->dxfer_len > 256) ? 1 : 0;
-+      pout("  Incoming data, len=%d%s:\n", (int)iop->dxfer_len,
++      lib_printf("  Incoming data, len=%d%s:\n", (int)iop->dxfer_len,
 +        (trunc ? " [only first 256 bytes shown]" : ""));
 +      dStrHex(iop->dxferp, (trunc ? 256 : (int)iop->dxfer_len), 1);
 +    }
@@ -824,7 +806,7 @@ Upstream-Status: Pending
 +                     cam_status);
 +
      default:
--         pout("Unrecognized command %d in ata_command_interface()\n", command);
+-         lib_printf("Unrecognized command %d in ata_command_interface()\n", command);
 -         errno=ENOSYS;
 -         return(-1);
 -   }
@@ -843,20 +825,92 @@ Upstream-Status: Pending
 -    data[0]=cdb->ata_pass_thru.sector_count;
 -// finish
 -  return(rc);
--}
++      return set_err(EIO, "CAM status 0x%02x", cam_status);
++  }
++
++  return true;
+ }
 -//----------------------------------------------------------------------------------------------
 -// Interface to SCSI devices.  See os_linux.c
 -int do_scsi_cmnd_io(int fd,struct scsi_cmnd_io * iop,int report)
--{
++
++/////////////////////////////////////////////////////////////////////////////
++/// SCSI open with autodetection support
++
++smart_device * qnx_scsi_device::autodetect_open()
+ {
 -  ARGUSED(fd);
 -  ARGUSED(iop);
 -  ARGUSED(report);
 -  return -ENOSYS;
--}
++  // Open device
++  if (!open())
++    return this;
++
++  // No Autodetection if device type was specified by user
++  bool sat_only = false;
++  if (*get_req_type()) {
++    // Detect SAT if device object was created by scan_smart_devices().
++    if (!(m_scanning && !strcmp(get_req_type(), "sat")))
++      return this;
++    sat_only = true;
++  }
++
++  // The name does not tell the driver: a disk of devb-nvme is also "hd<n>"
++  if (!sat_only && qnx_is_nvme(get_fd())) {
++    std::unique_ptr<smart_device> newdev(new qnx_nvme_device(&get_smart_interface(), get_dev_name(), "", 0));
++    close();
++    delete this;
++    newdev->open();
++    return newdev.release();
++  }
++
++  // Get INQUIRY
++  unsigned char req_buff[64] = {0, };
++  int req_len = 36;
++  if (scsiStdInquiry(this, req_buff, req_len)) {
++    // device doesn't like INQUIRY commands
++    smart_device::error_info err = get_err();
++    close();
++    set_err(EIO, "INQUIRY failed%s%s", (err.msg.empty() ? "" : ": "), err.msg.c_str());
++    return this;
++  }
++
++  int avail_len = req_buff[4] + 5;
++  int len = (avail_len < req_len ? avail_len : req_len);
++  if (len < 36) {
++    if (sat_only) {
++      close();
++      set_err(EIO, "INQUIRY too short for SAT");
++    }
++    return this;
++  }
++
++  // SAT: the vendor is "ATA     " and ATA PASS-THROUGH works
++  {
++    smart_device * newdev = get_smart_interface().autodetect_sat_device(this, req_buff, len);
++    if (newdev)
++      // NOTE: 'this' is now owned by '*newdev'
++      return newdev;
++  }
++
++  // Nothing special found
++  if (sat_only) {
++    close();
++    set_err(EIO, "Not a SAT device");
++  }
++  return this;
+ }
 -//----------------------------------------------------------------------------------------------
 -//----------------------------------------------------------------------------------------------
 -static int ata_sense_data(void *sdata,int *error,int *key,int *asc,int *ascq)
--{
++
++/////////////////////////////////////////////////////////////////////////////
++/// Platform interface
++
++class qnx_smart_interface
++: public /*implements*/ smart_interface
+ {
 -SCSI_SENSE	*sf;
 -SCSI_SENSE_DESCRIPTOR	*sd;
 -  sf=(SCSI_SENSE *)sdata;
@@ -875,10 +929,77 @@ Upstream-Status: Pending
 -    *ascq=sf->ascq;
 -   }
 -  return(CAM_SUCCESS);
--}
++public:
++  virtual std::string get_os_version_str() override;
++
++  virtual std::string get_app_examples(const char * appname) override;
++
++  virtual bool scan_smart_devices(smart_device_list & devlist, const char * type,
++    const char * pattern = 0) override;
++
++protected:
++  virtual ata_device * get_ata_device(const char * name, const char * type) override;
++
++  virtual scsi_device * get_scsi_device(const char * name, const char * type) override;
++
++  virtual nvme_device * get_nvme_device(const char * name, const char * type,
++    unsigned nsid) override;
++
++  virtual smart_device * autodetect_smart_device(const char * name) override;
++
++private:
++  static void get_disk_names(std::vector<std::string> & names, const char * prefix);
++};
++
++std::string qnx_smart_interface::get_os_version_str()
++{
++  struct utsname osname;
++  if (uname(&osname) < 0)
++    return SMARTMONTOOLS_BUILD_HOST;
++  return strprintf("%s %s %s", osname.sysname, osname.release, osname.machine);
++}
++
++std::string qnx_smart_interface::get_app_examples(const char * appname)
++{
++  if (!strcmp(appname, "smartctl"))
++    return
++      "=================================================== SMARTCTL EXAMPLES =====\n\n"
++      "  smartctl -a /dev/hd0                       (Prints all SMART information)\n\n"
++      "  smartctl --smart=on --offlineauto=on --saveauto=on /dev/hd0\n"
++      "                                              (Enables SMART on first disk)\n\n"
++      "  smartctl -t long /dev/hd0              (Executes extended disk self-test)\n\n"
++      "  smartctl --attributes --log=selftest --quietmode=errorsonly /dev/hd0\n"
++      "                                      (Prints Self-Test & Attribute errors)\n"
++      "  smartctl -a -d nvme /dev/hd0\n"
++      "             (Prints all SMART information of an NVMe disk, no autodetection)\n"
++      "  smartctl -a -d sat /dev/hd0\n"
++      "       (Prints all SMART information of a SATA disk, no autodetection)\n"
++      ;
++  return "";
++}
++
++ata_device * qnx_smart_interface::get_ata_device(const char * name, const char * type)
++{
++  // The drivers of ATA disks (devb-ahci, devb-eide) take SCSI commands like
++  // all other devb-* drivers.  An ATA command is sent as a SAT
++  // ATA PASS-THROUGH command.
++  scsi_device * scsidev = new qnx_scsi_device(this, name, type);
++  ata_device * atadev = get_sat_device("sat", scsidev);
++  if (!atadev)
++    delete scsidev;
++  return atadev;
++}
++
++scsi_device * qnx_smart_interface::get_scsi_device(const char * name, const char * type)
++{
++  return new qnx_scsi_device(this, name, type);
+ }
 -//----------------------------------------------------------------------------------------------
 -static int ata_interpret_sense(struct cam_pass_thru *cpt,void *sense,int *status,int rcount)
--{
++
++nvme_device * qnx_smart_interface::get_nvme_device(const char * name, const char * type,
++  unsigned nsid)
+ {
 -int retry;
 -int key;
 -int asc;
@@ -1029,10 +1150,16 @@ Upstream-Status: Pending
 -     }
 -   }
 -  return(retry);
--}
++  return new qnx_nvme_device(this, name, type, nsid);
+ }
 -//----------------------------------------------------------------------------------------------
 -static int ata_pass_thru(int fd,struct cam_pass_thru *pcpt)
--{
++
++/// Names of the whole disks "/dev/<prefix><number>", in order of the number.
++/// Partitions ("hd0t179", "hd0.ms.1") have other characters after the number.
++void qnx_smart_interface::get_disk_names(std::vector<std::string> & names,
++  const char * prefix)
+ {
 -int    icnt;
 -int    status;
 -iov_t  iov[3];
@@ -1054,163 +1181,10 @@ Upstream-Status: Pending
 -    icnt++;
 -   }
 -  if((status=devctlv(fd,DCMD_CAM_PASS_THRU,icnt,icnt,iov,iov,NULL)))
--    pout("ata_pass_thru devctl:  %s\n",strerror(status));
+-    lib_printf("ata_pass_thru devctl:  %s\n",strerror(status));
 -  pcpt->cam_status=cpt.cam_status;
 -  pcpt->cam_scsi_status=cpt.cam_scsi_status;
 -  return(status);
-+      return set_err(EIO, "CAM status 0x%02x", cam_status);
-+  }
-+
-+  return true;
-+}
-+
-+/////////////////////////////////////////////////////////////////////////////
-+/// SCSI open with autodetection support
-+
-+smart_device * qnx_scsi_device::autodetect_open()
-+{
-+  // Open device
-+  if (!open())
-+    return this;
-+
-+  // No Autodetection if device type was specified by user
-+  bool sat_only = false;
-+  if (*get_req_type()) {
-+    // Detect SAT if device object was created by scan_smart_devices().
-+    if (!(m_scanning && !strcmp(get_req_type(), "sat")))
-+      return this;
-+    sat_only = true;
-+  }
-+
-+  // The name does not tell the driver: a disk of devb-nvme is also "hd<n>"
-+  if (!sat_only && qnx_is_nvme(get_fd())) {
-+    smart_device_auto_ptr newdev(new qnx_nvme_device(smi(), get_dev_name(), "", 0));
-+    close();
-+    delete this;
-+    newdev->open();
-+    return newdev.release();
-+  }
-+
-+  // Get INQUIRY
-+  unsigned char req_buff[64] = {0, };
-+  int req_len = 36;
-+  if (scsiStdInquiry(this, req_buff, req_len)) {
-+    // device doesn't like INQUIRY commands
-+    smart_device::error_info err = get_err();
-+    close();
-+    set_err(EIO, "INQUIRY failed%s%s", (err.msg.empty() ? "" : ": "), err.msg.c_str());
-+    return this;
-+  }
-+
-+  int avail_len = req_buff[4] + 5;
-+  int len = (avail_len < req_len ? avail_len : req_len);
-+  if (len < 36) {
-+    if (sat_only) {
-+      close();
-+      set_err(EIO, "INQUIRY too short for SAT");
-+    }
-+    return this;
-+  }
-+
-+  // SAT: the vendor is "ATA     " and ATA PASS-THROUGH works
-+  {
-+    smart_device * newdev = smi()->autodetect_sat_device(this, req_buff, len);
-+    if (newdev)
-+      // NOTE: 'this' is now owned by '*newdev'
-+      return newdev;
-+  }
-+
-+  // Nothing special found
-+  if (sat_only) {
-+    close();
-+    set_err(EIO, "Not a SAT device");
-+  }
-+  return this;
-+}
-+
-+/////////////////////////////////////////////////////////////////////////////
-+/// Platform interface
-+
-+class qnx_smart_interface
-+: public /*implements*/ smart_interface
-+{
-+public:
-+  virtual std::string get_os_version_str() override;
-+
-+  virtual std::string get_app_examples(const char * appname) override;
-+
-+  virtual bool scan_smart_devices(smart_device_list & devlist, const char * type,
-+    const char * pattern = 0) override;
-+
-+protected:
-+  virtual ata_device * get_ata_device(const char * name, const char * type) override;
-+
-+  virtual scsi_device * get_scsi_device(const char * name, const char * type) override;
-+
-+  virtual nvme_device * get_nvme_device(const char * name, const char * type,
-+    unsigned nsid) override;
-+
-+  virtual smart_device * autodetect_smart_device(const char * name) override;
-+
-+private:
-+  static void get_disk_names(std::vector<std::string> & names, const char * prefix);
-+};
-+
-+std::string qnx_smart_interface::get_os_version_str()
-+{
-+  struct utsname osname;
-+  if (uname(&osname) < 0)
-+    return SMARTMONTOOLS_BUILD_HOST;
-+  return strprintf("%s %s %s", osname.sysname, osname.release, osname.machine);
-+}
-+
-+std::string qnx_smart_interface::get_app_examples(const char * appname)
-+{
-+  if (!strcmp(appname, "smartctl"))
-+    return
-+      "=================================================== SMARTCTL EXAMPLES =====\n\n"
-+      "  smartctl -a /dev/hd0                       (Prints all SMART information)\n\n"
-+      "  smartctl --smart=on --offlineauto=on --saveauto=on /dev/hd0\n"
-+      "                                              (Enables SMART on first disk)\n\n"
-+      "  smartctl -t long /dev/hd0              (Executes extended disk self-test)\n\n"
-+      "  smartctl --attributes --log=selftest --quietmode=errorsonly /dev/hd0\n"
-+      "                                      (Prints Self-Test & Attribute errors)\n"
-+      "  smartctl -a -d nvme /dev/hd0\n"
-+      "             (Prints all SMART information of an NVMe disk, no autodetection)\n"
-+      "  smartctl -a -d sat /dev/hd0\n"
-+      "       (Prints all SMART information of a SATA disk, no autodetection)\n"
-+      ;
-+  return "";
-+}
-+
-+ata_device * qnx_smart_interface::get_ata_device(const char * name, const char * type)
-+{
-+  // The drivers of ATA disks (devb-ahci, devb-eide) take SCSI commands like
-+  // all other devb-* drivers.  An ATA command is sent as a SAT
-+  // ATA PASS-THROUGH command.
-+  scsi_device * scsidev = new qnx_scsi_device(this, name, type);
-+  ata_device * atadev = get_sat_device("sat", scsidev);
-+  if (!atadev)
-+    delete scsidev;
-+  return atadev;
-+}
-+
-+scsi_device * qnx_smart_interface::get_scsi_device(const char * name, const char * type)
-+{
-+  return new qnx_scsi_device(this, name, type);
-+}
-+
-+nvme_device * qnx_smart_interface::get_nvme_device(const char * name, const char * type,
-+  unsigned nsid)
-+{
-+  return new qnx_nvme_device(this, name, type, nsid);
-+}
-+
-+/// Names of the whole disks "/dev/<prefix><number>", in order of the number.
-+/// Partitions ("hd0t179", "hd0.ms.1") have other characters after the number.
-+void qnx_smart_interface::get_disk_names(std::vector<std::string> & names,
-+  const char * prefix)
-+{
 +  DIR * dir = opendir(qnx_dev_prefix);
 +  if (!dir)
 +    return;
@@ -1237,7 +1211,8 @@ Upstream-Status: Pending
 +  nums.erase(std::unique(nums.begin(), nums.end()), nums.end());
 +  for (unsigned long n : nums)
 +    names.push_back(strprintf("%s%s%lu", qnx_dev_prefix, prefix, n));
-+}
+ }
+-//----------------------------------------------------------------------------------------------
 +
 +bool qnx_smart_interface::scan_smart_devices(smart_device_list & devlist,
 +  const char * type, const char * pattern /*= 0*/)
@@ -1251,11 +1226,7 @@ Upstream-Status: Pending
 +  bool by_type = !!*type;
 +  bool scan_ata = !strcmp(type, "ata");
 +  bool scan_scsi = !strcmp(type, "scsi") || !strcmp(type, "sat");
-+#ifdef WITH_NVME_DEVICESCAN // TODO: Remove when NVMe support is no longer EXPERIMENTAL
 +  bool scan_nvme = !by_type || !strcmp(type, "nvme");
-+#else
-+  bool scan_nvme =              !strcmp(type, "nvme");
-+#endif
 +  if (by_type && !(scan_ata || scan_scsi || scan_nvme))
 +    return true; // no devices of other types
 +
@@ -1317,16 +1288,18 @@ Upstream-Status: Pending
 +} // namespace
 +
 +/////////////////////////////////////////////////////////////////////////////
-+/// Initialize platform interface and register with smi()
++/// Initialize and register platform interface
 +
-+void smart_interface::init()
++smart_interface & smart_interface::init()
 +{
-+  static os_qnxnto::qnx_smart_interface the_interface;
-+  smart_interface::set(&the_interface);
- }
--//----------------------------------------------------------------------------------------------
---- a/os_qnxnto.h
-+++ b/os_qnxnto.h
++  static qnx_smart_interface the_interface;
++  return smart_interface::set(the_interface);
++}
++
++SMARTMON_END_VERSION_NAMESPACE
++} // namespace smartmon
+--- a/lib/os_qnxnto.h
++++ b/lib/os_qnxnto.h
 @@ -1,7 +1,7 @@
  /*
   * os_qnxnto.h
@@ -1336,9 +1309,9 @@ Upstream-Status: Pending
   *
   * Copyright (C) 2007 Joerg Hering
   * Copyright (C) 2003-8 Bruce Allen
-@@ -12,872 +12,8 @@
+@@ -11,872 +11,8 @@
+ #ifndef OS_QNXNTO_H_
  #define OS_QNXNTO_H_
- #define OS_QNXNTO_H_CVSID "$Id: os_qnxnto.h 4761 2018-08-20 19:33:04Z chrfranke $\n"
  
 -// Additional material should start here.  Note: to keep the '-V' CVS
 -// reporting option working as intended, you should only #include
@@ -1356,7 +1329,7 @@ Upstream-Status: Pending
 -#include <sys/cpt.h>
 -#include <sys/dcmd_cam.h>
 -#include <sys/cam_device.h>
--#include "atacmds.h"
+-#include <smartmon/atacmds.h>
 -
 -//----------------------------------------------------------------------------------------------------------
 -typedef struct _ata_pass_thru   ATA_PASS_THRU;

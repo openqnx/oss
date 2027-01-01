@@ -1,4 +1,4 @@
-# vim 9.2.1629: license texts, copied unchanged from https://github.com/vim/vim.git v9.2.1629
+# vim 9.2.1646: license texts, copied unchanged from https://github.com/vim/vim.git v9.2.1646
 # file<TAB>path in the source<TAB>sha256
 LICENSE	top/LICENSE	0b3f1f330cb1b179bb17c7c687d4cec601e0aa3462bc7f890ad4c3888d37d720
-THIRD-PARTY-LICENSES.txt	texts of bundled third-party directories, joined (the ==== line before each is its path)	2c15292acc0022e172e7ec3044d533480d94b0561371886891963e72846930e5
+THIRD-PARTY-LICENSES.txt	texts of bundled third-party directories, joined (the ==== line before each is its path)	ecc976ef9db4d7517c5e51810a9821c07a078a9057b9f47887ded1867ade2279

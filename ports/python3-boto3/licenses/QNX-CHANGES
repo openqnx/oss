@@ -1,4 +1,4 @@
-python3-boto3 1.45.10 for QNX SDP 8.0.6, built by the openqnx/oss project (https://github.com/openqnx/oss)
+python3-boto3 1.45.11 for QNX SDP 8.0.6, built by the openqnx/oss project (https://github.com/openqnx/oss)
 
 The source files are not changed; the program is configured and built for QNX.
-Original source: https://files.pythonhosted.org/packages/f0/d4/041bf29700c6efc6e5a87976cd897a12e9115401c14a8212085d58c4dc57/boto3-1.45.10-py3-none-any.whl
+Original source: https://files.pythonhosted.org/packages/82/e9/ded9d29041ee3c66440f3adb57893b988d510d2d03517cba95960d231dd8/boto3-1.45.11-py3-none-any.whl

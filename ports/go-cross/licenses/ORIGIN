@@ -2,3 +2,9 @@
 # file<TAB>address<TAB>sha256
 LICENSE	https://raw.githubusercontent.com/golang/go/go1.27.5/LICENSE	911f8f5782931320f5b8d1160a76365b83aea6447ee6c04fa6d5591467db9dad
 PATENTS	https://raw.githubusercontent.com/golang/go/go1.27.5/PATENTS	96f408bfae65bf137fc2525d3ecb030271c50c1e90799f87abf8846d8dd505cc
+src/cmd/vendor/golang.org/x/arch/LICENSE	top/src/cmd/vendor/golang.org/x/arch/LICENSE	8cda009bd927676a95ee7ce2dae921442ac4d9584d041b56ecfcba6839032f0b
+src/cmd/vendor/github.com/google/pprof/LICENSE	top/src/cmd/vendor/github.com/google/pprof/LICENSE	cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30
+src/cmd/vendor/github.com/google/pprof/third_party/svgpan/LICENSE	top/src/cmd/vendor/github.com/google/pprof/third_party/svgpan/LICENSE	154c946c17de61ca71d28e13673d76a5798e6e25995a7397fbae157afc8f62b4
+src/cmd/vendor/github.com/ianlancetaylor/demangle/LICENSE	top/src/cmd/vendor/github.com/ianlancetaylor/demangle/LICENSE	b73277f7730993ef8e7f80aed83e5309762fed4d77eced982abb2c00657c074d
+src/cmd/vendor/rsc.io/markdown/LICENSE	top/src/cmd/vendor/rsc.io/markdown/LICENSE	2d36597f7117c38b006835ae7f537487207d8ec407aa9d9980794b2030cbc067
+src/crypto/internal/boring/LICENSE	top/src/crypto/internal/boring/LICENSE	56210f826b8f0fbac3160dfe55c97f4019eb6cdda3963b5a0eab8a8bdb62360e

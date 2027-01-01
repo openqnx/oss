@@ -26,7 +26,7 @@ Upstream-Status: QNX-specific
 
 --- a/CMakeLists.txt
 +++ b/CMakeLists.txt
-@@ -42,6 +42,8 @@ elseif("${CMAKE_SYSTEM_NAME}" STREQUAL "Haiku")
+@@ -45,6 +45,8 @@ elseif("${CMAKE_SYSTEM_NAME}" STREQUAL "Haiku")
      set(Haiku TRUE CACHE BOOL "..." FORCE)
  elseif("${CMAKE_SYSTEM_NAME}" STREQUAL "GNU")
      set(GNU TRUE CACHE BOOL "..." FORCE)
@@ -35,7 +35,7 @@ Upstream-Status: QNX-specific
  elseif(APPLE)
      # iOS, iPadOS and tvOS share one SDK layout and are all built from the `iOS` block below. The SDK
      # is asked rather than CMAKE_SYSTEM_NAME: that is only iOS / tvOS when CMake drives the cross build
-@@ -1584,6 +1586,81 @@ elseif(Haiku)
+@@ -1658,6 +1660,80 @@ elseif(Haiku)
      else()
          list(APPEND LIBFASTFETCH_SRC src/detection/loadavg/loadavg_nosupport.c)
      endif()
@@ -78,7 +78,7 @@ Upstream-Status: QNX-specific
 +        src/detection/host/host_qnx.c
 +        src/detection/icons/icons_nosupport.c
 +        src/detection/initsystem/initsystem_nosupport.c
-+        src/detection/keyboard/keyboard_nosupport.c
++        src/detection/input/input_nosupport.c
 +        src/detection/libc/libc_nosupport.c
 +        src/detection/lm/lm_nosupport.c
 +        src/detection/loadavg/loadavg_nosupport.c
@@ -87,7 +87,6 @@ Upstream-Status: QNX-specific
 +        src/detection/gamepad/gamepad_nosupport.c
 +        src/detection/media/media_nosupport.c
 +        src/detection/memory/memory_qnx.c
-+        src/detection/mouse/mouse_nosupport.c
 +        src/detection/netio/netio_nosupport.c
 +        src/detection/opengl/opengl_linux.c
 +        src/detection/os/os_qnx.c
@@ -117,7 +116,7 @@ Upstream-Status: QNX-specific
  elseif(GNU)
      list(APPEND LIBFASTFETCH_SRC
          src/common/impl/dbus.c
-@@ -1868,6 +1945,9 @@ elseif(NetBSD)
+@@ -1951,6 +2027,9 @@ elseif(NetBSD)
      set(CMAKE_EXE_LINKER_FLAGS "${CMAKE_EXE_LINKER_FLAGS} -Wl,-rpath,/usr/X11R7/lib -Wl,-rpath,/usr/pkg/lib") # ditto
  elseif(Haiku)
      target_compile_definitions(libfastfetch PUBLIC _GNU_SOURCE)
@@ -127,7 +126,7 @@ Upstream-Status: QNX-specific
  elseif(GNU)
      # On Hurd PATH_MAX is not defined. Set an arbitrary limit as workaround.
      target_compile_definitions(libfastfetch PUBLIC _GNU_SOURCE PATH_MAX=4096 O_PATH=O_NORW)
-@@ -2347,6 +2427,11 @@ elseif(SunOS)
+@@ -2463,6 +2542,11 @@ elseif(SunOS)
          PRIVATE "proc"
          PRIVATE "devinfo"
      )

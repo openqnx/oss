@@ -1,4 +1,4 @@
-# python3-boto3 1.45.10
+# python3-boto3 1.45.11
 
 > The AWS SDK for Python
 
@@ -6,8 +6,8 @@
 
 | | |
 |---|---|
-| Upstream | https://files.pythonhosted.org/packages/f0/d4/041bf29700c6efc6e5a87976cd897a12e9115401c14a8212085d58c4dc57/boto3-1.45.10-py3-none-any.whl |
-| SHA-256 | `03ee394fcb7d3afe7b3c77b4f107275f0794ec87ed0c238c1551b3dfcca330de` |
+| Upstream | https://files.pythonhosted.org/packages/82/e9/ded9d29041ee3c66440f3adb57893b988d510d2d03517cba95960d231dd8/boto3-1.45.11-py3-none-any.whl |
+| SHA-256 | `288727074da59b1950d4ad9c849511e3240a4d8fc8ab52e15fc01cd417ad0268` |
 | Build system | custom (see recipe) |
 | QNX patches | 0 |
 | Build dependencies | [`python3`](../python3/) [`python3-botocore`](../python3-botocore/) [`python3-s3transfer`](../python3-s3transfer/) [`python3-jmespath`](../python3-jmespath/) |
@@ -79,10 +79,10 @@ source ./env.sh aarch64le              # or x86_64; once per shell
 ### 2. Get the upstream source
 
 ```bash
-URL=https://files.pythonhosted.org/packages/f0/d4/041bf29700c6efc6e5a87976cd897a12e9115401c14a8212085d58c4dc57/boto3-1.45.10-py3-none-any.whl
+URL=https://files.pythonhosted.org/packages/82/e9/ded9d29041ee3c66440f3adb57893b988d510d2d03517cba95960d231dd8/boto3-1.45.11-py3-none-any.whl
 mkdir -p dist src/python3-boto3
 curl -fL -o dist/$(basename $URL) $URL
-echo "03ee394fcb7d3afe7b3c77b4f107275f0794ec87ed0c238c1551b3dfcca330de  dist/$(basename $URL)" | sha256sum -c -
+echo "288727074da59b1950d4ad9c849511e3240a4d8fc8ab52e15fc01cd417ad0268  dist/$(basename $URL)" | sha256sum -c -
 tar xf dist/$(basename $URL) -C src/python3-boto3 --strip-components=1
 ```
 
@@ -234,6 +234,8 @@ Results recorded in [`tests/results/`](../../tests/results/) (`scripts/record-re
 | aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | python3-s3transfer 0.19.5-r0 | ✅ PASS | 2026-12-25 | [log](../../tests/logs/8.0.6/aarch64le/python3-s3transfer-0.19.5-r0.log) |
 | aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | python3-boto3 1.45.10-r0 | ✅ PASS | 2026-12-31 | [log](../../tests/logs/8.0.6/aarch64le/python3-boto3-1.45.10-r0.log) |
 | aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | python3-botocore 1.45.10-r0 | ✅ PASS | 2026-12-31 | [log](../../tests/logs/8.0.6/aarch64le/python3-botocore-1.45.10-r0.log) |
+| aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | python3-boto3 1.45.11-r0 | ✅ PASS | 2027-01-01 | [log](../../tests/logs/8.0.6/aarch64le/python3-boto3-1.45.11-r0.log) |
+| aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | python3-botocore 1.45.11-r0 | ✅ PASS | 2027-01-01 | [log](../../tests/logs/8.0.6/aarch64le/python3-botocore-1.45.11-r0.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image | apk:local-dists | python3-boto3 1.43.123-r0 | ✅ PASS | 2026-11-01 | [log](../../tests/logs/x86_64/python3-boto3-1.43.123-r0.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image | apk:local-dists | python3-botocore 1.43.123-r0 | ✅ PASS | 2026-11-01 | [log](../../tests/logs/x86_64/python3-botocore-1.43.123-r0.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image | apk:local-dists | python3-jmespath 1.1.0-r0 | ✅ PASS | 2026-11-01 | [log](../../tests/logs/x86_64/python3-jmespath-1.1.0-r0.log) |
@@ -266,12 +268,14 @@ Results recorded in [`tests/results/`](../../tests/results/) (`scripts/record-re
 | x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | python3-s3transfer 0.19.5-r0 | ✅ PASS | 2026-12-25 | [log](../../tests/logs/8.0.6/x86_64/python3-s3transfer-0.19.5-r0.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | python3-boto3 1.45.10-r0 | ✅ PASS | 2026-12-31 | [log](../../tests/logs/8.0.6/x86_64/python3-boto3-1.45.10-r0.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | python3-botocore 1.45.10-r0 | ✅ PASS | 2026-12-31 | [log](../../tests/logs/8.0.6/x86_64/python3-botocore-1.45.10-r0.log) |
+| x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | python3-boto3 1.45.11-r0 | ✅ PASS | 2027-01-01 | [log](../../tests/logs/8.0.6/x86_64/python3-boto3-1.45.11-r0.log) |
+| x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | python3-botocore 1.45.11-r0 | ✅ PASS | 2027-01-01 | [log](../../tests/logs/8.0.6/x86_64/python3-botocore-1.45.11-r0.log) |
 
 The targets are stock QNX SDP 8.0 QEMU images; [docs/qemu-test-vms.md](../../docs/qemu-test-vms.md) shows how to build the same ones and run the same commands yourself.
 
 ## Versions
 
-This recipe builds **1.45.10**. Kept from earlier: `1.43.123` ([recipe and patches](versions/1.43.123/)), `1.44.13` ([recipe and patches](versions/1.44.13/)), `1.44.16` ([recipe and patches](versions/1.44.16/)), `1.44.22` ([recipe and patches](versions/1.44.22/)), `1.44.9` ([recipe and patches](versions/1.44.9/)), `1.45.5` ([recipe and patches](versions/1.45.5/)), `1.45.8` ([recipe and patches](versions/1.45.8/)). Every version stays available: packages in `dists/8.0/<arch>/` (`apk add python3-boto3=<version>`), sources in `ported/python3-boto3/<version>/`, results per version in `tests/results/`. Newer upstream releases: `scripts/check-updates python3-boto3`; port one with `scripts/port-update python3-boto3`.
+This recipe builds **1.45.11**. Kept from earlier: `1.43.123` ([recipe and patches](versions/1.43.123/)), `1.44.13` ([recipe and patches](versions/1.44.13/)), `1.44.16` ([recipe and patches](versions/1.44.16/)), `1.44.22` ([recipe and patches](versions/1.44.22/)), `1.44.9` ([recipe and patches](versions/1.44.9/)), `1.45.10` ([recipe and patches](versions/1.45.10/)), `1.45.5` ([recipe and patches](versions/1.45.5/)), `1.45.8` ([recipe and patches](versions/1.45.8/)). Every version stays available: packages in `dists/8.0/<arch>/` (`apk add python3-boto3=<version>`), sources in `ported/python3-boto3/<version>/`, results per version in `tests/results/`. Newer upstream releases: `scripts/check-updates python3-boto3`; port one with `scripts/port-update python3-boto3`.
 
 <details><summary>recipe.sh</summary>
 
@@ -279,9 +283,9 @@ This recipe builds **1.45.10**. Kept from earlier: `1.43.123` ([recipe and patch
 # boto3: the AWS SDK for Python (resources, clients, S3 transfers).
 # Pure Python: the published wheel is platform independent, so it is
 # installed as released (see scripts/lib/pywheel.sh).
-VERSION=1.45.10
-TARBALL=https://files.pythonhosted.org/packages/f0/d4/041bf29700c6efc6e5a87976cd897a12e9115401c14a8212085d58c4dc57/boto3-1.45.10-py3-none-any.whl
-SHA256=03ee394fcb7d3afe7b3c77b4f107275f0794ec87ed0c238c1551b3dfcca330de
+VERSION=1.45.11
+TARBALL=https://files.pythonhosted.org/packages/82/e9/ded9d29041ee3c66440f3adb57893b988d510d2d03517cba95960d231dd8/boto3-1.45.11-py3-none-any.whl
+SHA256=288727074da59b1950d4ad9c849511e3240a4d8fc8ab52e15fc01cd417ad0268
 DEPS="python3 python3-botocore python3-s3transfer python3-jmespath"
 # Python modules are imported, not linked: what they need is named here.
 RUNTIME_DEPS="python3 python3-botocore python3-s3transfer python3-jmespath"

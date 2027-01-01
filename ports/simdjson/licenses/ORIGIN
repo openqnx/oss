@@ -1,3 +1,4 @@
-# simdjson 5.6.0: license texts, copied unchanged from https://github.com/simdjson/simdjson.git v5.6.0
+# simdjson 5.6.1: license texts, copied unchanged from https://github.com/simdjson/simdjson.git v5.6.1
 # file<TAB>path in the source<TAB>sha256
-LICENSE	top/LICENSE	d5f231d9e73f82689c562cc457112ef33097bf3e4294ae33e59a5e18d1ba1620
+LICENSE	top/LICENSE	5fa8894e890bd77958f93b165433e0fb0dffa5bc982bfb147e4748e95bad24e5
+LICENSE-MIT	top/LICENSE-MIT	9ed0a34979f22fc33fc13d942233f22d44906c236d876bd05fadf18cb5abf7da

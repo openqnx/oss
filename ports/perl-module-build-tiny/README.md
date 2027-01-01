@@ -1,4 +1,4 @@
-# perl-module-build-tiny 0.053
+# perl-module-build-tiny 0.054
 
 > Module::Build::Tiny, a tiny Build.PL based build tool for Perl modules
 
@@ -6,8 +6,8 @@
 
 | | |
 |---|---|
-| Upstream | https://cpan.metacpan.org/authors/id/L/LE/LEONT/Module-Build-Tiny-0.053.tar.gz |
-| SHA-256 | `3726d622da6f655e88fdf89e4fd597709c44970b47de65082003e8d86b5e193a` |
+| Upstream | https://cpan.metacpan.org/authors/id/L/LE/LEONT/Module-Build-Tiny-0.054.tar.gz |
+| SHA-256 | `17d5a1f1284a1bc5cb29ee168ce194249f682eae37aaad1a820821822d227775` |
 | Build system | custom (see recipe) |
 | QNX patches | 0 |
 | Build dependencies | [`perl`](../perl/) |
@@ -79,10 +79,10 @@ source ./env.sh aarch64le              # or x86_64; once per shell
 ### 2. Get the upstream source
 
 ```bash
-URL=https://cpan.metacpan.org/authors/id/L/LE/LEONT/Module-Build-Tiny-0.053.tar.gz
+URL=https://cpan.metacpan.org/authors/id/L/LE/LEONT/Module-Build-Tiny-0.054.tar.gz
 mkdir -p dist src/perl-module-build-tiny
 curl -fL -o dist/$(basename $URL) $URL
-echo "3726d622da6f655e88fdf89e4fd597709c44970b47de65082003e8d86b5e193a  dist/$(basename $URL)" | sha256sum -c -
+echo "17d5a1f1284a1bc5cb29ee168ce194249f682eae37aaad1a820821822d227775  dist/$(basename $URL)" | sha256sum -c -
 tar xf dist/$(basename $URL) -C src/perl-module-build-tiny --strip-components=1
 ```
 
@@ -219,6 +219,15 @@ Results recorded in [`tests/results/`](../../tests/results/) (`scripts/record-re
 | aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | perl-file-sharedir-install 0.14-r2 | ✅ PASS | 2026-12-29 | [log](../../tests/logs/8.0.6/aarch64le/perl-file-sharedir-install-0.14-r2.log) |
 | aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | perl-module-build 0.4234-r2 | ✅ PASS | 2026-12-29 | [log](../../tests/logs/8.0.6/aarch64le/perl-module-build-0.4234-r2.log) |
 | aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | perl-module-build-tiny 0.053-r2 | ✅ PASS | 2026-12-29 | [log](../../tests/logs/8.0.6/aarch64le/perl-module-build-tiny-0.053-r2.log) |
+| aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | perl-module-build-tiny 0.053-r3 | ✅ PASS | 2027-01-01 | [log](../../tests/logs/8.0.6/aarch64le/perl-module-build-tiny-0.053-r3.log) |
+| aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | perl-cpan-requirements-dynamic 0.003-r3 | ✅ PASS | 2027-01-02 | [log](../../tests/logs/8.0.6/aarch64le/perl-cpan-requirements-dynamic-0.003-r3.log) |
+| aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | perl-extutils-config 0.010-r3 | ✅ PASS | 2027-01-02 | [log](../../tests/logs/8.0.6/aarch64le/perl-extutils-config-0.010-r3.log) |
+| aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | perl-extutils-hascompiler 0.025-r3 | ✅ PASS | 2027-01-02 | [log](../../tests/logs/8.0.6/aarch64le/perl-extutils-hascompiler-0.025-r3.log) |
+| aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | perl-extutils-helpers 0.028-r3 | ✅ PASS | 2027-01-02 | [log](../../tests/logs/8.0.6/aarch64le/perl-extutils-helpers-0.028-r3.log) |
+| aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | perl-extutils-installpaths 0.015-r3 | ✅ PASS | 2027-01-02 | [log](../../tests/logs/8.0.6/aarch64le/perl-extutils-installpaths-0.015-r3.log) |
+| aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | perl-file-sharedir-install 0.14-r3 | ✅ PASS | 2027-01-02 | [log](../../tests/logs/8.0.6/aarch64le/perl-file-sharedir-install-0.14-r3.log) |
+| aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | perl-module-build 0.4234-r3 | ✅ PASS | 2027-01-02 | [log](../../tests/logs/8.0.6/aarch64le/perl-module-build-0.4234-r3.log) |
+| aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | perl-module-build-tiny 0.054-r0 | ✅ PASS | 2027-01-02 | [log](../../tests/logs/8.0.6/aarch64le/perl-module-build-tiny-0.054-r0.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image | apk:local-dists | perl-cpan-requirements-dynamic 0.003-r0 | ✅ PASS | 2026-11-05 | [log](../../tests/logs/x86_64/perl-cpan-requirements-dynamic-0.003-r0.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image | apk:local-dists | perl-extutils-config 0.010-r0 | ✅ PASS | 2026-11-05 | [log](../../tests/logs/x86_64/perl-extutils-config-0.010-r0.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image | apk:local-dists | perl-extutils-hascompiler 0.025-r0 | ✅ PASS | 2026-11-05 | [log](../../tests/logs/x86_64/perl-extutils-hascompiler-0.025-r0.log) |
@@ -251,12 +260,21 @@ Results recorded in [`tests/results/`](../../tests/results/) (`scripts/record-re
 | x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | perl-file-sharedir-install 0.14-r2 | ✅ PASS | 2026-12-29 | [log](../../tests/logs/8.0.6/x86_64/perl-file-sharedir-install-0.14-r2.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | perl-module-build 0.4234-r2 | ✅ PASS | 2026-12-29 | [log](../../tests/logs/8.0.6/x86_64/perl-module-build-0.4234-r2.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | perl-module-build-tiny 0.053-r2 | ✅ PASS | 2026-12-29 | [log](../../tests/logs/8.0.6/x86_64/perl-module-build-tiny-0.053-r2.log) |
+| x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | perl-extutils-installpaths 0.015-r3 | ✅ PASS | 2027-01-01 | [log](../../tests/logs/8.0.6/x86_64/perl-extutils-installpaths-0.015-r3.log) |
+| x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | perl-file-sharedir-install 0.14-r3 | ✅ PASS | 2027-01-01 | [log](../../tests/logs/8.0.6/x86_64/perl-file-sharedir-install-0.14-r3.log) |
+| x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | perl-module-build 0.4234-r3 | ✅ PASS | 2027-01-01 | [log](../../tests/logs/8.0.6/x86_64/perl-module-build-0.4234-r3.log) |
+| x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | perl-module-build-tiny 0.053-r3 | ✅ PASS | 2027-01-01 | [log](../../tests/logs/8.0.6/x86_64/perl-module-build-tiny-0.053-r3.log) |
+| x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | perl-module-build-tiny 0.054-r0 | ✅ PASS | 2027-01-01 | [log](../../tests/logs/8.0.6/x86_64/perl-module-build-tiny-0.054-r0.log) |
+| x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | perl-cpan-requirements-dynamic 0.003-r3 | ✅ PASS | 2027-01-02 | [log](../../tests/logs/8.0.6/x86_64/perl-cpan-requirements-dynamic-0.003-r3.log) |
+| x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | perl-extutils-config 0.010-r3 | ✅ PASS | 2027-01-02 | [log](../../tests/logs/8.0.6/x86_64/perl-extutils-config-0.010-r3.log) |
+| x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | perl-extutils-hascompiler 0.025-r3 | ❌ FAIL | 2027-01-02 | [log](../../tests/logs/8.0.6/x86_64/perl-extutils-hascompiler-0.025-r3.log) |
+| x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | perl-extutils-helpers 0.028-r3 | ❌ FAIL | 2027-01-02 | [log](../../tests/logs/8.0.6/x86_64/perl-extutils-helpers-0.028-r3.log) |
 
 The targets are stock QNX SDP 8.0 QEMU images; [docs/qemu-test-vms.md](../../docs/qemu-test-vms.md) shows how to build the same ones and run the same commands yourself.
 
 ## Versions
 
-This recipe builds **0.053**. Every version stays available: packages in `dists/8.0/<arch>/` (`apk add perl-module-build-tiny=<version>`), sources in `ported/perl-module-build-tiny/<version>/`, results per version in `tests/results/`. Newer upstream releases: `scripts/check-updates perl-module-build-tiny`; port one with `scripts/port-update perl-module-build-tiny`.
+This recipe builds **0.054**. Kept from earlier: `0.053` ([recipe and patches](versions/0.053/)). Every version stays available: packages in `dists/8.0/<arch>/` (`apk add perl-module-build-tiny=<version>`), sources in `ported/perl-module-build-tiny/<version>/`, results per version in `tests/results/`. Newer upstream releases: `scripts/check-updates perl-module-build-tiny`; port one with `scripts/port-update perl-module-build-tiny`.
 
 <details><summary>recipe.sh</summary>
 
@@ -264,9 +282,9 @@ This recipe builds **0.053**. Every version stays available: packages in `dists/
 # perl-module-build-tiny: Module::Build::Tiny, a tiny Build.PL based build tool for Perl modules.
 # Pure Perl: lib/ as released into the target perl's site library
 # (scripts/lib/perl-module.sh).
-VERSION=0.053
-TARBALL=https://cpan.metacpan.org/authors/id/L/LE/LEONT/Module-Build-Tiny-0.053.tar.gz
-SHA256=3726d622da6f655e88fdf89e4fd597709c44970b47de65082003e8d86b5e193a
+VERSION=0.054
+TARBALL=https://cpan.metacpan.org/authors/id/L/LE/LEONT/Module-Build-Tiny-0.054.tar.gz
+SHA256=17d5a1f1284a1bc5cb29ee168ce194249f682eae37aaad1a820821822d227775
 DEPS="perl"
 RUNTIME_DEPS="perl perl-extutils-config perl-extutils-helpers perl-extutils-installpaths perl-cpan-requirements-dynamic"
 BUILDSYS=custom

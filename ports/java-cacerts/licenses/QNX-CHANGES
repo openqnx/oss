@@ -1,0 +1,4 @@
+java-cacerts 1.1 for QNX SDP 8.0.6, built by the openqnx/oss project (https://github.com/openqnx/oss)
+
+The CA certificates of the ca-certificates component (Mozilla's list, MPL-2.0) are written into a Java keystore; no certificate is changed, added or removed.
+Original source: https://curl.se/ca/cacert-2026-10-20.pem

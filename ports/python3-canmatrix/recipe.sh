@@ -2,9 +2,9 @@
 # (DBC, SYM, DBF, JSON, CSV as they are; ARXML, KCD, FIBEX with python3-lxml;
 # YAML with python3-pyyaml), with the commands canconvert and cancompare.
 # Pure Python: the published wheel is installed as released (scripts/lib/pywheel.sh).
-VERSION=1.3.4
-TARBALL=https://files.pythonhosted.org/packages/40/69/7f1e8b8e1d45b0646b7a3e6f7955855595f59ac478d8b7af331aae909b97/canmatrix-1.3.4-py3-none-any.whl
-SHA256=a94ab426268c5fc5a3b7be1501a40d68a2fb2c9c1af1bb41393a70a9a777b875
+VERSION=1.4.0
+TARBALL=https://files.pythonhosted.org/packages/23/bd/33a33f0e9373d67a93ad965723d7bbe647df0f8ab68ac2d3daea66bfd59b/canmatrix-1.4.0-py3-none-any.whl
+SHA256=a6a47cce866449a9d772f3aee85bc938798b76c4657a765a94b013bc365d554e
 DEPS="python3 python3-attrs python3-click"
 # Python modules are imported, not linked: what they need is named here.
 RUNTIME_DEPS="python3 python3-attrs python3-click"

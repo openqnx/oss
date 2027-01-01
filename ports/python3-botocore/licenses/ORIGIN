@@ -1,4 +1,4 @@
-# python3-botocore 1.45.10: license texts, copied unchanged from https://files.pythonhosted.org/packages/31/6e/79166496fab2331d9e5fa06215fb2e09927eac1dd6c00e0451bdc1fa4966/botocore-1.45.10-py3-none-any.whl
+# python3-botocore 1.45.11: license texts, copied unchanged from https://files.pythonhosted.org/packages/83/8b/67ad866223fb88a1f6d30a6f5316a42eeb257366ac2d015c23c2a0cfaa78/botocore-1.45.11-py3-none-any.whl
 # file<TAB>path in the source<TAB>sha256
-LICENSE.txt	botocore-1.45.10.dist-info/LICENSE.txt	0d542e0c8804e39aa7f37eb00da5a762149dc682d7829451287e11b938e94594
-NOTICE	botocore-1.45.10.dist-info/NOTICE	1d1c5a6f3d68cb11f4fad1afa86a7450d0286f15c176ef0ea048f255b46d95b0
+LICENSE.txt	botocore-1.45.11.dist-info/LICENSE.txt	0d542e0c8804e39aa7f37eb00da5a762149dc682d7829451287e11b938e94594
+NOTICE	botocore-1.45.11.dist-info/NOTICE	1d1c5a6f3d68cb11f4fad1afa86a7450d0286f15c176ef0ea048f255b46d95b0

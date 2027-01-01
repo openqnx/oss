@@ -1,0 +1,84 @@
+ggml: build the Vulkan backend alone as a run-time module.
+
+A Vulkan backend linked into libggml makes every program of the port need
+the Vulkan loader, and QNX images without a graphics driver (virtual
+machines, boards without one) have none. Upstream's answer is
+GGML_BACKEND_DL, which turns every backend into a module that
+ggml_backend_load_all() opens -- the CPU backend too: libggml would no
+longer link libggml-cpu, programs that use it without that call would find
+no backend, and the tools that need the CPU backend's symbols
+(llama-cvector-generator, llama-export-lora) are left out of such a build.
+
+GGML_VULKAN_MODULE keeps the build as it is (CPU backend linked and
+registered at start) and makes only ggml-vulkan a module, with the same
+entry point and install rule as under GGML_BACKEND_DL. It is installed in
+GGML_BACKEND_DIR, where ggml_backend_load_all() already looks for
+libggml-vulkan.so in any build, and it is not listed as a link target in the
+installed CMake package.
+
+Upstream-Status: QNX-specific
+
+--- a/ggml/CMakeLists.txt
++++ b/ggml/CMakeLists.txt
+@@ -230,6 +230,7 @@
+ option(GGML_VULKAN_VALIDATE                 "ggml: enable Vulkan validation"                  OFF)
+ option(GGML_VULKAN_RUN_TESTS                "ggml: run Vulkan tests"                          OFF)
+ option(GGML_VULKAN_SHADERC_SHARED           "ggml: build Shaderc as a separate shared library" OFF)
++option(GGML_VULKAN_MODULE                   "ggml: build the Vulkan backend alone as a module loaded from GGML_BACKEND_DIR" OFF)
+ option(GGML_WEBGPU                          "ggml: use WebGPU"                                OFF)
+ option(GGML_WEBGPU_DEBUG                    "ggml: enable WebGPU debug output"                OFF)
+ option(GGML_WEBGPU_CPU_PROFILE              "ggml: enable WebGPU profiling (CPU)"             OFF)
+--- a/ggml/src/CMakeLists.txt
++++ b/ggml/src/CMakeLists.txt
+@@ -365,8 +365,12 @@
+     SOVERSION ${GGML_VERSION_MAJOR}
+ )
+ 
++if (GGML_VULKAN_MODULE AND NOT (BUILD_SHARED_LIBS AND GGML_BACKEND_DIR))
++    message(FATAL_ERROR "GGML_VULKAN_MODULE requires BUILD_SHARED_LIBS and GGML_BACKEND_DIR")
++endif()
++
+ if (GGML_BACKEND_DIR)
+-    if (NOT GGML_BACKEND_DL)
++    if (NOT GGML_BACKEND_DL AND NOT GGML_VULKAN_MODULE)
+         message(FATAL_ERROR "GGML_BACKEND_DIR requires GGML_BACKEND_DL")
+     endif()
+     target_compile_definitions(ggml PUBLIC GGML_BACKEND_DIR="${GGML_BACKEND_DIR}")
+@@ -379,7 +383,14 @@
+ endif()
+ 
+ function(ggml_add_backend_library backend)
+-    if (GGML_BACKEND_DL)
++    # GGML_VULKAN_MODULE: the Vulkan backend is a module as with GGML_BACKEND_DL,
++    # the other backends stay linked into libggml
++    set(backend_dl ${GGML_BACKEND_DL})
++    if (GGML_VULKAN_MODULE AND "${backend}" STREQUAL "ggml-vulkan")
++        set(backend_dl ON)
++    endif()
++
++    if (backend_dl)
+         add_library(${backend} MODULE ${ARGN})
+         # write the shared library to the output directory
+         set_target_properties(${backend} PROPERTIES LIBRARY_OUTPUT_DIRECTORY ${CMAKE_RUNTIME_OUTPUT_DIRECTORY})
+@@ -413,7 +424,9 @@
+         )
+     endif()
+ 
+-    if(NOT GGML_AVAILABLE_BACKENDS)
++    if (backend_dl AND NOT GGML_BACKEND_DL)
++        # a module is not a link target of the cmake package
++    elseif(NOT GGML_AVAILABLE_BACKENDS)
+         set(GGML_AVAILABLE_BACKENDS "${backend}"
+             CACHE INTERNAL "List of backends for cmake package")
+     else()
+@@ -431,7 +444,9 @@
+         string(TOLOWER "ggml-${backend}" backend_target)
+         add_subdirectory(${backend_target})
+         message(STATUS "Including ${backend} backend")
+-        if (NOT GGML_BACKEND_DL)
++        if (GGML_VULKAN_MODULE AND "${backend_target}" STREQUAL "ggml-vulkan")
++            # loaded by ggml_backend_load_all(), not registered at start
++        elseif (NOT GGML_BACKEND_DL)
+             string(TOUPPER "GGML_USE_${backend}" backend_use)
+             target_compile_definitions(ggml PUBLIC ${backend_use})
+         endif()

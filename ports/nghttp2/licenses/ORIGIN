@@ -1,5 +1,10 @@
 # nghttp2 1.72.0: license texts, copied unchanged from https://github.com/nghttp2/nghttp2.git v1.72.0
 # file<TAB>path in the source<TAB>sha256
 COPYING	top/COPYING	6b94f3abc1aabd0c72a7c7d92a77f79dda7c8a0cb3df839a97890b4116a2de2a
-LICENSE	top/LICENSE	f0518afc0a555337bac2f0fb37d33cdee6111983da69aaa504a1876beeddfde0
 THIRD-PARTY-LICENSES.txt	texts of bundled third-party directories, joined (the ==== line before each is its path)	482f1d07ec4036b814c96591b50bceb71f0d95ccd208b41fdd945a063c655b6f
+third-party/urlparse/COPYING	top/third-party/urlparse/COPYING	2751a9e2545f4e971f7daf4e9fb3fb7a48770eac6b02d4f3cfa5ae3034f1c86f
+third-party/urlparse/munit/COPYING	top/third-party/urlparse/munit/COPYING	551a04ab9278e48e3d4ef8b0381ad54e54e84fac1a225c50247fa3669dfdef75
+third-party/urlparse/http-parser/LICENSE-MIT	top/third-party/urlparse/http-parser/LICENSE-MIT	79e6ba8b687cb54786207342b9b6fcee0ac10218453ed9009b84d949b2233cc0
+third-party/mruby/mrbgems/mruby-compiler/LICENSE	top/third-party/mruby/mrbgems/mruby-compiler/LICENSE	38bf628e7c3f0dedf6476eb9b997a5c8d163b52dd7f0f0ef4fbb70e03de42ba7
+third-party/mruby/mrbgems/mruby-set/LICENSE	top/third-party/mruby/mrbgems/mruby-set/LICENSE	2c78d80cafa36acdd728d6a5ddd68aef42e603ae246b3d0c9ac85f09d87d7e17
+third-party/mruby/mrbgems/mruby-compiler/lib/prism/LICENSE.md	top/third-party/mruby/mrbgems/mruby-compiler/lib/prism/LICENSE.md	b471020939ffa8ec28125e4e31c29ef56dee40aa5403640f8311374cc5b413fc

@@ -2,4 +2,4 @@
 # file<TAB>path in the source<TAB>sha256
 COPYRIGHT	openldap-2.7.2/COPYRIGHT	5b4dfc20608c4d5d75573e899569b8ee0e06658ebcf14fa14566e309bcbab14c
 LICENSE	openldap-2.7.2/LICENSE	310fe25c858a9515fc8c8d7d1f24a67c9496f84a91e0a0e41ea9975b1371e569
-THIRD-PARTY-LICENSES.txt	texts of bundled third-party directories, joined (the ==== line before each is its path)	cbcc9005080cc77f0c38ca9c62e6c3d32dcbe10792fe378de87f61e135a22e55
+THIRD-PARTY-LICENSES.txt	texts of bundled third-party directories, joined (the ==== line before each is its path)	5a6abb87922184e112b48ecd595c6e07df8ab2d430201f75939fe4ab107c569b

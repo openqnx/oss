@@ -1,4 +1,4 @@
-# python3-typer 0.32.0: license texts, copied unchanged from https://files.pythonhosted.org/packages/1d/88/8ed2c43b269f78ad0bc7537d2ec65492f71fafae2b1569a040895e5a626a/typer-0.32.0-py3-none-any.whl
+# python3-typer 0.35.0: license texts, copied unchanged from https://files.pythonhosted.org/packages/44/b5/7049c6c34a47875a6d5860ed395a4750f1ca8bbacb9b95b9eb1cc184e236/typer-0.35.0-py3-none-any.whl
 # file<TAB>path in the source<TAB>sha256
-LICENSE	typer-0.32.0.dist-info/licenses/LICENSE	58992cebcf8dfb6e40c4e2112ed12126c243666dca3912a3d78b7ecac4859d49
+LICENSE	typer-0.35.0.dist-info/licenses/LICENSE	58992cebcf8dfb6e40c4e2112ed12126c243666dca3912a3d78b7ecac4859d49
 THIRD-PARTY-LICENSES.txt	texts of bundled third-party directories, joined (the ==== line before each is its path)	2d9931716d0cba2f12d6437e072186351060c7d71ebb519f6783f05293307cb1

@@ -1,4 +1,4 @@
-# smartmontools 7.5
+# smartmontools 8.0
 
 > smartctl and smartd: read the SMART health data, attributes and logs of SATA and NVMe disks
 
@@ -6,8 +6,8 @@
 
 | | |
 |---|---|
-| Upstream | https://github.com/smartmontools/smartmontools/releases/download/RELEASE_7_5/smartmontools-7.5.tar.gz |
-| SHA-256 | `690b83ca331378da9ea0d9d61008c4b22dde391387b9bbad7f29387f2595f76e` |
+| Upstream | https://github.com/smartmontools/smartmontools/releases/download/v8.0/smartmontools-8.0.tar.gz |
+| SHA-256 | `3498fe1fdd1f469a8c762441a3b254bbfbccd46d80a471887bc7df24f4735832` |
 | Build system | GNU Autotools |
 | QNX patches | 2 |
 | Build dependencies | none |
@@ -73,10 +73,10 @@ No other component has to be built first.
 ### 2. Get the upstream source
 
 ```bash
-URL=https://github.com/smartmontools/smartmontools/releases/download/RELEASE_7_5/smartmontools-7.5.tar.gz
+URL=https://github.com/smartmontools/smartmontools/releases/download/v8.0/smartmontools-8.0.tar.gz
 mkdir -p dist src/smartmontools
 curl -fL -o dist/$(basename $URL) $URL
-echo "690b83ca331378da9ea0d9d61008c4b22dde391387b9bbad7f29387f2595f76e  dist/$(basename $URL)" | sha256sum -c -
+echo "3498fe1fdd1f469a8c762441a3b254bbfbccd46d80a471887bc7df24f4735832  dist/$(basename $URL)" | sha256sum -c -
 tar xf dist/$(basename $URL) -C src/smartmontools --strip-components=1
 ```
 
@@ -128,17 +128,17 @@ patch -p1 -d src/smartmontools < ports/smartmontools/patches/0002-qnx-no-sa-rest
 > os_qnxnto.h held private copies of the driver structures. They are gone;
 > the SDP headers are included instead.
 
-Touches: `os_qnxnto.cpp`, `os_qnxnto.h` · Upstream status: Pending
+Touches: `lib/os_qnxnto.cpp`, `lib/os_qnxnto.h` · Upstream status: Pending
 
 **[`0002-qnx-no-sa-restart.patch`](patches/0002-qnx-no-sa-restart.patch)** — smartd: build without SA_RESTART on QNX.
 
 > QNX 8.0 does not implement SA_RESTART; its <signal.h> leaves the definition
-> out, so set_signal_if_not_ignored() does not compile. Install the handlers
+> out, so set_signal() does not compile. Install the handlers
 > without the flag when it is not defined. A system call that one of smartd's
 > signals (HUP, USR1, USR2, INT, TERM, QUIT) interrupts then returns EINTR
 > instead of being restarted, which is what QNX does in any case.
 
-Touches: `smartd.cpp` · Upstream status: QNX-specific
+Touches: `src/smartd.cpp` · Upstream status: QNX-specific
 
 ### 4. Configure, build and install into the staging tree
 
@@ -151,17 +151,18 @@ CFLAGS="$CPPFLAGS" CXXFLAGS="$CPPFLAGS" \
 LDFLAGS="-L$STAGE/usr/local/lib -Wl,-rpath-link,$STAGE/usr/local/lib \
          -lsocket -lm -leventfd -lepoll -lsignalfd -ltimerfd -lfsnotify" \
 LIBS=-lregex \
-SOURCE_DATE_EPOCH=1745999024 \
+SOURCE_DATE_EPOCH=1798712174 \
 $OLDPWD/src/smartmontools/configure --host=$QNX_TRIPLE --prefix=/usr/local \
     --sysconfdir=/usr/local/etc \
     --localstatedir=/usr/local/var \
-    --with-nvme-devicescan=yes \
+    --with-os-deps=os_qnxnto.lo \
+    --with-devel=no \
+    --disable-shared \
     --with-initscriptdir=no \
-    --with-systemdsystemunitdir=no \
+    --with-smartd-service-file=no \
     --with-systemdenvfile=no \
     --with-libsystemd=no \
     --with-libcap-ng=no \
-    --with-selinux=no \
     --with-update-smart-drivedb=no \
     --with-gnupg=no
 make -j$(nproc)
@@ -178,7 +179,7 @@ Or all of steps 2–4 at once: `./scripts/qnxbuild -a $QNX_ARCH smartmontools`.
 
 ### 5. What it installs
 
-26 files under `/usr/local`, 2 programs.
+24 files under `/usr/local`, 2 programs.
 
 ```
 /usr/local/sbin/smartctl
@@ -275,13 +276,15 @@ Results recorded in [`tests/results/`](../../tests/results/) (`scripts/record-re
 | Arch | Target | Installed from | Version | Result | Date | Log |
 |---|---|---|---|---|---|---|
 | aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | smartmontools 7.5-r0 | ✅ PASS | 2026-12-30 | [log](../../tests/logs/8.0.6/aarch64le/smartmontools-7.5-r0.log) |
+| aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | smartmontools 8.0-r0 | ✅ PASS | 2027-01-01 | [log](../../tests/logs/8.0.6/aarch64le/smartmontools-8.0-r0.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | smartmontools 7.5-r0 | ✅ PASS | 2026-12-30 | [log](../../tests/logs/8.0.6/x86_64/smartmontools-7.5-r0.log) |
+| x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | smartmontools 8.0-r0 | ✅ PASS | 2027-01-01 | [log](../../tests/logs/8.0.6/x86_64/smartmontools-8.0-r0.log) |
 
 The targets are stock QNX SDP 8.0 QEMU images; [docs/qemu-test-vms.md](../../docs/qemu-test-vms.md) shows how to build the same ones and run the same commands yourself.
 
 ## Versions
 
-This recipe builds **7.5**. Every version stays available: packages in `dists/8.0/<arch>/` (`apk add smartmontools=<version>`), sources in `ported/smartmontools/<version>/`, results per version in `tests/results/`. Newer upstream releases: `scripts/check-updates smartmontools`; port one with `scripts/port-update smartmontools`.
+This recipe builds **8.0**. Kept from earlier: `7.5` ([recipe and patches](versions/7.5/)). Every version stays available: packages in `dists/8.0/<arch>/` (`apk add smartmontools=<version>`), sources in `ported/smartmontools/<version>/`, results per version in `tests/results/`. Newer upstream releases: `scripts/check-updates smartmontools`; port one with `scripts/port-update smartmontools`.
 
 <details><summary>recipe.sh</summary>
 
@@ -296,25 +299,29 @@ This recipe builds **7.5**. Every version stays available: packages in `dists/8.
 # /dev/nvme<n> when devb-nvme runs with "disk name=nvme"). SATA disks are
 # reached through the drivers' SCSI pass-through, NVMe disks through the
 # NVMe pass-through of devb-nvme.
-VERSION=7.5
-TARBALL=https://github.com/smartmontools/smartmontools/releases/download/RELEASE_7_5/smartmontools-7.5.tar.gz
-SHA256=690b83ca331378da9ea0d9d61008c4b22dde391387b9bbad7f29387f2595f76e
+VERSION=8.0
+TARBALL=https://github.com/smartmontools/smartmontools/releases/download/v8.0/smartmontools-8.0.tar.gz
+SHA256=3498fe1fdd1f469a8c762441a3b254bbfbccd46d80a471887bc7df24f4735832
 BUILDSYS=autotools
 # The drive database is matched with POSIX regular expressions, which QNX
 # keeps in libregex rather than libc.
 CONF_ENV=( LIBS=-lregex
   # "smartctl -V" prints the configure arguments, which name the directories
-  # of the build machine. With SOURCE_DATE_EPOCH (here: the time of the 7.5
+  # of the build machine. With SOURCE_DATE_EPOCH (here: the time of the 8.0
   # release) smartmontools leaves them out and prints this time instead.
-  SOURCE_DATE_EPOCH=1745999024 )
+  SOURCE_DATE_EPOCH=1798712174 )
 CONF_ARGS_EXTRA=(
   # smartd.conf and smartd_warning.sh belong to the package tree's own etc.
   --sysconfdir=/usr/local/etc --localstatedir=/usr/local/var
-  # NVMe disks are part of "smartctl --scan" and of smartd's DEVICESCAN.
-  --with-nvme-devicescan=yes
-  # No init system to install scripts for; no capability or SELinux library.
-  --with-initscriptdir=no --with-systemdsystemunitdir=no --with-systemdenvfile=no
-  --with-libsystemd=no --with-libcap-ng=no --with-selinux=no
+  # patches/0001 is written for the current device interface: leave out
+  # dev_legacy.cpp, which upstream adds for its old QNX file.
+  --with-os-deps=os_qnxnto.lo
+  # libsmartmon, new in 8.0, stays inside the programs: upstream calls its
+  # interface work in progress (namespace v0).
+  --with-devel=no --disable-shared
+  # No init system to install scripts for; no capability library.
+  --with-initscriptdir=no --with-smartd-service-file=no --with-systemdenvfile=no
+  --with-libsystemd=no --with-libcap-ng=no
   # update-smart-drivedb would download a newer drivedb.h and write it over
   # the file of this package. The database of the release is built in and
   # installed as share/smartmontools/drivedb.h.

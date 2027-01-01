@@ -2,3 +2,6 @@
 # file<TAB>path in the source<TAB>sha256
 COPYING	top/COPYING	542dd526d2ea23565f0571cc68df6f05ed11248a90ff0f32de19d8ba589db513
 THIRD-PARTY-LICENSES.txt	texts of bundled third-party directories, joined (the ==== line before each is its path)	a7a2d625ec0963fd88627c309f7f43008945cc4b03fcb2352d898bd09f3fc52f
+third-party/urlparse/COPYING	top/third-party/urlparse/COPYING	2751a9e2545f4e971f7daf4e9fb3fb7a48770eac6b02d4f3cfa5ae3034f1c86f
+third-party/urlparse/munit/COPYING	top/third-party/urlparse/munit/COPYING	551a04ab9278e48e3d4ef8b0381ad54e54e84fac1a225c50247fa3669dfdef75
+third-party/urlparse/http-parser/LICENSE-MIT	top/third-party/urlparse/http-parser/LICENSE-MIT	79e6ba8b687cb54786207342b9b6fcee0ac10218453ed9009b84d949b2233cc0

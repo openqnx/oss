@@ -1,0 +1,44 @@
+Read the aarch64 crypto extensions from the system page instead of assuming them.
+
+Patch 0001 set aes, pmull and sha to true on every aarch64 QNX system. On a CPU
+without the ARMv8 crypto extensions (Cortex-A72, Raspberry Pi 4) the service
+ended with SIGILL as soon as it encrypted a packet, and zerotier-cli could not
+connect. SYSPAGE_ENTRY(cpuinfo)->flags says which extensions the CPU has; without
+them ZeroTier uses its software AES.
+
+Upstream-Status: QNX-specific
+
+--- a/node/Utils.cpp
++++ b/node/Utils.cpp
+@@ -27,6 +27,9 @@
+ #ifdef __LINUX__
+ #include <sys/auxv.h>
+ #endif
++#ifdef __QNXNTO__
++#include <sys/syspage.h>
++#endif
+ #endif
+ #endif
+ 
+@@ -103,11 +106,16 @@
+ 
+ #elif defined(__QNXNTO__)
+ 
+-	this->aes = true;
+-	this->crc32 = true;
+-	this->pmull = true;
+-	this->sha1 = true;
+-	this->sha2 = true;
++	// QNX has no getauxval(): the system page carries what the startup program
++	// read from ID_AA64ISAR0_EL1. CPUs without the crypto extensions exist
++	// (Cortex-A72 of the Raspberry Pi 4): an AES instruction there is a SIGILL.
++	// There is no flag for CRC32: it counts as absent.
++	const auto cpuflags = SYSPAGE_ENTRY(cpuinfo)->flags;
++	this->aes = (cpuflags & AARCH64_CPU_FLAG_AES) != 0;
++	this->crc32 = false;
++	this->pmull = (cpuflags & AARCH64_CPU_FLAG_PMULL) != 0;
++	this->sha1 = (cpuflags & AARCH64_CPU_FLAG_SHA1) != 0;
++	this->sha2 = (cpuflags & AARCH64_CPU_FLAG_SHA256) != 0;
+ 
+ #else
+ 

@@ -2,3 +2,4 @@
 # file<TAB>path in the source<TAB>sha256
 LICENSE	top/LICENSE	2206c00af7013581ae0d7c8c8a0089f02fab621913daac019b32336bd4d1e1db
 THIRD-PARTY-LICENSES.txt	texts of bundled third-party directories, joined (the ==== line before each is its path)	bd31b9331a65897a1b83782d491ebba9ae1464c8274bd9f8187059ee64568ece
+folly/external/boost-fcontext/LICENSE_1_0.txt	top/folly/external/boost-fcontext/LICENSE_1_0.txt	c9bff75738922193e67fa726fa225535870d2aa1059f91452c411736284ad566

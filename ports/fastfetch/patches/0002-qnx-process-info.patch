@@ -11,7 +11,7 @@ Upstream-Status: QNX-specific
 
 --- a/src/common/impl/FFPlatform_unix.c
 +++ b/src/common/impl/FFPlatform_unix.c
-@@ -187,6 +187,13 @@ static void getExePath(FFPlatform* platform) {
+@@ -188,6 +188,13 @@ static void getExePath(FFPlatform* platform) {
              break;
          }
      }

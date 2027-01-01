@@ -1,3 +1,4 @@
 # webp-pixbuf-loader 0.2.7: license texts, copied unchanged from webp-pixbuf-loader-0.2.7-orig.tar.gz
 # file<TAB>path in the source<TAB>sha256
 LICENSE.LGPL-2	webp-pixbuf-loader-0.2.7/LICENSE.LGPL-2	02f75cd39196000e8e7115f753369217167c02e5f213247eb56e726ae61f4fa0
+LGPL-2.0.txt	text of the GNU LGPL version 2 (the source names this license without its full text)	b7993225104d90ddd8024fd838faf300bea5e83d91203eab98e29512acebd69c

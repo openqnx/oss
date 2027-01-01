@@ -6,3 +6,4 @@ Original source: https://github.com/zerotier/ZeroTierOne.git (1.16.2)
 Changes (ports/zerotier-one/, date of the last change of each patch):
 - 2026-11-22 patches/0001-qnx-from-qnx-ports.patch: Add QNX support
 - 2026-11-02 patches/0002-qnx-release-cross.patch: Take OS_STRING's release from QNX_RELEASE when cross-compiling.
+- 2027-01-02 patches/0003-qnx-aarch64-cpu-features-from-syspage.patch: Read the aarch64 crypto extensions from the system page instead of assuming them.

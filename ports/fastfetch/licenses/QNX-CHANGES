@@ -1,13 +1,13 @@
-fastfetch 2.73.1 for QNX SDP 8.0.6, built by the openqnx/oss project (https://github.com/openqnx/oss)
+fastfetch 2.74.0 for QNX SDP 8.0.6, built by the openqnx/oss project (https://github.com/openqnx/oss)
 
 This is a modified version, not the original distribution.
-Original source: https://github.com/fastfetch-cli/fastfetch.git (2.73.1)
+Original source: https://github.com/fastfetch-cli/fastfetch.git (2.74.0)
 
 Changes (ports/fastfetch/, date of the last change of each patch):
-- 2026-12-31 patches/0001-qnx-platform.patch: Add QNX as a platform: build list and QNX detection code
-- 2026-12-31 patches/0002-qnx-process-info.patch: QNX: executable path, process names and parents from /proc
+- 2027-01-01 patches/0001-qnx-platform.patch: Add QNX as a platform: build list and QNX detection code
+- 2027-01-01 patches/0002-qnx-process-info.patch: QNX: executable path, process names and parents from /proc
 - 2026-12-31 patches/0003-qnx-no-dirent-d-type.patch: QNX: no d_type in struct dirent
-- 2026-12-31 patches/0004-qnx-bsd-network-code.patch: QNX: use the BSD routing-socket and interface code
+- 2027-01-01 patches/0004-qnx-bsd-network-code.patch: QNX: use the BSD routing-socket and interface code
 - 2026-11-02 patches/0005-qnx-colors-min-max.patch: colors: QNX's <stdlib.h> defines min() and max() macros
 - 2026-12-31 patches/0006-nosupport-stubs.patch: Stubs for modules QNX has no detection code for
-- 2026-12-31 patches/0007-gcc12-enums-alignas.patch: Build with GCC 12: no C23 enums with a fixed type, no alignas keyword
+- 2027-01-01 patches/0007-gcc12-enums.patch: Build with GCC 12: no C23 enums with a fixed type

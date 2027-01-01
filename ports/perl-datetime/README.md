@@ -1,4 +1,4 @@
-# perl-datetime 1.70
+# perl-datetime 1.71
 
 > DateTime, a date and time object for Perl
 
@@ -6,8 +6,8 @@
 
 | | |
 |---|---|
-| Upstream | https://cpan.metacpan.org/authors/id/D/DR/DROLSKY/DateTime-1.70.tar.gz |
-| SHA-256 | `b80c0bcabd6b6b7187781f07bcdcfa5b43e14458784285e4878ba85eb01d5845` |
+| Upstream | https://cpan.metacpan.org/authors/id/D/DR/DROLSKY/DateTime-1.71.tar.gz |
+| SHA-256 | `363bc730c4a561451858345191cf8b0d872df1c3725a7b9a8074395ec706d17b` |
 | Build system | custom (see recipe) |
 | QNX patches | 0 |
 | Build dependencies | [`perl`](../perl/) |
@@ -82,10 +82,10 @@ source ./env.sh aarch64le              # or x86_64; once per shell
 ### 2. Get the upstream source
 
 ```bash
-URL=https://cpan.metacpan.org/authors/id/D/DR/DROLSKY/DateTime-1.70.tar.gz
+URL=https://cpan.metacpan.org/authors/id/D/DR/DROLSKY/DateTime-1.71.tar.gz
 mkdir -p dist src/perl-datetime
 curl -fL -o dist/$(basename $URL) $URL
-echo "b80c0bcabd6b6b7187781f07bcdcfa5b43e14458784285e4878ba85eb01d5845  dist/$(basename $URL)" | sha256sum -c -
+echo "363bc730c4a561451858345191cf8b0d872df1c3725a7b9a8074395ec706d17b  dist/$(basename $URL)" | sha256sum -c -
 tar xf dist/$(basename $URL) -C src/perl-datetime --strip-components=1
 ```
 
@@ -208,6 +208,7 @@ Results recorded in [`tests/results/`](../../tests/results/) (`scripts/record-re
 | aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | perl-sub-exporter-progressive 0.001013-r0 | ✅ PASS | 2026-12-30 | [log](../../tests/logs/8.0.6/aarch64le/perl-sub-exporter-progressive-0.001013-r0.log) |
 | aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | perl-sub-quote 2.006009-r0 | ✅ PASS | 2026-12-30 | [log](../../tests/logs/8.0.6/aarch64le/perl-sub-quote-2.006009-r0.log) |
 | aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | perl-timedate 2.40-r0 | ✅ PASS | 2026-12-30 | [log](../../tests/logs/8.0.6/aarch64le/perl-timedate-2.40-r0.log) |
+| aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | perl-datetime 1.71-r0 | ✅ PASS | 2027-01-01 | [log](../../tests/logs/8.0.6/aarch64le/perl-datetime-1.71-r0.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | perl-b-hooks-endofscope 0.28-r0 | ✅ PASS | 2026-12-30 | [log](../../tests/logs/8.0.6/x86_64/perl-b-hooks-endofscope-0.28-r0.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | perl-capture-tiny 0.50-r0 | ✅ PASS | 2026-12-30 | [log](../../tests/logs/8.0.6/x86_64/perl-capture-tiny-0.50-r0.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | perl-class-data-inheritable 0.10-r0 | ✅ PASS | 2026-12-30 | [log](../../tests/logs/8.0.6/x86_64/perl-class-data-inheritable-0.10-r0.log) |
@@ -231,12 +232,13 @@ Results recorded in [`tests/results/`](../../tests/results/) (`scripts/record-re
 | x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | perl-sub-exporter-progressive 0.001013-r0 | ✅ PASS | 2026-12-30 | [log](../../tests/logs/8.0.6/x86_64/perl-sub-exporter-progressive-0.001013-r0.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | perl-sub-quote 2.006009-r0 | ✅ PASS | 2026-12-30 | [log](../../tests/logs/8.0.6/x86_64/perl-sub-quote-2.006009-r0.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | perl-timedate 2.40-r0 | ✅ PASS | 2026-12-30 | [log](../../tests/logs/8.0.6/x86_64/perl-timedate-2.40-r0.log) |
+| x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | perl-datetime 1.71-r0 | ✅ PASS | 2027-01-01 | [log](../../tests/logs/8.0.6/x86_64/perl-datetime-1.71-r0.log) |
 
 The targets are stock QNX SDP 8.0 QEMU images; [docs/qemu-test-vms.md](../../docs/qemu-test-vms.md) shows how to build the same ones and run the same commands yourself.
 
 ## Versions
 
-This recipe builds **1.70**. Every version stays available: packages in `dists/8.0/<arch>/` (`apk add perl-datetime=<version>`), sources in `ported/perl-datetime/<version>/`, results per version in `tests/results/`. Newer upstream releases: `scripts/check-updates perl-datetime`; port one with `scripts/port-update perl-datetime`.
+This recipe builds **1.71**. Kept from earlier: `1.70` ([recipe and patches](versions/1.70/)). Every version stays available: packages in `dists/8.0/<arch>/` (`apk add perl-datetime=<version>`), sources in `ported/perl-datetime/<version>/`, results per version in `tests/results/`. Newer upstream releases: `scripts/check-updates perl-datetime`; port one with `scripts/port-update perl-datetime`.
 
 <details><summary>recipe.sh</summary>
 
@@ -247,9 +249,9 @@ This recipe builds **1.70**. Every version stays available: packages in `dists/8
 # to its pure Perl code only when the XS object cannot be loaded.
 # Makefile.PL's conflict check (Dist::CheckConflicts on the build machine) is
 # advisory: without that module it prints a note and goes on.
-VERSION=1.70
-TARBALL=https://cpan.metacpan.org/authors/id/D/DR/DROLSKY/DateTime-1.70.tar.gz
-SHA256=b80c0bcabd6b6b7187781f07bcdcfa5b43e14458784285e4878ba85eb01d5845
+VERSION=1.71
+TARBALL=https://cpan.metacpan.org/authors/id/D/DR/DROLSKY/DateTime-1.71.tar.gz
+SHA256=363bc730c4a561451858345191cf8b0d872df1c3725a7b9a8074395ec706d17b
 DEPS="perl"
 RUNTIME_DEPS="perl perl-datetime-locale perl-datetime-timezone perl-dist-checkconflicts perl-namespace-autoclean perl-params-validationcompiler perl-specio perl-try-tiny"
 BUILDSYS=custom

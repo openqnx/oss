@@ -2,7 +2,7 @@
 # an ISO image or a VIDEO_TS directory, the IFO tables (titles, chapters,
 # audio and subtitle streams) and the VOB blocks. Under libdvdnav, mpv's
 # dvd:// reader, GStreamer's dvdreadsrc and mkvmerge's DVD chapter import.
-VERSION=7.1.1; GIT=https://code.videolan.org/videolan/libdvdread.git; REF=7.1.1
+VERSION=7.1.2; GIT=https://code.videolan.org/videolan/libdvdread.git; REF=7.1.2
 DEPS=""
 BUILDSYS=meson
 # libdvdcss=disabled: not linked (libdvdcss is not ported). As upstream

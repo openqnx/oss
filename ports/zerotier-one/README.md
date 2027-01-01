@@ -8,7 +8,7 @@
 |---|---|
 | Upstream | https://github.com/zerotier/ZeroTierOne.git (tag `1.16.2`) |
 | Build system | custom (see recipe) |
-| QNX patches | 2 |
+| QNX patches | 3 |
 | Build dependencies | none |
 | Run-time dependencies | none (QNX SDP only) |
 | Targets | QNX SDP 8.0 — `aarch64le`, `x86_64` |
@@ -78,11 +78,12 @@ git clone --depth 1 -b 1.16.2 --recurse-submodules --shallow-submodules \
 
 ### 3. Apply the QNX patches
 
-2 patch(es), each a separate file in [`patches/`](patches/), applied in order:
+3 patch(es), each a separate file in [`patches/`](patches/), applied in order:
 
 ```bash
 patch -p1 -d src/zerotier-one < ports/zerotier-one/patches/0001-qnx-from-qnx-ports.patch
 patch -p1 -d src/zerotier-one < ports/zerotier-one/patches/0002-qnx-release-cross.patch
+patch -p1 -d src/zerotier-one < ports/zerotier-one/patches/0003-qnx-aarch64-cpu-features-from-syspage.patch
 ```
 
 **[`0001-qnx-from-qnx-ports.patch`](patches/0001-qnx-from-qnx-ports.patch)** — Add QNX support
@@ -110,6 +111,16 @@ Touches: `ext/libnatpmp/getgateway.c`, `Makefile`, `make-qnx.mk`, `node/Constant
 > on a Linux host); a QNX_RELEASE variable lets the build name the target's.
 
 Touches: `make-qnx.mk` · Upstream status: QNX-specific
+
+**[`0003-qnx-aarch64-cpu-features-from-syspage.patch`](patches/0003-qnx-aarch64-cpu-features-from-syspage.patch)** — Read the aarch64 crypto extensions from the system page instead of assuming them.
+
+> Patch 0001 set aes, pmull and sha to true on every aarch64 QNX system. On a CPU
+> without the ARMv8 crypto extensions (Cortex-A72, Raspberry Pi 4) the service
+> ended with SIGILL as soon as it encrypted a packet, and zerotier-cli could not
+> connect. SYSPAGE_ENTRY(cpuinfo)->flags says which extensions the CPU has; without
+> them ZeroTier uses its software AES.
+
+Touches: `node/Utils.cpp` · Upstream status: QNX-specific
 
 ### 4. Configure, build and install into the staging tree
 
@@ -239,10 +250,14 @@ Results recorded in [`tests/results/`](../../tests/results/) (`scripts/record-re
 | aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | zerotier-one 1.16.1-r0 | ✅ PASS | 2026-11-21 | [log](../../tests/logs/8.0.6/aarch64le/zerotier-one-1.16.1-r0.log) |
 | aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | zerotier-one 1.16.2-r0 | ✅ PASS | 2026-11-25 | [log](../../tests/logs/8.0.6/aarch64le/zerotier-one-1.16.2-r0.log) |
 | aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | zerotier-one 1.16.2-r1 | ✅ PASS | 2026-11-28 | [log](../../tests/logs/8.0.6/aarch64le/zerotier-one-1.16.2-r1.log) |
+| aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | zerotier-one 1.16.2-r2 | ❌ FAIL | 2027-01-02 | [log](../../tests/logs/8.0.6/aarch64le/zerotier-one-1.16.2-r2.log) |
+| aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | zerotier-one 1.16.2-r3 | ✅ PASS | 2027-01-02 | [log](../../tests/logs/8.0.6/aarch64le/zerotier-one-1.16.2-r3.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image | apk:local-dists | zerotier-one 1.16.1-r0 | ✅ PASS | 2026-11-01 | [log](../../tests/logs/x86_64/zerotier-one-1.16.1-r0.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | zerotier-one 1.16.1-r0 | ✅ PASS | 2026-11-21 | [log](../../tests/logs/8.0.6/x86_64/zerotier-one-1.16.1-r0.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | zerotier-one 1.16.2-r0 | ✅ PASS | 2026-11-24 | [log](../../tests/logs/8.0.6/x86_64/zerotier-one-1.16.2-r0.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | zerotier-one 1.16.2-r1 | ✅ PASS | 2026-11-27 | [log](../../tests/logs/8.0.6/x86_64/zerotier-one-1.16.2-r1.log) |
+| x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | zerotier-one 1.16.2-r2 | ✅ PASS | 2027-01-02 | [log](../../tests/logs/8.0.6/x86_64/zerotier-one-1.16.2-r2.log) |
+| x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | zerotier-one 1.16.2-r3 | ✅ PASS | 2027-01-02 | [log](../../tests/logs/8.0.6/x86_64/zerotier-one-1.16.2-r3.log) |
 
 The targets are stock QNX SDP 8.0 QEMU images; [docs/qemu-test-vms.md](../../docs/qemu-test-vms.md) shows how to build the same ones and run the same commands yourself.
 

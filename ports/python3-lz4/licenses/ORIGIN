@@ -1,4 +1,4 @@
 # python3-lz4 4.4.5: license texts, copied unchanged from https://files.pythonhosted.org/packages/57/51/f1b86d93029f418033dddf9b9f79c8d2641e7454080478ee2aab5123173e/lz4-4.4.5.tar.gz
 # file<TAB>path in the source<TAB>sha256
-LICENSE	top/LICENSE	4bc9c403f6b679cc076dee210e0e21c27b4e8f6d3fb43d85364c76657bfaaac5
+LICENSE	top/LICENSE	e2ac43d6eb80eb4e52141817c812437e0b981b1d7b2dc7cc86c7ef5524044c6f
 THIRD-PARTY-LICENSES.txt	texts of bundled third-party directories, joined (the ==== line before each is its path)	9452c2d792b037e53cc0cd0f7ee285d909b575cf39833bd6a3a52cad7defd0ce

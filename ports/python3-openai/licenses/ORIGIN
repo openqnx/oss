@@ -1,4 +1,4 @@
-# python3-openai 3.76.1: license texts, copied unchanged from https://files.pythonhosted.org/packages/f3/61/ece77de9ae7836ad65189d32c01ad19cb646e65fb3255d77ba7e7c919796/openai-3.76.1-py3-none-any.whl
+# python3-openai 3.77.0: license texts, copied unchanged from https://files.pythonhosted.org/packages/46/3a/b2541b0d7d6b5575cc77c568c01541d217db25d7357a6c58cce0739bfd3e/openai-3.77.0-py3-none-any.whl
 # file<TAB>path in the source<TAB>sha256
-LICENSE	openai-3.76.1.dist-info/licenses/LICENSE	636eb7d79da9bb6d515a4b3fd417aa26679eb3cf16396ddab4bc55fa74e616e4
+LICENSE	openai-3.77.0.dist-info/licenses/LICENSE	636eb7d79da9bb6d515a4b3fd417aa26679eb3cf16396ddab4bc55fa74e616e4
 THIRD-PARTY-LICENSES.txt	texts of bundled third-party directories, joined (the ==== line before each is its path)	36fd605f052beeb872802968797408fd3afbfc93ec8b6125c09b7978d8b4e3b5

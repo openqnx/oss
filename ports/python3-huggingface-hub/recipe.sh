@@ -12,9 +12,9 @@
 # "tiny-agents" needs the optional mcp extra (mcp -> pydantic) and is left out.
 # Pure Python: the published wheel is platform independent, so it is
 # installed as released (see scripts/lib/pywheel.sh).
-VERSION=2.8.0
-TARBALL=https://files.pythonhosted.org/packages/3f/46/7eaf352186f0255785a32016ea418f1f8a835b660a91c2cf14af70474ed5/huggingface_hub-2.8.0-py3-none-any.whl
-SHA256=e70940e7dda7b2c49d5bfe521d380501322ba9b96c33745318ffd902793c5ad6
+VERSION=2.9.0
+TARBALL=https://files.pythonhosted.org/packages/71/52/67a74cc89ddb5019e76c161f50a813f3d5fc77dbe173c933bc87902d8e83/huggingface_hub-2.9.0-py3-none-any.whl
+SHA256=ef7a99c29ce9320f07957d608362496454dfaf1700d3e924d6a663ca762b3a35
 DEPS="python3 python3-click python3-filelock python3-fsspec python3-httpx2 python3-packaging python3-pyyaml python3-tqdm python3-typing-extensions"
 # Python modules are imported, not linked: what they need is named here.
 RUNTIME_DEPS="python3 python3-click python3-filelock python3-fsspec python3-httpx2 python3-packaging python3-pyyaml python3-tqdm python3-typing-extensions"

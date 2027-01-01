@@ -6,9 +6,9 @@
 # llama.cpp or vLLM. HTTP through httpx2, partial JSON through jiter.
 # Pure Python: the published wheel is platform independent, so it is
 # installed as released (see scripts/lib/pywheel.sh).
-VERSION=3.76.1
-TARBALL=https://files.pythonhosted.org/packages/f3/61/ece77de9ae7836ad65189d32c01ad19cb646e65fb3255d77ba7e7c919796/openai-3.76.1-py3-none-any.whl
-SHA256=7f19d5b371e35f9b95d78b1c2102ce50081dae78ff322d920bdc5b1a9de25eb8
+VERSION=3.77.0
+TARBALL=https://files.pythonhosted.org/packages/46/3a/b2541b0d7d6b5575cc77c568c01541d217db25d7357a6c58cce0739bfd3e/openai-3.77.0-py3-none-any.whl
+SHA256=c3681a5d0a06f008d4f7e739305813d51a860b6344aa8271846315f1fab8929d
 DEPS="python3 python3-anyio python3-httpx2 python3-jiter python3-pydantic python3-sniffio python3-typing-extensions"
 # Python modules are imported, not linked: what they need is named here.
 RUNTIME_DEPS="python3 python3-anyio python3-httpx2 python3-jiter python3-pydantic python3-sniffio python3-typing-extensions"

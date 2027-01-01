@@ -1,4 +1,4 @@
 # valkey 9.2.2: license texts, copied unchanged from https://github.com/valkey-io/valkey.git 9.2.2
 # file<TAB>path in the source<TAB>sha256
-COPYING	top/COPYING	1a53dca3aab7ce048e91e77b03c0342f3075366f9dede8ec4d19d0cf229e12a0
+COPYING	top/COPYING	9a67d40ae9076cd60b9d228135a9c0ce5d60f84f0c54c472965d4e03fdeb8f8f
 THIRD-PARTY-LICENSES.txt	texts of bundled third-party directories, joined (the ==== line before each is its path)	0b422743f66ce180d015d696f506d075c6752bf30797c10c0bfd534e1136b312

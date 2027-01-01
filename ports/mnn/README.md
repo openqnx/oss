@@ -1,4 +1,4 @@
-# mnn 3.6.2
+# mnn 3.6.3
 
 > Lightweight deep learning inference engine from Alibaba
 
@@ -6,7 +6,7 @@
 
 | | |
 |---|---|
-| Upstream | https://github.com/alibaba/MNN.git (tag `3.6.2`) |
+| Upstream | https://github.com/alibaba/MNN.git (tag `3.6.3`) |
 | Build system | CMake |
 | QNX patches | 2 |
 | Build dependencies | none |
@@ -72,7 +72,7 @@ No other component has to be built first.
 ### 2. Get the upstream source
 
 ```bash
-git clone --depth 1 -b 3.6.2 --recurse-submodules --shallow-submodules \
+git clone --depth 1 -b 3.6.3 --recurse-submodules --shallow-submodules \
     https://github.com/alibaba/MNN.git src/mnn
 ```
 
@@ -231,17 +231,19 @@ Results recorded in [`tests/results/`](../../tests/results/) (`scripts/record-re
 | aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | mnn 3.6.2-r1 | ✅ PASS | 2026-11-27 | [log](../../tests/logs/8.0.6/aarch64le/mnn-3.6.2-r1.log) |
 | aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | mnn 3.6.2-r2 | ✅ PASS | 2026-12-30 | [log](../../tests/logs/8.0.6/aarch64le/mnn-3.6.2-r2.log) |
 | aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | mnn 3.6.2-r3 | ✅ PASS | 2026-12-30 | [log](../../tests/logs/8.0.6/aarch64le/mnn-3.6.2-r3.log) |
+| aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | mnn 3.6.3-r0 | ✅ PASS | 2027-01-02 | [log](../../tests/logs/8.0.6/aarch64le/mnn-3.6.3-r0.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image | apk:local-dists | mnn 3.6.2-r0 | ✅ PASS | 2026-11-01 | [log](../../tests/logs/x86_64/mnn-3.6.2-r0.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | mnn 3.6.2-r0 | ✅ PASS | 2026-11-24 | [log](../../tests/logs/8.0.6/x86_64/mnn-3.6.2-r0.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | mnn 3.6.2-r1 | ✅ PASS | 2026-11-27 | [log](../../tests/logs/8.0.6/x86_64/mnn-3.6.2-r1.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | mnn 3.6.2-r2 | ✅ PASS | 2026-12-30 | [log](../../tests/logs/8.0.6/x86_64/mnn-3.6.2-r2.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | mnn 3.6.2-r3 | ✅ PASS | 2026-12-30 | [log](../../tests/logs/8.0.6/x86_64/mnn-3.6.2-r3.log) |
+| x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | mnn 3.6.3-r0 | ✅ PASS | 2027-01-02 | [log](../../tests/logs/8.0.6/x86_64/mnn-3.6.3-r0.log) |
 
 The targets are stock QNX SDP 8.0 QEMU images; [docs/qemu-test-vms.md](../../docs/qemu-test-vms.md) shows how to build the same ones and run the same commands yourself.
 
 ## Versions
 
-This recipe builds **3.6.2**. Every version stays available: packages in `dists/8.0/<arch>/` (`apk add mnn=<version>`), sources in `ported/mnn/<version>/`, results per version in `tests/results/`. Newer upstream releases: `scripts/check-updates mnn`; port one with `scripts/port-update mnn`.
+This recipe builds **3.6.3**. Kept from earlier: `3.6.2` ([recipe and patches](versions/3.6.2/)). Every version stays available: packages in `dists/8.0/<arch>/` (`apk add mnn=<version>`), sources in `ported/mnn/<version>/`, results per version in `tests/results/`. Newer upstream releases: `scripts/check-updates mnn`; port one with `scripts/port-update mnn`.
 
 <details><summary>recipe.sh</summary>
 
@@ -252,7 +254,7 @@ This recipe builds **3.6.2**. Every version stays available: packages in `dists/
 # libMNN_Vulkan. QNX's changes
 # (github.com/qnx-ports/MNN, "add compatibility support for QNX Neutrino") are
 # upstream since 3.1.2.
-VERSION=3.6.2; GIT=https://github.com/alibaba/MNN.git; REF=3.6.2
+VERSION=3.6.3; GIT=https://github.com/alibaba/MNN.git; REF=3.6.3
 DEPS=""
 BUILDSYS=cmake
 # Threads through MNN's own pool: QNX's GCC has no OpenMP runtime. No OpenCL

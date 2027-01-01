@@ -1,7 +1,7 @@
-python3-hypothesis 6.179.0 for QNX SDP 8.0.6, built by the openqnx/oss project (https://github.com/openqnx/oss)
+python3-hypothesis 6.184.3 for QNX SDP 8.0.6, built by the openqnx/oss project (https://github.com/openqnx/oss)
 
 This is a modified version, not the original distribution.
-Original source: https://github.com/HypothesisWorks/hypothesis.git (v6.179.0)
+Original source: https://github.com/HypothesisWorks/hypothesis.git (v6.184.3)
 
 Changes (ports/python3-hypothesis/, date of the last change of each patch):
 - 2026-12-29 crate-patches/target-lexicon-0.13.6-qnx.patch: Teach target-lexicon the QNX 8 target triples of the Rust toolchain used here.

@@ -1,4 +1,4 @@
-# python3-langsmith 0.18.4
+# python3-langsmith 0.18.5
 
 > Client SDK for the LangSmith tracing and evaluation platform
 
@@ -6,8 +6,8 @@
 
 | | |
 |---|---|
-| Upstream | https://files.pythonhosted.org/packages/db/ba/16394f12c98b4dcde1622ed5be94beda42b27b3a7ca2a845d34a4423d486/langsmith-0.18.4-py3-none-any.whl |
-| SHA-256 | `d4cb24d7eaccd1f00d99a660c88fe96764761b04299c9e8c93c643e4bb945776` |
+| Upstream | https://files.pythonhosted.org/packages/1b/f4/89d4b46c37782815d52b0f5725abb708ef2ae4a9f051ad7d71db17c76bc1/langsmith-0.18.5-py3-none-any.whl |
+| SHA-256 | `98c427c2a51b4b1e8b68204e8d998640190e67283b7552d4d64956ee9585d73b` |
 | Build system | custom (see recipe) |
 | QNX patches | 0 |
 | Build dependencies | [`python3`](../python3/) [`python3-anyio`](../python3-anyio/) [`python3-distro`](../python3-distro/) [`python3-httpx2`](../python3-httpx2/) [`python3-meteorjson`](../python3-meteorjson/) [`python3-packaging`](../python3-packaging/) [`python3-pydantic`](../python3-pydantic/) [`python3-requests`](../python3-requests/) [`python3-requests-toolbelt`](../python3-requests-toolbelt/) [`python3-sniffio`](../python3-sniffio/) [`python3-typing-extensions`](../python3-typing-extensions/) [`python3-uuid-utils`](../python3-uuid-utils/) [`python3-websockets`](../python3-websockets/) [`python3-xxhash`](../python3-xxhash/) [`python3-zstandard`](../python3-zstandard/) |
@@ -79,10 +79,10 @@ source ./env.sh aarch64le              # or x86_64; once per shell
 ### 2. Get the upstream source
 
 ```bash
-URL=https://files.pythonhosted.org/packages/db/ba/16394f12c98b4dcde1622ed5be94beda42b27b3a7ca2a845d34a4423d486/langsmith-0.18.4-py3-none-any.whl
+URL=https://files.pythonhosted.org/packages/1b/f4/89d4b46c37782815d52b0f5725abb708ef2ae4a9f051ad7d71db17c76bc1/langsmith-0.18.5-py3-none-any.whl
 mkdir -p dist src/python3-langsmith
 curl -fL -o dist/$(basename $URL) $URL
-echo "d4cb24d7eaccd1f00d99a660c88fe96764761b04299c9e8c93c643e4bb945776  dist/$(basename $URL)" | sha256sum -c -
+echo "98c427c2a51b4b1e8b68204e8d998640190e67283b7552d4d64956ee9585d73b  dist/$(basename $URL)" | sha256sum -c -
 tar xf dist/$(basename $URL) -C src/python3-langsmith --strip-components=1
 ```
 
@@ -115,7 +115,7 @@ Or all of steps 2–4 at once: `./scripts/qnxbuild -a $QNX_ARCH python3-langsmit
 
 ### 5. What it installs
 
-585 files under `/usr/local`.
+588 files under `/usr/local`.
 
 The complete list is `stage/<arch>/.manifest/python3-langsmith` after a build.
 
@@ -190,15 +190,17 @@ Results recorded in [`tests/results/`](../../tests/results/) (`scripts/record-re
 | aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | python3-langsmith 0.18.0-r0 | ✅ PASS | 2026-12-21 | [log](../../tests/logs/8.0.6/aarch64le/python3-langsmith-0.18.0-r0.log) |
 | aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | python3-langsmith 0.18.3-r0 | ✅ PASS | 2026-12-25 | [log](../../tests/logs/8.0.6/aarch64le/python3-langsmith-0.18.3-r0.log) |
 | aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | python3-langsmith 0.18.4-r0 | ✅ PASS | 2026-12-31 | [log](../../tests/logs/8.0.6/aarch64le/python3-langsmith-0.18.4-r0.log) |
+| aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | python3-langsmith 0.18.5-r0 | ✅ PASS | 2027-01-01 | [log](../../tests/logs/8.0.6/aarch64le/python3-langsmith-0.18.5-r0.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | python3-langsmith 0.18.0-r0 | ✅ PASS | 2026-12-21 | [log](../../tests/logs/8.0.6/x86_64/python3-langsmith-0.18.0-r0.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | python3-langsmith 0.18.3-r0 | ✅ PASS | 2026-12-25 | [log](../../tests/logs/8.0.6/x86_64/python3-langsmith-0.18.3-r0.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | python3-langsmith 0.18.4-r0 | ✅ PASS | 2026-12-31 | [log](../../tests/logs/8.0.6/x86_64/python3-langsmith-0.18.4-r0.log) |
+| x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | python3-langsmith 0.18.5-r0 | ✅ PASS | 2027-01-01 | [log](../../tests/logs/8.0.6/x86_64/python3-langsmith-0.18.5-r0.log) |
 
 The targets are stock QNX SDP 8.0 QEMU images; [docs/qemu-test-vms.md](../../docs/qemu-test-vms.md) shows how to build the same ones and run the same commands yourself.
 
 ## Versions
 
-This recipe builds **0.18.4**. Kept from earlier: `0.18.0` ([recipe and patches](versions/0.18.0/)), `0.18.3` ([recipe and patches](versions/0.18.3/)). Every version stays available: packages in `dists/8.0/<arch>/` (`apk add python3-langsmith=<version>`), sources in `ported/python3-langsmith/<version>/`, results per version in `tests/results/`. Newer upstream releases: `scripts/check-updates python3-langsmith`; port one with `scripts/port-update python3-langsmith`.
+This recipe builds **0.18.5**. Kept from earlier: `0.18.0` ([recipe and patches](versions/0.18.0/)), `0.18.3` ([recipe and patches](versions/0.18.3/)), `0.18.4` ([recipe and patches](versions/0.18.4/)). Every version stays available: packages in `dists/8.0/<arch>/` (`apk add python3-langsmith=<version>`), sources in `ported/python3-langsmith/<version>/`, results per version in `tests/results/`. Newer upstream releases: `scripts/check-updates python3-langsmith`; port one with `scripts/port-update python3-langsmith`.
 
 <details><summary>recipe.sh</summary>
 
@@ -210,9 +212,9 @@ This recipe builds **0.18.4**. Kept from earlier: `0.18.0` ([recipe and patches]
 # it for its callbacks. JSON through meteorjson, ids through uuid-utils.
 # Pure Python: the published wheel is platform independent, so it is
 # installed as released (see scripts/lib/pywheel.sh).
-VERSION=0.18.4
-TARBALL=https://files.pythonhosted.org/packages/db/ba/16394f12c98b4dcde1622ed5be94beda42b27b3a7ca2a845d34a4423d486/langsmith-0.18.4-py3-none-any.whl
-SHA256=d4cb24d7eaccd1f00d99a660c88fe96764761b04299c9e8c93c643e4bb945776
+VERSION=0.18.5
+TARBALL=https://files.pythonhosted.org/packages/1b/f4/89d4b46c37782815d52b0f5725abb708ef2ae4a9f051ad7d71db17c76bc1/langsmith-0.18.5-py3-none-any.whl
+SHA256=98c427c2a51b4b1e8b68204e8d998640190e67283b7552d4d64956ee9585d73b
 DEPS="python3 python3-anyio python3-distro python3-httpx2 python3-meteorjson python3-packaging python3-pydantic python3-requests python3-requests-toolbelt python3-sniffio python3-typing-extensions python3-uuid-utils python3-websockets python3-xxhash python3-zstandard"
 # Python modules are imported, not linked: what they need is named here.
 RUNTIME_DEPS="python3 python3-anyio python3-distro python3-httpx2 python3-meteorjson python3-packaging python3-pydantic python3-requests python3-requests-toolbelt python3-sniffio python3-typing-extensions python3-uuid-utils python3-websockets python3-xxhash python3-zstandard"

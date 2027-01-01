@@ -9,9 +9,9 @@
 # fastmcp-slim >= 4.2.11; it is optional and not a dependency here.
 # Pure Python: the published wheel is platform independent, so it is
 # installed as released (see scripts/lib/pywheel.sh).
-VERSION=0.170.5
-TARBALL=https://files.pythonhosted.org/packages/dd/16/275779cc40f1e2c61dd31ac1858ec1828a6c28bece30e70dac5eef4b84bb/fastapi-0.170.5-py3-none-any.whl
-SHA256=4db712b65eb88f1017ae91b7ad5d8dc96f8edca97ba57464a721fb18694ca468
+VERSION=0.170.9
+TARBALL=https://files.pythonhosted.org/packages/04/da/82074fce093bdd2c73fcc701647c237950ed0cf447edb42feff6f4def3d5/fastapi-0.170.9-py3-none-any.whl
+SHA256=b2bf329442b4689cc48d9f9661fb233836406e737cba69be08b014ed57e137ec
 DEPS="python3 python3-annotated-doc python3-anyio python3-opentelemetry-api python3-pydantic python3-starlette python3-typing-extensions python3-typing-inspection"
 # Python modules are imported, not linked: what they need is named here.
 RUNTIME_DEPS="python3 python3-annotated-doc python3-anyio python3-opentelemetry-api python3-pydantic python3-starlette python3-typing-extensions python3-typing-inspection"

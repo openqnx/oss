@@ -1,4 +1,4 @@
-# python3-hypothesis 6.179.0
+# python3-hypothesis 6.184.3
 
 > Property-based testing library for Python
 
@@ -6,7 +6,7 @@
 
 | | |
 |---|---|
-| Upstream | https://github.com/HypothesisWorks/hypothesis.git (tag `v6.179.0`) |
+| Upstream | https://github.com/HypothesisWorks/hypothesis.git (tag `v6.184.3`) |
 | Build system | custom (see recipe) |
 | QNX patches | 0 |
 | Build dependencies | [`python3`](../python3/) [`python3-sortedcontainers`](../python3-sortedcontainers/) [`python3-maturin`](../python3-maturin/) [`rust`](../rust/) |
@@ -78,7 +78,7 @@ source ./env.sh aarch64le              # or x86_64; once per shell
 ### 2. Get the upstream source
 
 ```bash
-git clone --depth 1 -b v6.179.0 --recurse-submodules --shallow-submodules \
+git clone --depth 1 -b v6.184.3 --recurse-submodules --shallow-submodules \
     https://github.com/HypothesisWorks/hypothesis.git src/python3-hypothesis
 ```
 
@@ -129,7 +129,7 @@ Or all of steps 2–4 at once: `./scripts/qnxbuild -a $QNX_ARCH python3-hypothes
 
 ### 5. What it installs
 
-143 files under `/usr/local`, 1 programs.
+144 files under `/usr/local`, 1 programs.
 
 ```
 /usr/local/bin/hypothesis
@@ -194,7 +194,7 @@ PASS python3-hypothesis
 3. **On the target**: [`test_python3_hypothesis`](../../tests/src/) -- a program linked against python3-hypothesis the way an application would be -- run on QNX 8.0, each check printing `ok`/`FAIL`:
 
    - the hypothesis command asks for the click package
-   - hypothesis 6.179.0
+   - hypothesis 6.184.3
    - hypothesis._native is an extension module of the installation (…), version …
    - cathetus: (5, 3) -> 4, a side longer than the hypotenuse -> NaN, (inf, 1) -> inf
    - next_up/next_down: the neighbours of 1.0, and 0.0 after -0.0
@@ -224,14 +224,18 @@ Results recorded in [`tests/results/`](../../tests/results/) (`scripts/record-re
 |---|---|---|---|---|---|---|
 | aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | python3-hypothesis 6.155.7-r0 | ✅ PASS | 2026-12-11 | [log](../../tests/logs/8.0.6/aarch64le/python3-hypothesis-6.155.7-r0.log) |
 | aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | python3-hypothesis 6.179.0-r0 | ✅ PASS | 2026-12-29 | [log](../../tests/logs/8.0.6/aarch64le/python3-hypothesis-6.179.0-r0.log) |
+| aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | python3-hypothesis 6.179.0-r1 | ✅ PASS | 2027-01-01 | [log](../../tests/logs/8.0.6/aarch64le/python3-hypothesis-6.179.0-r1.log) |
+| aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | python3-hypothesis 6.184.3-r0 | ✅ PASS | 2027-01-02 | [log](../../tests/logs/8.0.6/aarch64le/python3-hypothesis-6.184.3-r0.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | python3-hypothesis 6.155.7-r0 | ✅ PASS | 2026-12-10 | [log](../../tests/logs/8.0.6/x86_64/python3-hypothesis-6.155.7-r0.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | python3-hypothesis 6.179.0-r0 | ✅ PASS | 2026-12-29 | [log](../../tests/logs/8.0.6/x86_64/python3-hypothesis-6.179.0-r0.log) |
+| x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | python3-hypothesis 6.179.0-r1 | ✅ PASS | 2027-01-01 | [log](../../tests/logs/8.0.6/x86_64/python3-hypothesis-6.179.0-r1.log) |
+| x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | python3-hypothesis 6.184.3-r0 | ✅ PASS | 2027-01-02 | [log](../../tests/logs/8.0.6/x86_64/python3-hypothesis-6.184.3-r0.log) |
 
 The targets are stock QNX SDP 8.0 QEMU images; [docs/qemu-test-vms.md](../../docs/qemu-test-vms.md) shows how to build the same ones and run the same commands yourself.
 
 ## Versions
 
-This recipe builds **6.179.0**. Kept from earlier: `6.155.7` ([recipe and patches](versions/6.155.7/)). Every version stays available: packages in `dists/8.0/<arch>/` (`apk add python3-hypothesis=<version>`), sources in `ported/python3-hypothesis/<version>/`, results per version in `tests/results/`. Newer upstream releases: `scripts/check-updates python3-hypothesis`; port one with `scripts/port-update python3-hypothesis`.
+This recipe builds **6.184.3**. Kept from earlier: `6.155.7` ([recipe and patches](versions/6.155.7/)), `6.179.0` ([recipe and patches](versions/6.179.0/)). Every version stays available: packages in `dists/8.0/<arch>/` (`apk add python3-hypothesis=<version>`), sources in `ported/python3-hypothesis/<version>/`, results per version in `tests/results/`. Newer upstream releases: `scripts/check-updates python3-hypothesis`; port one with `scripts/port-update python3-hypothesis`.
 
 <details><summary>recipe.sh</summary>
 
@@ -256,7 +260,7 @@ This recipe builds **6.179.0**. Kept from earlier: `6.155.7` ([recipe and patche
 # Its console script, "hypothesis" (hypothesis write/fuzz/codemod), is
 # written as a launcher in bin/ (qnx_py_scripts); it needs the optional
 # click package and says so when click is not installed.
-VERSION=6.179.0; GIT=https://github.com/HypothesisWorks/hypothesis.git; REF=v6.179.0
+VERSION=6.184.3; GIT=https://github.com/HypothesisWorks/hypothesis.git; REF=v6.184.3
 SUBDIR=hypothesis
 DEPS="python3 python3-sortedcontainers python3-maturin rust"
 # Python modules are imported, not linked: what they need is named here.

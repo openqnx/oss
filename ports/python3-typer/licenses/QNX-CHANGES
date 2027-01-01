@@ -1,4 +1,4 @@
-python3-typer 0.32.0 for QNX SDP 8.0.6, built by the openqnx/oss project (https://github.com/openqnx/oss)
+python3-typer 0.35.0 for QNX SDP 8.0.6, built by the openqnx/oss project (https://github.com/openqnx/oss)
 
 The source files are not changed; the program is configured and built for QNX.
-Original source: https://files.pythonhosted.org/packages/1d/88/8ed2c43b269f78ad0bc7537d2ec65492f71fafae2b1569a040895e5a626a/typer-0.32.0-py3-none-any.whl
+Original source: https://files.pythonhosted.org/packages/44/b5/7049c6c34a47875a6d5860ed395a4750f1ca8bbacb9b95b9eb1cc184e236/typer-0.35.0-py3-none-any.whl

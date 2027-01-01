@@ -1,4 +1,4 @@
-# simdjson 5.6.0
+# simdjson 5.6.1
 
 > SIMD-accelerated JSON parsing library for C++
 
@@ -6,7 +6,7 @@
 
 | | |
 |---|---|
-| Upstream | https://github.com/simdjson/simdjson.git (tag `v5.6.0`) |
+| Upstream | https://github.com/simdjson/simdjson.git (tag `v5.6.1`) |
 | Build system | CMake |
 | QNX patches | 0 |
 | Build dependencies | none |
@@ -72,7 +72,7 @@ No other component has to be built first.
 ### 2. Get the upstream source
 
 ```bash
-git clone --depth 1 -b v5.6.0 --recurse-submodules --shallow-submodules \
+git clone --depth 1 -b v5.6.1 --recurse-submodules --shallow-submodules \
     https://github.com/simdjson/simdjson.git src/simdjson
 ```
 
@@ -179,22 +179,26 @@ Results recorded in [`tests/results/`](../../tests/results/) (`scripts/record-re
 | aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | simdjson 3.11.3-r0 | ✅ PASS | 2026-11-25 | [log](../../tests/logs/8.0.6/aarch64le/simdjson-3.11.3-r0.log) |
 | aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | simdjson 3.11.3-r1 | ✅ PASS | 2026-11-28 | [log](../../tests/logs/8.0.6/aarch64le/simdjson-3.11.3-r1.log) |
 | aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | simdjson 5.6.0-r0 | ✅ PASS | 2026-12-29 | [log](../../tests/logs/8.0.6/aarch64le/simdjson-5.6.0-r0.log) |
+| aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | simdjson 5.6.1-r0 | ✅ PASS | 2027-01-01 | [log](../../tests/logs/8.0.6/aarch64le/simdjson-5.6.1-r0.log) |
+| aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | simdjson 5.6.1-r1 | ✅ PASS | 2027-01-02 | [log](../../tests/logs/8.0.6/aarch64le/simdjson-5.6.1-r1.log) |
 | x86_64 | QEMU x86_64 (mkqnximage image + SDP runtime libraries) | bundle | – | ✅ PASS | 2026-10-30 | – |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image | apk:local-dists | simdjson 3.11.3-r0 | ✅ PASS | 2026-11-01 | [log](../../tests/logs/x86_64/simdjson-3.11.3-r0.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | simdjson 3.11.3-r0 | ✅ PASS | 2026-11-24 | [log](../../tests/logs/8.0.6/x86_64/simdjson-3.11.3-r0.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | simdjson 3.11.3-r1 | ✅ PASS | 2026-11-27 | [log](../../tests/logs/8.0.6/x86_64/simdjson-3.11.3-r1.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | simdjson 5.6.0-r0 | ✅ PASS | 2026-12-29 | [log](../../tests/logs/8.0.6/x86_64/simdjson-5.6.0-r0.log) |
+| x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | simdjson 5.6.1-r0 | ✅ PASS | 2027-01-01 | [log](../../tests/logs/8.0.6/x86_64/simdjson-5.6.1-r0.log) |
+| x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | simdjson 5.6.1-r1 | ✅ PASS | 2027-01-02 | [log](../../tests/logs/8.0.6/x86_64/simdjson-5.6.1-r1.log) |
 
 The targets are stock QNX SDP 8.0 QEMU images; [docs/qemu-test-vms.md](../../docs/qemu-test-vms.md) shows how to build the same ones and run the same commands yourself.
 
 ## Versions
 
-This recipe builds **5.6.0**. Kept from earlier: `3.11.3` ([recipe and patches](versions/3.11.3/)). Every version stays available: packages in `dists/8.0/<arch>/` (`apk add simdjson=<version>`), sources in `ported/simdjson/<version>/`, results per version in `tests/results/`. Newer upstream releases: `scripts/check-updates simdjson`; port one with `scripts/port-update simdjson`.
+This recipe builds **5.6.1**. Kept from earlier: `3.11.3` ([recipe and patches](versions/3.11.3/)), `5.6.0` ([recipe and patches](versions/5.6.0/)). Every version stays available: packages in `dists/8.0/<arch>/` (`apk add simdjson=<version>`), sources in `ported/simdjson/<version>/`, results per version in `tests/results/`. Newer upstream releases: `scripts/check-updates simdjson`; port one with `scripts/port-update simdjson`.
 
 <details><summary>recipe.sh</summary>
 
 ```bash
-VERSION=5.6.0; GIT=https://github.com/simdjson/simdjson.git; REF=v5.6.0
+VERSION=5.6.1; GIT=https://github.com/simdjson/simdjson.git; REF=v5.6.1
 CMAKE_ARGS_EXTRA=( -DBUILD_SHARED_LIBS=ON -DSIMDJSON_DEVELOPER_MODE=OFF
                    -DCMAKE_POSITION_INDEPENDENT_CODE=ON )
 ```

@@ -1,4 +1,4 @@
-# python3-huggingface-hub 2.8.0
+# python3-huggingface-hub 2.9.0
 
 > Client for the Hugging Face Hub: download, cache and upload models and datasets
 
@@ -6,8 +6,8 @@
 
 | | |
 |---|---|
-| Upstream | https://files.pythonhosted.org/packages/3f/46/7eaf352186f0255785a32016ea418f1f8a835b660a91c2cf14af70474ed5/huggingface_hub-2.8.0-py3-none-any.whl |
-| SHA-256 | `e70940e7dda7b2c49d5bfe521d380501322ba9b96c33745318ffd902793c5ad6` |
+| Upstream | https://files.pythonhosted.org/packages/71/52/67a74cc89ddb5019e76c161f50a813f3d5fc77dbe173c933bc87902d8e83/huggingface_hub-2.9.0-py3-none-any.whl |
+| SHA-256 | `ef7a99c29ce9320f07957d608362496454dfaf1700d3e924d6a663ca762b3a35` |
 | Build system | custom (see recipe) |
 | QNX patches | 0 |
 | Build dependencies | [`python3`](../python3/) [`python3-click`](../python3-click/) [`python3-filelock`](../python3-filelock/) [`python3-fsspec`](../python3-fsspec/) [`python3-httpx2`](../python3-httpx2/) [`python3-packaging`](../python3-packaging/) [`python3-pyyaml`](../python3-pyyaml/) [`python3-tqdm`](../python3-tqdm/) [`python3-typing-extensions`](../python3-typing-extensions/) |
@@ -79,10 +79,10 @@ source ./env.sh aarch64le              # or x86_64; once per shell
 ### 2. Get the upstream source
 
 ```bash
-URL=https://files.pythonhosted.org/packages/3f/46/7eaf352186f0255785a32016ea418f1f8a835b660a91c2cf14af70474ed5/huggingface_hub-2.8.0-py3-none-any.whl
+URL=https://files.pythonhosted.org/packages/71/52/67a74cc89ddb5019e76c161f50a813f3d5fc77dbe173c933bc87902d8e83/huggingface_hub-2.9.0-py3-none-any.whl
 mkdir -p dist src/python3-huggingface-hub
 curl -fL -o dist/$(basename $URL) $URL
-echo "e70940e7dda7b2c49d5bfe521d380501322ba9b96c33745318ffd902793c5ad6  dist/$(basename $URL)" | sha256sum -c -
+echo "ef7a99c29ce9320f07957d608362496454dfaf1700d3e924d6a663ca762b3a35  dist/$(basename $URL)" | sha256sum -c -
 tar xf dist/$(basename $URL) -C src/python3-huggingface-hub --strip-components=1
 ```
 
@@ -212,14 +212,16 @@ Results recorded in [`tests/results/`](../../tests/results/) (`scripts/record-re
 |---|---|---|---|---|---|---|
 | aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | python3-huggingface-hub 2.7.0-r0 | ✅ PASS | 2026-12-16 | [log](../../tests/logs/8.0.6/aarch64le/python3-huggingface-hub-2.7.0-r0.log) |
 | aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | python3-huggingface-hub 2.8.0-r0 | ✅ PASS | 2026-12-21 | [log](../../tests/logs/8.0.6/aarch64le/python3-huggingface-hub-2.8.0-r0.log) |
+| aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | python3-huggingface-hub 2.9.0-r0 | ✅ PASS | 2027-01-01 | [log](../../tests/logs/8.0.6/aarch64le/python3-huggingface-hub-2.9.0-r0.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | python3-huggingface-hub 2.7.0-r0 | ✅ PASS | 2026-12-11 | [log](../../tests/logs/8.0.6/x86_64/python3-huggingface-hub-2.7.0-r0.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | python3-huggingface-hub 2.8.0-r0 | ✅ PASS | 2026-12-21 | [log](../../tests/logs/8.0.6/x86_64/python3-huggingface-hub-2.8.0-r0.log) |
+| x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | python3-huggingface-hub 2.9.0-r0 | ✅ PASS | 2027-01-01 | [log](../../tests/logs/8.0.6/x86_64/python3-huggingface-hub-2.9.0-r0.log) |
 
 The targets are stock QNX SDP 8.0 QEMU images; [docs/qemu-test-vms.md](../../docs/qemu-test-vms.md) shows how to build the same ones and run the same commands yourself.
 
 ## Versions
 
-This recipe builds **2.8.0**. Kept from earlier: `2.7.0` ([recipe and patches](versions/2.7.0/)). Every version stays available: packages in `dists/8.0/<arch>/` (`apk add python3-huggingface-hub=<version>`), sources in `ported/python3-huggingface-hub/<version>/`, results per version in `tests/results/`. Newer upstream releases: `scripts/check-updates python3-huggingface-hub`; port one with `scripts/port-update python3-huggingface-hub`.
+This recipe builds **2.9.0**. Kept from earlier: `2.7.0` ([recipe and patches](versions/2.7.0/)), `2.8.0` ([recipe and patches](versions/2.8.0/)). Every version stays available: packages in `dists/8.0/<arch>/` (`apk add python3-huggingface-hub=<version>`), sources in `ported/python3-huggingface-hub/<version>/`, results per version in `tests/results/`. Newer upstream releases: `scripts/check-updates python3-huggingface-hub`; port one with `scripts/port-update python3-huggingface-hub`.
 
 <details><summary>recipe.sh</summary>
 
@@ -238,9 +240,9 @@ This recipe builds **2.8.0**. Kept from earlier: `2.7.0` ([recipe and patches](v
 # "tiny-agents" needs the optional mcp extra (mcp -> pydantic) and is left out.
 # Pure Python: the published wheel is platform independent, so it is
 # installed as released (see scripts/lib/pywheel.sh).
-VERSION=2.8.0
-TARBALL=https://files.pythonhosted.org/packages/3f/46/7eaf352186f0255785a32016ea418f1f8a835b660a91c2cf14af70474ed5/huggingface_hub-2.8.0-py3-none-any.whl
-SHA256=e70940e7dda7b2c49d5bfe521d380501322ba9b96c33745318ffd902793c5ad6
+VERSION=2.9.0
+TARBALL=https://files.pythonhosted.org/packages/71/52/67a74cc89ddb5019e76c161f50a813f3d5fc77dbe173c933bc87902d8e83/huggingface_hub-2.9.0-py3-none-any.whl
+SHA256=ef7a99c29ce9320f07957d608362496454dfaf1700d3e924d6a663ca762b3a35
 DEPS="python3 python3-click python3-filelock python3-fsspec python3-httpx2 python3-packaging python3-pyyaml python3-tqdm python3-typing-extensions"
 # Python modules are imported, not linked: what they need is named here.
 RUNTIME_DEPS="python3 python3-click python3-filelock python3-fsspec python3-httpx2 python3-packaging python3-pyyaml python3-tqdm python3-typing-extensions"

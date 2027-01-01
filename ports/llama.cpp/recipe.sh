@@ -2,12 +2,12 @@
 # llama-server, llama-quantize and the other tools. CPU inference, and a Vulkan
 # backend for systems that have a Vulkan driver.
 # Upstream now tags releases v<major>.<minor>.<patch> next to the
-# build tags bNNNN: v1.2.0 is b13368 (the same commit). The version is the
+# build tags bNNNN: v1.3.0 is b13865 (the same commit). The version is the
 # v-tag; the build number is still given (LLAMA_BUILD_NUMBER), as the tools
 # report it and the web UI below is named by it. b9006 (the base of QNX's own
 # port, github.com/qnx-ports/llama.cpp) is kept in versions/0_b9006; its
 # Vulkan patch is gone with the code it changed.
-VERSION=1.2.0; GIT=https://github.com/ggml-org/llama.cpp.git; REF=v1.2.0
+VERSION=1.3.0; GIT=https://github.com/ggml-org/llama.cpp.git; REF=v1.3.0
 DEPS=""
 BUILDSYS=cmake
 # It carries its own ggml (libggml*.so, ggml.h), as stable-diffusion.cpp and
@@ -52,7 +52,7 @@ OPT="$PREFIX/opt/llama.cpp"
 VK_SHADERC="$SRC_DIR/llama.cpp/vk-shaderc"
 CMAKE_ARGS_EXTRA=( -DCMAKE_INSTALL_PREFIX="$OPT" -DCMAKE_INSTALL_RPATH="$OPT/lib" -DCMAKE_BUILD_WITH_INSTALL_RPATH=ON -DBUILD_SHARED_LIBS=ON
                    -DLLAMA_BUILD_TESTS=OFF -DLLAMA_BUILD_EXAMPLES=OFF -DLLAMA_BUILD_TOOLS=ON -DLLAMA_BUILD_SERVER=ON
-                   -DGGML_NATIVE=OFF -DGGML_OPENMP=OFF -DGGML_BACKEND_DL=OFF -DLLAMA_BUILD_NUMBER=13368
+                   -DGGML_NATIVE=OFF -DGGML_OPENMP=OFF -DGGML_BACKEND_DL=OFF -DLLAMA_BUILD_NUMBER=13865
                    -DGGML_VULKAN=ON -DGGML_VULKAN_MODULE=ON -DGGML_VULKAN_DLOPEN_LOADER=ON -DGGML_BACKEND_DIR="$OPT/lib/ggml"
                    -DGGML_VULKAN_SHADERC_SOURCE_DIR="$VK_SHADERC"
                    "-DCMAKE_TRY_COMPILE_PLATFORM_VARIABLES=PYTHON_EXECUTABLE;Python_EXECUTABLE;Python3_EXECUTABLE"
@@ -62,13 +62,13 @@ CMAKE_ARGS_EXTRA=( -DCMAKE_INSTALL_PREFIX="$OPT" -DCMAKE_INSTALL_RPATH="$OPT/lib
 # with npm or downloads it from a Hugging Face bucket while building, by build
 # number, falling back to "latest". Neither is wanted in a build here (no
 # network while building, the same files every time): the bucket's archive for
-# b13368 is fetched with the source, checked against its SHA-256 and unpacked
+# b13865 is fetched with the source, checked against its SHA-256 and unpacked
 # where the build takes prebuilt assets first (ui/apps/chat/dist,
 # scripts/ui-assets.cmake), and both other ways are switched off above.
-LLAMA_UI_URL="https://huggingface.co/buckets/ggml-org/llama-ui/resolve/b13368/dist.tar.gz?download=true"
-LLAMA_UI_SHA256=6362dd4391467b2fa53f2bfa4a4784cf248aab5c0f3c4a5240d76bcf4c25873e
+LLAMA_UI_URL="https://huggingface.co/buckets/ggml-org/llama-ui/resolve/b13865/dist.tar.gz?download=true"
+LLAMA_UI_SHA256=4d41d2244ac345352df6955e9b9c03d6b53b1f55609b4cd65c4a48aa634e25fc
 do_patch() {
-  local t="$WS/dist/llama.cpp-ui-b13368-dist.tar.gz" d="$SRCROOT/ui/apps/chat/dist"
+  local t="$WS/dist/llama.cpp-ui-b13865-dist.tar.gz" d="$SRCROOT/ui/apps/chat/dist"
   mkdir -p "$WS/dist"
   [ -f "$t" ] || curl -fsSL --retry 3 -o "$t" "$LLAMA_UI_URL" || { rm -f "$t"; return 1; }
   echo "$LLAMA_UI_SHA256  $t" | sha256sum -c --status || { echo "checksum mismatch: $t"; rm -f "$t"; return 1; }

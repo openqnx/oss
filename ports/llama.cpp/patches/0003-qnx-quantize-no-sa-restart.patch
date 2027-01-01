@@ -8,7 +8,7 @@ Upstream-Status: QNX-specific
 
 --- a/tools/quantize/quantize.cpp
 +++ b/tools/quantize/quantize.cpp
-@@ -929,7 +929,11 @@
+@@ -1009,7 +1009,11 @@ int llama_quantize(int argc, char ** argv) {
          struct sigaction sigint_action;
          sigint_action.sa_handler = signal_handler;
          sigemptyset(&sigint_action.sa_mask);

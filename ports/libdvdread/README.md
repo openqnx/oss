@@ -1,4 +1,4 @@
-# libdvdread 7.1.1
+# libdvdread 7.1.2
 
 > libdvdread: reading DVD-Video disc structures (IFO, VOB, UDF) from discs, images and directories
 
@@ -6,7 +6,7 @@
 
 | | |
 |---|---|
-| Upstream | https://code.videolan.org/videolan/libdvdread.git (tag `7.1.1`) |
+| Upstream | https://code.videolan.org/videolan/libdvdread.git (tag `7.1.2`) |
 | Build system | Meson |
 | QNX patches | 1 |
 | Build dependencies | none |
@@ -72,7 +72,7 @@ No other component has to be built first.
 ### 2. Get the upstream source
 
 ```bash
-git clone --depth 1 -b 7.1.1 --recurse-submodules --shallow-submodules \
+git clone --depth 1 -b 7.1.2 --recurse-submodules --shallow-submodules \
     https://code.videolan.org/videolan/libdvdread.git src/libdvdread
 ```
 
@@ -181,7 +181,7 @@ PASS libdvdread
 2. **Staging audits** (`scripts/check-all`) over what it installs: every undefined symbol resolvable, no library taken from the SDP where this tree builds one, development links present, no duplicate files, no host binaries or build paths, no private copies of libc, every DT_NEEDED a plain soname.
 3. **On the target**: [`test_libdvdread`](../../tests/src/) -- a program linked against libdvdread the way an application would be -- run on QNX 8.0, each check printing `ok`/`FAIL`:
 
-   - version 7.1.1
+   - version 7.1.2
    - the test's own MD5 gives the RFC 1321 value for \"abc\"
    - DVDOpen on a missing path fails
    - temporary directory
@@ -197,14 +197,18 @@ Results recorded in [`tests/results/`](../../tests/results/) (`scripts/record-re
 |---|---|---|---|---|---|---|
 | aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | libdvdread 7.1.1-r0 | ❌ FAIL | 2026-12-29 | [log](../../tests/logs/8.0.6/aarch64le/libdvdread-7.1.1-r0.log) |
 | aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | libdvdread 7.1.1-r1 | ✅ PASS | 2026-12-29 | [log](../../tests/logs/8.0.6/aarch64le/libdvdread-7.1.1-r1.log) |
+| aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | libdvdread 7.1.1-r2 | ✅ PASS | 2027-01-01 | [log](../../tests/logs/8.0.6/aarch64le/libdvdread-7.1.1-r2.log) |
+| aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | libdvdread 7.1.2-r0 | ✅ PASS | 2027-01-02 | [log](../../tests/logs/8.0.6/aarch64le/libdvdread-7.1.2-r0.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | libdvdread 7.1.1-r0 | ❌ FAIL | 2026-12-29 | [log](../../tests/logs/8.0.6/x86_64/libdvdread-7.1.1-r0.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | libdvdread 7.1.1-r1 | ✅ PASS | 2026-12-29 | [log](../../tests/logs/8.0.6/x86_64/libdvdread-7.1.1-r1.log) |
+| x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | libdvdread 7.1.1-r2 | ✅ PASS | 2027-01-01 | [log](../../tests/logs/8.0.6/x86_64/libdvdread-7.1.1-r2.log) |
+| x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | libdvdread 7.1.2-r0 | ✅ PASS | 2027-01-02 | [log](../../tests/logs/8.0.6/x86_64/libdvdread-7.1.2-r0.log) |
 
 The targets are stock QNX SDP 8.0 QEMU images; [docs/qemu-test-vms.md](../../docs/qemu-test-vms.md) shows how to build the same ones and run the same commands yourself.
 
 ## Versions
 
-This recipe builds **7.1.1**. Every version stays available: packages in `dists/8.0/<arch>/` (`apk add libdvdread=<version>`), sources in `ported/libdvdread/<version>/`, results per version in `tests/results/`. Newer upstream releases: `scripts/check-updates libdvdread`; port one with `scripts/port-update libdvdread`.
+This recipe builds **7.1.2**. Kept from earlier: `7.1.1` ([recipe and patches](versions/7.1.1/)). Every version stays available: packages in `dists/8.0/<arch>/` (`apk add libdvdread=<version>`), sources in `ported/libdvdread/<version>/`, results per version in `tests/results/`. Newer upstream releases: `scripts/check-updates libdvdread`; port one with `scripts/port-update libdvdread`.
 
 <details><summary>recipe.sh</summary>
 
@@ -213,7 +217,7 @@ This recipe builds **7.1.1**. Every version stays available: packages in `dists/
 # an ISO image or a VIDEO_TS directory, the IFO tables (titles, chapters,
 # audio and subtitle streams) and the VOB blocks. Under libdvdnav, mpv's
 # dvd:// reader, GStreamer's dvdreadsrc and mkvmerge's DVD chapter import.
-VERSION=7.1.1; GIT=https://code.videolan.org/videolan/libdvdread.git; REF=7.1.1
+VERSION=7.1.2; GIT=https://code.videolan.org/videolan/libdvdread.git; REF=7.1.2
 DEPS=""
 BUILDSYS=meson
 # libdvdcss=disabled: not linked (libdvdcss is not ported). As upstream

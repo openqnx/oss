@@ -1,8 +1,8 @@
-smartmontools 7.5 for QNX SDP 8.0.6, built by the openqnx/oss project (https://github.com/openqnx/oss)
+smartmontools 8.0 for QNX SDP 8.0.6, built by the openqnx/oss project (https://github.com/openqnx/oss)
 
 This is a modified version, not the original distribution.
-Original source: https://github.com/smartmontools/smartmontools/releases/download/RELEASE_7_5/smartmontools-7.5.tar.gz
+Original source: https://github.com/smartmontools/smartmontools/releases/download/v8.0/smartmontools-8.0.tar.gz
 
 Changes (ports/smartmontools/, date of the last change of each patch):
-- 2026-12-31 patches/0001-qnx8-device-access.patch: Rewrite the QNX device access for the block drivers of QNX 8.
-- 2026-12-31 patches/0002-qnx-no-sa-restart.patch: smartd: build without SA_RESTART on QNX.
+- 2027-01-01 patches/0001-qnx8-device-access.patch: Rewrite the QNX device access for the block drivers of QNX 8.
+- 2027-01-01 patches/0002-qnx-no-sa-restart.patch: smartd: build without SA_RESTART on QNX.

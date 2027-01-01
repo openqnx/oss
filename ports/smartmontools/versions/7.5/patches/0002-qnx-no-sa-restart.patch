@@ -1,0 +1,26 @@
+smartd: build without SA_RESTART on QNX.
+
+QNX 8.0 does not implement SA_RESTART; its <signal.h> leaves the definition
+out, so set_signal_if_not_ignored() does not compile. Install the handlers
+without the flag when it is not defined. A system call that one of smartd's
+signals (HUP, USR1, USR2, INT, TERM, QUIT) interrupts then returns EINTR
+instead of being restarted, which is what QNX does in any case.
+
+Upstream-Status: QNX-specific
+
+--- a/smartd.cpp
++++ b/smartd.cpp
+@@ -113,7 +113,13 @@
+ 
+   sa = {};
+   sa.sa_handler = handler;
++#ifdef SA_RESTART
+   sa.sa_flags = SA_RESTART; // BSD signal() semantics
++#else
++  // QNX does not implement SA_RESTART (<signal.h> has no definition).
++  // A call interrupted by one of smartd's signals returns EINTR.
++  sa.sa_flags = 0;
++#endif
+   sigaction(sig, &sa, (struct sigaction *)0);
+ #endif
+ }

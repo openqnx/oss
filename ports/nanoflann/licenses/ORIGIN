@@ -1,4 +1,4 @@
 # nanoflann 2.1.1: license texts, copied unchanged from https://github.com/jlblancoc/nanoflann.git 2.1.1
 # file<TAB>path in the source<TAB>sha256
-COPYING	top/COPYING	f8efea042b89cc7534abf51888747f87595e1616c63f0b42a2ead81da34e0237
+COPYING	top/COPYING	322cf5e158118c4b50a7cb502730d08a6b16e3e116dac8f1a7fc4ec88f66b884
 THIRD-PARTY-LICENSES.txt	texts of bundled third-party directories, joined (the ==== line before each is its path)	0a31893b817a9f45cbd3054b79f5ff62073b7f244984e20e79492c72817ce7c0

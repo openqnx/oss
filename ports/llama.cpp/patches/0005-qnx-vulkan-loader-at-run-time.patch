@@ -18,7 +18,7 @@ Upstream-Status: QNX-specific
 
 --- a/ggml/CMakeLists.txt
 +++ b/ggml/CMakeLists.txt
-@@ -230,6 +230,7 @@
+@@ -231,6 +231,7 @@ option(GGML_VULKAN_SHADER_DEBUG_INFO        "ggml: enable Vulkan shader debug in
  option(GGML_VULKAN_VALIDATE                 "ggml: enable Vulkan validation"                  OFF)
  option(GGML_VULKAN_RUN_TESTS                "ggml: run Vulkan tests"                          OFF)
  option(GGML_VULKAN_SHADERC_SHARED           "ggml: build Shaderc as a separate shared library" OFF)
@@ -28,7 +28,7 @@ Upstream-Status: QNX-specific
  option(GGML_WEBGPU_DEBUG                    "ggml: enable WebGPU debug output"                OFF)
 --- a/ggml/src/ggml-vulkan/CMakeLists.txt
 +++ b/ggml/src/ggml-vulkan/CMakeLists.txt
-@@ -51,7 +51,13 @@
+@@ -53,7 +53,13 @@ set_target_properties(ggml-vulkan PROPERTIES
                        CXX_VISIBILITY_PRESET hidden
                        VISIBILITY_INLINES_HIDDEN ON)
  
@@ -45,7 +45,7 @@ Upstream-Status: QNX-specific
  if (GGML_VULKAN_CHECK_RESULTS)
 --- a/ggml/src/ggml-vulkan/ggml-vulkan-types.h
 +++ b/ggml/src/ggml-vulkan/ggml-vulkan-types.h
-@@ -25,6 +25,17 @@
+@@ -25,6 +25,17 @@ DispatchLoaderDynamic & ggml_vk_default_dispatcher();
  
  #include <vulkan/vulkan.hpp>
  
@@ -75,7 +75,7 @@ Upstream-Status: QNX-specific
  #include <numeric>
  
  #define GGML_COMMON_DECL_CPP
-@@ -6456,12 +6460,41 @@
+@@ -7147,12 +7151,41 @@ DispatchLoaderDynamic & ggml_vk_default_dispatcher() {
      return ggml_vk_default_dispatcher_instance;
  }
  

@@ -2,3 +2,7 @@
 # file<TAB>path in the source<TAB>sha256
 LICENSE	top/LICENSE	b53fa08f515cb5a6fff7b9fd8fcd0961a4b80df29d74372d25e1f9171aa042ee
 THIRD-PARTY-LICENSES.txt	texts of bundled third-party directories, joined (the ==== line before each is its path)	3b2c94f7923de1d5a3ed2d5df5cda925084594859b172fbcf754a548ac524ab4
+thirdparty/oniguruma/COPYING	top/thirdparty/oniguruma/COPYING	0dff717fb611b9c9bd9776a5df9c4e029030f8dbc023b77f3678cf495495b933
+thirdparty/opus/COPYING	top/thirdparty/opus/COPYING	01e1167d54a096d123cf6dfbbeb19587278845c6481d2d66d545669846079551
+thirdparty/opus/LICENSE_PLEASE_READ.txt	top/thirdparty/opus/LICENSE_PLEASE_READ.txt	7efb4989e0cd1b256229bdf2f09300c5d14e35db0e7476bfb87fac243498273d
+thirdparty/utf8proc/LICENSE.md	top/thirdparty/utf8proc/LICENSE.md	767edbcafb23016d7f203aaf2cbdef5690ad58bcede52ee241427dcb816cd644

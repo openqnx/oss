@@ -1,0 +1,25 @@
+Include <limits.h> in every build
+
+When flex is cross compiled, the stage1flex that runs on the build machine
+is configured by config_for_build.h, which does not define HAVE_LIMITS_H, so
+flexdef.h left <limits.h> out. 2.7.29 uses UCHAR_MAX in misc.c, which then is
+undeclared and stops the build; INT_MAX came from flexint.h's fallback
+((int)(~0U)>>1), which is -1, so that flex's own scanner was refused ("the
+repeat count 1 is too large"). <limits.h> is a C89 header: include it always,
+as flexdef.h does with the other headers it requires.
+
+Upstream-Status: Pending
+
+--- a/src/flexdef.h
++++ b/src/flexdef.h
+@@ -57,9 +57,8 @@
+ #define assert(Pred)
+ #endif
+ 
+-#ifdef HAVE_LIMITS_H
++/* Required: INT_MAX, UCHAR_MAX in <limits.h> */
+ #include <limits.h>
+-#endif
+ /* Required: dup() and dup2() in <unistd.h> */
+ #include <unistd.h>
+ #ifdef HAVE_NETINET_IN_H

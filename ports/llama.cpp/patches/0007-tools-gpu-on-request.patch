@@ -68,7 +68,7 @@ Upstream-Status: Inappropriate [the upstream tools use a GPU by default]
      if (trimmed == "auto") {
          return devices;
      }
-@@ -476,7 +480,7 @@ static void print_usage(int /* argc */, char ** argv) {
+@@ -479,7 +483,7 @@ static void print_usage(int /* argc */, char ** argv) {
      printf("  -mg, --main-gpu <i>                               (default: %s)\n", join(cmd_params_defaults.main_gpu, ",").c_str());
      printf("  -nkvo, --no-kv-offload <0|1>                      (default: %s)\n", join(cmd_params_defaults.no_kv_offload, ",").c_str());
      printf("  -fa, --flash-attn <on|off|auto>                   (default: %s)\n", join(transform_to_str(cmd_params_defaults.flash_attn, llama_flash_attn_type_name), ",").c_str());
@@ -77,7 +77,7 @@ Upstream-Status: Inappropriate [the upstream tools use a GPU by default]
      printf("  -lm, --load-mode <auto|none|mmap|mlock|mmap+mlock|dio> (default: %s)\n", join(transform_to_str(cmd_params_defaults.load_mode, llama_load_mode_name), ",").c_str());
      printf("  -lzm, --lazy-mode <on|auto|off>                   (default: %s)\n", join(transform_to_str(cmd_params_defaults.lazy_mode, lazy_mode_str), ",").c_str());
      printf("  -embd, --embeddings <0|1>                         (default: %s)\n", join(cmd_params_defaults.embeddings, ",").c_str());
-@@ -916,7 +920,7 @@ static cmd_params parse_cmd_params(int argc, char ** argv) {
+@@ -939,7 +943,7 @@ static cmd_params parse_cmd_params(int argc, char ** argv) {
                  }
                  auto * value = argv[i];
                  /* static */ std::map<std::string, ggml_backend_buffer_type_t> buft_list;
@@ -86,7 +86,7 @@ Upstream-Status: Inappropriate [the upstream tools use a GPU by default]
                      // enumerate all the devices and add their buffer types to the list
                      for (size_t i = 0; i < ggml_backend_dev_count(); ++i) {
                          auto * dev = ggml_backend_dev_get(i);
-@@ -925,7 +929,8 @@ static cmd_params parse_cmd_params(int argc, char ** argv) {
+@@ -948,7 +952,8 @@ static cmd_params parse_cmd_params(int argc, char ** argv) {
                              buft_list[ggml_backend_buft_name(buft)] = buft;
                          }
                      }
@@ -96,7 +96,7 @@ Upstream-Status: Inappropriate [the upstream tools use a GPU by default]
                  auto override_group_span_len = std::strcspn(value, ",");
                  bool last_group = false;
                  do {
-@@ -972,6 +977,11 @@ static cmd_params parse_cmd_params(int argc, char ** argv) {
+@@ -995,6 +1000,11 @@ static cmd_params parse_cmd_params(int argc, char ** argv) {
                          override[tensor_name_span_len] = '\0';
                          auto * tensor_name = override;
                          auto * buffer_type = &override[tensor_name_span_len + 1];
@@ -108,7 +108,7 @@ Upstream-Status: Inappropriate [the upstream tools use a GPU by default]
                          if (buft_list.find(buffer_type) == buft_list.end()) {
                              printf("error: unrecognized buffer type '%s'\n", buffer_type);
                              printf("Available buffer types:\n");
-@@ -2238,9 +2248,8 @@ int llama_bench(int argc, char ** argv) {
+@@ -2280,9 +2290,8 @@ int llama_bench(int argc, char ** argv) {
      fprintf(stderr, "warning: sanitizer enabled, performance may be affected\n");
  #endif
  
@@ -122,7 +122,7 @@ Upstream-Status: Inappropriate [the upstream tools use a GPU by default]
      auto * cpu_dev = ggml_backend_dev_by_type(GGML_BACKEND_DEVICE_TYPE_CPU);
 --- a/tools/mtmd/mtmd-cli.cpp
 +++ b/tools/mtmd/mtmd-cli.cpp
-@@ -579,8 +579,7 @@ int main(int argc, char ** argv) {
+@@ -565,8 +565,7 @@ int main(int argc, char ** argv) {
          return 1;
      }
  

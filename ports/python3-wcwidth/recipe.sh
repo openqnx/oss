@@ -4,9 +4,9 @@
 # wcwidth() on QNX knows no non-ASCII widths. Needed by prompt_toolkit.
 # Pure Python: the published wheel is platform independent, so it is
 # installed as released (see scripts/lib/pywheel.sh).
-VERSION=0.9.6
-TARBALL=https://files.pythonhosted.org/packages/d0/fa/11b9b721d6e4026b4552b5f344e1c115b08684bfb42824d790c060434799/wcwidth-0.9.6-py3-none-any.whl
-SHA256=a1e564ff7fc57c735e8d798048c2be7ccad6f6e8caa5e2e44979ec56b98aa85c
+VERSION=0.9.7
+TARBALL=https://files.pythonhosted.org/packages/33/e5/74c041fe5fb7f3fa4bce933cafd4a952d7c13f8d64d373d3257579ac6baf/wcwidth-0.9.7-py3-none-any.whl
+SHA256=356889beb7130574ee3c3aa84a863cd9b2de1a7d166c40a9c106165ff9b661b4
 DEPS="python3"
 # Python modules are imported, not linked: what they need is named here.
 RUNTIME_DEPS="python3"

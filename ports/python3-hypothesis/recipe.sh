@@ -18,7 +18,7 @@
 # Its console script, "hypothesis" (hypothesis write/fuzz/codemod), is
 # written as a launcher in bin/ (qnx_py_scripts); it needs the optional
 # click package and says so when click is not installed.
-VERSION=6.179.0; GIT=https://github.com/HypothesisWorks/hypothesis.git; REF=v6.179.0
+VERSION=6.184.3; GIT=https://github.com/HypothesisWorks/hypothesis.git; REF=v6.184.3
 SUBDIR=hypothesis
 DEPS="python3 python3-sortedcontainers python3-maturin rust"
 # Python modules are imported, not linked: what they need is named here.

@@ -1,3 +1,4 @@
 # soem 2.0.1: license texts, copied unchanged from soem-2.0.1-orig.tar.gz
 # file<TAB>path in the source<TAB>sha256
 LICENSE.md	soem-2.0.1/LICENSE.md	0306d58f23257e4dac88de3a1604827a3990fbfe61f5889afbbaaa9d938b7d59
+GPL-3.0.txt	text of the GNU GPL version 3 (the source names this license without its full text)	8ceb4b9ee5adedde47b31e975c1d90c73ad27b6b165a1dcd80c7c545eb65b903

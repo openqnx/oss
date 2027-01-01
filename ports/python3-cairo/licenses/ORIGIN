@@ -1,3 +1,5 @@
 # python3-cairo 1.29.2: license texts, copied unchanged from python3-cairo-1.29.2-orig.tar.gz
 # file<TAB>path in the source<TAB>sha256
 COPYING	python3-cairo-1.29.2/COPYING	360b9a526d47c51a7cab7f1ec49ca5893050562d639b742d588934ff84823a72
+COPYING-LGPL-2.1	python3-cairo-1.29.2/COPYING-LGPL-2.1	d80c9d084ebfb50ea1ed91bfbc2410d6ce542097a32c43b00781b83adcb8c77f
+COPYING-MPL-1.1	python3-cairo-1.29.2/COPYING-MPL-1.1	53692a2ed6c6a2c6ec9b32dd0b820dfae91e0a1fcdf625ca9ed0bdf8705fcc4f

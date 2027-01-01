@@ -1,0 +1,55 @@
+Stubs for modules QNX has no detection code for
+
+Upstream deleted the *_nosupport.c files of cpuusage, gpu, initsystem,
+packages, swap and users: every platform in its tree has an implementation
+of its own. QNX uses them, so they are back, with the current prototypes.
+
+Upstream-Status: QNX-specific
+
+--- /dev/null
++++ b/src/detection/cpuusage/cpuusage_nosupport.c
+@@ -0,0 +1,5 @@
++#include "cpuusage.h"
++
++const char* ffGetCpuUsageInfo([[maybe_unused]] FFlist* cpuTimes) {
++    return "Not supported on this platform";
++}
+--- /dev/null
++++ b/src/detection/gpu/gpu_nosupport.c
+@@ -0,0 +1,5 @@
++#include "gpu.h"
++
++const char* ffDetectGPUImpl([[maybe_unused]] const FFGPUOptions* options, [[maybe_unused]] FFlist* gpus) {
++    return "Not supported on this platform";
++}
+--- /dev/null
++++ b/src/detection/initsystem/initsystem_nosupport.c
+@@ -0,0 +1,5 @@
++#include "initsystem.h"
++
++const char* ffDetectInitSystem([[maybe_unused]] FFInitSystemResult* result) {
++    return "Not supported on this platform";
++}
+--- /dev/null
++++ b/src/detection/packages/packages_nosupport.c
+@@ -0,0 +1,4 @@
++#include "packages.h"
++
++void ffDetectPackagesImpl([[maybe_unused]] FFPackagesResult* result, [[maybe_unused]] FFPackagesOptions* options) {
++}
+--- /dev/null
++++ b/src/detection/swap/swap_nosupport.c
+@@ -0,0 +1,5 @@
++#include "swap.h"
++
++const char* ffDetectSwap([[maybe_unused]] FFlist* result) {
++    return "Not supported on this platform";
++}
+--- /dev/null
++++ b/src/detection/users/users_nosupport.c
+@@ -0,0 +1,5 @@
++#include "users.h"
++
++const char* ffDetectUsers([[maybe_unused]] FFUsersOptions* options, [[maybe_unused]] FFlist* users) {
++    return "Not supported on this platform";
++}

@@ -1,3 +1,4 @@
 # vidstab 1.1.2: license texts, copied unchanged from vidstab-1.1.2-orig.tar.gz
 # file<TAB>path in the source<TAB>sha256
 LICENSE	vidstab-1.1.2/LICENSE	03f095c5c70ea18ffb2b89dd58e4ee57e4f613d04632993f90c890f4cc125b99
+GPL-2.0.txt	text of the GNU GPL version 2 (the source names this license without its full text)	8177f97513213526df2cf6184d8ff986c675afb514d4e68a404010521b880643

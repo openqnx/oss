@@ -1,4 +1,4 @@
 # tree-sitter 0.27.3: license texts, copied unchanged from https://github.com/tree-sitter/tree-sitter.git v0.27.3
 # file<TAB>path in the source<TAB>sha256
-LICENSE	top/LICENSE	5f9cf9fb6acb1972b35ae29119ce563bb60ec097656bc4b69b9bac2d04c7a147
+LICENSE	top/LICENSE	c5cfb43042b6b72045f4ba997834d0a7786d2793d91680868b5815b39f14fc78
 THIRD-PARTY-LICENSES.txt	texts of bundled third-party directories, joined (the ==== line before each is its path)	6402d51dcbbde248a7418c5b827af6dad9c6eaec45d702d779c8d489a1a2c01d

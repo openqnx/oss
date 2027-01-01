@@ -1,3 +1,4 @@
 # arrow 27.0.0: license texts, copied unchanged from https://archive.apache.org/dist/arrow/arrow-27.0.0/apache-arrow-27.0.0.tar.gz
 # file<TAB>path in the source<TAB>sha256
 LICENSE.txt	top/LICENSE.txt	7bc88de3add36684750736ae08977e02e2b67725d7fbdeeb4611e822cfdfc7c1
+NOTICE.txt	top/NOTICE.txt	afd895d61a00101f6d5a41cf518c83865d815e8109e956f512a0ce4ea9738c06

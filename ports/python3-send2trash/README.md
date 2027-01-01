@@ -1,4 +1,4 @@
-# python3-send2trash 2.2.0
+# python3-send2trash 2.3.0
 
 > Send files to the trash natively
 
@@ -6,8 +6,8 @@
 
 | | |
 |---|---|
-| Upstream | https://files.pythonhosted.org/packages/b2/de/7a9e77bd4c5f6eb11d90eb75807c1e1f0ea54997b05ae86d6fc5fa080c04/send2trash-2.2.0-py3-none-any.whl |
-| SHA-256 | `7f540296d59744fbf2f88b0d6f3a484af78c94d3c20e0875a4d5eed61aef037c` |
+| Upstream | https://files.pythonhosted.org/packages/7b/ff/e3911c1b6f1c338c1dd05bbb3f07352348f1ab827fac0212545c5c706794/send2trash-2.3.0-py3-none-any.whl |
+| SHA-256 | `e1048b679d2b6994e2fa5fcb731d619a5215613a20503d2506889e3502ff4504` |
 | Build system | custom (see recipe) |
 | QNX patches | 0 |
 | Build dependencies | [`python3`](../python3/) |
@@ -79,10 +79,10 @@ source ./env.sh aarch64le              # or x86_64; once per shell
 ### 2. Get the upstream source
 
 ```bash
-URL=https://files.pythonhosted.org/packages/b2/de/7a9e77bd4c5f6eb11d90eb75807c1e1f0ea54997b05ae86d6fc5fa080c04/send2trash-2.2.0-py3-none-any.whl
+URL=https://files.pythonhosted.org/packages/7b/ff/e3911c1b6f1c338c1dd05bbb3f07352348f1ab827fac0212545c5c706794/send2trash-2.3.0-py3-none-any.whl
 mkdir -p dist src/python3-send2trash
 curl -fL -o dist/$(basename $URL) $URL
-echo "7f540296d59744fbf2f88b0d6f3a484af78c94d3c20e0875a4d5eed61aef037c  dist/$(basename $URL)" | sha256sum -c -
+echo "e1048b679d2b6994e2fa5fcb731d619a5215613a20503d2506889e3502ff4504  dist/$(basename $URL)" | sha256sum -c -
 tar xf dist/$(basename $URL) -C src/python3-send2trash --strip-components=1
 ```
 
@@ -115,7 +115,7 @@ Or all of steps 2–4 at once: `./scripts/qnxbuild -a $QNX_ARCH python3-send2tra
 
 ### 5. What it installs
 
-20 files under `/usr/local`, 1 programs.
+21 files under `/usr/local`, 1 programs.
 
 ```
 /usr/local/bin/send2trash
@@ -189,13 +189,15 @@ Results recorded in [`tests/results/`](../../tests/results/) (`scripts/record-re
 | Arch | Target | Installed from | Version | Result | Date | Log |
 |---|---|---|---|---|---|---|
 | aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | python3-send2trash 2.2.0-r0 | ✅ PASS | 2026-12-13 | [log](../../tests/logs/8.0.6/aarch64le/python3-send2trash-2.2.0-r0.log) |
+| aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | python3-send2trash 2.3.0-r0 | ✅ PASS | 2027-01-01 | [log](../../tests/logs/8.0.6/aarch64le/python3-send2trash-2.3.0-r0.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | python3-send2trash 2.2.0-r0 | ✅ PASS | 2026-12-13 | [log](../../tests/logs/8.0.6/x86_64/python3-send2trash-2.2.0-r0.log) |
+| x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | python3-send2trash 2.3.0-r0 | ✅ PASS | 2027-01-01 | [log](../../tests/logs/8.0.6/x86_64/python3-send2trash-2.3.0-r0.log) |
 
 The targets are stock QNX SDP 8.0 QEMU images; [docs/qemu-test-vms.md](../../docs/qemu-test-vms.md) shows how to build the same ones and run the same commands yourself.
 
 ## Versions
 
-This recipe builds **2.2.0**. Every version stays available: packages in `dists/8.0/<arch>/` (`apk add python3-send2trash=<version>`), sources in `ported/python3-send2trash/<version>/`, results per version in `tests/results/`. Newer upstream releases: `scripts/check-updates python3-send2trash`; port one with `scripts/port-update python3-send2trash`.
+This recipe builds **2.3.0**. Kept from earlier: `2.2.0` ([recipe and patches](versions/2.2.0/)). Every version stays available: packages in `dists/8.0/<arch>/` (`apk add python3-send2trash=<version>`), sources in `ported/python3-send2trash/<version>/`, results per version in `tests/results/`. Newer upstream releases: `scripts/check-updates python3-send2trash`; port one with `scripts/port-update python3-send2trash`.
 
 <details><summary>recipe.sh</summary>
 
@@ -206,9 +208,9 @@ This recipe builds **2.2.0**. Every version stays available: packages in `dists/
 # Its console script is written as a launcher in bin/ (qnx_py_scripts).
 # Pure Python: the published wheel is platform independent, so it is
 # installed as released (see scripts/lib/pywheel.sh).
-VERSION=2.2.0
-TARBALL=https://files.pythonhosted.org/packages/b2/de/7a9e77bd4c5f6eb11d90eb75807c1e1f0ea54997b05ae86d6fc5fa080c04/send2trash-2.2.0-py3-none-any.whl
-SHA256=7f540296d59744fbf2f88b0d6f3a484af78c94d3c20e0875a4d5eed61aef037c
+VERSION=2.3.0
+TARBALL=https://files.pythonhosted.org/packages/7b/ff/e3911c1b6f1c338c1dd05bbb3f07352348f1ab827fac0212545c5c706794/send2trash-2.3.0-py3-none-any.whl
+SHA256=e1048b679d2b6994e2fa5fcb731d619a5215613a20503d2506889e3502ff4504
 DEPS="python3"
 # Python modules are imported, not linked: what they need is named here.
 RUNTIME_DEPS="python3"

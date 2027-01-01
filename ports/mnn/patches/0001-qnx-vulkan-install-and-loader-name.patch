@@ -11,7 +11,7 @@ Upstream-Status: QNX-specific
 
 --- a/source/backend/vulkan/CMakeLists.txt
 +++ b/source/backend/vulkan/CMakeLists.txt
-@@ -35,6 +35,10 @@
+@@ -49,6 +49,10 @@ IF(MNN_SEP_BUILD)
      else()
          target_link_libraries(MNN_Vulkan ${CMAKE_DL_LIBS})
      endif()
@@ -24,13 +24,13 @@ Upstream-Status: QNX-specific
          MNN_Vulkan
 --- a/source/backend/vulkan/runtime/vulkan_wrapper.cpp
 +++ b/source/backend/vulkan/runtime/vulkan_wrapper.cpp
-@@ -35,6 +35,9 @@
+@@ -34,6 +34,9 @@ int InitVulkanOnce(void) {
+     const std::vector<std::string> gVulkan_library_paths = {
  #ifdef _WIN32
      "vulkan-1.dll",
- #endif
++#endif
 +#if defined(__QNX__)
 +    "libvulkan.so.1",
-+#endif
+ #endif
      "libvulkan.so",
  #if defined(__APPLE__) || defined(__MACOSX)
-     "/usr/local/lib/libvulkan.dylib",// For mac install vk driver

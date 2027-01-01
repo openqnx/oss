@@ -1,0 +1,19 @@
+Read directories with readdir() on QNX
+
+readdir_r() was given a struct dirent on the stack. QNX's struct dirent does
+not contain the name (d_name is a flexible array member), so every call wrote
+over the stack behind it. readdir() is what is used with glibc already.
+
+Upstream-Status: Pending
+
+--- a/src/file/file_posix.c
++++ b/src/file/file_posix.c
+@@ -36,6 +36,8 @@
+ #  if __GLIBC__ > 2 || (__GLIBC__ == 2 && __GLIBC_MINOR__ >= 24)
+ #    define USE_READDIR
+ #  endif
++#elif defined(__QNX__)
++#  define USE_READDIR
+ #endif
+ 
+ #include <dvdread/dvd_filesystem.h>

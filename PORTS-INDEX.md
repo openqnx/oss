@@ -1,6 +1,6 @@
 # Component index
 
-1573 components. **1571** build for both `aarch64le` and `x86_64` from upstream source, carrying 1150 QNX patches between them.
+1573 components. **1571** build for both `aarch64le` and `x86_64` from upstream source, carrying 1151 QNX patches between them.
 
 | Class | | Components |
 |---|---|---|
@@ -194,7 +194,7 @@ Click a component for its source URL, its patches, the exact build commands and 
 | [fast-float](ports/fast-float/README.md) | Fast and exact implementation of from_chars for numbers | 9.0.2 | cmake | github.com | — | 🟢 standalone | — | ✅ | ✅ |
 | [fastcdr](ports/fastcdr/README.md) | eProsima Fast CDR, C++ serialization library for the CDR format | 2.5.0 | cmake | github.com | — | 🟢 standalone | — | ✅ | ✅ |
 | [fastdds](ports/fastdds/README.md) | eProsima Fast DDS, C++ implementation of the OMG DDS standard | 2.14.8 | cmake | github.com | 4 | 🔴 dependent | 4 | ✅ | ✅ |
-| [fastfetch](ports/fastfetch/README.md) | Like neofetch, but much faster because written in C | 2.73.1 | cmake | github.com | 7 | 🟢 standalone | — | ✅ | ✅ |
+| [fastfetch](ports/fastfetch/README.md) | Like neofetch, but much faster because written in C | 2.74.0 | cmake | github.com | 7 | 🟢 standalone | — | ✅ | ✅ |
 | [fcft](ports/fcft/README.md) | Font loading and glyph rasterization library on FontConfig, FreeType and pixman | 3.4.1 | meson | codeberg.org | 3 | 🔴 dependent | 5 | ✅ | ✅ |
 | [fcitx5-gtk](ports/fcitx5-gtk/README.md) | GTK 3 and GTK 4 input method modules of fcitx5, and its GObject D-Bus client library (libFcitx5GClient) | 5.1.8 | cmake | github.com | — | 🔴 dependent | 13 | ✅ | ✅ |
 | [fcitx5-hangul](ports/fcitx5-hangul/README.md) | Korean (Hangul) input method for fcitx5, built on libhangul: Hangul composition, Hanja conversion, symbols | 5.1.11 | cmake | github.com | — | 🔴 dependent | 2 | ✅ | ✅ |
@@ -213,7 +213,7 @@ Click a component for its source URL, its patches, the exact build commands and 
 | [flac](ports/flac/README.md) | Free Lossless Audio Codec library and tools | 1.5.0 | cmake | github.com | — | 🔴 dependent | 1 | ✅ | ✅ |
 | [flann](ports/flann/README.md) | Fast Library for Approximate Nearest Neighbors search | 1.9.2 | cmake | github.com | — | 🔴 dependent | 1 | ✅ | ✅ |
 | [flatbuffers](ports/flatbuffers/README.md) | Memory-efficient serialization library and flatc schema compiler | 26.12.11 | cmake | github.com | — | 🟢 standalone | — | ✅ | ✅ |
-| [flex](ports/flex/README.md) | Fast lexical analyser generator (flex) and its libfl | 2.7.27 | autotools | github.com | 1 | 🟢 standalone | — | ✅ | ✅ |
+| [flex](ports/flex/README.md) | Fast lexical analyser generator (flex) and its libfl | 2.7.29 | autotools | github.com | 1 | 🟢 standalone | — | ✅ | ✅ |
 | [fluent-bit](ports/fluent-bit/README.md) | — | 5.2.2 | cmake | github.com | 2 | 🔴 dependent | 3 | ✅ | ✅ |
 | [fluidsynth](ports/fluidsynth/README.md) | FluidSynth: real-time SoundFont 2 software synthesizer -- libfluidsynth and the fluidsynth player | 2.6.4 | cmake | github.com | 1 | 🔴 dependent | 2 | ✅ | ✅ |
 | [flutter-counter-example](ports/flutter-counter-example/README.md) | Flutter's counter example app for QNX (runs with qnx-flutter-wayland) | 1.0 | custom | custom | — | 🟡 build-deps only | — | ✅ | ✅ |
@@ -445,7 +445,7 @@ Click a component for its source URL, its patches, the exact build commands and 
 | [libdisplay-info](ports/libdisplay-info/README.md) | EDID and DisplayID parsing library | 0.4.0 | meson | gitlab.freedesktop.org | 1 | 🟢 standalone | — | ✅ | ✅ |
 | [libdrm-headers](ports/libdrm-headers/README.md) | Headers for the DRM kernel interface and the libdrm API (headers only) | 2.4.129 | custom | gitlab.freedesktop.org | — | 🟢 standalone | — | ✅ | ✅ |
 | [libdvdnav](ports/libdvdnav/README.md) | libdvdnav: DVD-Video navigation (menus, titles, chapters) on libdvdread | 7.0.0 | meson | code.videolan.org | — | 🔴 dependent | 1 | ✅ | ✅ |
-| [libdvdread](ports/libdvdread/README.md) | libdvdread: reading DVD-Video disc structures (IFO, VOB, UDF) from discs, images and directories | 7.1.1 | meson | code.videolan.org | 1 | 🟢 standalone | — | ✅ | ✅ |
+| [libdvdread](ports/libdvdread/README.md) | libdvdread: reading DVD-Video disc structures (IFO, VOB, UDF) from discs, images and directories | 7.1.2 | meson | code.videolan.org | 1 | 🟢 standalone | — | ✅ | ✅ |
 | [libebml](ports/libebml/README.md) | libEBML: C++ library for parsing and writing EBML, the binary markup under Matroska | 1.4.7 | cmake | github.com | — | 🟡 build-deps only | — | ✅ | ✅ |
 | [libedit](ports/libedit/README.md) | Command line editor library: line editing, history and tokenization | 20240808-3.1 | autotools | thrysoee.dk | 1 | 🔴 dependent | 1 | ✅ | ✅ |
 | [libepoxy](ports/libepoxy/README.md) | Library for managing OpenGL, EGL and GLX function pointers | 1.5.10 | meson | github.com | 1 | 🟡 build-deps only | — | ✅ | ✅ |
@@ -604,7 +604,7 @@ Click a component for its source URL, its patches, the exact build commands and 
 | [linux-headers-input-codes](ports/linux-headers-input-codes/README.md) | Linux input event codes header (input-event-codes.h), header only | 6.12 | custom | git.kernel.org | — | 🟢 standalone | — | ✅ | ✅ |
 | [liquid-dsp](ports/liquid-dsp/README.md) | — | 1.8.4 | cmake | github.com | — | 🔴 dependent | 1 | ✅ | ✅ |
 | [litehtml](ports/litehtml/README.md) | Fast and lightweight HTML/CSS rendering engine | 0.10 | cmake | github.com | — | 🔴 dependent | 1 | ✅ | ✅ |
-| [llama.cpp](ports/llama.cpp/README.md) | LLM inference in C/C++ | 1.2.0 | cmake | github.com | 7 | 🔴 dependent | 1 | ✅ | ✅ |
+| [llama.cpp](ports/llama.cpp/README.md) | LLM inference in C/C++ | 1.3.0 | cmake | github.com | 7 | 🔴 dependent | 1 | ✅ | ✅ |
 | [lldpd](ports/lldpd/README.md) | Implementation of IEEE 802.1ab (LLDP) | 1.0.23 | autotools | github.com | 8 | 🔴 dependent | 1 | ✅ | ✅ |
 | [llvm](ports/llvm/README.md) | LLVM compiler infrastructure with the Clang compiler and LLD linker | 22.1.8 | custom | github.com | 1 | 🔴 dependent | 3 | ✅ | ✅ |
 | [lmbench](ports/lmbench/README.md) | Suite of micro-benchmarks for operating system and hardware performance | 3.0-git-20261120 | custom | github.com | 5 | 🟢 standalone | — | ✅ | ✅ |
@@ -657,7 +657,7 @@ Click a component for its source URL, its patches, the exact build commands and 
 | [mkfontscale](ports/mkfontscale/README.md) | Creates fonts.scale and fonts.dir index files for X11 font directories | 1.2.4 | autotools | www.x.org | — | 🔴 dependent | 3 | ✅ | ✅ |
 | [mkvtoolnix](ports/mkvtoolnix/README.md) | MKVToolNix: mkvmerge, mkvinfo, mkvextract and mkvpropedit -- create, inspect, split and edit Matroska files | 104.0 | custom | mkvtoolnix.download | 1 | 🔴 dependent | 14 | ✅ | ✅ |
 | [mlpack](ports/mlpack/README.md) | C++ machine learning library and command-line programs (on Armadillo) | 4.9.0 | cmake | github.com | 3 | 🔴 dependent | 1 | ✅ | ✅ |
-| [mnn](ports/mnn/README.md) | Lightweight deep learning inference engine from Alibaba | 3.6.2 | cmake | github.com | 2 | 🟢 standalone | — | ✅ | ✅ |
+| [mnn](ports/mnn/README.md) | Lightweight deep learning inference engine from Alibaba | 3.6.3 | cmake | github.com | 2 | 🟢 standalone | — | ✅ | ✅ |
 | [mosh](ports/mosh/README.md) | Mobile shell that supports roaming and intelligent local echo | 1.4.0 | autotools | github.com | 1 | 🔴 dependent | 6 | ✅ | ✅ |
 | [mosquitto](ports/mosquitto/README.md) | Eclipse Mosquitto MQTT broker, client libraries and pub/sub utilities | 2.1.4 | cmake | github.com | 1 | 🔴 dependent | 5 | ✅ | ✅ |
 | [mousepad](ports/mousepad/README.md) | Xfce text editor: tabs, syntax highlighting, search and replace (GTK 3) | 0.6.5 | meson | archive.xfce.org | — | 🔴 dependent | 7 | ✅ | ✅ |
@@ -797,7 +797,7 @@ Click a component for its source URL, its patches, the exact build commands and 
 | [perl-cpan-requirements-dynamic](ports/perl-cpan-requirements-dynamic/README.md) | CPAN::Requirements::Dynamic, dynamic prerequisites for Perl distributions (used by Module::Build::Tiny) | 0.003 | custom | cpan.metacpan.org | — | 🟡 build-deps only | — | ✅ | ✅ |
 | [perl-datetime-locale](ports/perl-datetime-locale/README.md) | DateTime::Locale, localization data (CLDR) for DateTime | 1.47 | custom | cpan.metacpan.org | — | 🟡 build-deps only | — | ✅ | ✅ |
 | [perl-datetime-timezone](ports/perl-datetime-timezone/README.md) | DateTime::TimeZone, time zone objects for DateTime, with the IANA time zone database compiled into Perl modules | 2.73 | custom | cpan.metacpan.org | — | 🟡 build-deps only | — | ✅ | ✅ |
-| [perl-datetime](ports/perl-datetime/README.md) | DateTime, a date and time object for Perl | 1.70 | custom | cpan.metacpan.org | — | 🟡 build-deps only | — | ✅ | ✅ |
+| [perl-datetime](ports/perl-datetime/README.md) | DateTime, a date and time object for Perl | 1.71 | custom | cpan.metacpan.org | — | 🟡 build-deps only | — | ✅ | ✅ |
 | [perl-devel-stacktrace](ports/perl-devel-stacktrace/README.md) | Devel::StackTrace, an object representing a stack trace | 2.05 | custom | cpan.metacpan.org | — | 🟡 build-deps only | — | ✅ | ✅ |
 | [perl-dist-checkconflicts](ports/perl-dist-checkconflicts/README.md) | Dist::CheckConflicts, declares version conflicts for a distribution | 0.11 | custom | cpan.metacpan.org | — | 🟡 build-deps only | — | ✅ | ✅ |
 | [perl-encode-locale](ports/perl-encode-locale/README.md) | Encode::Locale, the encodings of the current locale and console for Perl | 1.05 | custom | cpan.metacpan.org | — | 🟡 build-deps only | — | ✅ | ✅ |
@@ -826,7 +826,7 @@ Click a component for its source URL, its patches, the exact build commands and 
 | [perl-libwww](ports/perl-libwww/README.md) | libwww-perl (LWP), the World-Wide Web library for Perl: LWP::UserAgent and the lwp-* tools | 6.83 | custom | cpan.metacpan.org | — | 🟡 build-deps only | — | ✅ | ✅ |
 | [perl-lwp-mediatypes](ports/perl-lwp-mediatypes/README.md) | LWP::MediaTypes, guesses the media type (MIME type) of a file or URL for Perl | 6.05 | custom | cpan.metacpan.org | — | 🟡 build-deps only | — | ✅ | ✅ |
 | [perl-mime-base32](ports/perl-mime-base32/README.md) | MIME::Base32, Base32 encoding (RFC 4648) for Perl (URI::otpauth uses it) | 1.303 | custom | cpan.metacpan.org | — | 🟡 build-deps only | — | ✅ | ✅ |
-| [perl-module-build-tiny](ports/perl-module-build-tiny/README.md) | Module::Build::Tiny, a tiny Build.PL based build tool for Perl modules | 0.053 | custom | cpan.metacpan.org | — | 🟡 build-deps only | — | ✅ | ✅ |
+| [perl-module-build-tiny](ports/perl-module-build-tiny/README.md) | Module::Build::Tiny, a tiny Build.PL based build tool for Perl modules | 0.054 | custom | cpan.metacpan.org | — | 🟡 build-deps only | — | ✅ | ✅ |
 | [perl-module-build](ports/perl-module-build/README.md) | Module::Build, the Build.PL based build and install system for Perl modules | 0.4234 | custom | cpan.metacpan.org | — | 🟡 build-deps only | — | ✅ | ✅ |
 | [perl-module-implementation](ports/perl-module-implementation/README.md) | Module::Implementation, loads one of several alternate implementations of a module | 0.09 | custom | cpan.metacpan.org | — | 🟡 build-deps only | — | ✅ | ✅ |
 | [perl-module-runtime](ports/perl-module-runtime/README.md) | Module::Runtime, run-time module handling: module name checks, require_module, use_module | 0.018 | custom | cpan.metacpan.org | — | 🟡 build-deps only | — | ✅ | ✅ |
@@ -912,7 +912,7 @@ Click a component for its source URL, its patches, the exact build commands and 
 | [python3-asttokens](ports/python3-asttokens/README.md) | Annotate Python AST nodes with the source positions and tokens they come from | 3.0.2 | custom | files.pythonhosted.org | — | 🟡 build-deps only | — | ✅ | ✅ |
 | [python3-async-generator](ports/python3-async-generator/README.md) | Python async generators and async context managers backport | 1.10 | custom | files.pythonhosted.org | — | 🟡 build-deps only | — | ✅ | ✅ |
 | [python3-async-lru](ports/python3-async-lru/README.md) | LRU cache for asyncio coroutines | 2.5.0 | custom | files.pythonhosted.org | — | 🟡 build-deps only | — | ✅ | ✅ |
-| [python3-attrs](ports/python3-attrs/README.md) | Classes without boilerplate | 26.1.0 | custom | files.pythonhosted.org | — | 🟡 build-deps only | — | ✅ | ✅ |
+| [python3-attrs](ports/python3-attrs/README.md) | Classes without boilerplate | 26.2.0 | custom | files.pythonhosted.org | — | 🟡 build-deps only | — | ✅ | ✅ |
 | [python3-babel](ports/python3-babel/README.md) | Internationalization utilities and CLDR locale data for Python | 2.19.0 | custom | files.pythonhosted.org | — | 🟡 build-deps only | — | ✅ | ✅ |
 | [python3-bcrypt](ports/python3-bcrypt/README.md) | bcrypt password hashing and bcrypt_pbkdf key derivation for Python, in Rust | 5.1.0 | custom | files.pythonhosted.org | — | 🟡 build-deps only | — | ✅ | ✅ |
 | [python3-beartype](ports/python3-beartype/README.md) | Fast runtime type checking for Python annotations | 0.23.1 | custom | files.pythonhosted.org | — | 🟡 build-deps only | — | ✅ | ✅ |
@@ -920,8 +920,8 @@ Click a component for its source URL, its patches, the exact build commands and 
 | [python3-beniget](ports/python3-beniget/README.md) | Static analysis of Python code: definition-use chains on a gast tree | 0.5.1 | custom | files.pythonhosted.org | — | 🟡 build-deps only | — | ✅ | ✅ |
 | [python3-bitstruct](ports/python3-bitstruct/README.md) | Pack and unpack values as bit fields into bytes for Python | 8.24.0 | custom | files.pythonhosted.org | — | 🟡 build-deps only | — | ✅ | ✅ |
 | [python3-blinker](ports/python3-blinker/README.md) | Fast in-process signal/event dispatching for Python | 1.9.0 | custom | files.pythonhosted.org | — | 🟡 build-deps only | — | ✅ | ✅ |
-| [python3-boto3](ports/python3-boto3/README.md) | The AWS SDK for Python | 1.45.10 | custom | files.pythonhosted.org | — | 🟡 build-deps only | — | ✅ | ✅ |
-| [python3-botocore](ports/python3-botocore/README.md) | Low-level, data-driven core of boto 3 | 1.45.10 | custom | files.pythonhosted.org | — | 🟡 build-deps only | — | ✅ | ✅ |
+| [python3-boto3](ports/python3-boto3/README.md) | The AWS SDK for Python | 1.45.11 | custom | files.pythonhosted.org | — | 🟡 build-deps only | — | ✅ | ✅ |
+| [python3-botocore](ports/python3-botocore/README.md) | Low-level, data-driven core of boto 3 | 1.45.11 | custom | files.pythonhosted.org | — | 🟡 build-deps only | — | ✅ | ✅ |
 | [python3-bracex](ports/python3-bracex/README.md) | Bash-style brace expansion for Python | 3.4 | custom | files.pythonhosted.org | — | 🟡 build-deps only | — | ✅ | ✅ |
 | [python3-build](ports/python3-build/README.md) | A simple PEP 517 package builder (pyproject-build) | 1.6.1 | custom | files.pythonhosted.org | — | 🟡 build-deps only | — | ✅ | ✅ |
 | [python3-cachetools](ports/python3-cachetools/README.md) | Memoizing collections and decorators (LRU, LFU, TTL caches) | 8.0.5 | custom | files.pythonhosted.org | — | 🟡 build-deps only | — | ✅ | ✅ |
@@ -931,7 +931,7 @@ Click a component for its source URL, its patches, the exact build commands and 
 | [python3-can-isotp](ports/python3-can-isotp/README.md) | ISO-TP (ISO 15765-2) transport protocol for Python | 2.0.7 | custom | files.pythonhosted.org | — | 🟡 build-deps only | — | ✅ | ✅ |
 | [python3-can-j1939](ports/python3-can-j1939/README.md) | SAE J1939 protocol stack for Python | 2.0.12 | custom | files.pythonhosted.org | — | 🟡 build-deps only | — | ✅ | ✅ |
 | [python3-can](ports/python3-can/README.md) | Controller Area Network interface module for Python (python-can), with a SocketCAN interface for QNX | 4.7.0 | custom | files.pythonhosted.org | 1 | 🟡 build-deps only | — | ✅ | ✅ |
-| [python3-canmatrix](ports/python3-canmatrix/README.md) | CAN matrix (database) conversion and comparison for Python: canconvert, cancompare | 1.3.4 | custom | files.pythonhosted.org | — | 🟡 build-deps only | — | ✅ | ✅ |
+| [python3-canmatrix](ports/python3-canmatrix/README.md) | CAN matrix (database) conversion and comparison for Python: canconvert, cancompare | 1.4.0 | custom | files.pythonhosted.org | — | 🟡 build-deps only | — | ✅ | ✅ |
 | [python3-cantools](ports/python3-cantools/README.md) | CAN bus tools for Python: DBC, KCD, SYM, ARXML and CDD databases, message encoding and decoding | 46.0.0 | custom | files.pythonhosted.org | — | 🟡 build-deps only | — | ✅ | ✅ |
 | [python3-capstone](ports/python3-capstone/README.md) | Python binding of the Capstone disassembly engine (on the system libcapstone) | 5.0.9 | custom | files.pythonhosted.org | 1 | 🟡 build-deps only | — | ✅ | ✅ |
 | [python3-catkin-pkg](ports/python3-catkin-pkg/README.md) | Library for catkin packages (package.xml parsing) | 1.1.1 | custom | files.pythonhosted.org | — | 🟡 build-deps only | — | ✅ | ✅ |
@@ -973,7 +973,7 @@ Click a component for its source URL, its patches, the exact build commands and 
 | [python3-cryptography](ports/python3-cryptography/README.md) | Cryptographic recipes and primitives for Python (X.509, Fernet, AEAD, keys) on OpenSSL | 51.0.1 | custom | files.pythonhosted.org | — | 🔴 dependent | 1 | ✅ | ✅ |
 | [python3-curio](ports/python3-curio/README.md) | Coroutine-based Python library for concurrent systems programming | 1.6_git20251221 | custom | github.com | — | 🟡 build-deps only | — | ✅ | ✅ |
 | [python3-cycler](ports/python3-cycler/README.md) | Composable style cycles for Python (matplotlib's property cycler) | 0.12.1 | custom | files.pythonhosted.org | — | 🟡 build-deps only | — | ✅ | ✅ |
-| [python3-cyclopts](ports/python3-cyclopts/README.md) | Command-line interfaces from Python type hints and docstrings | 5.10.0 | custom | files.pythonhosted.org | — | 🟡 build-deps only | — | ✅ | ✅ |
+| [python3-cyclopts](ports/python3-cyclopts/README.md) | Command-line interfaces from Python type hints and docstrings | 5.11.0 | custom | files.pythonhosted.org | — | 🟡 build-deps only | — | ✅ | ✅ |
 | [python3-dateutil](ports/python3-dateutil/README.md) | Python extensions to the standard datetime module | 4.0.0 | custom | files.pythonhosted.org | — | 🟡 build-deps only | — | ✅ | ✅ |
 | [python3-dbus](ports/python3-dbus/README.md) | Python bindings for D-Bus (libdbus), with GLib main loop integration | 1.5.1 | custom | files.pythonhosted.org | — | 🔴 dependent | 3 | ✅ | ✅ |
 | [python3-debugpy](ports/python3-debugpy/README.md) | Debug Adapter Protocol implementation for Python | 1.8.23 | custom | files.pythonhosted.org | — | 🟡 build-deps only | — | ✅ | ✅ |
@@ -992,7 +992,7 @@ Click a component for its source URL, its patches, the exact build commands and 
 | [python3-exceptiongroup](ports/python3-exceptiongroup/README.md) | Backport of PEP 654 exception groups, with catch() and suppress() | 1.3.2 | custom | files.pythonhosted.org | — | 🟡 build-deps only | — | ✅ | ✅ |
 | [python3-execnet](ports/python3-execnet/README.md) | Distributed Python execution over channels (pytest-xdist's workers) | 2.1.2 | custom | files.pythonhosted.org | — | 🟡 build-deps only | — | ✅ | ✅ |
 | [python3-executing](ports/python3-executing/README.md) | Find the AST node that a frame is executing (used by stack_data, icecream) | 2.3.0 | custom | files.pythonhosted.org | — | 🟡 build-deps only | — | ✅ | ✅ |
-| [python3-fastapi](ports/python3-fastapi/README.md) | Web framework for building APIs with Python type hints (OpenAPI, validation) | 0.170.5 | custom | files.pythonhosted.org | — | 🟡 build-deps only | — | ✅ | ✅ |
+| [python3-fastapi](ports/python3-fastapi/README.md) | Web framework for building APIs with Python type hints (OpenAPI, validation) | 0.170.9 | custom | files.pythonhosted.org | — | 🟡 build-deps only | — | ✅ | ✅ |
 | [python3-fastjsonschema](ports/python3-fastjsonschema/README.md) | Fast JSON schema validator for Python | 2.22.3 | custom | files.pythonhosted.org | — | 🟡 build-deps only | — | ✅ | ✅ |
 | [python3-fastmcp-slim](ports/python3-fastmcp-slim/README.md) | FastMCP framework code: MCP servers and clients from Python functions | 4.2.12 | custom | files.pythonhosted.org | — | 🟡 build-deps only | — | ✅ | ✅ |
 | [python3-fastmcp](ports/python3-fastmcp/README.md) | FastMCP: build MCP servers and clients in Python (complete installation) | 4.2.12 | custom | files.pythonhosted.org | — | 🟡 build-deps only | — | ✅ | ✅ |
@@ -1035,8 +1035,8 @@ Click a component for its source URL, its patches, the exact build commands and 
 | [python3-httptools](ports/python3-httptools/README.md) | HTTP request/response and URL parsers for Python (llhttp, http-parser) | 0.9.0 | custom | files.pythonhosted.org | — | 🟡 build-deps only | — | ✅ | ✅ |
 | [python3-httpx](ports/python3-httpx/README.md) | HTTP client for Python with sync and async APIs | 0.29.0 | custom | files.pythonhosted.org | — | 🟡 build-deps only | — | ✅ | ✅ |
 | [python3-httpx2](ports/python3-httpx2/README.md) | HTTP client for Python with sync and async APIs (successor of httpx) | 2.18.4 | custom | files.pythonhosted.org | — | 🟡 build-deps only | — | ✅ | ✅ |
-| [python3-huggingface-hub](ports/python3-huggingface-hub/README.md) | Client for the Hugging Face Hub: download, cache and upload models and datasets | 2.8.0 | custom | files.pythonhosted.org | — | 🟡 build-deps only | — | ✅ | ✅ |
-| [python3-hypothesis](ports/python3-hypothesis/README.md) | Property-based testing library for Python | 6.179.0 | custom | github.com | — | 🟡 build-deps only | — | ✅ | ✅ |
+| [python3-huggingface-hub](ports/python3-huggingface-hub/README.md) | Client for the Hugging Face Hub: download, cache and upload models and datasets | 2.9.0 | custom | files.pythonhosted.org | — | 🟡 build-deps only | — | ✅ | ✅ |
+| [python3-hypothesis](ports/python3-hypothesis/README.md) | Property-based testing library for Python | 6.184.3 | custom | github.com | — | 🟡 build-deps only | — | ✅ | ✅ |
 | [python3-idna](ports/python3-idna/README.md) | Python support for internationalized domain names (IDNA 2008, UTS 46) | 3.22 | custom | files.pythonhosted.org | — | 🟡 build-deps only | — | ✅ | ✅ |
 | [python3-ifaddr](ports/python3-ifaddr/README.md) | Network interface and IP address enumeration for Python | 0.2.0 | custom | files.pythonhosted.org | 1 | 🟡 build-deps only | — | ✅ | ✅ |
 | [python3-iniconfig](ports/python3-iniconfig/README.md) | Minimal INI file parsing module for Python | 2.3.1 | custom | files.pythonhosted.org | — | 🟡 build-deps only | — | ✅ | ✅ |
@@ -1084,7 +1084,7 @@ Click a component for its source URL, its patches, the exact build commands and 
 | [python3-langgraph-prebuilt](ports/python3-langgraph-prebuilt/README.md) | Prebuilt LangGraph components: ToolNode, tools_condition, ReAct agent | 1.2.0 | custom | files.pythonhosted.org | — | 🟡 build-deps only | — | ✅ | ✅ |
 | [python3-langgraph-sdk](ports/python3-langgraph-sdk/README.md) | Python client for the LangGraph (Agent Server) REST API | 0.4.17 | custom | files.pythonhosted.org | — | 🟡 build-deps only | — | ✅ | ✅ |
 | [python3-langgraph](ports/python3-langgraph/README.md) | Build stateful, multi-actor agent graphs: StateGraph, checkpoints, interrupts | 1.3.6 | custom | files.pythonhosted.org | — | 🟡 build-deps only | — | ✅ | ✅ |
-| [python3-langsmith](ports/python3-langsmith/README.md) | Client SDK for the LangSmith tracing and evaluation platform | 0.18.4 | custom | files.pythonhosted.org | — | 🟡 build-deps only | — | ✅ | ✅ |
+| [python3-langsmith](ports/python3-langsmith/README.md) | Client SDK for the LangSmith tracing and evaluation platform | 0.18.5 | custom | files.pythonhosted.org | — | 🟡 build-deps only | — | ✅ | ✅ |
 | [python3-lark](ports/python3-lark/README.md) | A parsing toolkit (Earley and LALR(1) parsers from EBNF grammars) | 1.3.1 | custom | files.pythonhosted.org | — | 🟡 build-deps only | — | ✅ | ✅ |
 | [python3-lief](ports/python3-lief/README.md) | Python binding of LIEF: parse, modify and write ELF, PE and Mach-O executables | 1.0.0 | custom | github.com | — | 🟡 build-deps only | — | ✅ | ✅ |
 | [python3-looseversion](ports/python3-looseversion/README.md) | distutils' LooseVersion, packaged on its own | 1.3.0 | custom | files.pythonhosted.org | — | 🟡 build-deps only | — | ✅ | ✅ |
@@ -1122,7 +1122,7 @@ Click a component for its source URL, its patches, the exact build commands and 
 | [python3-obd](ports/python3-obd/README.md) | OBD-II serial module for reading engine data through an ELM327 adapter (python-OBD) | 0.7.3 | custom | files.pythonhosted.org | — | 🟡 build-deps only | — | ✅ | ✅ |
 | [python3-ollama](ports/python3-ollama/README.md) | Python client for the Ollama local LLM server API | 0.6.5 | custom | files.pythonhosted.org | — | 🟡 build-deps only | — | ✅ | ✅ |
 | [python3-onnxruntime](ports/python3-onnxruntime/README.md) | Python module of ONNX Runtime | 1.32.0 | custom | github.com | — | 🔴 dependent | 2 | ✅ | ✅ |
-| [python3-openai](ports/python3-openai/README.md) | OpenAI API client library for Python (chat, responses, embeddings, streaming) | 3.76.1 | custom | files.pythonhosted.org | — | 🟡 build-deps only | — | ✅ | ✅ |
+| [python3-openai](ports/python3-openai/README.md) | OpenAI API client library for Python (chat, responses, embeddings, streaming) | 3.77.0 | custom | files.pythonhosted.org | — | 🟡 build-deps only | — | ✅ | ✅ |
 | [python3-openapi-pydantic](ports/python3-openapi-pydantic/README.md) | OpenAPI 3.0/3.1 schemas as pydantic models | 0.6.0 | custom | files.pythonhosted.org | — | 🟡 build-deps only | — | ✅ | ✅ |
 | [python3-opencv](ports/python3-opencv/README.md) | OpenCV Python bindings (the cv2 module) for the ported python3 and numpy | 4.14.0 | custom | github.com | — | 🔴 dependent | 2 | ✅ | ✅ |
 | [python3-opentelemetry-api](ports/python3-opentelemetry-api/README.md) | OpenTelemetry API for Python: tracing, metrics, logs, context and propagation | 1.46.2 | custom | files.pythonhosted.org | — | 🟡 build-deps only | — | ✅ | ✅ |
@@ -1218,7 +1218,7 @@ Click a component for its source URL, its patches, the exact build commands and 
 | [python3-scikit-learn](ports/python3-scikit-learn/README.md) | Machine learning in Python: classification, regression, clustering, model selection | 1.10.0 | custom | files.pythonhosted.org | 2 | 🔴 dependent | 2 | ✅ | ✅ |
 | [python3-scipy](ports/python3-scipy/README.md) | Scientific computing for Python: linear algebra, optimisation, FFT, signal processing, statistics | 1.18.1 | custom | files.pythonhosted.org | — | 🔴 dependent | 2 | ✅ | ✅ |
 | [python3-semantic-version](ports/python3-semantic-version/README.md) | Semantic versioning (SemVer 2.0) for Python: versions, specifications and comparisons | 2.10.0 | custom | files.pythonhosted.org | — | 🟡 build-deps only | — | ✅ | ✅ |
-| [python3-send2trash](ports/python3-send2trash/README.md) | Send files to the trash natively | 2.2.0 | custom | files.pythonhosted.org | — | 🟡 build-deps only | — | ✅ | ✅ |
+| [python3-send2trash](ports/python3-send2trash/README.md) | Send files to the trash natively | 2.3.0 | custom | files.pythonhosted.org | — | 🟡 build-deps only | — | ✅ | ✅ |
 | [python3-sentence-transformers](ports/python3-sentence-transformers/README.md) | Sentence Transformers: text embeddings, similarity search and rerankers | 6.3.0 | custom | files.pythonhosted.org | — | 🟡 build-deps only | — | ✅ | ✅ |
 | [python3-sentencepiece](ports/python3-sentencepiece/README.md) | Python module of the SentencePiece text tokenizer (encode, decode, train) | 0.2.3 | custom | files.pythonhosted.org | 1 | 🔴 dependent | 3 | ✅ | ✅ |
 | [python3-setuptools-rust](ports/python3-setuptools-rust/README.md) | setuptools plugin for Rust extension modules (PyO3, cffi) and Rust programs | 1.14.0 | custom | files.pythonhosted.org | — | 🟡 build-deps only | — | ✅ | ✅ |
@@ -1263,7 +1263,7 @@ Click a component for its source URL, its patches, the exact build commands and 
 | [python3-truststore](ports/python3-truststore/README.md) | Verify TLS certificates with the system trust store (ssl.SSLContext API) | 0.10.5 | custom | files.pythonhosted.org | — | 🟡 build-deps only | — | ✅ | ✅ |
 | [python3-turbohtml](ports/python3-turbohtml/README.md) | Fast HTML5 toolkit with a C core: parser, DOM, CSS selectors, sanitizer | 1.19.0 | custom | files.pythonhosted.org | 1 | 🔴 dependent | 1 | ✅ | ✅ |
 | [python3-typeguard](ports/python3-typeguard/README.md) | Run-time type checking | 4.8.0 | custom | files.pythonhosted.org | — | 🟡 build-deps only | — | ✅ | ✅ |
-| [python3-typer](ports/python3-typer/README.md) | Command-line programs from Python type hints | 0.32.0 | custom | files.pythonhosted.org | — | 🟡 build-deps only | — | ✅ | ✅ |
+| [python3-typer](ports/python3-typer/README.md) | Command-line programs from Python type hints | 0.35.0 | custom | files.pythonhosted.org | — | 🟡 build-deps only | — | ✅ | ✅ |
 | [python3-typing-extensions](ports/python3-typing-extensions/README.md) | Backported and experimental type hints (typing_extensions) | 4.16.0 | custom | files.pythonhosted.org | — | 🟡 build-deps only | — | ✅ | ✅ |
 | [python3-typing-inspection](ports/python3-typing-inspection/README.md) | Runtime inspection of type annotations (typing and typing_extensions forms) | 0.4.5 | custom | files.pythonhosted.org | — | 🟡 build-deps only | — | ✅ | ✅ |
 | [python3-tzdata](ports/python3-tzdata/README.md) | IANA time zone database as a Python package | 2026.6 | custom | files.pythonhosted.org | — | 🟡 build-deps only | — | ✅ | ✅ |
@@ -1280,7 +1280,7 @@ Click a component for its source URL, its patches, the exact build commands and 
 | [python3-virtualenv](ports/python3-virtualenv/README.md) | Isolated Python environments | 21.19.0 | custom | files.pythonhosted.org | — | 🟡 build-deps only | — | ✅ | ✅ |
 | [python3-watchfiles](ports/python3-watchfiles/README.md) | File change notification for Python (watch, awatch, run_process), in Rust | 1.3.0 | custom | files.pythonhosted.org | 1 | 🟡 build-deps only | — | ✅ | ✅ |
 | [python3-wcmatch](ports/python3-wcmatch/README.md) | Wildcard and glob matching: extended patterns, brace expansion, globstar, file walking | 13.0.2 | custom | files.pythonhosted.org | — | 🟡 build-deps only | — | ✅ | ✅ |
-| [python3-wcwidth](ports/python3-wcwidth/README.md) | Terminal column width of Unicode characters (wcwidth/wcswidth in Python) | 0.9.6 | custom | files.pythonhosted.org | — | 🟡 build-deps only | — | ✅ | ✅ |
+| [python3-wcwidth](ports/python3-wcwidth/README.md) | Terminal column width of Unicode characters (wcwidth/wcswidth in Python) | 0.9.7 | custom | files.pythonhosted.org | — | 🟡 build-deps only | — | ✅ | ✅ |
 | [python3-webcolors](ports/python3-webcolors/README.md) | HTML and CSS color names and value formats | 26.12.1 | custom | files.pythonhosted.org | — | 🟡 build-deps only | — | ✅ | ✅ |
 | [python3-websocket-client](ports/python3-websocket-client/README.md) | WebSocket client for Python | 1.9.2 | custom | files.pythonhosted.org | — | 🟡 build-deps only | — | ✅ | ✅ |
 | [python3-websockets](ports/python3-websockets/README.md) | WebSocket client and server library for Python (RFC 6455, 7692) | 17.4 | custom | files.pythonhosted.org | — | 🟡 build-deps only | — | ✅ | ✅ |
@@ -1387,12 +1387,12 @@ Click a component for its source URL, its patches, the exact build commands and 
 | [shfmt](ports/shfmt/README.md) | Shell script parser and formatter | 3.15.0 | custom | github.com | — | 🟡 build-deps only | — | ✅ | ✅ |
 | [silkit-adapters-tap](ports/silkit-adapters-tap/README.md) | SIL Kit adapter connecting TAP network devices to SIL Kit Ethernet networks | 1.2.1 | cmake | github.com | — | 🔴 dependent | 1 | ✅ | ✅ |
 | [silkit](ports/silkit/README.md) | Open-source library for connecting software-in-the-loop simulations | 5.0.9 | cmake | github.com | 1 | 🟢 standalone | — | ✅ | ✅ |
-| [simdjson](ports/simdjson/README.md) | SIMD-accelerated JSON parsing library for C++ | 5.6.0 | cmake | github.com | — | 🟢 standalone | — | ✅ | ✅ |
+| [simdjson](ports/simdjson/README.md) | SIMD-accelerated JSON parsing library for C++ | 5.6.1 | cmake | github.com | — | 🟢 standalone | — | ✅ | ✅ |
 | [simdutf](ports/simdutf/README.md) | Fast SIMD Unicode validation and transcoding library | 9.6.0 | cmake | github.com | — | 🟢 standalone | — | ✅ | ✅ |
 | [skalibs](ports/skalibs/README.md) | Set of general-purpose C programming libraries for skarnet.org software | 2.16.0.0 | custom | github.com | 2 | 🟢 standalone | — | ✅ | ✅ |
 | [sleef](ports/sleef/README.md) | SIMD library of vectorized elementary math functions and DFT | 3.9.0 | cmake | github.com | — | 🟢 standalone | — | ✅ | ✅ |
 | [slurp](ports/slurp/README.md) | Selects a screen region in a Wayland compositor and prints its geometry | 1.5.0 | meson | github.com | 2 | 🔴 dependent | 3 | ✅ | ✅ |
-| [smartmontools](ports/smartmontools/README.md) | smartctl and smartd: read the SMART health data, attributes and logs of SATA and NVMe disks | 7.5 | autotools | github.com | 2 | 🟢 standalone | — | ✅ | ✅ |
+| [smartmontools](ports/smartmontools/README.md) | smartctl and smartd: read the SMART health data, attributes and logs of SATA and NVMe disks | 8.0 | autotools | github.com | 2 | 🟢 standalone | — | ✅ | ✅ |
 | [snappy](ports/snappy/README.md) | Fast compression and decompression library | 1.3.1 | cmake | github.com | — | 🟢 standalone | — | ✅ | ✅ |
 | [soapysdr](ports/soapysdr/README.md) | — | soapy-sdr-0.9.0 | cmake | github.com | — | 🟢 standalone | — | ✅ | ✅ |
 | [socat](ports/socat/README.md) | Multipurpose relay for binary protocols (SOcket CAT) | 1.8.1.3 | autotools | www.dest-unreach.org | 3 | 🔴 dependent | 2 | ✅ | ✅ |
@@ -1496,7 +1496,7 @@ Click a component for its source URL, its patches, the exact build commands and 
 | [valkey](ports/valkey/README.md) | High-performance key/value data store forked from Redis (server, client, benchmark) | 9.2.2 | custom | github.com | 10 | 🔴 dependent | 1 | ✅ | ✅ |
 | [vcstool](ports/vcstool/README.md) | Command-line tool for working with many version-controlled repositories | 0.3.0 | custom | files.pythonhosted.org | 1 | 🟡 build-deps only | — | ✅ | ✅ |
 | [vidstab](ports/vidstab/README.md) | Video stabilization library for FFmpeg and Transcode | 1.1.2 | cmake | github.com | — | 🟢 standalone | — | ✅ | ✅ |
-| [vim](ports/vim/README.md) | Vi IMproved, a highly configurable text editor | 9.2.1629 | autotools | github.com | — | 🔴 dependent | 12 | ✅ | ✅ |
+| [vim](ports/vim/README.md) | Vi IMproved, a highly configurable text editor | 9.2.1646 | autotools | github.com | — | 🔴 dependent | 12 | ✅ | ✅ |
 | [virtualgl](ports/virtualgl/README.md) | VirtualGL client (vglclient) for displaying remotely rendered OpenGL | 3.1.5 | cmake | github.com | 2 | 🔴 dependent | 3 | ✅ | ✅ |
 | [vlc](ports/vlc/README.md) | VLC media player and libvlc multimedia engine | 3.0.24 | custom | code.videolan.org | 48 | 🔴 dependent | 4 | ✅ | ✅ |
 | [vsomeip](ports/vsomeip/README.md) | COVESA SOME/IP protocol stack for automotive communication | 3.8.0 | cmake | github.com | 5 | 🔴 dependent | 1 | ✅ | ✅ |
@@ -1557,7 +1557,7 @@ Click a component for its source URL, its patches, the exact build commands and 
 | [xmlada](ports/xmlada/README.md) | XML/Ada: Unicode, SAX, DOM and XML Schema for Ada | 26.0.0 | custom | github.com | — | 🔴 dependent | 1 | ✅ | ✅ |
 | [xmlto](ports/xmlto/README.md) | Tool for converting DocBook XML files to man pages, HTML and other formats | 0.0.29 | autotools | pagure.io | 2 | 🟢 standalone | — | ✅ | ✅ |
 | [xnnpack](ports/xnnpack/README.md) | Optimized neural network inference operators for ARM and x86 | 0-git-20260909 | cmake | github.com | 1 | 🔴 dependent | 1 | ✅ | ✅ |
-| [xorgproto](ports/xorgproto/README.md) | X Window System core and extension protocol headers | 2026.1 | meson | gitlab.freedesktop.org | — | 🟢 standalone | — | ✅ | ✅ |
+| [xorgproto](ports/xorgproto/README.md) | X Window System core and extension protocol headers | 2026.2 | meson | gitlab.freedesktop.org | — | 🟢 standalone | — | ✅ | ✅ |
 | [xsimd](ports/xsimd/README.md) | Header-only C++ wrappers for SIMD intrinsics and vectorised math | 14.3.0 | cmake | github.com | — | 🟢 standalone | — | ✅ | ✅ |
 | [xsltproc](ports/xsltproc/README.md) | Command-line XSLT processor from libxslt | 1.1.45 | cmake | gitlab.gnome.org | — | 🔴 dependent | 2 | ✅ | ✅ |
 | [xtensor](ports/xtensor/README.md) | Header-only C++ multi-dimensional arrays with NumPy-style broadcasting | 0.28.0 | cmake | github.com | — | 🟡 build-deps only | — | ✅ | ✅ |
@@ -1579,7 +1579,7 @@ Click a component for its source URL, its patches, the exact build commands and 
 | [zenoh-cpp](ports/zenoh-cpp/README.md) | C++ bindings for Eclipse Zenoh (header-only, over zenoh-c or zenoh-pico) | 1.10.2 | cmake | github.com | — | 🟡 build-deps only | — | ✅ | ✅ |
 | [zenoh-pico](ports/zenoh-pico/README.md) | Eclipse Zenoh pub/sub, store/query and compute protocol for microcontrollers | 1.10.2 | cmake | github.com | 2 | 🟢 standalone | — | ✅ | ✅ |
 | [zenoh-router](ports/zenoh-router/README.md) | zenohd, the Eclipse Zenoh router (pub/sub, queries, liveliness across TCP/UDP/QUIC/TLS/WS) | 1.10.2 | custom | github.com | 2 | 🟡 build-deps only | — | ✅ | ✅ |
-| [zerotier-one](ports/zerotier-one/README.md) | ZeroTier network virtualization service | 1.16.2 | custom | github.com | 2 | 🟢 standalone | — | ✅ | ✅ |
+| [zerotier-one](ports/zerotier-one/README.md) | ZeroTier network virtualization service | 1.16.2 | custom | github.com | 3 | 🟢 standalone | — | ✅ | ✅ |
 | [zimg](ports/zimg/README.md) | Library for image scaling, colorspace conversion and dithering | 3.0.6 | autotools | github.com | 1 | 🟢 standalone | — | ✅ | ✅ |
 | [zip](ports/zip/README.md) | Info-ZIP zip: creates and updates .zip archives (zip, zipnote, zipsplit, zipcloak) | 3.0 | custom | downloads.sourceforge.net | — | 🟢 standalone | — | ✅ | ✅ |
 | [zlib-ng](ports/zlib-ng/README.md) | zlib data compression library for next generation systems, native API | 2.3.3 | cmake | github.com | — | 🟢 standalone | — | ✅ | ✅ |

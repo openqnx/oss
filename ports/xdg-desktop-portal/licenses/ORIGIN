@@ -1,3 +1,4 @@
 # xdg-desktop-portal 1.22.2: license texts, copied unchanged from xdg-desktop-portal-1.22.2-orig.tar.gz
 # file<TAB>path in the source<TAB>sha256
 COPYING	xdg-desktop-portal-1.22.2/COPYING	dc626520dcd53a22f727af3ee42c770e56c97a64fe3adb063799d8ab032fe551
+GPL-2.0.txt	text of the GNU GPL version 2 (src/xdp-app-launch-context.c and src/xdp-background-monitor.c name it)	8177f97513213526df2cf6184d8ff986c675afb514d4e68a404010521b880643

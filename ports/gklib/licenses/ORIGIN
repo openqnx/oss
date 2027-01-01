@@ -2,3 +2,4 @@
 # file<TAB>path in the source<TAB>sha256
 LICENSE.txt	gklib-5.1.1-git-20230326/LICENSE.txt	81118d7ac02c98ad2d49a8b7d12d24f41e3bef962342f5483bf1b80a79ce1992
 LGPL-2.1.txt	text of the GNU Lesser GPL version 2.1 (gk_mksort.h and gkregex.c name it)	dc626520dcd53a22f727af3ee42c770e56c97a64fe3adb063799d8ab032fe551
+Apache-2.0.txt	text of the Apache License 2.0 (LICENSE.txt names it)	cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30

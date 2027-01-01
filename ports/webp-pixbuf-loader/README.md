@@ -201,6 +201,7 @@ Results recorded in [`tests/results/`](../../tests/results/) (`scripts/record-re
 |---|---|---|---|---|---|---|
 | aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | webp-pixbuf-loader 0.2.7-r0 | ✅ PASS | 2026-12-22 | [log](../../tests/logs/8.0.6/aarch64le/webp-pixbuf-loader-0.2.7-r0.log) |
 | aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | webp-pixbuf-loader 0.2.7-r1 | ✅ PASS | 2027-01-02 | [log](../../tests/logs/8.0.6/aarch64le/webp-pixbuf-loader-0.2.7-r1.log) |
+| aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | webp-pixbuf-loader 0.2.7-r2 | ✅ PASS | 2027-01-02 | [log](../../tests/logs/8.0.6/aarch64le/webp-pixbuf-loader-0.2.7-r2.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | webp-pixbuf-loader 0.2.7-r0 | ✅ PASS | 2026-12-22 | [log](../../tests/logs/8.0.6/x86_64/webp-pixbuf-loader-0.2.7-r0.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | webp-pixbuf-loader 0.2.7-r1 | ✅ PASS | 2027-01-01 | [log](../../tests/logs/8.0.6/x86_64/webp-pixbuf-loader-0.2.7-r1.log) |
 

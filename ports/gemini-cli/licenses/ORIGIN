@@ -2,3 +2,4 @@
 # file<TAB>path in the source<TAB>sha256
 LICENSE	gemini-cli-0.74.1/LICENSE	58d1e17ffe5109a7ae296caafcadfdbe6a7d176f0bc4ab01e12a689b0499d8bd
 THIRD-PARTY-LICENSES.txt	texts of bundled third-party directories, joined (the ==== line before each is its path)	f97646efb9fb5ff0afb8a27c77e25bb40f154e7640cc12c47d5c33295a3039d9
+MPL-2.0.txt	text of the Mozilla Public License 2.0 (a notice in bundle/chunk-PG6NRKGF.js names it)	1f256ecad192880510e84ad60474eab7589218784b9a50bc7ceee34c2b91f1d5

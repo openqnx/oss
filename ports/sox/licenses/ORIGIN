@@ -2,3 +2,4 @@
 # file<TAB>path in the source<TAB>sha256
 COPYING	sox-14.9.0.2/COPYING	844b59ebe282201ceb29854f84e10448248732a9f1323faaeb6c4633154fb63d
 THIRD-PARTY-LICENSES.txt	texts of bundled third-party directories, joined (the ==== line before each is its path)	fcb013486f2442427e719756a7e38ead34e215eef1d6d55cf4e17b20773e6246
+LGPL-2.1.txt	text of the GNU Lesser GPL version 2.1 (src/formats.c names it)	dc626520dcd53a22f727af3ee42c770e56c97a64fe3adb063799d8ab032fe551

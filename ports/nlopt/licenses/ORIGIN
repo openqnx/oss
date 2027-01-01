@@ -3,3 +3,4 @@
 COPYING	nlopt-2.11.0/COPYING	44039a06cc56e0e29e5c8563502ba143bd12bcd9163c00ffa2e1f15a7462cd07
 COPYRIGHT	nlopt-2.11.0/COPYRIGHT	613d6203d16d81a7e0cef29fb83189e667f896ba8239f8cebfd120104c1484c6
 THIRD-PARTY-LICENSES.txt	texts of bundled third-party directories, joined (the ==== line before each is its path)	b67b69bb7a49a1915310e3a2741ed89791725fa881dd09debd1fbef16108eb68
+LGPL-2.1.txt	text of the GNU Lesser GPL version 2.1 (src/algs/luksan/COPYRIGHT names it)	dc626520dcd53a22f727af3ee42c770e56c97a64fe3adb063799d8ab032fe551

@@ -6,4 +6,4 @@ license/GCC-exception-2.0	bacnet-stack-1.8.0/license/GCC-exception-2.0	0dca50b78
 license/GPL-2.0	bacnet-stack-1.8.0/license/GPL-2.0	29345f4614f77201f257eff805edfa9a41a581c7e23742f5b3f89cf681eab937
 license/MIT	bacnet-stack-1.8.0/license/MIT	323c587d0ccf10e376f8bf9a7f31fb4ca6078105194b42e0b1e0ee2bc9bde71f
 license/readme.txt	bacnet-stack-1.8.0/license/readme.txt	26748a82ca59f520c863bbc4bed457164107a3b7d1bfdc3f1bba8f7be027db65
-THIRD-PARTY-LICENSES.txt	texts of bundled third-party directories, joined (the ==== line before each is its path)	e416f95d84226870a747b5fe2ef1b3675f38246cd6545a5e492f9606a4071b70
+THIRD-PARTY-LICENSES.txt	texts of bundled third-party directories, joined (the ==== line before each is its path)	3d2ef62a50cac22e75f3d89bfcf25b1bae35e91bb65f1db23f6d2552e129e437

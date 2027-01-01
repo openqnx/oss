@@ -28,3 +28,5 @@ ament_copyright/template/mit0_license.txt	pkgroot/x86_64/ros2/usr/local/opt/ros/
 ament_copyright/template/mit_license.txt	pkgroot/x86_64/ros2/usr/local/opt/ros/jazzy/lib/python3.14/site-packages/ament_copyright/template/mit_license.txt	e4da13b8ee8adf3c184f3cfaa765c1b002efd9e1b7a200fe7c507a30391f8fb9
 fmt.license.rst	pkgroot/x86_64/ros2/usr/local/opt/ros/jazzy/include/spdlog/fmt/bundled/fmt.license.rst	825c9324e70f8c839c8ba910543dd4a7daee243b86ef960594c11381a19980b8
 THIRD-PARTY-LICENSES.txt	texts of bundled third-party directories, joined (the ==== line before each is its path)	4da849e14424509970a4a6caca07073c0fa253bfb816b07dc54304493a98816f
+CC-BY-SA-3.0.txt	text of CC BY-SA 3.0 (rcpputils/endian.hpp names it)	3f941b3b89cf7b8370ceb83cc76d2120d471b58735d8ca60238a751a48d7f72f
+CC-BY-SA-4.0.txt	text of CC BY-SA 4.0 (point_cloud_common.cpp names it)	cde7883b9050a1104f4ac19a1572aafd6e5d7323b68351aaf51fbf4beba54966

@@ -1,3 +1,4 @@
 # flutter-engine 3.50.4: license texts, copied unchanged from the project's repository at this version
 # file<TAB>address<TAB>sha256
 LICENSE	https://raw.githubusercontent.com/flutter/flutter/3.50.4/LICENSE	a598db94b6290ffbe10b5ecf911057b6a943351c727fdda9e5f2891d68700a20
+THIRD-PARTY-LICENSES.txt	https://raw.githubusercontent.com/flutter/flutter/3.50.4/engine/src/flutter/sky/packages/sky_engine/LICENSE	0d5050142d6b4605704d8844fcd5656ac23e718cf8f7d1e41149950da5edb4ef

@@ -3,3 +3,4 @@
 LICENSE	top/LICENSE	ab00a482b6a3902e40211b43c5d0441962ea99b6cc7c25c0f243fa270b78d482
 PATENTS	top/PATENTS	01462e2068d1a04c2274f3389773014c14ed9bc3446b28303543bd3e3c064145
 license_template.txt	top/license_template.txt	1f7a086c17fa2bdbe27d3eb6424a64b9bea9d7db89a4e220fef52ca24addb9e9
+THIRD-PARTY-LICENSES.txt	texts of the libwebrtc third-party directories, joined (the ==== line before each is its path)	f2b3a7c7498cd70590a8734306f32840e5fb30b8e57b2afa26599c9d1629c13f

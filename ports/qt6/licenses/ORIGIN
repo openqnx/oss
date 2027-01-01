@@ -5,4 +5,4 @@ LICENSES/GPL-3.0-only.txt	qt6-6.8.1/LICENSES/GPL-3.0-only.txt	8ceb4b9ee5adedde47
 LICENSES/LGPL-3.0-only.txt	qt6-6.8.1/LICENSES/LGPL-3.0-only.txt	da7eabb7bafdf7d3ae5e9f223aa5bdc1eece45ac569dc21b3b037520b4464768
 LICENSES/LicenseRef-Qt-Commercial.txt	qt6-6.8.1/LICENSES/LicenseRef-Qt-Commercial.txt	9b1f50aae6267f9d5e0ceb6775ee86450262c25ec7c0573e151fe5d3f18a4700
 LICENSES/Qt-GPL-exception-1.0.txt	qt6-6.8.1/LICENSES/Qt-GPL-exception-1.0.txt	40678d338ce53cd93f8b22b281a2ecbcaa3ee65ce60b25ffb0c462b0530846b2
-THIRD-PARTY-LICENSES.txt	texts of bundled third-party directories, joined (the ==== line before each is its path)	1b17de6e655a3c63ec8c6f24b9f90c0e49fbea7a04bf61dc8d3f0fdcc7703729
+THIRD-PARTY-LICENSES.txt	texts of bundled third-party directories, joined (the ==== line before each is its path)	f8a3c88536e78dc027d3d4c783c743814bf48ca227dcd351537c1de511ed0be0

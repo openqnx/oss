@@ -1,3 +1,4 @@
 # metis 5.2.1: license texts, copied unchanged from metis-5.2.1-orig.tar.gz
 # file<TAB>path in the source<TAB>sha256
 LICENSE	metis-5.2.1/LICENSE	64ab947d7b289ad76e935adff51b31e4ac160df7dfad24480dbaa452e39bbe79
+LGPL-2.1.txt	text of the GNU Lesser GPL version 2.1 (gk_mksort.h of GKlib, which METIS compiles in, names it)	dc626520dcd53a22f727af3ee42c770e56c97a64fe3adb063799d8ab032fe551

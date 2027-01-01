@@ -1,3 +1,4 @@
 # python3-pretend 1.0.9: license texts, copied unchanged from https://files.pythonhosted.org/packages/49/1f/3d4f0579913edd3ad5b23ad52fcc42531cb736ad52af2ba6c057da8785b6/pretend-1.0.9-py2.py3-none-any.whl
 # file<TAB>path in the source<TAB>sha256
 LICENSE-EXCERPT.txt	pretend-1.0.9.dist-info/METADATA	998c5a1c80202741f66143a83c0138b79d73315a748723878c85362ca198522b
+LICENSE.rst	https://raw.githubusercontent.com/alex/pretend/v1.0.9/LICENSE.rst	b0536d11e11d951e19c403ff9b222341a4290e514619998ca188639fbdaf1d97

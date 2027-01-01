@@ -2,3 +2,5 @@
 # file<TAB>path in the source<TAB>sha256
 LICENSE	top/LICENSE	3d9defa37eddab9a3dd929839414ef9736ed8045e9cde817e6468fa620f114e8
 THIRD-PARTY-LICENSES.txt	texts of bundled third-party directories, joined (the ==== line before each is its path)	5d1f59a94a030946076c49de6fbf966471e828fa351f7ed16eac00faf904a838
+LGPL-3.0.txt	text of the GNU Lesser GPL version 3 (src/collision_utility.cpp and its header name it)	e3a994d82e644b03a792a930f574002658412f62407f5fee083f2555c5f23118
+GPL-3.0.txt	text of the GNU GPL version 3, which the Lesser GPL version 3 adds to	80b5112739a423dfac7bed1ca8a1df3cccda3d794425441997d4462b83db4dd5

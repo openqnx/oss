@@ -3,3 +3,4 @@
 COPYING	iperf2-2.2.2/COPYING	5f9f5c4feca3347c3b3c0ada8b16b4e6b698aac4e6f016a24adf61a5915336d1
 LICENSE	iperf2-2.2.2/LICENSE	37924fabebf2abbba73cdff0b6916835cad3be19cbb2f023091ef56099e912dc
 THIRD-PARTY-LICENSES.txt	texts of bundled third-party directories, joined (the ==== line before each is its path)	2152ee5c4328ab3ed08a8bb6c6b4fd894a2205f3007b68c057cadcbb61a1ee47
+LGPL-2.0.txt	text of the GNU Library GPL version 2 (src/gnu_getopt.c names it)	56bdea73b6145ef6ac5259b3da390b981d840c24cb03b8e1cbc678de7ecfa18d

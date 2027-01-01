@@ -321,6 +321,7 @@ Results recorded in [`tests/results/`](../../tests/results/) (`scripts/record-re
 | aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | openjdk25 25.0.2_git-r1 | ✅ PASS | 2026-12-07 | [log](../../tests/logs/8.0.6/aarch64le/openjdk25-25.0.2_git-r1.log) |
 | aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | openjdk25 25.0.2_git-r2 | ✅ PASS | 2026-12-11 | [log](../../tests/logs/8.0.6/aarch64le/openjdk25-25.0.2_git-r2.log) |
 | aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | openjdk25 25.0.2_git-r3 | ✅ PASS | 2026-12-11 | [log](../../tests/logs/8.0.6/aarch64le/openjdk25-25.0.2_git-r3.log) |
+| aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | openjdk25 25.0.2_git-r4 | ✅ PASS | 2027-01-01 | [log](../../tests/logs/8.0.6/aarch64le/openjdk25-25.0.2_git-r4.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | openjdk25 25.0.2_git-r0 | ❌ FAIL | 2026-12-07 | [log](../../tests/logs/8.0.6/x86_64/openjdk25-25.0.2_git-r0.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | openjdk25 25.0.2_git-r1 | ✅ PASS | 2026-12-07 | [log](../../tests/logs/8.0.6/x86_64/openjdk25-25.0.2_git-r1.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | openjdk25 25.0.2_git-r2 | ✅ PASS | 2026-12-10 | [log](../../tests/logs/8.0.6/x86_64/openjdk25-25.0.2_git-r2.log) |

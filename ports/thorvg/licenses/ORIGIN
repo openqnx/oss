@@ -2,3 +2,4 @@
 # file<TAB>path in the source<TAB>sha256
 LICENSE	top/LICENSE	74242cdc4ccaebc73fa04fbd52a538429eae2be7a231f9eaf1dbf59d2bedc16b
 THIRD-PARTY-LICENSES.txt	texts of bundled third-party directories, joined (the ==== line before each is its path)	ff7cf71b49fb744aad76c8dbf460e718101e2d925ea5e3c5ec447beebbe3dc70
+MPL-2.0.txt	text of the MPL-2.0 (src/modules/lottie/tvgLottieInterpolator.cpp names it)	1f256ecad192880510e84ad60474eab7589218784b9a50bc7ceee34c2b91f1d5

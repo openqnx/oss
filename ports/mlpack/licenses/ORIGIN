@@ -3,3 +3,4 @@
 COPYRIGHT.txt	top/COPYRIGHT.txt	7edac432dd61dd58146391c71c8e52420bd3b8842cdee91f10b1e9529eadb05e
 LICENSE.txt	top/LICENSE.txt	434ceba584391c374b503a46325906ee34ddb5700c7e63152d7c7cdaa05bcb30
 THIRD-PARTY-LICENSES.txt	texts of bundled third-party directories, joined (the ==== line before each is its path)	6ee955471339df8f4d428131429c2ea8ff61b62a6f10110f58dfc04ce2310184
+MPL-2.0.txt	text of the Mozilla Public License 2.0 (core/arma_extend/serialize_armadillo.hpp names it)	66a3107d5ad6a058aab753eaac2047ccb2ed0e39465dd0fe5844da3e300d5172

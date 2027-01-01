@@ -2,3 +2,4 @@
 # file<TAB>path in the source<TAB>sha256
 LICENSE.MD	libretro-fake08-0-git-20260613/LICENSE.MD	1884b0375588a1cbd536557991a037b2f747a2eda7f13bf93c3fd46e6b7ca139
 THIRD-PARTY-LICENSES.txt	texts of bundled third-party directories, joined (the ==== line before each is its path)	c3dc9cd8cd8acb02e36061d9eef7dd4c29670369024d7943ae035e6b504d64bd
+CC-BY-SA-3.0.txt	text of CC BY-SA 3.0 (the oval drawing code in source/graphics.cpp, see LICENSE.MD)	3f941b3b89cf7b8370ceb83cc76d2120d471b58735d8ca60238a751a48d7f72f

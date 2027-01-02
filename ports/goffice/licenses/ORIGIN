@@ -3,3 +3,6 @@
 COPYING	goffice-0.10.63/COPYING	1201747d9256831ebd7cb7a32cb7260399bee1cfb762dad062e7e07b3718a8b7
 COPYING-gpl2	goffice-0.10.63/COPYING-gpl2	f17a20062a12b215c43cfd25b71d8bdf1202a653a742c3366a8621b12394d76c
 COPYING-gpl3	goffice-0.10.63/COPYING-gpl3	8ceb4b9ee5adedde47b31e975c1d90c73ad27b6b165a1dcd80c7c545eb65b903
+LGPL-2.1.txt	text of the GNU Lesser GPL version 2.1 (goffice/math/go-decimal.c and go-decimal.h name it)	dc626520dcd53a22f727af3ee42c770e56c97a64fe3adb063799d8ab032fe551
+Apache-2.0.txt	text of the Apache License 2.0 (goffice/math/go-ryu.c names it)	cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30
+LICENSE-EXCERPT.txt	goffice/math/go-dtoa.c 1-31, goffice/math/go-ryu.c 8-24 (lines)	4bf71f23a8baea90ebe0ca6d8d9f1ce2e3888c2af29bb770c8923e69be024f15

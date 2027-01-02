@@ -3,3 +3,4 @@
 COPYING	mame-0.281/COPYING	707d36dcc5fef2ada25d74ca9661117e441b013e11e33684c028d5766b98a2ec
 docs/LICENSE	mame-0.281/docs/LICENSE	6a1ee543e5282cd9061881edf462e6fdab181f328da71fc2c9a6950a80e94d01
 THIRD-PARTY-LICENSES.txt	texts of bundled third-party directories, joined (the ==== line before each is its path)	70f682e32b8c696a6b496ba5c12facddae65a3d03e64eea500a29da3372a2a48
+LICENSE-EXCERPT.txt	license notices in the heads of source files (the ==== line before each is its path and lines)	d7892e2ab18540264a255b06cdafb915ed0d980077f2b9037ad2f4d0ceace857

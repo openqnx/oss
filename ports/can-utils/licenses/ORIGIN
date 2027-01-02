@@ -3,3 +3,4 @@
 LICENSES/BSD-3-Clause	top/LICENSES/BSD-3-Clause	c3dc748f5e725cf5ed89784fe78e4ff1b05d309bf1e7ade4c572e8fde1b8406c
 LICENSES/GPL-2.0-only.txt	top/LICENSES/GPL-2.0-only.txt	995a31f60a9ddb4c609214cc7d17ca94cc3cbc7f37e1e64dba81e7f8ea9d4f91
 LICENSES/Linux-syscall-note.txt	top/LICENSES/Linux-syscall-note.txt	e244fc35f16b19c8cca5cb6e79dd48060d25b18a8ae82fdcaabf68967976f29f
+LGPL-2.1.txt	text of the GNU Lesser GPL version 2.1 (canerrsim.c names it)	dc626520dcd53a22f727af3ee42c770e56c97a64fe3adb063799d8ab032fe551

@@ -211,6 +211,7 @@ Results recorded in [`tests/results/`](../../tests/results/) (`scripts/record-re
 | aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | perl-sub-quote 2.006009-r0 | ✅ PASS | 2026-12-30 | [log](../../tests/logs/8.0.6/aarch64le/perl-sub-quote-2.006009-r0.log) |
 | aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | perl-timedate 2.40-r0 | ✅ PASS | 2026-12-30 | [log](../../tests/logs/8.0.6/aarch64le/perl-timedate-2.40-r0.log) |
 | aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | perl-datetime 1.71-r0 | ✅ PASS | 2027-01-01 | [log](../../tests/logs/8.0.6/aarch64le/perl-datetime-1.71-r0.log) |
+| aarch64le | QEMU aarch64le, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | perl-capture-tiny 0.50-r2 | ✅ PASS | 2027-01-02 | [log](../../tests/logs/8.0.6/aarch64le/perl-capture-tiny-0.50-r2.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | perl-b-hooks-endofscope 0.28-r0 | ✅ PASS | 2026-12-30 | [log](../../tests/logs/8.0.6/x86_64/perl-b-hooks-endofscope-0.28-r0.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | perl-capture-tiny 0.50-r0 | ✅ PASS | 2026-12-30 | [log](../../tests/logs/8.0.6/x86_64/perl-capture-tiny-0.50-r0.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | perl-class-data-inheritable 0.10-r0 | ✅ PASS | 2026-12-30 | [log](../../tests/logs/8.0.6/x86_64/perl-class-data-inheritable-0.10-r0.log) |
@@ -235,6 +236,7 @@ Results recorded in [`tests/results/`](../../tests/results/) (`scripts/record-re
 | x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | perl-sub-quote 2.006009-r0 | ✅ PASS | 2026-12-30 | [log](../../tests/logs/8.0.6/x86_64/perl-sub-quote-2.006009-r0.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | perl-timedate 2.40-r0 | ✅ PASS | 2026-12-30 | [log](../../tests/logs/8.0.6/x86_64/perl-timedate-2.40-r0.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | perl-datetime 1.71-r0 | ✅ PASS | 2027-01-01 | [log](../../tests/logs/8.0.6/x86_64/perl-datetime-1.71-r0.log) |
+| x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | perl-capture-tiny 0.50-r2 | ✅ PASS | 2027-01-02 | [log](../../tests/logs/8.0.6/x86_64/perl-capture-tiny-0.50-r2.log) |
 
 The targets are stock QNX SDP 8.0 QEMU images; [docs/qemu-test-vms.md](../../docs/qemu-test-vms.md) shows how to build the same ones and run the same commands yourself.
 

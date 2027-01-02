@@ -2,3 +2,4 @@
 # file<TAB>path in the source<TAB>sha256
 COPYING.md	top/COPYING.md	50ac792e113700dd23ecb25ed6f341eb383bed36cb8fd87aa164f4e44f2760b3
 THIRD-PARTY-LICENSES.txt	texts of bundled third-party directories, joined (the ==== line before each is its path)	8437fc103ac159444bb05f9f4e7d9fed8f19d262cbe4cdf0f6f61569c2c60882
+LICENSE-EXCERPT.txt	license notices in the heads of source files (the ==== line before each is its path and lines)	82519b90e8bdb22827436f20fa34137acf5563946ff9dd3157e4f52522ce4433

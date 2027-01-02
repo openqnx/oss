@@ -223,10 +223,10 @@ Results recorded in [`tests/results/`](../../tests/results/) (`scripts/record-re
 | x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | perl-html-parser 3.87-r2 | ✅ PASS | 2026-12-29 | [log](../../tests/logs/8.0.6/x86_64/perl-html-parser-3.87-r2.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | perl-html-tagset 3.24-r2 | ✅ PASS | 2026-12-29 | [log](../../tests/logs/8.0.6/x86_64/perl-html-tagset-3.24-r2.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | perl-io-html 1.004-r2 | ✅ PASS | 2026-12-29 | [log](../../tests/logs/8.0.6/x86_64/perl-io-html-1.004-r2.log) |
-| x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | perl-html-parser 3.87-r3 | ✅ PASS | 2027-01-01 | [log](../../tests/logs/8.0.6/x86_64/perl-html-parser-3.87-r3.log) |
-| x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | perl-html-tagset 3.24-r3 | ✅ PASS | 2027-01-01 | [log](../../tests/logs/8.0.6/x86_64/perl-html-tagset-3.24-r3.log) |
-| x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | perl-io-html 1.004-r3 | ✅ PASS | 2027-01-01 | [log](../../tests/logs/8.0.6/x86_64/perl-io-html-1.004-r3.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | perl-encode-locale 1.05-r3 | ✅ PASS | 2027-01-02 | [log](../../tests/logs/8.0.6/x86_64/perl-encode-locale-1.05-r3.log) |
+| x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | perl-html-parser 3.87-r3 | ✅ PASS | 2027-01-02 | [log](../../tests/logs/8.0.6/x86_64/perl-html-parser-3.87-r3.log) |
+| x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | perl-html-tagset 3.24-r3 | ✅ PASS | 2027-01-02 | [log](../../tests/logs/8.0.6/x86_64/perl-html-tagset-3.24-r3.log) |
+| x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | perl-io-html 1.004-r3 | ✅ PASS | 2027-01-02 | [log](../../tests/logs/8.0.6/x86_64/perl-io-html-1.004-r3.log) |
 
 The targets are stock QNX SDP 8.0 QEMU images; [docs/qemu-test-vms.md](../../docs/qemu-test-vms.md) shows how to build the same ones and run the same commands yourself.
 

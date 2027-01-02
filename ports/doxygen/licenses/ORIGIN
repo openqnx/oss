@@ -2,3 +2,4 @@
 # file<TAB>path in the source<TAB>sha256
 LICENSE	top/LICENSE	edaef632cbb643e4e7a221717a6c441a4c1a7c918e6e4d56debc3d8739b233f6
 THIRD-PARTY-LICENSES.txt	texts of bundled third-party directories, joined (the ==== line before each is its path)	fcdb25d5817f3acd4bd32e54d5997850e1a47682faa7cfda1939d485a3393bf6
+LICENSE-EXCERPT.txt	license notices in the heads of source files (the ==== line before each is its path and lines)	6a6377aaf74e9e710dc905236ae2ab59d190e0f30856bbad09a84d2f1695e508

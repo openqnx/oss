@@ -2,3 +2,4 @@
 # file<TAB>path in the source<TAB>sha256
 COPYING	retroarch-1.15-git-20230408/COPYING	8ceb4b9ee5adedde47b31e975c1d90c73ad27b6b165a1dcd80c7c545eb65b903
 THIRD-PARTY-LICENSES.txt	texts of bundled third-party directories, joined (the ==== line before each is its path)	0aea6272aff6e5834492820478788276475ee41b637b2852dba70a83d836b8d6
+LICENSE-EXCERPT.txt	license notices in the heads of source files (the ==== line before each is its path and lines)	3f92b0d20ae3cddb6f7e99005a0de36a513c2ff90f09c2a04264df064734c113

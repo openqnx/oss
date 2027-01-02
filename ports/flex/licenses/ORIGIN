@@ -1,3 +1,5 @@
 # flex 2.7.29: license texts, copied unchanged from https://github.com/westes/flex/releases/download/v2.7.29/flex-2.7.29.tar.gz
 # file<TAB>path in the source<TAB>sha256
 COPYING	top/COPYING	a2b533b614994d7b7b04b27b24ef8090b9e41f6e2848bae9681b1ffcdab411ee
+LGPL-2.1.txt	text of the GNU Lesser GPL version 2.1 (src/gettext.h names it)	dc626520dcd53a22f727af3ee42c770e56c97a64fe3adb063799d8ab032fe551
+GPL-3.0.txt	text of the GNU GPL version 3 (src/parse.c and src/parse.h, made by Bison, name it with an exception)	80b5112739a423dfac7bed1ca8a1df3cccda3d794425441997d4462b83db4dd5

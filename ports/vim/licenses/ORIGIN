@@ -2,3 +2,8 @@
 # file<TAB>path in the source<TAB>sha256
 LICENSE	top/LICENSE	0b3f1f330cb1b179bb17c7c687d4cec601e0aa3462bc7f890ad4c3888d37d720
 THIRD-PARTY-LICENSES.txt	texts of bundled third-party directories, joined (the ==== line before each is its path)	ecc976ef9db4d7517c5e51810a9821c07a078a9057b9f47887ded1867ade2279
+GPL-2.0.txt	text of the GNU GPL version 2 (runtime/plugin/tarPlugin.vim names the GPL)	8177f97513213526df2cf6184d8ff986c675afb514d4e68a404010521b880643
+GPL-3.0.txt	text of the GNU GPL version 3 (runtime/syntax/poke.vim names it)	80b5112739a423dfac7bed1ca8a1df3cccda3d794425441997d4462b83db4dd5
+LGPL-2.1.txt	text of the GNU Lesser GPL version 2.1 (runtime/spell/README_en.txt names the LGPL)	dc626520dcd53a22f727af3ee42c770e56c97a64fe3adb063799d8ab032fe551
+Apache-2.0.txt	text of the Apache License 2.0 (runtime/syntax/thrift.vim names it)	cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30
+Apache-2.0-Swift-exception.txt	https://swift.org/LICENSE.txt, text of the Apache License 2.0 with the Runtime Library Exception (runtime/syntax/swift.vim and sil.vim name it)	770af8291f708538d8ff885a0bbc4e045cd700531741c4f99528d435c14d7f55

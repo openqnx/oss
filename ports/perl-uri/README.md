@@ -298,18 +298,18 @@ Results recorded in [`tests/results/`](../../tests/results/) (`scripts/record-re
 | x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | perl-protocol-websocket 0.26-r2 | ✅ PASS | 2026-12-29 | [log](../../tests/logs/8.0.6/x86_64/perl-protocol-websocket-0.26-r2.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | perl-uri 5.40-r2 | ✅ PASS | 2026-12-29 | [log](../../tests/logs/8.0.6/x86_64/perl-uri-5.40-r2.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | perl-www-robotrules 6.03-r2 | ✅ PASS | 2026-12-29 | [log](../../tests/logs/8.0.6/x86_64/perl-www-robotrules-6.03-r2.log) |
-| x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | perl-file-listing 6.16-r3 | ✅ PASS | 2027-01-01 | [log](../../tests/logs/8.0.6/x86_64/perl-file-listing-6.16-r3.log) |
-| x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | perl-http-cookies 6.12-r3 | ✅ PASS | 2027-01-01 | [log](../../tests/logs/8.0.6/x86_64/perl-http-cookies-6.12-r3.log) |
-| x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | perl-http-daemon 6.17-r3 | ✅ PASS | 2027-01-01 | [log](../../tests/logs/8.0.6/x86_64/perl-http-daemon-6.17-r3.log) |
-| x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | perl-http-date 6.08-r3 | ✅ PASS | 2027-01-01 | [log](../../tests/logs/8.0.6/x86_64/perl-http-date-6.08-r3.log) |
-| x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | perl-http-message 7.04-r3 | ✅ PASS | 2027-01-01 | [log](../../tests/logs/8.0.6/x86_64/perl-http-message-7.04-r3.log) |
-| x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | perl-http-negotiate 6.01-r3 | ✅ PASS | 2027-01-01 | [log](../../tests/logs/8.0.6/x86_64/perl-http-negotiate-6.01-r3.log) |
-| x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | perl-libwww 6.83-r3 | ✅ PASS | 2027-01-01 | [log](../../tests/logs/8.0.6/x86_64/perl-libwww-6.83-r3.log) |
-| x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | perl-lwp-mediatypes 6.05-r3 | ✅ PASS | 2027-01-01 | [log](../../tests/logs/8.0.6/x86_64/perl-lwp-mediatypes-6.05-r3.log) |
-| x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | perl-mime-base32 1.303-r3 | ✅ PASS | 2027-01-01 | [log](../../tests/logs/8.0.6/x86_64/perl-mime-base32-1.303-r3.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | perl-protocol-websocket 0.26-r3 | ✅ PASS | 2027-01-01 | [log](../../tests/logs/8.0.6/x86_64/perl-protocol-websocket-0.26-r3.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | perl-uri 5.40-r3 | ✅ PASS | 2027-01-01 | [log](../../tests/logs/8.0.6/x86_64/perl-uri-5.40-r3.log) |
 | x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | perl-www-robotrules 6.03-r3 | ✅ PASS | 2027-01-01 | [log](../../tests/logs/8.0.6/x86_64/perl-www-robotrules-6.03-r3.log) |
+| x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | perl-file-listing 6.16-r3 | ✅ PASS | 2027-01-02 | [log](../../tests/logs/8.0.6/x86_64/perl-file-listing-6.16-r3.log) |
+| x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | perl-http-cookies 6.12-r3 | ✅ PASS | 2027-01-02 | [log](../../tests/logs/8.0.6/x86_64/perl-http-cookies-6.12-r3.log) |
+| x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | perl-http-daemon 6.17-r3 | ✅ PASS | 2027-01-02 | [log](../../tests/logs/8.0.6/x86_64/perl-http-daemon-6.17-r3.log) |
+| x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | perl-http-date 6.08-r3 | ✅ PASS | 2027-01-02 | [log](../../tests/logs/8.0.6/x86_64/perl-http-date-6.08-r3.log) |
+| x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | perl-http-message 7.04-r3 | ✅ PASS | 2027-01-02 | [log](../../tests/logs/8.0.6/x86_64/perl-http-message-7.04-r3.log) |
+| x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | perl-http-negotiate 6.01-r3 | ✅ PASS | 2027-01-02 | [log](../../tests/logs/8.0.6/x86_64/perl-http-negotiate-6.01-r3.log) |
+| x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | perl-libwww 6.83-r3 | ✅ PASS | 2027-01-02 | [log](../../tests/logs/8.0.6/x86_64/perl-libwww-6.83-r3.log) |
+| x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | perl-lwp-mediatypes 6.05-r3 | ✅ PASS | 2027-01-02 | [log](../../tests/logs/8.0.6/x86_64/perl-lwp-mediatypes-6.05-r3.log) |
+| x86_64 | QEMU x86_64, vanilla mkqnximage image (SDP 8.0.6) | apk:local-dists | perl-mime-base32 1.303-r3 | ✅ PASS | 2027-01-02 | [log](../../tests/logs/8.0.6/x86_64/perl-mime-base32-1.303-r3.log) |
 
 The targets are stock QNX SDP 8.0 QEMU images; [docs/qemu-test-vms.md](../../docs/qemu-test-vms.md) shows how to build the same ones and run the same commands yourself.
 

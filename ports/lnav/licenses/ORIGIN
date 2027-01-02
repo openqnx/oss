@@ -2,3 +2,4 @@
 # file<TAB>path in the source<TAB>sha256
 LICENSE	lnav-0.14.1/LICENSE	7113b8b5d289fa2626798689991204e5cb2167b5d269eb148b96c642f9e26e6b
 THIRD-PARTY-CRATES.txt	collected from the Rust crates it names	15e8b93f55eff10d9d4f86eab1a8a2226aae56002b7911c6992bbd507a485811
+LICENSE-EXCERPT.txt	license notices in the heads of source files (the ==== line before each is its path and lines)	f376260250eba8649420bf4bdd89c8d1cecb9a3747281de8ecce1b47df1c919c

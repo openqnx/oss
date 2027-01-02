@@ -1,4 +1,4 @@
 # quake3 1.36-git-20261226: license texts, copied unchanged from https://github.com/ioquake/ioq3.git d145e39361b1463814d27476c319438b9e65877e
 # file<TAB>path in the source<TAB>sha256
 COPYING.txt	top/COPYING.txt	fac9da110d1433f4df0cb9f5dda9449e9aff6ee236ed240fa29e3e92926c363a
-THIRD-PARTY-LICENSES.txt	texts of bundled third-party directories, joined (the ==== line before each is its path)	6e744043a7b436b0659a1b2646d3159e9c87759333031ab248a6dcf7c344fd27
+THIRD-PARTY-LICENSES.txt	texts of bundled third-party directories, joined (the ==== line before each is its path)	a1e52dfe81cf0fdd0b3fed47a8c35415aa3203d460ae0ffb406eb1c302e3b4d7

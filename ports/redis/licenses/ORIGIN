@@ -2,3 +2,4 @@
 # file<TAB>path in the source<TAB>sha256
 LICENSE.txt	redis-8.12.2/LICENSE.txt	4a0e416b9537688f30dfe69ddaceb2ca64d96b7df02a0a6760d376890ddc4e40
 THIRD-PARTY-LICENSES.txt	texts of bundled third-party directories, joined (the ==== line before each is its path)	546cdecf56072ddbb64839f1d9f1b2f59a85b813a2af67475270e5640b1b2995
+LICENSE-EXCERPT.txt	license notices in the heads of source files (the ==== line before each is its path and lines)	da1ab688024379af6492bd144a2e6324a1e7d4a65e4965e63cf93060cec596ff
